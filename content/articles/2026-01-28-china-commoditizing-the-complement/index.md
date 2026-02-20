@@ -3,7 +3,7 @@ title = "China commoditizing the complement"
 date = "2026-01-28"
 description = "China is trying to win by commoditizing the complement and I believe they are close to succeeding. If the cognitive engine becomes cheap, portable, and good enough, the West's asymmetry weakens. AI threatens to flatten the services advantage because AI turns thinking into infrastructure."
 [taxonomies]
-keywords=["ai", "geopolitics"]
+keywords=["ai", "geopolitics", "technology", "infrastructure"]
 [extra]
 author = "Federico Carrone"
 pinned = false

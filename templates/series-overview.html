@@ -60,5 +60,24 @@
     {%- else -%}
     <p>This series is in progress, stay tuned!</p>
     {%- endif %}
+
+    {# Cross-link other series #}
+    {% set all_series = get_section(path = "series/_index.md") %}
+    {% if all_series.subsections | length > 1 %}
+    <nav class="related-articles" aria-label="Other series">
+      <h2>Other series</h2>
+      <ul>
+        {% for sub_path in all_series.subsections %}
+          {% set other = get_section(path = sub_path) %}
+          {% if other.title != section.title %}
+          <li>
+            <a href="{{ other.path | safe }}">{{ other.title }}</a>
+            {% if other.description %}<span class="series-desc"> — {{ other.description | truncate(length=120) }}</span>{% endif %}
+          </li>
+          {% endif %}
+        {% endfor %}
+      </ul>
+    </nav>
+    {% endif %}
   </section>
 {% endblock body %}

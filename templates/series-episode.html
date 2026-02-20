@@ -86,6 +86,54 @@
 
     {{ newsletter::form() }}
 
+    <p class="discuss-on-x"><a href="https://x.com/intent/tweet?url={{ page.permalink | urlencode_strict }}&text={{ page.title | urlencode_strict }}" target="_blank" rel="noopener">Discuss on X</a></p>
+
+    {# Related articles by shared keywords #}
+    {% if page.taxonomies.keywords %}
+    {% set_global related = [] %}
+    {% set articles_section = get_section(path = "articles/_index.md") %}
+    {% for other in articles_section.pages %}
+      {% if other.permalink != page.permalink and other.taxonomies.keywords %}
+        {% set_global shared = 0 %}
+        {% for kw in page.taxonomies.keywords %}
+          {% if other.taxonomies.keywords is containing(kw) %}
+            {% set_global shared = shared + 1 %}
+          {% endif %}
+        {% endfor %}
+        {% if shared > 0 and related | length < 3 %}
+          {% set_global related = related | concat(with=[other]) %}
+        {% endif %}
+      {% endif %}
+    {% endfor %}
+    {% set series_section = get_section(path = "series/_index.md") %}
+    {% for section_path in series_section.subsections %}
+      {% set subsection = get_section(path = section_path) %}
+      {% for other in subsection.pages %}
+        {% if other.permalink != page.permalink and other.taxonomies.keywords %}
+          {% set_global shared = 0 %}
+          {% for kw in page.taxonomies.keywords %}
+            {% if other.taxonomies.keywords is containing(kw) %}
+              {% set_global shared = shared + 1 %}
+            {% endif %}
+          {% endfor %}
+          {% if shared > 0 and related | length < 3 %}
+            {% set_global related = related | concat(with=[other]) %}
+          {% endif %}
+        {% endif %}
+      {% endfor %}
+    {% endfor %}
+    {% if related | length > 0 %}
+    <nav class="related-articles" aria-label="Related articles">
+      <h2>Related articles</h2>
+      <ul>
+        {% for rel in related %}
+        <li><a href="{{ rel.permalink | safe }}">{{ rel.title }}</a></li>
+        {% endfor %}
+      </ul>
+    </nav>
+    {% endif %}
+    {% endif %}
+
     <nav class="previous-next-episodes">
       {%- if page.higher -%}
         <a href="{{ page.higher.permalink }}" class="button text-align-start">❮&nbsp;{{ page.higher.title }}</a>

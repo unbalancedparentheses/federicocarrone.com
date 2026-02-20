@@ -66,7 +66,11 @@
   {%- else %}
   <meta property="og:url" content="https://federicocarrone.com" />
   {%- endif %}
+  {%- if page.extra.header_image %}
+  <meta property="og:image" content="https://federicocarrone.com{{ page.extra.header_image }}" />
+  {%- else %}
   <meta property="og:image" content="https://federicocarrone.com/images/twitter-card.png" />
+  {%- endif %}
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="{%- if page.title %}{{ page.title }}{% elif section.title %}{{ section.title }}{% else %}federicocarrone.com{% endif -%}" />
   {%- if page.description %}
@@ -76,7 +80,11 @@
   {%- else %}
   <meta name="twitter:description" content="Writing on cryptographic infrastructure, institutional design, distributed systems, and the culture that emerges from technology." />
   {%- endif %}
+  {%- if page.extra.header_image %}
+  <meta name="twitter:image" content="https://federicocarrone.com{{ page.extra.header_image }}" />
+  {%- else %}
   <meta name="twitter:image" content="https://federicocarrone.com/images/twitter-card.png" />
+  {%- endif %}
   <meta name="twitter:site" content="@federicocarrone" />
   <meta name="twitter:creator" content="@federicocarrone" />
 
@@ -171,9 +179,10 @@
     </div>
 
     <div>
-      <h2>More</h2>
+      <h2>Browse</h2>
 
       <ul>
+        <li><a href="/keywords/">Topics</a></li>
         <li><a href="{{ get_url(path = "rss.xml", trailing_slash = false) }}">RSS</a></li>
         <li><a href="{{ get_url(path = "atom.xml", trailing_slash = false) }}">Atom</a></li>
         <li><a href="https://github.com/unbalancedparentheses/federicocarrone.com" title="Source code of this site">Source code</a></li>

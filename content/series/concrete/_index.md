@@ -5,7 +5,7 @@ template = "series-overview.html"
 page_template = "series-episode.html"
 weight = 1
 insert_anchor_links = "left"
-description = ""
+description = "Concrete is a systems programming language designed for safe and predictable code, with semantics defined by a small core calculus formalized and proven sound in Lean. It combines linear types, static capability tracking, and region-scoped borrowing."
 [extra]
 complete = false
 +++
