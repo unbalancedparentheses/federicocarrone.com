@@ -101,7 +101,7 @@ def main():
     print("HTML snippet:")
     print()
     snippet = f'''  <div class="listening-item">
-    <a href="https://youtube.com/watch?v={video_id}"><img src="/images/listening/{filename}" alt="{html.escape(title)}"></a>
+    <a href="https://youtube.com/watch?v={video_id}"><img src="/images/listening/{filename}" alt="{html.escape(title)}" loading="lazy" decoding="async"></a>
     <div class="content">
       <a class="title" href="https://youtube.com/watch?v={video_id}">{html.escape(title)}</a>
       <span class="date">{date_str}</span>

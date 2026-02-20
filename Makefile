@@ -1,4 +1,4 @@
-.PHONY: all build build-css watch add-video fetch-posters
+.PHONY: all build build-css watch add-video fetch-posters optimize-images
 
 NIX_RUN = nix develop --extra-experimental-features 'nix-command flakes' --command
 
@@ -18,3 +18,6 @@ add-video:
 
 fetch-posters:
 	@python3 scripts/fetch_posters.py
+
+optimize-images:
+	$(NIX_RUN) bash -c 'find static/images -name "*.jpg" -exec jpegoptim --strip-all --max=85 {} + && find static/images -name "*.png" -exec oxipng -o2 --strip safe {} +'

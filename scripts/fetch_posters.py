@@ -6,7 +6,7 @@ import urllib.parse
 import json
 import os
 
-DEST_DIR = "/Users/federicocarrone/projects/federicocarrone.com/static/images/watching"
+DEST_DIR = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "static", "images", "watching")
 TMDB_IMG_BASE = "https://image.tmdb.org/t/p/w500"
 
 # Known TMDB poster paths (looked up manually - these are stable)

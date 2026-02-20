@@ -17,6 +17,8 @@
             zola
             nodejs_20
             lightningcss
+            jpegoptim
+            oxipng
           ];
 
           shellHook = ''

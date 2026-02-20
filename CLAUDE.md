@@ -11,6 +11,7 @@ Use **Nix** for dependencies and the **Makefile** for common tasks:
 - `make watch` — start dev server (zola serve)
 - `make add-video URL=<youtube-url>` — add a video to the listening page
 - `make fetch-posters` — download posters for the watching page
+- `make optimize-images` — compress JPEGs and PNGs in static/images/
 
 All `make` targets that need zola/lightningcss run through `nix develop` automatically.
 
@@ -49,4 +50,4 @@ thumbnail = "talk-name.jpg"
 
 ## Navbar Order
 
-Home — Articles — Series — Talks — Watching — Listening — Reading — About
+Home — Articles — Series — Talks — Watching — Listening — Reading — Backlog — About
