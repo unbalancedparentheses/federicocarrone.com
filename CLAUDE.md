@@ -13,7 +13,7 @@ Use **Nix** for dependencies and the **Makefile** for common tasks:
 - `make fetch-posters` — download posters for the watching page
 - `make optimize-images` — compress JPEGs and PNGs in static/images/
 
-All `make` targets that need zola/lightningcss run through `nix develop` automatically.
+All `make` targets that need zola/lightningcss/python run through `nix develop` automatically.
 
 ## Scripts
 

@@ -17,6 +17,7 @@
             zola
             nodejs_20
             lightningcss
+            python3
             jpegoptim
             oxipng
           ];

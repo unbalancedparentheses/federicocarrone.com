@@ -3,7 +3,8 @@
 # Fetch TV/Movie posters from TMDB
 # Usage: ./fetch_posters.sh
 
-DEST_DIR="/Users/unbalancedparen/federicocarrone.com/static/images/watching"
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+DEST_DIR="${SCRIPT_DIR}/../static/images/watching"
 
 fetch_poster() {
     local search_term="$1"

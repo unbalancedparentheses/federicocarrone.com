@@ -6,7 +6,12 @@ import re
 import urllib.request
 from playwright.sync_api import sync_playwright
 
-DEST_DIR = "/Users/unbalancedparen/federicocarrone.com/static/images/watching"
+DEST_DIR = os.path.join(
+    os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
+    "static",
+    "images",
+    "watching",
+)
 
 # Posters to fetch
 SHOWS = [

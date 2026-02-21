@@ -2,13 +2,19 @@
 
 This is the source code of the [federicocarrone.com] website.
 
-This site aims at being built with [Zola]:
+This site is built with [Zola] and a Nix dev shell:
 
 ```sh
-$ zola serve
+$ make watch
 ```
 
-and that's it, up and running.
+or directly:
+
+```sh
+$ nix develop --extra-experimental-features 'nix-command flakes' --command zola serve
+```
+
+The Makefile routes build tooling through `nix develop`.
 
 ## Organisations
 

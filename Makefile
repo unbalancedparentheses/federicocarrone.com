@@ -14,10 +14,10 @@ watch: build-css
 	$(NIX_RUN) zola serve
 
 add-video:
-	@python3 scripts/add-video.py "$(URL)"
+	$(NIX_RUN) python3 scripts/add-video.py "$(URL)"
 
 fetch-posters:
-	@python3 scripts/fetch_posters.py
+	$(NIX_RUN) python3 scripts/fetch_posters.py
 
 optimize-images:
 	$(NIX_RUN) bash -c 'find static/images -name "*.jpg" -exec jpegoptim --strip-all --max=85 {} + && find static/images -name "*.png" -exec oxipng -o2 --strip safe {} +'
