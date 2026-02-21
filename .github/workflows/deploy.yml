@@ -28,6 +28,13 @@ jobs:
           extra_nix_config: |
             experimental-features = nix-command flakes
 
+      - name: Run checks
+        run: |
+          nix develop --command python3 -m py_compile scripts/*.py
+          nix develop --command bash -n scripts/*.sh
+          nix develop --command sh -c 'for f in static/js/*.js; do node --check "$f"; done'
+          nix develop --command zola check --skip-external-links
+
       - name: Build CSS
         run: nix develop --command lightningcss static/style/*.css --minify --output-dir static/style/min/
 

@@ -16,6 +16,12 @@ $ nix develop --extra-experimental-features 'nix-command flakes' --command zola 
 
 The Makefile routes build tooling through `nix develop`.
 
+Checks:
+
+```sh
+$ make check
+```
+
 ## Organisations
 
 * `content` contains the… content (no kidding) of the site, be `articles` and

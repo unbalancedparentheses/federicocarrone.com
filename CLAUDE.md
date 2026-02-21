@@ -9,6 +9,8 @@ Use **Nix** for dependencies and the **Makefile** for common tasks:
 - `make build` — build the site (zola build via nix)
 - `make build-css` — minify CSS with lightningcss
 - `make watch` — start dev server (zola serve)
+- `make check` — run syntax/template checks (Python, shell, JS, zola check)
+- `make test-scripts` — lightweight script checks (Python + shell)
 - `make add-video URL=<youtube-url>` — add a video to the listening page
 - `make fetch-posters` — download posters for the watching page
 - `make optimize-images` — compress JPEGs and PNGs in static/images/
