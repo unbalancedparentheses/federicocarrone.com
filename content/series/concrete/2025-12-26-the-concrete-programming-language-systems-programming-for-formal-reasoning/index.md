@@ -1106,7 +1106,7 @@ error[E0501]: operation requires `Unsafe` capability
 - [Eff](https://www.eff-lang.org/) — algebraic effects research language
 - [Frank](https://github.com/frank-lang/frank) — effects as calling conventions
 - [Clean](https://clean.cs.ru.nl/) — uniqueness types, pure by default
-- [ATS](http://www.ats-lang.org/) — linear types with theorem proving
+- [ATS](https://www.ats-lang.org/) — linear types with theorem proving
 - [Cyclone](https://cyclone.thelanguage.org/) — region-based memory for C
 - [Ada/SPARK](https://www.adacore.com/about-spark) — formal verification in systems programming
 
@@ -1215,7 +1215,7 @@ error[E0501]: operation requires `Unsafe` capability
 - [Parse, Don't Validate](https://lexi-lambda.github.io/blog/2019/11/05/parse-don-t-validate/) — Alexis King
 - [Names Are Not Type Safety](https://lexi-lambda.github.io/blog/2020/11/01/names-are-not-type-safety/) — Alexis King
 - [Types as Axioms, or: Playing God with Static Types](https://lexi-lambda.github.io/blog/2020/08/13/types-as-axioms-or-playing-god-with-static-types/) — Alexis King
-- [The Expression Problem](http://homepages.inf.ed.ac.uk/wadler/papers/expression/expression.txt) — Philip Wadler
+- [The Expression Problem](https://homepages.inf.ed.ac.uk/wadler/papers/expression/expression.txt) — Philip Wadler
 
 **Bob Harper**
 - [Dynamic languages are static languages](https://existentialtype.wordpress.com/2011/03/19/dynamic-languages-are-static-languages/)
@@ -1243,7 +1243,7 @@ error[E0501]: operation requires `Unsafe` capability
 
 - [Types and Programming Languages](https://www.cis.upenn.edu/~bcpierce/tapl/) — Pierce
 - [Practical Foundations for Programming Languages](https://www.cs.cmu.edu/~rwh/pfpl/) — Harper
-- [Certified Programming with Dependent Types](http://adam.chlipala.net/cpdt/) — Chlipala
+- [Certified Programming with Dependent Types](https://adam.chlipala.net/cpdt/) — Chlipala
 - [Software Foundations](https://softwarefoundations.cis.upenn.edu/) — interactive Coq textbook
 - [Programming Language Foundations in Agda](https://plfa.github.io/) — Wadler and Kokke
 - [The Little Typer](https://mitpress.mit.edu/9780262536431/the-little-typer/) — Friedman and Christiansen

@@ -2,8 +2,6 @@
 """Fetch TV/Movie posters using TMDB API (no key required for basic search)"""
 
 import urllib.request
-import urllib.parse
-import json
 import os
 
 DEST_DIR = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "static", "images", "watching")
