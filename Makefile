@@ -1,4 +1,4 @@
-.PHONY: all build build-css watch check test-scripts check-python check-js check-shell check-site add-video fetch-posters optimize-images
+.PHONY: all build build-css watch check test-scripts check-python check-js check-site add-video fetch-posters optimize-images
 
 NIX_RUN = nix develop --extra-experimental-features 'nix-command flakes' --command
 
@@ -13,18 +13,15 @@ build-css:
 watch: build-css
 	$(NIX_RUN) zola serve
 
-check: check-python check-js check-shell check-site
+check: check-python check-js check-site
 
-test-scripts: check-python check-shell
+test-scripts: check-python
 
 check-python:
 	$(NIX_RUN) python3 -m py_compile scripts/*.py
 
 check-js:
 	$(NIX_RUN) sh -c 'for f in static/js/*.js; do node --check "$$f"; done'
-
-check-shell:
-	$(NIX_RUN) bash -n scripts/*.sh
 
 check-site:
 	$(NIX_RUN) zola check --skip-external-links
