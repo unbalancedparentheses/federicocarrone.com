@@ -1,7 +1,7 @@
 +++
 title = "Transforming the Future with Zero-Knowledge Proofs, Fully Homomorphic Encryption and new Distributed Systems algorithms"
 date = "2023-04-13"
-description = "Zero Knowledge Proofs (ZKPs) and other cryptographic and distributed systems primitives will help society create tools that can be used by everyone. ZKPs enable a party to demonstrate a statement to other parties without revealing any information beyond the proof. In more concrete terms, this enables a person to show another person that the computation they did is correct without having to redo it and without even having to grant access to the data that was used."
+description = "Zero-knowledge proofs, FHE, and modern distributed-systems primitives can expand trust-minimized coordination by proving computation correctness without revealing underlying data."
 [taxonomies]
 keywords=["cryptography", "coordination", "trust"] 
 [extra]
