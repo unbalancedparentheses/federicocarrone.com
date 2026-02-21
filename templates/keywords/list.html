@@ -15,7 +15,8 @@
 
   <div class="keywords-list">
     {% for term in terms -%}
-      <a href="/keywords/{{ term.name | slugify }}/" class="keyword-pill">{{ term.name | capitalize }}</a>
+      {% set display_term = config.extra.keyword_display | get(key=term.name, default=term.name) %}
+      <a href="/keywords/{{ term.name | slugify }}/" class="keyword-pill">{{ display_term }}</a>
     {% endfor %}
   </div>
 {% endblock %}

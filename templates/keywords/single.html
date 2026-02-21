@@ -3,15 +3,15 @@
 {% extends "base.html" %}
 
 {% block title -%}
-  {{ term.name | upper }} — Keywords
+  {{ config.extra.keyword_display | get(key=term.name, default=term.name) }} — Keywords
 {%- endblock title %}
 
 {% block long_title -%}
-  {{ term.name | upper }} — Keywords
+  {{ config.extra.keyword_display | get(key=term.name, default=term.name) }} — Keywords
 {%- endblock long_title %}
 
 {% block body %}
-  <h1>{{ term.name | upper }}</h1>
+  <h1>{{ config.extra.keyword_display | get(key=term.name, default=term.name) }}</h1>
 
   <p>Not the keyword you're looking for? <a href="{{ get_url(path = "/keywords") }}">See all keywords</a>.</p>
 

@@ -653,7 +653,7 @@ def manage(service: Runnable & Stoppable): Unit =
 
 In formal type theory, intersection types have deeper significance. The **intersection type discipline** can type more programs than simple types: some programs untypable in System F become typable with intersections. This is because intersections allow giving a term multiple types simultaneously.
 
-```text
+```
 // The identity function can have type:
 λx.x : Int → Int           // for integers
 λx.x : String → String     // for strings
@@ -859,7 +859,7 @@ Can't we abstract over the *container itself*?
 
 Types have **kinds**, just as values have types:
 
-```text
+```
 Int         : Type                    -- a plain type
 Vec         : Type -> Type            -- takes a type, returns a type
 Result      : Type -> Type -> Type    -- takes two types, returns a type
@@ -1051,7 +1051,7 @@ Some systems also provide **effect handlers**: intercept an effect and provide c
 - **Effect polymorphism**: generic over what effects are used
 - **Effect handlers**: programmable control flow, algebraic effects
 
-```koka
+```haskell
 // Koka: Effects are part of the type
 
 // Pure function: no effects
@@ -1075,7 +1075,7 @@ fun map(xs: list<a>, f: (a) -> e b): e list<b>
 // If f has io effect, map has io effect
 ```
 
-```koka
+```haskell
 // Effect handlers: provide custom interpretations of effects
 effect ask<a>
   ctl ask(): a
@@ -1125,7 +1125,7 @@ Division by zero becomes a *type error*, caught before running. Buffer overflows
 - **Catch errors earlier**: type checker finds the bug, not production
 - **Lightweight verification**: more than types, less than full proofs
 
-```fstar
+```haskell
 // F*: Refinement types with dependent types
 
 // Natural numbers: ints >= 0
@@ -1150,7 +1150,7 @@ let result = divide 10 5
 // Error: can't prove y > 0
 ```
 
-```fstar
+```haskell
 // Vectors with length in the type (simple dependent types)
 val head : #a:Type -> l:list a{length l > 0} -> a
 let head #a l = List.hd l
@@ -1203,7 +1203,7 @@ Types can depend on values. `Vector<3, Int>` (a vector of 3 integers) is a diffe
 
 Function types can express relationships between inputs and outputs:
 
-```text
+```
 append : Vector<n, a> -> Vector<m, a> -> Vector<n + m, a>
 ```
 
@@ -1218,7 +1218,7 @@ The payoff: matrix multiplication that's dimensionally checked at compile time. 
 - **Proving is different from programming**: you need to think about why code is correct, not just that it works
 - **Verbose proofs**: sometimes more proof code than actual code
 
-```idris
+```haskell
 -- Idris 2: Dependent types
 
 -- Vector indexed by its length
@@ -1251,7 +1251,7 @@ matMul : Num a => Matrix n m a -> Matrix m p a -> Matrix n p a
 -- Error: expected Matrix 3 p, got Matrix 5 2
 ```
 
-```idris
+```haskell
 -- Type-safe printf!
 -- The format string determines the function's type
 
@@ -1295,7 +1295,7 @@ Session types fix this by making channels typed state machines. Start with `!Req
 
 Key concept: **duality**. The client's view is the *dual* of the server's view: sends become receives and vice versa. If the client has `!Request.?Response.End`, the server has `?Request.!Response.End`. The types are symmetric. This ensures both sides agree on the protocol, verified at compile time. Well-typed programs can't deadlock.
 
-```text
+```
 // Session types: Types encode protocols
 
 // Notation:
@@ -1422,7 +1422,7 @@ Full session types remain mostly academic, but the ideas are seeping into practi
 
 Linear types track usage (use exactly once). Dependent types need to inspect values at the type level. But inspecting a value for typing shouldn't count as "using" it at runtime!
 
-```idris
+```haskell
 -- We want the length n to be:
 -- - Available at compile time (for type checking)
 -- - Erased at runtime (zero cost)
@@ -1442,7 +1442,7 @@ With QTT, you write `(0 n : Nat)` to say "n exists for type-checking but has zer
 
 This also cleanly handles linear resources. A file handle has quantity 1: use it exactly once. A normal integer has quantity ω: use it as many times as you want. The quantities form a semiring, which makes them compose correctly when you combine functions.
 
-```idris
+```haskell
 -- Idris 2 uses QTT natively
 
 -- The 'n' has quantity 0: erased at runtime!
@@ -1483,7 +1483,7 @@ Cubical type theory fixes this by taking homotopy seriously. A proof of equality
 
 This geometric intuition makes equality computational. Univalence becomes a theorem: given an equivalence between types, you can construct a path between them. And crucially, transporting values along this path actually *applies* the equivalence. Everything reduces. Everything computes. You also get functional extensionality (functions equal if they agree on all inputs) and higher inductive types (quotients, circles, spheres as types) for free.
 
-```agda
+```haskell
 -- Cubical Agda
 
 {-# OPTIONS --cubical #-}
@@ -1543,7 +1543,7 @@ The **frame rule** makes proofs modular. If you prove `{P} code {Q}` (running co
 
 Rust's borrow checker embodies these ideas. Mutable borrows are exclusive ownership of a memory region. The guarantee that you can't have two `&mut` to the same location is the separating conjunction at work. Concurrent separation logic extends this to reason about shared-memory concurrency.
 
-```text
+```
 // Separation logic specifications (pseudocode)
 
 // Points-to assertion: x points to value v
@@ -1594,7 +1594,7 @@ Dependent type systems need to know all functions terminate. Otherwise type chec
 
 But this rejects valid programs:
 
-```text
+```
 merge : Stream → Stream → Stream
 merge (x:xs) (y:ys) = x : y : merge xs ys
 ```
@@ -1609,7 +1609,7 @@ Consider merging two streams. At each step, you take one element from each strea
 
 For coinductive data (infinite structures like streams), you need **productivity checking**: you must produce output in finite time. Sized types handle this too. The output stream's size depends on the input sizes in a way that guarantees you always make progress.
 
-```agda
+```haskell
 {-# OPTIONS --sized-types #-}
 
 open import Size
@@ -1666,7 +1666,7 @@ By varying these parameters, you recover different type systems:
 
 The **Lambda Cube** visualizes this: three axes representing term-to-term, type-to-type, and term-to-type abstraction. Each corner is a different type system.
 
-```text
+```
                     λC (CoC)
                    /|
                   / |
@@ -1725,7 +1725,7 @@ These concepts are at the research frontier. They haven't reached mainstream lan
 
 ### Graded Modal Types (Brief Example)
 
-```granule
+```haskell
 -- Granule: grades unify linearity and effects
 
 id : forall {a : Type} . a [1] -> a   -- use exactly once
@@ -2158,7 +2158,7 @@ These are **production systems**, not toys. CompCert is used in aerospace. seL4 
 
 Writing verified code differs from normal programming:
 
-```text
+```
 1. SPECIFICATION
    Write a formal spec of what the code should do
    (This is often harder than writing the code)
@@ -2453,7 +2453,7 @@ Real languages pick a point on each axis. Rust is static + nominal + affine. Typ
 
 How type systems relate in terms of expressiveness versus annotation burden:
 
-```text
+```
                     EXPRESSIVENESS
                     Low ──────────────────► High
                     │

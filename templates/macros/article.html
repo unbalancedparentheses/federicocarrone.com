@@ -25,7 +25,8 @@
     <span title="Keywords" property="keywords" content="{{ page.taxonomies.keywords | join(sep = ", ") }}">
       Keywords:&nbsp;
       {%- for keyword in page.taxonomies.keywords -%}
-        <a href="/keywords/{{ keyword | slugify }}">{{ keyword }}</a> 
+        {% set display_keyword = config.extra.keyword_display | get(key=keyword, default=keyword) %}
+        <a href="/keywords/{{ keyword | slugify }}">{{ display_keyword }}</a>
 
         {%- if not loop.last -%}, {% endif %}
       {%- endfor -%}
