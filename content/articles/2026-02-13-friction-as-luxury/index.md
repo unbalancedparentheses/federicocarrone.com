@@ -14,9 +14,9 @@ header_image_alt = "A late-night diner scene with a few isolated figures seen th
 
 ## The Last Scarcity
 
-Most AGI debates focus on distribution: access, jobs, and control. Those are real problems, but they miss the deeper scarcity AGI threatens: desire itself.
+Everyone discussing AGI focuses on distribution. Who gets access, who profits, who loses their job, who controls the infrastructure. Those are real problems, but they're not the deepest one.
 
-Not ambition in general, but the capacity to stay oriented toward something distant, to live meaningfully in the gap between wanting and having. That capacity is more fragile than we think, and more dependent on friction than we've noticed.
+The deepest problem is what happens to desire. I don't mean ambition or motivation. Something more specific: the capacity to want something at a distance, to stay oriented toward something you don't yet have, to find meaning in the space between reaching and arriving. That capacity is more fragile than we think, and more dependent on friction than we've noticed.
 
 ## I.
 
@@ -24,7 +24,7 @@ Economists have a clean theory of desire. People have preferences, goods satisfy
 
 This misses something. Desire is not a deficiency waiting to be filled. It's a structure, and structures require certain conditions to hold together.
 
-When you want something over time, you imagine having it. You plan for it, you make sacrifices toward it. The object accumulates meaning from this process. It gets layered with your effort, your anticipation, your history of reaching. When you finally arrive, you receive both the object and the history of pursuing it. Those two things can't be separated.
+When you want something over time, you imagine having it. You plan for it, you make sacrifices toward it. The object accumulates meaning from this process. It gets layered with your effort, your anticipation, your history of reaching. When you finally arrive, you don't just get the thing. You get the thing plus everything you invested in the wanting. Those two things can't be separated.
 
 This is why anticipation is often richer than arrival. Why the best albums reward months of attention. Why relationships built across difficulty have texture that convenient ones don't. The resistance isn't incidental to the value. It's constitutive.
 
@@ -44,7 +44,7 @@ Consumer capitalism produced a weakened version of this. Desire progressively ho
 
 Imagine a system that generates, on demand, a novel calibrated to your exact tastes. The style you find most pleasurable, the psychological complexity you find most engaging, the length that matches your current patience. Or music that sounds like what you loved most at nineteen, but new, never heard before, arriving the moment you want it. Or a conversation partner always interested in what you're interested in, always available, never distracted, never bringing their own needs into the exchange.
 
-The output might be genuinely good: the novel technically accomplished, the music actually moving, the conversation substantive. The problem is what happens when the gap collapses to zero: you no longer reread, revisit, or wait. You just regenerate.
+The output might be genuinely good: the novel technically accomplished, the music actually moving, the conversation substantive. The problem is what happens to wanting when the gap collapses to zero.
 
 The capacity to sustain orientation toward a distant goal, to defer, to invest, to tolerate incompleteness, atrophies when it's never exercised. Not through any dramatic event, through simple disuse. The capacity to want things that require time doesn't disappear suddenly. It fades. And the fading is unlikely to feel like loss, because at every moment something pleasurable is arriving. The experience is of continuous satisfaction. Which is precisely why the erosion is so hard to see.
 
@@ -66,7 +66,7 @@ These things don't become valuable despite being harder than consuming AI conten
 
 ## VI.
 
-Safety, alignment, and job displacement are real concerns. But they all share a common assumption: that the humans on the other side will still be capable of deciding what to do with what they've been given, and that political agency and collective imagination will survive intact.
+The safety debates, the alignment debates, the job displacement debates. All of this is real. But they share a common assumption: that the humans on the other side will still be capable of deciding what to do with what they've been given. That political agency and collective imagination will survive intact.
 
 That assumption is doing a lot of work.
 
@@ -74,4 +74,4 @@ The atrophying of desire isn't a distant hypothetical. It's already visible in w
 
 The scarcity that matters most in a post AGI world won't be compute or energy. It will be desire itself. The capacity to want something deeply enough, and for long enough, that the wanting shapes who you are.
 
-If desire is the last scarcity, then slowness, difficulty, and incompleteness are not bugs in human life. They are its preconditions.
+If desire is the last scarcity, then slowness, difficulty, and incompleteness aren't obstacles to overcome. They're the conditions of a life worth living.
