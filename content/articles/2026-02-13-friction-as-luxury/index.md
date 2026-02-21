@@ -16,7 +16,7 @@ header_image_alt = "A late-night diner scene with a few isolated figures seen th
 
 Everyone discussing AGI focuses on distribution. Who gets access, who profits, who loses their job, who controls the infrastructure. Those are real problems, but they're not the deepest one.
 
-The deepest problem is what happens to desire. I don't mean ambition or motivation. Something more specific: the capacity to want something at a distance, to stay oriented toward something you don't yet have, to find meaning in the space between reaching and arriving. That capacity is more fragile than we think, and more dependent on friction than we've noticed.
+The deepest problem is what happens to desire. I don't mean ambition or motivation. More specifically: the capacity to want something at a distance, to stay oriented toward something you don't yet have, to find meaning in the space between reaching and arriving. That capacity is more fragile than we think, and more dependent on friction than we've noticed.
 
 ## I.
 
@@ -24,7 +24,7 @@ Economists have a clean theory of desire. People have preferences, goods satisfy
 
 This misses something. Desire is not a deficiency waiting to be filled. It's a structure, and structures require certain conditions to hold together.
 
-When you want something over time, you imagine having it. You plan for it, you make sacrifices toward it. The object accumulates meaning from this process. It gets layered with your effort, your anticipation, your history of reaching. When you finally arrive, you don't just get the thing. You get the thing plus everything you invested in the wanting. Those two things can't be separated.
+When you want something over time, you imagine having it. You plan for it, you make sacrifices toward it. The object accumulates meaning from this process. It gets layered with your effort, your anticipation, your history of reaching. When you finally arrive, you don't just get the object. You get the object plus everything you invested in wanting it. Those two things can't be separated.
 
 This is why anticipation is often richer than arrival. Why the best albums reward months of attention. Why relationships built across difficulty have texture that convenient ones don't. The resistance isn't incidental to the value. It's constitutive.
 
@@ -36,7 +36,7 @@ This is already visible: declining attention spans. The difficulty of sustaining
 
 This doesn't distribute evenly in society. In environments where discomfort is quickly solved, by money, by services, by endless entertainment, the mind gets less practice holding lack. You can grow up surrounded by abundance and still become poor in one specific way: poor in patience for distance.
 
-In a way it resembles the world of addiction, not because everyone becomes a drug addict, but because the underlying structure is the same: craving decoupled from fulfillment. Many substances do not primarily deliver pleasure: they deliver wanting itself. They train the nervous system to treat discomfort as a cue for relief, and relief as a cue for repetition. A frictionless AI environment can do this without chemicals. It turns boredom, loneliness, uncertainty, and effort into prompts to self medicate with stimulation. Over time the threshold rises, what once felt absorbing becomes merely adequate, and the rest of life starts to feel slow, expensive, and strangely colorless by comparison.
+In a way it resembles the world of addiction, not because everyone becomes a drug addict, but because the underlying structure is the same: craving decoupled from fulfillment. Many substances do not primarily deliver pleasure: they deliver wanting itself. They train the nervous system to treat discomfort as a cue for relief, and relief as a cue for repetition. A frictionless AI environment can do this without chemicals. It turns boredom, loneliness, uncertainty, and effort into prompts to self-medicate with stimulation. Over time the threshold rises, what once felt absorbing becomes merely adequate, and the rest of life starts to feel slow, expensive, and strangely colorless by comparison.
 
 Consumer capitalism produced a weakened version of this. Desire progressively hollowed out by eliminating friction, but with enough friction remaining that the structure didn't fully collapse. The streaming service still requires you to choose. The algorithm still occasionally surprises you. The simulation of connection is imperfect enough that you sometimes notice it's a simulation.
 
@@ -66,7 +66,7 @@ These things don't become valuable despite being harder than consuming AI conten
 
 ## VI.
 
-The safety debates, the alignment debates, the job displacement debates. All of this is real. But they share a common assumption: that the humans on the other side will still be capable of deciding what to do with what they've been given. That political agency and collective imagination will survive intact.
+The safety debates, the alignment debates, the job displacement debates. All of this is real. But they share a common assumption: that the humans on the other side will still be capable of deciding what to do with what they've been given, and that political agency and collective imagination will survive intact.
 
 That assumption is doing a lot of work.
 
