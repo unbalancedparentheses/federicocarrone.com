@@ -1,4 +1,4 @@
-.PHONY: all build build-css watch check test-scripts check-python check-js check-site add-video fetch-posters optimize-images
+.PHONY: all build build-css watch check test-scripts check-python check-js check-site add-video fetch-posters fetch-backlog-posters optimize-images lighthouse
 
 NIX_RUN = nix develop --extra-experimental-features 'nix-command flakes' --command
 
@@ -31,6 +31,34 @@ add-video:
 
 fetch-posters:
 	$(NIX_RUN) python3 scripts/fetch_posters.py
+
+fetch-backlog-posters:
+	$(NIX_RUN) python3 scripts/fetch_backlog_posters.py
+
+lighthouse:
+	$(NIX_RUN) bash -c '\
+		if [ -z "$$CHROME_PATH" ]; then \
+			for p in \
+				"/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" \
+				"/Applications/Brave Browser.app/Contents/MacOS/Brave Browser" \
+				"$$(command -v chromium 2>/dev/null)" \
+				"$$(command -v chromium-browser 2>/dev/null)" \
+				"$$(command -v google-chrome-stable 2>/dev/null)"; do \
+				if [ -x "$$p" ]; then export CHROME_PATH="$$p"; break; fi; \
+			done; \
+		fi; \
+		if [ -z "$$CHROME_PATH" ]; then echo "No Chrome/Chromium found. Install Chrome, Brave, or chromium."; exit 1; fi; \
+		echo "Using browser: $$CHROME_PATH"; \
+		zola build && \
+		python3 -m http.server 8765 -d public &>/dev/null & \
+		SERVER_PID=$$!; \
+		sleep 1; \
+		npx lighthouse http://localhost:8765 \
+			--output=html \
+			--output-path=lighthouse-report.html \
+			--chrome-flags="--headless --no-sandbox"; \
+		kill $$SERVER_PID 2>/dev/null; \
+		echo "Report saved to lighthouse-report.html"'
 
 optimize-images:
 	$(NIX_RUN) bash -c 'find static/images -name "*.jpg" -exec jpegoptim --strip-all --max=85 {} + && find static/images -name "*.png" -exec oxipng -o2 --strip safe {} +'

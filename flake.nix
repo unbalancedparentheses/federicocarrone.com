@@ -20,6 +20,8 @@
             python3
             jpegoptim
             oxipng
+          ] ++ pkgs.lib.optionals pkgs.stdenv.isLinux [
+            pkgs.chromium
           ];
 
           shellHook = ''
