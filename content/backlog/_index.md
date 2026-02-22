@@ -45,19 +45,55 @@ Things I want to read or watch next.
 
 ## Series
 
-- Fallout
+<div class="backlog-gallery">
+  <div class="backlog-item">
+    <a href="https://en.wikipedia.org/wiki/Fallout_(TV_series)"><img src="/images/backlog/fallout.jpg" alt="Fallout" loading="lazy" decoding="async"></a>
+    <a href="https://en.wikipedia.org/wiki/Fallout_(TV_series)">Fallout</a>
+  </div>
+</div>
 
 ## Movies
 
-- Oppenheimer
+<div class="backlog-gallery">
+  <div class="backlog-item">
+    <a href="https://en.wikipedia.org/wiki/Oppenheimer_(film)"><img src="/images/backlog/oppenheimer.jpg" alt="Oppenheimer" loading="lazy" decoding="async"></a>
+    <a href="https://en.wikipedia.org/wiki/Oppenheimer_(film)">Oppenheimer</a>
+  </div>
+</div>
 
 ## Books
 
-- *Amp It Up* by Frank Slootman
-- *The Technological Republic* by Alexander Macgillivray
-- *The Age of AI* by Henry Kissinger, Eric Schmidt & Daniel Huttenlocher
-- *A Source Book in Chinese Philosophy* by Wing-Tsit Chan
-- *History of Western Philosophy* by Bertrand Russell
-- *The Greeks and the Irrational* by E.R. Dodds
-- *From Bacteria to Bach and Back: The Evolution of Minds* by Daniel Dennett
-- *Gödel, Escher, Bach: An Eternal Golden Braid* by Douglas Hofstadter
+<div class="backlog-gallery">
+  <div class="backlog-item">
+    <a href="https://en.wikipedia.org/wiki/Amp_It_Up"><img src="/images/backlog/amp-it-up.jpg" alt="Amp It Up" loading="lazy" decoding="async"></a>
+    <a href="https://en.wikipedia.org/wiki/Amp_It_Up">Amp It Up</a>
+  </div>
+  <div class="backlog-item">
+    <a href="https://en.wikipedia.org/wiki/The_Technological_Republic"><img src="/images/backlog/the-technological-republic.jpg" alt="The Technological Republic" loading="lazy" decoding="async"></a>
+    <a href="https://en.wikipedia.org/wiki/The_Technological_Republic">The Technological Republic</a>
+  </div>
+  <div class="backlog-item">
+    <a href="https://en.wikipedia.org/wiki/The_Age_of_AI"><img src="/images/backlog/the-age-of-ai.jpg" alt="The Age of AI" loading="lazy" decoding="async"></a>
+    <a href="https://en.wikipedia.org/wiki/The_Age_of_AI">The Age of AI</a>
+  </div>
+  <div class="backlog-item">
+    <a href="https://en.wikipedia.org/wiki/A_Source_Book_in_Chinese_Philosophy"><img src="/images/backlog/source-book-chinese-philosophy.jpg" alt="A Source Book in Chinese Philosophy" loading="lazy" decoding="async"></a>
+    <a href="https://en.wikipedia.org/wiki/A_Source_Book_in_Chinese_Philosophy">A Source Book in Chinese Philosophy</a>
+  </div>
+  <div class="backlog-item">
+    <a href="https://en.wikipedia.org/wiki/A_History_of_Western_Philosophy"><img src="/images/backlog/history-western-philosophy.jpg" alt="History of Western Philosophy" loading="lazy" decoding="async"></a>
+    <a href="https://en.wikipedia.org/wiki/A_History_of_Western_Philosophy">History of Western Philosophy</a>
+  </div>
+  <div class="backlog-item">
+    <a href="https://en.wikipedia.org/wiki/The_Greeks_and_the_Irrational"><img src="/images/backlog/greeks-and-the-irrational.jpg" alt="The Greeks and the Irrational" loading="lazy" decoding="async"></a>
+    <a href="https://en.wikipedia.org/wiki/The_Greeks_and_the_Irrational">The Greeks and the Irrational</a>
+  </div>
+  <div class="backlog-item">
+    <a href="https://en.wikipedia.org/wiki/From_Bacteria_to_Bach_and_Back"><img src="/images/backlog/bacteria-to-bach-and-back.jpg" alt="From Bacteria to Bach and Back" loading="lazy" decoding="async"></a>
+    <a href="https://en.wikipedia.org/wiki/From_Bacteria_to_Bach_and_Back">From Bacteria to Bach and Back</a>
+  </div>
+  <div class="backlog-item">
+    <a href="https://en.wikipedia.org/wiki/G%C3%B6del,_Escher,_Bach"><img src="/images/backlog/godel-escher-bach.jpg" alt="Gödel, Escher, Bach" loading="lazy" decoding="async"></a>
+    <a href="https://en.wikipedia.org/wiki/G%C3%B6del,_Escher,_Bach">Gödel, Escher, Bach</a>
+  </div>
+</div>
