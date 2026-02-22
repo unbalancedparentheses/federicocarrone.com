@@ -8,10 +8,20 @@ DEST_DIR = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__
 TMDB_IMG_BASE = "https://image.tmdb.org/t/p/w500"
 OL_COVER_BASE = "https://covers.openlibrary.org/b/isbn"
 
-# TMDB poster paths (series/movies)
+# TMDB poster paths (series/movies/anime)
 TMDB_POSTERS = {
     "fallout.jpg": "/c15BtJxCXMrISLVmysdsnZUPQft.jpg",
     "oppenheimer.jpg": "/8Gxv8gSFCU0XGDykEGv7zR1n2ua.jpg",
+    "vinland-saga.jpg": "/vUHlpA5c1NXkds59reY3HMb4Abs.jpg",
+    "steins-gate.jpg": "/5zxePQEsUKLYDh2kpXGQAeInjUU.jpg",
+    "psycho-pass.jpg": "/uWnP6qTcc4imPJ9ZHaXlPQlcYnB.jpg",
+    "pluto.jpg": "/agf5sETjlO35s3EDA7wwGliZ5UW.jpg",
+    "severance.jpg": "/pPHpeI2X1qEd1CS1SeyrdhZ4qnT.jpg",
+    "shogun.jpg": "/7O4iVfOMQmdCSxhOg1WnzG1AgYT.jpg",
+    "mr-robot.jpg": "/kv1nRqgebSsREnd7vdC2pSGjpLo.jpg",
+    "network.jpg": "/qZomlHsaALUtkFeMDwdYmwS2Pbo.jpg",
+    "the-social-network.jpg": "/n0ybibhJtQ5icDqTp8eRytcIHJx.jpg",
+    "ex-machina.jpg": "/dmJW8IAKHKxFNiUnoDR7JfsK7Rp.jpg",
 }
 
 # Open Library book covers (by ISBN)
@@ -24,6 +34,25 @@ BOOK_COVERS = {
     "greeks-and-the-irrational.jpg": "9780520242302",
     "bacteria-to-bach-and-back.jpg": "9780393242072",
     "godel-escher-bach.jpg": "9780465026562",
+    "meditations.jpg": "9780812968255",
+    "the-machiavellians.jpg": "9780895267856",
+    "the-beginning-of-infinity.jpg": "9780143121350",
+    "the-revolt-of-the-public.jpg": "9781732265141",
+    "complexity-a-guided-tour.jpg": "9780195124415",
+}
+
+# Podcast artwork (direct URLs)
+PODCAST_ARTWORK = {
+    "acquired.jpg": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/d6/e9/f9/d6e9f92c-8f46-a302-f7a2-144cefbd74bf/mza_16135045473976550452.jpg/600x600bb.jpg",
+    "bankless.jpg": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts125/v4/7d/89/b1/7d89b1bf-d4dc-c8aa-894c-d2bc002c42be/mza_5764066019463168929.png/600x600bb.jpg",
+    "dwarkesh-podcast.jpg": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/e8/fe/ce/e8fece6e-c97f-8dd5-19a2-5c3b1f93f8e4/mza_726727706016079768.jpg/600x600bb.jpg",
+    "lex-fridman.jpg": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts115/v4/3e/e3/9c/3ee39c89-de08-47a6-7f3d-3849cef6d255/mza_16657851278549137484.png/600x600bb.jpg",
+    "conversations-with-tyler.jpg": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts115/v4/e9/5f/21/e95f218a-2962-8ae4-7e85-a006bb2b7d3b/mza_11200897794344120781.jpg/600x600bb.jpg",
+    "econtalk.jpg": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts115/v4/a0/13/c5/a013c54f-362a-670d-a75c-1c5486dfc40f/mza_6055952261821533990.jpg/600x600bb.jpg",
+    "in-our-time.jpg": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/27/9f/7e/279f7e5d-255c-d8f4-338c-9c2fbc8dca44/mza_10639829050540253526.jpg/600x600bb.jpg",
+    "the-portal.jpg": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts116/v4/79/2c/e7/792ce7c3-99fd-f352-f8b4-9aa978056bb4/mza_14575342499472972695.jpg/600x600bb.jpg",
+    "odd-lots.jpg": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/f3/99/6a/f3996a52-e4a4-bf0d-b7d6-e376c4058568/mza_15550359494736224565.jpg/600x600bb.jpg",
+    "the-knowledge-project.jpg": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/90/1e/7c/901e7c17-d05f-3980-8deb-2459463b78a2/mza_720808641185040174.jpg/600x600bb.jpg",
 }
 
 HEADERS = {'User-Agent': 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7)'}
@@ -54,7 +83,7 @@ def main():
     print(f"Saving to: {DEST_DIR}\n")
 
     success = 0
-    total = len(TMDB_POSTERS) + len(BOOK_COVERS)
+    total = len(TMDB_POSTERS) + len(BOOK_COVERS) + len(PODCAST_ARTWORK)
 
     for filename, poster_path in TMDB_POSTERS.items():
         if download(f"{TMDB_IMG_BASE}{poster_path}", filename):
@@ -62,6 +91,10 @@ def main():
 
     for filename, isbn in BOOK_COVERS.items():
         if download(f"{OL_COVER_BASE}/{isbn}-L.jpg", filename):
+            success += 1
+
+    for filename, url in PODCAST_ARTWORK.items():
+        if download(url, filename):
             success += 1
 
     print(f"\nDone! {success}/{total} posters downloaded.")

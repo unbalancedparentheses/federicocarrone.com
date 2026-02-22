@@ -1,10 +1,10 @@
 +++
 title = "Backlog"
 template = "backlog.html"
-description = "Books, series, movies, and anime I want to read or watch"
+description = "Books, series, movies, anime, and podcasts I want to read, watch, or listen to"
 +++
 
-Things I want to read or watch next.
+Things I want to read, watch, or listen to next.
 
 ## Anime
 
@@ -41,6 +41,22 @@ Things I want to read or watch next.
     <a href="https://en.wikipedia.org/wiki/Frieren"><img src="/images/backlog/frieren.jpg" alt="Frieren: Beyond Journey's End" loading="lazy" decoding="async"></a>
     <a href="https://en.wikipedia.org/wiki/Frieren">Frieren: Beyond Journey's End</a>
   </div>
+  <div class="backlog-item">
+    <a href="https://en.wikipedia.org/wiki/Vinland_Saga_(TV_series)"><img src="/images/backlog/vinland-saga.jpg" alt="Vinland Saga" loading="lazy" decoding="async"></a>
+    <a href="https://en.wikipedia.org/wiki/Vinland_Saga_(TV_series)">Vinland Saga</a>
+  </div>
+  <div class="backlog-item">
+    <a href="https://en.wikipedia.org/wiki/Steins;Gate_(TV_series)"><img src="/images/backlog/steins-gate.jpg" alt="Steins;Gate" loading="lazy" decoding="async"></a>
+    <a href="https://en.wikipedia.org/wiki/Steins;Gate_(TV_series)">Steins;Gate</a>
+  </div>
+  <div class="backlog-item">
+    <a href="https://en.wikipedia.org/wiki/Psycho-Pass"><img src="/images/backlog/psycho-pass.jpg" alt="Psycho-Pass" loading="lazy" decoding="async"></a>
+    <a href="https://en.wikipedia.org/wiki/Psycho-Pass">Psycho-Pass</a>
+  </div>
+  <div class="backlog-item">
+    <a href="https://en.wikipedia.org/wiki/Pluto_(manga)"><img src="/images/backlog/pluto.jpg" alt="Pluto" loading="lazy" decoding="async"></a>
+    <a href="https://en.wikipedia.org/wiki/Pluto_(manga)">Pluto</a>
+  </div>
 </div>
 
 ## Series
@@ -50,6 +66,18 @@ Things I want to read or watch next.
     <a href="https://en.wikipedia.org/wiki/Fallout_(TV_series)"><img src="/images/backlog/fallout.jpg" alt="Fallout" loading="lazy" decoding="async"></a>
     <a href="https://en.wikipedia.org/wiki/Fallout_(TV_series)">Fallout</a>
   </div>
+  <div class="backlog-item">
+    <a href="https://en.wikipedia.org/wiki/Mr._Robot"><img src="/images/backlog/mr-robot.jpg" alt="Mr. Robot" loading="lazy" decoding="async"></a>
+    <a href="https://en.wikipedia.org/wiki/Mr._Robot">Mr. Robot</a>
+  </div>
+  <div class="backlog-item">
+    <a href="https://en.wikipedia.org/wiki/Severance_(TV_series)"><img src="/images/backlog/severance.jpg" alt="Severance" loading="lazy" decoding="async"></a>
+    <a href="https://en.wikipedia.org/wiki/Severance_(TV_series)">Severance</a>
+  </div>
+  <div class="backlog-item">
+    <a href="https://en.wikipedia.org/wiki/Sh%C5%8Dgun_(2024_TV_series)"><img src="/images/backlog/shogun.jpg" alt="Shogun" loading="lazy" decoding="async"></a>
+    <a href="https://en.wikipedia.org/wiki/Sh%C5%8Dgun_(2024_TV_series)">Shogun</a>
+  </div>
 </div>
 
 ## Movies
@@ -58,6 +86,18 @@ Things I want to read or watch next.
   <div class="backlog-item">
     <a href="https://en.wikipedia.org/wiki/Oppenheimer_(film)"><img src="/images/backlog/oppenheimer.jpg" alt="Oppenheimer" loading="lazy" decoding="async"></a>
     <a href="https://en.wikipedia.org/wiki/Oppenheimer_(film)">Oppenheimer</a>
+  </div>
+  <div class="backlog-item">
+    <a href="https://en.wikipedia.org/wiki/Network_(1976_film)"><img src="/images/backlog/network.jpg" alt="Network" loading="lazy" decoding="async"></a>
+    <a href="https://en.wikipedia.org/wiki/Network_(1976_film)">Network</a>
+  </div>
+  <div class="backlog-item">
+    <a href="https://en.wikipedia.org/wiki/The_Social_Network"><img src="/images/backlog/the-social-network.jpg" alt="The Social Network" loading="lazy" decoding="async"></a>
+    <a href="https://en.wikipedia.org/wiki/The_Social_Network">The Social Network</a>
+  </div>
+  <div class="backlog-item">
+    <a href="https://en.wikipedia.org/wiki/Ex_Machina_(film)"><img src="/images/backlog/ex-machina.jpg" alt="Ex Machina" loading="lazy" decoding="async"></a>
+    <a href="https://en.wikipedia.org/wiki/Ex_Machina_(film)">Ex Machina</a>
   </div>
 </div>
 
@@ -95,5 +135,70 @@ Things I want to read or watch next.
   <div class="backlog-item">
     <a href="https://en.wikipedia.org/wiki/G%C3%B6del,_Escher,_Bach"><img src="/images/backlog/godel-escher-bach.jpg" alt="Gödel, Escher, Bach" loading="lazy" decoding="async"></a>
     <a href="https://en.wikipedia.org/wiki/G%C3%B6del,_Escher,_Bach">Gödel, Escher, Bach</a>
+  </div>
+  <div class="backlog-item">
+    <a href="https://en.wikipedia.org/wiki/Meditations"><img src="/images/backlog/meditations.jpg" alt="Meditations" loading="lazy" decoding="async"></a>
+    <a href="https://en.wikipedia.org/wiki/Meditations">Meditations</a>
+  </div>
+  <div class="backlog-item">
+    <a href="https://en.wikipedia.org/wiki/The_Machiavellians"><img src="/images/backlog/the-machiavellians.jpg" alt="The Machiavellians" loading="lazy" decoding="async"></a>
+    <a href="https://en.wikipedia.org/wiki/The_Machiavellians">The Machiavellians</a>
+  </div>
+  <div class="backlog-item">
+    <a href="https://en.wikipedia.org/wiki/The_Beginning_of_Infinity"><img src="/images/backlog/the-beginning-of-infinity.jpg" alt="The Beginning of Infinity" loading="lazy" decoding="async"></a>
+    <a href="https://en.wikipedia.org/wiki/The_Beginning_of_Infinity">The Beginning of Infinity</a>
+  </div>
+  <div class="backlog-item">
+    <a href="https://en.wikipedia.org/wiki/The_Revolt_of_the_Public"><img src="/images/backlog/the-revolt-of-the-public.jpg" alt="The Revolt of the Public" loading="lazy" decoding="async"></a>
+    <a href="https://en.wikipedia.org/wiki/The_Revolt_of_the_Public">The Revolt of the Public</a>
+  </div>
+  <div class="backlog-item">
+    <a href="https://en.wikipedia.org/wiki/Complexity:_A_Guided_Tour"><img src="/images/backlog/complexity-a-guided-tour.jpg" alt="Complexity: A Guided Tour" loading="lazy" decoding="async"></a>
+    <a href="https://en.wikipedia.org/wiki/Complexity:_A_Guided_Tour">Complexity: A Guided Tour</a>
+  </div>
+</div>
+
+## Podcasts
+
+<div class="backlog-gallery">
+  <div class="backlog-item">
+    <a href="https://www.acquired.fm/"><img src="/images/backlog/acquired.jpg" alt="Acquired" loading="lazy" decoding="async"></a>
+    <a href="https://www.acquired.fm/">Acquired</a>
+  </div>
+  <div class="backlog-item">
+    <a href="https://www.bankless.com/"><img src="/images/backlog/bankless.jpg" alt="Bankless" loading="lazy" decoding="async"></a>
+    <a href="https://www.bankless.com/">Bankless</a>
+  </div>
+  <div class="backlog-item">
+    <a href="https://www.dwarkeshpatel.com/podcast"><img src="/images/backlog/dwarkesh-podcast.jpg" alt="Dwarkesh Podcast" loading="lazy" decoding="async"></a>
+    <a href="https://www.dwarkeshpatel.com/podcast">Dwarkesh Podcast</a>
+  </div>
+  <div class="backlog-item">
+    <a href="https://lexfridman.com/podcast/"><img src="/images/backlog/lex-fridman.jpg" alt="Lex Fridman Podcast" loading="lazy" decoding="async"></a>
+    <a href="https://lexfridman.com/podcast/">Lex Fridman Podcast</a>
+  </div>
+  <div class="backlog-item">
+    <a href="https://conversationswithtyler.com/"><img src="/images/backlog/conversations-with-tyler.jpg" alt="Conversations with Tyler" loading="lazy" decoding="async"></a>
+    <a href="https://conversationswithtyler.com/">Conversations with Tyler</a>
+  </div>
+  <div class="backlog-item">
+    <a href="https://www.econtalk.org/"><img src="/images/backlog/econtalk.jpg" alt="EconTalk" loading="lazy" decoding="async"></a>
+    <a href="https://www.econtalk.org/">EconTalk</a>
+  </div>
+  <div class="backlog-item">
+    <a href="https://www.bbc.co.uk/programmes/b006qykl"><img src="/images/backlog/in-our-time.jpg" alt="In Our Time" loading="lazy" decoding="async"></a>
+    <a href="https://www.bbc.co.uk/programmes/b006qykl">In Our Time</a>
+  </div>
+  <div class="backlog-item">
+    <a href="https://theportal.group/"><img src="/images/backlog/the-portal.jpg" alt="The Portal" loading="lazy" decoding="async"></a>
+    <a href="https://theportal.group/">The Portal</a>
+  </div>
+  <div class="backlog-item">
+    <a href="https://www.bloomberg.com/oddlots-podcast"><img src="/images/backlog/odd-lots.jpg" alt="Odd Lots" loading="lazy" decoding="async"></a>
+    <a href="https://www.bloomberg.com/oddlots-podcast">Odd Lots</a>
+  </div>
+  <div class="backlog-item">
+    <a href="https://fs.blog/knowledge-project-podcast/"><img src="/images/backlog/the-knowledge-project.jpg" alt="The Knowledge Project" loading="lazy" decoding="async"></a>
+    <a href="https://fs.blog/knowledge-project-podcast/">The Knowledge Project</a>
   </div>
 </div>
