@@ -166,16 +166,8 @@ Things I want to read, watch, or listen to next.
     <a href="https://www.acquired.fm/">Acquired</a>
   </div>
   <div class="backlog-item">
-    <a href="https://www.bankless.com/"><img src="/images/backlog/bankless.jpg" alt="Bankless" loading="lazy" decoding="async"></a>
-    <a href="https://www.bankless.com/">Bankless</a>
-  </div>
-  <div class="backlog-item">
     <a href="https://www.dwarkeshpatel.com/podcast"><img src="/images/backlog/dwarkesh-podcast.jpg" alt="Dwarkesh Podcast" loading="lazy" decoding="async"></a>
     <a href="https://www.dwarkeshpatel.com/podcast">Dwarkesh Podcast</a>
-  </div>
-  <div class="backlog-item">
-    <a href="https://lexfridman.com/podcast/"><img src="/images/backlog/lex-fridman.jpg" alt="Lex Fridman Podcast" loading="lazy" decoding="async"></a>
-    <a href="https://lexfridman.com/podcast/">Lex Fridman Podcast</a>
   </div>
   <div class="backlog-item">
     <a href="https://conversationswithtyler.com/"><img src="/images/backlog/conversations-with-tyler.jpg" alt="Conversations with Tyler" loading="lazy" decoding="async"></a>
@@ -186,19 +178,23 @@ Things I want to read, watch, or listen to next.
     <a href="https://www.econtalk.org/">EconTalk</a>
   </div>
   <div class="backlog-item">
-    <a href="https://www.bbc.co.uk/programmes/b006qykl"><img src="/images/backlog/in-our-time.jpg" alt="In Our Time" loading="lazy" decoding="async"></a>
-    <a href="https://www.bbc.co.uk/programmes/b006qykl">In Our Time</a>
-  </div>
-  <div class="backlog-item">
-    <a href="https://theportal.group/"><img src="/images/backlog/the-portal.jpg" alt="The Portal" loading="lazy" decoding="async"></a>
-    <a href="https://theportal.group/">The Portal</a>
-  </div>
-  <div class="backlog-item">
     <a href="https://www.bloomberg.com/oddlots-podcast"><img src="/images/backlog/odd-lots.jpg" alt="Odd Lots" loading="lazy" decoding="async"></a>
     <a href="https://www.bloomberg.com/oddlots-podcast">Odd Lots</a>
   </div>
   <div class="backlog-item">
+    <a href="https://www.bbc.co.uk/programmes/b006qykl"><img src="/images/backlog/in-our-time.jpg" alt="In Our Time" loading="lazy" decoding="async"></a>
+    <a href="https://www.bbc.co.uk/programmes/b006qykl">In Our Time</a>
+  </div>
+  <div class="backlog-item">
     <a href="https://fs.blog/knowledge-project-podcast/"><img src="/images/backlog/the-knowledge-project.jpg" alt="The Knowledge Project" loading="lazy" decoding="async"></a>
     <a href="https://fs.blog/knowledge-project-podcast/">The Knowledge Project</a>
+  </div>
+  <div class="backlog-item">
+    <a href="https://lexfridman.com/podcast/"><img src="/images/backlog/lex-fridman.jpg" alt="Lex Fridman Podcast" loading="lazy" decoding="async"></a>
+    <a href="https://lexfridman.com/podcast/">Lex Fridman Podcast</a>
+  </div>
+  <div class="backlog-item">
+    <a href="https://theportal.group/"><img src="/images/backlog/the-portal.jpg" alt="The Portal" loading="lazy" decoding="async"></a>
+    <a href="https://theportal.group/">The Portal</a>
   </div>
 </div>
