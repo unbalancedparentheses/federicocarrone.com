@@ -61,4 +61,4 @@ lighthouse:
 		echo "Report saved to lighthouse-report.html"'
 
 optimize-images:
-	$(NIX_RUN) bash -c 'find static/images -name "*.jpg" -exec jpegoptim --strip-all --max=85 {} + && find static/images -name "*.png" -exec oxipng -o2 --strip safe {} +'
+	$(NIX_RUN) bash -c 'find static/images -name "*.jpg" -exec jpegoptim --strip-all --max=85 {} + && find static/images -name "*.png" -exec oxipng -o2 --strip safe {} + && find static/images -name "*.webp" -exec sh -c '\''for f; do cwebp -q 80 "$$f" -o "$$f"; done'\'' _ {} +'

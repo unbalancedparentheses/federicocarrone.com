@@ -5,5 +5,5 @@ description = "Discussion about Ethereum's native rollup roadmap"
 [extra]
 event = "Podcast"
 youtube_id = "lutSYwknNjQ"
-thumbnail = "ethereum-native-rollup-roadmap.jpg"
+thumbnail = "ethereum-native-rollup-roadmap.webp"
 +++
