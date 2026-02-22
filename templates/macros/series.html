@@ -5,7 +5,7 @@
     {% set first_page = section.pages | first %}
     {% if first_page.extra.header_image %}
   <a href="{{ section.permalink | safe }}">
-    <img class="poster-thumb" src="{{ first_page.extra.header_image }}" alt="" loading="lazy" />
+    <img class="poster-thumb" src="{{ first_page.extra.header_image }}" alt="{{ section.title }}" loading="lazy" width="600" height="400" />
   </a>
     {% endif %}
   {% endif %}

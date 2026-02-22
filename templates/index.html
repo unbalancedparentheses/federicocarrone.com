@@ -73,9 +73,9 @@
       <div role="listitem" class="timeline-item{% if loop.index > 15 %} timeline-item--hidden{% endif %}" property="itemListElement" typeof="Article">
         {% if page.extra.header_image or page.extra.thumbnail %}
         {% if loop.index == 1 %}
-        <img class="timeline-thumb" src="{% if page.extra.header_image %}{{ page.extra.header_image }}{% else %}/images/talks/{{ page.extra.thumbnail }}{% endif %}" alt="" fetchpriority="high" width="80" height="80" />
+        <img class="timeline-thumb" src="{% if page.extra.header_image %}{{ page.extra.header_image }}{% else %}/images/talks/{{ page.extra.thumbnail }}{% endif %}" alt="{{ page.title }}" fetchpriority="high" width="80" height="80" />
         {% else %}
-        <img class="timeline-thumb" src="{% if page.extra.header_image %}{{ page.extra.header_image }}{% else %}/images/talks/{{ page.extra.thumbnail }}{% endif %}" alt="" loading="lazy" width="80" height="80" />
+        <img class="timeline-thumb" src="{% if page.extra.header_image %}{{ page.extra.header_image }}{% else %}/images/talks/{{ page.extra.thumbnail }}{% endif %}" alt="{{ page.title }}" loading="lazy" width="80" height="80" />
         {% endif %}
         {% endif %}
         <div class="timeline-content">

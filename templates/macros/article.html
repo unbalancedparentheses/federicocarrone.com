@@ -1,7 +1,7 @@
 {% macro poster(page) %}
   {% if page.extra.header_image %}
   <a href="{{ page.permalink | safe }}">
-    <img class="poster-thumb" src="{{ page.extra.header_image }}" alt="" loading="lazy" />
+    <img class="poster-thumb" src="{{ page.extra.header_image }}" alt="{{ page.title }}" loading="lazy" width="600" height="400" />
   </a>
   {% endif %}
   <a href="{{ page.permalink | safe }}" class="h2" property="url"><span property="name">{{ page.title | markdown(inline = true) | safe }}</span></a>
