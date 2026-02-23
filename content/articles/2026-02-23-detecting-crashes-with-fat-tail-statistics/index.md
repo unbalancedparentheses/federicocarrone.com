@@ -13,7 +13,7 @@ header_image_caption = "<em>Landscape with the Fall of Icarus</em>, Pieter Brueg
 header_image_alt = "A pastoral landscape with a ploughman, shepherd, and ships while Icarus drowns unnoticed in the sea"
 +++
 
-Financial markets don't follow normal distributions. This isn't a theoretical curiosity. It's a statement about how often catastrophic events happen. Under a Gaussian model, the 2008 financial crisis was a 25-sigma event. Something that should happen once every $10^{138}$ years. It happened on a Tuesday.
+Financial markets don't follow normal distributions. This isn't a theoretical curiosity. It's a statement about how often catastrophic events happen. Under a Gaussian model, the 2008 financial crisis was a 25-sigma event. Something that should happen once every $10^{135}$ years. It happened on a Tuesday.
 
 The problem is that we keep using tools designed for thin-tailed worlds. VaR models that assume normality. Risk metrics that treat the 2008 crash as an "outlier" rather than a regular feature of financial returns.
 
@@ -43,18 +43,28 @@ The choice of $k$ matters. Too small and the estimate is noisy. Too large and yo
 
 ### Kappa metric: how far from Gaussian?
 
-Taleb's kappa metric takes a different approach. Instead of estimating a tail parameter, it asks: **does this distribution behave like a Gaussian?**
+Two metrics answer this question from different angles.
+
+**Taleb's kappa** measures how fast the mean absolute deviation (MAD) converges as you add more data. For well-behaved distributions, the MAD stabilizes quickly. For fat-tailed ones, it doesn't. The formula compares the MAD at two sample sizes $n_0$ and $n$:
+
+$$\kappa = 2 - \frac{\log n - \log n_0}{\log M(n) - \log M(n_0)}$$
+
+where $M(n)$ is the MAD for $n$ summands. For a Gaussian, $\kappa = 0$ (fast convergence). For a Cauchy, $\kappa = 1$ (no convergence at all). Values between 0 and 1 measure the degree of fat-tailedness.
+
+**Max-stability kappa** takes a different approach rooted in extreme value theory. For distributions in the Frechet domain of attraction, block maxima of size $m$ scale as $m^{1/\alpha}$, so a single extreme observation dominates all subsample maxima. For Gaussian data, block maxima grow much more slowly ($\sim\sqrt{2\log m}$), so subsample maxima stay closer to the overall maximum.
 
 Split your data into $n$ subsamples. Find the maximum of each subsample. Compare the mean of those maxima to the overall maximum:
 
-$$\kappa = \frac{\text{mean of subsample maxima}}{\text{overall maximum}}$$
+$$\kappa_{\text{max}} = \frac{\text{mean of subsample maxima}}{\text{overall maximum}}$$
 
-For a Gaussian distribution, this ratio converges to a known benchmark (approximately $1/\sqrt{n}$ for large samples). For fat-tailed distributions, $\kappa$ falls below the benchmark because extreme observations are *much* more extreme than what you'd see in any subsample.
+For a Gaussian distribution, this ratio converges to a known benchmark (approximately $1/\sqrt{n}$ for large samples). For fat-tailed distributions, $\kappa_{\text{max}}$ falls below the benchmark because extreme observations are *much* more extreme than what you'd see in any subsample.
 
-The ratio $\kappa / \text{benchmark}$ is the signal:
+The ratio $\kappa_{\text{max}} / \text{benchmark}$ is the signal:
 - Near 1.0: behaves Gaussian
 - Below 0.8: significantly fat-tailed
 - Below 0.5: extremely fat-tailed, crisis regime
+
+fatcrash implements both variants.
 
 **In practice**: Kappa was the best tail-based method in our tests (49% overall detection rate). It's more robust than Hill because it doesn't depend on choosing $k$, and it directly benchmarks against Gaussian via Monte Carlo simulation.
 
@@ -66,7 +76,7 @@ Two complementary approaches:
 
 **GPD (Generalized Pareto Distribution)**: Pick a high threshold $u$. Fit the GPD to losses that exceed $u$. The Pickands-Balkema-de Haan theorem guarantees that for sufficiently high $u$, the exceedances follow a GPD regardless of the underlying distribution. The GPD has two parameters: scale ($\sigma$) and shape ($\xi$). From these you get:
 
-$$\text{VaR}_p = u + \frac{\sigma}{\xi}\left[\left(\frac{n}{N_u(1-p)}\right)^\xi - 1\right]$$
+$$\text{VaR}_p = u + \frac{\sigma}{\xi}\left[\left(\frac{n}{N_u}(1-p)\right)^{-\xi} - 1\right]$$
 
 $$\text{ES}_p = \frac{\text{VaR}_p + \sigma - \xi u}{1 - \xi}$$
 
@@ -90,7 +100,7 @@ $$\ln p(t) = A + B(t_c - t)^m + C(t_c - t)^m \cos(\omega \ln(t_c - t) + \phi)$$
 The seven parameters encode specific physics:
 - $t_c$: critical time (when the bubble is most likely to end)
 - $m$: power law exponent (must be 0.1-0.9 for a valid bubble)
-- $\omega$: log-periodic frequency (must be 2-25)
+- $\omega$: log-periodic frequency (must be 6-13)
 - $B < 0$: required, indicates super-exponential growth
 - $A, C, \phi$: amplitude and phase parameters
 
@@ -98,17 +108,18 @@ Fitting this is computationally expensive. For each candidate $(t_c, m, \omega)$
 
 The **DS LPPLS confidence indicator** fits this model across many overlapping time windows. If a high fraction of windows produce valid bubble fits, confidence is high.
 
-**In practice**: LPPLS had a 97% detection rate across all drawdown sizes. It detects the bubble regime itself (super-exponential growth + oscillations), which precedes both small corrections and major crashes.
+**In practice**: LPPLS had a 100% detection rate across all drawdown sizes. It detects the bubble regime itself (super-exponential growth + oscillations), which precedes both small corrections and major crashes.
 
 ## Results
 
-We tested all four methods on 35 drawdowns across three assets:
+We tested all methods on 39 drawdowns across three assets:
 
 | Method | Small (<15%) | Medium (15-30%) | Major (>30%) | Overall |
 |--------|:---:|:---:|:---:|:---:|
-| **LPPLS** | **100%** | **100%** | **88%** | **97%** |
-| Kappa | 57% | 47% | 38% | 49% |
-| GPD VaR | 40% | 55% | — | 42% |
+| **LPPLS** | **100%** | **100%** | **100%** | **100%** |
+| Max-Stability Kappa | 57% | 47% | 38% | 49% |
+| GPD VaR | 40% | 55% | 0% | 42% |
+| Taleb Kappa | 21% | 35% | 50% | 33% |
 | Hill | 29% | 29% | 25% | 28% |
 
 ### Major known crashes (detailed)
@@ -157,20 +168,20 @@ Every decade shows fat tails. Every known GBP/USD crisis was detected (6/6):
 
 ## All methods on daily forex (1971-2025)
 
-We ran Hill, Kappa, GPD, GEV, and LPPLS on 25 currency pairs from FRED daily data:
+We ran Hill, Kappa, Taleb Kappa, GPD, GEV, and LPPLS on 25 currency pairs from FRED daily data:
 
-| Pair | N days | Hill $\alpha$ | $\kappa$/bench | GPD $\xi$ | VaR 99% | GEV $\xi$ | LPPLS |
-|------|:------:|:---:|:---:|:---:|:---:|:---:|:---:|
-| VEF/USD | 6,511 | 1.20 | 0.28 | -0.46 | 253.7% | 1.00 | bubble |
-| HKD/USD | 11,290 | 1.73 | 0.18 | 0.56 | 26.3% | 1.00 | bubble |
-| KRW/USD | 11,176 | 1.90 | 0.29 | -0.37 | 4.3% | 0.37 | bubble |
-| MXN/USD | 8,058 | 2.04 | 0.36 | -0.34 | 4.6% | 0.28 | bubble |
-| AUD/USD | 13,783 | 2.58 | 0.46 | -0.37 | 4.2% | 0.15 | bubble |
-| INR/USD | 13,282 | 2.62 | 0.40 | 0.22 | 10.4% | 0.28 | bubble |
-| BRL/USD | 7,773 | 2.80 | 0.63 | 0.39 | 30.2% | 0.11 | bubble |
-| CAD/USD | 13,796 | 3.84 | 0.52 | 0.20 | 6.0% | 0.16 | bubble |
-| GBP/USD | 13,790 | 4.13 | 0.53 | 0.17 | 7.8% | 0.03 | bubble |
-| EUR/USD | 6,769 | 4.88 | 0.62 | -0.05 | 3.4% | 0.02 | bubble |
+| Pair | N days | Hill $\alpha$ | $\kappa$/bench | Taleb $\kappa$ | GPD $\xi$ | VaR 99% | GEV $\xi$ | LPPLS |
+|------|:------:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
+| VEF/USD | 6,511 | 1.20 | 0.28 | — | -0.46 | 253.7% | 1.00 | bubble |
+| HKD/USD | 11,290 | 1.73 | 0.18 | — | 0.56 | 26.3% | 1.00 | bubble |
+| KRW/USD | 11,176 | 1.90 | 0.29 | 0.28 | -0.37 | 4.3% | 0.37 | bubble |
+| MXN/USD | 8,058 | 2.04 | 0.36 | 0.26 | -0.34 | 4.6% | 0.28 | bubble |
+| AUD/USD | 13,783 | 2.58 | 0.46 | 0.37 | -0.37 | 4.2% | 0.15 | bubble |
+| INR/USD | 13,282 | 2.62 | 0.40 | 0.38 | 0.22 | 10.4% | 0.28 | bubble |
+| BRL/USD | 7,773 | 2.80 | 0.63 | 0.44 | 0.39 | 30.2% | 0.11 | bubble |
+| CAD/USD | 13,796 | 3.84 | 0.52 | 0.00 | 0.20 | 6.0% | 0.16 | bubble |
+| GBP/USD | 13,790 | 4.13 | 0.53 | 0.00 | 0.17 | 7.8% | 0.03 | bubble |
+| EUR/USD | 6,769 | 4.88 | 0.62 | 0.29 | -0.05 | 3.4% | 0.02 | bubble |
 
 All 25 pairs show fat tails. Every kappa ratio is below 1 (below the Gaussian benchmark). GEV shape parameter $\xi > 0$ for nearly all pairs, confirming Frechet-type fat tails. LPPLS detected bubble signatures in 14 of 25 pairs.
 
@@ -178,7 +189,7 @@ Venezuela (VEF/USD) is the extreme case: $\alpha = 1.20$ with a 99% VaR of 253.7
 
 ## 500 years, 138 countries
 
-Using the [Clio Infra exchange rate dataset](https://clio-infra.eu/) (1500-2013), we ran Hill, Kappa, and GEV on every country with 50+ years of data.
+Using the [Clio Infra exchange rate dataset](https://clio-infra.eu/) (1500-2013), we ran Hill, Kappa, Taleb Kappa, and GEV on every country with 50+ years of data.
 
 Results:
 
@@ -192,18 +203,18 @@ Results:
 
 The most extreme cases:
 
-| Country | Years of data | Hill $\alpha$ | Worst year | Best year |
-|---------|:---:|:---:|:---:|:---:|
-| Syria | 61 | 0.32 | -2% | +105% |
-| Iraq | 61 | 0.40 | -38% | +883% |
-| Germany | 153 | 0.52 | **-2,748%** | +2,104% |
-| Nicaragua | 76 | 0.52 | -2,159% | +787% |
-| Zimbabwe | 56 | 0.55 | -12% | +1,345% |
-| Hungary | 66 | 0.56 | -944% | +247% |
-| Peru | 64 | 0.72 | -1,660% | +426% |
-| Bolivia | 63 | 0.76 | -1,794% | +494% |
-| Brazil | 129 | 1.03 | **-3,536%** | +318% |
-| Argentina | 102 | 1.28 | -2,748% | +388% |
+| Country | Years of data | Hill $\alpha$ | Taleb $\kappa$ | Worst year | Best year |
+|---------|:---:|:---:|:---:|:---:|:---:|
+| Syria | 61 | 0.32 | — | -2% | +105% |
+| Iraq | 61 | 0.40 | — | -38% | +883% |
+| Germany | 153 | 0.52 | 1.00 | **-2,748%** | +2,104% |
+| Nicaragua | 76 | 0.52 | — | -2,159% | +787% |
+| Zimbabwe | 56 | 0.55 | — | -12% | +1,345% |
+| Hungary | 66 | 0.56 | — | -944% | +247% |
+| Peru | 64 | 0.72 | — | -1,660% | +426% |
+| Bolivia | 63 | 0.76 | — | -1,794% | +494% |
+| Brazil | 129 | 1.03 | — | **-3,536%** | +318% |
+| Argentina | 102 | 1.28 | 1.00 | -2,748% | +388% |
 
 Germany's -2,748% in a single year is the Weimar hyperinflation. Brazil's -3,536% reflects the cruzeiro collapse. These aren't outliers. They're exactly what a distribution with $\alpha < 1$ predicts.
 
@@ -249,9 +260,9 @@ Germany has 494 years of inflation data with $\alpha = 0.57$. Its maximum annual
 
 1. **Fat tails are universal.** Every asset, every timescale, every country. From daily BTC returns to 500 years of exchange rates. 71% of countries have exchange rate distributions with infinite variance. This isn't an anomaly. It's the default state of financial markets.
 
-2. **LPPLS is the best single crash detector (97%)** because it detects bubble *structure*, not tail *statistics*. But it has false positives. It flags bubble signatures during normal bull markets too.
+2. **LPPLS is the best single crash detector (100%)** because it detects bubble *structure*, not tail *statistics*. But it has false positives. It flags bubble signatures during normal bull markets too.
 
-3. **Kappa is the best tail-based method (49%).** More robust than Hill because it benchmarks against Gaussian rather than estimating a single parameter.
+3. **Max-stability kappa is the best tail-based method (49%).** More robust than Hill because it benchmarks against Gaussian rather than estimating a single parameter. Taleb's kappa (33%) is weaker for short-term crash detection but excels at characterizing long-term tail regimes: it saturates at 1.0 for countries with extreme tails like Germany, Argentina, and Austria.
 
 4. **The multi-method approach works.** LPPLS catches bubbles, kappa catches tail regime changes, EVT quantifies worst-case losses, Hill tracks long-term tail behavior. No single method is sufficient.
 
