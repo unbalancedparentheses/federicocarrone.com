@@ -456,18 +456,43 @@ table {
 }
 
 article table {
+  --_scroll-shadow-size: 20px;
   display: block;
   max-width: 100%;
   overflow-x: auto;
   overflow-y: hidden;
   -webkit-overflow-scrolling: touch;
+  width: max-content;
+
+  /* Scroll shadow indicators */
+  background:
+    linear-gradient(to right, var(--color-light), var(--color-light)),
+    linear-gradient(to right, var(--color-light), var(--color-light)),
+    linear-gradient(to right, rgba(0, 0, 0, 0.15), transparent),
+    linear-gradient(to left, rgba(0, 0, 0, 0.15), transparent);
+  background-position: left center, right center, left center, right center;
+  background-repeat: no-repeat;
+  background-size: var(--_scroll-shadow-size) 100%, var(--_scroll-shadow-size) 100%, var(--_scroll-shadow-size) 100%, var(--_scroll-shadow-size) 100%;
+  background-attachment: local, local, scroll, scroll;
 }
 
 .katex-display {
+  --_scroll-shadow-size: 20px;
   max-width: 100%;
   overflow-x: auto;
   overflow-y: hidden;
   -webkit-overflow-scrolling: touch;
+
+  /* Scroll shadow indicators */
+  background:
+    linear-gradient(to right, var(--color-light), var(--color-light)),
+    linear-gradient(to right, var(--color-light), var(--color-light)),
+    linear-gradient(to right, rgba(0, 0, 0, 0.15), transparent),
+    linear-gradient(to left, rgba(0, 0, 0, 0.15), transparent);
+  background-position: left center, right center, left center, right center;
+  background-repeat: no-repeat;
+  background-size: var(--_scroll-shadow-size) 100%, var(--_scroll-shadow-size) 100%, var(--_scroll-shadow-size) 100%, var(--_scroll-shadow-size) 100%;
+  background-attachment: local, local, scroll, scroll;
 }
 
 .katex-display > .katex {
