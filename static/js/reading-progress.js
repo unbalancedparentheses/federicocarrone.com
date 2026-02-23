@@ -38,5 +38,6 @@ document.addEventListener('DOMContentLoaded', function() {
   }
 
   window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', updateProgress, { passive: true });
   updateProgress();
 });

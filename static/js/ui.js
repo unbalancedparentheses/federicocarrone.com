@@ -3,7 +3,10 @@ document.addEventListener('DOMContentLoaded', function() {
   const showMoreBtn = document.querySelector('.timeline-show-more');
   if (showMoreBtn) {
     showMoreBtn.addEventListener('click', function() {
-      document.querySelector('.timeline').classList.add('timeline--expanded');
+      var timeline = document.querySelector('.timeline');
+      if (timeline) {
+        timeline.classList.add('timeline--expanded');
+      }
       this.style.display = 'none';
     });
   }
