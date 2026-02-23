@@ -7,6 +7,7 @@ keywords=["programming languages", "type systems", "rust", "functional programmi
 [extra]
 author = "Federico Carrone"
 pinned = true
+math = true
 header_image = "/images/paintings/architects-dream.webp"
 header_image_caption = "<em>The Architect's Dream</em>, Thomas Cole, 1840"
 header_image_alt = "An architect reclining on a massive column overlooking a grand vision of classical buildings"
@@ -790,12 +791,12 @@ fn apply_to_both<T>(f: impl Fn(T) -> T, pair: (i32, String)) -> (i32, String) {
 In Rank-1 polymorphism (normal generics), `forall` is at the outside: the caller picks one `T` for the whole function. In Rank-2+, `forall` appears inside argument types: "the argument must be a function that works for *any* type."
 
 The "rank" refers to how deeply `forall` can be nested:
-- **Rank 0**: No polymorphism. `int -> int`.
-- **Rank 1**: `forall` at the top. `forall T. T -> T`. Caller picks `T`.
-- **Rank 2**: `forall` in argument position. `(forall T. T -> T) -> int`. The *argument* must be polymorphic.
+- **Rank 0**: No polymorphism. $int \to int$.
+- **Rank 1**: $\forall$ at the top. $\forall T.\; T \to T$. Caller picks $T$.
+- **Rank 2**: $\forall$ in argument position. $(\forall T.\; T \to T) \to int$. The *argument* must be polymorphic.
 - **Rank N**: Arbitrary nesting.
 
-Why would you want this? Consider the ST monad trick in Haskell. `runST` has type `(forall s. ST s a) -> a`. The `s` type variable is universally quantified *inside* the argument. This means `runST` picks `s`, not the caller. Since `s` is chosen by `runST` and immediately goes out of scope, no reference tagged with `s` can escape. This is how Haskell provides safe, in-place mutation: the type system guarantees mutable references can't leak outside `runST`.
+Why would you want this? Consider the ST monad trick in Haskell. `runST` has type $(\forall s.\; ST\; s\; a) \to a$. The $s$ type variable is universally quantified *inside* the argument. This means `runST` picks $s$, not the caller. Since $s$ is chosen by `runST` and immediately goes out of scope, no reference tagged with $s$ can escape. This is how Haskell provides safe, in-place mutation: the type system guarantees mutable references can't leak outside `runST`.
 
 The cost is severe: type inference becomes undecidable for Rank-2 and above. You must annotate everything. Most languages avoid this complexity.
 
@@ -1112,7 +1113,7 @@ fn divide(x: i32, y: i32) -> i32 {
 
 But the caller might *know* y is non-zero because it's from a non-empty list length. You're checking unnecessarily. And what if you forget the check somewhere?
 
-Attach logical predicates to types. Instead of `Int`, write `{x: Int | x > 0}`. A refinement type is a base type plus a predicate that values must satisfy.
+Attach logical predicates to types. Instead of `Int`, write $\{x : Int \mid x > 0\}$. A refinement type is a base type plus a predicate that values must satisfy.
 
 This is a sweet spot between regular types and full dependent types. Regular types distinguish "integer" from "string" but can't distinguish "positive integer" from "negative integer." Dependent types can express almost anything but require proofs. Refinement types let you express common properties (non-null, positive, in bounds) and use automated solvers to verify them.
 
@@ -1172,13 +1173,13 @@ The SMT solver can fail or timeout on complex predicates. When it works, it's li
 
 ### When Refinement Types Aren't Enough
 
-Refinement types work well for predicates on values: `{x: Int | x > 0}`, bounds checks, non-nullity, arithmetic constraints. SMT solvers handle these automatically. But they hit walls.
+Refinement types work well for predicates on values: $\{x : Int \mid x > 0\}$, bounds checks, non-nullity, arithmetic constraints. SMT solvers handle these automatically. But they hit walls.
 
 The first wall is type-level computation. You want `printf "%d + %d = %d"` to have type `Int -> Int -> Int -> String`. The format string determines the type. This isn't a predicate on a value—it's computing a type from a value. Refinement types can't express this.
 
 The second wall is state. Session types need types that change based on what operations you've performed. Refinement types constrain values but can't express "after calling `open()`, the handle is in state Open." For this you need dependent types or linear types.
 
-The third wall is induction. SMT solvers are decision procedures for specific theories—linear arithmetic, bit vectors, arrays. They don't do induction. Refinement types can say "this list has length > 0" but struggle with "this vector has length n + m." You can write `{v: Vec | len(v) = len(a) + len(b)}`, and for simple cases SMT solvers can verify it. But proving it across recursive calls—showing each step preserves the invariant—requires induction the solver can't do.
+The third wall is induction. SMT solvers are decision procedures for specific theories—linear arithmetic, bit vectors, arrays. They don't do induction. Refinement types can say "this list has length > 0" but struggle with "this vector has length n + m." You can write $\{v : Vec \mid len(v) = len(a) + len(b)\}$, and for simple cases SMT solvers can verify it. But proving it across recursive calls—showing each step preserves the invariant—requires induction the solver can't do.
 
 F* sits on the boundary—it has both refinement types (SMT-backed) and full dependent types (proof-backed). You start with refinements and escalate to manual proofs when the solver fails. This is a reasonable mental model: refinement types are dependent types where an automated prover handles the easy cases. If an SMT solver can verify your property in a few seconds, refinement types work. If you need type computation, state tracking, or induction, you've crossed into dependent type territory.
 
@@ -1211,7 +1212,7 @@ The return type *computes* from the input types. If you append a 3-element vecto
 
 This is the Curry-Howard correspondence in full force. Types are propositions. Programs are proofs. `Vector<n, a>` is a proposition: "there exists a vector of n elements of type a." Constructing such a vector proves the proposition. A function type `Vector<n, a> -> Vector<n, a>` is an implication: "if you give me a proof of n-vector, I'll give you back a proof of n-vector."
 
-The payoff: matrix multiplication that's dimensionally checked at compile time. `Matrix<n, m> × Matrix<m, p> → Matrix<n, p>`. If dimensions don't match, the code doesn't compile.
+The payoff: matrix multiplication that's dimensionally checked at compile time. $Matrix\langle n, m \rangle \times Matrix\langle m, p \rangle \to Matrix\langle n, p \rangle$. If dimensions don't match, the code doesn't compile.
 
 - **Type checking requires evaluation**: undecidable in general
 - **Termination checking required**: non-terminating functions break type checking
@@ -1650,19 +1651,19 @@ There are many typed lambda calculi: simply typed, System F, System Fω, the Cal
 
 **Pure Type Systems** (PTS) provide a single parameterized framework that encompasses most typed lambda calculi. A PTS is defined by three sets:
 
-- **Sorts** (S): The "types of types." Typically `*` (the type of ordinary types) and `□` (the type of `*` itself)
-- **Axioms** (A): Which sorts have which sorts as their type (e.g., `* : □`)
-- **Rules** (R): Triples `(s₁, s₂, s₃)` specifying that functions from `s₁` to `s₂` live in `s₃`
+- **Sorts** ($\mathcal{S}$): The "types of types." Typically $*$ (the type of ordinary types) and $\square$ (the type of $*$ itself)
+- **Axioms** ($\mathcal{A}$): Which sorts have which sorts as their type (e.g., $* : \square$)
+- **Rules** ($\mathcal{R}$): Triples $(s_1, s_2, s_3)$ specifying that functions from $s_1$ to $s_2$ live in $s_3$
 
 By varying these parameters, you recover different type systems:
 
 | System | Rules | What It Expresses |
 |--------|-------|-------------------|
-| Simply Typed λ-calculus | `(*, *, *)` | Terms depending on terms |
-| System F | `(*, *, *)`, `(□, *, *)` | Types depending on types (polymorphism) |
-| System Fω | `(*, *, *)`, `(□, *, *)`, `(□, □, □)` | Higher-kinded types |
-| λP (LF) | `(*, *, *)`, `(*, □, □)` | Types depending on terms (dependent types) |
-| Calculus of Constructions | All four combinations | Full dependent types + polymorphism |
+| Simply Typed $\lambda$-calculus | $(*, *, *)$ | Terms depending on terms |
+| System F | $(*, *, *), (\square, *, *)$ | Types depending on types (polymorphism) |
+| System F$\omega$ | $(*, *, *), (\square, *, *), (\square, \square, \square)$ | Higher-kinded types |
+| $\lambda P$ (LF) | $(*, *, *), (*, \square, \square)$ | Types depending on terms (dependent types) |
+| Calculus of Constructions | All four rule combinations | Full dependent types + polymorphism |
 
 The **Lambda Cube** visualizes this: three axes representing term-to-term, type-to-type, and term-to-type abstraction. Each corner is a different type system.
 
@@ -1787,7 +1788,7 @@ At first, this sounds pointless. Why have a type parameter that doesn't affect t
 
 Consider a `UserId` and a `ProductId`. Both are just integers at runtime. But mixing them up is a bug. With phantom types, `Id<User>` and `Id<Product>` are different types, even though both hold a single integer. The phantom parameter (`User` or `Product`) exists only for the type checker. Zero runtime cost. Full compile-time safety.
 
-The Mars Climate Orbiter (1999) was lost because one team used metric units while another used imperial—$327 million burned up in the Martian atmosphere. Phantom types turn unit mismatches into compile errors: `Distance<Meters>` and `Distance<Feet>` can't be mixed.
+The Mars Climate Orbiter (1999) was lost because one team used metric units while another used imperial—\$327 million burned up in the Martian atmosphere. Phantom types turn unit mismatches into compile errors: `Distance<Meters>` and `Distance<Feet>` can't be mixed.
 
 ```rust
 use std::marker::PhantomData;

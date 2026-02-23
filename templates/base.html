@@ -5,7 +5,7 @@
 
   <meta
   http-equiv="content-security-policy"
-  content="default-src 'self'; img-src 'self'; style-src 'self'; script-src 'self' https://cloud.umami.is; child-src 'self' https://www.youtube-nocookie.com; connect-src 'self' https://api-gateway.umami.dev; form-action 'self' https://buttondown.com"
+  content="default-src 'self'; img-src 'self'; style-src 'self'; script-src 'self' https://cloud.umami.is 'unsafe-inline'; child-src 'self' https://www.youtube-nocookie.com; connect-src 'self' https://api-gateway.umami.dev; form-action 'self' https://buttondown.com"
   >
 
   <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -99,6 +99,14 @@
   <script defer src="{{ get_url(path = "/js/code-copy.js", cachebust = true) }}"></script>
   <script defer src="{{ get_url(path = "/js/reading-progress.js", cachebust = true) }}"></script>
   <script defer src="{{ get_url(path = "/js/ui.js", cachebust = true) }}"></script>
+
+  {%- if page.extra.math %}
+  <link rel="stylesheet" href="{{ get_url(path = "/vendor/katex/katex.min.css") }}" />
+  <script defer src="{{ get_url(path = "/vendor/katex/katex.min.js") }}"></script>
+  <script defer src="{{ get_url(path = "/vendor/katex/auto-render.min.js") }}"
+    onload="renderMathInElement(document.body, {delimiters: [{left: '$$', right: '$$', display: true}, {left: '$', right: '$', display: false}], throwOnError: false});">
+  </script>
+  {%- endif %}
 
   {# JSON-LD structured data for articles #}
   {% set first_component = page.components | default(value = []) | first %}
