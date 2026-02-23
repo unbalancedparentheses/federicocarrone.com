@@ -13,7 +13,7 @@ header_image_caption = "<em>The Storm on the Sea of Galilee</em>, Rembrandt, 163
 header_image_alt = "A ship caught in a violent storm with the disciples struggling against the wind and waves"
 +++
 
-Stock markets crash. The S&P 500 fell about 57% from October 9, 2007 to March 9, 2009, and about 34% from February 19, 2020 to March 23, 2020.[^sp500_2007_2009][^sp500_2020] A put option is a contract that pays you when the market falls below a certain price. If you hold stocks and also hold puts, the puts can offset some of your losses during a crash. The question is whether the cost of buying puts is worth the protection they provide.
+Stock markets crash. The S&P 500 price index fell about 57% from October 9, 2007 to March 9, 2009, and about 34% from February 19, 2020 to March 23, 2020.[^sp500_2007_2009][^sp500_2020] A put option is a contract that pays you when the market falls below a certain price. If you hold stocks and also hold puts, the puts can offset some of your losses during a crash. The question is whether the cost of buying puts is worth the protection they provide.
 
 There are two sides. AQR Capital Management, one of the largest hedge funds in the world, published ["Chasing Your Own Tail (Risk)"](https://www.aqr.com/-/media/AQR/Documents/Insights/White-Papers/AQR-Chasing-Your-Own-Tail-Risk.pdf). They argue that buying puts systematically costs more than it saves. On the other side, Mark Spitznagel at Universa Investments, where Nassim Taleb is scientific advisor, argues that a small put allocation improves long-term returns. Universa reported a 3,612% gain in March 2020 (via an investor letter, as reported by Bloomberg).[^universa_2020]
 
@@ -128,7 +128,7 @@ Both types of puts work. Deep OTM puts produce more hedge per dollar spent.
 
 ### Leverage breakdown
 
-The following table shows the full picture: how much leverage each budget level creates, what it returns, the Sharpe ratio, and how much excess return you get per 1% of put budget. The Sharpe ratio uses a 4% risk-free rate.
+The following table shows the full picture: how much leverage each budget level creates, what it returns, the Sharpe ratio, and how much excess return you get per 1% of put budget. The Sharpe ratio is annualized and uses a constant 4% risk-free rate.
 
 | Strategy | Budget %/yr | Leverage | Annual % | Excess % | Return per 1% Budget | Max DD % | Vol % | Sharpe |
 |----------|:----------:|:--------:|:--------:|:--------:|:-------------------:|:--------:|:-----:|:------:|

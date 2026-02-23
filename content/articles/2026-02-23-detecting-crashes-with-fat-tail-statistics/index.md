@@ -114,7 +114,7 @@ The **DS LPPLS confidence indicator** fits this model across many overlapping ti
 
 ## Results
 
-We tested all methods on 39 drawdowns across three assets:
+We tested all methods on 39 drawdowns across three assets. A drawdown is defined as a peak-to-trough decline in daily close; the pre-crash window is the 6 months before the peak, and the calm window is a 6-month period ending 12 months before the peak.
 
 | Method | Small (<15%) | Medium (15-30%) | Major (>30%) | Overall |
 |--------|:---:|:---:|:---:|:---:|
@@ -160,7 +160,7 @@ We tested on GBP/USD daily data from 1971 to 2025 (13,791 trading days):
 | 2010s | 3.86 | 0.35 | Brexit |
 | 2020s | 3.39 | 0.71 | Truss mini-budget |
 
-Every decade shows fat tails. Every known GBP/USD crisis was detected (6/6):
+Every decade shows fat tails. In our labeling, all six GBP/USD crisis events were detected (6/6):
 - 1976 IMF Crisis
 - 1985 Plaza Accord
 - 1992 Black Wednesday
@@ -185,7 +185,7 @@ We ran Hill, Kappa, Taleb Kappa, GPD, GEV, and LPPLS on 25 currency pairs from F
 | GBP/USD | 13,790 | 4.13 | 0.53 | 0.00 | 0.17 | 7.8% | 0.03 | bubble |
 | EUR/USD | 6,769 | 4.88 | 0.62 | 0.29 | -0.05 | 3.4% | 0.02 | bubble |
 
-All 25 pairs show fat tails. Every kappa ratio is below 1 (below the Gaussian benchmark). GEV shape parameter $\xi > 0$ for nearly all pairs, confirming Frechet-type fat tails. LPPLS detected bubble signatures in 14 of 25 pairs.
+All 25 pairs show fat tails. Every kappa ratio is below 1 (below the Gaussian benchmark). GEV shape parameter $\xi > 0$ for nearly all pairs, confirming Frechet-type fat tails. LPPLS detected bubble signatures in 14 of 25 pairs. VaR 99% is reported as a one-day loss as a percentage of price.
 
 Venezuela (VEF/USD) is the extreme case: $\alpha = 1.20$ with a 99% VaR of 253.7%. On the worst 1% of days, you'd lose more than 2.5x your position.
 
