@@ -147,17 +147,26 @@ Second, the Sharpe ratio increases monotonically from 0.356 (SPY alone) to 1.128
 
 ### Parameter sensitivity
 
-We ran a 36-combination grid search across DTE ranges, delta ranges, exit timing, and budget sizes. The top configurations by Sharpe ratio:
+We ran a 36-combination grid search across DTE ranges, delta ranges, exit timing, and budget sizes. The top 10 configurations by Sharpe ratio (SPY Sharpe: 0.353):
 
-| DTE | Delta | Exit DTE | Budget % | Annual % | Excess % | Max DD % | Sharpe |
-|-----|:-----:|:--------:|:--------:|:--------:|:--------:|:--------:|:------:|
-| 90-180 | (-0.15,-0.05) | 60 | 1.0 | 21.84 | +10.79 | -41.9 | 1.074 |
-| 120-240 | (-0.10,-0.02) | 60 | 1.0 | 22.19 | +11.15 | -43.5 | 1.065 |
-| 120-240 | (-0.10,-0.02) | 30 | 1.0 | 22.05 | +11.00 | -43.7 | 1.061 |
-| 90-180 | (-0.15,-0.05) | 30 | 1.0 | 21.50 | +10.45 | -42.0 | 1.060 |
-| 120-240 | (-0.15,-0.05) | 60 | 1.0 | 22.25 | +11.21 | -44.0 | 1.059 |
+| DTE | Delta | Exit DTE | Budget % | Annual % | Excess % | Max DD % | Vol % | Sharpe |
+|-----|:-----:|:--------:|:--------:|:--------:|:--------:|:--------:|:-----:|:------:|
+| 90-180 | (-0.15, -0.05) | 60 | 1.0 | 21.84 | +10.79 | -41.9 | 16.6 | 1.074 |
+| 120-240 | (-0.10, -0.02) | 60 | 1.0 | 22.19 | +11.15 | -43.5 | 17.1 | 1.065 |
+| 120-240 | (-0.10, -0.02) | 30 | 1.0 | 22.05 | +11.00 | -43.7 | 17.0 | 1.061 |
+| 90-180 | (-0.15, -0.05) | 30 | 1.0 | 21.50 | +10.45 | -42.0 | 16.5 | 1.060 |
+| 120-240 | (-0.15, -0.05) | 60 | 1.0 | 22.25 | +11.21 | -44.0 | 17.2 | 1.059 |
+| 120-240 | (-0.15, -0.05) | 30 | 1.0 | 22.04 | +11.00 | -44.4 | 17.1 | 1.056 |
+| 90-180 | (-0.10, -0.02) | 60 | 1.0 | 21.60 | +10.55 | -42.8 | 16.9 | 1.041 |
+| 90-180 | (-0.10, -0.02) | 30 | 1.0 | 21.14 | +10.09 | -43.4 | 16.9 | 1.017 |
+| 120-240 | (-0.15, -0.05) | 14 | 1.0 | 18.97 | +7.92 | -45.3 | 17.0 | 0.881 |
+| 120-240 | (-0.10, -0.02) | 14 | 1.0 | 18.83 | +7.78 | -45.1 | 16.8 | 0.881 |
 
-The strategy is not brittle. It works across a range of parameters. Longer-dated puts (DTE 120 to 240) perform slightly better than shorter-dated ones. Exiting at DTE 30 to 60 rather than holding to near-expiry helps because you lock in gains during volatility spikes. Monthly rebalancing matters: quarterly and semi-annual rebalancing eliminate most of the benefit.
+The patterns are clear. All top 10 are at the 1.0% budget, which is the highest tested. More convexity exposure produces better results. Exit at DTE 30 to 60 outperforms exit at DTE 14. Holding the puts longer catches more of the crash payoff. Both DTE ranges (90 to 180 and 120 to 240) appear in the top 10, with slightly longer-dated puts performing slightly better. Both delta ranges work, with (-0.15, -0.05) having a slight edge over (-0.10, -0.02) on Sharpe.
+
+The single best configuration: DTE 90 to 180, delta (-0.15, -0.05), exit at DTE 60, 1% budget. This produces 21.84%/yr with a Sharpe of 1.074 and max drawdown of -41.9%. SPY's Sharpe over the same period is 0.353.
+
+Monthly rebalancing matters. Quarterly and semi-annual rebalancing eliminate most of the benefit.
 
 ## The risk is bounded
 
