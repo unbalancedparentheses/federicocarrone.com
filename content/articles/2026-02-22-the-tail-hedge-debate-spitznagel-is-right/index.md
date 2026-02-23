@@ -1,7 +1,7 @@
 +++
 title = "The Tail Hedge Debate: Spitznagel Is Right, AQR Is Answering the Wrong Question"
 date = "2026-02-22"
-description = "We tested Spitznagel's tail hedging strategy and AQR's critique with 17 years of real SPY options data. AQR is correct about a strategy nobody runs. Spitznagel's actual strategy, leveraged deep OTM puts, wins on every metric."
+description = "We tested Spitznagel's tail hedging strategy and AQR's critique with 17 years of real SPY options data. AQR is correct about a strategy nobody runs. Spitznagel's actual strategy, leveraged deep OTM puts, wins on every metric. Weekly rebalancing pushes Sharpe to 1.7. Macro signals are useless for timing."
 [taxonomies]
 keywords=["options", "tail hedging", "Spitznagel", "AQR", "volatility", "SPY", "backtesting"]
 [extra]
@@ -166,7 +166,33 @@ The patterns are clear. All top 10 are at the 1.0% budget, which is the highest 
 
 The single best configuration: DTE 90 to 180, delta (-0.15, -0.05), exit at DTE 60, 1% budget. This produces 21.84%/yr with a Sharpe of 1.074 and max drawdown of -41.9%. SPY's Sharpe over the same period is 0.353.
 
-Monthly rebalancing matters. Quarterly and semi-annual rebalancing eliminate most of the benefit.
+### Rebalance frequency
+
+Rebalance frequency is the single most impactful parameter after budget size. All prior results use monthly rebalancing. More frequent rebalancing captures more crash payoffs because you replace expired or decayed puts faster, maintaining continuous protection:
+
+| Frequency | Annual % | Excess % | Max DD % | Vol % | Sharpe |
+|-----------|:--------:|:--------:|:--------:|:-----:|:------:|
+| Monthly | 13.79 | +2.75 | -48.1 | 17.7 | 0.552 |
+| Biweekly | 25.63 | +14.59 | -39.2 | 18.1 | 1.196 |
+| Weekly | 41.72 | +30.67 | -30.8 | 22.4 | 1.685 |
+
+Weekly rebalancing at 0.5% budget produces 41.72%/yr with a Sharpe of 1.685, versus 13.79%/yr and 0.552 for monthly. The max drawdown improves from -48.1% to -30.8%. The improvement comes from maintaining tighter crash protection: with monthly rolls, there are gaps in coverage as puts decay. Weekly rolls keep the hedge closer to full strength at all times.
+
+The practical tradeoff is transaction costs. Weekly rolling means 52 trades per year versus 12. At realistic bid/ask spreads for deep OTM puts, the transaction cost drag is roughly 0.3% to 0.8% per year. Even after costs, weekly rebalancing likely outperforms monthly.
+
+Quarterly and semi-annual rebalancing eliminate most of the benefit. The strategy degrades because long gaps between rolls leave the portfolio unhedged for extended periods, which is precisely when a crash can strike.
+
+### Profit targets
+
+We tested profit target exits at 3x, 5x, 10x, and 20x the premium paid. The result: profit targets barely matter at monthly rebalancing. Holding the puts until the DTE exit date produces results nearly identical to taking profits at any threshold. This is because the convex payoff of deep OTM puts concentrates in a few extreme events. Taking profits at 3x or 5x caps the upside on exactly the trades that drive the strategy's edge. The 50x payoff during a crash funds years of premium bleed. Capping it at 10x removes most of the value.
+
+At higher rebalancing frequencies (weekly), profit targets matter even less because positions are already being replaced frequently.
+
+### Macro signal timing
+
+We tested whether macro indicators could improve put timing: buy more puts when a crash seems likely, fewer when it doesn't. Signals tested include VIX, GDP growth, high-yield credit spreads, the yield curve (10Y-2Y), non-financial corporate equity, the dollar index, the Buffett Indicator (market cap/GDP), and Tobin's Q.
+
+None of them improve put timing. The unconditional strategy (fixed budget, no signal) outperforms every signal-conditioned variant. The reason is that crash timing is inherently unpredictable. The VIX was low before both the 2008 crisis and COVID. The Buffett Indicator has been elevated for decades. Credit spreads were tight in early 2020. These signals contain information about risk levels but not about timing. The put strategy works precisely because it does not try to time crashes. It pays a small, steady cost for permanent protection.
 
 ## The risk is bounded
 
@@ -212,8 +238,13 @@ The backtester and all notebooks are open source:
 
 [github.com/lambdaclass/options_backtester](https://github.com/lambdaclass/options_backtester)
 
-- [spitznagel_case.ipynb](https://github.com/lambdaclass/options_backtester/blob/master/notebooks/spitznagel_case.ipynb): full Spitznagel analysis with both framings, AQR vs Universa comparison
-- [paper_comparison.ipynb](https://github.com/lambdaclass/options_backtester/blob/master/notebooks/paper_comparison.ipynb): 10 strategies vs academic claims
+- [spitznagel_case.ipynb](https://github.com/lambdaclass/options_backtester/blob/master/notebooks/spitznagel_case.ipynb): full Spitznagel analysis with both framings, AQR vs Universa comparison, grid search, out-of-sample validation
+- [paper_comparison.ipynb](https://github.com/lambdaclass/options_backtester/blob/master/notebooks/paper_comparison.ipynb): 10 strategies tested against academic claims
+- [findings.ipynb](https://github.com/lambdaclass/options_backtester/blob/master/notebooks/findings.ipynb): allocation sweeps, macro signal evaluation, crash period analysis
+- [volatility_premium.ipynb](https://github.com/lambdaclass/options_backtester/blob/master/notebooks/volatility_premium.ipynb): variance risk premium deep dive
+- [trade_analysis.ipynb](https://github.com/lambdaclass/options_backtester/blob/master/notebooks/trade_analysis.ipynb): per-trade P&L with signal overlays
+
+The performance-critical paths (inventory joins, grid sweeps, filter evaluation) have an optional Rust core via PyO3 and Polars, providing 10-50x speedups. The parallel grid sweep uses Rayon for shared-memory parallelism.
 
 ## References
 
