@@ -1,7 +1,7 @@
 +++
 title = "Detecting Crashes with Fat-Tail Statistics"
 date = "2026-02-23"
-description = "We built fatcrash, a Rust+Python toolkit for crash detection using LPPLS, EVT, Hill, and Kappa. Tested on 35 drawdowns across BTC, SPY, Gold, and 54 years of forex. Here's what works and what doesn't."
+description = "We built fatcrash, a Rust+Python toolkit for crash detection using LPPLS, EVT, Hill, and Kappa. Tested on 39 drawdowns across BTC, SPY, Gold, and 54 years of forex. Here's what works and what doesn't."
 [taxonomies]
 keywords=["fat tails", "crash detection", "LPPLS", "extreme value theory", "Taleb", "Sornette", "bitcoin", "finance", "rust"]
 [extra]
@@ -19,7 +19,9 @@ The problem is that we keep using tools designed for thin-tailed worlds. VaR mod
 
 I built [fatcrash](https://github.com/unbalancedparentheses/fatcrash), a Rust+Python toolkit, to test whether fat-tail statistical methods can detect crashes before they happen. The performance-critical math (fitting, simulation) runs in Rust via PyO3; everything else (data, viz, CLI) is Python.
 
-## The four methods
+<!-- more -->
+
+## The methods
 
 ### Hill estimator: measuring tail heaviness
 
@@ -66,7 +68,7 @@ The ratio $\kappa_{\text{max}} / \text{benchmark}$ is the signal:
 
 fatcrash implements both variants.
 
-**In practice**: Kappa was the best tail-based method in our tests (49% overall detection rate). It's more robust than Hill because it doesn't depend on choosing $k$, and it directly benchmarks against Gaussian via Monte Carlo simulation.
+**In practice**: Max-stability kappa was the best tail-based method in our tests (49% overall detection rate). It's more robust than Hill because it doesn't depend on choosing $k$, and it directly benchmarks against Gaussian via Monte Carlo simulation. Taleb's kappa detected 33% of drawdowns but is more useful for long-term characterization than short-term prediction.
 
 ### EVT (Extreme Value Theory): quantifying worst-case scenarios
 
@@ -126,14 +128,14 @@ We tested all methods on 39 drawdowns across three assets:
 
 Testing on four major crashes with pre-crash vs. calm period comparison:
 
-| Crash | Kappa | GPD VaR | LPPLS | Hill |
+| Crash | Max-Stability Kappa | GPD VaR | LPPLS | Hill |
 |-------|:---:|:---:|:---:|:---:|
 | 2017 BTC Bubble | detected | detected | detected | missed |
 | 2021 BTC Crash | detected | detected | detected | missed |
 | 2008 Financial Crisis | detected | detected | detected | detected |
 | COVID Crash 2020 | detected | — | detected | missed |
 
-Kappa, GPD VaR, and LPPLS each scored 100% on known major crashes. Hill scored 25%.
+Max-stability kappa, GPD VaR, and LPPLS each scored 100% on known major crashes. Hill scored 25%.
 
 ### Why Hill underperforms
 
