@@ -1,6 +1,6 @@
 +++
 title = "The Tail Hedge Debate: Spitznagel Is Right, AQR Is Answering the Wrong Question"
-date = "2026-02-22"
+date = "2026-02-24"
 description = "We tested Spitznagel's tail hedging strategy and AQR's critique with 17 years of real SPY options data. AQR is correct about a strategy nobody runs. Spitznagel's actual strategy, leveraged deep OTM puts, wins on every metric. Weekly rebalancing pushes Sharpe to 1.7. Macro signals are useless for timing."
 [taxonomies]
 keywords=["options", "tail hedging", "Spitznagel", "AQR", "volatility", "SPY", "backtesting"]

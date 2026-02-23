@@ -1,6 +1,6 @@
 +++
 title = "Detecting Crashes with Fat-Tail Statistics"
-date = "2026-02-23"
+date = "2026-02-20"
 description = "We built fatcrash, a Rust+Python toolkit with 13 crash detection methods: LPPLS, DFA, EVT, Hill, Kappa, Hurst, GSADF, and more. Tested on 39 drawdowns across BTC, SPY, Gold, and 54 years of forex. DFA detects 82% of crashes. The combined detector reaches 79%."
 [taxonomies]
 keywords=["fat tails", "crash detection", "LPPLS", "extreme value theory", "DFA", "Hurst", "Taleb", "Sornette", "bitcoin", "finance", "rust"]

@@ -1,6 +1,6 @@
 +++
 title = "Nine Centuries of Exchange Rates: What 240 Countries and 900 Years of Data Reveal"
-date = "2026-02-24"
+date = "2026-02-16"
 description = "We assembled forex-centuries, an open dataset of exchange rates from 1106 to 2026 covering 240 countries from 13 sources. Fat tails are universal. Pegged currencies are the most dangerous. Every currency loses against gold."
 [taxonomies]
 keywords=["forex", "exchange rates", "fat tails", "gold", "volatility", "medieval finance", "currency crisis", "open data"]
