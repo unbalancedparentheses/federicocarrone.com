@@ -455,6 +455,25 @@ table {
   }
 }
 
+article table {
+  display: block;
+  max-width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  -webkit-overflow-scrolling: touch;
+}
+
+.katex-display {
+  max-width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  -webkit-overflow-scrolling: touch;
+}
+
+.katex-display > .katex {
+  width: max-content;
+}
+
 blockquote {
   font-style: normal;
   font-size: 1.05em;
@@ -1979,4 +1998,3 @@ figure.article-header-image {
   color: var(--color-accent);
   box-shadow: 0 0 10px var(--glow-accent-subtle);
 }
-

@@ -135,7 +135,7 @@ Testing on four major crashes with pre-crash vs. calm period comparison:
 | 2008 Financial Crisis | detected | detected | detected | detected |
 | COVID Crash 2020 | detected | — | detected | missed |
 
-Max-stability kappa, GPD VaR, and LPPLS each scored 100% on known major crashes. Hill scored 25%.
+Max-stability kappa and LPPLS each scored 100% on known major crashes. GPD VaR detected 3 of 4. Hill scored 25%.
 
 ### Why Hill underperforms
 
