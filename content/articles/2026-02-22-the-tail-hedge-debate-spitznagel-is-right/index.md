@@ -148,9 +148,8 @@ The backtester and all notebooks are open source:
 
 [github.com/lambdaclass/options_backtester](https://github.com/lambdaclass/options_backtester)
 
-- [spitznagel_case.ipynb](https://github.com/lambdaclass/options_backtester/blob/master/notebooks/spitznagel_case.ipynb): full analysis with both framings
+- [spitznagel_case.ipynb](https://github.com/lambdaclass/options_backtester/blob/master/notebooks/spitznagel_case.ipynb): full Spitznagel analysis with both framings, AQR vs Universa comparison
 - [paper_comparison.ipynb](https://github.com/lambdaclass/options_backtester/blob/master/notebooks/paper_comparison.ipynb): 10 strategies vs academic claims
-- [tail_hedge_debate.ipynb](https://github.com/lambdaclass/options_backtester/blob/master/notebooks/tail_hedge_debate.ipynb): AQR vs Universa side by side
 
 ## References
 
