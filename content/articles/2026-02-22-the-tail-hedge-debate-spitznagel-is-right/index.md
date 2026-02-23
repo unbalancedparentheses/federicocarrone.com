@@ -13,9 +13,9 @@ header_image_caption = "<em>The Storm on the Sea of Galilee</em>, Rembrandt, 163
 header_image_alt = "A ship caught in a violent storm with the disciples struggling against the wind and waves"
 +++
 
-Stock markets crash. The S&P 500 dropped about 57% from its October 9, 2007 peak to its March 9, 2009 trough, and about 34% from February 19, 2020 to March 23, 2020. A put option is a contract that pays you when the market falls below a certain price. If you hold stocks and also hold puts, the puts can offset some of your losses during a crash. The question is whether the cost of buying puts is worth the protection they provide.
+Stock markets crash. The S&P 500 dropped about 57% from its October 9, 2007 peak to its March 9, 2009 trough, and about 34% from February 19, 2020 to March 23, 2020.[^sp500_2007_2009][^sp500_2020] A put option is a contract that pays you when the market falls below a certain price. If you hold stocks and also hold puts, the puts can offset some of your losses during a crash. The question is whether the cost of buying puts is worth the protection they provide.
 
-There are two sides. AQR Capital Management, one of the largest hedge funds in the world, published ["Chasing Your Own Tail (Risk)"](https://www.aqr.com/-/media/AQR/Documents/Insights/White-Papers/AQR-Chasing-Your-Own-Tail-Risk.pdf). They argue that buying puts systematically costs more than it saves. On the other side, Mark Spitznagel at Universa Investments, where Nassim Taleb is scientific advisor, argues that a small put allocation improves long-term returns. Universa reported a 3,612% gain in March 2020.
+There are two sides. AQR Capital Management, one of the largest hedge funds in the world, published ["Chasing Your Own Tail (Risk)"](https://www.aqr.com/-/media/AQR/Documents/Insights/White-Papers/AQR-Chasing-Your-Own-Tail-Risk.pdf). They argue that buying puts systematically costs more than it saves. On the other side, Mark Spitznagel at Universa Investments, where Nassim Taleb is scientific advisor, argues that a small put allocation improves long-term returns. Universa reported a 3,612% gain in March 2020 (via an investor letter, as reported by Bloomberg and Forbes).[^universa_2020]
 
 We tested both claims with [our open-source options backtester](https://github.com/lambdaclass/options_backtester) on 17 years of real SPY options data (2008 to 2025), covering three crashes: the 2008 financial crisis, COVID, and the 2022 bear market.
 
@@ -203,3 +203,7 @@ The backtester and all notebooks are open source:
 - Taleb, N. N. (2020). *Statistical Consequences of Fat Tails*. STEM Academic Press.
 - Whaley, R. (2002). *Return and Risk of CBOE Buy Write Monthly Index*. J. Derivatives.
 - See [REFERENCES.md](https://github.com/lambdaclass/options_backtester/blob/master/REFERENCES.md) for the full list.
+
+[^sp500_2007_2009]: S&P 500 October 2007 peak and March 2009 trough, ~56.8% drawdown. See [Closing milestones of the S&P 500](https://en.wikipedia.org/wiki/Closing_milestones_of_the_S%26P_500).
+[^sp500_2020]: S&P 500 fell ~34% from Feb 19 to Mar 23, 2020. See [SOA COVID-19 Research Brief (Apr 16, 2020)](https://www.soa.org/globalassets/assets/files/resources/research-report/2020/2020-covid-19-research-brief-04-16.pdf).
+[^universa_2020]: Universa reported a 3,612% gain in March 2020 (based on an investor letter, not an audited public statement). See Bloomberg's report: [Taleb-Advised Universa Tail Fund Returned 3,600% in March](https://www.bloomberg.com/news/articles/2020-04-08/taleb-advised-universa-tail-risk-fund-returned-3-600-in-march) and Forbes' summary: [How A Goat Farmer Built A Doomsday Machine That Just Booked A 4,144% Return](https://www.forbes.com/sites/antoinegara/2020/04/13/how-a-goat-farmer-built-a-doomsday-machine-that-just-booked-a-4144-return/).
