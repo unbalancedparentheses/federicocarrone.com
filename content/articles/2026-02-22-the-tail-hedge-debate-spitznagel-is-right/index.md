@@ -13,9 +13,9 @@ header_image_caption = "<em>The Storm on the Sea of Galilee</em>, Rembrandt, 163
 header_image_alt = "A ship caught in a violent storm with the disciples struggling against the wind and waves"
 +++
 
-Stock markets crash. The S&P 500 dropped 57% in 2008 and 34% in March 2020. A put option is a contract that pays you when the market falls below a certain price. If you hold stocks and also hold puts, the puts can offset some of your losses during a crash. The question is whether the cost of buying puts is worth the protection they provide.
+Stock markets crash. The S&P 500 dropped about 57% from its October 9, 2007 peak to its March 9, 2009 trough, and about 34% from February 19, 2020 to March 23, 2020. A put option is a contract that pays you when the market falls below a certain price. If you hold stocks and also hold puts, the puts can offset some of your losses during a crash. The question is whether the cost of buying puts is worth the protection they provide.
 
-There are two sides. AQR Capital Management, one of the largest hedge funds in the world, published ["Chasing Your Own Tail (Risk)"](https://www.aqr.com/-/media/AQR/Documents/Insights/White-Papers/AQR-Chasing-Your-Own-Tail-Risk.pdf). They argue that buying puts systematically costs more than it saves. On the other side, Mark Spitznagel at Universa Investments, where Nassim Taleb is scientific advisor, argues that a small put allocation improves long-term returns. Universa returned 3,612% in March 2020.
+There are two sides. AQR Capital Management, one of the largest hedge funds in the world, published ["Chasing Your Own Tail (Risk)"](https://www.aqr.com/-/media/AQR/Documents/Insights/White-Papers/AQR-Chasing-Your-Own-Tail-Risk.pdf). They argue that buying puts systematically costs more than it saves. On the other side, Mark Spitznagel at Universa Investments, where Nassim Taleb is scientific advisor, argues that a small put allocation improves long-term returns. Universa reported a 3,612% gain in March 2020.
 
 We tested both claims with [our open-source options backtester](https://github.com/lambdaclass/options_backtester) on 17 years of real SPY options data (2008 to 2025), covering three crashes: the 2008 financial crisis, COVID, and the 2022 bear market.
 
@@ -37,7 +37,7 @@ This reasoning is incomplete. It looks only at the average return of the put (th
 
 ## How volatility destroys compounding
 
-The geometric (compound) growth rate of a portfolio is approximately:
+The geometric (compound) growth rate of a portfolio is approximately (for small returns under lognormal assumptions):
 
 $$G \approx \mu - \frac{\sigma^2}{2}$$
 
@@ -49,8 +49,8 @@ The drain is quadratic in volatility. A portfolio with 10% volatility pays rough
 
 On SPY (2008 to 2025):
 - Arithmetic mean: 12.50%/yr
-- Geometric mean: 11.07%/yr
-- Variance drain: 1.43%/yr
+- Geometric mean: 11.11%/yr
+- Variance drain: 1.39%/yr
 - Peak rolling drain during the 2008 crisis: 10.5%/yr
 
 Spitznagel's thesis is about this second term. If puts reduce portfolio variance by cutting off the worst drawdowns, the reduction in $\frac{\sigma^2}{2}$ can exceed the premium paid. A put costs money on average (it hurts the first moment). But by truncating the worst losses, it reduces the quadratic drag on the portfolio (it helps the second moment). The net effect on compound growth can be positive because the variance drain grows with the square of the loss. Preventing a few large drawdowns saves more in compounding terms than the cumulative premium costs.
@@ -97,7 +97,7 @@ All tests use deep OTM puts (delta -0.10 to -0.02, 90 to 180 days to expiration,
 | 99% SPY + 1% deep OTM | +3.15% | -7.90% | -50.8% |
 | 96.7% SPY + 3.3% deep OTM | -14.63% | -25.68% | -94.2% |
 
-Every configuration underperforms. Performance degrades as the put allocation increases. At 3.3%, the strategy loses 14.63% per year and has a 94.2% max drawdown, worse than holding stocks with no hedge at all. AQR is right about this framing. But nobody, including Spitznagel, proposes it.
+Every configuration underperforms. Performance degrades as the put allocation increases. At 3.3%, the strategy loses 14.63% per year and has a 94.2% max drawdown, worse than holding stocks with no hedge at all. This happens because the steady premium bleed compounds downward while the equity exposure is reduced, so long non-crash periods grind the portfolio value lower. AQR is right about this framing. But nobody, including Spitznagel, proposes it.
 
 ### Spitznagel framing: 100% stocks plus puts on top
 
@@ -132,7 +132,7 @@ The following table shows the full picture: how much leverage each budget level 
 
 | Strategy | Budget %/yr | Leverage | Annual % | Excess % | Return per 1% Budget | Max DD % | Vol % | Sharpe |
 |----------|:----------:|:--------:|:--------:|:--------:|:-------------------:|:--------:|:-----:|:------:|
-| 100% SPY (baseline) | 0.00 | 1.000x | 11.11 | +0.07 | | -51.9 | 20.0 | 0.356 |
+| 100% SPY (baseline) | 0.00 | 1.000x | 11.11 | +0.00 | | -51.9 | 20.0 | 0.356 |
 | + 0.05% deep OTM | 0.05 | 1.001x | 11.37 | +0.32 | 6.5 | -51.6 | 19.7 | 0.374 |
 | + 0.1% deep OTM | 0.10 | 1.001x | 11.63 | +0.58 | 5.8 | -51.4 | 19.4 | 0.393 |
 | + 0.2% deep OTM | 0.20 | 1.002x | 12.14 | +1.09 | 5.5 | -50.7 | 18.9 | 0.430 |
@@ -175,7 +175,11 @@ A fair objection: 17 years with three crashes may overstate the long-run crash f
 
 ## Implementation
 
-Our backtester uses monthly rebalancing: buy the cheapest deep OTM put available in the target delta and expiration range. This is a simple, mechanical strategy.
+Our backtester uses monthly rebalancing: buy the lowest-premium deep OTM put available within the target delta and expiration range. This is a simple, mechanical strategy.
+
+Funding assumption: the put budget is treated as an external, fixed annual premium (e.g., 0.5% of portfolio value) rather than being funded by selling SPY. This is why total exposure can exceed 100%. If you instead fund the put budget by reducing SPY, you recover the AQR framing and the results degrade.
+
+Methodology note: no attempt is made to optimize timing; the strategy is purely rules-based. Real-world frictions (bid/ask spreads, slippage, and taxes) would reduce headline returns but should not remove the convexity effect.
 
 Universa's actual implementation is more sophisticated. They manage rolls continuously to maintain their desired exposure profile. They reinvest put profits into stocks at crash lows, buying when prices are depressed. They hedge across multiple markets, not just the S&P 500. Our backtest results are a lower bound on the performance of the actual strategy.
 
