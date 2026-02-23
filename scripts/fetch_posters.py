@@ -38,6 +38,10 @@ def download_poster(filename, poster_path):
     url = f"{TMDB_IMG_BASE}{poster_path}"
     dest = os.path.join(DEST_DIR, filename)
 
+    if os.path.exists(dest):
+        print(f"Skipping {filename} (already exists)")
+        return True
+
     print(f"Downloading {filename}...")
 
     try:
