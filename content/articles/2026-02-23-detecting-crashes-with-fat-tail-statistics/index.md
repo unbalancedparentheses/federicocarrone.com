@@ -157,33 +157,108 @@ Every decade shows fat tails. Every known GBP/USD crisis was detected (6/6):
 - 2016 Brexit Vote
 - 2022 Truss Mini-Budget
 
-## Centuries of data
+## All methods on daily forex (1971-2025)
 
-Using the [MeasuringWorth exchange rate dataset](https://www.measuringworth.com/) (1791-2025), we analyzed yearly returns for six currencies:
+We ran every method — Hill, Kappa, GPD, GEV, and LPPLS — on 25 currency pairs from FRED daily data:
 
-| Currency | Years | Hill alpha | Kappa/benchmark | Assessment |
-|----------|:-----:|:---------:|:---------------:|------------|
-| United Kingdom | 234 | 3.07 | 0.82 | Fat tails |
-| France | 86 | 0.71 | 0.53 | Extremely fat |
-| Germany | 83 | 0.68 | 0.37 | Extremely fat |
-| Japan | 95 | 1.17 | 0.32 | Extremely fat |
-| Brazil | 103 | 1.12 | 0.53 | Extremely fat |
-| Argentina | 103 | 0.95 | 0.44 | Extremely fat |
+| Pair | N days | Hill $\alpha$ | $\kappa$/bench | GPD $\xi$ | VaR 99% | GEV $\xi$ | LPPLS |
+|------|:------:|:---:|:---:|:---:|:---:|:---:|:---:|
+| VEF/USD | 6,511 | 1.20 | 0.28 | -0.46 | 253.7% | 1.00 | bubble |
+| HKD/USD | 11,290 | 1.73 | 0.18 | 0.56 | 26.3% | 1.00 | bubble |
+| KRW/USD | 11,176 | 1.90 | 0.29 | -0.37 | 4.3% | 0.37 | bubble |
+| MXN/USD | 8,058 | 2.04 | 0.36 | -0.34 | 4.6% | 0.28 | bubble |
+| AUD/USD | 13,783 | 2.58 | 0.46 | -0.37 | 4.2% | 0.15 | bubble |
+| INR/USD | 13,282 | 2.62 | 0.40 | 0.22 | 10.4% | 0.28 | bubble |
+| BRL/USD | 7,773 | 2.80 | 0.63 | 0.39 | 30.2% | 0.11 | bubble |
+| CAD/USD | 13,796 | 3.84 | 0.52 | 0.20 | 6.0% | 0.16 | bubble |
+| GBP/USD | 13,790 | 4.13 | 0.53 | 0.17 | 7.8% | 0.03 | bubble |
+| EUR/USD | 6,769 | 4.88 | 0.62 | -0.05 | 3.4% | 0.02 | bubble |
 
-France, Germany, and Argentina have $\alpha < 1$ — their exchange rate distributions have **infinite variance** even at the yearly scale. This reflects hyperinflation episodes (Weimar Germany, Argentine peso crises) that dominate the tail behavior across the entire dataset.
+Every single currency pair shows fat tails. Every kappa ratio is below 1 (below the Gaussian benchmark). GEV shape parameter $\xi > 0$ for nearly all pairs, confirming Frechet-type fat tails. LPPLS detected bubble signatures in 14 of 25 pairs.
 
-The UK, with 234 years of data and $\alpha = 3.07$, sits in the typical financial fat-tail regime: finite variance, infinite kurtosis.
+Venezuela (VEF/USD) is the extreme case: $\alpha = 1.20$ with a 99% VaR of 253.7% — meaning on the worst 1% of days, you'd lose more than 2.5x your position in a single day.
+
+## 500 years, 138 countries
+
+Using the [Clio Infra exchange rate dataset](https://clio-infra.eu/) (1500-2013), we ran Hill, Kappa, and GEV on every country with 50+ years of data.
+
+The result is stark:
+
+| Tail regime | Countries | Percentage |
+|------------|:---------:|:----------:|
+| $\alpha < 2$ (infinite variance) | 98 | **71%** |
+| $\alpha$ 2-4 (fat tails, finite variance) | 37 | 27% |
+| $\alpha > 4$ (moderate tails) | 3 | 2% |
+
+**71% of countries have exchange rate distributions with infinite variance.** The median $\alpha$ across all 138 countries is 1.57. GEV confirms this: 81% of countries show Frechet-type (fat) tails with median $\xi = 0.76$.
+
+The most extreme cases:
+
+| Country | Years of data | Hill $\alpha$ | Worst year | Best year |
+|---------|:---:|:---:|:---:|:---:|
+| Syria | 61 | 0.32 | -2% | +105% |
+| Iraq | 61 | 0.40 | -38% | +883% |
+| Germany | 153 | 0.52 | **-2,748%** | +2,104% |
+| Nicaragua | 76 | 0.52 | -2,159% | +787% |
+| Zimbabwe | 56 | 0.55 | -12% | +1,345% |
+| Hungary | 66 | 0.56 | -944% | +247% |
+| Peru | 64 | 0.72 | -1,660% | +426% |
+| Bolivia | 63 | 0.76 | -1,794% | +494% |
+| Brazil | 129 | 1.03 | **-3,536%** | +318% |
+| Argentina | 102 | 1.28 | -2,748% | +388% |
+
+Germany's -2,748% in a single year is the Weimar hyperinflation. Brazil's -3,536% reflects the cruzeiro collapse. These aren't outliers — they're exactly what a distribution with $\alpha < 1$ predicts.
+
+### Century-by-century: United Kingdom (1789-2013)
+
+The UK has 224 years of continuous exchange rate data:
+
+| Century | Hill $\alpha$ | Regime |
+|---------|:---:|-----------|
+| 1800s | 1.19 | Infinite variance (Napoleonic wars, banking crises) |
+| 1900s | 3.17 | Fat but finite (Bretton Woods stability) |
+| 2000s | 2.04 | Back to borderline infinite variance |
+
+Even within a single country, tail regimes shift across centuries.
+
+## Inflation: 500 years, 82 countries
+
+The inflation data from Clio Infra (1500-2010) tells an even more extreme story:
+
+| Statistic | Value |
+|-----------|-------|
+| Countries analyzed | 82 |
+| Countries with hyperinflation (>100%/yr) | **32** (39%) |
+| Countries with $\alpha < 2$ | **36** (44%) |
+| Median $\alpha$ | 2.14 |
+
+The most extreme inflation tails:
+
+| Country | Years | Hill $\alpha$ | Max inflation |
+|---------|:-----:|:---:|:---:|
+| Nicaragua | 71 | 0.30 | 13,110%/yr |
+| Zimbabwe | 83 | 0.44 | 24,411%/yr |
+| Germany | **494** | 0.57 | **211,427,400,000%/yr** |
+| Brazil | 226 | 0.63 | 2,948%/yr |
+| Peru | 363 | 0.80 | 7,482%/yr |
+| Argentina | 274 | 0.85 | 3,079%/yr |
+| China | 336 | 0.86 | 1,579%/yr |
+| Poland | 414 | 0.97 | 4,738%/yr |
+
+Germany has 494 years of inflation data with $\alpha = 0.57$. Its maximum annual inflation was 211 billion percent (Weimar 1923). With $\alpha < 1$, neither the mean nor the variance of this distribution exists in any meaningful statistical sense. You cannot compute a confidence interval. You cannot build a VaR model. The standard toolkit breaks down completely.
 
 ## Conclusions
 
-1. **Fat tails are universal.** Every asset, every timescale, every country. From daily BTC returns to century-scale exchange rates. This isn't an anomaly — it's the fundamental nature of financial data.
+1. **Fat tails are universal.** Every asset, every timescale, every country. From daily BTC returns to 500 years of exchange rates. 71% of countries have exchange rate distributions with literally infinite variance. This isn't an anomaly — it's the default state of financial markets.
 
-2. **LPPLS is the best single detector (97%)** because it detects bubble *structure*, not tail *statistics*. But it has false positives.
+2. **LPPLS is the best single crash detector (97%)** because it detects bubble *structure*, not tail *statistics*. But it has false positives — it flags bubble signatures during normal bull markets too.
 
-3. **Kappa is the best tail-based method (49%)** — more robust than Hill because it benchmarks directly against Gaussian.
+3. **Kappa is the best tail-based method (49%)** — more robust than Hill because it benchmarks directly against Gaussian rather than estimating a single parameter.
 
-4. **The multi-method approach works.** LPPLS catches bubbles, kappa catches tail regime changes, EVT quantifies worst-case losses, Hill tracks long-term tail behavior. Combining them produces more reliable signals than any single method.
+4. **The multi-method approach works.** LPPLS catches bubbles, kappa catches tail regime changes, EVT quantifies worst-case losses, Hill tracks long-term tail behavior. No single method is sufficient. Combining them produces more reliable signals than any one alone.
 
-5. **Argentina and Germany's alpha < 1 means their variance is literally infinite.** No amount of data will make the sample variance converge. Standard risk models based on variance are meaningless for these distributions.
+5. **Standard risk models are fundamentally wrong for most countries.** Modern Portfolio Theory, CAPM, Black-Scholes — all assume finite variance. For 71% of the world's currencies, this assumption is empirically false. The math doesn't just give wrong answers; it gives answers to the wrong question.
 
-The code is open source: [github.com/unbalancedparentheses/fatcrash](https://github.com/unbalancedparentheses/fatcrash).
+6. **Hyperinflation isn't rare.** 39% of countries experienced >100% annual inflation at some point. Germany's 211 billion percent is extreme, but dozens of countries experienced four- and five-digit inflation. Any model that treats these as "outliers" is a model that doesn't understand the data it's modeling.
+
+The code is open source: [github.com/unbalancedparentheses/fatcrash](https://github.com/unbalancedparentheses/fatcrash). The forex data comes from [forex-centuries](https://github.com/unbalancedparentheses/forex-centuries).
