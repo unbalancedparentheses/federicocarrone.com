@@ -1788,7 +1788,7 @@ At first, this sounds pointless. Why have a type parameter that doesn't affect t
 
 Consider a `UserId` and a `ProductId`. Both are just integers at runtime. But mixing them up is a bug. With phantom types, `Id<User>` and `Id<Product>` are different types, even though both hold a single integer. The phantom parameter (`User` or `Product`) exists only for the type checker. Zero runtime cost. Full compile-time safety.
 
-The Mars Climate Orbiter (1999) was lost because one team used metric units while another used imperial—\$327 million burned up in the Martian atmosphere. Phantom types turn unit mismatches into compile errors: `Distance<Meters>` and `Distance<Feet>` can't be mixed.
+The Mars Climate Orbiter (1999) was lost because one team used metric units while another used imperial, and 327 million dollars burned up in the Martian atmosphere. Phantom types turn unit mismatches into compile errors: `Distance<Meters>` and `Distance<Feet>` can't be mixed.
 
 ```rust
 use std::marker::PhantomData;
