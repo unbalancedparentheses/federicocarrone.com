@@ -51,12 +51,12 @@ $$G \approx \mu - \frac{\sigma^2}{2}$$
 
 Here $\mu$ is the arithmetic mean return (the simple average of all yearly returns) and $\sigma$ is the standard deviation of those returns (a measure of how much they fluctuate). The term $\frac{\sigma^2}{2}$ is the variance drain: the penalty that volatility imposes on compounding.
 
-A simple example shows why this happens. Start with \$100. Gain 50% one year, lose 50% the next.
+A simple example shows why this happens. Start with 100 dollars. Gain 50% one year, lose 50% the next.
 
 - After year 1: $100 \times 1.5 = 150$
 - After year 2: $150 \times 0.5 = 75$
 
-The arithmetic average return is $\frac{+50\% + (-50\%)}{2} = 0\%$. But you do not end up with \$100. You end up with \$75. You lost 25% despite an average return of zero. The gain and loss were symmetric in percentage terms, but the loss applied to a larger base (\$150), so it took away more than the gain added. That is variance drain.
+The arithmetic average return is $\frac{+50\% + (-50\%)}{2} = 0\%$. But you do not end up with 100 dollars. You end up with 75 dollars. You lost 25% despite an average return of zero. The gain and loss were symmetric in percentage terms, but the loss applied to a larger base (150 dollars), so it took away more than the gain added. That is variance drain.
 
 The drain is **quadratic** in volatility, meaning it grows with the *square* of the fluctuations:
 
@@ -118,7 +118,7 @@ Put-based leverage works differently. It is **asymmetric**:
 - In calm markets, you bleed a small, known premium (the cost of the puts).
 - In a crash, the puts pay off at 10x to 50x the premium paid.
 
-This asymmetry happens because a deep OTM put's sensitivity to the market (its **delta**, $\Delta$) increases as prices fall. Delta measures how much the put's price changes per \$1 change in the stock. A deep OTM put starts with a delta near zero (barely reacts to market moves). As the market drops and the put moves closer to being "in the money," delta approaches $-1.0$ (moves dollar-for-dollar with the stock). A small position becomes a large hedge exactly when you need it.
+This asymmetry happens because a deep OTM put's sensitivity to the market (its **delta**, $\Delta$) increases as prices fall. Delta measures how much the put's price changes per 1-dollar change in the stock. A deep OTM put starts with a delta near zero (barely reacts to market moves). As the market drops and the put moves closer to being "in the money," delta approaches $-1.0$ (moves dollar-for-dollar with the stock). A small position becomes a large hedge exactly when you need it.
 
 AQR's published analysis does not test this portfolio construction.
 
@@ -249,7 +249,7 @@ Quarterly and semi-annual rebalancing eliminate most of the benefit. Long gaps b
 
 ### Profit targets
 
-We tested profit target exits at 3x, 5x, 10x, and 20x the premium paid (e.g., a put bought for \$100 is sold when it reaches \$300 at 3x). The result: profit targets barely matter at monthly rebalancing. Holding the puts until the DTE exit date produces results nearly identical to taking profits at any threshold. This is because the convex payoff of deep OTM puts concentrates in a few extreme events. Taking profits at 3x or 5x caps the upside on exactly the trades that drive the strategy's edge. The 50x payoff during a crash funds years of premium bleed. Capping it at 10x removes most of the value.
+We tested profit target exits at 3x, 5x, 10x, and 20x the premium paid (e.g., a put bought for 100 dollars is sold when it reaches 300 dollars at 3x). The result: profit targets barely matter at monthly rebalancing. Holding the puts until the DTE exit date produces results nearly identical to taking profits at any threshold. This is because the convex payoff of deep OTM puts concentrates in a few extreme events. Taking profits at 3x or 5x caps the upside on exactly the trades that drive the strategy's edge. The 50x payoff during a crash funds years of premium bleed. Capping it at 10x removes most of the value.
 
 ### Macro signal timing
 
