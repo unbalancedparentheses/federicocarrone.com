@@ -68,6 +68,7 @@ body {
   color: var(--color-dark);
   accent-color: var(--color-accent);
   background: var(--_background-color);
+  overflow-x: hidden;
 
   letter-spacing: 0.01em;
   font-kerning: normal;
@@ -1272,6 +1273,11 @@ article {
     --padding-inline: 1.5rem;
   }
 
+  figure.article-header-image {
+    margin-inline: 0;
+    max-width: 100%;
+  }
+
   p {
     text-align: left !important;
     hyphens: none !important;
@@ -1828,7 +1834,7 @@ figure.article-header-image {
   margin-block-end: var(--space-large);
   background: none;
   padding: 0;
-  max-width: 100vw;
+  max-width: calc(100vw - var(--padding-inline, 1rem) * 2);
 
   img {
     max-width: 100%;
