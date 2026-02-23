@@ -70,7 +70,7 @@
         {% set item_type = "series" -%}
       {% endif -%}
 
-      <div role="listitem" class="timeline-item{% if loop.index > 15 %} timeline-item--hidden{% endif %}" property="itemListElement" typeof="Article">
+      <div role="listitem" class="timeline-item{% if loop.index > 50 %} timeline-item--hidden{% endif %}" property="itemListElement" typeof="Article">
         {% if page.extra.header_image or page.extra.thumbnail %}
         {% if loop.index == 1 %}
         <img class="timeline-thumb" src="{% if page.extra.header_image %}{{ page.extra.header_image }}{% else %}/images/talks/{{ page.extra.thumbnail }}{% endif %}" alt="{{ page.title }}" fetchpriority="high" width="80" height="80" />
@@ -90,7 +90,7 @@
       </div>
     {% endfor %}
     </div>
-    {% if sorted_items | length > 15 %}
+    {% if sorted_items | length > 50 %}
     <button class="timeline-show-more">Show all ({{ sorted_items | length }} items)</button>
     {% endif %}
   </section>
