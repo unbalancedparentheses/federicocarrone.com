@@ -124,6 +124,39 @@ Standard OTM puts (closer to the money, delta -0.25 to -0.10) in the same framin
 
 Both types of puts work. Deep OTM puts produce more hedge per dollar spent.
 
+### Leverage breakdown
+
+The following table shows the full picture: how much leverage each budget level creates, what it returns, the Sharpe ratio, and how much excess return you get per 1% of put budget. The Sharpe ratio uses a 4% risk-free rate.
+
+| Strategy | Budget %/yr | Leverage | Annual % | Excess % | Return per 1% Budget | Max DD % | Vol % | Sharpe |
+|----------|:----------:|:--------:|:--------:|:--------:|:-------------------:|:--------:|:-----:|:------:|
+| 100% SPY (baseline) | 0.00 | 1.000x | 11.11 | +0.07 | | -51.9 | 20.0 | 0.356 |
+| + 0.05% deep OTM | 0.05 | 1.001x | 11.37 | +0.32 | 6.5 | -51.6 | 19.7 | 0.374 |
+| + 0.1% deep OTM | 0.10 | 1.001x | 11.63 | +0.58 | 5.8 | -51.4 | 19.4 | 0.393 |
+| + 0.2% deep OTM | 0.20 | 1.002x | 12.14 | +1.09 | 5.5 | -50.7 | 18.9 | 0.430 |
+| + 0.5% deep OTM | 0.50 | 1.005x | 13.79 | +2.75 | 5.5 | -48.1 | 17.7 | 0.552 |
+| + 1.0% deep OTM | 1.00 | 1.010x | 16.46 | +5.41 | 5.4 | -45.0 | 16.6 | 0.750 |
+| + 2.0% deep OTM | 2.00 | 1.020x | 21.78 | +10.74 | 5.4 | -38.5 | 17.4 | 1.024 |
+| + 3.3% deep OTM | 3.30 | 1.033x | 28.78 | +17.74 | 5.4 | -31.9 | 22.0 | 1.128 |
+
+Two things stand out. First, the return per 1% of put budget is roughly 5.4x across all budget levels. Each 1% of annual premium spent on deep OTM puts generates about 5.4% of excess return. This ratio is stable, which means the convexity of the puts is consistent. It is not an artifact of a single configuration.
+
+Second, the Sharpe ratio increases monotonically from 0.356 (SPY alone) to 1.128 (3.3% budget). The strategy improves risk-adjusted returns at every level, not just raw returns. At 0.5% budget, the Sharpe is 0.552 versus 0.356 for unhedged SPY.
+
+### Parameter sensitivity
+
+We ran a 36-combination grid search across DTE ranges, delta ranges, exit timing, and budget sizes. The top configurations by Sharpe ratio:
+
+| DTE | Delta | Exit DTE | Budget % | Annual % | Excess % | Max DD % | Sharpe |
+|-----|:-----:|:--------:|:--------:|:--------:|:--------:|:--------:|:------:|
+| 90-180 | (-0.15,-0.05) | 60 | 1.0 | 21.84 | +10.79 | -41.9 | 1.074 |
+| 120-240 | (-0.10,-0.02) | 60 | 1.0 | 22.19 | +11.15 | -43.5 | 1.065 |
+| 120-240 | (-0.10,-0.02) | 30 | 1.0 | 22.05 | +11.00 | -43.7 | 1.061 |
+| 90-180 | (-0.15,-0.05) | 30 | 1.0 | 21.50 | +10.45 | -42.0 | 1.060 |
+| 120-240 | (-0.15,-0.05) | 60 | 1.0 | 22.25 | +11.21 | -44.0 | 1.059 |
+
+The strategy is not brittle. It works across a range of parameters. Longer-dated puts (DTE 120 to 240) perform slightly better than shorter-dated ones. Exiting at DTE 30 to 60 rather than holding to near-expiry helps because you lock in gains during volatility spikes. Monthly rebalancing matters: quarterly and semi-annual rebalancing eliminate most of the benefit.
+
 ## The risk is bounded
 
 Ordinary leverage can wipe you out. If you borrow to hold 150% in stocks and the market drops 50%, you lose 75% of your equity. A margin call forces you to sell at the worst time.
