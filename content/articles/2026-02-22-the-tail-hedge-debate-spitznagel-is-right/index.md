@@ -35,7 +35,6 @@ AQR's argument stops here. Puts lose money on average. Therefore they hurt portf
 
 This reasoning is incomplete. It looks only at the average return of the put (the first statistical moment). It ignores what the put does to the volatility of the portfolio (the second moment). Compounding depends on both.
 
-There is a deeper problem with AQR's expected value argument that Nassim Taleb has written about extensively. The expected return of a put is computed across an ensemble of scenarios: the average over all possible outcomes, weighted by probability. But a real investor does not live across an ensemble. A real investor lives through one specific sequence of returns, one after another, compounding multiplicatively. Taleb and Ole Peters call this the ergodicity problem. When returns compound, the time average (what one investor actually experiences) is lower than the ensemble average (what the average over many parallel investors would be). The difference is exactly the variance drain. AQR's expected value calculation lives in the ensemble. Spitznagel's geometric growth argument lives in time. For a single investor compounding wealth over decades, the time perspective is the correct one.
 
 ## How volatility destroys compounding
 
@@ -195,7 +194,6 @@ The backtester and all notebooks are open source:
 - Carr, P. and Wu, L. (2009). *Variance Risk Premiums*. Review of Financial Studies, 22(3).
 - Ilmanen, A. and Israelov, R. (2018). *Chasing Your Own Tail (Risk)*. AQR White Paper.
 - Israelov, R. (2017). *Pathetic Protection: The Elusive Benefits of Protective Puts*. J. Alternative Investments.
-- Peters, O. (2019). *The Ergodicity Problem in Economics*. Nature Physics, 15(12).
 - Spitznagel, M. (2021). *Safe Haven: Investing for Financial Storms*. Wiley.
 - Taleb, N. N. (2007). *The Black Swan: The Impact of the Highly Improbable*. Random House.
 - Taleb, N. N. (2012). *Antifragile: Things That Gain from Disorder*. Random House.
