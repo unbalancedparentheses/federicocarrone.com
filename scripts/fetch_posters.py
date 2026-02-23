@@ -18,6 +18,7 @@ POSTERS = {
     "band-of-brothers.jpg": "/zReEqSIxMjGAFcfEDi4lanQOV6R.jpg",
     "game-of-thrones.jpg": "/1XS1oqL89opfnbLl8WnZY1O1uJx.jpg",
     "the-office.jpg": "/qWnJzyZhyy74gjpSjIXWmuk0ifX.jpg",
+    "seinfeld.jpg": "/aCw8ONfyz3AhngVQa1E2Ss4KSUQ.jpg",
     "succession.jpg": "/7HW47XbkNQ5fiwQFYGWdw9gs144.jpg",
     # Anime
     "attack-on-titan.jpg": "/hTP1DtLGFamjfu8WqjnuQdP1n4i.jpg",

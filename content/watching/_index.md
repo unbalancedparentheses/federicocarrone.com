@@ -350,6 +350,11 @@ Anime, animation, films, and series I recommend.
     <span class="rating">9.0</span>
   </div>
   <div class="watching-item">
+    <a href="https://en.wikipedia.org/wiki/Seinfeld"><img src="/images/watching/seinfeld.jpg" alt="Seinfeld" loading="lazy" decoding="async"></a>
+    <a href="https://en.wikipedia.org/wiki/Seinfeld">Seinfeld</a>
+    <span class="rating">8.9</span>
+  </div>
+  <div class="watching-item">
     <a href="https://en.wikipedia.org/wiki/Succession_(TV_series)"><img src="/images/watching/succession.jpg" alt="Succession" loading="lazy" decoding="async"></a>
     <a href="https://en.wikipedia.org/wiki/Succession_(TV_series)">Succession</a>
     <span class="rating">8.8</span>
