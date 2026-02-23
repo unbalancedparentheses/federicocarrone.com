@@ -15,7 +15,7 @@ header_image_alt = "A ship caught in a violent storm with the disciples struggli
 
 Stock markets crash. The S&P 500 dropped 57% in 2008 and 34% in March 2020. A put option is a contract that pays you when the market falls below a certain price. If you hold stocks and also hold puts, the puts can offset some of your losses during a crash. The question is whether the cost of buying puts is worth the protection they provide.
 
-There are two sides. AQR Capital Management, one of the largest hedge funds in the world, published ["Chasing Your Own Tail (Risk)"](https://www.aqr.com/-/media/AQR/Documents/Insights/White-Papers/AQR-Chasing-Your-Own-Tail-Risk.pdf). They argue that buying puts systematically costs more than it saves. On the other side, Mark Spitznagel at Universa Investments argues that a small put allocation improves long-term returns. Universa returned 3,612% in March 2020.
+There are two sides. AQR Capital Management, one of the largest hedge funds in the world, published ["Chasing Your Own Tail (Risk)"](https://www.aqr.com/-/media/AQR/Documents/Insights/White-Papers/AQR-Chasing-Your-Own-Tail-Risk.pdf). They argue that buying puts systematically costs more than it saves. On the other side, Mark Spitznagel at Universa Investments, where Nassim Taleb is scientific advisor, argues that a small put allocation improves long-term returns. Universa returned 3,612% in March 2020.
 
 We tested both claims with [our open-source options backtester](https://github.com/lambdaclass/options_backtester) on 17 years of real SPY options data (2008 to 2025), covering three crashes: the 2008 financial crisis, COVID, and the 2022 bear market.
 
@@ -34,7 +34,6 @@ $$\text{VRP} = \sigma^2\_{\text{implied}} - \sigma^2\_{\text{realized}}$$
 AQR's argument stops here. Puts lose money on average. Therefore they hurt portfolio performance.
 
 This reasoning is incomplete. It looks only at the average return of the put (the first statistical moment). It ignores what the put does to the volatility of the portfolio (the second moment). Compounding depends on both.
-
 
 ## How volatility destroys compounding
 
