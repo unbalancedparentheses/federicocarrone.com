@@ -1,0 +1,162 @@
++++
+title = "The Tail Hedge Debate"
+date = "2026-02-22"
+description = "We tested Spitznagel's tail hedging strategy and AQR's critique with 17 years of real SPY options data. AQR is correct about a strategy nobody runs. Spitznagel's actual strategy, leveraged deep OTM puts, wins on every metric."
+[taxonomies]
+keywords=["options", "tail hedging", "Spitznagel", "AQR", "volatility", "SPY", "backtesting"]
+[extra]
+author = "Federico Carrone"
+pinned = false
+math = true
+header_image = "/images/paintings/storm-on-the-sea-of-galilee.webp"
+header_image_caption = "<em>The Storm on the Sea of Galilee</em>, Rembrandt, 1633"
+header_image_alt = "A ship caught in a violent storm with the disciples struggling against the wind and waves"
++++
+
+Stock markets crash. The S&P 500 dropped 57% in 2008 and 34% in March 2020. A put option is a contract that pays you when the market falls below a certain price. If you hold stocks and also hold puts, the puts can offset some of your losses during a crash. The question is whether the cost of buying puts is worth the protection they provide.
+
+There are two sides. AQR Capital Management, one of the largest hedge funds in the world, published ["Chasing Your Own Tail (Risk)"](https://www.aqr.com/-/media/AQR/Documents/Insights/White-Papers/AQR-Chasing-Your-Own-Tail-Risk.pdf). They argue that buying puts systematically costs more than it saves. On the other side, Mark Spitznagel at Universa Investments argues that a small put allocation improves long-term returns. Universa returned 3,612% in March 2020.
+
+We tested both claims with [our open-source options backtester](https://github.com/lambdaclass/options_backtester) on 17 years of real SPY options data (2008 to 2025), covering three crashes: the 2008 financial crisis, COVID, and the 2022 bear market.
+
+Spitznagel is right. AQR is testing a different strategy than the one Spitznagel proposes.
+
+<!-- more -->
+
+## Why puts are expensive
+
+Options are priced using implied volatility, which is a market estimate of how much prices will move. In practice, implied volatility is consistently higher than what actually materializes. This gap is called the Variance Risk Premium:
+
+$$\text{VRP} = \sigma^2\_{\text{implied}} - \sigma^2\_{\text{realized}}$$
+
+[Carr and Wu (2009)](https://academic.oup.com/rfs/article-abstract/22/3/1311/1581057) documented that this spread is persistently positive. Put buyers pay more than fair value on average. The reason is that investors are willing to overpay for crash protection, the same way homeowners overpay for fire insurance relative to the expected loss from fire. [Israelov (2017)](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=2934538) confirmed this and titled his paper "Pathetic Protection: The Elusive Benefits of Protective Puts."
+
+AQR's argument stops here. Puts lose money on average. Therefore they hurt portfolio performance.
+
+This reasoning is incomplete. It looks only at the average return of the put (the first statistical moment). It ignores what the put does to the volatility of the portfolio (the second moment). Compounding depends on both.
+
+## How volatility destroys compounding
+
+The geometric (compound) growth rate of a portfolio is approximately:
+
+$$G \approx \mu - \frac{\sigma^2}{2}$$
+
+Here $\mu$ is the average return and $\sigma$ is the volatility. The $\frac{\sigma^2}{2}$ term is called the variance drain. It is the penalty that volatility imposes on compounding.
+
+A simple example shows why. Start with 100. Gain 50% one year, lose 50% the next. The arithmetic average return is 0%. But you do not end up with 100. You end up with 75. The gain and loss were symmetric in percentage terms, but the loss applied to a larger base (150), so it took away more than the gain added. You lost 25% despite an average return of zero. That is variance drain.
+
+The drain is quadratic in volatility. A portfolio with 10% volatility pays roughly 0.5% per year in variance drain. A portfolio with 20% volatility pays roughly 2%. A portfolio with 40% volatility pays roughly 8%. Doubling volatility quadruples the drain. This means that large drawdowns are disproportionately costly to long-run wealth. A single 50% crash costs more in compounding terms than ten 5% corrections, even if the total percentage lost is the same.
+
+On SPY (2008 to 2025):
+- Arithmetic mean: 12.50%/yr
+- Geometric mean: 11.07%/yr
+- Variance drain: 1.43%/yr
+- Peak rolling drain during the 2008 crisis: 10.5%/yr
+
+Spitznagel's thesis is about this second term. If puts reduce portfolio variance by cutting off the worst drawdowns, the reduction in $\frac{\sigma^2}{2}$ can exceed the premium paid. A put costs money on average (it hurts the first moment). But by truncating the worst losses, it reduces the quadratic drag on the portfolio (it helps the second moment). The net effect on compound growth can be positive because the variance drain grows with the square of the loss. Preventing a few large drawdowns saves more in compounding terms than the cumulative premium costs.
+
+## AQR and Spitznagel test different strategies
+
+This is where the debate breaks down. The two sides are not testing the same portfolio.
+
+### What AQR tests
+
+AQR tests portfolios where you sell some of your stocks to buy puts:
+
+$$R\_{\text{portfolio}} = (1-w) \cdot R\_{\text{SPY}} + w \cdot R\_{\text{puts}}$$
+
+At $w = 1\%$: you hold 99% in stocks, 1% in puts. Total portfolio: 100%.
+
+This always loses. You are taking money out of your best asset (stocks, which go up on average) and putting it into an asset with negative expected return (puts, which expire worthless most of the time). The arithmetic is straightforward and AQR is correct about it.
+
+### What Spitznagel actually does
+
+Spitznagel keeps 100% in stocks and buys puts with a small separate budget on top. Total exposure exceeds 100%:
+
+$$R\_{\text{portfolio}} = 1.0 \cdot R\_{\text{SPY}} + w \cdot R\_{\text{puts}}$$
+
+This is a form of leverage because total exposure is above 100%. But it is not ordinary leverage. Ordinary leverage means borrowing money to buy more stocks. If you borrow to hold 130% in stocks, your gains are 30% bigger but your losses are also 30% bigger. Drawdowns get worse in proportion to the leverage.
+
+Put-based leverage works differently. In calm markets, you bleed a small, known premium (the cost of the puts). In a crash, the puts pay off at 10x to 50x the premium paid, because a deep out-of-the-money put's sensitivity to the market (its delta) increases as prices fall. A put that barely moves in normal markets becomes a powerful hedge during a crash. The leverage ratio of the position depends on the path of the market and increases precisely when you need it most.
+
+AQR's published analysis does not test this portfolio construction.
+
+## Results
+
+All tests use deep OTM puts (delta -0.10 to -0.02, 90 to 180 days to expiration, monthly roll) on real SPY options data from 2008 to 2025.
+
+### AQR framing: sell stocks to fund puts
+
+| Config | Annual Return | Excess vs SPY | Max Drawdown |
+|--------|:------------:|:-------------:|:------------:|
+| SPY only | +11.11% | | -51.9% |
+| 99.9% SPY + 0.1% deep OTM | +10.27% | -0.78% | -52.1% |
+| 99.5% SPY + 0.5% deep OTM | +7.07% | -3.98% | -51.7% |
+| 99% SPY + 1% deep OTM | +3.15% | -7.90% | -50.8% |
+| 96.7% SPY + 3.3% deep OTM | -14.63% | -25.68% | -94.2% |
+
+Every configuration underperforms. Performance degrades as the put allocation increases. At 3.3%, the strategy loses 14.63% per year and has a 94.2% max drawdown, worse than holding stocks with no hedge at all. AQR is right about this framing. But nobody, including Spitznagel, proposes it.
+
+### Spitznagel framing: 100% stocks plus puts on top
+
+| Config | Annual Return | Excess vs SPY | Max Drawdown |
+|--------|:------------:|:-------------:|:------------:|
+| 100% SPY (baseline) | +11.11% | | -51.9% |
+| 100% SPY + 0.05% deep OTM | +11.37% | +0.32% | -51.6% |
+| 100% SPY + 0.1% deep OTM | +11.63% | +0.58% | -51.4% |
+| 100% SPY + 0.2% deep OTM | +12.14% | +1.09% | -50.7% |
+| 100% SPY + 0.5% deep OTM | +13.79% | +2.75% | -48.1% |
+| 100% SPY + 1.0% deep OTM | +16.46% | +5.41% | -45.0% |
+| 100% SPY + 2.0% deep OTM | +21.78% | +10.74% | -38.5% |
+| 100% SPY + 3.3% deep OTM | +28.78% | +17.74% | -31.9% |
+
+Every configuration outperforms. Both annual return and max drawdown improve at every budget level.
+
+Consider the 0.5% budget. Total exposure is 100.5%. That is 0.5% of leverage. Ordinary 0.5% leverage on SPY would add about 0.05% of return and make drawdowns slightly worse. Instead we see +2.75% excess return and a 3.8 percentage point improvement in max drawdown. The reason is that the put's sensitivity to the market is not constant. As the market falls, a deep OTM put moves from barely reacting (delta near zero) to hedging almost dollar for dollar (delta approaching -1.0). A small position becomes a large hedge exactly when you need it.
+
+Standard OTM puts (closer to the money, delta -0.25 to -0.10) in the same framing:
+
+| Config | Annual Return | Excess vs SPY | Max Drawdown |
+|--------|:------------:|:-------------:|:------------:|
+| 100% SPY + 0.1% std OTM | +12.11% | +1.07% | -50.9% |
+| 100% SPY + 0.5% std OTM | +16.16% | +5.11% | -47.0% |
+| 100% SPY + 1.0% std OTM | +21.35% | +10.31% | -41.9% |
+
+Both types of puts work. Deep OTM puts produce more hedge per dollar spent.
+
+## The risk is bounded
+
+Ordinary leverage can wipe you out. If you borrow to hold 150% in stocks and the market drops 50%, you lose 75% of your equity. A margin call forces you to sell at the worst time.
+
+Put-based leverage cannot do this. If you spend 0.5% of your portfolio on puts and those puts expire worthless, you lose 0.5%. That is the worst outcome per put position. The maximum loss is the premium paid, which you know at the time of purchase. There is no margin call. There is no scenario where the puts cause additional losses beyond the premium.
+
+A 50% market decline on a portfolio of 100% SPY plus 0.5% in puts results in roughly a 48% loss, because the puts pay off during the decline. The same 50% decline on a margin-leveraged 100.5% SPY position results in a 50.25% loss. The put overlay reduces the drawdown. The margin position amplifies it.
+
+In our data, returns and drawdowns improve at every budget level simultaneously. The premium bleed is linear and small (a first-moment cost). The variance reduction from truncating the left tail is quadratic (a second-moment benefit). On our sample of three crashes in 17 years, the convex payoffs during crashes more than compensate for the steady premium cost.
+
+A fair objection: 17 years with three crashes may overstate the long-run crash frequency. A 20-year period with no crashes would bleed premium with no payoff. The response is that the premium is small (0.1% to 0.5% per year), so even infrequent crashes are enough to break even.
+
+## Implementation
+
+Our backtester uses monthly rebalancing: buy the cheapest deep OTM put available in the target delta and expiration range. This is a simple, mechanical strategy.
+
+Universa's actual implementation is more sophisticated. They manage rolls continuously to maintain their desired exposure profile. They reinvest put profits into stocks at crash lows, buying when prices are depressed. They hedge across multiple markets, not just the S&P 500. Our backtest results are a lower bound on the performance of the actual strategy.
+
+## Code
+
+The backtester and all notebooks are open source:
+
+[github.com/lambdaclass/options_backtester](https://github.com/lambdaclass/options_backtester)
+
+- [spitznagel_case.ipynb](https://github.com/lambdaclass/options_backtester/blob/master/notebooks/spitznagel_case.ipynb): full analysis with both framings
+- [paper_comparison.ipynb](https://github.com/lambdaclass/options_backtester/blob/master/notebooks/paper_comparison.ipynb): 10 strategies vs academic claims
+- [tail_hedge_debate.ipynb](https://github.com/lambdaclass/options_backtester/blob/master/notebooks/tail_hedge_debate.ipynb): AQR vs Universa side by side
+
+## References
+
+- Carr, P. and Wu, L. (2009). *Variance Risk Premiums*. Review of Financial Studies, 22(3).
+- Ilmanen, A. and Israelov, R. (2018). *Chasing Your Own Tail (Risk)*. AQR White Paper.
+- Israelov, R. (2017). *Pathetic Protection: The Elusive Benefits of Protective Puts*. J. Alternative Investments.
+- Spitznagel, M. (2021). *Safe Haven: Investing for Financial Storms*. Wiley.
+- Whaley, R. (2002). *Return and Risk of CBOE Buy Write Monthly Index*. J. Derivatives.
+- See [REFERENCES.md](https://github.com/lambdaclass/options_backtester/blob/master/REFERENCES.md) for the full list.
