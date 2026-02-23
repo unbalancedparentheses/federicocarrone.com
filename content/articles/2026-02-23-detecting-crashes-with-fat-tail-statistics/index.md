@@ -1,0 +1,189 @@
++++
+title = "Detecting Crashes with Fat-Tail Statistics"
+date = "2026-02-23"
+description = "We built fatcrash, a Rust+Python toolkit for crash detection using LPPLS, EVT, Hill, and Kappa. Tested on 35 drawdowns across BTC, SPY, Gold, and 54 years of forex. Here's what works and what doesn't."
+[taxonomies]
+keywords=["fat tails", "crash detection", "LPPLS", "extreme value theory", "Taleb", "Sornette", "bitcoin", "finance", "rust"]
+[extra]
+author = "Federico Carrone"
+pinned = false
+math = true
+header_image = "/images/paintings/storm-on-the-sea-of-galilee.webp"
+header_image_caption = "<em>The Storm on the Sea of Galilee</em>, Rembrandt, 1633"
+header_image_alt = "A ship caught in a violent storm with the disciples struggling against the wind and waves"
++++
+
+Financial markets don't follow normal distributions. This isn't a theoretical curiosity — it's a statement about how often catastrophic events happen. Under a Gaussian model, the 2008 financial crisis was a 25-sigma event. Something that should happen once every $10^{138}$ years. It happened on a Tuesday.
+
+The problem is that we keep using tools designed for thin-tailed worlds. VaR models that assume normality. Risk metrics that treat the 2008 crash as an "outlier" rather than a regular feature of financial returns.
+
+I built [fatcrash](https://github.com/unbalancedparentheses/fatcrash) — a Rust+Python toolkit — to test whether fat-tail statistical methods can actually detect crashes before they happen. The performance-critical math (fitting, simulation) runs in Rust via PyO3; everything else (data, viz, CLI) is Python.
+
+This post explains every method, shows the results on real data, and shares what I learned.
+
+## The four methods
+
+### Hill estimator: measuring tail heaviness
+
+The Hill estimator answers: **how fat are the tails?**
+
+It fits a power law to the extreme values of a distribution: $P(X > x) \sim x^{-\alpha}$. The exponent $\alpha$ (the "tail index") tells you how heavy the tail is:
+
+- $\alpha < 2$: Infinite variance. The distribution is so fat-tailed that the variance doesn't converge with more data. This is Cauchy territory.
+- $\alpha$ between 2 and 4: Finite variance but infinite kurtosis. This is where most financial assets live.
+- $\alpha > 4$: Relatively thin tails. Still fatter than Gaussian, but manageable.
+
+The estimator works by sorting the data, taking the $k$ largest observations, and computing:
+
+$$\hat{\alpha} = k \left( \sum_{i=1}^{k} \ln \frac{X_{(i)}}{X_{(k)}} \right)^{-1}$$
+
+where $X_{(1)} \geq X_{(2)} \geq \ldots$ are the order statistics.
+
+The choice of $k$ matters. Too small and the estimate is noisy. Too large and you're including observations from the body of the distribution, not the tail. A Hill plot (alpha vs. k) helps find the plateau.
+
+**In practice**: Hill alpha is useful as a characterization tool — it tells you *what kind of distribution you're dealing with*. But as a standalone crash predictor, it's noisy. In our tests, it only detected 28% of drawdowns.
+
+### Kappa metric: how far from Gaussian?
+
+Taleb's kappa metric takes a different approach. Instead of estimating a tail parameter, it asks: **does this distribution behave like a Gaussian?**
+
+The idea is simple. Split your data into $n$ subsamples. Find the maximum of each subsample. Compare the mean of those maxima to the overall maximum:
+
+$$\kappa = \frac{\text{mean of subsample maxima}}{\text{overall maximum}}$$
+
+For a Gaussian distribution, this ratio converges to a known benchmark (approximately $1/\sqrt{n}$ for large samples). For fat-tailed distributions, $\kappa$ falls below the benchmark — because extreme observations are *much* more extreme than what you'd see in any subsample.
+
+The ratio $\kappa / \text{benchmark}$ is the signal:
+- Near 1.0: behaves Gaussian
+- Below 0.8: significantly fat-tailed
+- Below 0.5: extremely fat-tailed, crisis regime
+
+**In practice**: Kappa was the best tail-based method in our tests (49% overall detection rate). It's more robust than Hill because it doesn't depend on choosing $k$, and it directly benchmarks against Gaussian via Monte Carlo simulation.
+
+### EVT (Extreme Value Theory): quantifying worst-case scenarios
+
+EVT is the mathematically rigorous framework for tail risk. Instead of fitting a distribution to all the data (where the bulk dominates), EVT focuses only on the extremes.
+
+Two complementary approaches:
+
+**GPD (Generalized Pareto Distribution)**: Pick a high threshold $u$. Fit the GPD to losses that exceed $u$. The Pickands-Balkema-de Haan theorem guarantees that for sufficiently high $u$, the exceedances follow a GPD regardless of the underlying distribution. The GPD has two parameters: scale ($\sigma$) and shape ($\xi$). From these you get:
+
+$$\text{VaR}_p = u + \frac{\sigma}{\xi}\left[\left(\frac{n}{N_u(1-p)}\right)^\xi - 1\right]$$
+
+$$\text{ES}_p = \frac{\text{VaR}_p + \sigma - \xi u}{1 - \xi}$$
+
+VaR tells you the loss you won't exceed with probability $p$. ES tells you the average loss when you do exceed VaR.
+
+**GEV (Generalized Extreme Value)**: Instead of exceedances, fit to block maxima (e.g., the worst loss each month). The shape parameter $\xi$ tells you the tail type:
+- $\xi > 0$: Frechet (fat tail, power-law decay) — typical for finance
+- $\xi \approx 0$: Gumbel (exponential tail)
+- $\xi < 0$: Weibull (bounded tail)
+
+**In practice**: GPD VaR detected 42% of drawdowns. It works well for medium corrections but struggles with major crashes — because the pre-crash period is itself volatile, making the baseline VaR already elevated.
+
+### LPPLS: detecting bubbles before they burst
+
+The Log-Periodic Power Law Singularity model is fundamentally different from the tail estimators above. Instead of measuring statistical properties of returns, it detects a specific pattern in prices: **the bubble signature**.
+
+The theory (Didier Sornette, ETH Zurich): during a bubble, prices follow super-exponential growth decorated with accelerating oscillations that converge toward a critical time $t_c$ — the most likely crash date.
+
+$$\ln p(t) = A + B(t_c - t)^m + C(t_c - t)^m \cos(\omega \ln(t_c - t) + \phi)$$
+
+The seven parameters encode specific physics:
+- $t_c$: critical time (when the bubble is most likely to end)
+- $m$: power law exponent (must be 0.1-0.9 for a valid bubble)
+- $\omega$: log-periodic frequency (must be 2-25)
+- $B < 0$: required — indicates the growth is super-exponential
+- $A, C, \phi$: amplitude and phase parameters
+
+Fitting this is computationally expensive. For each candidate $(t_c, m, \omega)$, the linear parameters $(A, B, C_1, C_2)$ are solved analytically via OLS. The nonlinear search uses a population-based stochastic optimizer over the 3D space. The Sornette filter rejects fits that don't satisfy the physical constraints.
+
+The **DS LPPLS confidence indicator** fits this model across many overlapping time windows. If a high fraction of windows produce valid bubble fits, confidence is high.
+
+**In practice**: LPPLS was the best method by far — 97% detection rate across all drawdown sizes. This makes sense: it detects the bubble regime itself (super-exponential growth + oscillations), which precedes both small corrections and major crashes.
+
+## Results
+
+We tested all four methods on 35 drawdowns across three assets:
+
+| Method | Small (<15%) | Medium (15-30%) | Major (>30%) | Overall |
+|--------|:---:|:---:|:---:|:---:|
+| **LPPLS** | **100%** | **100%** | **88%** | **97%** |
+| Kappa | 57% | 47% | 38% | 49% |
+| GPD VaR | 40% | 55% | — | 42% |
+| Hill | 29% | 29% | 25% | 28% |
+
+### Major known crashes (detailed)
+
+Testing on four major crashes with pre-crash vs. calm period comparison:
+
+| Crash | Kappa | GPD VaR | LPPLS | Hill |
+|-------|:---:|:---:|:---:|:---:|
+| 2017 BTC Bubble | detected | detected | detected | missed |
+| 2021 BTC Crash | detected | detected | detected | missed |
+| 2008 Financial Crisis | detected | detected | detected | detected |
+| COVID Crash 2020 | detected | — | detected | missed |
+
+Kappa, GPD VaR, and LPPLS each scored 100% on known major crashes. Hill scored 25%.
+
+### Why Hill underperforms
+
+Hill measures the tail index of the *return distribution*, but this is a property that changes slowly. A 6-month pre-crash window doesn't necessarily have thinner tails than a 6-month calm window — because the calm window might include its own mini-shocks. The Hill estimator is useful for long-term characterization (this asset has alpha=3, that one has alpha=4) but not for short-term prediction.
+
+### Why LPPLS dominates
+
+LPPLS detects *structure*, not statistics. It's looking for a specific pattern: accelerating growth with log-periodic oscillations. This pattern appears before both 10% corrections and 80% crashes. The tail-based methods need to see the tail *thickening*, which requires the crash to already be underway. LPPLS sees the bubble building.
+
+The downside: LPPLS has a high false positive rate. It frequently detects "bubble signatures" during normal bull markets. The solution is combining it with the tail-based methods — if LPPLS says "bubble" AND kappa says "tails thickening" AND VaR is elevated, the signal is much more reliable.
+
+## Long timescales: 54 years of forex
+
+We tested on GBP/USD daily data from 1971 to 2025 (13,791 trading days):
+
+| Decade | Hill alpha | Kappa/benchmark | Notable |
+|--------|:---------:|:---------------:|---------|
+| 1970s | 2.92 | 0.78 | Oil crises, IMF bailout |
+| 1980s | 4.36 | 0.68 | Plaza Accord |
+| 1990s | 4.51 | 0.83 | Black Wednesday |
+| 2000s | 2.90 | 0.57 | 2008 crisis |
+| 2010s | 3.86 | 0.35 | Brexit |
+| 2020s | 3.39 | 0.71 | Truss mini-budget |
+
+Every decade shows fat tails. Every known GBP/USD crisis was detected (6/6):
+- 1976 IMF Crisis
+- 1985 Plaza Accord
+- 1992 Black Wednesday
+- 2008 Financial Crisis
+- 2016 Brexit Vote
+- 2022 Truss Mini-Budget
+
+## Centuries of data
+
+Using the [MeasuringWorth exchange rate dataset](https://www.measuringworth.com/) (1791-2025), we analyzed yearly returns for six currencies:
+
+| Currency | Years | Hill alpha | Kappa/benchmark | Assessment |
+|----------|:-----:|:---------:|:---------------:|------------|
+| United Kingdom | 234 | 3.07 | 0.82 | Fat tails |
+| France | 86 | 0.71 | 0.53 | Extremely fat |
+| Germany | 83 | 0.68 | 0.37 | Extremely fat |
+| Japan | 95 | 1.17 | 0.32 | Extremely fat |
+| Brazil | 103 | 1.12 | 0.53 | Extremely fat |
+| Argentina | 103 | 0.95 | 0.44 | Extremely fat |
+
+France, Germany, and Argentina have $\alpha < 1$ — their exchange rate distributions have **infinite variance** even at the yearly scale. This reflects hyperinflation episodes (Weimar Germany, Argentine peso crises) that dominate the tail behavior across the entire dataset.
+
+The UK, with 234 years of data and $\alpha = 3.07$, sits in the typical financial fat-tail regime: finite variance, infinite kurtosis.
+
+## Conclusions
+
+1. **Fat tails are universal.** Every asset, every timescale, every country. From daily BTC returns to century-scale exchange rates. This isn't an anomaly — it's the fundamental nature of financial data.
+
+2. **LPPLS is the best single detector (97%)** because it detects bubble *structure*, not tail *statistics*. But it has false positives.
+
+3. **Kappa is the best tail-based method (49%)** — more robust than Hill because it benchmarks directly against Gaussian.
+
+4. **The multi-method approach works.** LPPLS catches bubbles, kappa catches tail regime changes, EVT quantifies worst-case losses, Hill tracks long-term tail behavior. Combining them produces more reliable signals than any single method.
+
+5. **Argentina and Germany's alpha < 1 means their variance is literally infinite.** No amount of data will make the sample variance converge. Standard risk models based on variance are meaningless for these distributions.
+
+The code is open source: [github.com/unbalancedparentheses/fatcrash](https://github.com/unbalancedparentheses/fatcrash).
