@@ -8,9 +8,9 @@ keywords=["fat tails", "crash detection", "LPPLS", "extreme value theory", "Tale
 author = "Federico Carrone"
 pinned = false
 math = true
-header_image = "/images/paintings/storm-on-the-sea-of-galilee.webp"
-header_image_caption = "<em>The Storm on the Sea of Galilee</em>, Rembrandt, 1633"
-header_image_alt = "A ship caught in a violent storm with the disciples struggling against the wind and waves"
+header_image = "/images/paintings/fall-of-icarus.webp"
+header_image_caption = "<em>Landscape with the Fall of Icarus</em>, Pieter Bruegel the Elder, c. 1560"
+header_image_alt = "A pastoral landscape with a ploughman, shepherd, and ships while Icarus drowns unnoticed in the sea"
 +++
 
 Financial markets don't follow normal distributions. This isn't a theoretical curiosity — it's a statement about how often catastrophic events happen. Under a Gaussian model, the 2008 financial crisis was a 25-sigma event. Something that should happen once every $10^{138}$ years. It happened on a Tuesday.
@@ -182,7 +182,7 @@ Venezuela (VEF/USD) is the extreme case: $\alpha = 1.20$ with a 99% VaR of 253.7
 
 Using the [Clio Infra exchange rate dataset](https://clio-infra.eu/) (1500-2013), we ran Hill, Kappa, and GEV on every country with 50+ years of data.
 
-The result is stark:
+Results:
 
 | Tail regime | Countries | Percentage |
 |------------|:---------:|:----------:|
@@ -223,7 +223,7 @@ Even within a single country, tail regimes shift across centuries.
 
 ## Inflation: 500 years, 82 countries
 
-The inflation data from Clio Infra (1500-2010) tells an even more extreme story:
+Inflation data from Clio Infra (1500-2010):
 
 | Statistic | Value |
 |-----------|-------|
