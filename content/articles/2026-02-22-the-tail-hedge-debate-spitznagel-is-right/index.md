@@ -173,6 +173,20 @@ In our data, returns and drawdowns improve at every budget level simultaneously.
 
 A fair objection: 17 years with three crashes may overstate the long-run crash frequency. A 20-year period with no crashes would bleed premium with no payoff. The response is that the premium is small (0.1% to 0.5% per year), so even infrequent crashes are enough to break even.
 
+We tested this objection directly. First, robustness: all 36 parameter combinations in our grid search beat SPY. The worst configuration still outperforms by +1.63%/yr. All 36 have a higher Sharpe ratio than unhedged SPY. This is not a result that depends on picking the right parameters. You can be wrong about every parameter choice and still come out ahead.
+
+Second, out-of-sample. We split the data in half and ran the same default configuration (0.5% budget, DTE 90 to 180, delta -0.10 to -0.02) on both periods without re-optimizing.
+
+| Period | Strategy | SPY B&H | Excess | Max DD |
+|--------|:--------:|:-------:|:------:|:------:|
+| 2008 to 2017 | 9.72% | 7.29% | +2.43% | -48.1% |
+| 2017 to 2025 | 18.01% | 14.92% | +3.09% | -22.3% |
+| Full period | 13.79% | 11.05% | +2.75% | -48.1% |
+
+The strategy beats SPY in both halves. The first half contains the GFC (the largest crash in the sample). The second half contains COVID and the 2022 bear market. The excess return is positive in both periods, which means the result is not driven by a single event.
+
+The strongest argument for overfitting remains that the entire edge comes from three crashes. If those crashes had been 20% milder, or if the next 17 years produce no drawdown worse than 25%, the strategy may underperform. What we can say is that the strategy is robust to parameter choice and survives an out-of-sample split.
+
 ## Implementation
 
 Our backtester uses monthly rebalancing: buy the lowest-premium deep OTM put available within the target delta and expiration range. This is a simple, mechanical strategy.
