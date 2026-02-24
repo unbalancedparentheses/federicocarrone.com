@@ -35,7 +35,8 @@
       {% set has_posters = false %}
       {% set has_links = false %}
       {% for item in group.items %}
-        {% if item.format == "poster" %}
+        {% set item_format = item.format | default(value = "link") %}
+        {% if item_format == "poster" %}
           {% set_global has_posters = true %}
         {% else %}
           {% set_global has_links = true %}
@@ -45,7 +46,7 @@
       {% if has_posters %}
         <div class="backlog-gallery">
           {% for item in group.items %}
-            {% if item.format == "poster" %}
+            {% if item.format | default(value = "link") == "poster" %}
               <div class="backlog-item">
                 <a href="{{ item.url }}"><img src="{{ item.image }}" alt="{{ item.alt }}" loading="lazy" decoding="async"></a>
                 <a href="{{ item.url }}">{{ item.title }}</a>
@@ -58,7 +59,7 @@
       {% if has_links %}
         <ul class="backlog-links">
           {% for item in group.items %}
-            {% if item.format != "poster" %}
+            {% if item.format | default(value = "link") != "poster" %}
               <li>
                 <a href="{{ item.url }}">
                   <span class="backlog-logo">
