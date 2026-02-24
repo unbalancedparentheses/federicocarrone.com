@@ -1283,9 +1283,13 @@ article {
     --padding-inline: 1.5rem;
   }
 
+  :is(.article, .series-episode) {
+    grid-column: full-width;
+    padding-inline: var(--padding-inline);
+  }
+
   figure.article-header-image {
-    width: 100vw;
-    margin-inline-start: calc(-1 * var(--padding-inline));
+    margin-inline: calc(-1 * var(--padding-inline));
     max-width: none;
 
     img {
