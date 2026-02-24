@@ -596,7 +596,7 @@ main {
 
   ol {
     display: flex;
-    flex-wrap: wrap;
+    flex-wrap: nowrap;
     gap: var(--space-small);
     list-style: none;
     padding: 0;
@@ -607,6 +607,16 @@ main {
   li {
     display: flex;
     align-items: center;
+
+    &:last-child {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    &:not(:last-child) {
+      flex-shrink: 0;
+    }
 
     &:not(:last-child)::after {
       content: "›";
