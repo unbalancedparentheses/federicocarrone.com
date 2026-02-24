@@ -14,6 +14,23 @@
     <h1>Watching</h1>
   </header>
 
-  {{ section.content | safe }}
+  {% set data = load_data(path = "data/watching.toml") %}
+
+  {% if section.content %}
+    {{ section.content | safe }}
+  {% endif %}
+
+  {% for group in data.sections %}
+    <h2 id="{{ group.title | slugify }}">{{ group.title }}</h2>
+    <div class="watching-gallery">
+      {% for item in group.items %}
+        <div class="watching-item">
+          <a href="{{ item.url }}"><img src="{{ item.image }}" alt="{{ item.alt }}" loading="lazy" decoding="async"></a>
+          <a href="{{ item.url }}">{{ item.title }}</a>
+          <span class="rating">{{ item.rating }}</span>
+        </div>
+      {% endfor %}
+    </div>
+  {% endfor %}
 </article>
 {% endblock body %}

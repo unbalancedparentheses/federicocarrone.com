@@ -1679,6 +1679,10 @@ article {
 }
 
 /* Reading gallery */
+.reading-nav {
+  margin-bottom: var(--space-large);
+}
+
 .reading-gallery {
   display: flex;
   flex-direction: column;
@@ -1745,6 +1749,25 @@ article {
 .backlog-item a {
   display: block;
   margin-top: var(--space-small);
+}
+
+.backlog-links {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 var(--space-very-large);
+  columns: 2;
+  column-gap: var(--space-large);
+}
+
+.backlog-links li {
+  break-inside: avoid;
+  margin-bottom: var(--space-small);
+}
+
+@media (max-width: 600px) {
+  .backlog-links {
+    columns: 1;
+  }
 }
 
 /* Homepage sections */

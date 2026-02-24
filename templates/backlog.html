@@ -14,6 +14,30 @@
     <h1>Backlog</h1>
   </header>
 
-  {{ section.content | safe }}
+  {% set data = load_data(path = "data/backlog.toml") %}
+
+  {% if section.content %}
+    {{ section.content | safe }}
+  {% endif %}
+
+  {% for group in data.sections %}
+    <h2 id="{{ group.title | slugify }}">{{ group.title }}</h2>
+    {% if group.kind == "gallery" %}
+      <div class="backlog-gallery">
+        {% for item in group.items %}
+          <div class="backlog-item">
+            <a href="{{ item.url }}"><img src="{{ item.image }}" alt="{{ item.alt }}" loading="lazy" decoding="async"></a>
+            <a href="{{ item.url }}">{{ item.title }}</a>
+          </div>
+        {% endfor %}
+      </div>
+    {% else %}
+      <ul class="backlog-links">
+        {% for item in group.items %}
+          <li><a href="{{ item.url }}">{{ item.title }}</a></li>
+        {% endfor %}
+      </ul>
+    {% endif %}
+  {% endfor %}
 </article>
 {% endblock body %}

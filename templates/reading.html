@@ -14,6 +14,34 @@
     <h1>Reading</h1>
   </header>
 
-  {{ section.content | safe }}
+  {% set data = load_data(path = "data/reading.toml") %}
+
+  {% if section.content %}
+    {{ section.content | safe }}
+  {% endif %}
+
+  {% if data.sections %}
+    <nav class="reading-nav">
+      {% for group in data.sections %}
+        <a href="#{{ group.title | slugify }}">{{ group.title }}</a>
+        {% if not loop.last %} | {% endif %}
+      {% endfor %}
+    </nav>
+  {% endif %}
+
+  {% for group in data.sections %}
+    <h2 id="{{ group.title | slugify }}">{{ group.title }}</h2>
+    <div class="reading-gallery">
+      {% for item in group.items %}
+        <div class="reading-item">
+          <img src="{{ item.image }}" alt="{{ item.alt }}" loading="lazy" decoding="async">
+          <div class="reading-content">
+            <h3>{{ item.title }}{% if item.author %} by {{ item.author }}{% endif %}</h3>
+            <p>{{ item.description }}</p>
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+  {% endfor %}
 </article>
 {% endblock body %}
