@@ -33,26 +33,30 @@
       </div>
     {% else %}
       <div class="backlog-gallery">
-        {% for item in group.items if item.format | default(value = "link") == "poster" %}
-          <div class="backlog-item">
-            <a href="{{ item.url }}"><img src="{{ item.image }}" alt="{{ item.alt }}" loading="lazy" decoding="async"></a>
-            <a href="{{ item.url }}">{{ item.title }}</a>
-          </div>
+        {% for item in group.items %}
+          {% if item.format | default(value = "link") == "poster" %}
+            <div class="backlog-item">
+              <a href="{{ item.url }}"><img src="{{ item.image }}" alt="{{ item.alt }}" loading="lazy" decoding="async"></a>
+              <a href="{{ item.url }}">{{ item.title }}</a>
+            </div>
+          {% endif %}
         {% endfor %}
       </div>
 
       <ul class="backlog-links">
-        {% for item in group.items if item.format | default(value = "link") != "poster" %}
-          <li>
-            <a href="{{ item.url }}">
-              <span class="backlog-logo">
-                {% if item.image %}
-                  <img src="{{ item.image }}" alt="{{ item.alt | default(value = item.title) }}" loading="lazy" decoding="async">
-                {% endif %}
-              </span>
-              <span class="backlog-label">{{ item.title }}</span>
-            </a>
-          </li>
+        {% for item in group.items %}
+          {% if item.format | default(value = "link") != "poster" %}
+            <li>
+              <a href="{{ item.url }}">
+                <span class="backlog-logo">
+                  {% if item.image %}
+                    <img src="{{ item.image }}" alt="{{ item.alt | default(value = item.title) }}" loading="lazy" decoding="async">
+                  {% endif %}
+                </span>
+                <span class="backlog-label">{{ item.title }}</span>
+              </a>
+            </li>
+          {% endif %}
         {% endfor %}
       </ul>
     {% endif %}
