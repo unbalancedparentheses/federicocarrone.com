@@ -885,6 +885,18 @@ article {
   }
 }
 
+/* Drop caps on articles and series episodes */
+:is(.article, .series-episode) > p:first-of-type::first-letter {
+  float: left;
+  font-size: 3.2em;
+  line-height: 0.8;
+  padding-right: 0.08em;
+  padding-top: 0.05em;
+  font-family: "Iowan Old Style", "Palatino Linotype", "URW Palladio L", P052, serif;
+  color: var(--color-accent);
+  font-weight: bold;
+}
+
 .button {
   padding: var(--space-small) var(--space);
   color: var(--color-white);
@@ -1837,18 +1849,31 @@ article {
 }
 
 .start-here h2 {
-  margin-block: 0 var(--space);
-  font-size: 1.2em;
+  margin-block: 0 var(--space-small);
+  font-size: 0.8em;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-weight: 600;
+  color: var(--color-light-darker);
 }
 
 .start-here ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-very-small) var(--space-large);
   margin: 0;
-  padding-inline-start: var(--space-large);
+  padding: 0;
+  list-style: none;
 }
 
 .start-here li {
-  margin-block: var(--space-small);
-  padding-block: 2px;
+  margin: 0;
+  padding: 0;
+}
+
+.picks-note {
+  color: var(--color-light-darker);
+  font-size: 0.9em;
 }
 
 .topic-list {
@@ -1898,6 +1923,192 @@ article {
   border-color: var(--color-accent);
   color: var(--color-accent);
   box-shadow: 0 0 10px var(--glow-accent-subtle);
+}
+
+/* Hero section (latest item) */
+.hero {
+  margin-block-end: var(--space-very-large);
+}
+
+.hero-image-link {
+  display: block;
+}
+
+.hero-image {
+  width: 100%;
+  aspect-ratio: 2/1;
+  object-fit: cover;
+  border-radius: var(--space-very-small);
+}
+
+.hero-body {
+  margin-top: var(--space);
+  max-width: 70ch;
+}
+
+.hero-label {
+  font-size: 0.8em;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--color-accent);
+  font-weight: 600;
+}
+
+.hero-title {
+  font-size: 2.2em;
+  margin-block: var(--space-very-small) var(--space-small);
+  line-height: 1.15;
+}
+
+.hero-title a {
+  color: inherit;
+}
+
+.hero-title a:hover {
+  color: var(--color-accent);
+  text-decoration: none;
+}
+
+.hero-meta {
+  font-size: 0.85em;
+  color: var(--color-light-darker);
+  margin-block-end: var(--space);
+}
+
+.hero-description {
+  font-size: 1.05em;
+  line-height: 1.5;
+  color: var(--color-dark);
+  margin: 0;
+}
+
+/* Card grid (items 2–13) */
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--space-large);
+  margin-block: var(--space-large);
+}
+
+.card {
+  border: 1px solid var(--border-color);
+  border-radius: var(--space-very-small);
+  overflow: hidden;
+  transition: border-color 0.15s;
+}
+
+.card:hover {
+  border-color: var(--color-accent);
+}
+
+.card-image-link {
+  display: block;
+}
+
+.card-image {
+  width: 100%;
+  aspect-ratio: 3/2;
+  object-fit: cover;
+}
+
+.card-body {
+  padding: var(--space);
+}
+
+.card-label {
+  font-size: 0.75em;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--color-accent);
+  font-weight: 600;
+}
+
+.card-title {
+  font-size: 1.1em;
+  margin-block: var(--space-very-small) var(--space-very-small);
+  line-height: 1.25;
+}
+
+.card-title a {
+  color: inherit;
+}
+
+.card-title a:hover {
+  color: var(--color-accent);
+  text-decoration: none;
+}
+
+.card-meta {
+  font-size: 0.8em;
+  color: var(--color-light-darker);
+  margin-block-end: var(--space-small);
+}
+
+.card-description {
+  font-size: 0.9em;
+  color: var(--color-light-darker);
+  line-height: 1.4;
+  margin: 0;
+}
+
+/* Archive heading */
+.archive-heading {
+  margin-block: var(--space-very-large) var(--space);
+  font-size: 1.1em;
+}
+
+/* Ghost theme: hero + cards */
+[data-theme="ghost"] .hero-image,
+[data-theme="ghost"] .card-image {
+  opacity: 0.85;
+  transition: opacity 0.15s;
+}
+
+[data-theme="ghost"] .hero-image-link:hover .hero-image,
+[data-theme="ghost"] .card:hover .card-image {
+  opacity: 1;
+}
+
+[data-theme="ghost"] .card {
+  border-color: var(--color-dark-lighter);
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+[data-theme="ghost"] .card:hover {
+  border-color: var(--color-accent);
+  box-shadow: 0 0 20px var(--glow-accent-faint);
+}
+
+[data-theme="ghost"] .hero-title a:hover,
+[data-theme="ghost"] .card-title a:hover {
+  text-shadow: 0 0 10px var(--glow-accent);
+}
+
+[data-theme="ghost"] .hero-label,
+[data-theme="ghost"] .card-label {
+  color: var(--color-accent);
+  text-shadow: 0 0 10px var(--glow-accent-subtle);
+}
+
+/* Mobile: hero + cards + picks */
+@media (max-width: 600px) {
+  .hero-image {
+    aspect-ratio: 3/2;
+    border-radius: 0;
+  }
+
+  .hero-title {
+    font-size: 1.6em;
+  }
+
+  .card-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .start-here ul {
+    flex-direction: column;
+    gap: var(--space-small);
+  }
 }
 
 /* Article header image (painting) */
@@ -2001,6 +2212,11 @@ figure.article-header-image {
   color: var(--color-accent);
   border-color: var(--color-accent);
   text-shadow: 0 0 20px var(--glow-accent-subtle);
+}
+
+[data-theme="ghost"] :is(.article, .series-episode) > p:first-of-type::first-letter {
+  color: var(--color-accent);
+  text-shadow: 0 0 15px var(--glow-accent-subtle);
 }
 
 /* About page sections */

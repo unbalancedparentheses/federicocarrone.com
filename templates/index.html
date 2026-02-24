@@ -19,81 +19,185 @@
   <p>This site is where I write about the systems that shape the future: cryptographic infrastructure, institutional design, and the culture that emerges from both. I focus on what compounds over time rather than what trends today.</p>
 </section>
 
+{# Collect all pages from articles, series, and talks #}
+{% set_global all_items = [] -%}
+
+{# Articles #}
+{% set articles_section = get_section(path = "articles/_index.md") -%}
+{% for page in articles_section.pages -%}
+  {% set_global all_items = all_items | concat(with=[page]) -%}
+{% endfor -%}
+
+{# Series episodes #}
+{% set series_section = get_section(path = "series/_index.md") -%}
+{% for section_path in series_section.subsections -%}
+  {% set subsection = get_section(path = section_path) -%}
+  {% for page in subsection.pages -%}
+    {% set_global all_items = all_items | concat(with=[page]) -%}
+  {% endfor -%}
+{% endfor -%}
+
+{# Talks #}
+{% set talks_section = get_section(path = "talks/_index.md") -%}
+{% for page in talks_section.pages -%}
+  {% set_global all_items = all_items | concat(with=[page]) -%}
+{% endfor -%}
+
+{# Sort by date descending #}
+{% set sorted_items = all_items | sort(attribute = "date") | reverse -%}
+
+{# ── Hero: latest item ── #}
+{% for page in sorted_items -%}
+{% if loop.index == 1 -%}
+  {% if page.path is starting_with("/articles/") -%}
+    {% set item_type = "article" -%}
+    {% set item_label = "Article" -%}
+  {% elif page.path is starting_with("/talks/") -%}
+    {% set item_type = "talk" -%}
+    {% set item_label = "Talk" -%}
+  {% else -%}
+    {% set item_type = "series" -%}
+    {% set series_path = page.ancestors | last -%}
+    {% set series_sec = get_section(path = series_path) -%}
+    {% set item_label = "Series · " ~ series_sec.title -%}
+  {% endif -%}
+  {% set item_href = page.permalink -%}
+  {% if item_type == "talk" and page.extra.youtube_id -%}
+    {% set item_href = "https://www.youtube.com/watch?v=" ~ page.extra.youtube_id -%}
+  {% endif -%}
+  {% set item_image = "" -%}
+  {% if page.extra.header_image -%}
+    {% set item_image = page.extra.header_image -%}
+  {% elif page.extra.thumbnail -%}
+    {% set item_image = "/images/talks/" ~ page.extra.thumbnail -%}
+  {% endif -%}
+
+<section class="hero breakout">
+  {% if item_image -%}
+  <a href="{{ item_href | safe }}"{% if item_type == "talk" and page.extra.youtube_id %} target="_blank" rel="noopener noreferrer"{% endif %} class="hero-image-link">
+    <img class="hero-image" src="{{ item_image }}" alt="{{ page.title }}" fetchpriority="high" />
+  </a>
+  {% endif -%}
+  <div class="hero-body">
+    <span class="hero-label">{{ item_label }}</span>
+    <h2 class="hero-title">
+      <a href="{{ item_href | safe }}"{% if item_type == "talk" and page.extra.youtube_id %} target="_blank" rel="noopener noreferrer"{% endif %}>
+        {{ page.title | markdown(inline = true) | safe }}
+      </a>
+    </h2>
+    <div class="hero-meta">
+      <time datetime="{{ page.date }}">{{ page.date | date(format = "%b %d, %Y") }}</time>
+      {% if page.reading_time %} · {{ page.reading_time }} min read{% endif %}
+    </div>
+    {% if page.description -%}
+    <p class="hero-description">{{ page.description }}</p>
+    {% endif -%}
+  </div>
+</section>
+{% endif -%}
+{% endfor -%}
+
 <section class="start-here">
   <h2>Start here</h2>
   <ul>
     <li><a href="/articles/notes-on-culture-infrastructure-time-and-ergodicity/">Notes on permanence, time, and ergodicity</a></li>
-    <li><a href="/series/ethereum/the-missing-institution-of-the-internet/">The missing institution of the Internet</a> (Ethereum series)</li>
+    <li><a href="/series/ethereum/the-missing-institution-of-the-internet/">The missing institution of the Internet</a> <span class="picks-note">(Ethereum series)</span></li>
     <li><a href="/articles/transforming-the-future-with-zero-knowledge-proofs-fully-homomorphic-encryption-and-new-distributed-systems-algorithms/">Transforming the Future with ZKPs</a></li>
     <li><a href="/articles/the-death-of-the-inner-self/">The Death of the Inner Self</a></li>
-    <li><a href="/articles/friction-as-luxury/">Friction as Luxury: What We Lose When AI Gives Us What We Want</a></li>
+    <li><a href="/articles/friction-as-luxury/">Friction as Luxury</a></li>
   </ul>
 </section>
 
-  <section vocab="https://schema.org" typeof="ItemList">
-    <h2 property="name">Latest</h2>
+{# ── Card grid: items 2–13 ── #}
+<section vocab="https://schema.org" typeof="ItemList">
+  <h2 property="name">Latest</h2>
+  <div class="card-grid">
+  {% for page in sorted_items -%}
+  {% if loop.index >= 2 and loop.index <= 13 -%}
+    {% if page.path is starting_with("/articles/") -%}
+      {% set item_type = "article" -%}
+      {% set item_label = "Article" -%}
+    {% elif page.path is starting_with("/talks/") -%}
+      {% set item_type = "talk" -%}
+      {% set item_label = "Talk" -%}
+    {% else -%}
+      {% set item_type = "series" -%}
+      {% set series_path = page.ancestors | last -%}
+      {% set series_sec = get_section(path = series_path) -%}
+      {% set item_label = "Series · " ~ series_sec.title -%}
+    {% endif -%}
+    {% set item_href = page.permalink -%}
+    {% if item_type == "talk" and page.extra.youtube_id -%}
+      {% set item_href = "https://www.youtube.com/watch?v=" ~ page.extra.youtube_id -%}
+    {% endif -%}
+    {% set item_image = "" -%}
+    {% if page.extra.header_image -%}
+      {% set item_image = page.extra.header_image -%}
+    {% elif page.extra.thumbnail -%}
+      {% set item_image = "/images/talks/" ~ page.extra.thumbnail -%}
+    {% endif -%}
 
-    <div class="timeline" role="list">
-    {# Collect all pages from articles, series, and talks #}
-    {% set_global all_items = [] -%}
-
-    {# Articles #}
-    {% set articles_section = get_section(path = "articles/_index.md") -%}
-    {% for page in articles_section.pages -%}
-      {% set_global all_items = all_items | concat(with=[page]) -%}
-    {% endfor -%}
-
-    {# Series episodes #}
-    {% set series_section = get_section(path = "series/_index.md") -%}
-    {% for section_path in series_section.subsections -%}
-      {% set subsection = get_section(path = section_path) -%}
-      {% for page in subsection.pages -%}
-        {% set_global all_items = all_items | concat(with=[page]) -%}
-      {% endfor -%}
-    {% endfor -%}
-
-    {# Talks #}
-    {% set talks_section = get_section(path = "talks/_index.md") -%}
-    {% for page in talks_section.pages -%}
-      {% set_global all_items = all_items | concat(with=[page]) -%}
-    {% endfor -%}
-
-    {# Sort by date descending #}
-    {% set sorted_items = all_items | sort(attribute = "date") | reverse -%}
-    {% for page in sorted_items -%}
-      {# Detect type from path #}
-      {% if page.path is starting_with("/articles/") -%}
-        {% set item_type = "article" -%}
-      {% elif page.path is starting_with("/talks/") -%}
-        {% set item_type = "talk" -%}
-      {% else -%}
-        {% set item_type = "series" -%}
+    <article class="card" property="itemListElement" typeof="Article">
+      {% if item_image -%}
+      <a href="{{ item_href | safe }}"{% if item_type == "talk" and page.extra.youtube_id %} target="_blank" rel="noopener noreferrer"{% endif %} class="card-image-link">
+        <img class="card-image" src="{{ item_image }}" alt="{{ page.title }}" loading="lazy" />
+      </a>
       {% endif -%}
-
-      <div role="listitem" class="timeline-item{% if loop.index > 50 %} timeline-item--hidden{% endif %}" property="itemListElement" typeof="Article">
-        {% if page.extra.header_image or page.extra.thumbnail %}
-        {% if loop.index == 1 %}
-        <img class="timeline-thumb" src="{% if page.extra.header_image %}{{ page.extra.header_image }}{% else %}/images/talks/{{ page.extra.thumbnail }}{% endif %}" alt="{{ page.title }}" fetchpriority="high" width="80" height="80" />
-        {% else %}
-        <img class="timeline-thumb" src="{% if page.extra.header_image %}{{ page.extra.header_image }}{% else %}/images/talks/{{ page.extra.thumbnail }}{% endif %}" alt="{{ page.title }}" loading="lazy" width="80" height="80" />
-        {% endif %}
-        {% endif %}
-        <div class="timeline-content">
-          <a href="{% if item_type == 'talk' and page.extra.youtube_id %}https://www.youtube.com/watch?v={{ page.extra.youtube_id }}{% else %}{{ page.permalink | safe }}{% endif %}" property="url"{% if item_type == "talk" and page.extra.youtube_id %} target="_blank" rel="noopener noreferrer"{% endif %}>
-            <span property="name">{% if page.title %}{{ page.title | markdown(inline = true) | safe }}{% else %}{{ page.content | striptags | truncate(length=60) }}...{% endif %}</span>
+      <div class="card-body">
+        <span class="card-label">{{ item_label }}</span>
+        <h3 class="card-title">
+          <a href="{{ item_href | safe }}" property="url"{% if item_type == "talk" and page.extra.youtube_id %} target="_blank" rel="noopener noreferrer"{% endif %}>
+            <span property="name">{{ page.title | markdown(inline = true) | safe }}</span>
           </a>
-          <div class="timeline-meta">
-            <time datetime="{{ page.date }}">{{ page.date | date(format = "%b %d, %Y") }}</time>
-            · {{ item_type }}{% if item_type == "series" and page.ancestors | length > 0 %}{% set series_path = page.ancestors | last %}{% set series_section = get_section(path = series_path) %} · {{ series_section.title }}{% endif %}
-          </div>
+        </h3>
+        <div class="card-meta">
+          <time datetime="{{ page.date }}">{{ page.date | date(format = "%b %d, %Y") }}</time>
+        </div>
+        {% if page.description -%}
+        <p class="card-description">{{ page.description | truncate(length=160) }}</p>
+        {% endif -%}
+      </div>
+    </article>
+  {% endif -%}
+  {% endfor -%}
+  </div>
+
+  {# ── Archive: items 14+ ── #}
+  {% if sorted_items | length > 13 -%}
+  <h3 class="archive-heading">Archive</h3>
+  <div class="timeline" role="list">
+  {% for page in sorted_items -%}
+  {% if loop.index > 13 -%}
+    {% if page.path is starting_with("/articles/") -%}
+      {% set item_type = "article" -%}
+    {% elif page.path is starting_with("/talks/") -%}
+      {% set item_type = "talk" -%}
+    {% else -%}
+      {% set item_type = "series" -%}
+    {% endif -%}
+
+    <div role="listitem" class="timeline-item{% if loop.index > 50 %} timeline-item--hidden{% endif %}" property="itemListElement" typeof="Article">
+      {% if page.extra.header_image or page.extra.thumbnail %}
+      <img class="timeline-thumb" src="{% if page.extra.header_image %}{{ page.extra.header_image }}{% else %}/images/talks/{{ page.extra.thumbnail }}{% endif %}" alt="{{ page.title }}" loading="lazy" width="80" height="80" />
+      {% endif %}
+      <div class="timeline-content">
+        <a href="{% if item_type == 'talk' and page.extra.youtube_id %}https://www.youtube.com/watch?v={{ page.extra.youtube_id }}{% else %}{{ page.permalink | safe }}{% endif %}" property="url"{% if item_type == "talk" and page.extra.youtube_id %} target="_blank" rel="noopener noreferrer"{% endif %}>
+          <span property="name">{% if page.title %}{{ page.title | markdown(inline = true) | safe }}{% else %}{{ page.content | striptags | truncate(length=60) }}...{% endif %}</span>
+        </a>
+        <div class="timeline-meta">
+          <time datetime="{{ page.date }}">{{ page.date | date(format = "%b %d, %Y") }}</time>
+          · {{ item_type }}{% if item_type == "series" and page.ancestors | length > 0 %}{% set series_path = page.ancestors | last %}{% set series_section = get_section(path = series_path) %} · {{ series_section.title }}{% endif %}
         </div>
       </div>
-    {% endfor %}
     </div>
-    {% if sorted_items | length > 50 %}
-    <button class="timeline-show-more">Show all ({{ sorted_items | length }} items)</button>
-    {% endif %}
-  </section>
+  {% endif -%}
+  {% endfor -%}
+  </div>
+  {% if sorted_items | length > 50 %}
+  <button class="timeline-show-more">Show all ({{ sorted_items | length }} items)</button>
+  {% endif %}
+  {% endif -%}
+</section>
 
 <script type="application/ld+json">
 {
