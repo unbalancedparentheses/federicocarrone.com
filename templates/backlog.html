@@ -34,7 +34,15 @@
     {% else %}
       <ul class="backlog-links">
         {% for item in group.items %}
-          <li><a href="{{ item.url }}">{{ item.title }}</a></li>
+          {% set domain = item.url | split(pat = "://") | last | split(pat = "/") | first %}
+          <li>
+            <a href="{{ item.url }}">
+              <span class="backlog-logo">
+                <img src="https://www.google.com/s2/favicons?domain={{ domain }}&sz=128" alt="" loading="lazy" decoding="async">
+              </span>
+              <span class="backlog-label">{{ item.title }}</span>
+            </a>
+          </li>
         {% endfor %}
       </ul>
     {% endif %}

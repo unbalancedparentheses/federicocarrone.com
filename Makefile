@@ -2,15 +2,15 @@
 
 NIX_RUN = nix develop --extra-experimental-features 'nix-command flakes' --command
 
-all: build-css build
+all: build-css generate-collections build
 
-build:
+build: generate-collections
 	$(NIX_RUN) zola build
 
 build-css:
 	$(NIX_RUN) lightningcss static/style/*.css --minify --output-dir static/style/min/
 
-watch: build-css
+watch: build-css generate-collections
 	$(NIX_RUN) zola serve
 
 check: check-python check-js check-site
@@ -34,6 +34,9 @@ fetch-posters:
 
 fetch-backlog-posters:
 	$(NIX_RUN) python3 scripts/fetch_backlog_posters.py
+
+generate-collections:
+	$(NIX_RUN) python3 scripts/generate_collections.py
 
 lighthouse:
 	$(NIX_RUN) bash -c '\
