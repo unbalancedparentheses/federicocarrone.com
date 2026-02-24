@@ -629,7 +629,7 @@ main {
   }
 
   a {
-    color: var(--color-light-darker);
+    color: var(--color-dark);
 
     &:hover, &:focus {
       color: var(--color-accent);
@@ -1940,7 +1940,7 @@ article {
 
 .hero-image {
   width: 100%;
-  aspect-ratio: 2/1;
+  aspect-ratio: 3/2;
   object-fit: cover;
   border-radius: var(--space-very-small);
 }
@@ -1981,7 +1981,7 @@ article {
 
 .hero-description {
   font-size: 1.05em;
-  line-height: 1.5;
+  line-height: var(--text-line-height);
   color: var(--color-dark);
   margin: 0;
 }
@@ -2023,13 +2023,13 @@ article {
   font-size: 0.75em;
   text-transform: uppercase;
   letter-spacing: 0.08em;
-  color: var(--color-accent);
+  color: var(--color-light-darker);
   font-weight: 600;
 }
 
 .card-title {
   font-size: 1.1em;
-  margin-block: var(--space-very-small) var(--space-very-small);
+  margin-block: 0 var(--space-small);
   line-height: 1.25;
 }
 
@@ -2101,6 +2101,7 @@ article {
 
   .card-grid {
     grid-template-columns: 1fr;
+    gap: var(--space);
   }
 
 }
@@ -2123,9 +2124,9 @@ figure.article-header-image {
 
   figcaption {
     margin-block-start: var(--space-small);
-    font-size: 0.85em;
+    font-size: 0.95em;
     color: var(--color-light-darker);
-    text-align: center;
+    text-align: left;
     text-wrap: balance;
   }
 }
