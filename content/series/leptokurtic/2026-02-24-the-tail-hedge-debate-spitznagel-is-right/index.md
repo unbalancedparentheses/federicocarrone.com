@@ -1,7 +1,7 @@
 +++
 title = "The Tail Hedge Debate: Spitznagel Is Right, AQR Is Answering the Wrong Question"
 date = "2026-02-24"
-description = "We tested Spitznagel's tail hedging strategy and AQR's critique with 17 years of real SPY options data. AQR is correct about a strategy nobody runs. Spitznagel's actual strategy, leveraged deep OTM puts, wins on every metric. Weekly rebalancing pushes Sharpe to 1.7. Macro signals are useless for timing."
+description = "We tested Spitznagel's tail hedging strategy and AQR's critique with 17 years of real SPY options data. AQR is correct about a strategy nobody runs. Spitznagel's actual strategy, leveraged deep OTM puts, wins on every metric. Weekly rebalancing pushes Sharpe to 2.0. Macro signals are useless for timing."
 [taxonomies]
 keywords=["options", "tail hedging", "Spitznagel", "AQR", "volatility", "SPY", "backtesting"]
 [extra]
@@ -254,10 +254,10 @@ The single best configuration: DTE 90 to 180, delta (-0.15, -0.05), exit at DTE 
 | Frequency | Annual % | Excess % | Max DD % | Vol % | Sharpe |
 |-----------|:--------:|:--------:|:--------:|:-----:|:------:|
 | Monthly | 13.79 | +2.75 | -48.1 | 17.7 | 0.552 |
-| Biweekly | 25.63 | +14.59 | -39.2 | 18.1 | 1.196 |
-| Weekly | 41.72 | +30.67 | -30.8 | 22.4 | 1.685 |
+| Biweekly | 24.67 | +13.62 | -44.4 | 18.6 | 1.110 |
+| Weekly | 41.72 | +30.67 | -38.4 | 19.0 | 1.987 |
 
-Weekly rebalancing at 0.5% budget produces 41.72%/yr with a Sharpe of 1.685, versus 13.79%/yr and 0.552 for monthly. The max drawdown improves from -48.1% to -30.8%. These are backtest gross figures and should be interpreted as sensitivity to rebalance frequency, not guaranteed implementable live performance. With monthly rolls, there are gaps in coverage as puts decay (they lose value as time passes, a phenomenon called **theta decay**). Weekly rolls keep the hedge closer to full strength at all times.
+Weekly rebalancing at 0.5% budget produces 41.72%/yr with a Sharpe of 1.987, versus 13.79%/yr and 0.552 for monthly. The max drawdown improves from -48.1% to -38.4%. These are backtest gross figures and should be interpreted as sensitivity to rebalance frequency, not guaranteed implementable live performance. With monthly rolls, there are gaps in coverage as puts decay (they lose value as time passes, a phenomenon called **theta decay**). Weekly rolls keep the hedge closer to full strength at all times.
 
 The practical tradeoff is transaction costs. Weekly rolling means 52 trades per year versus 12. At realistic bid/ask spreads for deep OTM puts, the transaction cost drag is roughly 0.3% to 0.8% per year. Even after costs, weekly rebalancing likely outperforms monthly.
 
