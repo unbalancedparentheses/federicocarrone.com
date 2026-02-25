@@ -22,6 +22,7 @@ TMDB_POSTERS = {
     "network.jpg": "/qZomlHsaALUtkFeMDwdYmwS2Pbo.jpg",
     "the-social-network.jpg": "/n0ybibhJtQ5icDqTp8eRytcIHJx.jpg",
     "ex-machina.jpg": "/dmJW8IAKHKxFNiUnoDR7JfsK7Rp.jpg",
+    "a-knight-of-the-seven-kingdoms.jpg": "/k8yARbD9iYn2nRX2HvsopfKDN2r.jpg",
 }
 
 # Open Library book covers (by ISBN)
