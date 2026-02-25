@@ -19,6 +19,8 @@ The problem is that we keep using tools designed for thin-tailed worlds. **Value
 
 I built [fatcrash](https://github.com/unbalancedparentheses/fatcrash), a Rust+Python toolkit with 13 methods, to test whether fat-tail statistical methods can detect crashes before they happen. The performance-critical math (fitting, simulation, all rolling estimators) runs in Rust via PyO3; everything else (data, viz, CLI) is Python.
 
+**Disclaimer:** This article is for educational and research purposes only. Nothing here constitutes financial advice, trading recommendations, or an invitation to buy or sell any asset. The detection rates reported are retrospective, based on labeled historical events, and should not be interpreted as predictive accuracy for future markets. Always consult a qualified financial advisor before making investment decisions.
+
 <!-- more -->
 
 ## What are fat tails?
@@ -43,7 +45,7 @@ These methods look for structural patterns in prices, not statistics of returns.
 
 The **Log-Periodic Power Law Singularity** model takes a fundamentally different approach from statistical methods. Instead of measuring properties of returns, it detects a specific pattern in prices: **the bubble signature**.
 
-The theory, developed by [Didier Sornette](https://en.wikipedia.org/wiki/Didier_Sornette) at ETH Zurich and described in his book [*Why Stock Markets Crash*](https://press.princeton.edu/books/paperback/9780691175959/why-stock-markets-crash): during a bubble, prices follow super-exponential growth decorated with accelerating oscillations that converge toward a **critical time** $t_c$, the most likely crash date. Think of it like a wine glass vibrating at increasing frequency before it shatters.
+The theory, developed by [Didier Sornette](https://en.wikipedia.org/wiki/Didier_Sornette) at ETH Zurich and described in his book [*Why Stock Markets Crash*](https://press.princeton.edu/books/paperback/9780691175959/why-stock-markets-crash), proposes that during a bubble, prices follow super-exponential growth decorated with accelerating oscillations that converge toward a **critical time** $t_c$, the most likely crash date. Think of it like a wine glass vibrating at increasing frequency before it shatters.
 
 $$\ln p(t) = A + B(t_c - t)^m + C(t_c - t)^m \cos(\omega \ln(t_c - t) + \phi)$$
 
@@ -262,13 +264,13 @@ The 82% detection rate puts DFA between LPPLS (100%, but with false positives) a
 
 ### Combined detector
 
-The 13 methods fall into four independent categories: bubble detection (LPPLS, GSADF), tail estimation (Hill, Pickands, DEH, QQ, Max-to-Sum, Taleb Kappa, Max-Stability Kappa, GPD VaR), regime detection (DFA, Hurst, Spectral), and structural (multiscale agreement). When three or more categories independently signal elevated risk, the combined detector applies a bonus to the crash probability.
+The 13 methods fall into three independent categories: bubble detection (LPPLS, GSADF), tail estimation (Hill, Pickands, DEH, QQ, Max-to-Sum, Taleb Kappa, Max-Stability Kappa, GPD VaR), and regime detection (DFA, Hurst, Spectral). When all three categories independently signal elevated risk, the combined detector applies a bonus to the crash probability.
 
 | | Small (<15%) | Medium (15-30%) | Major (>30%) | Overall |
 |--|:---:|:---:|:---:|:---:|
 | Combined (agreement bonus) | 64% | 94% | 75% | **79%** |
 
-The combined detector reaches 79% overall, with 94% on medium-sized drawdowns. The agreement requirement filters out most of LPPLS's false positives while retaining most of its true positives. The gap between small (64%) and medium/major (94%/75%) drawdowns reflects the fact that small corrections often happen without prior tail thickening or regime change. They are genuine surprises, and no method should be expected to predict all of them. A stricter production evaluation should report precision, false-positive rate per year, and detection lead time under fixed thresholds.
+The combined detector reaches 79% overall, with 94% on medium-sized drawdowns. The agreement requirement filters out most of LPPLS's false positives while retaining most of its true positives. The gap between small (64%) and medium/major (94%/75%) drawdowns reflects the fact that small corrections often happen without prior tail thickening or regime change. They are genuine surprises, and no method should be expected to predict all of them.
 
 ## Long timescales
 
@@ -310,9 +312,9 @@ We ran Hill, Kappa, Taleb Kappa, GPD, GEV, and LPPLS on 25 currency pairs from F
 | GBP/USD | 13,790 | 4.13 | 0.53 | 0.00 | 0.17 | 7.8% | 0.03 | bubble |
 | EUR/USD | 6,769 | 4.88 | 0.62 | 0.29 | -0.05 | 3.4% | 0.02 | bubble |
 
-All 25 pairs show fat tails. Every kappa ratio is below 1 (below the Gaussian benchmark). GEV shape parameter $\xi > 0$ for nearly all pairs, confirming Frechet-type fat tails. LPPLS detected bubble signatures in 14 of 25 pairs. VaR 99% is reported as a one-day loss as a percentage of price.
+All 25 pairs show fat tails (only 10 are shown above). Every kappa ratio is below 1 (below the Gaussian benchmark). GEV shape parameter $\xi > 0$ for nearly all pairs, confirming Frechet-type fat tails. LPPLS detected bubble signatures in 14 of 25 pairs. VaR 99% is reported as a one-day log-return loss.
 
-Venezuela (VEF/USD) is the extreme case: $\alpha = 1.20$ with a 99% VaR of 253.7%. On the worst 1% of days, you'd lose more than 2.5x your position.
+Venezuela (VEF/USD) is the extreme case: $\alpha = 1.20$ with a 99% VaR of 253.7%. On the worst 1% of days, the log-return loss exceeded 2.5 times the currency's value — a reflection of the hyperinflationary collapse of the bolívar.
 
 ### 500 years, 138 countries
 
@@ -329,6 +331,8 @@ Results:
 **71% of countries have exchange rate distributions with infinite variance.** The median $\alpha$ across all 138 countries is 1.57. GEV confirms this: 81% of countries show Frechet-type (fat) tails with median $\xi = 0.76$.
 
 The most extreme cases:
+
+Returns in this table are log-returns, which can exceed -100% or +100%. A log-return of -2,748% means the currency lost virtually all its value (the price ratio $e^{-27.48} \approx 0$). This convention is standard in fat-tail analysis because log-returns are additive across time periods.
 
 | Country | Years of data | Hill $\alpha$ | Taleb $\kappa$ | Worst year | Best year |
 |---------|:---:|:---:|:---:|:---:|:---:|
@@ -393,7 +397,7 @@ Germany has 494 years of inflation data with $\alpha = 0.57$. Its maximum annual
 
 4. **Max-stability kappa is the best tail-based method (49%).** More robust than Hill because it benchmarks against Gaussian rather than estimating a single parameter. Taleb's kappa (33%) is weaker for short-term crash detection but excels at characterizing long-term tail regimes: it saturates at 1.0 for countries with extreme tails like Germany, Argentina, and Austria.
 
-5. **The combined detector reaches 79%.** When bubble, tail, and regime methods independently agree, the signal is reliable. The agreement requirement filters most of LPPLS's false positives while preserving 94% detection on medium-sized drawdowns. No single method is sufficient, but 13 methods organized into four independent categories provide practical crash detection.
+5. **The combined detector reaches 79%.** When bubble, tail, and regime methods independently agree, the signal is reliable. The agreement requirement filters most of LPPLS's false positives while preserving 94% detection on medium-sized drawdowns. No single method is sufficient, but 13 methods organized into three independent categories provide practical crash detection. A stricter production evaluation should report precision, false-positive rate per year, and detection lead time under fixed thresholds.
 
 6. **Standard risk models are wrong for most countries.** [Modern Portfolio Theory](https://en.wikipedia.org/wiki/Modern_portfolio_theory), [CAPM](https://en.wikipedia.org/wiki/Capital_asset_pricing_model), [Black-Scholes](https://en.wikipedia.org/wiki/Black%E2%80%93Scholes_model): all assume finite variance. For 71% of the world's currencies, this assumption is empirically false. The math doesn't just give wrong answers; it gives answers to the wrong question.
 
