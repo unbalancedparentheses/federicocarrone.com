@@ -61,6 +61,9 @@ document.addEventListener('DOMContentLoaded', function() {
           btn.textContent = 'Copy link';
           btn.removeAttribute('data-copied');
         }, 2000);
+      }).catch(function() {
+        btn.textContent = 'Failed';
+        setTimeout(function() { btn.textContent = 'Copy link'; }, 2000);
       });
     });
   });

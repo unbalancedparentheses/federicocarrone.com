@@ -97,17 +97,16 @@ def main():
         print("Warning: Could not download thumbnail")
 
     date_str = datetime.now().strftime("%b %Y")
+    toml_title = title.replace('\\', '\\\\').replace('"', '\\"')
     print()
-    print("HTML snippet:")
+    print("TOML snippet (add to data/listening.toml):")
     print()
-    snippet = f'''  <div class="listening-item">
-    <a href="https://youtube.com/watch?v={video_id}"><img src="/images/listening/{filename}" alt="{html.escape(title)}" loading="lazy" decoding="async"></a>
-    <div class="content">
-      <a class="title" href="https://youtube.com/watch?v={video_id}">{html.escape(title)}</a>
-      <span class="date">{date_str}</span>
-    </div>
-  </div>'''
-    print(snippet)
+    print(f'[[sections.items]]')
+    print(f'title = "{toml_title}"')
+    print(f'url = "https://youtube.com/watch?v={video_id}"')
+    print(f'image = "/images/listening/{filename}"')
+    print(f'alt = "{toml_title}"')
+    print(f'date = "{date_str}"')
 
 if __name__ == '__main__':
     main()

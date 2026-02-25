@@ -34,6 +34,11 @@ jobs:
           nix develop --command sh -c 'for f in static/js/*.js; do node --check "$f"; done'
           nix develop --command zola check --skip-external-links
 
+      - name: Run site validation
+        run: |
+          nix develop --command python3 scripts/generate_collections.py
+          nix develop --command python3 scripts/test_site.py
+
       - name: Build CSS
         run: nix develop --command lightningcss static/style/*.css --minify --output-dir static/style/min/
 

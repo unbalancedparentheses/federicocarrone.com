@@ -28,7 +28,10 @@ def parse_frontmatter(text):
     """Extract TOML frontmatter and body from a markdown file."""
     if not text.startswith("+++"):
         return {}, text
-    end = text.index("+++", 3)
+    try:
+        end = text.index("+++", 3)
+    except ValueError:
+        return {}, text
     fm_text = text[3:end].strip()
     body = text[end + 3:].strip()
     meta = {}
