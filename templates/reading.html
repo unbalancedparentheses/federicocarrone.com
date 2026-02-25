@@ -36,7 +36,7 @@
         <div class="reading-item">
           <img src="{{ item.image }}" alt="{{ item.alt }}" loading="lazy" decoding="async">
           <div class="reading-content">
-            <h3>{{ item.title }}{% if item.author %} by {{ item.author }}{% endif %}</h3>
+            <h3>{{ item.title }}{% if item.author %} by {{ item.author }}{% endif %}{% if item.rating %} <span class="rating">{{ item.rating }}</span>{% endif %}</h3>
             <p>{{ item.description }}</p>
           </div>
         </div>
