@@ -23,6 +23,14 @@ TMDB_POSTERS = {
     "the-social-network.jpg": "/n0ybibhJtQ5icDqTp8eRytcIHJx.jpg",
     "ex-machina.jpg": "/dmJW8IAKHKxFNiUnoDR7JfsK7Rp.jpg",
     "a-knight-of-the-seven-kingdoms.jpg": "/k8yARbD9iYn2nRX2HvsopfKDN2r.jpg",
+    "mutafukaz.jpg": "/oSMIKsznGYzGfdl611kgEJF889.jpg",
+    "tekkonkinkreet.jpg": "/e2x1YDuZPpQiaQS25Ego7xMZYOI.jpg",
+    "samurai-champloo.jpg": "/lYpHeSm7BcUxAbBx1ucuEH7oGAe.jpg",
+    "dandadan.jpg": "/6qfZAOEUFIrbUH3JvePclx1nXzz.jpg",
+    "delicious-in-dungeon.jpg": "/9t3DYdGxK3i4WRzKvIZwJd4kBnr.jpg",
+    "common-side-effects.jpg": "/a8X5XXP49DHrySTXJMUIN5HI1Wz.jpg",
+    "scavengers-reign.jpg": "/bFlVZV8TQbs8hcIY7PVYonYFMgK.jpg",
+    "arco.jpg": "/ipE3XiHqbSQm3HS0tJ09CDaJ2Fs.jpg",
 }
 
 # Open Library book covers (by ISBN)
