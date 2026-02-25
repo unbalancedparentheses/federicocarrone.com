@@ -264,7 +264,7 @@ The 82% detection rate puts DFA between LPPLS (100%, but with false positives) a
 
 ### Combined detector
 
-The 13 methods fall into three independent categories: bubble detection (LPPLS, GSADF), tail estimation (Hill, Pickands, DEH, QQ, Max-to-Sum, Taleb Kappa, Max-Stability Kappa, GPD VaR), and regime detection (DFA, Hurst, Spectral). When all three categories independently signal elevated risk, the combined detector applies a bonus to the crash probability.
+The 13 methods are grouped into four independent categories: bubble detection (LPPLS, GSADF), tail estimation (Hill, Pickands, DEH, QQ, Max-to-Sum, Taleb Kappa, Max-Stability Kappa, GPD VaR), regime detection (DFA, Hurst, Spectral), and structure (multiscale agreement across daily, 3-day, and weekly frequencies, plus LPPLS critical time proximity). When three or more categories independently signal elevated risk, the combined detector applies a +15% bonus to the crash probability.
 
 | | Small (<15%) | Medium (15-30%) | Major (>30%) | Overall |
 |--|:---:|:---:|:---:|:---:|
@@ -297,28 +297,30 @@ Every decade shows fat tails. In our labeling, all six GBP/USD crisis events wer
 
 ### All methods on daily forex (1971-2025)
 
-We ran Hill, Kappa, Taleb Kappa, GPD, GEV, and LPPLS on 25 currency pairs from FRED daily data:
+We ran all 13 methods on 12 currency pairs from FRED daily data. The table shows the key estimators from each category — tail (Hill, QQ, DEH), regime (Hurst, DFA), and bubble (GSADF):
 
-| Pair | N days | Hill $\alpha$ | $\kappa$/bench | Taleb $\kappa$ | GPD $\xi$ | VaR 99% | GEV $\xi$ | LPPLS |
-|------|:------:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
-| VEF/USD | 6,511 | 1.20 | 0.28 | — | -0.46 | 253.7% | 1.00 | bubble |
-| HKD/USD | 11,290 | 1.73 | 0.18 | — | 0.56 | 26.3% | 1.00 | bubble |
-| KRW/USD | 11,176 | 1.90 | 0.29 | 0.28 | -0.37 | 4.3% | 0.37 | bubble |
-| MXN/USD | 8,058 | 2.04 | 0.36 | 0.26 | -0.34 | 4.6% | 0.28 | bubble |
-| AUD/USD | 13,783 | 2.58 | 0.46 | 0.37 | -0.37 | 4.2% | 0.15 | bubble |
-| INR/USD | 13,282 | 2.62 | 0.40 | 0.38 | 0.22 | 10.4% | 0.28 | bubble |
-| BRL/USD | 7,773 | 2.80 | 0.63 | 0.44 | 0.39 | 30.2% | 0.11 | bubble |
-| CAD/USD | 13,796 | 3.84 | 0.52 | 0.00 | 0.20 | 6.0% | 0.16 | bubble |
-| GBP/USD | 13,790 | 4.13 | 0.53 | 0.00 | 0.17 | 7.8% | 0.03 | bubble |
-| EUR/USD | 6,769 | 4.88 | 0.62 | 0.29 | -0.05 | 3.4% | 0.02 | bubble |
+| Pair | Hill $\alpha$ | QQ $\alpha$ | DEH $\gamma$ | Hurst $H$ | DFA $\alpha$ | GSADF |
+|------|:---:|:---:|:---:|:---:|:---:|:---:|
+| KRW/USD | 1.90 | 1.93 | 0.44 | 0.67 | 0.60 | bubble |
+| MXN/USD | 2.04 | 1.98 | 0.44 | 0.56 | 0.57 | bubble |
+| AUD/USD | 2.58 | 2.30 | 0.44 | 0.56 | 0.56 | bubble |
+| INR/USD | 2.62 | 2.56 | 0.34 | 0.57 | 0.58 | bubble |
+| CNY/USD | 2.79 | 1.70 | 0.69 | 0.59 | 0.71 | bubble |
+| BRL/USD | 2.80 | 3.12 | 0.15 | 0.56 | 0.58 | bubble |
+| NZD/USD | 2.89 | 2.46 | 0.44 | 0.57 | 0.56 | — |
+| CAD/USD | 3.84 | 3.58 | 0.27 | 0.57 | 0.53 | bubble |
+| CHF/USD | 3.81 | 3.59 | 0.28 | 0.57 | 0.54 | — |
+| JPY/USD | 3.94 | 4.02 | 0.18 | 0.58 | 0.58 | bubble |
+| GBP/USD | 4.13 | 4.11 | 0.19 | 0.58 | 0.55 | bubble |
+| EUR/USD | 4.88 | 4.90 | 0.12 | 0.56 | 0.54 | — |
 
-All 25 pairs show fat tails (only 10 are shown above). Every kappa ratio is below 1 (below the Gaussian benchmark). GEV shape parameter $\xi > 0$ for nearly all pairs, confirming Frechet-type fat tails. LPPLS detected bubble signatures in 14 of 25 pairs. VaR 99% is reported as a one-day log-return loss.
+All 12 pairs show fat tails: DEH $\gamma > 0$ for 12/12, and two independent tail index estimators converge (mean Hill $\alpha$ = 3.19, mean QQ $\alpha$ = 3.02). All 12 show persistent dynamics: Hurst $H > 0.55$ and DFA $\alpha > 0.5$ for every pair. GSADF detected explosive episodes in 9 of 12 pairs.
 
-Venezuela (VEF/USD) is the extreme case: $\alpha = 1.20$ with a 99% VaR of 253.7%. On the worst 1% of days, the log-return loss exceeded 2.5 times the currency's value — a reflection of the hyperinflationary collapse of the bolívar.
+KRW/USD has the fattest daily tails (Hill $\alpha$ = 1.90, approaching infinite variance). CNY/USD shows the strongest persistence (DFA = 0.71), consistent with managed float dynamics.
 
 ### 500 years, 138 countries
 
-Using the [Clio Infra exchange rate dataset](https://clio-infra.eu/) (1500-2013), we ran Hill, Kappa, Taleb Kappa, and GEV on every country with 50+ years of data.
+Using the [Clio Infra exchange rate dataset](https://clio-infra.eu/) (1500-2013), we ran all tail and regime methods on every country with 50+ years of data.
 
 Results:
 
@@ -348,6 +350,24 @@ Returns in this table are log-returns, which can exceed -100% or +100%. A log-re
 | Argentina | 102 | 1.28 | 1.00 | -2,748% | +388% |
 
 Germany's -2,748% in a single year is the Weimar hyperinflation. Brazil's -3,536% reflects the cruzeiro collapse. These aren't outliers. They're exactly what a distribution with $\alpha < 1$ predicts.
+
+Running all methods on the top 30 countries by data length confirms that fat tails and persistence go hand in hand:
+
+| Country | Years | Hill $\alpha$ | Hurst $H$ | Taleb $\kappa$ | Verdict |
+|---------|:---:|:---:|:---:|:---:|---------|
+| Germany | 153 | 0.52 | 0.56 | 1.00 | extreme, persistent |
+| Austria | 104 | 0.63 | 0.61 | 1.00 | extreme, persistent |
+| Belgium | 114 | 0.89 | 0.64 | 0.86 | extreme, persistent |
+| Finland | 100 | 0.94 | 0.58 | 0.43 | extreme, persistent |
+| Italy | 95 | 0.77 | 0.80 | 0.95 | extreme, persistent |
+| Portugal | 88 | 0.98 | 0.85 | 1.00 | extreme, persistent |
+| Greece | 87 | 0.77 | 0.76 | 0.81 | extreme, persistent |
+| Argentina | 102 | 1.28 | 0.71 | 1.00 | extreme, persistent |
+| Mexico | 113 | 1.06 | 0.70 | 0.92 | extreme, persistent |
+| UK | 223 | 2.42 | 0.47 | 0.04 | fat-tailed |
+| Canada | 100 | 3.70 | 0.50 | 0.00 | fat-tailed |
+
+Of the top 30 countries, 19 have $\alpha < 2$ (infinite variance), 25 have Hurst $H > 0.5$ (persistent dynamics), and 28 have QQ $\alpha < 4$ (heavy tails confirmed by multiple estimators). Germany, Austria, Argentina, and Portugal saturate at Taleb $\kappa = 1.0$ — Cauchy-like behavior where the CLT does not operate at any practical sample size. Italy ($H$ = 0.80) and Portugal ($H$ = 0.85) show the strongest persistence over century-scale data.
 
 #### Century-by-century: United Kingdom (1789-2013)
 
@@ -397,7 +417,7 @@ Germany has 494 years of inflation data with $\alpha = 0.57$. Its maximum annual
 
 4. **Max-stability kappa is the best tail-based method (49%).** More robust than Hill because it benchmarks against Gaussian rather than estimating a single parameter. Taleb's kappa (33%) is weaker for short-term crash detection but excels at characterizing long-term tail regimes: it saturates at 1.0 for countries with extreme tails like Germany, Argentina, and Austria.
 
-5. **The combined detector reaches 79%.** When bubble, tail, and regime methods independently agree, the signal is reliable. The agreement requirement filters most of LPPLS's false positives while preserving 94% detection on medium-sized drawdowns. No single method is sufficient, but 13 methods organized into three independent categories provide practical crash detection. A stricter production evaluation should report precision, false-positive rate per year, and detection lead time under fixed thresholds.
+5. **The combined detector reaches 79%.** When bubble, tail, and regime methods independently agree, the signal is reliable. The agreement requirement filters most of LPPLS's false positives while preserving 94% detection on medium-sized drawdowns. No single method is sufficient, but 13 methods organized into four independent categories provide practical crash detection. A stricter production evaluation should report precision, false-positive rate per year, and detection lead time under fixed thresholds.
 
 6. **Standard risk models are wrong for most countries.** [Modern Portfolio Theory](https://en.wikipedia.org/wiki/Modern_portfolio_theory), [CAPM](https://en.wikipedia.org/wiki/Capital_asset_pricing_model), [Black-Scholes](https://en.wikipedia.org/wiki/Black%E2%80%93Scholes_model): all assume finite variance. For 71% of the world's currencies, this assumption is empirically false. The math doesn't just give wrong answers; it gives answers to the wrong question.
 
