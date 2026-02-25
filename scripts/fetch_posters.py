@@ -60,7 +60,7 @@ def download_poster(filename, poster_path):
             else:
                 print(f"  ✗ Not an image")
                 return False
-    except Exception as e:
+    except (OSError, ValueError) as e:
         print(f"  ✗ Error: {e}")
         return False
 

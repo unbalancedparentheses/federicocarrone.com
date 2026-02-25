@@ -81,7 +81,7 @@ def fetch_json(url: str) -> dict | None:
             if resp.status != 200:
                 return None
             return json.loads(resp.read().decode("utf-8"))
-    except Exception:
+    except (OSError, ValueError):
         return None
 
 
@@ -96,7 +96,7 @@ def fetch_bytes(url: str) -> tuple[bytes, str] | tuple[None, None]:
                 return None, None
             content_type = resp.headers.get("Content-Type", "").split(";")[0].strip()
             return data, content_type
-    except Exception:
+    except (OSError, ValueError):
         return None, None
 
 

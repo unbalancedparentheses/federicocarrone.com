@@ -109,7 +109,6 @@
   {%- endif %}
 
   {# JSON-LD structured data for articles #}
-  {% set first_component = page.components | default(value = []) | first %}
   {% if first_component == "articles" or first_component == "series" %}
   <script type="application/ld+json">
   {

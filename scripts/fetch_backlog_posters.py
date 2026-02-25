@@ -82,7 +82,7 @@ def download(url, filename):
             else:
                 print(f"  ✗ Not an image ({len(data)} bytes)")
                 return False
-    except Exception as e:
+    except (OSError, ValueError) as e:
         print(f"  ✗ Error: {e}")
         return False
 

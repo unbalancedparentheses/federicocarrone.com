@@ -64,7 +64,7 @@ def download_thumbnail(video_id, filename):
                     with open(dest, 'wb') as f:
                         f.write(data)
                     return True
-        except Exception:
+        except (OSError, ValueError):
             continue
     return False
 
