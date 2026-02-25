@@ -72,8 +72,8 @@ Doubling volatility quadruples the drain. This means that large drawdowns are di
 
 On SPY (2008 to 2025):
 - Arithmetic mean ($\mu$): 12.50%/yr
-- Geometric mean ($G$): 11.11%/yr
-- Variance drain ($\frac{\sigma^2}{2}$): 1.39%/yr
+- Geometric mean ($G$): 11.07%/yr
+- Variance drain ($\frac{\sigma^2}{2}$): 1.43%/yr
 - Peak rolling drain during the 2008 crisis: 10.5%/yr
 
 **Spitznagel's thesis is about this second term.** If puts reduce portfolio variance by cutting off the worst drawdowns, the reduction in $\frac{\sigma^2}{2}$ can exceed the premium paid. A put costs money on average (it hurts $\mu$, the first moment). But by truncating the worst losses, it reduces the quadratic drag on the portfolio (it helps $\frac{\sigma^2}{2}$, the second moment). The net effect on compound growth $G$ can be positive because the variance drain grows with the *square* of the loss. Preventing a few large drawdowns saves more in compounding terms than the cumulative premium costs.
@@ -148,7 +148,7 @@ A note on terminology: **"deep OTM"** means the put's strike price is far below 
 
 | Config | Annual Return | Excess vs SPY | Max Drawdown |
 |--------|:------------:|:-------------:|:------------:|
-| SPY only | +11.11% | | -51.9% |
+| SPY only | +11.05% | | -51.9% |
 | 99.9% SPY + 0.1% deep OTM | +10.27% | -0.78% | -52.1% |
 | 99.5% SPY + 0.5% deep OTM | +7.07% | -3.98% | -51.7% |
 | 99% SPY + 1% deep OTM | +3.15% | -7.90% | -50.8% |
@@ -160,7 +160,7 @@ Every configuration underperforms. Performance degrades as the put allocation in
 
 | Config | Annual Return | Excess vs SPY | Max Drawdown |
 |--------|:------------:|:-------------:|:------------:|
-| 100% SPY (baseline) | +11.11% | | -51.9% |
+| 100% SPY (baseline) | +11.05% | | -51.9% |
 | 100% SPY + 0.05% deep OTM | +11.37% | +0.32% | -51.6% |
 | 100% SPY + 0.1% deep OTM | +11.63% | +0.58% | -51.4% |
 | 100% SPY + 0.2% deep OTM | +12.14% | +1.09% | -50.7% |
@@ -189,7 +189,7 @@ The following table shows the full picture. **Sharpe ratio** measures risk-adjus
 
 | Strategy | Budget %/yr | Leverage | Annual % | Excess % | Return per 1% Budget | Max DD % | Vol % | Sharpe |
 |----------|:----------:|:--------:|:--------:|:--------:|:-------------------:|:--------:|:-----:|:------:|
-| 100% SPY (baseline) | 0.00 | 1.000x | 11.11 | +0.00 | | -51.9 | 20.0 | 0.356 |
+| 100% SPY (baseline) | 0.00 | 1.000x | 11.05 | +0.00 | | -51.9 | 20.0 | 0.353 |
 | + 0.05% deep OTM | 0.05 | 1.001x | 11.37 | +0.32 | 6.5 | -51.6 | 19.7 | 0.374 |
 | + 0.1% deep OTM | 0.10 | 1.001x | 11.63 | +0.58 | 5.8 | -51.4 | 19.4 | 0.393 |
 | + 0.2% deep OTM | 0.20 | 1.002x | 12.14 | +1.09 | 5.5 | -50.7 | 18.9 | 0.430 |
