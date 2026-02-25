@@ -787,12 +787,47 @@ footer {
   }
 }
 
-/* Discuss on X */
-.discuss-on-x {
+/* Share bar */
+.share-bar {
+  display: flex;
+  align-items: center;
+  gap: var(--space);
   margin-block: var(--space-large);
-  text-align: center;
+  padding-block: var(--space);
+  border-block: var(--border-width) var(--border-color) solid;
+  font-size: 0.9rem;
+}
+
+.share-label {
   color: var(--color-light-darker);
-  font-style: italic;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  font-size: 0.8rem;
+}
+
+.share-bar a,
+.share-bar button {
+  color: var(--color-dark);
+  text-decoration: none;
+  padding: 0.3em 0.7em;
+  border: var(--border-width) var(--border-color) solid;
+  border-radius: 4px;
+  background: transparent;
+  font: inherit;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: border-color 0.2s, color 0.2s;
+}
+
+.share-bar a:hover,
+.share-bar button:hover {
+  color: var(--color-accent);
+  border-color: var(--color-accent);
+}
+
+.share-copy[data-copied] {
+  color: var(--color-accent);
+  border-color: var(--color-accent);
 }
 
 /* Related articles */
@@ -1104,6 +1139,18 @@ article {
     padding: var(--space);
     outline: var(--border-width) var(--color-accent) dotted;
   }
+}
+
+.footnote-back {
+  text-decoration: none;
+  font-size: 0.85em;
+  color: var(--color-light-darker);
+}
+
+.footnote-reference:target {
+  outline: var(--border-width) var(--color-accent) dotted;
+  outline-offset: 2px;
+  border-radius: 2px;
 }
 
 /* Table of Contents */
@@ -2322,4 +2369,53 @@ figure.article-header-image {
   border-color: var(--color-accent);
   color: var(--color-accent);
   box-shadow: 0 0 10px var(--glow-accent-subtle);
+}
+
+/* Print */
+@media print {
+  #menu,
+  footer,
+  .reading-progress,
+  .share-bar,
+  .newsletter,
+  .related-articles,
+  .previous-next-episodes,
+  .breadcrumbs,
+  .toc,
+  .talk-nav,
+  .theme-toggle,
+  .edit-link {
+    display: none !important;
+  }
+
+  body {
+    font-size: 11pt;
+    color: #000;
+    background: #fff;
+  }
+
+  main {
+    display: block;
+    max-width: 100%;
+    padding: 0;
+    margin: 0;
+  }
+
+  a {
+    color: #000;
+    text-decoration: underline;
+  }
+
+  article img {
+    max-width: 100%;
+    break-inside: avoid;
+  }
+
+  h1, h2, h3 {
+    break-after: avoid;
+  }
+
+  pre, blockquote, figure {
+    break-inside: avoid;
+  }
 }

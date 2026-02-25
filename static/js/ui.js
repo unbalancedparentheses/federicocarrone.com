@@ -25,4 +25,43 @@ document.addEventListener('DOMContentLoaded', function() {
   document.querySelectorAll('.watching-gallery img, .reading-gallery img').forEach(function(img) {
     img.loading = 'lazy';
   });
+
+  // Footnote back-references
+  document.querySelectorAll('.footnote-reference a').forEach(function(ref) {
+    var href = ref.getAttribute('href');
+    if (!href) return;
+    var id = href.replace('#', '');
+    var def = document.getElementById(id);
+    if (!def) return;
+    // Give the reference an id so we can link back
+    var backId = 'back-' + id;
+    ref.closest('.footnote-reference').id = backId;
+    // Add back-arrow to the footnote definition
+    var backLink = document.createElement('a');
+    backLink.href = '#' + backId;
+    backLink.className = 'footnote-back';
+    backLink.setAttribute('aria-label', 'Back to text');
+    backLink.textContent = '\u00A0\u21A9';
+    var lastP = def.querySelector('p:last-of-type');
+    if (lastP) {
+      lastP.appendChild(backLink);
+    } else {
+      def.appendChild(backLink);
+    }
+  });
+
+  // Share bar: copy link button
+  document.querySelectorAll('.share-copy').forEach(function(btn) {
+    btn.addEventListener('click', function() {
+      var url = this.getAttribute('data-url');
+      navigator.clipboard.writeText(url).then(function() {
+        btn.textContent = 'Copied!';
+        btn.setAttribute('data-copied', '');
+        setTimeout(function() {
+          btn.textContent = 'Copy link';
+          btn.removeAttribute('data-copied');
+        }, 2000);
+      });
+    });
+  });
 });

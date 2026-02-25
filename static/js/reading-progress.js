@@ -40,4 +40,22 @@ document.addEventListener('DOMContentLoaded', function() {
   window.addEventListener('scroll', onScroll, { passive: true });
   window.addEventListener('resize', updateProgress, { passive: true });
   updateProgress();
+
+  // Save and restore scroll position for articles
+  var path = window.location.pathname;
+  var key = 'scroll:' + path;
+  var saved = sessionStorage.getItem(key);
+  if (saved) {
+    window.scrollTo(0, parseInt(saved, 10));
+  }
+  var saveTicking = false;
+  window.addEventListener('scroll', function() {
+    if (!saveTicking) {
+      requestAnimationFrame(function() {
+        sessionStorage.setItem(key, window.scrollY);
+        saveTicking = false;
+      });
+      saveTicking = true;
+    }
+  }, { passive: true });
 });
