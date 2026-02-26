@@ -52,7 +52,7 @@ p, h1, h2, h3, h4, h5, h6 {
   --border-color: var(--color-dark-lighter);
 
   --text-size: 1.125rem;
-  --text-line-height: 1.45;
+  --text-line-height: 1.55;
 }
 
 body {
@@ -918,6 +918,16 @@ article {
         min-width: fit-content;
       }
     }
+  }
+}
+
+/* Numbered section headings in articles and series episodes */
+:is(.article, .series-episode) {
+  counter-reset: section;
+
+  > h2:not(.separator)::before {
+    counter-increment: section;
+    content: counter(section) ". ";
   }
 }
 
