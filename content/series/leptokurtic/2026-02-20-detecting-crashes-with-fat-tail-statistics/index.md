@@ -1,7 +1,7 @@
 +++
 title = "Detecting Crashes with Fat-Tail Statistics"
 date = "2026-02-20"
-description = "We built fatcrash, a Rust+Python toolkit with 13 crash detection methods: LPPLS, DFA, EVT, Hill, Kappa, Hurst, GSADF, and more. Tested on 39 drawdowns across BTC, SPY, Gold, and 54 years of forex. DFA detects 82% of crashes. The combined detector reaches 79%."
+description = "We built fatcrash, a Rust+Python toolkit with 17 crash detection methods: LPPLS, DFA, EVT, Hill, Kappa, Hurst, GSADF, and 4 neural network methods. Tested on 39 drawdowns across BTC, SPY, Gold, and 54 years of forex with honest precision/recall/F1 metrics."
 [taxonomies]
 keywords=["fat tails", "crash detection", "LPPLS", "extreme value theory", "DFA", "Hurst", "Taleb", "Sornette", "bitcoin", "finance", "rust"]
 [extra]
@@ -17,7 +17,7 @@ Financial markets don't follow normal distributions. This isn't a theoretical cu
 
 The problem is that we keep using tools designed for thin-tailed worlds. **Value at Risk** (**VaR**) models that assume normality. Risk metrics that treat the 2008 crash as an "outlier" rather than a regular feature of financial returns.
 
-I built [fatcrash](https://github.com/unbalancedparentheses/fatcrash), a Rust+Python toolkit with 13 methods, to test whether fat-tail statistical methods can detect crashes before they happen. The performance-critical math (fitting, simulation, all rolling estimators) runs in Rust via PyO3; everything else (data, viz, CLI) is Python.
+I built [fatcrash](https://github.com/unbalancedparentheses/fatcrash), a Rust+Python toolkit with 17 methods (13 classical + 4 neural network), to test whether fat-tail statistical methods can detect crashes before they happen. The performance-critical math (fitting, simulation, all rolling estimators) runs in Rust via PyO3; the neural network methods use PyTorch/sklearn; everything else (data, viz, CLI) is Python.
 
 <!-- more -->
 
@@ -59,7 +59,7 @@ Fitting this is computationally expensive. For each candidate $(t_c, m, \omega)$
 
 The **DS LPPLS confidence indicator** fits this model across many overlapping time windows. If a high fraction of windows produce valid bubble fits, confidence is high.
 
-**In practice**: LPPLS had a 100% detection rate across all drawdown sizes. It detects the bubble regime itself (super-exponential growth + oscillations), which precedes both small corrections and major crashes. The downside is a high false positive rate: it frequently detects "bubble signatures" during normal bull markets.
+**In practice**: With the tightened Nielsen (2024) filter (omega [6,13]) and a critical-time proximity constraint, LPPLS achieves 74% recall and 37% precision (F1=50%) across 39 drawdowns. It detects the bubble regime itself (super-exponential growth + oscillations), which precedes both small corrections and major crashes. The LPPLS confidence indicator (multi-window aggregation) reaches 90% recall but 29% precision. The high false positive rate is inherent: LPPLS frequently detects "bubble signatures" during normal bull markets because super-exponential growth patterns are common in trending markets.
 
 ### GSADF: explosive unit roots
 
@@ -69,7 +69,7 @@ GSADF runs backward-expanding [ADF unit root tests](https://en.wikipedia.org/wik
 
 GSADF is complementary to LPPLS. LPPLS detects the specific log-periodic oscillation pattern. GSADF detects any form of explosive growth, regardless of the oscillation structure.
 
-**In practice**: GSADF detected 38% of drawdowns overall, but 59% of medium-sized drawdowns (15-30%). It is more conservative than LPPLS and has fewer false positives.
+**In practice**: GSADF detected 38% of drawdowns overall, but 59% of medium-sized drawdowns (15-30%). It achieves 38% precision, the highest among all methods, because explosive unit root tests are more specific than distributional measures.
 
 ## Regime detection
 
@@ -89,7 +89,7 @@ This formula says: the fluctuation $F$ at scale $n$ (window size) grows as a pow
 
 Before a crash, markets often transition from mean-reverting to persistent dynamics. DFA picks up this regime shift. The key advantage over simpler methods is the **detrending step**: by removing local polynomial trends before measuring fluctuations, DFA separates genuine long-range dependence from spurious correlations caused by local trends.
 
-**In practice**: DFA was the best non-bubble crash detector in our tests (82% overall detection rate). It handles non-stationarity better than Hurst's R/S analysis because the detrending step removes local polynomial trends before measuring fluctuations.
+**In practice**: DFA was the best non-bubble crash detector in our tests (82% recall, 22% precision, F1=34%). It handles non-stationarity better than Hurst's R/S analysis because the detrending step removes local polynomial trends before measuring fluctuations. The low precision reflects the fact that persistent dynamics are common in financial markets even outside crash windows.
 
 ### Hurst exponent: persistence detection
 
@@ -211,54 +211,63 @@ $$\text{ES}_p = \frac{\text{VaR}_p + \sigma - \xi u}{1 - \xi}$$
 
 ## Results on 39 drawdowns
 
-We tested all 13 methods on 39 drawdowns across three assets (BTC, SPY, Gold). A **drawdown** is defined as a peak-to-trough decline in daily close; the pre-crash window is the 6 months before the peak, and the calm window is a 6-month period ending 12 months before the peak. A method "detects" a crash if its signal during the pre-crash window is significantly elevated compared to the calm window.
+We tested all 17 methods on 39 drawdowns across three assets (BTC, SPY, Gold). A **drawdown** is defined as a peak-to-trough decline in daily close; the pre-crash window is the 120 trading days before the peak, and the calm window is a similar period ending well before the peak. A method "detects" a crash if its signal during the pre-crash window is significantly elevated compared to the calm window.
 
-These percentages are recall-style detection rates on labeled events, not full confusion-matrix metrics over all days. In particular, LPPLS can have high false-positive rates in bull markets, so the 100% figure should not be read as standalone trading precision.
+We also test each method on ~150 non-crash windows (50 per asset, sampled at least 180 days from any crash) to measure false positive rates. This gives us precision, recall, and F1 — not just recall.
 
-| Method | Small (<15%) | Medium (15-30%) | Major (>30%) | Overall |
-|--------|:---:|:---:|:---:|:---:|
-| **LPPLS** | **100%** | **100%** | **100%** | **100%** |
-| **DFA** | **86%** | **88%** | **62%** | **82%** |
-| Hurst | 57% | 65% | 50% | 59% |
-| Max-Stability Kappa | 57% | 47% | 38% | 49% |
-| Pickands | 43% | 53% | 50% | 49% |
-| DEH | 43% | 41% | 62% | 46% |
-| GPD VaR | 40% | 55% | 0% | 42% |
-| GSADF | 14% | 59% | 38% | 38% |
-| QQ | 36% | 35% | 50% | 38% |
-| Taleb Kappa | 21% | 35% | 50% | 33% |
-| Max-to-Sum | 36% | 29% | 25% | 31% |
-| Spectral | 21% | 29% | 38% | 28% |
-| Hill | 29% | 29% | 25% | 28% |
+| Method | Precision | Recall | F1 |
+|--------|:---------:|:------:|:--:|
+| **LPPLS** | **37%** | **74%** | **50%** |
+| **LPPLS confidence** | **29%** | **90%** | **43%** |
+| GSADF | 38% | 38% | 38% |
+| **DFA** | **22%** | **82%** | **34%** |
+| Hurst | 19% | 59% | 28% |
+| Pickands | 19% | 49% | 27% |
+| Kappa | 19% | 49% | 27% |
+| DEH | 18% | 46% | 26% |
+| Spectral | 22% | 28% | 25% |
+| Taleb Kappa | 20% | 33% | 25% |
+| QQ | 16% | 38% | 23% |
+| GPD VaR | 12% | 42% | 19% |
+| Max-to-Sum | 12% | 31% | 18% |
+| Hill | 12% | 28% | 16% |
+
+**Precision** = how often a signal is correct (TP/(TP+FP)). **Recall** = how many crashes are caught (TP/(TP+FN)). **F1** = harmonic mean of both.
+
+**Why precision is low for tail/regime methods**: These methods detect distributional regime shifts (tail thickening, persistent dynamics), not crash-specific patterns. They fire in many non-crash periods because fat tails and persistence are pervasive in financial data. This is by design — they measure the distributional regime, not a specific crash. LPPLS and GSADF have higher precision because they detect bubble-specific structure.
+
+Recall by crash size shows that LPPLS confidence catches 93% of small, 94% of medium, and 75% of major crashes. DFA catches 86% of small and 88% of medium crashes.
 
 ### Major known crashes
 
 Testing on four major crashes with pre-crash vs. calm period comparison:
 
-| Crash | Max-Stability Kappa | GPD VaR | LPPLS | Hill |
+| Crash | Kappa | GPD VaR | LPPLS | Hill |
 |-------|:---:|:---:|:---:|:---:|
 | 2017 BTC Bubble | detected | detected | detected | missed |
 | 2021 BTC Crash | detected | detected | detected | missed |
 | 2008 Financial Crisis | detected | detected | detected | detected |
 | COVID Crash 2020 | detected | — | detected | missed |
 
-Max-stability kappa and LPPLS each scored 100% on known major crashes. GPD VaR detected 3 of 4. Hill scored 25%.
+Kappa and LPPLS each detected all four. GPD VaR detected 3 of 4. Hill detected 1 of 4. These are recall numbers — false positive rates are reported in the table above.
 
 ### Why Hill underperforms
 
 Hill measures the tail index of the *return distribution*, but this property changes slowly. A 6-month pre-crash window doesn't necessarily have thinner tails than a 6-month calm window because the calm window might include its own mini-shocks. The Hill estimator is useful for long-term characterization (this asset has $\alpha=3$, that one has $\alpha=4$) but not for short-term prediction.
 
-### Why LPPLS dominates
+### Why LPPLS leads on F1
 
 LPPLS detects *structure*, not statistics. It's looking for a specific pattern: accelerating growth with log-periodic oscillations. This pattern appears before both 10% corrections and 80% crashes. The tail-based methods need to see the tail *thickening*, which requires the crash to already be underway. LPPLS sees the bubble building.
 
-The downside: LPPLS has a high false positive rate. It frequently detects "bubble signatures" during normal bull markets. The solution is combining it with the tail-based methods. If LPPLS says "bubble" and kappa says "tails thickening" and VaR is elevated, the signal is more reliable.
+With the tightened Nielsen (2024) filter (omega restricted to [6,13] instead of the original loose [2,25], plus a critical-time proximity constraint requiring tc to fall within 40% of the window length after the end), LPPLS achieves the best F1 score (50%) by balancing recall (74%) and precision (37%). The LPPLS confidence indicator trades precision (29%) for higher recall (90%) by aggregating across many sub-windows.
+
+The relatively low precision is inherent: LPPLS frequently detects "bubble signatures" during normal bull markets because super-exponential growth patterns are common. The solution is combining it with the tail-based and regime methods. If LPPLS says "bubble" and kappa says "tails thickening" and DFA shows persistent dynamics, the signal is more reliable.
 
 ### Why DFA is the best non-bubble method
 
-DFA detects regime shifts in the correlation structure of returns. Before a crash, markets transition from noisy mean-reverting behavior to strongly persistent trending. This transition is invisible to tail estimators like Hill or kappa, which measure distributional shape. DFA measures temporal dependence. The detrending step gives DFA an edge over Hurst's R/S analysis (82% vs 59%) because raw R/S conflates local trends with long-range dependence. DFA strips out the local trends and measures the residual scaling.
+DFA detects regime shifts in the correlation structure of returns. Before a crash, markets transition from noisy mean-reverting behavior to strongly persistent trending. This transition is invisible to tail estimators like Hill or kappa, which measure distributional shape. DFA measures temporal dependence. The detrending step gives DFA an edge over Hurst's R/S analysis (82% recall vs 59%) because raw R/S conflates local trends with long-range dependence. DFA strips out the local trends and measures the residual scaling.
 
-The 82% detection rate puts DFA between LPPLS (100%, but with false positives) and the tail-based methods (28-49%). DFA is particularly strong on small and medium drawdowns (86% and 88%), where tail-based methods struggle because the distributional shift is subtle.
+DFA's 82% recall is high but its 22% precision means it also fires in many non-crash periods — persistent dynamics are common in financial markets. DFA is particularly strong on small and medium drawdowns (86% and 88% recall), where tail-based methods struggle because the distributional shift is subtle.
 
 ### Combined detector
 
@@ -409,13 +418,13 @@ Germany has 494 years of inflation data with $\alpha = 0.57$. Its maximum annual
 
 1. **Fat tails are universal.** Every asset, every timescale, every country. From daily BTC returns to 500 years of exchange rates. 71% of countries have exchange rate distributions with infinite variance. This isn't an anomaly. It's the default state of financial markets.
 
-2. **LPPLS is the best single crash detector (100%)** because it detects bubble *structure*, not tail *statistics*. But it has false positives. It flags bubble signatures during normal bull markets too.
+2. **LPPLS has the best F1 score (50%)** because it detects bubble *structure*, not tail *statistics*. With tightened filters (Nielsen omega [6,13], tc constraint), it achieves 74% recall and 37% precision. The LPPLS confidence indicator trades precision (29%) for recall (90%). Both have substantial false positive rates — bubble signatures appear during normal bull markets too.
 
-3. **DFA is the best non-bubble method (82%).** It detects regime shifts in temporal dependence, not distributional shape. The detrending step makes it robust to non-stationarity where simpler methods like Hurst (59%) are confused by local trends.
+3. **DFA is the best non-bubble method (82% recall, F1=34%).** It detects regime shifts in temporal dependence, not distributional shape. The detrending step makes it robust to non-stationarity where simpler methods like Hurst (59% recall) are confused by local trends. Low precision (22%) reflects that persistent dynamics are common in financial markets.
 
-4. **Max-stability kappa is the best tail-based method (49%).** More robust than Hill because it benchmarks against Gaussian rather than estimating a single parameter. Taleb's kappa (33%) is weaker for short-term crash detection but excels at characterizing long-term tail regimes: it saturates at 1.0 for countries with extreme tails like Germany, Argentina, and Austria.
+4. **Tail-based methods have moderate recall but low precision.** Kappa and Pickands (49% recall each), DEH (46%), Hill (28%). These methods detect distributional regime shifts that are pervasive in financial data, not crash-specific patterns. They are most valuable as ensemble components, not standalone detectors.
 
-5. **The combined detector reaches 79%.** When bubble, tail, and regime methods independently agree, the signal is reliable. The agreement requirement filters most of LPPLS's false positives while preserving 94% detection on medium-sized drawdowns. No single method is sufficient, but 13 methods organized into four independent categories provide practical crash detection. A stricter production evaluation should report precision, false-positive rate per year, and detection lead time under fixed thresholds.
+5. **The combined detector reaches 79% recall.** When bubble, tail, and regime methods independently agree, the signal is more reliable. The agreement requirement filters most false positives while preserving 94% detection on medium-sized drawdowns. No single method is sufficient. All accuracy numbers are in-sample on historical data.
 
 6. **Standard risk models are wrong for most countries.** [Modern Portfolio Theory](https://en.wikipedia.org/wiki/Modern_portfolio_theory), [CAPM](https://en.wikipedia.org/wiki/Capital_asset_pricing_model), [Black-Scholes](https://en.wikipedia.org/wiki/Black%E2%80%93Scholes_model): all assume finite variance. For 71% of the world's currencies, this assumption is empirically false. The math doesn't just give wrong answers; it gives answers to the wrong question.
 
