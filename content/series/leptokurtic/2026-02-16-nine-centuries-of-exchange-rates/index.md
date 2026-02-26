@@ -51,7 +51,7 @@ Before diving into the results, a brief primer on the key concepts. If you have 
 
 Throughout this article, all return calculations use **log returns** (also called continuously compounded returns). If $P_t$ is the exchange rate at time $t$ and $P_{t-1}$ is the rate at the previous period, the log return is:
 
-$$r_t = \ln\!\left(\frac{P_t}{P_{t-1}}\right)$$
+$$r_t = \ln\left(\frac{P_t}{P_{t-1}}\right)$$
 
 Log returns are the standard choice for financial analysis because they are additive over time (you can sum daily log returns to get the yearly return) and symmetric (a +10% followed by a -10% move doesn't leave you back where you started in simple percentage terms, but log returns account for this correctly).
 
@@ -59,7 +59,7 @@ Log returns are the standard choice for financial analysis because they are addi
 
 **Kurtosis** measures how much of a distribution's weight sits in the tails versus near the center. A normal (Gaussian) distribution has a kurtosis of 3. **Excess kurtosis** subtracts that baseline:
 
-$$\text{Excess kurtosis} = \frac{\mathbb{E}\!\left[(X - \mu)^4\right]}{\left(\mathbb{E}\!\left[(X - \mu)^2\right]\right)^2} - 3$$
+$$\text{Excess kurtosis} = \frac{\mathbb{E}\left[(X - \mu)^4\right]}{\left(\mathbb{E}\left[(X - \mu)^2\right]\right)^2} - 3$$
 
 where $\mu$ is the mean and $\mathbb{E}$ denotes the expected value. If excess kurtosis is 0, the distribution has Gaussian-like tails. If it is positive, the tails are heavier: extreme events happen more often than a bell curve predicts. An excess kurtosis of 5 means the extreme observations are far more frequent than normal. An excess kurtosis of 4,110, as we will see for Sri Lanka, means the distribution looks nothing like a Gaussian.
 
