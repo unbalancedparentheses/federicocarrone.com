@@ -1,9 +1,9 @@
 +++
-title = "Nine Centuries of Exchange Rates: What 240 Countries and 900 Years of Data Reveal"
+title = "Twenty Centuries of Financial Data: What 240 Countries and 2,000 Years Reveal"
 date = "2026-02-16"
-description = "We assembled forex-centuries, an open dataset of exchange rates from 1106 to 2026 covering 240 countries from 13 sources. Fat tails are universal. Pegged currencies are the most dangerous. Every currency loses against gold."
+description = "We assembled forex-centuries, an open dataset of exchange rates, gold, silver, interest rates, commodity prices, GDP, sovereign debt, and more — 27 sources spanning 1 CE to 2026, covering 240 countries. Fat tails are universal. Pegged currencies are the most dangerous. Every currency loses against gold."
 [taxonomies]
-keywords=["forex", "exchange rates", "fat tails", "gold", "volatility", "medieval finance", "currency crisis", "open data"]
+keywords=["forex", "exchange rates", "fat tails", "gold", "silver", "interest rates", "commodity prices", "sovereign debt", "volatility", "medieval finance", "currency crisis", "open data"]
 [extra]
 author = "Federico Carrone"
 pinned = false
@@ -15,33 +15,76 @@ header_image_alt = "A scholar in a blue robe leans over a table studying maps an
 
 In 1252, Florence minted the gold florin. Within decades it became the dominant trade currency of medieval Europe. Merchants in Bruges, Venice, and Constantinople quoted prices against it. By the 1400s, the florin's dominance had faded, replaced by the Venetian ducat. Then the Spanish real. Then the Dutch guilder. Then sterling. Then the dollar. Each transition involved devaluations, defaults, and crises that ruined anyone holding the wrong currency at the wrong time.
 
-We have data on all of this. Not estimates. Actual recorded exchange rates, starting from 1106.
+We have data on all of this. Not estimates. Actual recorded exchange rates, starting from 1106. And not just exchange rates: gold and silver prices from 1257, interest rates from 1311, commodity prices from 1260, GDP per capita from the year 1 CE, sovereign debt ratios from 1800, and crisis indices covering two centuries of banking panics, currency collapses, and sovereign defaults.
 
-I assembled [forex-centuries](https://github.com/unbalancedparentheses/forex-centuries), an open dataset combining 13 sources into a unified collection of exchange rates spanning 920 years and approximately 240 countries. The goal: provide the raw material for studying how currencies behave over centuries, not decades.
+I assembled [forex-centuries](https://github.com/unbalancedparentheses/forex-centuries), an open dataset combining 27 sources into a unified collection spanning twenty centuries and approximately 240 countries. Exchange rates, precious metals, interest rates, commodity prices, inflation, GDP, real wages, sovereign debt, regime classifications, and real effective exchange rates — all in one repository with an automated build pipeline. The goal: provide the raw material for studying how currencies and financial systems behave over centuries, not decades.
 
 <!-- more -->
 
 ## The dataset
 
+### Exchange rates
+
 | Source | Period | Description |
 |--------|--------|-------------|
 | [MEMDB Spufford](https://memdb.libraries.rutgers.edu/spufford-currency) | 1106-1500 | 13,197 medieval exchange quotations across 521 places |
 | [MEMDB Metz](https://memdb.libraries.rutgers.edu/metz-currency) | 1350-1800 | 50,559 records from the Lower Rhine region |
-| [Clio Infra](https://clio-infra.eu/) | 1500-2013 | Exchange rates vs GBP and USD, 181 countries |
-| [MeasuringWorth](https://www.measuringworth.com/datasets/exchangeglobal/) | 1791-2025 | 40 currencies vs USD, carefully curated for continuity |
-| [Bank of England](https://www.bankofengland.co.uk/statistics/research-datasets) | 1791-2016 | UK millennium dataset |
+| [Clio Infra](https://clio-infra.eu/) | 1500-2016 | Exchange rates vs GBP and USD, inflation, bonds, debt, GDP, real wages |
+| [CFS Historical Financial Statistics](https://centerforfinancialstability.org/hfs.php) | ~1500-1950 | Official and market exchange rates, interest rates, money supply, central bank balance sheets |
+| [MeasuringWorth](https://www.measuringworth.com/datasets/exchangeglobal/) | 1791-2025 | 41 currencies vs USD, gold (5 series), interest rates, CPI |
+| [Bank of England](https://www.bankofengland.co.uk/statistics/research-datasets) | 1791-2016 | UK millennium dataset (90+ sheets) |
 | [JST Macrohistory](https://www.macrohistory.net/database/) | 1870-2017 | 18 advanced economies, 59 macro variables |
 | [Sveriges Riksbank](https://www.riksbank.se/en-gb/statistics/interest-rates-and-exchange-rates/) | 1900-2026 | 53 SEK bilateral series, 295,000 observations |
-| [IRR Regimes](https://www.ilzetzki.com/irr-data) | 1940-2021 | De facto exchange rate regime classifications, ~190 countries |
+| [Penn World Table](https://www.rug.nl/ggdc/productivity/pwt/) | 1950-2023 | 185 countries, exchange rates and PPP |
 | [IMF IFS](https://data.imf.org/ifs) | 1955-2025 | 173 currencies, monthly, 158,000 observations |
 | [BIS](https://data.bis.org/topics/EER) | 1957-2026 | Bilateral and effective rates, ~190 economies, 2.66 million rows |
-| [World Bank](https://data.worldbank.org/indicator/PA.NUS.FCRF) | 1960-present | Official rates, all member countries |
+| [World Bank FX](https://data.worldbank.org/indicator/PA.NUS.FCRF) | 1960-present | Official rates, all member countries |
+| [Bruegel/Darvas REER](https://www.bruegel.org/publications/datasets/real-effective-exchange-rates-for-178-countries-a-new-database) | 1960s-2026 | Real effective exchange rates, 178 countries, monthly |
 | [Global Macro Database](https://www.globalmacrodata.com/) | 1960-2024 | 243 countries, USD FX and REER |
 | [FRED Daily](https://fred.stlouisfed.org/categories/94) | 1971-2025 | 23 daily currency pairs and 2 USD indices |
 
-The longest individual series is the United States at 526 years (1500-2025). The United Kingdom has 236 years of continuous data (1789-2025). The medieval data covers exchange quotations across Florence, Bruges, Venice, London, and hundreds of other cities across Europe, Byzantium, and North Africa.
+### Precious metals
 
-All derived data uses a consistent quoting convention: foreign currency per 1 USD. The build pipeline normalizes, deduplicates, and cross-validates across sources. Where sources overlap, [MeasuringWorth](https://www.measuringworth.com/datasets/exchangeglobal/) takes priority (carefully curated for continuity), then [Clio Infra](https://clio-infra.eu/), then the [Global Macro Database](https://www.globalmacrodata.com/).
+| Source | Period | Description |
+|--------|--------|-------------|
+| [MeasuringWorth](https://www.measuringworth.com/datasets/gold/) | 1257-2025 | Gold prices (5 series: British official, London, US, New York, gold/silver ratio) |
+| [FreeGoldAPI](https://freegoldapi.com/) | 1258-2025 | 768-year gold, silver prices, and gold/silver ratio |
+| [LBMA](https://www.lbma.org.uk/prices-and-data/precious-metal-prices) | 1968-2025 | Daily gold and silver in USD, GBP, EUR |
+| [DataHub Gold](https://github.com/datasets/gold-prices) | 1833-2025 | Monthly gold prices USD |
+
+### Interest rates
+
+| Source | Period | Description |
+|--------|--------|-------------|
+| [Schmelzing (BoE)](https://www.bankofengland.co.uk/working-paper/2020/eight-centuries-of-global-real-interest-rates-r-g-and-the-suprasecular-decline-1311-2018) | 1311-2018 | Real interest rates for 8 countries (Italy, UK, Netherlands, Germany, France, Spain, Japan, US) |
+| [MeasuringWorth](https://www.measuringworth.com/datasets/) | 1729-2025 | UK and US nominal short and long term rates |
+
+### Commodity prices
+
+| Source | Period | Description |
+|--------|--------|-------------|
+| [Allen-Unger GCPD](https://datasets.iisg.amsterdam/dataset.xhtml?persistentId=hdl:10622/3SV0BO) | 1260-1914 | 973 commodity price series (wheat, rye, silver, coal, spices) across European and Asian cities |
+| [World Bank Pink Sheet](https://www.worldbank.org/en/research/commodity-markets) | 1960-present | ~70 commodity prices (oil, metals, agriculture), monthly and annual |
+
+### GDP, inflation, wages, and debt
+
+| Source | Period | Description |
+|--------|--------|-------------|
+| [Maddison Project](https://www.rug.nl/ggdc/historicaldevelopment/maddison/) | 1 CE-2022 | GDP per capita, 178 countries |
+| [Riksbank Historical Monetary Statistics](https://www.riksbank.se/en-gb/statistics/historical-monetary-statistics-of-sweden/) | 1277-2020 | Swedish FX, CPI, wages, GDP, money supply, stocks, bonds (3 volumes, 13 files) |
+| [IMF HPDD](https://data.imf.org/) | 1800-2015 | Sovereign debt-to-GDP, 191 countries |
+| [Reinhart-Rogoff](https://carmenreinhart.com/data/) | 1800-2016 | Debt/GDP, inflation, crisis indices, gold standard dates, regime classifications |
+
+### Regime classifications and crises
+
+| Source | Period | Description |
+|--------|--------|-------------|
+| [IRR Regimes](https://www.ilzetzki.com/irr-data) | 1940-2021 | De facto exchange rate regime classifications, ~190 countries |
+| [Reinhart-Rogoff](https://carmenreinhart.com/data/) | 1800-2016 | Banking, currency, and debt crisis indices; capital control indicators |
+
+The longest individual exchange rate series is the United States at 526 years (1500-2025). The United Kingdom has 236 years of continuous data (1789-2025). The medieval data covers exchange quotations across Florence, Bruges, Venice, London, and hundreds of other cities across Europe, Byzantium, and North Africa. For GDP per capita, the Maddison Project traces 178 countries back to 1 CE. For interest rates, Schmelzing's dataset provides 707 years of real rates across eight countries. For commodity prices, the Allen-Unger database contains 973 individual series spanning the period when Europe transitioned from medieval to modern market economies.
+
+All derived exchange rate data uses a consistent quoting convention: foreign currency per 1 USD. The build pipeline normalizes, deduplicates, and cross-validates across sources. Where sources overlap, [MeasuringWorth](https://www.measuringworth.com/datasets/exchangeglobal/) takes priority (carefully curated for continuity), then [Clio Infra](https://clio-infra.eu/), then the [Global Macro Database](https://www.globalmacrodata.com/).
 
 ## What fat tails mean
 
@@ -198,7 +241,7 @@ For portfolio construction, the implication is that holding multiple European cu
 
 The oldest records in the dataset come from the [Medieval and Early Modern Data Bank](https://memdb.libraries.rutgers.edu/) (MEMDB). [Spufford's](https://memdb.libraries.rutgers.edu/about-spufford-currency) collection contains 13,197 exchange quotations from 521 places across Europe, Byzantium, and North Africa, from 1106 to 1500. [Metz's](https://memdb.libraries.rutgers.edu/metz-currency) collection adds 50,559 records from the Lower Rhine region, from 1350 to 1800, documenting trades in Reichstaler, ducats, marks, and dozens of other coin types.
 
-This data matters for a specific reason. Modern exchange rate theory is built on a sample that starts, at earliest, in 1971 (the end of Bretton Woods). Occasionally researchers go back to 1945 or 1900. That gives us, at best, 125 years of data in a world where currency systems have existed for nearly a millennium.
+This data matters for a specific reason. Modern exchange rate theory is built on a sample that starts, at earliest, in 1971 (the end of Bretton Woods). Occasionally researchers go back to 1945 or 1900. That gives us, at best, 125 years of data in a world where currency systems have existed for nearly a millennium. The [Allen-Unger Global Commodity Prices Database](https://datasets.iisg.amsterdam/dataset.xhtml?persistentId=hdl:10622/3SV0BO) extends this even further: 973 commodity price series from 1260 to 1914, documenting the prices of wheat, rye, silver, coal, spices, and dozens of other goods across European and Asian cities. Combined with the medieval exchange rates, we can study how commodity prices and exchange rates interacted during the very period when modern financial markets were emerging.
 
 The medieval data shows that the basic patterns we observe today --- fat tails, sudden devaluations, contagion across trading partners --- are not artifacts of modern fiat money or floating exchange rates. The Florentine banking crises of the 1340s, when the Bardi and Peruzzi banks collapsed after England defaulted on war debts, caused exchange rate disruptions across Europe that look structurally similar to modern currency crises. Different institutions, same dynamics. The tail behavior is not a feature of the post-1971 monetary regime. It is a feature of exchange rates as such.
 
@@ -208,7 +251,7 @@ The medieval data shows that the basic patterns we observe today --- fat tails, 
 
 Most financial research operates on 20 to 50 years of data. This is a problem for studying events that happen once every 30 to 80 years. If you have 40 years of data and the event you care about has a 2% annual probability, you might see it once, or not at all. Your sample is too short to estimate the tail.
 
-With 500 years of data across 138 countries, we have a much larger sample of extreme events. The [Clio Infra](https://clio-infra.eu/) data alone contains dozens of hyperinflations, currency collapses, and regime transitions. Combined with the [FRED](https://fred.stlouisfed.org/categories/94) daily data, we can study the same phenomenon at both high frequency (daily) and long duration (centuries).
+With 2,000 years of data across 240 countries and 27 sources, we have a much larger sample of extreme events. The [Clio Infra](https://clio-infra.eu/) data alone contains dozens of hyperinflations, currency collapses, and regime transitions. [Reinhart and Rogoff's](https://carmenreinhart.com/data/) crisis indices catalogue two centuries of banking panics, sovereign defaults, and currency crashes. [Schmelzing's](https://www.bankofengland.co.uk/working-paper/2020/eight-centuries-of-global-real-interest-rates-r-g-and-the-suprasecular-decline-1311-2018) interest rate data shows that the secular decline in rates is a 700-year trend, not a 40-year anomaly. Combined with the [FRED](https://fred.stlouisfed.org/categories/94) daily data, we can study the same phenomenon at both high frequency (daily) and long duration (centuries).
 
 Three things become clear with this much data:
 
@@ -216,7 +259,7 @@ Three things become clear with this much data:
 
 2. **Stability is not safety.** Pegged currencies look stable until they are not. Managed currencies look stable until they are not. Low volatility regimes have the highest kurtosis. The absence of small crises is often the precondition for a large one. This pattern --- suppressed volatility leading to explosive tail events --- appears in every subset of the data: daily, yearly, medieval, modern, developed, developing.
 
-3. **Currency debasement is the norm, not the exception.** Over multi-century timescales, every currency in the dataset loses purchasing power against gold. The rate varies enormously (some countries lose 99% in a decade, others take centuries), but the direction is uniform. Any financial plan that assumes a stable currency over a 30-year horizon is making an assumption that contradicts 900 years of data.
+3. **Currency debasement is the norm, not the exception.** Over multi-century timescales, every currency in the dataset loses purchasing power against gold. The rate varies enormously (some countries lose 99% in a decade, others take centuries), but the direction is uniform. Any financial plan that assumes a stable currency over a 30-year horizon is making an assumption that contradicts 2,000 years of data.
 
 ## Code and data
 
@@ -225,12 +268,14 @@ The full dataset and build pipeline are open source:
 [github.com/unbalancedparentheses/forex-centuries](https://github.com/unbalancedparentheses/forex-centuries)
 
 The repository includes:
-- Raw data from all 13 sources
+- Raw data from all 27 sources (1,100+ files), 23 of which are automatically fetched by a weekly CI pipeline
 - An 8-step ETL pipeline that normalizes, deduplicates, and cross-validates
 - Derived datasets: unified yearly panel (24,656 rows, 243 countries), normalized daily rates (271,228 rows), log returns, rolling volatility, regime classifications, gold inflation for 174 currencies, correlation matrices
-- 7 charts: fat-tail histograms, peg paradox scatter, tail ratio bars, rolling volatility, correlation heatmap, gold erosion, regime timeline
-- Data validation with outlier detection and cross-source consistency checks
+- 9 charts: fat-tail histograms, QQ-plots, peg paradox scatter, tail ratio bars, rolling volatility, correlation heatmap, gold erosion, regime timeline
+- 52 data validation checks with outlier detection and cross-source consistency
+- 13 unit tests with synthetic data
 - Quickstart scripts (pure Python and pandas versions)
+- A Jupyter exploration notebook
 
 The companion crash detection toolkit: [github.com/unbalancedparentheses/fatcrash](https://github.com/unbalancedparentheses/fatcrash)
 
@@ -244,4 +289,10 @@ The companion crash detection toolkit: [github.com/unbalancedparentheses/fatcras
 - Jorda, O., Schularick, M. and Taylor, A. (2017). [*Macrofinancial History and the New Business Cycle Facts*](https://www.macrohistory.net/database/). NBER Macroeconomics Annual.
 - Thomas, R. and Dimsdale, N. (2017). [*A Millennium of UK Data*](https://www.bankofengland.co.uk/statistics/research-datasets). Bank of England.
 - Officer, L. and Williamson, S. [MeasuringWorth](https://www.measuringworth.com/datasets/exchangeglobal/).
+- Schmelzing, P. (2020). [*Eight Centuries of Global Real Interest Rates, R-G, and the 'Suprasecular' Decline, 1311-2018*](https://www.bankofengland.co.uk/working-paper/2020/eight-centuries-of-global-real-interest-rates-r-g-and-the-suprasecular-decline-1311-2018). Bank of England Staff Working Paper No. 845.
+- Bolt, J. and van Zanden, J.L. (2024). [*Maddison Project Database 2023*](https://www.rug.nl/ggdc/historicaldevelopment/maddison/). University of Groningen.
+- Allen, R.C. and Unger, R.W. [*Global Commodity Prices Database*](https://datasets.iisg.amsterdam/dataset.xhtml?persistentId=hdl:10622/3SV0BO). International Institute of Social History.
+- Darvas, Z. (2012). [*Real Effective Exchange Rates for 178 Countries: A New Database*](https://www.bruegel.org/publications/datasets/real-effective-exchange-rates-for-178-countries-a-new-database). Bruegel Working Paper 2012/06.
+- Edvinsson, R., Jacobson, T. and Waldenström, D. (2010). [*Historical Monetary and Financial Statistics for Sweden*](https://www.riksbank.se/en-gb/statistics/historical-monetary-statistics-of-sweden/). Sveriges Riksbank.
+- Mitchener, K.J. and Weidenmier, M.D. (2015). [*Historical Financial Statistics*](https://centerforfinancialstability.org/hfs.php). Center for Financial Stability.
 - Taleb, N. N. (2020). [*Statistical Consequences of Fat Tails*](https://arxiv.org/abs/2001.10488). STEM Academic Press.
