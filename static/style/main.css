@@ -1361,17 +1361,18 @@ article {
   figure.article-header-image {
     margin-inline: calc(-1 * var(--padding-inline));
     max-width: none;
-    text-align: center;
 
     img {
-      width: 100%;
+      max-width: 100%;
       height: auto;
       max-height: 70vh;
-      object-fit: contain;
+      display: block;
+      margin-inline: auto;
     }
 
     figcaption {
       padding-inline: var(--padding-inline);
+      text-align: center;
     }
   }
 
