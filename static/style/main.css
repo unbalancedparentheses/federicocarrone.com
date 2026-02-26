@@ -1358,24 +1358,6 @@ article {
     padding-inline: var(--padding-inline);
   }
 
-  figure.article-header-image {
-    margin-inline: calc(-1 * var(--padding-inline));
-    max-width: none;
-
-    img {
-      max-width: 100%;
-      height: auto;
-      max-height: 70vh;
-      display: block;
-      margin-inline: auto;
-    }
-
-    figcaption {
-      padding-inline: var(--padding-inline);
-      text-align: center;
-    }
-  }
-
   p {
     text-align: left !important;
     hyphens: none !important;
@@ -2213,6 +2195,26 @@ figure.article-header-image {
     color: var(--color-light-darker);
     text-align: left;
     text-wrap: balance;
+  }
+}
+
+@media (max-width: 600px) {
+  figure.article-header-image {
+    margin-inline: calc(-1 * var(--padding-inline));
+    max-width: none;
+
+    img {
+      max-width: 100%;
+      height: auto;
+      max-height: 70vh;
+      display: block;
+      margin-inline: auto;
+    }
+
+    figcaption {
+      padding-inline: var(--padding-inline);
+      text-align: center;
+    }
   }
 }
 
