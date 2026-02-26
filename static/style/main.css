@@ -921,16 +921,6 @@ article {
   }
 }
 
-/* Numbered section headings in articles and series episodes */
-:is(.article, .series-episode) {
-  counter-reset: section;
-
-  > h2:not(.separator)::before {
-    counter-increment: section;
-    content: counter(section) ". ";
-  }
-}
-
 /* Drop caps on articles and series episodes */
 :is(.article, .series-episode) > p:first-of-type::first-letter {
   float: left;
