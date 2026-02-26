@@ -200,7 +200,7 @@ The following table shows the full picture. **Sharpe ratio** measures risk-adjus
 
 Two things stand out. First, the return per 1% of put budget is roughly **5.4x** across all budget levels. Each 1% of annual premium spent on deep OTM puts generates about 5.4% of excess return. This ratio is stable, which means the convexity of the puts is consistent. It is not an artifact of a single configuration.
 
-Second, the Sharpe ratio increases monotonically from 0.356 (SPY alone) to 1.128 (3.3% budget). The strategy improves risk-adjusted returns at every level, not just raw returns. At 0.5% budget, the Sharpe is 0.552 versus 0.356 for unhedged SPY.
+Second, the Sharpe ratio increases monotonically from 0.353 (SPY alone) to 1.128 (3.3% budget). The strategy improves risk-adjusted returns at every level, not just raw returns. At 0.5% budget, the Sharpe is 0.552 versus 0.353 for unhedged SPY.
 
 ## Why it works: bounded risk, convex upside
 
