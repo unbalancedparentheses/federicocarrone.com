@@ -1,9 +1,9 @@
 +++
 title = "Detecting Crashes with Fat-Tail Statistics"
 date = "2026-02-20"
-description = "We built fatcrash, a Rust+Python toolkit with 17 crash detection methods: LPPLS, DFA, EVT, Hill, Kappa, Hurst, GSADF, and 4 neural network methods. Tested on 39 drawdowns across BTC, SPY, Gold, and 54 years of forex with honest precision/recall/F1 metrics."
+description = "We built fatcrash, a Rust+Python toolkit with 17 crash detection methods: LPPLS, DFA, EVT, Hill, Kappa, Hurst, GSADF, and 4 neural network methods. Tested on 96 drawdowns across BTC, SPY, Gold, 25 forex pairs, and equity crises with honest precision/recall/F1 metrics. Plus: which methods transfer to revenue and profit data."
 [taxonomies]
-keywords=["fat tails", "crash detection", "LPPLS", "extreme value theory", "DFA", "Hurst", "Taleb", "Sornette", "bitcoin", "finance", "rust"]
+keywords=["fat tails", "crash detection", "LPPLS", "extreme value theory", "DFA", "Hurst", "Taleb", "Sornette", "Bouchaud", "bitcoin", "finance", "rust", "revenue", "profit"]
 [extra]
 author = "Federico Carrone"
 pinned = false
@@ -236,6 +236,12 @@ We also test each method on ~150 non-crash windows (50 per asset, sampled at lea
 
 **Why precision is low for tail/regime methods**: These methods detect distributional regime shifts (tail thickening, persistent dynamics), not crash-specific patterns. They fire in many non-crash periods because fat tails and persistence are pervasive in financial data. This is by design — they measure the distributional regime, not a specific crash. LPPLS and GSADF have higher precision because they detect bubble-specific structure.
 
+**The Sornette-Bouchaud debate on precision vs recall:** Sornette (the LPPLS inventor) argues that LPPLS is deliberately tuned for high recall at the cost of precision because the cost function is asymmetric — missing a crash is far more expensive than a false alarm. He calls false positives "failed predictions" and argues they are inevitable: bubbles can end in slow deflation rather than sharp crashes. His 2024 paper with Nielsen ([arXiv:2405.12803](https://arxiv.org/abs/2405.12803)) introduced the tightened omega [6,13] range specifically to improve precision without sacrificing recall.
+
+Bouchaud takes a more skeptical view. In his work at CFM and in papers with Potters, he emphasizes that fat-tail estimators (Hill, etc.) measure *unconditional* properties of returns and are poor at *conditional* crash prediction. His point is exactly what the data shows: tail estimators have decent recall but low precision because fat tails are always present, not just before crashes. He favors portfolio-level risk measures (drawdown control, volatility targeting) over point-in-time crash prediction.
+
+Both perspectives are reflected in fatcrash: LPPLS targets the mechanism (Sornette's approach), tail estimators measure the regime (which Bouchaud correctly notes is always fat-tailed), and the aggregator combines both — using Sornette-style bubble detection as the primary signal and Bouchaud-style regime measurement as confirmation.
+
 Recall by crash size shows that LPPLS confidence catches 93% of small, 94% of medium, and 75% of major crashes. DFA catches 86% of small and 88% of medium crashes.
 
 ### Major known crashes
@@ -414,6 +420,54 @@ The most extreme inflation tails:
 
 Germany has 494 years of inflation data with $\alpha = 0.57$. Its maximum annual inflation was 211 billion percent (Weimar 1923). With $\alpha < 1$, neither the mean nor the variance of this distribution converges. You cannot compute a confidence interval. You cannot build a VaR model. The standard toolkit breaks down.
 
+## Extended validation: 96 crash windows across forex and equities
+
+The original 39-drawdown evaluation used only BTC, SPY, and Gold. To test whether the results generalize, we extended the dataset with 25 FRED daily forex pairs (1971-2025) and 6 equity files covering the 2008, 2020, and 2022 crises. This yielded 96 total crash windows and 631 non-crash windows.
+
+LPPLS recall held at 89% on the extended dataset and 90% combined. The precision and F1 patterns remained stable: LPPLS leads on recall, GSADF leads on precision, DFA is the best non-bubble method. The combined detector's agreement bonus continues to filter false positives effectively.
+
+The forex pairs confirmed that fat tails and persistence are universal: Hill $\alpha < 4$ for all 25 pairs, Hurst $H > 0.5$ for all 25. EM currency pairs (BRL, MXN, KRW, ZAR) show the fattest tails, as expected from their crisis histories.
+
+## Beyond market prices: detecting problems in revenue and profit data
+
+These methods were built for market prices, but most transfer to any time series where you need to detect structural problems — company revenue, profit margins, unit economics, or any financial metric that changes over time. The key distinction: **market prices** reflect collective speculative behavior (herding, positive feedback loops), while **revenue and profit** reflect real economic activity (customer demand, operational execution, competitive dynamics).
+
+### What transfers to company data
+
+**Tail estimation (Hill, DEH, QQ, Pickands, Kappa, Max-to-Sum, GPD/GEV)** — Yes. Revenue growth rates have fat tails. [Gabaix (2011)](https://academic.oup.com/qje/article/126/1/185/1903368) showed that idiosyncratic firm-level shocks drive aggregate fluctuations precisely because firm-size distributions are fat-tailed. A company with Hill $\alpha < 2$ on quarterly revenue growth has a distribution where a single catastrophic quarter can dominate the entire history. EVT gives you calibrated worst-case scenarios: fit GPD to the worst quarterly declines for a valid tail risk estimate.
+
+**Persistence detection (DFA, Hurst, Spectral)** — Yes. Revenue series often show strong persistence ($H > 0.5$) due to contracts, recurring revenue, and customer stickiness. A shift from persistent ($H > 0.5$) to anti-persistent ($H < 0.5$) could signal fundamental deterioration — the business is losing its growth momentum. DFA handles the non-stationarity inherent in growing companies better than raw Hurst.
+
+**GSADF** — Partially. It detects unsustainable exponential growth. Applied to revenue, it could flag "growth bubbles" — growth rates that would require capturing 100% of the addressable market to sustain. Useful for evaluating whether a company's growth trajectory is explosive (and therefore unsustainable) or merely strong.
+
+**LPPLS and neural network methods (M-LNN, P-LNN, HLPPL, DTCAI)** — No. These model speculative bubble dynamics: herding, log-periodic oscillations, reflexive feedback loops. Revenue doesn't exhibit these patterns. It's driven by real economic activity, not reflexive speculation. Don't apply LPPLS to your quarterly revenue.
+
+### Practical example
+
+For a company's quarterly revenue time series:
+
+```python
+import numpy as np
+from fatcrash._core import hill_estimator, dfa_exponent, hurst_exponent
+
+# Quarterly revenue growth rates
+growth = np.diff(np.log(quarterly_revenue))
+
+hill_estimator(growth)    # Tail index — are revenue shocks fat-tailed?
+dfa_exponent(growth)      # Persistence — is growth momentum persistent or fading?
+hurst_exponent(growth)    # Same question, different method (cross-check)
+```
+
+The practical challenge: quarterly data gives roughly 80 observations over 20 years (vs. 5,000+ daily prices). Tail estimators need at least 100 data points to be reliable. Use monthly revenue or longer history when possible. For shorter series, DFA and Hurst are more robust than Hill because they measure temporal structure rather than distributional shape.
+
+**What to watch for:**
+- **Hill $\alpha$ dropping below 3**: Revenue shocks are getting more extreme. The distribution is shifting toward heavier tails.
+- **DFA shifting from > 0.5 to < 0.5**: Growth momentum is breaking down. Revenue used to be self-reinforcing; now it's mean-reverting.
+- **Max-to-Sum ratio rising**: A single quarter is starting to dominate the entire history — either a massive win or a massive loss.
+- **GPD VaR spiking**: The worst-case quarterly decline is getting worse, even accounting for the fat tails.
+
+These methods won't tell you *why* revenue is deteriorating — you still need business context for that. But they can tell you *that* something structural has changed in the data before it becomes obvious in the headline numbers.
+
 ## Conclusions
 
 1. **Fat tails are universal.** Every asset, every timescale, every country. From daily BTC returns to 500 years of exchange rates. 71% of countries have exchange rate distributions with infinite variance. This isn't an anomaly. It's the default state of financial markets.
@@ -424,11 +478,13 @@ Germany has 494 years of inflation data with $\alpha = 0.57$. Its maximum annual
 
 4. **Tail-based methods have moderate recall but low precision.** Kappa and Pickands (49% recall each), DEH (46%), Hill (28%). These methods detect distributional regime shifts that are pervasive in financial data, not crash-specific patterns. They are most valuable as ensemble components, not standalone detectors.
 
-5. **The combined detector reaches 79% recall.** When bubble, tail, and regime methods independently agree, the signal is more reliable. The agreement requirement filters most false positives while preserving 94% detection on medium-sized drawdowns. No single method is sufficient. All accuracy numbers are in-sample on historical data.
+5. **The combined detector reaches 79% recall.** When bubble, tail, and regime methods independently agree, the signal is more reliable. The agreement requirement filters most false positives while preserving 94% detection on medium-sized drawdowns. No single method is sufficient. These results were validated on an extended dataset of 96 crash windows across 25 forex pairs and equity crises, with LPPLS recall stable at 89-90%.
 
 6. **Standard risk models are wrong for most countries.** [Modern Portfolio Theory](https://en.wikipedia.org/wiki/Modern_portfolio_theory), [CAPM](https://en.wikipedia.org/wiki/Capital_asset_pricing_model), [Black-Scholes](https://en.wikipedia.org/wiki/Black%E2%80%93Scholes_model): all assume finite variance. For 71% of the world's currencies, this assumption is empirically false. The math doesn't just give wrong answers; it gives answers to the wrong question.
 
 7. **Hyperinflation isn't rare.** 39% of countries experienced >100% annual inflation at some point. Germany's 211 billion percent is extreme, but dozens of countries experienced four- and five-digit inflation. Any model that treats these as "outliers" is a model that doesn't understand the data it's modeling.
+
+8. **Most methods transfer beyond market prices.** Tail estimation, persistence detection, and EVT work on any time series — revenue, profit, unit economics. LPPLS doesn't transfer (it models speculative dynamics), but Hill, DFA, Hurst, and GPD work on company-level data. The challenge is sample size: quarterly data gives ~80 observations vs. 5,000+ daily prices. Use monthly data when possible.
 
 The code is open source: [github.com/unbalancedparentheses/fatcrash](https://github.com/unbalancedparentheses/fatcrash). The forex data comes from [forex-centuries](https://github.com/unbalancedparentheses/forex-centuries).
 
