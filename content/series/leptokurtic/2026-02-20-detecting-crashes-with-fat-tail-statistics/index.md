@@ -1,9 +1,9 @@
 +++
 title = "Detecting Crashes with Fat-Tail Statistics"
 date = "2026-02-20"
-description = "We built fatcrash, a Rust+Python toolkit with 17 crash detection methods: LPPLS, DFA, EVT, Hill, Kappa, Hurst, GSADF, and 4 neural network methods. Tested on 96 drawdowns across BTC, SPY, Gold, 25 forex pairs, and equity crises with honest precision/recall/F1 metrics. Plus: which methods transfer to revenue and profit data."
+description = "We built fatcrash, a Rust+Python toolkit with 19 crash detection methods: LPPLS, DFA, EVT, Hill, Kappa, Hurst, GSADF, momentum/reversal, price velocity, and 4 neural network methods. Tested on 96 drawdowns across BTC, SPY, Gold, 25 forex pairs, and equity crises with honest precision/recall/F1 metrics. Plus: which methods transfer to revenue and profit data."
 [taxonomies]
-keywords=["fat tails", "crash detection", "LPPLS", "extreme value theory", "DFA", "Hurst", "Taleb", "Sornette", "Bouchaud", "bitcoin", "finance", "rust", "revenue", "profit"]
+keywords=["fat tails", "crash detection", "LPPLS", "extreme value theory", "DFA", "Hurst", "Taleb", "Sornette", "Bouchaud", "bitcoin", "finance", "rust", "revenue", "profit", "momentum", "volatility targeting"]
 [extra]
 author = "Federico Carrone"
 pinned = false
@@ -17,7 +17,7 @@ Financial markets don't follow normal distributions. This isn't a theoretical cu
 
 The problem is that we keep using tools designed for thin-tailed worlds. **Value at Risk** (**VaR**) models that assume normality. Risk metrics that treat the 2008 crash as an "outlier" rather than a regular feature of financial returns.
 
-I built [fatcrash](https://github.com/unbalancedparentheses/fatcrash), a Rust+Python toolkit with 17 methods (13 classical + 4 neural network), to test whether fat-tail statistical methods can detect crashes before they happen. The performance-critical math (fitting, simulation, all rolling estimators) runs in Rust via PyO3; the neural network methods use PyTorch/sklearn; everything else (data, viz, CLI) is Python.
+I built [fatcrash](https://github.com/unbalancedparentheses/fatcrash), a Rust+Python toolkit with 19 methods (15 classical + 4 neural network), to test whether fat-tail statistical methods can detect crashes before they happen. The performance-critical math (fitting, simulation, all rolling estimators) runs in Rust via PyO3; the neural network methods use PyTorch/sklearn; everything else (data, viz, CLI) is Python.
 
 <!-- more -->
 
@@ -33,7 +33,7 @@ Here is a rough guide to what different values of $\alpha$ mean:
 - $\alpha$ between 2 and 4: **Finite variance but infinite kurtosis.** Kurtosis measures how "peaked" a distribution is and how heavy its tails are. When kurtosis is infinite, sample estimates of it are unstable and misleading. This is where most financial assets live.
 - $\alpha > 4$: **Relatively thin tails.** Still fatter than Gaussian, but manageable with conventional tools.
 
-The 13 methods in fatcrash fall into three categories: **bubble detection** (finding the specific price pattern that precedes a crash), **regime detection** (spotting shifts in how the market behaves over time), and **tail estimation** (measuring how fat the tails actually are). Let's walk through each group.
+The 15 classical methods in fatcrash fall into three groups: **bubble detection** (finding the specific price pattern that precedes a crash), **regime detection** (spotting shifts in how the market behaves over time, including momentum reversals and volatility cascades), and **tail estimation** (measuring how fat the tails actually are). The remaining 4 are neural network methods that learn LPPLS-like patterns from data. Let's walk through each group.
 
 ## Bubble detection
 
@@ -108,6 +108,32 @@ The **GPH log-periodogram regression**, introduced by [Geweke and Porter-Hudak (
 The relationship to Hurst: $d = H - 0.5$. Positive $d$ indicates long memory (persistence). Think of it as measuring the same phenomenon (long-range dependence) but through a different lens: time domain vs. frequency domain.
 
 **In practice**: It detected 28% of drawdowns, comparable to Hill. The frequency-domain approach is theoretically elegant but doesn't add much beyond what DFA already captures for crash detection.
+
+### Momentum and reversal
+
+**Momentum** is the tendency for assets that have been rising to keep rising, and assets that have been falling to keep falling. [Jegadeesh and Titman (1993)](https://doi.org/10.1111/j.1540-6261.1993.tb04702.x) documented this effect in equities: buying past winners and selling past losers produces positive returns over 3-12 month horizons. For crash detection, the signal is not momentum itself but its **reversal**. When long-term momentum is strongly positive (the asset has been trending up for months) but short-term momentum turns sharply negative (the last few weeks show a sudden decline), the divergence signals a potential crash — the trend is breaking.
+
+The reversal signal is computed as:
+
+$$\text{reversal} = \text{mom}_{\text{long}} - \text{mom}_{\text{short}}$$
+
+where $\text{mom}(k) = \ln(P_t / P_{t-k})$ is the log-return over $k$ periods. A large positive reversal means the long-term trend is still up but the short-term move is down — exactly the pattern seen at the onset of major crashes, when a strong bull market suddenly reverses.
+
+[Scowcroft and Sefton (2005)](https://doi.org/10.1057/palgrave.jam.2240167) showed that momentum returns are partly compensation for crash risk: momentum strategies are profitable on average but suffer catastrophic losses during market reversals. This is the same asymmetry in reverse — the crash unwinds the positions that momentum built up.
+
+**In practice**: Momentum reversal is not used as a standalone detector (it doesn't have its own precision/recall row). Instead, it feeds into the combined detector as an independent signal. A large positive reversal — strong 12-month returns but negative 1-month returns — is a danger sign that the existing regime methods (DFA, Hurst) can't see because they measure temporal dependence, not price-level divergence.
+
+### Price velocity: cascade detection
+
+**Price velocity** measures the rate of change of realized volatility — not how volatile the market is, but how fast volatility is *accelerating*. A sudden spike in volatility acceleration often signals a forced-liquidation cascade: margin calls triggering sales, which trigger more margin calls, which trigger more sales.
+
+$$\text{velocity} = \frac{\sigma_t - \sigma_{t-\text{lag}}}{\sigma_{t-\text{lag}}}$$
+
+where $\sigma_t$ is the realized volatility (standard deviation of recent returns) and $\text{lag}$ is the lookback for the rate of change. When velocity exceeds a threshold, the market is in a self-reinforcing volatility spiral.
+
+The Feb 5, 2018 "Volmageddon" is the canonical example: the VIX doubled in a single day, triggering the liquidation of short-volatility ETNs (XIV, SVXY), which forced further VIX buying, which triggered more liquidations. The Sep 2019 repo rate spike followed a similar pattern in interest rate markets. In both cases, the price velocity — the acceleration of volatility, not its level — distinguished a mechanical cascade from ordinary high-vol conditions.
+
+**In practice**: Like momentum reversal, price velocity is not a standalone detector. It feeds into the combined detector as an independent signal. Its value is in catching a specific failure mode that other methods miss: the mechanical cascade, where the crash *causes itself* through forced selling. Tail estimators measure the distribution of returns; DFA and Hurst measure persistence; velocity measures the feedback loop in real time.
 
 ## Tail estimation
 
@@ -211,9 +237,11 @@ $$\text{ES}_p = \frac{\text{VaR}_p + \sigma - \xi u}{1 - \xi}$$
 
 ## Results on 39 drawdowns
 
-We tested all 17 methods on 39 drawdowns across three assets (BTC, SPY, Gold). A **drawdown** is defined as a peak-to-trough decline in daily close; the pre-crash window is the 120 trading days before the peak, and the calm window is a similar period ending well before the peak. A method "detects" a crash if its signal during the pre-crash window is significantly elevated compared to the calm window.
+We tested all methods on 39 drawdowns across three assets (BTC, SPY, Gold). A **drawdown** is defined as a peak-to-trough decline in daily close; the pre-crash window is the 120 trading days before the peak, and the calm window is a similar period ending well before the peak. A method "detects" a crash if its signal during the pre-crash window is significantly elevated compared to the calm window.
 
 We also test each method on ~150 non-crash windows (50 per asset, sampled at least 180 days from any crash) to measure false positive rates. This gives us precision, recall, and F1 — not just recall.
+
+The table below shows the 13 classical methods that have standalone precision/recall/F1 scores. The 4 neural network methods (M-LNN, P-LNN, HLPPL, DTCAI) are evaluated separately; momentum reversal and price velocity are used as signals in the combined detector rather than standalone detectors.
 
 | Method | Precision | Recall | F1 |
 |--------|:---------:|:------:|:--:|
@@ -277,7 +305,7 @@ DFA's 82% recall is high but its 22% precision means it also fires in many non-c
 
 ### Combined detector
 
-The 13 methods are grouped into four independent categories: bubble detection (LPPLS, GSADF), tail estimation (Hill, Pickands, DEH, QQ, Max-to-Sum, Taleb Kappa, Max-Stability Kappa, GPD VaR), regime detection (DFA, Hurst, Spectral), and structure (multiscale agreement across daily, 3-day, and weekly frequencies, plus LPPLS critical time proximity). When three or more categories independently signal elevated risk, the combined detector applies a +15% bonus to the crash probability.
+For the combined detector, signals are grouped into four independent categories: **bubble** (LPPLS, GSADF, plus 4 neural network variants), **tail** (Hill, Pickands, DEH, QQ, Max-to-Sum, Taleb Kappa, Max-Stability Kappa, GPD VaR), **regime** (DFA, Hurst, Spectral, momentum reversal), and **structure** (multiscale agreement across daily, 3-day, and weekly frequencies, LPPLS critical time proximity, and price velocity). When three or more categories independently signal elevated risk, the combined detector applies a +15% bonus to the crash probability.
 
 | | Small (<15%) | Medium (15-30%) | Major (>30%) | Overall |
 |--|:---:|:---:|:---:|:---:|
@@ -310,7 +338,7 @@ Every decade shows fat tails. In our labeling, all six GBP/USD crisis events wer
 
 ### All methods on daily forex (1971-2025)
 
-We ran all 13 methods on 12 currency pairs from FRED daily data. The table shows the key estimators from each category — tail (Hill, QQ, DEH), regime (Hurst, DFA), and bubble (GSADF):
+We ran all methods on 12 currency pairs from FRED daily data. The table shows the key estimators from each category — tail (Hill, QQ, DEH), regime (Hurst, DFA), and bubble (GSADF):
 
 | Pair | Hill $\alpha$ | QQ $\alpha$ | DEH $\gamma$ | Hurst $H$ | DFA $\alpha$ | GSADF |
 |------|:---:|:---:|:---:|:---:|:---:|:---:|
@@ -364,7 +392,7 @@ Returns in this table are log-returns, which can exceed -100% or +100%. A log-re
 
 Germany's -2,748% in a single year is the Weimar hyperinflation. Brazil's -3,536% reflects the cruzeiro collapse. These aren't outliers. They're exactly what a distribution with $\alpha < 1$ predicts.
 
-Running all methods on the top 30 countries by data length confirms that fat tails and persistence go hand in hand:
+Running all classical methods on the top 30 countries by data length confirms that fat tails and persistence go hand in hand:
 
 | Country | Years | Hill $\alpha$ | Hurst $H$ | Taleb $\kappa$ | Verdict |
 |---------|:---:|:---:|:---:|:---:|---------|
@@ -440,6 +468,8 @@ These methods were built for market prices, but most transfer to any time series
 
 **GSADF** — Partially. It detects unsustainable exponential growth. Applied to revenue, it could flag "growth bubbles" — growth rates that would require capturing 100% of the addressable market to sustain. Useful for evaluating whether a company's growth trajectory is explosive (and therefore unsustainable) or merely strong.
 
+**Momentum and velocity** — Partially. Revenue momentum (trailing growth rates) is meaningful for company analysis. A reversal in revenue momentum — strong long-term growth suddenly decelerating — is a classic warning sign. Price velocity (volatility acceleration) is less directly applicable to revenue data, which doesn't exhibit the forced-liquidation cascades it was designed to detect.
+
 **LPPLS and neural network methods (M-LNN, P-LNN, HLPPL, DTCAI)** — No. These model speculative bubble dynamics: herding, log-periodic oscillations, reflexive feedback loops. Revenue doesn't exhibit these patterns. It's driven by real economic activity, not reflexive speculation. Don't apply LPPLS to your quarterly revenue.
 
 ### Practical example
@@ -478,15 +508,26 @@ These methods won't tell you *why* revenue is deteriorating — you still need b
 
 4. **Tail-based methods have moderate recall but low precision.** Kappa and Pickands (49% recall each), DEH (46%), Hill (28%). These methods detect distributional regime shifts that are pervasive in financial data, not crash-specific patterns. They are most valuable as ensemble components, not standalone detectors.
 
-5. **The combined detector reaches 79% recall.** When bubble, tail, and regime methods independently agree, the signal is more reliable. The agreement requirement filters most false positives while preserving 94% detection on medium-sized drawdowns. No single method is sufficient. These results were validated on an extended dataset of 96 crash windows across 25 forex pairs and equity crises, with LPPLS recall stable at 89-90%.
+5. **The combined detector reaches 79% recall.** When bubble, tail, regime, and structural methods independently agree, the signal is more reliable. The agreement requirement filters most false positives while preserving 94% detection on medium-sized drawdowns. Momentum reversal and price velocity add structural signals that capture crash dynamics invisible to distributional methods — trend breaks and forced-liquidation cascades, respectively. No single method is sufficient. These results were validated on an extended dataset of 96 crash windows across 25 forex pairs and equity crises, with LPPLS recall stable at 89-90%.
 
 6. **Standard risk models are wrong for most countries.** [Modern Portfolio Theory](https://en.wikipedia.org/wiki/Modern_portfolio_theory), [CAPM](https://en.wikipedia.org/wiki/Capital_asset_pricing_model), [Black-Scholes](https://en.wikipedia.org/wiki/Black%E2%80%93Scholes_model): all assume finite variance. For 71% of the world's currencies, this assumption is empirically false. The math doesn't just give wrong answers; it gives answers to the wrong question.
 
 7. **Hyperinflation isn't rare.** 39% of countries experienced >100% annual inflation at some point. Germany's 211 billion percent is extreme, but dozens of countries experienced four- and five-digit inflation. Any model that treats these as "outliers" is a model that doesn't understand the data it's modeling.
 
-8. **Most methods transfer beyond market prices.** Tail estimation, persistence detection, and EVT work on any time series — revenue, profit, unit economics. LPPLS doesn't transfer (it models speculative dynamics), but Hill, DFA, Hurst, and GPD work on company-level data. The challenge is sample size: quarterly data gives ~80 observations vs. 5,000+ daily prices. Use monthly data when possible.
+8. **Most methods transfer beyond market prices.** Tail estimation, persistence detection, momentum, and EVT work on any time series — revenue, profit, unit economics. LPPLS doesn't transfer (it models speculative dynamics), but Hill, DFA, Hurst, momentum reversal, and GPD work on company-level data. The challenge is sample size: quarterly data gives ~80 observations vs. 5,000+ daily prices. Use monthly data when possible.
+
+Beyond crash detection, fatcrash includes two portfolio-level tools. **Constant volatility targeting** ([Hallerbach, 2012](https://doi.org/10.2139/ssrn.2042750)) sizes positions inversely to realized volatility: when vol spikes, reduce exposure; when vol is low, increase it. This is the Bouchaud-school response to crash risk — don't predict crashes, just mechanically reduce exposure when the market gets rough. The **rebalance risk signal** ([Rattray, Granger, Harvey, and Van Hemert, 2020](https://doi.org/10.3905/jpm.2020.1.131)) addresses a subtler problem: mechanical rebalancing (buying stocks after they fall to maintain a target allocation) is negative convexity. During persistent drawdowns where DFA shows trending dynamics and momentum is negative, "buying the dip" amplifies losses. The signal combines DFA persistence with momentum direction to warn when rebalancing is dangerous.
 
 The code is open source: [github.com/unbalancedparentheses/fatcrash](https://github.com/unbalancedparentheses/fatcrash). The forex data comes from [forex-centuries](https://github.com/unbalancedparentheses/forex-centuries).
+
+## References
+
+- Jegadeesh, N. and Titman, S. (1993). [*Returns to Buying Winners and Selling Losers: Implications for Stock Market Efficiency*](https://doi.org/10.1111/j.1540-6261.1993.tb04702.x). Journal of Finance, 48(1).
+- Scowcroft, A. and Sefton, J. (2005). [*Understanding Momentum*](https://doi.org/10.1057/palgrave.jam.2240167). Journal of Asset Management, 6(3).
+- Hallerbach, W. (2012). [*A Proof of the Optimality of Volatility Weighting over Time*](https://doi.org/10.2139/ssrn.2042750). Journal of Investment Strategies, 1(4).
+- Rattray, S., Granger, N., Harvey, C. R., and Van Hemert, O. (2020). [*Strategic Rebalancing*](https://doi.org/10.3905/jpm.2020.1.131). Journal of Portfolio Management, 46(6).
+- Jordà, Ò., Schularick, M. and Taylor, A. M. (2019). [*The Rate of Return on Everything, 1870-2015*](https://doi.org/10.1093/qje/qjy004). Quarterly Journal of Economics, 134(3).
+- Nielsen, M. and Sornette, D. (2024). [*Deep LPPLS*](https://arxiv.org/abs/2405.12803). arXiv:2405.12803.
 
 ## Disclaimer
 

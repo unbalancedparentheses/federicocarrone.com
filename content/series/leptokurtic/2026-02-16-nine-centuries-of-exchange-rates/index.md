@@ -269,11 +269,17 @@ The full dataset and build pipeline are open source:
 
 The repository includes:
 - Raw data from all 27 sources (1,100+ files), 23 of which are automatically fetched by a weekly CI pipeline
-- An 8-step ETL pipeline that normalizes, deduplicates, and cross-validates
-- Derived datasets: unified yearly panel (24,656 rows, 243 countries), normalized daily rates (271,228 rows), log returns, rolling volatility, regime classifications, gold inflation for 174 currencies, correlation matrices
+- A 12-step ETL pipeline that normalizes, deduplicates, and cross-validates
+- Derived datasets:
+  - Unified yearly panel (24,656 rows, 243 countries), normalized daily rates (271,228 rows), log returns, rolling volatility
+  - Regime classifications, gold inflation for 174 currencies, correlation matrices
+  - Momentum analysis: 3/6/12 month momentum and reversals for 23 FRED currencies
+  - Sigma event frequencies: observed 2-5$\sigma$ events vs Gaussian expected counts per currency
+  - JST asset class returns: real returns on equities, housing, bonds, and bills across 18 countries (1870-2017)
+  - 20-year rolling stock-bond correlations from JST data
 - 9 charts: fat-tail histograms, QQ-plots, peg paradox scatter, tail ratio bars, rolling volatility, correlation heatmap, gold erosion, regime timeline
 - 52 data validation checks with outlier detection and cross-source consistency
-- 13 unit tests with synthetic data
+- 17 unit tests with synthetic data
 - Quickstart scripts (pure Python and pandas versions)
 - A Jupyter exploration notebook
 
@@ -295,4 +301,7 @@ The companion crash detection toolkit: [github.com/unbalancedparentheses/fatcras
 - Darvas, Z. (2012). [*Real Effective Exchange Rates for 178 Countries: A New Database*](https://www.bruegel.org/publications/datasets/real-effective-exchange-rates-for-178-countries-a-new-database). Bruegel Working Paper 2012/06.
 - Edvinsson, R., Jacobson, T. and Waldenström, D. (2010). [*Historical Monetary and Financial Statistics for Sweden*](https://www.riksbank.se/en-gb/statistics/historical-monetary-statistics-of-sweden/). Sveriges Riksbank.
 - Mitchener, K.J. and Weidenmier, M.D. (2015). [*Historical Financial Statistics*](https://centerforfinancialstability.org/hfs.php). Center for Financial Stability.
+- Jegadeesh, N. and Titman, S. (1993). [*Returns to Buying Winners and Selling Losers*](https://doi.org/10.1111/j.1540-6261.1993.tb04702.x). Journal of Finance, 48(1).
+- Jordà, Ò., Schularick, M. and Taylor, A. M. (2019). [*The Rate of Return on Everything, 1870-2015*](https://doi.org/10.1093/qje/qjy004). Quarterly Journal of Economics, 134(3).
+- Rattray, S., Granger, N., Harvey, C. R., and Van Hemert, O. (2020). [*Strategic Rebalancing*](https://doi.org/10.3905/jpm.2020.1.131). Journal of Portfolio Management, 46(6).
 - Taleb, N. N. (2020). [*Statistical Consequences of Fat Tails*](https://arxiv.org/abs/2001.10488). STEM Academic Press.
