@@ -1,7 +1,7 @@
 +++
 title = "Detecting Crashes with Fat-Tail Statistics"
 date = "2026-02-20"
-description = "We built fatcrash, a Rust+Python toolkit with 19 crash detection methods: LPPLS, DFA, EVT, Hill, Kappa, Hurst, GSADF, momentum/reversal, price velocity, and 4 neural network methods. Tested on 96 drawdowns across BTC, SPY, Gold, 25 forex pairs, and equity crises with honest precision/recall/F1 metrics. Plus: which methods transfer to revenue and profit data."
+description = "We built fatcrash, a Rust+Python toolkit with 19 crash detection methods: LPPLS, DFA, EVT, Hill, Kappa, Hurst, GSADF, momentum/reversal, price velocity, and 4 neural network methods. Tested on 96 drawdowns across BTC, SPY, Gold, 23 forex pairs, and equity crises with honest precision/recall/F1 metrics. Plus: which methods transfer to revenue and profit data."
 [taxonomies]
 keywords=["fat tails", "crash detection", "LPPLS", "extreme value theory", "DFA", "Hurst", "Taleb", "Sornette", "Bouchaud", "bitcoin", "finance", "rust", "revenue", "profit", "momentum", "volatility targeting"]
 [extra]
@@ -338,26 +338,37 @@ Every decade shows fat tails. In our labeling, all six GBP/USD crisis events wer
 
 ### All methods on daily forex (1971-2025)
 
-We ran all methods on 12 currency pairs from FRED daily data. The table shows the key estimators from each category — tail (Hill, QQ, DEH), regime (Hurst, DFA), and bubble (GSADF):
+We ran all methods on 23 currency pairs from FRED daily data. The table shows the key estimators from each category — tail (Hill, QQ, DEH), regime (Hurst, DFA), and bubble (GSADF):
 
 | Pair | Hill $\alpha$ | QQ $\alpha$ | DEH $\gamma$ | Hurst $H$ | DFA $\alpha$ | GSADF |
 |------|:---:|:---:|:---:|:---:|:---:|:---:|
+| VEF/USD | 1.20 | 0.82 | 1.06 | 0.53 | 0.82 | bubble |
+| HKD/USD | 1.73 | 2.12 | 0.24 | 0.54 | 0.62 | bubble |
 | KRW/USD | 1.90 | 1.93 | 0.44 | 0.67 | 0.60 | bubble |
 | MXN/USD | 2.04 | 1.98 | 0.44 | 0.56 | 0.57 | bubble |
+| LKR/USD | 2.14 | 1.97 | 0.51 | 0.58 | 0.66 | bubble |
+| TWD/USD | 2.31 | 2.62 | 0.21 | 0.60 | 0.63 | bubble |
+| THB/USD | 2.38 | 2.43 | 0.33 | 0.58 | 0.59 | bubble |
+| MYR/USD | 2.42 | 2.46 | 0.33 | 0.58 | 0.60 | bubble |
 | AUD/USD | 2.58 | 2.30 | 0.44 | 0.56 | 0.56 | bubble |
 | INR/USD | 2.62 | 2.56 | 0.34 | 0.57 | 0.58 | bubble |
 | CNY/USD | 2.79 | 1.70 | 0.69 | 0.59 | 0.71 | bubble |
 | BRL/USD | 2.80 | 3.12 | 0.15 | 0.56 | 0.58 | bubble |
 | NZD/USD | 2.89 | 2.46 | 0.44 | 0.57 | 0.56 | — |
-| CAD/USD | 3.84 | 3.58 | 0.27 | 0.57 | 0.53 | bubble |
+| ZAR/USD | 3.19 | 3.43 | 0.15 | 0.58 | 0.54 | bubble |
+| NOK/USD | 3.39 | 3.44 | 0.22 | 0.57 | 0.53 | bubble |
+| SEK/USD | 3.50 | 2.88 | 0.41 | 0.58 | 0.55 | — |
+| SGD/USD | 3.59 | 3.66 | 0.18 | 0.56 | 0.53 | bubble |
 | CHF/USD | 3.81 | 3.59 | 0.28 | 0.57 | 0.54 | — |
+| CAD/USD | 3.84 | 3.58 | 0.27 | 0.57 | 0.53 | bubble |
+| DKK/USD | 3.84 | 3.23 | 0.37 | 0.58 | 0.55 | — |
 | JPY/USD | 3.94 | 4.02 | 0.18 | 0.58 | 0.58 | bubble |
 | GBP/USD | 4.13 | 4.11 | 0.19 | 0.58 | 0.55 | bubble |
 | EUR/USD | 4.88 | 4.90 | 0.12 | 0.56 | 0.54 | — |
 
-All 12 pairs show fat tails: DEH $\gamma > 0$ for 12/12, and two independent tail index estimators converge (mean Hill $\alpha$ = 3.19, mean QQ $\alpha$ = 3.02). All 12 show persistent dynamics: Hurst $H > 0.55$ and DFA $\alpha > 0.5$ for every pair. GSADF detected explosive episodes in 9 of 12 pairs.
+All 23 pairs show fat tails: DEH $\gamma > 0$ for 23/23, and two independent tail index estimators converge (mean Hill $\alpha$ = 2.95, mean QQ $\alpha$ = 2.84). All 23 show persistent dynamics: Hurst $H > 0.5$ and DFA $\alpha > 0.5$ for every pair. GSADF detected explosive episodes in 18 of 23 pairs.
 
-KRW/USD has the fattest daily tails (Hill $\alpha$ = 1.90, approaching infinite variance). CNY/USD shows the strongest persistence (DFA = 0.71), consistent with managed float dynamics.
+VEF/USD (Venezuela) is the extreme case: Hill $\alpha$ = 1.20, QQ $\alpha$ = 0.82, DEH $\gamma$ = 1.06 — every estimator confirms infinite variance. At the other end, EUR/USD has the thinnest tails (Hill $\alpha$ = 4.88) but is still fat-tailed by any standard. KRW/USD has the fattest tails among liquid pairs (Hill $\alpha$ = 1.90). CNY/USD shows the strongest persistence (DFA = 0.71), consistent with managed float dynamics.
 
 ### 500 years, 138 countries
 
@@ -450,11 +461,11 @@ Germany has 494 years of inflation data with $\alpha = 0.57$. Its maximum annual
 
 ## Extended validation: 96 crash windows across forex and equities
 
-The original 39-drawdown evaluation used only BTC, SPY, and Gold. To test whether the results generalize, we extended the dataset with 25 FRED daily forex pairs (1971-2025) and 6 equity files covering the 2008, 2020, and 2022 crises. This yielded 96 total crash windows and 631 non-crash windows.
+The original 39-drawdown evaluation used only BTC, SPY, and Gold. To test whether the results generalize, we extended the dataset with 23 FRED daily forex pairs (1971-2025) and 6 equity files covering the 2008, 2020, and 2022 crises. This yielded 96 total crash windows and 631 non-crash windows.
 
 LPPLS recall held at 89% on the extended dataset and 90% combined. The precision and F1 patterns remained stable: LPPLS leads on recall, GSADF leads on precision, DFA is the best non-bubble method. The combined detector's agreement bonus continues to filter false positives effectively.
 
-The forex pairs confirmed that fat tails and persistence are universal: Hill $\alpha < 4$ for all 25 pairs, Hurst $H > 0.5$ for all 25. EM currency pairs (BRL, MXN, KRW, ZAR) show the fattest tails, as expected from their crisis histories.
+The forex pairs confirmed that fat tails and persistence are universal: Hill $\alpha < 4$ for all 23 pairs, Hurst $H > 0.5$ for all 23. EM currency pairs (BRL, MXN, KRW, ZAR) show the fattest tails, as expected from their crisis histories.
 
 ## Beyond market prices: detecting problems in revenue and profit data
 
@@ -508,7 +519,7 @@ These methods won't tell you *why* revenue is deteriorating — you still need b
 
 4. **Tail-based methods have moderate recall but low precision.** Kappa and Pickands (49% recall each), DEH (46%), Hill (28%). These methods detect distributional regime shifts that are pervasive in financial data, not crash-specific patterns. They are most valuable as ensemble components, not standalone detectors.
 
-5. **The combined detector reaches 79% recall.** When bubble, tail, regime, and structural methods independently agree, the signal is more reliable. The agreement requirement filters most false positives while preserving 94% detection on medium-sized drawdowns. Momentum reversal and price velocity add structural signals that capture crash dynamics invisible to distributional methods — trend breaks and forced-liquidation cascades, respectively. No single method is sufficient. These results were validated on an extended dataset of 96 crash windows across 25 forex pairs and equity crises, with LPPLS recall stable at 89-90%.
+5. **The combined detector reaches 79% recall.** When bubble, tail, regime, and structural methods independently agree, the signal is more reliable. The agreement requirement filters most false positives while preserving 94% detection on medium-sized drawdowns. Momentum reversal and price velocity add structural signals that capture crash dynamics invisible to distributional methods — trend breaks and forced-liquidation cascades, respectively. No single method is sufficient. These results were validated on an extended dataset of 96 crash windows across 23 forex pairs and equity crises, with LPPLS recall stable at 89-90%.
 
 6. **Standard risk models are wrong for most countries.** [Modern Portfolio Theory](https://en.wikipedia.org/wiki/Modern_portfolio_theory), [CAPM](https://en.wikipedia.org/wiki/Capital_asset_pricing_model), [Black-Scholes](https://en.wikipedia.org/wiki/Black%E2%80%93Scholes_model): all assume finite variance. For 71% of the world's currencies, this assumption is empirically false. The math doesn't just give wrong answers; it gives answers to the wrong question.
 
