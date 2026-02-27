@@ -1,5 +1,5 @@
 +++
-title = "China commoditizing the complement"
+title = "China is trying to commoditize the complement"
 date = "2026-01-28"
 description = "If AI makes cognition cheap, portable, and good enough, services lose margin and geopolitical advantage shifts toward players that pair industrial scale with commoditized intelligence."
 [taxonomies]
