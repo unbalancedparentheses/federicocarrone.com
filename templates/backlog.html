@@ -29,6 +29,7 @@
             <a href="{{ item.url }}"><img src="{{ item.image }}" alt="{{ item.alt }}" loading="lazy" decoding="async"></a>
             <a href="{{ item.url }}">{{ item.title }}</a>
             {% if item.rating %}<span class="rating">{{ item.rating }}</span>{% endif %}
+            {% if item.description %}<p class="backlog-description">{{ item.description }}</p>{% endif %}
           </div>
         {% endfor %}
       </div>
