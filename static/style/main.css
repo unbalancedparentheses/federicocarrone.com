@@ -651,14 +651,20 @@ main {
     align-items: center;
 
     @media (max-width: 900px) {
-      grid-template-columns: repeat(8, auto);
-      gap: var(--space);
-      font-size: 0.9em;
+      display: none;
+      grid-template-columns: 1fr;
+      height: auto;
+      padding-block: var(--space-small);
+      gap: 0;
+      font-size: 1em;
+      text-align: left;
     }
+  }
 
-    @media (max-width: 700px) {
-      gap: var(--space-small);
-      font-size: 0.85em;
+  &.open > ul {
+    @media (max-width: 900px) {
+      display: flex;
+      flex-direction: column;
     }
   }
 
@@ -686,6 +692,33 @@ main {
       text-decoration-thickness: 2px;
       text-underline-offset: 4px;
     }
+  }
+}
+
+.menu-toggle {
+  display: none;
+  background: none;
+  border: none;
+  color: inherit;
+  font-size: 1.5em;
+  cursor: pointer;
+  padding: var(--space-small) var(--space);
+  line-height: 1;
+
+  @media (max-width: 900px) {
+    display: block;
+  }
+}
+
+@media (max-width: 900px) {
+  #menu > ul > li {
+    text-align: left;
+  }
+
+  #menu > ul > li > a,
+  #menu > ul > li > button {
+    display: block;
+    padding: var(--space-small) var(--space);
   }
 }
 
@@ -1360,13 +1393,8 @@ article {
     --space-large: 1.25rem;
   }
 
-  #menu > ul {
-    grid-template-columns: repeat(4, 1fr);
-    height: auto;
-    padding-block: var(--space-small);
-    row-gap: var(--space-small);
-    gap: var(--space-very-small) var(--space-small);
-    font-size: 0.85em;
+  .menu-toggle {
+    padding: var(--space-very-small) var(--space);
   }
 
   #reading-progress {
@@ -1425,13 +1453,7 @@ article {
 
 /* Theme toggle button */
 .theme-toggle-wrapper {
-  display: none;
-}
-
-@media (min-width: 901px) {
-  .theme-toggle-wrapper {
-    display: block;
-  }
+  display: block;
 }
 
 .theme-toggle {

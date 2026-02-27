@@ -1,3 +1,21 @@
+// Hamburger menu toggle
+document.addEventListener('DOMContentLoaded', function() {
+  var menuToggle = document.getElementById('menu-toggle');
+  var menu = document.getElementById('menu');
+  if (menuToggle && menu) {
+    menuToggle.addEventListener('click', function() {
+      var expanded = menu.classList.toggle('open');
+      menuToggle.setAttribute('aria-expanded', expanded);
+    });
+    menu.querySelectorAll('a').forEach(function(link) {
+      link.addEventListener('click', function() {
+        menu.classList.remove('open');
+        menuToggle.setAttribute('aria-expanded', 'false');
+      });
+    });
+  }
+});
+
 // Timeline "Show all" button
 document.addEventListener('DOMContentLoaded', function() {
   const showMoreBtn = document.querySelector('.timeline-show-more');

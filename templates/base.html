@@ -144,6 +144,7 @@
 
 {%- set current_path = current_path | default(value="/") -%}
 <nav id="menu" class="full-width content-grid" aria-label="Main navigation">
+  <button id="menu-toggle" class="menu-toggle" aria-label="Toggle menu" aria-expanded="false">&#9776;</button>
   <ul>
     <li><a href="/"{% if current_path == "/" %} aria-current="page"{% endif %}>Home</a></li>
     <li><a href="{{ get_url(path = '@/articles/_index.md' )}}"{% if current_path is starting_with("/articles") %} aria-current="page"{% endif %}>Articles</a></li>
