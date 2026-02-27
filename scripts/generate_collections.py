@@ -148,9 +148,9 @@ def generate_llms_txt(articles, series_list, talks):
     lines = []
     lines.append("# Federico Carrone")
     lines.append("")
-    lines.append("> Personal website of Federico Carrone, entrepreneur at the intersection of technology, finance, and culture. Founder of Ergodic Group and LambdaClass.")
+    lines.append("> Personal website of Federico Carrone. Building Ethereum infrastructure, programming languages, and formally verified systems through LambdaClass. Holding companies in distributed systems, AI, gaming, wine, and culture through Ergodic Group.")
     lines.append("")
-    lines.append("Federico Carrone writes about distributed systems, cryptography, type systems, formal verification, philosophy, and the convergence of digital infrastructure, capital markets, and cultural production.")
+    lines.append("Federico Carrone writes about distributed systems, cryptography, formal verification, programming language design, institutional design, and what compounds over time.")
     lines.append("")
 
     lines.append("## Articles")
@@ -203,7 +203,7 @@ def generate_llms_txt(articles, series_list, talks):
 
 def generate_llms_full_txt(articles, series_list):
     lines = []
-    lines.append("# Federico Carrone — Complete Content")
+    lines.append("# Federico Carrone: Complete Content")
     lines.append("")
     lines.append("> Full text of all articles and series episodes. See llms.txt for navigation.")
     lines.append("")
