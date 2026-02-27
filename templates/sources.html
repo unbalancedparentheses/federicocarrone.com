@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+
+{% block title -%}
+  Sources - federicocarrone.com
+{%- endblock title %}
+
+{% block long_title -%}
+  Sources - federicocarrone.com
+{%- endblock long_title %}
+
+{% block body %}
+<article class="backlog">
+  <header>
+    <h1>Sources</h1>
+  </header>
+
+  {% set data = load_data(path = "data/sources.toml") %}
+
+  {% if section.content %}
+    {{ section.content | safe }}
+  {% endif %}
+
+  {% for group in data.sections %}
+    <h2 id="{{ group.title | slugify }}">{{ group.title }}</h2>
+    <ul class="backlog-links">
+      {% for item in group.items %}
+        <li>
+          <a href="{{ item.url }}">
+            <span class="backlog-logo">
+              {% if item.image %}
+                <img src="{{ item.image }}" alt="{{ item.alt | default(value = item.title) }}" loading="lazy" decoding="async">
+              {% endif %}
+            </span>
+            <span class="backlog-label">{{ item.title }}</span>
+          </a>
+        </li>
+      {% endfor %}
+    </ul>
+  {% endfor %}
+</article>
+{% endblock body %}
