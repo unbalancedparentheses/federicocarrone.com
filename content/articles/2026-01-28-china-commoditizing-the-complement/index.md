@@ -26,15 +26,15 @@ Open weight releases are part of that play: DeepSeek, Qwen, Kimi and MiniMax are
 
 A huge fraction of what we call services is legible work: reading, writing, coding, summarizing, translating, drafting, answering, generating variations, searching a space of options. That layer is now replicable and it is getting local. Apple is publishing technical reports about on device foundation models, including aggressive quantization aimed at making serious inference run on consumer hardware. When strong models run on a laptop, countries stop importing thinking as a service. They import weights, or they distill, fine tune, and deploy inside their own borders.
 
-This does not mean China has no weaknesses. The commodity play is real, but so are the structural problems on the other side of the table.
+That said, China is not without constraints, and from where I sit they matter.
 
-Capital controls limit how freely Chinese companies can operate globally. The state can redirect investment, but it also creates misallocation at scale. When the government picks sectors, it tends to overshoot. Solar panel overcapacity, steel dumping, and the EV price war are all symptoms of the same pattern: subsidized buildout followed by margin destruction.
+Capital controls limit how freely Chinese companies can operate globally. The state can redirect investment at a scale nobody else can match, but centralized allocation tends to overshoot. Solar panel overcapacity, steel oversupply, and the EV price war all follow the same pattern: massive subsidized buildout that ends up compressing margins for everyone, including the Chinese firms themselves.
 
-Top talent still flows toward open research environments. The best Chinese researchers publish in Western conferences and many stay abroad. Internally, the tightening of political control over universities and private companies makes it harder to sustain the kind of open ended, high risk research that produces breakthroughs rather than incremental gains. The crackdowns on tech companies between 2020 and 2023 sent a clear signal: no entity operates independently of the party. That chill has not fully lifted.
+Top talent still flows toward open research environments. Many of the best Chinese researchers publish in Western conferences and a significant number stay abroad. The tightening of political control over universities and private companies can accelerate execution on defined goals, but it makes it harder to sustain the open ended, high risk research that produces unexpected breakthroughs rather than incremental gains.
 
-Trust, both institutional and interpersonal, remains harder to build under centralized control. Rule of law is subordinate to political priorities. Foreign companies are rethinking their exposure. Domestic entrepreneurs are hedging. Innovation thrives on predictability and the Chinese system offers conditional predictability at best.
+Predictability matters for long term innovation. Foreign companies are recalibrating their exposure. Some domestic entrepreneurs are more cautious than they were a decade ago. Centralized coordination gives speed, but it can also reduce the appetite for bets that do not align with current priorities.
 
-None of these weaknesses cancel out the commodity play. But they mean the race is closer than either side assumes, and the outcome is far from settled.
+None of these constraints cancel out the commodity play. But they mean the race is closer than either side assumes, and the outcome is far from settled.
 
 I believe that:
 
