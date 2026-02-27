@@ -12,7 +12,7 @@ header_image_caption = "<em>The Ambassadors</em>, Hans Holbein the Younger, 1533
 header_image_alt = "Two richly dressed ambassadors standing beside a table of scientific instruments with a distorted skull at their feet"
 +++
 
-China is trying to win by commoditizing the complement and I believe they are close to succeeding.
+China is trying to win by commoditizing the complement and I believe they are close to succeeding. This is a strategic challenge the West should take seriously instead of dismissing.
 
 For the last two decades, the West exported cognition because it owned the platforms, the cloud, the software distribution, and the talent concentration. If the cognitive engine becomes cheap, portable, and good enough, that asymmetry weakens. A small country can buy or download the same cognitive machinery, then apply it to its own bureaucracy, its own companies, its own language, its own domain problems.
 
@@ -26,9 +26,11 @@ Open weight releases are part of that play: DeepSeek, Qwen, Kimi and MiniMax are
 
 A huge fraction of what we call services is legible work: reading, writing, coding, summarizing, translating, drafting, answering, generating variations, searching a space of options. That layer is now replicable and it is getting local. Apple is publishing technical reports about on device foundation models, including aggressive quantization aimed at making serious inference run on consumer hardware. When strong models run on a laptop, countries stop importing thinking as a service. They import weights, or they distill, fine tune, and deploy inside their own borders.
 
+This does not mean China has no weaknesses. Capital controls limit how freely its companies can operate globally. Top talent still flows toward open research environments. Trust, both institutional and interpersonal, remains harder to build under centralized control. And domestic consumption has not yet replaced export dependency. But none of those weaknesses cancel out the commodity play. They just mean the race is closer than either side assumes.
+
 I believe that:
 
 1. China stays strong in atoms because it already has the scale advantage.
 2. The West still leads in many areas that require deep institutions and long accumulated competence, including parts of frontier research and high trust services.
 3. But AI compresses the services premium by making a large portion of cognition cheap and replicable. That is why open models matter. They are a weapon that attacks the margin structure of the thinking economy.
-4. If you sell intelligence, this is bad news. If you own distribution, hardware, data, or a workflow people cannot easily leave, you survive. If you own atoms and you get thinking for free, you get a scary combination.
+4. If you sell intelligence, this is bad news. If you own distribution, hardware, data, or a workflow people cannot easily leave, you survive. If you own atoms and you get thinking for free, you get a scary combination. Scary for the West, because it means the services premium that sustained economic leadership for decades can be undercut by a player with industrial dominance and access to the same cognitive tools.
