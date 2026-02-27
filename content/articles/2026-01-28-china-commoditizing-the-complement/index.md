@@ -34,7 +34,7 @@ Top talent still flows toward open research environments. Many of the best Chine
 
 Predictability matters for long term innovation. Foreign companies are recalibrating their exposure. Some domestic entrepreneurs are more cautious than they were a decade ago. Centralized coordination gives speed, but it can also reduce the appetite for bets that do not align with current priorities.
 
-The West still has one advantage that is hard to replicate: it is where most of the world's best people want to live, work, and build. That is not a policy. It is a compound effect of open institutions, freedom of movement, and decades of accumulated trust. As long as that holds, the West keeps attracting the talent and the capital that turn ideas into new industries.
+The West still has one advantage that is hard to replicate: it is where most of the world's ambitious talent wants to live, work, and build. That is not a policy. It is a compound effect of open institutions, freedom of movement, and decades of accumulated trust. As long as that holds, the West keeps attracting the talent and the capital that turn ideas into new industries.
 
 None of these constraints cancel out the commodity play. But they mean the race is closer than either side assumes, and the outcome is far from settled.
 
