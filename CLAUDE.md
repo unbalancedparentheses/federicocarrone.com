@@ -52,4 +52,4 @@ thumbnail = "talk-name.jpg"
 
 ## Navbar Order
 
-Home — Articles — Series — Talks — Watching — Listening — Reading — Backlog — About
+Home — Articles — Series — Talks — Watching — Listening — Reading — Backlog — Sources — About
