@@ -32,7 +32,7 @@ Capital controls limit how freely Chinese companies can operate globally. The st
 
 Top talent still flows toward open research environments. The best Chinese researchers publish in Western conferences and many stay abroad. Internally, the tightening of political control over universities and private companies makes it harder to sustain the kind of open ended, high risk research that produces breakthroughs rather than incremental gains. The crackdowns on tech companies between 2020 and 2023 sent a clear signal: no entity operates independently of the party. That chill has not fully lifted.
 
-Trust, both institutional and interpersonal, remains harder to build under centralized control. Rule of law is subordinate to political priorities. Foreign companies are rethinking their exposure. Domestic entrepreneurs are hedging. When Jack Ma disappeared for months after criticizing regulators, the message was not subtle. Innovation thrives on predictability and the Chinese system offers conditional predictability at best.
+Trust, both institutional and interpersonal, remains harder to build under centralized control. Rule of law is subordinate to political priorities. Foreign companies are rethinking their exposure. Domestic entrepreneurs are hedging. Innovation thrives on predictability and the Chinese system offers conditional predictability at best.
 
 None of these weaknesses cancel out the commodity play. But they mean the race is closer than either side assumes, and the outcome is far from settled.
 
