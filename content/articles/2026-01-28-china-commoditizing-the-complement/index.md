@@ -1,7 +1,7 @@
 +++
 title = "China is trying to commoditize the complement"
 date = "2026-01-28"
-description = "If AI makes cognition cheap, portable, and good enough, services lose margin and geopolitical advantage shifts toward players that pair industrial scale with commoditized intelligence."
+description = "What happens to the West's services advantage when strong AI models are free, portable, and running on every laptop?"
 [taxonomies]
 keywords=["ai", "geopolitics", "technology", "infrastructure"]
 [extra]
