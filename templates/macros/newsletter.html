@@ -1,6 +1,6 @@
-{% macro form() %}
+{% macro form(cta="Enjoyed this? Subscribe to get new essays by email.") %}
 <aside class="newsletter">
-  <p class="newsletter-cta">Enjoyed this? Subscribe to get new essays by email.</p>
+  <p class="newsletter-cta">{{ cta }}</p>
   <form action="https://buttondown.com/api/emails/embed-subscribe/federicocarrone" method="post" class="newsletter-form">
     <input type="hidden" name="tag" value="federicocarrone.com" />
     <input type="email" name="email" placeholder="your@email.com" required aria-label="Email address" autocomplete="email" />
