@@ -29,6 +29,7 @@
           <div class="content">
             <a class="title" href="{{ item.url }}">{{ item.title }}</a>
             <span class="date">{{ item.date }}</span>
+            {% if item.description %}<p class="listening-description">{{ item.description }}</p>{% endif %}
           </div>
         </div>
       {% endfor %}
