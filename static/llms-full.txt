@@ -4842,7 +4842,7 @@ This article is research and educational material only. It is not financial advi
 
 *Published: 2026-02-20*
 
-> We built fatcrash, a Rust+Python toolkit with 19 crash detection methods: LPPLS, DFA, EVT, Hill, Kappa, Hurst, GSADF, momentum/reversal, price velocity, and 4 neural network methods. Tested on 96 drawdowns across BTC, SPY, Gold, 25 forex pairs, and equity crises with honest precision/recall/F1 metrics.
+> We built fatcrash, a Rust+Python toolkit with 17 crash detection methods: LPPLS, DFA, EVT, Hill, Kappa, Hurst, GSADF, momentum/reversal, price velocity, and 2 neural network methods. Tested on 96 drawdowns across BTC, SPY, Gold, 23 forex pairs, and equity crises with honest precision/recall/F1 metrics.
 
 URL: https://federicocarrone.com/series/leptokurtic/detecting-crashes-with-fat-tail-statistics/
 
@@ -4850,7 +4850,7 @@ Financial markets don't follow normal distributions. This isn't a theoretical cu
 
 The problem is that we keep using tools designed for thin-tailed worlds. **Value at Risk** (**VaR**) models that assume normality. Risk metrics that treat the 2008 crash as an "outlier" rather than a regular feature of financial returns.
 
-I built [fatcrash](https://github.com/unbalancedparentheses/fatcrash), a Rust+Python toolkit with 19 methods (15 classical + 4 neural network), to test whether fat-tail statistical methods can detect crashes before they happen. The performance-critical math (fitting, simulation, all rolling estimators) runs in Rust via PyO3; the neural network methods use PyTorch/sklearn; everything else (data, viz, CLI) is Python.
+I built [fatcrash](https://github.com/unbalancedparentheses/fatcrash), a Rust+Python toolkit with 17 methods (15 classical + 2 neural network), to test whether fat-tail statistical methods can detect crashes before they happen. The performance-critical math (fitting, simulation, all rolling estimators) runs in Rust via PyO3; the neural network methods use PyTorch; everything else (data, viz, CLI) is Python.
 
 <!-- more -->
 
@@ -5044,7 +5044,7 @@ $$\text{ES}_p = \frac{\text{VaR}_p + \sigma - \xi u}{1 - \xi}$$
 
 ## Results on 39 drawdowns
 
-We tested all 19 methods on 39 drawdowns across three assets (BTC, SPY, Gold). A **drawdown** is defined as a peak-to-trough decline in daily close; the pre-crash window is the 120 trading days before the peak, and the calm window is a similar period ending well before the peak. A method "detects" a crash if its signal during the pre-crash window is significantly elevated compared to the calm window.
+We tested all 17 methods on 39 drawdowns across three assets (BTC, SPY, Gold). A **drawdown** is defined as a peak-to-trough decline in daily close; the pre-crash window is the 120 trading days before the peak, and the calm window is a similar period ending well before the peak. A method "detects" a crash if its signal during the pre-crash window is significantly elevated compared to the calm window.
 
 We also test each method on ~150 non-crash windows (50 per asset, sampled at least 180 days from any crash) to measure false positive rates. This gives us precision, recall, and F1 — not just recall.
 
@@ -5104,7 +5104,7 @@ DFA's 82% recall is high but its 22% precision means it also fires in many non-c
 
 ### Combined detector
 
-For the combined detector, signals are grouped into four independent categories: **bubble** (LPPLS, GSADF, plus 4 neural network variants), **tail** (Hill, Pickands, DEH, QQ, Max-to-Sum, Taleb Kappa, Max-Stability Kappa, GPD VaR), **regime** (DFA, Hurst, Spectral, momentum reversal), and **structure** (multiscale agreement across daily, 3-day, and weekly frequencies, LPPLS critical time proximity, and price velocity). When three or more categories independently signal elevated risk, the combined detector applies a +15% bonus to the crash probability.
+For the combined detector, signals are grouped into four independent categories: **bubble** (LPPLS, GSADF, plus 2 neural network variants), **tail** (Hill, Pickands, DEH, QQ, Max-to-Sum, Taleb Kappa, Max-Stability Kappa, GPD VaR), **regime** (DFA, Hurst, Spectral, momentum reversal), and **structure** (multiscale agreement across daily, 3-day, and weekly frequencies, LPPLS critical time proximity, and price velocity). When three or more categories independently signal elevated risk, the combined detector applies a +15% bonus to the crash probability.
 
 | | Small (<15%) | Medium (15-30%) | Major (>30%) | Overall |
 |--|:---:|:---:|:---:|:---:|

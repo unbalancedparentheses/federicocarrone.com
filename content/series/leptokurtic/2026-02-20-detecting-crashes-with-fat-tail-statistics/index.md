@@ -1,7 +1,7 @@
 +++
 title = "Detecting Crashes with Fat-Tail Statistics"
 date = "2026-02-20"
-description = "We built fatcrash, a Rust+Python toolkit with 19 crash detection methods: LPPLS, DFA, EVT, Hill, Kappa, Hurst, GSADF, momentum/reversal, price velocity, and 4 neural network methods. Tested on 96 drawdowns across BTC, SPY, Gold, 23 forex pairs, and equity crises with honest precision/recall/F1 metrics. Plus: which methods transfer to revenue and profit data."
+description = "We built fatcrash, a Rust+Python toolkit with 17 crash detection methods: LPPLS, DFA, EVT, Hill, Kappa, Hurst, GSADF, momentum/reversal, price velocity, and 2 neural network methods. Tested on 96 drawdowns across BTC, SPY, Gold, 23 forex pairs, and equity crises with honest precision/recall/F1 metrics. Plus: which methods transfer to revenue and profit data."
 [taxonomies]
 keywords=["fat tails", "crash detection", "LPPLS", "extreme value theory", "DFA", "Hurst", "Taleb", "Sornette", "Bouchaud", "bitcoin", "finance", "rust", "revenue", "profit", "momentum", "volatility targeting"]
 [extra]
@@ -17,7 +17,7 @@ Financial markets don't follow normal distributions. This isn't a theoretical cu
 
 The problem is that we keep using tools designed for thin-tailed worlds. **Value at Risk** (**VaR**) models that assume normality. Risk metrics that treat the 2008 crash as an "outlier" rather than a regular feature of financial returns.
 
-I built [fatcrash](https://github.com/unbalancedparentheses/fatcrash), a Rust+Python toolkit with 19 methods (15 classical + 4 neural network), to test whether fat-tail statistical methods can detect crashes before they happen. The performance-critical math (fitting, simulation, all rolling estimators) runs in Rust via PyO3; the neural network methods use PyTorch/sklearn; everything else (data, viz, CLI) is Python.
+I built [fatcrash](https://github.com/unbalancedparentheses/fatcrash), a Rust+Python toolkit with 17 methods (15 classical + 2 neural network), to test whether fat-tail statistical methods can detect crashes before they happen. The performance-critical math (fitting, simulation, all rolling estimators) runs in Rust via PyO3; the neural network methods use PyTorch; everything else (data, viz, CLI) is Python.
 
 <!-- more -->
 
@@ -241,7 +241,7 @@ We tested all methods on 39 drawdowns across three assets (BTC, SPY, Gold). A **
 
 We also test each method on ~150 non-crash windows (50 per asset, sampled at least 180 days from any crash) to measure false positive rates. This gives us precision, recall, and F1 — not just recall.
 
-The table below shows the 13 classical methods that have standalone precision/recall/F1 scores. The 4 neural network methods (M-LNN, P-LNN, HLPPL, DTCAI) are evaluated separately; momentum reversal and price velocity are used as signals in the combined detector rather than standalone detectors.
+The table below shows the 13 classical methods that have standalone precision/recall/F1 scores. The 2 neural network methods (M-LNN, P-LNN) are evaluated separately; momentum reversal and price velocity are used as signals in the combined detector rather than standalone detectors.
 
 | Method | Precision | Recall | F1 |
 |--------|:---------:|:------:|:--:|
@@ -305,7 +305,7 @@ DFA's 82% recall is high but its 22% precision means it also fires in many non-c
 
 ### Combined detector
 
-For the combined detector, signals are grouped into four independent categories: **bubble** (LPPLS, GSADF, plus 4 neural network variants), **tail** (Hill, Pickands, DEH, QQ, Max-to-Sum, Taleb Kappa, Max-Stability Kappa, GPD VaR), **regime** (DFA, Hurst, Spectral, momentum reversal), and **structure** (multiscale agreement across daily, 3-day, and weekly frequencies, LPPLS critical time proximity, and price velocity). When three or more categories independently signal elevated risk, the combined detector applies a +15% bonus to the crash probability.
+For the combined detector, signals are grouped into four independent categories: **bubble** (LPPLS, GSADF, plus 2 neural network variants), **tail** (Hill, Pickands, DEH, QQ, Max-to-Sum, Taleb Kappa, Max-Stability Kappa, GPD VaR), **regime** (DFA, Hurst, Spectral, momentum reversal), and **structure** (multiscale agreement across daily, 3-day, and weekly frequencies, LPPLS critical time proximity, and price velocity). When three or more categories independently signal elevated risk, the combined detector applies a +15% bonus to the crash probability.
 
 | | Small (<15%) | Medium (15-30%) | Major (>30%) | Overall |
 |--|:---:|:---:|:---:|:---:|
@@ -481,7 +481,7 @@ These methods were built for market prices, but most transfer to any time series
 
 **Momentum and velocity** — Partially. Revenue momentum (trailing growth rates) is meaningful for company analysis. A reversal in revenue momentum — strong long-term growth suddenly decelerating — is a classic warning sign. Price velocity (volatility acceleration) is less directly applicable to revenue data, which doesn't exhibit the forced-liquidation cascades it was designed to detect.
 
-**LPPLS and neural network methods (M-LNN, P-LNN, HLPPL, DTCAI)** — No. These model speculative bubble dynamics: herding, log-periodic oscillations, reflexive feedback loops. Revenue doesn't exhibit these patterns. It's driven by real economic activity, not reflexive speculation. Don't apply LPPLS to your quarterly revenue.
+**LPPLS and neural network methods (M-LNN, P-LNN)** — No. These model speculative bubble dynamics: herding, log-periodic oscillations, reflexive feedback loops. Revenue doesn't exhibit these patterns. It's driven by real economic activity, not reflexive speculation. Don't apply LPPLS to your quarterly revenue.
 
 ### Practical example
 
