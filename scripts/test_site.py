@@ -187,6 +187,8 @@ def check_generate_collections():
     """Validate that generate_collections.py produces consistent output."""
     llms_txt = STATIC / "llms.txt"
     llms_full = STATIC / "llms-full.txt"
+    well_known_llms_txt = STATIC / ".well-known" / "llms.txt"
+    well_known_llms_full = STATIC / ".well-known" / "llms-full.txt"
     llms_keywords = STATIC / "llms-keywords.txt"
     llms_sources = STATIC / "llms-sources.txt"
     llms_articles = STATIC / "llms-articles.txt"
@@ -198,6 +200,8 @@ def check_generate_collections():
     for f in [
         llms_txt,
         llms_full,
+        well_known_llms_txt,
+        well_known_llms_full,
         llms_keywords,
         llms_sources,
         llms_articles,
@@ -236,6 +240,14 @@ def check_generate_collections():
                     break
             if not found:
                 error(f"static/llms.txt: article link references missing slug: {slug}")
+
+    if llms_txt.exists() and well_known_llms_txt.exists():
+        if llms_txt.read_text(encoding="utf-8") != well_known_llms_txt.read_text(encoding="utf-8"):
+            error("static/.well-known/llms.txt: does not match static/llms.txt")
+
+    if llms_full.exists() and well_known_llms_full.exists():
+        if llms_full.read_text(encoding="utf-8") != well_known_llms_full.read_text(encoding="utf-8"):
+            error("static/.well-known/llms-full.txt: does not match static/llms-full.txt")
 
     if rss_xml.exists():
         rss_text = rss_xml.read_text(encoding="utf-8")

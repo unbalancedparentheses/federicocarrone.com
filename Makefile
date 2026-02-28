@@ -1,4 +1,4 @@
-.PHONY: all build build-css watch check test test-scripts test-site check-python check-js check-site add-video fetch-posters fetch-backlog-posters fetch-backlog-logos optimize-images lighthouse
+.PHONY: all build build-css watch check test test-scripts test-site machine-readable check-python check-js check-site add-video fetch-posters fetch-backlog-posters fetch-backlog-logos optimize-images lighthouse
 
 NIX_RUN = nix develop --extra-experimental-features 'nix-command flakes' --command
 
@@ -18,6 +18,8 @@ check: check-python check-js check-site
 test: check-python check-js check-site test-site
 
 test-scripts: check-python
+
+machine-readable: test-site
 
 test-site: generate-collections
 	$(NIX_RUN) python3 scripts/test_site.py

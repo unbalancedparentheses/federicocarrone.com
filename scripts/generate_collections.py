@@ -17,6 +17,7 @@ ROOT = Path(__file__).resolve().parents[1]
 CONTENT = ROOT / "content"
 DATA = ROOT / "data"
 STATIC = ROOT / "static"
+WELL_KNOWN = STATIC / ".well-known"
 BASE_URL = "https://federicocarrone.com"
 CURATED_COLLECTION_SPECS = [
     ("reading", "Reading"),
@@ -38,6 +39,11 @@ LLM_EXPORT_DESCRIPTIONS = [
 def load_toml(name: str) -> dict:
     path = DATA / f"{name}.toml"
     return tomllib.loads(path.read_text(encoding="utf-8"))
+
+
+def write_text(path: Path, text: str):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(text, encoding="utf-8")
 
 
 def normalize_value(value):
@@ -622,37 +628,27 @@ def main():
 
     # collections.json
     collections_index = build_collections()
-    (STATIC / "collections.json").write_text(
-        json.dumps(collections_index, indent=2) + "\n", encoding="utf-8"
-    )
+    write_text(STATIC / "collections.json", json.dumps(collections_index, indent=2) + "\n")
 
     # llms.txt
     llms_txt = generate_llms_index_txt(articles, series_list, talks, about, curated_collections, keywords)
-    (STATIC / "llms.txt").write_text(llms_txt, encoding="utf-8")
+    write_text(STATIC / "llms.txt", llms_txt)
+    write_text(WELL_KNOWN / "llms.txt", llms_txt)
 
     # llms-full.txt
     llms_full = generate_llms_full_txt(articles, series_list, talks, about, curated_collections)
-    (STATIC / "llms-full.txt").write_text(llms_full, encoding="utf-8")
+    write_text(STATIC / "llms-full.txt", llms_full)
+    write_text(WELL_KNOWN / "llms-full.txt", llms_full)
 
-    (STATIC / "llms-keywords.txt").write_text(
-        generate_llms_keywords_txt(keywords), encoding="utf-8"
-    )
-    (STATIC / "llms-sources.txt").write_text(
-        generate_llms_sources_txt(curated_collections[-1], sources_page), encoding="utf-8"
-    )
-    (STATIC / "llms-articles.txt").write_text(
-        generate_llms_articles_txt(articles), encoding="utf-8"
-    )
-    (STATIC / "llms-series.txt").write_text(
-        generate_llms_series_txt(series_list), encoding="utf-8"
-    )
-    (STATIC / "llms-curated.txt").write_text(
-        generate_llms_curated_txt(curated_collections), encoding="utf-8"
-    )
+    write_text(STATIC / "llms-keywords.txt", generate_llms_keywords_txt(keywords))
+    write_text(STATIC / "llms-sources.txt", generate_llms_sources_txt(curated_collections[-1], sources_page))
+    write_text(STATIC / "llms-articles.txt", generate_llms_articles_txt(articles))
+    write_text(STATIC / "llms-series.txt", generate_llms_series_txt(series_list))
+    write_text(STATIC / "llms-curated.txt", generate_llms_curated_txt(curated_collections))
 
     # rss.xml
     rss_xml = generate_rss_xml(articles, series_list, talks, about, curated_collections)
-    (STATIC / "rss.xml").write_text(rss_xml, encoding="utf-8")
+    write_text(STATIC / "rss.xml", rss_xml)
 
     total_episodes = sum(len(s["episodes"]) for s in series_list)
     print(
