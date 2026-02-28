@@ -49,7 +49,6 @@ TMDB_POSTERS = {
     "silo.jpg": "/c2OijvbFEXBW1onbzuvENr4CGQB.jpg",
     "squid-game.jpg": "/1QdXdRYfktUSONkl1oD5gc6Be0s.jpg",
     "all-quiet-on-the-western-front.jpg": "/2IRjbi9cADuDMKmHdLK7LaqQDKA.jpg",
-    "rrr.jpg": "/u0XUBNQWlOvrh0Gd97ARGpIkL0.jpg",
     "everything-everywhere-all-at-once.jpg": "/u68AjlvlutfEIcpmbYpKcdi09ut.jpg",
     "aftersun.jpg": "/evKz85EKouVbIr51zy5fOtpNRPg.jpg",
     "the-banshees-of-inisherin.jpg": "/4yFG6cSPaCaPhyJ1vtGOtMD1lgh.jpg",
