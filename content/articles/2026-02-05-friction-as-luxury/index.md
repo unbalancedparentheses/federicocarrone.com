@@ -23,7 +23,7 @@ The deepest problem is what happens to desire. I don't mean ambition or motivati
 
 Economists have a clean theory of desire. People have preferences, goods satisfy preferences, welfare is the sum of satisfied preferences. A technology that could satisfy any preference at negligible cost would be an unambiguous good. The only question left would be access.
 
-This misses something. Desire is not a deficiency waiting to be filled. It's a structure, and structures require certain conditions to hold together.
+That model leaves out something important. Desire is not simply a deficiency waiting to be filled; it is a structure, and structures require certain conditions to hold together.
 
 When you want something over time, you imagine having it. You plan for it, you make sacrifices toward it. The object accumulates meaning from this process. It gets layered with your effort, your anticipation, your history of reaching. When you finally arrive, you don't just get the object. You get the object plus everything you invested in wanting it. Those two things can't be separated.
 
@@ -37,7 +37,7 @@ This is already visible: declining attention spans. The difficulty of sustaining
 
 This doesn't distribute evenly in society. In environments where discomfort is quickly solved, by money, by services, by endless entertainment, the mind gets less practice holding lack. You can grow up surrounded by abundance and still become poor in one specific way: poor in patience for distance.
 
-In a way it resembles the world of addiction, not because everyone becomes a drug addict, but because the underlying structure is the same: craving decoupled from fulfillment. Many substances do not primarily deliver pleasure: they deliver wanting itself. They train the nervous system to treat discomfort as a cue for relief, and relief as a cue for repetition. A frictionless AI environment can do this without chemicals. It turns boredom, loneliness, uncertainty, and effort into prompts to self-medicate with stimulation. Over time the threshold rises, what once felt absorbing becomes merely adequate, and the rest of life starts to feel slow, expensive, and strangely colorless by comparison.
+In a way it resembles the world of addiction at the level of structure: craving decoupled from fulfillment. Many substances do not primarily deliver pleasure: they deliver wanting itself. They train the nervous system to treat discomfort as a cue for relief, and relief as a cue for repetition. A frictionless AI environment can do this without chemicals. It turns boredom, loneliness, uncertainty, and effort into prompts to self-medicate with stimulation. Over time the threshold rises, what once felt absorbing becomes merely adequate, and the rest of life starts to feel slow, expensive, and strangely colorless by comparison.
 
 Consumer capitalism produced a weakened version of this. Desire progressively hollowed out by eliminating friction, but with enough friction remaining that the structure didn't fully collapse. The streaming service still requires you to choose. The algorithm still occasionally surprises you. The simulation of connection is imperfect enough that you sometimes notice it's a simulation.
 
@@ -51,7 +51,7 @@ The capacity to sustain orientation toward a distant goal, to defer, to invest, 
 
 ## IV.
 
-This isn't a new observation. The Stoics understood that wanting easily obtained things produces a character incapable of bearing difficulty. Religious traditions have long held that the meaningful life runs through resistance rather than around it.
+None of this is new. The Stoics understood that wanting easily obtained things produces a character incapable of bearing difficulty. Religious traditions have long held that the meaningful life runs through resistance rather than around it.
 
 What's new is the scale. Previous technologies eliminated specific friction but left other friction intact. The printing press made books abundant but reading still required effort. The internet made information free but understanding still took time. Every digital environment until now required you to bring something: attention, skill, patience. Things it couldn't supply.
 
@@ -59,7 +59,7 @@ A genuinely general AI dissolves this last requirement. It can supply the taste,
 
 ## V.
 
-Here is the inversion. In a world of material abundance, the things that retain value are precisely the ones that resist the logic of abundance. Not because they're artificially restricted, but because their value is inseparable from the conditions that make them difficult.
+Here is the inversion. In a world of material abundance, the things that retain value are precisely the ones that resist the logic of abundance. Their value is inseparable from the conditions that make them difficult, not from artificial restriction.
 
 A handmade object carries the trace of the hands that made it. A wine vintage can't be accelerated. The waiting isn't incidental to what the wine is. A community built around a shared difficult practice, painting, rock climbing, chess, building and fielding armies of miniatures, generates bonds that digitally mediated interaction doesn't replicate, because those bonds are forged in shared difficulty.
 

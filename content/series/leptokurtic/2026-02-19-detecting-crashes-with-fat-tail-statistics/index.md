@@ -14,7 +14,7 @@ header_image_caption = "<em>Landscape with the Fall of Icarus</em>, Pieter Brueg
 header_image_alt = "A pastoral landscape with a ploughman, shepherd, and ships while Icarus drowns unnoticed in the sea"
 +++
 
-Financial markets don't follow normal distributions. This isn't a theoretical curiosity. It's a statement about how often catastrophic events happen. Under a Gaussian model, the 2008 financial crisis was a 25-sigma event. Something that should happen once every $10^{135}$ years. It happened on a Tuesday.
+Financial markets don't follow normal distributions. That is a claim about frequency, not just theory: it tells you how often catastrophic events happen. Under a Gaussian model, the 2008 financial crisis was a 25-sigma event. Something that should happen once every $10^{135}$ years. It happened on a Tuesday.
 
 The problem is that we keep using tools designed for thin-tailed worlds. **Value at Risk** (**VaR**) models that assume normality. Risk metrics that treat the 2008 crash as an "outlier" rather than a regular feature of financial returns.
 
@@ -512,7 +512,7 @@ These methods won't tell you *why* revenue is deteriorating — you still need b
 
 ## Conclusions
 
-1. **Fat tails are universal.** Every asset, every timescale, every country. From daily BTC returns to 500 years of exchange rates. 71% of countries have exchange rate distributions with infinite variance. This isn't an anomaly. It's the default state of financial markets.
+1. **Fat tails are universal.** Every asset, every timescale, every country. From daily BTC returns to 500 years of exchange rates. 71% of countries have exchange rate distributions with infinite variance. That is the default state of financial markets, not an anomaly.
 
 2. **LPPLS has the best F1 score (50%)** because it detects bubble *structure*, not tail *statistics*. With tightened filters (Nielsen omega [6,13], tc constraint), it achieves 74% recall and 37% precision. The LPPLS confidence indicator trades precision (29%) for recall (90%). Both have substantial false positive rates — bubble signatures appear during normal bull markets too.
 
