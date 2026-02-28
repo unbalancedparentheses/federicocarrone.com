@@ -72,6 +72,7 @@ BOOK_COVERS = {
     "the-beginning-of-infinity.jpg": "9780143121350",
     "the-revolt-of-the-public.jpg": "9781732265141",
     "complexity-a-guided-tour.jpg": "9780195124415",
+    "chip-war.jpg": "9781982172008",
 }
 
 # Podcast artwork (direct URLs)
