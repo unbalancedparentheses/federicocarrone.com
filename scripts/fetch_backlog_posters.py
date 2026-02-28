@@ -31,6 +31,7 @@ TMDB_POSTERS = {
     "common-side-effects.jpg": "/a8X5XXP49DHrySTXJMUIN5HI1Wz.jpg",
     "scavengers-reign.jpg": "/bFlVZV8TQbs8hcIY7PVYonYFMgK.jpg",
     "arco.jpg": "/ipE3XiHqbSQm3HS0tJ09CDaJ2Fs.jpg",
+    "shinsekai-yori.jpg": "/ywghUXAMWJ2uY43bPUgRCPnusJF.jpg",
 }
 
 # Open Library book covers (by ISBN)
