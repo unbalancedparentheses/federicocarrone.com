@@ -15,7 +15,7 @@ header_image_alt = "A scholar in a dark room reaches toward a celestial globe on
 
 Never cross a river that is on average four feet deep. This is Nassim Taleb's warning about the difference between arithmetic averages and the reality of survival. If the river is eight feet deep in the middle and dry on the sides, the average tells you nothing about whether you will drown. You will drown in the middle, or you won't. There is no averaging across parallel universes where you both survive and die.
 
-This observation is not just a heuristic. It is a mathematical fact about the geometry of multiplicative processes, processes where wealth compounds, where growth feeds on itself, and where a loss of 50% requires a gain of 100% just to break even. The mathematics that governs survival in these environments was invented 400 years ago to help astronomers multiply large numbers, rediscovered 70 years ago to optimize telephone signal transmission, and ignored by economists for 250 years until a physicist at the Santa Fe Institute proved that the entire foundation of expected utility theory rests on a mistake about time.
+This observation is not just a heuristic. It is a mathematical fact about the geometry of multiplicative processes, processes where wealth compounds, where growth feeds on itself, and where a loss of 50% requires a gain of 100% just to break even. The mathematics that governs survival in these environments was invented 400 years ago to help astronomers multiply large numbers, partially rediscovered in the 18th century by Daniel Bernoulli, formalized again in the 20th century through information theory, and then largely obscured by theories that optimized across hypothetical worlds instead of along a single path through time.
 
 This is the story of Jensen's inequality, the concave geometry of logarithms, and why reducing variance can be more valuable than increasing returns.
 
@@ -47,7 +47,13 @@ The number $e$ emerges naturally from continuous compound growth. It is the base
 
 Together, Napier and Bernoulli provided the mathematical foundation: wealth grows multiplicatively, and logarithms convert this multiplicative growth into additive increments.
 
-## III. Jensen's Inequality: The Geometry of Concavity
+## III. Jensen's Breakthrough (1906)
+
+The missing geometric step arrived in 1906. Danish mathematician Johan Jensen proved the inequality that now bears his name. He showed that whenever a function is concave, averaging inputs before applying the function gives a larger result than applying the function first and then averaging.
+
+That result sounds abstract, but it is exactly the bridge this story needs. Napier gave us logarithms. Bernoulli showed why the natural logarithm belongs to compounding. Jensen explained why variability hurts once the relevant function bends downward.
+
+## IV. Jensen's Inequality: The Geometry of Concavity
 
 A function is **concave** if it bends downward. If you draw a straight line between two points on the curve, that line sits below the curve itself. The logarithm is concave. That simple geometric fact turns out to matter enormously in finance, because wealth compounds.
 
@@ -93,9 +99,11 @@ The geometric growth rate $G$ is approximately equal to the arithmetic mean $\mu
 
 This is Jensen's inequality showing up in a form that is easy to compute. Because the logarithm is concave, variance lowers expected log-return. A portfolio with $\mu = 10\%$ and $\sigma = 20\%$ has geometric growth of approximately $8\%$, which means a 2% annual drag from volatility alone.
 
-## IV. Kelly's Criterion: Optimization Under Concavity
+## V. Kelly's Criterion: Optimization Under Concavity
 
-In 1956, John Larry Kelly Jr., a researcher at Bell Labs, derived the optimal betting strategy for a gambler with a private wire giving him noisy information about horse races. His derivation came from Claude Shannon's information theory, the mathematics of signal transmission through noisy channels.
+Long before Kelly, Daniel Bernoulli had already moved in the right direction. In 1738, in his analysis of the St. Petersburg paradox, he proposed logarithmic utility. He did not frame it in terms of time averages or ergodicity, but he correctly saw that the value of money is not linear and that multiplicative risk changes the problem.
+
+In 1956, John Larry Kelly Jr., a researcher at Bell Labs, derived the optimal betting strategy for a gambler with a private wire giving him noisy information about horse races. His derivation came directly from Claude Shannon's information theory, the mathematics of signal transmission through noisy channels.
 
 Kelly maximized the expected **logarithm** of wealth. Not because he liked logarithms, but because wealth compounds multiplicatively, and the logarithm converts this into additive growth rates that can be averaged over time.
 
@@ -115,6 +123,10 @@ $$f^* = \frac{\mu - r}{\sigma^2}$$
 
 Kelly betting grows wealth faster than any other strategy in the long run. It dominates all other strategies with probability approaching 1 as time goes to infinity.
 
+Edward O. Thorp was the person who carried this from theory into practice. He used Kelly-style reasoning first in blackjack and then in markets, showing that log-optimal sizing was not just an elegant theorem. It was a workable decision rule under uncertainty.
+
+Leo Breiman gave the result one of its clearest mathematical statements. In 1961, he showed that the log-optimal strategy asymptotically dominates alternative strategies under broad conditions. Kelly gave the rule. Thorp made it operational. Breiman helped make the long-run claim precise.
+
 ### Fractional Kelly
 
 Practitioners rarely use full Kelly. The optimal fraction maximizes growth rate but produces extreme volatility, and drawdowns of 50% or more are common. Instead, they use half-Kelly or quarter-Kelly:
@@ -123,19 +135,25 @@ $$f_{half} = \frac{f^*}{2}$$
 
 This reduces growth rate by 25% but cuts volatility in half. It also provides a safety margin against estimation error. If your estimate of $\mu$ or $\sigma$ is wrong, full Kelly can be catastrophic. Fractional Kelly is the recognition that maximizing geometric growth is the goal, but estimation uncertainty requires humility.
 
-## V. Ergodicity Economics: Time vs. Ensemble
+## VI. Ergodicity Economics: Time vs. Ensemble
 
-In 2019, physicist Ole Peters published a paper in *Nature Physics* that should have ended 250 years of economic confusion. He showed that expected utility theory, the foundation of modern economics, rests on the implicit assumption of **ergodicity**.
+In 2019, physicist Ole Peters published a paper in *Nature Physics* that should have ended 250 years of economic confusion. His broader research program, including earlier work with Alexander Adamou, showed that expected utility theory, the foundation of modern economics, rests on the implicit assumption of **ergodicity**.
 
 A process is ergodic if the time average equals the ensemble average. If 100 people flip a coin once, the average outcome equals one person flipping a coin 100 times. In ergodic systems, you can replace time with parallel trials.
 
 **Wealth growth is not ergodic.** If 100 people each bet their entire net worth on a fair coin flip, about 50 will be wiped out. If one person bets their entire net worth 100 times, they will be wiped out with certainty. The ensemble average (50% survive) looks fine. The time average (certain ruin) is catastrophic.
 
-Peters' insight: economists since Bernoulli (1738) have maximized expected *utility*, an ensemble average across parallel states of the world. But individual investors experience *time* averages. They cannot access parallel universes where they both survived and went bankrupt.
+This is where the distinction between **ensemble optimality** and **pathwise optimality** becomes decisive. A strategy can look optimal when you average across many parallel worlds, yet still be disastrous for one person living through one realized sequence of outcomes.
+
+Peters' insight, sharpened in related work with Adamou, is that economists since Bernoulli (1738) have maximized expected *utility*, an ensemble average across parallel states of the world. That framework was later formalized by von Neumann and Morgenstern and became the core of modern decision theory. But individual investors experience *time* averages. They cannot access parallel universes where they both survived and went bankrupt.
 
 The correction is simple: maximize the time-average growth rate. This is exactly Kelly's criterion. The logarithmic utility that Daniel Bernoulli invented to solve the St. Petersburg paradox in 1738 was correct, but economists forgot *why*: it emerges naturally from the non-ergodicity of multiplicative growth.
 
-## VI. Absorbing Barriers and the River
+This also clarifies the limit of mean-variance thinking. Markowitz's framework is useful as a first approximation, but it treats risk as a tradeoff between average return and dispersion in a single period. It does not, by itself, encode the asymmetry of compounding through time or the special importance of ruin.
+
+Paul Samuelson spent years arguing against overextending Kelly logic. His objections were not trivial; they forced the distinction between maximizing expected utility and maximizing long-run growth into the open. Even if one ultimately sides with Kelly and Peters for multiplicative wealth, Samuelson is part of the reason the debate became intellectually sharp.
+
+## VII. Absorbing Barriers and the River
 
 Taleb's river analogy makes the mathematics visceral:
 
@@ -151,9 +169,15 @@ Mathematically, zero is an **absorbing barrier**. If wealth hits zero, the proce
 
 This is why the Kelly criterion never bets the entire bankroll on any positive-expected-value bet, no matter how good the odds. The logarithm's concavity makes ruin infinitely worse than any potential gain can compensate for.
 
-## VII. Fat Tails and Higher Moments
+## VIII. Fat Tails and Higher Moments
 
 The Taylor expansion of $\ln(1+R)$ assumes returns are approximately normal. But financial returns live in **Extremistan** (Taleb's term for domains governed by fat-tailed distributions), where extreme events are far more likely than the normal distribution predicts.
+
+Benoit Mandelbrot is the foundational figure here. Long before Taleb, Mandelbrot argued that speculative prices do not behave like neat Gaussian variables. They jump, cluster, and produce extreme moves far more often than classical models would suggest. Once that is true, the simple variance-based approximation is no longer enough. The tails start to dominate the economics.
+
+Jean-Philippe Bouchaud pushed this critique further by arguing that the standard equilibrium picture of markets is too clean. Prices are shaped by crowding, feedback, market impact, and institutional structure, not just by tidy distributions around a stable mean. That matters because it means tail risk is not merely a statistical annoyance. It is built into how markets actually work.
+
+Didier Sornette adds another important layer. He studied bubbles and crashes as endogenous phenomena generated by positive feedback, imitation, and unstable market structure. In his framework, some of the biggest crashes are not random bolts from the blue. They are the natural end point of a system that has become reflexive and fragile.
 
 When returns are fat-tailed, higher moments matter. The expansion becomes:
 
@@ -165,7 +189,9 @@ Standard option pricing models (Black-Scholes) assume log-normal returns with th
 
 **Taleb's barbell strategy**, 100% safe assets plus a small allocation to extreme convexity, creates positive skewness. The puts have bounded downside (premium paid) and unbounded upside (10x-50x payoffs in crashes). This positive skewness adds to the expected log-return through the third moment term.
 
-## VIII. The Put Strategy as Jensen-Optimal
+Hyman Minsky belongs in this picture too. His core idea was that stability breeds fragility. Long calm periods encourage leverage, maturity mismatch, and crowded positioning, which makes the eventual break far more violent. That is exactly the kind of environment where average outcomes look benign right up until the left tail arrives. Mandelbrot, Bouchaud, Sornette, and Minsky all push in the same direction: the left tail is not a small correction to a calm world. It is part of the structure of the world itself.
+
+## IX. The Put Strategy as Jensen-Optimal
 
 Spitznagel's tail hedge, 100% SPY plus deep OTM puts, is not just "insurance." It is a position-sizing strategy that exploits Jensen's inequality.
 
@@ -181,7 +207,7 @@ Because the variance drain is quadratic ($\sigma^2/2$), a modest reduction in ta
 
 This is the geometry of the concave log function at work. The put strategy engineers a return distribution where Jensen's inequality operates in your favor: reduced variance moves you *up* the log curve more than the reduced mean moves you *down*.
 
-## IX. Beyond Equities: Where Convexity is Cheaper
+## X. Beyond Equities: Where Convexity is Cheaper
 
 The SPY put strategy works, but it may not be optimal. The same Jensen-Kelly logic applies wherever there is reliable asymmetry between calm and crisis:
 
@@ -195,19 +221,33 @@ The SPY put strategy works, but it may not be optimal. The same Jensen-Kelly log
 
 The Universa insight is to scan across these markets for wherever tail convexity is cheapest *right now*. Sometimes that's equity vol (2007), sometimes credit (2006), sometimes rates (2019).
 
-## X. The Unifying Mathematics
+## XI. The Full Intellectual Lineage
 
-Four centuries of mathematics converge on a single insight:
+What looks like a single modern investing idea is actually the result of many layers of thought:
 
 1. **Napier (1614):** Logarithms linearize multiplicative processes, so $\log(ab) = \log(a) + \log(b)$
 
 2. **Bernoulli (1685):** Continuous growth yields $e$, the base of natural logarithms
 
-3. **Kelly (1956):** Maximize $\mathbb{E}[\ln(W)]$ for optimal geometric growth, with $f^* = \frac{\mu - r}{\sigma^2}$
+3. **Daniel Bernoulli (1738):** Log utility appears as an early recognition that multiplicative risk changes decision making
 
-4. **Peters (2019):** Time averages differ from ensemble averages when processes are non-ergodic, so you cannot average across parallel universes where you went bust
+4. **Jensen (1906):** Concavity turns variability into a systematic penalty whenever the relevant function bends downward
 
-5. **Taleb:** Fat tails mean higher moments matter; convex instruments (puts) create positive skewness that the log utility rewards
+5. **von Neumann and Morgenstern (1944):** Expected utility is formalized as the dominant language of rational choice
+
+6. **Markowitz (1952):** Mean-variance theory gives a useful but incomplete one-period approximation to portfolio choice
+
+7. **Shannon and Kelly (1948 to 1956):** Information theory and log growth connect signal, edge, and optimal sizing
+
+8. **Thorp and Breiman (1961 onward):** Log-optimal sizing becomes practical and receives rigorous long-run justification
+
+9. **Samuelson:** The objections to Kelly force the distinction between expected utility and long-run growth to become explicit
+
+10. **Mandelbrot, Bouchaud, and Sornette:** Market tails are fatter, markets are less stable, and crashes are more endogenous than standard theory admits
+
+11. **Peters and Adamou (2011 to 2019):** Time averages differ from ensemble averages when processes are non-ergodic, so you cannot average across parallel universes where you went bust
+
+12. **Taleb, Minsky, and Spitznagel:** Fragility, convexity, and tail hedging turn the abstract logic into a practical survival framework
 
 The chain is: **Wealth compounds multiplicatively → Logarithms make this additive → Jensen's inequality penalizes variance → Kelly tells us to minimize variance relative to edge → Ergodicity constraints make this a survival necessity → Tail hedging is the implementation.**
 
@@ -224,12 +264,26 @@ The logarithm was invented to help astronomers multiply. Four hundred years late
 ## References
 
 - Bernoulli, J. (1685). *Ars Conjectandi* (posthumous, 1713)
+- Bernoulli, D. (1738). "Specimen Theoriae Novae de Mensura Sortis."
+- Jensen, J. L. W. V. (1906). "Sur les fonctions convexes et les inegalites entre les valeurs moyennes." *Acta Mathematica*, 30.
+- Breiman, L. (1961). "Optimal Gambling Systems for Favorable Games."
+- Bouchaud, J. P. (2008). "Economics Needs a Scientific Revolution." *Nature*, 455.
+- Bouchaud, J. P. & Potters, M. (2003). *Theory of Financial Risk and Derivative Pricing*. Cambridge University Press.
 - Kelly, J. L. (1956). "A New Interpretation of Information Rate." *Bell System Technical Journal*, 35(4).
+- Mandelbrot, B. (1963). "The Variation of Certain Speculative Prices." *The Journal of Business*, 36(4).
+- Mandelbrot, B. & Hudson, R. L. (2004). *The (Mis)Behavior of Markets*. Basic Books.
+- Markowitz, H. (1952). "Portfolio Selection." *The Journal of Finance*, 7(1).
+- Minsky, H. P. (1986). *Stabilizing an Unstable Economy*. Yale University Press.
 - Napier, J. (1614). *Mirifici Logarithmorum Canonis Descriptio*
+- Peters, O. & Adamou, A. (2011). "The Time Resolution of the St Petersburg Paradox." *Philosophical Transactions of the Royal Society A*, 369(1956).
+- Sornette, D. (2003). *Why Stock Markets Crash*. Princeton University Press.
+- Sornette, D. (2017). *Why Stock Markets Crash: Critical Events in Complex Financial Systems* (updated edition). Princeton University Press.
 - Peters, O. (2019). "The Ergodicity Problem in Economics." *Nature Physics*, 15.
 - Peters, O. & Gell-Mann, M. (2016). "Evaluating Gambles Using Dynamics." *Chaos*, 26(2).
+- Samuelson, P. A. (1969). "Lifetime Portfolio Selection by Dynamic Stochastic Programming."
 - Shannon, C. E. (1948). "A Mathematical Theory of Communication." *Bell System Technical Journal*, 27.
 - Spitznagel, M. (2021). *Safe Haven: Investing for Financial Storms*. Wiley.
 - Taleb, N. N. (2007). *The Black Swan: The Impact of the Highly Improbable*. Random House.
 - Taleb, N. N. (2012). *Antifragile: Things That Gain from Disorder*. Random House.
 - Thorp, E. O. (1997). "The Kelly Criterion in Blackjack, Sports Betting, and the Stock Market."
+- von Neumann, J. & Morgenstern, O. (1944). *Theory of Games and Economic Behavior*. Princeton University Press.
