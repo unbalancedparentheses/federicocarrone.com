@@ -87,23 +87,31 @@
   {% endif %}
 {% endmacro %}
 
+{% macro render_toc_items(items) %}
+  {% for item in items %}
+    {% set clean_title = item.title | striptags | trim %}
+    {% set has_children = item.children and item.children | length > 0 %}
+    {% if clean_title | length > 0 %}
+      <li>
+        <a href="{{ item.permalink | safe }}">{{ item.title | striptags }}</a>
+        {% if has_children %}
+        <ul>
+          {{ self::render_toc_items(items = item.children) }}
+        </ul>
+        {% endif %}
+      </li>
+    {% elif has_children %}
+      {{ self::render_toc_items(items = item.children) }}
+    {% endif %}
+  {% endfor %}
+{% endmacro %}
+
 {% macro table_of_content(page) %}
   {% if page.toc and page.toc | length > 2 %}
   <nav class="toc" aria-label="Table of contents">
     <h2>Table of contents</h2>
     <ul>
-    {% for h1 in page.toc -%}
-      <li>
-        <a href="{{ h1.permalink | safe }}">{{ h1.title }}</a>
-        {% if h1.children %}
-        <ul>
-          {% for h2 in h1.children %}
-          <li><a href="{{ h2.permalink | safe }}">{{ h2.title }}</a></li>
-          {% endfor %}
-        </ul>
-        {% endif %}
-      </li>
-    {% endfor %}
+    {{ self::render_toc_items(items = page.toc) }}
     </ul>
   </nav>
   {% endif %}
