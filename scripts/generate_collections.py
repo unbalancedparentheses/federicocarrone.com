@@ -1,10 +1,12 @@
 #!/usr/bin/env python3
-"""Generate collections.json, llms.txt, and llms-full.txt from site content."""
+"""Generate collections.json, llms exports, and a full-site RSS feed from site content."""
 
 import json
 import os
 import re
-from datetime import date
+from datetime import date, datetime, timezone
+from html import escape
+from email.utils import format_datetime
 from pathlib import Path
 
 try:
@@ -177,6 +179,137 @@ def format_collection_item(item: dict) -> str:
     if item.get("rating"):
         parts.append(f"rating {item['rating']}")
     return " | ".join(parts)
+
+
+def format_rss_date(value: str) -> str:
+    if not value:
+        return ""
+    for parser in (
+        lambda v: datetime.fromisoformat(v),
+        lambda v: datetime.strptime(v, "%b %Y"),
+    ):
+        try:
+            dt = parser(value).replace(tzinfo=timezone.utc)
+            return format_datetime(dt)
+        except ValueError:
+            continue
+    return ""
+
+
+def make_rss_item(title: str, link: str, description: str, guid: str = "", pub_date: str = "") -> str:
+    parts = ["<item>"]
+    parts.append(f"<title>{escape(title)}</title>")
+    parts.append(f"<link>{escape(link)}</link>")
+    parts.append(f"<guid>{escape(guid or link)}</guid>")
+    rss_date = format_rss_date(pub_date)
+    if rss_date:
+        parts.append(f"<pubDate>{escape(rss_date)}</pubDate>")
+    if description:
+        parts.append(f"<description>{escape(description)}</description>")
+    parts.append("</item>")
+    return "\n".join(parts)
+
+
+def generate_rss_xml(articles, series_list, talks, about, collections):
+    items = []
+
+    for article in articles:
+        items.append({
+            "sort_date": article.get("date", ""),
+            "xml": make_rss_item(
+                article["title"],
+                article["url"],
+                article.get("description", ""),
+                pub_date=article.get("date", ""),
+            ),
+        })
+
+    for series in series_list:
+        if series.get("description"):
+            items.append({
+                "sort_date": series["episodes"][0]["date"] if series["episodes"] else "",
+                "xml": make_rss_item(
+                    series["title"],
+                    series["url"],
+                    series["description"],
+                    guid=series["url"],
+                ),
+            })
+        for episode in series["episodes"]:
+            items.append({
+                "sort_date": episode.get("date", ""),
+                "xml": make_rss_item(
+                    episode["title"],
+                    episode["url"],
+                    episode.get("description", ""),
+                    pub_date=episode.get("date", ""),
+                ),
+            })
+
+    for talk in talks:
+        items.append({
+            "sort_date": talk.get("date", ""),
+            "xml": make_rss_item(
+                talk["title"],
+                talk["url"],
+                talk.get("description", ""),
+                pub_date=talk.get("date", ""),
+            ),
+        })
+
+    items.append({
+        "sort_date": "",
+        "xml": make_rss_item(
+            about["title"],
+            about["url"],
+            about.get("description", ""),
+            guid=about["url"],
+        ),
+    })
+
+    for collection in collections:
+        items.append({
+            "sort_date": "",
+            "xml": make_rss_item(
+                collection["title"],
+                collection["url"],
+                collection.get("description", ""),
+                guid=collection["url"],
+            ),
+        })
+        for section in collection["sections"]:
+            base_link = collection["url"]
+            for idx, item in enumerate(section.get("items", []), start=1):
+                internal_guid = f"{base_link}#item-{idx}-{re.sub(r'[^a-z0-9]+', '-', item['title'].lower()).strip('-')}"
+                description = item.get("description", "")
+                if item.get("url"):
+                    description = f"{description} External URL: {item['url']}".strip()
+                items.append({
+                    "sort_date": item.get("date", ""),
+                    "xml": make_rss_item(
+                        f"{collection['title']}: {section['title']} - {item['title']}",
+                        base_link,
+                        description,
+                        guid=internal_guid,
+                        pub_date=item.get("date", ""),
+                    ),
+                })
+
+    items.sort(key=lambda x: x["sort_date"], reverse=True)
+
+    lines = [
+        '<?xml version="1.0" encoding="UTF-8"?>',
+        '<rss version="2.0">',
+        '<channel>',
+        '<title>Federico Carrone</title>',
+        f'<link>{escape(BASE_URL)}/</link>',
+        '<description>Complete site feed for articles, series, talks, and curated lists.</description>',
+        '<language>en-us</language>',
+        f'<lastBuildDate>{escape(format_datetime(datetime.now(timezone.utc)))}</lastBuildDate>',
+    ]
+    lines.extend(item["xml"] for item in items)
+    lines.extend(['</channel>', '</rss>'])
+    return "\n".join(lines) + "\n"
 
 
 def generate_llms_txt(articles, series_list, talks, about, collections):
@@ -382,8 +515,15 @@ def main():
     llms_full = generate_llms_full_txt(articles, series_list, talks, about, curated_collections)
     (STATIC / "llms-full.txt").write_text(llms_full, encoding="utf-8")
 
+    # rss.xml
+    rss_xml = generate_rss_xml(articles, series_list, talks, about, curated_collections)
+    (STATIC / "rss.xml").write_text(rss_xml, encoding="utf-8")
+
     total_episodes = sum(len(s["episodes"]) for s in series_list)
-    print(f"Generated collections.json, llms.txt ({len(articles)} articles, {total_episodes} episodes, {len(talks)} talks), llms-full.txt ({len(llms_full) // 1024}KB)")
+    print(
+        f"Generated collections.json, llms.txt ({len(articles)} articles, {total_episodes} episodes, {len(talks)} talks), "
+        f"llms-full.txt ({len(llms_full) // 1024}KB), rss.xml"
+    )
 
 
 if __name__ == "__main__":

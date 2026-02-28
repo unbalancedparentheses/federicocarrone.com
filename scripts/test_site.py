@@ -188,8 +188,9 @@ def check_generate_collections():
     llms_txt = STATIC / "llms.txt"
     llms_full = STATIC / "llms-full.txt"
     collections_json = STATIC / "collections.json"
+    rss_xml = STATIC / "rss.xml"
 
-    for f in [llms_txt, llms_full, collections_json]:
+    for f in [llms_txt, llms_full, collections_json, rss_xml]:
         if not f.exists():
             error(f"static/{f.name}: missing (run: python3 scripts/generate_collections.py)")
             continue
@@ -220,6 +221,16 @@ def check_generate_collections():
                     break
             if not found:
                 error(f"static/llms.txt: article link references missing slug: {slug}")
+
+    if rss_xml.exists():
+        rss_text = rss_xml.read_text(encoding="utf-8")
+        if "<rss version=\"2.0\">" not in rss_text:
+            error("static/rss.xml: missing RSS root element")
+        if "<channel>" not in rss_text:
+            error("static/rss.xml: missing channel element")
+        for title in ["<title>Federico Carrone</title>", "<title>Reading</title>", "<title>Next 10 Years of Ethereum</title>"]:
+            if title not in rss_text:
+                error(f"static/rss.xml: missing expected content marker {title}")
 
     # Validate collections.json
     if collections_json.exists():
