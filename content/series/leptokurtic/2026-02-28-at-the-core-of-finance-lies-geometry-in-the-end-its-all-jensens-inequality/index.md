@@ -1,7 +1,7 @@
 +++
-title = "At the Core of Finance Is Geometry. Its Name Is Jensen’s Inequality."
+title = "At the Core of Finance Lies Geometry. In the End, It’s All Jensen’s Inequality."
 date = "2026-02-28"
-description = "A 400-year journey through logarithms, Kelly, ergodicity, and tail risk to show why Jensen's inequality sits at the geometric core of finance."
+description = "A 400-year journey through logarithms, Kelly, ergodicity, and tail risk to show why geometry sits at the core of finance and why Jensen's inequality ties the whole story together."
 [taxonomies]
 keywords=["Jensen's inequality", "Kelly criterion", "ergodicity economics", "tail hedging", "logarithms", "Spitznagel", "Taleb", "Peters"]
 [extra]
@@ -73,7 +73,7 @@ Here is the simplest possible example. Suppose your wealth factor is either $1.5
 - The log of that average is $\ln(1.0) = 0$
 - But the average log is $\frac{\ln(1.5) + \ln(0.5)}{2} \approx -0.144$
 
-So the average outcome looks flat, but the expected log-growth is negative. That is Jensen's inequality in action.
+So the average outcome looks flat, but the expected log-growth is negative. Under repeated exposure to the same kind of multiplicative gamble, that means long-run compound growth is negative even though the arithmetic average looks harmless. That is Jensen's inequality in action.
 
 Apply this to log-wealth:
 
@@ -199,29 +199,29 @@ Taking expectations gives
 
 $$\mathbb{E}[\ln(1+R)] = \mathbb{E}[R] - \frac{1}{2}\mathbb{E}[R^2] + \frac{1}{3}\mathbb{E}[R^3] - \frac{1}{4}\mathbb{E}[R^4] + ...$$
 
-This version is more explicit than the shorthand mean-variance formula. The second moment enters with a negative sign, so dispersion hurts growth. The third moment enters with a positive sign, so positive skew helps and negative skew hurts. The fourth moment enters with a negative sign, so fat tails hurt again. In practice, that means the simple mean-and-variance picture stops being enough once extreme moves become common.
+This version is more explicit than the shorthand mean-variance formula. The second moment enters with a negative sign, so dispersion hurts growth. The third moment enters with a positive sign, so positive skew helps and negative skew hurts. The fourth raw moment also enters with a negative sign, which means that large extreme moves, whether positive or negative, reduce expected log-growth unless they are offset elsewhere in the distribution. In practice, that means the simple mean-and-variance picture stops being enough once extreme moves become common.
 
-Standard option pricing models (Black-Scholes) assume log-normal returns with thin tails. This systematically underestimates the probability of extreme moves. Deep out-of-the-money puts are priced as if 30% crashes are 3-sigma events (probability ~0.1%). In reality, they occur roughly once every 10 to 20 years in a fat-tailed world (probability ~5-10%).
+Standard option pricing models (Black-Scholes) assume log-normal returns with thin tails. In practice, traders partially correct for this with volatility smiles and skews, but any framework that stays too close to a thin-tailed world will still understate the probability of extreme moves. The practical point is not a single exact crash frequency. It is that left-tail events occur materially more often than a naive Gaussian calibration suggests.
 
-**Taleb's barbell strategy**, 100% safe assets plus a small allocation to extreme convexity, creates positive skewness. The puts have bounded downside (premium paid) and unbounded upside (10x-50x payoffs in crashes). This positive skewness adds to the expected log-return through the third moment term.
+**Taleb's barbell strategy**, 100% safe assets plus a small allocation to extreme convexity, creates positive skewness. The puts have bounded downside (premium paid) and very large upside in crashes. That matters because positively skewed payoffs can improve compounding by removing the most destructive left-tail states while preserving exposure to favorable states.
 
 Hyman Minsky belongs in this picture too. His core idea was that stability breeds fragility. Long calm periods encourage leverage, maturity mismatch, and crowded positioning, which makes the eventual break far more violent. That is exactly the kind of environment where average outcomes look benign right up until the left tail arrives. Mandelbrot, Bouchaud, Sornette, and Minsky all push in the same direction: the left tail is not a small correction to a calm world. It is part of the structure of the world itself.
 
 ## IX. The Put Strategy as Jensen-Optimal
 
-Spitznagel's tail hedge, 100% SPY plus deep OTM puts, is not just "insurance." It is a position-sizing strategy that exploits Jensen's inequality.
+Spitznagel's tail hedge, 100% SPY plus deep OTM puts, is not just "insurance." It is a position-sizing strategy designed to improve the path of compounded wealth.
 
 Even in the simplest second-order approximation, the mechanism is clear. Recall the approximate growth formula:
 
 $$G \approx \mu - \frac{\sigma^2}{2}$$
 
-In this approximation, the comparison is explicit: the hedge is beneficial if the reduction in the variance term, $\sigma^2/2$, is larger than the reduction in the mean term, $\mu$. In symbols:
+In this approximation, the comparison is explicit: the hedge is beneficial if the reduction in the variance term, $\sigma^2/2$, is larger than the reduction in the mean term, $\mu$. But that is only the local mean-variance description. The deeper mechanism is that the hedge truncates the left tail, which protects compounding from the states that do the most long-run damage. In symbols:
 - **The cost:** Puts have negative expected return (they expire worthless ~95% of the time). This reduces $\mu$ by the premium paid, say 0.5% annually.
-- **The benefit:** In a crash, puts pay off 10x-50x, truncating the left tail. This reduces $\sigma^2$, the variance of the portfolio, by cutting off the worst outcomes.
+- **The benefit:** In a crash, puts can pay off many multiples of premium, truncating the left tail. In a local approximation, that often reduces the effective variance term. More importantly, it removes the states that are most destructive to future compounding.
 
-Because the variance drain is quadratic ($\sigma^2/2$), a modest reduction in tail risk can outweigh the linear cost of the premium. Backtests show that spending 0.5% annually on puts increases geometric growth by ~5% annually, which implies a 10:1 return on hedging cost.
+Because the variance drag is quadratic in the local approximation, a modest reduction in tail risk can outweigh a linear premium cost. In the more realistic fat-tailed setting, the stronger statement is that sacrificing some carry can be worthwhile if it materially reduces exposure to ruinous states. Whether the trade is favorable depends on the price of convexity, the strike selection, the roll discipline, and how persistently the market underprices left-tail risk.
 
-This is the geometry of the concave log function at work. The put strategy engineers a return distribution where Jensen's inequality operates in your favor: reduced variance moves you *up* the log curve more than the reduced mean moves you *down*.
+This is the geometry of the concave log function at work. The put strategy engineers a return distribution with less destructive left-tail exposure. In a local approximation, you can describe that as reducing the variance penalty more than the mean. In the fuller compounding picture, the more important fact is that the hedge protects you from the states that do disproportionate damage to long-run growth.
 
 ## X. Beyond Equities: Where Convexity is Cheaper
 
@@ -239,7 +239,7 @@ The Universa insight is to scan across these markets for wherever tail convexity
 
 ## XI. The Full Intellectual Lineage
 
-What looks like a single modern investing idea is actually the result of many layers of thought:
+What looks like a single modern investing idea is actually the result of many layers of thought. The order below is conceptual rather than strictly chronological:
 
 1. **Napier (1614):** Logarithms linearize multiplicative processes, so $\log(ab) = \log(a) + \log(b)$
 
@@ -273,7 +273,7 @@ Jensen's inequality is not just a mathematical curiosity. It is the geometry of 
 
 The 250-year mistake in economics was maximizing the wrong average. The arithmetic mean looks at what happens across a population of investors in parallel. The geometric mean looks at what happens to you through time. For a single investor compounding over decades, only the time average matters.
 
-Tail hedging works because it respects this geometry. It accepts a small, certain reduction in arithmetic return (the put premium) in exchange for a large reduction in variance (the crash protection). Because the penalty for variance is quadratic, the trade is favorable.
+Tail hedging works because it respects this geometry. It accepts a small, certain reduction in arithmetic return (the put premium) in exchange for protection against the states that do the most damage to compound growth. In a local approximation, that looks like paying to reduce a quadratic variance penalty. In the fuller fat-tailed picture, it is better understood as paying to reduce exposure to ruinous left-tail paths.
 
 The logarithm was invented to help astronomers multiply. Four hundred years later, it reveals why you should buy insurance on your stock portfolio, and why, in a world of compounding returns, survival comes before growth.
 
