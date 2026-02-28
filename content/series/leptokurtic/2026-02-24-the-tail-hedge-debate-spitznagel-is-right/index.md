@@ -311,6 +311,20 @@ The strongest argument for overfitting remains that the entire edge comes from t
 
 **Comparison with other tail hedges.** We only test put-based strategies. [Hurst, Ooi, and Pedersen (2017)](https://www.aqr.com/insights/research/white-papers/tail-risk-hedging-contrasting-put-and-trend-strategies) at AQR argue that trend-following (managed futures) provides crash protection more cheaply than puts because trend strategies *earn* a positive premium on average rather than bleeding one. A fair comparison would test both approaches on the same data. Our backtester currently does not support trend-following overlays.
 
+## Future work: Beyond equities
+
+The SPY put strategy works, but it may not be the optimal application of Spitznagel's structure. The same logic — steady carry plus cheap convexity on extreme moves — applies wherever there is a reliable asymmetry between calm periods and crises. Several markets exhibit even stronger structural tail properties than equities:
+
+**Rates and rate futures.** Central banks have a reaction function: they cut rates in crises, always. The Fed dropped rates from 5.25% to 0.25% during the 2008 crisis, and from 1.5% to 0% in two weeks during COVID. Rate options may underprice these panic-cut scenarios because standard models assume mean-reversion around stable levels. The trade would be: earn the risk-free rate (or hold short-term Treasuries), buy OTM calls on rate futures. The convexity could be substantial.
+
+**FX carry trades.** Currencies like AUD/JPY and MXN/JPY offer interest rate differentials of 3-5% annually. In stable times, carry traders collect this premium. When risk sentiment shifts, these positions unwind violently — the high-yielder collapses. The 2008 crisis saw AUD/JPY drop 40% in weeks. OTM puts on the high-yield currency may be systematically cheap relative to the crash risk because Gaussian models treat carry-trade unwinds as low-probability events. The carry itself could fund the protection.
+
+**Credit and CDS.** Investment-grade bonds earn a spread, but credit events are rare and clustered. When they happen, they are severe. Buying CDS protection on HY or IG indices while earning the underlying spread creates a similar barbell structure. The 2008 crisis took IG CDS from 50bps to 250bps and HY CDS from 300bps to 2000bps.
+
+**Commodities.** Oil exhibits extreme asymmetric moves — it grinds in a range, then spikes to $140 (supply shock) or crashes to $20 (demand shock). Agricultural commodities have weather-driven tail events. Deep OTM strangles on crude or grains might capture this.
+
+These markets share a feature: extreme moves that are underpriced by models calibrated to normal conditions. The equity put strategy is the most accessible implementation due to SPY's liquidity, but it may not be the highest-returning. Testing these alternatives requires different data (CME futures and options, CDS term structures, FX options) and modifications to the backtester. This is ongoing work.
+
 ## Implementation
 
 Our backtester uses monthly rebalancing: buy the lowest-premium deep OTM put available within the target delta and expiration range. This is a simple, mechanical strategy.
