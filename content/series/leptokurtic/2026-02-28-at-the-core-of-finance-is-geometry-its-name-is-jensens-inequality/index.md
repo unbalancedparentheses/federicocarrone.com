@@ -1,7 +1,7 @@
 +++
-title = "It's All Jensen's Inequality at the End of the Day"
+title = "At the Core of Finance Is Geometry. Its Name Is Jensen’s Inequality."
 date = "2026-02-28"
-description = "Why tail hedging works: A 400-year journey from Napier's logarithms to Kelly's criterion, Peters' ergodicity economics, and the concave geometry of wealth."
+description = "A 400-year journey through logarithms, Kelly, ergodicity, and tail risk to show why Jensen's inequality sits at the geometric core of finance."
 [taxonomies]
 keywords=["Jensen's inequality", "Kelly criterion", "ergodicity economics", "tail hedging", "logarithms", "Spitznagel", "Taleb", "Peters"]
 [extra]
