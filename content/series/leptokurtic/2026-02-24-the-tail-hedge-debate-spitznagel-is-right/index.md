@@ -156,6 +156,18 @@ A note on terminology: **"deep OTM"** means the put's strike price is far below 
 
 Every configuration underperforms. Performance degrades as the put allocation increases. At 3.3%, the strategy loses 1.28% per year. This happens because the steady premium bleed compounds downward while the equity exposure is reduced, so long non-crash periods grind the portfolio value lower. AQR is right about this framing. But nobody, including Spitznagel, proposes it.
 
+An earlier version of our backtester had a bug that exited expired options at entry cost instead of intrinsic value. This capped crash payoffs: a put bought for \$0.50 that went deep in the money during a crash was exited at \$0.50 instead of its true value (often \$20 to \$40). Fixing this improved the AQR results substantially — the bigger the put allocation, the more crash gains were being left on the table:
+
+| Config | Before fix | After fix | Improvement |
+|--------|:----------:|:---------:|:-----------:|
+| 99.9% SPY + 0.1% deep OTM | +10.27% | +10.70% | +0.43% |
+| 99.5% SPY + 0.5% deep OTM | +7.07% | +9.23% | +2.16% |
+| 99% SPY + 1% deep OTM | +3.15% | +7.38% | +4.23% |
+| 98% SPY + 2% deep OTM | -4.73% | +3.64% | +8.36% |
+| 96.7% SPY + 3.3% deep OTM | -14.63% | -1.28% | +13.35% |
+
+Even with correct option pricing that fully captures crash payoffs, AQR framing still never beats SPY. The structural problem remains: selling stocks to fund puts trades positive expected return for negative expected return.
+
 ### Spitznagel framing: 100% stocks plus puts on top
 
 | Config | Annual Return | Excess vs SPY | Max Drawdown |
