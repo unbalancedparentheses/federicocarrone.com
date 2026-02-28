@@ -1,7 +1,7 @@
 +++
 title = "The Tail Hedge Debate: Spitznagel Is Right, AQR Is Answering the Wrong Question"
 date = "2026-02-24"
-description = "We tested Spitznagel's tail hedging strategy and AQR's critique with 17 years of real SPY options data. AQR is correct about a strategy nobody runs. Spitznagel's actual strategy, leveraged deep OTM puts, wins on every metric. Weekly rebalancing pushes Sharpe to 2.0. Macro signals are useless for timing."
+description = "We tested Spitznagel's tail hedging strategy and AQR's critique with 17 years of real SPY options data. AQR is correct about self-funded protective puts, but that is not the portfolio Spitznagel and Universa describe. The externally funded deep OTM put overlay wins on every metric in our sample. Weekly rebalancing pushes Sharpe to 2.0. Macro signals are useless for timing."
 [taxonomies]
 keywords=["options", "tail hedging", "Spitznagel", "AQR", "volatility", "SPY", "backtesting"]
 [extra]
@@ -19,7 +19,7 @@ There are two sides. AQR Capital Management, one of the largest hedge funds in t
 
 We tested both claims with [our open-source options backtester](https://github.com/lambdaclass/options_backtester) on 17 years of real SPY options data (2008 to 2025), covering three crashes: the 2008 financial crisis, COVID, and the 2022 bear market.
 
-Spitznagel is right about the strategy he actually proposes. AQR is right about a different strategy.
+Spitznagel is right about the strategy he actually proposes. AQR is right about self-funded protective puts, but that is not the portfolio Spitznagel and Universa say they run.
 
 <!-- more -->
 
@@ -86,7 +86,7 @@ Standard option pricing models (like [Black-Scholes](https://en.wikipedia.org/wi
 
 In reality, we have had three drawdowns exceeding 30% in the last 17 years alone. Real markets have **fat tails**: extreme events are far more frequent than Gaussian models predict. The probability of a large crash is not $10^{-5}$ (as Gaussian models suggest) but more like $10^{-1}$ or $10^{-2}$.
 
-This has a direct consequence for put pricing. If the market prices puts using models that underestimate tail probabilities, then **deep out-of-the-money (OTM) puts are systematically cheaper than they should be** relative to the actual frequency of crashes. The VRP shows that puts are expensive relative to realized volatility in normal times. But they may be *cheap* relative to the true probability of the events they protect against.
+This has a direct consequence for put pricing. Option markets do price skew: deep OTM puts trade at higher implied volatility than ATM options, reflecting some awareness of tail risk. But even after skew is priced, **deep OTM puts may still be cheap relative to the realized frequency of crashes**. The VRP shows that puts are expensive relative to realized volatility in normal times. But the relevant comparison for deep OTM puts is not average realized volatility; it is the actual frequency and magnitude of extreme drawdowns. Three drawdowns exceeding 30% in 17 years is far more than skew-adjusted models typically imply.
 
 Taleb calls this the difference between **Mediocristan** (where Gaussian statistics work, like human height) and **Extremistan** (where they do not, like financial returns). The S&P 500 lives in Extremistan.
 
@@ -120,21 +120,21 @@ This always loses. You are taking money out of your best asset (stocks, which go
 
 ### What Spitznagel actually does
 
-Spitznagel keeps **100% in stocks** and buys puts with a small separate budget on top. Total exposure exceeds 100%:
+Spitznagel keeps **100% in stocks** and buys puts with a small separate budget on top:
 
 $$R\_{\text{portfolio}} = 1.0 \cdot R\_{\text{SPY}} + w \cdot R\_{\text{puts}}$$
 
-This is a form of **leverage** because total exposure is above 100%. But it is not ordinary leverage.
+The total capital deployed exceeds 100% of the portfolio, which some might call leverage. But it is fundamentally different from ordinary leverage.
 
 Ordinary leverage means borrowing money to buy more stocks. If you borrow to hold 130% in stocks, your gains are 30% bigger but your losses are also 30% bigger. Drawdowns get worse in proportion to the leverage. The payoff is symmetric: leverage amplifies both good and bad outcomes equally.
 
-Put-based leverage works differently. It is **asymmetric**:
+A put overlay works differently. It is **asymmetric**:
 - In calm markets, you bleed a small, known premium (the cost of the puts).
 - In a crash, the puts pay off at 10x to 50x the premium paid.
 
 This asymmetry happens because a deep OTM put's sensitivity to the market (its **delta**, $\Delta$) increases as prices fall. Delta measures how much the put's price changes per 1-dollar change in the stock. A deep OTM put starts with a delta near zero (barely reacts to market moves). As the market drops and the put moves closer to being "in the money," delta approaches $-1.0$ (moves dollar-for-dollar with the stock). A small position becomes a large hedge exactly when you need it.
 
-AQR's published analysis does not test this portfolio construction.
+AQR's published analysis does not test this portfolio construction. That does not make AQR's portfolio math wrong. It means their critique applies to a self-funded hedge, not to the externally funded overlay Spitznagel describes.
 
 The public debate has been contentious. [Taleb and Asness clashed publicly in May 2020](https://www.bloomberg.com/news/articles/2020-05-21/taleb-spars-with-asness-on-twitter-over-tail-risk-hedges) over whether Universa's March 2020 returns proved the strategy works. [Aaron Brown (ex-AQR) wrote in Bloomberg](https://www.bloomberg.com/opinion/articles/2023-04-06/universa-s-3-126-black-swan-return-is-legit-but-with-an-asterisk) that Universa's percentage returns are "legit but with an asterisk" — the 3,612% is on the put allocation, not the total portfolio. [CalPERS' then-CIO Ben Meng argued](https://www.bloomberg.com/news/articles/2020-04-17/calpers-cio-says-his-hedges-worked-better-than-tail-risk-funds) that their alternative hedges outperformed tail-risk funds. These disagreements often reduce to framing: what denominator you use, and whether you funded the puts by selling stocks. AQR's follow-up work — [Israelov (2017)](https://www.aqr.com/Insights/Research/White-Papers/Pathetic-Protection-The-Elusive-Benefits-of-Protective-Puts) and [Hurst, Ooi, and Pedersen (2017)](https://www.aqr.com/insights/research/white-papers/tail-risk-hedging-contrasting-put-and-trend-strategies) — continues to test ATM or near-the-money puts in the sell-stocks-to-fund-puts framing. Neither paper tests the deep OTM overlay that Spitznagel actually runs.
 
@@ -154,7 +154,7 @@ A note on terminology: **"deep OTM"** means the put's strike price is far below 
 | 99% SPY + 1% deep OTM | +7.38% | -3.67% | -48.4% |
 | 96.7% SPY + 3.3% deep OTM | -1.28% | -12.33% | -39.6% |
 
-Every configuration underperforms. Performance degrades as the put allocation increases. At 3.3%, the strategy loses 1.28% per year. This happens because the steady premium bleed compounds downward while the equity exposure is reduced, so long non-crash periods grind the portfolio value lower. AQR is right about this framing. But nobody, including Spitznagel, proposes it.
+Every configuration underperforms. Performance degrades as the put allocation increases. At 3.3%, the strategy loses 1.28% per year. This happens because the steady premium bleed compounds downward while the equity exposure is reduced, so long non-crash periods grind the portfolio value lower. AQR is right about this framing. The disagreement is not about the math. It is about whether this is the portfolio Spitznagel and Universa are actually advocating.
 
 ### Spitznagel framing: 100% stocks plus puts on top
 
@@ -169,7 +169,7 @@ Every configuration underperforms. Performance degrades as the put allocation in
 | 100% SPY + 2.0% deep OTM | +31.73% | +20.69% | -32.0% |
 | 100% SPY + 3.3% deep OTM | +46.60% | +35.55% | -29.2% |
 
-In this sample, every tested configuration outperforms gross of transaction costs and taxes. Both annual return and max drawdown improve at every budget level. At 0.5% budget, total exposure is just 100.5% — barely leverage at all — yet we see +4.97% excess return and a 4.8 percentage point improvement in max drawdown. We explain why below.
+In this sample, every tested configuration outperforms gross of transaction costs and taxes. Both annual return and max drawdown improve at every budget level. At 0.5% annual premium budget, the total capital committed beyond 100% SPY is just the put premium, yet we see +4.97% excess return and a 4.8 percentage point improvement in max drawdown. The excess return is far larger than the premium spent, which is the signature of convexity. We explain why below.
 
 Standard OTM puts (closer to the money, delta $-0.25$ to $-0.10$) in the same framing:
 
@@ -181,36 +181,36 @@ Standard OTM puts (closer to the money, delta $-0.25$ to $-0.10$) in the same fr
 
 Both types of puts work. Deep OTM puts produce more hedge per dollar spent because their delta increases more dramatically during a crash (they have more **convexity**, meaning their payoff accelerates as the market falls further).
 
-### Leverage breakdown
+### Convexity breakdown
 
 The following table shows the full picture. **Sharpe ratio** measures risk-adjusted return: $\text{Sharpe} = \frac{R\_\text{portfolio} - R\_\text{risk-free}}{\sigma\_\text{portfolio}}$. A higher Sharpe means more return per unit of risk. The risk-free rate is set to 4%.
 
-| Strategy | Budget %/yr | Leverage | Annual % | Excess % | Return per 1% Budget | Max DD % | Vol % | Sharpe |
-|----------|:----------:|:--------:|:--------:|:--------:|:-------------------:|:--------:|:-----:|:------:|
-| 100% SPY (baseline) | 0.00 | 1.000x | 11.05 | +0.00 | | -51.9 | 20.0 | 0.353 |
-| + 0.05% deep OTM | 0.05 | 1.000x | 11.53 | +0.49 | 9.8 | -51.8 | 19.7 | 0.382 |
-| + 0.1% deep OTM | 0.10 | 1.001x | 12.05 | +1.00 | 10.0 | -51.2 | 19.4 | 0.414 |
-| + 0.2% deep OTM | 0.20 | 1.002x | 13.02 | +1.98 | 9.9 | -50.0 | 19.0 | 0.476 |
-| + 0.5% deep OTM | 0.50 | 1.005x | 16.02 | +4.97 | 9.9 | -47.1 | 17.8 | 0.676 |
-| + 1.0% deep OTM | 1.00 | 1.010x | 21.08 | +10.03 | 10.0 | -42.4 | 16.7 | 1.020 |
-| + 2.0% deep OTM | 2.00 | 1.020x | 31.73 | +20.69 | 10.3 | -32.0 | 17.7 | 1.565 |
-| + 3.3% deep OTM | 3.30 | 1.033x | 46.60 | +35.55 | 10.8 | -29.2 | 22.7 | 1.879 |
+| Strategy | Premium %/yr | Annual % | Excess % | Return per 1% Premium | Max DD % | Vol % | Sharpe |
+|----------|:----------:|:--------:|:--------:|:-------------------:|:--------:|:-----:|:------:|
+| 100% SPY (baseline) | 0.00 | 11.05 | +0.00 | | -51.9 | 20.0 | 0.353 |
+| + 0.05% deep OTM | 0.05 | 11.53 | +0.49 | 9.8 | -51.8 | 19.7 | 0.382 |
+| + 0.1% deep OTM | 0.10 | 12.05 | +1.00 | 10.0 | -51.2 | 19.4 | 0.414 |
+| + 0.2% deep OTM | 0.20 | 13.02 | +1.98 | 9.9 | -50.0 | 19.0 | 0.476 |
+| + 0.5% deep OTM | 0.50 | 16.02 | +4.97 | 9.9 | -47.1 | 17.8 | 0.676 |
+| + 1.0% deep OTM | 1.00 | 21.08 | +10.03 | 10.0 | -42.4 | 16.7 | 1.020 |
+| + 2.0% deep OTM | 2.00 | 31.73 | +20.69 | 10.3 | -32.0 | 17.7 | 1.565 |
+| + 3.3% deep OTM | 3.30 | 46.60 | +35.55 | 10.8 | -29.2 | 22.7 | 1.879 |
 
-Two things stand out. First, the return per 1% of put budget is roughly **10x** across all budget levels. Each 1% of annual premium spent on deep OTM puts generates about 10% of excess return. This ratio is stable, which means the convexity of the puts is consistent. It is not an artifact of a single configuration.
+Two things stand out. First, in this gross backtest, the return per 1% of annual put premium is roughly **10x** across all budget levels. Each 1% of annual premium spent on deep OTM puts generates about 10% of excess return. This ratio is stable across budget levels, which means the convexity of the puts is consistent. It is not an artifact of a single configuration. Transaction costs and bid-ask spreads would reduce this ratio in live trading, but would need to consume the majority of the premium to eliminate the effect.
 
 Second, the Sharpe ratio increases monotonically from 0.353 (SPY alone) to 1.879 (3.3% budget). The strategy improves risk-adjusted returns at every level, not just raw returns. At 0.5% budget, the Sharpe is 0.676 versus 0.353 for unhedged SPY.
 
-## Why it works: leverage that is not leverage
+## Why it works: convexity, not leverage
 
-The word "leverage" is misleading here. At 0.5% budget, total exposure is 100.5%. That is 0.5% of leverage. If this were ordinary leverage — borrowing to buy 0.5% more stocks — the excess return would be about 0.05%/yr (0.5% of the equity premium). Instead, we observe +4.97%/yr. The actual excess is roughly **100 times** what linear leverage would produce. The extra return is not coming from the extra exposure. It is coming from the put's convexity.
+The word "leverage" is misleading here. The put premium is not the same as notional exposure. When you spend 0.5% of portfolio value on deep OTM puts, you are not adding 0.5% of equity exposure. You are buying contingent downside convexity: a payoff that is near zero most of the time and very large during crashes. If you instead spent 0.5% borrowing to buy more stocks, the excess return would be about 0.05%/yr (0.5% of the equity premium). Instead, we observe +4.97%/yr. The actual excess is roughly **100 times** what linear leverage would produce. The extra return is not coming from additional market exposure. It is coming from the put's convexity.
 
-This distinction matters because ordinary leverage and put-based leverage have opposite effects on the two quantities that determine compound growth:
+This distinction matters because ordinary leverage and a put overlay have opposite effects on the two quantities that determine compound growth:
 
 $$G \approx \mu - \frac{\sigma^2}{2}$$
 
 **Ordinary leverage** (borrowing to buy more stocks) scales both terms proportionally. If you use 1.5x leverage, $\mu$ increases by 50% but $\sigma$ also increases by 50%, so $\sigma^2$ increases by 125%. The variance drain grows faster than the return. This is why leveraged ETFs [underperform their stated multiple](https://www.investopedia.com/articles/financial-advisors/082515/why-leveraged-etfs-are-not-longterm-bet.asp) over long periods — they win on the first moment and lose on the second.
 
-**Put-based leverage** works on each moment independently. The premium is a small, linear cost to $\mu$ (the first moment). But the put's payoff during a crash truncates the left tail of the return distribution, which disproportionately reduces $\sigma^2$ (the second moment). Because the drain is quadratic in volatility, even a modest reduction in tail losses saves more in compounding terms than the premium costs.
+**A put overlay** works on each moment independently. The premium is a small, linear cost to $\mu$ (the first moment). But the put's payoff during a crash truncates the left tail of the return distribution, which disproportionately reduces $\sigma^2$ (the second moment). Because the drain is quadratic in volatility, even a modest reduction in tail losses saves more in compounding terms than the premium costs.
 
 A concrete example: suppose SPY drops 50% in a year. Without puts, that single year's contribution to variance drain is roughly $0.50^2 / 2 = 12.5\%$. With puts that offset 10% of the decline (reducing the loss to 40%), the drain contribution drops to $0.40^2 / 2 = 8.0\%$, a savings of 4.5 percentage points — from a put position that cost 0.5% of the portfolio.
 
@@ -222,13 +222,13 @@ As described above, this asymmetry comes from the put's delta shifting from near
 
 **Ordinary leverage can wipe you out.** If you borrow to hold 150% in stocks and the market drops 50%, you lose 75% of your equity. A margin call forces you to sell at the bottom.
 
-**Put-based leverage cannot do this.** If you spend 0.5% of your portfolio on puts and those puts expire worthless, you lose 0.5%. That is the worst outcome. The maximum loss is the premium paid, which you know at purchase. There is no margin call.
+**A put overlay cannot do this.** If you spend 0.5% of your portfolio on puts and those puts expire worthless, you lose 0.5%. That is the worst outcome. The maximum loss is the premium paid, which you know at purchase. There is no margin call.
 
 Comparing a 50% market decline:
 - **100% SPY + 0.5% in puts**: roughly a 47% loss (puts pay off during the decline)
 - **100.5% SPY via margin**: a 50.25% loss (leverage amplifies the decline)
 
-The put overlay reduces the drawdown. The margin position amplifies it. Same total exposure, opposite outcomes.
+The put overlay reduces the drawdown. The margin position amplifies it. Similar total capital committed, opposite outcomes.
 
 ## Sensitivity and robustness
 
@@ -255,7 +255,7 @@ The patterns are clear. All top 10 are at the 1.0% budget, which is the highest 
 
 The single best configuration: DTE 120 to 240, delta (-0.10, -0.02), exit at DTE 14, 1% budget. This produces 22.14%/yr with a Sharpe of 1.071 and max drawdown of -42.9%.
 
-**All 24 parameter combinations beat SPY.** The worst configuration still outperforms by +4.96%/yr. All 24 have a higher Sharpe ratio than unhedged SPY. This is not a result that depends on picking the right parameters. You can be wrong about every parameter choice and still come out ahead.
+**All 24 parameter combinations beat SPY.** The worst configuration still outperforms by +4.96%/yr. All 24 have a higher Sharpe ratio than unhedged SPY. Within the tested parameter range on this asset and period, the result does not depend on picking the right parameters. This is encouraging but not definitive: 24 combinations on one asset over 17 years is a limited grid, and different markets or longer time horizons could narrow the margins.
 
 ### Rebalance frequency
 
@@ -267,9 +267,9 @@ The single best configuration: DTE 120 to 240, delta (-0.10, -0.02), exit at DTE
 | Biweekly | 24.59 | +13.54 | -44.6 | 18.6 | 1.106 |
 | Weekly | 41.61 | +30.56 | -38.8 | 19.0 | 1.981 |
 
-Weekly rebalancing at 0.5% budget produces 41.61%/yr with a Sharpe of 1.981, versus 16.02%/yr and 0.676 for monthly. The max drawdown improves from -47.1% to -38.8%. These are backtest gross figures and should be interpreted as sensitivity to rebalance frequency, not guaranteed implementable live performance. With monthly rolls, there are gaps in coverage as puts decay (they lose value as time passes, a phenomenon called **theta decay**). Weekly rolls keep the hedge closer to full strength at all times.
+Biweekly rebalancing is the best practical middle ground in this sample. It improves materially on monthly (24.59%/yr vs. 16.02%/yr) while requiring far fewer rolls than weekly. Weekly rebalancing pushes the backtest further, to 41.61%/yr with a Sharpe of 1.981 and max drawdown improving from -47.1% to -38.8%, but this should be read as an upper-bound sensitivity result rather than a realistic default. With monthly rolls, there are gaps in coverage as puts decay (they lose value as time passes, a phenomenon called **theta decay**). More frequent rolls keep the hedge closer to full strength at all times.
 
-The practical tradeoff is transaction costs. Weekly rolling means 52 trades per year versus 12. At realistic bid/ask spreads for deep OTM puts, the transaction cost drag is roughly 0.3% to 0.8% per year. Even after costs, weekly rebalancing likely outperforms monthly.
+The practical tradeoff is transaction costs. Biweekly rolling means 26 trades per year versus 12 for monthly and 52 for weekly. At realistic bid/ask spreads for deep OTM puts, the transaction cost drag rises with turnover. Biweekly is easier to defend as a live implementation. Weekly may still outperform monthly after costs, but the gap is less certain once spread, slippage, and intermittent illiquidity are included.
 
 Quarterly and semi-annual rebalancing eliminate most of the benefit. Long gaps between rolls leave the portfolio unhedged for extended periods, which is precisely when a crash can strike.
 
@@ -333,7 +333,7 @@ Testing these alternatives requires different data (CME futures and options, CDS
 
 Our backtester uses monthly rebalancing: buy the lowest-premium deep OTM put available within the target delta and expiration range. This is a simple, mechanical strategy.
 
-**Funding assumption**: the put budget is treated as an external, fixed annual premium (e.g., 0.5% of portfolio value) rather than being funded by selling SPY. This is why total exposure can exceed 100%. If you instead fund the put budget by reducing SPY, you recover the AQR framing and the results degrade.
+**Funding assumption**: the put budget is treated as an external, fixed annual premium (e.g., 0.5% of portfolio value) rather than being funded by selling SPY. This is the key distinction from AQR's setup. The fair benchmark is not plain SPY alone but SPY plus the same external capital source without the puts (e.g., SPY + 0.5% in cash). Since the premium is small and cash earns the risk-free rate, the benchmark difference is minor (roughly 0.02% per year at 0.5% budget and 4% risk-free rate), but the framing matters: the outperformance comes from the convexity of the puts, not from deploying more total capital. If you instead fund the put budget by reducing SPY, you recover the AQR framing and the results degrade.
 
 **Methodology note**: no attempt is made to optimize timing; the strategy is purely rules-based. Real-world frictions (bid/ask spreads, slippage, and taxes) would reduce headline returns but should not remove the convexity effect.
 
