@@ -1,20 +1,20 @@
 {% extends "base.html" %}
 
 {% block title -%}
-  Watching — federicocarrone.com
+  Screens — federicocarrone.com
 {%- endblock title %}
 
 {% block long_title -%}
-  Watching — federicocarrone.com
+  Screens — federicocarrone.com
 {%- endblock long_title %}
 
 {% block body %}
-<article class="watching">
+<article class="screens">
   <header>
-    <h1>Watching</h1>
+    <h1>Screens</h1>
   </header>
 
-  {% set data = load_data(path = "data/watching.toml") %}
+  {% set data = load_data(path = "data/screens.toml") %}
 
   {% if section.content %}
     {{ section.content | safe }}
@@ -22,13 +22,13 @@
 
   {% for group in data.sections %}
     <h2 id="{{ group.title | slugify }}">{{ group.title }}</h2>
-    <div class="watching-gallery">
+    <div class="screens-gallery">
       {% for item in group.items %}
-        <div class="watching-item">
+        <div class="screens-item">
           <a href="{{ item.url }}"><img src="{{ item.image }}" alt="{{ item.alt }}" loading="lazy" decoding="async"></a>
           <a href="{{ item.url }}">{{ item.title }}</a>
-          <span class="rating">{{ item.rating }}</span>
-          {% if item.description %}<p class="watching-description">{{ item.description }}</p>{% endif %}
+          <span class="rating">{{ group.rating_source | default(value="IMDb") }} {{ item.rating }}</span>
+          {% if item.description %}<p class="screens-description">{{ item.description }}</p>{% endif %}
         </div>
       {% endfor %}
     </div>

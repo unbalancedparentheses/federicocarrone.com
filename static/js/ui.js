@@ -40,7 +40,7 @@ document.addEventListener('DOMContentLoaded', function() {
   }
 
   // Add lazy loading to gallery images
-  document.querySelectorAll('.watching-gallery img, .reading-gallery img').forEach(function(img) {
+  document.querySelectorAll('.screens-gallery img, .reading-gallery img').forEach(function(img) {
     img.loading = 'lazy';
   });
 

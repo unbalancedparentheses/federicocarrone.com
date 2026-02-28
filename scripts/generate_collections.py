@@ -127,7 +127,7 @@ def build_collections():
     collections = []
     for name, title, description in [
         ("reading", "Reading", "Book recommendations from Federico Carrone"),
-        ("watching", "Watching", "Anime, animation, movies, and series recommendations from Federico Carrone"),
+        ("screens", "Screens", "Anime, animation, movies, series, and games recommendations from Federico Carrone"),
         ("listening", "Listening", "Podcasts and videos I recommend"),
         ("backlog", "Backlog", "Books, series, movies, anime, and podcasts I want to read, watch, or listen to"),
     ]:
@@ -191,7 +191,7 @@ def generate_llms_txt(articles, series_list, talks):
     lines.append(f"- [All Series]({BASE_URL}/series/): Complete list of article series")
     lines.append(f"- [Topics]({BASE_URL}/keywords/): Browse articles by keyword")
     lines.append(f"- [Reading List]({BASE_URL}/reading/): Book recommendations")
-    lines.append(f"- [Watching]({BASE_URL}/watching/): Anime, animation, movies, and series")
+    lines.append(f"- [Screens]({BASE_URL}/screens/): Anime, animation, movies, series, and games")
     lines.append(f"- [Listening]({BASE_URL}/listening/): Podcasts and videos")
     lines.append(f"- [Backlog]({BASE_URL}/backlog/): What I plan to read, watch, and listen to")
     lines.append(f"- [RSS Feed]({BASE_URL}/atom.xml): Subscribe via Atom feed")

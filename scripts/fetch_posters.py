@@ -4,7 +4,7 @@
 import urllib.request
 import os
 
-DEST_DIR = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "static", "images", "watching")
+DEST_DIR = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "static", "images", "screens")
 TMDB_IMG_BASE = "https://image.tmdb.org/t/p/w500"
 
 # Known TMDB poster paths (looked up manually - these are stable)
