@@ -214,23 +214,35 @@ Two things stand out. First, the return per 1% of put budget is roughly **10x** 
 
 Second, the Sharpe ratio increases monotonically from 0.353 (SPY alone) to 1.879 (3.3% budget). The strategy improves risk-adjusted returns at every level, not just raw returns. At 0.5% budget, the Sharpe is 0.676 versus 0.353 for unhedged SPY.
 
-## Why it works: bounded risk, convex upside
+## Why it works: leverage that is not leverage
 
-Taleb describes a strategy he calls the **barbell** in [*Antifragile*](https://en.wikipedia.org/wiki/Antifragile_(book)): combine a large, safe position with a small, highly convex one, and avoid the middle. The Spitznagel portfolio is a barbell. The bulk (100%) is in a broad equity index. A small sliver (0.1% to 1%) is in deep OTM puts.
+The word "leverage" is misleading here. At 0.5% budget, total exposure is 100.5%. That is 0.5% of leverage. If this were ordinary leverage — borrowing to buy 0.5% more stocks — the excess return would be about 0.05%/yr (0.5% of the equity premium). Instead, we observe +4.97%/yr. The actual excess is roughly **100 times** what linear leverage would produce. The extra return is not coming from the extra exposure. It is coming from the put's convexity.
 
-The bulk earns the market return. The sliver has **bounded downside** (you can only lose the premium) and **convex upside** (the puts can return 10x to 50x during a crash). There is no middle ground position that replicates this payoff profile. A "medium risk" portfolio with 80% stocks and 20% bonds reduces your exposure to crashes but also reduces your exposure to the equity premium. The barbell keeps full exposure to the equity premium while adding crash protection through a completely different mechanism.
+This distinction matters because ordinary leverage and put-based leverage have opposite effects on the two quantities that determine compound growth:
 
-**Ordinary leverage can wipe you out.** If you borrow to hold 150% in stocks and the market drops 50%, you lose 75% of your equity. A margin call forces you to sell at the worst time.
+$$G \approx \mu - \frac{\sigma^2}{2}$$
 
-**Put-based leverage cannot do this.** If you spend 0.5% of your portfolio on puts and those puts expire worthless, you lose 0.5%. That is the worst outcome per put position. The maximum loss is the premium paid, which you know at the time of purchase. There is no margin call. There is no scenario where the puts cause additional losses beyond the premium.
+**Ordinary leverage** (borrowing to buy more stocks) scales both terms proportionally. If you use 1.5x leverage, $\mu$ increases by 50% but $\sigma$ also increases by 50%, so $\sigma^2$ increases by 125%. The variance drain grows faster than the return. This is why leveraged ETFs [underperform their stated multiple](https://www.investopedia.com/articles/financial-advisors/082515/why-leveraged-etfs-are-not-longterm-bet.asp) over long periods — they win on the first moment and lose on the second.
+
+**Put-based leverage** works on each moment independently. The premium is a small, linear cost to $\mu$ (the first moment). But the put's payoff during a crash truncates the left tail of the return distribution, which disproportionately reduces $\sigma^2$ (the second moment). Because the drain is quadratic in volatility, even a modest reduction in tail losses saves more in compounding terms than the premium costs.
+
+A concrete example: suppose SPY drops 50% in a year. Without puts, that single year's contribution to variance drain is roughly $0.50^2 / 2 = 12.5\%$. With puts that offset 10% of the decline (reducing the loss to 40%), the drain contribution drops to $0.40^2 / 2 = 8.0\%$, a savings of 4.5 percentage points — from a put position that cost 0.5% of the portfolio.
+
+Taleb describes this structure as a **barbell** in [*Antifragile*](https://en.wikipedia.org/wiki/Antifragile_(book)): combine a large, safe position with a small, highly convex one, and avoid the middle. The Spitznagel portfolio is a barbell. The bulk (100%) is in a broad equity index. A small sliver (0.1% to 1%) is in deep OTM puts.
+
+The bulk earns the market return. The sliver has **bounded downside** (you can only lose the premium) and **convex upside** (the puts can return 10x to 50x during a crash). A "medium risk" portfolio with 80% stocks and 20% bonds reduces your exposure to crashes but also reduces your exposure to the equity premium. The barbell keeps full exposure to the equity premium while adding crash protection through a completely different mechanism.
+
+The asymmetry comes from how a deep OTM put's delta behaves. A put with delta $-0.02$ barely reacts to market moves. As the market falls and the put moves toward being in the money, delta approaches $-1.0$ — the put moves dollar-for-dollar with the stock. A tiny position becomes a large hedge exactly when you need it. This is not something borrowing can replicate. Borrowing amplifies gains and losses symmetrically. Puts amplify only the crash payoff.
+
+**Ordinary leverage can wipe you out.** If you borrow to hold 150% in stocks and the market drops 50%, you lose 75% of your equity. A margin call forces you to sell at the bottom.
+
+**Put-based leverage cannot do this.** If you spend 0.5% of your portfolio on puts and those puts expire worthless, you lose 0.5%. That is the worst outcome. The maximum loss is the premium paid, which you know at purchase. There is no margin call.
 
 Comparing a 50% market decline:
 - **100% SPY + 0.5% in puts**: roughly a 47% loss (puts pay off during the decline)
 - **100.5% SPY via margin**: a 50.25% loss (leverage amplifies the decline)
 
-The put overlay reduces the drawdown. The margin position amplifies it.
-
-The mathematics summarizes this cleanly. The premium bleed is linear and small (a first-moment cost to $\mu$). The variance reduction from truncating the left tail is quadratic (a second-moment benefit to $\frac{\sigma^2}{2}$). On our sample of three crashes in 17 years, the quadratic benefit dominates the linear cost.
+The put overlay reduces the drawdown. The margin position amplifies it. Same total exposure, opposite outcomes.
 
 ## Sensitivity and robustness
 
