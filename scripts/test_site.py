@@ -205,6 +205,9 @@ def check_generate_collections():
             error("static/llms.txt: missing ## Articles section")
         if "## Series" not in text:
             error("static/llms.txt: missing ## Series section")
+        for section in ["## Talks", "## About", "## Reading", "## Screens", "## Listening", "## Backlog"]:
+            if section not in text:
+                error(f"static/llms.txt: missing {section} section")
 
         # Check that all article links resolve
         for match in re.finditer(r"\[([^\]]+)\]\(https://federicocarrone\.com/articles/([^)]+)/\)", text):

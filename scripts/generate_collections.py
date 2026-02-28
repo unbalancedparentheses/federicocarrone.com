@@ -118,9 +118,31 @@ def get_talks():
                 "date": meta.get("date", ""),
                 "description": meta.get("description", ""),
                 "url": f"{BASE_URL}/talks/{slug}/",
+                "body": body,
             })
     talks.sort(key=lambda x: x["date"], reverse=True)
     return talks
+
+
+def get_page(path: Path, url: str) -> dict:
+    meta, body = parse_frontmatter(path.read_text())
+    return {
+        "title": meta.get("title", ""),
+        "description": meta.get("description", ""),
+        "url": url,
+        "body": body,
+    }
+
+
+def get_curated_collection(name: str, title: str) -> dict:
+    data = load_toml(name)
+    return {
+        "name": name,
+        "title": title,
+        "description": data.get("description", ""),
+        "url": f"{BASE_URL}/{name}/",
+        "sections": data.get("sections", []),
+    }
 
 
 def build_collections():
@@ -144,7 +166,20 @@ def build_collections():
     }
 
 
-def generate_llms_txt(articles, series_list, talks):
+def format_collection_item(item: dict) -> str:
+    parts = [item["title"]]
+    if item.get("author"):
+        parts.append(f"by {item['author']}")
+    if item.get("date"):
+        parts.append(item["date"])
+    elif item.get("year"):
+        parts.append(item["year"])
+    if item.get("rating"):
+        parts.append(f"rating {item['rating']}")
+    return " | ".join(parts)
+
+
+def generate_llms_txt(articles, series_list, talks, about, collections):
     lines = []
     lines.append("# Federico Carrone")
     lines.append("")
@@ -182,30 +217,45 @@ def generate_llms_txt(articles, series_list, talks):
 
     lines.append("## About")
     lines.append("")
-    lines.append(f"- [About Federico Carrone]({BASE_URL}/about/): Background, philosophy, and approach to building technology companies")
+    about_desc = about["description"] or "Background, philosophy, and approach to building technology companies"
+    lines.append(f"- [{about['title']}]({about['url']}): {about_desc}")
     lines.append("")
 
-    lines.append("## Optional")
+    for collection in collections:
+        lines.append(f"## {collection['title']}")
+        lines.append("")
+        if collection["description"]:
+            lines.append(collection["description"])
+            lines.append("")
+        for section in collection["sections"]:
+            lines.append(f"### {section['title']}")
+            lines.append("")
+            for item in section.get("items", []):
+                meta = format_collection_item(item)
+                desc = f": {item['description']}" if item.get("description") else ""
+                if item.get("url"):
+                    lines.append(f"- [{meta}]({item['url']}){desc}")
+                else:
+                    lines.append(f"- {meta}{desc}")
+            lines.append("")
+
+    lines.append("## Navigation")
     lines.append("")
     lines.append(f"- [All Articles]({BASE_URL}/articles/): Complete list of articles")
     lines.append(f"- [All Series]({BASE_URL}/series/): Complete list of article series")
     lines.append(f"- [Topics]({BASE_URL}/keywords/): Browse articles by keyword")
-    lines.append(f"- [Reading List]({BASE_URL}/reading/): Book recommendations")
-    lines.append(f"- [Screens]({BASE_URL}/screens/): Anime, animation, movies, series, and games")
-    lines.append(f"- [Listening]({BASE_URL}/listening/): Podcasts and videos")
-    lines.append(f"- [Backlog]({BASE_URL}/backlog/): What I plan to read, watch, and listen to")
     lines.append(f"- [RSS Feed]({BASE_URL}/atom.xml): Subscribe via Atom feed")
-    lines.append(f"- [Full content for LLMs]({BASE_URL}/llms-full.txt): Complete article text for LLM context windows")
+    lines.append(f"- [Full content for LLMs]({BASE_URL}/llms-full.txt): Complete text export for articles, series, talks, about, and curated lists")
     lines.append("")
 
     return "\n".join(lines)
 
 
-def generate_llms_full_txt(articles, series_list):
+def generate_llms_full_txt(articles, series_list, talks, about, collections):
     lines = []
     lines.append("# Federico Carrone: Complete Content")
     lines.append("")
-    lines.append("> Full text of all articles and series episodes. See llms.txt for navigation.")
+    lines.append("> Full text export for articles, series episodes, talks, about, and curated recommendations. See llms.txt for navigation.")
     lines.append("")
 
     lines.append("## Articles")
@@ -248,6 +298,61 @@ def generate_llms_full_txt(articles, series_list):
             lines.append("---")
             lines.append("")
 
+    lines.append("## Talks")
+    lines.append("")
+    for t in talks:
+        lines.append(f"### {t['title']}")
+        lines.append("")
+        if t["date"]:
+            lines.append(f"*Published: {t['date']}*")
+            lines.append("")
+        if t["description"]:
+            lines.append(f"> {t['description']}")
+            lines.append("")
+        lines.append(f"URL: {t['url']}")
+        lines.append("")
+        if t["body"]:
+            lines.append(t["body"])
+            lines.append("")
+        lines.append("---")
+        lines.append("")
+
+    lines.append("## About")
+    lines.append("")
+    lines.append(f"### {about['title']}")
+    lines.append("")
+    if about["description"]:
+        lines.append(f"> {about['description']}")
+        lines.append("")
+    lines.append(f"URL: {about['url']}")
+    lines.append("")
+    if about["body"]:
+        lines.append(about["body"])
+        lines.append("")
+    lines.append("---")
+    lines.append("")
+
+    for collection in collections:
+        lines.append(f"## {collection['title']}")
+        lines.append("")
+        if collection["description"]:
+            lines.append(collection["description"])
+            lines.append("")
+        lines.append(f"URL: {collection['url']}")
+        lines.append("")
+        for section in collection["sections"]:
+            lines.append(f"### {section['title']}")
+            lines.append("")
+            for item in section.get("items", []):
+                lines.append(f"- {format_collection_item(item)}")
+                if item.get("url"):
+                    lines.append(f"  URL: {item['url']}")
+                if item.get("description"):
+                    lines.append(f"  {item['description']}")
+                lines.append("")
+        lines.append("---")
+        lines.append("")
+
     return "\n".join(lines)
 
 
@@ -255,19 +360,26 @@ def main():
     articles = get_articles()
     series_list = get_series()
     talks = get_talks()
+    about = get_page(CONTENT / "about" / "_index.md", f"{BASE_URL}/about/")
+    curated_collections = [
+        get_curated_collection("reading", "Reading"),
+        get_curated_collection("screens", "Screens"),
+        get_curated_collection("listening", "Listening"),
+        get_curated_collection("backlog", "Backlog"),
+    ]
 
     # collections.json
-    collections = build_collections()
+    collections_index = build_collections()
     (STATIC / "collections.json").write_text(
-        json.dumps(collections, indent=2) + "\n", encoding="utf-8"
+        json.dumps(collections_index, indent=2) + "\n", encoding="utf-8"
     )
 
     # llms.txt
-    llms_txt = generate_llms_txt(articles, series_list, talks)
+    llms_txt = generate_llms_txt(articles, series_list, talks, about, curated_collections)
     (STATIC / "llms.txt").write_text(llms_txt, encoding="utf-8")
 
     # llms-full.txt
-    llms_full = generate_llms_full_txt(articles, series_list)
+    llms_full = generate_llms_full_txt(articles, series_list, talks, about, curated_collections)
     (STATIC / "llms-full.txt").write_text(llms_full, encoding="utf-8")
 
     total_episodes = sum(len(s["episodes"]) for s in series_list)
