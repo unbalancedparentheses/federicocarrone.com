@@ -181,9 +181,7 @@ Even with correct option pricing that fully captures crash payoffs, AQR framing 
 | 100% SPY + 2.0% deep OTM | +31.73% | +20.69% | -32.0% |
 | 100% SPY + 3.3% deep OTM | +46.60% | +35.55% | -29.2% |
 
-In this sample, every tested configuration outperforms gross of transaction costs and taxes. Both annual return and max drawdown improve at every budget level.
-
-Consider the 0.5% budget. Total exposure is 100.5%. That is 0.5% of leverage. Ordinary 0.5% leverage on SPY would add about 0.05% of return and make drawdowns slightly worse. Instead we see +4.97% excess return and a 4.8 percentage point improvement in max drawdown. The difference is the asymmetry: the put's delta is near zero in calm markets (costs almost nothing in terms of drag) and approaches $-1.0$ during a crash (provides almost full protection).
+In this sample, every tested configuration outperforms gross of transaction costs and taxes. Both annual return and max drawdown improve at every budget level. At 0.5% budget, total exposure is just 100.5% — barely leverage at all — yet we see +4.97% excess return and a 4.8 percentage point improvement in max drawdown. We explain why below.
 
 Standard OTM puts (closer to the money, delta $-0.25$ to $-0.10$) in the same framing:
 
@@ -232,7 +230,7 @@ Taleb describes this structure as a **barbell** in [*Antifragile*](https://en.wi
 
 The bulk earns the market return. The sliver has **bounded downside** (you can only lose the premium) and **convex upside** (the puts can return 10x to 50x during a crash). A "medium risk" portfolio with 80% stocks and 20% bonds reduces your exposure to crashes but also reduces your exposure to the equity premium. The barbell keeps full exposure to the equity premium while adding crash protection through a completely different mechanism.
 
-The asymmetry comes from how a deep OTM put's delta behaves. A put with delta $-0.02$ barely reacts to market moves. As the market falls and the put moves toward being in the money, delta approaches $-1.0$ — the put moves dollar-for-dollar with the stock. A tiny position becomes a large hedge exactly when you need it. This is not something borrowing can replicate. Borrowing amplifies gains and losses symmetrically. Puts amplify only the crash payoff.
+As described above, this asymmetry comes from the put's delta shifting from near zero to near $-1.0$ as the market crashes — a tiny position becomes a large hedge exactly when you need it. Borrowing cannot replicate this. Borrowing amplifies gains and losses symmetrically. Puts amplify only the crash payoff.
 
 **Ordinary leverage can wipe you out.** If you borrow to hold 150% in stocks and the market drops 50%, you lose 75% of your equity. A margin call forces you to sell at the bottom.
 
