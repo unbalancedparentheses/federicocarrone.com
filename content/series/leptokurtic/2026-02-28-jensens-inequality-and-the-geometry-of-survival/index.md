@@ -1,5 +1,5 @@
 +++
-title = "Jensen's Inequality and the Geometry of Survival"
+title = "It's All Jensen's Inequality at the End of the Day"
 date = "2026-02-28"
 description = "Why tail hedging works: A 400-year journey from Napier's logarithms to Kelly's criterion, Peters' ergodicity economics, and the concave geometry of wealth."
 [taxonomies]
@@ -8,9 +8,9 @@ keywords=["Jensen's inequality", "Kelly criterion", "ergodicity economics", "tai
 author = "Federico Carrone"
 pinned = false
 math = true
-header_image = "/images/paintings/storm-on-the-sea-of-galilee.webp"
-header_image_caption = "<em>The Storm on the Sea of Galilee</em>, Rembrandt, 1633"
-header_image_alt = "A ship caught in a violent storm with the disciples struggling against the wind and waves"
+header_image = "/images/paintings/the-astronomer.webp"
+header_image_caption = "<em>The Astronomer</em>, Johannes Vermeer, 1668"
+header_image_alt = "A scholar in a dark room reaches toward a celestial globe on a table covered with a rich tapestry"
 +++
 
 Never cross a river that is on average four feet deep. This is Nassim Taleb's warning about the difference between arithmetic averages and the reality of survival. If the river is eight feet deep in the middle and dry on the sides, the average tells you nothing about whether you will drown. You will drown in the middle, or you won't. There is no averaging across parallel universes where you both survive and die.
@@ -139,15 +139,15 @@ This is why the Kelly criterion never bets the entire bankroll on any positive-e
 
 ## VII. Fat Tails and Higher Moments
 
-The Taylor expansion of $\ln(1+R)$ assumes returns are approximately normal. But financial returns live in **Extremistan** — they have fat tails, where extreme events are far more likely than the normal distribution predicts.
+The Taylor expansion of $\ln(1+R)$ assumes returns are approximately normal. But financial returns live in **Extremistan** (Taleb's term for domains governed by fat-tailed distributions) — extreme events are far more likely than the normal distribution predicts.
 
 When returns are fat-tailed, higher moments matter. The expansion becomes:
 
-$$\mathbb{E}[\ln(1+R)] \approx \mu - \frac{\sigma^2}{2} + \frac{\gamma_3}{3}\sigma^3 - \frac{\gamma_4}{4}\sigma^4 + ...$$
+$$\mathbb{E}[\ln(1+R)] \approx \mu - \frac{\sigma^2}{2} + \frac{\gamma_3}{3}\sigma^3 - \frac{\kappa}{4}\sigma^4 + ...$$
 
-Where $\gamma_3$ is skewness and $\gamma_4$ is excess kurtosis. For symmetric distributions, the odd moments vanish. But **negative skewness** (large losses more likely than large gains) and **high kurtosis** (fat tails) both reduce the expected log-return.
+Where $\gamma_3$ is skewness and $\kappa$ is kurtosis (not excess kurtosis). For a normal distribution, $\gamma_3 = 0$ and $\kappa = 3$. For symmetric distributions, the odd moments vanish. But **negative skewness** (large losses more likely than large gains) and **high kurtosis** (fat tails) both reduce the expected log-return.
 
-Standard option pricing models (Black-Scholes) assume log-normal returns — thin tails. This systematically underestimates the probability of extreme moves. Deep out-of-the-money puts are priced as if 30% crashes are 3-sigma events (probability ~0.1%). In reality, they are 1-sigma or 2-sigma events in a fat-tailed world (probability ~5-15%).
+Standard option pricing models (Black-Scholes) assume log-normal returns — thin tails. This systematically underestimates the probability of extreme moves. Deep out-of-the-money puts are priced as if 30% crashes are 3-sigma events (probability ~0.1%). In reality, they occur roughly once every 10 to 20 years in a fat-tailed world (probability ~5-10%).
 
 **Taleb's barbell strategy** — 100% safe assets plus a small allocation to extreme convexity — creates positive skewness. The puts have bounded downside (premium paid) and unbounded upside (10x-50x payoffs in crashes). This positive skewness adds to the expected log-return through the third moment term.
 
@@ -155,7 +155,7 @@ Standard option pricing models (Black-Scholes) assume log-normal returns — thi
 
 Spitznagel's tail hedge — 100% SPY plus deep OTM puts — is not just "insurance." It is a position-sizing strategy that exploits Jensen's inequality.
 
-Recall the Kelly growth rate:
+Even in the simplest second-order approximation, the mechanism is clear. Recall the Kelly growth rate:
 
 $$G \approx \mu - \frac{\sigma^2}{2}$$
 
