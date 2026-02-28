@@ -73,6 +73,13 @@ BOOK_COVERS = {
     "the-revolt-of-the-public.jpg": "9781732265141",
     "complexity-a-guided-tour.jpg": "9780195124415",
     "chip-war.jpg": "9781982172008",
+    "the-maniac.jpg": "9780593654477",
+    "determined.jpg": "9780525560975",
+    "the-weirdest-people-in-the-world.jpg": "9780374173227",
+    "the-dawn-of-everything.jpg": "9780374157357",
+    "four-thousand-weeks.jpg": "9780374159122",
+    "debt.jpg": "9781612194196",
+    "when-we-cease-to-understand-the-world.jpg": "9781681375663",
 }
 
 # Podcast artwork (direct URLs)
@@ -87,6 +94,16 @@ PODCAST_ARTWORK = {
     "the-portal.jpg": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts116/v4/79/2c/e7/792ce7c3-99fd-f352-f8b4-9aa978056bb4/mza_14575342499472972695.jpg/600x600bb.jpg",
     "odd-lots.jpg": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/f3/99/6a/f3996a52-e4a4-bf0d-b7d6-e376c4058568/mza_15550359494736224565.jpg/600x600bb.jpg",
     "the-knowledge-project.jpg": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/90/1e/7c/901e7c17-d05f-3980-8deb-2459463b78a2/mza_720808641185040174.jpg/600x600bb.jpg",
+}
+
+STEAM_IMG_BASE = "https://cdn.akamai.steamstatic.com/steam/apps"
+
+# Game covers (Steam CDN)
+GAME_COVERS = {
+    "baldurs-gate-3.jpg": "1086940",
+    "elden-ring.jpg": "1245620",
+    "disco-elysium.jpg": "632470",
+    "pentiment.jpg": "1205520",
 }
 
 HEADERS = {'User-Agent': 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7)'}
@@ -117,7 +134,7 @@ def main():
     print(f"Saving to: {DEST_DIR}\n")
 
     success = 0
-    total = len(TMDB_POSTERS) + len(BOOK_COVERS) + len(PODCAST_ARTWORK)
+    total = len(TMDB_POSTERS) + len(BOOK_COVERS) + len(GAME_COVERS) + len(PODCAST_ARTWORK)
 
     for filename, poster_path in TMDB_POSTERS.items():
         if download(f"{TMDB_IMG_BASE}{poster_path}", filename):
@@ -125,6 +142,10 @@ def main():
 
     for filename, isbn in BOOK_COVERS.items():
         if download(f"{OL_COVER_BASE}/{isbn}-L.jpg", filename):
+            success += 1
+
+    for filename, app_id in GAME_COVERS.items():
+        if download(f"{STEAM_IMG_BASE}/{app_id}/library_600x900_2x.jpg", filename):
             success += 1
 
     for filename, url in PODCAST_ARTWORK.items():
