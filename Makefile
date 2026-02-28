@@ -2,7 +2,7 @@
 
 NIX_RUN = nix develop --extra-experimental-features 'nix-command flakes' --command
 
-all: build-css generate-collections build
+all: build-css build
 
 build: generate-collections
 	$(NIX_RUN) zola build

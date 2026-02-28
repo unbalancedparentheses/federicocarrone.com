@@ -30,19 +30,17 @@ jobs:
 
       - name: Run checks
         run: |
-          nix develop --command python3 -m py_compile scripts/*.py
-          nix develop --command sh -c 'for f in static/js/*.js; do node --check "$f"; done'
-          nix develop --command zola check --skip-external-links
+          make check
 
       - name: Generate machine-readable exports and validate
         run: |
           make machine-readable
 
       - name: Build CSS
-        run: nix develop --command lightningcss static/style/*.css --minify --output-dir static/style/min/
+        run: make build-css
 
       - name: Build site
-        run: nix develop --command zola build --output-dir public
+        run: make build
 
       - name: Setup Pages
         uses: actions/configure-pages@v4
