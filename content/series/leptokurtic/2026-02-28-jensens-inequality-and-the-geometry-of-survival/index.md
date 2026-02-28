@@ -129,9 +129,9 @@ Taleb's river analogy makes the mathematics visceral:
 
 If the river is eight feet deep in the middle and dry on the sides:
 - **Arithmetic mean:** $(0 + 8)/2 = 4$ feet — seems safe
-- **Geometric mean:** $\sqrt{0 \cdot 8} = 0$ feet — certain death
+- **Actual constraint:** if you are shorter than eight feet, the deep section still kills you
 
-The geometric mean correctly tells you: *don't cross*. Once you step into the deep part, you drown. There is no "averaging" your survival across the dry bank and the deep water.
+The river's average depth is irrelevant. What matters is whether any point along the path is deep enough to kill you. The same logic applies to multiplicative wealth: a single ruinous outcome matters more than an average taken across hypothetical parallel paths.
 
 Mathematically, zero is an **absorbing barrier**. If wealth hits zero, the process stops. You cannot recover. The arithmetic mean ignores this — it averages across paths where you survived and paths where you died. The geometric mean, via the logarithm, assigns infinite negative utility to zero: $\ln(0) = -\infty$.
 
