@@ -75,6 +75,12 @@ Here is the simplest possible example. Suppose your wealth factor is either $1.5
 
 So the average outcome looks flat, but the expected log-growth is negative. Under repeated exposure to the same kind of multiplicative gamble, that means long-run compound growth is negative even though the arithmetic average looks harmless. That is Jensen's inequality in action.
 
+To see this more viscerally, start with \$100:
+- After a 50% gain: $\$100 \times 1.5 = \$150$
+- After a 50% loss: $\$150 \times 0.5 = \$75$
+
+You end with \$75, a 25% total loss, despite the arithmetic average return being zero. The loss applied to a larger base (\$150) than the gain (\$100), so it took away more than the gain added. Compounding makes volatility expensive.
+
 Apply this to log-wealth:
 
 $$\mathbb{E}[\ln(1+R)] \leq \ln(1 + \mathbb{E}[R])$$
@@ -309,7 +315,7 @@ The logarithm was invented to help astronomers multiply. Four hundred years late
 
 - Bernoulli, J. (1685). *Ars Conjectandi* (posthumous, 1713)
 - Bernoulli, D. (1738). "Specimen Theoriae Novae de Mensura Sortis."
-- Jensen, J. L. W. V. (1906). "Sur les fonctions convexes et les inegalites entre les valeurs moyennes." *Acta Mathematica*, 30.
+- Jensen, J. L. W. V. (1906). "Sur les fonctions convexes et les inégalités entre les valeurs moyennes." *Acta Mathematica*, 30.
 - Breiman, L. (1961). "Optimal Gambling Systems for Favorable Games."
 - Bouchaud, J. P. (2008). "Economics Needs a Scientific Revolution." *Nature*, 455.
 - Bouchaud, J. P. & Potters, M. (2003). *Theory of Financial Risk and Derivative Pricing*. Cambridge University Press.
