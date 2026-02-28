@@ -65,7 +65,7 @@ A function is **concave** if it bends downward. If you draw a straight line betw
 
 $$\mathbb{E}[\varphi(X)] \leq \varphi(\mathbb{E}[X])$$
 
-In plain English: if the function bends downward, then taking the average first gives you a better result than applying the function first and then averaging. The gap between those two quantities is the **Jensen gap**. It is the price you pay for variability when the function is concave.
+The notation is simple once you unpack it. $\mathbb{E}[X]$ means the expected value, or average, of $X$. The symbol $\varphi(X)$ means "evaluate the function $\varphi$ at $X$." So the inequality says: for a concave function, the expected value of the transformed variable is less than or equal to the transformed expected value. The gap between those two quantities is the **Jensen gap**. It is the mathematical penalty created by variability under concavity.
 
 Here is the simplest possible example. Suppose your wealth factor is either $1.5$ or $0.5$ with equal probability. In other words, you either gain 50% or lose 50%.
 
@@ -79,23 +79,25 @@ Apply this to log-wealth:
 
 $$\mathbb{E}[\ln(1+R)] \leq \ln(1 + \mathbb{E}[R])$$
 
-The left side is the expected log-return, which determines long-run wealth growth. The right side is the log of one plus the expected return. The inequality is strict whenever returns vary. If returns were perfectly constant, the two sides would be the same. Variability is what creates the gap.
+Here $R$ means the return in one period. If you gain 10%, then $R = 0.10$. If you lose 20%, then $R = -0.20$. The expression $1+R$ is your **wealth factor**, the number your money gets multiplied by over that period.
 
-That distinction matters. The Jensen gap is the general geometric fact. **Variance drag** is the local approximation you get when returns are not too large.
+The left side is the average log-growth rate, which is what determines long-run compounding. The right side is the log of one plus the average return. The inequality is strict whenever returns vary. If returns were perfectly constant, the two sides would be the same. Variability is what creates the gap.
 
-To estimate the size of the gap, expand $\ln(1+R)$ in a Taylor series around the mean $\mu$:
+That distinction matters. The Jensen gap is the general geometric fact. **Variance drag** is the second-order approximation to that fact when returns are not too large.
+
+To estimate the size of the gap, expand $\ln(1+R)$ in a Taylor series around the mean return $\mu$:
 
 $$\ln(1+R) \approx \ln(1+\mu) + \frac{R-\mu}{1+\mu} - \frac{(R-\mu)^2}{2(1+\mu)^2} + ...$$
 
-Taking expectations, the linear term vanishes, leaving:
+Now take expectations term by term. Because $\mu = \mathbb{E}[R]$, we have $\mathbb{E}[R-\mu] = 0$, so the linear term vanishes. And because $\sigma^2 = \mathbb{E}[(R-\mu)^2]$, the quadratic term becomes the variance. That gives:
 
 $$\mathbb{E}[\ln(1+R)] \approx \ln(1+\mu) - \frac{\sigma^2}{2(1+\mu)^2}$$
 
-For small returns, this simplifies to:
+For small returns, and therefore for $|\mu| \ll 1$, we can use $\ln(1+\mu) \approx \mu$ and $(1+\mu)^2 \approx 1$. Then this simplifies to:
 
 $$G \approx \mu - \frac{\sigma^2}{2}$$
 
-The geometric growth rate $G$ is approximately equal to the arithmetic mean $\mu$ minus half the variance. **Variance drag is not a metaphor. It is the second-order term in the Taylor expansion of a concave function.**
+Here $\mu$ is the arithmetic mean return, $\sigma^2$ is the variance of returns, and $G$ is the approximate geometric growth rate. So the geometric growth rate is approximately equal to the arithmetic mean $\mu$ minus half the variance. **Variance drag is not a metaphor. It is the second-order term in the Taylor expansion of a concave function.**
 
 This is Jensen's inequality showing up in a form that is easy to compute. Because the logarithm is concave, variance lowers expected log-return. A portfolio with $\mu = 10\%$ and $\sigma = 20\%$ has geometric growth of approximately $8\%$, which means a 2% annual drag from volatility alone.
 
@@ -111,11 +113,13 @@ The Kelly criterion maximizes:
 
 $$G = \mathbb{E}[\ln(W_t/W_{t-1})]$$
 
+Here $W_t$ means your wealth at time $t$. So $W_t/W_{t-1}$ is simply "how much your wealth changed this period," and the logarithm turns that multiplicative change into something you can add across time.
+
 For a simple bet with probability $p$ of winning, odds $b$, and probability $q=1-p$ of losing, the optimal fraction $f^*$ of wealth to bet is:
 
 $$f^* = \frac{pb - q}{b} = \frac{p(b+1) - 1}{b}$$
 
-For continuous returns with mean $\mu$ and variance $\sigma^2$, the Kelly fraction becomes:
+For continuous returns, where $\mu$ is the expected return, $r$ is the risk-free rate, and $\sigma^2$ is the variance, the Kelly fraction becomes:
 
 $$f^* = \frac{\mu - r}{\sigma^2}$$
 
@@ -133,7 +137,7 @@ Practitioners rarely use full Kelly. The optimal fraction maximizes growth rate 
 
 $$f_{half} = \frac{f^*}{2}$$
 
-This reduces growth rate by 25% but cuts volatility in half. It also provides a safety margin against estimation error. If your estimate of $\mu$ or $\sigma$ is wrong, full Kelly can be catastrophic. Fractional Kelly is the recognition that maximizing geometric growth is the goal, but estimation uncertainty requires humility.
+Under the standard local approximation around the Kelly optimum, this reduces growth rate by about 25% but cuts volatility in half. It also provides a safety margin against estimation error. If your estimate of $\mu$ or $\sigma$ is wrong, full Kelly can be catastrophic. Fractional Kelly is the recognition that maximizing geometric growth is the goal, but estimation uncertainty requires humility.
 
 ## VI. Ergodicity Economics: Time vs. Ensemble
 
@@ -179,11 +183,15 @@ Jean-Philippe Bouchaud pushed this critique further by arguing that the standard
 
 Didier Sornette adds another important layer. He studied bubbles and crashes as endogenous phenomena generated by positive feedback, imitation, and unstable market structure. In his framework, some of the biggest crashes are not random bolts from the blue. They are the natural end point of a system that has become reflexive and fragile.
 
-When returns are fat-tailed, higher moments matter. The expansion becomes:
+When returns are fat-tailed, higher moments matter. The cleanest way to see that is to expand the logarithm directly around $R=0$. For $|R|<1$,
 
-$$\mathbb{E}[\ln(1+R)] \approx \mu - \frac{\sigma^2}{2} + \frac{\gamma_3}{3}\sigma^3 - \frac{\kappa}{4}\sigma^4 + ...$$
+$$\ln(1+R) = R - \frac{R^2}{2} + \frac{R^3}{3} - \frac{R^4}{4} + ...$$
 
-Where $\gamma_3$ is skewness and $\kappa$ is kurtosis (not excess kurtosis). For a normal distribution, $\gamma_3 = 0$ and $\kappa = 3$. For symmetric distributions, the odd moments vanish. But **negative skewness** (large losses more likely than large gains) and **high kurtosis** (fat tails) both reduce the expected log-return.
+Taking expectations gives
+
+$$\mathbb{E}[\ln(1+R)] = \mathbb{E}[R] - \frac{1}{2}\mathbb{E}[R^2] + \frac{1}{3}\mathbb{E}[R^3] - \frac{1}{4}\mathbb{E}[R^4] + ...$$
+
+This version is more explicit than the shorthand mean-variance formula. The second moment enters with a negative sign, so dispersion hurts growth. The third moment enters with a positive sign, so positive skew helps and negative skew hurts. The fourth moment enters with a negative sign, so fat tails hurt again. In practice, that means the simple mean-and-variance picture stops being enough once extreme moves become common.
 
 Standard option pricing models (Black-Scholes) assume log-normal returns with thin tails. This systematically underestimates the probability of extreme moves. Deep out-of-the-money puts are priced as if 30% crashes are 3-sigma events (probability ~0.1%). In reality, they occur roughly once every 10 to 20 years in a fat-tailed world (probability ~5-10%).
 
@@ -195,11 +203,11 @@ Hyman Minsky belongs in this picture too. His core idea was that stability breed
 
 Spitznagel's tail hedge, 100% SPY plus deep OTM puts, is not just "insurance." It is a position-sizing strategy that exploits Jensen's inequality.
 
-Even in the simplest second-order approximation, the mechanism is clear. Recall the Kelly growth rate:
+Even in the simplest second-order approximation, the mechanism is clear. Recall the approximate growth formula:
 
 $$G \approx \mu - \frac{\sigma^2}{2}$$
 
-The put strategy works by reducing $\sigma^2$ more than it reduces $\mu$:
+In this approximation, the comparison is explicit: the hedge is beneficial if the reduction in the variance term, $\sigma^2/2$, is larger than the reduction in the mean term, $\mu$. In symbols:
 - **The cost:** Puts have negative expected return (they expire worthless ~95% of the time). This reduces $\mu$ by the premium paid, say 0.5% annually.
 - **The benefit:** In a crash, puts pay off 10x-50x, truncating the left tail. This reduces $\sigma^2$, the variance of the portfolio, by cutting off the worst outcomes.
 
@@ -241,13 +249,13 @@ What looks like a single modern investing idea is actually the result of many la
 
 8. **Thorp and Breiman (1961 onward):** Log-optimal sizing becomes practical and receives rigorous long-run justification
 
-9. **Samuelson:** The objections to Kelly force the distinction between expected utility and long-run growth to become explicit
+9. **Samuelson (1969):** The objections to Kelly force the distinction between expected utility and long-run growth to become explicit
 
-10. **Mandelbrot, Bouchaud, and Sornette:** Market tails are fatter, markets are less stable, and crashes are more endogenous than standard theory admits
+10. **Mandelbrot (1963), Bouchaud (2003 to 2008), and Sornette (2003):** Market tails are fatter, markets are less stable, and crashes are more endogenous than standard theory admits
 
 11. **Peters and Adamou (2011 to 2019):** Time averages differ from ensemble averages when processes are non-ergodic, so you cannot average across parallel universes where you went bust
 
-12. **Taleb, Minsky, and Spitznagel:** Fragility, convexity, and tail hedging turn the abstract logic into a practical survival framework
+12. **Taleb (2007 to 2012), Minsky (1986), and Spitznagel (2021):** Fragility, convexity, and tail hedging turn the abstract logic into a practical survival framework
 
 The chain is: **Wealth compounds multiplicatively → Logarithms make this additive → Jensen's inequality penalizes variance → Kelly tells us to minimize variance relative to edge → Ergodicity constraints make this a survival necessity → Tail hedging is the implementation.**
 
