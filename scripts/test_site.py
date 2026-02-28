@@ -187,10 +187,25 @@ def check_generate_collections():
     """Validate that generate_collections.py produces consistent output."""
     llms_txt = STATIC / "llms.txt"
     llms_full = STATIC / "llms-full.txt"
+    llms_keywords = STATIC / "llms-keywords.txt"
+    llms_sources = STATIC / "llms-sources.txt"
+    llms_articles = STATIC / "llms-articles.txt"
+    llms_series = STATIC / "llms-series.txt"
+    llms_curated = STATIC / "llms-curated.txt"
     collections_json = STATIC / "collections.json"
     rss_xml = STATIC / "rss.xml"
 
-    for f in [llms_txt, llms_full, collections_json, rss_xml]:
+    for f in [
+        llms_txt,
+        llms_full,
+        llms_keywords,
+        llms_sources,
+        llms_articles,
+        llms_series,
+        llms_curated,
+        collections_json,
+        rss_xml,
+    ]:
         if not f.exists():
             error(f"static/{f.name}: missing (run: python3 scripts/generate_collections.py)")
             continue
@@ -206,7 +221,7 @@ def check_generate_collections():
             error("static/llms.txt: missing ## Articles section")
         if "## Series" not in text:
             error("static/llms.txt: missing ## Series section")
-        for section in ["## Talks", "## About", "## Reading", "## Screens", "## Listening", "## Backlog"]:
+        for section in ["## Talks", "## About", "## Reading", "## Screens", "## Listening", "## Backlog", "## Sources", "## Keywords"]:
             if section not in text:
                 error(f"static/llms.txt: missing {section} section")
 
@@ -231,6 +246,16 @@ def check_generate_collections():
         for title in ["<title>Federico Carrone</title>", "<title>Reading</title>", "<title>Next 10 Years of Ethereum</title>"]:
             if title not in rss_text:
                 error(f"static/rss.xml: missing expected content marker {title}")
+
+    if llms_keywords.exists() and "# Federico Carrone: Keywords" not in llms_keywords.read_text(encoding="utf-8"):
+        error("static/llms-keywords.txt: missing expected header")
+
+    if llms_sources.exists():
+        sources_text = llms_sources.read_text(encoding="utf-8")
+        if "# Federico Carrone: Sources" not in sources_text:
+            error("static/llms-sources.txt: missing expected header")
+        if "## Sources" not in sources_text:
+            error("static/llms-sources.txt: missing ## Sources section")
 
     # Validate collections.json
     if collections_json.exists():
