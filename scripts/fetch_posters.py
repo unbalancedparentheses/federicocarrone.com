@@ -21,6 +21,7 @@ POSTERS = {
     "seinfeld.jpg": "/aCw8ONfyz3AhngVQa1E2Ss4KSUQ.jpg",
     "succession.jpg": "/7HW47XbkNQ5fiwQFYGWdw9gs144.jpg",
     # Anime
+    "ghost-in-the-shell-sac.jpg": "/6UH2vJryPpQp38noqvchu3uEeqX.jpg",
     "attack-on-titan.jpg": "/hTP1DtLGFamjfu8WqjnuQdP1n4i.jpg",
     "peaky-blinders.jpg": "/vUUqzWa2LnHIVqkaKVlVGkVcZIW.jpg",
     "bron-broen.jpg": "/v8V9hLWArWhoIdmZ1ujmWrJZL6J.jpg",
