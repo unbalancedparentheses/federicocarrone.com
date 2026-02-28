@@ -55,6 +55,7 @@ TMDB_POSTERS = {
     "the-banshees-of-inisherin.jpg": "/4yFG6cSPaCaPhyJ1vtGOtMD1lgh.jpg",
     "tar.jpg": "/dRVAlaU0vbG6hMf2K45NSiIyoUe.jpg",
     "the-zone-of-interest.jpg": "/hUu9zyZmDd8VZegKi1iK1Vk0RYS.jpg",
+    "tokyo-godfathers.jpg": "/sPC66btzQlzuRdPKiSDYZ5Hvxgc.jpg",
 }
 
 # Open Library book covers (by ISBN)
