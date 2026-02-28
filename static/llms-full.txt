@@ -4501,6 +4501,223 @@ The internet built an economy without institutions. Ethereum is an attempt to bu
 
 Financial returns have fat tails. Crashes that Gaussian models call impossible happen regularly. This series assembles nine centuries of exchange-rate data, builds a crash-detection toolkit from 19 statistical methods, and tests whether tail hedging with options actually works.
 
+### It's All Jensen's Inequality at the End of the Day
+
+*Published: 2026-02-28*
+
+> Why tail hedging works: A 400-year journey from Napier's logarithms to Kelly's criterion, Peters' ergodicity economics, and the concave geometry of wealth.
+
+URL: https://federicocarrone.com/series/leptokurtic/jensens-inequality-and-the-geometry-of-survival/
+
+Never cross a river that is on average four feet deep. This is Nassim Taleb's warning about the difference between arithmetic averages and the reality of survival. If the river is eight feet deep in the middle and dry on the sides, the average tells you nothing about whether you will drown. You will drown in the middle, or you won't. There is no averaging across parallel universes where you both survive and die.
+
+This observation is not just a heuristic. It is a mathematical fact about the geometry of multiplicative processes — processes where wealth compounds, where growth feeds on itself, where a loss of 50% requires a gain of 100% just to break even. The mathematics that governs survival in these environments was invented 400 years ago to help astronomers multiply large numbers, rediscovered 70 years ago to optimize telephone signal transmission, and ignored by economists for 250 years until a physicist at the Santa Fe Institute proved that the entire foundation of expected utility theory rests on a mistake about time.
+
+This is the story of Jensen's inequality, the concave geometry of logarithms, and why reducing variance can be more valuable than increasing returns.
+
+<!-- more -->
+
+## I. The Invention of Linearization (1614)
+
+In the early 17th century, astronomers were drowning in calculation. Johannes Kepler had just published his laws of planetary motion, and navigators were trying to compute positions using spherical trigonometry. A single problem might require multiplying two seven-digit numbers — a process that took skilled calculators half an hour and was prone to error.
+
+John Napier, a Scottish laird and amateur mathematician, spent 20 years searching for a way to simplify this. His insight: if you could convert multiplication into addition, calculations would become trivial. He invented "logarithms" (from Greek *logos* = ratio, *arithmos* = number) — a table that mapped every number to its "ratio-representative."
+
+The crucial property: $\log(ab) = \log(a) + \log(b)$. Multiplication becomes addition. Division becomes subtraction. Exponentiation becomes multiplication.
+
+But Napier's invention was more than a computational trick. He had discovered the mathematical tool for linearizing multiplicative processes. Four hundred years later, this same tool would reveal why volatility destroys wealth and why tail hedging works.
+
+## II. The Number That Grows Continuously (1685)
+
+In 1685, Jacob Bernoulli investigated a financial puzzle: if you lend money at 100% annual interest, what happens if you compound it more frequently?
+
+- Annually: $(1 + 1)^1 = 2$
+- Monthly: $(1 + 1/12)^{12} \approx 2.61$
+- Daily: $(1 + 1/365)^{365} \approx 2.71$
+
+Bernoulli discovered that as the compounding interval shrinks toward zero, the result approaches a limit:
+
+$$e = \lim_{n \to \infty} \left(1 + \frac{1}{n}\right)^n \approx 2.71828$$
+
+The number $e$ emerges naturally from continuous compound growth. It is the base of the logarithm that measures growth rates — the "natural" logarithm $\ln(x)$. Where Napier gave us the tool to linearize multiplication, Bernoulli gave us the base that emerges when growth becomes continuous.
+
+Together, Napier and Bernoulli provided the mathematical foundation: wealth grows multiplicatively, and logarithms convert this multiplicative growth into additive increments.
+
+## III. Jensen's Inequality: The Geometry of Concavity
+
+A function is concave if a line segment connecting any two points on its graph lies below the graph. The logarithm is concave. This geometric fact has profound consequences for wealth.
+
+**Jensen's Inequality** states that for a concave function $\varphi$:
+
+$$\mathbb{E}[\varphi(X)] \leq \varphi(\mathbb{E}[X])$$
+
+The expected value of the function is less than the function of the expected value. The gap between them measures how much concavity "penalizes" variance.
+
+Apply this to log-wealth:
+
+$$\mathbb{E}[\ln(1+R)] \leq \ln(1 + \mathbb{E}[R])$$
+
+The left side is the expected log-return — what determines long-run wealth growth. The right side is the log of expected return. The inequality is strict whenever returns vary.
+
+To see the magnitude of this gap, expand $\ln(1+R)$ in a Taylor series around the mean $\mu$:
+
+$$\ln(1+R) \approx \ln(1+\mu) + \frac{R-\mu}{1+\mu} - \frac{(R-\mu)^2}{2(1+\mu)^2} + ...$$
+
+Taking expectations, the linear term vanishes, leaving:
+
+$$\mathbb{E}[\ln(1+R)] \approx \ln(1+\mu) - \frac{\sigma^2}{2(1+\mu)^2}$$
+
+For small $\mu$, this simplifies to:
+
+$$G \approx \mu - \frac{\sigma^2}{2}$$
+
+The geometric growth rate $G$ equals the arithmetic mean $\mu$ minus half the variance. **Variance drain is not a metaphor. It is the second-order term in the Taylor expansion of a concave function.**
+
+This is Jensen's inequality at work. Because log is concave, variance reduces the expected log-return more than linearly. A portfolio with $\mu = 10\%$ and $\sigma = 20\%$ has geometric growth of approximately $8\%$ — a 2% annual drag just from volatility.
+
+## IV. Kelly's Criterion: Optimization Under Concavity
+
+In 1956, John Larry Kelly Jr., a researcher at Bell Labs, derived the optimal betting strategy for a gambler with a private wire giving him noisy information about horse races. His derivation came from Claude Shannon's information theory — the mathematics of signal transmission through noisy channels.
+
+Kelly maximized the expected **logarithm** of wealth. Not because he liked logarithms, but because wealth compounds multiplicatively, and the logarithm converts this into additive growth rates that can be averaged over time.
+
+The Kelly criterion maximizes:
+
+$$G = \mathbb{E}[\ln(W_t/W_{t-1})]$$
+
+For a simple bet with probability $p$ of winning, odds $b$, and probability $q=1-p$ of losing, the optimal fraction $f^*$ of wealth to bet is:
+
+$$f^* = \frac{pb - q}{b} = \frac{p(b+1) - 1}{b}$$
+
+For continuous returns with mean $\mu$ and variance $\sigma^2$, the Kelly fraction becomes:
+
+$$f^* = \frac{\mu - r}{\sigma^2}$$
+
+**Notice what appears in the denominator: variance.** Kelly's formula explicitly shows that optimal position size depends on the ratio of edge to variance. A strategy with twice the edge but four times the variance gets the same allocation as the original. Variance is not just a measure of "risk" — it is a direct divisor of optimal exposure.
+
+Kelly betting grows wealth faster than any other strategy in the long run. It dominates all other strategies with probability approaching 1 as time goes to infinity.
+
+### Fractional Kelly
+
+Practitioners rarely use full Kelly. The optimal fraction maximizes growth rate but produces extreme volatility — drawdowns of 50% or more are common. Instead, they use half-Kelly or quarter-Kelly:
+
+$$f_{half} = \frac{f^*}{2}$$
+
+This reduces growth rate by 25% but cuts volatility in half. It also provides a safety margin against estimation error — if your estimate of $\mu$ or $\sigma$ is wrong, full Kelly can be catastrophic. Fractional Kelly is the recognition that maximizing geometric growth is the goal, but estimation uncertainty requires humility.
+
+## V. Ergodicity Economics: Time vs. Ensemble
+
+In 2019, physicist Ole Peters published a paper in *Nature Physics* that should have ended 250 years of economic confusion. He showed that expected utility theory — the foundation of modern economics — rests on the implicit assumption of **ergodicity**.
+
+A process is ergodic if the time average equals the ensemble average. If 100 people flip a coin once, the average outcome equals one person flipping a coin 100 times. In ergodic systems, you can replace time with parallel trials.
+
+**Wealth growth is not ergodic.** If 100 people each bet their entire net worth on a fair coin flip, about 50 will be wiped out. If one person bets their entire net worth 100 times, they will be wiped out with certainty. The ensemble average (50% survive) looks fine. The time average (certain ruin) is catastrophic.
+
+Peters' insight: economists since Bernoulli (1738) have maximized expected *utility* — an ensemble average across parallel states of the world. But individual investors experience *time* averages. They cannot access parallel universes where they both survived and went bankrupt.
+
+The correction is simple: maximize the time-average growth rate. This is exactly Kelly's criterion. The logarithmic utility that Daniel Bernoulli invented to solve the St. Petersburg paradox in 1738 was correct, but economists forgot *why*: it emerges naturally from the non-ergodicity of multiplicative growth.
+
+## VI. Absorbing Barriers and the River
+
+Taleb's river analogy makes the mathematics visceral:
+
+> Never cross a river that is on average four feet deep.
+
+If the river is eight feet deep in the middle and dry on the sides:
+- **Arithmetic mean:** $(0 + 8)/2 = 4$ feet — seems safe
+- **Actual constraint:** if you are shorter than eight feet, the deep section still kills you
+
+The river's average depth is irrelevant. What matters is whether any point along the path is deep enough to kill you. The same logic applies to multiplicative wealth: a single ruinous outcome matters more than an average taken across hypothetical parallel paths.
+
+Mathematically, zero is an **absorbing barrier**. If wealth hits zero, the process stops. You cannot recover. The arithmetic mean ignores this — it averages across paths where you survived and paths where you died. The geometric mean, via the logarithm, assigns infinite negative utility to zero: $\ln(0) = -\infty$.
+
+This is why the Kelly criterion never bets the entire bankroll on any positive-expected-value bet, no matter how good the odds. The logarithm's concavity makes ruin infinitely worse than any potential gain can compensate for.
+
+## VII. Fat Tails and Higher Moments
+
+The Taylor expansion of $\ln(1+R)$ assumes returns are approximately normal. But financial returns live in **Extremistan** (Taleb's term for domains governed by fat-tailed distributions) — extreme events are far more likely than the normal distribution predicts.
+
+When returns are fat-tailed, higher moments matter. The expansion becomes:
+
+$$\mathbb{E}[\ln(1+R)] \approx \mu - \frac{\sigma^2}{2} + \frac{\gamma_3}{3}\sigma^3 - \frac{\kappa}{4}\sigma^4 + ...$$
+
+Where $\gamma_3$ is skewness and $\kappa$ is kurtosis (not excess kurtosis). For a normal distribution, $\gamma_3 = 0$ and $\kappa = 3$. For symmetric distributions, the odd moments vanish. But **negative skewness** (large losses more likely than large gains) and **high kurtosis** (fat tails) both reduce the expected log-return.
+
+Standard option pricing models (Black-Scholes) assume log-normal returns — thin tails. This systematically underestimates the probability of extreme moves. Deep out-of-the-money puts are priced as if 30% crashes are 3-sigma events (probability ~0.1%). In reality, they occur roughly once every 10 to 20 years in a fat-tailed world (probability ~5-10%).
+
+**Taleb's barbell strategy** — 100% safe assets plus a small allocation to extreme convexity — creates positive skewness. The puts have bounded downside (premium paid) and unbounded upside (10x-50x payoffs in crashes). This positive skewness adds to the expected log-return through the third moment term.
+
+## VIII. The Put Strategy as Jensen-Optimal
+
+Spitznagel's tail hedge — 100% SPY plus deep OTM puts — is not just "insurance." It is a position-sizing strategy that exploits Jensen's inequality.
+
+Even in the simplest second-order approximation, the mechanism is clear. Recall the Kelly growth rate:
+
+$$G \approx \mu - \frac{\sigma^2}{2}$$
+
+The put strategy works by reducing $\sigma^2$ more than it reduces $\mu$:
+- **The cost:** Puts have negative expected return (they expire worthless ~95% of the time). This reduces $\mu$ by the premium paid — say, 0.5% annually.
+- **The benefit:** In a crash, puts pay off 10x-50x, truncating the left tail. This reduces $\sigma^2$ — the variance of the portfolio — by cutting off the worst outcomes.
+
+Because the variance drain is quadratic ($\sigma^2/2$), a modest reduction in tail risk can outweigh the linear cost of the premium. Backtests show that spending 0.5% annually on puts increases geometric growth by ~5% annually — a 10:1 return on hedging cost.
+
+This is the geometry of the concave log function at work. The put strategy engineers a return distribution where Jensen's inequality operates in your favor: reduced variance moves you *up* the log curve more than the reduced mean moves you *down*.
+
+## IX. Beyond Equities: Where Convexity is Cheaper
+
+The SPY put strategy works, but it may not be optimal. The same Jensen-Kelly logic applies wherever there is reliable asymmetry between calm and crisis:
+
+**Rates:** Central banks have a reaction function — they always cut in crises. The Fed dropped rates 500bps in 2008 and 150bps in two weeks during COVID. Rate options may underprice these panic-cut scenarios because models assume mean-reversion to stable levels. The trade: earn the risk-free rate, buy OTM calls on SOFR futures.
+
+**FX Carry:** Currencies like AUD/JPY offer 3-5% annual carry. In stable times, you collect the differential. When risk-off hits, carry trades unwind violently — AUD/JPY dropped 40% in weeks during 2008. The carry itself can fund OTM puts on the high-yielder, creating a self-financing hedge.
+
+**Credit:** Investment-grade bonds earn spread, but credit events cluster. CDS protection pays off exponentially when spreads blow out (IG: 50→250bps, HY: 300→2000bps in 2008). The barbell here is: earn IG spread, buy HY CDS protection.
+
+**Commodities:** Oil exhibits extreme asymmetry — it grinds in a $60-80 range, then spikes to $140 (supply shock) or crashes to $20 (demand shock). Deep OTM strangles on crude capture both tails.
+
+The Universa insight is to scan across these markets for wherever tail convexity is cheapest *right now*. Sometimes that's equity vol (2007), sometimes credit (2006), sometimes rates (2019).
+
+## X. The Unifying Mathematics
+
+Four centuries of mathematics converge on a single insight:
+
+1. **Napier (1614):** Logarithms linearize multiplicative processes — $\log(ab) = \log(a) + \log(b)$
+
+2. **Bernoulli (1685):** Continuous growth yields $e$ — the base of natural logarithms
+
+3. **Kelly (1956):** Maximize $\mathbb{E}[\ln(W)]$ for optimal geometric growth — $f^* = \frac{\mu - r}{\sigma^2}$
+
+4. **Peters (2019):** Time averages differ from ensemble averages when processes are non-ergodic — you cannot average across parallel universes where you went bust
+
+5. **Taleb:** Fat tails mean higher moments matter; convex instruments (puts) create positive skewness that the log utility rewards
+
+The chain is: **Wealth compounds multiplicatively → Logarithms make this additive → Jensen's inequality penalizes variance → Kelly tells us to minimize variance relative to edge → Ergodicity constraints make this a survival necessity → Tail hedging is the implementation.**
+
+## Conclusion: The Geometry of Survival
+
+Jensen's inequality is not just a mathematical curiosity. It is the geometry of survival in a multiplicative world. The concavity of the logarithm means that volatility is not just unpleasant — it is geometrically destructive, a quadratic drag on compound growth that compounds over time.
+
+The 250-year mistake in economics was maximizing the wrong average. The arithmetic mean looks at what happens across a population of investors in parallel. The geometric mean looks at what happens to you through time. For a single investor compounding over decades, only the time average matters.
+
+Tail hedging works because it respects this geometry. It accepts a small, certain reduction in arithmetic return (the put premium) in exchange for a large reduction in variance (the crash protection). Because the penalty for variance is quadratic, the trade is favorable.
+
+The logarithm was invented to help astronomers multiply. Four hundred years later, it reveals why you should buy insurance on your stock portfolio — and why, in a world of compounding returns, survival comes before growth.
+
+## References
+
+- Bernoulli, J. (1685). *Ars Conjectandi* (posthumous, 1713)
+- Kelly, J. L. (1956). "A New Interpretation of Information Rate." *Bell System Technical Journal*, 35(4).
+- Napier, J. (1614). *Mirifici Logarithmorum Canonis Descriptio*
+- Peters, O. (2019). "The Ergodicity Problem in Economics." *Nature Physics*, 15.
+- Peters, O. & Gell-Mann, M. (2016). "Evaluating Gambles Using Dynamics." *Chaos*, 26(2).
+- Shannon, C. E. (1948). "A Mathematical Theory of Communication." *Bell System Technical Journal*, 27.
+- Spitznagel, M. (2021). *Safe Haven: Investing for Financial Storms*. Wiley.
+- Taleb, N. N. (2007). *The Black Swan: The Impact of the Highly Improbable*. Random House.
+- Taleb, N. N. (2012). *Antifragile: Things That Gain from Disorder*. Random House.
+- Thorp, E. O. (1997). "The Kelly Criterion in Blackjack, Sports Betting, and the Stock Market."
+
+---
+
 ### The Tail Hedge Debate: Spitznagel Is Right, AQR Is Answering the Wrong Question
 
 *Published: 2026-02-24*
@@ -4809,7 +5026,7 @@ The strongest argument for overfitting remains that the entire edge comes from t
 
 ## Future work: Beyond equities
 
-The SPY put strategy works, but it may not be the optimal application of Spitznagel's structure. The same logic (steady carry plus cheap convexity on extreme moves) applies wherever there is a reliable asymmetry between calm periods and crises. Several markets exhibit even stronger structural tail properties than equities:
+The SPY put strategy works, but it may not be the optimal application of Spitznagel's structure. The same logic (steady carry plus cheap convexity on extreme moves) applies wherever there is a reliable asymmetry between calm periods and crises. The best market depends on the regime. In a classic disinflationary recession, rates options may be superior. For portfolios already earning carry, FX may be the most natural fit. For institutions with access to OTC markets, credit can offer very strong crisis convexity. VIX is the most direct panic hedge, but often the hardest to own cheaply enough. Several markets exhibit structural tail properties that can be as strong as, or stronger than, equities:
 
 **Rates and rate futures.** Central banks tend to cut rates aggressively in crises. The Fed dropped rates from 5.25% to 0.25% during the 2008 crisis, and from 1.5% to 0% in two weeks during COVID. These moves are 10x to 20x larger than normal monthly rate changes. Rate options may underprice these panic-cut scenarios because standard models assume mean-reversion around stable levels. The trade would be: earn the risk-free rate (or hold short-term Treasuries), buy OTM calls on SOFR futures that pay off when rates collapse. The counterexample is stagflation: if inflation is high during a recession, central banks may not cut, and rate-based tail hedges would fail. This makes rates a conditional hedge rather than a universal one.
 
@@ -4817,11 +5034,27 @@ The SPY put strategy works, but it may not be the optimal application of Spitzna
 
 **Credit and CDS.** Investment-grade bonds earn a spread over Treasuries, but credit events are rare and clustered. The barbell structure here is: hold IG bonds for the spread, buy OTM protection on HY or IG CDS indices. The protection bleeds a small annual premium in calm markets. When credit stress hits, the payoff is convex: the 2008 crisis took IG CDS from 50bps to 250bps (5x) and HY CDS from 300bps to 2000bps (6.7x). CDS has a natural asymmetry similar to puts: bounded cost (the annual premium), unbounded upside in a credit crisis.
 
-**Volatility products.** Buying OTM calls on the VIX is the most direct tail hedge. The VIX trades at 12 to 15 in calm markets and spikes to 80+ during crashes (it hit 82.69 on March 16, 2020). OTM VIX calls (strike 40 to 50) cost very little in calm periods and can return 20x to 50x in a crisis. The challenge is that VIX options are priced on VIX futures (not spot VIX), and the futures term structure in contango dampens the payoff. Whether this dampening eliminates the edge is an empirical question.
+**Volatility products.** Buying calls on the VIX is the most direct tail hedge. These options can be extremely convex: when volatility explodes, short-dated VIX calls can reprice very quickly. That is why they are so attractive during panics. But high convexity does not automatically mean a good trade. The key distinction is between **convexity** (how fast the payoff accelerates in a selloff) and **efficiency** (how much convexity you get for the premium you pay).
+
+The VIX itself trades around 12 to 15 in calm markets and can spike to 80+ during crashes (it hit 82.69 on March 16, 2020). At first glance, that makes VIX calls look like the perfect hedge. The confusion is that VIX options are not priced on spot VIX. They are priced on **VIX futures**. So even if spot VIX jumps from 15 to 80 intraday, the option payoff depends on how much the relevant VIX future moves, which is usually much less. This means the eye-catching spot spike overstates the actual option payout.
+
+Short-dated ATM or slightly OTM VIX calls can still have very strong convexity because they are sensitive to sharp near-term changes in implied volatility. But that convexity is usually expensive because it is obvious and heavily demanded by investors looking for crash insurance. On top of that, the VIX futures curve is often in **contango** in calm markets, which means forward volatility is already priced above spot. That carry drag makes long VIX exposure expensive to hold over time.
+
+So VIX calls are not weak because they lack convexity. They are often less efficient because the convexity is expensive, the payoff is filtered through the futures curve rather than spot VIX, and volatility mean-reverts quickly after the panic. Whether the remaining edge is still worth paying for is an empirical question.
 
 **Commodities.** Oil crashes during demand shocks, which tend to coincide with equity crashes: crude fell from $145 to $30 in 2008 and briefly went negative in April 2020. OTM puts on crude oil futures would pay off in exactly these scenarios. The directional thesis is weaker than rates or credit because supply shocks push oil the other way (up during crises like the 1973 embargo or 2022 Ukraine war). This makes crude a noisier hedge than the other markets listed here.
 
 **Cross-market diversification.** The strongest argument for testing multiple markets is not finding the single best hedge but combining several. Crises are correlated: when equities crash, rates get cut, carry trades unwind, credit spreads blow out, and the VIX spikes. The crash payoffs across markets are positively correlated, but the bleed costs are largely independent (rate option decay has nothing to do with FX option decay). A portfolio that spreads 0.5% of annual premium across four markets would bleed roughly the same total amount as concentrating in one, but the probability of at least one leg paying off in any given crisis is higher. This diversification of bleed with correlation of payoff is the multi-market version of Spitznagel's variance drain argument.
+
+If the question is "what is better than SPY puts?", the useful answer is to match the hedge to the portfolio and the regime:
+
+- If your core risk is an equity book and you want the simplest implementation, SPY puts remain the clean default.
+- If your main concern is a deflationary recession with aggressive central-bank cuts, rates options may be better.
+- If the portfolio already earns carry, FX options on carry trades may be the most natural extension because the carry can help fund the hedge.
+- If you are an institution with OTC access and real size, credit hedges may offer the best crisis convexity.
+- If you want the purest panic exposure and can tolerate rich pricing, VIX calls are the cleanest but often the least efficient.
+
+So the practical conclusion is not that one asset dominates. It is that the "best" tail hedge depends on what you already own, what kind of crash you fear, and which markets you can actually trade cheaply and consistently. For most allocators, the strongest implementation is likely to start with equity puts, then diversify a small convexity budget across rates, FX, or credit only when the portfolio, regime, and execution capability justify it.
 
 Testing these alternatives requires different data (CME futures and options, CDS term structures, FX options, VIX futures and options) and modifications to the backtester. This is ongoing work.
 
