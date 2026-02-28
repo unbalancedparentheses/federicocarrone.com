@@ -1,6 +1,6 @@
 +++
 title = "Unprepared for What's Coming"
-date = "2026-01-24"
+date = "2026-01-08"
 description = "Humanity is completely unprepared for what's coming. The pace of AI advancement might give people months to adapt, not decades."
 [taxonomies]
 keywords=["ai", "technology", "disruption"]

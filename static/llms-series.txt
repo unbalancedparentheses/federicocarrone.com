@@ -1417,7 +1417,7 @@ URL: https://federicocarrone.com/series/leptokurtic/
 
 ### At the Core of Finance Lies Geometry. In the End, It’s All Jensen’s Inequality.
 
-*Published: 2026-02-28*
+*Published: 2026-03-05*
 
 > A 400-year journey through logarithms, Kelly, ergodicity, and tail risk to show why geometry sits at the core of finance and why Jensen's inequality ties the whole story together.
 
@@ -1663,11 +1663,11 @@ The Universa insight is to scan across these markets for wherever tail convexity
 
 This article is the theoretical capstone of the previous three pieces in the *Leptokurtic* series. It is the point where the series stops presenting separate facts and starts presenting one unified structure.
 
-The first article, [Twenty Centuries of Financial Data: What 240 Countries and 2,000 Years Reveal](/series/leptokurtic/2026-02-16-nine-centuries-of-exchange-rates/), used the [forex-centuries](https://github.com/unbalancedparentheses/forex-centuries) repository to show that fat tails, devaluations, regime shifts, and currency breakages are not modern anomalies. They are the historical baseline. That article established the empirical backdrop: the world is structurally more discontinuous than Gaussian finance admits.
+The first article, [Twenty Centuries of Financial Data: What 240 Countries and 2,000 Years Reveal](/series/leptokurtic/2026-02-12-nine-centuries-of-exchange-rates/), used the [forex-centuries](https://github.com/unbalancedparentheses/forex-centuries) repository to show that fat tails, devaluations, regime shifts, and currency breakages are not modern anomalies. They are the historical baseline. That article established the empirical backdrop: the world is structurally more discontinuous than Gaussian finance admits.
 
-The second article, [Detecting Crashes with Fat-Tail Statistics](/series/leptokurtic/2026-02-20-detecting-crashes-with-fat-tail-statistics/), used the [fatcrash](https://github.com/unbalancedparentheses/fatcrash) repository to test methods drawn from Sornette, Bouchaud, Taleb, and extreme value theory. That article moved from long-run historical evidence to live statistical diagnostics. It showed that crashes are not random noise around a stable mean. They often have detectable precursors, structural signatures, and tail behavior that standard tools miss.
+The second article, [Detecting Crashes with Fat-Tail Statistics](/series/leptokurtic/2026-02-19-detecting-crashes-with-fat-tail-statistics/), used the [fatcrash](https://github.com/unbalancedparentheses/fatcrash) repository to test methods drawn from Sornette, Bouchaud, Taleb, and extreme value theory. That article moved from long-run historical evidence to live statistical diagnostics. It showed that crashes are not random noise around a stable mean. They often have detectable precursors, structural signatures, and tail behavior that standard tools miss.
 
-The third article, [The Tail Hedge Debate: Spitznagel Is Right, AQR Is Answering the Wrong Question](/series/leptokurtic/2026-02-24-the-tail-hedge-debate-spitznagel-is-right/), used the [options_backtester](https://github.com/lambdaclass/options_backtester) repository to test the put-overlay debate directly on real SPY options data. That article supplied the portfolio evidence: deep out-of-the-money convexity can improve the realized path of a portfolio when it is funded and sized in the way Spitznagel actually describes.
+The third article, [The Tail Hedge Debate: Spitznagel Is Right, AQR Is Answering the Wrong Question](/series/leptokurtic/2026-02-26-the-tail-hedge-debate-spitznagel-is-right/), used the [options_backtester](https://github.com/lambdaclass/options_backtester) repository to test the put-overlay debate directly on real SPY options data. That article supplied the portfolio evidence: deep out-of-the-money convexity can improve the realized path of a portfolio when it is funded and sized in the way Spitznagel actually describes.
 
 This article explains *why* those three results belong together. The long-run historical data, the crash-detection toolkit, and the options backtests all point at the same underlying structure: wealth compounds multiplicatively, the logarithm is concave, and variability is not a cosmetic annoyance. It changes the geometry of the process. The previous three pieces supplied the data, the diagnostics, and the implementation. This piece supplies the unifying mathematics, and makes explicit why they are all consequences of the same underlying logic.
 
@@ -1752,7 +1752,7 @@ The logarithm was invented to help astronomers multiply. Four hundred years late
 
 ### The Tail Hedge Debate: Spitznagel Is Right, AQR Is Answering the Wrong Question
 
-*Published: 2026-02-24*
+*Published: 2026-02-26*
 
 > We tested Spitznagel's tail hedging strategy and AQR's critique with 17 years of real SPY options data. AQR is correct about self-funded protective puts, but that is not the portfolio Spitznagel and Universa describe. The externally funded deep OTM put overlay wins on every metric in our sample. Biweekly rebalancing is the practical default (Sharpe 1.1); weekly pushes the backtest Sharpe to 2.0 but should be read as an upper bound. Macro signals are useless for timing.
 
@@ -2145,7 +2145,7 @@ This article is research and educational material only. It is not financial advi
 
 ### Detecting Crashes with Fat-Tail Statistics
 
-*Published: 2026-02-20*
+*Published: 2026-02-19*
 
 > We built fatcrash, a Rust+Python toolkit with 17 crash detection methods: LPPLS, DFA, EVT, Hill, Kappa, Hurst, GSADF, momentum/reversal, price velocity, and 2 neural network methods. Tested on 96 drawdowns across BTC, SPY, Gold, 23 forex pairs, and equity crises with honest precision/recall/F1 metrics. Plus: which methods transfer to revenue and profit data.
 
@@ -2686,7 +2686,7 @@ This article is for educational and research purposes only. Nothing here constit
 
 ### Twenty Centuries of Financial Data: What 240 Countries and 2,000 Years Reveal
 
-*Published: 2026-02-16*
+*Published: 2026-02-12*
 
 > We assembled forex-centuries, an open dataset of exchange rates, gold, silver, interest rates, commodity prices, GDP, sovereign debt, and more — 27 sources spanning 1 CE to 2026, covering 240 countries. Fat tails are universal. Pegged currencies are the most dangerous. Every currency loses against gold.
 

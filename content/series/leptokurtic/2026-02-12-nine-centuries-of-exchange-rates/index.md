@@ -1,6 +1,6 @@
 +++
 title = "Twenty Centuries of Financial Data: What 240 Countries and 2,000 Years Reveal"
-date = "2026-02-16"
+date = "2026-02-12"
 description = "We assembled forex-centuries, an open dataset of exchange rates, gold, silver, interest rates, commodity prices, GDP, sovereign debt, and more — 27 sources spanning 1 CE to 2026, covering 240 countries. Fat tails are universal. Pegged currencies are the most dangerous. Every currency loses against gold."
 [taxonomies]
 keywords=["forex", "exchange rates", "fat tails", "gold", "silver", "interest rates", "commodity prices", "sovereign debt", "volatility", "medieval finance", "currency crisis", "open data"]

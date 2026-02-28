@@ -1,6 +1,6 @@
 +++
 title = "China is trying to commoditize the complement"
-date = "2026-01-28"
+date = "2026-01-22"
 description = "What happens to the West's services advantage when strong AI models are free, portable, and running on every laptop?"
 [taxonomies]
 keywords=["ai", "geopolitics", "technology", "infrastructure"]

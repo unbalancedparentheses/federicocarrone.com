@@ -1,6 +1,6 @@
 +++
 title = "Is Consciousness a Network Effect?"
-date = "2026-01-30"
+date = "2026-01-29"
 description = "What if consciousness emerged in humans when external dialogue internalized? Could multi-agent AI be building the same precondition?"
 [taxonomies]
 keywords = ["ai", "consciousness", "philosophy"]

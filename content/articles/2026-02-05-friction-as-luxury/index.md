@@ -1,6 +1,6 @@
 +++
 title = "Friction as Luxury: What We Lose When AI Gives Us What We Want"
-date = "2026-02-13"
+date = "2026-02-05"
 description = "The scarcity that matters most in a post AGI world won't be compute or energy. It will be desire itself."
 [taxonomies]
 keywords = ["ai", "philosophy", "culture"]
