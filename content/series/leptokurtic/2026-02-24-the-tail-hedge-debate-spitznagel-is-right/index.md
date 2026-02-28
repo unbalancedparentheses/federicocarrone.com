@@ -148,38 +148,38 @@ A note on terminology: **"deep OTM"** means the put's strike price is far below 
 
 | Config | Annual Return | Excess vs SPY | Max Drawdown |
 |--------|:------------:|:-------------:|:------------:|
-| SPY only | +11.05% | | -51.9% |
-| 99.9% SPY + 0.1% deep OTM | +10.27% | -0.78% | -52.1% |
-| 99.5% SPY + 0.5% deep OTM | +7.07% | -3.98% | -51.7% |
-| 99% SPY + 1% deep OTM | +3.15% | -7.90% | -50.8% |
-| 96.7% SPY + 3.3% deep OTM | -14.63% | -25.68% | -94.2% |
+| SPY only | +11.11% | | -51.9% |
+| 99.9% SPY + 0.1% deep OTM | +10.70% | -0.35% | -51.8% |
+| 99.5% SPY + 0.5% deep OTM | +9.23% | -1.81% | -50.3% |
+| 99% SPY + 1% deep OTM | +7.38% | -3.67% | -48.4% |
+| 96.7% SPY + 3.3% deep OTM | -1.28% | -12.33% | -39.6% |
 
-Every configuration underperforms. Performance degrades as the put allocation increases. At 3.3%, the strategy loses 14.63% per year and has a 94.2% max drawdown, worse than holding stocks with no hedge at all. This happens because the steady premium bleed compounds downward while the equity exposure is reduced, so long non-crash periods grind the portfolio value lower. AQR is right about this framing. But nobody, including Spitznagel, proposes it.
+Every configuration underperforms. Performance degrades as the put allocation increases. At 3.3%, the strategy loses 1.28% per year. This happens because the steady premium bleed compounds downward while the equity exposure is reduced, so long non-crash periods grind the portfolio value lower. AQR is right about this framing. But nobody, including Spitznagel, proposes it.
 
 ### Spitznagel framing: 100% stocks plus puts on top
 
 | Config | Annual Return | Excess vs SPY | Max Drawdown |
 |--------|:------------:|:-------------:|:------------:|
 | 100% SPY (baseline) | +11.05% | | -51.9% |
-| 100% SPY + 0.05% deep OTM | +11.37% | +0.32% | -51.6% |
-| 100% SPY + 0.1% deep OTM | +11.63% | +0.58% | -51.4% |
-| 100% SPY + 0.2% deep OTM | +12.14% | +1.09% | -50.7% |
-| 100% SPY + 0.5% deep OTM | +13.79% | +2.75% | -48.1% |
-| 100% SPY + 1.0% deep OTM | +16.46% | +5.41% | -45.0% |
-| 100% SPY + 2.0% deep OTM | +21.78% | +10.74% | -38.5% |
-| 100% SPY + 3.3% deep OTM | +28.78% | +17.74% | -31.9% |
+| 100% SPY + 0.05% deep OTM | +11.53% | +0.49% | -51.8% |
+| 100% SPY + 0.1% deep OTM | +12.05% | +1.00% | -51.2% |
+| 100% SPY + 0.2% deep OTM | +13.02% | +1.98% | -50.0% |
+| 100% SPY + 0.5% deep OTM | +16.02% | +4.97% | -47.1% |
+| 100% SPY + 1.0% deep OTM | +21.08% | +10.03% | -42.4% |
+| 100% SPY + 2.0% deep OTM | +31.73% | +20.69% | -32.0% |
+| 100% SPY + 3.3% deep OTM | +46.60% | +35.55% | -29.2% |
 
 In this sample, every tested configuration outperforms gross of transaction costs and taxes. Both annual return and max drawdown improve at every budget level.
 
-Consider the 0.5% budget. Total exposure is 100.5%. That is 0.5% of leverage. Ordinary 0.5% leverage on SPY would add about 0.05% of return and make drawdowns slightly worse. Instead we see +2.75% excess return and a 3.8 percentage point improvement in max drawdown. The difference is the asymmetry: the put's delta is near zero in calm markets (costs almost nothing in terms of drag) and approaches $-1.0$ during a crash (provides almost full protection).
+Consider the 0.5% budget. Total exposure is 100.5%. That is 0.5% of leverage. Ordinary 0.5% leverage on SPY would add about 0.05% of return and make drawdowns slightly worse. Instead we see +4.97% excess return and a 4.8 percentage point improvement in max drawdown. The difference is the asymmetry: the put's delta is near zero in calm markets (costs almost nothing in terms of drag) and approaches $-1.0$ during a crash (provides almost full protection).
 
 Standard OTM puts (closer to the money, delta $-0.25$ to $-0.10$) in the same framing:
 
 | Config | Annual Return | Excess vs SPY | Max Drawdown |
 |--------|:------------:|:-------------:|:------------:|
-| 100% SPY + 0.1% std OTM | +12.11% | +1.07% | -50.9% |
-| 100% SPY + 0.5% std OTM | +16.16% | +5.11% | -47.0% |
-| 100% SPY + 1.0% std OTM | +21.35% | +10.31% | -41.9% |
+| 100% SPY + 0.1% std OTM | +12.04% | +0.99% | -51.1% |
+| 100% SPY + 0.5% std OTM | +15.80% | +4.75% | -47.8% |
+| 100% SPY + 1.0% std OTM | +20.60% | +9.56% | -43.6% |
 
 Both types of puts work. Deep OTM puts produce more hedge per dollar spent because their delta increases more dramatically during a crash (they have more **convexity**, meaning their payoff accelerates as the market falls further).
 
@@ -190,17 +190,17 @@ The following table shows the full picture. **Sharpe ratio** measures risk-adjus
 | Strategy | Budget %/yr | Leverage | Annual % | Excess % | Return per 1% Budget | Max DD % | Vol % | Sharpe |
 |----------|:----------:|:--------:|:--------:|:--------:|:-------------------:|:--------:|:-----:|:------:|
 | 100% SPY (baseline) | 0.00 | 1.000x | 11.05 | +0.00 | | -51.9 | 20.0 | 0.353 |
-| + 0.05% deep OTM | 0.05 | 1.001x | 11.37 | +0.32 | 6.5 | -51.6 | 19.7 | 0.374 |
-| + 0.1% deep OTM | 0.10 | 1.001x | 11.63 | +0.58 | 5.8 | -51.4 | 19.4 | 0.393 |
-| + 0.2% deep OTM | 0.20 | 1.002x | 12.14 | +1.09 | 5.5 | -50.7 | 18.9 | 0.430 |
-| + 0.5% deep OTM | 0.50 | 1.005x | 13.79 | +2.75 | 5.5 | -48.1 | 17.7 | 0.552 |
-| + 1.0% deep OTM | 1.00 | 1.010x | 16.46 | +5.41 | 5.4 | -45.0 | 16.6 | 0.750 |
-| + 2.0% deep OTM | 2.00 | 1.020x | 21.78 | +10.74 | 5.4 | -38.5 | 17.4 | 1.024 |
-| + 3.3% deep OTM | 3.30 | 1.033x | 28.78 | +17.74 | 5.4 | -31.9 | 22.0 | 1.128 |
+| + 0.05% deep OTM | 0.05 | 1.000x | 11.53 | +0.49 | 9.8 | -51.8 | 19.7 | 0.382 |
+| + 0.1% deep OTM | 0.10 | 1.001x | 12.05 | +1.00 | 10.0 | -51.2 | 19.4 | 0.414 |
+| + 0.2% deep OTM | 0.20 | 1.002x | 13.02 | +1.98 | 9.9 | -50.0 | 19.0 | 0.476 |
+| + 0.5% deep OTM | 0.50 | 1.005x | 16.02 | +4.97 | 9.9 | -47.1 | 17.8 | 0.676 |
+| + 1.0% deep OTM | 1.00 | 1.010x | 21.08 | +10.03 | 10.0 | -42.4 | 16.7 | 1.020 |
+| + 2.0% deep OTM | 2.00 | 1.020x | 31.73 | +20.69 | 10.3 | -32.0 | 17.7 | 1.565 |
+| + 3.3% deep OTM | 3.30 | 1.033x | 46.60 | +35.55 | 10.8 | -29.2 | 22.7 | 1.879 |
 
-Two things stand out. First, the return per 1% of put budget is roughly **5.4x** across all budget levels. Each 1% of annual premium spent on deep OTM puts generates about 5.4% of excess return. This ratio is stable, which means the convexity of the puts is consistent. It is not an artifact of a single configuration.
+Two things stand out. First, the return per 1% of put budget is roughly **10x** across all budget levels. Each 1% of annual premium spent on deep OTM puts generates about 10% of excess return. This ratio is stable, which means the convexity of the puts is consistent. It is not an artifact of a single configuration.
 
-Second, the Sharpe ratio increases monotonically from 0.353 (SPY alone) to 1.128 (3.3% budget). The strategy improves risk-adjusted returns at every level, not just raw returns. At 0.5% budget, the Sharpe is 0.552 versus 0.353 for unhedged SPY.
+Second, the Sharpe ratio increases monotonically from 0.353 (SPY alone) to 1.879 (3.3% budget). The strategy improves risk-adjusted returns at every level, not just raw returns. At 0.5% budget, the Sharpe is 0.676 versus 0.353 for unhedged SPY.
 
 ## Why it works: bounded risk, convex upside
 
@@ -213,7 +213,7 @@ The bulk earns the market return. The sliver has **bounded downside** (you can o
 **Put-based leverage cannot do this.** If you spend 0.5% of your portfolio on puts and those puts expire worthless, you lose 0.5%. That is the worst outcome per put position. The maximum loss is the premium paid, which you know at the time of purchase. There is no margin call. There is no scenario where the puts cause additional losses beyond the premium.
 
 Comparing a 50% market decline:
-- **100% SPY + 0.5% in puts**: roughly a 48% loss (puts pay off during the decline)
+- **100% SPY + 0.5% in puts**: roughly a 47% loss (puts pay off during the decline)
 - **100.5% SPY via margin**: a 50.25% loss (leverage amplifies the decline)
 
 The put overlay reduces the drawdown. The margin position amplifies it.
@@ -226,26 +226,26 @@ A strategy that only works with one specific set of parameters is likely overfit
 
 ### Parameter sensitivity
 
-We ran a 36-combination grid search across **DTE** (days to expiration: how far out the put expires), **delta** (how far out of the money), **exit timing** (when to close the position), and **budget** (how much to spend annually). The top 10 configurations by Sharpe ratio (SPY Sharpe: 0.353):
+We ran a 24-combination grid search across **DTE** (days to expiration: how far out the put expires), **delta** (how far out of the money), **exit timing** (when to close the position), and **budget** (how much to spend annually). The top 10 configurations by Sharpe ratio (SPY Sharpe: 0.353):
 
 | DTE | Delta | Exit DTE | Budget % | Annual % | Excess % | Max DD % | Vol % | Sharpe |
 |-----|:-----:|:--------:|:--------:|:--------:|:--------:|:--------:|:-----:|:------:|
-| 90-180 | (-0.15, -0.05) | 60 | 1.0 | 21.84 | +10.79 | -41.9 | 16.6 | 1.074 |
-| 120-240 | (-0.10, -0.02) | 60 | 1.0 | 22.19 | +11.15 | -43.5 | 17.1 | 1.065 |
+| 120-240 | (-0.10, -0.02) | 14 | 1.0 | 22.14 | +11.09 | -42.9 | 16.9 | 1.071 |
+| 90-180 | (-0.15, -0.05) | 60 | 1.0 | 21.70 | +10.65 | -42.5 | 16.6 | 1.066 |
+| 120-240 | (-0.10, -0.02) | 60 | 1.0 | 22.14 | +11.09 | -44.0 | 17.1 | 1.062 |
 | 120-240 | (-0.10, -0.02) | 30 | 1.0 | 22.05 | +11.00 | -43.7 | 17.0 | 1.061 |
-| 90-180 | (-0.15, -0.05) | 30 | 1.0 | 21.50 | +10.45 | -42.0 | 16.5 | 1.060 |
-| 120-240 | (-0.15, -0.05) | 60 | 1.0 | 22.25 | +11.21 | -44.0 | 17.2 | 1.059 |
-| 120-240 | (-0.15, -0.05) | 30 | 1.0 | 22.04 | +11.00 | -44.4 | 17.1 | 1.056 |
-| 90-180 | (-0.10, -0.02) | 60 | 1.0 | 21.60 | +10.55 | -42.8 | 16.9 | 1.041 |
-| 90-180 | (-0.10, -0.02) | 30 | 1.0 | 21.14 | +10.09 | -43.4 | 16.9 | 1.017 |
-| 120-240 | (-0.15, -0.05) | 14 | 1.0 | 18.97 | +7.92 | -45.3 | 17.0 | 0.881 |
-| 120-240 | (-0.10, -0.02) | 14 | 1.0 | 18.83 | +7.78 | -45.1 | 16.8 | 0.881 |
+| 120-240 | (-0.15, -0.05) | 60 | 1.0 | 22.09 | +11.04 | -45.1 | 17.2 | 1.049 |
+| 120-240 | (-0.15, -0.05) | 30 | 1.0 | 21.92 | +10.87 | -45.2 | 17.1 | 1.048 |
+| 90-180 | (-0.15, -0.05) | 30 | 1.0 | 21.33 | +10.28 | -42.8 | 16.5 | 1.048 |
+| 90-180 | (-0.15, -0.05) | 14 | 1.0 | 21.29 | +10.24 | -42.5 | 16.5 | 1.048 |
+| 120-240 | (-0.15, -0.05) | 14 | 1.0 | 21.88 | +10.84 | -45.3 | 17.1 | 1.046 |
+| 90-180 | (-0.10, -0.02) | 60 | 1.0 | 21.41 | +10.37 | -43.3 | 16.9 | 1.031 |
 
-The patterns are clear. All top 10 are at the 1.0% budget, which is the highest tested. More convexity exposure produces better results. Exit at DTE 30 to 60 outperforms exit at DTE 14. Holding the puts longer catches more of the crash payoff. Both DTE ranges appear in the top 10, with slightly longer-dated puts performing slightly better. Both delta ranges work.
+The patterns are clear. All top 10 are at the 1.0% budget, which is the highest tested. More convexity exposure produces better results. Both DTE ranges appear in the top 10, with slightly longer-dated puts performing slightly better. Both delta ranges work. Exit timing has little impact — DTE 14, 30, and 60 all appear.
 
-The single best configuration: DTE 90 to 180, delta (-0.15, -0.05), exit at DTE 60, 1% budget. This produces 21.84%/yr with a Sharpe of 1.074 and max drawdown of -41.9%.
+The single best configuration: DTE 120 to 240, delta (-0.10, -0.02), exit at DTE 14, 1% budget. This produces 22.14%/yr with a Sharpe of 1.071 and max drawdown of -42.9%.
 
-**All 36 parameter combinations beat SPY.** The worst configuration still outperforms by +1.63%/yr. All 36 have a higher Sharpe ratio than unhedged SPY. This is not a result that depends on picking the right parameters. You can be wrong about every parameter choice and still come out ahead.
+**All 24 parameter combinations beat SPY.** The worst configuration still outperforms by +4.96%/yr. All 24 have a higher Sharpe ratio than unhedged SPY. This is not a result that depends on picking the right parameters. You can be wrong about every parameter choice and still come out ahead.
 
 ### Rebalance frequency
 
@@ -253,11 +253,11 @@ The single best configuration: DTE 90 to 180, delta (-0.15, -0.05), exit at DTE 
 
 | Frequency | Annual % | Excess % | Max DD % | Vol % | Sharpe |
 |-----------|:--------:|:--------:|:--------:|:-----:|:------:|
-| Monthly | 13.79 | +2.75 | -48.1 | 17.7 | 0.552 |
-| Biweekly | 24.67 | +13.62 | -44.4 | 18.6 | 1.110 |
-| Weekly | 41.72 | +30.67 | -38.4 | 19.0 | 1.987 |
+| Monthly | 16.02 | +4.97 | -47.1 | 17.8 | 0.676 |
+| Biweekly | 24.59 | +13.54 | -44.6 | 18.6 | 1.106 |
+| Weekly | 41.61 | +30.56 | -38.8 | 19.0 | 1.981 |
 
-Weekly rebalancing at 0.5% budget produces 41.72%/yr with a Sharpe of 1.987, versus 13.79%/yr and 0.552 for monthly. The max drawdown improves from -48.1% to -38.4%. These are backtest gross figures and should be interpreted as sensitivity to rebalance frequency, not guaranteed implementable live performance. With monthly rolls, there are gaps in coverage as puts decay (they lose value as time passes, a phenomenon called **theta decay**). Weekly rolls keep the hedge closer to full strength at all times.
+Weekly rebalancing at 0.5% budget produces 41.61%/yr with a Sharpe of 1.981, versus 16.02%/yr and 0.676 for monthly. The max drawdown improves from -47.1% to -38.8%. These are backtest gross figures and should be interpreted as sensitivity to rebalance frequency, not guaranteed implementable live performance. With monthly rolls, there are gaps in coverage as puts decay (they lose value as time passes, a phenomenon called **theta decay**). Weekly rolls keep the hedge closer to full strength at all times.
 
 The practical tradeoff is transaction costs. Weekly rolling means 52 trades per year versus 12. At realistic bid/ask spreads for deep OTM puts, the transaction cost drag is roughly 0.3% to 0.8% per year. Even after costs, weekly rebalancing likely outperforms monthly.
 
@@ -281,9 +281,9 @@ We tested this directly. We split the data in half and ran the same default conf
 
 | Period | Strategy | SPY B&H | Excess | Max DD |
 |--------|:--------:|:-------:|:------:|:------:|
-| 2008 to 2017 | 9.72% | 7.29% | +2.43% | -48.1% |
-| 2017 to 2025 | 18.01% | 14.92% | +3.09% | -22.3% |
-| Full period | 13.79% | 11.05% | +2.75% | -48.1% |
+| 2008 to 2016 | 12.14% | 7.29% | +4.85% | -47.1% |
+| 2016 to 2025 | 20.02% | 14.92% | +5.09% | -22.3% |
+| Full period | 16.02% | 11.05% | +4.97% | -47.1% |
 
 The strategy beats SPY in both halves. The first half contains the GFC (the largest crash in the sample). The second half contains COVID and the 2022 bear market. The excess return is positive in both periods, which means the result is not driven by a single event.
 
