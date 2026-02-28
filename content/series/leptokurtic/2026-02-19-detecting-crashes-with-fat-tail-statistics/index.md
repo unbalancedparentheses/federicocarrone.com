@@ -1,5 +1,6 @@
 +++
 title = "Detecting Crashes with Fat-Tail Statistics"
+slug = "detecting-crashes-with-fat-tail-statistics"
 date = "2026-02-19"
 description = "We built fatcrash, a Rust+Python toolkit with 17 crash detection methods: LPPLS, DFA, EVT, Hill, Kappa, Hurst, GSADF, momentum/reversal, price velocity, and 2 neural network methods. Tested on 96 drawdowns across BTC, SPY, Gold, 23 forex pairs, and equity crises with honest precision/recall/F1 metrics. Plus: which methods transfer to revenue and profit data."
 [taxonomies]

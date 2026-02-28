@@ -1,5 +1,6 @@
 +++
 title = "Transforming the Future with Zero-Knowledge Proofs, Fully Homomorphic Encryption and new Distributed Systems algorithms"
+slug = "transforming-the-future-with-zero-knowledge-proofs-fully-homomorphic-encryption-and-new-distributed-systems-algorithms"
 date = "2023-04-13"
 description = "Zero-knowledge proofs, FHE, and modern distributed-systems primitives can expand trust-minimized coordination by proving computation correctness without revealing underlying data."
 [taxonomies]

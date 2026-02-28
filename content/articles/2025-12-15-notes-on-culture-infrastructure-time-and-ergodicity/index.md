@@ -1,5 +1,6 @@
 +++
 title = "Notes on permanence, time, and ergodicity"
+slug = "notes-on-culture-infrastructure-time-and-ergodicity"
 date = "2025-12-15"
 description = "A framework for building institutions that compound under pressure: treat time as information, preserve loop integrity, and focus on domains where repetition improves judgment."
 

@@ -1,5 +1,6 @@
 +++
 title = "The new financial backend of the world"
+slug = "the-new-financial-backend-of-the-world"
 date = "2025-12-09"
 description = "Ethereum is emerging as a neutral financial backend, lowering the cost of global financial services by encoding ownership and obligations in shared infrastructure."
 [taxonomies]

@@ -1,5 +1,6 @@
 +++
 title = "The Death of the Inner Self"
+slug = "the-death-of-the-inner-self"
 date = "2025-12-23"
 description = "A draft thesis that individuality and modern consciousness are historical coordination technologies now being eroded by computation, capital, and automated feedback loops."
 [taxonomies]

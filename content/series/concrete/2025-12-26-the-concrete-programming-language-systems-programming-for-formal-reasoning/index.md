@@ -1,5 +1,6 @@
 +++
 title = "The Concrete Programming Language: Systems Programming for Formal Reasoning"
+slug = "the-concrete-programming-language-systems-programming-for-formal-reasoning"
 date = "2025-12-26"
 description = "Concrete is a systems language proposal built for machine reasoning, aiming to combine low-level performance with formal verification, safety, and expressive design."
 [taxonomies]

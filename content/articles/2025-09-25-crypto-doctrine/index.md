@@ -1,5 +1,6 @@
 +++
 title = "Crypto doctrine"
+slug = "crypto-doctrine"
 date = "2025-09-25"
 description = "Crypto found product-market fit where trust is weakest: inflationary or censored economies, and internet-native communities that need programmable coordination and markets."
 [taxonomies]

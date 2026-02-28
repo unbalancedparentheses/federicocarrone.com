@@ -1,5 +1,6 @@
 +++
 title = "Building a SaaS with Elixir/Phoenix and React"
+slug = "building-a-saas-with-elixir-phoenix-and-react"
 date = "2026-01-15"
 description = "Our stack and practices for building SaaS applications: Elixir on the backend, React on the frontend, Nix for everything else. No Docker. No Kubernetes."
 [taxonomies]

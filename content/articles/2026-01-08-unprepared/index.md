@@ -1,5 +1,6 @@
 +++
 title = "Unprepared for What's Coming"
+slug = "unprepared"
 date = "2026-01-08"
 description = "Humanity is completely unprepared for what's coming. The pace of AI advancement might give people months to adapt, not decades."
 [taxonomies]

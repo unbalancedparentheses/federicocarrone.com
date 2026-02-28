@@ -1,5 +1,6 @@
 +++
 title = "Legibility Kills What It Measures"
+slug = "legibility-kills-what-it-measures"
 date = "2026-03-12"
 description = "What happens when AI makes everything legible? The things that worked because they couldn't be seen clearly may stop working once they can."
 [taxonomies]
@@ -78,7 +79,7 @@ The honest reading is probably both, distributed unevenly and changing over time
 
 ## VI.
 
-This connects to something deeper. In [Friction as Luxury](/articles/2026-02-05-friction-as-luxury/) I argued that desire requires distance, and that eliminating friction can hollow out the capacity to want. In [The Death of the Inner Self](/articles/2025-12-23-the-death-of-the-inner-self/) I argued that individuality is a coordination technology that may lose its function as external systems take over its role. In [Notes on Permanence, Time, and Ergodicity](/articles/2025-12-15-notes-on-culture-infrastructure-time-and-ergodicity/) I argued that what endures does so through sustained practice under constraint, through formation that cannot be compressed into measured time.
+This connects to something deeper. In [Friction as Luxury](/articles/friction-as-luxury/) I argued that desire requires distance, and that eliminating friction can hollow out the capacity to want. In [The Death of the Inner Self](/articles/the-death-of-the-inner-self/) I argued that individuality is a coordination technology that may lose its function as external systems take over its role. In [Notes on Permanence, Time, and Ergodicity](/articles/notes-on-culture-infrastructure-time-and-ergodicity/) I argued that what endures does so through sustained practice under constraint, through formation that cannot be compressed into measured time.
 
 Legibility is the mechanism that connects all three observations. Friction is a form of illegibility. The difficulty of getting what you want is what prevents the want from collapsing into consumption. The inner self is illegible by design. It is the part of you that cannot be read from outside, that resists formalization, that exists precisely because it has not been made available to external systems. And formation, the process by which judgment compounds through lived time, is illegible almost by definition. It cannot be evaluated through snapshots because its value emerges through accumulation. When you force formation into legible evaluation cycles, you get Goodhart's Law: the measure replaces the thing, and the thing atrophies.
 

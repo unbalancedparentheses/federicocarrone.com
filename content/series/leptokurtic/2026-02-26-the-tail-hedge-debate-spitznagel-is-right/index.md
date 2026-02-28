@@ -1,5 +1,6 @@
 +++
 title = "The Tail Hedge Debate: Spitznagel Is Right, AQR Is Answering the Wrong Question"
+slug = "the-tail-hedge-debate-spitznagel-is-right"
 date = "2026-02-26"
 description = "We tested Spitznagel's tail hedging strategy and AQR's critique with 17 years of real SPY options data. AQR is correct about self-funded protective puts, but that is not the portfolio Spitznagel and Universa describe. The externally funded deep OTM put overlay wins on every metric in our sample. Biweekly rebalancing is the practical default (Sharpe 1.1); weekly pushes the backtest Sharpe to 2.0 but should be read as an upper bound. Macro signals are useless for timing."
 [taxonomies]

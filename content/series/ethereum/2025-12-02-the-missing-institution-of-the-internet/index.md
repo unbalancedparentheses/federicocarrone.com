@@ -1,5 +1,6 @@
 +++
 title = "The missing institution of the Internet"
+slug = "the-missing-institution-of-the-internet"
 date = "2025-12-02"
 description = "The internet scaled information but not ownership institutions; Ethereum addresses this gap by embedding rights, records, and enforcement into programmable economic infrastructure."
 [taxonomies]
