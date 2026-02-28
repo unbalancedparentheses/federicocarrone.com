@@ -1513,7 +1513,7 @@ For small returns, and therefore for $|\mu| \ll 1$, we can use $\ln(1+\mu) \appr
 
 $$G \approx \mu - \frac{\sigma^2}{2}$$
 
-Here $\mu$ is the arithmetic mean return, $\sigma^2$ is the variance of returns, and $G$ is the approximate geometric growth rate. So the geometric growth rate is approximately equal to the arithmetic mean $\mu$ minus half the variance. **Variance drag is not a metaphor. It is the second-order term in the Taylor expansion of a concave function.**
+Here $\mu$ is the arithmetic mean return, $\sigma^2$ is the variance of returns, and $G$ is the approximate geometric growth rate. So the geometric growth rate is approximately equal to the arithmetic mean $\mu$ minus half the variance. **Variance drag is literally the second-order term in the Taylor expansion of a concave function.**
 
 This is Jensen's inequality showing up in a form that is easy to compute. Because the logarithm is concave, variance lowers expected log-return. A portfolio with $\mu = 10\%$ and $\sigma = 20\%$ has geometric growth of approximately $8\%$, which means a 2% annual drag from volatility alone.
 
@@ -1527,7 +1527,7 @@ In Shannon's framework, information has operational value because it improves yo
 
 In 1956, John Larry Kelly Jr., a researcher at Bell Labs, derived the optimal betting strategy for a gambler with a private wire giving him noisy information about horse races. His derivation came directly from Shannon's information theory, the mathematics of signal transmission through noisy channels.
 
-Kelly maximized the expected **logarithm** of wealth. Not because he liked logarithms, but because wealth compounds multiplicatively, and the logarithm converts this into additive growth rates that can be averaged over time.
+Kelly maximized the expected **logarithm** of wealth because wealth compounds multiplicatively, and the logarithm converts this into additive growth rates that can be averaged over time.
 
 The Kelly criterion maximizes:
 
@@ -1617,13 +1617,13 @@ $$\mathbb{E}[\ln(1+R)] = \mathbb{E}[R] - \frac{1}{2}\mathbb{E}[R^2] + \frac{1}{3
 
 This version is more explicit than the shorthand mean-variance formula. The second moment enters with a negative sign, so dispersion hurts growth. The third moment enters with a positive sign, so positive skew helps and negative skew hurts. The fourth raw moment also enters with a negative sign, which means that large extreme moves, whether positive or negative, reduce expected log-growth unless they are offset elsewhere in the distribution. In practice, that means the simple mean-and-variance picture stops being enough once extreme moves become common.
 
-Standard option pricing models (Black-Scholes) assume log-normal returns with thin tails. In practice, traders partially correct for this with volatility smiles and skews, but any framework that stays too close to a thin-tailed world will still understate the probability of extreme moves. The practical point is not a single exact crash frequency. It is that left-tail events occur materially more often than a naive Gaussian calibration suggests.
+Standard option pricing models (Black-Scholes) assume log-normal returns with thin tails. In practice, traders partially correct for this with volatility smiles and skews, but any framework that stays too close to a thin-tailed world will still understate the probability of extreme moves. The exact crash frequency matters less than the broader implication: left-tail events occur materially more often than a naive Gaussian calibration suggests.
 
 **Taleb's barbell strategy** is the practical philosophical response to this entire section. His central point is not just that tails are fatter than standard models admit. It is that the right response to a fat-tailed world is to organize a portfolio so that ordinary outcomes are survivable and extraordinary dislocations become opportunities rather than existential threats. A barbell does exactly that: most of the capital sits in positions that are robust to ordinary noise, while a small allocation buys extreme convexity.
 
 That structure matters because it changes the shape of the return distribution itself. The puts have bounded downside (premium paid) and very large upside in crashes. That creates positive skewness, limits exposure to ruinous left-tail states, and preserves the possibility of large gains when the system breaks. In Jensen-Kelly terms, Taleb's contribution is to insist that the objective is not to maximize a smooth average in a well-behaved world. It is to survive and compound in a discontinuous one.
 
-Hyman Minsky belongs in this picture too. His core idea was that stability breeds fragility. Long calm periods encourage leverage, maturity mismatch, and crowded positioning, which makes the eventual break far more violent. That is exactly the kind of environment where average outcomes look benign right up until the left tail arrives. Mandelbrot, Bouchaud, Sornette, and Minsky all push in the same direction: the left tail is not a small correction to a calm world. It is part of the structure of the world itself.
+Hyman Minsky belongs in this picture too. His core idea was that stability breeds fragility. Long calm periods encourage leverage, maturity mismatch, and crowded positioning, which makes the eventual break far more violent. That is exactly the kind of environment where average outcomes look benign right up until the left tail arrives. Mandelbrot, Bouchaud, Sornette, and Minsky all push in the same direction: the left tail is part of the structure of the world itself, not a small correction to a calm baseline.
 
 ## IX. The Put Strategy as Jensen-Optimal
 
@@ -2151,7 +2151,7 @@ This article is research and educational material only. It is not financial advi
 
 URL: https://federicocarrone.com/series/leptokurtic/detecting-crashes-with-fat-tail-statistics/
 
-Financial markets don't follow normal distributions. This isn't a theoretical curiosity. It's a statement about how often catastrophic events happen. Under a Gaussian model, the 2008 financial crisis was a 25-sigma event. Something that should happen once every $10^{135}$ years. It happened on a Tuesday.
+Financial markets don't follow normal distributions. That is a claim about frequency, not just theory: it tells you how often catastrophic events happen. Under a Gaussian model, the 2008 financial crisis was a 25-sigma event. Something that should happen once every $10^{135}$ years. It happened on a Tuesday.
 
 The problem is that we keep using tools designed for thin-tailed worlds. **Value at Risk** (**VaR**) models that assume normality. Risk metrics that treat the 2008 crash as an "outlier" rather than a regular feature of financial returns.
 
@@ -2649,7 +2649,7 @@ These methods won't tell you *why* revenue is deteriorating — you still need b
 
 ## Conclusions
 
-1. **Fat tails are universal.** Every asset, every timescale, every country. From daily BTC returns to 500 years of exchange rates. 71% of countries have exchange rate distributions with infinite variance. This isn't an anomaly. It's the default state of financial markets.
+1. **Fat tails are universal.** Every asset, every timescale, every country. From daily BTC returns to 500 years of exchange rates. 71% of countries have exchange rate distributions with infinite variance. That is the default state of financial markets, not an anomaly.
 
 2. **LPPLS has the best F1 score (50%)** because it detects bubble *structure*, not tail *statistics*. With tightened filters (Nielsen omega [6,13], tc constraint), it achieves 74% recall and 37% precision. The LPPLS confidence indicator trades precision (29%) for recall (90%). Both have substantial false positive rates — bubble signatures appear during normal bull markets too.
 
@@ -2865,7 +2865,7 @@ Using fatcrash's Hill estimator on the [Clio Infra](https://clio-infra.eu/) data
 
 71% of countries have exchange rate distributions where the variance does not converge. The median tail index $\alpha$ across all 138 countries is 1.57. For these currencies, computing a standard deviation is meaningless. The number you get depends on how many observations you have and which ones you happened to include. Add one more observation and the "standard deviation" can double.
 
-This is not a marginal statistical issue. It means the foundational assumption behind Modern Portfolio Theory, CAPM, Black-Scholes, and every VaR model --- that returns have a finite, estimable variance --- is empirically false for the majority of the world's currencies.
+This goes far beyond a marginal statistical issue: the foundational assumption behind Modern Portfolio Theory, CAPM, Black-Scholes, and every VaR model --- that returns have a finite, estimable variance --- is empirically false for the majority of the world's currencies.
 
 ## The peg paradox
 
@@ -2899,7 +2899,7 @@ The British pound has data going back to 1257. For roughly 600 years (1257 to th
 
 Every other currency follows the same arc, just faster. The dollar has lost most of its gold value since 1789. The yen, rupee, and most Latin American currencies show steeper declines. No currency in the dataset has gained gold purchasing power over its full history.
 
-This is not an argument for or against the gold standard. It is an empirical observation. Over multi-century timescales, fiat currencies consistently debase against a fixed-supply asset. The rate of debasement varies enormously. The direction does not. [Reinhart and Rogoff (2009)](https://press.princeton.edu/books/paperback/9780691152646/this-time-is-different) document this pattern systematically across eight centuries: governments debase currencies to finance wars, bail out banks, and cover deficits. The mechanism changes (coin clipping in the medieval period, money printing in the modern era) but the outcome is the same.
+This should be read as an empirical observation, not an argument for or against the gold standard. Over multi-century timescales, fiat currencies consistently debase against a fixed-supply asset. The rate of debasement varies enormously, but the long-run direction is consistent. [Reinhart and Rogoff (2009)](https://press.princeton.edu/books/paperback/9780691152646/this-time-is-different) document this pattern systematically across eight centuries: governments debase currencies to finance wars, bail out banks, and cover deficits. The mechanism changes (coin clipping in the medieval period, money printing in the modern era), yet the long-run outcome is the same.
 
 The dataset includes monthly gold inflation data for 174 currencies from 1940 to 2025 and yearly data for 243 countries from 1257 to 2025.
 
@@ -2922,7 +2922,7 @@ The oldest records in the dataset come from the [Medieval and Early Modern Data 
 
 This data matters for a specific reason. Modern exchange rate theory is built on a sample that starts, at earliest, in 1971 (the end of Bretton Woods). Occasionally researchers go back to 1945 or 1900. That gives us, at best, 125 years of data in a world where currency systems have existed for nearly a millennium. The [Allen-Unger Global Commodity Prices Database](https://datasets.iisg.amsterdam/dataset.xhtml?persistentId=hdl:10622/3SV0BO) extends this even further: 973 commodity price series from 1260 to 1914, documenting the prices of wheat, rye, silver, coal, spices, and dozens of other goods across European and Asian cities. Combined with the medieval exchange rates, we can study how commodity prices and exchange rates interacted during the very period when modern financial markets were emerging.
 
-The medieval data shows that the basic patterns we observe today --- fat tails, sudden devaluations, contagion across trading partners --- are not artifacts of modern fiat money or floating exchange rates. The Florentine banking crises of the 1340s, when the Bardi and Peruzzi banks collapsed after England defaulted on war debts, caused exchange rate disruptions across Europe that look structurally similar to modern currency crises. Different institutions, same dynamics. The tail behavior is not a feature of the post-1971 monetary regime. It is a feature of exchange rates as such.
+The medieval data shows that the basic patterns we observe today --- fat tails, sudden devaluations, contagion across trading partners --- are not artifacts of modern fiat money or floating exchange rates. The Florentine banking crises of the 1340s, when the Bardi and Peruzzi banks collapsed after England defaulted on war debts, caused exchange rate disruptions across Europe that look structurally similar to modern currency crises despite the very different institutions involved. This tail behavior predates the post-1971 monetary regime; it appears to be a feature of exchange rates as such.
 
 [Denzel (2010)](https://eh.net/book_reviews/handbook-of-world-exchange-rates-1590-1914/) documents this pattern further in his *Handbook of World Exchange Rates, 1590-1914*, showing that the early modern period had its own currency crises, debasements, and contagion episodes. The mechanisms of medieval and early modern exchange rate volatility (coin debasement, sovereign default, banking panic) differ from modern ones (central bank policy, capital flows, speculative attacks), but the statistical signature is the same: power-law tails and clustered extremes.
 
