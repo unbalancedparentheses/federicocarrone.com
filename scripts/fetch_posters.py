@@ -1,49 +1,312 @@
 #!/usr/bin/env python3
-"""Fetch TV/Movie posters using TMDB API (no key required for basic search)"""
+"""Fetch all poster/cover images for the screens and backlog pages.
 
-import urllib.request
+This is the single source of truth for all poster images. Run:
+    make fetch-posters
+or:
+    python3 scripts/fetch_posters.py [--force]
+
+Sources:
+  - Movies, series, anime: TMDB (https://image.tmdb.org)
+  - Games: Steam CDN or LaunchBox
+  - Books: Open Library (https://covers.openlibrary.org)
+"""
+
 import os
+import sys
+import urllib.request
 
-DEST_DIR = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "static", "images", "screens")
+STATIC_IMAGES_DIR = os.path.join(
+    os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
+    "static", "images",
+)
 TMDB_IMG_BASE = "https://image.tmdb.org/t/p/w500"
 
-# Known TMDB poster paths (looked up manually - these are stable)
+# All posters/covers to fetch.
+# Keys: path relative to static/images/ (e.g. "screens/the-godfather.jpg")
+# Values:
+#   - TMDB poster path starting with "/" (prepended with TMDB_IMG_BASE)
+#   - Full URL for non-TMDB sources (Steam, LaunchBox, Open Library)
 POSTERS = {
-    # TV Series
-    "the-sopranos.jpg": "/57okJJUBK0AaijxLh3RjNUaMvFI.jpg",
-    "the-wire.jpg": "/4lbclFySvugI51fwsyxBTOm4DqK.jpg",
-    "the-killing.jpg": "/q1dLFocxkkcGbrJz3VNgr5KhCDT.jpg",
-    "boardwalk-empire.jpg": "/ufNmL6Yjv5q7PyGn4bHiwh9eoM1.jpg",
-    "sherlock.jpg": "/7WTsnHkbA0FaG6R9twfFde0I9hl.jpg",
-    "band-of-brothers.jpg": "/zReEqSIxMjGAFcfEDi4lanQOV6R.jpg",
-    "game-of-thrones.jpg": "/1XS1oqL89opfnbLl8WnZY1O1uJx.jpg",
-    "the-office.jpg": "/qWnJzyZhyy74gjpSjIXWmuk0ifX.jpg",
-    "seinfeld.jpg": "/aCw8ONfyz3AhngVQa1E2Ss4KSUQ.jpg",
-    "succession.jpg": "/7HW47XbkNQ5fiwQFYGWdw9gs144.jpg",
-    # Anime
-    "ghost-in-the-shell-sac.jpg": "/6UH2vJryPpQp38noqvchu3uEeqX.jpg",
-    "attack-on-titan.jpg": "/hTP1DtLGFamjfu8WqjnuQdP1n4i.jpg",
-    "peaky-blinders.jpg": "/vUUqzWa2LnHIVqkaKVlVGkVcZIW.jpg",
-    "bron-broen.jpg": "/v8V9hLWArWhoIdmZ1ujmWrJZL6J.jpg",
-    "turn-washingtons-spies.jpg": "/AehTUycX0VSvCkOOkZzurLnjHsS.jpg",
-    "suits.jpg": "/vQiryp6LioFxQThywxbC6TuoDjy.jpg",
-    # Movies
-    "watchmen.jpg": "/zcKhFvSWvf0GIBcwqxHkMjLPqhE.jpg",
-    # Animation
-    "cyberpunk-edgerunners.jpg": "/7jSWOc6jWSw5hZ78HB8Hw3pJxuk.jpg",
-    # Backlog
-    "frieren.jpg": "/dqZENchTd7lp5zht7BdlqM7RBhD.jpg",
+    # ================================================================
+    # SCREENS — Anime
+    # ================================================================
+    "screens/attack-on-titan.jpg": "/hTP1DtLGFamjfu8WqjnuQdP1n4i.jpg",
+    "screens/cowboy-bebop.jpg": "/xDiXDfZwC6XYC6fxHI1jl3A3Ill.jpg",
+    "screens/berserk.jpg": "/48c5cdDOHCGzhH9V1qiIgptc5ma.jpg",
+    "screens/ghost-in-the-shell-sac.jpg": "/6UH2vJryPpQp38noqvchu3uEeqX.jpg",
+    "screens/ghost-in-the-shell.jpg": "/9gC88zYUBARRSThcG93MvW14sqx.jpg",
+    "screens/akira.jpg": "/neZ0ykEsPqxamsX6o5QNUFILQrz.jpg",
+    "screens/legend-of-the-galactic-heroes-die-neue-these.jpg": "/aOXYjnJqGYIELPEMg1shcPXBbhj.jpg",
+
+    # ================================================================
+    # SCREENS — Animation
+    # ================================================================
+    "screens/rick-and-morty.jpg": "/WGRQ8FpjkDTzivQJ43t94bOuY0.jpg",
+    "screens/arcane.jpg": "/fqldf2t8ztc9aiwn3k6mlX3tvRT.jpg",
+    "screens/gravity-falls.jpg": "/my3IKg5kSCn1Swf07hewcZKJS3K.jpg",
+    "screens/bojack-horseman.jpg": "/6JFWzlChcGgLiIUo2COgNlWGFKy.jpg",
+    "screens/samurai-jack.jpg": "/ddZ7Q2WZ0xAHkVXYvcEgNGFgVkw.jpg",
+    "screens/love-death-robots.jpg": "/vL5BQvXH96cJzmNK5n7QliQxy90.jpg",
+    "screens/cyberpunk-edgerunners.jpg": "/7jSWOc6jWSw5hZ78HB8Hw3pJxuk.jpg",
+    "screens/final-space.jpg": "/cf4chvwB40cEpsagSrRaEIqBFoG.jpg",
+    "screens/daria.jpg": "/w1Z3VI1aunE4yy88USAhGGVdazo.jpg",
+
+    # ================================================================
+    # SCREENS — Movies: Crime & Drama
+    # ================================================================
+    "screens/the-godfather.jpg": "/3bhkrj58Vtu7enYsRolD1fZdja1.jpg",
+    "screens/pulp-fiction.jpg": "/vQWk5YBFWF4bZaofAbv0tShwBvQ.jpg",
+    "screens/city-of-god.jpg": "/k7eYdWvhYQyRQoU2TB2A2Xu2TfD.jpg",
+    "screens/the-departed.jpg": "/nT97ifVT2J1yMQmeq20Qblg61T.jpg",
+    "screens/oldboy.jpg": "/pWDtjs568ZfOTMbURQBYuT4Qxka.jpg",
+    "screens/reservoir-dogs.jpg": "/xi8Iu6qyTfyZVDVy60raIOYJJmk.jpg",
+    "screens/snatch.jpg": "/kJZoAHq1SLDdWjeNGtlHAnGpmFV.jpg",
+    "screens/there-will-be-blood.jpg": "/fa0RDkAlCec0STeMNAhPaF89q6U.jpg",
+    "screens/taxi-driver.jpg": "/lghfb8beej1aH9ML8QyeSixniom.jpg",
+    "screens/the-wolf-of-wall-street.jpg": "/kW9LmvYHAaS9iA0tHmZVq8hQYoq.jpg",
+    "screens/lock-stock-and-two-smoking-barrels.jpg": "/6pJB2t3MbQUy9m5pFIBHXLqnqNd.jpg",
+    "screens/nueve-reinas.jpg": "/u2L4Foderu7SCPci5c3jsUfEJPP.jpg",
+    "screens/the-irishman.jpg": "/mbm8k3GFhXS0ROd9AD1gqYbIFbM.jpg",
+    "screens/the-girl-with-the-dragon-tattoo.jpg": "/8bokS83zGdhaXgN9tjidUKmAftW.jpg",
+    "screens/zodiac.jpg": "/6YmeO4pB7XTh8P8F960O1uA14JO.jpg",
+    "screens/once-upon-a-time-in-hollywood.jpg": "/8j58iEBw9pOXFD2L0nt0ZXeHviB.jpg",
+    "screens/gangs-of-new-york.jpg": "/lemqKtcCuAano5aqrzxYiKC8kkn.jpg",
+
+    # ================================================================
+    # SCREENS — Movies: Sci-Fi & Thriller
+    # ================================================================
+    "screens/the-dark-knight.jpg": "/qJ2tW6WMUDux911r6m7haRef0WH.jpg",
+    "screens/inception.jpg": "/xlaY2zyzMfkhk0HSC5VUwzoZPU1.jpg",
+    "screens/fight-club.jpg": "/pB8BM7pdSp6B6Ih7QZ4DrQ3PmJK.jpg",
+    "screens/the-good-the-bad-and-the-ugly.jpg": "/bX2xnavhMYjWDoZp1VM6VnU1xwe.jpg",
+    "screens/the-matrix.jpg": "/p96dm7sCMn4VYAStA6siNz30G1r.jpg",
+    "screens/apocalypse-now.jpg": "/gQB8Y5RCMkv2zwzFHbUJX3kAhvA.jpg",
+    "screens/gladiator.jpg": "/7GWRCDqOQv5riogrHjxJskf7K2i.jpg",
+    "screens/django-unchained.jpg": "/7oWY8VDWW7thTzWh3OKYRkWUlD5.jpg",
+    "screens/dune-part-two.jpg": "/1pdfLvkbY9ohJlCjQH2CZjjYVvJ.jpg",
+    "screens/inglourious-basterds.jpg": "/7sfbEnaARXDDhKm0CZ7D7uc2sbo.jpg",
+    "screens/full-metal-jacket.jpg": "/kMKyx1k8hWWscYFnPbnxxN4Eqo4.jpg",
+    "screens/shutter-island.jpg": "/nrmXQ0zcZUL8jFLrakWc90IR8z9.jpg",
+    "screens/dune-part-one.jpg": "/wihCaw9E6XGsHzzt6L1cqyY8KgF.jpg",
+    "screens/sin-city.jpg": "/i66G50wATMmPrvpP95f0XP6ZdVS.jpg",
+    "screens/drive.jpg": "/aTwsowqXI4JrN3Y6jUA9xASea5P.jpg",
+    "screens/watchmen.jpg": "/zcKhFvSWvf0GIBcwqxHkMjLPqhE.jpg",
+    "screens/the-assassination-of-jesse-james.jpg": "/ffVOu6srqlCfppp69sKfnydt27T.jpg",
+
+    # ================================================================
+    # SCREENS — Movies: Comedy & Indie
+    # ================================================================
+    "screens/the-big-lebowski.jpg": "/9mprbw31MGdd66LR0AQKoDMoFRv.jpg",
+    "screens/the-grand-budapest-hotel.jpg": "/eWdyYQreja6JGCzqHWXpWHDrrPo.jpg",
+    "screens/little-miss-sunshine.jpg": "/niNdhTpPHSgw22tK0PLjQMV640v.jpg",
+    "screens/midnight-in-paris.jpg": "/4wBG5kbfagTQclETblPRRGihk0I.jpg",
+    "screens/babel.jpg": "/bZByZbvU7u14WjoUJERqCRW9saN.jpg",
+    "screens/blue-jasmine.jpg": "/nsj0RLRI10351uYMoAKPur6Derd.jpg",
+    "screens/the-darjeeling-limited.jpg": "/oSW5OVXTulaIXcoNwJAp5YEKpbP.jpg",
+    "screens/vicky-cristina-barcelona.jpg": "/ekAIg0GSbbHTH7y1GPgWj0brLTW.jpg",
+
+    # ================================================================
+    # SCREENS — Series
+    # ================================================================
+    "screens/band-of-brothers.jpg": "/zReEqSIxMjGAFcfEDi4lanQOV6R.jpg",
+    "screens/the-wire.jpg": "/4lbclFySvugI51fwsyxBTOm4DqK.jpg",
+    "screens/the-sopranos.jpg": "/57okJJUBK0AaijxLh3RjNUaMvFI.jpg",
+    "screens/game-of-thrones.jpg": "/1XS1oqL89opfnbLl8WnZY1O1uJx.jpg",
+    "screens/sherlock.jpg": "/7WTsnHkbA0FaG6R9twfFde0I9hl.jpg",
+    "screens/the-office.jpg": "/qWnJzyZhyy74gjpSjIXWmuk0ifX.jpg",
+    "screens/seinfeld.jpg": "/aCw8ONfyz3AhngVQa1E2Ss4KSUQ.jpg",
+    "screens/succession.jpg": "/7HW47XbkNQ5fiwQFYGWdw9gs144.jpg",
+    "screens/peaky-blinders.jpg": "/vUUqzWa2LnHIVqkaKVlVGkVcZIW.jpg",
+    "screens/boardwalk-empire.jpg": "/ufNmL6Yjv5q7PyGn4bHiwh9eoM1.jpg",
+    "screens/bron-broen.jpg": "/v8V9hLWArWhoIdmZ1ujmWrJZL6J.jpg",
+    "screens/homeland.jpg": "/6GAvS2e6VIRsms9FpVt33PsCoEW.jpg",
+    "screens/the-killing.jpg": "/q1dLFocxkkcGbrJz3VNgr5KhCDT.jpg",
+    "screens/turn-washingtons-spies.jpg": "/AehTUycX0VSvCkOOkZzurLnjHsS.jpg",
+
+    # ================================================================
+    # SCREENS — Games
+    # ================================================================
+    "screens/red-dead-redemption-2.jpg": "https://cdn.akamai.steamstatic.com/steam/apps/1174180/library_600x900_2x.jpg",
+    "screens/gta-v.jpg": "https://cdn.akamai.steamstatic.com/steam/apps/271590/library_600x900_2x.jpg",
+    "screens/civilization-vi.jpg": "https://cdn.akamai.steamstatic.com/steam/apps/289070/library_600x900_2x.jpg",
+    "screens/age-of-empires-2.jpg": "https://cdn.akamai.steamstatic.com/steam/apps/813780/library_600x900_2x.jpg",
+    "screens/diablo-2.jpg": "https://images.launchbox-app.com/d1fe0aa2-755f-4b13-ba78-a906b8ca39bb.jpg",
+    "screens/command-and-conquer-red-alert-2.jpg": "https://images.launchbox-app.com/341d2550-ae15-4993-a552-7317a957477c.jpg",
+    "screens/total-war-warhammer-3.jpg": "https://cdn.akamai.steamstatic.com/steam/apps/1142710/library_600x900_2x.jpg",
+
+    # ================================================================
+    # BACKLOG — Anime (TV)
+    # ================================================================
+    "backlog/fullmetal-alchemist-brotherhood.jpg": "/5ZFUEOULaVml7pQuXxhpR2SmVUw.jpg",
+    "backlog/hunter-x-hunter.jpg": "/i2EEr2uBvRlAwJ8d8zTG2Y19mIa.jpg",
+    "backlog/one-piece.jpg": "/rVX05xRKS5JhEYQFObCi4lAnZT4.jpg",
+    "backlog/legend-of-galactic-heroes-ova.jpg": "/j6amUPH88lc7cJf54MKZCf4a9NA.jpg",
+    "backlog/frieren.jpg": "/dqZENchTd7lp5zht7BdlqM7RBhD.jpg",
+    "backlog/death-note.jpg": "/tCZFfYTIwrR7n94J6G14Y4hAFU6.jpg",
+    "backlog/vinland-saga.jpg": "/vUHlpA5c1NXkds59reY3HMb4Abs.jpg",
+    "backlog/mushishi.jpg": "/1EdA21TRBXJU5aBP4EHkOMF2tNx.jpg",
+    "backlog/steins-gate.jpg": "/5zxePQEsUKLYDh2kpXGQAeInjUU.jpg",
+    "backlog/jujutsu-kaisen.jpg": "/fHpKWq9ayzSk8nSwqRuaAUemRKh.jpg",
+    "backlog/monster.jpg": "/r5Nx9gLn6VcXHNUPqLgM7Wa3Kk2.jpg",
+    "backlog/code-geass.jpg": "/x316WCogkeIwNY4JR8zTCHbI2nQ.jpg",
+    "backlog/made-in-abyss.jpg": "/f6U3odfIb3pCXMGKRTQGGF9o1Qg.jpg",
+    "backlog/demon-slayer.jpg": "/fWVSwgjpT2D78VUh6X8UBd2rorW.jpg",
+    "backlog/planetes.jpg": "/4brlVcs4DC2sHw5vhcBLlcb6thB.jpg",
+    "backlog/neon-genesis-evangelion.jpg": "/y2ah9t0navXyIvoHg1uIbIHO3tt.jpg",
+    "backlog/mob-psycho-100.jpg": "/vR7hwaGQ0ySRoq1WobiNRaPs4WO.jpg",
+    "backlog/samurai-champloo.jpg": "/lYpHeSm7BcUxAbBx1ucuEH7oGAe.jpg",
+    "backlog/tatami-galaxy.jpg": "/lPvrDKvfwjqCp6fp6aCpLkpxyi6.jpg",
+    "backlog/ping-pong-the-animation.jpg": "/frgVn3ww547TVQH8vS2bWKZnEBu.jpg",
+    "backlog/nana.jpg": "/p63rAZt0s8kedJtdxGwD5VYZafc.jpg",
+    "backlog/link-click.jpg": "/hCt2bLRGTCjHGqtV5FP3Img6w1h.jpg",
+    "backlog/kaiji.jpg": "/hKTG76a11adML9ecbJt07D3jH8i.jpg",
+    "backlog/shinsekai-yori.jpg": "/ywghUXAMWJ2uY43bPUgRCPnusJF.jpg",
+    "backlog/paranoia-agent.jpg": "/cQ6YiBTUlsKGm2mWa7mE9eZnlS2.jpg",
+    "backlog/ranking-of-kings.jpg": "/ujMjMUi6z02uOfQEerEDC4rH6aG.jpg",
+    "backlog/chainsaw-man.jpg": "/yVtx7Xn9UxNJqvG2BkvhCcmed9S.jpg",
+    "backlog/dandadan.jpg": "/tgS6gjxuuI08lScUrA66dXBL0Jw.jpg",
+    "backlog/odd-taxi.jpg": "/ztyo4gSDWuxV83png18W3Av2XNW.jpg",
+    "backlog/claymore.jpg": "/rQt8X4kjBxah0laGwUVJISf1086.jpg",
+    "backlog/summer-time-rendering.jpg": "/m9e7chRW8Q8Go1Dv00RCUHbMoNe.jpg",
+    "backlog/serial-experiments-lain.jpg": "/93M6d0pAqVQySKrp43LfBYDTvZ.jpg",
+    "backlog/psycho-pass.jpg": "/uWnP6qTcc4imPJ9ZHaXlPQlcYnB.jpg",
+    "backlog/pluto.jpg": "/agf5sETjlO35s3EDA7wwGliZ5UW.jpg",
+    "backlog/91-days.jpg": "/cPn42jFjw0ia1o5oL3SsTsEKgFP.jpg",
+    "backlog/delicious-in-dungeon.jpg": "/9t3DYdGxK3i4WRzKvIZwJd4kBnr.jpg",
+    "backlog/one-outs.jpg": "/YlkQr9E5L5ScgWYBq6WdSBkf75.jpg",
+    "backlog/texhnolyze.jpg": "/4ZVfHLBx6UMIa6jxWNQ5GcIvqOX.jpg",
+    "backlog/afro-samurai.jpg": "/1wif9a57obZA5N1UujiluoUahkI.jpg",
+    "backlog/trigun.jpg": "/lwLFZFB3S2PeOLtWksaWerF6B4D.jpg",
+
+    # ================================================================
+    # BACKLOG — Anime (Movies)
+    # ================================================================
+    "backlog/spirited-away.jpg": "/39wmItIWsg5sZMyRUHLkWBcuVCM.jpg",
+    "backlog/perfect-blue.jpg": "/6WTiOCfDPP8XV4jqfloiVWf7KHq.jpg",
+    "backlog/millennium-actress.jpg": "/p44UXOFBCY5xbpCKEsWpi4filCD.jpg",
+    "backlog/paprika.jpg": "/bLUUr474Go1DfeN1HLjE3rnZXBq.jpg",
+    "backlog/tokyo-godfathers.jpg": "/sPC66btzQlzuRdPKiSDYZ5Hvxgc.jpg",
+    "backlog/tekkonkinkreet.jpg": "/e2x1YDuZPpQiaQS25Ego7xMZYOI.jpg",
+    "backlog/mutafukaz.jpg": "/oSMIKsznGYzGfdl611kgEJF889.jpg",
+
+    # ================================================================
+    # BACKLOG — Animation
+    # ================================================================
+    "backlog/scavengers-reign.jpg": "/bFlVZV8TQbs8hcIY7PVYonYFMgK.jpg",
+    "backlog/common-side-effects.jpg": "/a8X5XXP49DHrySTXJMUIN5HI1Wz.jpg",
+
+    # ================================================================
+    # BACKLOG — Series
+    # ================================================================
+    "backlog/dark.jpg": "/7CFCzWIZZcnxHke3yAQiGPWXHwF.jpg",
+    "backlog/severance.jpg": "/pPHpeI2X1qEd1CS1SeyrdhZ4qnT.jpg",
+    "backlog/shogun.jpg": "/7O4iVfOMQmdCSxhOg1WnzG1AgYT.jpg",
+    "backlog/andor.jpg": "/khZqmwHQicTYoS7Flreb9EddFZC.jpg",
+    "backlog/the-penguin.jpg": "/vOWcqC4oDQws1doDWLO7d3dh5qc.jpg",
+    "backlog/mr-robot.jpg": "/kv1nRqgebSsREnd7vdC2pSGjpLo.jpg",
+    "backlog/the-bear.jpg": "/eKfVzzEazSIjJMrw9ADa2x8ksLz.jpg",
+    "backlog/what-we-do-in-the-shadows.jpg": "/wa3ZQE9kLnqwN3vQ0NNjg1NPsCa.jpg",
+    "backlog/fallout.jpg": "/c15BtJxCXMrISLVmysdsnZUPQft.jpg",
+    "backlog/house-of-the-dragon.jpg": "/7QMsOTMUswlwxJP0rTTZfmz2tX2.jpg",
+    "backlog/slow-horses.jpg": "/dnpatlJrEPiDSn5fzgzvxtiSnMo.jpg",
+    "backlog/ripley.jpg": "/rpSo8z9alultGVTqQ3dkLEyU8xx.jpg",
+    "backlog/squid-game.jpg": "/1QdXdRYfktUSONkl1oD5gc6Be0s.jpg",
+    "backlog/silo.jpg": "/c2OijvbFEXBW1onbzuvENr4CGQB.jpg",
+    "backlog/a-knight-of-the-seven-kingdoms.jpg": "/k8yARbD9iYn2nRX2HvsopfKDN2r.jpg",
+
+    # ================================================================
+    # BACKLOG — Movies
+    # ================================================================
+    "backlog/12-angry-men.jpg": "/ow3wq89wM8qd5X7hWKxiRfsFf9C.jpg",
+    "backlog/se7en.jpg": "/191nKfP0ehp3uIvWqgPbFmI4lv9.jpg",
+    "backlog/parasite.jpg": "/7IiTTgloJzvGI1TAYymCfbfl3vT.jpg",
+    "backlog/the-lives-of-others.jpg": "/cVUDMnskSc01rdbyH0tLATTJUdP.jpg",
+    "backlog/a-clockwork-orange.jpg": "/4sHeTAp65WrSSuc05nRBKddhBxO.jpg",
+    "backlog/heat.jpg": "/4miPIzrKBaSznoTBv1bS0sZwoMG.jpg",
+    "backlog/oppenheimer.jpg": "/8Gxv8gSFCU0XGDykEGv7zR1n2ua.jpg",
+    "backlog/no-country-for-old-men.jpg": "/6d5XOczc226jECq0LIX0siKtgHR.jpg",
+    "backlog/el-secreto-de-sus-ojos.jpg": "/dkeAwfZzwL3WvToydE3CXiY80E0.jpg",
+    "backlog/network.jpg": "/prNrnOKlkV9wl5Sl3zwHu1f3t2z.jpg",
+    "backlog/blade-runner.jpg": "/63N9uy8nd9j7Eog2axPQ8lbr3Wj.jpg",
+    "backlog/stalker.jpg": "/1qhOyf5C4s9ZdvY8d5JDx9DFMeT.jpg",
+    "backlog/prisoners.jpg": "/jsS3a3ep2KyBVmmiwaz3LvK49b1.jpg",
+    "backlog/wild-tales.jpg": "/bU7IUeTdYFOgeUPtwpWKQNhORMC.jpg",
+    "backlog/blade-runner-2049.jpg": "/gajva2L0rPYkEWjzgFlBXCAVBE5.jpg",
+    "backlog/arrival.jpg": "/7COnIz3PhGU6KaGiu8JDeE7wjVx.jpg",
+    "backlog/a-prophet.jpg": "/x9Jb8kewBHPzjTtgCQvoQoDsy4d.jpg",
+    "backlog/children-of-men.jpg": "/lQcXgb0fFzffnLV5WY0Q0X2WW7E.jpg",
+    "backlog/the-social-network.jpg": "/n0ybibhJtQ5icDqTp8eRytcIHJx.jpg",
+    "backlog/all-quiet-on-the-western-front.jpg": "/2IRjbi9cADuDMKmHdLK7LaqQDKA.jpg",
+    "backlog/ex-machina.jpg": "/dmJW8IAKHKxFNiUnoDR7JfsK7Rp.jpg",
+    "backlog/everything-everywhere-all-at-once.jpg": "/u68AjlvlutfEIcpmbYpKcdi09ut.jpg",
+    "backlog/aftersun.jpg": "/evKz85EKouVbIr51zy5fOtpNRPg.jpg",
+    "backlog/the-banshees-of-inisherin.jpg": "/4yFG6cSPaCaPhyJ1vtGOtMD1lgh.jpg",
+    "backlog/arco.jpg": "/9weMIo79IjAs2os4EwM0srXoiz7.jpg",
+    "backlog/tar.jpg": "/jPz1ZMwFY0ifvXZgxG4liTvp8ox.jpg",
+    "backlog/the-zone-of-interest.jpg": "/hUu9zyZmDd8VZegKi1iK1Vk0RYS.jpg",
+
+    # ================================================================
+    # BACKLOG — Games
+    # ================================================================
+    "backlog/baldurs-gate-3.jpg": "https://cdn.akamai.steamstatic.com/steam/apps/1086940/library_600x900_2x.jpg",
+    "backlog/elden-ring.jpg": "https://cdn.akamai.steamstatic.com/steam/apps/1245620/library_600x900_2x.jpg",
+    "backlog/the-witcher-3.jpg": "https://cdn.akamai.steamstatic.com/steam/apps/292030/library_600x900_2x.jpg",
+    "backlog/crusader-kings-3.jpg": "https://cdn.akamai.steamstatic.com/steam/apps/1158310/library_600x900_2x.jpg",
+    "backlog/factorio.jpg": "https://cdn.akamai.steamstatic.com/steam/apps/427520/library_600x900_2x.jpg",
+    "backlog/disco-elysium.jpg": "https://cdn.akamai.steamstatic.com/steam/apps/632470/library_600x900_2x.jpg",
+    "backlog/pentiment.jpg": "https://cdn.akamai.steamstatic.com/steam/apps/1205520/library_600x900_2x.jpg",
+
+    # ================================================================
+    # BACKLOG — Books (Open Library)
+    # ================================================================
+    "backlog/nonlinear-dynamics-and-chaos.jpg": "https://covers.openlibrary.org/b/id/135126-L.jpg",
+    "backlog/the-maniac.jpg": "https://covers.openlibrary.org/b/id/14036185-L.jpg",
+    "backlog/godel-escher-bach.jpg": "https://covers.openlibrary.org/b/id/14368453-L.jpg",
+    "backlog/chip-war.jpg": "https://covers.openlibrary.org/b/id/12968901-L.jpg",
+    "backlog/meditations.jpg": "https://covers.openlibrary.org/b/id/211529-L.jpg",
+    "backlog/the-machiavellians.jpg": "https://covers.openlibrary.org/b/id/2627194-L.jpg",
+    "backlog/determined.jpg": "https://covers.openlibrary.org/b/id/14049171-L.jpg",
+    "backlog/the-weirdest-people-in-the-world.jpg": "https://covers.openlibrary.org/b/id/10154462-L.jpg",
+    "backlog/seeing-like-a-state.jpg": "https://covers.openlibrary.org/b/id/12242192-L.jpg",
+    "backlog/greeks-and-the-irrational.jpg": "https://covers.openlibrary.org/b/id/7033621-L.jpg",
+    "backlog/the-dawn-of-everything.jpg": "https://covers.openlibrary.org/b/id/11359192-L.jpg",
+    "backlog/the-sovereign-individual.jpg": "https://covers.openlibrary.org/b/id/425227-L.jpg",
+    "backlog/the-revolt-of-the-public.jpg": "https://covers.openlibrary.org/b/id/10082646-L.jpg",
+    "backlog/the-beginning-of-infinity.jpg": "https://covers.openlibrary.org/b/id/8622269-L.jpg",
+    "backlog/four-thousand-weeks.jpg": "https://covers.openlibrary.org/b/id/11990973-L.jpg",
+    "backlog/debt.jpg": "https://covers.openlibrary.org/b/id/6299464-L.jpg",
+    "backlog/history-western-philosophy.jpg": "https://covers.openlibrary.org/b/id/405359-L.jpg",
+    "backlog/source-book-chinese-philosophy.jpg": "https://covers.openlibrary.org/b/id/440356-L.jpg",
+    "backlog/complexity-a-guided-tour.jpg": "https://covers.openlibrary.org/b/id/6378519-L.jpg",
+    "backlog/when-we-cease-to-understand-the-world.jpg": "https://covers.openlibrary.org/b/id/11416803-L.jpg",
+    "backlog/the-man-who-solved-the-market.jpg": "https://covers.openlibrary.org/b/id/10079077-L.jpg",
+    "backlog/sync.jpg": "https://covers.openlibrary.org/b/id/546339-L.jpg",
+    "backlog/amp-it-up.jpg": "https://covers.openlibrary.org/b/id/12406562-L.jpg",
+    "backlog/against-the-gods.jpg": "https://covers.openlibrary.org/b/id/300823-L.jpg",
+    "backlog/bacteria-to-bach-and-back.jpg": "https://covers.openlibrary.org/b/id/8425621-L.jpg",
+    "backlog/the-technological-republic.jpg": "https://covers.openlibrary.org/b/id/15101498-L.jpg",
+    "backlog/the-age-of-ai.jpg": "https://covers.openlibrary.org/b/id/11478207-L.jpg",
 }
 
-def download_poster(filename, poster_path):
-    url = f"{TMDB_IMG_BASE}{poster_path}"
-    dest = os.path.join(DEST_DIR, filename)
 
-    if os.path.exists(dest):
-        print(f"Skipping {filename} (already exists)")
+def resolve_url(source):
+    """Turn a source value into a downloadable URL."""
+    if source.startswith("http"):
+        return source
+    return f"{TMDB_IMG_BASE}{source}"
+
+
+def download_poster(rel_path, source, force=False):
+    dest = os.path.join(STATIC_IMAGES_DIR, rel_path)
+    os.makedirs(os.path.dirname(dest), exist_ok=True)
+
+    if not force and os.path.exists(dest):
         return True
 
-    print(f"Downloading {filename}...")
+    url = resolve_url(source)
+    action = "Re-downloading" if force else "Downloading"
+    print(f"{action} {rel_path}...")
 
     try:
         req = urllib.request.Request(url, headers={
@@ -52,28 +315,34 @@ def download_poster(filename, poster_path):
         with urllib.request.urlopen(req, timeout=30) as response:
             data = response.read()
 
-            # Verify it's an image (JPEG starts with FFD8, PNG with 89504E47)
             if data[:2] == b'\xff\xd8' or data[:4] == b'\x89PNG':
                 with open(dest, 'wb') as f:
                     f.write(data)
-                print(f"  ✓ Saved ({len(data)//1024}KB)")
+                print(f"  Saved ({len(data) // 1024}KB)")
                 return True
             else:
-                print(f"  ✗ Not an image")
+                print(f"  Not an image")
                 return False
     except (OSError, ValueError) as e:
-        print(f"  ✗ Error: {e}")
+        print(f"  Error: {e}")
         return False
 
+
 def main():
-    print(f"Saving to: {DEST_DIR}\n")
+    force = "--force" in sys.argv
+    print(f"Saving to: {STATIC_IMAGES_DIR}")
+    if force:
+        print("Force mode: re-downloading all posters\n")
+    else:
+        print("Skipping existing files (use --force to re-download)\n")
 
     success = 0
-    for filename, poster_path in POSTERS.items():
-        if download_poster(filename, poster_path):
+    for rel_path, source in POSTERS.items():
+        if download_poster(rel_path, source, force=force):
             success += 1
 
-    print(f"\nDone! {success}/{len(POSTERS)} posters downloaded.")
+    print(f"\nDone! {success}/{len(POSTERS)} posters ready.")
+
 
 if __name__ == "__main__":
     main()
