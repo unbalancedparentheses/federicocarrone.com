@@ -42,6 +42,32 @@ $ make check
 
 5. **Ergodicity Simulations: Seeing the Divergence** — Simulate 1,000 agents compounding over 50 years under identical return distributions. Show the ensemble average (looks fine) vs the median path (catastrophic) vs the Kelly-sized path. Make the core claim of the series visual and undeniable.
 
+## Crypto/Institutions
+
+6. **Stablecoins as the Real Product** — Stablecoins are the first crypto institution that passed the ergodicity test: they survive because they solve a real problem (dollar access) in places where the local currency doesn't compound. USDT/USDC move more value than most national payment systems.
+
+7. **MEV and the Microstructure of Decentralized Markets** — MEV is the crypto equivalent of front-running and order-flow toxicity. Connects Bouchaud's market microstructure critique (Leptokurtic) to on-chain markets. How does extraction affect the fat tails of DeFi?
+
+## Technology/AI
+
+8. **The Bitter Lesson Keeps Getting Bitterer** — Rich Sutton's bitter lesson (general methods + compute beat hand-engineered approaches) keeps proving true. The second-order implication: if general methods win, domain expertise becomes an input to prompts rather than a career.
+
+9. **Why Formal Verification Still Hasn't Won** — Despite decades of progress, formal methods remain niche. Diagnose why (tooling, culture, incentives) and argue where the tipping point might be (AI-generated proofs, regulatory pressure, LLMs that can write Lean/Coq).
+
+10. **The Elixir Thesis: Why the BEAM Still Matters** — The BEAM's model (lightweight processes, fault tolerance, hot code reloading) may be more relevant than ever in a world of distributed AI agents that need to be fault-tolerant and observable.
+
+## Philosophy/Culture
+
+11. **Legibility Kills What It Measures** — James Scott's *Seeing Like a State* argued that legibility destroys tacit knowledge. AI makes everything legible: code, taste, relationships, strategy. What happens to the things that only worked because they were illegible?
+
+12. **The Competence Crisis Is a Selection Crisis** — Institutions select for compliance and credential rather than competence. AI accelerates this by making mediocre output "good enough." But the tail risk of incompetence is fat-tailed. Connects ergodicity/fat-tails thinking to institutional decay.
+
+## Bridging Multiple Threads
+
+13. **Ergodicity Beyond Finance** — Ergodicity applies to careers (one bad year can end you), to institutions (one crisis reveals fragility), to AI strategy (one misalignment event). The same Jensen's inequality logic applies wherever outcomes compound and ruin is absorbing.
+
+14. **Antifragile Software** — Most software is fragile or at best robust. What would genuinely antifragile software look like? Erlang/BEAM's "let it crash," chaos engineering, property-based testing, and formal verification are all partial answers. Unify them under the same concavity/convexity framework from the Leptokurtic series.
+
 ## License
 
 Copyright to Federico Carrone, with a BSD-3-Clause, see the `LICENSE.md` file to
