@@ -84,6 +84,8 @@ $$\mathbb{E}[\ln(1+R)] \leq \ln(1 + \mathbb{E}[R])$$
 
 Here $R$ means the return in one period. If you gain 10%, then $R = 0.10$. If you lose 20%, then $R = -0.20$. The expression $1+R$ is your **wealth factor**, the number your money gets multiplied by over that period.
 
+This expression only makes sense when $1+R > 0$. Returns below $-100\%$ are outside the model because they correspond to ruin.
+
 The left side is the average log-growth rate, which is what determines long-run compounding. The right side is the log of one plus the average return. The inequality is strict whenever returns vary. If returns were perfectly constant, the two sides would be the same. Variability is what creates the gap.
 
 That distinction matters. The Jensen gap is the general geometric fact. **Variance drag** is the second-order approximation to that fact when returns are not too large.
@@ -103,6 +105,8 @@ $$G \approx \mu - \frac{\sigma^2}{2}$$
 Here $\mu$ is the arithmetic mean return, $\sigma^2$ is the variance of returns, and $G$ is the approximate geometric growth rate. So the geometric growth rate is approximately equal to the arithmetic mean $\mu$ minus half the variance. **Variance drag is literally the second-order term in the Taylor expansion of a concave function.**
 
 This is Jensen's inequality showing up in a form that is easy to compute. Because the logarithm is concave, variance lowers expected log-return. A portfolio with $\mu = 10\%$ and $\sigma = 20\%$ has geometric growth of approximately $8\%$, which means a 2% annual drag from volatility alone.
+
+In continuous-time finance, the same effect appears as the Itô correction term in geometric Brownian motion. That is why expected log-growth sits below arithmetic drift by roughly $\sigma^2/2$ there as well.
 
 ## V. Kelly's Criterion: Optimization Under Concavity
 
@@ -152,7 +156,7 @@ In 2019, physicist Ole Peters published a paper in *Nature Physics* that should 
 
 To understand the force of that critique, it helps to name the benchmark. In 1944, John von Neumann and Oskar Morgenstern formalized **expected utility theory** in *Theory of Games and Economic Behavior*. Their framework asks which action maximizes average utility across possible states of the world. It became the dominant mathematical language of rational choice. The Peters critique is not aimed at a vague intuition. It is aimed at this formal benchmark.
 
-A process is ergodic if the time average equals the ensemble average. If 100 people flip a coin once, the average outcome equals one person flipping a coin 100 times. In ergodic systems, you can replace time with parallel trials.
+A process is ergodic if the time average equals the ensemble average. In ergodic systems, averaging across many parallel realizations gives the same long-run result as following one realization through time.
 
 **Wealth growth is not ergodic.** If 100 people each bet their entire net worth on a fair coin flip, about 50 will be wiped out. If one person bets their entire net worth 100 times, they will be wiped out with certainty. The ensemble average (50% survive) looks fine. The time average (certain ruin) is catastrophic.
 
@@ -182,11 +186,11 @@ The river's average depth is irrelevant. What matters is whether any point along
 
 Mathematically, zero is an **absorbing barrier**. If wealth hits zero, the process stops. You cannot recover. The arithmetic mean ignores this because it averages across paths where you survived and paths where you died. The geometric mean, via the logarithm, assigns infinite negative utility to zero: $\ln(0) = -\infty$.
 
-This is why the Kelly criterion never bets the entire bankroll on any positive-expected-value bet, no matter how good the odds. The logarithm's concavity makes ruin infinitely worse than any potential gain can compensate for.
+This is why log-optimal sizing heavily penalizes strategies that expose you to ruin. The logarithm's concavity makes ruin infinitely worse than any potential gain can compensate for, which is why practical Kelly sizing is always constrained by the possibility of catastrophic loss.
 
 ## VIII. Fat Tails and Higher Moments
 
-The Taylor expansion of $\ln(1+R)$ assumes returns are approximately normal. But financial returns live in **Extremistan** (Taleb's term for domains governed by fat-tailed distributions), where extreme events are far more likely than the normal distribution predicts.
+The Taylor expansion of $\ln(1+R)$ does not assume normality. It is a local expansion that is useful when returns are small enough and the relevant moments exist. But financial returns live in **Extremistan** (Taleb's term for domains governed by fat-tailed distributions), where extreme events are far more likely than the normal distribution predicts.
 
 Benoit Mandelbrot is the foundational figure here. Long before Taleb, Mandelbrot argued that speculative prices do not behave like neat Gaussian variables. They jump, cluster, and produce extreme moves far more often than classical models would suggest. Once that is true, the simple variance-based approximation is no longer enough. The tails start to dominate the economics.
 
@@ -202,7 +206,7 @@ Taking expectations gives
 
 $$\mathbb{E}[\ln(1+R)] = \mathbb{E}[R] - \frac{1}{2}\mathbb{E}[R^2] + \frac{1}{3}\mathbb{E}[R^3] - \frac{1}{4}\mathbb{E}[R^4] + ...$$
 
-This version is more explicit than the shorthand mean-variance formula. The second moment enters with a negative sign, so dispersion hurts growth. The third moment enters with a positive sign, so positive skew helps and negative skew hurts. The fourth raw moment also enters with a negative sign, which means that large extreme moves, whether positive or negative, reduce expected log-growth unless they are offset elsewhere in the distribution. In practice, that means the simple mean-and-variance picture stops being enough once extreme moves become common.
+This version is more explicit than the shorthand mean-variance formula. The second moment enters with a negative sign, so dispersion hurts growth. The third raw moment enters with a positive sign, which is why positive skew tends to help and negative skew tends to hurt. The fourth raw moment also enters with a negative sign, which means that large extreme moves, whether positive or negative, reduce expected log-growth unless they are offset elsewhere in the distribution. In practice, that means the simple mean-and-variance picture stops being enough once extreme moves become common.
 
 Standard option pricing models (Black-Scholes) assume log-normal returns with thin tails. In practice, traders partially correct for this with volatility smiles and skews, but any framework that stays too close to a thin-tailed world will still understate the probability of extreme moves. The exact crash frequency matters less than the broader implication: left-tail events occur materially more often than a naive Gaussian calibration suggests.
 
