@@ -133,47 +133,6 @@ If you want to see the difference numerically, a simple path simulation makes th
 
 The red line is the arithmetic expectation. The blue line is the geometric expectation. The gold line tracks a more typical realized path. The faint gray lines are sample paths. They all start from the same wealth, but the arithmetic average drifts above the path most investors actually live through.
 
-If you want to reproduce the same idea directly, a short TypeScript simulation is enough:
-
-```ts
-const paths = 10_000;
-const steps = 252;
-const mu = 0.10 / steps; // 10% annual drift
-const sigma = 0.20 / Math.sqrt(steps); // 20% annual vol
-
-function randn() {
-  const u1 = Math.random();
-  const u2 = Math.random();
-  return Math.sqrt(-2 * Math.log(u1)) * Math.cos(2 * Math.PI * u2);
-}
-
-const terminalWealths: number[] = [];
-
-for (let p = 0; p < paths; p++) {
-  let wealth = 1;
-  for (let t = 0; t < steps; t++) {
-    const r = mu + sigma * randn();
-    wealth *= 1 + r;
-  }
-  terminalWealths.push(wealth);
-}
-
-const arithmeticMean =
-  terminalWealths.reduce((a, b) => a + b, 0) / terminalWealths.length;
-
-const meanLogGrowth =
-  terminalWealths.reduce((a, w) => a + Math.log(w), 0) / terminalWealths.length;
-
-const sorted = [...terminalWealths].sort((a, b) => a - b);
-const median = sorted[Math.floor(sorted.length / 2)];
-
-console.log({
-  arithmeticMean,
-  geometricMean: Math.exp(meanLogGrowth),
-  median,
-});
-```
-
 The exact numbers vary by run, but the pattern is stable: arithmetic averages look better than geometric ones, and median terminal wealth typically sits below the arithmetic mean because compounding punishes volatility path by path.
 
 ## V. Kelly's Criterion: Optimization Under Concavity
