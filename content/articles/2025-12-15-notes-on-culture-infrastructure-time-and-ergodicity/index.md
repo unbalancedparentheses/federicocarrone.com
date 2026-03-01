@@ -91,5 +91,3 @@ Both absorb volatility and convert continuity into capability. Operational histo
 Ergodic Group is organized around this understanding. Time is treated as an information process. Companies are built or acquired primarily within one domain. Advantage is created by connecting them so that learning, standards, and constraints transfer across domains rather than remaining isolated.
 
 This understanding shapes operation. Loop integrity is maintained across transitions. Formation is allowed to occur in lived time rather than being forced into measured time. Attention concentrates on domains where repetition produces compounding advantage and where connection strengthens performance.
-
-Those domains win with time.
