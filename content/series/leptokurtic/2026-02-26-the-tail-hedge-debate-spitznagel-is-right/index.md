@@ -143,13 +143,55 @@ The public debate has been contentious. [Taleb and Asness clashed publicly in Ma
 
 ## Results
 
-All tests use deep OTM puts (delta $-0.10$ to $-0.02$, 90 to 180 days to expiration, monthly roll) on real SPY options data from 2008 to 2025.
+All tests use deep OTM puts (delta $-0.10$ to $-0.02$, 90 to 180 days to expiration, monthly roll) on real SPY options data.
 
 A note on terminology: **"deep OTM"** means the put's strike price is far below the current market price. A put with delta $-0.02$ has roughly a 2% chance of ending up profitable. These puts are very cheap, but when the market crashes, they can multiply in value 10x to 50x.
 
-### No-leverage framing: sell stocks to fund puts
+### The calm-period test: 2012-2018
 
-With deep OTM puts (delta $-0.10$ to $-0.02$):
+Before showing 17 years of data that include three major crashes, we start with the hardest test for the strategy: the **calmest 7-year stretch in our sample**. From 2012 to 2018, no correction exceeded -19.3%. There was no GFC, no COVID. If tail hedging only works because of once-in-a-decade crashes, it should bleed money here.
+
+**Spitznagel framing** (100% stocks, puts on top) during 2012-2018:
+
+| Config | Annual Return | vs SPY | Max Drawdown | Vol | Sharpe |
+|--------|:------------:|:------:|:------------:|:---:|:------:|
+| 100% SPY (baseline) | +12.35% | | -19.3% | 12.9% | 0.960 |
+| + 0.5% deep OTM puts | +16.30% | +3.95% | -22.0% | 16.4% | 0.993 |
+| + 1.0% deep OTM puts | +20.34% | +7.99% | -25.2% | 22.0% | 0.926 |
+| + 3.3% deep OTM puts | +40.11% | +27.76% | -65.5% | 69.9% | 0.574 |
+
+**No-leverage framing** (reduce equity to fund puts) during 2012-2018:
+
+| Config | Annual Return | vs SPY | Max Drawdown | Vol | Sharpe |
+|--------|:------------:|:------:|:------------:|:---:|:------:|
+| 100% SPY (baseline) | +12.35% | | -19.3% | 12.9% | 0.960 |
+| 99.5% SPY + 0.5% puts | +12.71% | +0.36% | -15.4% | 11.1% | 1.145 |
+| 99% SPY + 1% puts | +13.03% | +0.68% | -11.9% | 10.1% | 1.289 |
+| 96.7% SPY + 3.3% puts | +14.12% | +1.77% | -16.2% | 15.1% | 0.934 |
+
+Year-by-year for the 0.5% Spitznagel configuration:
+
+| Year | SPY | Strategy | Excess |
+|------|:---:|:--------:|:------:|
+| 2012 | +14.17% | +17.40% | +3.23% |
+| 2013 | +29.00% | +32.31% | +3.31% |
+| 2014 | +14.56% | +18.11% | +3.55% |
+| 2015 | +1.31% | +7.91% | +6.60% |
+| 2016 | +13.59% | +16.70% | +3.11% |
+| 2017 | +20.78% | +24.12% | +3.34% |
+| 2018 | -5.24% | -1.70% | +3.53% |
+
+The 0.5% Spitznagel config beat SPY in **every single year**. The excess is not coming from once-in-a-decade crashes. Moderate corrections, like the -12% dip in 2015 and the -19% drop in late 2018, are enough to generate meaningful deep OTM put payoffs that more than cover the annual premium. 2015 is the clearest example: SPY returned just +1.31%, but the put allocation gained +6.60% excess, almost entirely from the August correction.
+
+In the no-leverage framing, the premium drag at 0.5% is nearly invisible: +0.36% excess over 7 years. The puts basically paid for themselves even without a major crash.
+
+The danger at high budgets is also clear. At 3.3% in the Spitznagel framing, the strategy's max drawdown reaches -65.5%, worse than any actual market decline in the period. This does not mean the market fell that much. It means the strategy gave back a large portion of its own prior gains as repeated premium bleed pulled it down from a higher peak. At that budget, the puts themselves become the source of volatility: 3.3% of portfolio value expires worthless most months, creating wild swings. This is the strongest argument for small budgets.
+
+With the calm period as baseline, we now turn to the full 2008-2025 sample.
+
+### No-leverage framing: sell stocks to fund puts (2008-2025)
+
+The full 17-year sample includes the 2008 GFC, the 2020 COVID crash, and the 2022 bear market. With deep OTM puts (delta $-0.10$ to $-0.02$):
 
 | Config | Annual Return | Excess vs SPY | Max Drawdown |
 |--------|:------------:|:-------------:|:------------:|
@@ -163,7 +205,7 @@ Every configuration outperforms SPY. Even in the no-leverage framing, deep OTM p
 
 This contradicts AQR's published findings because their tests used **near-ATM puts** (roughly 5% OTM, delta $\approx -0.35$). Near-ATM puts cost far more per unit of tail protection: their higher delta means larger premium, faster theta decay, and less convexity. The put selection — not just the framing — is the key variable AQR's critique overlooked. Spitznagel's overlay framing still dominates (see below), because it preserves full equity exposure. But AQR's conclusion that no-leverage puts "always lose" does not hold when the puts are deep OTM.
 
-### Spitznagel framing: 100% stocks plus puts on top
+### Spitznagel framing: 100% stocks plus puts on top (2008-2025)
 
 | Config | Annual Return | Excess vs SPY | Max Drawdown |
 |--------|:------------:|:-------------:|:------------:|
@@ -232,9 +274,9 @@ Sharpe treats upside and downside volatility equally. But upside volatility is w
 
 More put budget is not always better. At low levels, puts reduce portfolio variance by truncating the left tail. Vol drops from 20.0% (SPY alone) to a minimum of 16.7% at the 1.0% budget. But beyond that, the puts themselves become a source of variance. Their payoffs are lumpy: zero most months, 20-50x during crashes. At 3.3% budget, annualized volatility rises back to 22.7%, *higher* than unhedged SPY.
 
-The Sharpe ratio still increases monotonically in our sample because 2008, 2020, and 2022 were large enough crashes that the put payoffs overwhelmed the premium drag at every budget level. But this is 17 years with three major crashes. In a longer or calmer sample, high budgets would suffer. At 3.3%, you spend 3.3% of portfolio per year in premium. Over a quiet decade, that is 33% of cumulative drag before any crash pays off. At 0.5%, the cumulative drag is only 5% — easily recovered by a single moderate crash.
+The Sharpe ratio still increases monotonically in our sample because 2008, 2020, and 2022 were large enough crashes that the put payoffs overwhelmed the premium drag at every budget level. But the full-period Sharpe at 3.3% is misleading. The calm-period test (2012-2018, one of the calmest stretches in our sample) reveals the problem: at 3.3%, the Sharpe drops to 0.574, well below unhedged SPY's 0.960, and the strategy's max drawdown reaches -65.5% as repeated premium bleed pulls it down from its own prior peak. At 0.5%, the strategy still beats SPY on Sharpe (0.993 vs 0.960) even during these calm years. At 3.3%, you spend 3.3% of portfolio per year in premium. Over a quiet decade, that is 33% of cumulative drag before any crash pays off. At 0.5%, the cumulative drag is only 5% — easily recovered by a single moderate correction.
 
-This is why we recommend 0.5% as the default rather than the "optimal" 3.3%. The 0.5% budget sits in the sweet spot where the variance reduction from tail truncation exceeds the variance added by the put payoffs, and the annual premium cost is small enough to survive long calm stretches.
+This is why we recommend 0.5% as the default rather than the "optimal" 3.3%. The 0.5% budget sits in the sweet spot where the variance reduction from tail truncation exceeds the variance added by the put payoffs, and the annual premium cost is small enough to outperform even in the calmest markets.
 
 ## Why it works: convexity, not leverage
 
@@ -333,7 +375,9 @@ We tested this directly. We split the data in half and ran the same default conf
 
 The strategy beats SPY in both halves. The first half contains the GFC (the largest crash in the sample). The second half contains COVID and the 2022 bear market. The excess return is positive in both periods, which means the result is not driven by a single event.
 
-The strongest argument for overfitting remains that the entire edge comes from three crashes. If those crashes had been 20% milder, or if the next 17 years produce no drawdown worse than 25%, the strategy may underperform. What we can say is that the strategy is robust to parameter choice and survives an out-of-sample split, but this is still limited evidence rather than a definitive long-horizon proof.
+The strongest argument for overfitting remains that the entire edge comes from three crashes. If those crashes had been 20% milder, or if the next 17 years produce no drawdown worse than 25%, the strategy may underperform. The calm-period test (2012-2018) directly addresses this. These were among the calmest years in S&P 500 history — no correction exceeded -19.3%. Yet Spitznagel 0.5% still beat SPY on both raw return (+3.95%/yr excess) and Sharpe (0.993 vs 0.960), and did so in every single calendar year. Moderate corrections of -12% to -19% were enough to generate meaningful deep OTM put payoffs that more than covered the premium. The strategy does not need once-in-a-decade crashes.
+
+What we can say is that the strategy is robust to parameter choice, survives an out-of-sample split, and outperforms SPY even during the calmest 7-year window in our data at the recommended 0.5% budget.
 
 ## Limitations and open questions
 
