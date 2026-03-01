@@ -1,6 +1,6 @@
 +++
-title = "Zero-knowledge proofs and cheap verification"
-slug = "zero-knowledge-proofs-and-cheap-verification"
+title = "Transforming the Future with Zero-Knowledge Proofs, Fully Homomorphic Encryption and new Distributed Systems algorithms"
+slug = "transforming-the-future-with-zero-knowledge-proofs-fully-homomorphic-encryption-and-new-distributed-systems-algorithms"
 date = "2023-04-13"
 description = "The proving-verification asymmetry in zero-knowledge proofs is what makes them economically meaningful: proving is expensive, verification is cheap, and that gap changes what systems can be built without trust."
 [taxonomies]
