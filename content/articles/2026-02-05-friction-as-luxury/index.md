@@ -73,6 +73,6 @@ That assumption is doing a lot of work.
 
 The atrophying of desire is not some distant hypothetical. You can already see smaller versions of it in what weaker technologies have done to culture. What AGI does to human psychology is not separate from what it does to human politics. It comes first. A population that has lost the capacity to want things at a distance, to stay oriented toward a difficult future, and to find meaning in effort and incompleteness has lost something essential to self-government.
 
-The scarcity that matters most in a post AGI world won't be compute or energy. It will be desire itself. The capacity to want something deeply enough, and for long enough, that the wanting shapes who you are.
+The scarcity that matters most in a post AGI world won't be compute or energy. It will be the capacity to want something deeply enough, and for long enough, that the wanting shapes who you are.
 
 If desire is the last scarcity, then slowness, difficulty, and incompleteness aren't obstacles to overcome. They're the conditions of a life worth living.
