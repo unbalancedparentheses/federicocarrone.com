@@ -2,7 +2,7 @@
 title = "The Tail Hedge Debate: Spitznagel Is Right, AQR Is Answering the Wrong Question"
 slug = "the-tail-hedge-debate-spitznagel-is-right"
 date = "2026-02-26"
-description = "We tested Spitznagel's tail hedging strategy and AQR's critique with 17 years of real SPY options data. AQR is correct about self-funded protective puts, but that is not the portfolio Spitznagel and Universa describe. The externally funded deep OTM put overlay wins on every metric in our sample. Biweekly rebalancing is the practical default (Sharpe 1.1); weekly pushes the backtest Sharpe to 2.0 but should be read as an upper bound. Macro signals are useless for timing."
+description = "We tested Spitznagel's tail hedging strategy and AQR's critique with 17 years of real SPY options data. AQR is correct about self-funded protective puts, but that is not the portfolio Spitznagel and Universa describe. The externally funded deep OTM put overlay wins on every metric in our sample. Biweekly rebalancing is the practical default (Sharpe 1.3); weekly pushes the backtest Sharpe to 2.2 but should be read as an upper bound. Macro signals are useless for timing."
 [taxonomies]
 keywords=["options", "tail hedging", "Spitznagel", "AQR", "volatility", "SPY", "backtesting"]
 [extra]
@@ -184,22 +184,22 @@ Both types of puts work. Deep OTM puts produce more hedge per dollar spent becau
 
 ### Convexity breakdown
 
-The following table shows the full picture. **Sharpe ratio** measures risk-adjusted return: $\text{Sharpe} = \frac{R\_\text{portfolio} - R\_\text{risk-free}}{\sigma\_\text{portfolio}}$. A higher Sharpe means more return per unit of risk. The risk-free rate is set to 4%.
+The following table shows the full picture. **Sharpe ratio** measures risk-adjusted return: $\text{Sharpe} = \frac{R\_\text{portfolio}}{\sigma\_\text{portfolio}}$. A higher Sharpe means more return per unit of risk. All Sharpe ratios use a risk-free rate of 0%.
 
 | Strategy | Premium %/yr | Annual % | Excess % | Return per 1% Premium | Max DD % | Vol % | Sharpe |
 |----------|:----------:|:--------:|:--------:|:-------------------:|:--------:|:-----:|:------:|
-| 100% SPY (baseline) | 0.00 | 11.05 | +0.00 | | -51.9 | 20.0 | 0.353 |
-| + 0.05% deep OTM | 0.05 | 11.53 | +0.49 | 9.8 | -51.8 | 19.7 | 0.382 |
-| + 0.1% deep OTM | 0.10 | 12.05 | +1.00 | 10.0 | -51.2 | 19.4 | 0.414 |
-| + 0.2% deep OTM | 0.20 | 13.02 | +1.98 | 9.9 | -50.0 | 19.0 | 0.476 |
-| + 0.5% deep OTM | 0.50 | 16.02 | +4.97 | 9.9 | -47.1 | 17.8 | 0.676 |
-| + 1.0% deep OTM | 1.00 | 21.08 | +10.03 | 10.0 | -42.4 | 16.7 | 1.020 |
-| + 2.0% deep OTM | 2.00 | 31.73 | +20.69 | 10.3 | -32.0 | 17.7 | 1.565 |
-| + 3.3% deep OTM | 3.30 | 46.60 | +35.55 | 10.8 | -29.2 | 22.7 | 1.879 |
+| 100% SPY (baseline) | 0.00 | 11.05 | +0.00 | | -51.9 | 20.0 | 0.556 |
+| + 0.05% deep OTM | 0.05 | 11.53 | +0.49 | 9.8 | -51.8 | 19.7 | 0.585 |
+| + 0.1% deep OTM | 0.10 | 12.05 | +1.00 | 10.0 | -51.2 | 19.4 | 0.620 |
+| + 0.2% deep OTM | 0.20 | 13.02 | +1.98 | 9.9 | -50.0 | 19.0 | 0.687 |
+| + 0.5% deep OTM | 0.50 | 16.02 | +4.97 | 9.9 | -47.1 | 17.8 | 0.901 |
+| + 1.0% deep OTM | 1.00 | 21.08 | +10.03 | 10.0 | -42.4 | 16.7 | 1.259 |
+| + 2.0% deep OTM | 2.00 | 31.73 | +20.69 | 10.3 | -32.0 | 17.7 | 1.790 |
+| + 3.3% deep OTM | 3.30 | 46.60 | +35.55 | 10.8 | -29.2 | 22.7 | 2.056 |
 
 Two things stand out. First, in this gross backtest, the return per 1% of annual put premium is roughly **10x** across all budget levels. Each 1% of annual premium spent on deep OTM puts generates about 10% of excess return. This ratio is stable across budget levels, which means the convexity of the puts is consistent. It is not an artifact of a single configuration. Transaction costs and bid-ask spreads would reduce this ratio in live trading, but would need to consume the majority of the premium to eliminate the effect.
 
-Second, the Sharpe ratio increases monotonically from 0.353 (SPY alone) to 1.879 (3.3% budget). The strategy improves risk-adjusted returns at every level, not just raw returns. At 0.5% budget, the Sharpe is 0.676 versus 0.353 for unhedged SPY.
+Second, the Sharpe ratio increases monotonically from 0.556 (SPY alone) to 2.056 (3.3% budget). The strategy improves risk-adjusted returns at every level, not just raw returns. At 0.5% budget, the Sharpe is 0.901 versus 0.556 for unhedged SPY.
 
 ## Why it works: convexity, not leverage
 
