@@ -2,7 +2,7 @@
 title = "The Tail Hedge Debate: Spitznagel Is Right, AQR Is Answering the Wrong Question"
 slug = "the-tail-hedge-debate-spitznagel-is-right"
 date = "2026-02-26"
-description = "We tested Spitznagel's tail hedging strategy and AQR's critique with 17 years of real SPY options data. AQR's published tests use near-ATM puts in a self-funded framing — two differences from the portfolio Spitznagel and Universa actually describe. Deep OTM puts beat SPY in both framings; the externally funded overlay wins by the widest margin. Biweekly rebalancing is the practical default (Sharpe 1.3); weekly pushes the backtest Sharpe to 2.2 but should be read as an upper bound. Macro signals are useless for timing."
+description = "We tested Spitznagel's tail hedging strategy and AQR's critique with 17 years of real SPY options data. AQR's published tests use near-ATM puts in a no-leverage framing — two differences from the portfolio Spitznagel and Universa actually describe. Deep OTM puts beat SPY in both framings; the externally funded overlay wins by the widest margin. Biweekly rebalancing is the practical default (Sharpe 1.3); weekly pushes the backtest Sharpe to 2.2 but should be read as an upper bound. Macro signals are useless for timing."
 [taxonomies]
 keywords=["options", "tail hedging", "Spitznagel", "AQR", "volatility", "SPY", "backtesting"]
 [extra]
@@ -20,7 +20,7 @@ There are two sides. AQR Capital Management published ["Chasing Your Own Tail (R
 
 We tested both claims with [our open-source options backtester](https://github.com/lambdaclass/options_portfolio_backtester) on 17 years of real SPY options data (2008 to 2025), covering three crashes: the 2008 financial crisis, COVID, and the 2022 bear market.
 
-Spitznagel is right about the strategy he actually proposes. AQR's published critique uses near-ATM puts and a self-funded framing — neither of which matches the portfolio Spitznagel and Universa describe. When we test deep OTM puts, even the self-funded AQR framing beats SPY. Spitznagel's externally funded overlay still wins by a wider margin.
+Spitznagel is right about the strategy he actually proposes. AQR's published critique uses near-ATM puts and a no-leverage framing — neither of which matches the portfolio Spitznagel and Universa describe. When we test deep OTM puts, even the no-leverage framing beats SPY. Spitznagel's externally funded overlay still wins by a wider margin.
 
 <!-- more -->
 
@@ -119,7 +119,7 @@ At $w = 1\%$: you hold 99% in stocks, 1% in puts. Total portfolio: 100%.
 
 AQR's argument seems intuitive: you are taking money out of your best asset (stocks, which go up on average) and putting it into an asset with negative expected return (puts, which expire worthless most of the time). But there is a second, less obvious difference: AQR's published tests use **near-the-money puts** (roughly 5% out of the money, delta around $-0.35$). These puts are expensive per dollar of notional protection because they have high theta decay and low convexity. [Israelov (2019)](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=2934538) confirmed this: his "Pathetic Protection" paper tests puts in exactly this delta range and finds negative returns.
 
-When we run the self-funded framing with **deep OTM puts** (delta $-0.10$ to $-0.02$, the strikes Spitznagel actually uses), the results reverse: every configuration beats SPY, as shown in the results below. The framing matters, but **put selection matters more**.
+When we run the no-leverage framing with **deep OTM puts** (delta $-0.10$ to $-0.02$, the strikes Spitznagel actually uses), the results reverse: every configuration beats SPY, as shown in the results below. The framing matters, but **put selection matters more**.
 
 ### What Spitznagel actually does
 
@@ -137,7 +137,7 @@ A put overlay works differently. It is **asymmetric**:
 
 This asymmetry happens because a deep OTM put's sensitivity to the market (its **delta**, $\Delta$) increases as prices fall. Delta measures how much the put's price changes per 1-dollar change in the stock. A deep OTM put starts with a delta near zero (barely reacts to market moves). As the market drops and the put moves closer to being "in the money," delta approaches $-1.0$ (moves dollar-for-dollar with the stock). A small position becomes a large hedge exactly when you need it.
 
-AQR's published analysis differs from Spitznagel's on two dimensions: the framing (self-funded vs externally funded) and the put selection (near-ATM vs deep OTM). As we show below, both differences matter, but the put selection is the larger driver. Even in AQR's self-funded framing, deep OTM puts beat SPY in our sample.
+AQR's published analysis differs from Spitznagel's on two dimensions: the framing (no-leverage vs leveraged overlay) and the put selection (near-ATM vs deep OTM). As we show below, both differences matter, but the put selection is the larger driver. Even in the no-leverage framing, deep OTM puts beat SPY in our sample.
 
 The public debate has been contentious. [Taleb and Asness clashed publicly in May 2020](https://www.bloomberg.com/news/articles/2020-05-21/taleb-spars-with-asness-on-twitter-over-tail-risk-hedges) over whether Universa's March 2020 returns proved the strategy works. [Aaron Brown (ex-AQR) wrote in Bloomberg](https://www.bloomberg.com/opinion/articles/2023-04-06/universa-s-3-126-black-swan-return-is-legit-but-with-an-asterisk) that Universa's percentage returns are "legit but with an asterisk" — the 3,612% is on the put allocation, not the total portfolio. [CalPERS' then-CIO Ben Meng argued](https://www.bloomberg.com/news/articles/2020-04-17/calpers-cio-says-his-hedges-worked-better-than-tail-risk-funds) that their alternative hedges outperformed tail-risk funds. These disagreements often reduce to framing: what denominator you use, and whether you funded the puts by selling stocks. AQR's follow-up work — [Israelov (2017)](https://www.aqr.com/Insights/Research/White-Papers/Pathetic-Protection-The-Elusive-Benefits-of-Protective-Puts) and [Hurst, Ooi, and Pedersen (2017)](https://www.aqr.com/insights/research/white-papers/tail-risk-hedging-contrasting-put-and-trend-strategies) — continues to test ATM or near-the-money puts in the sell-stocks-to-fund-puts framing. Neither paper tests the deep OTM overlay that Spitznagel actually runs.
 
@@ -147,7 +147,7 @@ All tests use deep OTM puts (delta $-0.10$ to $-0.02$, 90 to 180 days to expirat
 
 A note on terminology: **"deep OTM"** means the put's strike price is far below the current market price. A put with delta $-0.02$ has roughly a 2% chance of ending up profitable. These puts are very cheap, but when the market crashes, they can multiply in value 10x to 50x.
 
-### AQR framing: sell stocks to fund puts
+### No-leverage framing: sell stocks to fund puts
 
 With deep OTM puts (delta $-0.10$ to $-0.02$):
 
@@ -159,9 +159,9 @@ With deep OTM puts (delta $-0.10$ to $-0.02$):
 | 99% SPY + 1% deep OTM | +14.11% | +3.07% | -43.1% |
 | 96.7% SPY + 3.3% deep OTM | +20.74% | +9.69% | -30.0% |
 
-Every configuration outperforms SPY. Even in the self-funded framing, deep OTM puts more than compensate for the reduced equity exposure. At 3.3%, annual returns reach +20.74% with a max drawdown of -30.0% versus -51.9% for unhedged SPY.
+Every configuration outperforms SPY. Even in the no-leverage framing, deep OTM puts more than compensate for the reduced equity exposure. At 3.3%, annual returns reach +20.74% with a max drawdown of -30.0% versus -51.9% for unhedged SPY.
 
-This contradicts AQR's published findings because their tests used **near-ATM puts** (roughly 5% OTM, delta $\approx -0.35$). Near-ATM puts cost far more per unit of tail protection: their higher delta means larger premium, faster theta decay, and less convexity. The put selection — not just the framing — is the key variable AQR's critique overlooked. Spitznagel's overlay framing still dominates (see below), because it preserves full equity exposure. But AQR's conclusion that self-funded puts "always lose" does not hold when the puts are deep OTM.
+This contradicts AQR's published findings because their tests used **near-ATM puts** (roughly 5% OTM, delta $\approx -0.35$). Near-ATM puts cost far more per unit of tail protection: their higher delta means larger premium, faster theta decay, and less convexity. The put selection — not just the framing — is the key variable AQR's critique overlooked. Spitznagel's overlay framing still dominates (see below), because it preserves full equity exposure. But AQR's conclusion that no-leverage puts "always lose" does not hold when the puts are deep OTM.
 
 ### Spitznagel framing: 100% stocks plus puts on top
 
@@ -339,7 +339,7 @@ The strongest argument for overfitting remains that the entire edge comes from t
 
 **Capacity and execution.** Deep OTM puts have limited liquidity, especially during stress. Bid-ask spreads on SPY puts with delta below $-0.05$ can exceed 20% of the mid price. During the March 2020 crash, some deep OTM strikes had no bids at all for hours. A strategy that works at \$10M may not scale to \$10B. Universa manages this by trading across multiple markets and maintaining dealer relationships, but capacity constraints are real.
 
-**Financing source.** Where the put budget comes from matters. Our backtest treats it as an external cost. In practice, the premium could come from reducing equity exposure (AQR framing), from a separate cash allocation, or from an institutional budget line. The choice affects both the portfolio math and the behavioral likelihood of maintaining the strategy through long bleed periods.
+**Financing source.** Where the put budget comes from matters. Our backtest treats it as an external cost. In practice, the premium could come from reducing equity exposure (no-leverage framing), from a separate cash allocation, or from an institutional budget line. The choice affects both the portfolio math and the behavioral likelihood of maintaining the strategy through long bleed periods.
 
 **Tax and turnover.** Monthly rolling generates 12 short-term capital loss events per year. In taxable accounts, the interaction between put losses, put gains during crashes, and equity capital gains creates complex tax consequences. This drag is absent from our backtest.
 
@@ -385,7 +385,7 @@ Testing these alternatives requires different data (CME futures and options, CDS
 
 Our backtester uses monthly rebalancing: buy the lowest-premium deep OTM put available within the target delta and expiration range. This is a simple, mechanical strategy.
 
-**Funding assumption**: the put budget is treated as an external, fixed annual premium (e.g., 0.5% of portfolio value) rather than being funded by selling SPY. This is the key distinction from AQR's setup. The fair benchmark is not plain SPY alone but SPY plus the same external capital source without the puts (e.g., SPY + 0.5% in cash). Since the premium is small and cash earns the risk-free rate, the benchmark difference is minor (roughly 0.02% per year at 0.5% budget and a 4% cash rate), but the framing matters: the outperformance comes from the convexity of the puts, not from deploying more total capital. If you instead fund the put budget by reducing SPY, you recover the AQR framing. Returns are lower than the overlay framing because you hold less equity, but deep OTM puts still outperform SPY in both framings in our sample.
+**Funding assumption**: the put budget is treated as an external, fixed annual premium (e.g., 0.5% of portfolio value) rather than being funded by selling SPY. This is the key distinction from AQR's setup. The fair benchmark is not plain SPY alone but SPY plus the same external capital source without the puts (e.g., SPY + 0.5% in cash). Since the premium is small and cash earns the risk-free rate, the benchmark difference is minor (roughly 0.02% per year at 0.5% budget and a 4% cash rate), but the framing matters: the outperformance comes from the convexity of the puts, not from deploying more total capital. If you instead fund the put budget by reducing SPY, you recover the no-leverage framing. Returns are lower than the overlay framing because you hold less equity, but deep OTM puts still outperform SPY in both framings in our sample.
 
 **Methodology note**: no attempt is made to optimize timing; the strategy is purely rules-based. Real-world frictions (bid/ask spreads, slippage, and taxes) would reduce headline returns but should not remove the convexity effect.
 
