@@ -61,7 +61,7 @@ Sometimes the answer is plainly positive. The senior engineer's instinct gets en
 
 But I do not think the risk is distributed evenly. In medicine, debugging, or rote analysis, making hidden expertise more available may be an unambiguous gain. In craft, judgment, taste, and long-horizon strategy, the trade may be harsher. Some of that knowledge was tacit for a harder reason. The master's sense for a joint is not a rule waiting to be extracted. It is the residue of ten thousand joints, each slightly different, each teaching something that words cannot capture. Replace this with an algorithm and you get something that looks similar but behaves differently at the edges, which is exactly where tacit knowledge earns its keep.
 
-Both things are true, but not in equal measure. Some tacit knowledge was just unexploited information, waiting for a sufficiently powerful system to extract it. But some of it was constitutively illegible. It existed only as a pattern in a body, a culture, an institution. Formalizing it does not preserve it. It produces a simplified copy that can fill the same niche for a while while the original slowly loses the conditions that made it possible.
+Both things are true, but not in equal measure. Some tacit knowledge was just unexploited information, waiting for a sufficiently powerful system to extract it. But some of it was constitutively illegible. It existed only as a pattern in a body, a culture, an institution. Formalizing it does not preserve it. It produces a simplified copy that can fill the same niche for a time, but the original slowly loses the conditions that made it possible.
 
 ## VI.
 
@@ -73,4 +73,4 @@ When AI makes the self legible (behavioral prediction, emotional modeling, prefe
 
 The German foresters did not hate the forest. They wanted to optimize it, to bring it under rational control, and for one generation they succeeded by removing everything they could not measure. The forest died because what they removed looked like noise only inside the measurement system they had chosen. Outside that system, it was the forest.
 
-How much of human life has this structure? How much of what we are depends on remaining partially opaque, even to ourselves? The map is about to get very detailed. I am less sure the parts of life it describes will remain intact once they are fully opened to optimization.
+How much of human life has this structure? How much of what we are depends on remaining partially opaque, even to ourselves? The map is about to get very detailed. The territory may not survive the survey.
