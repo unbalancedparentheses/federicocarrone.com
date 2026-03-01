@@ -1,6 +1,5 @@
 +++
 title = "Drafts"
-date = "2026-02-28"
 draft = true
 render = false
 +++
