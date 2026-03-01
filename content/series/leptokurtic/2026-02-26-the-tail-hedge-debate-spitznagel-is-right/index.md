@@ -203,7 +203,7 @@ Second, the Sharpe ratio increases monotonically from 0.556 (SPY alone) to 2.056
 
 ### Beyond Sharpe: downside-focused metrics
 
-Sharpe treats upside and downside volatility equally. But upside volatility is welcome — you don't mind large positive returns. Downside-focused metrics give a clearer picture of how the puts reshape the return distribution:
+Sharpe treats upside and downside volatility equally. But upside volatility is welcome: you don't mind large positive returns. Downside-focused metrics give a clearer picture of how the puts reshape the return distribution:
 
 | Strategy | Sharpe | Sortino | Calmar | Max DD % | Max DD Days | Skew | Kurtosis | Pos Months % |
 |----------|:------:|:-------:|:------:|:--------:|:-----------:|:----:|:--------:|:------------:|
@@ -212,19 +212,19 @@ Sharpe treats upside and downside volatility equally. But upside volatility is w
 | + 1.0% deep OTM | 1.259 | 1.657 | 0.497 | -42.4 | 403 | 0.203 | 12.11 | 70.8 |
 | + 2.0% deep OTM | 1.790 | 2.506 | 0.992 | -32.0 | 227 | 0.691 | 16.79 | 76.9 |
 
-**Sortino ratio** (return divided by downside deviation only) improves more than Sharpe at every level, because the puts specifically reduce *downside* volatility while adding *upside* volatility from crash payoffs. At 0.5% budget, Sortino is 1.150 versus 0.678 for SPY — a 70% improvement, compared to 62% for Sharpe. The puts are doing exactly what they should: reducing bad volatility more than they add total volatility.
+**Sortino ratio** (return divided by downside deviation only) improves more than Sharpe at every level, because the puts specifically reduce *downside* volatility while adding *upside* volatility from crash payoffs. At 0.5% budget, Sortino is 1.150 versus 0.678 for SPY, a 70% improvement, compared to 62% for Sharpe. The puts are doing exactly what they should: reducing bad volatility more than they add total volatility.
 
-**Calmar ratio** (return divided by max drawdown) tells the same story. SPY's Calmar of 0.214 means you earn 0.21% of annual return for every 1% of worst-case drawdown. At 2.0% budget, Calmar reaches 0.992 — nearly 5x better — because the max drawdown shrinks from -51.9% to -32.0% while returns nearly triple.
+**Calmar ratio** (return divided by max drawdown) tells the same story. SPY's Calmar of 0.214 means you earn 0.21% of annual return for every 1% of worst-case drawdown. At 2.0% budget, Calmar reaches 0.992, nearly 5x better, because the max drawdown shrinks from -51.9% to -32.0% while returns nearly triple.
 
 **Max drawdown duration** drops from 834 trading days (over 3 years) for SPY to 227 days (under 1 year) at 2.0% budget. The portfolio recovers from crashes faster because put payoffs during the crash provide capital to compound during the recovery.
 
-**Skewness** shifts from near zero (0.015, roughly symmetric) to positive (0.691 at 2.0%), meaning the puts create a rightward lean in the return distribution — more large positive days than large negative ones. This is the distributional signature of convexity: bounded cost on the left, occasional large payoffs on the right.
+**Skewness** shifts from near zero (0.015, roughly symmetric) to positive (0.691 at 2.0%), meaning the puts create a rightward lean in the return distribution, with more large positive days than large negative ones. This is the distributional signature of convexity: bounded cost on the left, occasional large payoffs on the right.
 
 **Kurtosis** remains high across all configurations (12-17, far above the Gaussian value of 3), confirming that SPY returns have genuinely fat tails. The puts do not eliminate fat tails; they shift which tail is fatter.
 
 ### The diminishing returns of higher budgets
 
-More put budget is not always better. At low levels, puts reduce portfolio variance by truncating the left tail — vol drops from 20.0% (SPY alone) to a minimum of 16.7% at the 1.0% budget. But beyond that, the puts themselves become a source of variance. Their payoffs are lumpy: zero most months, 20-50x during crashes. At 3.3% budget, annualized volatility rises back to 22.7% — *higher* than unhedged SPY.
+More put budget is not always better. At low levels, puts reduce portfolio variance by truncating the left tail. Vol drops from 20.0% (SPY alone) to a minimum of 16.7% at the 1.0% budget. But beyond that, the puts themselves become a source of variance. Their payoffs are lumpy: zero most months, 20-50x during crashes. At 3.3% budget, annualized volatility rises back to 22.7%, *higher* than unhedged SPY.
 
 The Sharpe ratio still increases monotonically in our sample because 2008, 2020, and 2022 were large enough crashes that the put payoffs overwhelmed the premium drag at every budget level. But this is 17 years with three major crashes. In a longer or calmer sample, high budgets would suffer. At 3.3%, you spend 3.3% of portfolio per year in premium. Over a quiet decade, that is 33% of cumulative drag before any crash pays off. At 0.5%, the cumulative drag is only 5% — easily recovered by a single moderate crash.
 
