@@ -289,7 +289,7 @@ The SPY put strategy works, but it may not be optimal. The same Jensen-Kelly log
 
 **Credit:** Investment-grade bonds earn spread, but credit events cluster. CDS protection pays off exponentially when spreads blow out (IG: 50→250bps, HY: 300→2000bps in 2008). The barbell here is: earn IG spread, buy HY CDS protection.
 
-**Commodities:** Oil exhibits extreme asymmetry. It grinds in a $60-80 range, then spikes to $140 (supply shock) or crashes to $20 (demand shock). Deep OTM strangles on crude capture both tails.
+**Commodities:** Oil exhibits extreme asymmetry. It grinds in a \$60-80 range, then spikes to \$140 (supply shock) or crashes to \$20 (demand shock). Deep OTM strangles on crude capture both tails.
 
 The Universa insight is to scan across these markets for wherever tail convexity is cheapest *right now*. Sometimes that's equity vol (2007), sometimes credit (2006), sometimes rates (2019).
 
