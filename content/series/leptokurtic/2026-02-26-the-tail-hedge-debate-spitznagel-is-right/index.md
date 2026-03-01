@@ -18,7 +18,7 @@ Stock markets crash. The S&P 500 price index fell about 57% from October 9, 2007
 
 There are two sides. AQR Capital Management published ["Chasing Your Own Tail (Risk)"](https://www.aqr.com/-/media/AQR/Documents/Insights/White-Papers/AQR-Chasing-Your-Own-Tail-Risk.pdf) ([Nielsen, Villalon, and Berger, 2011](https://www.aqr.com/-/media/AQR/Documents/Insights/White-Papers/AQR-Chasing-Your-Own-Tail-Risk.pdf)). They argue that buying puts systematically costs more than it saves. On the other side, Mark Spitznagel at Universa Investments, where Nassim Taleb is scientific advisor, argues that a small put allocation improves long-term returns ([Spitznagel, 2021](https://www.wiley.com/en-us/Safe+Haven%3A+Investing+for+Financial+Storms-p-9781119401797)). Universa reported a 3,612% gain in March 2020 (via an investor letter, as reported by Bloomberg).[^universa_2020]
 
-We tested both claims with [our open-source options backtester](https://github.com/lambdaclass/options_backtester) on 17 years of real SPY options data (2008 to 2025), covering three crashes: the 2008 financial crisis, COVID, and the 2022 bear market.
+We tested both claims with [our open-source options backtester](https://github.com/lambdaclass/options_portfolio_backtester) on 17 years of real SPY options data (2008 to 2025), covering three crashes: the 2008 financial crisis, COVID, and the 2022 bear market.
 
 Spitznagel is right about the strategy he actually proposes. AQR is right about self-funded protective puts, but that is not the portfolio Spitznagel and Universa say they run.
 
@@ -389,13 +389,13 @@ Universa's actual implementation is more sophisticated. They manage rolls contin
 
 The backtester and all notebooks are open source:
 
-[github.com/lambdaclass/options_backtester](https://github.com/lambdaclass/options_backtester)
+[github.com/lambdaclass/options_portfolio_backtester](https://github.com/lambdaclass/options_portfolio_backtester)
 
-- [spitznagel_case.ipynb](https://github.com/lambdaclass/options_backtester/blob/master/notebooks/spitznagel_case.ipynb): full Spitznagel analysis with both framings, AQR vs Universa comparison, grid search, out-of-sample validation
-- [paper_comparison.ipynb](https://github.com/lambdaclass/options_backtester/blob/master/notebooks/paper_comparison.ipynb): 10 strategies tested against academic claims
-- [findings.ipynb](https://github.com/lambdaclass/options_backtester/blob/master/notebooks/findings.ipynb): allocation sweeps, macro signal evaluation, crash period analysis
-- [volatility_premium.ipynb](https://github.com/lambdaclass/options_backtester/blob/master/notebooks/volatility_premium.ipynb): variance risk premium deep dive
-- [trade_analysis.ipynb](https://github.com/lambdaclass/options_backtester/blob/master/notebooks/trade_analysis.ipynb): per-trade P&L with signal overlays
+- [spitznagel_case.ipynb](https://github.com/lambdaclass/options_portfolio_backtester/blob/master/notebooks/spitznagel_case.ipynb): full Spitznagel analysis with both framings, AQR vs Universa comparison, grid search, out-of-sample validation
+- [paper_comparison.ipynb](https://github.com/lambdaclass/options_portfolio_backtester/blob/master/notebooks/paper_comparison.ipynb): 10 strategies tested against academic claims
+- [findings.ipynb](https://github.com/lambdaclass/options_portfolio_backtester/blob/master/notebooks/findings.ipynb): allocation sweeps, macro signal evaluation, crash period analysis
+- [volatility_premium.ipynb](https://github.com/lambdaclass/options_portfolio_backtester/blob/master/notebooks/volatility_premium.ipynb): variance risk premium deep dive
+- [trade_analysis.ipynb](https://github.com/lambdaclass/options_portfolio_backtester/blob/master/notebooks/trade_analysis.ipynb): per-trade P&L with signal overlays
 
 The performance-critical paths (inventory joins, grid sweeps, filter evaluation) have an optional Rust core via PyO3 and Polars, providing 10-50x speedups. The parallel grid sweep uses Rayon for shared-memory parallelism.
 
@@ -420,7 +420,7 @@ This article is research and educational material only. It is not financial advi
 - Taleb, N. N. (2012). [*Antifragile: Things That Gain from Disorder*](https://en.wikipedia.org/wiki/Antifragile_(book)). Random House.
 - Taleb, N. N. (2020). [*Statistical Consequences of Fat Tails*](https://arxiv.org/abs/2001.10488). STEM Academic Press.
 - Whaley, R. (2002). *Return and Risk of CBOE Buy Write Monthly Index*. J. Derivatives.
-- See [REFERENCES.md](https://github.com/lambdaclass/options_backtester/blob/master/REFERENCES.md) for the full list.
+- See [REFERENCES.md](https://github.com/lambdaclass/options_portfolio_backtester/blob/master/REFERENCES.md) for the full list.
 
 [^sp500_2007_2009]: The S&P 500 closed at 1,565.15 on October 9, 2007 and 676.53 on March 9, 2009, a 56.8% decline on closing prices. The SOA Research Brief Table 3 reports −59%, likely using intraday highs and lows. See [SOA Research Brief (Apr 16, 2020)](https://www.soa.org/globalassets/assets/files/resources/research-report/2020/2020-covid-19-research-brief-04-16.pdf).
 [^sp500_2020]: The same brief notes: "the S&P 500 cratered on March 23, down 34% from its February 19 level." See [SOA Research Brief (Apr 16, 2020)](https://www.soa.org/globalassets/assets/files/resources/research-report/2020/2020-covid-19-research-brief-04-16.pdf).
