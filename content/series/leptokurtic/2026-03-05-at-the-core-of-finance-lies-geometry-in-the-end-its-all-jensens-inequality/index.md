@@ -127,7 +127,13 @@ $$d\ln W_t = \left(\mu - \frac{\sigma^2}{2}\right)dt + \sigma\,dB_t$$
 
 The drift term for **log-wealth** is not $\mu$. It is $\mu - \sigma^2/2$. In other words, the same "variance drag" that appeared above as a local Jensen effect shows up exactly in the canonical continuous-time model of finance.
 
-If you want to see the difference numerically, a simple path simulation is enough:
+If you want to see the difference numerically, a simple path simulation makes the gap visible:
+
+![Illustrative wealth-path simulation showing arithmetic expectation above geometric and median paths](/images/articles/jensen-wealth-paths.svg)
+
+The red line is the arithmetic expectation. The blue line is the geometric expectation. The gold line tracks a more typical realized path. The faint gray lines are sample paths. They all start from the same wealth, but the arithmetic average drifts above the path most investors actually live through.
+
+If you want to reproduce the same idea directly, a short TypeScript simulation is enough:
 
 ```ts
 const paths = 10_000;
