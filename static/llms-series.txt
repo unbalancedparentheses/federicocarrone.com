@@ -1659,7 +1659,7 @@ The Universa insight is to scan across these markets for wherever tail convexity
 
 This article is the theoretical capstone of the previous three pieces in the *Leptokurtic* series. It is the point where the series stops presenting separate facts and starts presenting one unified structure.
 
-The first article, [Twenty Centuries of Financial Data: What 240 Countries and 2,000 Years Reveal](/series/leptokurtic/nine-centuries-of-exchange-rates/), used the [forex-centuries](https://github.com/unbalancedparentheses/forex-centuries) repository to show that fat tails, devaluations, regime shifts, and currency breakages are not modern anomalies. They are the historical baseline. That article established the empirical backdrop: the world is structurally more discontinuous than Gaussian finance admits.
+The first article, [Twenty Centuries of Financial Data: What 240 Countries and 2,000 Years Reveal](/series/leptokurtic/twenty-centuries-of-financial-data/), used the [forex-centuries](https://github.com/unbalancedparentheses/forex-centuries) repository to show that fat tails, devaluations, regime shifts, and currency breakages are not modern anomalies. They are the historical baseline. That article established the empirical backdrop: the world is structurally more discontinuous than Gaussian finance admits.
 
 The second article, [Detecting Crashes with Fat-Tail Statistics](/series/leptokurtic/detecting-crashes-with-fat-tail-statistics/), used the [fatcrash](https://github.com/unbalancedparentheses/fatcrash) repository to test methods drawn from Sornette, Bouchaud, Taleb, and extreme value theory. That article moved from long-run historical evidence to live statistical diagnostics. It showed that crashes are not random noise around a stable mean. They often have detectable precursors, structural signatures, and tail behavior that standard tools miss.
 
@@ -1756,7 +1756,7 @@ URL: https://federicocarrone.com/series/leptokurtic/the-tail-hedge-debate-spitzn
 
 Stock markets crash. The S&P 500 price index fell about 57% from October 9, 2007 to March 9, 2009, and about 34% from February 19, 2020 to March 23, 2020.[^sp500_2007_2009][^sp500_2020] A **put option** is a contract that pays you when the market falls below a certain price (the "strike"). If you hold stocks and also hold puts, the puts can offset some of your losses during a crash. The question is whether the cost of buying puts is worth the protection they provide.
 
-There are two sides. AQR Capital Management, one of the largest hedge funds in the world, published ["Chasing Your Own Tail (Risk)"](https://www.aqr.com/-/media/AQR/Documents/Insights/White-Papers/AQR-Chasing-Your-Own-Tail-Risk.pdf) ([Nielsen, Villalon, and Berger, 2011](https://www.aqr.com/-/media/AQR/Documents/Insights/White-Papers/AQR-Chasing-Your-Own-Tail-Risk.pdf)). They argue that buying puts systematically costs more than it saves. On the other side, Mark Spitznagel at Universa Investments, where Nassim Taleb is scientific advisor, argues that a small put allocation improves long-term returns ([Spitznagel, 2021](https://www.wiley.com/en-us/Safe+Haven%3A+Investing+for+Financial+Storms-p-9781119401797)). Universa reported a 3,612% gain in March 2020 (via an investor letter, as reported by Bloomberg).[^universa_2020]
+There are two sides. AQR Capital Management published ["Chasing Your Own Tail (Risk)"](https://www.aqr.com/-/media/AQR/Documents/Insights/White-Papers/AQR-Chasing-Your-Own-Tail-Risk.pdf) ([Nielsen, Villalon, and Berger, 2011](https://www.aqr.com/-/media/AQR/Documents/Insights/White-Papers/AQR-Chasing-Your-Own-Tail-Risk.pdf)). They argue that buying puts systematically costs more than it saves. On the other side, Mark Spitznagel at Universa Investments, where Nassim Taleb is scientific advisor, argues that a small put allocation improves long-term returns ([Spitznagel, 2021](https://www.wiley.com/en-us/Safe+Haven%3A+Investing+for+Financial+Storms-p-9781119401797)). Universa reported a 3,612% gain in March 2020 (via an investor letter, as reported by Bloomberg).[^universa_2020]
 
 We tested both claims with [our open-source options backtester](https://github.com/lambdaclass/options_backtester) on 17 years of real SPY options data (2008 to 2025), covering three crashes: the 2008 financial crisis, COVID, and the 2022 bear market.
 
@@ -2143,15 +2143,15 @@ This article is research and educational material only. It is not financial advi
 
 *Published: 2026-02-19*
 
-> We built fatcrash, a Rust+Python toolkit with 17 crash detection methods: LPPLS, DFA, EVT, Hill, Kappa, Hurst, GSADF, momentum/reversal, price velocity, and 2 neural network methods. Tested on 96 drawdowns across BTC, SPY, Gold, 23 forex pairs, and equity crises with honest precision/recall/F1 metrics. Plus: which methods transfer to revenue and profit data.
+> We built fatcrash, a Rust+Python toolkit with 15 crash detection methods: LPPLS, DFA, EVT, Hill, Kappa, Hurst, GSADF, momentum/reversal, price velocity, and more. Tested on 96 drawdowns across BTC, SPY, Gold, 23 forex pairs, and equity crises with honest precision/recall/F1 metrics. Plus: which methods transfer to revenue and profit data.
 
 URL: https://federicocarrone.com/series/leptokurtic/detecting-crashes-with-fat-tail-statistics/
 
-Financial markets don't follow normal distributions. That is a claim about frequency, not just theory: it tells you how often catastrophic events happen. Under a Gaussian model, the 2008 financial crisis was a 25-sigma event. Something that should happen once every $10^{135}$ years. It happened on a Tuesday.
+Financial markets don't follow normal distributions. That is a claim about frequency, not just theory: it tells you how often catastrophic events happen. Under a naive Gaussian model, a crisis on the scale of 2008 lands so deep in the tails that standard risk models treat it as effectively impossible. It happened on a Tuesday.
 
 The problem is that we keep using tools designed for thin-tailed worlds. **Value at Risk** (**VaR**) models that assume normality. Risk metrics that treat the 2008 crash as an "outlier" rather than a regular feature of financial returns.
 
-I built [fatcrash](https://github.com/unbalancedparentheses/fatcrash), a Rust+Python toolkit with 17 methods (15 classical + 2 neural network), to test whether fat-tail statistical methods can detect crashes before they happen. The performance-critical math (fitting, simulation, all rolling estimators) runs in Rust via PyO3; the neural network methods use PyTorch; everything else (data, viz, CLI) is Python.
+I built [fatcrash](https://github.com/unbalancedparentheses/fatcrash), a Rust+Python toolkit with 15 classical methods, to test whether fat-tail statistical methods can detect crashes before they happen. The performance-critical math (fitting, simulation, all rolling estimators) runs in Rust via PyO3; everything else (data, viz, CLI) is Python.
 
 <!-- more -->
 
@@ -2167,7 +2167,7 @@ Here is a rough guide to what different values of $\alpha$ mean:
 - $\alpha$ between 2 and 4: **Finite variance but infinite kurtosis.** Kurtosis measures how "peaked" a distribution is and how heavy its tails are. When kurtosis is infinite, sample estimates of it are unstable and misleading. This is where most financial assets live.
 - $\alpha > 4$: **Relatively thin tails.** Still fatter than Gaussian, but manageable with conventional tools.
 
-The 15 classical methods in fatcrash fall into three groups: **bubble detection** (finding the specific price pattern that precedes a crash), **regime detection** (spotting shifts in how the market behaves over time, including momentum reversals and volatility cascades), and **tail estimation** (measuring how fat the tails actually are). The remaining 4 are neural network methods that learn LPPLS-like patterns from data. Let's walk through each group.
+The 15 classical methods in fatcrash fall into three groups: **bubble detection** (finding the specific price pattern that precedes a crash), **regime detection** (spotting shifts in how the market behaves over time, including momentum reversals and volatility cascades), and **tail estimation** (measuring how fat the tails actually are). Let's walk through each group.
 
 ## Bubble detection
 
@@ -2375,7 +2375,7 @@ We tested all methods on 39 drawdowns across three assets (BTC, SPY, Gold). A **
 
 We also test each method on ~150 non-crash windows (50 per asset, sampled at least 180 days from any crash) to measure false positive rates. This gives us precision, recall, and F1 — not just recall.
 
-The table below shows the 13 classical methods that have standalone precision/recall/F1 scores. The 2 neural network methods (M-LNN, P-LNN) are evaluated separately; momentum reversal and price velocity are used as signals in the combined detector rather than standalone detectors.
+The table below shows the 13 classical methods that have standalone precision/recall/F1 scores. Momentum reversal and price velocity are used as signals in the combined detector rather than standalone detectors.
 
 | Method | Precision | Recall | F1 |
 |--------|:---------:|:------:|:--:|
@@ -2439,7 +2439,7 @@ DFA's 82% recall is high but its 22% precision means it also fires in many non-c
 
 ### Combined detector
 
-For the combined detector, signals are grouped into four independent categories: **bubble** (LPPLS, GSADF, plus 2 neural network variants), **tail** (Hill, Pickands, DEH, QQ, Max-to-Sum, Taleb Kappa, Max-Stability Kappa, GPD VaR), **regime** (DFA, Hurst, Spectral, momentum reversal), and **structure** (multiscale agreement across daily, 3-day, and weekly frequencies, LPPLS critical time proximity, and price velocity). When three or more categories independently signal elevated risk, the combined detector applies a +15% bonus to the crash probability.
+For the combined detector, signals are grouped into four independent categories: **bubble** (LPPLS and GSADF), **tail** (Hill, Pickands, DEH, QQ, Max-to-Sum, Taleb Kappa, Max-Stability Kappa, GPD VaR), **regime** (DFA, Hurst, Spectral, momentum reversal), and **structure** (multiscale agreement across daily, 3-day, and weekly frequencies, LPPLS critical time proximity, and price velocity). When three or more categories independently signal elevated risk, the combined detector applies a +15% bonus to the crash probability.
 
 | | Small (<15%) | Medium (15-30%) | Major (>30%) | Overall |
 |--|:---:|:---:|:---:|:---:|
@@ -2615,7 +2615,7 @@ These methods were built for market prices, but most transfer to any time series
 
 **Momentum and velocity** — Partially. Revenue momentum (trailing growth rates) is meaningful for company analysis. A reversal in revenue momentum — strong long-term growth suddenly decelerating — is a classic warning sign. Price velocity (volatility acceleration) is less directly applicable to revenue data, which doesn't exhibit the forced-liquidation cascades it was designed to detect.
 
-**LPPLS and neural network methods (M-LNN, P-LNN)** — No. These model speculative bubble dynamics: herding, log-periodic oscillations, reflexive feedback loops. Revenue doesn't exhibit these patterns. It's driven by real economic activity, not reflexive speculation. Don't apply LPPLS to your quarterly revenue.
+**LPPLS** — No. It models speculative bubble dynamics: herding, log-periodic oscillations, reflexive feedback loops. Revenue doesn't exhibit these patterns. It's driven by real economic activity, not reflexive speculation. Don't apply LPPLS to your quarterly revenue.
 
 ### Practical example
 
@@ -2686,7 +2686,7 @@ This article is for educational and research purposes only. Nothing here constit
 
 > We assembled forex-centuries, an open dataset of exchange rates, gold, silver, interest rates, commodity prices, GDP, sovereign debt, and more — 27 sources spanning 1 CE to 2026, covering 240 countries. Fat tails are universal. Pegged currencies are the most dangerous. Every currency loses against gold.
 
-URL: https://federicocarrone.com/series/leptokurtic/nine-centuries-of-exchange-rates/
+URL: https://federicocarrone.com/series/leptokurtic/twenty-centuries-of-financial-data/
 
 In 1252, Florence minted the gold florin. Within decades it became the dominant trade currency of medieval Europe. Merchants in Bruges, Venice, and Constantinople quoted prices against it. By the 1400s, the florin's dominance had faded, replaced by the Venetian ducat. Then the Spanish real. Then the Dutch guilder. Then sterling. Then the dollar. Each transition involved devaluations, defaults, and crises that ruined anyone holding the wrong currency at the wrong time.
 
@@ -2763,7 +2763,7 @@ All derived exchange rate data uses a consistent quoting convention: foreign cur
 
 ## What fat tails mean
 
-Before diving into the results, a brief primer on the key concepts. If you have read the companion article on [crash detection](/articles/detecting-crashes-with-fat-tail-statistics/), you can skip this section.
+Before diving into the results, a brief primer on the key concepts. If you have read the companion article on [crash detection](/series/leptokurtic/detecting-crashes-with-fat-tail-statistics/), you can skip this section.
 
 ### Log returns
 

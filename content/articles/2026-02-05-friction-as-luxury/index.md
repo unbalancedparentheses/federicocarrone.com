@@ -15,7 +15,7 @@ header_image_alt = "Hunters and their dogs returning through a snow-covered vill
 
 ## The Last Scarcity
 
-Everyone discussing AGI focuses on distribution. Who gets access, who profits, who loses their job, who controls the infrastructure. Those are real problems, but they're not the deepest one.
+Most discussions of AGI focus on distribution: who gets access, who profits, who loses their job, who controls the infrastructure. Those are real problems, but they're not the deepest one.
 
 The deepest problem is what happens to desire. I don't mean ambition or motivation. More specifically: the capacity to want something at a distance, to stay oriented toward something you don't yet have, to find meaning in the space between reaching and arriving. That capacity is more fragile than we think, and more dependent on friction than we've noticed.
 
@@ -33,7 +33,7 @@ This is why anticipation is often richer than arrival. Why the best albums rewar
 
 When this structure breaks down, the clinical term is anhedonia. But there's a subtler version that doesn't involve the absence of pleasure so much as its flattening. People in this condition can be entertained endlessly but never absorbed. They consume without appetite. They move from one stimulating thing to the next not because anything is fulfilling but because sitting with incompleteness has become intolerable.
 
-This is already visible: declining attention spans. The difficulty of sustaining interest in anything that doesn't deliver immediate feedback. People who feel simultaneously overstimulated and bored. They haven't been deprived, they've been saturated.
+You can already see the shape of it in declining attention spans, in the difficulty of sustaining interest in anything that doesn't deliver immediate feedback, in people who feel simultaneously overstimulated and bored. They haven't been deprived, they've been saturated.
 
 This doesn't distribute evenly in society. In environments where discomfort is quickly solved, by money, by services, by endless entertainment, the mind gets less practice holding lack. You can grow up surrounded by abundance and still become poor in one specific way: poor in patience for distance.
 
@@ -67,7 +67,7 @@ These things don't become valuable despite being harder than consuming AI conten
 
 ## VI.
 
-The safety debates, the alignment debates, the job displacement debates. All of this is real. But they share a common assumption: that the humans on the other side will still be capable of deciding what to do with what they've been given, and that political agency and collective imagination will survive intact.
+The safety, alignment, and job-displacement debates are all real. But they share a common assumption: that the humans on the other side will still be capable of deciding what to do with what they've been given, and that political agency and collective imagination will survive intact.
 
 That assumption is doing a lot of work.
 

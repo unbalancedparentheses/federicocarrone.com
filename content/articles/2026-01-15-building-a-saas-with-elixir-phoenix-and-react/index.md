@@ -52,7 +52,7 @@ We use TanStack Query for data fetching, but with caching completely disabled. E
 
 ## Database decisions
 
-PostgreSQL. UUIDs as primary keys instead of auto-incrementing integers. This prevents enumeration attacks, where an attacker discovers they can access `/users/123` and starts systematically trying `/users/124`, `/users/125`, and so on. UUIDs also let us generate identifiers on the client before the record exists in the database.
+PostgreSQL. UUIDs as primary keys instead of auto-incrementing integers. This makes enumeration attacks much harder, because an attacker can't simply guess that `/users/124` follows `/users/123`, though it does not replace proper authorization checks. UUIDs also let us generate identifiers on the client before the record exists in the database.
 
 For multi-tenancy, we use row-level isolation. Every table that holds customer data includes an `org_id` column, and every query filters by it. The alternative is giving each tenant their own database schema. That provides stronger isolation, but migrations have to run once per tenant, connection pools multiply, and cross-tenant queries for admin purposes become complicated. Row-level isolation is simpler and scales well for most SaaS applications.
 

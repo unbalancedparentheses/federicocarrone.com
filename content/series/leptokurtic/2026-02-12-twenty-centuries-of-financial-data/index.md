@@ -1,6 +1,6 @@
 +++
 title = "Twenty Centuries of Financial Data: What 240 Countries and 2,000 Years Reveal"
-slug = "nine-centuries-of-exchange-rates"
+slug = "twenty-centuries-of-financial-data"
 date = "2026-02-12"
 description = "We assembled forex-centuries, an open dataset of exchange rates, gold, silver, interest rates, commodity prices, GDP, sovereign debt, and more — 27 sources spanning 1 CE to 2026, covering 240 countries. Fat tails are universal. Pegged currencies are the most dangerous. Every currency loses against gold."
 [taxonomies]
@@ -83,13 +83,13 @@ I assembled [forex-centuries](https://github.com/unbalancedparentheses/forex-cen
 | [IRR Regimes](https://www.ilzetzki.com/irr-data) | 1940-2021 | De facto exchange rate regime classifications, ~190 countries |
 | [Reinhart-Rogoff](https://carmenreinhart.com/data/) | 1800-2016 | Banking, currency, and debt crisis indices; capital control indicators |
 
-The longest individual exchange rate series is the United States at 526 years (1500-2025). The United Kingdom has 236 years of continuous data (1789-2025). The medieval data covers exchange quotations across Florence, Bruges, Venice, London, and hundreds of other cities across Europe, Byzantium, and North Africa. For GDP per capita, the Maddison Project traces 178 countries back to 1 CE. For interest rates, Schmelzing's dataset provides 707 years of real rates across eight countries. For commodity prices, the Allen-Unger database contains 973 individual series spanning the period when Europe transitioned from medieval to modern market economies.
+The longest individual exchange rate series is the United States at 526 years (1500-2025, inclusive). The United Kingdom has 237 years of continuous data (1789-2025, inclusive). The medieval data covers exchange quotations across Florence, Bruges, Venice, London, and hundreds of other cities across Europe, Byzantium, and North Africa. For GDP per capita, the Maddison Project traces 178 countries back to 1 CE. For interest rates, Schmelzing's dataset provides 707 years of real rates across eight countries. For commodity prices, the Allen-Unger database contains 973 individual series spanning the period when Europe transitioned from medieval to modern market economies.
 
 All derived exchange rate data uses a consistent quoting convention: foreign currency per 1 USD. The build pipeline normalizes, deduplicates, and cross-validates across sources. Where sources overlap, [MeasuringWorth](https://www.measuringworth.com/datasets/exchangeglobal/) takes priority (carefully curated for continuity), then [Clio Infra](https://clio-infra.eu/), then the [Global Macro Database](https://www.globalmacrodata.com/).
 
 ## What fat tails mean
 
-Before diving into the results, a brief primer on the key concepts. If you have read the companion article on [crash detection](/articles/detecting-crashes-with-fat-tail-statistics/), you can skip this section.
+Before diving into the results, a brief primer on the key concepts. If you have read the companion article on [crash detection](/series/leptokurtic/detecting-crashes-with-fat-tail-statistics/), you can skip this section.
 
 ### Log returns
 
