@@ -1,7 +1,7 @@
 +++
 title = "At the Core of Finance Lies Geometry. In the End, It’s All Jensen’s Inequality."
 slug = "at-the-core-of-finance-lies-geometry-in-the-end-its-all-jensens-inequality"
-date = "2026-03-05"
+date = "2026-03-01"
 description = "A 400-year journey through logarithms, Kelly, ergodicity, and tail risk to show why geometry sits at the core of finance and why Jensen's inequality ties the whole story together."
 [taxonomies]
 keywords=["Jensen's inequality", "Kelly criterion", "ergodicity economics", "tail hedging", "logarithms", "Spitznagel", "Taleb", "Peters"]
