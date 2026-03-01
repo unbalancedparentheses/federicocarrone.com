@@ -207,6 +207,8 @@ Adamou's contribution matters here because the joint Peters-Adamou work did not 
 
 The correction is simple: maximize the time-average growth rate. This is exactly Kelly's criterion. The logarithmic utility that Daniel Bernoulli invented to solve the St. Petersburg paradox in 1738 was correct, but economists forgot *why*: it emerges naturally from the non-ergodicity of multiplicative growth.
 
+Jensen's inequality is what makes the two averages different. Because the logarithm is concave, expected log-growth (the time average) is always less than the log of expected growth (the ensemble average). The gap between them is the Jensen gap from Section IV. Non-ergodicity is the reason that gap is not just a mathematical curiosity but a matter of survival: you compound along one path, not across all possible paths.
+
 This also clarifies the limit of mean-variance thinking. Markowitz's framework is useful as a first approximation, but it treats risk as a tradeoff between average return and dispersion in a single period. It does not, by itself, encode the asymmetry of compounding through time or the special importance of ruin.
 
 Paul Samuelson spent years arguing against overextending Kelly logic. His objections were not trivial; they forced the distinction between maximizing expected utility and maximizing long-run growth into the open. Even if one ultimately sides with Kelly and Peters for multiplicative wealth, Samuelson is part of the reason the debate became intellectually sharp.
