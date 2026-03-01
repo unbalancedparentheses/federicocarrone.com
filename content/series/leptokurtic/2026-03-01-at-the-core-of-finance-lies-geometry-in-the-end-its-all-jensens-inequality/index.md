@@ -18,7 +18,7 @@ Never cross a river that is on average four feet deep. This is Nassim Taleb's wa
 
 The deeper reason is that wealth is not naturally an additive object. It is a multiplicative one. Going from \$100 to \$200 and from \$200 to \$400 are different dollar gains, but they are the same proportional move: one doubling. In that sense, finance is fundamentally about ratios and scaling, not absolute differences.
 
-This observation is not just a heuristic. It is a mathematical fact about the geometry of multiplicative processes, processes where wealth compounds, where growth feeds on itself, and where a loss of 50% requires a gain of 100% just to break even. The mathematics that governs survival in these environments was invented 400 years ago to help astronomers multiply large numbers, partially rediscovered in the 18th century by Daniel Bernoulli, formalized again in the 20th century through information theory, and then largely obscured by theories that optimized across hypothetical worlds instead of along a single path through time.
+This multiplicative structure is not just a heuristic. It is a mathematical fact about the geometry of compounding processes, processes where growth feeds on itself and where a loss of 50% requires a gain of 100% just to break even. The mathematics that governs survival in these environments was invented 400 years ago to help astronomers multiply large numbers, partially rediscovered in the 18th century by Daniel Bernoulli, formalized again in the 20th century through information theory, and then largely obscured by theories that optimized across hypothetical worlds instead of along a single path through time.
 
 That is the geometric claim in this essay. Wealth lives in the positive reals under multiplication, while most ordinary intuition lives in the reals under addition. The logarithm is the change of coordinates that lets us move between those two descriptions. Once you make that change, the concavity of the log function tells you exactly what volatility costs.
 
@@ -62,7 +62,7 @@ That result sounds abstract, but it is exactly the bridge this story needs. Napi
 
 A function is **concave** if it bends downward. If you draw a straight line between two points on the curve, that line sits below the curve itself. The logarithm is concave. That simple geometric fact turns out to matter enormously in finance, because wealth compounds.
 
-Another way to say the same thing is that the logarithm is not just a convenient function. It is the map that turns multiplicative wealth dynamics into additive increments you can sum through time. In raw wealth space, returns multiply. In log space, they add. Jensen's inequality matters because this change of coordinates is not linear: the map bends downward, and that bend is exactly why dispersion in returns becomes a drag on long-run growth.
+There is a reason the logarithm is the right function here, not just a convenient one. It is the map that turns multiplicative wealth dynamics into additive increments you can sum through time. In raw wealth space, returns multiply. In log space, they add. Jensen's inequality matters because this change of coordinates is not linear: the map bends downward, and that bend is exactly why dispersion in returns becomes a drag on long-run growth.
 
 **Jensen's Inequality** states that for a concave function $\varphi$:
 
@@ -169,7 +169,7 @@ $$f^* = \frac{\mu - r}{\sigma^2}$$
 
 **Notice what appears in the denominator: variance.** Kelly's formula explicitly shows that optimal position size depends on the ratio of edge to variance. A strategy with twice the edge but twice the variance gets the same allocation as the original. Variance is not just a measure of "risk." It is a direct divisor of optimal exposure.
 
-Under the standard repeated-bet assumptions, Kelly betting maximizes asymptotic log-growth. In the classical results, it asymptotically dominates alternative fixed-fraction strategies under the stated conditions.
+Kelly betting grows wealth faster than any other strategy in the long run. It dominates all other fixed-fraction strategies with probability approaching 1 as time goes to infinity.
 
 Edward O. Thorp was the person who carried this from theory into practice. He used Kelly-style reasoning first in blackjack and then in markets, showing that log-optimal sizing was not just an elegant theorem. It was a workable decision rule under uncertainty.
 
