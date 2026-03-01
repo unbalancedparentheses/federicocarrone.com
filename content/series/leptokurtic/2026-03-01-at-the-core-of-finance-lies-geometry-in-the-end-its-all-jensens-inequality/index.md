@@ -32,19 +32,19 @@ The crucial property: $\log(ab) = \log(a) + \log(b)$. Multiplication becomes add
 
 But Napier's invention was more than a computational trick. He had discovered the mathematical tool for linearizing multiplicative processes. Four hundred years later, this same tool would reveal why volatility destroys wealth and why tail hedging works.
 
-## II. The Number That Grows Continuously (1685)
+## II. The Number That Grows Continuously (1680s)
 
-In 1685, Jacob Bernoulli investigated a financial puzzle: if you lend money at 100% annual interest, what happens if you compound it more frequently?
+In the 1680s, Jacob Bernoulli investigated a financial puzzle: if you lend money at 100% annual interest, what happens if you compound it more frequently?
 
 - Annually: $(1 + 1)^1 = 2$
 - Monthly: $(1 + 1/12)^{12} \approx 2.61$
 - Daily: $(1 + 1/365)^{365} \approx 2.71$
 
-Bernoulli discovered that as the compounding interval shrinks toward zero, the result approaches a limit:
+Bernoulli showed that as the compounding interval shrinks toward zero, the result approaches a limit:
 
 $$e = \lim_{n \to \infty} \left(1 + \frac{1}{n}\right)^n \approx 2.71828$$
 
-The number $e$ emerges naturally from continuous compound growth. It is the base of the logarithm that measures growth rates, the "natural" logarithm $\ln(x)$. Where Napier gave us the tool to linearize multiplication, Bernoulli gave us the base that emerges when growth becomes continuous.
+The number later denoted by $e$ emerges naturally from continuous compound growth. It is the base of the logarithm that measures growth rates, the "natural" logarithm $\ln(x)$. Where Napier gave us the tool to linearize multiplication, Bernoulli identified the constant that emerges when growth becomes continuous.
 
 Together, Napier and Bernoulli provided the mathematical foundation: wealth grows multiplicatively, and logarithms convert this multiplicative growth into additive increments.
 
@@ -163,7 +163,7 @@ $$f^* = \frac{\mu - r}{\sigma^2}$$
 
 **Notice what appears in the denominator: variance.** Kelly's formula explicitly shows that optimal position size depends on the ratio of edge to variance. A strategy with twice the edge but twice the variance gets the same allocation as the original. Variance is not just a measure of "risk." It is a direct divisor of optimal exposure.
 
-Kelly betting grows wealth faster than any other strategy in the long run. It dominates all other strategies with probability approaching 1 as time goes to infinity.
+Under the standard repeated-bet assumptions, Kelly betting maximizes asymptotic log-growth. In the classical results, it asymptotically dominates alternative fixed-fraction strategies under the stated conditions.
 
 Edward O. Thorp was the person who carried this from theory into practice. He used Kelly-style reasoning first in blackjack and then in markets, showing that log-optimal sizing was not just an elegant theorem. It was a workable decision rule under uncertainty.
 
@@ -303,7 +303,7 @@ What looks like a single modern investing idea is actually a chain in which each
 
 1. **Napier (1614):** Napier gives the first indispensable tool. Logarithms linearize multiplicative processes, so $\log(ab) = \log(a) + \log(b)$. Without that move, there is no clean way to turn compounding into something that can be analyzed additively.
 
-2. **Jacob Bernoulli (1685):** Bernoulli adds the natural growth constant $e$. That connects Napier's logarithmic tool to continuous compounding. Napier gives the language. Bernoulli gives the natural base for that language.
+2. **Jacob Bernoulli (1680s):** Bernoulli studies the limit later denoted by $e$. That connects Napier's logarithmic tool to continuous compounding. Napier gives the language. Bernoulli identifies the natural constant that belongs to that language.
 
 3. **Daniel Bernoulli (1738):** Daniel Bernoulli is the first major bridge from pure mathematics to decision theory. He takes the logarithm and applies it to risky choice, arguing that multiplicative risk changes rational behavior. He does not yet have Kelly or ergodicity, but he points in their direction.
 
