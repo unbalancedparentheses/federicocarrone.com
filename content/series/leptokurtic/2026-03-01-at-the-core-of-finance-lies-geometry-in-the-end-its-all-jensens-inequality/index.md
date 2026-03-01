@@ -143,6 +143,8 @@ The exact numbers vary by run, but the pattern is stable: arithmetic averages lo
 
 ## V. Kelly's Criterion: Optimization Under Concavity
 
+Kelly's criterion is the optimization consequence of the geometry just described. Jensen's inequality says the concavity of the logarithm penalizes variance. Kelly asks: given that penalty, what exposure level maximizes expected log-growth? The answer puts variance directly in the denominator.
+
 Long before Kelly, Daniel Bernoulli had already moved in the right direction. In 1738, in his analysis of the St. Petersburg paradox, he proposed logarithmic utility. He did not frame it in terms of time averages or ergodicity, but he correctly saw that the value of money is not linear and that multiplicative risk changes the problem.
 
 Claude Shannon is not just background here. His work is foundational. In 1948, Shannon created information theory, a mathematical framework for reasoning about signal, noise, and transmission. The deep idea is that information can be measured, that uncertainty has structure, and that better information changes what an optimal repeated decision looks like. That is the intellectual foundation Kelly stands on.
