@@ -41,6 +41,14 @@ The more interesting case is multi-agent interaction. Once different models are 
 
 That starts to resemble the precondition in Jaynes's story: external voices, real interaction, pressure to coordinate across difference. If human consciousness emerged when external dialogue got internalized, multi-agent AI might be assembling a similar substrate.
 
+The Jaynes hypothesis may be wrong about ancient humans. But the mechanism he proposes—consciousness as internalized dialogue—is testable in AI. If we build systems that:
+
+1. Must coordinate with other systems to complete tasks (external dialogue)
+2. Retain memory across interactions (continuity)  
+3. Model other systems' states recursively (theory of mind)
+
+...then we should expect something like self-modeling to emerge as a convergent solution. Not because we programmed it, but because it's the minimal viable architecture for multi-agent coordination. We may not recognize it as consciousness. But we might recognize it as the functional equivalent.
+
 ## The Memory Problem
 
 But there is an obvious missing piece: memory. Without it, each interaction is isolated. The voices appear, do their work, and vanish. Nothing accumulates.
