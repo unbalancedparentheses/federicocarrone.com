@@ -73,7 +73,7 @@ That assumption is doing a lot of work.
 
 The atrophying of desire is not some distant hypothetical. You can already see smaller versions of it in what weaker technologies have done to culture. What AGI does to human psychology is not separate from what it does to human politics. It comes first. A population that has lost the capacity to want things at a distance, to stay oriented toward a difficult future, and to find meaning in effort and incompleteness has lost something essential to self-government.
 
-The scarcity that matters won't be compute or energy. It will be patience.
+The scarcity that matters won't be compute or energy. It will be the capacity to desire something deeply enough, and for long enough, that the wanting shapes who you are.
 
 Consider: a handmade chair costs more than an IKEA chair not despite the labor, but because of it. The trace of the hands matters. You cannot accelerate a wine vintage. The waiting is not incidental to what the wine becomes. In a world where AI can generate anything instantly, the things that retain value will be precisely those that resist acceleration. Not because they're artificially restricted, but because their value is inseparable from the conditions that make them difficult.
 
