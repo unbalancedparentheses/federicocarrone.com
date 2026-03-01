@@ -18,11 +18,9 @@ header_image_alt = "Ruins of a once-great civilization overgrown with vegetation
 
 Contemporary society is accelerating across technical, cultural, and organizational dimensions. Cycles shorten, signals multiply, and coordination occurs under constant pressure to respond. This acceleration compounds itself, tightening feedback loops and compressing decision horizons. As pace increases, many structures continue operating while gradually shedding accumulated judgment and internal coherence. Activity persists while formation weakens. Systems appear functional even as their capacity to learn erodes.
 
-Acceleration also alters the shape of error and transmission. As pace increases, decisions become harder to reverse while feedback quality declines. Irreversibility moves upstream. Early mistakes remain cheap only briefly, after which correction costs rise sharply. At the same time, what spreads fastest diverges from what works best. Forms that replicate quickly outperform those that behave correctly under repetition. Compression, legibility, and ease of copying dominate transmission while durability becomes harder to observe. Imitation spreads faster than learning. What circulates most widely is rarely what compounds judgment over time.
+Acceleration also alters the shape of error and transmission. As pace increases, decisions become harder to reverse while feedback quality declines. Irreversibility moves upstream. Early mistakes remain cheap only briefly, after which correction costs rise sharply. At the same time, what spreads fastest diverges from what works best. Forms that replicate quickly outperform those that behave correctly under repetition. Imitation spreads faster than learning. What circulates most widely is rarely what compounds judgment over time.
 
-Acceleration operates as a selection mechanism at two levels. At the level of individual systems, time reveals whether repetition compounds judgment or merely increases exposure. At the level of entire sectors, time reveals which categories can sustain formation under continuous acceleration. Most cannot. Sectors that depend on local advantage, fragile differentiation, or temporary coordination tend to fragment, commoditize, or disappear rather than evolve.
-
-Acceleration often produces less transformation than it promises. Tools change rapidly while underlying constraints remain intact. Activity increases even as structural novelty diminishes. What presents itself as innovation is often the rapid circulation of forms rather than a reconfiguration of fundamentals.
+This operates as a selection mechanism. At the level of individual systems, time reveals whether repetition compounds judgment or merely increases exposure. At the level of entire sectors, it reveals which categories can sustain formation under continuous acceleration. Most cannot. Sectors that depend on local advantage, fragile differentiation, or temporary coordination tend to fragment and commoditize rather than evolve. Meanwhile, tools change rapidly while underlying constraints remain intact. What presents itself as innovation is often the rapid circulation of forms rather than a reconfiguration of fundamentals.
 
 Under these conditions, endurance becomes informative. Systems that continue to behave correctly across long spans of stress and variation reveal alignment between structure, incentives, and reality. Continued correctness functions as a diagnostic signal. Duration matters because few systems remain exposed long enough for time to test them. What matters is how behavior evolves under repetition.
 
@@ -32,9 +30,9 @@ The internet did not dissolve coherence. It revealed texture that homogeneity ha
 
 Time operates in human systems in two fundamentally different ways.
 
-Measured time is divisible and uniform. It is organized into intervals and governs schedules, deadlines, accounting periods, and discounting. It can be allocated, optimized, compressed, and exchanged. Planning systems and evaluation frameworks operate within measured time, assuming that value can be assessed independently of history.
+Measured time is divisible and uniform. It is organized into intervals: schedules, deadlines, accounting periods, discount rates. It can be allocated, optimized, compressed, and exchanged. Planning systems and evaluation frameworks operate within measured time, assuming that value can be assessed independently of history.
 
-Lived time is accumulative and qualitative. It is shaped by what occurs within it. Learning, memory, and judgment develop through lived time. Each cycle alters what follows. Later moments differ in kind from earlier ones because experience reshapes perception, attention, and capacity.
+Lived time works differently. It accumulates. Learning, memory, and judgment develop through it, and each cycle alters what follows. Later moments differ in kind from earlier ones because experience reshapes perception, attention, and capacity.
 
 Processes that depend on formation operate in lived time. Each cycle changes the character of subsequent cycles. Experience accumulates rather than repeating identically. What is learned reshapes what becomes possible. These processes cannot be evaluated correctly through snapshots because their value emerges through accumulation rather than momentary performance.
 
@@ -64,13 +62,13 @@ When structures privilege rapid extraction of external value, internal value for
 
 The work of Ergodic Group unfolds across four interdependent domains: mathematics, code, culture, and craft. These domains describe a group level system through which abstract structure becomes operative reality and through which reality reshapes future abstraction. Individual companies typically operate primarily within one domain. Advantage emerges through connection rather than internal completeness.
 
-Mathematics establishes structure and constraint. It defines relationships that remain valid as complexity increases. Mathematical coherence preserves alignment under transformation. A formula outlives its creator, becoming compressed truth that compounds through reuse.
+Mathematics establishes structure and constraint. A formula outlives its creator, becoming compressed truth that compounds through reuse. Mathematical coherence preserves alignment under transformation. Relationships that hold as complexity increases are the foundation everything else builds on.
 
-Code translates structure into execution. It transforms logic into process, protocol, and system. Code brings abstraction into contact with reality through systems that must operate under stress. Over time, clarity and precision determine whether systems converge toward reliability or degrade under pressure.
+Code translates that structure into execution, bringing abstraction into contact with reality through systems that must operate under stress. Over time, clarity and precision determine whether systems converge toward reliability or degrade under pressure.
 
-Culture coordinates meaning across time and participation. It encodes standards and shared understanding that allow intent to persist as participants change. Culture resists flattening under acceleration by preserving depth, taste, and judgment.
+Culture is what allows intent to persist as participants change. It encodes standards, shared understanding, depth, taste, and judgment. Without it, organizations lose coherence the moment their founders leave.
 
-Craft grounds abstraction through execution. It expresses standards in material reality, where precision and care impose irreversible costs. Materials resist. Execution reveals flaws. Craft encodes time, place, and skill into forms that can be shared.
+Craft grounds all of this in material reality, where precision and care impose irreversible costs. Materials resist. Execution reveals flaws. Craft encodes time, place, and skill into forms that can be shared.
 
 These domains form a continuous loop across the group. Insight emerges from confronting execution with constraint. Standards stabilize through repetition. Precision advances through accumulated understanding. Learning compounds only when domains remain connected.
 

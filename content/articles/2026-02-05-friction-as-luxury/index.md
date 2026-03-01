@@ -53,7 +53,7 @@ The capacity to stay oriented toward a distant goal, to defer, to invest, to tol
 
 None of this is new. The Stoics understood that wanting easily obtained things produces a character incapable of bearing difficulty. Religious traditions have long held that the meaningful life runs through resistance rather than around it.
 
-What's new is the scale. Previous technologies eliminated specific friction but left other friction intact. The printing press made books abundant but reading still required effort. The internet made information free but understanding still took time. Every digital environment until now required you to bring something: attention, skill, patience. Things it couldn't supply.
+What's new is the scale. Previous technologies eliminated specific friction but left other friction intact. The printing press made books abundant but reading still required effort. The internet made information free but you still had to sift through it, evaluate it, decide what mattered. Every digital environment until now required you to bring something it couldn't supply: attention, skill, patience.
 
 A genuinely general AI dissolves this last requirement. It can supply the taste, the context, the judgment. You no longer need to bring anything except the desire to receive. And if that desire is itself shaped by the AI, tuned to whatever maintains engagement, then even the wanting has been outsourced.
 
