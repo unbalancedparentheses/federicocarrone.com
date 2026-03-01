@@ -201,6 +201,27 @@ Two things stand out. First, in this gross backtest, the return per 1% of annual
 
 Second, the Sharpe ratio increases monotonically from 0.556 (SPY alone) to 2.056 (3.3% budget). The strategy improves risk-adjusted returns at every level, not just raw returns. At 0.5% budget, the Sharpe is 0.901 versus 0.556 for unhedged SPY.
 
+### Beyond Sharpe: downside-focused metrics
+
+Sharpe treats upside and downside volatility equally. But upside volatility is welcome — you don't mind large positive returns. Downside-focused metrics give a clearer picture of how the puts reshape the return distribution:
+
+| Strategy | Sharpe | Sortino | Calmar | Max DD % | Max DD Days | Skew | Kurtosis | Pos Months % |
+|----------|:------:|:-------:|:------:|:--------:|:-----------:|:----:|:--------:|:------------:|
+| 100% SPY | 0.556 | 0.678 | 0.214 | -51.9 | 834 | 0.015 | 14.67 | 66.7 |
+| + 0.5% deep OTM | 0.901 | 1.150 | 0.340 | -47.1 | 601 | 0.146 | 12.84 | 68.1 |
+| + 1.0% deep OTM | 1.259 | 1.657 | 0.497 | -42.4 | 403 | 0.203 | 12.11 | 70.8 |
+| + 2.0% deep OTM | 1.790 | 2.506 | 0.992 | -32.0 | 227 | 0.691 | 16.79 | 76.9 |
+
+**Sortino ratio** (return divided by downside deviation only) improves more than Sharpe at every level, because the puts specifically reduce *downside* volatility while adding *upside* volatility from crash payoffs. At 0.5% budget, Sortino is 1.150 versus 0.678 for SPY — a 70% improvement, compared to 62% for Sharpe. The puts are doing exactly what they should: reducing bad volatility more than they add total volatility.
+
+**Calmar ratio** (return divided by max drawdown) tells the same story. SPY's Calmar of 0.214 means you earn 0.21% of annual return for every 1% of worst-case drawdown. At 2.0% budget, Calmar reaches 0.992 — nearly 5x better — because the max drawdown shrinks from -51.9% to -32.0% while returns nearly triple.
+
+**Max drawdown duration** drops from 834 trading days (over 3 years) for SPY to 227 days (under 1 year) at 2.0% budget. The portfolio recovers from crashes faster because put payoffs during the crash provide capital to compound during the recovery.
+
+**Skewness** shifts from near zero (0.015, roughly symmetric) to positive (0.691 at 2.0%), meaning the puts create a rightward lean in the return distribution — more large positive days than large negative ones. This is the distributional signature of convexity: bounded cost on the left, occasional large payoffs on the right.
+
+**Kurtosis** remains high across all configurations (12-17, far above the Gaussian value of 3), confirming that SPY returns have genuinely fat tails. The puts do not eliminate fat tails; they shift which tail is fatter.
+
 ## Why it works: convexity, not leverage
 
 The word "leverage" is misleading here. The put premium is not the same as notional exposure. When you spend 0.5% of portfolio value on deep OTM puts, you are not adding 0.5% of equity exposure. You are buying contingent downside convexity: a payoff that is near zero most of the time and very large during crashes. If you instead spent 0.5% borrowing to buy more stocks, the excess return would be about 0.05%/yr (0.5% of the equity premium). Instead, we observe +4.97%/yr. The actual excess is roughly **100 times** what linear leverage would produce. The extra return is not coming from additional market exposure. It is coming from the put's convexity.
@@ -237,24 +258,24 @@ A strategy that only works with one specific set of parameters is likely overfit
 
 ### Parameter sensitivity
 
-We ran a 24-combination grid search across **DTE** (days to expiration: how far out the put expires), **delta** (how far out of the money), **exit timing** (when to close the position), and **budget** (how much to spend annually). The top 10 configurations by Sharpe ratio (SPY Sharpe: 0.353):
+We ran a 24-combination grid search across **DTE** (days to expiration: how far out the put expires), **delta** (how far out of the money), **exit timing** (when to close the position), and **budget** (how much to spend annually). The top 10 configurations by Sharpe ratio (SPY Sharpe: 0.556):
 
 | DTE | Delta | Exit DTE | Budget % | Annual % | Excess % | Max DD % | Vol % | Sharpe |
 |-----|:-----:|:--------:|:--------:|:--------:|:--------:|:--------:|:-----:|:------:|
-| 120-240 | (-0.10, -0.02) | 14 | 1.0 | 22.14 | +11.09 | -42.9 | 16.9 | 1.071 |
-| 90-180 | (-0.15, -0.05) | 60 | 1.0 | 21.70 | +10.65 | -42.5 | 16.6 | 1.066 |
-| 120-240 | (-0.10, -0.02) | 60 | 1.0 | 22.14 | +11.09 | -44.0 | 17.1 | 1.062 |
-| 120-240 | (-0.10, -0.02) | 30 | 1.0 | 22.05 | +11.00 | -43.7 | 17.0 | 1.061 |
-| 120-240 | (-0.15, -0.05) | 60 | 1.0 | 22.09 | +11.04 | -45.1 | 17.2 | 1.049 |
-| 120-240 | (-0.15, -0.05) | 30 | 1.0 | 21.92 | +10.87 | -45.2 | 17.1 | 1.048 |
-| 90-180 | (-0.15, -0.05) | 30 | 1.0 | 21.33 | +10.28 | -42.8 | 16.5 | 1.048 |
-| 90-180 | (-0.15, -0.05) | 14 | 1.0 | 21.29 | +10.24 | -42.5 | 16.5 | 1.048 |
-| 120-240 | (-0.15, -0.05) | 14 | 1.0 | 21.88 | +10.84 | -45.3 | 17.1 | 1.046 |
-| 90-180 | (-0.10, -0.02) | 60 | 1.0 | 21.41 | +10.37 | -43.3 | 16.9 | 1.031 |
+| 120-240 | (-0.10, -0.02) | 14 | 1.0 | 22.14 | +11.09 | -42.9 | 16.9 | 1.307 |
+| 90-180 | (-0.15, -0.05) | 60 | 1.0 | 21.70 | +10.65 | -42.5 | 16.6 | 1.307 |
+| 120-240 | (-0.10, -0.02) | 60 | 1.0 | 22.14 | +11.09 | -44.0 | 17.1 | 1.296 |
+| 120-240 | (-0.10, -0.02) | 30 | 1.0 | 22.05 | +11.00 | -43.7 | 17.0 | 1.296 |
+| 90-180 | (-0.15, -0.05) | 30 | 1.0 | 21.33 | +10.28 | -42.8 | 16.5 | 1.290 |
+| 90-180 | (-0.15, -0.05) | 14 | 1.0 | 21.29 | +10.24 | -42.5 | 16.5 | 1.290 |
+| 120-240 | (-0.15, -0.05) | 30 | 1.0 | 21.92 | +10.87 | -45.2 | 17.1 | 1.282 |
+| 120-240 | (-0.15, -0.05) | 60 | 1.0 | 22.09 | +11.04 | -45.1 | 17.2 | 1.281 |
+| 120-240 | (-0.15, -0.05) | 14 | 1.0 | 21.88 | +10.84 | -45.3 | 17.1 | 1.280 |
+| 90-180 | (-0.10, -0.02) | 60 | 1.0 | 21.41 | +10.37 | -43.3 | 16.9 | 1.267 |
 
 The patterns are clear. All top 10 are at the 1.0% budget, which is the highest tested. More convexity exposure produces better results. Both DTE ranges appear in the top 10, with slightly longer-dated puts performing slightly better. Both delta ranges work. Exit timing has little impact — DTE 14, 30, and 60 all appear.
 
-The single best configuration: DTE 120 to 240, delta (-0.10, -0.02), exit at DTE 14, 1% budget. This produces 22.14%/yr with a Sharpe of 1.071 and max drawdown of -42.9%.
+The single best configuration: DTE 120 to 240, delta (-0.10, -0.02), exit at DTE 14, 1% budget. This produces 22.14%/yr with a Sharpe of 1.307 and max drawdown of -42.9%.
 
 **All 24 parameter combinations beat SPY.** The worst configuration still outperforms by +4.96%/yr. All 24 have a higher Sharpe ratio than unhedged SPY. Within the tested parameter range on this asset and period, the result does not depend on picking the right parameters. This is encouraging but not definitive: 24 combinations on one asset over 17 years is a limited grid, and different markets or longer time horizons could narrow the margins.
 
@@ -264,11 +285,11 @@ The single best configuration: DTE 120 to 240, delta (-0.10, -0.02), exit at DTE
 
 | Frequency | Annual % | Excess % | Max DD % | Vol % | Sharpe |
 |-----------|:--------:|:--------:|:--------:|:-----:|:------:|
-| Monthly | 16.02 | +4.97 | -47.1 | 17.8 | 0.676 |
-| Biweekly | 24.59 | +13.54 | -44.6 | 18.6 | 1.106 |
-| Weekly | 41.61 | +30.56 | -38.8 | 19.0 | 1.981 |
+| Monthly | 16.02 | +4.97 | -47.1 | 17.8 | 0.901 |
+| Biweekly | 24.59 | +13.54 | -44.6 | 18.6 | 1.321 |
+| Weekly | 41.61 | +30.56 | -38.8 | 19.0 | 2.192 |
 
-Biweekly rebalancing is the best practical middle ground in this sample. It improves materially on monthly (24.59%/yr vs. 16.02%/yr) while requiring far fewer rolls than weekly. Weekly rebalancing pushes the backtest further, to 41.61%/yr with a Sharpe of 1.981 and max drawdown improving from -47.1% to -38.8%, but this should be read as an upper-bound sensitivity result rather than a realistic default. With monthly rolls, there are gaps in coverage as puts decay (they lose value as time passes, a phenomenon called **theta decay**). More frequent rolls keep the hedge closer to full strength at all times.
+Biweekly rebalancing is the best practical middle ground in this sample. It improves materially on monthly (24.59%/yr vs. 16.02%/yr) while requiring far fewer rolls than weekly. Weekly rebalancing pushes the backtest further, to 41.61%/yr with a Sharpe of 2.192 and max drawdown improving from -47.1% to -38.8%, but this should be read as an upper-bound sensitivity result rather than a realistic default. With monthly rolls, there are gaps in coverage as puts decay (they lose value as time passes, a phenomenon called **theta decay**). More frequent rolls keep the hedge closer to full strength at all times.
 
 The practical tradeoff is transaction costs. Biweekly rolling means 26 trades per year versus 12 for monthly and 52 for weekly. At realistic bid/ask spreads for deep OTM puts, the transaction cost drag rises with turnover. Biweekly is easier to defend as a live implementation. Weekly may still outperform monthly after costs, but the gap is less certain once spread, slippage, and intermittent illiquidity are included.
 
@@ -350,7 +371,7 @@ Testing these alternatives requires different data (CME futures and options, CDS
 
 Our backtester uses monthly rebalancing: buy the lowest-premium deep OTM put available within the target delta and expiration range. This is a simple, mechanical strategy.
 
-**Funding assumption**: the put budget is treated as an external, fixed annual premium (e.g., 0.5% of portfolio value) rather than being funded by selling SPY. This is the key distinction from AQR's setup. The fair benchmark is not plain SPY alone but SPY plus the same external capital source without the puts (e.g., SPY + 0.5% in cash). Since the premium is small and cash earns the risk-free rate, the benchmark difference is minor (roughly 0.02% per year at 0.5% budget and 4% risk-free rate), but the framing matters: the outperformance comes from the convexity of the puts, not from deploying more total capital. If you instead fund the put budget by reducing SPY, you recover the AQR framing and the results degrade.
+**Funding assumption**: the put budget is treated as an external, fixed annual premium (e.g., 0.5% of portfolio value) rather than being funded by selling SPY. This is the key distinction from AQR's setup. The fair benchmark is not plain SPY alone but SPY plus the same external capital source without the puts (e.g., SPY + 0.5% in cash). Since the premium is small and cash earns the risk-free rate, the benchmark difference is minor (roughly 0.02% per year at 0.5% budget and a 4% cash rate), but the framing matters: the outperformance comes from the convexity of the puts, not from deploying more total capital. If you instead fund the put budget by reducing SPY, you recover the AQR framing and the results degrade.
 
 **Methodology note**: no attempt is made to optimize timing; the strategy is purely rules-based. Real-world frictions (bid/ask spreads, slippage, and taxes) would reduce headline returns but should not remove the convexity effect.
 
