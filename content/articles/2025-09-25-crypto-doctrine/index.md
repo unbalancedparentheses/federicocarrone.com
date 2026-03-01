@@ -22,7 +22,7 @@ Crypto has been most useful where trust is weakest. In practice, it has found pr
 
 People that don't live in a developing country or that didn't grow up with the internet have enormous difficulties understanding crypto because they don't have skin in its game. They believe crypto doesn't have any "real" use case or that is not serious enough. They are right. The thing is that we are living in a world that's becoming more absurd.
 
-People outside crypto look at meme coins and see speculation. They miss that memes are now coordination mechanisms at scale. A meme is a Schelling point that requires no central planner. It lets thousands of strangers align on action—buying, selling, voting, protesting—without formal organization. When memes move markets or swing elections, they're not distractions from "serious" finance. They're a demonstration that trustless coordination works. Crypto is just the financial layer of that phenomenon.
+Memes are not just jokes anymore. They are coordination mechanisms at scale. A viral image or phrase is a Schelling point that requires no central planner. It lets thousands of strangers align on identity, action, and belief—voting, protesting, buying, selling—without formal organization. When memes swing elections or move markets, they demonstrate that decentralized consensus is possible without institutions. Crypto is the financial layer of that same phenomenon: coordination without hierarchy.
 
 These use cases will grow with time and probably new ones will be found. The world is becoming more chaotic and more divided each day. Crypto benefits from that kind of environment because it reduces the number of places where trust has to be taken on faith.
 
