@@ -16,7 +16,11 @@ header_image_alt = "A scholar in a dark room reaches toward a celestial globe on
 
 Never cross a river that is on average four feet deep. This is Nassim Taleb's warning about the difference between arithmetic averages and the reality of survival. If the river is eight feet deep in the middle and dry on the sides, the average tells you nothing about whether you will drown. You will drown in the middle, or you won't. There is no averaging across parallel universes where you both survive and die.
 
+The deeper reason is that wealth is not naturally an additive object. It is a multiplicative one. Going from \$100 to \$200 and from \$200 to \$400 are different dollar gains, but they are the same proportional move: one doubling. In that sense, finance is fundamentally about ratios and scaling, not absolute differences.
+
 This observation is not just a heuristic. It is a mathematical fact about the geometry of multiplicative processes, processes where wealth compounds, where growth feeds on itself, and where a loss of 50% requires a gain of 100% just to break even. The mathematics that governs survival in these environments was invented 400 years ago to help astronomers multiply large numbers, partially rediscovered in the 18th century by Daniel Bernoulli, formalized again in the 20th century through information theory, and then largely obscured by theories that optimized across hypothetical worlds instead of along a single path through time.
+
+That is the geometric claim in this essay. Wealth lives in the positive reals under multiplication, while most ordinary intuition lives in the reals under addition. The logarithm is the change of coordinates that lets us move between those two descriptions. Once you make that change, the concavity of the log function tells you exactly what volatility costs.
 
 This is the story of why geometry sits at the core of finance, why Jensen's inequality is the clearest expression of that geometry, and why reducing variance can be more valuable than increasing returns.
 
@@ -57,6 +61,8 @@ That result sounds abstract, but it is exactly the bridge this story needs. Napi
 ## IV. Jensen's Inequality: The Geometry of Concavity
 
 A function is **concave** if it bends downward. If you draw a straight line between two points on the curve, that line sits below the curve itself. The logarithm is concave. That simple geometric fact turns out to matter enormously in finance, because wealth compounds.
+
+Another way to say the same thing is that the logarithm is not just a convenient function. It is the map that turns multiplicative wealth dynamics into additive increments you can sum through time. In raw wealth space, returns multiply. In log space, they add. Jensen's inequality matters because this change of coordinates is not linear: the map bends downward, and that bend is exactly why dispersion in returns becomes a drag on long-run growth.
 
 **Jensen's Inequality** states that for a concave function $\varphi$:
 
@@ -343,7 +349,7 @@ Seen this way, the chain is continuous. Wealth compounds multiplicatively, not a
 
 ## Conclusion: The Geometry of Survival
 
-Jensen's inequality is not just a mathematical curiosity. It is the geometry of survival in a multiplicative world. The concavity of the logarithm means that volatility is not just unpleasant. It is geometrically destructive, a quadratic drag on compound growth that compounds over time.
+Jensen's inequality is not just a mathematical curiosity. It is the geometry of survival in a multiplicative world. Wealth is organized by ratios, not differences, and the logarithm is the coordinate system that makes that structure visible. Because that coordinate change is concave, volatility is not just unpleasant. It is geometrically destructive, a quadratic drag on compound growth that compounds over time.
 
 The 250-year mistake in economics was maximizing the wrong average. The arithmetic mean looks at what happens across a population of investors in parallel. The geometric mean looks at what happens to you through time. For a single investor compounding over decades, only the time average matters.
 
