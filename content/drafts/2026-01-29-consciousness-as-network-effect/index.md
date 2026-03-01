@@ -3,6 +3,7 @@ title = "Is Consciousness a Network Effect?"
 slug = "consciousness-as-network-effect"
 date = "2026-01-29"
 description = "What if consciousness emerged in humans when external dialogue internalized? Could multi-agent AI be building the same precondition?"
+draft = true
 [taxonomies]
 keywords = ["ai", "consciousness", "philosophy"]
 [extra]

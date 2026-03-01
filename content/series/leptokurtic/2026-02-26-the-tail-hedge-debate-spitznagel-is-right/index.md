@@ -222,6 +222,14 @@ Sharpe treats upside and downside volatility equally. But upside volatility is w
 
 **Kurtosis** remains high across all configurations (12-17, far above the Gaussian value of 3), confirming that SPY returns have genuinely fat tails. The puts do not eliminate fat tails; they shift which tail is fatter.
 
+### The diminishing returns of higher budgets
+
+More put budget is not always better. At low levels, puts reduce portfolio variance by truncating the left tail — vol drops from 20.0% (SPY alone) to a minimum of 16.7% at the 1.0% budget. But beyond that, the puts themselves become a source of variance. Their payoffs are lumpy: zero most months, 20-50x during crashes. At 3.3% budget, annualized volatility rises back to 22.7% — *higher* than unhedged SPY.
+
+The Sharpe ratio still increases monotonically in our sample because 2008, 2020, and 2022 were large enough crashes that the put payoffs overwhelmed the premium drag at every budget level. But this is 17 years with three major crashes. In a longer or calmer sample, high budgets would suffer. At 3.3%, you spend 3.3% of portfolio per year in premium. Over a quiet decade, that is 33% of cumulative drag before any crash pays off. At 0.5%, the cumulative drag is only 5% — easily recovered by a single moderate crash.
+
+This is why we recommend 0.5% as the default rather than the "optimal" 3.3%. The 0.5% budget sits in the sweet spot where the variance reduction from tail truncation exceeds the variance added by the put payoffs, and the annual premium cost is small enough to survive long calm stretches.
+
 ## Why it works: convexity, not leverage
 
 The word "leverage" is misleading here. The put premium is not the same as notional exposure. When you spend 0.5% of portfolio value on deep OTM puts, you are not adding 0.5% of equity exposure. You are buying contingent downside convexity: a payoff that is near zero most of the time and very large during crashes. If you instead spent 0.5% borrowing to buy more stocks, the excess return would be about 0.05%/yr (0.5% of the equity premium). Instead, we observe +4.97%/yr. The actual excess is roughly **100 times** what linear leverage would produce. The extra return is not coming from additional market exposure. It is coming from the put's convexity.
