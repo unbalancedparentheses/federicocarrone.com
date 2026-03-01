@@ -1417,17 +1417,19 @@ URL: https://federicocarrone.com/series/leptokurtic/
 
 ### At the Core of Finance Lies Geometry. In the End, It’s All Jensen’s Inequality.
 
-*Published: 2026-03-05*
+*Published: 2026-03-01*
 
 > A 400-year journey through logarithms, Kelly, ergodicity, and tail risk to show why geometry sits at the core of finance and why Jensen's inequality ties the whole story together.
 
 URL: https://federicocarrone.com/series/leptokurtic/at-the-core-of-finance-lies-geometry-in-the-end-its-all-jensens-inequality/
 
-Never cross a river that is on average four feet deep. This is Nassim Taleb's warning about the difference between arithmetic averages and the reality of survival. If the river is eight feet deep in the middle and dry on the sides, the average tells you nothing about whether you will drown. You will drown in the middle, or you won't. There is no averaging across parallel universes where you both survive and die.
+Never cross a river that is on average four feet deep. If the river is eight feet deep in the middle and dry on the sides, the average tells you nothing about whether you will drown. You will drown in the middle, or you won't. There is no averaging across parallel universes where you both survive and die.
 
-This observation is not just a heuristic. It is a mathematical fact about the geometry of multiplicative processes, processes where wealth compounds, where growth feeds on itself, and where a loss of 50% requires a gain of 100% just to break even. The mathematics that governs survival in these environments was invented 400 years ago to help astronomers multiply large numbers, partially rediscovered in the 18th century by Daniel Bernoulli, formalized again in the 20th century through information theory, and then largely obscured by theories that optimized across hypothetical worlds instead of along a single path through time.
+The same asymmetry shows up wherever outcomes compound. Lose 50% of your wealth and you need a 100% gain just to break even, because the loss hits a larger base than the recovery builds from. Going from \$100 to \$200 and from \$200 to \$400 are different dollar amounts but the same proportional move: one doubling. Wealth is about ratios and scaling, not absolute differences.
 
-This is the story of why geometry sits at the core of finance, why Jensen's inequality is the clearest expression of that geometry, and why reducing variance can be more valuable than increasing returns.
+This multiplicative structure has consequences that run deeper than intuition suggests. The mathematics that governs survival in compounding environments was invented 400 years ago to help astronomers multiply large numbers, partially rediscovered in the 18th century to solve a paradox about gambling, formalized again through information theory, and then largely obscured by theories that optimized across hypothetical worlds instead of along a single path through time.
+
+This is the story of why geometry sits at the core of finance, why a single inequality ties the whole picture together, and why reducing variance can be more valuable than increasing returns.
 
 <!-- more -->
 
@@ -1441,19 +1443,19 @@ The crucial property: $\log(ab) = \log(a) + \log(b)$. Multiplication becomes add
 
 But Napier's invention was more than a computational trick. He had discovered the mathematical tool for linearizing multiplicative processes. Four hundred years later, this same tool would reveal why volatility destroys wealth and why tail hedging works.
 
-## II. The Number That Grows Continuously (1685)
+## II. The Number That Grows Continuously (1680s)
 
-In 1685, Jacob Bernoulli investigated a financial puzzle: if you lend money at 100% annual interest, what happens if you compound it more frequently?
+In the 1680s, Jacob Bernoulli investigated a financial puzzle: if you lend money at 100% annual interest, what happens if you compound it more frequently?
 
 - Annually: $(1 + 1)^1 = 2$
 - Monthly: $(1 + 1/12)^{12} \approx 2.61$
 - Daily: $(1 + 1/365)^{365} \approx 2.71$
 
-Bernoulli discovered that as the compounding interval shrinks toward zero, the result approaches a limit:
+Bernoulli showed that as the compounding interval shrinks toward zero, the result approaches a limit:
 
 $$e = \lim_{n \to \infty} \left(1 + \frac{1}{n}\right)^n \approx 2.71828$$
 
-The number $e$ emerges naturally from continuous compound growth. It is the base of the logarithm that measures growth rates, the "natural" logarithm $\ln(x)$. Where Napier gave us the tool to linearize multiplication, Bernoulli gave us the base that emerges when growth becomes continuous.
+The number later denoted by $e$ emerges naturally from continuous compound growth. It is the base of the logarithm that measures growth rates, the "natural" logarithm $\ln(x)$. Where Napier gave us the tool to linearize multiplication, Bernoulli identified the constant that emerges when growth becomes continuous.
 
 Together, Napier and Bernoulli provided the mathematical foundation: wealth grows multiplicatively, and logarithms convert this multiplicative growth into additive increments.
 
@@ -1466,6 +1468,8 @@ That result sounds abstract, but it is exactly the bridge this story needs. Napi
 ## IV. Jensen's Inequality: The Geometry of Concavity
 
 A function is **concave** if it bends downward. If you draw a straight line between two points on the curve, that line sits below the curve itself. The logarithm is concave. That simple geometric fact turns out to matter enormously in finance, because wealth compounds.
+
+There is a reason the logarithm is the right function here, not just a convenient one. It is the map that turns multiplicative wealth dynamics into additive increments you can sum through time. In raw wealth space, returns multiply. In log space, they add. Jensen's inequality matters because this change of coordinates is not linear: the map bends downward, and that bend is exactly why dispersion in returns becomes a drag on long-run growth.
 
 **Jensen's Inequality** states that for a concave function $\varphi$:
 
@@ -1546,6 +1550,8 @@ The exact numbers vary by run, but the pattern is stable: arithmetic averages lo
 
 ## V. Kelly's Criterion: Optimization Under Concavity
 
+Kelly's criterion is the optimization consequence of the geometry just described. Jensen's inequality says the concavity of the logarithm penalizes variance. Kelly asks: given that penalty, what exposure level maximizes expected log-growth? The answer puts variance directly in the denominator.
+
 Long before Kelly, Daniel Bernoulli had already moved in the right direction. In 1738, in his analysis of the St. Petersburg paradox, he proposed logarithmic utility. He did not frame it in terms of time averages or ergodicity, but he correctly saw that the value of money is not linear and that multiplicative risk changes the problem.
 
 Claude Shannon is not just background here. His work is foundational. In 1948, Shannon created information theory, a mathematical framework for reasoning about signal, noise, and transmission. The deep idea is that information can be measured, that uncertainty has structure, and that better information changes what an optimal repeated decision looks like. That is the intellectual foundation Kelly stands on.
@@ -1572,7 +1578,7 @@ $$f^* = \frac{\mu - r}{\sigma^2}$$
 
 **Notice what appears in the denominator: variance.** Kelly's formula explicitly shows that optimal position size depends on the ratio of edge to variance. A strategy with twice the edge but twice the variance gets the same allocation as the original. Variance is not just a measure of "risk." It is a direct divisor of optimal exposure.
 
-Kelly betting grows wealth faster than any other strategy in the long run. It dominates all other strategies with probability approaching 1 as time goes to infinity.
+Kelly betting grows wealth faster than any other strategy in the long run. It dominates all other fixed-fraction strategies with probability approaching 1 as time goes to infinity.
 
 Edward O. Thorp was the person who carried this from theory into practice. He used Kelly-style reasoning first in blackjack and then in markets, showing that log-optimal sizing was not just an elegant theorem. It was a workable decision rule under uncertainty.
 
@@ -1608,6 +1614,8 @@ Adamou's contribution matters here because the joint Peters-Adamou work did not 
 
 The correction is simple: maximize the time-average growth rate. This is exactly Kelly's criterion. The logarithmic utility that Daniel Bernoulli invented to solve the St. Petersburg paradox in 1738 was correct, but economists forgot *why*: it emerges naturally from the non-ergodicity of multiplicative growth.
 
+Jensen's inequality is what makes the two averages different. Because the logarithm is concave, expected log-growth (the time average) is always less than the log of expected growth (the ensemble average). The gap between them is the Jensen gap from Section IV. Non-ergodicity is the reason that gap is not just a mathematical curiosity but a matter of survival: you compound along one path, not across all possible paths.
+
 This also clarifies the limit of mean-variance thinking. Markowitz's framework is useful as a first approximation, but it treats risk as a tradeoff between average return and dispersion in a single period. It does not, by itself, encode the asymmetry of compounding through time or the special importance of ruin.
 
 Paul Samuelson spent years arguing against overextending Kelly logic. His objections were not trivial; they forced the distinction between maximizing expected utility and maximizing long-run growth into the open. Even if one ultimately sides with Kelly and Peters for multiplicative wealth, Samuelson is part of the reason the debate became intellectually sharp.
@@ -1632,11 +1640,11 @@ This is why log-optimal sizing heavily penalizes strategies that expose you to r
 
 The Taylor expansion of $\ln(1+R)$ does not assume normality. It is a local expansion that is useful when returns are small enough and the relevant moments exist. But financial returns live in **Extremistan** (Taleb's term for domains governed by fat-tailed distributions), where extreme events are far more likely than the normal distribution predicts.
 
-Benoit Mandelbrot is the foundational figure here. Long before Taleb, Mandelbrot argued that speculative prices do not behave like neat Gaussian variables. They jump, cluster, and produce extreme moves far more often than classical models would suggest. Once that is true, the simple variance-based approximation is no longer enough. The tails start to dominate the economics.
+Mathematician Benoit Mandelbrot is the foundational figure here. Long before Taleb, Mandelbrot argued that speculative prices do not behave like neat Gaussian variables. They jump, cluster, and produce extreme moves far more often than classical models would suggest. Once that is true, the simple variance-based approximation is no longer enough. The tails start to dominate the economics.
 
-Jean-Philippe Bouchaud pushed this critique further by arguing that the standard equilibrium picture of markets is too clean. His distinct contribution is to connect fat tails to market microstructure and crowd dynamics. Prices are shaped by crowding, feedback, market impact, and institutional structure, not just by tidy distributions around a stable mean. That matters because it means tail risk is not merely a statistical annoyance. It is built into how markets actually work.
+Physicist Jean-Philippe Bouchaud pushed this critique further by arguing that the standard equilibrium picture of markets is too clean. His distinct contribution is to connect fat tails to market microstructure and crowd dynamics. Prices are shaped by crowding, feedback, market impact, and institutional structure, not just by tidy distributions around a stable mean. That matters because it means tail risk is not merely a statistical annoyance. It is built into how markets actually work.
 
-Didier Sornette adds another important layer. His distinct contribution is to model bubbles and crashes as endogenous critical phenomena generated by positive feedback, imitation, and unstable market structure. In his framework, some of the biggest crashes are not random bolts from the blue. They are the natural end point of a system that has become reflexive and fragile.
+Physicist Didier Sornette adds another important layer. His distinct contribution is to model bubbles and crashes as endogenous critical phenomena generated by positive feedback, imitation, and unstable market structure. In his framework, some of the biggest crashes are not random bolts from the blue. They are the natural end point of a system that has become reflexive and fragile.
 
 When returns are fat-tailed, higher moments matter. The cleanest way to see that is to expand the logarithm directly around $R=0$. For $|R|<1$,
 
@@ -1656,7 +1664,7 @@ Standard option pricing models (Black-Scholes) assume log-normal returns with th
 
 That structure matters because it changes the shape of the return distribution itself. The puts have bounded downside (premium paid) and very large upside in crashes. That creates positive skewness, limits exposure to ruinous left-tail states, and preserves the possibility of large gains when the system breaks. In Jensen-Kelly terms, Taleb's contribution is to insist that the objective is not to maximize a smooth average in a well-behaved world. It is to survive and compound in a discontinuous one.
 
-Hyman Minsky belongs in this picture too. His core idea was that stability breeds fragility. Long calm periods encourage leverage, maturity mismatch, and crowded positioning, which makes the eventual break far more violent. That is exactly the kind of environment where average outcomes look benign right up until the left tail arrives. Mandelbrot, Bouchaud, Sornette, and Minsky all push in the same direction: the left tail is part of the structure of the world itself, not a small correction to a calm baseline.
+Economist Hyman Minsky belongs in this picture too. His core idea was that stability breeds fragility. Long calm periods encourage leverage, maturity mismatch, and crowded positioning, which makes the eventual break far more violent. That is exactly the kind of environment where average outcomes look benign right up until the left tail arrives. Mandelbrot, Bouchaud, Sornette, and Minsky all push in the same direction: the left tail is part of the structure of the world itself, not a small correction to a calm baseline.
 
 ## IX. The Put Strategy as Jensen-Optimal
 
@@ -1688,7 +1696,7 @@ The SPY put strategy works, but it may not be optimal. The same Jensen-Kelly log
 
 **Credit:** Investment-grade bonds earn spread, but credit events cluster. CDS protection pays off exponentially when spreads blow out (IG: 50→250bps, HY: 300→2000bps in 2008). The barbell here is: earn IG spread, buy HY CDS protection.
 
-**Commodities:** Oil exhibits extreme asymmetry. It grinds in a $60-80 range, then spikes to $140 (supply shock) or crashes to $20 (demand shock). Deep OTM strangles on crude capture both tails.
+**Commodities:** Oil exhibits extreme asymmetry. It grinds in a \$60-80 range, then spikes to \$140 (supply shock) or crashes to \$20 (demand shock). Deep OTM strangles on crude capture both tails.
 
 The Universa insight is to scan across these markets for wherever tail convexity is cheapest *right now*. Sometimes that's equity vol (2007), sometimes credit (2006), sometimes rates (2019).
 
@@ -1712,7 +1720,7 @@ What looks like a single modern investing idea is actually a chain in which each
 
 1. **Napier (1614):** Napier gives the first indispensable tool. Logarithms linearize multiplicative processes, so $\log(ab) = \log(a) + \log(b)$. Without that move, there is no clean way to turn compounding into something that can be analyzed additively.
 
-2. **Jacob Bernoulli (1685):** Bernoulli adds the natural growth constant $e$. That connects Napier's logarithmic tool to continuous compounding. Napier gives the language. Bernoulli gives the natural base for that language.
+2. **Jacob Bernoulli (1680s):** Bernoulli studies the limit later denoted by $e$. That connects Napier's logarithmic tool to continuous compounding. Napier gives the language. Bernoulli identifies the natural constant that belongs to that language.
 
 3. **Daniel Bernoulli (1738):** Daniel Bernoulli is the first major bridge from pure mathematics to decision theory. He takes the logarithm and applies it to risky choice, arguing that multiplicative risk changes rational behavior. He does not yet have Kelly or ergodicity, but he points in their direction.
 
@@ -1752,7 +1760,7 @@ Seen this way, the chain is continuous. Wealth compounds multiplicatively, not a
 
 ## Conclusion: The Geometry of Survival
 
-Jensen's inequality is not just a mathematical curiosity. It is the geometry of survival in a multiplicative world. The concavity of the logarithm means that volatility is not just unpleasant. It is geometrically destructive, a quadratic drag on compound growth that compounds over time.
+Jensen's inequality is not just a mathematical curiosity. It is the geometry of survival in a multiplicative world. Wealth is organized by ratios, not differences, and the logarithm is the coordinate system that makes that structure visible. Because that coordinate change is concave, volatility is not just unpleasant. It is geometrically destructive, a quadratic drag on compound growth that compounds over time.
 
 The 250-year mistake in economics was maximizing the wrong average. The arithmetic mean looks at what happens across a population of investors in parallel. The geometric mean looks at what happens to you through time. For a single investor compounding over decades, only the time average matters.
 
@@ -2144,7 +2152,7 @@ Short-dated ATM or slightly OTM VIX calls can still have very strong convexity b
 
 So VIX calls are not weak because they lack convexity. They are often less efficient because the convexity is expensive, the payoff is filtered through the futures curve rather than spot VIX, and volatility mean-reverts quickly after the panic. Whether the remaining edge is still worth paying for is an empirical question.
 
-**Commodities.** Oil crashes during demand shocks, which tend to coincide with equity crashes: crude fell from $145 to $30 in 2008 and briefly went negative in April 2020. OTM puts on crude oil futures would pay off in exactly these scenarios. The directional thesis is weaker than rates or credit because supply shocks push oil the other way (up during crises like the 1973 embargo or 2022 Ukraine war). This makes crude a noisier hedge than the other markets listed here.
+**Commodities.** Oil crashes during demand shocks, which tend to coincide with equity crashes: crude fell from \$145 to \$30 in 2008 and briefly went negative in April 2020. OTM puts on crude oil futures would pay off in exactly these scenarios. The directional thesis is weaker than rates or credit because supply shocks push oil the other way (up during crises like the 1973 embargo or 2022 Ukraine war). This makes crude a noisier hedge than the other markets listed here.
 
 **Cross-market diversification.** The strongest argument for testing multiple markets is not finding the single best hedge but combining several. Crises are correlated: when equities crash, rates get cut, carry trades unwind, credit spreads blow out, and the VIX spikes. The crash payoffs across markets are positively correlated, but the bleed costs are largely independent (rate option decay has nothing to do with FX option decay). A portfolio that spreads 0.5% of annual premium across four markets would bleed roughly the same total amount as concentrating in one, but the probability of at least one leg paying off in any given crisis is higher. This diversification of bleed with correlation of payoff is the multi-market version of Spitznagel's variance drain argument.
 
