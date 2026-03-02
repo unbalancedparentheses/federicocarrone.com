@@ -25,9 +25,8 @@
     <nav class="reading-nav">
       {% for group in data.sections %}
         <a href="#{{ group.title | slugify }}">{{ group.title }}</a>
-        {% if not loop.last %} | {% endif %}
       {% endfor %}
-      | <a href="#want-to-read">Want to Read</a>
+      <a href="#want-to-read">Want to Read</a>
     </nav>
   {% endif %}
 
