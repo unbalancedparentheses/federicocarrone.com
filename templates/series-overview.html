@@ -1,4 +1,5 @@
 {% import "macros/article.html" as article %}
+{% import "macros/series.html" as series %}
 
 {% extends "base.html" %}
 
@@ -66,17 +67,16 @@
     {% if all_series.subsections | length > 1 %}
     <nav class="related-articles" aria-label="Other series">
       <h2>Other series</h2>
-      <ul>
+      <div role="list">
         {% for sub_path in all_series.subsections %}
           {% set other = get_section(path = sub_path) %}
           {% if other.title != section.title %}
-          <li>
-            <a href="{{ other.path | safe }}">{{ other.title }}</a>
-            {% if other.description %}<span class="series-desc"> — {{ other.description | truncate(length=120) }}</span>{% endif %}
-          </li>
+          <div role="listitem" class="series-poster">
+            {{- series::poster(section = other) -}}
+          </div>
           {% endif %}
         {% endfor %}
-      </ul>
+      </div>
     </nav>
     {% endif %}
   </section>
