@@ -57,7 +57,7 @@ Each of these substitutions is individually reasonable. Each solves a real probl
 
 The modern self once felt inevitable because it solved concrete problems. It enabled abstraction, continuity, and responsibility at scale. Its future usefulness is far less certain.
 
-This connects to a broader pattern I keep returning to. In [Friction as Luxury](/articles/friction-as-luxury/), the argument was that desire depends on distance, and that eliminating friction hollows out the capacity to want. Here the claim is related but distinct: the self depends on performing certain functions, and when those functions migrate outward, the self weakens not through suppression but through redundancy.
+The self depends on performing certain functions, and when those functions migrate outward, the self weakens not through suppression but through redundancy.
 
 The question is not whether individuality was real. It was. It produced philosophy, law, science, art, and institutions that reshaped the world. The question is whether it will remain functional as the systems around it absorb more of what it used to do. A coordination technology that no longer coordinates does not persist on sentimentality alone.
 
