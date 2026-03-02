@@ -47,6 +47,57 @@
 {# Sort by date descending #}
 {% set sorted_items = all_items | sort(attribute = "date") | reverse -%}
 
+{# ── Hero: latest item ── #}
+{% for page in sorted_items -%}
+{% if loop.index == 1 -%}
+  {% if page.path is starting_with("/articles/") -%}
+    {% set item_type = "article" -%}
+    {% set item_label = "Article" -%}
+  {% elif page.path is starting_with("/talks/") -%}
+    {% set item_type = "talk" -%}
+    {% set item_label = "Talk" -%}
+  {% else -%}
+    {% set item_type = "series" -%}
+    {% set series_path = page.ancestors | last -%}
+    {% set series_sec = get_section(path = series_path) -%}
+    {% set item_label = "Series · " ~ series_sec.title -%}
+  {% endif -%}
+  {% set item_href = page.permalink -%}
+  {% if item_type == "talk" and page.extra.youtube_id -%}
+    {% set item_href = "https://www.youtube.com/watch?v=" ~ page.extra.youtube_id -%}
+  {% endif -%}
+  {% set item_image = "" -%}
+  {% if page.extra.header_image -%}
+    {% set item_image = page.extra.header_image -%}
+  {% elif page.extra.thumbnail -%}
+    {% set item_image = "/images/talks/" ~ page.extra.thumbnail -%}
+  {% endif -%}
+
+<section class="hero breakout">
+  {% if item_image -%}
+  <a href="{{ item_href | safe }}"{% if item_type == "talk" and page.extra.youtube_id %} target="_blank" rel="noopener noreferrer"{% endif %} class="hero-image-link">
+    <img class="hero-image" src="{{ item_image }}" alt="{{ page.title }}" fetchpriority="high" />
+  </a>
+  {% endif -%}
+  <div class="hero-body">
+    <span class="hero-label">{{ item_label }}</span>
+    <h2 class="hero-title">
+      <a href="{{ item_href | safe }}"{% if item_type == "talk" and page.extra.youtube_id %} target="_blank" rel="noopener noreferrer"{% endif %}>
+        {{ page.title | markdown(inline = true) | safe }}
+      </a>
+    </h2>
+    <div class="hero-meta">
+      <time datetime="{{ page.date }}">{{ page.date | date(format = "%b %d, %Y") }}</time>
+      {% if page.reading_time %} · {{ page.reading_time }} min read{% endif %}
+    </div>
+    {% if page.description -%}
+    <p class="hero-description">{{ page.description }}</p>
+    {% endif -%}
+  </div>
+</section>
+{% endif -%}
+{% endfor -%}
+
 <section class="start-here breakout">
   <h2>Start here</h2>
   <ul>
@@ -65,6 +116,7 @@
   <h2 property="name">Latest</h2>
   <div class="card-grid">
   {% for page in sorted_items -%}
+  {% if loop.index >= 2 -%}
     {% if page.path is starting_with("/articles/") -%}
       {% set item_type = "article" -%}
       {% set item_label = "Article" -%}
@@ -109,6 +161,7 @@
         {% endif -%}
       </div>
     </article>
+  {% endif -%}
   {% endfor -%}
   </div>
 </section>
