@@ -22,6 +22,7 @@
   {% endif %}
 
   <nav class="reading-nav">
+    <span class="reading-nav-label">On this page</span>
     {% for group in rec.sections %}
       <a href="#{{ group.title | slugify }}">{{ group.title }}</a>
     {% endfor %}

@@ -23,6 +23,7 @@
 
   {% if data.sections %}
     <nav class="reading-nav">
+      <span class="reading-nav-label">On this page</span>
       {% for group in data.sections %}
         <a href="#{{ group.title | slugify }}">{{ group.title }}</a>
       {% endfor %}
