@@ -60,7 +60,7 @@
     </a>
     <a href="/music" class="library-card">
       {% if music.sections %}
-        <div class="library-thumbs">
+        <div class="library-thumbs library-thumbs--square">
           {% for item in music.sections.0.items | slice(end=4) %}
             <img src="{{ item.image }}" alt="" loading="lazy" decoding="async">
           {% endfor %}
