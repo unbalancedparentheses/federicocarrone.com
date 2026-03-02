@@ -16,7 +16,9 @@
   {% set movies = load_data(path = "data/movies.toml") %}
   {% set series = load_data(path = "data/tv-series.toml") %}
   {% set games = load_data(path = "data/games.toml") %}
+  {% set listening = load_data(path = "data/listening.toml") %}
   {% set reading = load_data(path = "data/reading.toml") %}
+  {% set sources = load_data(path = "data/sources.toml") %}
 
   <div class="library-grid">
     <a href="/anime" class="library-card">
@@ -56,6 +58,11 @@
       <p>Games I recommend, plus what I want to play next.</p>
     </a>
     <a href="/listening" class="library-card">
+      <div class="library-thumbs library-thumbs--wide">
+        {% for item in listening.sections.0.items | slice(end=4) %}
+          <img src="{{ item.image }}" alt="" loading="lazy" decoding="async">
+        {% endfor %}
+      </div>
       <h2>YouTube & Podcasts</h2>
       <p>YouTube podcasts and videos I keep coming back to, grouped by year.</p>
     </a>
@@ -69,6 +76,11 @@
       <p>Book recommendations by theme, plus what I want to read next.</p>
     </a>
     <a href="/sources" class="library-card">
+      <div class="library-thumbs library-thumbs--logos">
+        {% for item in sources.sections.0.items | slice(end=4) %}
+          <img src="{{ item.image }}" alt="" loading="lazy" decoding="async">
+        {% endfor %}
+      </div>
       <h2>Sources</h2>
       <p>Blogs, newsletters, and feeds I follow.</p>
     </a>

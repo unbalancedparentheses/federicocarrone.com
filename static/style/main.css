@@ -1802,33 +1802,27 @@ article {
 /* Reading gallery */
 .reading-nav {
   margin-bottom: var(--space-large);
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-small);
-  align-items: center;
+  font-size: 0.9em;
+  color: var(--color-light-darker);
 }
 
 .reading-nav a {
-  display: inline-block;
-  padding: var(--space-very-small) var(--space);
-  background: var(--color-dark-blue);
-  border: 1px solid var(--color-dark-lighter);
-  border-radius: var(--space-very-small);
-  font-size: 0.9em;
   text-decoration: none;
-  transition: background-color 0.15s, border-color 0.15s;
+  border-bottom: 1px solid var(--color-dark-lighter);
+  padding-bottom: 1px;
+  transition: border-color 0.15s, color 0.15s;
 }
 
 .reading-nav a:hover {
-  background: var(--color-lighter);
-  border-color: var(--color-accent);
+  border-bottom-color: var(--color-accent);
   text-decoration: none;
 }
 
-.reading-nav .sep {
+.reading-nav a + a::before {
+  content: "\00b7";
+  margin: 0 0.5em;
   color: var(--color-dark-lighter);
-  font-size: 0.8em;
-  user-select: none;
+  border: none;
 }
 
 .reading-gallery {
@@ -2495,6 +2489,17 @@ figure.article-header-image {
   transition: opacity 0.2s;
 }
 
+.library-thumbs--wide img {
+  aspect-ratio: 16/9;
+}
+
+.library-thumbs--logos img {
+  aspect-ratio: 1;
+  border-radius: 6px;
+  background: rgba(0, 0, 0, 0.03);
+  padding: 2px;
+}
+
 .library-card:hover .library-thumbs img {
   opacity: 0.9;
 }
@@ -2531,13 +2536,15 @@ figure.article-header-image {
 }
 
 [data-theme="ghost"] .reading-nav a {
-  background: var(--color-lighter);
-  border-color: color-mix(in srgb, var(--color-accent) 20%, transparent);
+  border-bottom-color: color-mix(in srgb, var(--color-accent) 30%, transparent);
 }
 
 [data-theme="ghost"] .reading-nav a:hover {
-  border-color: var(--color-accent);
-  box-shadow: 0 0 8px var(--glow-accent-faint);
+  border-bottom-color: var(--color-accent);
+}
+
+[data-theme="ghost"] .reading-nav a + a::before {
+  color: color-mix(in srgb, var(--color-accent) 30%, transparent);
 }
 
 [data-theme="ghost"] .screens h2#backlog,
