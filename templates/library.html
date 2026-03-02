@@ -16,6 +16,7 @@
   {% set movies = load_data(path = "data/movies.toml") %}
   {% set series = load_data(path = "data/tv-series.toml") %}
   {% set games = load_data(path = "data/games.toml") %}
+  {% set music = load_data(path = "data/music.toml") %}
   {% set listening = load_data(path = "data/listening.toml") %}
   {% set reading = load_data(path = "data/reading.toml") %}
   {% set sources = load_data(path = "data/sources.toml") %}
@@ -56,6 +57,17 @@
       </div>
       <h2>Games</h2>
       <p>Games I recommend, plus what I want to play next.</p>
+    </a>
+    <a href="/music" class="library-card">
+      {% if music.sections %}
+        <div class="library-thumbs">
+          {% for item in music.sections.0.items | slice(end=4) %}
+            <img src="{{ item.image }}" alt="" loading="lazy" decoding="async">
+          {% endfor %}
+        </div>
+      {% endif %}
+      <h2>Music</h2>
+      <p>Album recommendations by genre, plus what I want to listen to next.</p>
     </a>
     <a href="/listening" class="library-card">
       <div class="library-thumbs library-thumbs--wide">

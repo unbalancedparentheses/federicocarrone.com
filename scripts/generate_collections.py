@@ -28,6 +28,8 @@ CURATED_COLLECTION_SPECS = [
     ("tv-series-backlog", "Series Backlog"),
     ("games", "Games"),
     ("games-backlog", "Games Backlog"),
+    ("music", "Music"),
+    ("music-backlog", "Music Backlog"),
     ("listening", "YouTube & Podcasts"),
     ("reading", "Reading"),
     ("book-backlog", "Book Backlog"),

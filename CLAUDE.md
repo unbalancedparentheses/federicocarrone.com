@@ -57,4 +57,4 @@ thumbnail = "talk-name.jpg"
 
 Home — Articles — Series — Talks — Library — About
 
-Library groups: Anime & Animation, Movies, Series, Games, YouTube & Podcasts, Reading, Sources
+Library groups: Anime & Animation, Movies, Series, Games, Music, YouTube & Podcasts, Reading, Sources

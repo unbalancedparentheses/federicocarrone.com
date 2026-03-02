@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+
+{% block title -%}
+  Music — federicocarrone.com
+{%- endblock title %}
+
+{% block long_title -%}
+  Music — federicocarrone.com
+{%- endblock long_title %}
+
+{% block body %}
+<article class="screens">
+  <header>
+    <h1>Music</h1>
+  </header>
+
+  {% set rec = load_data(path = "data/music.toml") %}
+  {% set backlog = load_data(path = "data/music-backlog.toml") %}
+
+  {% if section.content %}
+    {{ section.content | safe }}
+  {% endif %}
+
+  {% if rec.sections %}
+    <nav class="reading-nav">
+      <span class="reading-nav-label">On this page</span>
+      {% for group in rec.sections %}
+        <a href="#{{ group.title | slugify }}">{{ group.title }}</a>
+      {% endfor %}
+      {% if backlog.sections %}
+        <a href="#backlog">Want to Listen</a>
+      {% endif %}
+    </nav>
+
+    {% for group in rec.sections %}
+      <h2 id="{{ group.title | slugify }}">{{ group.title }}</h2>
+      <div class="screens-gallery">
+        {% for item in group.items %}
+          <div class="screens-item">
+            <a href="{{ item.url }}"><img src="{{ item.image }}" alt="{{ item.alt }}" loading="lazy" decoding="async"></a>
+            <a href="{{ item.url }}">{{ item.title }}{% if item.artist %} — {{ item.artist }}{% endif %}</a>
+            <span class="rating">{{ group.rating_source | default(value="RYM") }} {{ item.rating }}</span>
+            {% if item.description %}<p class="screens-description">{{ item.description }}</p>{% endif %}
+          </div>
+        {% endfor %}
+      </div>
+    {% endfor %}
+  {% endif %}
+
+  {% if backlog.sections %}
+    <h2 id="backlog">Want to Listen</h2>
+    {% for group in backlog.sections %}
+      <div class="backlog-gallery">
+        {% for item in group.items %}
+          <div class="backlog-item">
+            <a href="{{ item.url }}"><img src="{{ item.image }}" alt="{{ item.alt }}" loading="lazy" decoding="async"></a>
+            <a href="{{ item.url }}">{{ item.title }}{% if item.artist %} — {{ item.artist }}{% endif %}</a>
+            {% if item.rating %}<span class="rating">{{ item.rating }}</span>{% endif %}
+            {% if item.year %}<span class="year">({{ item.year }})</span>{% endif %}
+            {% if item.description %}<p class="backlog-description">{{ item.description }}</p>{% endif %}
+          </div>
+        {% endfor %}
+      </div>
+    {% endfor %}
+  {% endif %}
+</article>
+{% endblock body %}
