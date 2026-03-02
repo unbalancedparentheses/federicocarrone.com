@@ -1,7 +1,7 @@
 +++
 title = "Backlog"
 template = "backlog.html"
-description = "Books, series, movies, anime, and animation I want to read or watch"
+description = "Series, movies, anime, animation, and games I want to watch or play"
 +++
 
-Things I want to read or watch next.
+Things I want to watch or play next.

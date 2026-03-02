@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+
+{% block title -%}
+  Book Backlog — federicocarrone.com
+{%- endblock title %}
+
+{% block long_title -%}
+  Book Backlog — federicocarrone.com
+{%- endblock long_title %}
+
+{% block body %}
+<article class="backlog">
+  <header>
+    <h1>Book Backlog</h1>
+  </header>
+
+  {% set data = load_data(path = "data/book-backlog.toml") %}
+
+  {% if section.content %}
+    {{ section.content | safe }}
+  {% endif %}
+
+  {% for group in data.sections %}
+    <div class="backlog-gallery">
+      {% for item in group.items %}
+        <div class="backlog-item">
+          <a href="{{ item.url }}"><img src="{{ item.image }}" alt="{{ item.alt }}" loading="lazy" decoding="async"></a>
+          <a href="{{ item.url }}">{{ item.title }}</a>
+          {% if item.rating %}<span class="rating">{{ item.rating }}</span>{% endif %}
+          {% if item.year %}<span class="year">({{ item.year }})</span>{% endif %}
+          {% if item.description %}<p class="backlog-description">{{ item.description }}</p>{% endif %}
+        </div>
+      {% endfor %}
+    </div>
+  {% endfor %}
+</article>
+{% endblock body %}

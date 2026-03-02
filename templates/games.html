@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+
+{% block title -%}
+  Games — federicocarrone.com
+{%- endblock title %}
+
+{% block long_title -%}
+  Games — federicocarrone.com
+{%- endblock long_title %}
+
+{% block body %}
+<article class="screens">
+  <header>
+    <h1>Games</h1>
+  </header>
+
+  {% set data = load_data(path = "data/games.toml") %}
+
+  {% if section.content %}
+    {{ section.content | safe }}
+  {% endif %}
+
+  {% for group in data.sections %}
+    <div class="screens-gallery">
+      {% for item in group.items %}
+        <div class="screens-item">
+          <a href="{{ item.url }}"><img src="{{ item.image }}" alt="{{ item.alt }}" loading="lazy" decoding="async"></a>
+          <a href="{{ item.url }}">{{ item.title }}</a>
+          <span class="rating">{{ group.rating_source | default(value="Metacritic") }} {{ item.rating }}</span>
+          {% if item.description %}<p class="screens-description">{{ item.description }}</p>{% endif %}
+        </div>
+      {% endfor %}
+    </div>
+  {% endfor %}
+</article>
+{% endblock body %}

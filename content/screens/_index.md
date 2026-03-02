@@ -1,7 +1,7 @@
 +++
 title = "Screens"
 template = "screens.html"
-description = "Anime, animation, movies, series, and games recommendations from Federico Carrone"
+description = "Anime, animation, movies, and series recommendations from Federico Carrone"
 +++
 
-Anime, animation, films, series, and games I recommend.
+Anime, animation, films, and series I recommend.
