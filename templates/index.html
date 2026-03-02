@@ -17,7 +17,7 @@
   <h1>Federico Carrone</h1>
   <p>I grew up in Argentina, where you learn early that money breaks, institutions fail, and the systems people depend on are more fragile than anyone admits. That shaped everything I build now.</p>
 
-  <p>Through <a href="https://lambdaclass.com">LambdaClass</a> I build one of the fastest Ethereum clients, a new programming language called <a href="https://github.com/lambdaclass/concrete">Concrete</a> with a formally verified kernel, and the cryptographic infrastructure that protocols depend on. Through <a href="https://ergodicgroup.com">Ergodic Group</a> I hold companies across distributed systems, AI, gaming, wine, and culture. This site is where I write about what compounds over time rather than what trends today.</p>
+  <p>Through <a href="https://lambdaclass.com">LambdaClass</a> I build one of the fastest Ethereum clients, a new programming language called <a href="https://github.com/lambdaclass/concrete">Concrete</a> with a formally verified kernel, and the cryptographic infrastructure that protocols depend on. I built the underwriting engine for <a href="https://levenue.com">Levenue</a>, Europe's largest revenue-based financing platform. I'm helping develop a bank and a payments platform replacing broken financial rails in Latin America. Through <a href="https://ergodicgroup.com">Ergodic Group</a> I hold companies across distributed systems, AI, gaming, wine, and culture. This site is where I write about what compounds over time rather than what trends today.</p>
 </section>
 
 {# Collect all pages from articles, series, and talks #}
@@ -47,57 +47,6 @@
 {# Sort by date descending #}
 {% set sorted_items = all_items | sort(attribute = "date") | reverse -%}
 
-{# ── Hero: latest item ── #}
-{% for page in sorted_items -%}
-{% if loop.index == 1 -%}
-  {% if page.path is starting_with("/articles/") -%}
-    {% set item_type = "article" -%}
-    {% set item_label = "Article" -%}
-  {% elif page.path is starting_with("/talks/") -%}
-    {% set item_type = "talk" -%}
-    {% set item_label = "Talk" -%}
-  {% else -%}
-    {% set item_type = "series" -%}
-    {% set series_path = page.ancestors | last -%}
-    {% set series_sec = get_section(path = series_path) -%}
-    {% set item_label = "Series · " ~ series_sec.title -%}
-  {% endif -%}
-  {% set item_href = page.permalink -%}
-  {% if item_type == "talk" and page.extra.youtube_id -%}
-    {% set item_href = "https://www.youtube.com/watch?v=" ~ page.extra.youtube_id -%}
-  {% endif -%}
-  {% set item_image = "" -%}
-  {% if page.extra.header_image -%}
-    {% set item_image = page.extra.header_image -%}
-  {% elif page.extra.thumbnail -%}
-    {% set item_image = "/images/talks/" ~ page.extra.thumbnail -%}
-  {% endif -%}
-
-<section class="hero breakout">
-  {% if item_image -%}
-  <a href="{{ item_href | safe }}"{% if item_type == "talk" and page.extra.youtube_id %} target="_blank" rel="noopener noreferrer"{% endif %} class="hero-image-link">
-    <img class="hero-image" src="{{ item_image }}" alt="{{ page.title }}" fetchpriority="high" />
-  </a>
-  {% endif -%}
-  <div class="hero-body">
-    <span class="hero-label">{{ item_label }}</span>
-    <h2 class="hero-title">
-      <a href="{{ item_href | safe }}"{% if item_type == "talk" and page.extra.youtube_id %} target="_blank" rel="noopener noreferrer"{% endif %}>
-        {{ page.title | markdown(inline = true) | safe }}
-      </a>
-    </h2>
-    <div class="hero-meta">
-      <time datetime="{{ page.date }}">{{ page.date | date(format = "%b %d, %Y") }}</time>
-      {% if page.reading_time %} · {{ page.reading_time }} min read{% endif %}
-    </div>
-    {% if page.description -%}
-    <p class="hero-description">{{ page.description }}</p>
-    {% endif -%}
-  </div>
-</section>
-{% endif -%}
-{% endfor -%}
-
 <section class="start-here breakout">
   <h2>Start here</h2>
   <ul>
@@ -116,7 +65,6 @@
   <h2 property="name">Latest</h2>
   <div class="card-grid">
   {% for page in sorted_items -%}
-  {% if loop.index >= 2 -%}
     {% if page.path is starting_with("/articles/") -%}
       {% set item_type = "article" -%}
       {% set item_label = "Article" -%}
@@ -161,7 +109,6 @@
         {% endif -%}
       </div>
     </article>
-  {% endif -%}
   {% endfor -%}
   </div>
 </section>

@@ -52,4 +52,6 @@ thumbnail = "talk-name.jpg"
 
 ## Navbar Order
 
-Home — Articles — Series — Talks — Screens — Listening — Reading — Backlog — Sources — About
+Home — Articles — Series — Talks — About
+
+Secondary pages (in footer Browse section): Screens — Listening — Reading — Backlog — Sources
