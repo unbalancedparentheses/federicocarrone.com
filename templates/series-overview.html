@@ -45,7 +45,12 @@
     <div role="list">
     {% for page in section.pages | reverse  %}
       <div role="listitem" class="article-poster" property="hasPart" typeof="Article">
-        <a href="{{ page.permalink | safe }}" class="h3" property="url">Episode {{ loop.index }} – <span property="name">{{ page.title | markdown(inline=true) | safe }}</span></a>
+        {% if page.extra.header_image %}
+        <a href="{{ page.permalink | safe }}">
+          <img class="poster-thumb" src="{{ page.extra.header_image }}" alt="{{ page.title }}" loading="lazy" width="600" height="400" />
+        </a>
+        {% endif %}
+        <a href="{{ page.permalink | safe }}" class="h3" property="url">Episode&#160;{{ loop.index }} &#8211; <span property="name">{{ page.title | markdown(inline=true) | safe }}</span></a>
         {{ article::metadata(page = page, full = false) }}
         {% if page.description %}
         <div property="description">
