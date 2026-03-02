@@ -21,6 +21,11 @@
     {{ section.content | safe }}
   {% endif %}
 
+  <nav class="reading-nav">
+    <a href="#recommended">Recommended</a> | <a href="#backlog">Want to Play</a>
+  </nav>
+
+  <h2 id="recommended">Recommended</h2>
   {% for group in rec.sections %}
     <div class="screens-gallery">
       {% for item in group.items %}
