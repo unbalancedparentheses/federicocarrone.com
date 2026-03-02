@@ -12,7 +12,7 @@ Use **Nix** for dependencies and the **Makefile** for common tasks:
 - `make check` — run syntax/template checks (Python, shell, JS, zola check)
 - `make test-scripts` — lightweight script checks (Python + shell)
 - `make add-video URL=<youtube-url>` — add a video to the listening page
-- `make fetch-posters` — download posters for the screens page
+- `make fetch-posters` — download posters for anime, movies, series, and games pages
 - `make optimize-images` — compress JPEGs and PNGs in static/images/
 
 All `make` targets that need zola/lightningcss/python run through `nix develop` automatically.
@@ -20,7 +20,7 @@ All `make` targets that need zola/lightningcss/python run through `nix develop` 
 ## Scripts
 
 - **Adding a YouTube video to Listening**: Run `make add-video URL=<youtube-url>` (or `python3 scripts/add-video.py <youtube-url>`) to fetch the title, download the thumbnail, and get the HTML snippet. Then add the snippet to `content/listening/_index.md` at the top of the current year's gallery.
-- **Adding a poster for Screens**: Add the TMDB poster path to the `POSTERS` dict in `scripts/fetch_posters.py`, then run `make fetch-posters`. The destination directory is `static/images/screens/`.
+- **Adding a poster**: Add the TMDB poster path to the `POSTERS` dict in `scripts/fetch_posters.py`, then run `make fetch-posters`. The destination directory is `static/images/screens/`.
 
 ## Site Structure
 
