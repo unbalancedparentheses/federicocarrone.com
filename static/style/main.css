@@ -2479,6 +2479,26 @@ figure.article-header-image {
   }
 }
 
+.library-thumbs {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--space-very-small);
+  margin-bottom: var(--space);
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.library-thumbs img {
+  width: 100%;
+  aspect-ratio: 2/3;
+  object-fit: cover;
+  transition: opacity 0.2s;
+}
+
+.library-card:hover .library-thumbs img {
+  opacity: 0.9;
+}
+
 .library-card h2 {
   margin-block: 0 var(--space-small);
   font-size: 1.1em;

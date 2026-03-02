@@ -12,20 +12,46 @@
 <section class="library">
   <h1>Library</h1>
 
+  {% set anime = load_data(path = "data/anime.toml") %}
+  {% set movies = load_data(path = "data/movies.toml") %}
+  {% set series = load_data(path = "data/tv-series.toml") %}
+  {% set games = load_data(path = "data/games.toml") %}
+  {% set reading = load_data(path = "data/reading.toml") %}
+
   <div class="library-grid">
     <a href="/anime" class="library-card">
+      <div class="library-thumbs">
+        {% for item in anime.sections.0.items | slice(end=4) %}
+          <img src="{{ item.image }}" alt="" loading="lazy" decoding="async">
+        {% endfor %}
+      </div>
       <h2>Anime & Animation</h2>
       <p>Anime and animation I recommend, plus what I want to watch next.</p>
     </a>
     <a href="/movies" class="library-card">
+      <div class="library-thumbs">
+        {% for item in movies.sections.0.items | slice(end=4) %}
+          <img src="{{ item.image }}" alt="" loading="lazy" decoding="async">
+        {% endfor %}
+      </div>
       <h2>Movies</h2>
       <p>Movie recommendations by genre, plus what I want to watch next.</p>
     </a>
     <a href="/tv-series" class="library-card">
+      <div class="library-thumbs">
+        {% for item in series.sections.0.items | slice(end=4) %}
+          <img src="{{ item.image }}" alt="" loading="lazy" decoding="async">
+        {% endfor %}
+      </div>
       <h2>Series</h2>
       <p>TV series I recommend, plus what I want to watch next.</p>
     </a>
     <a href="/games" class="library-card">
+      <div class="library-thumbs">
+        {% for item in games.sections.0.items | slice(end=4) %}
+          <img src="{{ item.image }}" alt="" loading="lazy" decoding="async">
+        {% endfor %}
+      </div>
       <h2>Games</h2>
       <p>Games I recommend, plus what I want to play next.</p>
     </a>
@@ -34,6 +60,11 @@
       <p>YouTube podcasts and videos I keep coming back to, grouped by year.</p>
     </a>
     <a href="/reading" class="library-card">
+      <div class="library-thumbs library-thumbs--books">
+        {% for item in reading.sections.0.items | slice(end=4) %}
+          <img src="{{ item.image }}" alt="" loading="lazy" decoding="async">
+        {% endfor %}
+      </div>
       <h2>Reading</h2>
       <p>Book recommendations by theme, plus what I want to read next.</p>
     </a>
