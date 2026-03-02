@@ -151,6 +151,7 @@
     <li><a href="{{ get_url(path = '@/articles/_index.md' )}}"{% if current_path is starting_with("/articles") %} aria-current="page"{% endif %}>Articles</a></li>
     <li><a href="{{ get_url(path = '@/series/_index.md') }}"{% if current_path is starting_with("/series") %} aria-current="page"{% endif %}>Series</a></li>
     <li><a href="/talks"{% if current_path is starting_with("/talks") %} aria-current="page"{% endif %}>Talks</a></li>
+    <li><a href="/library"{% if current_path is starting_with("/library") or current_path is starting_with("/screens") or current_path is starting_with("/listening") or current_path is starting_with("/reading") or current_path is starting_with("/backlog") or current_path is starting_with("/sources") %} aria-current="page"{% endif %}>Library</a></li>
     <li><a href="/about"{% if current_path is starting_with("/about") %} aria-current="page"{% endif %}>About</a></li>
     <li class="theme-toggle-wrapper"><button id="theme-toggle" class="theme-toggle" aria-label="Toggle theme">☀️</button></li>
   </ul>
@@ -188,11 +189,6 @@
       <h2>Browse</h2>
 
       <ul>
-        <li><a href="/screens">Screens</a></li>
-        <li><a href="/listening">Listening</a></li>
-        <li><a href="/reading">Reading</a></li>
-        <li><a href="/backlog">Backlog</a></li>
-        <li><a href="/sources">Sources</a></li>
         <li><a href="/keywords/">Topics</a></li>
         <li><a href="{{ get_url(path = "rss.xml", trailing_slash = false) }}">RSS</a></li>
         <li><a href="{{ get_url(path = "atom.xml", trailing_slash = false) }}">Atom</a></li>

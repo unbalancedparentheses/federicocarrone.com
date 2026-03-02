@@ -2405,6 +2405,47 @@ figure.article-header-image {
   border-color: color-mix(in srgb, var(--color-accent) 30%, transparent);
 }
 
+/* Library page */
+.library h1 {
+  margin-block-end: var(--space-large);
+}
+
+.library-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: var(--space);
+}
+
+.library-card {
+  display: block;
+  padding: var(--space-large);
+  background: var(--color-lighter);
+  border-left: 4px solid var(--color-accent);
+  text-decoration: none;
+  color: inherit;
+  transition: border-color 0.2s;
+}
+
+.library-card:hover {
+  border-left-color: var(--color-text);
+}
+
+.library-card h2 {
+  margin-block: 0 var(--space-small);
+  font-size: 1.1em;
+}
+
+.library-card p {
+  margin: 0;
+  font-size: var(--text-size-small);
+  opacity: 0.8;
+}
+
+[data-theme="ghost"] .library-card {
+  background: var(--color-lighter);
+  border-left-color: var(--color-accent);
+}
+
 /* Keywords list page */
 .keywords-list {
   display: flex;
