@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+
+{% block title -%}
+  Anime & Animation — federicocarrone.com
+{%- endblock title %}
+
+{% block long_title -%}
+  Anime & Animation — federicocarrone.com
+{%- endblock long_title %}
+
+{% block body %}
+<article class="screens">
+  <header>
+    <h1>Anime & Animation</h1>
+  </header>
+
+  {% set rec = load_data(path = "data/anime.toml") %}
+  {% set backlog = load_data(path = "data/anime-backlog.toml") %}
+
+  {% if section.content %}
+    {{ section.content | safe }}
+  {% endif %}
+
+  {% for group in rec.sections %}
+    <h2 id="{{ group.title | slugify }}">{{ group.title }}</h2>
+    <div class="screens-gallery">
+      {% for item in group.items %}
+        <div class="screens-item">
+          <a href="{{ item.url }}"><img src="{{ item.image }}" alt="{{ item.alt }}" loading="lazy" decoding="async"></a>
+          <a href="{{ item.url }}">{{ item.title }}</a>
+          <span class="rating">{{ group.rating_source | default(value="IMDb") }} {{ item.rating }}</span>
+          {% if item.description %}<p class="screens-description">{{ item.description }}</p>{% endif %}
+        </div>
+      {% endfor %}
+    </div>
+  {% endfor %}
+
+  <h2 id="backlog">Want to Watch</h2>
+  {% for group in backlog.sections %}
+    <h3 id="{{ group.title | slugify }}-backlog">{{ group.title }}</h3>
+    <div class="backlog-gallery">
+      {% for item in group.items %}
+        <div class="backlog-item">
+          <a href="{{ item.url }}"><img src="{{ item.image }}" alt="{{ item.alt }}" loading="lazy" decoding="async"></a>
+          <a href="{{ item.url }}">{{ item.title }}</a>
+          {% if item.rating %}<span class="rating">{{ item.rating }}</span>{% endif %}
+          {% if item.year %}<span class="year">({{ item.year }})</span>{% endif %}
+          {% if item.description %}<p class="backlog-description">{{ item.description }}</p>{% endif %}
+        </div>
+      {% endfor %}
+    </div>
+  {% endfor %}
+</article>
+{% endblock body %}

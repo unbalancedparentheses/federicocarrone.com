@@ -14,13 +14,14 @@
     <h1>Games</h1>
   </header>
 
-  {% set data = load_data(path = "data/games.toml") %}
+  {% set rec = load_data(path = "data/games.toml") %}
+  {% set backlog = load_data(path = "data/games-backlog.toml") %}
 
   {% if section.content %}
     {{ section.content | safe }}
   {% endif %}
 
-  {% for group in data.sections %}
+  {% for group in rec.sections %}
     <div class="screens-gallery">
       {% for item in group.items %}
         <div class="screens-item">
@@ -28,6 +29,21 @@
           <a href="{{ item.url }}">{{ item.title }}</a>
           <span class="rating">{{ group.rating_source | default(value="Metacritic") }} {{ item.rating }}</span>
           {% if item.description %}<p class="screens-description">{{ item.description }}</p>{% endif %}
+        </div>
+      {% endfor %}
+    </div>
+  {% endfor %}
+
+  <h2 id="backlog">Want to Play</h2>
+  {% for group in backlog.sections %}
+    <div class="backlog-gallery">
+      {% for item in group.items %}
+        <div class="backlog-item">
+          <a href="{{ item.url }}"><img src="{{ item.image }}" alt="{{ item.alt }}" loading="lazy" decoding="async"></a>
+          <a href="{{ item.url }}">{{ item.title }}</a>
+          {% if item.rating %}<span class="rating">{{ item.rating }}</span>{% endif %}
+          {% if item.year %}<span class="year">({{ item.year }})</span>{% endif %}
+          {% if item.description %}<p class="backlog-description">{{ item.description }}</p>{% endif %}
         </div>
       {% endfor %}
     </div>

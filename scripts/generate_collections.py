@@ -20,10 +20,17 @@ STATIC = ROOT / "static"
 WELL_KNOWN = STATIC / ".well-known"
 BASE_URL = "https://federicocarrone.com"
 CURATED_COLLECTION_SPECS = [
+    ("anime", "Anime & Animation"),
+    ("anime-backlog", "Anime & Animation Backlog"),
+    ("movies", "Movies"),
+    ("movies-backlog", "Movies Backlog"),
+    ("tv-series", "Series"),
+    ("tv-series-backlog", "Series Backlog"),
+    ("games", "Games"),
+    ("games-backlog", "Games Backlog"),
+    ("listening", "YouTube & Podcasts"),
     ("reading", "Reading"),
-    ("screens", "Screens"),
-    ("listening", "Listening"),
-    ("backlog", "Backlog"),
+    ("book-backlog", "Book Backlog"),
     ("sources", "Sources"),
 ]
 LLM_EXPORT_DESCRIPTIONS = [
@@ -32,7 +39,7 @@ LLM_EXPORT_DESCRIPTIONS = [
     ("llms-sources.txt", "Sources index for LLMs", "Sources page and followed references"),
     ("llms-articles.txt", "Article corpus for LLMs", "Articles only"),
     ("llms-series.txt", "Series corpus for LLMs", "Series episodes only"),
-    ("llms-curated.txt", "Curated lists for LLMs", "Reading, screens, listening, backlog, and sources"),
+    ("llms-curated.txt", "Curated lists for LLMs", "Anime, movies, series, games, listening, reading, and sources"),
 ]
 
 
@@ -611,7 +618,7 @@ def generate_llms_series_txt(series_list):
 
 def generate_llms_curated_txt(collections):
     lines = []
-    append_metadata(lines, "# Federico Carrone: Curated Lists", "reading, screens, listening, backlog, and sources")
+    append_metadata(lines, "# Federico Carrone: Curated Lists", "anime, movies, series, games, listening, reading, and sources")
     for collection in collections:
         append_collection_corpus(lines, collection)
     return "\n".join(lines)

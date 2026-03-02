@@ -1,5 +1,5 @@
 +++
 title = "Library"
 template = "library.html"
-description = "Curated collections: screens, games, listening, reading, backlog, book backlog, and sources."
+description = "Curated collections: anime & animation, movies, series, games, YouTube & podcasts, reading, and sources."
 +++

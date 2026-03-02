@@ -15,6 +15,7 @@
   </header>
 
   {% set data = load_data(path = "data/reading.toml") %}
+  {% set backlog = load_data(path = "data/book-backlog.toml") %}
 
   {% if section.content %}
     {{ section.content | safe }}
@@ -26,6 +27,7 @@
         <a href="#{{ group.title | slugify }}">{{ group.title }}</a>
         {% if not loop.last %} | {% endif %}
       {% endfor %}
+      | <a href="#want-to-read">Want to Read</a>
     </nav>
   {% endif %}
 
@@ -40,6 +42,21 @@
             {% if item.rating %}<span class="rating">{{ item.rating }}</span>{% endif %}
             <p>{{ item.description }}</p>
           </div>
+        </div>
+      {% endfor %}
+    </div>
+  {% endfor %}
+
+  <h2 id="want-to-read">Want to Read</h2>
+  {% for group in backlog.sections %}
+    <div class="backlog-gallery">
+      {% for item in group.items %}
+        <div class="backlog-item">
+          <a href="{{ item.url }}"><img src="{{ item.image }}" alt="{{ item.alt }}" loading="lazy" decoding="async"></a>
+          <a href="{{ item.url }}">{{ item.title }}</a>
+          {% if item.rating %}<span class="rating">{{ item.rating }}</span>{% endif %}
+          {% if item.year %}<span class="year">({{ item.year }})</span>{% endif %}
+          {% if item.description %}<p class="backlog-description">{{ item.description }}</p>{% endif %}
         </div>
       {% endfor %}
     </div>

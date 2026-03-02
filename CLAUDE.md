@@ -27,12 +27,12 @@ All `make` targets that need zola/lightningcss/python run through `nix develop` 
 - **Articles**: `content/articles/` — standalone blog posts
 - **Series**: `content/series/` — multi-part article series (e.g. Ethereum, Concrete)
 - **Talks**: `content/talks/` — talks and podcast appearances
-- **Screens**: `content/screens/_index.md` — series, movies, anime, and animation recommendations (sorted by rating within each section)
-- **Games**: `content/games/_index.md` — game recommendations (sorted by Metacritic rating)
-- **Listening**: `content/listening/_index.md` — YouTube podcasts and videos grouped by year (newest first within each year). When a new year starts, add a new `## YYYY` heading and `<div class="listening-gallery">` section above the previous year.
-- **Reading**: `content/reading/_index.md` — book recommendations grouped by theme
-- **Backlog**: `content/backlog/_index.md` — series, movies, anime, animation, and games to watch or play next
-- **Book Backlog**: `content/book-backlog/_index.md` — books to read next
+- **Anime & Animation**: `content/anime/_index.md` — anime and animation recommendations plus backlog
+- **Movies**: `content/movies/_index.md` — movie recommendations by genre plus backlog
+- **Series**: `content/tv-series/_index.md` — TV series recommendations plus backlog (URL is `/tv-series/` to avoid conflict with blog series)
+- **Games**: `content/games/_index.md` — game recommendations plus backlog (sorted by Metacritic rating)
+- **YouTube & Podcasts**: `content/listening/_index.md` — YouTube podcasts and videos grouped by year (newest first within each year). When a new year starts, add a new `## YYYY` heading and `<div class="listening-gallery">` section above the previous year.
+- **Reading**: `content/reading/_index.md` — book recommendations grouped by theme plus book backlog
 - **About**: `content/about/_index.md`
 
 ## Thumbnails
@@ -57,4 +57,4 @@ thumbnail = "talk-name.jpg"
 
 Home — Articles — Series — Talks — Library — About
 
-Library groups: Screens, Games, Listening, Reading, Backlog, Book Backlog, Sources
+Library groups: Anime & Animation, Movies, Series, Games, YouTube & Podcasts, Reading, Sources

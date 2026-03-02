@@ -1,7 +1,7 @@
 +++
-title = "Listening"
+title = "YouTube & Podcasts"
 template = "listening.html"
-description = "Podcasts and videos I recommend"
+description = "YouTube podcasts and videos I recommend"
 +++
 
-Podcasts and videos I recommend.
+YouTube podcasts and videos I recommend.
