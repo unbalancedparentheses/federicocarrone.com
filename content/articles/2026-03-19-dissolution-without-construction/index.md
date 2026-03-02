@@ -31,6 +31,8 @@ But construction, the formation of new human capacities, new cultural forms, new
 
 The gap between dissolution speed and construction speed is the problem. Not dissolution itself.
 
+This reframes a conversation that has been stuck for years. One side says previous transitions worked out, so this one will too. They are wrong for a structural reason: previous transitions worked out because dissolution was slow enough for construction to keep pace. That condition no longer holds. The other side says technology is destroying us. They are also wrong, or at least imprecise. Dissolution is not destruction. Every previous transition dissolved something real and produced something new. The issue is not that dissolution is happening. The issue is that it is happening at a speed that makes construction impossible.
+
 ## Friction as Governor
 
 I argued before that desire depends on resistance. I think the deeper point is that resistance imposes a pace. The distance between wanting and obtaining is a temporal structure. It gives the person time to become someone who can integrate what they receive. Remove the distance and the person receives before they can absorb.
