@@ -8,9 +8,9 @@ keywords=["consciousness", "coordination", "individuality", "technology", "accel
 [extra]
 author = "Federico Carrone"
 pinned = true
-header_image = "/images/paintings/ophelia.webp"
-header_image_caption = "<em>Ophelia</em>, John Everett Millais, 1851-1852"
-header_image_alt = "Ophelia floating in a stream surrounded by flowers and lush vegetation, drowning slowly while nature continues undisturbed"
+header_image = "/images/paintings/abbey-in-the-oakwood.webp"
+header_image_caption = "<em>Abbey in the Oakwood</em>, Caspar David Friedrich, 1809-1810"
+header_image_alt = "A ruined Gothic abbey surrounded by bare oak trees in a winter landscape, with monks carrying a coffin through the snow"
 +++
 
 I have been circling the same problem for a while now. Friction produces value. Legibility destroys what it measures. Formation requires lived time. The modern self is dissolving through redundancy. Previous technological shifts gave people decades to adapt, and this one might give them months.
