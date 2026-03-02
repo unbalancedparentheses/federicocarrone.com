@@ -742,12 +742,6 @@ footer {
       font-weight: 600;
     }
 
-    p {
-      margin-block: 0 var(--space-small);
-      font-size: var(--text-size-small);
-      opacity: 0.8;
-    }
-
     ul {
       padding-inline-start: 0;
 
@@ -2424,10 +2418,11 @@ figure.article-header-image {
   text-decoration: none;
   color: inherit;
   transition: border-color 0.2s;
-}
 
-.library-card:hover {
-  border-left-color: var(--color-text);
+  &:hover, &:focus {
+    text-decoration: none;
+    border-left-color: var(--color-text);
+  }
 }
 
 .library-card h2 {
