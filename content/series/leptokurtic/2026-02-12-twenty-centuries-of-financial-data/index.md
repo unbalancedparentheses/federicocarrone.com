@@ -181,13 +181,13 @@ Using fatcrash's Hill estimator on the [Clio Infra](https://clio-infra.eu/) data
 
 | Tail regime | Countries | Percentage |
 |------------|:---------:|:----------:|
-| $\alpha < 2$ (infinite variance) | 98 | **71%** |
+| $\alpha < 2$ (Hill estimate in the infinite-variance regime) | 98 | **71%** |
 | $\alpha$ 2-4 (fat tails, finite variance) | 37 | 27% |
 | $\alpha > 4$ (moderate tails) | 3 | 2% |
 
-71% of countries have exchange rate distributions where the variance does not converge. The median tail index $\alpha$ across all 138 countries is 1.57. For these currencies, computing a standard deviation is meaningless. The number you get depends on how many observations you have and which ones you happened to include. Add one more observation and the "standard deviation" can double.
+71% of countries land in the Hill-estimated $\alpha < 2$ regime. The median tail index $\alpha$ across all 138 countries is 1.57. For these currencies, variance-based summaries are unstable and can move dramatically as you add observations. In practice, the reported standard deviation depends heavily on sample length and on whether the largest devaluations are present in the window.
 
-This goes far beyond a marginal statistical issue: the foundational assumption behind Modern Portfolio Theory, CAPM, Black-Scholes, and every VaR model --- that returns have a finite, estimable variance --- is empirically false for the majority of the world's currencies.
+This goes far beyond a marginal statistical issue: the foundational assumptions behind Modern Portfolio Theory, CAPM, Black-Scholes-style modeling, and variance-based VaR become highly fragile when the tail is this heavy. For a majority of the currencies in this sample, finite-variance approximations are at best unstable and at worst badly misleading.
 
 ## The peg paradox
 

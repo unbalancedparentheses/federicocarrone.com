@@ -342,7 +342,7 @@ Approaches without traits:
 - **Pass a comparator every time**: verbose, easy to forget
 - **Duck typing**: no compile-time safety, crashes at runtime if method missing
 
-Separate the *interface* from the *type*. Define `Ord` (ordering), `Eq` (equality), `Display` (printing) as standalone interfaces called traits (Rust) or typeclasses (Haskell). Then declare that `User` implements them, *even if you didn't write User*.
+Separate the *interface* from the *type*. Define `Ord` (ordering), `Eq` (equality), `Display` (printing) as standalone interfaces called traits (Rust) or typeclasses (Haskell). Then declare that `User` implements them. In some languages you can do this for external types too; Rust is more restrictive because of orphan rules.
 
 This solves the "expression problem": how do you add both new types and new operations without modifying existing code? With OOP inheritance, adding new types is easy (new subclass), but adding new operations is hard (modify every class). With traits, you can add new operations (new trait) and implement them for existing types, even types from other libraries.
 
@@ -374,10 +374,12 @@ impl Summary for Article {
     }
 }
 
-// Implement for a type you don't own
-impl Summary for i32 {
+// Implement for another local type
+struct Number(i32);
+
+impl Summary for Number {
     fn summarize(&self) -> String {
-        format!("The number {}", self)
+        format!("The number {}", self.0)
     }
 }
 
@@ -1532,7 +1534,9 @@ void swap(int *x, int *y) {
     *x = *y;
     *y = tmp;
 }
-// What if x == y? This breaks!
+// If x == y this becomes a no-op.
+// The deeper problem is that aliasing makes pointer-manipulating code
+// much harder to reason about in general.
 ```
 
 Reason about **ownership of heap regions**. The key operator is **separating conjunction** (`*`): `P * Q` means "P holds for some heap region, Q holds for a *separate* region." If you prove you own separate regions, they can't alias.
@@ -1558,7 +1562,7 @@ swap(x, y)
 {x ↦ b * y ↦ a}    // postcondition: values swapped
 
 // The * GUARANTEES x ≠ y
-// Without separation: swap(p, p) would break!
+// Without separation: aliasing can invalidate the proof obligation
 
 // Frame rule: what you don't touch, stays the same
 // If: {P} code {Q}
@@ -2420,7 +2424,7 @@ Real languages pick a point on each axis. Rust is static + nominal + affine. Typ
 |------------|-----------|----------|
 | **Unrestricted** | Any number of times | Most languages |
 | **Affine** | At most once | Rust ownership |
-| **Linear** | Exactly once | Linear Haskell, Rust borrows |
+| **Linear** | Exactly once | Linear Haskell, research calculi |
 | **Relevant** | At least once | Research systems |
 | **Ordered** | Once, in order | Stack disciplines |
 

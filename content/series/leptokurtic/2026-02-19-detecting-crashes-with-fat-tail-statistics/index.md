@@ -98,7 +98,7 @@ The **Hurst exponent**, introduced by [Harold Edwin Hurst](https://en.wikipedia.
 
 $$\frac{R}{S} \sim n^H$$
 
-This formula says: the rescaled range grows as a power of the sample size. $H = 0.5$ is a random walk. $H > 0.5$ is persistent. $H < 0.5$ is mean-reverting. Financial assets typically show $H$ between 0.55 and 0.85. A shift toward higher $H$ before a crash means the market is trending more strongly, which often accompanies bubble formation.
+This formula says: the rescaled range grows as a power of the sample size. $H = 0.5$ is a random walk. $H > 0.5$ is persistent. $H < 0.5$ is mean-reverting. In many liquid return series, the long-run baseline is closer to $H \approx 0.5$, and R/S estimates can be biased upward in finite samples. A shift toward higher estimated $H$ before a crash means the market is trending more strongly, which often accompanies bubble formation.
 
 **In practice**: Hurst detected 59% of drawdowns. It is simpler than DFA but less robust to non-stationarity, because it doesn't remove local trends before measuring the range.
 
@@ -170,7 +170,7 @@ Formally: split your data into $n$ subsamples. Find the maximum of each subsampl
 
 $$\kappa_{\text{max}} = \frac{\text{mean of subsample maxima}}{\text{overall maximum}}$$
 
-For a Gaussian distribution, this ratio converges to a known benchmark (approximately $1/\sqrt{n}$ for large samples). For fat-tailed distributions, $\kappa_{\text{max}}$ falls below the benchmark because extreme observations are *much* more extreme than what you'd see in any subsample.
+For a Gaussian distribution, there is no simple $1/\sqrt{n}$ benchmark for this ratio. In practice, we estimate the Gaussian reference level by Monte Carlo simulation, because Gaussian maxima grow only logarithmically with sample size. For fat-tailed distributions, $\kappa_{\text{max}}$ falls below that simulated benchmark because extreme observations are *much* more extreme than what you'd see in any subsample.
 
 The ratio $\kappa_{\text{max}} / \text{benchmark}$ is the signal:
 - Near 1.0: behaves Gaussian
@@ -207,11 +207,11 @@ The **QQ estimator** computes the tail index from the slope of a log-log **QQ pl
 
 ### Maximum-to-Sum ratio
 
-The **Maximum-to-Sum ratio** is a direct diagnostic for infinite variance. For $n$ observations, compute:
+The **Maximum-to-Sum ratio** is a direct diagnostic for whether extreme observations dominate the second moment. For $n$ observations, compute:
 
-$$R_n = \frac{\max(|X_i|)}{\sum(|X_i|)}$$
+$$R_n^{(2)} = \frac{\max(X_i^2)}{\sum(X_i^2)}$$
 
-In words: what fraction of the total absolute value comes from the single largest observation? If one observation dominates the entire sum, the distribution likely has infinite variance. If $R_n$ stays bounded away from zero as $n$ grows, the variance is infinite.
+In words: what fraction of the total squared magnitude comes from the single largest observation? If one observation dominates the entire sum of squares, the second moment is not stabilizing. If $R_n^{(2)}$ stays bounded away from zero as $n$ grows, that is evidence against a well-behaved finite-variance regime.
 
 **In practice**: It detected 31% of drawdowns.
 
@@ -367,7 +367,7 @@ We ran all methods on 23 currency pairs from FRED daily data. The table shows th
 | GBP/USD | 4.13 | 4.11 | 0.19 | 0.58 | 0.55 | bubble |
 | EUR/USD | 4.88 | 4.90 | 0.12 | 0.56 | 0.54 | — |
 
-All 23 pairs show fat tails: DEH $\gamma > 0$ for 23/23, and two independent tail index estimators converge (mean Hill $\alpha$ = 2.95, mean QQ $\alpha$ = 2.84). All 23 show persistent dynamics: Hurst $H > 0.5$ and DFA $\alpha > 0.5$ for every pair. GSADF detected explosive episodes in 18 of 23 pairs.
+All 23 pairs show fat tails: DEH $\gamma > 0$ for 23/23, and two independent tail index estimators converge (mean Hill $\alpha$ = 2.95, mean QQ $\alpha$ = 2.84). Under these estimators, all 23 also show persistence-leaning signatures: Hurst $H > 0.5$ and DFA $\alpha > 0.5$ for every pair. GSADF detected explosive episodes in 18 of 23 pairs.
 
 VEF/USD (Venezuela) is the extreme case: Hill $\alpha$ = 1.20, QQ $\alpha$ = 0.82, DEH $\gamma$ = 1.06 — every estimator confirms infinite variance. At the other end, EUR/USD has the thinnest tails (Hill $\alpha$ = 4.88) but is still fat-tailed by any standard. KRW/USD has the fattest tails among liquid pairs (Hill $\alpha$ = 1.90). CNY/USD shows the strongest persistence (DFA = 0.71), consistent with managed float dynamics.
 
@@ -379,11 +379,11 @@ Results:
 
 | Tail regime | Countries | Percentage |
 |------------|:---------:|:----------:|
-| $\alpha < 2$ (infinite variance) | 98 | **71%** |
+| $\alpha < 2$ (Hill estimate in the infinite-variance regime) | 98 | **71%** |
 | $\alpha$ 2-4 (fat tails, finite variance) | 37 | 27% |
 | $\alpha > 4$ (moderate tails) | 3 | 2% |
 
-**71% of countries have exchange rate distributions with infinite variance.** The median $\alpha$ across all 138 countries is 1.57. GEV confirms this: 81% of countries show Frechet-type (fat) tails with median $\xi = 0.76$.
+**71% of countries land in the Hill-estimated $\alpha < 2$ regime.** The median $\alpha$ across all 138 countries is 1.57. This is strong evidence that variance is unstable or poorly estimated for a large share of the sample. GEV points in the same direction: 81% of countries show Frechet-type (fat) tails with median $\xi = 0.76$.
 
 The most extreme cases:
 
@@ -512,7 +512,7 @@ These methods won't tell you *why* revenue is deteriorating — you still need b
 
 ## Conclusions
 
-1. **Fat tails are universal.** Every asset, every timescale, every country. From daily BTC returns to 500 years of exchange rates. 71% of countries have exchange rate distributions with infinite variance. That is the default state of financial markets, not an anomaly.
+1. **Fat tails are universal in this dataset.** Every asset class and timescale we tested shows materially heavier tails than a Gaussian baseline. In the long-horizon exchange-rate panel, 71% of countries land in the Hill-estimated $\alpha < 2$ regime. That makes variance-based summaries far less reliable than standard finance usually assumes.
 
 2. **LPPLS has the best F1 score (50%)** because it detects bubble *structure*, not tail *statistics*. With tightened filters (Nielsen omega [6,13], tc constraint), it achieves 74% recall and 37% precision. The LPPLS confidence indicator trades precision (29%) for recall (90%). Both have substantial false positive rates — bubble signatures appear during normal bull markets too.
 
@@ -522,7 +522,7 @@ These methods won't tell you *why* revenue is deteriorating — you still need b
 
 5. **The combined detector reaches 79% recall.** When bubble, tail, regime, and structural methods independently agree, the signal is more reliable. The agreement requirement filters most false positives while preserving 94% detection on medium-sized drawdowns. Momentum reversal and price velocity add structural signals that capture crash dynamics invisible to distributional methods — trend breaks and forced-liquidation cascades, respectively. No single method is sufficient. These results were validated on an extended dataset of 96 crash windows across 23 forex pairs and equity crises, with LPPLS recall stable at 89-90%.
 
-6. **Standard risk models are wrong for most countries.** [Modern Portfolio Theory](https://en.wikipedia.org/wiki/Modern_portfolio_theory), [CAPM](https://en.wikipedia.org/wiki/Capital_asset_pricing_model), [Black-Scholes](https://en.wikipedia.org/wiki/Black%E2%80%93Scholes_model): all assume finite variance. For 71% of the world's currencies, this assumption is empirically false. The math doesn't just give wrong answers; it gives answers to the wrong question.
+6. **Standard variance-based risk models are badly stressed by this data.** [Modern Portfolio Theory](https://en.wikipedia.org/wiki/Modern_portfolio_theory), [CAPM](https://en.wikipedia.org/wiki/Capital_asset_pricing_model), and Black-Scholes-style thinking rely heavily on stable variance estimates. In the long-horizon currency panel, 71% of countries land in the Hill-estimated $\alpha < 2$ regime, which means those variance inputs are often fragile, unstable, or badly misspecified.
 
 7. **Hyperinflation isn't rare.** 39% of countries experienced >100% annual inflation at some point. Germany's 211 billion percent is extreme, but dozens of countries experienced four- and five-digit inflation. Any model that treats these as "outliers" is a model that doesn't understand the data it's modeling.
 

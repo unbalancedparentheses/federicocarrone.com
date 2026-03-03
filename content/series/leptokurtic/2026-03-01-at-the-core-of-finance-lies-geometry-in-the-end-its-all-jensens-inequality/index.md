@@ -197,7 +197,7 @@ To understand the force of that critique, it helps to name the benchmark. In 194
 
 A process is ergodic if the time average equals the ensemble average. In ergodic systems, averaging across many parallel realizations gives the same long-run result as following one realization through time.
 
-**Wealth growth is not ergodic.** If 100 people each bet their entire net worth on a fair coin flip, about 50 will be wiped out. If one person bets their entire net worth 100 times, they will be wiped out with certainty. The ensemble average (50% survive) looks fine. The time average (certain ruin) is catastrophic.
+**Wealth growth is not ergodic.** If 100 people each bet their entire net worth on a fair coin flip, about 50 will be wiped out. If one person bets their entire net worth 100 times, they will be wiped out with probability $1 - 2^{-100}$, which is for all practical purposes certainty. The ensemble average (50% survive) looks fine. The time average (near-certain ruin) is catastrophic.
 
 This is where the distinction between **ensemble optimality** and **pathwise optimality** becomes decisive. A strategy can look optimal when you average across many parallel worlds, yet still be disastrous for one person living through one realized sequence of outcomes.
 
