@@ -13,7 +13,7 @@ header_image_caption = "<em>The Garden of Earthly Delights</em>, Hieronymus Bosc
 header_image_alt = "A surreal triptych depicting paradise, earthly pleasures, and hell with fantastical creatures and figures"
 +++
 
-This is the first in a series of articles connecting biology, computation, philosophy, the history of the West, and the formation of individuality. The core argument is simple: many features of human life that appear stable and natural are historically produced. As society accelerates, a number of these features begin to lose their function and their permanence.
+The core argument is simple: many features of human life that appear stable and natural are historically produced. As society accelerates, a number of these features begin to lose their function and their permanence. I believe consciousness as we know it is one of them.
 
 ## Individuality as technology
 
