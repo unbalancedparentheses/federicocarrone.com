@@ -218,6 +218,12 @@ POSTERS = {
     # ================================================================
     # BACKLOG — Animation
     # ================================================================
+    "backlog/avatar-the-last-airbender.jpg": "/v2vn1coUMPKw0GI1KGC5J4IXtqp.jpg",
+    "backlog/over-the-garden-wall.jpg": "/m3lU8n7WxzMecxKZcqhq5y5ESy.jpg",
+    "backlog/primal.jpg": "/mf12pRakr3eYdJtv6klQtoznnbU.jpg",
+    "backlog/the-owl-house.jpg": "/rhzwpJBhi2WkfihXndS1xUdQlzB.jpg",
+    "backlog/the-legend-of-korra.jpg": "/dZgYvSfuh1YHDrJuILlVQ5oA2hF.jpg",
+    "backlog/steven-universe.jpg": "/qkcZqbfvXEenUAwoFi6YTBB3WLO.jpg",
     "backlog/scavengers-reign.jpg": "/bFlVZV8TQbs8hcIY7PVYonYFMgK.jpg",
     "backlog/common-side-effects.jpg": "/a8X5XXP49DHrySTXJMUIN5HI1Wz.jpg",
 
