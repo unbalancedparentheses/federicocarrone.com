@@ -210,6 +210,9 @@ POSTERS = {
     "backlog/look-back.jpg": "/4f2EcNkp1Mvp9wE5w7HKxcmACWg.jpg",
     "backlog/howls-moving-castle.jpg": "/13kOl2v0nD2OLbVSHnHk8GUFEhO.jpg",
     "backlog/porco-rosso.jpg": "/8mIvSvnVBApfORL9N6S38Q7wD6A.jpg",
+    "backlog/parasyte.jpg": "/cXBfjZSdJelu2r0wKD7qCxS71kb.jpg",
+    "backlog/banana-fish.jpg": "/d2TW5Rtd0uCasHlQygsDfWCROl2.jpg",
+    "backlog/the-wind-rises.jpg": "/jfwSexzlIzaOgxP9A8bTA6t8YYb.jpg",
     "backlog/twelve-kingdoms.jpg": "/AgFh9KTH7HR6eWypxXD2G7rmDLW.jpg",
 
     # ================================================================
