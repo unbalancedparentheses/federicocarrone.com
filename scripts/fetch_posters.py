@@ -209,6 +209,7 @@ POSTERS = {
     "backlog/your-name.jpg": "/q719jXXEzOoYaps6babgKnONONX.jpg",
     "backlog/look-back.jpg": "/4f2EcNkp1Mvp9wE5w7HKxcmACWg.jpg",
     "backlog/howls-moving-castle.jpg": "/13kOl2v0nD2OLbVSHnHk8GUFEhO.jpg",
+    "backlog/porco-rosso.jpg": "/8mIvSvnVBApfORL9N6S38Q7wD6A.jpg",
     "backlog/twelve-kingdoms.jpg": "/AgFh9KTH7HR6eWypxXD2G7rmDLW.jpg",
 
     # ================================================================
