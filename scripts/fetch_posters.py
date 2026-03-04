@@ -179,6 +179,17 @@ POSTERS = {
     "backlog/afro-samurai.jpg": "/1wif9a57obZA5N1UujiluoUahkI.jpg",
     "backlog/trigun.jpg": "/lwLFZFB3S2PeOLtWksaWerF6B4D.jpg",
 
+    "backlog/shouwa-genroku-rakugo-shinjuu.jpg": "/93Lm7iMKwAXEpYzBlFcSvXBvaCf.jpg",
+    "backlog/fate-zero.jpg": "/chUbHBiMX7buj8TzOEIjHHPCJfF.jpg",
+    "backlog/madoka-magica.jpg": "/9Leopb4OB9j9FkP5JNHRZZlPPdg.jpg",
+    "backlog/march-comes-in-like-a-lion.jpg": "/sokReNdjEwG2TkdUzJcVnD6sChT.jpg",
+    "backlog/baccano.jpg": "/nMGIGtHzcX8tmjEUpGM7g2vXtAz.jpg",
+    "backlog/great-teacher-onizuka.jpg": "/cgcvNzLUQUjkur8zfhHwcadwzVz.jpg",
+    "backlog/erased.jpg": "/EljUwZJhpuYfVuSfqY8Pt1xxpH.jpg",
+    "backlog/apothecary-diaries.jpg": "/e3ojpANrFnmJCyeBNTinYwyBCIN.jpg",
+    "backlog/gurren-lagann.jpg": "/xL6HsYsk5N9PKwk6jFwMNQq3K3M.jpg",
+    "backlog/violet-evergarden.jpg": "/61EwFPqc0r1uJo6la49J55F8bQ8.jpg",
+
     # ================================================================
     # BACKLOG — Anime (Movies)
     # ================================================================
@@ -189,6 +200,15 @@ POSTERS = {
     "backlog/tokyo-godfathers.jpg": "/sPC66btzQlzuRdPKiSDYZ5Hvxgc.jpg",
     "backlog/tekkonkinkreet.jpg": "/e2x1YDuZPpQiaQS25Ego7xMZYOI.jpg",
     "backlog/mutafukaz.jpg": "/oSMIKsznGYzGfdl611kgEJF889.jpg",
+    "backlog/princess-mononoke.jpg": "/cMYCDADoLKLbB83g4WnJegaZimC.jpg",
+    "backlog/grave-of-the-fireflies.jpg": "/k9tv1rXZbOhH7eiCk378x61kNQ1.jpg",
+    "backlog/nausicaa.jpg": "/tcrkfB8SRPQCgwI88hQScua6nxh.jpg",
+    "backlog/a-silent-voice.jpg": "/tuFaWiqX0TXoWu7DGNcmX3UW7sT.jpg",
+    "backlog/in-this-corner-of-the-world.jpg": "/9Z4H4M2F8OQTB04YC1Opds8MFBb.jpg",
+    "backlog/wolf-children.jpg": "/3Nllh6JgcrFdtOn6iFOWHudNInd.jpg",
+    "backlog/your-name.jpg": "/q719jXXEzOoYaps6babgKnONONX.jpg",
+    "backlog/look-back.jpg": "/4f2EcNkp1Mvp9wE5w7HKxcmACWg.jpg",
+    "backlog/howls-moving-castle.jpg": "/13kOl2v0nD2OLbVSHnHk8GUFEhO.jpg",
 
     # ================================================================
     # BACKLOG — Animation
