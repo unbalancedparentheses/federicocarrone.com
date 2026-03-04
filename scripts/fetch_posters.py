@@ -245,6 +245,7 @@ POSTERS = {
     "backlog/squid-game.jpg": "/1QdXdRYfktUSONkl1oD5gc6Be0s.jpg",
     "backlog/silo.jpg": "/c2OijvbFEXBW1onbzuvENr4CGQB.jpg",
     "backlog/a-knight-of-the-seven-kingdoms.jpg": "/k8yARbD9iYn2nRX2HvsopfKDN2r.jpg",
+    "backlog/rome.jpg": "/xLy4fhXUPocgMyFNPFac3tY4jwY.jpg",
 
     # ================================================================
     # BACKLOG — Movies
