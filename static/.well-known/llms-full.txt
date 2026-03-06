@@ -1,7 +1,7 @@
 # Federico Carrone: Complete Content
 
 site: https://federicocarrone.com
-updated: 2026-03-02
+updated: 2026-03-04
 scope: full text export for articles, series episodes, talks, about, keywords, and curated recommendations
 
 > Full text export for articles, series episodes, talks, about, keywords, and curated recommendations. See llms.txt for navigation.
@@ -495,7 +495,7 @@ Approaches without traits:
 - **Pass a comparator every time**: verbose, easy to forget
 - **Duck typing**: no compile-time safety, crashes at runtime if method missing
 
-Separate the *interface* from the *type*. Define `Ord` (ordering), `Eq` (equality), `Display` (printing) as standalone interfaces called traits (Rust) or typeclasses (Haskell). Then declare that `User` implements them, *even if you didn't write User*.
+Separate the *interface* from the *type*. Define `Ord` (ordering), `Eq` (equality), `Display` (printing) as standalone interfaces called traits (Rust) or typeclasses (Haskell). Then declare that `User` implements them. In some languages you can do this for external types too; Rust is more restrictive because of orphan rules.
 
 This solves the "expression problem": how do you add both new types and new operations without modifying existing code? With OOP inheritance, adding new types is easy (new subclass), but adding new operations is hard (modify every class). With traits, you can add new operations (new trait) and implement them for existing types, even types from other libraries.
 
@@ -527,10 +527,12 @@ impl Summary for Article {
     }
 }
 
-// Implement for a type you don't own
-impl Summary for i32 {
+// Implement for another local type
+struct Number(i32);
+
+impl Summary for Number {
     fn summarize(&self) -> String {
-        format!("The number {}", self)
+        format!("The number {}", self.0)
     }
 }
 
@@ -1685,7 +1687,9 @@ void swap(int *x, int *y) {
     *x = *y;
     *y = tmp;
 }
-// What if x == y? This breaks!
+// If x == y this becomes a no-op.
+// The deeper problem is that aliasing makes pointer-manipulating code
+// much harder to reason about in general.
 ```
 
 Reason about **ownership of heap regions**. The key operator is **separating conjunction** (`*`): `P * Q` means "P holds for some heap region, Q holds for a *separate* region." If you prove you own separate regions, they can't alias.
@@ -1711,7 +1715,7 @@ swap(x, y)
 {x ↦ b * y ↦ a}    // postcondition: values swapped
 
 // The * GUARANTEES x ≠ y
-// Without separation: swap(p, p) would break!
+// Without separation: aliasing can invalidate the proof obligation
 
 // Frame rule: what you don't touch, stays the same
 // If: {P} code {Q}
@@ -2573,7 +2577,7 @@ Real languages pick a point on each axis. Rust is static + nominal + affine. Typ
 |------------|-----------|----------|
 | **Unrestricted** | Any number of times | Most languages |
 | **Affine** | At most once | Rust ownership |
-| **Linear** | Exactly once | Linear Haskell, Rust borrows |
+| **Linear** | Exactly once | Linear Haskell, research calculi |
 | **Relevant** | At least once | Research systems |
 | **Ordered** | Once, in order | Stack disciplines |
 
@@ -4421,7 +4425,7 @@ To understand the force of that critique, it helps to name the benchmark. In 194
 
 A process is ergodic if the time average equals the ensemble average. In ergodic systems, averaging across many parallel realizations gives the same long-run result as following one realization through time.
 
-**Wealth growth is not ergodic.** If 100 people each bet their entire net worth on a fair coin flip, about 50 will be wiped out. If one person bets their entire net worth 100 times, they will be wiped out with certainty. The ensemble average (50% survive) looks fine. The time average (certain ruin) is catastrophic.
+**Wealth growth is not ergodic.** If 100 people each bet their entire net worth on a fair coin flip, about 50 will be wiped out. If one person bets their entire net worth 100 times, they will be wiped out with probability $1 - 2^{-100}$, which is for all practical purposes certainty. The ensemble average (50% survive) looks fine. The time average (near-certain ruin) is catastrophic.
 
 This is where the distinction between **ensemble optimality** and **pathwise optimality** becomes decisive. A strategy can look optimal when you average across many parallel worlds, yet still be disastrous for one person living through one realized sequence of outcomes.
 
@@ -5179,7 +5183,7 @@ The **Hurst exponent**, introduced by [Harold Edwin Hurst](https://en.wikipedia.
 
 $$\frac{R}{S} \sim n^H$$
 
-This formula says: the rescaled range grows as a power of the sample size. $H = 0.5$ is a random walk. $H > 0.5$ is persistent. $H < 0.5$ is mean-reverting. Financial assets typically show $H$ between 0.55 and 0.85. A shift toward higher $H$ before a crash means the market is trending more strongly, which often accompanies bubble formation.
+This formula says: the rescaled range grows as a power of the sample size. $H = 0.5$ is a random walk. $H > 0.5$ is persistent. $H < 0.5$ is mean-reverting. In many liquid return series, the long-run baseline is closer to $H \approx 0.5$, and R/S estimates can be biased upward in finite samples. A shift toward higher estimated $H$ before a crash means the market is trending more strongly, which often accompanies bubble formation.
 
 **In practice**: Hurst detected 59% of drawdowns. It is simpler than DFA but less robust to non-stationarity, because it doesn't remove local trends before measuring the range.
 
@@ -5251,7 +5255,7 @@ Formally: split your data into $n$ subsamples. Find the maximum of each subsampl
 
 $$\kappa_{\text{max}} = \frac{\text{mean of subsample maxima}}{\text{overall maximum}}$$
 
-For a Gaussian distribution, this ratio converges to a known benchmark (approximately $1/\sqrt{n}$ for large samples). For fat-tailed distributions, $\kappa_{\text{max}}$ falls below the benchmark because extreme observations are *much* more extreme than what you'd see in any subsample.
+For a Gaussian distribution, there is no simple $1/\sqrt{n}$ benchmark for this ratio. In practice, we estimate the Gaussian reference level by Monte Carlo simulation, because Gaussian maxima grow only logarithmically with sample size. For fat-tailed distributions, $\kappa_{\text{max}}$ falls below that simulated benchmark because extreme observations are *much* more extreme than what you'd see in any subsample.
 
 The ratio $\kappa_{\text{max}} / \text{benchmark}$ is the signal:
 - Near 1.0: behaves Gaussian
@@ -5288,11 +5292,11 @@ The **QQ estimator** computes the tail index from the slope of a log-log **QQ pl
 
 ### Maximum-to-Sum ratio
 
-The **Maximum-to-Sum ratio** is a direct diagnostic for infinite variance. For $n$ observations, compute:
+The **Maximum-to-Sum ratio** is a direct diagnostic for whether extreme observations dominate the second moment. For $n$ observations, compute:
 
-$$R_n = \frac{\max(|X_i|)}{\sum(|X_i|)}$$
+$$R_n^{(2)} = \frac{\max(X_i^2)}{\sum(X_i^2)}$$
 
-In words: what fraction of the total absolute value comes from the single largest observation? If one observation dominates the entire sum, the distribution likely has infinite variance. If $R_n$ stays bounded away from zero as $n$ grows, the variance is infinite.
+In words: what fraction of the total squared magnitude comes from the single largest observation? If one observation dominates the entire sum of squares, the second moment is not stabilizing. If $R_n^{(2)}$ stays bounded away from zero as $n$ grows, that is evidence against a well-behaved finite-variance regime.
 
 **In practice**: It detected 31% of drawdowns.
 
@@ -5448,7 +5452,7 @@ We ran all methods on 23 currency pairs from FRED daily data. The table shows th
 | GBP/USD | 4.13 | 4.11 | 0.19 | 0.58 | 0.55 | bubble |
 | EUR/USD | 4.88 | 4.90 | 0.12 | 0.56 | 0.54 | — |
 
-All 23 pairs show fat tails: DEH $\gamma > 0$ for 23/23, and two independent tail index estimators converge (mean Hill $\alpha$ = 2.95, mean QQ $\alpha$ = 2.84). All 23 show persistent dynamics: Hurst $H > 0.5$ and DFA $\alpha > 0.5$ for every pair. GSADF detected explosive episodes in 18 of 23 pairs.
+All 23 pairs show fat tails: DEH $\gamma > 0$ for 23/23, and two independent tail index estimators converge (mean Hill $\alpha$ = 2.95, mean QQ $\alpha$ = 2.84). Under these estimators, all 23 also show persistence-leaning signatures: Hurst $H > 0.5$ and DFA $\alpha > 0.5$ for every pair. GSADF detected explosive episodes in 18 of 23 pairs.
 
 VEF/USD (Venezuela) is the extreme case: Hill $\alpha$ = 1.20, QQ $\alpha$ = 0.82, DEH $\gamma$ = 1.06 — every estimator confirms infinite variance. At the other end, EUR/USD has the thinnest tails (Hill $\alpha$ = 4.88) but is still fat-tailed by any standard. KRW/USD has the fattest tails among liquid pairs (Hill $\alpha$ = 1.90). CNY/USD shows the strongest persistence (DFA = 0.71), consistent with managed float dynamics.
 
@@ -5460,11 +5464,11 @@ Results:
 
 | Tail regime | Countries | Percentage |
 |------------|:---------:|:----------:|
-| $\alpha < 2$ (infinite variance) | 98 | **71%** |
+| $\alpha < 2$ (Hill estimate in the infinite-variance regime) | 98 | **71%** |
 | $\alpha$ 2-4 (fat tails, finite variance) | 37 | 27% |
 | $\alpha > 4$ (moderate tails) | 3 | 2% |
 
-**71% of countries have exchange rate distributions with infinite variance.** The median $\alpha$ across all 138 countries is 1.57. GEV confirms this: 81% of countries show Frechet-type (fat) tails with median $\xi = 0.76$.
+**71% of countries land in the Hill-estimated $\alpha < 2$ regime.** The median $\alpha$ across all 138 countries is 1.57. This is strong evidence that variance is unstable or poorly estimated for a large share of the sample. GEV points in the same direction: 81% of countries show Frechet-type (fat) tails with median $\xi = 0.76$.
 
 The most extreme cases:
 
@@ -5593,7 +5597,7 @@ These methods won't tell you *why* revenue is deteriorating — you still need b
 
 ## Conclusions
 
-1. **Fat tails are universal.** Every asset, every timescale, every country. From daily BTC returns to 500 years of exchange rates. 71% of countries have exchange rate distributions with infinite variance. That is the default state of financial markets, not an anomaly.
+1. **Fat tails are universal in this dataset.** Every asset class and timescale we tested shows materially heavier tails than a Gaussian baseline. In the long-horizon exchange-rate panel, 71% of countries land in the Hill-estimated $\alpha < 2$ regime. That makes variance-based summaries far less reliable than standard finance usually assumes.
 
 2. **LPPLS has the best F1 score (50%)** because it detects bubble *structure*, not tail *statistics*. With tightened filters (Nielsen omega [6,13], tc constraint), it achieves 74% recall and 37% precision. The LPPLS confidence indicator trades precision (29%) for recall (90%). Both have substantial false positive rates — bubble signatures appear during normal bull markets too.
 
@@ -5603,7 +5607,7 @@ These methods won't tell you *why* revenue is deteriorating — you still need b
 
 5. **The combined detector reaches 79% recall.** When bubble, tail, regime, and structural methods independently agree, the signal is more reliable. The agreement requirement filters most false positives while preserving 94% detection on medium-sized drawdowns. Momentum reversal and price velocity add structural signals that capture crash dynamics invisible to distributional methods — trend breaks and forced-liquidation cascades, respectively. No single method is sufficient. These results were validated on an extended dataset of 96 crash windows across 23 forex pairs and equity crises, with LPPLS recall stable at 89-90%.
 
-6. **Standard risk models are wrong for most countries.** [Modern Portfolio Theory](https://en.wikipedia.org/wiki/Modern_portfolio_theory), [CAPM](https://en.wikipedia.org/wiki/Capital_asset_pricing_model), [Black-Scholes](https://en.wikipedia.org/wiki/Black%E2%80%93Scholes_model): all assume finite variance. For 71% of the world's currencies, this assumption is empirically false. The math doesn't just give wrong answers; it gives answers to the wrong question.
+6. **Standard variance-based risk models are badly stressed by this data.** [Modern Portfolio Theory](https://en.wikipedia.org/wiki/Modern_portfolio_theory), [CAPM](https://en.wikipedia.org/wiki/Capital_asset_pricing_model), and Black-Scholes-style thinking rely heavily on stable variance estimates. In the long-horizon currency panel, 71% of countries land in the Hill-estimated $\alpha < 2$ regime, which means those variance inputs are often fragile, unstable, or badly misspecified.
 
 7. **Hyperinflation isn't rare.** 39% of countries experienced >100% annual inflation at some point. Germany's 211 billion percent is extreme, but dozens of countries experienced four- and five-digit inflation. Any model that treats these as "outliers" is a model that doesn't understand the data it's modeling.
 
@@ -5803,13 +5807,13 @@ Using fatcrash's Hill estimator on the [Clio Infra](https://clio-infra.eu/) data
 
 | Tail regime | Countries | Percentage |
 |------------|:---------:|:----------:|
-| $\alpha < 2$ (infinite variance) | 98 | **71%** |
+| $\alpha < 2$ (Hill estimate in the infinite-variance regime) | 98 | **71%** |
 | $\alpha$ 2-4 (fat tails, finite variance) | 37 | 27% |
 | $\alpha > 4$ (moderate tails) | 3 | 2% |
 
-71% of countries have exchange rate distributions where the variance does not converge. The median tail index $\alpha$ across all 138 countries is 1.57. For these currencies, computing a standard deviation is meaningless. The number you get depends on how many observations you have and which ones you happened to include. Add one more observation and the "standard deviation" can double.
+71% of countries land in the Hill-estimated $\alpha < 2$ regime. The median tail index $\alpha$ across all 138 countries is 1.57. For these currencies, variance-based summaries are unstable and can move dramatically as you add observations. In practice, the reported standard deviation depends heavily on sample length and on whether the largest devaluations are present in the window.
 
-This goes far beyond a marginal statistical issue: the foundational assumption behind Modern Portfolio Theory, CAPM, Black-Scholes, and every VaR model --- that returns have a finite, estimable variance --- is empirically false for the majority of the world's currencies.
+This goes far beyond a marginal statistical issue: the foundational assumptions behind Modern Portfolio Theory, CAPM, Black-Scholes-style modeling, and variance-based VaR become highly fragile when the tail is this heavy. For a majority of the currencies in this sample, finite-variance approximations are at best unstable and at worst badly misleading.
 
 ## The peg paradox
 
@@ -6185,7 +6189,7 @@ We built this. And yet it feels like it's happening to us, not by us. The strang
 
 URL: https://federicocarrone.com/series/les-circuits-longs/the-death-of-the-inner-self/
 
-This is the first in a series of articles connecting biology, computation, philosophy, the history of the West, and the formation of individuality. The core argument is simple: many features of human life that appear stable and natural are historically produced. As society accelerates, a number of these features begin to lose their function and their permanence.
+The core argument is simple: many features of human life that appear stable and natural are historically produced. As society accelerates, a number of these features begin to lose their function and their permanence. I believe consciousness as we know it is one of them.
 
 ## Individuality as technology
 
@@ -6930,7 +6934,111 @@ URL: https://federicocarrone.com/anime-backlog/
   URL: https://www.imdb.com/title/tt4717402/
   French-Japanese co-production set in a Los Angeles analogue. Conspiracy, aliens, and life at the margins. Visually inventive, narratively chaotic.
 
+- Shouwa Genroku Rakugo Shinjuu | 2016 | rating 8.4
+  URL: https://www.imdb.com/title/tt5419278/
+  A dying art form inside dying institutions. A convicted criminal learns rakugo from a master whose entire world is disappearing. About tradition, performance, and what survives when the structures that sustained culture collapse.
+
+- Fate/Zero | 2011 | rating 8.2
+  URL: https://www.imdb.com/title/tt2051178/
+  Seven mages summon historical heroes to fight for the Holy Grail. Written by Gen Urobuchi, the mind behind Psycho-Pass. Political philosophy, moral dilemmas with no right answers, and the cost of idealism.
+
+- Puella Magi Madoka Magica | 2011 | rating 8.2
+  URL: https://www.imdb.com/title/tt1773185/
+  Deconstruction of the magical girl genre that becomes a meditation on entropy, sacrifice, and the impossibility of altruism without cost. Also Urobuchi. 12 episodes, no filler.
+
+- March Comes In Like a Lion | 2016 | rating 8.2
+  URL: https://www.imdb.com/title/tt6074794/
+  A young professional shogi player drowning in depression, slowly pulled back to life by a family that adopts him without agenda. Psychological depth about isolation, competition, and what it means to be seen.
+
+- Baccano! | 2007 | rating 8.2
+  URL: https://www.imdb.com/title/tt1334722/
+  Nonlinear storytelling across multiple timelines on a 1930s transcontinental train. Alchemy, immortality, gangsters, and an ensemble cast where everyone is simultaneously the protagonist. 13 episodes of narrative ambition.
+
+- Great Teacher Onizuka | 1999 | rating 8.5
+  URL: https://www.imdb.com/title/tt0315008/
+  A former biker gang leader becomes a high school teacher. Institutional critique of the education system through someone who breaks every rule but actually sees his students. Character study disguised as comedy.
+
+- Erased | 2016 | rating 8.4
+  URL: https://www.imdb.com/title/tt5249462/
+  A man is sent back to his childhood to prevent a series of kidnappings. Time travel as mechanism for confronting institutional failure and the adults who looked away. Tight 12-episode thriller.
+
+- The Apothecary Diaries | 2023 | rating 8.6
+  URL: https://www.imdb.com/title/tt26743760/
+  A pharmacist's daughter serving in the imperial court solves poisoning cases and navigates palace politics. Institutional intrigue, mystery, and a protagonist who treats power structures as puzzles to decode.
+
+- Tengen Toppa Gurren Lagann | 2007 | rating 8.3
+  URL: https://www.imdb.com/title/tt0948103/
+  Humanity lives underground. A boy with a drill breaks through to the surface and keeps going. Willpower as philosophy, freedom as existential project. Starts absurd, ends cosmic.
+
+- Violet Evergarden | 2018 | rating 8.4
+  URL: https://www.imdb.com/title/tt7078180/
+  A child soldier decommissioned after the war learns to write letters for others, trying to understand the last words of the person who saved her. War's aftermath explored through someone learning what emotions mean.
+
+- Princess Mononoke | 1997 | rating 8.3
+  URL: https://www.imdb.com/title/tt0119698/
+  Environmental politics without easy answers. A prince caught between an industrializing iron town and the gods of the forest. Miyazaki's most morally complex film, where both sides have legitimate claims.
+
+- Grave of the Fireflies | 1988 | rating 8.5
+  URL: https://www.imdb.com/title/tt0095327/
+  Two children trying to survive the firebombing of Kobe. War without heroism, without redemption, without institutions that care. Isao Takahata's masterpiece. You will watch it once.
+
+- Nausicaa of the Valley of the Wind | 1984 | rating 8.0
+  URL: https://www.imdb.com/title/tt0087544/
+  A princess in a post-apocalyptic toxic jungle studies the ecology everyone else wants to destroy. Political, ecological, philosophical. The film that created Studio Ghibli. The manga goes much deeper.
+
+- A Silent Voice | 2016 | rating 8.2
+  URL: https://www.imdb.com/title/tt5323662/
+  A former bully seeks out the deaf girl he tormented in elementary school. Redemption, institutional failure, the long consequences of cruelty, and whether forgiveness is possible or earned.
+
+- In This Corner of the World | 2016 | rating 7.8
+  URL: https://www.imdb.com/title/tt4769824/
+  Daily life in Hiroshima and Kure during World War II, told through a young woman who draws. War as the slow destruction of ordinary existence. Quiet, precise, devastating in what it doesn't show.
+
+- Wolf Children | 2012 | rating 8.1
+  URL: https://www.imdb.com/title/tt2140203/
+  A woman raises two children who are half-wolf, alone, at the margins of society. Identity, motherhood, and the impossible choice between belonging to the human world or the wild. Hosoda's best film.
+
+- Your Name | 2016 | rating 8.4
+  URL: https://www.imdb.com/title/tt5311514/
+  A boy in Tokyo and a girl in rural Japan swap bodies across time. Ambitious structure, fate, and connection. The highest-grossing anime film for a reason, and the craft earns every emotional beat.
+
+- Look Back | 2024 | rating 7.8
+  URL: https://www.imdb.com/title/tt27911000/
+  Two girls bond over manga creation. By Tatsuki Fujimoto, creator of Chainsaw Man. 58 minutes about artistic partnership, loss, and the question of whether creating art can justify anything. No waste.
+
+- Howl's Moving Castle | 2004 | rating 8.2
+  URL: https://www.imdb.com/title/tt0347149/
+  A girl cursed into an old woman's body finds purpose inside a moving castle. Anti-war Miyazaki with a love story. Less tight than Mononoke but the warmth and animation are peak Ghibli.
+
+- The Twelve Kingdoms | 2002 | rating 8.0
+  URL: https://www.imdb.com/title/tt0442465/
+  A girl transported to a world with Chinese-inspired governance. Political fantasy about leadership, institutional legitimacy, and what makes a ruler worthy. The worldbuilding treats political systems as seriously as any historical drama.
+
 ### Animation
+
+- Avatar: The Last Airbender | 2005 | rating 9.3
+  URL: https://www.imdb.com/title/tt0417299/
+  Western animation with the thematic weight of anime. Layered character arcs, moral complexity, and serialized storytelling about friendship, loss, identity, and power struggles treated with genuine emotional seriousness.
+
+- Over the Garden Wall | 2014 | rating 8.7
+  URL: https://www.imdb.com/title/tt3718778/
+  A short, atmospheric story about loss, fear, and redemption that leans into mood and emotion over jokes. Ten episodes that feel like a dark fairy tale with real consequence.
+
+- Primal | 2019 | rating 8.6
+  URL: https://www.imdb.com/title/tt10332508/
+  Genndy Tartakovsky's non-dialogue narrative about a caveman bonded with a dinosaur. Grief, survival, and empathy with no joke scaffolding. Forces immersion into emotional experience without punchlines.
+
+- The Owl House | 2020 | rating 8.6
+  URL: https://www.imdb.com/title/tt8050756/
+  Serialized character development and emotional authenticity in a Western cartoon format. Recognized for bringing genuine depth and stakes to a younger audience, enough that fans pushed back when it faced cancellation.
+
+- The Legend of Korra | 2012 | rating 8.3
+  URL: https://www.imdb.com/title/tt1695360/
+  Avatar's successor tackles identity, power struggles, and political systems with moral complexity. Serialized storytelling with emotional themes that treat its audience seriously.
+
+- Steven Universe | 2013 | rating 8.1
+  URL: https://www.imdb.com/title/tt3061046/
+  Sincere in tone with deep emotional stakes and character growth across its run. Builds mythology and emotional arcs that reward patience and investment rather than rapid comic payoff.
 
 - Scavengers Reign | 2023 | rating 8.6
   URL: https://www.imdb.com/title/tt21056886/

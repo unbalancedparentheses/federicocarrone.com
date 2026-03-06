@@ -172,10 +172,12 @@ POSTERS = {
     "backlog/serial-experiments-lain.jpg": "/93M6d0pAqVQySKrp43LfBYDTvZ.jpg",
     "backlog/psycho-pass.jpg": "/uWnP6qTcc4imPJ9ZHaXlPQlcYnB.jpg",
     "backlog/pluto.jpg": "/agf5sETjlO35s3EDA7wwGliZ5UW.jpg",
+    "backlog/mononoke.jpg": "https://image.tmdb.org/t/p/original/r3S04UDFVaDRC6fOSjLfvrDhpvd.jpg",
     "backlog/91-days.jpg": "/cPn42jFjw0ia1o5oL3SsTsEKgFP.jpg",
     "backlog/delicious-in-dungeon.jpg": "/9t3DYdGxK3i4WRzKvIZwJd4kBnr.jpg",
     "backlog/one-outs.jpg": "/YlkQr9E5L5ScgWYBq6WdSBkf75.jpg",
     "backlog/texhnolyze.jpg": "/4ZVfHLBx6UMIa6jxWNQ5GcIvqOX.jpg",
+    "backlog/kaiba.jpg": "https://media.themoviedb.org/t/p/w300_and_h450_bestv2/Aa2x9qWRU7UwU1PCsBOj0HqoErZ.jpg",
     "backlog/afro-samurai.jpg": "/1wif9a57obZA5N1UujiluoUahkI.jpg",
     "backlog/trigun.jpg": "/lwLFZFB3S2PeOLtWksaWerF6B4D.jpg",
 
@@ -199,6 +201,7 @@ POSTERS = {
     "backlog/paprika.jpg": "/bLUUr474Go1DfeN1HLjE3rnZXBq.jpg",
     "backlog/tokyo-godfathers.jpg": "/sPC66btzQlzuRdPKiSDYZ5Hvxgc.jpg",
     "backlog/tekkonkinkreet.jpg": "/e2x1YDuZPpQiaQS25Ego7xMZYOI.jpg",
+    "backlog/patlabor-2.jpg": "https://image.tmdb.org/t/p/original/vIyWhMyMEHnavjUhbusOXDwrJgz.jpg",
     "backlog/mutafukaz.jpg": "/oSMIKsznGYzGfdl611kgEJF889.jpg",
     "backlog/princess-mononoke.jpg": "/cMYCDADoLKLbB83g4WnJegaZimC.jpg",
     "backlog/grave-of-the-fireflies.jpg": "/k9tv1rXZbOhH7eiCk378x61kNQ1.jpg",
@@ -246,6 +249,8 @@ POSTERS = {
     "backlog/silo.jpg": "/c2OijvbFEXBW1onbzuvENr4CGQB.jpg",
     "backlog/a-knight-of-the-seven-kingdoms.jpg": "/k8yARbD9iYn2nRX2HvsopfKDN2r.jpg",
     "backlog/rome.jpg": "/xLy4fhXUPocgMyFNPFac3tY4jwY.jpg",
+    "backlog/deadwood.jpg": "https://media.themoviedb.org/t/p/w300_and_h450_bestv2/4Yp35DVbVOAWkfQUIQ7pbh3u0aN.jpg",
+    "backlog/babylon-berlin.jpg": "https://image.tmdb.org/t/p/original/om7Ri353ddUsg0gDJsOZIQJBRwL.jpg",
 
     # ================================================================
     # BACKLOG — Movies
