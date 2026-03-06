@@ -77,4 +77,23 @@ lighthouse:
 		echo "Report saved to lighthouse-report.html"'
 
 optimize-images:
-	$(NIX_RUN) bash -c 'find static/images -name "*.jpg" -exec jpegoptim --strip-all --max=85 {} + && find static/images -name "*.png" -exec oxipng -o2 --strip safe {} + && find static/images -name "*.webp" -exec sh -c '\''for f; do cwebp -q 80 "$$f" -o "$$f"; done'\'' _ {} +'
+	$(NIX_RUN) bash -c '\
+		find static/images -type f \( -name "*.jpg" -o -name "*.jpeg" -o -name "*.png" -o -name "*.webp" \) -print0 | \
+		while IFS= read -r -d "" f; do \
+			mime=$$(file --mime-type -b "$$f"); \
+			case "$$mime" in \
+				image/jpeg) \
+					jpegoptim --strip-all --max=85 "$$f" ;; \
+				image/png) \
+					oxipng -o2 --strip safe "$$f" ;; \
+				image/webp) \
+					if command -v cwebp >/dev/null 2>&1; then \
+						tmp="$${f}.tmp.webp"; \
+						cwebp -quiet -q 80 "$$f" -o "$$tmp" && mv "$$tmp" "$$f"; \
+					else \
+						echo "Skipping $$f: cwebp not available"; \
+					fi ;; \
+				*) \
+					echo "Skipping $$f: unsupported mime type $$mime" ;; \
+			esac; \
+		done'

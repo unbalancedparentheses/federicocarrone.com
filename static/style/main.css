@@ -1755,6 +1755,21 @@ article {
   .listening-item {
     grid-template-columns: 1fr;
   }
+
+  .screens-gallery,
+  .backlog-gallery {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .screens-item a,
+  .backlog-item a {
+    font-size: 0.95em;
+  }
+
+  .screens-description,
+  .backlog-description {
+    font-size: 0.78em;
+  }
 }
 
 /* Talks gallery */
@@ -1836,7 +1851,10 @@ article {
 
 .reading-nav-sub {
   margin-left: var(--space);
+  padding-left: var(--space-small);
+  color: var(--color-light-darker);
   font-size: 0.92em;
+  border-left: 1px solid var(--color-dark-lighter);
 }
 
 .reading-nav a:hover {
@@ -1891,6 +1909,16 @@ article {
 }
 
 @media (max-width: 600px) {
+  .reading-nav {
+    gap: 0.4rem;
+  }
+
+  .reading-nav-sub {
+    margin-left: 0.75rem;
+    padding-left: 0.5rem;
+    font-size: 0.88em;
+  }
+
   .reading-item {
     flex-direction: column;
     gap: var(--space);
@@ -1915,6 +1943,16 @@ article {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
   gap: var(--space);
+}
+
+.screens h3[id$="-backlog"],
+.reading h3[id$="-backlog"] {
+  margin-top: var(--space-large);
+  margin-bottom: var(--space);
+  font-size: 0.95em;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--color-light-darker);
 }
 
 .backlog-item {
