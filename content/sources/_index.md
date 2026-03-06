@@ -1,7 +1,7 @@
 +++
 title = "Sources"
 template = "sources.html"
-description = "Podcasts, publications, blogs, and references I follow across different fields"
+description = "A tighter list of podcasts, publications, blogs, and reference sites I actually return to"
 +++
 
-Podcasts, publications, blogs, and references I follow across different fields.
+A tighter list of podcasts, publications, blogs, and reference sites I actually return to.
