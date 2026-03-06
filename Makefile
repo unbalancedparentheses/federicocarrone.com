@@ -1,4 +1,4 @@
-.PHONY: all build build-css watch check test test-scripts test-site machine-readable check-python check-js check-site add-video fetch-posters fetch-backlog-posters fetch-backlog-logos optimize-images lighthouse
+.PHONY: all build build-css watch check test test-scripts test-site machine-readable check-python check-js check-site check-generated add-video fetch-posters fetch-backlog-posters fetch-backlog-logos optimize-images lighthouse
 
 NIX_RUN = nix develop --extra-experimental-features 'nix-command flakes' --command
 
@@ -13,7 +13,7 @@ build-css:
 watch: build-css generate-collections
 	$(NIX_RUN) zola serve
 
-check: check-python check-js check-site
+check: check-python check-js check-site check-generated
 
 test: check-python check-js check-site test-site
 
@@ -23,6 +23,9 @@ machine-readable: test-site
 
 test-site: generate-collections
 	$(NIX_RUN) python3 scripts/test_site.py
+
+check-generated:
+	$(NIX_RUN) python3 scripts/generate_collections.py --check
 
 check-python:
 	$(NIX_RUN) python3 -m py_compile scripts/*.py

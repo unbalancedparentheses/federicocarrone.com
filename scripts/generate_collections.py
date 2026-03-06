@@ -1,8 +1,10 @@
 #!/usr/bin/env python3
 """Generate collections.json, llms exports, and a full-site RSS feed from site content."""
 
+import argparse
 import json
 import re
+import sys
 from datetime import date, datetime, timezone
 from email.utils import format_datetime
 from html import escape
@@ -421,6 +423,8 @@ def generate_rss_xml(articles, series_list, talks, about, collections):
 
     items.sort(key=lambda x: x["sort_date"], reverse=True)
 
+    build_dt = datetime.combine(date.today(), datetime.min.time(), tzinfo=timezone.utc)
+
     lines = [
         '<?xml version="1.0" encoding="UTF-8"?>',
         '<rss version="2.0">',
@@ -429,7 +433,7 @@ def generate_rss_xml(articles, series_list, talks, about, collections):
         f'<link>{escape(BASE_URL)}/</link>',
         '<description>Complete site feed for articles, series, talks, about, and curated lists.</description>',
         '<language>en-us</language>',
-        f'<lastBuildDate>{escape(format_datetime(datetime.now(timezone.utc)))}</lastBuildDate>',
+        f'<lastBuildDate>{escape(format_datetime(build_dt))}</lastBuildDate>',
     ]
     lines.extend(item["xml"] for item in items)
     lines.extend(['</channel>', '</rss>'])
@@ -627,6 +631,10 @@ def generate_llms_curated_txt(collections):
 
 
 def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--check", action="store_true", help="Fail if generated outputs are out of date")
+    args = parser.parse_args()
+
     articles = get_articles()
     series_list = get_series()
     talks = get_talks()
@@ -635,36 +643,51 @@ def main():
     curated_collections = [get_curated_collection(name, title) for name, title in CURATED_COLLECTION_SPECS]
     keywords = generate_keywords_index(articles, series_list)
 
-    # collections.json
-    collections_index = build_collections()
-    write_text(STATIC / "collections.json", json.dumps(collections_index, indent=2) + "\n")
-
-    # llms.txt
     llms_txt = generate_llms_index_txt(articles, series_list, talks, about, curated_collections, keywords)
-    write_text(STATIC / "llms.txt", llms_txt)
-    write_text(WELL_KNOWN / "llms.txt", llms_txt)
-
-    # llms-full.txt
     llms_full = generate_llms_full_txt(articles, series_list, talks, about, curated_collections)
-    write_text(STATIC / "llms-full.txt", llms_full)
-    write_text(WELL_KNOWN / "llms-full.txt", llms_full)
-
-    write_text(STATIC / "llms-keywords.txt", generate_llms_keywords_txt(keywords))
-    write_text(STATIC / "llms-sources.txt", generate_llms_sources_txt(curated_collections[-1], sources_page))
-    write_text(STATIC / "llms-articles.txt", generate_llms_articles_txt(articles))
-    write_text(STATIC / "llms-series.txt", generate_llms_series_txt(series_list))
-    write_text(STATIC / "llms-curated.txt", generate_llms_curated_txt(curated_collections))
-
-    # rss.xml
     rss_xml = generate_rss_xml(articles, series_list, talks, about, curated_collections)
-    write_text(STATIC / "rss.xml", rss_xml)
+    outputs = {
+        STATIC / "collections.json": json.dumps(build_collections(), indent=2) + "\n",
+        STATIC / "llms.txt": llms_txt,
+        WELL_KNOWN / "llms.txt": llms_txt,
+        STATIC / "llms-full.txt": llms_full,
+        WELL_KNOWN / "llms-full.txt": llms_full,
+        STATIC / "llms-keywords.txt": generate_llms_keywords_txt(keywords),
+        STATIC / "llms-sources.txt": generate_llms_sources_txt(curated_collections[-1], sources_page),
+        STATIC / "llms-articles.txt": generate_llms_articles_txt(articles),
+        STATIC / "llms-series.txt": generate_llms_series_txt(series_list),
+        STATIC / "llms-curated.txt": generate_llms_curated_txt(curated_collections),
+        STATIC / "rss.xml": rss_xml,
+    }
+
+    if args.check:
+        stale = []
+        for path, expected in outputs.items():
+            if not path.exists():
+                stale.append(f"missing {path.relative_to(ROOT)}")
+                continue
+            current = path.read_text(encoding="utf-8")
+            if current != expected:
+                stale.append(f"out of date {path.relative_to(ROOT)}")
+        if stale:
+            print("Generated outputs are stale:", file=sys.stderr)
+            for item in stale:
+                print(f"  - {item}", file=sys.stderr)
+            print("Run: make generate-collections", file=sys.stderr)
+            return 1
+        print("Generated outputs are up to date.")
+        return 0
+
+    for path, text in outputs.items():
+        write_text(path, text)
 
     total_episodes = sum(len(s["episodes"]) for s in series_list)
     print(
         f"Generated collections.json, llms.txt ({len(articles)} articles, {total_episodes} episodes, {len(talks)} talks), "
         f"llms-full.txt ({len(llms_full) // 1024}KB), rss.xml"
     )
+    return 0
 
 
 if __name__ == "__main__":
-    main()
+    raise SystemExit(main())

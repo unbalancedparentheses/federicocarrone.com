@@ -25,6 +25,9 @@
     <span class="reading-nav-label">On this page</span>
     <a href="#recommended">Recommended</a>
     <a href="#backlog">Want to Watch</a>
+    {% for group in backlog.sections %}
+      <a class="reading-nav-sub" href="#{{ group.title | slugify }}-backlog">{{ group.title }}</a>
+    {% endfor %}
   </nav>
 
   <h2 id="recommended">Recommended</h2>
@@ -34,6 +37,7 @@
         <div class="screens-item">
           <a href="{{ item.url }}"><img src="{{ item.image }}" alt="{{ item.alt }}" loading="lazy" decoding="async"></a>
           <a href="{{ item.url }}">{{ item.title }}</a>
+          {% if item.status %}<span class="status-badge">{{ item.status }}</span>{% endif %}
           <span class="rating">{{ group.rating_source | default(value="IMDb") }} {{ item.rating }}</span>
           {% if item.description %}<p class="screens-description">{{ item.description }}</p>{% endif %}
         </div>
@@ -49,6 +53,7 @@
         <div class="backlog-item">
           <a href="{{ item.url }}"><img src="{{ item.image }}" alt="{{ item.alt }}" loading="lazy" decoding="async"></a>
           <a href="{{ item.url }}">{{ item.title }}</a>
+          {% if item.status %}<span class="status-badge">{{ item.status }}</span>{% endif %}
           {% if item.rating %}<span class="rating">{{ item.rating }}</span>{% endif %}
           {% if item.year %}<span class="year">({{ item.year }})</span>{% endif %}
           {% if item.description %}<p class="backlog-description">{{ item.description }}</p>{% endif %}
