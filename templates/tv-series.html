@@ -37,7 +37,6 @@
         <div class="screens-item">
           <a href="{{ item.url }}"><img src="{{ item.image }}" alt="{{ item.alt }}" loading="lazy" decoding="async"></a>
           <a href="{{ item.url }}">{{ item.title }}</a>
-          {% if item.status %}<span class="status-badge">{{ item.status }}</span>{% endif %}
           <span class="rating">{{ group.rating_source | default(value="IMDb") }} {{ item.rating }}</span>
           {% if item.description %}<p class="screens-description">{{ item.description }}</p>{% endif %}
         </div>
@@ -53,7 +52,6 @@
         <div class="backlog-item">
           <a href="{{ item.url }}"><img src="{{ item.image }}" alt="{{ item.alt }}" loading="lazy" decoding="async"></a>
           <a href="{{ item.url }}">{{ item.title }}</a>
-          {% if item.status %}<span class="status-badge">{{ item.status }}</span>{% endif %}
           {% if item.rating %}<span class="rating">{{ item.rating }}</span>{% endif %}
           {% if item.year %}<span class="year">({{ item.year }})</span>{% endif %}
           {% if item.description %}<p class="backlog-description">{{ item.description }}</p>{% endif %}

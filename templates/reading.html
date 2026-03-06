@@ -42,7 +42,6 @@
           <img src="{{ item.image }}" alt="{{ item.alt }}" loading="lazy" decoding="async">
           <div class="reading-content">
             <h3>{{ item.title }}{% if item.author %} by {{ item.author }}{% endif %}</h3>
-            {% if item.status %}<span class="status-badge">{{ item.status }}</span>{% endif %}
             {% if item.rating %}<span class="rating">{{ item.rating }}</span>{% endif %}
             <p>{{ item.description }}</p>
           </div>
@@ -59,7 +58,6 @@
         <div class="backlog-item">
           <a href="{{ item.url }}"><img src="{{ item.image }}" alt="{{ item.alt }}" loading="lazy" decoding="async"></a>
           <a href="{{ item.url }}">{{ item.title }}</a>
-          {% if item.status %}<span class="status-badge">{{ item.status }}</span>{% endif %}
           {% if item.rating %}<span class="rating">{{ item.rating }}</span>{% endif %}
           {% if item.year %}<span class="year">({{ item.year }})</span>{% endif %}
           {% if item.description %}<p class="backlog-description">{{ item.description }}</p>{% endif %}
