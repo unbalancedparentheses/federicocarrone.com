@@ -45,6 +45,7 @@
 
   <h2 id="backlog">Want to Watch</h2>
   {% for group in backlog.sections %}
+    <h3 id="{{ group.title | slugify }}-backlog">{{ group.title }}</h3>
     <div class="backlog-gallery">
       {% for item in group.items %}
         <div class="backlog-item">
