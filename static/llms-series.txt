@@ -93,7 +93,7 @@ Source Code (.con)
    Native Machine Code
 ```
 
-The long-term design still includes a small verified kernel calculus that the surface language elaborates into. But there is no separate Rust frontend or Rust implementation layer anymore: parsing, checking, and code generation all live in Lean.
+The internal pipeline now also includes Core IR lowering, elaboration, Core validation, and SSA lowering stages beyond what this simplified diagram shows. The long-term design still includes a small verified kernel calculus that the surface language elaborates into. But there is no separate Rust frontend or Rust implementation layer anymore: parsing, checking, and code generation all live in Lean.
 
 ## No Hidden Control Flow
 
@@ -103,7 +103,7 @@ When you read Concrete code, what you see is what executes.
 
 **No implicit destruction.** The compiler never inserts destructor calls. Rust's RAII inserts `drop()` at scope boundaries invisibly; Concrete requires you to write `defer destroy(x)`. You see the cleanup in the source.
 
-**No implicit allocation.** Allocation happens when you call a function with `Alloc` capability bound to an allocator. String concatenation, collection growth, closure capture—if they allocate, you see `with(Alloc)` in the signature.
+**No implicit allocation.** Allocation happens when you call a function with `Alloc` capability bound to an allocator. String concatenation, collection growth: if they allocate, you see `with(Alloc)` in the signature.
 
 **No invisible error handling.** Errors propagate only where `?` appears. There are no exceptions unwinding the stack behind your back.
 
@@ -115,8 +115,8 @@ The cost is verbosity. The benefit is that reading the code tells you what the c
 
 ```
 Bool
-Int, Int8, Int16, Int32, Int64
-Uint, Uint8, Uint16, Uint32, Uint64
+Int, i8, i16, i32
+Uint, u8, u16, u32
 Float32, Float64
 Char, String
 Unit
@@ -158,7 +158,9 @@ For domains where precision matters, the standard library includes:
 - **BigInt**: arbitrary-precision integers
 - **BigDecimal**: arbitrary-precision decimals
 
-These avoid floating-point representation errors in financial systems and cryptographic applications.
+These are planned standard library types, not yet implemented. They will avoid floating-point representation errors in financial systems and cryptographic applications.
+
+The current implementation already provides `Vec<T>`, `HashMap<K, V>`, and networking builtins as part of the standard library.
 
 ## Linearity and Copy
 
@@ -286,8 +288,6 @@ let len = length(&f)  // borrows f for just this call
 5. Nested borrows of the same owned value forbidden
 6. Derived references can't outlive the original's region
 
-Closures cannot capture references if the closure escapes the borrow region. This ensures references never outlive their lexical scope.
-
 ## Capabilities
 
 ### What Capabilities Are
@@ -332,7 +332,7 @@ fn main!() {
 }
 ```
 
-This desugars to `fn main() with(Std)`. `Std` includes file operations, network, clock, environment, random, and allocation, but excludes `Unsafe`.
+This desugars to `fn main() with(Std)`. `Std` includes file operations, network, clock, environment, random, console, process, and allocation, but excludes `Unsafe`.
 
 **Library code should prefer explicit capability lists.** This is a social convention, not a mechanical enforcement. The compiler won't reject a library function that uses `Std`. But explicit capabilities make dependencies auditable. `Std` is a convenience for applications, not a license for libraries.
 
@@ -360,7 +360,7 @@ Capabilities are checked before monomorphization. When generic code is specializ
 
 ## Allocation
 
-Allocation deserves special attention because it's often invisible. In most languages, many operations allocate behind your back: string concatenation, collection growth, closure creation.
+Allocation deserves special attention because it's often invisible. In most languages, many operations allocate behind your back: string concatenation, collection growth.
 
 Concrete treats allocation as a capability, with explicit allocator passing inspired by Zig. Functions that allocate declare `with(Alloc)`. The call site binds which allocator:
 
@@ -400,8 +400,6 @@ fn outer() with(Alloc) {
 }
 ```
 
-Closures capture allocator bindings only if the closure is invoked within the lexical scope where the binding is in effect. If a closure escapes that scope, it cannot rely on an implicit allocator binding and must instead accept an explicit allocator parameter or be rejected by the type checker.
-
 ### Allocator Types
 
 ```
@@ -414,7 +412,7 @@ let arena = Arena.new(gpa)
 defer arena.deinit()
 
 // Fixed buffer allocator, no heap
-let buf: [1024]Uint8 = zeroed()
+let buf: [Uint8; 1024] = zeroed()
 let fba = FixedBufferAllocator.new(&buf)
 ```
 
@@ -430,7 +428,9 @@ trait Allocator {
 }
 ```
 
-The interface is minimal. `alloc` returns a mutable slice or fails. `free` releases memory. `realloc` resizes in place or relocates. All three take `&mut self`—allocators are stateful resources, not ambient services.
+The interface is minimal. `alloc` returns a mutable slice or fails. `free` releases memory. `realloc` resizes in place or relocates. All three take `&mut self`: allocators are stateful resources, not ambient services.
+
+**Note:** The current implementation uses `Heap<T>` (a linear owned type) rather than the borrow-checked `&mut [T]` interface shown above. The spec interface remains a design target.
 
 Custom allocators implement this trait. The standard library allocators (`GeneralPurposeAllocator`, `Arena`, `FixedBufferAllocator`) are implementations, not special cases.
 
@@ -511,9 +511,10 @@ If macros are added in a future version, they will be constrained to preserve th
 | Null | Type safety via `Option<T>` |
 | Exceptions | Errors as values, explicit propagation |
 | Implicit conversions | No silent data loss or coercion |
-| Function overloading | Except through traits with explicit bounds |
+| Operator overloading | Operators are primitive, not trait methods |
 | Uninitialized variables | Memory safety |
 | Macros | Undecided; if added, will be hygienic and capability-aware |
+| Closures | Hidden captures are implicit allocation and data flow |
 | Concurrency primitives | Undecided; must preserve linearity and determinism |
 | Undefined behavior (in safe code) | Kernel semantics fully defined |
 
@@ -524,8 +525,8 @@ Exhaustive pattern matching with linear type awareness:
 ```
 fn describe(opt: Option<Int>) -> String {
     match opt {
-        Some(n) => format("Got {}", n),
-        None => "Nothing"
+        Option#Some { value } => string_concat("Got ", int_to_string(value)),
+        Option#None {} => "Nothing"
     }
 }
 ```
@@ -535,8 +536,8 @@ Linear types in patterns must be consumed:
 ```
 fn handle!(result: Result<Data, File>) {
     match result {
-        Ok(data) => use_data(data),
-        Err(f) => destroy(f)
+        Result#Ok { value } => use_data(value),
+        Result#Err { error } => destroy(error)
     }
 }
 ```
@@ -546,8 +547,8 @@ Borrowing in patterns:
 ```
 fn peek(opt: &Option<Int>) -> Int {
     match opt {
-        &Some(n) => n,
-        &None => 0
+        &Option#Some { value } => value,
+        &Option#None {} => 0
     }
 }
 ```
@@ -557,15 +558,15 @@ fn peek(opt: &Option<Int>) -> Int {
 Traits provide bounded polymorphism, similar to Rust's trait system:
 
 ```
-trait Ord {
-    fn compare(&self, other: &Self) -> Ordering
+trait Printable {
+    fn print(&self) with(Console)
 }
 
-trait Show {
-    fn show(&self) -> String
+trait Describable {
+    fn describe(&self) -> String
 }
 
-fn sort<T: Ord>(list: List<T>) with(Alloc) -> List<T> {
+fn print_all<T: Printable>(list: &List<T>) with(Console) {
     ...
 }
 ```
@@ -599,8 +600,8 @@ Type inference is **local only**. Function signatures must be fully annotated. I
 
 ```
 fn process(data: List<Int>) with(Alloc) -> List<Int> {
-    let doubled = map(data, fn(x) { x * 2 })  // inferred
-    let filtered = filter(doubled, fn(x) { x > 0 })  // inferred
+    let doubled = map(data, double)  // return type inferred
+    let filtered = filter(doubled, is_positive)  // return type inferred
     filtered
 }
 ```
@@ -793,7 +794,7 @@ From Rust: borrowing, traits, error handling, pattern matching. Concrete uses le
 
 Zig's influence shows in explicit allocator passing and defer. Zig functions that allocate take an allocator parameter; Concrete expresses the same idea through `with(Alloc)` and allocator binding at call sites.
 
-Go had defer first. Go also shipped gofmt, which ended style debates by making one canonical format. We ship a formatter too.
+Go had defer first. Go also shipped gofmt, which ended style debates by making one canonical format. We plan to ship a formatter.
 
 The `!` syntax for impure functions comes from Roc. `fn main!()` marks impurity at a glance.
 
@@ -877,15 +878,6 @@ No concurrency primitives exist. The language is currently single-threaded. Any 
 - Effect tracking (concurrency as capability)
 
 Candidates: structured concurrency (like Trio/libdill), deterministic parallelism (like Haskell's `par`), actor model with linear message passing. Not decided.
-
-**Capability Polymorphism**
-
-Currently impossible:
-```
-fn map<T, U, C>(list: List<T>, f: fn(T) with(C) -> U) with(C) -> List<U>
-```
-
-This forces duplicating combinators for each capability set. The theory exists (Koka, Eff, Frank), but adds complexity. Open question: is the duplication acceptable, or do we need polymorphism?
 
 **Effect Handlers**
 
@@ -990,7 +982,7 @@ Procedural macros would need capability restrictions. Not decided.
 | Unsafe escape hatch | `with(Unsafe)` | `unsafe` blocks | No safe/unsafe distinction | `Unsafe_Module` | No distinction |
 | Macros | None (undecided) | Procedural + declarative | Comptime | None | None |
 | Concurrency | None (undecided) | `async`, threads, channels | Threads, async | None | Goroutines, channels |
-| Formatter | Ships with language | rustfmt (separate) | zig fmt | None | gofmt |
+| Formatter | Planned | rustfmt (separate) | zig fmt | None | gofmt |
 | Grammar | LL(1) | Complex | Simple | Simple | LALR |
 
 ---
@@ -1053,20 +1045,6 @@ error[E0401]: function requires capability `Network` which is not available
    |
  2 | fn process(url: String) with(File, Alloc, Network) -> Result<Data, Error>
    |                                    +++++++++
-```
-
-**Capability leak through closure**
-```
-error[E0402]: closure captures capability `File` but escapes its scope
-  --> src/main.con:5:18
-   |
- 5 |     let handler = fn() { read(&config_file) }
-   |                   ^^^^ this closure requires `File`
- 6 |     return handler
-   |            ------- closure escapes here
-   |
-   = help: closures that escape cannot capture capabilities
-   = help: pass the file as a parameter instead
 ```
 
 **Mutable borrow conflict**
