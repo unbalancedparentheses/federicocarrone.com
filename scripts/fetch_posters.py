@@ -293,6 +293,7 @@ POSTERS = {
     "backlog/factorio.jpg": "https://cdn.akamai.steamstatic.com/steam/apps/427520/library_600x900_2x.jpg",
     "backlog/disco-elysium.jpg": "https://cdn.akamai.steamstatic.com/steam/apps/632470/library_600x900_2x.jpg",
     "backlog/pentiment.jpg": "https://cdn.akamai.steamstatic.com/steam/apps/1205520/library_600x900_2x.jpg",
+    "backlog/age-of-wonders-4.jpg": "https://cdn.akamai.steamstatic.com/steam/apps/1669000/library_600x900_2x.jpg",
 
     # ================================================================
     # BACKLOG — Books (Open Library)
