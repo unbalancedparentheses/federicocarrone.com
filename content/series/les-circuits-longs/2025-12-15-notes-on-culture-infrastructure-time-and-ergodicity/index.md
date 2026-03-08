@@ -44,8 +44,6 @@ At Pixar, every film is terrible for years before it is good. Ed Catmull describ
 
 Most studios kill projects after one bad screening. Pixar treats bad screenings as information, not verdicts. The difference is not talent. It is structure: formation requires time, and the Braintrust buys time by separating honest feedback from the power to cancel.
 
-When systems optimize for immediate measurement, necessary errors are avoided rather than integrated. When capital demands results on fixed schedules, decisions bend toward what looks good on paper rather than what holds up under stress.
-
 ## Four domains
 
 The work of Ergodic Group unfolds across four interdependent domains: mathematics, code, culture, and craft. Individual companies usually operate within one domain. The advantage comes from connecting them.
@@ -72,4 +70,4 @@ In 1984, GM and Toyota opened a joint factory in Fremont, California called NUMM
 
 GM tried to export the lessons. A vice president told employees to "take a picture of every square inch" of NUMMI and replicate it at other plants. It failed everywhere. The visible processes were identical. The results were not. The accumulated judgment was invisible and could not be copied. What Toyota had built was not a set of procedures but a culture of compounding practice, and culture cannot be photographed.
 
-Ergodic Group is organized around this understanding. Time is treated as an information process. Companies are built or acquired within one domain. The advantage comes from connecting them so that learning, standards, and constraints transfer across domains rather than staying isolated. The loops between domains are kept intact across transitions. Formation happens in lived time. The focus stays on domains where repetition compounds.
+Ergodic Group is built on what NUMMI proved and what GM missed. The value is not in the visible process. It is in the judgment that accumulates when you let people work in lived time, keep the connections between domains intact, and stay where repetition makes you better rather than just older.
