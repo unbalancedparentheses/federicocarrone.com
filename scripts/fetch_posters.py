@@ -135,6 +135,8 @@ POSTERS = {
     "screens/command-and-conquer-red-alert-2.jpg": "https://images.launchbox-app.com/341d2550-ae15-4993-a552-7317a957477c.jpg",
     "screens/total-war-warhammer-3.jpg": "https://cdn.akamai.steamstatic.com/steam/apps/1142710/library_600x900_2x.jpg",
     "screens/endless-legend.jpg": "https://cdn.akamai.steamstatic.com/steam/apps/289130/library_600x900_2x.jpg",
+    "screens/the-legend-of-zelda-breath-of-the-wild.jpg": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co3p2d.jpg",
+    "screens/super-smash-bros-ultimate.jpg": "https://images.launchbox-app.com/c992ead7-3690-4777-9d7c-fdd376106b81.jpg",
 
     # ================================================================
     # BACKLOG — Anime (TV)
