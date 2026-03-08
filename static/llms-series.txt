@@ -69,7 +69,7 @@ From this kernel-centric design, six principles follow:
 
 ## The Compilation Pipeline
 
-The target architecture is still a verified kernel elaboration pipeline, but the current implementation is already a single Lean 4 compiler end to end. Today the pipeline looks like this:
+The compiler is a single Lean 4 codebase end to end. The pipeline looks like this:
 
 ```
 Source Code (.con)
@@ -93,7 +93,7 @@ Source Code (.con)
    Native Machine Code
 ```
 
-The internal pipeline now also includes Core IR lowering, elaboration, Core validation, and SSA lowering stages beyond what this simplified diagram shows. The long-term design still includes a small verified kernel calculus that the surface language elaborates into. But there is no separate Rust frontend or Rust implementation layer anymore: parsing, checking, and code generation all live in Lean.
+The internal pipeline also includes Core IR lowering, elaboration, Core validation, and SSA lowering stages beyond what this simplified diagram shows. The long-term design includes a small verified kernel calculus that the surface language elaborates into.
 
 ## No Hidden Control Flow
 
