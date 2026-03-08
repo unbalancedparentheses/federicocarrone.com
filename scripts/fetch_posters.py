@@ -306,6 +306,13 @@ POSTERS = {
     "backlog/stellaris.jpg": "https://cdn.akamai.steamstatic.com/steam/apps/281990/library_600x900_2x.jpg",
 
     # ================================================================
+    # MUSIC — Album covers (Cover Art Archive / MusicBrainz)
+    # ================================================================
+    "music/in-rainbows.jpg": "https://coverartarchive.org/release/3b408cb5-7d51-4188-b07c-fabcf308cda3/front-500",
+    "music/the-dark-side-of-the-moon.jpg": "https://coverartarchive.org/release/ac496d60-9b3a-497c-b650-1810f0b730bf/front-500",
+    "music/wish-you-were-here.jpg": "https://coverartarchive.org/release/16aa82e4-061b-4c9c-8540-105e8398909d/front-500",
+
+    # ================================================================
     # BACKLOG — Books (Open Library)
     # ================================================================
     "backlog/nonlinear-dynamics-and-chaos.jpg": "https://covers.openlibrary.org/b/id/135126-L.jpg",
