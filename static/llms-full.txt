@@ -1,7 +1,7 @@
 # Federico Carrone: Complete Content
 
 site: https://federicocarrone.com
-updated: 2026-03-06
+updated: 2026-03-08
 scope: full text export for articles, series episodes, talks, about, keywords, and curated recommendations
 
 > Full text export for articles, series episodes, talks, about, keywords, and curated recommendations. See llms.txt for navigation.
@@ -2877,7 +2877,7 @@ We do not guarantee termination. Recursive functions may diverge. We do not guar
 
 ### The Trust Boundary
 
-The kernel type system and its properties are mechanically checked in Lean. What remains trusted: the Lean proof checker itself, the elaborator (surface language to kernel), and the code generator (kernel to machine code). Verifying the elaborator and code generator is future work.
+The kernel type system and its properties are mechanically checked in Lean. The current compiler is also implemented in Lean 4 rather than split across Lean proofs and a separate Rust implementation. What remains trusted is the Lean proof checker, the Lean compiler implementation that elaborates surface programs and emits code, and the backend toolchain that turns generated LLVM IR into machine code. Verifying the elaborator and code generator is still future work.
 
 ## Design Principles
 
@@ -2892,31 +2892,31 @@ From this kernel-centric design, six principles follow:
 
 ## The Compilation Pipeline
 
+The target architecture is still a verified kernel elaboration pipeline, but the current implementation is already a single Lean 4 compiler end to end. Today the pipeline looks like this:
+
 ```
-Source Code (.concrete)
+Source Code (.con)
        ↓
-   Lexer/Parser (LL(1) recursive descent)
+   Lexer/Parser (Lean 4, LL(1) recursive descent)
        ↓
    Surface AST
        ↓
-   Elaboration
+   Elaboration and Checking (Lean 4)
      - Type checking
      - Linearity checking
      - Capability checking
      - Borrow/region checking
-     - Defer insertion points
-     - Allocator binding resolution
+     - Trait resolution
+     - Monomorphization
        ↓
-   Kernel IR (core calculus)
+   LLVM IR emission (Lean 4)
        ↓
-   Kernel Checker ← proven sound in Lean
+   clang / system linker
        ↓
-   Code Generation
-       ↓
-   Machine Code
+   Native Machine Code
 ```
 
-The kernel checkpoint is the semantic gate. Everything before it transforms syntax; everything after it preserves meaning.
+The long-term design still includes a small verified kernel calculus that the surface language elaborates into. But there is no separate Rust frontend or Rust implementation layer anymore: parsing, checking, and code generation all live in Lean.
 
 ## No Hidden Control Flow
 
@@ -2948,28 +2948,28 @@ Unit
 ### Algebraic Data Types
 
 ```
-type Option<T> {
-    Some(T),
-    None
+enum Option<T> {
+    Some { value: T },
+    None {},
 }
 
-type Result<T, E> {
-    Ok(T),
-    Err(E)
+enum Result<T, E> {
+    Ok { value: T },
+    Err { error: E },
 }
 
-type List<T> {
-    Nil,
-    Cons(T, List<T>)
+enum List<T> {
+    Nil {},
+    Cons { head: T, tail: List<T> },
 }
 ```
 
 ### Records
 
 ```
-type Point {
+struct Point {
     x: Float64,
-    y: Float64
+    y: Float64,
 }
 ```
 
@@ -3010,9 +3010,9 @@ Some types escape linear restrictions. The rules for `Copy` are:
 4. **Copy types cannot contain linear fields.** A `Copy` record with a `File` field is rejected.
 
 ```
-type Copy Point {
+struct Copy Point {
     x: Float64,
-    y: Float64
+    y: Float64,
 }
 ```
 
@@ -3025,12 +3025,14 @@ The primitive numeric types and `Bool` are built-in `Copy` types. `String` is li
 A linear type may define a destructor:
 
 ```
-type File {
-    handle: FileHandle
+struct File {
+    handle: FileHandle,
 }
 
-destroy File with(File) {
-    close_handle(self.handle)
+impl Destroy for File with(File) {
+    fn destroy(&self) {
+        close_handle(self.handle);
+    }
 }
 ```
 
@@ -3071,26 +3073,26 @@ The value is still owned by the current scope until exit, but it is no longer av
 
 Borrowing defers consumption without extending lifetime or weakening linearity.
 
-References let you use values without consuming them. Concrete's borrowing model draws from Rust but simplifies it: references exist within lexical regions that bound their lifetime, with no lifetime parameters in function signatures.
+References let you use values without consuming them. Concrete's borrowing model uses lexical regions, but those regions stay out of function signatures in the current surface language.
 
 ```
 borrow f as fref in R {
-    // fref has type &[File, R]
+    // fref has type &File
     // f is unusable in this block
-    let len = length(fref)
+    let len = length(fref);
 }
 // f is usable again
 ```
 
-Functions that accept references are generic over the region, but implicitly:
+Functions simply accept references directly:
 
 ```
-fn length<R>(file: &[File, R]) -> Uint {
+fn length(file: &File) -> Uint {
     ...
 }
 ```
 
-The function cannot store the reference because it cannot name `R` outside the call.
+The checker enforces that a reference created inside a borrow region cannot escape that region.
 
 For single-expression borrows, the region is anonymous:
 
@@ -3163,14 +3165,15 @@ Capabilities don't sandbox code. If a dependency declares `with(Network)`, it ge
 
 ### Capability Polymorphism
 
-Currently, you cannot be generic over capability sets:
+Concrete supports capability polymorphism:
 
 ```
-// Not allowed
-fn map<T, U, C>(list: List<T>, f: fn(T) with(C) -> U) with(C) -> List<U>
+fn map<T, U, cap C>(list: List<T>, f: fn(T) with(C) -> U) with(C) -> List<U> {
+    ...
+}
 ```
 
-Each capability set must be concrete. This means generic combinators must be duplicated per capability set. Capability polymorphism is future work; the theory is well-understood (effect polymorphism in Koka, Eff, Frank), but adds complexity to the type system and the Lean formalization.
+A capability variable like `C` is inferred from the function argument at the call site, then propagated through the caller just like any concrete capability set. This avoids duplicating generic combinators for every effect combination while keeping effect requirements explicit in the type.
 
 ### Parametricity
 
@@ -3201,7 +3204,7 @@ Stack allocation does not require `Alloc`:
 ```
 fn example() {
     let x: Int = 42                    // stack
-    let arr: [100]Uint8 = zeroed()     // stack
+    let arr: [Uint8; 100] = zeroed()   // stack
 }
 ```
 
@@ -3430,22 +3433,20 @@ You can always understand a function's interface without reading its body.
 ## Modules
 
 ```
-module FileSystem
-
-public fn open(path: String) with(File) -> Result<File, IOError> {
+pub fn open(path: String) with(File) -> Result<File, IOError> {
     ...
 }
 
-public fn read<R>(file: &[File, R]) with(File) -> String {
+fn read(file: &File) with(File) -> String {
     ...
 }
 
-private fn validate(path: String) -> Bool {
+fn validate(path: String) -> Bool {
     ...
 }
 ```
 
-Visibility is `public` or `private` (default). 
+Visibility is `pub` or private by default. Multi-file modules use `mod name;` plus `import name.{symbol}`. 
 
 ### Capabilities as Public Contract
 
@@ -3454,9 +3455,9 @@ Capabilities are part of a function's signature and therefore part of the public
 When reviewing dependency updates, diff the capability declarations. A library that adds `with(Network)` to a function that previously had none is a significant change, even if the types remain identical.
 
 ```
-import FileSystem
-import FileSystem.{open, read, write}
-import FileSystem as FS
+mod filesystem;
+
+import filesystem.{open, read, write};
 ```
 
 ## Unsafe and FFI
@@ -3466,9 +3467,9 @@ The `Unsafe` capability gates operations the type system cannot verify: foreign 
 ```
 fn transmute<T, U>(value: T) with(Unsafe) -> U
 
-fn ptr_read<T>(ptr: Address[T]) with(Unsafe) -> T
+fn ptr_read<T>(ptr: *const T) with(Unsafe) -> T
 
-fn ptr_write<T>(ptr: Address[T], value: T) with(Unsafe)
+fn ptr_write<T>(ptr: *mut T, value: T) with(Unsafe)
 ```
 
 `Unsafe` propagates through the call graph like any other capability. Grep for `with(Unsafe)` to find all trust boundaries.
@@ -3478,7 +3479,8 @@ fn ptr_write<T>(ptr: Address[T], value: T) with(Unsafe)
 Raw pointers exist for FFI and low-level memory manipulation:
 
 ```
-Address[T]       // raw pointer to T
+*const T         // immutable raw pointer
+*mut T           // mutable raw pointer
 ```
 
 Raw pointers are `Copy`. They carry no lifetime information and no linearity guarantees. This is safe because:
@@ -3488,12 +3490,12 @@ Raw pointers are `Copy`. They carry no lifetime information and no linearity gua
 - Using a raw pointer requires `Unsafe`. Dereference, arithmetic, and casting are gated.
 
 ```
-fn to_ptr<T>(r: &T) -> Address[T] {
-    address_of(r)  // safe
+fn to_ptr<T>(r: &T) -> *const T {
+    return r as *const T;
 }
 
-fn deref<T>(ptr: Address[T]) with(Unsafe) -> T {
-    read_ptr(ptr)  // unsafe: no guarantee ptr is valid
+fn deref<T>(ptr: *const T) with(Unsafe) -> T {
+    return read_ptr(ptr);
 }
 ```
 
@@ -3501,14 +3503,15 @@ fn deref<T>(ptr: Address[T]) with(Unsafe) -> T {
 
 ### Foreign Functions
 
-Declare foreign functions with `Unsafe` and the `foreign` directive:
+Declare foreign functions with `extern fn`. Calling them requires `Unsafe`:
 
 ```
-fn malloc(size: Uint) with(Unsafe) -> Address[Unit] =
-    foreign("malloc")
+extern fn malloc(size: Uint) -> *mut Unit;
+extern fn free(ptr: *mut Unit);
 
-fn free(ptr: Address[Unit]) with(Unsafe) =
-    foreign("free")
+fn alloc_raw(size: Uint) with(Unsafe) -> *mut Unit {
+    return malloc(size);
+}
 ```
 
 The compiler generates calling convention glue and links the symbol. Foreign signatures are restricted to C-compatible types. Details of the type mapping are deferred to a future FFI specification.
@@ -3529,11 +3532,11 @@ This is a permanent design constraint, not an implementation detail. Future lang
 
 ### Compilation Targets
 
-**Native** via MLIR/LLVM, **C** for portability, **WebAssembly** for browser and edge. Cross-compilation is first-class.
+**Native** via direct LLVM IR emission today, with MLIR and additional backends planned later. Cross-compilation remains a goal rather than a completed part of the current implementation.
 
 ### Tooling
 
-Concrete ships with package manager, formatter, linter, test runner, and REPL. Part of the distribution, not external dependencies.
+Today Concrete ships with the compiler, project metadata, examples, and a growing test suite. A formatter, richer package workflow, linter, and REPL are better described as planned tooling than finished tooling.
 
 ### Profiling and Tracing
 
@@ -3568,8 +3571,6 @@ Mechanical guarantees from a type system proven sound in Lean. Not conventions, 
 ## Example
 
 ```
-module Main
-
 import FileSystem.{open, read, write}
 import Parse.{parse_csv}
 
@@ -3619,7 +3620,7 @@ Go had defer first. Go also shipped gofmt, which ended style debates by making o
 
 The `!` syntax for impure functions comes from Roc. `fn main!()` marks impurity at a glance.
 
-Koka, Eff, and Frank are the algebraic effects languages. Concrete's capabilities are a simplified version of their effect systems. Capability polymorphism would bring us closer to their expressiveness; it's future work.
+Koka, Eff, and Frank are the algebraic effects languages. Concrete's capabilities are a simplified version of their effect systems. Capability polymorphism is now part of the language design and current implementation, though the overall effect system is still intentionally much smaller and more explicit than those languages.
 
 Haskell proved that pure-by-default is practical. Clean had uniqueness types (precursor to linear types) and purity before Haskell did.
 
@@ -3649,14 +3650,14 @@ A language you can trust the way you trust mathematics: not because someone prom
 | `with(Alloc)` | Function may allocate |
 | `with(Alloc = a)` | Bind allocator `a` at call site |
 | `T` | Linear type, consumed exactly once |
-| `type Copy T` | Unrestricted type, freely duplicated |
-| `&T` or `&[T, R]` | Immutable reference in region `R` |
+| `struct Copy T` | Unrestricted type, freely duplicated |
+| `&T` | Immutable reference |
 | `&mut T` | Mutable reference |
-| `Address[T]` | Raw pointer (unsafe to use) |
+| `*const T` / `*mut T` | Raw pointer (unsafe to dereference) |
 | `borrow x as y in R { }` | Explicit borrow with named region |
 | `defer expr` | Run `expr` at scope exit |
 | `destroy(x)` | Consume via destructor |
-| `foreign("symbol")` | Foreign function binding |
+| `extern fn foo(...)` | Foreign function binding |
 
 ---
 
@@ -3780,7 +3781,7 @@ Procedural macros would need capability restrictions. Not decided.
 
 **Purity**: Absence of effects. A pure function computes a result from its inputs without IO, allocation, or mutation. In Concrete, functions without capability annotations are pure.
 
-**Raw pointer**: An `Address[T]` value. Carries no lifetime or linearity information. Safe to create and hold; unsafe to use.
+**Raw pointer**: A `*const T` or `*mut T` value. Carries no lifetime or linearity information. Safe to create and hold; unsafe to dereference.
 
 **Reference**: A borrowed view of a value. `&T` for immutable, `&mut T` for mutable. The original value is inaccessible while borrowed.
 
@@ -3824,7 +3825,7 @@ These are representative error messages. The actual compiler may differ.
 **Linearity violation: value not consumed**
 ```
 error[E0201]: linear value `f` is never consumed
-  --> src/main.concrete:4:9
+  --> src/main.con:4:9
    |
  4 |     let f = open("data.txt")
    |         ^ this value has type `File` which is linear
@@ -3836,7 +3837,7 @@ error[E0201]: linear value `f` is never consumed
 **Linearity violation: value consumed twice**
 ```
 error[E0202]: value `f` consumed twice
-  --> src/main.concrete:7:12
+  --> src/main.con:7:12
    |
  5 |     let content = read_all(f)
    |                           - first consumption here
@@ -3850,7 +3851,7 @@ error[E0202]: value `f` consumed twice
 **Borrow escape**
 ```
 error[E0301]: reference cannot escape its region
-  --> src/main.concrete:3:12
+  --> src/main.con:3:12
    |
  2 |     borrow data as r in R {
    |                       --- region R starts here
@@ -3865,7 +3866,7 @@ error[E0301]: reference cannot escape its region
 **Missing capability**
 ```
 error[E0401]: function requires capability `Network` which is not available
-  --> src/main.concrete:8:5
+  --> src/main.con:8:5
    |
  8 |     fetch(url)
    |     ^^^^^^^^^^ requires `Network`
@@ -3880,7 +3881,7 @@ error[E0401]: function requires capability `Network` which is not available
 **Capability leak through closure**
 ```
 error[E0402]: closure captures capability `File` but escapes its scope
-  --> src/main.concrete:5:18
+  --> src/main.con:5:18
    |
  5 |     let handler = fn() { read(&config_file) }
    |                   ^^^^ this closure requires `File`
@@ -3894,7 +3895,7 @@ error[E0402]: closure captures capability `File` but escapes its scope
 **Mutable borrow conflict**
 ```
 error[E0302]: cannot borrow `data` as immutable because it is already borrowed as mutable
-  --> src/main.concrete:4:17
+  --> src/main.con:4:17
    |
  3 |     borrow mut data as m in R {
    |                       - mutable borrow occurs here
@@ -3907,7 +3908,7 @@ error[E0302]: cannot borrow `data` as immutable because it is already borrowed a
 **Unsafe operation without capability**
 ```
 error[E0501]: operation requires `Unsafe` capability
-  --> src/main.concrete:6:5
+  --> src/main.con:6:5
    |
  6 |     ptr_read(addr)
    |     ^^^^^^^^^^^^^^ unsafe operation
@@ -3915,7 +3916,7 @@ error[E0501]: operation requires `Unsafe` capability
    = note: reading from raw pointers may cause undefined behavior
    = help: add `Unsafe` to the function's capabilities:
    |
- 2 | fn dangerous(addr: Address[Int]) with(Unsafe) -> Int
+ 2 | fn dangerous(addr: *const Int) with(Unsafe) -> Int
    |                                  ++++++++++++
 ```
 
@@ -6245,87 +6246,67 @@ None of this means the self will vanish. It means the conditions under which it 
 
 *Published: 2025-12-15*
 
-> A framework for building institutions that compound under pressure: treat time as information, preserve loop integrity, and focus on domains where repetition improves judgment.
+> Some businesses get better with time. Others lose their nerve, their standards, and their memory. This is about the difference.
 
 URL: https://federicocarrone.com/series/les-circuits-longs/notes-on-culture-infrastructure-time-and-ergodicity/
 
-[Ergodic Group](https://ergodicgroup.com/) is organized around the observation that certain systems change character through sustained engagement. In these systems, repetition refines execution, experience carries forward, and accumulated judgment reshapes future outcomes. Time is not neutral. It filters error, stabilizes standards, and reveals structural quality. Systems differ less in what they produce than in how they behave under repeated contact with reality.
+[Ergodic Group](https://ergodicgroup.com/) is built around a basic observation: some systems improve the longer you stay with them. Repetition sharpens execution, experience carries forward, and judgment builds on itself.
 
-Contemporary society is accelerating across technical, cultural, and organizational dimensions. Cycles shorten, signals multiply, and coordination occurs under constant pressure to respond. This acceleration compounds itself, tightening feedback loops and compressing decision horizons. As pace increases, many structures continue operating while gradually shedding accumulated judgment and internal coherence. Activity persists while formation weakens. Systems appear functional even as their capacity to learn erodes.
+At Hermès, a leather worker trains for two years before touching a bag. One artisan makes one bag start to finish, every stitch by hand, fifteen to twenty-four hours of work per piece. This is the opposite of speed at all costs. It is also one of the most successful luxury companies in the world. The constraint is not overhead. It is what the customer is paying for.
 
-Acceleration also alters the shape of error and transmission. As pace increases, decisions become harder to reverse while feedback quality declines. Irreversibility moves upstream. Early mistakes remain cheap only briefly, after which correction costs rise sharply. At the same time, what spreads fastest diverges from what works best. Forms that replicate quickly outperform those that behave correctly under repetition. Imitation spreads faster than learning. What circulates most widely is rarely what compounds judgment over time.
+The broader culture moves in the other direction. Cycles shorten. Signals multiply. Decision horizons shrink. A lot of institutions keep moving while quietly losing the judgment they once had. They stay busy, but they stop getting better. Copying outruns learning.
 
-This operates as a selection mechanism. At the level of individual systems, time reveals whether repetition compounds judgment or merely increases exposure. At the level of entire sectors, it reveals which categories can sustain formation under continuous acceleration. Most cannot. Sectors that depend on local advantage, fragile differentiation, or temporary coordination tend to fragment and commoditize rather than evolve. Meanwhile, tools change rapidly while underlying constraints remain intact. What presents itself as innovation is often the rapid circulation of forms rather than a reconfiguration of fundamentals.
-
-Under these conditions, endurance becomes informative. Systems that continue to behave correctly across long spans of stress and variation reveal alignment between structure, incentives, and reality. Continued correctness functions as a diagnostic signal. Duration matters because few systems remain exposed long enough for time to test them. What matters is how behavior evolves under repetition.
-
-The internet did not dissolve coherence. It revealed texture that homogeneity had previously concealed. What once appeared uniform now resolves into distinct patterns of intention, execution, and quality. As distribution becomes universal, distinction reemerges through fidelity rather than availability. Abundance exposes superficiality. Depth becomes legible through sustained correctness rather than momentary visibility.
+In that environment, endurance tells you something. If a system keeps working under stress for a long time, its structure probably matches reality better than its competitors'. The internet did not flatten everything. It made it easier to see who had substance and who was living off distribution.
 
 ## Two forms of time
 
 Time operates in human systems in two fundamentally different ways.
 
-Measured time is divisible and uniform. It is organized into intervals: schedules, deadlines, accounting periods, discount rates. It can be allocated, optimized, compressed, and exchanged. Planning systems and evaluation frameworks operate within measured time, assuming that value can be assessed independently of history.
+Measured time is divisible and uniform: schedules, deadlines, accounting periods, discount rates. It can be allocated, optimized, and exchanged. Most planning systems live here. They assume value can be judged apart from history.
 
-Lived time works differently. It accumulates. Learning, memory, and judgment develop through it, and each cycle alters what follows. Later moments differ in kind from earlier ones because experience reshapes perception, attention, and capacity.
+Lived time works differently. It accumulates. Learning, memory, and judgment develop through it, and each cycle changes the next one. Anything that depends on formation happens here. Snapshots miss the point because the value is in what compounds.
 
-Processes that depend on formation operate in lived time. Each cycle changes the character of subsequent cycles. Experience accumulates rather than repeating identically. What is learned reshapes what becomes possible. These processes cannot be evaluated correctly through snapshots because their value emerges through accumulation rather than momentary performance.
+In 2001, Boeing moved its headquarters from Seattle to Chicago. The stated reason was to position the company closer to "Wall Street and governments." Engineers who understood the planes were physically separated from executives who understood the spreadsheets. Over the next two decades, Boeing spent $41.5 billion on stock buybacks while cutting capital expenditure to half of Airbus's rate. Harry Stonecipher, who took over as CEO, said he wanted Boeing "run like a business rather than a great engineering firm." The 737 MAX, designed to avoid the cost of pilot retraining, killed 346 people. This is what happens when lived time is forced into measured time.
 
-Systems organized entirely around measured time assume that intervals are interchangeable. This assumption holds only where repetition does not change outcomes and exposure does not reshape capability.
+Berkshire Hathaway made the opposite bet. Buffett has refused quarterly earnings guidance since 1996. Shareholders are told to judge the business over decades, not quarters. The result is six decades of compounding judgment, the longest sustained record in American corporate history. Same markets, different use of time.
 
-When lived time is forced into measured time, formation fails. Standards cannot stabilize. Judgment cannot compound. The information produced by evaluation becomes distorted because it ignores history.
-
-Time reveals what a system actually is. Structure becomes legible through sustained activity. What appears coherent early may fail under variation, load, or shifting incentives. What endures across repeated contact with reality discloses properties that cannot be inferred in advance. Continued correctness produces evidence rather than claims.
+When lived time gets forced into measured time, formation breaks down. Standards do not settle. Judgment does not compound. You only find out what a system really is if you leave it alone long enough to show you.
 
 ## Formation under constraint
 
-Excellence emerges from sustained practice under appropriate constraints. Athletic, artistic, intellectual, and technical achievement follow this pattern. Initial talent offers limited advantage relative to disciplined engagement over extended periods of formation.
+Excellence comes from sustained practice under the right constraints. Errors have to be survivable. People need room to adjust without every bad iteration becoming fatal. Judgment improves when experience carries over from one attempt to the next.
 
-Practice systems depend on complete cycles of effort, feedback, and adjustment. When these cycles are interrupted or prematurely evaluated, formation stalls. Learning fragments. Standards decay.
+At Pixar, every film is terrible for years before it is good. Ed Catmull describes the process as taking movies "from suck to not-suck." The mechanism is the Braintrust: a group of fellow directors and storytellers who meet every few months to review each film in production. The key detail is that the Braintrust has no authority. The director is not required to take a single suggestion. That keeps candor high without turning feedback into bureaucracy.
 
-Errors must remain survivable for learning to occur. Adjustment must be possible without each iteration becoming terminal. Judgment improves only when experience accumulates across attempts rather than being truncated by constant resetting.
-
-When systems optimize for immediate measurement, necessary errors are avoided rather than integrated. Practices converge toward forms that appear legible early yet fail under prolonged stress. The effort required to maintain genuine standards becomes unsustainable under continuous pressure for immediate results.
-
-Capital structures that impose fixed evaluation windows reinforce this dynamic. When outcomes must be made legible on predetermined schedules, decisions orient toward transferability rather than structural soundness. Systems develop according to measurement regimes rather than their own requirements for formation. Failure is deferred and rendered less visible.
-
-Practices generate two kinds of value. External value appears outside the practice through money, status, and recognition. Internal value emerges only through the practice itself, through excellence inseparable from the process that produced it.
-
-When structures privilege rapid extraction of external value, internal value formation is displaced. Standards that require time to stabilize are abandoned in favor of standards that generate immediate signals. What the practice uniquely develops is replaced by what can be transferred quickly.
+Most studios kill projects after one bad screening. Pixar treats bad screenings as information, not verdicts. The difference is not talent. It is structure. Formation takes time, and the Braintrust protects that time by separating honest feedback from the power to cancel.
 
 ## Four domains
 
-The work of Ergodic Group unfolds across four interdependent domains: mathematics, code, culture, and craft. These domains describe a group level system through which abstract structure becomes operative reality and through which reality reshapes future abstraction. Individual companies typically operate primarily within one domain. Advantage emerges through connection rather than internal completeness.
+Ergodic Group works across four domains: mathematics, code, culture, and craft. Most companies live mostly in one of them. The edge comes from connecting them.
 
-Mathematics establishes structure and constraint. A formula outlives its creator, becoming compressed truth that compounds through reuse. Mathematical coherence preserves alignment under transformation. Relationships that hold as complexity increases are the foundation everything else builds on.
+Mathematics sets the structure and the constraints. Code turns that structure into action and tests it against reality. Culture lets intent survive changes in personnel. Craft brings the whole thing back to materials, tolerances, and physical consequences.
 
-Code translates that structure into execution, bringing abstraction into contact with reality through systems that must operate under stress. Over time, clarity and precision determine whether systems converge toward reliability or degrade under pressure.
+SpaceX shows how these domains work on each other. The math: a technique called lossless convexification lets an onboard computer solve fuel-optimal landing trajectories in real time, computing the exact moment to fire the engines so velocity hits zero at touchdown. The code: autonomous guidance software recomputes trajectories during descent, adjusting for wind and sensor readings, which makes landings on ocean platforms possible. The culture: failures are instrumented, not hidden. Between 2013 and 2016, SpaceX crashed booster after booster, and each crash produced telemetry that led to a specific fix. Hydraulic fluid ran out, so they added more. A throttle valve stuck, so they redesigned it. The craft: when carbon fiber layup produced wrinkles at roughly $200 per kilogram, SpaceX switched Starship to stainless steel at roughly $3 per kilogram. Steel gets stronger at cryogenic temperatures, handles far more heat, and opened reentry profiles that carbon fiber could not. A materials decision changed the vehicle, the software, and the math.
 
-Culture is what allows intent to persist as participants change. It encodes standards, shared understanding, depth, taste, and judgment. Without it, organizations lose coherence the moment their founders leave.
-
-Craft grounds all of this in material reality, where precision and care impose irreversible costs. Materials resist. Execution reveals flaws. Craft encodes time, place, and skill into forms that can be shared.
-
-These domains form a continuous loop across the group. Insight emerges from confronting execution with constraint. Standards stabilize through repetition. Precision advances through accumulated understanding. Learning compounds only when domains remain connected.
-
-What persists across time does so through specific mechanisms: algorithmic logic that can be re-implemented, textual knowledge that can be recopied, cultural practices that can be retransmitted, material techniques that can be relearned. These domains describe how structure, meaning, and capability transfer across generations when connected rather than isolated.
+The point is not that these domains coexist. It is that learning compounds when they stay connected.
 
 ## Ergodicity as a filter
 
-Ergodicity describes when repetition improves typical outcomes. In ergodic processes, learning transfers, experience accumulates, and later decisions benefit from earlier cycles. Competence compounds.
+Ergodicity describes a situation where repetition improves the usual outcome because learning carries over from one round to the next.
 
-Where repetition strengthens judgment, time improves performance. Where outcomes fail to converge, time increases exposure without increasing capability. Ergodicity functions as a selection filter, indicating whether a system benefits from continued operation or is gradually revealed as fragile.
+Claude Shannon spent fifteen years at Bell Labs before publishing "A Mathematical Theory of Communication" in 1948. He was not being graded on quarterly output. Bell Labs gave researchers something modern organizations rarely give anyone: enough uninterrupted time to get to the bottom of a problem. That setup produced the transistor, information theory, Unix, the laser, and cellular telephony. The transistor did not come from a brainstorm. It came from people with different specialties working near each other for years.
 
-Under accelerating conditions, this filter concentrates value. Many sectors fragment and disappear as coordination costs rise and memory collapses. What remains are systems that preserve coherence under exposure.
+When AT&T was broken up in 1984, that model disappeared with it. No later technology company has reproduced the same output. The institution itself held the judgment, and that judgment did not survive disassembly.
 
-Infrastructure and culture persist under this pressure because they function as environments rather than sectors. Infrastructure coordinates action through rules and constraints that must hold under stress. Each correct operation adds evidence of reliability. Culture coordinates meaning through sustained production. Standards accumulate. Direction persists.
-
-Both absorb volatility and convert continuity into capability. Operational history becomes evidence. Coherence becomes legible. Time becomes an asset where learning transfers. They persist because they institutionalize maintenance rather than novelty, embedding accumulated judgment into structure and practice even when maintenance remains invisible to the market.
+As acceleration intensifies, most sectors get noisier and more fragile. Coordination gets harder. Institutional memory thins out. Advantages that looked durable turn out to depend on a few people, a few habits, or a distribution edge that disappears. Infrastructure and culture last longer because they are not just products to be sold. They are environments people operate inside. When learning carries forward, time starts working in your favor.
 
 ## Operation
 
-Ergodic Group is organized around this understanding. Time is treated as an information process. Companies are built or acquired primarily within one domain. Advantage is created by connecting them so that learning, standards, and constraints transfer across domains rather than remaining isolated.
+In 1984, GM and Toyota opened a joint factory in Fremont, California called NUMMI. Toyota sent over four hundred trainers from Japan for months of side-by-side work with American employees. Absenteeism dropped from twenty percent to two percent. Defect rates fell to the lowest in the United States.
 
-This understanding shapes operation. Loop integrity is maintained across transitions. Formation is allowed to occur in lived time rather than being forced into measured time. Attention concentrates on domains where repetition produces compounding advantage and where connection strengthens performance.
+GM tried to export the lessons. A vice president told employees to "take a picture of every square inch" of NUMMI and replicate it at other plants. It failed everywhere. The visible process looked the same. The results did not. The missing piece was judgment, and judgment does not travel well as a memo. Toyota had not built a checklist. It had built a way of working.
+
+Ergodic Group is built on what NUMMI proved and what GM missed. The value is not in the visible process. It is in the judgment that accumulates when people have time to learn, when the links between domains stay intact, and when repetition actually improves the work.
 
 ---
 
@@ -6525,6 +6506,10 @@ URL: https://federicocarrone.com/about/
 
 - [At the Core of Finance Lies Geometry. In the End, It’s All Jensen’s Inequality.](https://federicocarrone.com/series/leptokurtic/at-the-core-of-finance-lies-geometry-in-the-end-its-all-jensens-inequality/): Series (Leptokurtic)
 
+### lean
+
+- [The Concrete Programming Language: Systems Programming for Formal Reasoning](https://federicocarrone.com/series/concrete/the-concrete-programming-language-systems-programming-for-formal-reasoning/): Series (Concrete)
+
 ### legibility
 
 - [Legibility Kills What It Measures](https://federicocarrone.com/series/les-circuits-longs/legibility-kills-what-it-measures/): Series (Les Circuits Longs)
@@ -6594,7 +6579,6 @@ URL: https://federicocarrone.com/about/
 ### rust
 
 - [Type Systems: From Generics to Dependent Types](https://federicocarrone.com/articles/type-systems/): Article
-- [The Concrete Programming Language: Systems Programming for Formal Reasoning](https://federicocarrone.com/series/concrete/the-concrete-programming-language-systems-programming-for-formal-reasoning/): Series (Concrete)
 - [Detecting Crashes with Fat-Tail Statistics](https://federicocarrone.com/series/leptokurtic/detecting-crashes-with-fat-tail-statistics/): Series (Leptokurtic)
 
 ### SaaS
