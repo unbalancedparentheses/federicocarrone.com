@@ -134,6 +134,7 @@ POSTERS = {
     "screens/diablo-2.jpg": "https://images.launchbox-app.com/d1fe0aa2-755f-4b13-ba78-a906b8ca39bb.jpg",
     "screens/command-and-conquer-red-alert-2.jpg": "https://images.launchbox-app.com/341d2550-ae15-4993-a552-7317a957477c.jpg",
     "screens/total-war-warhammer-3.jpg": "https://cdn.akamai.steamstatic.com/steam/apps/1142710/library_600x900_2x.jpg",
+    "screens/endless-legend.jpg": "https://cdn.akamai.steamstatic.com/steam/apps/289130/library_600x900_2x.jpg",
 
     # ================================================================
     # BACKLOG — Anime (TV)
@@ -299,6 +300,8 @@ POSTERS = {
     "backlog/spellforce-conquest-of-eo.jpg": "https://cdn.akamai.steamstatic.com/steam/apps/1581770/library_600x900_2x.jpg",
     "backlog/dominions-5.jpg": "https://cdn.akamai.steamstatic.com/steam/apps/722060/library_600x900_2x.jpg",
     "backlog/alpha-centauri.jpg": "https://cdn.akamai.steamstatic.com/steam/apps/2204130/library_600x900_2x.jpg",
+    "backlog/rogue-hex.jpg": "https://cdn.akamai.steamstatic.com/steam/apps/2275940/library_600x900_2x.jpg",
+    "backlog/stellaris.jpg": "https://cdn.akamai.steamstatic.com/steam/apps/281990/library_600x900_2x.jpg",
 
     # ================================================================
     # BACKLOG — Books (Open Library)
