@@ -49,7 +49,7 @@ We do not guarantee termination. Recursive functions may diverge. We do not guar
 
 ### The Trust Boundary
 
-The kernel type system and its properties are mechanically checked in Lean. The current compiler is also implemented in Lean 4 rather than split across Lean proofs and a separate Rust implementation. What remains trusted is the Lean proof checker, the Lean compiler implementation that elaborates surface programs and emits code, and the backend toolchain that turns generated LLVM IR into machine code. Verifying the elaborator and code generator is still future work.
+The kernel type system and its properties are mechanically checked in Lean. The current compiler is also implemented in Lean 4 end to end. What remains trusted is the Lean proof checker, the Lean compiler implementation that elaborates surface programs and emits code, and the backend toolchain that turns generated LLVM IR into machine code. Verifying the elaborator and code generator is still future work.
 
 ## Design Principles
 
@@ -96,7 +96,7 @@ When you read Concrete code, what you see is what executes.
 
 **No implicit function calls.** Operators are not overloaded methods. `a + b` on integers is primitive addition, not a call to `Add::add`. There are no implicit conversions that invoke code.
 
-**No implicit destruction.** The compiler never inserts destructor calls. Rust's RAII inserts `drop()` at scope boundaries invisibly; Concrete requires you to write `defer destroy(x)`. You see the cleanup in the source.
+**No implicit destruction.** The compiler never inserts destructor calls. Concrete requires you to write `defer destroy(x)`. You see the cleanup in the source.
 
 **No implicit allocation.** Allocation happens when you call a function with `Alloc` capability bound to an allocator. String concatenation, collection growth: if they allocate, you see `with(Alloc)` in the signature.
 
@@ -159,7 +159,7 @@ The current implementation already provides `Vec<T>`, `HashMap<K, V>`, and netwo
 
 ## Linearity and Copy
 
-All values in Concrete are linear by default. A linear value must be consumed exactly once, not zero times (that's a leak), not twice (that's a double-free). This is closer to Austral's strict linearity than Rust's affine types, which allow values to be dropped without explicit consumption.
+All values in Concrete are linear by default. A linear value must be consumed exactly once, not zero times (that's a leak), not twice (that's a double-free). This follows the same strict direction as Austral: forgetting a value is rejected rather than silently accepted.
 
 Consumption happens when you pass the value to a function that takes ownership, return it, destructure it via pattern matching, or explicitly call `destroy(x)`.
 
@@ -204,7 +204,7 @@ struct File {
 }
 
 impl Destroy for File with(File) {
-    fn destroy(&self) {
+    fn destroy(self) {
         close_handle(self.handle);
     }
 }
@@ -417,21 +417,35 @@ All allocators implement a common `Allocator` trait.
 
 ```
 trait Allocator {
-    fn alloc<T>(&mut self, count: Uint) -> Result<&mut [T], AllocError>
-    fn free<T>(&mut self, ptr: &mut [T])
-    fn realloc<T>(&mut self, ptr: &mut [T], new_count: Uint) -> Result<&mut [T], AllocError>
+    fn alloc<T>(&mut self, value: T) -> Result<Heap<T>, AllocError>
+    fn alloc_array<T>(&mut self, count: Uint) -> Result<HeapArray<T>, AllocError>
+    fn free<T>(&mut self, ptr: Heap<T>) -> T
+    fn free_array<T>(&mut self, arr: HeapArray<T>)
+    fn realloc_array<T>(&mut self, arr: HeapArray<T>, new_count: Uint) -> Result<HeapArray<T>, AllocError>
 }
 ```
 
-The interface is minimal. `alloc` returns a mutable slice or fails. `free` releases memory. `realloc` resizes in place or relocates. All three take `&mut self`: allocators are stateful resources, not ambient services.
-
-**Note:** The current implementation uses `Heap<T>` (a linear owned type) rather than the borrow-checked `&mut [T]` interface shown above. The spec interface remains a design target.
+The interface is minimal. `alloc` returns owned heap memory, not a borrow. `alloc_array` handles dynamically sized buffers. `free` consumes heap ownership and returns the stored value. All operations take `&mut self`: allocators are stateful resources, not ambient services.
 
 Custom allocators implement this trait. The standard library allocators (`GeneralPurposeAllocator`, `Arena`, `FixedBufferAllocator`) are implementations, not special cases.
 
+### Heap Ownership
+
+Heap allocation is represented explicitly in the type system:
+
+```
+let p: Heap<Point> = alloc(Point { x: 1.0, y: 2.0 }) with(Alloc = arena)
+defer destroy(p)
+
+let x = p->x
+p->y = 4.0
+```
+
+`Heap<T>` is a linear owned type. Access goes through `->`, which borrows the heap value and makes heap access visible at the use site. `HeapArray<T>` is the dynamically sized counterpart used by collections.
+
 ## Error Handling
 
-Errors are values, using `Result<T, E>` like Rust and the `?` operator for propagation:
+Errors are values, using `Result<T, E>` and the `?` operator for propagation:
 
 ```
 fn parse(input: String) -> Result<Config, ParseError> {
@@ -550,7 +564,7 @@ fn peek(opt: &Option<Int>) -> Int {
 
 ## Traits
 
-Traits provide bounded polymorphism, similar to Rust's trait system:
+Traits provide bounded polymorphism with explicit static dispatch:
 
 ```
 trait Printable {
@@ -783,9 +797,9 @@ Everything is visible: resource acquisition, cleanup scheduling, error propagati
 
 The kernel calculus is formalized in Lean 4. Coq could serve the same role; we chose Lean for its performance and active development.
 
-Austral shaped the type system more than any other language. Linear types in Concrete are strict: every value must be consumed exactly once. Rust's affine types allow dropping values without explicit consumption; we don't. The capability system for effect tracking also comes from Austral.
+Austral shaped the type system more than any other language. Linear types in Concrete are strict: every value must be consumed exactly once. The capability system for effect tracking also comes from Austral.
 
-From Rust: borrowing, traits, error handling, pattern matching. Concrete uses lexical regions instead of lifetime annotations, which simplifies the model but covers fewer cases. `Result<T, E>` and the `?` operator are lifted directly.
+From the broader systems-language tradition come borrowing, traits, error handling, and pattern matching. Concrete uses lexical regions instead of lifetime annotations, which keeps the model smaller and more explicit.
 
 Zig's influence shows in explicit allocator passing and defer. Zig functions that allocate take an allocator parameter; Concrete expresses the same idea through `with(Alloc)` and allocator binding at call sites.
 
