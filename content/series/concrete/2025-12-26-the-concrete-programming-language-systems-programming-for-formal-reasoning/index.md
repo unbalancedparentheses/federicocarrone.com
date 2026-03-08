@@ -4,7 +4,7 @@ slug = "the-concrete-programming-language-systems-programming-for-formal-reasoni
 date = "2025-12-26"
 description = "Concrete is a systems language proposal built for machine reasoning, aiming to combine low-level performance with formal verification, safety, and expressive design."
 [taxonomies]
-keywords=["programming-languages", "formal-verification", "type systems", "rust"]
+keywords=["programming-languages", "formal-verification", "type systems", "lean"]
 [extra]
 author = "Federico Carrone"
 pinned = false
@@ -49,7 +49,7 @@ We do not guarantee termination. Recursive functions may diverge. We do not guar
 
 ### The Trust Boundary
 
-The kernel type system and its properties are mechanically checked in Lean. What remains trusted: the Lean proof checker itself, the elaborator (surface language to kernel), and the code generator (kernel to machine code). Verifying the elaborator and code generator is future work.
+The kernel type system and its properties are mechanically checked in Lean. The current compiler is also implemented in Lean 4 rather than split across Lean proofs and a separate Rust implementation. What remains trusted is the Lean proof checker, the Lean compiler implementation that elaborates surface programs and emits code, and the backend toolchain that turns generated LLVM IR into machine code. Verifying the elaborator and code generator is still future work.
 
 ## Design Principles
 
@@ -64,31 +64,31 @@ From this kernel-centric design, six principles follow:
 
 ## The Compilation Pipeline
 
+The target architecture is still a verified kernel elaboration pipeline, but the current implementation is already a single Lean 4 compiler end to end. Today the pipeline looks like this:
+
 ```
-Source Code (.concrete)
+Source Code (.con)
        ↓
-   Lexer/Parser (LL(1) recursive descent)
+   Lexer/Parser (Lean 4, LL(1) recursive descent)
        ↓
    Surface AST
        ↓
-   Elaboration
+   Elaboration and Checking (Lean 4)
      - Type checking
      - Linearity checking
      - Capability checking
      - Borrow/region checking
-     - Defer insertion points
-     - Allocator binding resolution
+     - Trait resolution
+     - Monomorphization
        ↓
-   Kernel IR (core calculus)
+   LLVM IR emission (Lean 4)
        ↓
-   Kernel Checker ← proven sound in Lean
+   clang / system linker
        ↓
-   Code Generation
-       ↓
-   Machine Code
+   Native Machine Code
 ```
 
-The kernel checkpoint is the semantic gate. Everything before it transforms syntax; everything after it preserves meaning.
+The long-term design still includes a small verified kernel calculus that the surface language elaborates into. But there is no separate Rust frontend or Rust implementation layer anymore: parsing, checking, and code generation all live in Lean.
 
 ## No Hidden Control Flow
 
@@ -120,28 +120,28 @@ Unit
 ### Algebraic Data Types
 
 ```
-type Option<T> {
-    Some(T),
-    None
+enum Option<T> {
+    Some { value: T },
+    None {},
 }
 
-type Result<T, E> {
-    Ok(T),
-    Err(E)
+enum Result<T, E> {
+    Ok { value: T },
+    Err { error: E },
 }
 
-type List<T> {
-    Nil,
-    Cons(T, List<T>)
+enum List<T> {
+    Nil {},
+    Cons { head: T, tail: List<T> },
 }
 ```
 
 ### Records
 
 ```
-type Point {
+struct Point {
     x: Float64,
-    y: Float64
+    y: Float64,
 }
 ```
 
@@ -182,9 +182,9 @@ Some types escape linear restrictions. The rules for `Copy` are:
 4. **Copy types cannot contain linear fields.** A `Copy` record with a `File` field is rejected.
 
 ```
-type Copy Point {
+struct Copy Point {
     x: Float64,
-    y: Float64
+    y: Float64,
 }
 ```
 
@@ -197,12 +197,14 @@ The primitive numeric types and `Bool` are built-in `Copy` types. `String` is li
 A linear type may define a destructor:
 
 ```
-type File {
-    handle: FileHandle
+struct File {
+    handle: FileHandle,
 }
 
-destroy File with(File) {
-    close_handle(self.handle)
+impl Destroy for File with(File) {
+    fn destroy(&self) {
+        close_handle(self.handle);
+    }
 }
 ```
 
@@ -243,26 +245,26 @@ The value is still owned by the current scope until exit, but it is no longer av
 
 Borrowing defers consumption without extending lifetime or weakening linearity.
 
-References let you use values without consuming them. Concrete's borrowing model draws from Rust but simplifies it: references exist within lexical regions that bound their lifetime, with no lifetime parameters in function signatures.
+References let you use values without consuming them. Concrete's borrowing model uses lexical regions, but those regions stay out of function signatures in the current surface language.
 
 ```
 borrow f as fref in R {
-    // fref has type &[File, R]
+    // fref has type &File
     // f is unusable in this block
-    let len = length(fref)
+    let len = length(fref);
 }
 // f is usable again
 ```
 
-Functions that accept references are generic over the region, but implicitly:
+Functions simply accept references directly:
 
 ```
-fn length<R>(file: &[File, R]) -> Uint {
+fn length(file: &File) -> Uint {
     ...
 }
 ```
 
-The function cannot store the reference because it cannot name `R` outside the call.
+The checker enforces that a reference created inside a borrow region cannot escape that region.
 
 For single-expression borrows, the region is anonymous:
 
@@ -335,14 +337,15 @@ Capabilities don't sandbox code. If a dependency declares `with(Network)`, it ge
 
 ### Capability Polymorphism
 
-Currently, you cannot be generic over capability sets:
+Concrete supports capability polymorphism:
 
 ```
-// Not allowed
-fn map<T, U, C>(list: List<T>, f: fn(T) with(C) -> U) with(C) -> List<U>
+fn map<T, U, cap C>(list: List<T>, f: fn(T) with(C) -> U) with(C) -> List<U> {
+    ...
+}
 ```
 
-Each capability set must be concrete. This means generic combinators must be duplicated per capability set. Capability polymorphism is future work; the theory is well-understood (effect polymorphism in Koka, Eff, Frank), but adds complexity to the type system and the Lean formalization.
+A capability variable like `C` is inferred from the function argument at the call site, then propagated through the caller just like any concrete capability set. This avoids duplicating generic combinators for every effect combination while keeping effect requirements explicit in the type.
 
 ### Parametricity
 
@@ -373,7 +376,7 @@ Stack allocation does not require `Alloc`:
 ```
 fn example() {
     let x: Int = 42                    // stack
-    let arr: [100]Uint8 = zeroed()     // stack
+    let arr: [Uint8; 100] = zeroed()   // stack
 }
 ```
 
@@ -602,22 +605,20 @@ You can always understand a function's interface without reading its body.
 ## Modules
 
 ```
-module FileSystem
-
-public fn open(path: String) with(File) -> Result<File, IOError> {
+pub fn open(path: String) with(File) -> Result<File, IOError> {
     ...
 }
 
-public fn read<R>(file: &[File, R]) with(File) -> String {
+fn read(file: &File) with(File) -> String {
     ...
 }
 
-private fn validate(path: String) -> Bool {
+fn validate(path: String) -> Bool {
     ...
 }
 ```
 
-Visibility is `public` or `private` (default). 
+Visibility is `pub` or private by default. Multi-file modules use `mod name;` plus `import name.{symbol}`. 
 
 ### Capabilities as Public Contract
 
@@ -626,9 +627,9 @@ Capabilities are part of a function's signature and therefore part of the public
 When reviewing dependency updates, diff the capability declarations. A library that adds `with(Network)` to a function that previously had none is a significant change, even if the types remain identical.
 
 ```
-import FileSystem
-import FileSystem.{open, read, write}
-import FileSystem as FS
+mod filesystem;
+
+import filesystem.{open, read, write};
 ```
 
 ## Unsafe and FFI
@@ -638,9 +639,9 @@ The `Unsafe` capability gates operations the type system cannot verify: foreign 
 ```
 fn transmute<T, U>(value: T) with(Unsafe) -> U
 
-fn ptr_read<T>(ptr: Address[T]) with(Unsafe) -> T
+fn ptr_read<T>(ptr: *const T) with(Unsafe) -> T
 
-fn ptr_write<T>(ptr: Address[T], value: T) with(Unsafe)
+fn ptr_write<T>(ptr: *mut T, value: T) with(Unsafe)
 ```
 
 `Unsafe` propagates through the call graph like any other capability. Grep for `with(Unsafe)` to find all trust boundaries.
@@ -650,7 +651,8 @@ fn ptr_write<T>(ptr: Address[T], value: T) with(Unsafe)
 Raw pointers exist for FFI and low-level memory manipulation:
 
 ```
-Address[T]       // raw pointer to T
+*const T         // immutable raw pointer
+*mut T           // mutable raw pointer
 ```
 
 Raw pointers are `Copy`. They carry no lifetime information and no linearity guarantees. This is safe because:
@@ -660,12 +662,12 @@ Raw pointers are `Copy`. They carry no lifetime information and no linearity gua
 - Using a raw pointer requires `Unsafe`. Dereference, arithmetic, and casting are gated.
 
 ```
-fn to_ptr<T>(r: &T) -> Address[T] {
-    address_of(r)  // safe
+fn to_ptr<T>(r: &T) -> *const T {
+    return r as *const T;
 }
 
-fn deref<T>(ptr: Address[T]) with(Unsafe) -> T {
-    read_ptr(ptr)  // unsafe: no guarantee ptr is valid
+fn deref<T>(ptr: *const T) with(Unsafe) -> T {
+    return read_ptr(ptr);
 }
 ```
 
@@ -673,14 +675,15 @@ fn deref<T>(ptr: Address[T]) with(Unsafe) -> T {
 
 ### Foreign Functions
 
-Declare foreign functions with `Unsafe` and the `foreign` directive:
+Declare foreign functions with `extern fn`. Calling them requires `Unsafe`:
 
 ```
-fn malloc(size: Uint) with(Unsafe) -> Address[Unit] =
-    foreign("malloc")
+extern fn malloc(size: Uint) -> *mut Unit;
+extern fn free(ptr: *mut Unit);
 
-fn free(ptr: Address[Unit]) with(Unsafe) =
-    foreign("free")
+fn alloc_raw(size: Uint) with(Unsafe) -> *mut Unit {
+    return malloc(size);
+}
 ```
 
 The compiler generates calling convention glue and links the symbol. Foreign signatures are restricted to C-compatible types. Details of the type mapping are deferred to a future FFI specification.
@@ -701,11 +704,11 @@ This is a permanent design constraint, not an implementation detail. Future lang
 
 ### Compilation Targets
 
-**Native** via MLIR/LLVM, **C** for portability, **WebAssembly** for browser and edge. Cross-compilation is first-class.
+**Native** via direct LLVM IR emission today, with MLIR and additional backends planned later. Cross-compilation remains a goal rather than a completed part of the current implementation.
 
 ### Tooling
 
-Concrete ships with package manager, formatter, linter, test runner, and REPL. Part of the distribution, not external dependencies.
+Today Concrete ships with the compiler, project metadata, examples, and a growing test suite. A formatter, richer package workflow, linter, and REPL are better described as planned tooling than finished tooling.
 
 ### Profiling and Tracing
 
@@ -740,8 +743,6 @@ Mechanical guarantees from a type system proven sound in Lean. Not conventions, 
 ## Example
 
 ```
-module Main
-
 import FileSystem.{open, read, write}
 import Parse.{parse_csv}
 
@@ -791,7 +792,7 @@ Go had defer first. Go also shipped gofmt, which ended style debates by making o
 
 The `!` syntax for impure functions comes from Roc. `fn main!()` marks impurity at a glance.
 
-Koka, Eff, and Frank are the algebraic effects languages. Concrete's capabilities are a simplified version of their effect systems. Capability polymorphism would bring us closer to their expressiveness; it's future work.
+Koka, Eff, and Frank are the algebraic effects languages. Concrete's capabilities are a simplified version of their effect systems. Capability polymorphism is now part of the language design and current implementation, though the overall effect system is still intentionally much smaller and more explicit than those languages.
 
 Haskell proved that pure-by-default is practical. Clean had uniqueness types (precursor to linear types) and purity before Haskell did.
 
@@ -821,14 +822,14 @@ A language you can trust the way you trust mathematics: not because someone prom
 | `with(Alloc)` | Function may allocate |
 | `with(Alloc = a)` | Bind allocator `a` at call site |
 | `T` | Linear type, consumed exactly once |
-| `type Copy T` | Unrestricted type, freely duplicated |
-| `&T` or `&[T, R]` | Immutable reference in region `R` |
+| `struct Copy T` | Unrestricted type, freely duplicated |
+| `&T` | Immutable reference |
 | `&mut T` | Mutable reference |
-| `Address[T]` | Raw pointer (unsafe to use) |
+| `*const T` / `*mut T` | Raw pointer (unsafe to dereference) |
 | `borrow x as y in R { }` | Explicit borrow with named region |
 | `defer expr` | Run `expr` at scope exit |
 | `destroy(x)` | Consume via destructor |
-| `foreign("symbol")` | Foreign function binding |
+| `extern fn foo(...)` | Foreign function binding |
 
 ---
 
@@ -952,7 +953,7 @@ Procedural macros would need capability restrictions. Not decided.
 
 **Purity**: Absence of effects. A pure function computes a result from its inputs without IO, allocation, or mutation. In Concrete, functions without capability annotations are pure.
 
-**Raw pointer**: An `Address[T]` value. Carries no lifetime or linearity information. Safe to create and hold; unsafe to use.
+**Raw pointer**: A `*const T` or `*mut T` value. Carries no lifetime or linearity information. Safe to create and hold; unsafe to dereference.
 
 **Reference**: A borrowed view of a value. `&T` for immutable, `&mut T` for mutable. The original value is inaccessible while borrowed.
 
@@ -996,7 +997,7 @@ These are representative error messages. The actual compiler may differ.
 **Linearity violation: value not consumed**
 ```
 error[E0201]: linear value `f` is never consumed
-  --> src/main.concrete:4:9
+  --> src/main.con:4:9
    |
  4 |     let f = open("data.txt")
    |         ^ this value has type `File` which is linear
@@ -1008,7 +1009,7 @@ error[E0201]: linear value `f` is never consumed
 **Linearity violation: value consumed twice**
 ```
 error[E0202]: value `f` consumed twice
-  --> src/main.concrete:7:12
+  --> src/main.con:7:12
    |
  5 |     let content = read_all(f)
    |                           - first consumption here
@@ -1022,7 +1023,7 @@ error[E0202]: value `f` consumed twice
 **Borrow escape**
 ```
 error[E0301]: reference cannot escape its region
-  --> src/main.concrete:3:12
+  --> src/main.con:3:12
    |
  2 |     borrow data as r in R {
    |                       --- region R starts here
@@ -1037,7 +1038,7 @@ error[E0301]: reference cannot escape its region
 **Missing capability**
 ```
 error[E0401]: function requires capability `Network` which is not available
-  --> src/main.concrete:8:5
+  --> src/main.con:8:5
    |
  8 |     fetch(url)
    |     ^^^^^^^^^^ requires `Network`
@@ -1052,7 +1053,7 @@ error[E0401]: function requires capability `Network` which is not available
 **Capability leak through closure**
 ```
 error[E0402]: closure captures capability `File` but escapes its scope
-  --> src/main.concrete:5:18
+  --> src/main.con:5:18
    |
  5 |     let handler = fn() { read(&config_file) }
    |                   ^^^^ this closure requires `File`
@@ -1066,7 +1067,7 @@ error[E0402]: closure captures capability `File` but escapes its scope
 **Mutable borrow conflict**
 ```
 error[E0302]: cannot borrow `data` as immutable because it is already borrowed as mutable
-  --> src/main.concrete:4:17
+  --> src/main.con:4:17
    |
  3 |     borrow mut data as m in R {
    |                       - mutable borrow occurs here
@@ -1079,7 +1080,7 @@ error[E0302]: cannot borrow `data` as immutable because it is already borrowed a
 **Unsafe operation without capability**
 ```
 error[E0501]: operation requires `Unsafe` capability
-  --> src/main.concrete:6:5
+  --> src/main.con:6:5
    |
  6 |     ptr_read(addr)
    |     ^^^^^^^^^^^^^^ unsafe operation
@@ -1087,7 +1088,7 @@ error[E0501]: operation requires `Unsafe` capability
    = note: reading from raw pointers may cause undefined behavior
    = help: add `Unsafe` to the function's capabilities:
    |
- 2 | fn dangerous(addr: Address[Int]) with(Unsafe) -> Int
+ 2 | fn dangerous(addr: *const Int) with(Unsafe) -> Int
    |                                  ++++++++++++
 ```
 
