@@ -294,6 +294,11 @@ POSTERS = {
     "backlog/disco-elysium.jpg": "https://cdn.akamai.steamstatic.com/steam/apps/632470/library_600x900_2x.jpg",
     "backlog/pentiment.jpg": "https://cdn.akamai.steamstatic.com/steam/apps/1205520/library_600x900_2x.jpg",
     "backlog/age-of-wonders-4.jpg": "https://cdn.akamai.steamstatic.com/steam/apps/1669000/library_600x900_2x.jpg",
+    "backlog/old-world.jpg": "https://cdn.akamai.steamstatic.com/steam/apps/597180/library_600x900_2x.jpg",
+    "backlog/endless-space-2.jpg": "https://cdn.akamai.steamstatic.com/steam/apps/392110/library_600x900_2x.jpg",
+    "backlog/spellforce-conquest-of-eo.jpg": "https://cdn.akamai.steamstatic.com/steam/apps/1581770/library_600x900_2x.jpg",
+    "backlog/dominions-5.jpg": "https://cdn.akamai.steamstatic.com/steam/apps/722060/library_600x900_2x.jpg",
+    "backlog/alpha-centauri.jpg": "https://cdn.akamai.steamstatic.com/steam/apps/2204130/library_600x900_2x.jpg",
 
     # ================================================================
     # BACKLOG — Books (Open Library)
