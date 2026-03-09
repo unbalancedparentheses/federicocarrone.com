@@ -20,7 +20,7 @@ URL: https://federicocarrone.com/series/concrete/rusts-grand-vision-and-concrete
 
 Yoshua Wuyts recently wrote about his ["grand vision" for Rust](https://blog.yoshuawuyts.com/a-grand-vision-for-rust/), outlining three directions he thinks the language should pursue: effects, stronger substructural types, and refinement types. The [Hacker News thread](https://news.ycombinator.com/item?id=47256376) that followed split predictably. One camp saw a safer, more principled systems language taking shape. The other saw Scala, C++, and a language that becomes harder to read than the software it is meant to clarify.
 
-Both camps are seeing something real, and I think the tension between them cannot be resolved by continuing to add more features to Rust. That is where Concrete comes in.
+Both camps are seeing something real, and I think the tension between them cannot be resolved by continuing to add more features to Rust. That is where [Concrete](https://github.com/lambdaclass/concrete) comes in.
 
 <!-- more -->
 
@@ -42,7 +42,7 @@ These are not academic curiosities. They matter for embedded code, kernels, runt
 
 Wuyts is right about all of this. Where I disagree is with the solution. The fix is not to keep adding more "colors" to functions inside Rust. The fix is to design a language where effects are built in from the start.
 
-To make that more concrete, imagine a low-level function that parses input, allocates a buffer, and writes to a file. In Rust, the relevant properties tend to be spread across multiple mechanisms: `async` if it yields, `Result` if it fails, allocator behavior in the implementation, I/O permissions in convention rather than in the type, and possibly more markers later if the language grows in that direction. In Concrete, the same question is stated in one place: this function is pure unless declared otherwise, and if it allocates and writes a file its signature says `with(Alloc, File)`. The point is not the exact syntax. The point is that effect tracking should be one model, not a pile of special cases.
+To make that more concrete, imagine a low-level function that parses input, allocates a buffer, and writes to a file. In Rust, the relevant properties end up spread across different mechanisms: `async` if it yields, `Result` if it fails, allocator behavior in the implementation, I/O permissions in convention rather than in the type, and possibly more markers later if the language grows in that direction. In Concrete, the same question is stated in one place: this function is pure unless declared otherwise, and if it allocates and writes a file its signature says `with(Alloc, File)`. The point is not the exact syntax. The point is that effect tracking should be one model, not a pile of special cases.
 
 The language gets simpler when the effect model is consistent from the start.
 
@@ -82,7 +82,7 @@ The main disagreement is refinement types, and this is where I side with the ske
 
 Refinement types are powerful. Pattern types and view types are clever. They can remove runtime checks, express partial knowledge, and make more borrows legal. All true. But they push the language from "the compiler checks resource and effect rules" toward "the compiler expects programmers to encode facts about their programs into types." That is a very different kind of language from what Concrete is trying to be.
 
-To be precise, I mean Concrete should not put this machinery in the core language. That is different from saying refinement techniques are useless. They may still belong in external proof tooling, verification-oriented libraries, or generated obligations that sit above the language proper. The claim here is narrower: they do not belong in the center of a language whose main job is to stay small, explicit, and reviewable.
+To be precise, I mean Concrete should not put this machinery in the core language. That is different from saying refinement techniques are useless. They may still belong in external proof tooling, verification-oriented libraries, or generated obligations that sit above the language proper. But they do not belong in the center of a language whose main job is to stay small, explicit, and reviewable.
 
 There are three reasons Concrete does not put them in the core language.
 
