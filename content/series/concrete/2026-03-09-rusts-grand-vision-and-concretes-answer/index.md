@@ -8,9 +8,9 @@ keywords=["programming-languages", "formal-verification", "rust", "type systems"
 [extra]
 author = "Federico Carrone"
 pinned = false
-header_image = "/images/paintings/school-of-athens.webp"
-header_image_caption = "<em>The School of Athens</em>, Raphael, 1509-1511"
-header_image_alt = "Classical philosophers gathered in a grand architectural hall in discussion"
+header_image = "/images/paintings/carceri-gothic-arch.webp"
+header_image_caption = "<em>The Gothic Arch</em>, Giovanni Battista Piranesi, 1761"
+header_image_alt = "A vast imaginary prison interior with towering stone arches, staircases, and walkways receding into shadow"
 +++
 
 Yoshua Wuyts recently wrote about his ["grand vision" for Rust](https://blog.yoshuawuyts.com/a-grand-vision-for-rust/). Three directions: effects, stronger substructural types, and refinement types. The [Hacker News thread](https://news.ycombinator.com/item?id=47256376) split predictably. One camp saw a safer, more principled systems language on the horizon. The other saw Scala, C++, and a language that becomes harder to read than the software it is meant to clarify.
