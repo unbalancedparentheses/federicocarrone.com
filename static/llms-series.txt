@@ -20,7 +20,7 @@ URL: https://federicocarrone.com/series/concrete/rusts-grand-vision-and-concrete
 
 Yoshua Wuyts recently wrote about his ["grand vision" for Rust](https://blog.yoshuawuyts.com/a-grand-vision-for-rust/), outlining three directions he thinks the language should pursue: effects, stronger substructural types, and refinement types. The [Hacker News thread](https://news.ycombinator.com/item?id=47256376) that followed split predictably. One camp saw a safer, more principled systems language taking shape. The other saw Scala, C++, and a language that becomes harder to read than the software it is meant to clarify.
 
-Both camps are seeing something real, and I think the tension between them cannot be resolved by continuing to add more features to Rust. That is where [Concrete](https://github.com/lambdaclass/concrete) comes in.
+Both camps are seeing something real, and I think resolving the tension between them requires something other than adding more features to Rust. That is where [Concrete](https://github.com/lambdaclass/concrete) comes in.
 
 <!-- more -->
 
@@ -38,7 +38,7 @@ Systems code needs to express things like:
 - this function cannot call into the host
 - this function is deterministic
 
-These are not academic curiosities. They matter for embedded code, kernels, runtimes, critical infrastructure, formal verification, and any codebase where audits are part of the job.
+These matter in practice. Embedded code, kernels, runtimes, critical infrastructure, formal verification, and any codebase where audits are part of the job.
 
 Wuyts is right about all of this. Where I disagree is with the solution. You do not fix this by adding more "colors" to functions inside Rust. You fix it by designing a language where effects are built in from the start.
 
@@ -66,13 +66,13 @@ I take this concern as a design constraint for Concrete. If a feature makes the 
 - no user-defined effects
 - no general attribute system
 
-This is not minimalism for its own sake. The common pattern behind that list is simple: each item either hides work from the reader, creates more than one way to express the same behavior, or forces the compiler and tooling to reason about more implicit interactions. Concrete is trying to remove those pressures at the language boundary, not manage them after the fact. It is a bet that stronger guarantees and readability can coexist, but only if the language stays small.
+There is a common pattern behind that list is simple: each item either hides work from the reader, creates more than one way to express the same behavior, or forces the compiler and tooling to reason about more implicit interactions. Concrete is trying to remove those pressures at the language boundary, not manage them after the fact. It is a bet that stronger guarantees and readability can coexist, but only if the language stays small.
 
 ## Effects and Ownership: Yes
 
 Concrete agrees with Wuyts on two of his three axes.
 
-Nobody disputes that effects belong in a systems language. The real question is whether you design one model for all of them up front or let them accumulate as special cases. Rust will eventually need a real solution here if it keeps moving in this direction, and this kind of thing is much easier to get right in a new language than in one with a large installed base and a large library ecosystem. What matters is not "more effects" but one effect model that handles all of them.
+Nobody disputes that effects belong in a systems language. The real question is whether you design one model for all of them up front or let them accumulate as special cases. Rust will eventually need a real solution here if it keeps moving in this direction, and this kind of thing is much easier to get right in a new language than in one with a large installed base and a large library ecosystem. What matters is one effect model that handles all of them.
 
 On ownership, Rust is affine: values can be used at most once. That prevents use-after-free in safe code, but it still allows you to forget about values entirely. Concrete goes further. Owned values are linear by default, meaning they must be used exactly once. If you want to prevent resource leaks at compile time instead of hoping for the best at runtime, "at most once" is not enough. In Concrete, the compiler does not silently drop resources for you. Cleanup is explicit with `destroy` and `defer`, and if a linear value is not consumed, the program does not compile. This is stricter than Rust, and closer in spirit to Austral. It also costs more. Programmers have to write cleanup paths more explicitly, APIs have less room to paper over ownership decisions, and some common patterns become more ceremonial. I think that is an acceptable price, but it is a real price.
 
@@ -86,7 +86,7 @@ To be precise, I mean Concrete should not put this machinery in the core languag
 
 There are three reasons Concrete does not put them in the core language.
 
-First, refinement types dramatically increase what the type checker has to prove. It is not just another feature. It changes the nature of what the compiler is expected to verify, and that change affects the whole language.
+First, refinement types dramatically increase what the type checker has to prove. It goes deeper than that. It changes the nature of what the compiler is expected to verify, and that change affects the whole language.
 
 Second, it makes code harder to read. Every constraint embedded in a type signature competes for attention with what the code actually does. Programmers can handle refinement types fine. But attention is limited, and type signatures should help you understand a function, not become puzzles on their own.
 
@@ -98,7 +98,7 @@ So the breakdown is:
 - stronger ownership: yes
 - refinement types in the core language: no
 
-Refinement types are not bad. They are expensive, and I do not think that cost belongs in the core of a language built around the idea that readability and formal reasoning should help each other instead of competing.
+Refinement types are useful in the right context. They are also expensive, and I do not think that cost belongs in the core of a language built around the idea that readability and formal reasoning should help each other instead of competing.
 
 ## Smaller, Not Smarter
 
