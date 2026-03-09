@@ -27,6 +27,25 @@ By designing Concrete around a formally verified kernel from the start, we force
 
 The specification and the formalization will co-evolve. As we prove properties in Lean, we'll update this document. As we write this document, we'll discover what needs proving. The goal is convergence: eventually, this specification will be a human-readable projection of a machine-checked artifact.
 
+### Current Implementation Status
+
+The current compiler is much further along than a pure language sketch. Today Concrete has:
+
+- a full Lean 4 compiler pipeline from parsing to SSA-based code generation
+- explicit Core IR, Core validation, monomorphization, SSA lowering, SSA verification, and SSA cleanup
+- structured diagnostics across the semantic passes
+- capability polymorphism
+- `newtype`
+- `#[repr(C)]`, `#[repr(packed)]`, `#[repr(align(N))]`, `sizeof::<T>()`, and `alignof::<T>()`
+- an explicit `Unsafe` boundary for raw pointer dereference/assignment, unsafe casts, and foreign calls
+
+What it does **not** yet have is the final thing that makes the long-term vision unique:
+
+- a fully formalized kernel connected end to end to the implemented compiler
+- verified elaboration/code generation
+- a mature standard library and tooling stack
+- the next frontend architecture step, which is likely a summary-based file interface rather than a query-first compiler
+
 ### Stability Promise
 
 The kernel is versioned separately from the surface language. Once the kernel reaches 1.0, it is frozen. New surface features must elaborate to existing kernel constructs. If a feature can't be expressed in the kernel, the feature doesn't ship.
@@ -69,26 +88,49 @@ The compiler is a single Lean 4 codebase end to end. The pipeline looks like thi
 ```
 Source Code (.con)
        ↓
-   Lexer/Parser (Lean 4, LL(1) recursive descent)
+   Parse
        ↓
-   Surface AST
+   Resolve
        ↓
-   Elaboration and Checking (Lean 4)
-     - Type checking
-     - Linearity checking
-     - Capability checking
-     - Borrow/region checking
-     - Trait resolution
-     - Monomorphization
+   Check
        ↓
-   LLVM IR emission (Lean 4)
+   Elab
+       ↓
+   CoreCanonicalize
+       ↓
+   CoreCheck
+       ↓
+   Mono
+       ↓
+   Lower
+       ↓
+   SSAVerify
+       ↓
+   SSACleanup
+       ↓
+   EmitSSA (LLVM IR text)
        ↓
    clang / system linker
        ↓
    Native Machine Code
 ```
 
-The internal pipeline also includes Core IR lowering, elaboration, Core validation, and SSA lowering stages beyond what this simplified diagram shows. The long-term design includes a small verified kernel calculus that the surface language elaborates into.
+Each pass has a narrow job:
+
+- **Parse** builds the surface AST with spans using an LL(1) parser.
+- **Resolve** validates imports, top-level names, type names, enum variants, and other declaration-level references.
+- **Check** enforces type consistency, linearity, borrowing, capabilities, and FFI-safety boundaries.
+- **Elab** lowers the surface language into typed Core IR.
+- **CoreCheck** re-validates the important semantic invariants over the explicit Core representation.
+- **Mono** specializes generic code into concrete instances.
+- **Lower** turns Core into explicit SSA blocks and control flow.
+- **SSAVerify** checks dominance, phi correctness, and structural SSA invariants.
+- **SSACleanup** performs local simplifications and cleanup before code emission.
+- **EmitSSA** turns verified SSA into LLVM IR text.
+
+This architecture matters because it keeps the compiler understandable. The old “parse, check, directly emit LLVM” shape is gone. Concrete now has a real semantic boundary at Core IR and a real backend boundary at SSA.
+
+The long-term design still includes a smaller verified kernel calculus below the current implementation. The immediate compiler direction is not “add more passes for the sake of it,” but to keep the existing passes narrow, introduce a summary-based frontend for file-level compilation, and then push formalization over the cleaned Core/SSA pipeline.
 
 ## No Hidden Control Flow
 
@@ -649,15 +691,7 @@ import filesystem.{open, read, write};
 
 ## Unsafe and FFI
 
-The `Unsafe` capability gates operations the type system cannot verify: foreign function calls, raw pointer operations, type transmutation, inline assembly, and linearity bypasses.
-
-```
-fn transmute<T, U>(value: T) with(Unsafe) -> U
-
-fn ptr_read<T>(ptr: *const T) with(Unsafe) -> T
-
-fn ptr_write<T>(ptr: *mut T, value: T) with(Unsafe)
-```
+The `Unsafe` capability gates operations the type system cannot currently verify: foreign function calls, raw pointer dereference, raw pointer assignment, and unsafe pointer casts.
 
 `Unsafe` propagates through the call graph like any other capability. Grep for `with(Unsafe)` to find all trust boundaries.
 
@@ -672,19 +706,24 @@ Raw pointers exist for FFI and low-level memory manipulation:
 
 Raw pointers are `Copy`. They carry no lifetime information and no linearity guarantees. This is safe because:
 
-- Creating a raw pointer is safe. `address_of(r)` extracts an address.
+- Creating a raw pointer from a reference is safe.
 - Holding a raw pointer is safe. It's a number.
-- Using a raw pointer requires `Unsafe`. Dereference, arithmetic, and casting are gated.
+- Using a raw pointer requires `Unsafe`. Dereference, assignment, and unsafe casts are gated.
 
 ```
 fn to_ptr<T>(r: &T) -> *const T {
     return r as *const T;
 }
 
-fn deref<T>(ptr: *const T) with(Unsafe) -> T {
-    return read_ptr(ptr);
+fn store<T>(ptr: *mut T, value: T) with(Unsafe) {
+    *ptr = value;
 }
 ```
+
+The key boundary is deliberate:
+
+- **Safe**: reference-to-pointer casts like `&x as *const T` or `&mut x as *mut T`
+- **Unsafe**: pointer dereference, pointer assignment, pointer-to-pointer casts, integer-to-pointer casts, pointer-to-integer casts, and other provenance-breaking operations
 
 `Copy` does not imply usable. Raw pointers can be freely duplicated because they carry no guarantees. Safety is enforced at the point of use, not at the point of creation.
 
@@ -701,7 +740,28 @@ fn alloc_raw(size: Uint) with(Unsafe) -> *mut Unit {
 }
 ```
 
-The compiler generates calling convention glue and links the symbol. Foreign signatures are restricted to C-compatible types. Details of the type mapping are deferred to a future FFI specification.
+The compiler generates calling convention glue and links the symbol. Foreign signatures are restricted to FFI-safe types. Today that means primitive scalars, raw pointers, unit, and `#[repr(C)]` structs whose fields are themselves FFI-safe.
+
+### Layout and `#[repr(C)]`
+
+Concrete now has an explicit FFI/layout surface:
+
+```con
+#[repr(C)]
+struct Header {
+    len: Uint,
+    kind: u32,
+}
+```
+
+The current rules are intentionally strict:
+
+- `#[repr(C)]` structs cannot have generics
+- every field of a `#[repr(C)]` struct must itself be FFI-safe
+- `extern fn` parameters and returns must be FFI-safe
+- `#[repr(packed)]` and `#[repr(align(N))]` exist, but the broader ABI/layout model is still being tightened
+
+This is one of the current implementation frontiers. The language now has a real low-level layout surface, but the long-term goal is to make the ABI model as explicit and mechanically trustworthy as the rest of the language.
 
 ## Implementation
 
@@ -719,11 +779,11 @@ This is a permanent design constraint, not an implementation detail. Future lang
 
 ### Compilation Targets
 
-**Native** via direct LLVM IR emission today, with MLIR and additional backends planned later. Cross-compilation remains a goal rather than a completed part of the current implementation.
+**Native** via direct LLVM IR emission today, with SSA as the backend boundary. MLIR and additional backends remain possible later, but the important architectural rule is that they should plug in after SSA rather than creating parallel semantic backend paths.
 
 ### Tooling
 
-Today Concrete ships with the compiler, project metadata, examples, and a growing test suite. A formatter, richer package workflow, linter, and REPL are better described as planned tooling than finished tooling.
+Today Concrete ships with the compiler, project metadata, examples, and a growing test suite. A formatter, richer package workflow, linter, and REPL are better described as planned tooling than finished tooling. One likely next compiler step before substantial standard-library growth is a summary-based frontend, where files expose declaration summaries to each other rather than forcing the whole frontend to operate over merged whole-program state.
 
 ### Profiling and Tracing
 
@@ -904,17 +964,17 @@ This enables testing, sandboxing, effect interception. Significant implementatio
 
 **Module System**
 
-Current design is minimal. Open questions:
+Current design is still intentionally minimal. Open questions:
 - Parameterized modules (functors)?
 - Module-level capability restrictions?
-- Visibility modifiers beyond public/private?
-- Separate compilation units?
+- Separate compilation units built on file summaries?
+- How much semantic authority should remain file-local before Core IR?
 
-**FFI Type Mapping**
+**FFI and ABI Model**
 
-The spec says "C-compatible types" without defining them. Need to specify:
+The implementation now has `#[repr(C)]`, FFI-safe validation, and explicit unsafe gating, but the ABI model is not finished. Remaining questions:
 - Integer mappings (is `Int` C's `int` or `intptr_t`?)
-- Struct layout guarantees
+- Complete struct and enum layout guarantees
 - Calling conventions
 - Nullable pointer representation
 - String encoding at boundaries
@@ -949,7 +1009,7 @@ Procedural macros would need capability restrictions. Not decided.
 
 **Effect**: An observable interaction with the world outside pure computation: IO, allocation, mutation, non-determinism. Concrete tracks effects through capabilities.
 
-**Elaboration**: The compiler phase that transforms surface syntax into kernel IR. Type checking, linearity checking, and capability checking happen here.
+**Elaboration**: The compiler phase that transforms checked surface syntax into typed Core IR. In the current compiler, parsing, resolution, checking, elaboration, Core validation, monomorphization, lowering, SSA verification/cleanup, and code emission are separate passes.
 
 **Kernel**: The core calculus formalized in Lean. A small language with mechanically verified properties. The surface language elaborates into it.
 
