@@ -26,7 +26,7 @@ Both camps are seeing something real, and I think the tension between them canno
 
 ## The Diagnosis Is Correct
 
-The strongest part of Wuyts's post is not the specific Rust syntax he proposes. It is the problem he identifies.
+Forget the specific Rust syntax Wuyts proposes. The strongest part of his post is the problem he identifies.
 
 Rust already has a growing collection of "function colors": `async`, `const`, fallibility, generators, and many other properties that low-level software wants to track. The more of these pile up, the more the language feels like a collection of special cases rather than a single model of what functions can and cannot do.
 
@@ -40,9 +40,9 @@ Systems code needs to express things like:
 
 These are not academic curiosities. They matter for embedded code, kernels, runtimes, critical infrastructure, formal verification, and any codebase where audits are part of the job.
 
-Wuyts is right about all of this. Where I disagree is with the solution. The fix is not to keep adding more "colors" to functions inside Rust. The fix is to design a language where effects are built in from the start.
+Wuyts is right about all of this. Where I disagree is with the solution. You do not fix this by adding more "colors" to functions inside Rust. You fix it by designing a language where effects are built in from the start.
 
-To make that more concrete, imagine a low-level function that parses input, allocates a buffer, and writes to a file. In Rust, the relevant properties end up spread across different mechanisms: `async` if it yields, `Result` if it fails, allocator behavior in the implementation, I/O permissions in convention rather than in the type, and possibly more markers later if the language grows in that direction. In Concrete, the same question is stated in one place: this function is pure unless declared otherwise, and if it allocates and writes a file its signature says `with(Alloc, File)`. The point is not the exact syntax. The point is that effect tracking should be one model, not a pile of special cases.
+To make that more concrete, imagine a low-level function that parses input, allocates a buffer, and writes to a file. In Rust, the relevant properties end up spread across different mechanisms: `async` if it yields, `Result` if it fails, allocator behavior in the implementation, I/O permissions in convention rather than in the type, and possibly more markers later if the language grows in that direction. In Concrete, the same question is stated in one place: this function is pure unless declared otherwise, and if it allocates and writes a file its signature says `with(Alloc, File)`. The exact syntax does not matter here. What matters is that effect tracking is one model, not a pile of special cases.
 
 The language gets simpler when the effect model is consistent from the start.
 
@@ -88,7 +88,7 @@ There are three reasons Concrete does not put them in the core language.
 
 First, refinement types dramatically increase what the type checker has to prove. It is not just another feature. It changes the nature of what the compiler is expected to verify, and that change affects the whole language.
 
-Second, it makes code harder to read. Every constraint embedded in a type signature competes for attention with what the code actually does. The issue is not that programmers cannot handle refinement types. The issue is that attention is limited, and type signatures should help you understand a function, not become puzzles on their own.
+Second, it makes code harder to read. Every constraint embedded in a type signature competes for attention with what the code actually does. Programmers can handle refinement types fine. But attention is limited, and type signatures should help you understand a function, not become puzzles on their own.
 
 Third, it works against one of Concrete's goals: being friendly to machine generation and machine review. Refinement systems are where generated code, human review, and proof tooling start pulling in different directions.
 
@@ -104,7 +104,7 @@ Refinement types are not bad. They are expensive, and I do not think that cost b
 
 If you read Wuyts's post and think "this is Rust becoming more academic," Concrete might look like it goes even further. It is written in Lean, it talks about kernels and soundness and linearity, and it uses formal language on purpose.
 
-But Concrete is not trying to be Rust with more features. It is trying to be a smaller language with stricter rules. That difference matters. A language becomes hard to read not only when its theory gets deeper, but when there are too many ways to write the same thing, too many implicit behaviors, and too many styles that are all technically valid.
+But Concrete is going in the opposite direction: a smaller language with stricter rules. That difference matters. A language becomes hard to read not only when its theory gets deeper, but when there are too many ways to write the same thing, too many implicit behaviors, and too many styles that are all technically valid.
 
 Concrete gets stronger guarantees by taking away options instead of adding them:
 
@@ -118,7 +118,7 @@ If Concrete fails, it will fail for other reasons. Turning into C++ through feat
 
 ## The Dividing Line
 
-The real disagreement behind this whole debate is not "type theory versus pragmatism." It is more specific than that: should a systems language get stronger guarantees by becoming more expressive, or by becoming narrower and more explicit?
+This debate is not really about "type theory versus pragmatism." It comes down to something more specific: should a systems language get stronger guarantees by becoming more expressive, or by becoming narrower and more explicit?
 
 Rust tries to stay expressive while adding more guarantees. That makes sense for a mainstream language with a large ecosystem. Concrete takes the other path. If a guarantee needs more hidden machinery, more feature interactions, or more inference, I would rather skip it. If a guarantee comes from making the language more explicit, more uniform, and smaller, then I want it.
 
