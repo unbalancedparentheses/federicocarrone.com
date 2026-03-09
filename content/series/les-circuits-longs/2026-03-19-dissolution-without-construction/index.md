@@ -1,7 +1,7 @@
 +++
 title = "Dissolution Without Construction"
 slug = "dissolution-without-construction"
-date = 2026-03-19
+date = "2026-03-06"
 description = "Every previous coordination technology that dissolved a form of selfhood also cultivated the next one. Current algorithmic systems only dissolve. The problem is the speed mismatch."
 [taxonomies]
 keywords=["consciousness", "coordination", "individuality", "technology", "acceleration"]

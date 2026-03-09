@@ -1,7 +1,7 @@
 +++
 title = "Legibility Kills What It Measures"
 slug = "legibility-kills-what-it-measures"
-date = "2026-03-12"
+date = "2026-03-03"
 description = "What happens when AI makes everything legible? The things that worked because they couldn't be seen clearly may stop working once they can."
 [taxonomies]
 keywords = ["ai", "legibility", "tacit knowledge", "philosophy", "culture"]
