@@ -2841,7 +2841,7 @@ Concrete is a systems programming language designed for safe and predictable cod
 
 URL: https://federicocarrone.com/series/concrete/rusts-grand-vision-and-concretes-answer/
 
-Yoshua Wuyts recently wrote about his ["grand vision" for Rust](https://blog.yoshuawuyts.com/a-grand-vision-for-rust/), outlining three directions he thinks the language should pursue: effects, stronger substructural types, and refinement types. The [Hacker News thread](https://news.ycombinator.com/item?id=47256376) that followed split predictably. One camp saw a safer, more principled systems language taking shape. The other saw Scala, C++, and a language that becomes harder to read than the software it is meant to clarify.
+Yoshua Wuyts recently wrote about his ["grand vision" for Rust](https://blog.yoshuawuyts.com/a-grand-vision-for-rust/), outlining three directions he thinks the language should pursue: effects, stronger substructural types, and refinement types. The [Hacker News thread](https://news.ycombinator.com/item?id=47256376) that followed split predictably: one camp saw a safer, more principled systems language taking shape while the other saw echoes of Scala, C++, and a language that becomes harder to read than the software it is meant to clarify.
 
 Both camps are seeing something real, and I think resolving the tension between them requires something other than adding more features to Rust. That is where [Concrete](https://github.com/lambdaclass/concrete) comes in.
 
@@ -2871,11 +2871,11 @@ The language gets simpler when the effect model is consistent from the start.
 
 ## The Complexity Objection Is Also Correct
 
-The skeptics on Hacker News are right about something important: languages do not become complex just because they have powerful ideas. They become complex because those ideas pile up, and the interactions between them multiply in ways nobody planned for.
+The skeptics on Hacker News are also right in that languages do not become complex just because they have powerful ideas but because those ideas pile up, and the interactions between them multiply in ways nobody planned for.
 
 Effects interact with async. Async interacts with traits. Traits interact with generics. Generics interact with inference. Inference interacts with macros. Macros interact with diagnostics. Each feature makes sense on its own, but together they can make a language exhausting to read.
 
-The comment that stuck with me was not "I don't want safety." It was something closer to: I want to read business logic without feeling that every line is a proof obligation. That is a real objection, because a language can become "safer" in one technical sense while becoming harder to understand in practice.
+The comment that stuck with me was not "I don't want safety." It was something closer to: I want to read business logic without feeling that every line is a proof obligation. This objection goes more directly to the tradeoffs of the language, because a language can become "safer" in one technical sense while becoming harder to understand in practice.
 
 I take this concern as a design constraint for Concrete. If a feature makes the language bigger without making ordinary code easier to read, it should not ship. This is why Concrete says no to things that mainstream languages keep around for convenience:
 
@@ -2889,11 +2889,11 @@ I take this concern as a design constraint for Concrete. If a feature makes the 
 - no user-defined effects
 - no general attribute system
 
-There is a common pattern behind that list is simple: each item either hides work from the reader, creates more than one way to express the same behavior, or forces the compiler and tooling to reason about more implicit interactions. Concrete is trying to remove those pressures at the language boundary, not manage them after the fact. It is a bet that stronger guarantees and readability can coexist, but only if the language stays small.
+There is a common pattern behind that list: each item either hides work from the reader, creates more than one way to express the same behavior, or forces the compiler and tooling to reason about more implicit interactions. Concrete removes those pressures at the language boundary instead of managing them after the fact. This minimalism is payment towards a bet that stronger guarantees and readability can coexist, but only if the language stays small.
 
 ## Effects and Ownership: Yes
 
-Concrete agrees with Wuyts on two of his three axes.
+Concrete agrees with Wuyts on two of three axes.
 
 Nobody disputes that effects belong in a systems language. The real question is whether you design one model for all of them up front or let them accumulate as special cases. Rust will eventually need a real solution here if it keeps moving in this direction, and this kind of thing is much easier to get right in a new language than in one with a large installed base and a large library ecosystem. What matters is one effect model that handles all of them.
 
@@ -2909,7 +2909,7 @@ To be precise, I mean Concrete should not put this machinery in the core languag
 
 There are three reasons Concrete does not put them in the core language.
 
-First, refinement types dramatically increase what the type checker has to prove. It goes deeper than that. It changes the nature of what the compiler is expected to verify, and that change affects the whole language.
+First, refinement types dramatically increase what the type checker has to prove. They change the nature of what the compiler is expected to verify, and that change affects the whole language.
 
 Second, it makes code harder to read. Every constraint embedded in a type signature competes for attention with what the code actually does. Programmers can handle refinement types fine. But attention is limited, and type signatures should help you understand a function, not become puzzles on their own.
 
