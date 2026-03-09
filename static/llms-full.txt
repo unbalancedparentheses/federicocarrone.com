@@ -2865,7 +2865,7 @@ These are not academic curiosities. They matter for embedded code, kernels, runt
 
 Wuyts is right about all of this. Where I disagree is with the solution. The fix is not to keep adding more "colors" to functions inside Rust. The fix is to design a language where effects are built in from the start.
 
-In Concrete, a function is pure unless it says otherwise. If it does file I/O, it says `with(File)`. If it allocates, it says `with(Alloc)`. If it uses the network, it says `with(Network)`. If it crosses an unsafe boundary, it says `with(Unsafe)`. Once effects are part of the type system, the language stops treating them as special cases. "Can this function do X?" becomes a question the compiler can always answer, instead of something you have to figure out from a growing list of annotations.
+To make that more concrete, imagine a low-level function that parses input, allocates a buffer, and writes to a file. In Rust, the relevant properties tend to be spread across multiple mechanisms: `async` if it yields, `Result` if it fails, allocator behavior in the implementation, I/O permissions in convention rather than in the type, and possibly more markers later if the language grows in that direction. In Concrete, the same question is stated in one place: this function is pure unless declared otherwise, and if it allocates and writes a file its signature says `with(Alloc, File)`. The point is not the exact syntax. The point is that effect tracking should be one model, not a pile of special cases.
 
 The language gets simpler when the effect model is consistent from the start.
 
@@ -2889,7 +2889,7 @@ I take this concern as a design constraint for Concrete. If a feature makes the 
 - no user-defined effects
 - no general attribute system
 
-This is not minimalism for its own sake. It is a bet that stronger guarantees and readability can coexist, but only if the language stays small.
+This is not minimalism for its own sake. The common pattern behind that list is simple: each item either hides work from the reader, creates more than one way to express the same behavior, or forces the compiler and tooling to reason about more implicit interactions. Concrete is trying to remove those pressures at the language boundary, not manage them after the fact. It is a bet that stronger guarantees and readability can coexist, but only if the language stays small.
 
 ## Effects and Ownership: Yes
 
@@ -2897,7 +2897,7 @@ Concrete agrees with Wuyts on two of his three axes.
 
 On effects, the question is not whether they belong in a systems language. The question is whether they should be designed as one system from the start or grow as a bag of special cases over time. Rust will eventually need a real solution here if it keeps moving in this direction, and this kind of thing is much easier to get right in a new language than in one with a large installed base and a large library ecosystem. What matters is not "more effects" but one effect model that handles all of them.
 
-On ownership, Rust is affine: values can be used at most once. That prevents use-after-free in safe code, but it still allows you to forget about values entirely. Concrete goes further. Owned values are linear by default, meaning they must be used exactly once. If you want to prevent resource leaks at compile time instead of hoping for the best at runtime, "at most once" is not enough. In Concrete, the compiler does not silently drop resources for you. Cleanup is explicit with `destroy` and `defer`, and if a linear value is not consumed, the program does not compile. This is stricter than Rust, and closer in spirit to Austral.
+On ownership, Rust is affine: values can be used at most once. That prevents use-after-free in safe code, but it still allows you to forget about values entirely. Concrete goes further. Owned values are linear by default, meaning they must be used exactly once. If you want to prevent resource leaks at compile time instead of hoping for the best at runtime, "at most once" is not enough. In Concrete, the compiler does not silently drop resources for you. Cleanup is explicit with `destroy` and `defer`, and if a linear value is not consumed, the program does not compile. This is stricter than Rust, and closer in spirit to Austral. It also costs more. Programmers have to write cleanup paths more explicitly, APIs have less room to paper over ownership decisions, and some common patterns become more ceremonial. I think that is an acceptable price, but it is a real price.
 
 ## Refinement Types: No
 
@@ -2905,7 +2905,9 @@ The main disagreement is refinement types, and this is where I side with the ske
 
 Refinement types are powerful. Pattern types and view types are clever. They can remove runtime checks, express partial knowledge, and make more borrows legal. All true. But they push the language from "the compiler checks resource and effect rules" toward "the compiler expects programmers to encode facts about their programs into types." That is a very different kind of language from what Concrete is trying to be.
 
-There are three reasons Concrete does not go there.
+To be precise, I mean Concrete should not put this machinery in the core language. That is different from saying refinement techniques are useless. They may still belong in external proof tooling, verification-oriented libraries, or generated obligations that sit above the language proper. The claim here is narrower: they do not belong in the center of a language whose main job is to stay small, explicit, and reviewable.
+
+There are three reasons Concrete does not put them in the core language.
 
 First, refinement types dramatically increase what the type checker has to prove. It is not just another feature. It changes the nature of what the compiler is expected to verify, and that change affects the whole language.
 
@@ -2919,7 +2921,7 @@ So the breakdown is:
 - stronger ownership: yes
 - refinement types in the core language: no
 
-Refinement types are not bad. They are expensive, and I do not think that cost belongs in a language built around the idea that readability and formal reasoning should help each other instead of competing.
+Refinement types are not bad. They are expensive, and I do not think that cost belongs in the core of a language built around the idea that readability and formal reasoning should help each other instead of competing.
 
 ## Smaller, Not Smarter
 
@@ -2945,7 +2947,7 @@ Rust tries to stay expressive while adding more guarantees. That makes sense for
 
 Systems programming needs better tools for tracking effects and managing resources. The skeptics are right that language complexity is a risk too, and that type-system features become counterproductive when they make the language harder to hold in your head. Concrete accepts the first point and treats the second as a hard constraint.
 
-If Rust is asking how to become safer without becoming unreadable, my view is that this gets much easier when the language is willing to say no to more things. That is the bet behind Concrete.
+If Rust is asking how to become safer without becoming unreadable, my view is that this gets much easier when the language is willing to say no to more things. Concrete is not trying to out-express Rust. It is trying to out-constrain it. That is the bet behind Concrete.
 
 ---
 
