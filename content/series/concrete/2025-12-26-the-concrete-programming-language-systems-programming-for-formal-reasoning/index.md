@@ -29,22 +29,25 @@ The specification and the formalization will co-evolve. As we prove properties i
 
 ### Current Implementation Status
 
-The current compiler is much further along than a pure language sketch. Today Concrete has:
+The compiler is roughly 15,500 lines of Lean 4 with 266 passing end-to-end tests plus a separate SSA-specific suite. Today Concrete has:
 
-- a full Lean 4 compiler pipeline from parsing to SSA-based code generation
-- explicit Core IR, Core validation, monomorphization, SSA lowering, SSA verification, and SSA cleanup
-- structured diagnostics across the semantic passes
+- a staged Lean 4 compiler pipeline: Parse, Resolve, Check, Elab, CoreCanonicalize, CoreCheck, Mono, Lower, SSAVerify, SSACleanup, EmitSSA, clang
+- explicit cacheable artifact types at each pipeline boundary (`Pipeline.lean`), with composable runner functions and a shared frontend helper
+- a summary-based frontend where `FileSummary` and `ResolvedImports` form the cross-file boundary, with prebuilt function, extern, and impl-method signatures reused across Resolve, Check, and Elab
+- structured diagnostics across all semantic passes, with source spans in the AST and typed errors in Resolve, Check, Elab, CoreCheck, and SSAVerify
+- SSA optimizations: constant folding, dead code elimination, CFG cleanup, and trivial phi/copy cleanup
 - capability polymorphism
-- `newtype`
+- `newtype` with zero-cost nominal wrappers
 - `#[repr(C)]`, `#[repr(packed)]`, `#[repr(align(N))]`, `sizeof::<T>()`, and `alignof::<T>()`
 - an explicit `Unsafe` boundary for raw pointer dereference/assignment, unsafe casts, and foreign calls
+- audit-focused compiler outputs: `--report caps|unsafe|layout|interface|mono`
+- `Vec<T>`, `HashMap<K, V>`, networking builtins, and string/IO/conversion builtins
 
 What it does **not** yet have is the final thing that makes the long-term vision unique:
 
 - a fully formalized kernel connected end to end to the implemented compiler
 - verified elaboration/code generation
 - a mature standard library and tooling stack
-- the next frontend architecture step, which is likely a summary-based file interface rather than a query-first compiler
 
 ### Stability Promise
 
@@ -130,7 +133,7 @@ Each pass has a narrow job:
 
 This architecture matters because it keeps the compiler understandable. The old “parse, check, directly emit LLVM” shape is gone. Concrete now has a real semantic boundary at Core IR and a real backend boundary at SSA.
 
-The long-term design still includes a smaller verified kernel calculus below the current implementation. The immediate compiler direction is not “add more passes for the sake of it,” but to keep the existing passes narrow, introduce a summary-based frontend for file-level compilation, and then push formalization over the cleaned Core/SSA pipeline.
+The long-term design still includes a smaller verified kernel calculus below the current implementation. The summary-based frontend is now in place: `FileSummary` acts as the declaration-level interface artifact, `ResolvedImports` is the per-module imported-summary artifact, and Check/Elab share a summary-driven import path. The immediate compiler direction is to keep the existing passes narrow, strengthen diagnostics infrastructure, and push formalization over the cleaned Core/SSA pipeline.
 
 ## No Hidden Control Flow
 
@@ -783,7 +786,7 @@ This is a permanent design constraint, not an implementation detail. Future lang
 
 ### Tooling
 
-Today Concrete ships with the compiler, project metadata, examples, and a growing test suite. A formatter, richer package workflow, linter, and REPL are better described as planned tooling than finished tooling. One likely next compiler step before substantial standard-library growth is a summary-based frontend, where files expose declaration summaries to each other rather than forcing the whole frontend to operate over merged whole-program state.
+Today Concrete ships with the compiler, project metadata, examples, and 266 end-to-end tests. The compiler exposes audit-focused inspection modes (`--report caps|unsafe|layout|interface|mono`) and internal stage outputs (`--emit-core`, `--emit-ssa`). A formatter, richer package workflow, linter, and REPL are better described as planned tooling than finished tooling. The summary-based frontend is now in place, so the next priority is strengthening diagnostics infrastructure and growing the standard library.
 
 ### Profiling and Tracing
 
