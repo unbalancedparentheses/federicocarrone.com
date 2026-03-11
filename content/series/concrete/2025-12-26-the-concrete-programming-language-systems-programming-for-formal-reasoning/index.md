@@ -29,20 +29,21 @@ The specification and the formalization will co-evolve. As we prove properties i
 
 ### Current Implementation Status
 
-The compiler is roughly 15,500 lines of Lean 4 with 275 passing end-to-end tests plus a separate SSA-specific suite. Today Concrete has:
+The compiler is roughly 15,500 lines of Lean 4 with 288 passing end-to-end tests plus a separate SSA-specific suite. Today Concrete has:
 
 - a staged Lean 4 compiler pipeline: Parse, Resolve, Check, Elab, CoreCanonicalize, CoreCheck, Mono, Lower, SSAVerify, SSACleanup, EmitSSA, clang
 - explicit cacheable artifact types at each pipeline boundary (`Pipeline.lean`), with composable runner functions and a shared frontend helper
 - a summary-based frontend where `FileSummary` and `ResolvedImports` form the cross-file boundary, with prebuilt function, extern, and impl-method signatures reused across Resolve, Check, and Elab
 - structured diagnostics across all semantic passes with native `Except Diagnostics` transport, range-capable spans, hint text, and multi-error accumulation across functions and modules
 - SSA optimizations: constant folding, dead code elimination, CFG cleanup, and trivial phi/copy cleanup
+- a three-layer safety model: capabilities (semantic effects in public signatures), `trusted fn`/`trusted impl` (internal pointer-level unsafety behind a safe API), and `with(Unsafe)` (foreign boundaries, always explicit even inside trusted code)
 - capability polymorphism
 - `newtype` with zero-cost nominal wrappers
 - `#[repr(C)]`, `#[repr(packed)]`, `#[repr(align(N))]`, `sizeof::<T>()`, and `alignof::<T>()`
-- an explicit `Unsafe` boundary for raw pointer dereference/assignment, unsafe casts, and foreign calls
 - audit-focused compiler outputs: `--report caps|unsafe|layout|interface|mono`
 - a built-in test runner (`--test`) with `#[test]` tracked through the full IR pipeline
-- 24 standard library modules including `bytes`, `slice`, `text`, `path`, `fs`, `env`, `process`, `net`, `fmt`, `hash`, `rand`, `time`, `parse`, and `test`, all using uniform `Result<T, ModuleError>` error surfaces
+- 26 standard library modules including `bytes`, `slice`, `text`, `path`, `fs`, `env`, `process`, `net`, `fmt`, `hash`, `map`, `set`, `rand`, `time`, `parse`, and `test`, all using uniform `Result<T, ModuleError>` error surfaces
+- `HashMap<K, V>` and `HashSet<K>` with Zig-style fn-pointer hash/eq (no trait-based dispatch)
 
 What it does **not** yet have is the final thing that makes the long-term vision unique:
 
@@ -693,11 +694,17 @@ mod filesystem;
 import filesystem.{open, read, write};
 ```
 
-## Unsafe and FFI
+## Unsafe, Trusted, and FFI
 
-The `Unsafe` capability gates operations the type system cannot currently verify: foreign function calls, raw pointer dereference, raw pointer assignment, and unsafe pointer casts.
+Concrete splits low-level safety into three layers:
 
-`Unsafe` propagates through the call graph like any other capability. Grep for `with(Unsafe)` to find all trust boundaries.
+1. **Capabilities** declare semantic effects in public signatures (`with(File)`, `with(Alloc)`). They propagate through the call graph and are auditable with `grep`.
+2. **`trusted fn` / `trusted impl`** mark code that uses raw pointers internally but exposes a safe API. Inside trusted code, raw pointer dereference, assignment, and pointer casts are allowed without `with(Unsafe)`. The trust boundary is explicit in the source and tracked through the full IR pipeline and audit reports.
+3. **`with(Unsafe)`** gates foreign boundaries. Even inside trusted code, `extern fn` calls still require `with(Unsafe)`. This keeps the FFI boundary always visible.
+
+The `Unsafe` capability gates operations the type system cannot currently verify: foreign function calls, raw pointer dereference (outside trusted code), raw pointer assignment (outside trusted code), and unsafe pointer casts (outside trusted code).
+
+`Unsafe` propagates through the call graph like any other capability. Grep for `with(Unsafe)` to find all foreign boundaries. Grep for `trusted` to find all internal trust boundaries.
 
 ### Raw Pointers
 
@@ -787,7 +794,7 @@ This is a permanent design constraint, not an implementation detail. Future lang
 
 ### Tooling
 
-Today Concrete ships with the compiler, a built-in test runner (`--test`), project metadata, examples, and 275 end-to-end tests. The compiler exposes audit-focused inspection modes (`--report caps|unsafe|layout|interface|mono`) and internal stage outputs (`--emit-core`, `--emit-ssa`). A formatter, richer package workflow, linter, and REPL are better described as planned tooling than finished tooling. The standard library now covers 24 modules with typed error surfaces, so the next priority is deepening and hardening that surface and pushing formalization.
+Today Concrete ships with the compiler, a built-in test runner (`--test`), project metadata, examples, and 288 end-to-end tests. The compiler exposes audit-focused inspection modes (`--report caps|unsafe|layout|interface|mono`) and internal stage outputs (`--emit-core`, `--emit-ssa`). A formatter, richer package workflow, linter, and REPL are better described as planned tooling than finished tooling. The standard library now covers 26 modules with typed error surfaces, so the next priority is deepening and hardening that surface and pushing formalization.
 
 ### Profiling and Tracing
 
