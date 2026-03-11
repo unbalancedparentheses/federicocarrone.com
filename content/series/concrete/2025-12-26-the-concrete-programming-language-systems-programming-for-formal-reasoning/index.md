@@ -29,25 +29,26 @@ The specification and the formalization will co-evolve. As we prove properties i
 
 ### Current Implementation Status
 
-The compiler is roughly 15,500 lines of Lean 4 with 266 passing end-to-end tests plus a separate SSA-specific suite. Today Concrete has:
+The compiler is roughly 15,500 lines of Lean 4 with 275 passing end-to-end tests plus a separate SSA-specific suite. Today Concrete has:
 
 - a staged Lean 4 compiler pipeline: Parse, Resolve, Check, Elab, CoreCanonicalize, CoreCheck, Mono, Lower, SSAVerify, SSACleanup, EmitSSA, clang
 - explicit cacheable artifact types at each pipeline boundary (`Pipeline.lean`), with composable runner functions and a shared frontend helper
 - a summary-based frontend where `FileSummary` and `ResolvedImports` form the cross-file boundary, with prebuilt function, extern, and impl-method signatures reused across Resolve, Check, and Elab
-- structured diagnostics across all semantic passes, with source spans in the AST and typed errors in Resolve, Check, Elab, CoreCheck, and SSAVerify
+- structured diagnostics across all semantic passes with native `Except Diagnostics` transport, range-capable spans, hint text, and multi-error accumulation across functions and modules
 - SSA optimizations: constant folding, dead code elimination, CFG cleanup, and trivial phi/copy cleanup
 - capability polymorphism
 - `newtype` with zero-cost nominal wrappers
 - `#[repr(C)]`, `#[repr(packed)]`, `#[repr(align(N))]`, `sizeof::<T>()`, and `alignof::<T>()`
 - an explicit `Unsafe` boundary for raw pointer dereference/assignment, unsafe casts, and foreign calls
 - audit-focused compiler outputs: `--report caps|unsafe|layout|interface|mono`
-- `Vec<T>`, `HashMap<K, V>`, networking builtins, and string/IO/conversion builtins
+- a built-in test runner (`--test`) with `#[test]` tracked through the full IR pipeline
+- 24 standard library modules including `bytes`, `slice`, `text`, `path`, `fs`, `env`, `process`, `net`, `fmt`, `hash`, `rand`, `time`, `parse`, and `test`, all using uniform `Result<T, ModuleError>` error surfaces
 
 What it does **not** yet have is the final thing that makes the long-term vision unique:
 
 - a fully formalized kernel connected end to end to the implemented compiler
 - verified elaboration/code generation
-- a mature standard library and tooling stack
+- a mature tooling stack (formatter, package manager, linter)
 
 ### Stability Promise
 
@@ -133,7 +134,7 @@ Each pass has a narrow job:
 
 This architecture matters because it keeps the compiler understandable. The old “parse, check, directly emit LLVM” shape is gone. Concrete now has a real semantic boundary at Core IR and a real backend boundary at SSA.
 
-The long-term design still includes a smaller verified kernel calculus below the current implementation. The summary-based frontend is now in place: `FileSummary` acts as the declaration-level interface artifact, `ResolvedImports` is the per-module imported-summary artifact, and Check/Elab share a summary-driven import path. The immediate compiler direction is to keep the existing passes narrow, strengthen diagnostics infrastructure, and push formalization over the cleaned Core/SSA pipeline.
+The long-term design still includes a smaller verified kernel calculus below the current implementation. The summary-based frontend is in place: `FileSummary` acts as the declaration-level interface artifact, `ResolvedImports` is the per-module imported-summary artifact, and Check/Elab share a summary-driven import path. Diagnostics now use native `Except Diagnostics` transport with range-capable spans, hint text, and coarse-grained multi-error accumulation. The immediate compiler direction is to deepen and harden the existing stdlib surface and push formalization over the cleaned Core/SSA pipeline.
 
 ## No Hidden Control Flow
 
@@ -786,7 +787,7 @@ This is a permanent design constraint, not an implementation detail. Future lang
 
 ### Tooling
 
-Today Concrete ships with the compiler, project metadata, examples, and 266 end-to-end tests. The compiler exposes audit-focused inspection modes (`--report caps|unsafe|layout|interface|mono`) and internal stage outputs (`--emit-core`, `--emit-ssa`). A formatter, richer package workflow, linter, and REPL are better described as planned tooling than finished tooling. The summary-based frontend is now in place, so the next priority is strengthening diagnostics infrastructure and growing the standard library.
+Today Concrete ships with the compiler, a built-in test runner (`--test`), project metadata, examples, and 275 end-to-end tests. The compiler exposes audit-focused inspection modes (`--report caps|unsafe|layout|interface|mono`) and internal stage outputs (`--emit-core`, `--emit-ssa`). A formatter, richer package workflow, linter, and REPL are better described as planned tooling than finished tooling. The standard library now covers 24 modules with typed error surfaces, so the next priority is deepening and hardening that surface and pushing formalization.
 
 ### Profiling and Tracing
 
