@@ -31,6 +31,10 @@ Luque's argument treats programming languages as passive consumers of AI support
 
 But what if a language is designed so that machines can reason about it *better* than they reason about established languages? What if the training data bottleneck shrinks because the language is simple and explicit enough that an LLM can work from the specification alone, instead of memorizing a million idioms from a million repositories?
 
+There is a deeper reason this matters. Established languages carry enormous amounts of tacit knowledge: idioms, conventions, workarounds, and unwritten patterns that "everyone knows" but that exist only in the collective practice of millions of developers. Python's `for/else`, Go's error handling conventions, Rust's borrow checker workarounds, the subtle difference between when to use `unwrap` and when to propagate with `?` in idiomatic Rust. None of this is fully specified in any document. It lives in the corpus, absorbed through osmosis from millions of files. An LLM needs that massive corpus precisely because it needs to absorb all of this tacit knowledge. As I wrote in [Legibility Kills What It Measures](/series/les-circuits-longs/legibility-kills-what-it-measures/), Michael Polanyi called this the tacit dimension: "we know more than we can tell." Programming languages have their own tacit dimension, and the bigger it is, the more training data you need before an AI can navigate it.
+
+A language that eliminates tacit knowledge by design changes the equation entirely. When everything that matters is in the grammar, the types, and the effect signatures, there is nothing left to absorb through osmosis. The language was built to be fully legible from the start, which means the specification *is* the knowledge, rather than a pale summary of what the real knowledge looks like in practice.
+
 That is exactly the bet behind [Concrete](https://github.com/unbalancedparentheses/concrete2).
 
 ## Why Concrete Inverts the Relationship
@@ -51,6 +55,8 @@ The edgl.dev post mentions machine-readable language specifications as one poten
 
 These features exist because they make the language safer, more predictable, and easier to reason about for humans. The interesting side effect is that the same properties make it dramatically easier for machines to generate correct code. What helps a human auditor read and review code also helps an LLM write it well.
 
+This extends to tooling as well. Luque mentions the Language Server Protocol as a partial workaround for the training data gap, and he is right that LSP helps, but he treats it generically. For a language like Concrete, with an LL(1) grammar and a fully explicit type system, the language server can provide AI tools with richer and more precise information than any LSP implementation for Python or C++ ever could. The simpler the language, the better the tooling, and better tooling closes the training data gap further. A language designed for tooling from the start gives AI assistants structured, complete information about every symbol, every effect, and every type relationship in the program.
+
 ## The Real Bottleneck Shifts
 
 Luque frames the bottleneck as the amount of training data that exists for a given language, and that is the right frame for languages where the LLM works primarily by recombining patterns it has seen before. When an LLM generates Python, it is mostly replaying idioms it has encountered across millions of files, and it needs that large corpus to do it well.
@@ -58,6 +64,8 @@ Luque frames the bottleneck as the amount of training data that exists for a giv
 A language with explicit control flow, explicit effects, and a grammar that fits in a few pages changes the game entirely. It demands less memorization and more reasoning from the model. LLMs are improving at reasoning faster than they are improving at memorizing idioms, and chain-of-thought, tool use, and long-context models all push further in that direction.
 
 So the bottleneck moves from "how much code exists in this language" to "how well does the language design match what machines are actually good at." An explicit, unambiguous, small language gives the LLM less to memorize and more to derive from first principles. Competing on corpus size is one game, and it is a game new languages will always lose. Competing on how naturally the language maps to the machine's reasoning strengths is a different game entirely, and one where a new language can actually win.
+
+Luque also proposes synthetic training data as a workaround, generating large amounts of idiomatic code from grammars, but then rightly notes that synthetic code is "not the same as real-world code." For Python, that objection sticks because there are ten valid ways to write the same thing and synthetic samples will teach the wrong idioms half the time. For Concrete, the objection dissolves. When there is one way to do things, one error model, and one effect system, synthetic code samples look almost identical to real code. The gap between "generated from the grammar" and "written by a programmer" shrinks dramatically when the language leaves little room for stylistic variation.
 
 ## The Compiler as Safety Net
 
@@ -84,5 +92,7 @@ Concrete is written in Lean 4 and its core calculus is formalized and proven sou
 Luque is right about the general case. Most new languages will struggle against the AI training data feedback loop, and a language that competes with Python on convenience or with Rust on ecosystem will lose because incumbents have better AI support and that advantage compounds over time.
 
 But the barrier breaks down for languages built specifically for machine generation and machine verification. These languages need a grammar simple enough that the LLM reasons about structure instead of memorizing patterns, a type system strict enough that the compiler catches what the LLM misses, and a formal foundation strong enough that correctness can be proven mechanically rather than tested manually.
+
+Luque suggests that new languages can survive by retreating to niches where AI matters less, like embedded systems or formal verification. Concrete takes the opposite position. The goal is to target a world where AI matters *more*, where most code is machine-generated, and to design the language so it works *with* that reality instead of hiding from it. That is an offensive move into the center of where software is going, not a defensive retreat into a corner where AI hasn't arrived yet.
 
 The AI adoption barrier is real, and for most new languages it is a wall. But for languages designed so that machines can write them, read them, and verify them, it is a door. Concrete is built to walk through it.
