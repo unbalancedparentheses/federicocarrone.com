@@ -8,9 +8,9 @@ keywords=["programming-languages", "ai", "llm", "concrete"]
 [extra]
 author = "Federico Carrone"
 pinned = false
-header_image = "/images/paintings/an-iron-forge.webp"
-header_image_caption = "<em>An Iron Forge</em>, Joseph Wright of Derby, 1772"
-header_image_alt = "A dark workshop illuminated by the glow of red-hot iron being forged, with a blacksmith and his family gathered around the anvil"
+header_image = "/images/paintings/the-lacemaker.webp"
+header_image_caption = "<em>The Lacemaker</em>, Johannes Vermeer, c. 1669–1671"
+header_image_alt = "A young woman in a yellow shawl bent over her work in intense concentration, making lace with bobbins and pins"
 +++
 
 Edgar Luque recently wrote about how [AI creates a new adoption barrier for programming languages](https://edgl.dev/blog/ai-language-adoption/). His claim is that AI coding assistants need training data, training data only exists for popular languages, and so new languages get bad AI support, which prevents adoption, which in turn prevents training data from accumulating. A self-reinforcing loop that locks in whatever is already dominant.
@@ -81,15 +81,7 @@ In Concrete, the compiler catches it. Forgot to consume a linear value? Compile 
 
 What this means in practice is that the right question stops being "how often does the LLM get it right on the first try" and becomes "how fast does the generate-check-fix loop converge." A language with precise compiler errors makes that loop tight. A language with silent failures and vague runtime errors lets mistakes sail through.
 
-## Verifiability Is the Next Frontier
-
-As AI generates more and more code, verifying that code is going to become the central problem. Today, most generated code is checked by tests and human review. Tests only cover the cases someone thought to write. Human review does not scale. Both will fall further behind as the volume of generated code grows.
-
-Formal verification is the way out. If a compiler can prove that code satisfies its specification, it does not matter who or what wrote it. The proof stands on its own.
-
-I think tools like Lean 4 and languages built around formal reasoning are going to become something like 100x more important in the next decade. That might sound extreme, but think about the trajectory: the volume of machine-generated code is going to grow enormously, manual review is already struggling to keep up, and mechanical verification is the only approach that actually scales with the volume. The demand for verifiable software will grow in direct proportion to how much code machines produce.
-
-Concrete is written in Lean 4 and its core calculus is formalized and proven sound. I think of this as infrastructure for a world where most code is machine-generated and mechanical verification is the only reliable way to trust what ships.
+And this is only the first layer. Concrete is written in Lean 4 and its core calculus is formalized and proven sound. That means the compiler is not just catching mistakes by pattern, it is enforcing guarantees that have been mechanically verified. As the volume of machine-generated code grows, tests and human review will fall further behind. I think formal verification is the only approach that actually scales, and I think tools like Lean 4 are going to become something like 100x more important in the next decade. The demand for verifiable software will grow in direct proportion to how much code machines produce.
 
 ## The General Case and the Exception
 
