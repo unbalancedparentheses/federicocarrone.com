@@ -49,7 +49,7 @@ The edgl.dev post mentions machine-readable language specifications as one poten
 
 **Explicit control flow.** What you read is what executes. There are no implicit destructors running at scope exit, no exception unwinding through invisible paths, no operator overloading quietly changing what `+` does. An LLM reading Concrete can trace the execution path by going top to bottom, while in Python or C++ it would have to guess what the runtime is doing behind the scenes at every step.
 
-**Explicit capabilities.** If a function does I/O, allocates memory, or touches the network, the signature says so: `with(File)`, `with(Network)`, `with(Alloc)`. You do not need to trace the call graph to know what a function might do. The information is right there.
+**Explicit capabilities.** If a function reads a file, allocates memory, or touches the network, the signature says so: `with(File)`, `with(Network)`, `with(Alloc)`. You do not need to trace the call graph to know what a function might do. The information is right there.
 
 **Linear types.** Owned values must be consumed exactly once. The compiler rejects code that forgets to clean up a resource or uses one after it was moved. This is the kind of bug that LLMs are particularly bad at catching, because it requires tracking state across an entire function body. I would rather have the compiler handle that than hope the LLM gets lucky.
 
