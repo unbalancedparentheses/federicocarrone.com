@@ -10,7 +10,7 @@ author = "Federico Carrone"
 pinned = false
 header_image = "/images/paintings/an-iron-forge.webp"
 header_image_caption = "<em>An Iron Forge</em>, Joseph Wright of Derby, 1772"
-header_image_alt = "A dark workshop illuminated by the glow of molten iron, with a blacksmith and his family gathered around the forge"
+header_image_alt = "A dark workshop illuminated by the glow of red-hot iron being forged, with a blacksmith and his family gathered around the anvil"
 +++
 
 Edgar Luque recently wrote about how [AI creates a new adoption barrier for programming languages](https://edgl.dev/blog/ai-language-adoption/). His claim is that AI coding assistants need training data, training data only exists for popular languages, and so new languages get bad AI support, which prevents adoption, which in turn prevents training data from accumulating. A self-reinforcing loop that locks in whatever is already dominant.
@@ -49,7 +49,7 @@ The edgl.dev post mentions machine-readable language specifications as one poten
 
 **Explicit control flow.** What you read is what executes. There are no implicit destructors running at scope exit, no exception unwinding through invisible paths, no operator overloading quietly changing what `+` does. An LLM reading Concrete can trace the execution path by going top to bottom, while in Python or C++ it would have to guess what the runtime is doing behind the scenes at every step.
 
-**Explicit capabilities.** If a function does I/O, allocates memory, or touches the network, the signature says so: `with(IO)`, `with(Alloc)`. You do not need to trace the call graph to know what a function might do. The information is right there.
+**Explicit capabilities.** If a function does I/O, allocates memory, or touches the network, the signature says so: `with(File)`, `with(Network)`, `with(Alloc)`. You do not need to trace the call graph to know what a function might do. The information is right there.
 
 **Linear types.** Owned values must be consumed exactly once. The compiler rejects code that forgets to clean up a resource or uses one after it was moved. This is the kind of bug that LLMs are particularly bad at catching, because it requires tracking state across an entire function body. I would rather have the compiler handle that than hope the LLM gets lucky.
 
