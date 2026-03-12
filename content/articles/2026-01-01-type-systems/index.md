@@ -50,7 +50,7 @@ Abstract over the type itself. Write the function *once* with a type parameter, 
 
 This constraint is a feature, not a limitation. When a function is parametric in `T`, it can only shuffle `T` values around. It can't create new `T`s out of thin air, can't compare them, can't print them. This means generic functions come with "theorems for free": guarantees about their behavior that follow purely from their type signature.
 
-For example, a function with signature `fn mystery<T>(x: T) -> T` can *only* return `x`. There's nothing else it could possibly return. The type signature alone proves the implementation. Similarly, `fn pair<T>(x: T) -> (T, T)` must return `(x, x)`. The parametricity constraint eliminates every other possibility.
+For example, a function with signature `fn mystery<T>(x: T) -> T` can *only* return `x`. There's nothing else it could possibly return. The type signature alone proves the implementation. In languages where values are freely copyable (like Haskell), `pair :: a -> (a, a)` must return `(x, x)`. The parametricity constraint eliminates every other possibility. (In Rust, move semantics add a wrinkle: `fn pair<T>(x: T) -> (T, T)` won't compile without `T: Clone`, because `x` can only be used once.)
 
 What this gives you:
 - Write once, use with any type
@@ -99,7 +99,7 @@ class User {
 }
 ```
 
-Tony Hoare calls null references his "billion dollar mistake"—but the problem runs deeper than null. This type allows four states: anonymous with no name, anonymous with a name (!), logged in with a name, logged in without a name (!). Two of these are nonsense, but your type permits them. Every function must check for and handle impossible states.
+Tony Hoare calls null references his "billion dollar mistake," but the problem runs deeper than null. This type allows four states: anonymous with no name, anonymous with a name (!), logged in with a name, logged in without a name (!). Two of these are nonsense, but your type permits them. Every function must check for and handle impossible states.
 
 Types should describe *exactly* the valid states. We need two tools:
 
@@ -423,7 +423,7 @@ Rust's orphan rules restrict where you can implement traits to prevent conflicti
 
 ## Associated Types
 
-You're defining an `Iterator` trait. Each iterator produces items of some type. With regular generics, you'd write `Iterator<Item>`. But this makes `Iterator<i32>` and `Iterator<String>` *different traits*, and a type can only implement one of them.
+You're defining an `Iterator` trait. Each iterator produces items of some type. With regular generics, you'd write `Iterator<Item>`. But this makes `Iterator<i32>` and `Iterator<String>` *different traits*, and a type could implement both, creating ambiguity about which one applies.
 
 What you want: the item type should be *determined by* the implementing type, not chosen by the user.
 
@@ -431,7 +431,7 @@ Some type parameters are *outputs* (determined by the implementation), not *inpu
 
 The distinction matters. With a regular type parameter like `Iterator<T>`, you're saying "this is an iterator that could work with any T." But that's not how iterators work. A `VecIterator` always produces the type that the Vec contains. The type is determined by the iterator, not chosen by the user.
 
-Think of it as a type-level function. Given a type that implements `Iterator`, you can ask "what does it produce?" and get back the associated `Item` type. `Vec<i32>` implements `Iterator` with `Item = i32`. `HashMap<K, V>` implements `Iterator` with `Item = (K, V)`. The implementing type determines the associated type.
+Think of it as a type-level function. Given a type that implements `Iterator`, you can ask "what does it produce?" and get back the associated `Item` type. `Vec<i32>`'s iterator has `Item = i32`. `HashMap<K, V>`'s `.iter()` produces `Item = (&K, &V)`. The implementing type determines the associated type.
 
 - **Cleaner APIs**: one trait, not a family of traits
 - **Type-level functions**: the implementing type determines the associated type
@@ -564,7 +564,7 @@ fun process(x: Any) {
 
 Flow-sensitive typing complicates the type system. The type of a variable depends on *where* you are in the code, not just its declaration. This makes type checking more complex and can lead to surprising behavior when variables are reassigned or captured in closures.
 
-TypeScript, Kotlin, Ceylon, Flow (JavaScript), Rust (with pattern matching), Swift, and increasingly other modern languages.
+Available in TypeScript, Kotlin, Ceylon, Flow (JavaScript), Rust (with pattern matching), Swift, and increasingly other modern languages.
 
 ---
 
@@ -801,7 +801,7 @@ The "rank" refers to how deeply `forall` can be nested:
 
 Why would you want this? Consider the ST monad trick in Haskell. `runST` has type $(\forall s.\; ST\; s\; a) \to a$. The $s$ type variable is universally quantified *inside* the argument. This means `runST` picks $s$, not the caller. Since $s$ is chosen by `runST` and immediately goes out of scope, no reference tagged with $s$ can escape. This is how Haskell provides safe, in-place mutation: the type system guarantees mutable references can't leak outside `runST`.
 
-The cost is severe: type inference becomes undecidable for Rank-2 and above. You must annotate everything. Most languages avoid this complexity.
+The cost is severe: type inference becomes undecidable at Rank-3 and above (Rank-2 inference is decidable but already impractical for most use cases). You must annotate everything. Most languages avoid this complexity.
 
 - **More precise types**: "must work for all types" is a strong requirement
 - **Encapsulation**: ST monad uses Rank-2 types to ensure references can't escape
@@ -879,7 +879,7 @@ The pattern `Functor`, `Applicative`, `Monad` from functional programming all re
 - **Write code once**: works for `Option`, `Result`, `Vec`, `Future`, `IO`, ...
 - **Foundation of functional programming abstractions**
 
-Type inference becomes undecidable in general. Languages with HKT require explicit annotations. Rust deliberately avoids full HKT (using GATs as a workaround for some cases).
+Type inference becomes significantly harder. Combined with features like impredicative polymorphism, it can become undecidable. Languages with HKT typically require explicit annotations. Rust deliberately avoids full HKT (using GATs as a workaround for some cases).
 
 Rust doesn't have HKT. Scala 3 does:
 
@@ -922,9 +922,9 @@ HKT is standard in Haskell, Scala, and PureScript. Rust avoids full HKT but adde
 
 Resources must be managed: files closed, memory freed, locks released. Forget to close a file? Leak. Close it twice? Crash. Use it after closing? Undefined behavior.
 
-I didn't understand why affine types mattered until I spent three days debugging a double-free in a C++ codebase. The ownership was "obvious" to whoever wrote it—six months earlier. Rust would have rejected the code instantly.
+I didn't understand why affine types mattered until I spent three days debugging a double-free in a C++ codebase. The ownership was "obvious" to whoever wrote it six months earlier. Rust would have rejected the code instantly.
 
-Garbage collectors handle memory but not files, sockets, or locks. Manual management is error-prone—Microsoft reports that 70% of their security vulnerabilities are memory safety issues, and use-after-free remains a top exploit vector. Can the type system track resource usage?
+Garbage collectors handle memory but not files, sockets, or locks. Manual management is error-prone. Microsoft reports that 70% of their security vulnerabilities are memory safety issues, and use-after-free remains a top exploit vector. Can the type system track resource usage?
 
 Most type systems only track *what* a value is. Linear types also track *how many times* it's used. This is the **substructural** family, named because they restrict the structural rules of logic (weakening, contraction, exchange):
 
@@ -958,7 +958,7 @@ fn consume(s: String) {
 fn main() {
     let s = String::from("hello");
     consume(s);        // s moved into consume
-    // println!("{}", s);  // ERROR: value borrowed after move
+    // println!("{}", s);  // ERROR: borrow of moved value: `s`
 }
 
 // File handles: RAII through ownership
@@ -2281,8 +2281,6 @@ Tier 3 concepts (HKT, linear types, effects) require more investment but let you
 Tier 4+ concepts (dependent types, session types, HoTT) are mostly for researchers and specialists, but they're where tomorrow's mainstream features come from. Linear types were "research" until Rust. Effect systems might be next.
 
 The best investment is understanding the *ideas* over the syntax. Once you grok "make illegal states unrepresentable," you'll apply it in any language. Once you understand why linear types matter, you'll appreciate Rust's borrow checker instead of fighting it.
-
----
 
 ---
 
