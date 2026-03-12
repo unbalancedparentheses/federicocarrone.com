@@ -43,6 +43,8 @@ Every design choice points in the same direction: minimize ambiguity, maximize w
 
 **One way to do things.** No closures and lambdas competing for the same job, no exceptions and result types overlapping, no five different iteration styles. `Result<T, E>` with `?` propagation, and nothing else. Less surface area means fewer opportunities to pick the wrong approach.
 
+Rust is the closest existing language to this list, but it still carries significant implicit behavior: implicit destructors via `Drop`, a grammar complex enough to require custom parser infrastructure, no effect system, affine types that let you silently drop values instead of requiring explicit consumption, operator overloading through traits, and a large surface of lifetime elision rules and `Deref` coercions. Rust reduced tacit knowledge compared to C++, but a substantial tacit dimension remains. Concrete pushes further in the same direction.
+
 None of these features were designed for AI. I designed them because I think they make a better language for humans. They make behavior easier to see, APIs easier to review, and bugs easier to catch before runtime. Those same properties also make the language easier for a machine to generate correctly.
 
 ## Why This Changes the AI Problem
