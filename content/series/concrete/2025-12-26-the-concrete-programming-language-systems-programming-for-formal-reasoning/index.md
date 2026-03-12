@@ -29,21 +29,23 @@ The specification and the formalization will co-evolve. As we prove properties i
 
 ### Current Implementation Status
 
-The compiler is roughly 15,500 lines of Lean 4 with 288 passing end-to-end tests plus a separate SSA-specific suite. Today Concrete has:
+The compiler is now a full Lean 4 implementation with more than 370 passing end-to-end tests plus a separate SSA-specific suite. Today Concrete has:
 
 - a staged Lean 4 compiler pipeline: Parse, Resolve, Check, Elab, CoreCanonicalize, CoreCheck, Mono, Lower, SSAVerify, SSACleanup, EmitSSA, clang
+- strict LL(1) parser cleanup landed in the implementation, not just as a design goal
 - explicit cacheable artifact types at each pipeline boundary (`Pipeline.lean`), with composable runner functions and a shared frontend helper
 - a summary-based frontend where `FileSummary` and `ResolvedImports` form the cross-file boundary, with prebuilt function, extern, and impl-method signatures reused across Resolve, Check, and Elab
-- structured diagnostics across all semantic passes with native `Except Diagnostics` transport, range-capable spans, hint text, and multi-error accumulation across functions and modules
-- SSA optimizations: constant folding, dead code elimination, CFG cleanup, and trivial phi/copy cleanup
-- a three-layer safety model: capabilities (semantic effects in public signatures), `trusted fn`/`trusted impl` (internal pointer-level unsafety behind a safe API), and `with(Unsafe)` (foreign boundaries, always explicit even inside trusted code)
+- structured diagnostics across all semantic passes with native `Except Diagnostics` transport, range-capable spans, hint text, and coarse-grained multi-error accumulation
+- SSA optimizations and backend cleanup: constant folding, dead code elimination, CFG cleanup, trivial phi/copy cleanup, and recent lowering fixes around scope handling and string deduplication
+- a four-part low-level trust model: capabilities (semantic effects in public signatures), `trusted fn`/`trusted impl` (internal pointer-level unsafety behind a safe API), `trusted extern fn` (narrow audited foreign bindings), and `with(Unsafe)` (foreign or semantically dangerous boundaries)
 - capability polymorphism
 - `newtype` with zero-cost nominal wrappers
 - `#[repr(C)]`, `#[repr(packed)]`, `#[repr(align(N))]`, `sizeof::<T>()`, and `alignof::<T>()`
-- audit-focused compiler outputs: `--report caps|unsafe|layout|interface|mono`
+- audit-focused compiler outputs: `--report caps|unsafe|layout|interface|mono`, with dedicated consistency tests for those reports
 - a built-in test runner (`--test`) with `#[test]` tracked through the full IR pipeline
-- 26 standard library modules including `bytes`, `slice`, `text`, `path`, `fs`, `env`, `process`, `net`, `fmt`, `hash`, `map`, `set`, `rand`, `time`, `parse`, and `test`, all using uniform `Result<T, ModuleError>` error surfaces
-- `HashMap<K, V>` and `HashSet<K>` with Zig-style fn-pointer hash/eq (no trait-based dispatch)
+- a much larger stdlib surface than the earlier drafts: more than 30 modules spanning foundational containers/views, systems modules, formatting/parsing, hashing, randomness, time, and testing
+- `HashMap<K, V>` and `HashSet<K>` with explicit fn-pointer hash/eq rather than hidden trait-object or representation-based dispatch
+- an ongoing builtin-vs-stdlib cleanup: compiler magic is being deliberately shrunk so more of the user-facing surface lives in ordinary stdlib code and traits
 
 What it does **not** yet have is the final thing that makes the long-term vision unique:
 
@@ -135,7 +137,7 @@ Each pass has a narrow job:
 
 This architecture matters because it keeps the compiler understandable. The old “parse, check, directly emit LLVM” shape is gone. Concrete now has a real semantic boundary at Core IR and a real backend boundary at SSA.
 
-The long-term design still includes a smaller verified kernel calculus below the current implementation. The summary-based frontend is in place: `FileSummary` acts as the declaration-level interface artifact, `ResolvedImports` is the per-module imported-summary artifact, and Check/Elab share a summary-driven import path. Diagnostics now use native `Except Diagnostics` transport with range-capable spans, hint text, and coarse-grained multi-error accumulation. The immediate compiler direction is to deepen and harden the existing stdlib surface and push formalization over the cleaned Core/SSA pipeline.
+The long-term design still includes a smaller verified kernel calculus below the current implementation. The summary-based frontend is in place: `FileSummary` acts as the declaration-level interface artifact, `ResolvedImports` is the per-module imported-summary artifact, and Check/Elab share a summary-driven import path. Diagnostics now use native `Except Diagnostics` transport with range-capable spans, hint text, and coarse-grained multi-error accumulation. The immediate compiler direction is to keep shrinking compiler magic at the builtin boundary, deepen and harden the stdlib surface, and push formalization over the cleaned Core/SSA pipeline.
 
 ## No Hidden Control Flow
 
@@ -202,7 +204,7 @@ For domains where precision matters, the standard library includes:
 
 These are planned standard library types, not yet implemented. They will avoid floating-point representation errors in financial systems and cryptographic applications.
 
-The current implementation already provides `Vec<T>`, `HashMap<K, V>`, and networking builtins as part of the standard library.
+The current implementation already provides a real low-level stdlib spine: `Vec<T>`, `HashMap<K, V>`, `HashSet<K>`, `Deque<T>`, `BinaryHeap<T>`, `OrderedMap<K, V>`, `OrderedSet<K>`, `BitSet`, plus systems modules such as `fs`, `env`, `process`, `net`, `fmt`, `time`, `rand`, `parse`, and `test`. The important architectural trend is that these are increasingly ordinary stdlib surfaces rather than compiler-known public APIs.
 
 ## Linearity and Copy
 
@@ -696,11 +698,12 @@ import filesystem.{open, read, write};
 
 ## Unsafe, Trusted, and FFI
 
-Concrete splits low-level safety into three layers:
+Concrete splits low-level safety into four layers:
 
 1. **Capabilities** declare semantic effects in public signatures (`with(File)`, `with(Alloc)`). They propagate through the call graph and are auditable with `grep`.
-2. **`trusted fn` / `trusted impl`** mark code that uses raw pointers internally but exposes a safe API. Inside trusted code, raw pointer dereference, assignment, and pointer casts are allowed without `with(Unsafe)`. The trust boundary is explicit in the source and tracked through the full IR pipeline and audit reports.
-3. **`with(Unsafe)`** gates foreign boundaries. Even inside trusted code, `extern fn` calls still require `with(Unsafe)`. This keeps the FFI boundary always visible.
+2. **`trusted fn` / `trusted impl`** mark code that uses raw pointers internally but exposes a safe API. Inside trusted code, raw pointer dereference, assignment, pointer arithmetic, and pointer casts are allowed without leaking `Unsafe` to callers. The trust boundary is explicit in the source and tracked through the full IR pipeline and audit reports.
+3. **`trusted extern fn`** marks narrow audited foreign bindings such as libc-style math wrappers. This is intentionally narrower than general FFI and shows up separately in reports.
+4. **`with(Unsafe)`** gates foreign or semantically dangerous boundaries. Ordinary `extern fn` calls still require `with(Unsafe)`, even inside trusted code.
 
 The `Unsafe` capability gates operations the type system cannot currently verify: foreign function calls, raw pointer dereference (outside trusted code), raw pointer assignment (outside trusted code), and unsafe pointer casts (outside trusted code).
 
@@ -740,7 +743,7 @@ The key boundary is deliberate:
 
 ### Foreign Functions
 
-Declare foreign functions with `extern fn`. Calling them requires `Unsafe`:
+Declare foreign functions with `extern fn`. Calling them normally requires `Unsafe`:
 
 ```
 extern fn malloc(size: Uint) -> *mut Unit;
@@ -751,7 +754,7 @@ fn alloc_raw(size: Uint) with(Unsafe) -> *mut Unit {
 }
 ```
 
-The compiler generates calling convention glue and links the symbol. Foreign signatures are restricted to FFI-safe types. Today that means primitive scalars, raw pointers, unit, and `#[repr(C)]` structs whose fields are themselves FFI-safe.
+The compiler generates calling convention glue and links the symbol. Foreign signatures are restricted to FFI-safe types. Today that means primitive scalars, raw pointers, unit, and `#[repr(C)]` structs whose fields are themselves FFI-safe. A narrow audited subset can be declared as `trusted extern fn` so callers do not need `with(Unsafe)` for pure, well-understood foreign symbols. This is not a general safe-FFI escape hatch; it is a deliberately small carve-out.
 
 ### Layout and `#[repr(C)]`
 
@@ -794,7 +797,7 @@ This is a permanent design constraint, not an implementation detail. Future lang
 
 ### Tooling
 
-Today Concrete ships with the compiler, a built-in test runner (`--test`), project metadata, examples, and 288 end-to-end tests. The compiler exposes audit-focused inspection modes (`--report caps|unsafe|layout|interface|mono`) and internal stage outputs (`--emit-core`, `--emit-ssa`). A formatter, richer package workflow, linter, and REPL are better described as planned tooling than finished tooling. The standard library now covers 26 modules with typed error surfaces, so the next priority is deepening and hardening that surface and pushing formalization.
+Today Concrete ships with the compiler, a built-in test runner (`--test`), project metadata, examples, and more than 370 end-to-end tests. The compiler exposes audit-focused inspection modes (`--report caps|unsafe|layout|interface|mono`) and internal stage outputs (`--emit-core`, `--emit-ssa`). The testing strategy has expanded well beyond smoke tests: fuzzing, property tests, trace tests, report-consistency tests, and selected codegen differential tests are now part of the project’s confidence story. A formatter, richer package workflow, linter, and REPL are better described as planned tooling than finished tooling. The standard library now covers more than 30 modules, so the next priority is less “add basics” and more “deepen, harden, and make the public surface cleaner while pushing formalization.”
 
 ### Profiling and Tracing
 
