@@ -46,7 +46,7 @@ Most web applications assume users have constant connectivity. Ours doesn't, and
 
 The frontend stores data locally using Dexie.js, a library that wraps IndexedDB with a friendlier API. When a user makes changes, those changes save to the local database first. A sync queue tracks what needs to go to the server, and when the network becomes available, the queue drains automatically.
 
-Consider how software actually gets used. A salesperson updates CRM records on a flight with no WiFi. A technician fills out inspection forms in a basement with no signal. Someone's home internet drops for thirty seconds while they're submitting an important form. In all these scenarios, our app keeps working. Users might not even notice the interruption. The UI responds immediately to their actions, and synchronization happens in the background.
+A salesperson updates CRM records on a flight with no WiFi. A technician fills out inspection forms in a basement with no signal. Someone's home internet drops for thirty seconds while they're submitting an important form. In all these scenarios, our app keeps working. Users might not even notice the interruption. The UI responds immediately to their actions, and synchronization happens in the background.
 
 We use TanStack Query for data fetching, but with caching completely disabled. Every API call fetches fresh data from the server. IndexedDB is our cache, and we control exactly when and how it syncs. No more stale data bugs because some cache somewhere wasn't invalidated properly.
 
@@ -90,7 +90,7 @@ Secrets are encrypted in the git repository using agenix. Each server has its ow
 
 ## Observability
 
-We set up logging, metrics, and error tracking before writing the first feature. Finding out about outages from users is embarrassing and preventable.
+We set up logging, metrics, and error tracking before writing the first feature. Every team says they will add observability later. They never do.
 
 Logs are structured JSON. Every entry includes a request ID, user ID, and organization ID. These logs ship to Grafana Loki through Promtail.
 
@@ -100,7 +100,7 @@ Metrics go to Prometheus, errors to Sentry. Dashboards and alerts exist before t
 
 ## Build order
 
-First comes the foundation: Nix configuration, Makefile, project structure, database setup. Feels like yak shaving, but a shaky foundation causes problems forever.
+First comes the foundation: Nix configuration, Makefile, project structure, database setup. It feels like yak shaving until the first time it saves you.
 
 Second, we build admin tools. A dashboard for internal use. User impersonation, which lets us log in as any user to see what they see. Seed data that creates realistic test scenarios. You need to demo to stakeholders before the product is done. You need to debug issues by experiencing the product as users do.
 

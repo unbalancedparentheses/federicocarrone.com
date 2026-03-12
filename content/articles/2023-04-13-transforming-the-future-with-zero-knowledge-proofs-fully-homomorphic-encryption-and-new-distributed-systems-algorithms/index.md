@@ -1,5 +1,5 @@
 +++
-title = "Transforming the Future with Zero-Knowledge Proofs, Fully Homomorphic Encryption and new Distributed Systems algorithms"
+title = "Zero-Knowledge Proofs and the Economics of Verification"
 slug = "transforming-the-future-with-zero-knowledge-proofs-fully-homomorphic-encryption-and-new-distributed-systems-algorithms"
 date = "2023-04-13"
 description = "The proving-verification asymmetry in zero-knowledge proofs is what makes them economically meaningful: proving is expensive, verification is cheap, and that gap changes what systems can be built without trust."
@@ -33,14 +33,6 @@ Zero Knowledge Proofs facilitate the development of an entirely new range of app
 
 Blockchains are not the only systems that benefit from these primitives. As AI-generated content begins to overshadow human-generated content on the internet, ZKPs become useful for verifying that content came from a specific model, system, or approved pipeline. "Proof of humanity" systems are already using ZKPs to verify that a human is accessing specific resources.
 
-Hardware is another area where ZKPs will make an impact. Similar to how graphics cards in the 1990s revolutionized the video game industry, zero-knowledge hardware acceleration will likely become more common as proving workloads grow.
-
-ZKPs can also be utilized to balance storage and computation securely. For instance, security cameras generate vast amounts of data. ZKPs can provide a compact proof that AI models did not detect any predefined critical information in the video, allowing the system to delete the footage and save storage space.
-
-ZKPs could also matter in national-security and infrastructure contexts. As energy production shifts from centralized power plants to distributed sources like solar panels and wind turbines, verifying the proper execution of software on their controllers becomes more important. ZKPs are one of the tools that could help secure these systems.
-
-In some industries, software systems will face growing pressure to prove they are operating correctly rather than simply asking users to trust them. Sectors such as online gaming, ad networks, and other opaque intermediaries are obvious candidates for that shift.
-
-Requirements for secure storage and processing of encrypted data will become increasingly necessary. Fully Homomorphic Encryption (FHE), a technology akin to ZKPs, will be one of the tools utilized for this purpose. FHE enables computation on encrypted data, ensuring privacy. As FHE becomes more efficient and practical, some systems will integrate it to reduce how often raw user data must be exposed.
+More broadly, some industries will face growing pressure to prove they are operating correctly rather than asking users to trust them. Online gaming, ad networks, and other opaque intermediaries are obvious candidates. Fully Homomorphic Encryption, a related primitive that enables computation on encrypted data without exposing it, will play a similar role wherever privacy constraints are binding.
 
 In the past decade, we have launched applications serving tens of millions of users. We are now focused on helping others build startups around these technologies where the technical advantage is real and the use case is concrete.

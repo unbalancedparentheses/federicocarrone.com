@@ -86,7 +86,7 @@ Most web applications assume users have constant connectivity. Ours doesn't, and
 
 The frontend stores data locally using Dexie.js, a library that wraps IndexedDB with a friendlier API. When a user makes changes, those changes save to the local database first. A sync queue tracks what needs to go to the server, and when the network becomes available, the queue drains automatically.
 
-Consider how software actually gets used. A salesperson updates CRM records on a flight with no WiFi. A technician fills out inspection forms in a basement with no signal. Someone's home internet drops for thirty seconds while they're submitting an important form. In all these scenarios, our app keeps working. Users might not even notice the interruption. The UI responds immediately to their actions, and synchronization happens in the background.
+A salesperson updates CRM records on a flight with no WiFi. A technician fills out inspection forms in a basement with no signal. Someone's home internet drops for thirty seconds while they're submitting an important form. In all these scenarios, our app keeps working. Users might not even notice the interruption. The UI responds immediately to their actions, and synchronization happens in the background.
 
 We use TanStack Query for data fetching, but with caching completely disabled. Every API call fetches fresh data from the server. IndexedDB is our cache, and we control exactly when and how it syncs. No more stale data bugs because some cache somewhere wasn't invalidated properly.
 
@@ -130,7 +130,7 @@ Secrets are encrypted in the git repository using agenix. Each server has its ow
 
 ## Observability
 
-We set up logging, metrics, and error tracking before writing the first feature. Finding out about outages from users is embarrassing and preventable.
+We set up logging, metrics, and error tracking before writing the first feature. Every team says they will add observability later. They never do.
 
 Logs are structured JSON. Every entry includes a request ID, user ID, and organization ID. These logs ship to Grafana Loki through Promtail.
 
@@ -140,7 +140,7 @@ Metrics go to Prometheus, errors to Sentry. Dashboards and alerts exist before t
 
 ## Build order
 
-First comes the foundation: Nix configuration, Makefile, project structure, database setup. Feels like yak shaving, but a shaky foundation causes problems forever.
+First comes the foundation: Nix configuration, Makefile, project structure, database setup. It feels like yak shaving until the first time it saves you.
 
 Second, we build admin tools. A dashboard for internal use. User impersonation, which lets us log in as any user to see what they see. Seed data that creates realistic test scenarios. You need to demo to stakeholders before the product is done. You need to debug issues by experiencing the product as users do.
 
@@ -2782,7 +2782,7 @@ With or without money, you will find us building.
 
 ---
 
-### Transforming the Future with Zero-Knowledge Proofs, Fully Homomorphic Encryption and new Distributed Systems algorithms
+### Zero-Knowledge Proofs and the Economics of Verification
 
 *Published: 2023-04-13*
 
@@ -2810,15 +2810,7 @@ Zero Knowledge Proofs facilitate the development of an entirely new range of app
 
 Blockchains are not the only systems that benefit from these primitives. As AI-generated content begins to overshadow human-generated content on the internet, ZKPs become useful for verifying that content came from a specific model, system, or approved pipeline. "Proof of humanity" systems are already using ZKPs to verify that a human is accessing specific resources.
 
-Hardware is another area where ZKPs will make an impact. Similar to how graphics cards in the 1990s revolutionized the video game industry, zero-knowledge hardware acceleration will likely become more common as proving workloads grow.
-
-ZKPs can also be utilized to balance storage and computation securely. For instance, security cameras generate vast amounts of data. ZKPs can provide a compact proof that AI models did not detect any predefined critical information in the video, allowing the system to delete the footage and save storage space.
-
-ZKPs could also matter in national-security and infrastructure contexts. As energy production shifts from centralized power plants to distributed sources like solar panels and wind turbines, verifying the proper execution of software on their controllers becomes more important. ZKPs are one of the tools that could help secure these systems.
-
-In some industries, software systems will face growing pressure to prove they are operating correctly rather than simply asking users to trust them. Sectors such as online gaming, ad networks, and other opaque intermediaries are obvious candidates for that shift.
-
-Requirements for secure storage and processing of encrypted data will become increasingly necessary. Fully Homomorphic Encryption (FHE), a technology akin to ZKPs, will be one of the tools utilized for this purpose. FHE enables computation on encrypted data, ensuring privacy. As FHE becomes more efficient and practical, some systems will integrate it to reduce how often raw user data must be exposed.
+More broadly, some industries will face growing pressure to prove they are operating correctly rather than asking users to trust them. Online gaming, ad networks, and other opaque intermediaries are obvious candidates. Fully Homomorphic Encryption, a related primitive that enables computation on encrypted data without exposing it, will play a similar role wherever privacy constraints are binding.
 
 In the past decade, we have launched applications serving tens of millions of users. We are now focused on helping others build startups around these technologies where the technical advantage is real and the use case is concrete.
 
