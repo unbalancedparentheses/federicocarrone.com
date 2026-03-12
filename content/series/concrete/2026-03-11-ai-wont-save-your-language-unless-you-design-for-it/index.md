@@ -8,9 +8,9 @@ keywords=["programming-languages", "ai", "llm", "concrete"]
 [extra]
 author = "Federico Carrone"
 pinned = false
-header_image = "/images/paintings/the-lacemaker.webp"
-header_image_caption = "<em>The Lacemaker</em>, Johannes Vermeer, c. 1669–1671"
-header_image_alt = "A young woman in a yellow shawl bent over her work in intense concentration, making lace with bobbins and pins"
+header_image = "/images/paintings/rain-steam-and-speed.webp"
+header_image_caption = "<em>Rain, Steam and Speed</em>, J. M. W. Turner, 1844"
+header_image_alt = "A locomotive emerging from golden rain and mist on a railway bridge, the landscape dissolving into light and atmosphere"
 +++
 
 Edgar Luque recently wrote about how [AI creates a new adoption barrier for programming languages](https://edgl.dev/blog/ai-language-adoption/). His claim is that AI coding assistants need training data, training data only exists for popular languages, and so new languages get bad AI support, which prevents adoption, which in turn prevents training data from accumulating. A self-reinforcing loop that locks in whatever is already dominant.
@@ -19,7 +19,7 @@ I think he is mostly right. But there is a blind spot in the argument, and I hav
 
 <!-- more -->
 
-## The Argument Is Correct for Most Languages
+## Luque Is Right
 
 If you are building a new general-purpose language that competes with Python, Go, or Rust on roughly the same terms, Luque's analysis is devastating. Your language has fewer libraries, fewer tutorials, fewer Stack Overflow answers, and now on top of all that the AI assistant your users rely on every day will hallucinate APIs, suggest wrong idioms, and generate code that looks right but fails to compile.
 
@@ -27,7 +27,7 @@ What makes this different from previous adoption barriers is control. A motivate
 
 The circular dependency is real, and for the general case I think Luque is right that it will slow down language adoption significantly.
 
-## The Blind Spot: Languages Built for Machines
+## The Blind Spot
 
 The part that has been stuck in my head is an assumption that runs through Luque's entire argument: that languages are passive consumers of AI support. A language exists, people write code in it, that code becomes training data, and then AI tools either work well with it or they fail. The language itself has no say.
 
@@ -41,7 +41,7 @@ A language that eliminates tacit knowledge by design changes things. When everyt
 
 That is the bet behind [Concrete](https://github.com/unbalancedparentheses/concrete2).
 
-## Why Concrete Inverts the Relationship
+## What Concrete Does Differently
 
 The edgl.dev post mentions machine-readable language specifications as one potential solution, but Concrete goes further than a spec document. I tried to make every design choice point in the same direction: minimize ambiguity, maximize what a tool can figure out just by reading the code.
 
@@ -61,7 +61,7 @@ I want to be honest about something: I did not design these features specificall
 
 This extends to tooling too. Luque mentions the Language Server Protocol as a partial workaround for the training data gap, and he is right that LSP helps, but he treats it generically. For a language like Concrete, with an LL(1) grammar and a fully explicit type system, the language server can provide AI tools with far richer information than any LSP implementation for Python or C++ can manage. The simpler the language, the better the tooling, and better tooling closes the training data gap further.
 
-## The Real Bottleneck Shifts
+## Reasoning Over Recall
 
 Luque frames the bottleneck as the amount of training data that exists for a given language. That is the right frame for languages where the LLM works by recombining patterns. When it generates Python, it is mostly replaying idioms it has seen across millions of files, and it needs that exposure to do it well.
 
@@ -71,7 +71,7 @@ So the bottleneck moves from "how much code exists in this language" to "how wel
 
 Luque also proposes synthetic training data as a workaround, generating idiomatic code from grammars, but then rightly notes that synthetic code is "not the same as real-world code." For Python, that objection holds because there are ten valid ways to write the same thing and synthetic samples will teach the wrong style half the time. For Concrete, I think the objection dissolves. When there is one way to do things, one error model, and one effect system, synthetic code samples end up looking almost identical to what a programmer would write. The gap between "generated from the grammar" and "written by hand" shrinks when the language leaves little room for stylistic variation.
 
-## The Compiler as Safety Net
+## When the LLM Gets It Wrong
 
 The LLM will get things wrong. That part is not going to change anytime soon. The question that matters is what happens when it does.
 
@@ -83,7 +83,7 @@ What this means in practice is that the right question stops being "how often do
 
 And this is only the first layer. Concrete is written in Lean 4 and its core calculus is formalized and proven sound. That means the compiler is not just catching mistakes by pattern, it is enforcing guarantees that have been mechanically verified. As the volume of machine-generated code grows, tests and human review will fall further behind. I think formal verification is the only approach that actually scales, and I think tools like Lean 4 are going to become something like 100x more important in the next decade. The demand for verifiable software will grow in direct proportion to how much code machines produce.
 
-## The General Case and the Exception
+## The Wall and the Door
 
 Luque is right about the general case. Most new languages will struggle against the AI training data loop. If you try to compete with Python on convenience or with Rust on ecosystem, you will lose, because the incumbents have better AI support and that advantage compounds.
 
