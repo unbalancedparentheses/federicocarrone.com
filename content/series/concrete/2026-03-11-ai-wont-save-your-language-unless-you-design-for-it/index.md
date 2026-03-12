@@ -27,7 +27,7 @@ Luque assumes that languages are passive consumers of AI support. But what if a 
 
 Established languages carry enormous amounts of tacit knowledge: idioms, conventions, workarounds, and unwritten rules that live only in the collective practice of millions of developers. Think about Python's `for/else` and the fact that most experienced developers avoid it entirely, or Go's error handling conventions that are nowhere in the language spec, or the subtle difference in Rust between when you should use `unwrap` and when you should propagate with `?`. An LLM needs a massive corpus precisely because it needs to soak up all of this unwritten knowledge through sheer exposure. As I wrote in [Legibility Kills What It Measures](/series/les-circuits-longs/legibility-kills-what-it-measures/), Michael Polanyi called this the tacit dimension: "we know more than we can tell." The bigger a language's tacit dimension, the more training data you need before an AI can navigate it.
 
-A language that strips out enough tacit knowledge changes the loop. When more of what matters is already in the grammar, the types, and the effect signatures, the specification carries much more of the burden. That is the bet behind [Concrete](https://github.com/unbalancedparentheses/concrete2).
+A language that strips out enough tacit knowledge changes the loop. When more of what matters is already in the grammar, the types, and the capability annotations, the specification carries much more of the burden. That is the bet behind [Concrete](https://github.com/unbalancedparentheses/concrete2).
 
 ## What Concrete Does Differently
 
@@ -43,13 +43,13 @@ Every design choice points in the same direction: minimize ambiguity, maximize w
 
 **One way to do things.** No closures and lambdas competing for the same job, no exceptions and result types overlapping, no five different iteration styles. `Result<T, E>` with `?` propagation, and nothing else. Less surface area means fewer opportunities to pick the wrong approach.
 
-Rust is the closest existing language to this list, which is exactly why it is the right comparison. But Rust still carries a large tacit layer around the core language: implicit destructors via `Drop` that run at scope exit, no effect system, operator overloading through traits, lifetime elision rules, `Deref` coercions, macro-heavy APIs, and ecosystem conventions around async, error handling, and trait patterns. Rust reduced tacit knowledge compared to C++, but a substantial amount still lives in practice rather than in the spec. Concrete pushes further in the same direction.
+Rust is the closest existing language to this list, which is exactly why it is the right comparison. But Rust still carries a large tacit layer around the core language: implicit destructors via `Drop` that run at scope exit, no capability system, operator overloading through traits, lifetime elision rules, `Deref` coercions, macro-heavy APIs, and ecosystem conventions around async, error handling, and trait patterns. Rust reduced tacit knowledge compared to C++, but a substantial amount still lives in practice rather than in the spec. Concrete pushes further in the same direction.
 
 None of these features were designed for AI. I designed them because I think they make a better language for humans. They make behavior easier to see, APIs easier to review, and bugs easier to catch before runtime. Those same properties also make the language easier for a machine to generate correctly.
 
 ## Why This Changes the AI Problem
 
-When an LLM generates Python, it leans heavily on patterns absorbed from millions of files. It has to, because no specification captures how experienced Python developers actually write Python. A language whose grammar fits in a few pages and whose type and effect system encodes most of the rules changes the economics. You can paste the entire language spec into a context window. The model does not need to have seen a million Concrete programs to know what is legal; it can read the rules and apply them.
+When an LLM generates Python, it leans heavily on patterns absorbed from millions of files. It has to, because no specification captures how experienced Python developers actually write Python. A language whose grammar fits in a few pages and whose type and capability system encodes most of the rules changes the economics. You can paste the entire language spec into a context window. The model does not need to have seen a million Concrete programs to know what is legal; it can read the rules and apply them.
 
 That matters more now than it would have three years ago. Context windows are long enough to hold a full language spec alongside the code being generated. Tool use lets the model call the compiler mid-generation and read the errors back. Iterative repair workflows are standard. All of these trends help every language, but they help a small, explicit language disproportionately, because the spec fits in context and the compiler errors are precise enough to actually drive the fix loop.
 
@@ -59,7 +59,7 @@ The bottleneck shifts from "how much code exists in this language" to "how much 
 
 In Python or JavaScript, many wrong programs still make it past generation and into execution. The LLM generates a function that forgets to close a file handle, or swallows an exception, or mutates shared state in a way that only breaks under concurrency. The bug surfaces later, often outside the moment when the code was written.
 
-In Concrete, the compiler catches it. Forgot to consume a linear value? Compile error. Called a function that does I/O inside a pure context? Compile error. Used a value after it was moved? Compile error. The error messages tell the LLM exactly what to fix.
+In Concrete, the compiler catches it. Forgot to consume a linear value? Compile error. Called a function that does I/O without the right capability? Compile error. Used a value after it was moved? Compile error. The error messages tell the LLM exactly what to fix.
 
 The useful question is not just whether the LLM gets it right on the first try. It is whether the generate-check-fix loop converges quickly. Precise compiler errors help. Silent runtime failures do not.
 
