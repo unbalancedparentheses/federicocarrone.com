@@ -27,7 +27,7 @@ Luque assumes that languages are passive consumers of AI support. But what if a 
 
 Established languages carry enormous amounts of tacit knowledge: idioms, conventions, workarounds, and unwritten rules that live only in the collective practice of millions of developers. Think about Python's `for/else` and the fact that most experienced developers avoid it entirely, or Go's error handling conventions that are nowhere in the language spec, or the subtle difference in Rust between when you should use `unwrap` and when you should propagate with `?`. An LLM needs a massive corpus precisely because it needs to soak up all of this unwritten knowledge through sheer exposure. As I wrote in [Legibility Kills What It Measures](/series/les-circuits-longs/legibility-kills-what-it-measures/), Michael Polanyi called this the tacit dimension: "we know more than we can tell." The bigger a language's tacit dimension, the more training data you need before an AI can navigate it.
 
-A language that eliminates tacit knowledge by design breaks the loop. When everything that matters is already in the grammar, the types, and the effect signatures, the specification *is* the knowledge. That is the bet behind [Concrete](https://github.com/unbalancedparentheses/concrete2).
+A language that strips out enough tacit knowledge changes the loop. When more of what matters is already in the grammar, the types, and the effect signatures, the specification carries much more of the burden. That is the bet behind [Concrete](https://github.com/unbalancedparentheses/concrete2).
 
 ## What Concrete Does Differently
 
@@ -49,20 +49,20 @@ None of these features were designed for AI. I designed them because I think the
 
 When an LLM generates Python, it is mostly replaying idioms it has seen across millions of files. A language with explicit control flow, explicit effects, and a grammar that fits in a few pages asks something different from the model. The model has to follow the rules of the language more directly instead of leaning so heavily on recalled conventions. Recent progress in tool use, long context, and iterative repair all points in that direction.
 
-The bottleneck shifts from "how much code exists in this language" to "how much of the language can be recovered from the spec and the compiler." New languages will lose if the contest is raw corpus size. They have a better chance if the contest is whether a model can generate valid code from explicit rules.
+The bottleneck shifts from "how much code exists in this language" to "how much of the language can be recovered from the spec and the compiler." New languages will lose if the contest is raw corpus size. They can still compete if the contest is whether a model can generate valid code from explicit rules.
 
 ## Errors Have To Be Legible
 
-In Python or JavaScript, wrong code runs silently. The LLM generates a function that forgets to close a file handle, or swallows an exception, or mutates shared state in a way that only breaks under concurrency. The bug surfaces in production.
+In Python or JavaScript, many wrong programs still make it past generation and into execution. The LLM generates a function that forgets to close a file handle, or swallows an exception, or mutates shared state in a way that only breaks under concurrency. The bug surfaces later, often outside the moment when the code was written.
 
 In Concrete, the compiler catches it. Forgot to consume a linear value? Compile error. Called a function that does I/O inside a pure context? Compile error. Used a value after it was moved? Compile error. The error messages tell the LLM exactly what to fix.
 
 The useful question is not just whether the LLM gets it right on the first try. It is whether the generate-check-fix loop converges quickly. Precise compiler errors help. Silent runtime failures do not.
 
-Concrete goes further. It is written in Lean 4 and its core calculus is formalized and proven sound. As the volume of machine-generated code grows, tests and human review will fall further behind. Formal verification is the only approach that actually scales.
+Concrete goes further. It is written in Lean 4 and its core calculus is formalized and proven sound. As the volume of machine-generated code grows, tests and human review will fall further behind. If you want strong correctness guarantees at that scale, formal verification is the endgame.
 
 ## What Follows From This
 
 Luque suggests that new languages can survive by retreating to niches where AI matters less. Concrete's position is the opposite: target a world where AI matters *more*, where most code is machine-generated, and build the language so it works with that reality instead of hiding from it.
 
-The AI adoption barrier is real. For most new languages, it makes adoption harder in a way they cannot easily fix. My view is that languages designed for machine generation and machine verification can turn that pressure into an advantage. That is the case I am making for Concrete.
+The AI adoption barrier is real. For most new languages, it makes adoption harder in a way they cannot easily fix. My view is that languages designed for machine generation and machine verification can compete on a different axis entirely. That is the case I am making for Concrete.
