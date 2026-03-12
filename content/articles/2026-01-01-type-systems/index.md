@@ -36,7 +36,7 @@ Concepts are organized into tiers:
 
 You don't need to read linearly. Jump to what interests you. But concepts build on each other: if GADTs confuse you, make sure you understand [ADTs](#algebraic-data-types) first.
 
-# Tier 1: Foundational
+## Tier 1: Foundational
 
 Every modern statically-typed language supports them. If you use a typed language, you're already using these. 
 
@@ -329,7 +329,7 @@ The downside: subtyping complicates type inference and introduces variance quest
 
 ---
 
-# Tier 2: Mainstream Advanced
+## Tier 2: Mainstream Advanced
 
 These features appear in modern production languages but require more sophistication to use well. They're essential for library authors and for writing highly generic code.
 
@@ -845,7 +845,7 @@ Rank-N types are rare outside Haskell. Most languages don't support them, and yo
 
 ---
 
-# Tier 3: Serious Complexity
+## Tier 3: Serious Complexity
 
 These features require significant learning investment but let you write abstractions impossible in simpler type systems. They're common in functional programming languages and increasingly appearing in mainstream languages.
 
@@ -1188,7 +1188,7 @@ F* sits on the boundary—it has both refinement types (SMT-backed) and full dep
 
 ---
 
-# Tier 4: Research Level
+## Tier 4: Research Level
 
 These concepts are primarily found in research languages and proof assistants. They provide the strongest guarantees but require significant expertise. Understanding them helps even if you never use them directly.
 
@@ -1712,7 +1712,7 @@ Modern dependently typed languages live near the CoC corner, with various additi
 
 ---
 
-# Tier 5: Cutting Edge Research
+## Tier 5: Cutting Edge Research
 
 These concepts are at the research frontier. They haven't reached mainstream languages yet, but they influence future designs. Brief coverage for completeness:
 
@@ -1746,7 +1746,7 @@ dup [x] = (x, x)
 
 ---
 
-# Practical Concepts
+## Practical Concepts
 
 A few concepts that don't fit the tier structure but are practically important:
 
@@ -1861,7 +1861,7 @@ greet { name: "Lovelace", title: "Countess", birth: 1815 }
 
 ---
 
-# Languages Compared
+## Languages Compared
 
 Rather than ranking languages linearly, this section maps popular languages across the taxonomy axes. Real languages are bundles of trade-offs.
 
@@ -2053,7 +2053,7 @@ Best for: Formal verification, mathematics formalization, critical systems requi
 
 ---
 
-# Synthesis
+## Synthesis
 
 ## What Makes Type Systems Hard
 
@@ -2284,7 +2284,7 @@ The best investment is understanding the *ideas* over the syntax. Once you grok 
 
 ---
 
-# Appendix: Type System Taxonomy
+## Appendix: Type System Taxonomy
 
 This appendix provides a reference taxonomy of type system dimensions. These concepts are useful for understanding how languages differ, but aren't prerequisites for the main content.
 
@@ -2498,7 +2498,7 @@ In dynamic languages, types exist and are checked, just at runtime rather than c
 Values carry type tags at runtime. Operations check these tags before executing:
 
 ```python
-# Python: types checked at runtime
+## Python: types checked at runtime
 def add(a, b):
     return a + b
 
@@ -2563,14 +2563,14 @@ This enables incremental adoption:
 When a type error occurs at a boundary, who's at fault? **Blame tracking** attributes errors to the untyped side of the boundary. If typed code calls untyped code and gets a wrong type back, blame falls on the untyped code.
 
 ```python
-# Python with type hints
+## Python with type hints
 def typed_function(x: int) -> int:
     return x + 1
 
 def untyped_function(y):
     return "not an int"  # Bug here
 
-# At runtime, the error is blamed on untyped_function
+## At runtime, the error is blamed on untyped_function
 result: int = untyped_function(5)  # Runtime TypeError
 ```
 

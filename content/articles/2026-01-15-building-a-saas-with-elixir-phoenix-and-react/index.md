@@ -54,7 +54,7 @@ We use TanStack Query for data fetching, but with caching completely disabled. E
 
 PostgreSQL. UUIDs as primary keys instead of auto-incrementing integers. This makes enumeration attacks much harder, because an attacker can't simply guess that `/users/124` follows `/users/123`, though it does not replace proper authorization checks. UUIDs also let us generate identifiers on the client before the record exists in the database.
 
-For multi-tenancy, we use row-level isolation. Every table that holds customer data includes an `org_id` column, and every query filters by it. The alternative is giving each tenant their own database schema. That provides stronger isolation, but migrations have to run once per tenant, connection pools multiply, and cross-tenant queries for admin purposes become complicated. Row-level isolation is simpler and scales well for most SaaS applications.
+For multi-tenancy, we use application-enforced tenant isolation. Every table that holds customer data includes an `org_id` column, and every query filters by it. If you want the database to enforce that boundary too, PostgreSQL row-level security is the next step. The alternative is giving each tenant their own database schema. That provides stronger isolation, but migrations have to run once per tenant, connection pools multiply, and cross-tenant queries for admin purposes become complicated. The `org_id` approach is simpler and scales well for most SaaS applications, as long as you're disciplined about enforcing it everywhere.
 
 We also have a strict rule: no random data in tests. We don't use Faker. Every test uses explicit, predictable inputs. When a test fails, it fails the same way every time you run it. You can debug it, reproduce it, and fix it. Random test data causes tests that fail one time in twenty for reasons nobody can reproduce.
 
@@ -66,7 +66,7 @@ We use JWT tokens with a two-token system. The access token is short-lived, expi
 
 Because refresh tokens live in the database, we can revoke them instantly. When a user clicks "log out of all devices," it actually works. We delete their refresh tokens, and within 15 minutes every session everywhere is invalidated.
 
-Both tokens live in httpOnly cookies rather than localStorage. JavaScript cannot read httpOnly cookies, which means an XSS vulnerability cannot steal the tokens. Most tutorials store JWTs in localStorage because it's simpler, but it leaves users vulnerable to script injection.
+Both tokens live in httpOnly cookies rather than localStorage. JavaScript cannot read httpOnly cookies, which means an XSS vulnerability cannot simply exfiltrate the tokens the way it can from localStorage. But cookies change the threat model rather than eliminating it: you still need `SameSite` settings and CSRF protection or strict origin checks on sensitive endpoints. Most tutorials store JWTs in localStorage because it's simpler, but it leaves users vulnerable to script injection.
 
 Password hashing uses Argon2, OWASP's current recommendation over bcrypt.
 
