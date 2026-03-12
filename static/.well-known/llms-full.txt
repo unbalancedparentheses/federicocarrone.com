@@ -2861,11 +2861,11 @@ The part that has been stuck in my head is an assumption that runs through Luque
 
 But what if a language is designed so that machines can reason about it *better* than they reason about established languages? What if the training data bottleneck shrinks because the language is simple and explicit enough that an LLM can work from the specification alone, instead of needing to absorb a million idioms from a million repositories?
 
-I think there is something deeper going on here. Established languages carry enormous amounts of tacit knowledge: idioms, conventions, workarounds, and unwritten rules that "everyone knows" but that live only in the collective practice of millions of developers. Think about Python's `for/else` and the fact that most experienced developers avoid it entirely, or Go's error handling conventions that are nowhere in the language spec, or the subtle difference in Rust between when you should use `unwrap` and when you should propagate with `?`. The features themselves are documented, but knowing when to reach for them and when to avoid them lives in the corpus. An LLM needs that massive corpus precisely because it needs to soak up all of this unwritten knowledge through sheer exposure.
+There is a reason the bottleneck exists in the first place. Established languages carry enormous amounts of tacit knowledge: idioms, conventions, workarounds, and unwritten rules that "everyone knows" but that live only in the collective practice of millions of developers. Think about Python's `for/else` and the fact that most experienced developers avoid it entirely, or Go's error handling conventions that are nowhere in the language spec, or the subtle difference in Rust between when you should use `unwrap` and when you should propagate with `?`. The features themselves are documented, but knowing when to reach for them and when to avoid them lives in the corpus. An LLM needs that massive corpus precisely because it needs to soak up all of this unwritten knowledge through sheer exposure.
 
 As I wrote in [Legibility Kills What It Measures](/series/les-circuits-longs/legibility-kills-what-it-measures/), Michael Polanyi called this the tacit dimension: "we know more than we can tell." Programming languages have their own tacit dimension, and the bigger it gets, the more training data you need before an AI can navigate it.
 
-A language that eliminates tacit knowledge by design changes things. When everything that matters is already in the grammar, the types, and the effect signatures, there is nothing left to absorb through osmosis. The specification *is* the knowledge, rather than a pale summary of what the real knowledge looks like in the wild.
+A language that eliminates tacit knowledge by design breaks the loop. When everything that matters is already in the grammar, the types, and the effect signatures, there is nothing left to absorb through osmosis. The specification *is* the knowledge, rather than a pale summary of what the real knowledge looks like in the wild.
 
 That is the bet behind [Concrete](https://github.com/unbalancedparentheses/concrete2).
 
@@ -2885,7 +2885,7 @@ The edgl.dev post mentions machine-readable language specifications as one poten
 
 **Explicit errors.** `Result<T, E>` with `?` propagation, and no invisible exception paths. The error flow is always visible.
 
-I want to be honest about something: I did not design these features specifically for AI. I designed them because I think they make a better language for humans. Explicit is better than implicit, simple is better than complex, and one obvious way to do something is better than five clever ways. But it turns out that the same properties that make a language easier for a human to audit also make it easier for a machine to generate correctly. That convergence is what makes me think Concrete is on the right side of this particular shift.
+None of these features were designed for AI. I designed them because I think they make a better language for humans. Explicit is better than implicit, simple is better than complex, and one obvious way to do something is better than five clever ways. It just happens that the same properties that make a language easier for a human to audit also make it easier for a machine to generate correctly.
 
 This extends to tooling too. Luque mentions the Language Server Protocol as a partial workaround for the training data gap, and he is right that LSP helps, but he treats it generically. For a language like Concrete, with an LL(1) grammar and a fully explicit type system, the language server can provide AI tools with far richer information than any LSP implementation for Python or C++ can manage. The simpler the language, the better the tooling, and better tooling closes the training data gap further.
 
@@ -2901,15 +2901,15 @@ Luque also proposes synthetic training data as a workaround, generating idiomati
 
 ## When the LLM Gets It Wrong
 
-The LLM will get things wrong. That part is not going to change anytime soon. The question that matters is what happens when it does.
+The LLM will get things wrong. That part is not going to change anytime soon. So what happens when it does?
 
 In Python or JavaScript, wrong code runs silently. The LLM generates a function that forgets to close a file handle, or swallows an exception, or mutates shared state in a way that only breaks under concurrency. The code passes tests and ships. The bug surfaces in production, and nobody connects it back to the generated code.
 
 In Concrete, the compiler catches it. Forgot to consume a linear value? Compile error. Called a function that does I/O inside a pure context? Compile error. Used a value after it was moved? Compile error. The error messages point at the problem because the language tracks these properties in the type system, and they tell the LLM exactly what to fix.
 
-What this means in practice is that the right question stops being "how often does the LLM get it right on the first try" and becomes "how fast does the generate-check-fix loop converge." A language with precise compiler errors makes that loop tight. A language with silent failures and vague runtime errors lets mistakes sail through.
+The right question stops being "how often does the LLM get it right on the first try" and becomes "how fast does the generate-check-fix loop converge." A language with precise compiler errors makes that loop tight. A language with silent failures and vague runtime errors lets mistakes sail through.
 
-And this is only the first layer. Concrete is written in Lean 4 and its core calculus is formalized and proven sound. That means the compiler is not just catching mistakes by pattern, it is enforcing guarantees that have been mechanically verified. As the volume of machine-generated code grows, tests and human review will fall further behind. I think formal verification is the only approach that actually scales, and I think tools like Lean 4 are going to become something like 100x more important in the next decade. The demand for verifiable software will grow in direct proportion to how much code machines produce.
+Concrete goes further than that. It is written in Lean 4 and its core calculus is formalized and proven sound. That means the compiler is not just catching mistakes by pattern, it is enforcing guarantees that have been mechanically verified. As the volume of machine-generated code grows, tests and human review will fall further behind. I think formal verification is the only approach that actually scales, and I think tools like Lean 4 are going to become something like 100x more important in the next decade. The demand for verifiable software will grow in direct proportion to how much code machines produce.
 
 ## The Wall and the Door
 
