@@ -57,7 +57,7 @@ Ethereum already functions as an alternative financial rail. Multiple independen
 
 ## Conclusion
 
-Ethereum converts core financial frictions into software functions, and that changes the economics of building and operating financial services. Talent and capital shift from maintaining internal infrastructure to building products. Firms that adopt Ethereum early will operate at lower cost and move faster than competitors still running on legacy systems.
+Ethereum converts core financial frictions into software functions, and that changes the economics of building and operating financial services. Institutions become lighter and more focused. Firms that adopt Ethereum early will operate at lower cost and gain a head start against competitors still running on legacy systems.
 
 Technological transitions begin in niches where incumbents do not meet demand. As systems mature, costs fall and broader adoption becomes feasible. Ethereum followed this path. It began with internet native communities, expanded across emerging markets where users lacked reliable financial tools, and is now positioned to upgrade mainstream markets by making financial companies easier to create and operate.
 

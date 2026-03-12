@@ -65,7 +65,7 @@ Several areas of financial activity are migrating to blockchain based systems, i
 
 Plenty can still go wrong. Regulatory uncertainty, operational risk and rough user experience all constrain adoption. Scaling throughput without giving up decentralization remains an open engineering problem. Software vulnerabilities and governance failures have already caused real losses and will cause more.
 
-But the early results are hard to dismiss. Parts of financial intermediation are already running at lower cost and with more transparency than existing systems. Whether that continues depends as much on how regulators and incumbents respond as on the technology itself.  
+Early evidence suggests that parts of financial intermediation can run at lower cost and with more transparency than existing systems. Whether that continues depends as much on how regulators and incumbents respond as on the technology itself.  
 
 ## Artificial Intelligence and Coordination  
 
