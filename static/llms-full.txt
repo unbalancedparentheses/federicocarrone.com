@@ -2838,13 +2838,13 @@ But there is a blind spot in the argument.
 
 <!-- more -->
 
-## The Blind Spot
+## Where I Think Luque Is Wrong
 
-Luque assumes that languages are passive consumers of AI support. But what if a language is designed so that machines can reason about it *better* than they reason about established languages, because it is simple and explicit enough that an LLM can work from the specification alone?
+Luque assumes that languages are passive consumers of AI support. But what if a language is designed so that machines can reason about it *better* than they reason about established languages, because it is simple and explicit enough that an LLM can work largely from the specification?
 
 Established languages carry enormous amounts of tacit knowledge: idioms, conventions, workarounds, and unwritten rules that live only in the collective practice of millions of developers. Think about Python's `for/else` and the fact that most experienced developers avoid it entirely, or Go's error handling conventions that are nowhere in the language spec, or the subtle difference in Rust between when you should use `unwrap` and when you should propagate with `?`. An LLM needs a massive corpus precisely because it needs to soak up all of this unwritten knowledge through sheer exposure. As I wrote in [Legibility Kills What It Measures](/series/les-circuits-longs/legibility-kills-what-it-measures/), Michael Polanyi called this the tacit dimension: "we know more than we can tell." The bigger a language's tacit dimension, the more training data you need before an AI can navigate it.
 
-A language that eliminates tacit knowledge by design breaks the loop. When everything that matters is already in the grammar, the types, and the effect signatures, the specification *is* the knowledge. That is the bet behind [Concrete](https://github.com/unbalancedparentheses/concrete2).
+A language that strips out enough tacit knowledge changes the loop. When more of what matters is already in the grammar, the types, and the capability annotations, the specification carries much more of the burden. That is the bet behind [Concrete](https://github.com/unbalancedparentheses/concrete2).
 
 ## What Concrete Does Differently
 
@@ -2860,29 +2860,33 @@ Every design choice points in the same direction: minimize ambiguity, maximize w
 
 **One way to do things.** No closures and lambdas competing for the same job, no exceptions and result types overlapping, no five different iteration styles. `Result<T, E>` with `?` propagation, and nothing else. Less surface area means fewer opportunities to pick the wrong approach.
 
-None of these features were designed for AI. I designed them because I think they make a better language for humans. Explicit is better than implicit, simple is better than complex, and one obvious way to do something is better than five clever ways. It just happens that the same properties that make a language easier for a human to audit also make it easier for a machine to generate correctly.
+Rust is the closest existing language to this list, which is exactly why it is the right comparison. But Rust still carries a large tacit layer around the core language: implicit destructors via `Drop` that run at scope exit, no capability system, operator overloading through traits, lifetime elision rules, `Deref` coercions, macro-heavy APIs, and ecosystem conventions around async, error handling, and trait patterns. Rust reduced tacit knowledge compared to C++, but a substantial amount still lives in practice rather than in the spec. Concrete pushes further in the same direction.
 
-## Reasoning Over Recall
+None of these features were designed for AI. I designed them because I think they make a better language for humans. They make behavior easier to see, APIs easier to review, and bugs easier to catch before runtime. Those same properties also make the language easier for a machine to generate correctly.
 
-When an LLM generates Python, it is mostly replaying idioms it has seen across millions of files. A language with explicit control flow, explicit effects, and a grammar that fits in a few pages asks something different from the model. It asks for reasoning instead of recall. LLMs are getting better at reasoning faster than they are getting better at memorizing idioms. Chain-of-thought, tool use, long-context models, all push in the direction of reasoning over pattern-matching.
+## Why This Changes the AI Problem
 
-The bottleneck moves from "how much code exists in this language" to "how well does the language design match what the machine is actually good at." Competing on corpus size is a game that new languages will always lose. Competing on how naturally the language maps to the machine's strengths is a different game, and one where a new language can win.
+When an LLM generates Python, it leans heavily on patterns absorbed from millions of files. It has to, because no specification captures how experienced Python developers actually write Python. A language whose grammar fits in a few pages and whose type and capability system encodes most of the rules changes the economics. You can paste the entire language spec into a context window. The model does not need to have seen a million Concrete programs to know what is legal; it can read the rules and apply them.
 
-## When the LLM Gets It Wrong
+That matters more now than it would have three years ago. Context windows are long enough to hold a full language spec alongside the code being generated. Tool use lets the model call the compiler mid-generation and read the errors back. Iterative repair workflows are standard. All of these trends help every language, but they help a small, explicit language disproportionately, because the spec fits in context and the compiler errors are precise enough to actually drive the fix loop.
 
-In Python or JavaScript, wrong code runs silently. The LLM generates a function that forgets to close a file handle, or swallows an exception, or mutates shared state in a way that only breaks under concurrency. The bug surfaces in production.
+The bottleneck shifts from "how much code exists in this language" to "how much of the language can be recovered from the spec and the compiler." New languages will lose if the contest is raw corpus size. They can still compete if the contest is whether a model can generate valid code from explicit rules.
 
-In Concrete, the compiler catches it. Forgot to consume a linear value? Compile error. Called a function that does I/O inside a pure context? Compile error. Used a value after it was moved? Compile error. The error messages tell the LLM exactly what to fix.
+## Errors Have To Be Legible
 
-The right question stops being "how often does the LLM get it right on the first try" and becomes "how fast does the generate-check-fix loop converge." A language with precise compiler errors makes that loop tight. A language with silent failures lets mistakes sail through.
+In Python or JavaScript, many wrong programs still make it past generation and into execution. The LLM generates a function that forgets to close a file handle, or swallows an exception, or mutates shared state in a way that only breaks under concurrency. The bug surfaces later, often outside the moment when the code was written.
 
-Concrete goes further. It is written in Lean 4 and its core calculus is formalized and proven sound. As the volume of machine-generated code grows, tests and human review will fall further behind. Formal verification is the only approach that actually scales.
+In Concrete, the compiler catches it. Forgot to consume a linear value? Compile error. Called a function that does I/O without the right capability? Compile error. Used a value after it was moved? Compile error. The error messages tell the LLM exactly what to fix.
 
-## The Wall and the Door
+The useful question is not just whether the LLM gets it right on the first try. It is whether the generate-check-fix loop converges quickly. Precise compiler errors help. Silent runtime failures do not.
+
+Concrete goes further. It is written in Lean 4 and its core calculus is formalized and proven sound. As the volume of machine-generated code grows, tests and human review will fall further behind. If you want strong correctness guarantees at that scale, formal verification is the endgame.
+
+## What Follows From This
 
 Luque suggests that new languages can survive by retreating to niches where AI matters less. Concrete's position is the opposite: target a world where AI matters *more*, where most code is machine-generated, and build the language so it works with that reality instead of hiding from it.
 
-The AI adoption barrier is real. For most new languages, it is a wall. For languages designed so that machines can write them, read them, and verify them, it is a door. I am building Concrete to walk through it.
+The AI adoption barrier is real. For most new languages, it makes adoption harder in a way they cannot easily fix. My view is that languages designed for machine generation and machine verification can compete on a different axis entirely. That is the case I am making for Concrete.
 
 ---
 
