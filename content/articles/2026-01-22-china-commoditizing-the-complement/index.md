@@ -39,9 +39,6 @@ The West still has one advantage that is hard to replicate: it is where most of 
 
 None of these constraints cancel out the commodity play. But they mean the race is closer than either side assumes, and the outcome is far from settled.
 
-I believe that:
+China stays strong in atoms because it already has the scale advantage. The West still leads in areas that require deep institutions and long accumulated competence, frontier research and high trust services in particular. But AI compresses the services premium by making a large portion of cognition cheap and replicable. That is why open models matter. They attack the margin structure of the thinking economy.
 
-1. China stays strong in atoms because it already has the scale advantage.
-2. The West still leads in many areas that require deep institutions and long accumulated competence, including parts of frontier research and high trust services.
-3. But AI compresses the services premium by making a large portion of cognition cheap and replicable. That is why open models matter. They are a weapon that attacks the margin structure of the thinking economy.
-4. If you sell intelligence, this is bad news. If you own distribution, hardware, data, or a workflow people cannot easily leave, you survive. If you own atoms and you get thinking for free, you get a scary combination. Scary for the West, because it means the services premium that sustained economic leadership for decades can be undercut by a player with industrial dominance and access to the same cognitive tools.
+If you sell intelligence, this is bad news. If you own distribution, hardware, data, or a workflow people cannot easily leave, you survive. If you own atoms and you get thinking for free, you get a scary combination, because the services premium that sustained Western economic leadership for decades can be undercut by a player with industrial dominance and access to the same cognitive tools.

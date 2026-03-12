@@ -19,21 +19,13 @@ Modern economic systems rest on two foundations: tools that expand productive ca
 
 ## Technology, Culture and Institutional Design  
 
-In most species, behavior is shaped by biology and fixed through genetic inheritance. Humans diverged by inventing technologies that alter their environment more rapidly than biological evolution can adapt to it. Fire, agriculture, medicine and computing enabled a physically vulnerable species to extend its productive frontiers.  
-
-Equally significant was the emergence of institutions that facilitated cooperation beyond small groups. Human societies are organized not through inherited instinct but through constructed systems of norms, laws and symbolic abstractions that can be revised in response to changing conditions. Cultural evolution permits continuous redesign and operates on a faster timescale than genetic change.  
-
-This dual process, technological augmentation and institutional invention, generated compounding effects. Tools expanded individual capacity and institutions aggregated that capacity into collective action. Property rights, contracts, markets and corporate entities emerged as mechanisms to coordinate behavior at scale by defining entitlements and aligning incentives.  
+Humans build two kinds of things: tools that expand what individuals can do, and institutions that coordinate what groups can do together. Fire, agriculture, medicine and computing are tools. Property rights, contracts, markets and corporate structures are institutions. The two feed each other. Tools expand capacity, institutions channel it into collective action, and the combination compounds over time.  
 
 ## Property Rights and Markets as Social Technologies  
 
-Economic development depends not only on productive capability but on credible commitments. Individuals and firms invest when they can expect to benefit from their efforts and be protected from arbitrary interference. Property rights provide that assurance by specifying ownership, use and exclusion. Markets, layered on top of these rights, coordinate production and exchange by allocating resources through price signals.  
+People invest when they believe they will keep what they earn. Property rights give that assurance by specifying who owns what, who can use it, and who is excluded. Markets sit on top of these rights and coordinate production through prices. None of this is natural. It is all engineered through law and political settlement.
 
-These arrangements are often treated as natural features of economic life. They are engineered agreements constructed through law and political settlement. Their value lies in enabling investment, specialization and trade under uncertainty. Prices, money and contracts compress information about scarcity, preferences and risk, enabling production to be coordinated across large populations without centralized direction.  
-
-The global expansion of trade in the twentieth century reflected these institutional foundations. Specialization increased productivity and interdependence reduced conflict by raising the cost of disruption. Innovations such as neutral jurisdictions and corporate structures enabled strangers to transact under shared rules. Legal entities functioned as containers that allowed participants from different regulatory environments to collaborate.  
-
-This infrastructure, whether admired or criticized, underwrote the international economic order of the late twentieth century.  
+Prices, money and contracts compress information about scarcity and risk so that strangers can trade without needing to trust each other or answer to a central planner. The global expansion of trade in the twentieth century ran on this machinery: neutral jurisdictions, corporate structures, and legal containers that let participants from different regulatory environments collaborate. Whatever you think of it, this infrastructure underwrote the international economic order of the late twentieth century.  
 
 ## The Missing Architecture of Digital Ownership  
 
@@ -71,9 +63,9 @@ Compare that to countries like Argentina, where interoperability between banks a
 
 Several areas of financial activity are migrating to blockchain based systems, including remittances, trade finance and private credit. Others, such as corporate debt markets, remain fragmented and costly but exhibit characteristics that may make them suitable for digital reconstruction on top of Ethereum.  
 
-Significant obstacles remain. Regulatory uncertainty, operational risk and user experience challenges constrain adoption. Scaling transaction throughput without compromising decentralization is an engineering problem that has not been solved conclusively. Software vulnerabilities and governance failures present meaningful risk.  
+Plenty can still go wrong. Regulatory uncertainty, operational risk and rough user experience all constrain adoption. Scaling throughput without giving up decentralization remains an open engineering problem. Software vulnerabilities and governance failures have already caused real losses and will cause more.
 
-These challenges appear tractable. Early evidence suggests that elements of financial intermediation can be automated at lower cost and with greater transparency than existing systems. The trajectory of adoption will depend on institutional responses as much as technical progress.  
+But the early results are hard to dismiss. Parts of financial intermediation are already running at lower cost and with more transparency than existing systems. Whether that continues depends as much on how regulators and incumbents respond as on the technology itself.  
 
 ## Artificial Intelligence and Coordination  
 
@@ -83,8 +75,8 @@ Artificial intelligence and blockchains, but in particular Ethereum, are the two
 
 ## Conclusion  
 
-The internet lowered the cost of transmitting information but did not create institutions for defining and enforcing rights over digital assets. The result has been an economy coordinated by private platforms rather than neutral systems of governance. Ethereum reconstructs elements of property rights and contractual enforcement as public infrastructure encoded in software.  
+The internet lowered the cost of transmitting information but left digital ownership in the hands of whoever runs the platform. Ethereum reconstructs elements of property rights and contractual enforcement as public infrastructure encoded in software.
 
-Whether such systems become core infrastructure or remain specialized instruments will depend on institutional adaptation, regulation and technological progress. They have already demonstrated an alternative cost structure for financial coordination and introduced mechanisms for digital property that do not rely on centralized administration.  
+It may end up as core infrastructure or it may remain a specialized tool. That depends on regulators, incumbents, and whether the engineering problems get solved. But it has already shown that financial coordination can run at a different cost structure, and that digital property can exist without a central administrator.
 
 The internet built an economy without institutions. Ethereum is an attempt to build them.
