@@ -2828,7 +2828,7 @@ Concrete is a systems programming language designed for safe and predictable cod
 
 URL: https://federicocarrone.com/series/concrete/proving-systems-code-in-lean/
 
-I have been thinking about what it would take to prove [Concrete](https://github.com/unbalancedparentheses/concrete) programs in Lean. Not the compiler itself, but actual user programs: take a function written in Concrete, connect it to its Core IR representation inside the compiler, and prove properties about it using Lean's existing theorem library. This post is about that idea, why I think the architecture makes it plausible, and what would need to happen to get there.
+I have been thinking about what it would take to prove [Concrete](https://github.com/unbalancedparentheses/concrete) programs in Lean. Not the compiler itself, but actual user programs: take a function written in Concrete, connect it to its Core IR representation inside the compiler, and prove properties about it using Lean's existing theorem library.
 
 <!-- more -->
 
@@ -2842,7 +2842,7 @@ The pattern is always the same: either you bolt verification onto a language tha
 
 ## What the compiler already gives me
 
-Concrete's compiler is written in Lean 4. I did not do this because I wanted to prove things about programs. I did it because Lean is a good language and I wanted to build on Mathlib's infrastructure and tooling. But it created a structural opportunity I did not fully appreciate at first.
+Concrete's compiler is written in Lean 4. I did not do this because I wanted to prove things about programs. I did it because Lean is a good language. But it created a structural opportunity I did not fully appreciate at first.
 
 After parsing and elaboration, every Concrete program becomes Core IR, a small, explicit, fully typed intermediate representation defined as Lean inductive types:
 
@@ -2963,7 +2963,7 @@ Mutable heap code is where things start getting expensive again. Separation logi
 
 Concurrency is last. Real concurrency proofs need explicit models of scheduling, memory ordering, and synchronization, and I do not want to formalize any of that before the simpler cases work well. Concrete defers concurrency to later phases of the language for this reason.
 
-There is also a gap I want to be honest about: even after formal evaluation semantics are defined for Core, those semantics could diverge from what the compiler's lowering passes actually do. But this is a single boundary inside a single codebase, not two separate tools that have to agree on what C or Rust means. Closing that gap (proving lowering preserves semantics) is itself a well-defined proof target for later.
+One more gap worth flagging: even after formal evaluation semantics are defined for Core, those semantics could diverge from what the compiler's lowering passes actually do. But this is a single boundary inside a single codebase, not two separate tools that have to agree on what C or Rust means. Closing that gap (proving lowering preserves semantics) is itself a well-defined proof target for later.
 
 ## What comes next
 
