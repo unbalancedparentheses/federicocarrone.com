@@ -1,8 +1,8 @@
 +++
-title = "Proving systems code in Lean"
+title = "Toward proving systems code in Lean"
 slug = "proving-systems-code-in-lean"
 date = "2026-03-12"
-description = "Verified systems code has always required heroic effort because languages were never designed as proof targets. Concrete is built to change that."
+description = "Verified systems code still requires heroic effort because languages were rarely designed as proof targets. Concrete is an attempt to change that."
 [taxonomies]
 keywords=["concrete", "lean", "formal verification", "systems programming", "proofs"]
 [extra]
@@ -17,9 +17,9 @@ The seL4 microkernel took roughly 20 person-years to verify. The proof was about
 
 <!-- more -->
 
-This is not because proofs are inherently impractical. Lean's math library has over a million lines of formalized mathematics maintained by a growing community. The Fiat Cryptography project generates verified, high-performance cryptographic code. Proof technology works. The problem is on the other side: systems languages were never designed to be proof targets. The gap between C and Isabelle, between Rust and Coq, is so wide that bridging it requires heroic effort every single time.
+This is not because proofs are inherently impractical. The Fiat Cryptography project generates verified, high-performance cryptographic code that ships in real browsers. Lean's math library has formalized a vast amount of mathematics and is growing fast. Proof technology works. The problem is on the systems side: the languages were never designed to be proof targets. The gap between C and Isabelle, between Rust and Coq, is so wide that bridging it requires heroic effort every single time.
 
-That is the problem [Concrete](https://github.com/unbalancedparentheses/concrete) is designed to solve. Not by making proofs automatic, but by making the language a natural proof target from the start.
+That is the problem [Concrete](https://github.com/unbalancedparentheses/concrete) is trying to solve. Not by making proofs automatic, but by making the language a more natural proof target from the start.
 
 ## Why verification is hard for existing languages
 
@@ -29,11 +29,11 @@ Rust is in a better position because it already encodes ownership and borrowing 
 
 F* and Dafny take a different approach: build a language where verification is first-class. Both succeed at this. Neither is a conventional systems language. F* compiles to C or WebAssembly through extraction, but the programming model is fundamentally that of a proof assistant with systems features, not a systems language with proof features. Dafny targets .NET and does not give you manual memory control.
 
-The pattern across all of these: either you start with a systems language and bolt verification on top (hard, leaky), or you start with a verification language and try to extract systems code (loses low-level control). Nobody starts with a systems language that is also a native proof target.
+The pattern across all of these: either you start with a systems language and bolt verification on top (hard, leaky), or you start with a verification language and try to extract systems code (loses low-level control). ATS (Applied Type System) is the closest precedent for a language that tries to be both: it has dependent types, theorem proving, and manual memory management. But ATS never achieved wide adoption, partly because the language itself is difficult, and partly because its proof obligations are embedded in the same language rather than connected to an external theorem prover ecosystem. The core problem remains open.
 
-## A compiler that is already a theorem prover
+## A compiler written in a theorem prover
 
-Concrete's compiler is written in Lean 4. This is the structural decision that makes everything else possible.
+Concrete's compiler is written in Lean 4. That does not mean the compiler proves things about your programs today. What it means is structural: the compiler's internal representations are native Lean data, which makes them plausible targets for Lean proofs.
 
 After parsing and elaboration, every Concrete program is represented as Core IR, a small, explicit, fully typed intermediate representation. Core is defined as Lean inductive types:
 
@@ -50,7 +50,9 @@ inductive CExpr where
   -- ... ~40 constructors total
 ```
 
-This is not a foreign object imported into Lean through FFI or serialization. It is native Lean data. The same data that the compiler manipulates during elaboration, type checking, and lowering is the data you would write proofs about. There is no translation step, no model gap, no separate tool that might diverge from the real compiler.
+This is not a foreign object imported into Lean through FFI or serialization. It is native Lean data. The same data that the compiler manipulates during elaboration, type checking, and lowering is the data we would eventually want to write proofs about. There is no translation step and no separate tool that could silently diverge from the compiler's representation.
+
+A gap remains: once formal evaluation semantics are defined for Core, those semantics could in principle diverge from what the compiler's lowering passes actually do. That gap is real but much narrower than the one between C and Coq. It is a single, well-defined artifact boundary within a single codebase, not a chasm between two unrelated tools.
 
 All surface sugar is gone by the time code reaches Core. Method calls become plain function calls. `?` becomes explicit match-and-return. `->` becomes dereference-then-field-access. Borrows, moves, and destroys are explicit operations. What remains is small enough to formalize and explicit enough to reason about.
 
@@ -60,7 +62,7 @@ The compiler pipeline has hard boundaries:
 Parse → Resolve → Check → Elaborate → CoreCheck → Mono → Lower → SSA → Emit
 ```
 
-Core is the semantic authority. Everything before it is surface convenience. Everything after it is lowering toward machine code. That makes Core the natural proof boundary.
+Core is the semantic authority. Everything before it is surface convenience. Everything after it is lowering toward machine code. That makes Core the natural candidate for a proof boundary.
 
 ## What a proof would look like
 
@@ -90,15 +92,19 @@ inductive Eval : Env → CExpr → Value → Prop where
   -- ...
 ```
 
-Once that exists, you could state and prove:
+Once that exists, you need one more piece: a connection between the Core representation and mathematical objects Lean already knows about. Something that says "the Core term representing this Concrete function, when evaluated, behaves like this Lean function over Lean lists." This connection is where the real work lives. It is not trivial: you have to show that the Core evaluation of your function corresponds to the mathematical specification you want to prove things about.
+
+But once that connection is established for a given function, you can state and prove:
 
 ```lean
 theorem reverse_length (xs : List α) :
-    length (reverse xs) = length xs := by
+    length (concreteFn_reverse xs) = length xs := by
   -- proof using Lean's standard list lemmas
+  -- concreteFn_reverse is the Lean-level interpretation
+  -- of the Concrete function's Core representation
 ```
 
-The key insight: this proof uses Lean's existing math library. You do not need to rebuild list theory from scratch. Lean already has thousands of lemmas about lists, natural numbers, ordering, and algebraic structures. The proof bridge lets you apply all of that to code that compiles down to real machine instructions with explicit ownership, no GC, and no runtime.
+The payoff: this proof would use Lean's existing math library. You do not need to rebuild list theory from scratch. Lean already has thousands of lemmas about lists, natural numbers, ordering, and algebraic structures. If the bridge works, it should let you apply all of that to code that compiles down to real machine instructions with explicit ownership, no GC, and no runtime. The cost is building and maintaining the connection layer between Core terms and mathematical objects, which is real work but amortizes across every function you verify.
 
 ## Why Concrete's design helps
 
@@ -112,13 +118,13 @@ This approach is not just "write the compiler in Lean and hope." Several design 
 
 **No hidden complexity.** No operator overloading, no implicit conversions, no closures, no exceptions, no trait objects, no Deref coercions. Each of these would be something the formal semantics has to model. By not having them, Core stays small and the formalization stays tractable.
 
-## What this makes possible
+## What this would make possible
 
-The important thing is not that proofs exist. Proofs have existed for decades. The important thing is that the code being proved is the same kind of code you would actually want to run in production. That changes what is practical.
+None of this exists yet. But if the bridge works, it changes what is practical for verified systems code.
 
-A sorting function in Concrete has explicit ownership, compiles to native code, and can be proved correct against Lean's ordering lemmas. A parser and formatter can be proved to round-trip correctly, not on an abstract model, but on the actual library code that ships. A capability-boundary enforcer can be proved to never grant authority it was not given. A resource manager can be proved to always close what it opens.
+Today, if you want a verified sorting function, you either write it in Coq and extract to OCaml (giving up low-level control), or you write it in C and spend months proving it in VST (heroic effort). With Concrete's bridge, you would write a sorting function with explicit ownership that compiles to native code, and prove it correct in Lean against standard ordering lemmas.
 
-These are not hypothetical. They are the specific proof targets that Concrete's architecture is designed to support. The proofs would use Lean's existing theorem library, which is large, actively maintained, and growing. You do not need to build a verification ecosystem from scratch. You connect systems code to one that already exists.
+The same applies to parser/formatter round-trip proofs, capability-boundary enforcement, and resource management invariants. In each case, the code being proved is the kind of code you would actually ship, not a high-level model that gets translated into something else for production. And the proofs connect to Lean's existing theorem library rather than requiring a bespoke verification ecosystem.
 
 ## What exists today and what does not
 
@@ -126,13 +132,13 @@ I want to be honest about where this stands.
 
 What exists: the compiler is written in Lean 4 (~15,500 lines). Core IR is defined as Lean inductive types. The pipeline has explicit boundaries. CoreCheck validates semantic invariants. 488 tests pass. The language compiles real programs. Audit reports for capabilities, unsafe boundaries, allocation, and layout are implemented.
 
-What does not exist: formal evaluation semantics for Core. A typing judgment as a Lean proposition. Any actual proof about any Concrete program. The bridge is structurally sound but the formal layer has not been built.
+What does not exist: formal evaluation semantics for Core. A typing judgment as a Lean proposition. Any actual proof about any Concrete program. The bridge is structurally promising, but the formal layer has not been built.
 
 The path forward is staged:
 
 **Stage 1: formalize a pure Core fragment.** Integer and boolean literals, binary operations, let bindings, function calls, pattern matching. This is a small target. The Core IR for this subset has maybe 15 constructors.
 
-**Stage 2: one proof of one function.** Something trivial. A function that sums a list or checks if a number is even. The proof itself is not the point. The point is exercising the full pipeline: Concrete source to Core to Lean proof. One real proof validates the entire approach.
+**Stage 2: one proof of one function.** Something trivial. A function that sums a list or checks if a number is even. The proof itself is not the point. The point is exercising the full pipeline: Concrete source to Core to Lean proof. One real proof would be the first evidence that the approach is worth taking seriously.
 
 **Stage 3: grow the provable fragment.** Structs, enums, borrows, loops. Each extension makes more Concrete code provable.
 
@@ -150,18 +156,10 @@ Mutable heap code is provable but harder. Separation logic or similar frameworks
 
 Concurrency is the hardest case and the last thing to formalize. Real concurrency proofs require explicit models of scheduling, memory ordering, and synchronization. Concrete defers concurrency to later phases of the language for exactly this reason.
 
-## The landscape
+## The bet
 
-I do not want to overstate how novel this is. Other projects are working on related problems.
+Every project in this space picks a tradeoff. Verus picks Rust's ecosystem and accepts its complexity. Fiat Cryptography picks specification-first generation and accepts that humans do not write the output code. CertiKOS picks full kernel verification and accepts heroic one-off effort. RefinedC picks real C and accepts an enormous semantic model.
 
-Verus is the closest comparison in the Rust world: verified systems programming with SMT-based automation. It works within Rust's existing ecosystem, which is a huge practical advantage. The tradeoff is that it inherits Rust's complexity and its SMT solver is a black box whose behavior is hard to predict. Concrete's approach trades ecosystem maturity for a simpler language and a transparent proof system.
+Concrete picks a different point: make the systems language small and explicit enough that formalization is not heroic. Do not verify programs written in a language that resists formal modeling. Build a language where formal modeling is a natural consequence of the design.
 
-Fiat Cryptography generates verified C code from Coq specifications. It solves a real problem (verified crypto primitives) and is deployed in production. But it generates code rather than verifying code that humans write and maintain. The workflow is specification-first, not implementation-first.
-
-CertiKOS proved a concurrent OS kernel in Coq. Heroic effort, important result. Not a reusable approach for general systems programming.
-
-RefinedC verifies C code against separation-logic specifications in Coq. It handles real C including pointers and structs. The limitation is C itself: the semantic model is enormous because C is enormous.
-
-Concrete's bet is different from all of these: make the systems language small and explicit enough that formalization is not heroic. Do not verify programs written in a language that resists formal modeling. Build a language where formal modeling is a natural consequence of the design.
-
-That bet has not been validated yet. The first proof will be the real test.
+This is a bet, not a result. The architecture is in place. The formalization is not. One real proof of one real function will tell us whether the bridge actually works or whether the gap between "structurally ready" and "practically useful" is larger than it looks. That proof is the next thing that matters.
