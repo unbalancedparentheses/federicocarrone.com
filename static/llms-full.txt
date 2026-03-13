@@ -2832,9 +2832,9 @@ The seL4 microkernel took roughly 20 person-years to verify. About 200,000 lines
 
 <!-- more -->
 
-Proof technology itself is not the bottleneck. The Fiat Cryptography project generates verified, high-performance cryptographic primitives that ship in real browsers. Lean's Mathlib has formalized an enormous amount of mathematics and keeps growing. The bottleneck is on the systems side: the languages were never designed to be proof targets. The gap between C and Isabelle, between Rust and Coq, is so wide that bridging it requires heroic effort every single time.
+Proof technology is not the bottleneck. Fiat Cryptography generates verified primitives that ship in real browsers. Mathlib has formalized an enormous amount of mathematics in Lean. The bottleneck is on the systems side: the languages were never designed to be proof targets, and the gap between C and Isabelle, between Rust and Coq, requires heroic effort to bridge every single time.
 
-[Concrete](https://github.com/unbalancedparentheses/concrete) is my attempt to close that gap. Not by making proofs automatic, but by making the language a more natural proof target from the start.
+[Concrete](https://github.com/unbalancedparentheses/concrete) is my attempt to close that gap. The core claim is simple: if the compiler is written in a theorem prover and the language is small enough, verification cost drops because the representation gap between systems code and proof code largely disappears.
 
 ## Why verification is hard for existing languages
 
@@ -2844,7 +2844,7 @@ Rust is in a better position because ownership and borrowing are already in the 
 
 F* and Dafny take a different approach: build a language where verification is first-class. Both succeed at this. Neither is a conventional systems language. F* compiles to C or WebAssembly through extraction, but the programming model is a proof assistant with systems features, not a systems language with proof features. Dafny has multiple backends (C#, Java, Go, Python, Rust) but none give you manual memory control.
 
-The pattern keeps repeating: either you start with a systems language and bolt verification on top, or you start with a verification language and try to extract systems code. ATS (Applied Type System) is the closest precedent for trying to be both, combining dependent types, theorem proving, and manual memory management in one package. But ATS never achieved wide adoption, partly because the language is genuinely difficult, and partly because its proof obligations live inside the same language rather than connecting to a broader theorem prover ecosystem with its own libraries and community. The core problem remains open.
+The pattern keeps repeating: either you start with a systems language and bolt verification on top, or you start with a verification language and try to extract systems code. ATS came closest to being both (dependent types, theorem proving, manual memory), but never achieved wide adoption, partly because the language is genuinely difficult, and partly because its proof obligations live inside the same language rather than connecting to a broader theorem prover ecosystem. The core problem remains open.
 
 ## A compiler written in a theorem prover
 
@@ -2869,7 +2869,7 @@ This is native Lean data, not a foreign object imported through FFI or serializa
 
 A gap remains. Once formal evaluation semantics are defined for Core, those semantics could in principle diverge from what the compiler's lowering passes actually do. But this gap is much narrower than the one between C and Coq. It is a single artifact boundary within a single codebase, not a chasm between two unrelated tools. Closing it (proving that lowering preserves the formal semantics) is itself a well-defined proof target.
 
-I want to be specific about the economic claim: the win is not that proofs become easy. The win is that the representation gap shrinks from two ecosystems and two semantics down to one compiler, one IR, and one formalization target. Most of the overhead that makes verified systems code so expensive today comes from bridging that representation gap. This architecture is designed to reduce it.
+The win is not that proofs become easy. The win is that the representation gap shrinks from two ecosystems and two semantics down to one compiler, one IR, and one formalization target.
 
 All surface sugar is gone by the time code reaches Core. Method calls become plain function calls. `?` becomes explicit match-and-return. `->` becomes dereference-then-field-access. Borrows, moves, and destroys are explicit operations. What remains is small enough to formalize and explicit enough to reason about.
 
