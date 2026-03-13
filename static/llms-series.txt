@@ -18,13 +18,13 @@ URL: https://federicocarrone.com/series/concrete/
 
 URL: https://federicocarrone.com/series/concrete/proving-systems-code-in-lean/
 
-The seL4 microkernel took roughly 20 person-years to verify. About 200,000 lines of Isabelle proof for roughly 10,000 lines of C. The proof cost an order of magnitude more than the implementation, required a separate team of specialists, and produced an artifact tightly coupled to one codebase. Those are the current economics of verified systems code.
+The seL4 microkernel took roughly 20 person-years to verify: about 200,000 lines of Isabelle proof for roughly 10,000 lines of C. The proof cost an order of magnitude more than the implementation, required a separate team of specialists, and produced an artifact tightly coupled to one codebase. Those are the current economics of verified systems code.
 
 <!-- more -->
 
 Proof technology is not the bottleneck. Fiat Cryptography generates verified primitives that ship in real browsers. Mathlib has formalized an enormous amount of mathematics in Lean. The bottleneck is on the systems side: the languages were never designed to be proof targets, and the gap between C and Isabelle, between Rust and Coq, requires heroic effort to bridge every single time.
 
-[Concrete](https://github.com/unbalancedparentheses/concrete) is my attempt to close that gap. My claim is that if the compiler lives inside a theorem prover and the language stays small, the cost of verification should come down because you are no longer dragging code across two representations and two toolchains.
+[Concrete](https://github.com/unbalancedparentheses/concrete) is my attempt to close that gap. My bet is that if the compiler lives inside a theorem prover and the language stays small, the cost of verification comes down because you are no longer dragging code across two representations and two toolchains.
 
 ## Why verification is hard for existing languages
 
@@ -38,7 +38,7 @@ So those are still the two usual choices: bolt verification onto a systems langu
 
 ## A compiler written in a theorem prover
 
-Concrete's compiler is written in Lean 4. This does not mean the compiler proves things about your programs today. What it means is structural: the compiler's internal representations are native Lean data, which makes them plausible targets for Lean proofs.
+Concrete's compiler is written in Lean 4. This does not mean the compiler proves things about your programs today. What it means is structural: the compiler's internal representations are native Lean data, which makes them natural targets for Lean proofs.
 
 After parsing and elaboration, every Concrete program becomes Core IR, a small, explicit, fully typed intermediate representation defined as Lean inductive types:
 
@@ -163,7 +163,7 @@ Concurrency is last. Real concurrency proofs need explicit models of scheduling,
 
 ## The bet
 
-Everybody in this area is paying somewhere. Verus inherits all of Rust. Fiat Cryptography gives you generated code rather than code a human wrote directly. CertiKOS put years into one verified kernel. RefinedC models all of C, which sounds exhausting because it is.
+Everybody in this area is paying somewhere. Verus inherits all of Rust. Fiat Cryptography gives you generated code rather than code a human wrote directly. RefinedC models all of C, which sounds exhausting because it is.
 
 Concrete picks a different point. Do not verify programs in a language that resists formal modeling. Build the language so that formal modeling follows from the design. Keep it small enough that formalization is work, not heroism.
 
