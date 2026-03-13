@@ -21,9 +21,9 @@ I have been thinking about what it would take to prove [Concrete](https://github
 
 Verified systems code is expensive. The seL4 microkernel took roughly 20 person-years to verify: about 200,000 lines of Isabelle proof for roughly 10,000 lines of C. Fiat Cryptography generates verified primitives that ship in real browsers. Mathlib has formalized an enormous amount of mathematics in Lean. The proof side is fine. The languages are the problem. They were never designed as proof targets, so most of the effort goes into bridging two unrelated worlds.
 
-That bridging cost is what I want to attack. With VST you write C, then a separate tool parses it into Coq, then you write your spec and proof in Coq, and you hope the tool's model of C matches what GCC or Clang actually does. With Verus you stay in Rust, which is better, but Verus still has to model unsafe code, trait objects, implicit Drop, Deref coercions, and every other feature Rust was not designed to make verifiable. F* and Dafny start from verification and try to extract systems code, but you end up programming in a proof assistant rather than a systems language. ATS tried to be both, but never caught on.
+That bridging cost is what I want to attack. With VST you write C, a separate tool parses it into Coq, and you hope the tool's model of C matches what your compiler actually does. Verus stays in Rust but has to model unsafe code, implicit Drop, Deref coercions, and everything else Rust was not designed to make verifiable. F* and Dafny start from verification and try to extract systems code, but you end up in a proof assistant. ATS tried to be both, but never caught on.
 
-It always ends the same way: either you bolt verification onto a language that fights you, or you extract systems code from a language that was not built for it. I think Concrete might be in a different position because of a decision I made early on: writing the compiler in Lean 4.
+It always ends the same way: bolt verification onto a language that fights you, or extract systems code from a language that was not built for it. I think Concrete might be in a different position because of a decision I made early on: writing the compiler in Lean 4.
 
 ## What the compiler already gives me
 
@@ -108,7 +108,7 @@ In Rust, reasoning about ownership requires modeling Drop: implicit destructors 
 
 Capabilities make effects visible in the type system. If a function has no capability annotations, it is pure; the compiler enforces that. `with(File)` means file I/O. I can mechanically carve out the pure fragment of a codebase and reason about it without dragging the operating system into the proof.
 
-The trust boundaries also give me proof boundaries for free. Safe code is what the compiler guarantees. `trusted` code hides pointer-level implementation behind a safe API. `Unsafe` covers foreign calls and raw system access. I do not have to figure out where trust enters the picture because the language already marks it.
+The trust boundaries double as proof boundaries. Safe code, `trusted` code, `Unsafe` code: the language already marks where each one is, so I do not have to figure out where trust enters the picture.
 
 No operator overloading, no implicit conversions, no closures, no exceptions, no trait objects, no Deref coercions. I originally left these out because I think they make code harder to read and audit. It turns out they also make formalization harder. Not having them keeps Core small.
 
@@ -134,9 +134,7 @@ First, formalize a pure Core fragment: integer and boolean literals, binary oper
 
 Then, one proof of one function. I want to take something trivial, like summing a list, and push it through the full pipeline: Concrete source to Core to Lean proof. The proof itself does not matter. What matters is whether the pipeline actually works end to end.
 
-After that, grow the provable fragment. Structs, enums, borrows, loops.
-
-The last stage is the hardest: prove that CoreCheck establishes the invariants the proof framework assumes, that elaboration preserves meaning, that lowering to SSA preserves semantics. I am putting this last because it depends on everything else being solid first.
+After that, grow the provable fragment: structs, enums, borrows, loops. Last, prove that the compiler passes preserve meaning, from elaboration through lowering to SSA. That depends on everything else being solid first.
 
 ## Where I expect problems
 
