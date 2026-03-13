@@ -8,9 +8,9 @@ keywords=["health", "longevity", "fitness", "nutrition", "sleep", "supplements"]
 [extra]
 author = "Federico Carrone"
 pinned = false
-header_image = "/images/paintings/vitruvian-man.webp"
-header_image_caption = "<em>Vitruvian Man</em>, Leonardo da Vinci, c. 1490"
-header_image_alt = "A nude male figure in two superimposed positions with arms and legs apart, inscribed in a circle and square, with handwritten notes surrounding the drawing"
+header_image = "/images/paintings/the-harvesters.webp"
+header_image_caption = "<em>The Harvesters</em>, Pieter Bruegel the Elder, 1565"
+header_image_alt = "Golden wheat fields on a hillside with peasants resting under a pear tree, one napping, others eating and drinking, while more workers harvest grain in the distance"
 +++
 
 When I was young I loved science and engineering. Like most nerds, I thought thinking was the only thing that mattered. Working out seemed like a vanity project, something for people who cared about how they looked and not much else. I didn't understand the body-mind connection at all. I was a skinny kid who spent all day reading, tinkering with computers, and hanging out with friends. The idea that physical health could affect how well I think would have sounded like nonsense to me.
