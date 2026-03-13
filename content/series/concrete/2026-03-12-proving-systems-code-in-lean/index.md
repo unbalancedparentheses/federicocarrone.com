@@ -29,7 +29,7 @@ Rust is in a better position because ownership and borrowing are already in the 
 
 F* and Dafny take a different approach: build a language where verification is first-class. Both succeed at this. Neither is a conventional systems language. F* compiles to C or WebAssembly through extraction, but the programming model is that of a proof assistant with systems features, not a systems language with proof features. Dafny has multiple backends (C#, Java, Go, Python, Rust) but none give you manual memory control.
 
-The pattern: either you start with a systems language and bolt verification on top, or you start with a verification language and try to extract systems code. ATS (Applied Type System) is the closest precedent for a language that tries to be both: dependent types, theorem proving, and manual memory management in one package. But ATS never achieved wide adoption, partly because the language is genuinely difficult, and partly because its proof obligations are embedded in the same language rather than connected to an external theorem prover ecosystem with its own libraries and community. The core problem remains open.
+The pattern is stable: either you start with a systems language and bolt verification on top, or you start with a verification language and try to extract systems code. ATS (Applied Type System) is the closest precedent for trying to be both: dependent types, theorem proving, and manual memory management in one package. But ATS never achieved wide adoption, partly because the language is genuinely difficult, and partly because its proof obligations live inside the same language rather than connecting to a broader theorem prover ecosystem with its own libraries and community. The core problem remains open.
 
 ## A compiler written in a theorem prover
 
@@ -80,7 +80,7 @@ fn reverse<T>(xs: List<T>) -> List<T> {
 }
 ```
 
-After elaboration, this becomes a `CExpr` value in Lean. The compiler already produces this. To prove something about it, you need three things that do not exist yet.
+After elaboration, this becomes a `CExpr` value in Lean. The compiler already produces this. To prove something about it, you still need three missing pieces.
 
 First, formal evaluation semantics for Core. A Lean definition that says what Core expressions mean:
 
@@ -94,7 +94,7 @@ inductive Eval : Env → CExpr → Value → Prop where
   -- ...
 ```
 
-Second, a connection between Core representations and mathematical objects Lean already knows about. Something that says "the Core term for this Concrete function, when evaluated, behaves like this Lean function over Lean lists." This connection is where the hardest work lives. You have to show that Core evaluation of your function corresponds to the mathematical specification you want to reason about.
+Second, a connection between Core code and ordinary Lean mathematics. In plain terms: you need to show that "this Core term, when evaluated" means the same thing as "this Lean function over Lean lists." That is the hardest part of the bridge. It is where you connect executable Concrete code to the mathematical specification you actually want to prove.
 
 Third, the proof itself. Once the first two pieces exist for a given function, you can state and prove:
 
@@ -106,11 +106,11 @@ theorem reverse_length (xs : List α) :
   -- of the Concrete function's Core representation
 ```
 
-The payoff is access to Lean's existing ecosystem. You do not rebuild list theory from scratch. Lean already has thousands of lemmas about lists, natural numbers, ordering, and algebraic structures. The bridge lets you apply all of that to code that compiles down to native machine instructions with explicit ownership, no GC, and no runtime. The cost is building and maintaining the connection layer between Core terms and mathematical objects. That cost is real but amortizes across every function you verify.
+The payoff is access to Lean's existing ecosystem. You do not rebuild list theory from scratch. Lean already has thousands of lemmas about lists, natural numbers, ordering, and algebraic structures. The bridge would let you reuse all of that on code that compiles down to native machine instructions with explicit ownership, no GC, and no runtime. The cost is building and maintaining the connection layer between Core terms and mathematical objects. That cost is real, but it amortizes across every function you verify.
 
 ## Why Concrete's design helps
 
-Writing the compiler in Lean is necessary but not sufficient. If Concrete had the same feature surface as Rust or C++, the Core IR would be enormous and the formalization would be just as painful. What makes the approach plausible is that Concrete is deliberately small.
+Writing the compiler in Lean is necessary but not sufficient. If Concrete had the same feature surface as Rust or C++, the Core IR would be enormous and the formalization would be just as painful. What makes the approach plausible is that Concrete is deliberately small and unusually explicit.
 
 In Rust, reasoning about ownership requires modeling Drop: implicit destructors that run at scope exit, invisible control flow the programmer never wrote. In Concrete, owned values must be consumed exactly once and cleanup is explicit with `destroy` and `defer`. When you formalize Core, what you see is what executes.
 
@@ -124,7 +124,7 @@ And there is no operator overloading, no implicit conversions, no closures, no e
 
 None of this exists yet. The claim is not that everything becomes provable, but that some production systems code becomes provable without heroic translation overhead.
 
-Today, if you want a verified sorting function, you either write it in Coq and extract to OCaml (giving up low-level control), or you write it in C and spend months proving it in VST (heroic effort). With Concrete's bridge, you would write a sorting function with explicit ownership that compiles to native code, and prove it correct in Lean against standard ordering lemmas. The same applies to parser/formatter round-trip proofs, capability-boundary enforcement, and resource management invariants.
+Today, if you want a verified sorting function, you usually choose between two bad tradeoffs: write it in Coq and extract to OCaml, giving up low-level control, or write it in C and spend months proving it in VST. The Concrete thesis is that there may be a third option: write a sorting function with explicit ownership that compiles to native code, then prove it correct in Lean against standard ordering lemmas. The same pattern could apply to parser/formatter round-trip proofs, capability-boundary enforcement, and resource management invariants.
 
 In each case, the code being proved is the kind of code you would actually ship, not a high-level model that gets translated into something else for production. And the proofs connect to Lean's existing theorem library rather than requiring a bespoke verification ecosystem.
 
