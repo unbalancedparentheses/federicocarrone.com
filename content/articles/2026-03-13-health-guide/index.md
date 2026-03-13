@@ -125,6 +125,12 @@ Eat fermented food every day. Yogurt, kefir, kimchi, sauerkraut, kombucha. Any o
 
 Minimize alcohol. It disrupts sleep architecture, suppresses muscle protein synthesis, and is classified by the WHO as a Group 1 carcinogen. Any amount increases cancer risk. The U.S. Surgeon General's 2025 advisory reinforced this. There is no safe amount.
 
+The same basic rule applies to recreational drugs: do not build your life around them, and do not pretend weed is some harmless exception. Cannabis is lower-risk than many other drugs, but lower-risk is not the same as good for you. Regular use can impair attention, memory, motivation, sleep quality, and in some people worsen anxiety, paranoia, or psychosis risk. Smoked cannabis is also still smoke.
+
+The bigger problem is that most people have a stupid picture of what a drug problem looks like. They picture someone homeless, jobless, or obviously falling apart. That is not how it usually looks while it is developing. A person can still work, train, socialize, and look fine from the outside while the substance quietly becomes non-optional. And from the inside, it often does not feel like dependence. It feels useful. It feels social. It feels like stress relief. It feels temporary. By the time someone can clearly see that they need it, it has usually been running more of their life than they wanted to admit.
+
+If you care about long-term health, the default should be minimization, not rationalization.
+
 Take care of your mouth. Gum disease is strongly linked to cardiovascular disease, diabetes, and dementia. The bacteria responsible enter the bloodstream and drive systemic inflammation. Brush and floss daily, scrape your tongue, get professional cleanings at least once a year.
 
 ---
