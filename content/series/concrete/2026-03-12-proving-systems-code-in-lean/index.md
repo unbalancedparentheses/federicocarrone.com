@@ -19,7 +19,7 @@ I have been thinking about what it would take to prove [Concrete](https://github
 
 ## Why I think there is an opening
 
-Verified systems code is expensive. The seL4 microkernel took roughly 20 person-years to verify: about 200,000 lines of Isabelle proof for roughly 10,000 lines of C. Fiat Cryptography generates verified primitives that ship in real browsers. Mathlib has formalized an enormous amount of mathematics in Lean. The proof technology works. The languages do not. They were never designed as proof targets, so most of the effort goes into bridging two unrelated worlds.
+Verified systems code is expensive. The seL4 microkernel took roughly 20 person-years to verify: about 200,000 lines of Isabelle proof for roughly 10,000 lines of C. Fiat Cryptography generates verified primitives that ship in real browsers. Mathlib has formalized an enormous amount of mathematics in Lean. The proof side is fine. The languages are the problem. They were never designed as proof targets, so most of the effort goes into bridging two unrelated worlds.
 
 That bridging cost is what I want to attack. With VST you write C, then a separate tool parses it into Coq, then you write your spec and proof in Coq, and you hope the tool's model of C matches what GCC or Clang actually does. With Verus you stay in Rust, which is better, but Verus still has to model unsafe code, trait objects, implicit Drop, Deref coercions, and every other feature Rust was not designed to make verifiable. F* and Dafny start from verification and try to extract systems code, but you end up programming in a proof assistant rather than a systems language. ATS tried to be both, but never caught on.
 
@@ -98,7 +98,7 @@ theorem reverse_length (xs : List α) :
   -- of the Concrete function's Core representation
 ```
 
-What I keep coming back to is what happens once the bridge exists. Lean already has thousands of lemmas about lists, natural numbers, ordering, algebraic structures. I would not be rebuilding any of that. I would be reusing it on code that compiles down to native machine instructions with explicit ownership, no GC, no runtime. The connection layer is real work to build, but it is work you pay for once and reuse across every function you verify.
+But here is why I keep thinking about this. Lean already has thousands of lemmas about lists, natural numbers, ordering, algebraic structures. I would not be rebuilding any of that. I would be reusing it on code that compiles down to native machine instructions with explicit ownership, no GC, no runtime. The connection layer is real work to build, but it is work you pay for once and reuse across every function you verify.
 
 ## Why I think Concrete's design makes this feasible
 
@@ -114,7 +114,7 @@ No operator overloading, no implicit conversions, no closures, no exceptions, no
 
 ## How I compare this to other projects
 
-Every project in this space has a cost it cannot avoid. Verus gets Rust's ecosystem but has to model a language that fights verification at every turn. Fiat Cryptography generates verified code that no human wrote. RefinedC takes on all of C, and it shows.
+Nobody gets this for free. Verus gets Rust's ecosystem but has to model a language that fights verification at every turn. Fiat Cryptography generates verified code that no human wrote. RefinedC takes on all of C, and it shows.
 
 What I want is something different: write real low-level code in Concrete, with explicit ownership that compiles to native executables, and then prove properties about it in Lean using Lean's existing libraries. If the bridge works, the code you prove would be the code you ship, not a model that gets translated. And you would not need a bespoke verification ecosystem because Lean already has one.
 
@@ -148,7 +148,7 @@ Mutable heap code is where things start getting expensive again. Separation logi
 
 Concurrency is last. Real concurrency proofs need explicit models of scheduling, memory ordering, and synchronization, and I do not want to formalize any of that before the simpler cases work well. Concrete defers concurrency to later phases of the language for this reason.
 
-One more gap worth flagging: even after formal evaluation semantics are defined for Core, those semantics could diverge from what the compiler's lowering passes actually do. But this is a single boundary inside a single codebase, not two separate tools that have to agree on what C or Rust means. Closing that gap (proving lowering preserves semantics) is itself a well-defined proof target for later.
+There is another problem I have not mentioned yet: even after formal evaluation semantics are defined for Core, those semantics could diverge from what the compiler's lowering passes actually do. But this is a single boundary inside a single codebase, not two separate tools that have to agree on what C or Rust means. Closing that gap (proving lowering preserves semantics) is itself a well-defined proof target for later.
 
 ## What comes next
 
