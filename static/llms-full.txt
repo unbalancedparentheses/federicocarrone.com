@@ -2867,11 +2867,11 @@ inductive CExpr where
 
 This is native Lean data, not a foreign object imported through FFI or serialization. The same types the compiler manipulates during elaboration, type checking, and lowering are the types you would write proofs about. No translation step, no separate tool that could silently diverge from the compiler's actual representation.
 
-A gap remains. Once formal evaluation semantics are defined for Core, those semantics could in principle diverge from what the compiler's lowering passes actually do. But this gap is much narrower than the one between C and Coq. It is a single artifact boundary within a single codebase, not a chasm between two unrelated tools. Closing it (proving that lowering preserves the formal semantics) is itself a well-defined proof target.
+A gap remains. Once formal evaluation semantics are defined for Core, those semantics could in principle diverge from what the compiler's lowering passes actually do. But this gap is much narrower than the one between C and Coq. It is a single boundary inside a single codebase, not two separate tools that have to agree on what C or Rust means. Closing it (proving that lowering preserves the formal semantics) is itself a well-defined proof target.
 
 This does not make proofs easy. It just changes where the hard part is. Instead of spanning two ecosystems and two semantics, you are working inside one compiler, one IR, one formalization target.
 
-All surface sugar is gone by the time code reaches Core. Method calls become plain function calls. `?` becomes explicit match-and-return. `->` becomes dereference-then-field-access. Borrows, moves, and destroys are explicit operations. What remains is small enough to formalize and explicit enough to reason about.
+All surface sugar is gone by the time code reaches Core. Method calls become plain function calls. `?` becomes explicit match-and-return. `->` becomes dereference-then-field-access. Borrows, moves, and destroys are explicit operations. What remains is small enough to formalize and explicit enough that you can actually read it and know what it does.
 
 The compiler pipeline has hard boundaries:
 
@@ -2925,7 +2925,7 @@ The payoff is that you get to lean on Lean. Lists, natural numbers, ordering, al
 
 ## Why Concrete's design helps
 
-Writing the compiler in Lean is necessary but not sufficient. If Concrete had the same feature surface as Rust or C++, the Core IR would be enormous and the formalization would be just as painful. What makes the approach plausible is that Concrete is deliberately small.
+Writing the compiler in Lean is not enough on its own. If Concrete had the same feature surface as Rust or C++, the Core IR would be enormous and the formalization would be just as painful. The reason I think this can work is that Concrete is deliberately small.
 
 In Rust, reasoning about ownership requires modeling Drop: implicit destructors that run at scope exit, invisible control flow the programmer never wrote. In Concrete, owned values must be consumed exactly once and cleanup is explicit with `destroy` and `defer`. When you formalize Core, what you see is what executes.
 
@@ -2937,21 +2937,21 @@ No operator overloading, no implicit conversions, no closures, no exceptions, no
 
 ## What this would make possible
 
-None of this exists yet. I am not claiming everything becomes provable. I am claiming that some production systems code could become provable without the heroic translation overhead that makes it impractical today.
+None of this exists yet. I do not think everything becomes provable. But some production systems code could become provable without spending most of the effort just translating between two worlds.
 
 If you want a verified sorting function right now, the choices are not great. You can write it in Coq and extract to OCaml, which gives up low-level control. Or you can write it in C and spend months proving it in VST. What I want to test with Concrete is whether there is a third path: write a sorting function with explicit ownership that compiles to native code, then prove it correct in Lean against standard ordering lemmas. If that works, the same pattern should extend to parser/formatter round-trip proofs, capability-boundary enforcement, and resource management invariants.
 
-What matters in each of these cases is that the code being proved is the kind of code you would actually ship, not a high-level model that gets translated into something else for production. And the proofs connect to Lean's existing theorem library rather than requiring a bespoke verification ecosystem.
+The code being proved is the code you ship. Not a high-level model that someone rewrites for production. And the proofs use Lean's existing theorem library instead of a bespoke verification ecosystem built from scratch.
 
 ## What exists today and what does not
 
-I want to be honest about where this stands.
+Here is where this actually stands.
 
 What exists: the compiler (~15,500 lines of Lean 4), Core IR as Lean inductive types, explicit pipeline boundaries, CoreCheck validating semantic invariants, 488 passing tests, real compiled programs, and audit reports for capabilities, unsafe boundaries, allocation, and layout.
 
-What does not exist: formal evaluation semantics for Core, a typing judgment as a Lean proposition, or any actual proof about any Concrete program. The bridge is structurally promising. The formal layer has not been built.
+What does not exist: formal evaluation semantics for Core, a typing judgment as a Lean proposition, or any actual proof about any Concrete program. The pieces are lined up but nobody has written a proof yet.
 
-The path forward is staged.
+I have a rough order in mind.
 
 **Stage 1: formalize a pure Core fragment.** Integer and boolean literals, binary operations, let bindings, function calls, pattern matching. The Core IR for this subset has maybe 15 constructors. Small enough to formalize in weeks, not months.
 
@@ -2959,13 +2959,13 @@ The path forward is staged.
 
 **Stage 3: grow the provable fragment.** Structs, enums, borrows, loops. Each extension makes more Concrete code provable.
 
-**Stage 4: connect compiler proofs to program proofs.** Prove that CoreCheck establishes the invariants the proof framework assumes. Prove that elaboration preserves meaning. Prove that lowering to SSA preserves semantics. This is where language trust meets program trust.
+**Stage 4: connect compiler proofs to program proofs.** Prove that CoreCheck establishes the invariants the proof framework assumes. Prove that elaboration preserves meaning. Prove that lowering to SSA preserves semantics. This is the hard part, and it comes last for a reason.
 
 ## Where it gets harder
 
 Pure functions over algebraic data types are the easiest proof target: arithmetic, structural transformations, parsers over bounded inputs. The first proofs should live here.
 
-FFI, `Unsafe`, and `trusted` code all sit outside the proof boundary. Foreign functions are black boxes. `trusted` and `Unsafe` code do things the type system cannot fully track. You model their contracts as axioms and you do not pretend otherwise. I actually think this is a feature, not a limitation: the proof tells you exactly where you are trusting something you have not verified.
+FFI, `Unsafe`, and `trusted` code all sit outside the proof boundary. Foreign functions are black boxes. `trusted` and `Unsafe` code do things the type system cannot fully track. You model their contracts as axioms and you do not pretend otherwise. I prefer it this way: the proof tells you exactly where you are trusting something you have not verified, instead of pretending everything is covered.
 
 Mutable heap code is where things start getting expensive again. Separation logic can model it. I would rather earn the right to worry about that later.
 
@@ -2977,7 +2977,7 @@ Everybody in this area is paying somewhere. Verus inherits all of Rust. Fiat Cry
 
 Concrete picks a different point. Do not verify programs in a language that resists formal modeling. Build the language so that formal modeling follows from the design. Keep it small enough that formalization is work, not heroism.
 
-None of this has been proved yet. The architecture is in place but the formalization is not. One real proof of one real function will tell me whether the bridge actually works or whether the gap between "structurally ready" and "practically useful" is larger than it looks. That proof is the next thing I am working toward.
+None of this has been proved yet. The compiler exists, the IR exists, the pipeline exists. The proofs do not. One real proof of one real function will tell me whether this actually works. That is what I am working on next.
 
 ---
 
