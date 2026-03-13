@@ -23,7 +23,7 @@ This guide is what I wish someone had handed me back then. It focuses mostly on 
 
 One thing before you start: order matters more than most people think. The biggest mistake is optimizing the wrong layer. People buy supplements while sleeping six hours a night. They track every calorie while sitting still all day. Fix the foundation first. Small decisions repeated for years matter far more than occasional heroic effort.
 
-One constraint up front: this is practical education, not personal medical advice. If you are pregnant, take prescription medication, have a chronic disease, have a history of eating disorders, or are dealing with hormonal, thyroid, psychiatric, cardiovascular, or sleep-related problems, treat anything here that looks like treatment advice as something to discuss with a clinician rather than a default.
+This is not medical advice. If you have a health condition or take medication, talk to your doctor before changing anything.
 
 ---
 
