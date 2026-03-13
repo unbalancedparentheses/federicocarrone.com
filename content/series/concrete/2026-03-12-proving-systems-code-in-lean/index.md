@@ -27,9 +27,9 @@ To verify a C function using VST (Verified Software Toolchain), you write C, the
 
 Rust is in a better position because ownership and borrowing are already in the type system. Verus, the most prominent Rust verification project, lets you add pre/postconditions and loop invariants directly in Rust syntax, then verifies them with an SMT solver. Impressive work. But Rust was not designed for verification, so Verus has to work around language features that resist formal modeling: unsafe code, trait objects, complex lifetime interactions, implicit Drop, Deref coercions. The verifier either models each of these faithfully (expensive) or assumes them away (gap in trust).
 
-F* and Dafny take a different approach: build a language where verification is first-class. Both succeed at this. Neither is a conventional systems language. F* compiles to C or WebAssembly through extraction, but the programming model is a proof assistant with systems features, not a systems language with proof features. Dafny has multiple backends (C#, Java, Go, Python, Rust) but none give you manual memory control.
+F* and Dafny went the other direction: build a language where verification is first-class. Both succeed at this. Neither gives you manual memory control or compiles to native code the way a systems programmer would expect. F* extracts to C or WebAssembly, but you are programming in a proof assistant. Dafny targets C#, Java, Go, Python, and Rust, but the abstraction level is wrong for systems work.
 
-The pattern keeps repeating: either you start with a systems language and bolt verification on top, or you start with a verification language and try to extract systems code. ATS came closest to being both (dependent types, theorem proving, manual memory), but never achieved wide adoption, partly because the language is genuinely difficult, and partly because its proof obligations live inside the same language rather than connecting to a broader theorem prover ecosystem. The core problem remains open.
+So you bolt verification onto a systems language, or you try to extract systems code from a verification language. ATS came closest to being both (dependent types, theorem proving, manual memory), but never caught on. The core problem remains open.
 
 ## A compiler written in a theorem prover
 
@@ -54,7 +54,7 @@ This is native Lean data, not a foreign object imported through FFI or serializa
 
 A gap remains. Once formal evaluation semantics are defined for Core, those semantics could in principle diverge from what the compiler's lowering passes actually do. But this gap is much narrower than the one between C and Coq. It is a single artifact boundary within a single codebase, not a chasm between two unrelated tools. Closing it (proving that lowering preserves the formal semantics) is itself a well-defined proof target.
 
-The win is not that proofs become easy. The win is that the representation gap shrinks from two ecosystems and two semantics down to one compiler, one IR, and one formalization target.
+Proofs do not become easy. But the representation gap shrinks from two ecosystems and two semantics down to one compiler, one IR, one formalization target.
 
 All surface sugar is gone by the time code reaches Core. Method calls become plain function calls. `?` becomes explicit match-and-return. `->` becomes dereference-then-field-access. Borrows, moves, and destroys are explicit operations. What remains is small enough to formalize and explicit enough to reason about.
 
@@ -64,7 +64,7 @@ The compiler pipeline has hard boundaries:
 Parse → Resolve → Check → Elaborate → CoreCheck → Mono → Lower → SSA → Emit
 ```
 
-Core sits at the center of this pipeline and acts as the semantic authority. Everything before it is surface convenience. Everything after it is lowering toward machine code. This makes Core the natural place to draw the proof boundary.
+Core is the semantic authority. Everything before it is surface convenience; everything after it is lowering toward machine code.
 
 ## What a proof would look like
 
@@ -106,7 +106,7 @@ theorem reverse_length (xs : List α) :
   -- of the Concrete function's Core representation
 ```
 
-The payoff here is access to Lean's existing ecosystem. You do not rebuild list theory from scratch. Lean already has thousands of lemmas about lists, natural numbers, ordering, and algebraic structures. The bridge would let you reuse all of that on code that compiles down to native machine instructions with explicit ownership, no GC, and no runtime. Building and maintaining the connection layer between Core terms and mathematical objects has a real cost, but that cost amortizes across every function you verify.
+The payoff: you get Lean's existing ecosystem. Thousands of lemmas about lists, natural numbers, ordering, algebraic structures. You do not rebuild any of that. You reuse it, on code that compiles down to native machine instructions with explicit ownership, no GC, no runtime. The connection layer has a real cost to build and maintain, but it amortizes across every function you verify.
 
 ## Why Concrete's design helps
 
@@ -114,11 +114,11 @@ Writing the compiler in Lean is necessary but not sufficient. If Concrete had th
 
 In Rust, reasoning about ownership requires modeling Drop: implicit destructors that run at scope exit, invisible control flow the programmer never wrote. In Concrete, owned values must be consumed exactly once and cleanup is explicit with `destroy` and `defer`. When you formalize Core, what you see is what executes.
 
-Capabilities make effects visible in the type system, not as a convention. A function with no capability annotations is pure, enforced by the compiler. A function annotated `with(File)` can do file I/O. For proofs, this means you can mechanically identify the pure fragment of any codebase and prove properties about it without modeling the operating system.
+Capabilities make effects visible in the type system. A function with no capability annotations is pure, enforced by the compiler. `with(File)` means file I/O. For proofs, this means you can mechanically identify the pure fragment of any codebase and prove properties about it without modeling the operating system.
 
-The trust boundaries double as proof boundaries. Safe code is what the compiler guarantees. `trusted` code contains pointer-level implementation behind a safe API. `Unsafe` covers foreign calls and raw system access. The language already tells you where each boundary is, which means the proof framework does not have to discover them. You know upfront what gets proved, what gets axiomatized, and what stays opaque.
+The trust boundaries double as proof boundaries. Safe code is what the compiler guarantees. `trusted` code hides pointer-level implementation behind a safe API. `Unsafe` covers foreign calls and raw system access. The language already tells you where each boundary is, so the proof framework does not have to discover them.
 
-And there is no operator overloading, no implicit conversions, no closures, no exceptions, no trait objects, no Deref coercions. Each of these would add something the formal semantics has to model. By not having them, Core stays small and formalization stays tractable. I think a language can be useful without these features and provable because it lacks them.
+No operator overloading, no implicit conversions, no closures, no exceptions, no trait objects, no Deref coercions. Every one of those would be something the formal semantics has to model. Concrete does not have them. I think a language can be useful without these features and provable because it lacks them.
 
 ## What this would make possible
 
@@ -140,7 +140,7 @@ The path forward is staged.
 
 **Stage 1: formalize a pure Core fragment.** Integer and boolean literals, binary operations, let bindings, function calls, pattern matching. The Core IR for this subset has maybe 15 constructors. Small enough to formalize in weeks, not months.
 
-**Stage 2: one proof of one function.** Something trivial, like summing a list or checking if a number is even. The proof itself is not the point. The point is exercising the full pipeline: Concrete source to Core to Lean proof. One real proof would be the first evidence that the approach is worth pursuing.
+**Stage 2: one proof of one function.** I want to take something trivial, like summing a list, and push it through the full pipeline: Concrete source to Core to Lean proof. The proof itself does not matter. What matters is whether the pipeline actually works end to end.
 
 **Stage 3: grow the provable fragment.** Structs, enums, borrows, loops. Each extension makes more Concrete code provable.
 
@@ -150,18 +150,16 @@ The path forward is staged.
 
 Pure functions over algebraic data types are the easiest proof target: arithmetic, structural transformations, parsers over bounded inputs. The first proofs should live here.
 
-FFI is a hard boundary. Foreign functions are black boxes to the proof system. You can model their contracts as axioms, but you cannot verify them. I think this is actually a feature: the proof tells you exactly where you are trusting something external.
+FFI, `Unsafe`, and `trusted` code all sit outside the proof boundary. Foreign functions are black boxes. `trusted` and `Unsafe` code do things the type system cannot fully track. You model their contracts as axioms and you do not pretend otherwise. I actually think this is a feature, not a limitation: the proof tells you exactly where you are trusting something you have not verified.
 
-`Unsafe` and `trusted` code are similar. By definition, this code does things the type system cannot fully track. Concrete already marks where these boundaries are, so the proof framework knows what it is verifying and what it is not.
+Mutable heap code is provable but heavier. Separation logic can model it. Later-stage problem.
 
-Mutable heap code can be proved, but the cost goes up. Separation logic or similar frameworks can model heap operations, but the formalization effort is significantly heavier. Later-stage problem.
-
-Concurrency is the hardest case. Real concurrency proofs require explicit models of scheduling, memory ordering, and synchronization. Concrete defers concurrency to later phases of the language for this reason.
+Concurrency is last. Real concurrency proofs need explicit models of scheduling, memory ordering, and synchronization, and I do not want to formalize any of that before the simpler cases work well. Concrete defers concurrency to later phases of the language for this reason.
 
 ## The bet
 
-Every project in this space picks a tradeoff. Verus takes Rust's ecosystem and lives with its complexity. Fiat Cryptography generates code from specifications and accepts that humans do not write the output. CertiKOS does full kernel verification as a one-off heroic effort. RefinedC verifies real C and carries the weight of an enormous semantic model.
+Every project in this space picks a tradeoff. Verus lives with Rust's full complexity. Fiat Cryptography generates code that no human wrote. CertiKOS spent years on a single verified kernel. RefinedC models all of C, which is exactly as heavy as it sounds.
 
-Concrete picks a different point: make the language small and explicit enough that formalization does not require heroism. Instead of verifying programs written in a language that resists formal modeling, build a language where formal modeling follows naturally from the design.
+Concrete picks a different point. Do not verify programs in a language that resists formal modeling. Build the language so that formal modeling follows from the design. Keep it small enough that formalization is work, not heroism.
 
 This is a bet, not a result. The architecture is in place but the formalization is not. One real proof of one real function will tell me whether the bridge actually works or whether the gap between "structurally ready" and "practically useful" is larger than it looks. That proof is the next thing that matters.
