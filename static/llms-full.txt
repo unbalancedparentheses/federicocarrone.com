@@ -2824,31 +2824,25 @@ Concrete is a systems programming language designed for safe and predictable cod
 
 *Published: 2026-03-12*
 
-> Verified systems code still requires heroic effort because languages were rarely designed as proof targets. Concrete is an attempt to change that.
+> I want to prove Concrete programs in Lean. The compiler already produces native Lean data as its IR, and the language is small enough that formalization might actually be tractable.
 
 URL: https://federicocarrone.com/series/concrete/proving-systems-code-in-lean/
 
-The seL4 microkernel took roughly 20 person-years to verify: about 200,000 lines of Isabelle proof for roughly 10,000 lines of C. The proof cost an order of magnitude more than the implementation, required a separate team of specialists, and produced an artifact tightly coupled to one codebase. Those are the current economics of verified systems code.
+I have been thinking about what it would take to prove [Concrete](https://github.com/unbalancedparentheses/concrete) programs in Lean. Not the compiler itself, but actual user programs: take a function written in Concrete, connect it to its Core IR representation inside the compiler, and prove properties about it using Lean's existing theorem library. This post is about that idea, why I think the architecture makes it plausible, and what would need to happen to get there.
 
 <!-- more -->
 
-Proof technology is not the bottleneck. Fiat Cryptography generates verified primitives that ship in real browsers. Mathlib has formalized an enormous amount of mathematics in Lean. The bottleneck is on the systems side: the languages were never designed to be proof targets, and the gap between C and Isabelle, between Rust and Coq, requires heroic effort to bridge every single time.
+## Why I think there is an opening
 
-[Concrete](https://github.com/unbalancedparentheses/concrete) is my attempt to close that gap. My bet is that if the compiler lives inside a theorem prover and the language stays small, the cost of verification comes down because you are no longer dragging code across two representations and two toolchains.
+Verified systems code is expensive. The seL4 microkernel took roughly 20 person-years to verify: about 200,000 lines of Isabelle proof for roughly 10,000 lines of C. Fiat Cryptography generates verified primitives that ship in real browsers. Mathlib has formalized an enormous amount of mathematics in Lean. The proof technology works. The problem is on the systems side: the languages were never designed as proof targets, so most of the effort goes into bridging two unrelated worlds.
 
-## Why verification is hard for existing languages
+That bridging cost is what I want to attack. With VST you write C, then a separate tool parses it into Coq, then you write your spec and proof in Coq, and you hope the tool's model of C matches what GCC or Clang actually does. With Verus you stay in Rust, which is better, but Verus still has to model unsafe code, trait objects, implicit Drop, Deref coercions, and every other feature Rust was not designed to make verifiable. F* and Dafny start from verification and try to extract systems code, but you end up programming in a proof assistant rather than a systems language. ATS tried to be both, but never caught on.
 
-To verify a C function using VST (Verified Software Toolchain), you write C, then a separate tool parses it into Coq's representation, then you write a specification and a proof in Coq. The connection between the C source and Coq is maintained by the tool. If the tool's model of C diverges from what your compiler actually does, the proof means less than you think.
+The pattern is always the same: either you bolt verification onto a language that fights you, or you extract systems code from a language that was not built for it. I think Concrete might be in a different position because of a decision I made early on: writing the compiler in Lean 4.
 
-Rust is in a better position because ownership and borrowing are already in the type system. Verus, the most prominent Rust verification project, lets you add pre/postconditions and loop invariants directly in Rust syntax, then verifies them with an SMT solver. Impressive work. But Rust was not designed for verification, so Verus has to work around language features that resist formal modeling: unsafe code, trait objects, complex lifetime interactions, implicit Drop, Deref coercions. The verifier either models each of these faithfully (expensive) or assumes them away (gap in trust).
+## What the compiler already gives me
 
-F* and Dafny went the other direction: build a language where verification is first-class. Both succeed at this. Neither gives you manual memory control or compiles to native code the way a systems programmer would expect. F* extracts to C or WebAssembly, but you are programming in a proof assistant. Dafny targets C#, Java, Go, Python, and Rust, but the abstraction level is wrong for systems work.
-
-So those are still the two usual choices: bolt verification onto a systems language, or extract systems code from a verification language. ATS came closest to being both, with dependent types, theorem proving, and manual memory in one place, but it never really caught on. The problem is still sitting there.
-
-## A compiler written in a theorem prover
-
-Concrete's compiler is written in Lean 4. This does not mean the compiler proves things about your programs today. What it means is structural: the compiler's internal representations are native Lean data, which makes them natural targets for Lean proofs.
+Concrete's compiler is written in Lean 4. I did not do this because I wanted to prove things about programs. I did it because Lean is a good language and I wanted to build on Mathlib's infrastructure and tooling. But it created a structural opportunity I did not fully appreciate at first.
 
 After parsing and elaboration, every Concrete program becomes Core IR, a small, explicit, fully typed intermediate representation defined as Lean inductive types:
 
@@ -2862,16 +2856,12 @@ inductive CExpr where
   | borrow (inner : CExpr) (ty : Ty)
   | borrowMut (inner : CExpr) (ty : Ty)
   | deref (inner : CExpr) (ty : Ty)
-  -- ... ~40 constructors total
+  -- ... ~40 constructors total across CExpr, CStmt, CMatchArm
 ```
 
-This is native Lean data, not a foreign object imported through FFI or serialization. The same types the compiler manipulates during elaboration, type checking, and lowering are the types you would write proofs about. No translation step, no separate tool that could silently diverge from the compiler's actual representation.
+This is native Lean data. Not a foreign object imported through FFI. Not a serialized AST that some other tool has to parse. The same types the compiler manipulates during elaboration, type checking, and lowering are the types I could write proofs about. There is no translation step where meaning could silently drift.
 
-A gap remains. Once formal evaluation semantics are defined for Core, those semantics could in principle diverge from what the compiler's lowering passes actually do. But this gap is much narrower than the one between C and Coq. It is a single boundary inside a single codebase, not two separate tools that have to agree on what C or Rust means. Closing it (proving that lowering preserves the formal semantics) is itself a well-defined proof target.
-
-This does not make proofs easy. It just changes where the hard part is. Instead of spanning two ecosystems and two semantics, you are working inside one compiler, one IR, one formalization target.
-
-All surface sugar is gone by the time code reaches Core. Method calls become plain function calls. `?` becomes explicit match-and-return. `->` becomes dereference-then-field-access. Borrows, moves, and destroys are explicit operations. What remains is small enough to formalize and explicit enough that you can actually read it and know what it does.
+All surface sugar is gone by the time code reaches Core. Method calls become plain function calls. `?` becomes explicit match-and-return. `->` becomes dereference-then-field-access. Borrows, moves, and destroys are explicit operations.
 
 The compiler pipeline has hard boundaries:
 
@@ -2879,11 +2869,11 @@ The compiler pipeline has hard boundaries:
 Parse → Resolve → Check → Elaborate → CoreCheck → Mono → Lower → SSA → Emit
 ```
 
-Core is the semantic authority. Everything before it is surface convenience; everything after it is lowering toward machine code.
+Core is the semantic authority. Everything before it is surface convenience; everything after it is lowering toward machine code. When I started thinking about where a proof boundary would go, Core was the obvious answer. It was already there.
 
-## What a proof would look like
+## The idea
 
-Say you write a function in Concrete that reverses a list:
+Here is what I want to do. Take a Concrete function, say one that reverses a list:
 
 ```
 fn reverse<T>(xs: List<T>) -> List<T> {
@@ -2895,9 +2885,11 @@ fn reverse<T>(xs: List<T>) -> List<T> {
 }
 ```
 
-After elaboration, this becomes a `CExpr` value in Lean. The compiler already produces this. To prove something about it, you still need three missing pieces.
+The compiler already elaborates this into a `CExpr` value in Lean. I want to connect that `CExpr` to Lean's existing list library and prove something about it, like that it preserves length.
 
-First, formal evaluation semantics for Core. A Lean definition that says what Core expressions mean:
+To get there I need three pieces that do not exist yet.
+
+**Piece 1: formal evaluation semantics for Core.** A Lean definition that says what Core expressions mean:
 
 ```lean
 -- Sketch, not real code yet
@@ -2909,9 +2901,9 @@ inductive Eval : Env → CExpr → Value → Prop where
   -- ...
 ```
 
-Second, a connection between Core code and ordinary Lean mathematics. You need to show that "this Core term, when evaluated" means the same thing as "this Lean function over Lean lists." This is the hardest part of the bridge, the place where executable Concrete code meets the mathematical specification you actually want to prove about it.
+**Piece 2: a connection between Core and Lean mathematics.** I need to show that "this Core term, when evaluated" means the same thing as "this Lean function over Lean lists." This is the hardest part. It is where executable Concrete code meets the mathematical specification you actually want to prove about.
 
-Third, the proof itself. Once the first two pieces exist for a given function, you can state and prove:
+**Piece 3: the proof itself.** Once the first two pieces exist, I can state and prove:
 
 ```lean
 theorem reverse_length (xs : List α) :
@@ -2921,29 +2913,29 @@ theorem reverse_length (xs : List α) :
   -- of the Concrete function's Core representation
 ```
 
-The payoff is that you get to lean on Lean. Lists, natural numbers, ordering, algebraic structures: that machinery already exists. You are not rebuilding it just to verify one parser or one container. You are reusing it on code that compiles down to native machine instructions with explicit ownership, no GC, no runtime. Building the connection layer is real work, but at least it is work you only want to pay for once.
+The part that excites me is what happens after the bridge exists. Lean already has thousands of lemmas about lists, natural numbers, ordering, algebraic structures. I would not be rebuilding any of that. I would be reusing it on code that compiles down to native machine instructions with explicit ownership, no GC, no runtime. The connection layer is real work to build, but it is work you pay for once and reuse across every function you verify.
 
-## Why Concrete's design helps
+## Why I think Concrete's design makes this feasible
 
-Writing the compiler in Lean is not enough on its own. If Concrete had the same feature surface as Rust or C++, the Core IR would be enormous and the formalization would be just as painful. The reason I think this can work is that Concrete is deliberately small.
+Writing the compiler in Lean is not enough on its own. If Concrete had the same feature surface as Rust or C++, the Core IR would be enormous and formalization would be just as painful. The reason I think this can actually work is that I designed Concrete to be small, and several of the design choices I made for other reasons turn out to help here.
 
 In Rust, reasoning about ownership requires modeling Drop: implicit destructors that run at scope exit, invisible control flow the programmer never wrote. In Concrete, owned values must be consumed exactly once and cleanup is explicit with `destroy` and `defer`. When you formalize Core, what you see is what executes.
 
-Capabilities make effects visible in the type system. If a function has no capability annotations, it is pure; the compiler enforces that. `with(File)` means file I/O. That matters because I can mechanically carve out the pure fragment of a codebase and reason about it without dragging the operating system into the proof.
+Capabilities make effects visible in the type system. If a function has no capability annotations, it is pure; the compiler enforces that. `with(File)` means file I/O. I can mechanically carve out the pure fragment of a codebase and reason about it without dragging the operating system into the proof.
 
-The trust boundaries also give me proof boundaries for free. Safe code is what the compiler guarantees. `trusted` code hides pointer-level implementation behind a safe API. `Unsafe` covers foreign calls and raw system access. I do not have to infer where trust enters the picture because the language already marks it.
+The trust boundaries also give me proof boundaries for free. Safe code is what the compiler guarantees. `trusted` code hides pointer-level implementation behind a safe API. `Unsafe` covers foreign calls and raw system access. I do not have to figure out where trust enters the picture because the language already marks it.
 
-No operator overloading, no implicit conversions, no closures, no exceptions, no trait objects, no Deref coercions. Every one of those would be something the formal semantics has to model. Concrete does not have them. I think a language can be useful without these features and provable because it lacks them.
+No operator overloading, no implicit conversions, no closures, no exceptions, no trait objects, no Deref coercions. I originally left these out because I think they make code harder to read and audit. It turns out they also make formalization harder. Not having them keeps Core small.
 
-## What this would make possible
+## How I compare this to other projects
 
-None of this exists yet. I do not think everything becomes provable. But some production systems code could become provable without spending most of the effort just translating between two worlds.
+Everybody working on verified systems code is paying somewhere. Verus inherits all of Rust, which gives it a real ecosystem but means the verifier has to work around a language that was not designed for it. Fiat Cryptography generates verified code, but you do not write that code yourself. RefinedC models all of C, which is exhausting because C is enormous.
 
-If you want a verified sorting function right now, the choices are not great. You can write it in Coq and extract to OCaml, which gives up low-level control. Or you can write it in C and spend months proving it in VST. What I want to test with Concrete is whether there is a third path: write a sorting function with explicit ownership that compiles to native code, then prove it correct in Lean against standard ordering lemmas. If that works, the same pattern should extend to parser/formatter round-trip proofs, capability-boundary enforcement, and resource management invariants.
+What I want is something different: write real low-level code in Concrete, with explicit ownership that compiles to native executables, and then prove properties about it in Lean using Lean's existing libraries. The code you prove is the code you ship, not a model that gets translated. And you do not need a bespoke verification ecosystem because Lean already has one.
 
-The code being proved is the code you ship. Not a high-level model that someone rewrites for production. And the proofs use Lean's existing theorem library instead of a bespoke verification ecosystem built from scratch.
+The tradeoff I am accepting is that Concrete does not have Rust's ecosystem, or C's ubiquity, or Dafny's built-in verification experience. The bet is that a small, explicit language can make the proof part cheap enough to be worth it despite those disadvantages.
 
-## What exists today and what does not
+## What exists and what I still need to build
 
 Here is where this actually stands.
 
@@ -2961,7 +2953,7 @@ I have a rough order in mind.
 
 **Stage 4: connect compiler proofs to program proofs.** Prove that CoreCheck establishes the invariants the proof framework assumes. Prove that elaboration preserves meaning. Prove that lowering to SSA preserves semantics. This is the hard part, and it comes last for a reason.
 
-## Where it gets harder
+## Where I expect problems
 
 Pure functions over algebraic data types are the easiest proof target: arithmetic, structural transformations, parsers over bounded inputs. The first proofs should live here.
 
@@ -2971,11 +2963,9 @@ Mutable heap code is where things start getting expensive again. Separation logi
 
 Concurrency is last. Real concurrency proofs need explicit models of scheduling, memory ordering, and synchronization, and I do not want to formalize any of that before the simpler cases work well. Concrete defers concurrency to later phases of the language for this reason.
 
-## The bet
+There is also a gap I want to be honest about: even after formal evaluation semantics are defined for Core, those semantics could diverge from what the compiler's lowering passes actually do. But this is a single boundary inside a single codebase, not two separate tools that have to agree on what C or Rust means. Closing that gap (proving lowering preserves semantics) is itself a well-defined proof target for later.
 
-Everybody in this area is paying somewhere. Verus inherits all of Rust. Fiat Cryptography gives you generated code rather than code a human wrote directly. RefinedC models all of C, which sounds exhausting because it is.
-
-Concrete picks a different point. Do not verify programs in a language that resists formal modeling. Build the language so that formal modeling follows from the design. Keep it small enough that formalization is work, not heroism.
+## What comes next
 
 None of this has been proved yet. The compiler exists, the IR exists, the pipeline exists. The proofs do not. One real proof of one real function will tell me whether this actually works. That is what I am working on next.
 
