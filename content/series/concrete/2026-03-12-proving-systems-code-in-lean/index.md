@@ -162,4 +162,4 @@ Everybody in this area is paying somewhere. Verus inherits all of Rust. Fiat Cry
 
 Concrete picks a different point. Do not verify programs in a language that resists formal modeling. Build the language so that formal modeling follows from the design. Keep it small enough that formalization is work, not heroism.
 
-This is a bet, not a result. The architecture is in place but the formalization is not. One real proof of one real function will tell me whether the bridge actually works or whether the gap between "structurally ready" and "practically useful" is larger than it looks. That proof is the next thing that matters.
+None of this has been proved yet. The architecture is in place but the formalization is not. One real proof of one real function will tell me whether the bridge actually works or whether the gap between "structurally ready" and "practically useful" is larger than it looks. That proof is the next thing I am working toward.
