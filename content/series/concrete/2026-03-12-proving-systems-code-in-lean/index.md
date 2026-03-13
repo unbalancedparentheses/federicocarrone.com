@@ -44,7 +44,7 @@ inductive CExpr where
   -- ... ~40 constructors total across CExpr, CStmt, CMatchArm
 ```
 
-This is native Lean data. Not a foreign object imported through FFI. Not a serialized AST that some other tool has to parse. The same types the compiler manipulates during elaboration, type checking, and lowering are the types I could write proofs about. There is no translation step where meaning could silently drift.
+This is native Lean data. Not a foreign object imported through FFI. Not a serialized AST that some other tool has to parse. The same types the compiler manipulates during elaboration, type checking, and lowering are the types I could write proofs about. There is no translation between two separate tools, though there are still internal boundaries (elaboration, the Core-to-math connection, lowering) where meaning could drift. The point is that those boundaries live inside one codebase rather than across two ecosystems.
 
 All surface sugar is gone by the time code reaches Core. Method calls become plain function calls. `?` becomes explicit match-and-return. `->` becomes dereference-then-field-access. Borrows, moves, and destroys are explicit operations.
 
@@ -116,7 +116,7 @@ No operator overloading, no implicit conversions, no closures, no exceptions, no
 
 Everybody working on verified systems code is paying somewhere. Verus inherits all of Rust, which gives it a real ecosystem but means the verifier has to work around a language that was not designed for it. Fiat Cryptography generates verified code, but you do not write that code yourself. RefinedC models all of C, which is exhausting because C is enormous.
 
-What I want is something different: write real low-level code in Concrete, with explicit ownership that compiles to native executables, and then prove properties about it in Lean using Lean's existing libraries. The code you prove is the code you ship, not a model that gets translated. And you do not need a bespoke verification ecosystem because Lean already has one.
+What I want is something different: write real low-level code in Concrete, with explicit ownership that compiles to native executables, and then prove properties about it in Lean using Lean's existing libraries. If the bridge works, the code you prove would be the code you ship, not a model that gets translated. And you would not need a bespoke verification ecosystem because Lean already has one.
 
 The tradeoff I am accepting is that Concrete does not have Rust's ecosystem, or C's ubiquity, or Dafny's built-in verification experience. The bet is that a small, explicit language can make the proof part cheap enough to be worth it despite those disadvantages.
 
