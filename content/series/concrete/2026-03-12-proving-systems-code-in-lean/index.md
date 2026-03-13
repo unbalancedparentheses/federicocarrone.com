@@ -108,7 +108,7 @@ In Rust, reasoning about ownership requires modeling Drop: implicit destructors 
 
 Capabilities make effects visible in the type system. If a function has no capability annotations, it is pure; the compiler enforces that. `with(File)` means file I/O. I can mechanically carve out the pure fragment of a codebase and reason about it without dragging the operating system into the proof.
 
-The trust boundaries double as proof boundaries. Safe code, `trusted` code, `Unsafe` code: the language already marks where each one is, so I do not have to figure out where trust enters the picture.
+The trust boundaries double as proof boundaries. Safe code is compiler-checked. `trusted` code hides pointer-level implementation behind a safe API. `Unsafe` covers foreign calls and raw system access. The language already marks where each one is, so I do not have to figure out where trust enters the picture.
 
 No operator overloading, no implicit conversions, no closures, no exceptions, no trait objects, no Deref coercions. I originally left these out because I think they make code harder to read and audit. It turns out they also make formalization harder. Not having them keeps Core small.
 
