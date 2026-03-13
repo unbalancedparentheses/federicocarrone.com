@@ -57,9 +57,10 @@ Do these consistently and you are already ahead of most people. Everything below
 7. **Mind** -- stress does physical damage
 8. **Breathing** -- small changes can have surprisingly large effects
 9. **Light & environment** -- what surrounds you every day matters
-10. **Brain health** -- keep learning, protect your hearing
+10. **Brain health** -- keep learning
 11. **Heat & cold** -- potentially useful, but much less foundational than the basics
 12. **Supplements** -- conditional tools, only once the rest is solid
+13. **After 35** -- testosterone, hearing, and a few age-specific extras
 
 ---
 
@@ -95,9 +96,9 @@ People hear "exercise" and think gym membership, running plans, or complicated r
 
 **Aim for 7,000-10,000 steps a day.** The benefit plateaus at different levels depending on age. Roughly 6,000-8,000 for adults over 60, and 8,000-10,000 for younger adults. There is no need to obsess past that. The point is daily movement.
 
-**Lift weights three times a week.** Muscle is not just cosmetic. It is metabolically active tissue. It regulates blood sugar, produces anti-inflammatory signals, and acts as a reservoir for immune function and tissue repair. Muscle mass and strength are among the strongest predictors of health in later decades. Squats, deadlifts, pressing, rowing, and other compound movements done consistently capture most of the benefit.
+**Lift weights three times a week.** Muscle is not just cosmetic. It is metabolically active tissue. It regulates blood sugar, produces anti-inflammatory signals, and improves how you feel and perform every day. Squats, deadlifts, pressing, rowing, and other compound movements done consistently capture most of the benefit.
 
-**Train balance on purpose.** Falls are a major cause of disability and death in older adults, and the decline starts earlier than people think. Five to ten minutes before a workout is enough. Single-leg stands, step-ups, hip stability work.
+**Train balance on purpose.** Good balance prevents injuries, improves athletic performance, and makes everything from hiking to playing sports safer. Five to ten minutes before a workout is enough. Single-leg stands, step-ups, hip stability work.
 
 Address mobility and posture. Sitting for 8-10 hours a day shortens the hip flexors, weakens the posterior chain, and contributes to stiffness, weak hips, and bad spinal mechanics. All of that feeds chronic back pain. Five minutes a day goes a long way. Hip flexor stretches, thoracic rotation, hamstring work, basic mobility. The goal is to maintain full range of motion in every joint across your life.
 
@@ -162,7 +163,6 @@ These are useful markers, not universal targets. Some are broadly accepted clini
 - **Vitamin D:** 40-60 ng/mL is a reasonable optimization range, not a universal medical target. Many people are low, especially in winter.
 - **Omega-3 index:** 8%+ is a common optimization target, not something everyone needs to test or chase.
 - **Ferritin, B12, zinc:** common silent deficiencies.
-- **Testosterone** (total + free): worth discussing with a doctor if symptoms or age-related decline make it relevant, not as a universal screening default.
 - **Fasting glucose + fasting insulin + HbA1c:** these tell you how your body is handling sugar and how hard it is working to do it.
 - **Cholesterol panel:** LDL, HDL, triglycerides. Ask for ApoB if possible. It predicts cardiovascular risk better than LDL alone.
 - **hsCRP:** a simple inflammation marker. If it is elevated, something upstream is wrong.
@@ -195,7 +195,7 @@ Rules that actually help: no phone in the first hour after waking, no phone in t
 
 ## Purpose
 
-People with low life purpose have roughly double the mortality risk of those with high purpose. The effect size is in the same range as other major lifestyle factors.
+People with low life purpose have roughly double the mortality risk of those with high purpose.
 
 The mechanism is straightforward. When you have purpose, you sleep better, train more consistently, recover faster from illness, and carry lower baseline inflammation. Purpose doesn't produce health directly. It produces the behaviors that produce health. It sits upstream of almost everything else on this list.
 
@@ -263,9 +263,7 @@ Protect quiet. Background noise, traffic, open offices, and constant notificatio
 
 A large share of dementia cases are linked to modifiable risk factors: physical inactivity, poor sleep, cardiovascular disease, social isolation, hearing loss, depression, obesity, untreated vision loss, high LDL cholesterol. Most of these are already on this list. Following the rest of this document is already a brain protection strategy.
 
-**Learn something genuinely new, continuously.** The brain maintains itself through effortful use. Language, music, craft, sport. Activities difficult enough to produce real errors and require adaptation build cognitive reserve, extra neural capacity that delays the functional expression of decline. Passive consumption does not do the same thing. The difficulty is the mechanism. If it is easy, it is not building reserve.
-
-**Protect your hearing.** Untreated hearing loss is the single largest modifiable dementia risk factor, larger than smoking, larger than physical inactivity. The mechanism is direct: hearing loss causes people to withdraw from conversation, disengage from social life, and stop stimulating their brains. The cognitive decline follows. Get your hearing tested. Wear earplugs anywhere that leaves your ears ringing afterward. That ringing is your auditory system signaling damage.
+**Learn something genuinely new, continuously.** The brain gets sharper through effortful use. Language, music, craft, sport. Activities difficult enough to produce real errors and require adaptation build cognitive reserve. Passive consumption does not do the same thing. The difficulty is the mechanism. If it is easy, it is not doing much.
 
 ---
 
@@ -289,7 +287,7 @@ That said, a few are evidence-backed enough to be worth considering. None of the
 
 | Supplement | What it does | Dose and timing |
 |---|---|---|
-| **Creatine** | Increases strength and muscle mass. Also shows modest cognitive benefits, particularly memory and processing speed, especially in older adults. One of the most studied supplements in existence, with an exceptional safety record. | 3-5g per day. Timing doesn't matter; just take it daily. |
+| **Creatine** | Increases strength and muscle mass. Also shows modest cognitive benefits, particularly memory and processing speed. One of the most studied supplements in existence, with an exceptional safety record. | 3-5g per day. Timing doesn't matter; just take it daily. |
 | **Omega-3 (EPA+DHA)** | Supports cardiovascular health and reduces inflammation. Aim for 1g/day for most people. Doses above 2g/day have been associated with elevated atrial fibrillation risk in multiple clinical trials. Test your omega-3 index to know your baseline. | 1g per day with your largest meal as a starting point. Adjust until your blood index reaches 8%. Do not exceed 2g/day without medical advice. |
 | **Vitamin D3 + K2** | Most useful in people who are actually deficient. Test before assuming. Magnesium is required for D3 activation. | 2,000-5,000 IU D3 + 100-200mcg K2 (MK-7 form), with food. Retest rather than guessing long-term. |
 | **Psyllium husk** | Lowers LDL cholesterol by around 13 mg/dL on average, improves blood sugar control, and significantly reduces hunger. One of the most effective cardiovascular interventions available without a prescription. | 10-15g per day in 2-3 doses, 15-30 minutes before meals, in a full glass of water. |
@@ -301,13 +299,25 @@ That said, a few are evidence-backed enough to be worth considering. None of the
 | Supplement | What it does | Dose and timing |
 |---|---|---|
 | **Berberine** | Activates AMPK, improving insulin sensitivity and reducing blood glucose, HbA1c, and triglycerides. Most useful for people with elevated metabolic markers. Interacts with many medications (statins, metformin, blood pressure drugs, and others) because it inhibits CYP enzymes. | 500mg, 2-3 times per day with meals. This is not a casual supplement if you take medication. |
-| **NMN or NR** | Raises NAD+, a molecule involved in cellular energy and repair that declines with age. Mechanism is real and confirmed in humans. Long-term longevity outcomes are not yet established. | 500-1,000mg NMN or 300-500mg NR, in the morning. Interesting, but firmly optional. |
 | **Prebiotic fiber (inulin)** | Feeds beneficial gut bacteria. Start low; too much too fast causes bloating. | 2-3g/day to start, gradually increasing to 10g, with meals. |
 | **Zinc** | Useful only if bloodwork confirms deficiency. Excess zinc blocks copper absorption. | 15-30mg with food. |
 | **Collagen + Vitamin C** | Supports tendon and connective tissue repair. Take before exercise; blood flow to tendons spikes during training, which is when collagen is incorporated. | 10-15g collagen + 50mg vitamin C, 30-60 minutes before training. |
 | **Ashwagandha** | Reliably reduces cortisol during high-stress periods. Cycle off after 6-8 weeks. Avoid if pregnant, breastfeeding, or if you have thyroid, autoimmune, psychiatric, or hormone-sensitive conditions. | 300-600mg KSM-66 extract, with food. |
-| **Tongkat Ali** | May support testosterone in some men with lab-confirmed low levels. This is not a default wellness supplement. See a doctor before starting. | 400mg in the morning. Retest at 8 weeks. |
 | **Ginger** | Anti-inflammatory, digestive support, modest metabolic benefits. Low priority relative to everything else, but among the most robustly studied botanicals. | 1g with meals. |
+
+---
+
+## After 35
+
+Everything above applies at any age. The items below become more relevant as you get older.
+
+**Track testosterone.** Total and free testosterone are worth discussing with a doctor if you notice declining energy, mood, recovery, or libido. Not a universal screening default, but worth knowing your numbers if something feels off.
+
+**Protect your hearing.** Untreated hearing loss is the single largest modifiable dementia risk factor. The mechanism is direct: hearing loss causes people to withdraw from conversation, disengage from social life, and stop stimulating their brains. Get your hearing tested. Wear earplugs anywhere that leaves your ears ringing afterward. That ringing is damage.
+
+**Consider NMN or NR.** These raise NAD+, a molecule involved in cellular energy and repair that declines with age. The mechanism is real and confirmed in humans. Long-term longevity outcomes are not yet established. 500-1,000mg NMN or 300-500mg NR, in the morning. Interesting, but firmly optional.
+
+**Consider Tongkat Ali.** May support testosterone in some men with lab-confirmed low levels. This is not a default wellness supplement. See a doctor before starting. 400mg in the morning, retest at 8 weeks.
 
 ---
 
