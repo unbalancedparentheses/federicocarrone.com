@@ -1,5 +1,5 @@
 +++
-title = "Fede's Guide to a Better Life"
+title = "Fede's Guide to a Healthier Life"
 slug = "health-guide"
 date = "2026-03-13"
 description = "What actually moves the needle, and what doesn't. An ordered, evidence-based health guide for normal people."
