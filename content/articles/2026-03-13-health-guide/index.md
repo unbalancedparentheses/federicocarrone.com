@@ -2,7 +2,7 @@
 title = "Fede's Guide to a Healthier Life"
 slug = "health-guide"
 date = "2026-03-13"
-description = "What actually moves the needle, and what doesn't. An ordered, evidence-based health guide for normal people."
+description = "An ordered, evidence-based health guide for nerds who used to think the body didn't matter."
 [taxonomies]
 keywords=["health", "longevity", "fitness", "nutrition", "sleep", "supplements"]
 [extra]
@@ -13,15 +13,15 @@ header_image_caption = "<em>Vitruvian Man</em>, Leonardo da Vinci, c. 1490"
 header_image_alt = "A nude male figure in two superimposed positions with arms and legs apart, inscribed in a circle and square, with handwritten notes surrounding the drawing"
 +++
 
-There is no shortage of health advice. There is a shortage of honest, ordered, evidence-based advice that a normal person can actually use.
+When I was young I loved science and engineering. Like most nerds, I thought thinking was the only thing that mattered. Working out seemed like a vanity project, something for people who cared about how they looked and not much else. I didn't understand the body-mind connection at all. I was a skinny kid who spent all day reading, tinkering with computers, and hanging out with friends. The idea that physical health could affect how well I think would have sounded like nonsense to me.
 
-This guide focuses on interventions with strong evidence. Not what sells supplements. Not what makes for good magazine content. The studies are linked at the end if you want to check them yourself.
+It took me a long time to figure out how wrong I was.
 
 <!-- more -->
 
-One thing before you start: order matters more than most people think. The biggest mistake is optimizing the wrong layer. People buy supplements while sleeping six hours a night. They track every calorie while sitting still all day. They install a sauna while eating processed food at every meal.
+This guide is what I wish someone had handed me back then. It focuses on interventions with strong evidence, not what sells supplements or makes for good magazine content. The studies are linked at the end if you want to check them yourself.
 
-Health is a system, not a checklist. Fix the foundation first. Small decisions repeated for years matter far more than occasional heroic effort.
+One thing before you start: order matters more than most people think. The biggest mistake is optimizing the wrong layer. People buy supplements while sleeping six hours a night. They track every calorie while sitting still all day. They install a sauna while eating processed food at every meal. Fix the foundation first. Small decisions repeated for years matter far more than occasional heroic effort.
 
 ---
 
@@ -61,36 +61,7 @@ Do these consistently and you are already ahead of most people. Everything below
 
 ---
 
-## Know your numbers
-
-Most health problems develop quietly. You feel fine until you don't. Get bloodwork once a year. It is cheap relative to the damage it can prevent.
-
-**Blood:**
-- **Vitamin D:** aim for 40-60 ng/mL. Many people are low, especially in winter.
-- **Omega-3 index:** aim for 8%+. Most people are closer to 4-5%.
-- **Ferritin, B12, zinc:** common silent deficiencies.
-- **Testosterone** (total + free): worth tracking after 35.
-- **Fasting glucose + fasting insulin + HbA1c:** these tell you how your body is handling sugar and how hard it is working to do it.
-- **Cholesterol panel:** LDL, HDL, triglycerides. Ask for ApoB if possible. It predicts cardiovascular risk better than LDL alone.
-- **hsCRP:** a simple inflammation marker. If it is elevated, something upstream is wrong.
-- **Triglyceride-to-HDL ratio:** aim for under 2. One of the most useful simple markers for insulin resistance.
-
-**Metabolic:**
-- **Waist-to-height ratio:** aim for below 0.5. Waist size is one of the simplest proxies for visceral fat, and visceral fat drives disease.
-
-**Physical:**
-- **Grip strength:** one of the best predictors of how you will age.
-- **Single-leg balance:** stand on one leg, eyes open, for 10 seconds. If you cannot, pay attention.
-- **VO2max:** if you can test it, do. It is one of the strongest longevity predictors available.
-
-**Daily:**
-- **HRV** (heart rate variability) via a Whoop or Garmin: useful, but noisy. Ignore single readings. Watch the trend.
-
----
-
 ## Sleep
-
-The most important thing you can do for your health is sleep consistently.
 
 Not just enough hours. Consistently. A study of nearly 61,000 people found that irregular sleep schedules predicted mortality more strongly than sleep duration itself. The most regular sleepers had 20-48% lower risk of all-cause mortality and 22-57% lower risk of cardiometabolic mortality than the least regular fifth, even after controlling for how long they slept.
 
@@ -118,8 +89,6 @@ If you snore, wake unrefreshed, or feel exhausted despite adequate hours: get sc
 
 ## Movement
 
-The most underrated health intervention is walking.
-
 People hear "exercise" and think gym membership, running plans, or complicated routines. But a meta-analysis of 15 large cohort studies found that people in the top quarter for daily step count had 40-53% lower all-cause mortality than those in the bottom quarter. That is walking. No gym. No equipment. No special skill.
 
 Aim for 7,000-10,000 steps a day. The benefit plateaus at different levels depending on age. Roughly 6,000-8,000 for adults over 60, and 8,000-10,000 for younger adults. There is no need to obsess past that. The point is daily movement.
@@ -140,8 +109,6 @@ Add 150 minutes of easy movement per week on top of that. Walking counts. So doe
 
 ## Food
 
-The single most powerful food decision you can make is to stop eating ultra-processed food.
-
 A randomized controlled trial gave people either ultra-processed or unprocessed food for two weeks. The ultra-processed group ate about 500 extra calories a day without noticing. Not because they were weaker or less disciplined. Because processed food is engineered to bypass normal satiety signals. Cook real food and most of the calorie problem becomes much easier.
 
 Drink enough water. Mild dehydration often shows up as fatigue, headaches, and poor concentration, not thirst. Aim for 2-3 liters a day, more if you train, use a sauna, or live in heat. Drink before you feel thirsty. Thirst is a late signal.
@@ -154,15 +121,13 @@ Eat broccoli sprouts daily. A small handful, about 30-60g raw, is enough. Crush 
 
 Eat fermented food every day. Yogurt, kefir, kimchi, sauerkraut, kombucha. Any of these. A Stanford clinical trial found improvements in microbiome diversity and 19 different inflammatory markers. The trial was small, so treat it as strong preliminary evidence rather than settled fact. Fermented foods are cheap, low-risk, and the broader literature points in the same direction.
 
-Minimize alcohol. It disrupts sleep architecture, suppresses muscle protein synthesis, and is classified by the WHO as a Group 1 carcinogen. Any amount increases cancer risk. The U.S. Surgeon General's 2025 advisory reinforced this. There is no dose where the health math works in your favor.
+Minimize alcohol. It disrupts sleep architecture, suppresses muscle protein synthesis, and is classified by the WHO as a Group 1 carcinogen. Any amount increases cancer risk. The U.S. Surgeon General's 2025 advisory reinforced this. There is no safe amount.
 
 Take care of your mouth. Gum disease is strongly linked to cardiovascular disease, diabetes, and dementia. The bacteria responsible enter the bloodstream and drive systemic inflammation. Brush and floss daily, scrape your tongue, get professional cleanings at least once a year.
 
 ---
 
 ## Metabolic health
-
-Metabolic dysfunction is one of the central drivers of modern chronic disease.
 
 Type 2 diabetes, cardiovascular disease, fatty liver disease, many cancers, and a significant portion of cognitive decline all trace upstream to the same cluster: insulin resistance, chronic inflammation, and visceral fat accumulation. These processes develop slowly and silently, often for decades. By the time something shows up on a standard blood test, the process has usually been underway for years.
 
@@ -179,9 +144,34 @@ If all five are in range, your risk of most modern chronic diseases drops dramat
 
 ---
 
-## People
+## Know your numbers
 
-Loneliness is a health problem, not just an emotional one.
+Most health problems develop quietly. You feel fine until you don't. Get bloodwork once a year. It is cheap relative to the damage it can prevent.
+
+**Blood:**
+- **Vitamin D:** aim for 40-60 ng/mL. Many people are low, especially in winter.
+- **Omega-3 index:** aim for 8%+. Most people are closer to 4-5%.
+- **Ferritin, B12, zinc:** common silent deficiencies.
+- **Testosterone** (total + free): worth tracking after 35.
+- **Fasting glucose + fasting insulin + HbA1c:** these tell you how your body is handling sugar and how hard it is working to do it.
+- **Cholesterol panel:** LDL, HDL, triglycerides. Ask for ApoB if possible. It predicts cardiovascular risk better than LDL alone.
+- **hsCRP:** a simple inflammation marker. If it is elevated, something upstream is wrong.
+- **Triglyceride-to-HDL ratio:** aim for under 2. One of the most useful simple markers for insulin resistance.
+
+**Metabolic:**
+- **Waist-to-height ratio:** aim for below 0.5. Waist size is one of the simplest proxies for visceral fat, and visceral fat drives disease.
+
+**Physical:**
+- **Grip strength:** one of the best predictors of how you will age.
+- **Single-leg balance:** stand on one leg, eyes open, for 10 seconds. If you cannot, pay attention.
+- **VO2max:** if you can test it, do. It is one of the strongest longevity predictors available.
+
+**Daily:**
+- **HRV** (heart rate variability) via a Whoop or Garmin: useful, but noisy. Ignore single readings. Watch the trend.
+
+---
+
+## People
 
 A meta-analysis of 90 studies covering over 2 million people found that social isolation was associated with a 32% higher risk of all-cause mortality. That held after adjustment for age, sex, BMI, smoking, and alcohol. The effect is not just that lonely people eat worse or move less. Isolation appears to have direct physiological consequences: higher cortisol, worse sleep, poorer immune function.
 
@@ -194,8 +184,6 @@ Rules that actually help: no phone in the first hour after waking, no phone in t
 ---
 
 ## Purpose
-
-People with something to live for live measurably longer.
 
 A study of nearly 7,000 American adults over 50 found that those with low life purpose had 2.4 times the mortality risk of those with high purpose over a four-year follow-up, an effect size in the same general range as other major lifestyle factors.
 
@@ -212,8 +200,6 @@ A question worth sitting with: what would you regret not having done? If the ans
 ---
 
 ## Mind
-
-Chronic stress is not a personality trait. It is a physiological problem.
 
 Sustained stress raises cortisol. Elevated cortisol over time suppresses the immune system, impairs memory, and accelerates cardiovascular disease. The body interprets prolonged stress as ongoing threat and responds accordingly, indefinitely, if the signal keeps coming.
 
@@ -249,8 +235,6 @@ If you suspect mouth breathing at night: micropore tape over the lips before bed
 
 ## Light & environment
 
-Your body runs on light.
-
 Morning sun helps set the circadian clock. Midday sun does something different. UV exposure on skin contributes to vitamin D production and nitric oxide release, and daylight is linked to mood and circadian regulation more broadly. Swedish researchers found that people who actively avoided sun exposure had significantly higher all-cause mortality, an effect that held even after controlling for vitamin D levels. The benefits of sunlight appear broader than any single molecule.
 
 Aim for 20-30 minutes of direct sun on your skin around midday, most days. Morning light and midday sun do different things. Both are worth having.
@@ -267,8 +251,6 @@ Protect quiet. Background noise, traffic, open offices, and constant notificatio
 
 ## Brain health
 
-A large share of cognitive decline is preventable.
-
 The 2024 Lancet Commission on dementia identified 14 modifiable risk factors that may account for around 45% of cases worldwide. Physical inactivity, poor sleep, cardiovascular disease, social isolation, hearing loss, depression, obesity. Most of these are already on this list. The 2024 update added two new factors: untreated vision loss and high LDL cholesterol. Following the rest of this document is already a brain protection strategy.
 
 Learn something genuinely new, continuously. The brain maintains itself through effortful use. Language, music, craft, sport. Activities difficult enough to produce real errors and require adaptation build cognitive reserve, extra neural capacity that delays the functional expression of decline. Passive consumption does not do the same thing. The difficulty is the mechanism. If it is easy, it is not building reserve.
@@ -278,8 +260,6 @@ Protect your hearing. The Lancet Commission identified untreated hearing loss as
 ---
 
 ## Heat & cold
-
-Sauna is one of the best-supported longevity tools that requires almost no skill.
 
 Finnish researchers followed over 2,300 middle-aged men for nearly 21 years. Those who used a sauna four or more times a week for more than 19 minutes had 63% lower risk of sudden cardiac death and 50% lower risk of fatal cardiovascular disease compared to once-a-week users. These are observational studies conducted in Finnish men, and the control group used saunas at least once a week rather than not at all. But the mechanisms make sense: lower blood pressure, better vascular function, lower inflammation. If you have access to a sauna, use it.
 
@@ -324,8 +304,6 @@ That said, a few are evidence-backed enough to be reasonable defaults or worth c
 ## Final principle
 
 Sleep enough. Move daily. Lift. Eat real food. Stay metabolically healthy. Keep close relationships. Protect your attention. Avoid obvious self-destruction.
-
-Most of this is not new. The hard part was never knowing what to do. It was doing it long enough for it to compound.
 
 ---
 
