@@ -28,7 +28,7 @@ Verified systems code is expensive. The seL4 microkernel took roughly 20 person-
 
 That bridging cost is what I want to attack. With VST you write C, then a separate tool parses it into Coq, then you write your spec and proof in Coq, and you hope the tool's model of C matches what GCC or Clang actually does. With Verus you stay in Rust, which is better, but Verus still has to model unsafe code, trait objects, implicit Drop, Deref coercions, and every other feature Rust was not designed to make verifiable. F* and Dafny start from verification and try to extract systems code, but you end up programming in a proof assistant rather than a systems language. ATS tried to be both, but never caught on.
 
-The pattern is always the same: either you bolt verification onto a language that fights you, or you extract systems code from a language that was not built for it. I think Concrete might be in a different position because of a decision I made early on: writing the compiler in Lean 4.
+It always ends the same way: either you bolt verification onto a language that fights you, or you extract systems code from a language that was not built for it. I think Concrete might be in a different position because of a decision I made early on: writing the compiler in Lean 4.
 
 ## What the compiler already gives me
 
@@ -49,7 +49,7 @@ inductive CExpr where
   -- ... ~40 constructors total across CExpr, CStmt, CMatchArm
 ```
 
-This is native Lean data. Not a foreign object imported through FFI. Not a serialized AST that some other tool has to parse. The same types the compiler manipulates during elaboration, type checking, and lowering are the types I could write proofs about. There is no translation between two separate tools, though there are still internal boundaries (elaboration, the Core-to-math connection, lowering) where meaning could drift. The point is that those boundaries live inside one codebase rather than across two ecosystems.
+This is native Lean data. Not a foreign object imported through FFI. Not a serialized AST that some other tool has to parse. The same types the compiler manipulates during elaboration, type checking, and lowering are the types I could write proofs about. There is no translation between two separate tools, though there are still internal boundaries (elaboration, the Core-to-math connection, lowering) where meaning could drift. Those boundaries live inside one codebase rather than across two ecosystems, and that matters.
 
 All surface sugar is gone by the time code reaches Core. Method calls become plain function calls. `?` becomes explicit match-and-return. `->` becomes dereference-then-field-access. Borrows, moves, and destroys are explicit operations.
 
@@ -91,7 +91,7 @@ inductive Eval : Env → CExpr → Value → Prop where
   -- ...
 ```
 
-**Piece 2: a connection between Core and Lean mathematics.** I need to show that "this Core term, when evaluated" means the same thing as "this Lean function over Lean lists." This is the hardest part. It is where executable Concrete code meets the mathematical specification you actually want to prove about.
+**Piece 2: a connection between Core and Lean mathematics.** I need to show that "this Core term, when evaluated" means the same thing as "this Lean function over Lean lists." This is the hardest part, because you are connecting running code to the math you actually care about.
 
 **Piece 3: the proof itself.** Once the first two pieces exist, I can state and prove:
 
@@ -123,7 +123,7 @@ Everybody working on verified systems code is paying somewhere. Verus inherits a
 
 What I want is something different: write real low-level code in Concrete, with explicit ownership that compiles to native executables, and then prove properties about it in Lean using Lean's existing libraries. If the bridge works, the code you prove would be the code you ship, not a model that gets translated. And you would not need a bespoke verification ecosystem because Lean already has one.
 
-The tradeoff I am accepting is that Concrete does not have Rust's ecosystem, or C's ubiquity, or Dafny's built-in verification experience. The bet is that a small, explicit language can make the proof part cheap enough to be worth it despite those disadvantages.
+Concrete does not have Rust's ecosystem or C's installed base. I am betting that a small, explicit language can make the proof part cheap enough to be worth it anyway.
 
 ## What exists and what I still need to build
 
