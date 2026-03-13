@@ -19,9 +19,11 @@ It took me a long time to figure out how wrong I was.
 
 <!-- more -->
 
-This guide is what I wish someone had handed me back then. It focuses on interventions with strong evidence, not what sells supplements or makes for good magazine content. The studies are linked at the end if you want to check them yourself.
+This guide is what I wish someone had handed me back then. It focuses mostly on interventions with strong evidence, and then on a smaller set of lower-confidence but plausibly useful extras. Not what sells supplements or makes for good magazine content. The studies are linked at the end if you want to check them yourself.
 
 One thing before you start: order matters more than most people think. The biggest mistake is optimizing the wrong layer. People buy supplements while sleeping six hours a night. They track every calorie while sitting still all day. Fix the foundation first. Small decisions repeated for years matter far more than occasional heroic effort.
+
+One constraint up front: this is practical education, not personal medical advice. If you are pregnant, take prescription medication, have a chronic disease, have a history of eating disorders, or are dealing with hormonal, thyroid, psychiatric, cardiovascular, or sleep-related problems, treat anything here that looks like treatment advice as something to discuss with a clinician rather than a default.
 
 ---
 
@@ -56,8 +58,8 @@ Do these consistently and you are already ahead of most people. Everything below
 8. **Breathing** -- small changes can have surprisingly large effects
 9. **Light & environment** -- what surrounds you every day matters
 10. **Brain health** -- keep learning, protect your hearing
-11. **Heat & cold** -- sauna is one of the best tools available
-12. **Supplements** -- useful, but only once the rest is solid
+11. **Heat & cold** -- potentially useful, but much less foundational than the basics
+12. **Supplements** -- conditional tools, only once the rest is solid
 
 ---
 
@@ -79,7 +81,7 @@ Caffeine lasts longer than you feel it does. Its half-life is 5-7 hours. A coffe
 
 If caffeine makes you crash later in the day, try delaying your first coffee 60-90 minutes after waking. The evidence for an exact timing window is weaker than internet advice makes it sound, but for some people it genuinely helps smooth energy across the day. Worth experimenting with.
 
-Before bed: magnesium glycinate (300-400mg) and inositol (1-2g), taken 30-60 minutes before sleep. Both gently downregulate the nervous system. Neither is addictive.
+Before bed, some people benefit from magnesium glycinate (300-400mg) or inositol (1-2g), taken 30-60 minutes before sleep. These are optional, not foundational. Reasonable experiments if sleep is shaky, but not substitutes for fixing light, caffeine, schedule, and stress.
 
 Afternoon dip: 10-20 minutes of NSDR (non-sleep deep rest) or yoga nidra can restore alertness without the grogginess of a long nap.
 
@@ -115,9 +117,9 @@ Drink enough water. Mild dehydration often shows up as fatigue, headaches, and p
 
 Eat enough protein. Aim for 1.6-2.2g per kilogram of bodyweight per day, split across at least three meals. Meat, fish, eggs, dairy, legumes all count. Whole food beats powder most of the time. Protein shakes are a backup, not a foundation.
 
-Eat in a roughly 8-10 hour window. This mostly helps with portion control and is far easier to sustain than calorie counting.
+If it suits you, eat in a roughly 8-10 hour window. This mostly helps with portion control and is often easier to sustain than calorie counting, but it is optional.
 
-Eat broccoli sprouts daily. A small handful, about 30-60g raw, is enough. Crush them slightly before eating to release sulforaphane. This compound activates the body's detoxification and antioxidant pathways. Biomarker evidence is good. Long-term disease prevention is promising but not settled.
+Broccoli sprouts are a reasonable optional add-on. A small handful, about 30-60g raw, is enough. Crush them slightly before eating to release sulforaphane. Biomarker evidence is good. Long-term disease prevention is promising but not settled.
 
 Eat fermented food every day. Yogurt, kefir, kimchi, sauerkraut, kombucha. Any of these. A Stanford clinical trial found improvements in microbiome diversity and 19 different inflammatory markers. The trial was small, so treat it as strong preliminary evidence rather than settled fact. Fermented foods are cheap, low-risk, and the broader literature points in the same direction.
 
@@ -140,23 +142,25 @@ Track these markers. These are practical targets, not universally agreed clinica
 - **HbA1c:** below 5.4% usually reflects good glucose regulation.
 - **Waist-to-height ratio:** below 0.5.
 
-If all five are in range, your risk of most modern chronic diseases drops dramatically. If they are not, go back to the basics: lift, walk, sleep, eat real food, get leaner.
+If all five are in range, you are usually in a much better place metabolically. If they are not, go back to the basics: lift, walk, sleep, eat real food, get leaner.
 
 ---
 
 ## Know your numbers
 
-Most health problems develop quietly. You feel fine until you don't. Get bloodwork once a year. It is cheap relative to the damage it can prevent.
+Most health problems develop quietly. You feel fine until you don't. Get bloodwork once a year if you can. It is often cheap relative to the damage it can prevent.
+
+These are useful markers, not universal targets. Some are broadly accepted clinical measures, some are practical heuristics, and some are more about optimization than diagnosis.
 
 **Blood:**
-- **Vitamin D:** aim for 40-60 ng/mL. Many people are low, especially in winter.
-- **Omega-3 index:** aim for 8%+. Most people are closer to 4-5%.
+- **Vitamin D:** 40-60 ng/mL is a reasonable optimization range, not a universal medical target. Many people are low, especially in winter.
+- **Omega-3 index:** 8%+ is a common optimization target, not something everyone needs to test or chase.
 - **Ferritin, B12, zinc:** common silent deficiencies.
-- **Testosterone** (total + free): worth tracking after 35.
+- **Testosterone** (total + free): worth discussing with a doctor if symptoms or age-related decline make it relevant, not as a universal screening default.
 - **Fasting glucose + fasting insulin + HbA1c:** these tell you how your body is handling sugar and how hard it is working to do it.
 - **Cholesterol panel:** LDL, HDL, triglycerides. Ask for ApoB if possible. It predicts cardiovascular risk better than LDL alone.
 - **hsCRP:** a simple inflammation marker. If it is elevated, something upstream is wrong.
-- **Triglyceride-to-HDL ratio:** aim for under 2. One of the most useful simple markers for insulin resistance.
+- **Triglyceride-to-HDL ratio:** under 2 is a useful heuristic for metabolic health, not a formal diagnostic cutoff by itself.
 
 **Metabolic:**
 - **Waist-to-height ratio:** aim for below 0.5. Waist size is one of the simplest proxies for visceral fat, and visceral fat drives disease.
@@ -237,7 +241,7 @@ If you suspect mouth breathing at night: micropore tape over the lips before bed
 
 Morning sun helps set the circadian clock. Midday sun does something different. UV exposure on skin contributes to vitamin D production and nitric oxide release, and daylight is linked to mood and circadian regulation more broadly. Swedish researchers found that people who actively avoided sun exposure had significantly higher all-cause mortality, an effect that held even after controlling for vitamin D levels. The benefits of sunlight appear broader than any single molecule.
 
-Aim for 20-30 minutes of direct sun on your skin around midday, most days. Morning light and midday sun do different things. Both are worth having.
+Aim for regular daylight and some moderate sun exposure on skin when practical. Midday sun can be useful, but skin type, latitude, season, and skin-cancer risk matter. Morning light and moderate daylight exposure are the higher-confidence recommendations.
 
 Protect yourself from burning. Regular moderate exposure is useful. Repeated sunburn is not. Cover up or find shade before your skin starts to redden.
 
@@ -273,7 +277,7 @@ The main caveat: avoid cold exposure right after lifting. It can blunt the adapt
 
 Supplements matter much less than sleep, movement, food, and metabolic health. They are additions to a working foundation, not substitutes for one.
 
-That said, a few are evidence-backed enough to be reasonable defaults or worth considering.
+That said, a few are evidence-backed enough to be worth considering. None of these should be read as personal medical advice, and several matter only in the presence of deficiency, symptoms, or specific goals.
 
 ### Reasonable defaults for many people
 
@@ -281,22 +285,22 @@ That said, a few are evidence-backed enough to be reasonable defaults or worth c
 |---|---|---|
 | **Creatine** | Increases strength and muscle mass. Also shows modest cognitive benefits, particularly memory and processing speed, especially in older adults. One of the most studied supplements in existence, with an exceptional safety record. | 3-5g per day. Timing doesn't matter; just take it daily. |
 | **Omega-3 (EPA+DHA)** | Supports cardiovascular health and reduces inflammation. Aim for 1g/day for most people. Doses above 2g/day have been associated with elevated atrial fibrillation risk in multiple clinical trials. Test your omega-3 index to know your baseline. | 1g per day with your largest meal as a starting point. Adjust until your blood index reaches 8%. Do not exceed 2g/day without medical advice. |
-| **Vitamin D3 + K2** | Most useful in people who are actually deficient. Test before assuming. Magnesium is required for D3 activation. | 2,000-5,000 IU D3 + 100-200mcg K2 (MK-7 form), with food. |
+| **Vitamin D3 + K2** | Most useful in people who are actually deficient. Test before assuming. Magnesium is required for D3 activation. | 2,000-5,000 IU D3 + 100-200mcg K2 (MK-7 form), with food. Retest rather than guessing long-term. |
 | **Psyllium husk** | Lowers LDL cholesterol by around 13 mg/dL on average, improves blood sugar control, and significantly reduces hunger. One of the most effective cardiovascular interventions available without a prescription. | 10-15g per day in 2-3 doses, 15-30 minutes before meals, in a full glass of water. |
 | **Magnesium glycinate** | Required for over 300 biological processes. Improves sleep quality, reduces blood pressure, and supports muscle recovery. | 300-400mg, 30-60 minutes before bed. |
-| **Inositol** | Can improve sleep onset and quality. Also supports insulin sensitivity, though most of that evidence comes from studies in women with PCOS. Pairs well with magnesium. | 1-2g, 30-60 minutes before bed. |
+| **Inositol** | Can improve sleep onset and quality in some people. Also supports insulin sensitivity, though most of that evidence comes from studies in women with PCOS. Pairs well with magnesium. | 1-2g, 30-60 minutes before bed. Avoid treating it as a default if you already sleep well. |
 
 ### Consider depending on your situation
 
 | Supplement | What it does | Dose and timing |
 |---|---|---|
-| **Berberine** | Activates AMPK, improving insulin sensitivity and reducing blood glucose, HbA1c, and triglycerides. Most useful for people with elevated metabolic markers. Interacts with many medications (statins, metformin, blood pressure drugs, and others) because it inhibits CYP enzymes. Talk to your doctor if you take anything. | 500mg, 2-3 times per day with meals. |
-| **NMN or NR** | Raises NAD+, a molecule involved in cellular energy and repair that declines with age. Mechanism is real and confirmed in humans. Long-term longevity outcomes are not yet established. | 500-1,000mg NMN or 300-500mg NR, in the morning. |
+| **Berberine** | Activates AMPK, improving insulin sensitivity and reducing blood glucose, HbA1c, and triglycerides. Most useful for people with elevated metabolic markers. Interacts with many medications (statins, metformin, blood pressure drugs, and others) because it inhibits CYP enzymes. | 500mg, 2-3 times per day with meals. This is not a casual supplement if you take medication. |
+| **NMN or NR** | Raises NAD+, a molecule involved in cellular energy and repair that declines with age. Mechanism is real and confirmed in humans. Long-term longevity outcomes are not yet established. | 500-1,000mg NMN or 300-500mg NR, in the morning. Interesting, but firmly optional. |
 | **Prebiotic fiber (inulin)** | Feeds beneficial gut bacteria. Start low; too much too fast causes bloating. | 2-3g/day to start, gradually increasing to 10g, with meals. |
 | **Zinc** | Useful only if bloodwork confirms deficiency. Excess zinc blocks copper absorption. | 15-30mg with food. |
 | **Collagen + Vitamin C** | Supports tendon and connective tissue repair. Take before exercise; blood flow to tendons spikes during training, which is when collagen is incorporated. | 10-15g collagen + 50mg vitamin C, 30-60 minutes before training. |
-| **Ashwagandha** | Reliably reduces cortisol during high-stress periods. Cycle off after 6-8 weeks. Avoid if pregnant, breastfeeding, or if you have thyroid or hormone-sensitive conditions. | 300-600mg KSM-66 extract, with food. |
-| **Tongkat Ali** | May support testosterone in men over 35 with lab-confirmed low levels. See a doctor before starting. | 400mg in the morning. Retest at 8 weeks. |
+| **Ashwagandha** | Reliably reduces cortisol during high-stress periods. Cycle off after 6-8 weeks. Avoid if pregnant, breastfeeding, or if you have thyroid, autoimmune, psychiatric, or hormone-sensitive conditions. | 300-600mg KSM-66 extract, with food. |
+| **Tongkat Ali** | May support testosterone in some men with lab-confirmed low levels. This is not a default wellness supplement. See a doctor before starting. | 400mg in the morning. Retest at 8 weeks. |
 | **Ginger** | Anti-inflammatory, digestive support, modest metabolic benefits. Low priority relative to everything else, but among the most robustly studied botanicals. | 1g with meals. |
 
 ---
