@@ -1,5 +1,5 @@
 +++
-title = "Toward proving systems code in Lean with Concrete"
+title = "Can I prove Concrete programs in Lean?"
 slug = "proving-systems-code-in-lean"
 date = "2026-03-12"
 description = "I want to prove Concrete programs in Lean. The compiler already produces native Lean data as its IR, and the language is small enough that formalization might actually be tractable."
