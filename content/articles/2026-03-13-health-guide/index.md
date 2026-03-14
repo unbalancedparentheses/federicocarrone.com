@@ -19,9 +19,9 @@ It took me a long time to figure out how wrong I was.
 
 <!-- more -->
 
-This guide is what I wish someone had handed me back then. It focuses mostly on interventions with strong evidence, and then on a smaller set of lower-confidence but plausibly useful extras. Not what sells supplements or makes for good magazine content. The studies are linked at the end if you want to check them yourself.
+This guide is what I wish someone had handed me back then. Most of it is built around interventions with strong evidence. A smaller part is made of things that seem useful but I would treat with more caution. The studies are linked at the end if you want to check them yourself.
 
-One thing before you start: order matters more than most people think. The biggest mistake is optimizing the wrong layer. People buy supplements while sleeping six hours a night. They track every calorie while sitting still all day. Fix the foundation first. Small decisions repeated for years matter far more than occasional heroic effort.
+One thing before you start: order matters. The biggest mistake is working on the wrong layer. People buy supplements while sleeping six hours a night. They track every calorie while sitting still all day. Fix the foundation first. What you do most days matters much more than the occasional big push.
 
 This is practical guidance, not personal medical advice. If you are pregnant, have a chronic condition, or take medication, do not treat supplement doses or treatment-style suggestions here as defaults. Talk to a clinician first.
 
@@ -128,7 +128,7 @@ Broccoli sprouts are a reasonable optional add-on. A small handful, about 30-60g
 
 The same basic rule applies to recreational drugs: do not build your life around them, and do not pretend weed is some harmless exception. Cannabis is lower-risk than many other drugs, but lower-risk is not the same as good for you. Regular use can impair attention, memory, motivation, sleep quality, and in some people worsen anxiety, paranoia, or psychosis risk. Smoked cannabis is also still smoke.
 
-The bigger problem is that most people have a stupid picture of what a drug problem looks like. They picture someone homeless, jobless, or obviously falling apart. That is not how it usually looks while it is developing. A person can still work, train, socialize, and look fine from the outside while the substance quietly becomes non-optional. And from the inside, it often does not feel like dependence. It feels useful. It feels social. It feels like stress relief. It feels temporary. By the time someone can clearly see that they need it, it has usually been running more of their life than they wanted to admit.
+The bigger problem is that most people have a stupid picture of what a drug problem looks like. They picture someone homeless, jobless, or obviously falling apart. That is usually not what it looks like at first. A person can still work, train, socialize, and look fine from the outside while the substance quietly becomes non-optional. And from the inside, it rarely feels like dependence. It just feels useful, social, deserved, or temporary. By the time someone can clearly see that they need it, it has usually been running more of their life than they wanted to admit.
 
 If you care about long-term health, the default should be minimization, not rationalization.
 
@@ -201,7 +201,7 @@ People with low life purpose have roughly double the mortality risk of those wit
 
 The mechanism is straightforward. When you have purpose, you sleep better, train more consistently, recover faster from illness, and carry lower baseline inflammation. Purpose doesn't produce health directly. It produces the behaviors that produce health. It sits upstream of almost everything else on this list.
 
-Purpose is not the same thing as happiness. Happiness comes and goes. Purpose is the thing that makes demands of you, that gives you a reason to show up even on bad days. People with strong purpose often report more short-term stress. They also live longer.
+Purpose is not the same thing as happiness. Happiness comes and goes. Purpose is the thing that still asks something from you on bad days. People with strong purpose often report more short-term stress. They also tend to live longer.
 
 It makes discipline automatic. Health behaviors that require sustained willpower are hard when they feel like arbitrary obligations. They become nearly effortless when they're in service of something real.
 
@@ -215,7 +215,7 @@ A question worth sitting with: what would you regret not having done? If the ans
 
 Sustained stress raises cortisol. Elevated cortisol over time suppresses the immune system, impairs memory, and accelerates cardiovascular disease. The body interprets prolonged stress as ongoing threat and responds accordingly, indefinitely, if the signal keeps coming.
 
-There are three routes out: remove the source when you can, calm the body directly, or change your interpretation of the situation. Exercise, sleep, sauna, and breathwork calm the body. Therapy changes interpretation. The mistake is treating stress as something noble to endure instead of something to solve.
+There are three ways out: remove the source when you can, calm the body directly, or change how you are reading the situation. Exercise, sleep, sauna, and breathwork calm the body. Therapy can help with the interpretation part. The mistake is treating stress as something noble to endure instead of something to solve.
 
 **The specific problem to interrupt is rumination.** Most of the damage doesn't come from the event itself but from replaying it. What breaks the loop: intense physical exercise, deep absorption in something difficult, or writing to understand rather than just vent. If the loop persists, CBT is one of the fastest and most effective tools available.
 
@@ -237,7 +237,7 @@ Chronic mouth breathing is associated with dry mouth, snoring, disrupted sleep, 
 
 The nose filters and humidifies air, slows the breath naturally, and produces nitric oxide, a molecule that opens blood vessels and improves circulation. Mouth breathing tends to engage the upper chest rather than the diaphragm, which is associated with shallower, faster breaths and a more activated nervous system. During hard exercise mouth breathing is often necessary, but defaulting to nasal breathing at rest is worth cultivating.
 
-**Breathe less, not more.** Your blood is already 95-99% saturated with oxygen. Bigger breaths don't raise that. What determines how well your body uses the oxygen it has is carbon dioxide. CO2 is the trigger that causes blood vessels to open and oxygen to transfer from red blood cells to tissues. When you breathe too fast, you exhale too much CO2 and oxygen delivery worsens. Try slowing to around 5-6 breaths per minute through the nose. You will feel a mild air hunger, not distress, just a sense that you could take more. That feeling means CO2 tolerance is recalibrating. It passes.
+**Breathe less, not more.** Your blood is already 95-99% saturated with oxygen. Bigger breaths do not raise that. Carbon dioxide is part of what helps blood vessels open and oxygen move from red blood cells into tissue. When you breathe too fast, you blow off too much CO2 and things work worse, not better. Try slowing to around 5-6 breaths per minute through the nose. You should feel a mild air hunger, not distress. Just the sense that you could breathe more if you wanted to. That feeling usually settles as the pattern changes.
 
 Check your mechanics. One hand on the chest, one on the belly. On every inhale, the belly should move first and further. If your chest rises and your belly stays flat, you have defaulted to a chest-breathing pattern. Many adults have. It can be retrained with a few weeks of deliberate practice.
 
@@ -253,7 +253,7 @@ Aim for regular daylight and some moderate sun exposure on skin when practical. 
 
 Protect yourself from burning. Regular moderate exposure is useful. Repeated sunburn is not. Cover up or find shade before your skin starts to redden.
 
-Your indoor air is probably worse than you think. Indoor air is typically 2-5 times more polluted than outdoor air, from cooking fumes, synthetic materials, cleaning products, and mold. A HEPA air purifier in the bedroom, where you spend a third of your life, is probably the best environmental change most people can make. Open windows when you can. A simple air quality monitor measuring CO2 and PM2.5 makes the invisible visible.
+Your indoor air is probably worse than you think. Indoor air is often 2-5 times more polluted than outdoor air because of cooking fumes, synthetic materials, cleaning products, and mold. A HEPA air purifier in the bedroom is one of the better environmental upgrades most people can make. Open windows when you can. A simple air-quality monitor for CO2 and PM2.5 helps because otherwise you are guessing.
 
 **Don't heat food in plastic.** Heating plastic releases phthalates and BPA, chemicals that interfere with the body's hormone system. Use glass or stainless steel.
 
@@ -265,7 +265,7 @@ Protect quiet. Background noise, traffic, open offices, and constant notificatio
 
 A large share of dementia cases are linked to modifiable risk factors: physical inactivity, poor sleep, cardiovascular disease, social isolation, hearing loss, depression, obesity, untreated vision loss, high LDL cholesterol. Most of these are already on this list. Following the rest of this document is already a brain protection strategy.
 
-**Learn something genuinely new, continuously.** The brain gets sharper through effortful use. Language, music, craft, sport. Activities difficult enough to produce real errors and require adaptation build cognitive reserve. Passive consumption does not do the same thing. The difficulty is the mechanism. If it is easy, it is not doing much.
+**Learn something genuinely new, continuously.** The brain gets sharper through effortful use. Language, music, craft, sport. Anything hard enough to make you make mistakes and adjust builds cognitive reserve. Passive consumption does not do the same thing. If it feels easy all the time, it is probably not doing much.
 
 **Protect your hearing.** This is not an old-person problem. Noise damage starts whenever you keep exposing yourself to loud environments. Hearing loss pulls people out of conversation, out of social life, and over time out of cognitive stimulation. Get your hearing tested if something feels off. Wear earplugs anywhere that leaves your ears ringing afterward. That ringing is damage.
 
@@ -273,7 +273,7 @@ A large share of dementia cases are linked to modifiable risk factors: physical 
 
 ## Heat & cold
 
-Frequent sauna use is associated with dramatically lower cardiovascular mortality. The data is observational and mostly from Finnish men, and the control group already used saunas once a week. But the mechanisms make sense: lower blood pressure, better vascular function, lower inflammation. If you have access to a sauna, use it.
+Frequent sauna use is associated with much lower cardiovascular mortality. The data is observational and mostly from Finnish men, and the control group already used saunas once a week. Still, the mechanism story is plausible: lower blood pressure, better vascular function, lower inflammation. If you have access to a sauna, it is worth using.
 
 Cold exposure is useful too, but method and timing matter. Cold showers produce a genuine norepinephrine spike that improves alertness and mood. Full immersion goes further: larger surface area, longer exposure, stronger cardiovascular and anti-inflammatory adaptations. The research on cardiovascular benefit specifically comes from immersion studies, not showers.
 
@@ -428,9 +428,11 @@ Sleep enough. Move daily. Lift. Eat real food. Stay metabolically healthy. Keep 
 **Breathing / nasal breathing**
 - Nestor, J. (2020). *Breath: The New Science of a Lost Art.* Riverhead Books. *(Accessible synthesis of breathing research; not a peer-reviewed source.)*
 - McKeown, P. (2015). *The Oxygen Advantage.* William Morrow. *(Popular science; covers CO2 tolerance and nasal breathing; not peer-reviewed.)*
+- Yang et al. (2024). Mouth closure and airflow in patients with obstructive sleep apnea -- nonrandomized clinical trial; mouth closure helped some patients but worsened airflow in heavy mouth-breathers with velopharyngeal obstruction, which is why mouth-taping should be treated as an experiment, not a default. *JAMA Otolaryngology-Head & Neck Surgery.* [pubmed.ncbi.nlm.nih.gov/39361293](https://pubmed.ncbi.nlm.nih.gov/39361293/)
 
 **Purpose and mortality**
 - Alimujiang et al. (2019). Association between life purpose and mortality among US adults -- 6,985 participants, HR 2.43 comparing lowest to highest purpose category. *JAMA Network Open.* [pubmed.ncbi.nlm.nih.gov/31125099](https://pubmed.ncbi.nlm.nih.gov/31125099/)
+- Shiba et al. (2021). Associations between purpose in life and mortality by socioeconomic status -- 13,159 U.S. adults older than 50; the highest purpose category was associated with lower 8-year mortality across SES strata. *American Journal of Preventive Medicine.* [pubmed.ncbi.nlm.nih.gov/34020851](https://pubmed.ncbi.nlm.nih.gov/34020851/)
 
 **Light / sun exposure**
 - Lindqvist et al. (2016). Avoidance of sun exposure as a risk factor for major causes of death. *Journal of Internal Medicine.* [pubmed.ncbi.nlm.nih.gov/26992108](https://pubmed.ncbi.nlm.nih.gov/26992108/)
