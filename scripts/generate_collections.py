@@ -186,7 +186,46 @@ def get_curated_collection(name: str, title: str) -> dict:
     }
 
 
-def build_collections():
+def parse_content_date(value: str):
+    if not value:
+        return None
+    for parser in (
+        lambda v: datetime.fromisoformat(v),
+        lambda v: datetime.strptime(v, "%b %Y"),
+    ):
+        try:
+            return parser(value)
+        except ValueError:
+            continue
+    return None
+
+
+def compute_updated_date(articles, series_list, talks, collections) -> str:
+    candidates = []
+
+    for article in articles:
+        if dt := parse_content_date(article.get("date", "")):
+            candidates.append(dt.date())
+
+    for series in series_list:
+        for episode in series["episodes"]:
+            if dt := parse_content_date(episode.get("date", "")):
+                candidates.append(dt.date())
+
+    for talk in talks:
+        if dt := parse_content_date(talk.get("date", "")):
+            candidates.append(dt.date())
+
+    for collection in collections:
+        for section in collection.get("sections", []):
+            for item in section.get("items", []):
+                if dt := parse_content_date(item.get("date", "")):
+                    candidates.append(dt.date())
+
+    return max(candidates).isoformat() if candidates else "1970-01-01"
+
+
+def build_collections(updated_date: str):
     collections = []
     for name, title in CURATED_COLLECTION_SPECS:
         data = load_toml(name)
@@ -198,7 +237,7 @@ def build_collections():
     return {
         "site": BASE_URL,
         "title": "Federico Carrone Collections",
-        "updated": date.today().isoformat(),
+        "updated": updated_date,
         "items": collections,
     }
 
@@ -216,11 +255,11 @@ def format_collection_item(item: dict) -> str:
     return " | ".join(parts)
 
 
-def append_metadata(lines, title: str, scope: str):
+def append_metadata(lines, title: str, scope: str, updated_date: str):
     lines.append(title)
     lines.append("")
     lines.append(f"site: {BASE_URL}")
-    lines.append(f"updated: {date.today().isoformat()}")
+    lines.append(f"updated: {updated_date}")
     lines.append(f"scope: {scope}")
     lines.append("")
 
@@ -336,7 +375,7 @@ def make_rss_item(title: str, link: str, description: str, guid: str = "", pub_d
     return "\n".join(parts)
 
 
-def generate_rss_xml(articles, series_list, talks, about, collections):
+def generate_rss_xml(articles, series_list, talks, about, collections, updated_date: str):
     items = []
 
     for article in articles:
@@ -423,7 +462,7 @@ def generate_rss_xml(articles, series_list, talks, about, collections):
 
     items.sort(key=lambda x: x["sort_date"], reverse=True)
 
-    build_dt = datetime.combine(date.today(), datetime.min.time(), tzinfo=timezone.utc)
+    build_dt = datetime.combine(parse_content_date(updated_date).date(), datetime.min.time(), tzinfo=timezone.utc)
 
     lines = [
         '<?xml version="1.0" encoding="UTF-8"?>',
@@ -496,12 +535,13 @@ def generate_keywords_index(articles, series_list):
     return dict(sorted(keywords.items(), key=lambda item: item[0].lower()))
 
 
-def generate_llms_index_txt(articles, series_list, talks, about, collections, keywords):
+def generate_llms_index_txt(articles, series_list, talks, about, collections, keywords, updated_date: str):
     lines = []
     append_metadata(
         lines,
         "# Federico Carrone",
         "index of articles, series, talks, about, keywords, and curated collections",
+        updated_date,
     )
     append_text_block(
         lines,
@@ -526,12 +566,13 @@ def generate_llms_index_txt(articles, series_list, talks, about, collections, ke
     return "\n".join(lines)
 
 
-def generate_llms_full_txt(articles, series_list, talks, about, collections):
+def generate_llms_full_txt(articles, series_list, talks, about, collections, updated_date: str):
     lines = []
     append_metadata(
         lines,
         "# Federico Carrone: Complete Content",
         "full text export for articles, series episodes, talks, about, keywords, and curated recommendations",
+        updated_date,
     )
     append_text_block(
         lines,
@@ -577,9 +618,9 @@ def generate_llms_full_txt(articles, series_list, talks, about, collections):
     return "\n".join(lines)
 
 
-def generate_llms_keywords_txt(keywords):
+def generate_llms_keywords_txt(keywords, updated_date: str):
     lines = []
-    append_metadata(lines, "# Federico Carrone: Keywords", "keyword taxonomy mapping tags to pages")
+    append_metadata(lines, "# Federico Carrone: Keywords", "keyword taxonomy mapping tags to pages", updated_date)
     for keyword, entries in keywords.items():
         lines.append(f"## {keyword}")
         lines.append("")
@@ -589,18 +630,18 @@ def generate_llms_keywords_txt(keywords):
     return "\n".join(lines)
 
 
-def generate_llms_sources_txt(sources, sources_page):
+def generate_llms_sources_txt(sources, sources_page, updated_date: str):
     lines = []
-    append_metadata(lines, "# Federico Carrone: Sources", "sources page and followed references")
+    append_metadata(lines, "# Federico Carrone: Sources", "sources page and followed references", updated_date)
     append_named_link(lines, sources_page["title"], sources_page["url"], sources_page.get("description", ""))
     lines.append("")
     append_collection_index(lines, sources)
     return "\n".join(lines)
 
 
-def generate_llms_articles_txt(articles):
+def generate_llms_articles_txt(articles, updated_date: str):
     lines = []
-    append_metadata(lines, "# Federico Carrone: Articles", "articles only")
+    append_metadata(lines, "# Federico Carrone: Articles", "articles only", updated_date)
     lines.append("## Articles")
     lines.append("")
     for article in articles:
@@ -608,9 +649,9 @@ def generate_llms_articles_txt(articles):
     return "\n".join(lines)
 
 
-def generate_llms_series_txt(series_list):
+def generate_llms_series_txt(series_list, updated_date: str):
     lines = []
-    append_metadata(lines, "# Federico Carrone: Series", "series overviews and episode text")
+    append_metadata(lines, "# Federico Carrone: Series", "series overviews and episode text", updated_date)
     for series in series_list:
         lines.append(f"## {series['title']}")
         lines.append("")
@@ -622,9 +663,9 @@ def generate_llms_series_txt(series_list):
     return "\n".join(lines)
 
 
-def generate_llms_curated_txt(collections):
+def generate_llms_curated_txt(collections, updated_date: str):
     lines = []
-    append_metadata(lines, "# Federico Carrone: Curated Lists", "anime, movies, series, games, listening, reading, and sources")
+    append_metadata(lines, "# Federico Carrone: Curated Lists", "anime, movies, series, games, listening, reading, and sources", updated_date)
     for collection in collections:
         append_collection_corpus(lines, collection)
     return "\n".join(lines)
@@ -642,21 +683,22 @@ def main():
     sources_page = get_page(CONTENT / "sources" / "_index.md", f"{BASE_URL}/sources/")
     curated_collections = [get_curated_collection(name, title) for name, title in CURATED_COLLECTION_SPECS]
     keywords = generate_keywords_index(articles, series_list)
+    updated_date = compute_updated_date(articles, series_list, talks, curated_collections)
 
-    llms_txt = generate_llms_index_txt(articles, series_list, talks, about, curated_collections, keywords)
-    llms_full = generate_llms_full_txt(articles, series_list, talks, about, curated_collections)
-    rss_xml = generate_rss_xml(articles, series_list, talks, about, curated_collections)
+    llms_txt = generate_llms_index_txt(articles, series_list, talks, about, curated_collections, keywords, updated_date)
+    llms_full = generate_llms_full_txt(articles, series_list, talks, about, curated_collections, updated_date)
+    rss_xml = generate_rss_xml(articles, series_list, talks, about, curated_collections, updated_date)
     outputs = {
-        STATIC / "collections.json": json.dumps(build_collections(), indent=2) + "\n",
+        STATIC / "collections.json": json.dumps(build_collections(updated_date), indent=2) + "\n",
         STATIC / "llms.txt": llms_txt,
         WELL_KNOWN / "llms.txt": llms_txt,
         STATIC / "llms-full.txt": llms_full,
         WELL_KNOWN / "llms-full.txt": llms_full,
-        STATIC / "llms-keywords.txt": generate_llms_keywords_txt(keywords),
-        STATIC / "llms-sources.txt": generate_llms_sources_txt(curated_collections[-1], sources_page),
-        STATIC / "llms-articles.txt": generate_llms_articles_txt(articles),
-        STATIC / "llms-series.txt": generate_llms_series_txt(series_list),
-        STATIC / "llms-curated.txt": generate_llms_curated_txt(curated_collections),
+        STATIC / "llms-keywords.txt": generate_llms_keywords_txt(keywords, updated_date),
+        STATIC / "llms-sources.txt": generate_llms_sources_txt(curated_collections[-1], sources_page, updated_date),
+        STATIC / "llms-articles.txt": generate_llms_articles_txt(articles, updated_date),
+        STATIC / "llms-series.txt": generate_llms_series_txt(series_list, updated_date),
+        STATIC / "llms-curated.txt": generate_llms_curated_txt(curated_collections, updated_date),
         STATIC / "rss.xml": rss_xml,
     }
 
