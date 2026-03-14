@@ -337,6 +337,7 @@ Sleep enough. Move daily. Lift. Eat real food. Stay metabolically healthy. Keep 
 
 **Sleep regularity**
 - Windred et al. (2024). Sleep regularity is a stronger predictor of mortality risk than sleep duration -- 60,977 UK Biobank participants. *Sleep.* [academic.oup.com/sleep/article/47/1/zsad253/7280269](https://academic.oup.com/sleep/article/47/1/zsad253/7280269)
+- Huang et al. (2024). Sleep patterns and risk of chronic disease as measured by long-term monitoring with commercial wearable devices -- All of Us cohort. *Nature Medicine.* [nature.com/articles/s41591-024-03155-8](https://www.nature.com/articles/s41591-024-03155-8)
 - Van Dongen et al. (2003). Chronic restriction to 6h of sleep per night for 14 days produced cognitive deficits equivalent to one night of total sleep deprivation; subjective sleepiness ratings stabilized while performance continued to decline, indicating participants were largely unaware of their impairment. *Sleep.* [pubmed.ncbi.nlm.nih.gov/12683469](https://pubmed.ncbi.nlm.nih.gov/12683469/)
 
 **Sleep duration**
@@ -345,11 +346,13 @@ Sleep enough. Move daily. Lift. Eat real food. Stay metabolically healthy. Keep 
 **Walking**
 - Paluch et al. (2022). Daily steps and mortality -- 15 cohorts. *Lancet Public Health.* [thelancet.com/journals/lanpub/article/PIIS2468-2667(21)00302-9/fulltext](https://www.thelancet.com/journals/lanpub/article/PIIS2468-2667(21)00302-9/fulltext)
 
-**Resistance training**
+**Resistance training and muscle**
 - Paluch et al. (2024). Resistance exercise training and cardiovascular health -- AHA scientific statement. *Circulation.* [ahajournals.org/doi/10.1161/CIR.0000000000001189](https://www.ahajournals.org/doi/10.1161/CIR.0000000000001189)
+- Andersen et al. (2025). Muscle power vs strength as a mortality predictor -- 3,889 adults followed 10.8 years; lowest vs highest muscle power: HR 5.88 (men), 6.90 (women). Power (force x velocity) predicted mortality more strongly than strength alone. *Mayo Clinic Proceedings.* [mayoclinicproceedings.org/article/S0025-6196(25)00100-4/abstract](https://www.mayoclinicproceedings.org/article/S0025-6196(25)00100-4/abstract)
 
 **VO2max & exercise for mental health**
 - Kokkinos et al. (2022). Cardiorespiratory fitness and mortality risk -- 750,302 participants. *JACC.* [jacc.org/doi/10.1016/j.jacc.2022.05.031](https://www.jacc.org/doi/10.1016/j.jacc.2022.05.031)
+- Noetel et al. (2024). Exercise for depression -- network meta-analysis of 218 RCTs; exercise comparable to antidepressants for non-severe depression; walking, jogging, yoga, and strength training all showed significant effects. *BMJ.* [pubmed.ncbi.nlm.nih.gov/38355154](https://pubmed.ncbi.nlm.nih.gov/38355154/)
 - Blumenthal et al. (1999). Exercise vs sertraline for depression -- comparable outcomes. *Archives of Internal Medicine.* [pubmed.ncbi.nlm.nih.gov/10547175](https://pubmed.ncbi.nlm.nih.gov/10547175/)
 - Blumenthal et al. (2007). Exercise vs medication for major depression -- RCT. *Psychosomatic Medicine.* [pubmed.ncbi.nlm.nih.gov/17846259](https://pubmed.ncbi.nlm.nih.gov/17846259/)
 - Carek et al. (2011). Exercise for mental health disorders. *Primary Care.* [pubmed.ncbi.nlm.nih.gov/21628294](https://pubmed.ncbi.nlm.nih.gov/21628294/)
@@ -357,6 +360,7 @@ Sleep enough. Move daily. Lift. Eat real food. Stay metabolically healthy. Keep 
 
 **Social connection**
 - Wang et al. (2023). Social isolation and mortality -- 90 cohort studies, 2.2 million participants; social isolation associated with 32% higher all-cause mortality. *Nature Human Behaviour.* [nature.com/articles/s41562-023-01617-6](https://www.nature.com/articles/s41562-023-01617-6)
+- WHO Commission on Social Connection (2025). Loneliness affects 1 in 6 people globally; accounts for roughly 871,000 deaths per year; doubles depression risk; significantly raises stroke, heart disease, diabetes, and cognitive decline risk. [who.int/groups/commission-on-social-connection](https://www.who.int/groups/commission-on-social-connection)
 
 **Chronic stress**
 - Kivimaki et al. (2012). Job strain and coronary heart disease -- 197K participants. *Lancet.* [pubmed.ncbi.nlm.nih.gov/22981903](https://pubmed.ncbi.nlm.nih.gov/22981903/)
@@ -373,6 +377,8 @@ Sleep enough. Move daily. Lift. Eat real food. Stay metabolically healthy. Keep 
 
 **Ultra-processed food**
 - Hall et al. (2019). Ultra-processed diet RCT. *Cell Metabolism.* [cell.com/cell-metabolism/fulltext/S1550-4131(19)30248-7](https://www.cell.com/cell-metabolism/fulltext/S1550-4131(19)30248-7)
+- Diaz et al. (2025). Premature mortality attributable to ultra-processed food across 8 countries -- 4-14% of premature deaths attributable to UPF, linear dose-response of 3% higher all-cause mortality per 10% increase in UPF consumption. *American Journal of Preventive Medicine.* [ajpmonline.org/article/S0749-3797(25)00072-8/abstract](https://www.ajpmonline.org/article/S0749-3797(25)00072-8/abstract)
+- Sheringham et al. (2025). Minimally processed vs ultra-processed diets -- randomized crossover trial of 55 adults; minimally processed diets produced greater weight loss even when both diets followed healthy eating guidelines, suggesting processing itself matters beyond nutrient content. *Nature Medicine.* [nature.com/articles/s41591-025-03842-0](https://www.nature.com/articles/s41591-025-03842-0)
 
 **Time-restricted eating**
 - Sutton et al. (2018). Early TRE and insulin sensitivity. *Cell Metabolism.* [cell.com/cell-metabolism/fulltext/S1550-4131(18)30253-5](https://www.cell.com/cell-metabolism/fulltext/S1550-4131(18)30253-5)
@@ -455,4 +461,6 @@ Sleep enough. Move daily. Lift. Eat real food. Stay metabolically healthy. Keep 
 **Metabolic health / insulin resistance**
 - Kraft, J.R. (1975). Detection of diabetes mellitus in situ. *Postgraduate Medicine.* (foundational fasting insulin work)
 - Reaven, G.M. (1988). Role of insulin resistance in human disease. *Diabetes.* [pubmed.ncbi.nlm.nih.gov/3056758](https://pubmed.ncbi.nlm.nih.gov/3056758/)
+- Magkos et al. (2024). Metabolically healthy obesity -- from epidemiology and mechanisms to clinical implications. *Nature Reviews Endocrinology.* [nature.com/articles/s41574-024-01008-5](https://www.nature.com/articles/s41574-024-01008-5)
 - Despres, J.P. & Lemieux, I. (2006). Abdominal obesity and metabolic syndrome. *Nature.* [pubmed.ncbi.nlm.nih.gov/17167475](https://pubmed.ncbi.nlm.nih.gov/17167475/)
+- Sethi et al. (2024). Ketogenic diet for bipolar disorder and schizophrenia -- pilot trial of 21 adults on antipsychotics; after 4 months, 79% showed clinically meaningful psychiatric improvement, none still had metabolic syndrome. First US clinical trial on metabolic psychiatry since 1965. Small, uncontrolled, but notable effect size. *Psychiatry Research.* [pubmed.ncbi.nlm.nih.gov/38547601](https://pubmed.ncbi.nlm.nih.gov/38547601/)
