@@ -241,8 +241,6 @@ The nose filters and humidifies air, slows the breath naturally, and produces ni
 
 Check your mechanics. One hand on the chest, one on the belly. On every inhale, the belly should move first and further. If your chest rises and your belly stays flat, you have defaulted to a chest-breathing pattern. Many adults have. It can be retrained with a few weeks of deliberate practice.
 
-Wim Hof breathing is a separate, intense intervention. Everything above is about your default breathing pattern. This is different: a deliberate acute activation of the nervous system. Protocol: 30-40 deep rapid breaths, then exhale fully and hold as long as comfortable, then one large inhale held for 15 seconds. Repeat 3-4 rounds. Practitioners can voluntarily suppress their inflammatory response to injected bacterial endotoxin, though the broader evidence base is still small and the method combines breathing with cold exposure, so it is hard to isolate what is doing the work. But the acute physiological signal is real. Use it in the morning or before cold exposure. Never in water. Never while driving.
-
 If you suspect mouth breathing at night: micropore tape over the lips before bed is a low-cost experiment. If you have nasal obstruction, sleep apnea, or any breathing difficulties, check with a doctor first.
 
 ---
@@ -430,8 +428,6 @@ Sleep enough. Move daily. Lift. Eat real food. Stay metabolically healthy. Keep 
 **Breathing / nasal breathing**
 - Nestor, J. (2020). *Breath: The New Science of a Lost Art.* Riverhead Books. *(Accessible synthesis of breathing research; not a peer-reviewed source.)*
 - McKeown, P. (2015). *The Oxygen Advantage.* William Morrow. *(Popular science; covers CO2 tolerance and nasal breathing; not peer-reviewed.)*
-- Kox et al. (2014). Voluntary activation of the sympathetic nervous system and attenuation of the innate immune response. *PNAS.* [pubmed.ncbi.nlm.nih.gov/24799686](https://pubmed.ncbi.nlm.nih.gov/24799686/)
-- Almahayni & Hammond (2024). Wim Hof Method -- systematic review of 8 trials; promising anti-inflammatory signal but low study quality, small samples, and unable to isolate breathing from cold exposure. *PLoS ONE.* [pubmed.ncbi.nlm.nih.gov/38478473](https://pubmed.ncbi.nlm.nih.gov/38478473/)
 
 **Purpose and mortality**
 - Alimujiang et al. (2019). Association between life purpose and mortality among US adults -- 6,985 participants, HR 2.43 comparing lowest to highest purpose category. *JAMA Network Open.* [pubmed.ncbi.nlm.nih.gov/31125099](https://pubmed.ncbi.nlm.nih.gov/31125099/)
