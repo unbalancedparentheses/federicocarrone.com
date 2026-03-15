@@ -104,7 +104,7 @@ Address mobility and posture. Sitting for 8-10 hours a day shortens the hip flex
 
 **Do 1-2 hard cardio sessions a week.** VO2max is one of the strongest predictors of lifespan we have. The gap between low and moderate fitness is one of the largest mortality differences of any modifiable factor. Hard cardio also helps mood and depression comparably to medication, partly because it raises BDNF, a protein that helps the brain grow and repair itself.
 
-Here is the good news if you are starting from zero: even 15 minutes a week of vigorous effort (jogging, fast cycling, hiking uphill) cuts mortality risk by roughly 18%. The dose-response curve is steep at the bottom. Going from nothing to something is where most of the benefit lives. You do not need an hour. You need to get your heart rate up a few times a week and actually push.
+Here is the good news if you are starting from zero: even 15 minutes a week of vigorous effort (jogging, fast cycling, hiking uphill) gets you a surprisingly large share of the total benefit. The curve is steep at the bottom. Going from nothing to something is where most of the gain lives. You do not need an hour. You need to get your heart rate up a few times a week and actually push.
 
 Protocol: 4-8 minutes of genuinely hard effort, rest, repeat 2-4 times. Run, bike, row, swim, anything that forces you to work.
 
