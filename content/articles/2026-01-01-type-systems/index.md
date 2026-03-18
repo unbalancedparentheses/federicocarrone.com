@@ -344,11 +344,11 @@ Approaches without traits:
 
 Separate the *interface* from the *type*. Define `Ord` (ordering), `Eq` (equality), `Display` (printing) as standalone interfaces called traits (Rust) or typeclasses (Haskell). Then declare that `User` implements them. In some languages you can do this for external types too; Rust is more restrictive because of orphan rules.
 
-This solves the "expression problem": how do you add both new types and new operations without modifying existing code? With OOP inheritance, adding new types is easy (new subclass), but adding new operations is hard (modify every class). With traits, you can add new operations (new trait) and implement them for existing types, even types from other libraries.
+This goes a long way toward the "expression problem": how do you add both new types and new operations without modifying existing code? With OOP inheritance, adding new types is easy (new subclass), but adding new operations is hard (modify every class). With traits, you can add new operations (new trait) and implement them for existing types. In practice, coherence rules and orphan restrictions limit how far this goes, but it covers a lot of real cases.
 
-The implementation is resolved at compile time, with zero runtime cost. When you call `user.cmp(&other)`, the compiler knows exactly which comparison function to use because it knows the concrete type. No vtable lookup, no dynamic dispatch. This is called **monomorphization**: the compiler generates specialized code for each type you use.
+When used with static dispatch, the implementation is resolved at compile time. When you call `user.cmp(&other)`, the compiler knows exactly which comparison function to use because it knows the concrete type. No vtable lookup. This is called **monomorphization**: the compiler generates specialized code for each type you use. (If you use trait objects or dynamic dispatch instead, you pay for a vtable lookup at runtime, but gain flexibility.)
 
-The "coherence" rule prevents chaos: there can be at most one implementation of a trait for a type. You can't have two different ways to compare Users. This means you can always predict which implementation will be used.
+In Rust, the "coherence" rule prevents chaos: there can be at most one implementation of a trait for a given type. You can't have two different ways to compare Users. This means you can always predict which implementation will be used. Haskell's typeclasses have a similar expectation but enforce it differently, and some languages are more permissive.
 
 - **Ad-hoc polymorphism**: different behavior for different types, resolved at compile time
 - **Retroactive implementation**: add interfaces to types you don't own
@@ -489,12 +489,14 @@ Associated types are less flexible than type parameters when you need the same t
 You check if a value is null before using it. You know it's not null inside the `if` block. But does the type system know?
 
 ```java
-// Java: the type system doesn't track the check
+// Java: limited type narrowing
 Object x = maybeNull();
 if (x != null) {
-    // You KNOW x isn't null here
-    // But the type is still Object, not NonNull<Object>
-    x.toString();  // Still need to handle potential null?
+    // Java lets you call x.toString() here without complaint.
+    // But the type is still Object. The compiler doesn't narrow it
+    // to a more specific non-null type you can branch on further.
+    // Compare this to TypeScript, where the type actually changes.
+    x.toString();
 }
 ```
 
@@ -807,7 +809,7 @@ The cost is severe: type inference becomes undecidable at Rank-3 and above (Rank
 - **Encapsulation**: ST monad uses Rank-2 types to ensure references can't escape
 - **Enable patterns impossible with Rank-1**
 
-Rust can't express Rank-N types directly. OCaml can:
+Rust can't express full Rank-N types directly, though higher-ranked trait bounds (`for<'a>`) give you a limited form of Rank-2 over lifetimes. OCaml can go further:
 
 ```ocaml
 (* OCaml: Rank-2 polymorphism via record types *)
