@@ -16,11 +16,11 @@ header_image_alt = "An angel sits surrounded by scientific instruments, geometri
 
 This article is based on Guillermo Angeris's talk ["Programming a (mini-)Lean in Julia's type system"](https://youtu.be/Bp3kP6mJNqs).
 
-What does a theorem prover actually look like under the hood? Not the tactics, not the libraries, not the VS Code integration. Just the engine.
+A theorem prover, stripped to its engine, is a small trusted kernel, a type checker, and a boundary between the two.
 
 Guillermo Angeris answers this by live-coding a toy theorem-proving kernel inside Julia that illustrates how Lean works architecturally. It is not Lean reimplemented in Julia. It is a tiny kernel that makes the trust boundary visible: if you accept the kernel, then anything built on top of it has to pass through the type checker.
 
-This is the third article in the [Theorem Proving](/series/theorem-proving/) series. The [first article](/series/theorem-proving/propositions-are-types-proofs-are-programs/) covers the Curry-Howard correspondence. The [second](/series/theorem-proving/building-a-tiny-theorem-prover-in-python/) implements a tiny prover explicitly in Python. Here we look at the same basic ideas embedded inside a host language's type system.
+This is the third article in the [Theorem Proving](/series/theorem-proving/) series. The [first article](/series/theorem-proving/propositions-are-types-proofs-are-programs/) covers the Curry-Howard correspondence. The [second](/series/theorem-proving/building-a-tiny-theorem-prover-in-python/) implements a tiny prover explicitly in Python. This article embeds those same ideas inside a host language's type system.
 
 <!-- more -->
 
@@ -34,13 +34,13 @@ Every real theorem prover has the same basic structure:
 2. **User proof code** that builds on those rules
 3. A **type checker** that enforces the boundary
 
-The kernel is the only code you have to trust. Everything outside it, every proof, every theorem, can only combine results that the kernel produced. If the kernel is correct, then any proof that type-checks is correct, no matter how complex. You don't have to read or audit the proof code. You only have to audit the kernel.
+The kernel is the only code you have to trust. Everything outside it, every proof, every theorem, can only combine results that the kernel produced. If the kernel is correct, then any proof that type-checks is correct, no matter how complex.
 
 This is sometimes called the **de Bruijn criterion**: make the kernel small enough that a human can read every line, convince themselves it's correct, and then trust everything the system derives. Lean's kernel is a few thousand lines of C++. The mini-Lean's is 61 lines of Julia.
 
 ## Building the Kernel: Peano Arithmetic in Julia's Type System
 
-Angeris encodes **Peano arithmetic** entirely within Julia's type system. Peano arithmetic is a formal way of defining natural numbers (0, 1, 2, 3, ...) from scratch using two simple rules. It was invented by Giuseppe Peano in 1889, and it's the standard foundation that mathematicians use when they want to be completely precise about what numbers are.
+Angeris encodes **Peano arithmetic** entirely within Julia's type system. Peano arithmetic is a formal way of defining natural numbers (0, 1, 2, 3, ...) from scratch using two simple rules.
 
 ### Natural Numbers as Types
 
@@ -51,7 +51,7 @@ Natural numbers are defined using just two rules:
 
 This gives you: 0 = `Zero`, 1 = `Succ{Zero}`, 2 = `Succ{Succ{Zero}}`, 3 = `Succ{Succ{Succ{Zero}}}`, and so on. Every natural number is either zero or the successor of some other natural number. There is no third option.
 
-In Julia, this becomes an abstract type `Nat` with two subtypes: `Zero <: Nat` (a type with no data, just representing the concept of zero) and `Succ{N} <: Nat` where `N` must itself be a `Nat`. So `Succ{Zero}` is 1, `Succ{Succ{Zero}}` is 2, and so on. It's like building numbers out of nesting dolls.
+In Julia, this becomes an abstract type `Nat` with two subtypes: `Zero <: Nat` (a type with no data, just representing the concept of zero) and `Succ{N} <: Nat` where `N` must itself be a `Nat`. So `Succ{Zero}` is 1, `Succ{Succ{Zero}}` is 2, and so on.
 
 These exist purely at the type level. Julia never creates runtime values for them. The type checker does all the work during compilation.
 
@@ -59,7 +59,7 @@ These exist purely at the type level. Julia never creates runtime values for the
 
 Equality between two type-level numbers is a type called `Eq{A, B}`. The two type parameters are the two sides of the equation. So the proposition "1 + 1 = 2" is the type `Eq{Add{Succ{Zero}, Succ{Zero}}, Succ{Succ{Zero}}}`. That looks noisy, but all it says is "the sum of 1 and 1 equals 2."
 
-Here's the crucial trick: the constructor for `Eq` is *not* exported to users. You can write down the type `Eq{A, B}` (you can *state* a proposition), but you can't create a value of that type directly (you can't *fabricate* a proof). The only way to get an `Eq` value is through the axiom functions that the kernel provides. This is like a courtroom where anyone can make a claim, but only evidence produced through proper procedures counts.
+Here's the crucial trick: the constructor for `Eq` is *not* exported to users. You can write down the type `Eq{A, B}` (you can *state* a proposition), but you can't create a value of that type directly (you can't *fabricate* a proof). The only way to get an `Eq` value is through the axiom functions that the kernel provides.
 
 ### Addition at the Type Level
 
@@ -112,15 +112,15 @@ The final value has exactly the goal type. Julia's type checker verifies every i
 
 The proof is verbose and mechanical. That's the point. Every step is independently checkable, and the compiler is the referee.
 
-Worth pausing on: this is *not* a runtime computation. Nobody is adding 1 and 1 when the program runs and checking that the answer is 2. The entire derivation happens during compilation, at the type level. The proof exists purely as a chain of `Eq` values whose types constrain each other into a valid derivation. If you mess up any link in the chain, the code won't compile. The type system catches the error before anything runs, the same way it would catch you trying to add a string to an integer.
+The entire derivation happens during compilation, at the type level. The proof exists purely as a chain of `Eq` values whose types constrain each other into a valid derivation. If you mess up any link in the chain, the code won't compile. The type system catches the error before anything runs, the same way it would catch you trying to add a string to an integer.
 
 ## Universal Quantification: For All n, n + 1 = Succ(n)
 
-Proving one specific equation is useful. Proving something about *all* natural numbers is where things get powerful.
+Proving something about all natural numbers requires a different tool: a function type.
 
 The statement "for all n, n + 1 = Succ(n)" means: no matter what number you pick, adding 1 gives you the next number. Under Curry-Howard, this becomes a function type: given *any* natural number type `N`, return a value of type `Eq{Add{N, Succ{Zero}}, Succ{N}}`.
 
-Think of it this way. A specific proof like "1 + 1 = 2" is like testing one input. A universal proof like "for all n, n + 1 = Succ(n)" is like writing a function that passes for *every* input. You're not testing, you're proving.
+A specific proof like "1 + 1 = 2" is like testing one input. A universal proof like "for all n, n + 1 = Succ(n)" is like writing a function that passes for *every* input. You're not testing, you're proving.
 
 The proof is a function that takes an abstract type parameter `N <: Nat`, not a specific number but a placeholder for any number. Inside the body, Angeris chains the same axioms as before, but now they operate on the generic `N` instead of a concrete `Succ{Zero}`.
 
@@ -132,7 +132,7 @@ The key insight: the proof function works by structural recursion on `N`. For `Z
 
 ### A Small Julia-Specific Bonus
 
-Angeris also shows an extra Julia-specific trick: the subtype lattice ends up reflecting part of the relationship between generic and specific proofs. That is interesting, but it is not the heart of the construction. The real point is still the kernel, the proof terms, and the checker boundary.
+Angeris also shows an extra Julia-specific trick: the subtype lattice ends up reflecting part of the relationship between generic and specific proofs. The real point is still the kernel, the proof terms, and the checker boundary.
 
 ## Proving Negation: Zero Does Not Equal One
 
@@ -140,7 +140,7 @@ So far, every proof has been about showing two things are equal. But mathematics
 
 ### False as an Uninhabitable Type
 
-The trick is elegant. Define a type called `FalseProp` that has *no public constructor*. It's a type that can never have a value. You can write down the type (you can state "False"), but you can never create a value of it (you can never prove False). It's like a locked room with no door.
+The trick is elegant. Define a type called `FalseProp` that has *no public constructor*. It's a type that can never have a value. You can write down the type (you can state "False"), but you can never create a value of it (you can never prove False).
 
 Then define "not P" as "a function from P to `FalseProp`." In other words: if assuming P lets you produce a value of `FalseProp`, something went wrong, because `FalseProp` values can't exist. So P must be false.
 
@@ -166,11 +166,11 @@ The function compiles and type-checks. Its type signature *is* the statement "1 
 
 This is proof by contradiction, one of the oldest techniques in mathematics, encoded as a function. You assume something (1 = 0), show that it leads somewhere impossible (`FalseProp`), and conclude the assumption was wrong. "Impossible" is a type with no values. "Leads to impossible" is a function that returns that type.
 
-A complete system would also need the **principle of explosion**: "from False, anything follows." If you somehow had a `FalseProp` value, you could produce a value of *any* type. This sounds absurd, but it's safe because `FalseProp` values can never exist in the first place. It's like a contract that says "if pigs fly, I'll pay you a billion dollars." The promise is technically there, but the condition can never be met.
+A complete system would also need the **principle of explosion**: "from False, anything follows." If you somehow had a `FalseProp` value, you could produce a value of *any* type. This sounds absurd, but it's safe because `FalseProp` values can never exist in the first place.
 
 ## Induction: Recursion as Proof
 
-Mathematical induction is how you prove things about all natural numbers. The idea: if something is true for 0, and being true for any number means it's also true for the next number, then it's true for all numbers. Like dominoes falling: knock over the first one, and make sure each one knocks over the next.
+Mathematical induction is how you prove things about all natural numbers. The idea: if something is true for 0, and being true for any number means it's also true for the next number, then it's true for all numbers.
 
 Under Curry-Howard, induction doesn't need to be a separate rule. It *is* recursive programming. An inductive proof is a recursive function that:
 
@@ -215,7 +215,7 @@ One practical note: Julia recomputes type-level operations on every call by defa
 
 ## What Production Provers Add
 
-The point of this exercise isn't to replace Lean. It's to see what theorem provers actually are under the surface, and then understand what the layers above the kernel buy you.
+This exercise shows what theorem provers are at the kernel level, and what the layers above buy you.
 
 ### The Kernel Is the Same
 
@@ -250,14 +250,12 @@ In Lean, this hierarchy is carefully designed. `Prop` (propositions) lives at on
 
 This works in Julia because Julia's type system is unusually rich in the right ways: parametric types, abstract supertypes, and multiple dispatch that can drive type-level reduction. Some other languages can host fragments of the same idea too. Haskell with GADTs can get close. TypeScript can encode surprising pieces of it. But this is not something you get automatically from "having generics."
 
-The broader lesson is narrower and more defensible: once a host type system is expressive enough, you can start smuggling logical reasoning into it. Julia happens to be just strong enough to make the architecture visible.
+The lesson is specific: once a host type system is expressive enough, you can start smuggling logical reasoning into it. Julia happens to be just strong enough to make the architecture visible.
 
 ## Conclusion
 
 From scratch, with no macros and no dependencies, Angeris builds a working theorem prover in 61 lines of Julia. The kernel defines natural numbers, equality, addition, and six axioms. From these primitives alone, he proves 1+1=2, proves n+1=Succ(n) for all n, and proves 0≠1.
 
 The construction makes visible what is usually hidden: theorem provers are not magic. They are a small trusted kernel, a type checker, and a sharp boundary between the two. Everything else, the tactics, the libraries, the tooling, is engineering built on that foundation.
-
-The construction in Julia strips away the automation, the tactics, the library, and the VS Code integration, and leaves the thing that matters most in view: a small typed kernel plus a checker boundary you can actually inspect.
 
 The [next article](/series/theorem-proving/writing-your-first-proofs-in-lean/) in this series puts that engine to work: writing real proofs in Lean, with all the automation the mini-Lean is missing.

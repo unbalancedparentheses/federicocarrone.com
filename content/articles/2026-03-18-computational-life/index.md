@@ -14,11 +14,9 @@ header_image_caption = "<em>The Garden of Earthly Delights</em> (detail), Hieron
 header_image_alt = "A fantastical landscape teeming with surreal creatures, plants, and figures in an elaborate paradise scene"
 +++
 
-Most programmers think Turing completeness is the interesting threshold for a computational system. It gets all the attention. But there is a lower, stranger threshold that turns out to matter more for the origin of complex behavior: self-replication.
+Most programmers think Turing completeness is the interesting threshold for a computational system. It gets all the attention. But a lower, stranger threshold matters more for the origin of complex behavior: self-replication.
 
 A [recent paper](https://arxiv.org/abs/2406.19108) by Agüera y Arcas et al. shows that self-replicating programs spontaneously emerge from soups of random code. No one designs them. No fitness function selects for them. They assemble themselves from noise, take over the soup, and keep evolving. I reproduced the core result in about 300 lines of code.
-
-But before getting to the paper, it is worth understanding why self-replication is such a low bar, and why Turing completeness, the threshold everyone talks about, is the wrong one to care about here.
 
 <!-- more -->
 
@@ -41,11 +39,11 @@ You need exactly two things for Turing completeness:
 - **A way to branch.** If/else, any conditional, any mechanism that chooses between two paths based on some state.
 - **A way to loop with unbounded state.** Recursion, a counter that can grow without limit, an infinite tape, any form of open-ended repetition with memory.
 
-That is it. Any system that has both of these is Turing-complete.
+Any system with both is Turing-complete.
 
 The problem is that both of these show up naturally in almost any system designed to be even slightly flexible. You add conditionals because users want "if this then that." You add repetition because users want to do things more than once. You add variables or cells or registers because users want to store intermediate results. At some point, without anyone planning it, those features combine into a general-purpose computer.
 
-This is why Turing completeness keeps showing up in systems never intended for general computation:
+Turing completeness keeps appearing in systems never intended for general computation:
 
 - **CSS** (animations + selectors + calc; debated, depends on the interaction model)
 - **Excel** (formulas + circular references or LAMBDA)
@@ -79,7 +77,7 @@ The requirements for self-replication are more minimal than for Turing completen
 - A way to **write it somewhere else**
 - A way to **repeat** until the copy is complete
 
-A copy loop. That is all.
+A copy loop is sufficient.
 
 ## Quines Are Not What We Mean
 
@@ -87,29 +85,27 @@ A quine is a program that outputs its own source code. It is a self-description 
 
 A quine runs once, prints itself to stdout, and stops. It does not spread. It does not compete. It does not modify its environment.
 
-The replicators in the paper we are about to discuss do something different. They overwrite their neighbors. When program A executes alongside program B, A writes its own bytes over B's bytes. Now there are two copies of A. Next epoch, both copies can overwrite two more neighbors. The difference is between self-description and self-propagation. Quines are clever. Replicators are alive.
+The replicators in the paper we are about to discuss do something different. They overwrite their neighbors. When program A executes alongside program B, A writes its own bytes over B's bytes. Now there are two copies of A. Next epoch, both copies can overwrite two more neighbors. The difference is between self-description and self-propagation. Quines describe themselves. Replicators spread.
 
 ## Self-Replication Is a Lower Bar Than Turing Completeness
 
-If Turing completeness is a shallow pit, self-replication is an even shallower one.
+Self-replication requires less than Turing completeness.
 
 Turing completeness requires conditionals and unbounded state. Self-replication requires only a copy loop. In the Forth variant studied in the paper, a 6-byte program is a complete self-replicator. In certain conditions, a single byte (`0C`) copies itself onto the neighbor's tape. One byte.
 
-Think about what this means. If systems as narrow as CSS and Magic: The Gathering accidentally cross the Turing completeness threshold, then self-replication, a strictly easier feat, should be even harder to avoid. Any substrate where programs can read and write their own code is a candidate for spontaneous self-replication.
+If systems as narrow as CSS and Magic: The Gathering accidentally cross the Turing completeness threshold, then self-replication, a strictly easier feat, should be even harder to avoid. Any substrate where programs can read and write their own code is a candidate for spontaneous self-replication.
 
 The paper puts this to the test.
 
 ## Previous Work: Tierra and Avida
 
-Before getting to the paper, some context. Artificial life researchers have studied self-replicating programs since the early 1990s.
+Artificial life researchers have studied self-replicating programs since the early 1990s.
 
 Tom Ray's **Tierra** (1991) created a virtual machine populated with self-replicating programs. The programs competed for CPU time and memory. Over time, they evolved: parasites appeared that hijacked other programs' replication machinery, then hyper-parasites that resisted parasites, then an entire ecosystem of strategies. It was a landmark result.
 
 Charles Ofria's **Avida** (2004) extended the idea into a full research platform. Programs could evolve to perform computational tasks in exchange for faster replication. Avida demonstrated the evolution of complex behaviors from simple replicators.
 
-But both Tierra and Avida started with hand-crafted self-replicators. A human wrote the first replicator, placed it in the virtual world, and then watched it evolve. The question they answered was: "given a self-replicator, can it evolve?"
-
-The question they did not answer was: "can a self-replicator appear from nothing?"
+Both started with hand-crafted self-replicators. Neither asked whether one could assemble from nothing.
 
 ## The Paper
 
@@ -168,7 +164,7 @@ The first replicator to emerge is often fragile. In the case study, the initial 
 
 Then something happens again. A more robust replicator appears somewhere in the soup. This one has a `|{<,}|` structure that can overwrite zeros. It overtakes the first replicator and its zero-poisoned debris, and complexity starts climbing again.
 
-There are generations of replicators. The first one is not the last. They compete, and more robust variants replace fragile ones. This is not evolution by natural selection in the biological sense, there is no explicit fitness function, but it is a form of differential survival. Programs that copy themselves more reliably spread faster.
+There are generations of replicators. The first one is not the last. They compete, and more robust variants replace fragile ones. Programs that copy themselves more reliably spread faster, a form of differential survival without an explicit fitness function.
 
 ## The 2D Grid
 
@@ -210,8 +206,6 @@ That is a self-replicator taking over. No one wrote it. No one selected for it. 
 
 ## Open Questions
 
-The paper ends with questions that I find more interesting than the results themselves.
-
 Self-replication is just the first step. In biology, replication was the spark, but evolution was the fire. Once replicators compete for resources, selection pressure creates increasingly complex strategies: metabolism, signaling, cooperation, parasitism, immune systems.
 
 Can any of that happen in these computational soups? The Z80 experiments hint at it: different replicator families coexist and compete, using different instruction strategies. But nothing remotely like metabolism or cooperation has been observed yet.
@@ -220,7 +214,7 @@ What would a substrate need to support behaviors beyond replication? The paper d
 
 ## Structure Without Design
 
-There is an interesting contrast with the other things I have been writing about recently.
+The other things I have been writing about run in the opposite direction.
 
 In the [type systems article](/articles/type-systems/), the whole point is that humans design constraints and the compiler enforces them. Types are structure we impose on programs to prevent mistakes. In the [theorem proving series](/series/theorem-proving/), we go further: types become logical propositions, and the compiler verifies mathematical truth. Both are stories about humans carefully building formal structure and machines checking it.
 
@@ -228,7 +222,7 @@ This paper is the opposite. Nobody designed the self-replicators. Nobody wrote a
 
 And yet the result is recognizably structured. The replicators have internal logic. They use loops, conditionals, pointer arithmetic. Later generations are more robust than earlier ones. On the Z80, successive waves exploit increasingly powerful instructions. Something that looks like engineering appears without an engineer.
 
-The type systems article and the theorem proving series are about what happens when you start with structure and push it as far as it can go. This paper is about what happens when you start with nothing and structure shows up anyway. Both directions are worth understanding. The fact that they meet in the middle, that formal verification and spontaneous emergence both deal in programs, types, and computational substrates, is not a coincidence. It is the same landscape seen from two ends.
+The type systems article and the theorem proving series are about what happens when you start with structure and push it as far as it can go. This paper is about what happens when you start with nothing and structure shows up anyway. Both directions are worth understanding. Formal verification and spontaneous emergence both deal in programs, types, and computational substrates. They are the same landscape seen from opposite ends.
 
 ## Further Reading
 

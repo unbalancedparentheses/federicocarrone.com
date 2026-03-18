@@ -18,31 +18,29 @@ In the 1930s, Haskell Curry noticed something strange. He was working on combina
 
 Three decades later, William Howard found the same thing in a richer setting. He showed that the simply typed lambda calculus, the foundation of functional programming, corresponds precisely to natural deduction, a standard system of logical proof. Every type corresponds to a proposition. Every program corresponds to a proof. Every function corresponds to an implication.
 
-This is the **Curry-Howard correspondence**, and it is not a metaphor or a loose analogy. It is a structural equivalence: the rules that make programs type-check and the rules that make proofs valid are the same rules, discovered independently in two different fields.
+This is the **Curry-Howard correspondence**, and it is not a metaphor or a loose analogy.
 
 <!-- more -->
 
 ## What Is Mathematics?
 
-Most people think of mathematics as calculation: multiply these numbers, solve for x, compute an integral. But calculation is to mathematics what typing is to programming: a basic skill, not the thing itself.
+Mathematics looks like calculation from the outside: multiply these numbers, solve for x, compute an integral. But calculation is to mathematics what typing is to programming: a basic skill, not the thing itself.
 
 Mathematics is the study of what must be true given a set of starting assumptions. You pick your axioms, the statements you accept without proof (like "zero is a natural number" or "every natural number has a successor"). Then you apply rules of inference to derive new statements. If you follow the rules exactly, your conclusions are guaranteed to be true within that system. Not probably true. Not true according to experiment. Logically, necessarily true.
 
-A **proof** is what makes this work. A proof is not a persuasive argument. It is a chain of steps, each one justified by a rule, starting from axioms and ending at the thing you want to show. Think of it like a board game. You don't argue about whether a chess move is legal. Either the piece can go there or it can't. A proof is a complete record of legal moves from the starting position to the final claim.
+A **proof** is what makes this work. A proof is a chain of steps, each one justified by a rule, starting from axioms and ending at the thing you want to show. Think of it like a board game. You don't argue about whether a chess move is legal. Either the piece can go there or it can't. A proof is a complete record of legal moves from the starting position to the final claim.
 
 This has a remarkable consequence: proofs are mechanical. You don't need intuition or genius to *check* a proof. You just need to verify that each step follows from the rules. A machine could do it. In fact, that's exactly what interactive theorem provers do. Systems like Lean, Coq, and Agda let you write mathematical proofs as code. If the code compiles, the proof is valid. If it doesn't, you made a mistake, and the system tells you where.
 
 These tools are not toys. Lean's math library has over 200,000 formally verified mathematical declarations. Coq was used to build CompCert, a verified C compiler used in aerospace. The seL4 microkernel, verified in Isabelle/HOL, runs in military helicopters. HACL\*, a verified cryptographic library, ships in Firefox and Linux.
 
-The key ideas from mathematics that matter for what follows:
-
 - **Propositions** are statements that are either true or false: "1 + 1 = 2", "every even number greater than 2 is the sum of two primes"
 - **Proofs** are step-by-step derivations that a proposition is true
 - **Axioms** are the starting propositions you accept without proof
 - **Rules of inference** tell you how to derive new truths from existing ones (like: if you know A and you know "A implies B," you can conclude B)
-- A proof is **valid** if every step follows from the rules. Checking validity is mechanical.
+- A proof is valid when every step follows from the rules, and checking that is mechanical.
 
-Mathematics, at bottom, is a rule-following game. The rules are precise enough that a machine can play referee.
+Mathematics is a rule-following game precise enough for a machine to verify.
 
 ## What Is a Type, Really?
 
@@ -58,7 +56,7 @@ Simple types express simple constraints: `int` means "this is an integer." More 
 
 The compiler checks all of these *before* the program runs. If the constraints do not hold, the code will not compile.
 
-Here's the key shift in perspective. Every time the compiler accepts your code, it has *proven* something. When Rust accepts a program, it has proven there are no dangling pointers, no data races, no use-after-free bugs. These are real theorems about your program's behavior, verified at compile time. The Rust compiler is a specialized theorem prover. It just doesn't call itself one.
+Every time the compiler accepts your code, it has *proven* something. When Rust accepts a program, it has proven there are no dangling pointers, no data races, no use-after-free bugs. These are real theorems about your program's behavior, verified at compile time. The Rust compiler is a specialized theorem prover that does not call itself one.
 
 But not every type system can express every claim. Rust's types can talk about memory ownership and lifetimes, but they can't state "every even number greater than 2 is the sum of two primes." TypeScript's types can talk about object shapes, but not about sorting correctness. These languages expose *fragments* of a deeper idea: types are machine-checked claims. Proof assistants like Lean take that idea all the way, so the claims can talk about mathematics itself, not just strings, lists, or lifetimes.
 
@@ -78,7 +76,7 @@ So we have two formal worlds:
 
 Both are rule-following games. Both have precise foundations from the 1930s. Both can be checked mechanically.
 
-Curry-Howard says: these are not just similar. They are the same game.
+Curry-Howard says they are the same game.
 
 ## The Correspondence
 
@@ -95,8 +93,6 @@ The table above is the high-level view. Curry-Howard makes each row precise and 
 | "False" (a contradiction) | A type with no values |
 
 This is not logic borrowing programming syntax, or programming borrowing logical notation. It's a structural equivalence: the rules that make proofs valid and the rules that make programs type-check are the same rules, discovered independently in two different fields.
-
-Let's walk through each row.
 
 ### Statements Are Types
 
@@ -134,8 +130,6 @@ A proposition that can never be proven corresponds to a type with no values. You
 
 ## Why This Matters
 
-Curry-Howard is not just a theoretical curiosity. It has practical consequences.
-
 ### Compilers Are Already Proving Theorems
 
 This means type-checking, the thing compilers already do when they reject `"hello" + 3`, is a form of proof verification. When Rust accepts your code, it has proven memory safety. When Haskell type-checks code with GADTs, it has proven that your invariants hold. When a verified smart contract passes its type checker, properties like "this function never transfers more tokens than the balance" are established at compile time.
@@ -148,7 +142,7 @@ Lean, Coq, and Agda are not separate from the programming world. They are progra
 
 ### The Boundary Between Programming and Mathematics Is Artificial
 
-Once you see the correspondence, the distinction between "programming" and "proving" starts to dissolve. A sorting function that returns a value of type "a sorted list plus a proof that it's a permutation of the input" is doing both at once: computing and proving. Dependently typed languages like Lean, Agda, and Idris let you write programs that carry their correctness proofs with them.
+The distinction between programming and proving is artificial. A sorting function that returns a value of type "a sorted list plus a proof that it's a permutation of the input" is doing both at once: computing and proving. Dependently typed languages like Lean, Agda, and Idris let you write programs that carry their correctness proofs with them.
 
 ## Scope and Limits
 

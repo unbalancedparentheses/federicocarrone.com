@@ -16,11 +16,7 @@ header_image_alt = "A muscular figure crouches on a rock, bent over a geometric 
 
 The [first article](/series/theorem-proving/propositions-are-types-proofs-are-programs/) in this series explained the Curry-Howard correspondence: propositions are types, proofs are programs. That tells you *why* theorem proving fits so naturally with programming languages. It does not yet tell you what the machine looks like.
 
-What is a theorem prover, concretely?
-
-Not Lean as a product. Not the tactic language. Not mathlib. The thing itself.
-
-The answer is smaller than most people expect. A tiny theorem prover is just:
+A theorem prover, concretely, is smaller than most people expect. A tiny theorem prover is just:
 
 1. a language for terms
 2. a language for types / propositions
@@ -112,7 +108,7 @@ The context is just a mapping from variable names to types:
 Context = dict[str, Type]
 ```
 
-That is already the whole proof language.
+That mapping is the whole proof language.
 
 Why these constructors?
 
@@ -158,9 +154,7 @@ def infer(ctx: Context, term: Term) -> Type:
 
 This is the trusted kernel.
 
-Everything else is commentary.
-
-If `infer` is correct, then any term it accepts is a valid proof of the type it returns. If `infer` is wrong, the system is unsound. That is why theorem provers care so much about tiny kernels: the smaller this function and its supporting datatypes are, the less code you have to trust.
+If `infer` is correct, then any term it accepts is a valid proof of the type it returns. If `infer` is wrong, the system is unsound. Theorem provers target tiny kernels because every line of this function is code you have to trust.
 
 ## What the Rules Mean Logically
 
@@ -207,7 +201,7 @@ Logically:
 
 That is implication elimination, better known as modus ponens.
 
-So the checker is not "like" logic. It *is* enforcing logical inference rules.
+The checker enforces logical inference rules directly.
 
 ## First Proof: A -> A
 
@@ -228,7 +222,7 @@ Arrow(Atom("A"), Atom("A"))
 
 Under Curry-Howard, that means the term proves `A -> A`.
 
-This is the first place where theorem proving stops feeling mystical. `fun x => x` is both:
+`fun x => x` is both:
 
 - a program that returns its input
 - a proof that if `A` holds, then `A` holds
@@ -259,7 +253,7 @@ Logically, that is:
 
 The proof is just "ignore the second assumption and return the first one."
 
-Again, ordinary functional programming and formal proof are the same structure seen two ways.
+Ordinary functional programming and formal proof are the same structure seen two ways.
 
 ## Composition: (A -> B) -> (B -> C) -> A -> C
 
@@ -298,7 +292,7 @@ This is proof as composition of evidence:
 
 In logic, that is a theorem. In programming, it is function composition.
 
-Same term. Same structure. Two readings.
+The same term carries both readings.
 
 ## What This Tiny Prover Cannot Yet Do
 
@@ -314,7 +308,7 @@ It cannot yet express:
 - induction
 - computation inside types
 
-That is fine. The point of the first implementation is not completeness. The point is to make the kernel architecture legible.
+That is fine. The first implementation exists to make the kernel architecture legible.
 
 Even in this tiny form, you can already see the whole pattern:
 
@@ -348,7 +342,7 @@ That would let you prove statements like:
 
 The architecture would not change. You would just add more term forms and more rules.
 
-That is the recurring theme in theorem provers: they are not magic because they are large. They are powerful because small, explicit rules compose.
+That is the recurring theme in theorem provers: small, explicit rules compose into powerful systems.
 
 ## What Lean Adds Beyond This
 
@@ -368,9 +362,7 @@ That is why building even a tiny prover is so clarifying. It separates the parts
 
 ## Why Python Is the Right Language for This Article
 
-Python is not the point. In fact, Python's own type system is far too weak for the Julia-style trick of making the *host language* do the proving.
-
-That is exactly why it is useful here.
+Python's type system is too weak for the Julia-style trick of making the host language do the proving. That is exactly why it is useful here.
 
 In this article, the prover is explicit:
 
@@ -383,9 +375,7 @@ Nothing is hidden in the host language. That makes Python a good teaching langua
 
 ## The Real Lesson
 
-The important thing is not that we built a clever Python script. The important thing is that the distance from ordinary interpreter code to a theorem prover kernel is much smaller than most programmers think.
-
-You do not start with magic. You start with:
+The distance from ordinary interpreter code to a theorem prover kernel is much smaller than most programmers think. You start with:
 
 - a syntax
 - a few inference rules
@@ -393,6 +383,6 @@ You do not start with magic. You start with:
 
 That is enough to get a real notion of proof.
 
-Once you see that, Lean stops looking like an alien machine. It starts looking like the same architecture, pushed much further and engineered much better.
+Lean is the same architecture, pushed further and engineered better.
 
 The [next article](/series/theorem-proving/programming-a-mini-lean-in-julias-type-system/) shows the complementary perspective: instead of implementing the prover explicitly, it embeds a tiny one inside Julia's own type system. Same ideas, different lesson.
