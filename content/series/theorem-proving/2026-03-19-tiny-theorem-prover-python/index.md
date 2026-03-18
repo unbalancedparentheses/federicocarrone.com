@@ -9,12 +9,12 @@ keywords=["theorem proving", "python", "type theory", "formal verification", "lo
 [extra]
 author = "Federico Carrone"
 pinned = false
-header_image = "/images/paintings/the-geometer.webp"
-header_image_caption = "<em>The Geometer</em>, attributed to Hendrick Goltzius, c. 1590"
-header_image_alt = "A geometer studies instruments and diagrams at a table, surrounded by tools of calculation and measurement"
+header_image = "/images/paintings/newton-blake.webp"
+header_image_caption = "<em>Newton</em>, William Blake, 1795"
+header_image_alt = "A muscular figure crouches on a rock, bent over a geometric diagram, measuring with a compass"
 +++
 
-The [first article](/series/theorem-proving/propositions-are-types-proofs-are-programs/) in this series explained the Curry-Howard correspondence: propositions are types, proofs are programs. That tells you *why* theorem proving fits so naturally with programming languages. But it still leaves an engineering question unanswered:
+The [first article](/series/theorem-proving/propositions-are-types-proofs-are-programs/) in this series explained the Curry-Howard correspondence: propositions are types, proofs are programs. That tells you *why* theorem proving fits so naturally with programming languages. It does not yet tell you what the machine looks like.
 
 What is a theorem prover, concretely?
 
@@ -29,7 +29,7 @@ The answer is smaller than most people expect. A tiny theorem prover is just:
 
 This article builds that architecture in plain Python. We are not abusing Python's own type system. Python is just the implementation language. The prover we build has its *own* terms, its *own* propositions, and its *own* checker.
 
-That distinction matters. The goal here is not to show off host-language cleverness. It is to make the moving parts impossible to miss.
+That distinction matters. The goal here is not to show off host-language cleverness. I want the moving parts to be impossible to miss.
 
 <!-- more -->
 
@@ -364,7 +364,7 @@ The toy checker here and Lean are the same kind of machine, but Lean adds severa
 
 But none of that changes the central picture. There is still a kernel. There are still terms. There are still types. There is still a checker.
 
-That is why building even a tiny prover is so clarifying. It shows which parts are fundamental and which parts are comfort.
+That is why building even a tiny prover is so clarifying. It separates the parts that make the logic work from the parts that make the system pleasant to use.
 
 ## Why Python Is the Right Language for This Article
 
@@ -383,7 +383,7 @@ Nothing is hidden in the host language. That makes Python a good teaching langua
 
 ## The Real Lesson
 
-The important thing is not that we built a clever Python script. The important thing is that the distance from "ordinary interpreter code" to "theorem prover kernel" is much smaller than most programmers think.
+The important thing is not that we built a clever Python script. The important thing is that the distance from ordinary interpreter code to a theorem prover kernel is much smaller than most programmers think.
 
 You do not start with magic. You start with:
 
