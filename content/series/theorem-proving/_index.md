@@ -6,9 +6,9 @@ page_template = "series-episode.html"
 generate_feeds = true
 weight = 1
 insert_anchor_links = "left"
-description = "A three-part series on the connection between types and proofs: the Curry-Howard correspondence, the architecture of theorem provers, and writing proofs in Lean."
+description = "A four-part series on the connection between types and proofs: Curry-Howard, a tiny prover in Python, a mini-Lean in Julia, and writing proofs in Lean."
 [extra]
 complete = false
 +++
 
-A three-part series on the connection between types and proofs: the Curry-Howard correspondence, the architecture of theorem provers, and writing proofs in Lean.
+A four-part series on the connection between types and proofs: the Curry-Howard correspondence, a tiny prover implemented explicitly in Python, a mini-Lean embedded in Julia's type system, and writing proofs in Lean.

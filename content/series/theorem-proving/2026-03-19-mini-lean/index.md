@@ -14,13 +14,13 @@ header_image_caption = "<em>Melencolia I</em>, Albrecht Dürer, 1514"
 header_image_alt = "An angel sits surrounded by scientific instruments, geometric solids, and tools of measurement, lost in thought"
 +++
 
-Article based on [a talk by Guillermo Angeris](https://youtu.be/Bp3kP6mJNqs).
+This article is based on Guillermo Angeris's talk ["Programming a (mini-)Lean in Julia's type system"](https://youtu.be/Bp3kP6mJNqs).
 
 What does a theorem prover actually look like under the hood? Not the tactics, not the libraries, not the VS Code integration. The engine itself.
 
 Guillermo Angeris answers this by live-coding a toy theorem-proving kernel inside Julia that illustrates how Lean works architecturally. It's not Lean reimplemented in Julia. It's 61 lines of code that expose the core idea: a tiny trusted kernel where, if a program built on it compiles and type-checks, the mathematical statement it encodes is provably correct.
 
-This is the second article in the [Theorem Proving](/series/theorem-proving/) series. The [first article](/series/theorem-proving/propositions-are-types-proofs-are-programs/) covers the Curry-Howard correspondence, the theoretical foundation that makes this construction possible. Here we make it concrete.
+This is the third article in the [Theorem Proving](/series/theorem-proving/) series. The [first article](/series/theorem-proving/propositions-are-types-proofs-are-programs/) covers the Curry-Howard correspondence. The [second](/series/theorem-proving/building-a-tiny-theorem-prover-in-python/) implements a tiny prover explicitly in Python. Here we look at the same basic ideas embedded inside a host language's type system.
 
 <!-- more -->
 
@@ -130,11 +130,9 @@ The key insight: the proof function works by structural recursion on `N`. For `Z
 
 "For all" doesn't need special machinery. It's just a generic function, the same concept you already use when you write code that works on "any list" or "any comparable type."
 
-### Subtypes Mirror Logical Strength
+### A Small Julia-Specific Bonus
 
-Julia's subtype system reflects the logical relationship between specific and universal statements. The type of the universal proof ("for all n, n + 1 = Succ(n)") is a supertype of the specific proof ("1 + 1 = 2"). This makes sense: "for all n" is a stronger claim than "for this particular n," and the type hierarchy captures that automatically.
-
-Angeris verifies this live using Julia's `<:` operator, which checks subtype relationships. The type hierarchy does the right thing without any special effort.
+Angeris also shows an extra Julia-specific trick: the subtype lattice ends up reflecting part of the relationship between generic and specific proofs. That is interesting, but it is not the heart of the construction. The real point is still the kernel, the proof terms, and the checker boundary.
 
 ## Proving Negation: Zero Does Not Equal One
 
@@ -248,11 +246,11 @@ Why does this matter? Without it, you can create paradoxes. If you allow a "set 
 
 In Lean, this hierarchy is carefully designed. `Prop` (propositions) lives at one level. `Type` (data types) lives at another. `Type 1` (the universe containing `Type`) lives above that. Julia has hints of the same structure, you can write `Type{Type}` and it's a valid expression, but it's more of an accident of the implementation than a deliberate logical framework.
 
-### Any Strong Type System Will Do
+### Some Host Type Systems Can Do This Too
 
-This works in Julia because Julia's type system is rich enough: parametric types, abstract supertypes, multiple dispatch. But the same ideas apply elsewhere. Haskell with GADTs can encode similar constructions. Even TypeScript's type system, which is accidentally Turing-complete, can encode fragments of this.
+This works in Julia because Julia's type system is unusually rich in the right ways: parametric types, abstract supertypes, and multiple dispatch that can drive type-level reduction. Some other languages can host fragments of the same idea too. Haskell with GADTs can get close. TypeScript can encode surprising pieces of it. But this is not something you get automatically from "having generics."
 
-The common thread: if a language has parametric types with constraints, you can embed logical reasoning in it. The compiler becomes a proof checker. The richer the type system, the more you can prove.
+The broader lesson is narrower and more defensible: once a host type system is expressive enough, you can start smuggling logical reasoning into it. Julia happens to be just strong enough to make the architecture visible.
 
 ## Conclusion
 
