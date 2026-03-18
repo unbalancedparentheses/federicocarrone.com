@@ -3,7 +3,7 @@ title = "Writing Your First Proofs in Lean"
 slug = "writing-your-first-proofs-in-lean"
 date = "2026-03-20"
 draft = true
-description = "A hands-on introduction to proving things in Lean 4. We start from zero, prove basic facts about natural numbers, and build up to understanding tactics, induction, and what makes Lean different from ordinary programming."
+description = "The same three theorems you proved by hand in Python and Julia, now in Lean 4. This is where the series pays off: real proofs, real automation, same ideas."
 [taxonomies]
 keywords=["lean", "theorem proving", "formal verification", "tactics", "induction", "lean 4"]
 [extra]
@@ -14,118 +14,154 @@ header_image_caption = "<em>The Astronomer</em>, Johannes Vermeer, 1668"
 header_image_alt = "A scholar in a dark room reaches toward a celestial globe, bathed in soft light from a window"
 +++
 
-The [first article](/series/theorem-proving/propositions-are-types-proofs-are-programs/) in this series explained the Curry-Howard correspondence. The [second](/series/theorem-proving/building-a-tiny-theorem-prover-in-python/) and [third](/series/theorem-proving/programming-a-mini-lean-in-julias-type-system/) built tiny theorem provers from scratch to show the architecture. Now we use the real tool.
+The [first article](/series/theorem-proving/propositions-are-types-proofs-are-programs/) in this series explained the Curry-Howard correspondence: propositions are types, proofs are programs. The [second](/series/theorem-proving/building-a-tiny-theorem-prover-in-python/) built a tiny theorem prover from scratch in Python. The [third](/series/theorem-proving/programming-a-mini-lean-in-julias-type-system/) embedded the same ideas inside Julia's type system.
 
-This article is a hands-on introduction to Lean 4. By the end, you'll have written proofs about natural numbers, used tactics to automate the boring parts, and understood why Lean feels different from ordinary programming.
+Now we use the real tool. This article takes the exact same theorems you proved by hand in Python and shows them in Lean 4. You will see what changes (syntax, tactics, automation) and what stays the same (the underlying logic, the types-as-propositions picture, the kernel architecture).
 
 <!-- more -->
 
-## What Lean Feels Like at First
+## The Same Three Theorems
 
-The first time you open Lean, it feels like programming with one important thing missing: nothing runs.
+In the Python article, we proved three things:
 
-You write something that looks like code, but Lean treats it as a proof term. Instead of asking "what does this compute?", it asks "does this inhabit the proposition I claimed?" If the answer is yes, the theorem is proved. If the answer is no, Lean stops and shows you the mismatch.
+1. `A -> A` (if A then A)
+2. `A -> B -> A` (if A and B, then A)
+3. `(A -> B) -> (B -> C) -> A -> C` (composition of implications)
 
-That is the right mindset for everything that follows. Lean is not a weird calculator. It is a language for building evidence.
+We built each proof as a lambda term and fed it to a 30-line type checker. If the checker accepted the term, the proof was valid.
 
-## The Smallest Possible Term
+Lean works the same way. The difference is that Lean's kernel is much more powerful, and there are layers of automation on top. But underneath, it is still: construct a term, check its type.
 
-Start with something completely familiar:
+Let's prove all three.
 
-```lean
-#check (fun n : Nat => n)
+## Proof 1: A -> A
+
+In Python, the proof was:
+
+```python
+identity = Lam("x", A, Var("x"))
+# inferred type: Arrow(Atom("A"), Atom("A"))
 ```
 
-Lean tells you this term has type:
+In Lean:
 
 ```lean
-Nat -> Nat
+theorem identity (A : Prop) : A -> A :=
+  fun hA => hA
 ```
 
-That is just the identity function on natural numbers. Nothing deep yet. But it shows the basic mechanism: Lean is always checking whether a term inhabits a type.
+Same structure. `fun hA => hA` is a lambda that takes evidence of `A` and returns it. The type `A -> A` is both the function signature and the logical claim. The term is both the program and the proof.
 
-## The First Real Theorem
+In the Python prover, we had to call `infer({}, identity)` to check the proof. In Lean, writing `theorem` triggers the type checker automatically. If the term does not inhabit the claimed type, the file does not compile.
 
-Now switch from data to propositions, where the Curry-Howard picture becomes visible:
+## Proof 2: A -> B -> A
+
+In Python:
+
+```python
+proof = Lam("x", A, Lam("y", B, Var("x")))
+# inferred type: Arrow(A, Arrow(B, A))
+```
+
+In Lean:
 
 ```lean
 theorem keep_first (A B : Prop) : A -> B -> A :=
-  fun hA hB => hA
+  fun hA _hB => hA
 ```
 
-Read it slowly:
+Ignore the second assumption, return the first. The proof term is identical in structure to the Python version. The only difference is syntax: `fun` instead of `Lam`, `=>` instead of a comma, underscores for unused bindings.
 
-- `A` and `B` are propositions
-- we assume `A`
-- we assume `B`
-- we return the evidence for `A`
-
-So the theorem says: if `A` is true and `B` is true, then `A` is true.
-
-This is a good first proof because it does not need any tactics. It makes the term-level nature of proof completely explicit.
-
-That one example already shows the whole Curry-Howard picture in miniature:
-
-- the theorem statement is a type
-- the proof is a term of that type
-- checking the proof is type-checking the term
-
-## Terms First, Tactics Second
-
-Lean supports two broad proof styles:
-
-- **term proofs**, where you write the proof object directly
-- **tactic proofs**, where you manipulate a proof state interactively
-
-The previous theorem as a tactic proof looks like this:
+Now here is where Lean starts to diverge. The same proof as a **tactic proof**:
 
 ```lean
 theorem keep_first_tac (A B : Prop) : A -> B -> A := by
   intro hA
-  intro hB
+  intro _hB
   exact hA
 ```
 
-This is the same proof. The difference is only the interface.
+This is the same proof, but written as a sequence of commands instead of a direct term:
 
-- `intro` moves assumptions from the goal into the local context
-- `exact` closes the goal with a term already in scope
+- `intro hA` moves the first assumption from the goal into the local context
+- `intro _hB` moves the second
+- `exact hA` closes the goal with a term already in scope
 
-Tactics feel less elegant at first, but they scale better once proofs become longer. They let you work with the current goal step by step instead of writing the whole term in one shot.
+The Python prover has no tactic system. You write the proof term or you write nothing. Lean gives you both options: write the term directly, or use tactics to construct it step by step. Tactics feel less elegant at first, but they scale better once proofs get longer.
 
-## Equality and `rfl`
+## Proof 3: (A -> B) -> (B -> C) -> A -> C
 
-The first genuinely Lean-specific thing most people learn is `rfl`.
+This was the most complex proof in the Python article:
+
+```python
+compose = Lam(
+    "f", Arrow(A, B),
+    Lam(
+        "g", Arrow(B, C),
+        Lam(
+            "x", A,
+            App(Var("g"), App(Var("f"), Var("x")))
+        )
+    )
+)
+```
+
+In Lean:
+
+```lean
+theorem compose (A B C : Prop) : (A -> B) -> (B -> C) -> A -> C :=
+  fun hAB hBC hA => hBC (hAB hA)
+```
+
+Function application in Lean is just juxtaposition: `hAB hA` applies `hAB` to `hA`. No `App(Var("f"), Var("x"))` wrapper needed. The proof is a one-liner instead of a nested tree.
+
+The tactic version:
+
+```lean
+theorem compose_tac (A B C : Prop) : (A -> B) -> (B -> C) -> A -> C := by
+  intro hAB hBC hA
+  apply hBC
+  apply hAB
+  exact hA
+```
+
+Here `apply` works backwards from the goal. The goal is `C`. `apply hBC` says "I have `B -> C`, so if I can prove `B`, I'm done." Now the goal becomes `B`. `apply hAB` says "I have `A -> B`, so if I can prove `A`, I'm done." Now the goal becomes `A`. `exact hA` closes it.
+
+Working backwards from the goal is a tactic idiom that has no analog in the Python prover. It is one of the things that makes Lean proofs more natural than raw term construction.
+
+## What You Just Saw
+
+Three theorems, three proofs, in two systems. The logic is the same. The checker is the same kind of machine. But Lean gives you:
+
+- **Cleaner syntax.** `fun hA => hA` instead of `Lam("x", A, Var("x"))`.
+- **Tactics.** `intro`, `exact`, `apply` let you construct proofs step by step instead of writing the whole term at once.
+- **Backwards reasoning.** `apply` lets you work from the goal toward the hypotheses, which is often more natural than forward construction.
+
+Everything from this point on is what the Python prover *cannot* do.
+
+## Beyond Implication: Equality and Computation
+
+The Python prover handles only implication. It cannot talk about equality, numbers, or computation inside types. Lean can.
 
 ```lean
 theorem one_plus_one : 1 + 1 = 2 := by
   rfl
 ```
 
-`rfl` means reflexivity: both sides reduce to the same normal form, so equality holds by computation.
+`rfl` means reflexivity: both sides reduce to the same normal form, so equality holds by computation. Lean evaluates `1 + 1` to `2`, sees that both sides are identical, and closes the goal.
 
-This is one of the most important ideas in Lean. A lot of proving is not "deep reasoning." It is getting both sides of a statement into forms that Lean's reduction machinery can already recognize as equal.
-
-That is why theorem proving in practice is always a mix of:
-
-- writing down the right theorem
-- simplifying the goal
-- letting computation do as much work as possible
+This is one of the most important ideas in Lean. A lot of proving is not deep reasoning. It is getting both sides of a statement into forms that Lean's reduction machinery can recognize as equal. In the Julia article, proving 1 + 1 = 2 took four steps of manual axiom chaining. In Lean, the kernel does the reduction automatically.
 
 ## Rewriting
 
-The next move is rewriting one equality into another.
+When `rfl` is not enough, you can rewrite one equality into another.
 
 ```lean
 theorem add_zero_twice (n : Nat) : (n + 0) + 0 = n := by
   rw [Nat.add_zero]
-  rw [Nat.add_zero]
 ```
 
-`rw` means: use an equality as a rewrite rule.
-
-The first rewrite changes `(n + 0) + 0` into `n + 0`.
-The second changes `n + 0` into `n`.
+`rw` means: use an equality as a rewrite rule. `Nat.add_zero` is the lemma that `n + 0 = n`. Lean applies it to all matching subterms in the goal, closing it in one step.
 
 This is where Lean starts to feel less like programming and more like symbolic transformation. You are not executing a function. You are changing the goal by applying proven equalities.
 
@@ -138,15 +174,11 @@ theorem add_zero_twice_simp (n : Nat) : (n + 0) + 0 = n := by
   simp
 ```
 
-`simp` is Lean's general-purpose simplifier. It applies a large collection of known simplification lemmas automatically.
-
-This is the first point where the difference between a toy prover and Lean becomes obvious. In a tiny kernel you do everything by hand. In Lean, the kernel is still small, but layers of automation sit on top of it and save enormous amounts of work.
+`simp` is Lean's general-purpose simplifier. It applies a large collection of known simplification lemmas automatically. This is the first point where the gap between a toy prover and Lean becomes unmistakable. In the Python prover, you do everything by hand. In the Julia article, every step is a manual axiom chain. In Lean, `simp` handles the routine work.
 
 ## Induction
 
 Eventually computation and rewriting are not enough. Then you need induction.
-
-Here is the shape:
 
 ```lean
 theorem add_zero (n : Nat) : n + 0 = n := by
@@ -154,40 +186,31 @@ theorem add_zero (n : Nat) : n + 0 = n := by
   | zero =>
       rfl
   | succ n ih =>
-      simp [Nat.add, ih]
+      simp
 ```
-
-Do not worry yet about the exact names in the simplifier. Focus on the structure.
 
 `induction n with` splits the proof into:
 
 - the `zero` case
 - the `succ` case, where you get an induction hypothesis `ih`
 
-That is mathematical induction in executable form:
-
-- prove the base case
-- assume the theorem for `n`
-- prove it for `n + 1`
+That is mathematical induction in executable form: prove the base case, assume the theorem for `n`, prove it for `n + 1`.
 
 This is the moment where the earlier articles should click together:
 
-- in the Python article, induction looked like recursion in a checker
-- in the Julia article, universal proofs recursed over `Nat`
-- in Lean, you get induction directly as a proof tool because the language is built for it
+- In the Python article, we could not do induction at all. The prover only handled propositional logic.
+- In the Julia article, induction looked like recursion over `Nat` types, and every step was a manual axiom chain.
+- In Lean, `induction` is a built-in tactic, and `simp` handles the routine cases. The same idea, but with the mechanical drudgery removed.
 
 ## What Makes Lean Feel Different from Programming
 
 Three things:
 
-1. **The goal is always visible.**
-   You are not just writing code. You are trying to inhabit one specific type.
+1. **The goal is always visible.** You are not just writing code. You are trying to inhabit one specific type. At every step, Lean shows you what remains to be proved.
 
-2. **Context matters more than control flow.**
-   The local hypotheses in scope often matter more than the sequence of commands you typed.
+2. **Context matters more than control flow.** The local hypotheses in scope often matter more than the sequence of commands you typed.
 
-3. **Automation is layered on top of a tiny core.**
-   `rfl`, `rw`, `simp`, and `induction` feel high-level, but underneath Lean is still checking a proof term against a small kernel.
+3. **Automation is layered on top of a tiny core.** `rfl`, `rw`, `simp`, and `induction` feel high-level, but underneath Lean is still checking a proof term against a small kernel. The same architecture as the Python and Julia provers, just with much better tooling.
 
 That is why Lean can feel alien at first. Ordinary programming trains you to think in terms of execution. Lean trains you to think in terms of evidence.
 
@@ -209,11 +232,11 @@ So when you see:
 
 you should think:
 
-- I probably need `intro`
-- after two `intro`s, I should have `A` in the context
-- then `exact` that hypothesis
+- This is an implication, so I probably need `intro`
+- After two `intro`s, I should have `A` in the context
+- Then `exact` that hypothesis
 
-The tactics are not the logic. They are the interface.
+You already know this from the Python article. The proof term is `fun hA _hB => hA`. The tactics are just an interface for building that same term incrementally.
 
 ## Where to Go Next
 
@@ -223,10 +246,11 @@ After these first proofs, the next things worth learning are:
 - `constructor` for building structured proofs
 - `have` for introducing intermediate lemmas
 - `apply` for working backwards from the goal
+- `omega` for automatically solving linear arithmetic
 - `simp` and `rw` well enough that arithmetic proofs stop feeling manual
 
 At that point Lean starts to become genuinely pleasant instead of merely impressive.
 
-The real shift is this: once you stop seeing proofs as ceremonial and start seeing them as typed constructions, Lean becomes much easier to reason about.
+The real shift is this: once you stop seeing proofs as ceremonial and start seeing them as typed constructions, Lean becomes much easier to reason about. And if you have followed this series from the beginning, you already have that mental model. The Python prover gave you the architecture. The Julia prover gave you the trust boundary. Lean gives you the automation to work at scale.
 
 It is still hard. But it is hard in the same way programming is hard: because the details matter, not because the activity is mysterious.
