@@ -3,7 +3,7 @@ title = "Writing Your First Proofs in Lean"
 slug = "writing-your-first-proofs-in-lean"
 date = "2026-03-20"
 draft = true
-description = "The same three theorems you proved by hand in Python and Julia, now in Lean 4. This is where the series pays off: real proofs, real automation, same ideas."
+description = "The same three theorems you proved by hand in Python, now in Lean 4. This is where the series pays off: real proofs, real automation, same ideas."
 [taxonomies]
 keywords=["lean", "theorem proving", "formal verification", "tactics", "induction", "lean 4"]
 [extra]

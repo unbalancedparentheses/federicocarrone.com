@@ -30,7 +30,7 @@ In the 1930s, three people independently formalized what "computation" means:
 - **Alonzo Church** defined the lambda calculus: a tiny language where everything is a function
 - **Kurt Gödel** defined recursive functions: a way to build computable functions from a few basic operations
 
-All three systems turned out to define exactly the same class of computable functions. That is the Church-Turing thesis: any system that can simulate one of these can simulate all of them, and can compute anything computable.
+All three systems turned out to define exactly the same class of computable functions. This equivalence is a proven theorem. The Church-Turing thesis goes further: it conjectures that these formalisms capture *all* of what is effectively computable, not just that they agree with each other.
 
 A system is **Turing-complete** if it can simulate a Turing machine. This sounds like a high bar. It is not.
 
@@ -47,7 +47,7 @@ The problem is that both of these show up naturally in almost any system designe
 
 This is why Turing completeness keeps showing up in systems never intended for general computation:
 
-- **CSS** (selectors + calc + custom properties)
+- **CSS** (animations + selectors + calc; debated, depends on the interaction model)
 - **Excel** (formulas + circular references or LAMBDA)
 - **PowerPoint** (animations with conditional triggers)
 - **Magic: The Gathering** (card interactions form a Turing machine)

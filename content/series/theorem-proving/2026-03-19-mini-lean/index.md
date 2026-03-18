@@ -16,9 +16,9 @@ header_image_alt = "An angel sits surrounded by scientific instruments, geometri
 
 This article is based on Guillermo Angeris's talk ["Programming a (mini-)Lean in Julia's type system"](https://youtu.be/Bp3kP6mJNqs).
 
-What does a theorem prover actually look like under the hood? Not the tactics, not the libraries, not the VS Code integration. The engine itself.
+What does a theorem prover actually look like under the hood? Not the tactics, not the libraries, not the VS Code integration. Just the engine.
 
-Guillermo Angeris answers this by live-coding a toy theorem-proving kernel inside Julia that illustrates how Lean works architecturally. It's not Lean reimplemented in Julia. It's 61 lines of code that expose the core idea: a tiny trusted kernel where, if a program built on it compiles and type-checks, the mathematical statement it encodes is provably correct.
+Guillermo Angeris answers this by live-coding a toy theorem-proving kernel inside Julia that illustrates how Lean works architecturally. It is not Lean reimplemented in Julia. It is a tiny kernel that makes the trust boundary visible: if you accept the kernel, then anything built on top of it has to pass through the type checker.
 
 This is the third article in the [Theorem Proving](/series/theorem-proving/) series. The [first article](/series/theorem-proving/propositions-are-types-proofs-are-programs/) covers the Curry-Howard correspondence. The [second](/series/theorem-proving/building-a-tiny-theorem-prover-in-python/) implements a tiny prover explicitly in Python. Here we look at the same basic ideas embedded inside a host language's type system.
 
@@ -88,7 +88,7 @@ The kernel exports exactly six axiom functions. These are the *only* legitimate 
 
 That's the entire foundation. Six functions plus the type definitions for `Nat`, `Zero`, `Succ`, `Eq`, and `Add`. About 61 lines of Julia with whitespace.
 
-These six axiom functions are the only code allowed to create `Eq` values from scratch. Everything outside the kernel can only combine `Eq` values that the axioms produced. If the six functions are correct, then any proof that type-checks is correct, no matter how complex. You don't have to read or trust the proof code at all. You only have to trust the 61 lines of kernel.
+These six axiom functions are the only code allowed to create `Eq` values from scratch. Everything outside the kernel can only combine `Eq` values that the axioms produced. The trust boundary from the previous section is now concrete: the 61 lines of kernel are the only code you need to audit.
 
 ## Proving 1 + 1 = 2
 
@@ -258,8 +258,6 @@ From scratch, with no macros and no dependencies, Angeris builds a working theor
 
 The construction makes visible what is usually hidden: theorem provers are not magic. They are a small trusted kernel, a type checker, and a sharp boundary between the two. Everything else, the tactics, the libraries, the tooling, is engineering built on that foundation.
 
-As Angeris puts it near the end of the talk: "Lean is not a complicated thing. It's actually a very beautiful, clean, simple thing that uses types in these very nice ways to prove abstract statements." The construction in Julia strips away the automation, the tactics, the library, and the VS Code integration, and shows the engine underneath.
-
-The engine is just types.
+The construction in Julia strips away the automation, the tactics, the library, and the VS Code integration, and leaves the thing that matters most in view: a small typed kernel plus a checker boundary you can actually inspect.
 
 The [next article](/series/theorem-proving/writing-your-first-proofs-in-lean/) in this series puts that engine to work: writing real proofs in Lean, with all the automation the mini-Lean is missing.
