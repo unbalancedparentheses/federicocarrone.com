@@ -2,7 +2,7 @@
 title = "Propositions Are Types, Proofs Are Programs"
 slug = "propositions-are-types-proofs-are-programs"
 date = "2026-03-18"
-draft = true
+draft = false
 description = "The Curry-Howard correspondence says that types and logical propositions are the same thing. Understanding why changes how you think about both programming and mathematics."
 [taxonomies]
 keywords=["curry-howard", "type theory", "theorem proving", "logic", "formal verification"]

@@ -2,7 +2,7 @@
 title = "Building a Tiny Theorem Prover in Python"
 slug = "building-a-tiny-theorem-prover-in-python"
 date = "2026-03-19"
-draft = true
+draft = false
 description = "A tiny theorem prover is just a term language, a checker, and a small trusted kernel. We build one in plain Python to make the architecture explicit."
 [taxonomies]
 keywords=["theorem proving", "python", "type theory", "formal verification", "logic", "curry-howard"]

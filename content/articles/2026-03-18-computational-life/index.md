@@ -2,7 +2,7 @@
 title = "Self-Replicating Programs Emerge from Random Noise"
 slug = "computational-life"
 date = "2026-03-18"
-draft = true
+draft = false
 description = "Turing completeness is a shallow pit you fall into. Self-replication is an even shallower one. A recent paper shows that self-replicating programs spontaneously emerge from soups of random code, no design required."
 [taxonomies]
 keywords=["artificial life", "self-replication", "emergence", "turing completeness", "computational biology"]
