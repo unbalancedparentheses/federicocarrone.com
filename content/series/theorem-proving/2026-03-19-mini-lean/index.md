@@ -26,6 +26,8 @@ This is the second article in the [Theorem Proving](/series/theorem-proving/) se
 
 ## The Architecture
 
+You could build a theorem prover by treating proofs as strings and implementing symbol-rewriting rules on top of them. That works, but it fights the host language. Curry-Howard gives a better route for programming languages: make propositions into types, proofs into values, and let the type checker enforce the rules.
+
 Every real theorem prover has the same basic structure:
 
 1. A **small trusted kernel** that defines the rules of the game

@@ -14,7 +14,7 @@ header_image_caption = "<em>The Astronomer</em>, Johannes Vermeer, 1668"
 header_image_alt = "A scholar in a dark room reaches toward a celestial globe, bathed in soft light from a window"
 +++
 
-The [first article](/series/theorem-proving/propositions-are-types-proofs-are-programs/) in this series explained why types and proofs are the same thing. The [second](/series/theorem-proving/programming-a-mini-lean-in-julias-type-system/) built a tiny theorem prover from scratch to show the architecture. Now we use the real tool.
+The [first article](/series/theorem-proving/propositions-are-types-proofs-are-programs/) in this series explained the Curry-Howard correspondence. The [second](/series/theorem-proving/building-a-tiny-theorem-prover-in-python/) and [third](/series/theorem-proving/programming-a-mini-lean-in-julias-type-system/) built tiny theorem provers from scratch to show the architecture. Now we use the real tool.
 
 This article is a hands-on introduction to Lean 4. By the end, you'll have written proofs about natural numbers, used tactics to automate the boring parts, and understood why Lean feels different from ordinary programming.
 

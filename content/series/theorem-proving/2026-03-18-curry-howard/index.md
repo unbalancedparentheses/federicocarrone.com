@@ -22,43 +22,85 @@ This is the **Curry-Howard correspondence**, and it is not a metaphor or a loose
 
 <!-- more -->
 
-## What Is a Mathematical Proof?
+## What Is Mathematics?
 
-Mathematics works like a game with strict rules. You start with axioms, statements you accept as true without proof (like "zero is a number"). Then you apply rules to derive new statements. If you follow the rules exactly, your conclusions are guaranteed to be true within that system.
+Most people think of mathematics as calculation: multiply these numbers, solve for x, compute an integral. But that is mathematics the way spelling is writing. The real thing is something else.
 
-Think of it like a board game. You don't argue about whether a chess move is legal. Either the piece can go there or it can't. Mathematical proofs work the same way. A proof isn't a persuasive argument. It's a sequence of legal moves that a machine could check one by one.
+Mathematics is the study of what must be true given a set of starting assumptions. You pick your axioms, the statements you accept without proof (like "zero is a natural number" or "every natural number has a successor"). Then you apply rules of inference to derive new statements. If you follow the rules exactly, your conclusions are guaranteed to be true within that system. Not probably true. Not true according to experiment. Logically, necessarily true.
 
-This raises an obvious question: why not actually build a machine that checks proofs? That's what **interactive theorem provers** do. Systems like Lean, Coq, and Agda let you write mathematical proofs as code. If the code compiles, the proof is valid. If it doesn't, you made a mistake, and the system tells you where.
+A **proof** is what makes this work. A proof is not a persuasive argument. It is a chain of steps, each one justified by a rule, starting from axioms and ending at the thing you want to show. Think of it like a board game. You don't argue about whether a chess move is legal. Either the piece can go there or it can't. A proof is a complete record of legal moves from the starting position to the final claim.
+
+This has a remarkable consequence: proofs are mechanical. You don't need intuition or genius to *check* a proof. You just need to verify that each step follows from the rules. A machine could do it. In fact, that's exactly what interactive theorem provers do. Systems like Lean, Coq, and Agda let you write mathematical proofs as code. If the code compiles, the proof is valid. If it doesn't, you made a mistake, and the system tells you where.
 
 These tools are not toys. Lean's math library has over 200,000 formally verified mathematical declarations. Coq was used to build CompCert, a verified C compiler used in aerospace. The seL4 microkernel, verified in Isabelle/HOL, runs in military helicopters. HACL\*, a verified cryptographic library, ships in Firefox and Linux.
 
-But how do theorem provers actually work? The answer starts with understanding what types really are.
+The key ideas from mathematics that matter for what follows:
 
-## What Is a Type, Really?
+- **Propositions** are statements that are either true or false: "1 + 1 = 2", "every even number greater than 2 is the sum of two primes"
+- **Proofs** are step-by-step derivations that a proposition is true
+- **Axioms** are the starting propositions you accept without proof
+- **Rules of inference** tell you how to derive new truths from existing ones (like: if you know A and you know "A implies B," you can conclude B)
+- A proof is **valid** if every step follows from the rules. Checking validity is mechanical.
 
-Most programmers use types every day without thinking about what's happening underneath.
+Mathematics, at bottom, is a rule-following game. The rules are precise enough that a machine can play referee.
 
-When you write `x: int` in your code, you're making a claim: "x will always be an integer." The compiler holds you to that claim. If you later try to do `x = "hello"`, the compiler rejects your code. It checked your claim and found it violated.
+## What Is Computation?
 
-That's the shallow version. Here's the deeper version.
+Computation, at bottom, is also a rule-following game.
 
-A type is a **set of constraints that the compiler verifies before your code runs.** The type `int` constrains a variable to be an integer. The type `List<String>` constrains a variable to be a list where every element is a string. More complex types express more complex constraints:
+A program is a sequence of instructions that transforms inputs into outputs according to precise rules. When you write `x = 1 + 1`, the machine follows the rules of addition and produces `2`. When you write `if x > 0 then "positive" else "non-positive"`, the machine follows branching rules to pick one path.
 
-- `NonEmpty<List<int>>` could mean "a list of integers that is guaranteed to have at least one element"
-- A function type `(String) -> Int` means "give me a string and I promise to give back an integer"
-- In Rust, a reference type `&'a str` means "a string reference that is guaranteed to be valid for lifetime `'a`"
+This sounds obvious, but the deep version is less obvious: computation has a formal foundation, just like mathematics does. In the 1930s, while mathematicians were formalizing what "proof" means, three people independently formalized what "computation" means:
+
+- **Alan Turing** defined the Turing machine: a tape, a head, and a set of rules for moving and writing
+- **Alonzo Church** defined the **lambda calculus**: a tiny language where everything is a function, and computation is just applying functions to arguments
+- **Kurt Gödel** defined recursive functions: a way to build computable functions from a few basic operations
+
+All three systems turned out to define exactly the same class of computable functions. That's the Church-Turing thesis: all reasonable definitions of "computable" agree.
+
+The lambda calculus matters most for our story because it connects directly to programming languages. When you write a function in Python, Rust, or Haskell, you are writing a term in a descendant of Church's lambda calculus. The lambda calculus has only three things:
+
+- **Variables**: `x`
+- **Functions** (lambdas): `fun x => body` (take an input, return a result)
+- **Application**: `f(x)` (apply a function to an argument)
+
+That's it. No numbers, no strings, no loops. Just functions. Everything else can be built from these three pieces. (Numbers, booleans, pairs, lists, recursion: all encodable as pure functions. This is surprising but true.)
+
+### Types as Claims About Programs
+
+Now add types. When you write `x: int`, you're making a claim: "x will always be an integer." The compiler holds you to it. A type is a **constraint the compiler verifies before your code runs.**
+
+Simple types express simple constraints: `int` means "this is an integer." More complex types express more complex constraints:
+
+- `List<String>` means "a list where every element is a string"
+- `(String) -> Int` means "a function that takes a string and returns an integer"
+- In Rust, `&'a str` means "a string reference that is guaranteed to be valid for lifetime `'a`"
 
 The compiler checks all of these *before* the program runs. If the constraints don't hold, the code won't compile.
 
-Now here's the key shift in perspective. Every time the compiler accepts your code, it has *proven* something. When Rust accepts a program, it has proven there are no dangling pointers, no data races, no use-after-free bugs. These are real theorems about your program's behavior, verified at compile time. The Rust compiler is a specialized theorem prover. It just doesn't call itself one.
+Here's the key shift in perspective. Every time the compiler accepts your code, it has *proven* something. When Rust accepts a program, it has proven there are no dangling pointers, no data races, no use-after-free bugs. These are real theorems about your program's behavior, verified at compile time. The Rust compiler is a specialized theorem prover. It just doesn't call itself one.
 
-But not every type system can express every claim. Rust's types can talk about memory ownership and lifetimes, but they can't state "every even number greater than 2 is the sum of two primes." TypeScript's types can talk about object shapes, but not about sorting correctness. These languages expose *fragments* of the underlying idea: types are machine-checked claims. Proof assistants like Lean take that idea all the way, so the claims can talk about mathematics itself, not just strings, lists, or lifetimes.
+But not every type system can express every claim. Rust's types can talk about memory ownership and lifetimes, but they can't state "every even number greater than 2 is the sum of two primes." TypeScript's types can talk about object shapes, but not about sorting correctness. These languages expose *fragments* of a deeper idea: types are machine-checked claims. Proof assistants like Lean take that idea all the way, so the claims can talk about mathematics itself, not just strings, lists, or lifetimes.
 
-The question is: what is the exact relationship between types and logical propositions? That's what Curry-Howard answers.
+## Two Formal Worlds
+
+So we have two formal worlds:
+
+| | Mathematics | Computation |
+|---|---|---|
+| **Objects** | Propositions | Types |
+| **Evidence** | Proofs | Programs (values) |
+| **Rules** | Rules of inference | Typing rules |
+| **Checking** | Proof verification | Type checking |
+| **Foundation** | Formal logic | Lambda calculus |
+
+Both are rule-following games. Both have precise foundations from the 1930s. Both can be checked mechanically.
+
+Curry-Howard says: these are not just similar. They are the same game.
 
 ## The Correspondence
 
-Curry-Howard establishes a precise, mechanical mapping between logic and programming:
+The table above is the high-level view. Curry-Howard makes each row precise and mechanical:
 
 | Logic | Programming |
 |-------|-------------|
@@ -140,9 +182,7 @@ Everyday programming languages expose fragments of Curry-Howard. Proof assistant
 
 ## Where to Go From Here
 
-If you want to see Curry-Howard in action, the [next article](/series/theorem-proving/programming-a-mini-lean-in-julias-type-system/) in this series builds a tiny theorem prover from scratch in Julia's type system. 61 lines of code. Natural numbers, equality, addition, and six axioms. From those primitives: a proof that 1+1=2, a proof that n+1=Succ(n) for all n, and a proof that 0 does not equal 1. All verified at compile time, with no runtime computation.
-
-It's Curry-Howard made tangible: types as propositions, values as proofs, the compiler as referee.
+The [next article](/series/theorem-proving/building-a-tiny-theorem-prover-in-python/) builds a tiny theorem prover from scratch in Python. You'll see the exact architecture: terms, types, a checker, and a trust boundary you can point at with one finger. After that, the [Julia article](/series/theorem-proving/programming-a-mini-lean-in-julias-type-system/) shows the same ideas embedded inside a host language's type system, where the compiler itself becomes the proof checker.
 
 ## Further Reading
 
