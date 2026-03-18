@@ -2508,6 +2508,7 @@ Rather than ranking languages linearly, this section maps popular languages acro
 | **Java** | Static | Nominal | Parametric (erased) |
 | **C#** | Static | Nominal | Parametric |
 | **Go** | Static | Structural | Parametric + interfaces |
+| **Kotlin** | Static | Nominal | Parametric + reified |
 | **C++** | Static | Nominal | Templates |
 | **Lean/Coq** | Static | Dependent | Full dependent |
 
@@ -2524,6 +2525,7 @@ Rather than ranking languages linearly, this section maps popular languages acro
 | **Java** | Local | None | None | Mostly sound |
 | **C#** | Local | None | None | Sound |
 | **Go** | Local | None | None | Sound |
+| **Kotlin** | Local | None | None | Sound |
 | **C++** | Minimal | Manual/move | None | Easy to break |
 | **Lean/Coq** | Bidirectional | None | Pure | Sound |
 
@@ -2559,7 +2561,7 @@ Best for: Compilers, financial systems, anywhere correctness matters more than o
 
 Pragmatic functional programming with sound foundations.
 
-OCaml keeps Hindley-Milner inference simple while adding modules with structural typing. The module system enables abstraction and separate compilation. Recently added algebraic effects bring first-class effect handling.
+OCaml keeps Hindley-Milner inference simple while adding modules with structural typing. The module system enables abstraction and separate compilation. OCaml 5 added algebraic effects, bringing first-class effect handling.
 
 Trade-offs: Less expressive than Haskell, fewer libraries than mainstream languages. But the simplicity is intentional: the type system stays predictable.
 
@@ -2639,6 +2641,18 @@ Best for: Cloud infrastructure, CLI tools, services where simplicity aids mainte
 
 ---
 
+### Kotlin
+
+Null safety and smart casts baked into the type system.
+
+Kotlin treats nullable types as first-class: `String` is non-null, `String?` is nullable, and the compiler forces you to handle the difference. Smart casts narrow types after checks automatically. If you wrote `if (x is String)`, the compiler knows `x` is a `String` inside that branch without a cast. Combined with sealed classes (sum types), data classes, and coroutines, Kotlin is what Java would look like if designed today.
+
+Trade-offs: Still JVM-bound for most use cases (Kotlin/Native and Kotlin/JS exist but are less mature). The language surface keeps growing. But for Android and server-side JVM work, it's a strict upgrade over Java's type system.
+
+Best for: Android development, JVM server-side code, anywhere you want Java interop with a modern type system.
+
+---
+
 ### C++
 
 Unchecked power.
@@ -2676,6 +2690,7 @@ Best for: Formal verification, mathematics formalization, critical systems requi
 | Java | Conservative nominal enterprise typing |
 | C# | Pragmatic nominal typing with steady evolution |
 | Go | Structural minimalism by design |
+| Kotlin | Null safety and smart casts on the JVM |
 | C++ | Unchecked power via templates |
 | Lean/Coq | Dependent types where programs are proofs |
 
@@ -2741,7 +2756,7 @@ Anecdotes claim types catch bugs. But what does the evidence say?
 | **Hanenberg et al. (2014)** | Static types improved development time for larger tasks but not small ones |
 | **Mayer et al. (2012)** | Type annotations aided code comprehension, especially for unfamiliar code |
 | **Gao et al. (2017)** | ~15% of JavaScript bugs in studied projects would have been caught by TypeScript/Flow |
-| **Ray et al. (2014)** | Languages with stronger type systems correlated with fewer bug-fix commits (GitHub study of 729 projects) |
+| **Ray et al. (2014)** | Languages with stronger type systems correlated with fewer bug-fix commits (GitHub study of 729 projects, though the methodology and effect sizes have been widely debated) |
 | **Microsoft (2019)** | 70% of security vulnerabilities in their C/C++ code were memory safety issues (addressable by Rust-style types) |
 
 The evidence is **mixed but generally positive**:
@@ -2784,7 +2799,7 @@ Dependent types and proof assistants blur the line between programming and mathe
 | **Everest** | Verified HTTPS stack (TLS 1.3) | F*, Dafny, Vale |
 | **CertiKOS** | Concurrent OS kernel isolation | Coq |
 | **Iris** | Concurrent separation logic framework | Coq |
-| **Lean's mathlib** | 100,000+ mathematical theorems | Lean 4 |
+| **Lean's mathlib** | 200,000+ mathematical declarations | Lean 4 |
 
 These are **production systems**, not toys. CompCert is used in aerospace. seL4 runs in military helicopters. HACL* is in Firefox and Linux.
 
@@ -2902,7 +2917,7 @@ Several trends are reshaping how we think about types:
 
 Type systems exist on a spectrum from "helpful autocomplete" to "machine-checked mathematical proofs." Where you should be on that spectrum depends on what you're building.
 
-For most code, Tier 1-2 concepts (ADTs, generics, traits, pattern matching) eliminate entire categories of bugs: null pointer exceptions, forgotten enum cases, type mismatches. They're available in Rust, Scala, Swift, Kotlin, and even TypeScript.
+For most code, Tier 1-2 concepts (ADTs, generics, traits, pattern matching) kill the bugs that waste the most debugging time: null pointer exceptions, forgotten enum cases, type mismatches. They're available in Rust, Scala, Swift, Kotlin, and even TypeScript.
 
 Tier 3 concepts (HKT, linear types, effects) require more investment but let you abstract over containers, track resources, and prove purity. Rust's ownership model shows that "hard" concepts can become mainstream when the tooling is right.
 
@@ -3115,7 +3130,7 @@ How type systems relate in terms of expressiveness versus annotation burden:
               ANNOTATION BURDEN
 ```
 
-The further right you go, the more you can express in types. The further down you go, the more work you must do to satisfy the type checker. The sweet spot depends on your domain.
+The further right you go, the more you can express in types. The further down you go, the more work you must do to satisfy the type checker. Where you land depends on what you're building and how much pain you're willing to trade for guarantees.
 
 ---
 
@@ -3211,6 +3226,8 @@ TypeScript, Python (with mypy/pyright), PHP (with Hack), Racket (Typed Racket), 
 - "Types and Programming Languages" by Benjamin Pierce, the textbook
 - "Software Foundations", free online, interactive proof-based introduction
 - "Programming Language Foundations in Agda", dependent types for programmers
+- "Type-Driven Development with Idris" by Edwin Brady, the most practical intro to dependent types
+- "The Little Typer" by Friedman and Christiansen, a gentle Socratic walk through dependent types
 
 **Languages to try:**
 - **Rust**: Best practical introduction to affine types
