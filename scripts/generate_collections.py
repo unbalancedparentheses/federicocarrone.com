@@ -92,6 +92,8 @@ def get_articles():
         if not index.exists():
             continue
         meta, body = parse_frontmatter(index.read_text())
+        if meta.get("draft"):
+            continue
         if meta.get("title"):
             slug = re.sub(r"^\d{4}-\d{2}-\d{2}-", "", d.name)
             articles.append({
@@ -122,6 +124,8 @@ def get_series():
             if not ep_index.exists():
                 continue
             ep_meta, ep_body = parse_frontmatter(ep_index.read_text())
+            if ep_meta.get("draft"):
+                continue
             if ep_meta.get("title"):
                 ep_slug = re.sub(r"^\d{4}-\d{2}-\d{2}-", "", ep_dir.name)
                 episodes.append({
@@ -152,6 +156,8 @@ def get_talks():
         if not index.exists():
             continue
         meta, body = parse_frontmatter(index.read_text())
+        if meta.get("draft"):
+            continue
         if meta.get("title"):
             slug = re.sub(r"^\d{4}-\d{2}-\d{2}-", "", d.name)
             talks.append({
