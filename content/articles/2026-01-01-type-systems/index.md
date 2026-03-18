@@ -1,5 +1,5 @@
 +++
-title = "Type Systems: From Generics to Dependent Types"
+title = "Fede's Guide to Type Systems: From Generics to Dependent Types"
 slug = "type-systems"
 date = 2026-01-01
 description = "A practical guide through the landscape of type systems, from everyday generics to dependent types that prove correctness, with examples in Rust, Scala, and Idris"
