@@ -24,7 +24,7 @@ This is the **Curry-Howard correspondence**, and it is not a metaphor or a loose
 
 ## What Is Mathematics?
 
-Most people think of mathematics as calculation: multiply these numbers, solve for x, compute an integral. But that is mathematics the way spelling is writing. The real thing is something else.
+Most people think of mathematics as calculation: multiply these numbers, solve for x, compute an integral. But calculation is to mathematics what typing is to programming: a basic skill, not the thing itself.
 
 Mathematics is the study of what must be true given a set of starting assumptions. You pick your axioms, the statements you accept without proof (like "zero is a natural number" or "every natural number has a successor"). Then you apply rules of inference to derive new statements. If you follow the rules exactly, your conclusions are guaranteed to be true within that system. Not probably true. Not true according to experiment. Logically, necessarily true.
 
@@ -64,7 +64,7 @@ The lambda calculus matters most for our story because it connects directly to p
 - **Functions** (lambdas): `fun x => body` (take an input, return a result)
 - **Application**: `f(x)` (apply a function to an argument)
 
-That's it. No numbers, no strings, no loops. Just functions. Everything else can be built from these three pieces. (Numbers, booleans, pairs, lists, recursion: all encodable as pure functions. This is surprising but true.)
+That's it. No numbers, no strings, no loops. Just functions. Everything else can be built from these three pieces. The number 2, for example, can be encoded as a function that applies another function twice: `fun f => fun x => f(f(x))`. The number 0 applies it zero times: `fun f => fun x => x`. This is called Church encoding, and it works for booleans, pairs, lists, and recursion too. The lambda calculus is tiny, but it is computationally complete.
 
 ### Types as Claims About Programs
 
