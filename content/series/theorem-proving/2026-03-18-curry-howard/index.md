@@ -44,31 +44,11 @@ The key ideas from mathematics that matter for what follows:
 
 Mathematics, at bottom, is a rule-following game. The rules are precise enough that a machine can play referee.
 
-## What Is Computation?
+## What Is a Type, Really?
 
-Computation, at bottom, is also a rule-following game.
+Most programmers first meet types as labels: `int`, `string`, `bool`, `List<User>`. That is useful, but it hides the interesting part. A type is not just a category. It is a claim about what values are allowed and what operations make sense on them.
 
-A program is a sequence of instructions that transforms inputs into outputs according to precise rules. When you write `x = 1 + 1`, the machine follows the rules of addition and produces `2`. When you write `if x > 0 then "positive" else "non-positive"`, the machine follows branching rules to pick one path.
-
-This sounds obvious, but the deep version is less obvious: computation has a formal foundation, just like mathematics does. In the 1930s, while mathematicians were formalizing what "proof" means, three people independently formalized what "computation" means:
-
-- **Alan Turing** defined the Turing machine: a tape, a head, and a set of rules for moving and writing
-- **Alonzo Church** defined the **lambda calculus**: a tiny language where everything is a function, and computation is just applying functions to arguments
-- **Kurt Gödel** defined recursive functions: a way to build computable functions from a few basic operations
-
-All three systems turned out to define exactly the same class of computable functions. That's the Church-Turing thesis: all reasonable definitions of "computable" agree.
-
-The lambda calculus matters most for our story because it connects directly to programming languages. When you write a function in Python, Rust, or Haskell, you are writing a term in a descendant of Church's lambda calculus. The lambda calculus has only three things:
-
-- **Variables**: `x`
-- **Functions** (lambdas): `fun x => body` (take an input, return a result)
-- **Application**: `f(x)` (apply a function to an argument)
-
-That's it. No numbers, no strings, no loops. Just functions. Everything else can be built from these three pieces. The number 2, for example, can be encoded as a function that applies another function twice: `fun f => fun x => f(f(x))`. The number 0 applies it zero times: `fun f => fun x => x`. This is called Church encoding, and it works for booleans, pairs, lists, and recursion too. The lambda calculus is tiny, but it is computationally complete.
-
-### Types as Claims About Programs
-
-Now add types. When you write `x: int`, you're making a claim: "x will always be an integer." The compiler holds you to it. A type is a **constraint the compiler verifies before your code runs.**
+When you write `x: int`, you are making a claim: "x will always be an integer." The compiler holds you to it. A type is a **constraint the compiler verifies before your code runs.**
 
 Simple types express simple constraints: `int` means "this is an integer." More complex types express more complex constraints:
 
@@ -76,11 +56,13 @@ Simple types express simple constraints: `int` means "this is an integer." More 
 - `(String) -> Int` means "a function that takes a string and returns an integer"
 - In Rust, `&'a str` means "a string reference that is guaranteed to be valid for lifetime `'a`"
 
-The compiler checks all of these *before* the program runs. If the constraints don't hold, the code won't compile.
+The compiler checks all of these *before* the program runs. If the constraints do not hold, the code will not compile.
 
 Here's the key shift in perspective. Every time the compiler accepts your code, it has *proven* something. When Rust accepts a program, it has proven there are no dangling pointers, no data races, no use-after-free bugs. These are real theorems about your program's behavior, verified at compile time. The Rust compiler is a specialized theorem prover. It just doesn't call itself one.
 
 But not every type system can express every claim. Rust's types can talk about memory ownership and lifetimes, but they can't state "every even number greater than 2 is the sum of two primes." TypeScript's types can talk about object shapes, but not about sorting correctness. These languages expose *fragments* of a deeper idea: types are machine-checked claims. Proof assistants like Lean take that idea all the way, so the claims can talk about mathematics itself, not just strings, lists, or lifetimes.
+
+Behind this sits a formal model of computation, just like logic sits behind mathematical proof. The one that matters most here is the lambda calculus: variables, functions, and function application. When you write ordinary code, you are already working in descendants of that tradition. Curry-Howard matters because it connects that world of typed programs to the world of formal proofs.
 
 ## Two Formal Worlds
 
@@ -120,7 +102,7 @@ Let's walk through each row.
 
 The math statement "1 + 1 = 2" corresponds to a specific type. If you can create a value of that type by following the rules, the statement is true. If no such value can exist, the statement is false.
 
-In a proof assistant like Lean, you'd write the type as `1 + 1 = 2` directly. In the toy prover we'll build in the [next article](/series/theorem-proving/programming-a-mini-lean-in-julias-type-system/), it looks like `Eq{Add{Succ{Zero}, Succ{Zero}}, Succ{Succ{Zero}}}`. The notation differs. The idea is the same: the proposition *is* the type.
+In a proof assistant like Lean, you'd write the type as `1 + 1 = 2` directly. In the tiny prover we'll build in the [next article](/series/theorem-proving/building-a-tiny-theorem-prover-in-python/), it will look more explicit and more mechanical. The notation differs. The idea is the same: the proposition *is* the type.
 
 ### Proofs Are Values
 
@@ -186,6 +168,7 @@ The [next article](/series/theorem-proving/building-a-tiny-theorem-prover-in-pyt
 
 ## Further Reading
 
+- [Fede's Guide to Type Systems](/articles/type-systems/). If you want more background on how type systems work in practice, from generics to dependent types, before diving into the proofs.
 - "Propositions as Types" by Philip Wadler. The best overview of the correspondence, its history, and why it keeps showing up. Available free online.
 - "Types and Programming Languages" by Benjamin Pierce. The standard textbook. Chapters 9-11 cover the simply typed lambda calculus; chapter 30 covers the correspondence.
 - "The Little Typer" by Friedman and Christiansen. A gentle, Socratic introduction to dependent types, where Curry-Howard becomes the central design principle.
