@@ -218,6 +218,18 @@ Can any of that happen in these computational soups? The Z80 experiments hint at
 
 What would a substrate need to support behaviors beyond replication? The paper does not answer this, but it frames the question precisely. We now know that self-replication is easy. The hard question is: what comes after?
 
+## Structure Without Design
+
+There is an interesting contrast with the other things I have been writing about recently.
+
+In the [type systems article](/articles/type-systems/), the whole point is that humans design constraints and the compiler enforces them. Types are structure we impose on programs to prevent mistakes. In the [theorem proving series](/series/theorem-proving/), we go further: types become logical propositions, and the compiler verifies mathematical truth. Both are stories about humans carefully building formal structure and machines checking it.
+
+This paper is the opposite. Nobody designed the self-replicators. Nobody wrote a type system or a proof checker. The structure emerged from noise through simple interaction rules. The programs in the soup have no types, no correctness properties, no formal guarantees. They just copy and mutate and compete.
+
+And yet the result is recognizably structured. The replicators have internal logic. They use loops, conditionals, pointer arithmetic. Later generations are more robust than earlier ones. On the Z80, successive waves exploit increasingly powerful instructions. Something that looks like engineering appears without an engineer.
+
+The type systems article and the theorem proving series are about what happens when you start with structure and push it as far as it can go. This paper is about what happens when you start with nothing and structure shows up anyway. Both directions are worth understanding. The fact that they meet in the middle, that formal verification and spontaneous emergence both deal in programs, types, and computational substrates, is not a coincidence. It is the same landscape seen from two ends.
+
 ## Further Reading
 
 - [The paper](https://arxiv.org/abs/2406.19108) (Agüera y Arcas et al., 2024)
