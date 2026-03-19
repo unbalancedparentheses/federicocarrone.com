@@ -9,9 +9,9 @@ keywords=["artificial life", "self-replication", "emergence", "turing completene
 [extra]
 author = "Federico Carrone"
 pinned = false
-header_image = "/images/paintings/garden-of-earthly-delights.webp"
-header_image_caption = "<em>The Garden of Earthly Delights</em> (detail), Hieronymus Bosch, c. 1490–1510"
-header_image_alt = "A fantastical landscape teeming with surreal creatures, plants, and figures in an elaborate paradise scene"
+header_image = "/images/paintings/air-pump-experiment.webp"
+header_image_caption = "<em>An Experiment on a Bird in the Air Pump</em>, Joseph Wright of Derby, 1768"
+header_image_alt = "A group of figures gathered around a glass vessel in candlelight, watching a scientific demonstration on a white bird"
 +++
 
 Most programmers think Turing completeness is the interesting threshold for a computational system. It gets all the attention. But a lower, stranger threshold matters more for the origin of complex behavior: self-replication.

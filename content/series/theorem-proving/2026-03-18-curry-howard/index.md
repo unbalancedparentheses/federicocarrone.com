@@ -9,9 +9,9 @@ keywords=["curry-howard", "type theory", "theorem proving", "logic", "formal ver
 [extra]
 author = "Federico Carrone"
 pinned = false
-header_image = "/images/paintings/school-of-athens.webp"
-header_image_caption = "<em>The School of Athens</em>, Raphael, 1511"
-header_image_alt = "A grand hall of classical architecture filled with philosophers in discussion, with Plato and Aristotle at the center"
+header_image = "/images/paintings/vitruvian-man.webp"
+header_image_caption = "<em>Vitruvian Man</em>, Leonardo da Vinci, c. 1490"
+header_image_alt = "A man with arms and legs extended inscribed in both a circle and a square, illustrating ideal human proportions"
 +++
 
 In the 1930s, Haskell Curry noticed something strange. He was working on combinatory logic, a system for manipulating abstract functions, and he realized that the rules governing his combinators looked identical to the rules of a logical system called intuitionistic propositional logic. It was as if he'd found two different maps of the same territory.
