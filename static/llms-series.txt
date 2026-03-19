@@ -1,7 +1,7 @@
 # Federico Carrone: Series
 
 site: https://federicocarrone.com
-updated: 2026-03-13
+updated: 2026-03-21
 scope: series overviews and episode text
 
 ## Concrete
@@ -3891,3 +3891,1049 @@ Ergodic Group is built on what NUMMI proved and what GM missed. The value is not
 A four-part series on the connection between types and proofs: Curry-Howard, a tiny prover in Python, a mini-Lean in Julia, and writing proofs in Lean.
 
 URL: https://federicocarrone.com/series/theorem-proving/
+
+### Writing Your First Proofs in Lean
+
+*Published: 2026-03-21*
+
+> The same three theorems from the Python prover, now in Lean 4.
+
+URL: https://federicocarrone.com/series/theorem-proving/lean-tutorial/
+
+The [first article](/series/theorem-proving/propositions-are-types-proofs-are-programs/) in this series explained the Curry-Howard correspondence: propositions are types, proofs are programs. The [second](/series/theorem-proving/building-a-tiny-theorem-prover-in-python/) built a tiny theorem prover from scratch in Python. The [third](/series/theorem-proving/programming-a-mini-lean-in-julias-type-system/) embedded the same ideas inside Julia's type system.
+
+Now we use the real tool. This article takes the exact same theorems you proved by hand in Python and shows them in Lean 4. You will see what changes and what stays the same: the syntax shifts, the logic does not.
+
+<!-- more -->
+
+## The Same Three Theorems
+
+In the Python article, we proved three things:
+
+1. `A -> A` (if A then A)
+2. `A -> B -> A` (if A and B, then A)
+3. `(A -> B) -> (B -> C) -> A -> C` (composition of implications)
+
+We built each proof as a lambda term and fed it to a 30-line type checker. If the checker accepted the term, the proof was valid.
+
+Lean works the same way. The difference is that Lean's kernel is much more powerful, and there are layers of automation on top. But underneath, it is still: construct a term, check its type.
+
+## Proof 1: A -> A
+
+In Python, the proof was:
+
+```python
+identity = Lam("x", A, Var("x"))
+# inferred type: Arrow(Atom("A"), Atom("A"))
+```
+
+In Lean:
+
+```lean
+theorem identity (A : Prop) : A -> A :=
+  fun hA => hA
+```
+
+Same structure. `fun hA => hA` is a lambda that takes evidence of `A` and returns it. The type `A -> A` is both the function signature and the logical claim. The term is both the program and the proof.
+
+In the Python prover, we had to call `infer({}, identity)` to check the proof. In Lean, writing `theorem` triggers the type checker automatically. If the term does not inhabit the claimed type, the file does not compile.
+
+## Proof 2: A -> B -> A
+
+In Python:
+
+```python
+proof = Lam("x", A, Lam("y", B, Var("x")))
+# inferred type: Arrow(A, Arrow(B, A))
+```
+
+In Lean:
+
+```lean
+theorem keep_first (A B : Prop) : A -> B -> A :=
+  fun hA _hB => hA
+```
+
+Ignore the second assumption, return the first. The proof term is identical in structure to the Python version. The only difference is syntax: `fun` instead of `Lam`, `=>` instead of a comma, underscores for unused bindings.
+
+The same proof as a **tactic proof**:
+
+```lean
+theorem keep_first_tac (A B : Prop) : A -> B -> A := by
+  intro hA
+  intro _hB
+  exact hA
+```
+
+- `intro hA` moves the first assumption from the goal into the local context
+- `intro _hB` moves the second
+- `exact hA` closes the goal with a term already in scope
+
+The Python prover has no tactic system. You write the proof term or you write nothing. Lean gives you both options: write the term directly, or use tactics to construct it step by step. Tactics scale to longer proofs in ways that term construction does not.
+
+## Proof 3: (A -> B) -> (B -> C) -> A -> C
+
+This was the most complex proof in the Python article:
+
+```python
+compose = Lam(
+    "f", Arrow(A, B),
+    Lam(
+        "g", Arrow(B, C),
+        Lam(
+            "x", A,
+            App(Var("g"), App(Var("f"), Var("x")))
+        )
+    )
+)
+```
+
+In Lean:
+
+```lean
+theorem compose (A B C : Prop) : (A -> B) -> (B -> C) -> A -> C :=
+  fun hAB hBC hA => hBC (hAB hA)
+```
+
+Function application in Lean is just juxtaposition: `hAB hA` applies `hAB` to `hA`. No `App(Var("f"), Var("x"))` wrapper needed. The proof is a one-liner instead of a nested tree.
+
+The tactic version:
+
+```lean
+theorem compose_tac (A B C : Prop) : (A -> B) -> (B -> C) -> A -> C := by
+  intro hAB hBC hA
+  apply hBC
+  apply hAB
+  exact hA
+```
+
+Here `apply` works backwards from the goal. The goal is `C`. `apply hBC` says "I have `B -> C`, so if I can prove `B`, I'm done." Now the goal becomes `B`. `apply hAB` says "I have `A -> B`, so if I can prove `A`, I'm done." Now the goal becomes `A`. `exact hA` closes it.
+
+Working backwards from the goal is a tactic idiom that has no analog in the Python prover. It is one of the things that makes Lean proofs more natural than raw term construction.
+
+## What You Just Saw
+
+You proved three theorems in two systems. The logic is the same. The checker is the same kind of machine. But Lean gives you:
+
+- **Cleaner syntax.** `fun hA => hA` instead of `Lam("x", A, Var("x"))`.
+- **Tactics.** `intro`, `exact`, `apply` let you construct proofs step by step instead of writing the whole term at once.
+- **Backwards reasoning.** `apply` lets you work from the goal toward the hypotheses, which is often more natural than forward construction.
+
+## Beyond Implication: Equality and Computation
+
+The Python prover handles only implication. It cannot talk about equality, numbers, or computation inside types. Lean can.
+
+```lean
+theorem one_plus_one : 1 + 1 = 2 := by
+  rfl
+```
+
+`rfl` means reflexivity: both sides reduce to the same normal form, so equality holds by computation. Lean evaluates `1 + 1` to `2`, sees that both sides are identical, and closes the goal.
+
+This is one of the most important ideas in Lean. A lot of proving is not deep reasoning. It is getting both sides of a statement into forms that Lean's reduction machinery can recognize as equal. In the Julia article, proving 1 + 1 = 2 took four steps of manual axiom chaining. In Lean, `rfl` triggers the kernel's reduction and closes the goal.
+
+## Rewriting
+
+When `rfl` is not enough, you can rewrite one equality into another.
+
+```lean
+theorem add_zero_twice (n : Nat) : (n + 0) + 0 = n := by
+  rw [Nat.add_zero]
+```
+
+`rw` means: use an equality as a rewrite rule. `Nat.add_zero` is the lemma that `n + 0 = n`. Lean applies it to all matching subterms in the goal, closing it in one step.
+
+This is where Lean starts to feel less like programming and more like symbolic transformation. You apply proven equalities to transform the goal.
+
+## Simplification
+
+Repeated rewriting gets tedious. `simp` is Lean's general-purpose simplifier.
+
+```lean
+theorem add_zero_twice_simp (n : Nat) : (n + 0) + 0 = n := by
+  simp
+```
+
+`simp` applies a large collection of known simplification lemmas automatically. This is the first point where the gap between a toy prover and Lean becomes unmistakable. In the Python prover, you do everything by hand. In the Julia article, every step is a manual axiom chain. In Lean, `simp` handles the routine work.
+
+## Induction
+
+For properties that hold for all natural numbers, you need induction.
+
+```lean
+theorem add_zero (n : Nat) : n + 0 = n := by
+  induction n with
+  | zero =>
+      rfl
+  | succ n ih =>
+      simp
+```
+
+`induction n with` splits the proof into:
+
+- the `zero` case
+- the `succ` case, where you get an induction hypothesis `ih`
+
+That is mathematical induction in executable form: base case, then inductive step.
+
+This is the moment where the earlier articles should click together:
+
+- In the Python article, we could not do induction at all. The prover only handled propositional logic.
+- In the Julia article, induction looked like recursion over `Nat` types, and every step was a manual axiom chain.
+- In Lean, `induction` is a built-in tactic, and `simp` handles the routine cases. The same idea, but with the mechanical drudgery removed.
+
+## What Makes Lean Feel Different from Programming
+
+Three things:
+
+1. **The goal is always visible.** You are not just writing code. You are trying to inhabit one specific type. At every step, Lean shows you what remains to be proved.
+
+2. **Context matters more than control flow.** The local hypotheses in scope often matter more than the sequence of commands you typed.
+
+3. **Automation is layered on top of a tiny core.** `rfl`, `rw`, `simp`, and `induction` feel high-level, but underneath Lean is still checking a proof term against a small kernel. The same architecture as the Python and Julia provers, just with much better tooling.
+
+Lean feels alien because ordinary programming trains execution thinking. Lean trains you to think in terms of evidence.
+
+## A Good Way to Learn
+
+Learn Lean by reading goals, not by memorizing tactics.
+
+1. Look at the goal.
+2. Ask what shape of term would inhabit it.
+3. Use tactics only to help construct that term.
+
+So when you see:
+
+```lean
+⊢ A -> B -> A
+```
+
+you should think:
+
+- This is an implication, so I probably need `intro`
+- After two `intro`s, I should have `A` in the context
+- Then `exact` that hypothesis
+
+You already know this from the Python article. The proof term is `fun hA _hB => hA`. The tactics are just an interface for building that same term incrementally.
+
+## Where to Go Next
+
+After these first proofs, the next things worth learning are:
+
+- `cases` for splitting on inductive data
+- `constructor` for building structured proofs
+- `have` for introducing intermediate lemmas
+- `apply` for working backwards from the goal
+- `omega` for automatically solving linear arithmetic
+- `simp` and `rw` well enough that arithmetic proofs stop feeling manual
+
+At that point Lean becomes pleasant to use.
+
+Once you see proofs as typed constructions rather than ceremony, Lean's tactics become predictable. And if you have followed this series from the beginning, you already have that mental model. The Python prover gave you the architecture. The Julia prover gave you the trust boundary. Lean gives you the automation to work at scale.
+
+The difficulty is the same as programming: details require precision.
+
+---
+
+### Programming a Mini-Lean in Julia's Type System
+
+*Published: 2026-03-20*
+
+> Guillermo Angeris builds a working theorem prover in 61 lines of Julia. A tiny trusted kernel, six axioms, and the compiler does the rest. This article walks through the full construction.
+
+URL: https://federicocarrone.com/series/theorem-proving/mini-lean/
+
+This article is based on Guillermo Angeris's talk ["Programming a (mini-)Lean in Julia's type system"](https://youtu.be/Bp3kP6mJNqs).
+
+A theorem prover, stripped to its engine, is a small trusted kernel, a type checker, and a boundary between the two.
+
+Guillermo Angeris answers this by live-coding a toy theorem-proving kernel inside Julia that illustrates how Lean works architecturally. It is not Lean reimplemented in Julia. It is a tiny kernel that makes the trust boundary visible: if you accept the kernel, then anything built on top of it has to pass through the type checker.
+
+This is the third article in the [Theorem Proving](/series/theorem-proving/) series. The [first article](/series/theorem-proving/propositions-are-types-proofs-are-programs/) covers the Curry-Howard correspondence. The [second](/series/theorem-proving/building-a-tiny-theorem-prover-in-python/) implements a tiny prover explicitly in Python. This article embeds those same ideas inside a host language's type system.
+
+<!-- more -->
+
+## The Architecture
+
+You could build a theorem prover by treating proofs as strings and implementing symbol-rewriting rules on top of them. That works, but it fights the host language. Curry-Howard gives a better route for programming languages: make propositions into types, proofs into values, and let the type checker enforce the rules.
+
+Every real theorem prover has the same basic structure:
+
+1. A **small trusted kernel** that defines the rules of the game
+2. **User proof code** that builds on those rules
+3. A **type checker** that enforces the boundary
+
+The kernel is the only code you have to trust. Everything outside it, every proof, every theorem, can only combine results that the kernel produced. If the kernel is correct, then any proof that type-checks is correct, no matter how complex.
+
+This is sometimes called the **de Bruijn criterion**: make the kernel small enough that a human can read every line, convince themselves it's correct, and then trust everything the system derives. Lean's kernel is a few thousand lines of C++. The mini-Lean's is 61 lines of Julia.
+
+## Building the Kernel: Peano Arithmetic in Julia's Type System
+
+Angeris encodes **Peano arithmetic** entirely within Julia's type system. Peano arithmetic is a formal way of defining natural numbers (0, 1, 2, 3, ...) from scratch using two simple rules.
+
+### Natural Numbers as Types
+
+Natural numbers are defined using just two rules:
+
+1. **Zero** exists and is a natural number.
+2. **Successor**: for any natural number `n`, there exists `S(n)`, which is also a natural number.
+
+This gives you: 0 = `Zero`, 1 = `Succ{Zero}`, 2 = `Succ{Succ{Zero}}`, 3 = `Succ{Succ{Succ{Zero}}}`, and so on. Every natural number is either zero or the successor of some other natural number. There is no third option.
+
+In Julia, this becomes an abstract type `Nat` with two subtypes: `Zero <: Nat` (a type with no data, just representing the concept of zero) and `Succ{N} <: Nat` where `N` must itself be a `Nat`. So `Succ{Zero}` is 1, `Succ{Succ{Zero}}` is 2, and so on.
+
+These exist purely at the type level. Julia never creates runtime values for them. The type checker does all the work during compilation.
+
+### Equality as a Type
+
+Equality between two type-level numbers is a type called `Eq{A, B}`. The two type parameters are the two sides of the equation. So the proposition "1 + 1 = 2" is the type `Eq{Add{Succ{Zero}, Succ{Zero}}, Succ{Succ{Zero}}}`. That looks noisy, but all it says is "the sum of 1 and 1 equals 2."
+
+Here's the crucial trick: the constructor for `Eq` is *not* exported to users. You can write down the type `Eq{A, B}` (you can *state* a proposition), but you can't create a value of that type directly (you can't *fabricate* a proof). The only way to get an `Eq` value is through the axiom functions that the kernel provides.
+
+### Addition at the Type Level
+
+Addition is defined recursively, the same way you'd teach a child to add by counting up:
+
+- `Add{Zero, N}` reduces to `N`. Adding zero to anything gives you that thing back. (0 + 5 = 5.)
+- `Add{Succ{M}, N}` reduces to `Succ{Add{M, N}}`. To add a nonzero number, peel off one, add what's left, then put the one back on top. (3 + 5 = 1 + (2 + 5) = 1 + (1 + (1 + 5)) = 8.)
+
+Julia uses **multiple dispatch** to pick the right rule based on the types. The type system evaluates these reductions during compilation. By the time your code runs (if there's anything to run), the types have already been fully computed.
+
+### The Six Axioms
+
+The kernel exports exactly six axiom functions. These are the *only* legitimate ways to construct equality proofs:
+
+**1. Reflexivity.** For any `n`, you can construct `Eq{n, n}`. Anything equals itself. This is the starting point, the simplest proof that exists.
+
+**2. Symmetry.** Given `Eq{a, b}`, produce `Eq{b, a}`. Equality is a two-way street.
+
+**3. Transitivity.** Given `Eq{a, b}` and `Eq{b, c}`, produce `Eq{a, c}`. This is the critical chaining axiom. Most proofs are sequences of equalities connected by transitivity: "A = B, and B = C, and C = D, therefore A = D."
+
+**4. Successor congruence.** Given `Eq{a, b}`, produce `Eq{Succ{a}, Succ{b}}`. Applying the same operation to both sides of an equality preserves equality. This lets you "lift" a proof through a layer of successor.
+
+**5. Addition base case: Zero + n = n.** Produces `Eq{Add{Zero, N}, N}`. This directly encodes the first clause of the recursive definition of addition.
+
+**6. Addition recursive case: Succ(m) + n = Succ(m + n).** Produces `Eq{Add{Succ{M}, N}, Succ{Add{M, N}}}`. This encodes the second clause.
+
+That's the entire foundation. Six functions plus the type definitions for `Nat`, `Zero`, `Succ`, `Eq`, and `Add`. About 61 lines of Julia with whitespace.
+
+These six axiom functions are the only code allowed to create `Eq` values from scratch. Everything outside the kernel can only combine `Eq` values that the axioms produced. The trust boundary from the previous section is now concrete: the 61 lines of kernel are the only code you need to audit.
+
+## Proving 1 + 1 = 2
+
+With the kernel in place, the first goal is to prove that 1 + 1 = 2. Formally, this means constructing a value whose type is:
+
+```
+Eq{Add{Succ{Zero}, Succ{Zero}}, Succ{Succ{Zero}}}
+```
+
+The proof is a chain of axiom applications:
+
+**Step 1.** Apply addition rule 2 (the recursive case). `Succ{Zero} + Succ{Zero}` reduces to `Succ{Zero + Succ{Zero}}`. This gives us an `Eq` between `Add{Succ{Zero}, Succ{Zero}}` and `Succ{Add{Zero, Succ{Zero}}}`. We've peeled off one layer of successor from the left operand.
+
+**Step 2.** Apply addition rule 1 (the base case) to the inner term. `Zero + Succ{Zero}` reduces to `Succ{Zero}`. This gives us `Eq{Add{Zero, Succ{Zero}}, Succ{Zero}}`.
+
+**Step 3.** Apply successor congruence to step 2. Since `Zero + Succ{Zero} = Succ{Zero}`, wrapping both sides in `Succ` gives us `Succ{Zero + Succ{Zero}} = Succ{Succ{Zero}}`.
+
+**Step 4.** Apply transitivity to connect steps 1 and 3. Step 1 says `Succ{Zero} + Succ{Zero} = Succ{Zero + Succ{Zero}}`. Step 3 says `Succ{Zero + Succ{Zero}} = Succ{Succ{Zero}}`. Transitivity chains them: `Succ{Zero} + Succ{Zero} = Succ{Succ{Zero}}`. That's 1 + 1 = 2.
+
+The final value has exactly the goal type. Julia's type checker verifies every intermediate step. If you pass the wrong `Eq` to transitivity, or if the types of two chained equalities don't share a common middle term, compilation fails.
+
+The proof is verbose and mechanical. That's the point. Every step is independently checkable, and the compiler is the referee.
+
+The entire derivation happens during compilation, at the type level. The proof exists purely as a chain of `Eq` values whose types constrain each other into a valid derivation. If you mess up any link in the chain, the code won't compile. The type system catches the error before anything runs, the same way it would catch you trying to add a string to an integer.
+
+## Universal Quantification: For All n, n + 1 = Succ(n)
+
+Proving something about all natural numbers requires a different tool: a function type.
+
+The statement "for all n, n + 1 = Succ(n)" means: no matter what number you pick, adding 1 gives you the next number. Under Curry-Howard, this becomes a function type: given *any* natural number type `N`, return a value of type `Eq{Add{N, Succ{Zero}}, Succ{N}}`.
+
+A specific proof like "1 + 1 = 2" is like testing one input. A universal proof like "for all n, n + 1 = Succ(n)" is like writing a function that passes for *every* input. You're not testing, you're proving.
+
+The proof is a function that takes an abstract type parameter `N <: Nat`, not a specific number but a placeholder for any number. Inside the body, Angeris chains the same axioms as before, but now they operate on the generic `N` instead of a concrete `Succ{Zero}`.
+
+The key insight: the proof function works by structural recursion on `N`. For `Zero`, you apply the base case of addition. For `Succ{M}`, you use the recursive addition rule, apply the proof recursively for `M`, then use congruence and transitivity to assemble the result.
+
+**The fact that this function compiles is the proof.** Julia's type checker has verified that for any possible `N`, the return type is `Eq{Add{N, Succ{Zero}}, Succ{N}}`. You can instantiate it: calling the function with `Succ{Zero}` (the number 1) recovers the specific fact that 1 + 1 = 2. Calling it with `Succ{Succ{Zero}}` gives you 2 + 1 = 3. But the function itself, the generic version, proves the universal statement.
+
+"For all" doesn't need special machinery. It's just a generic function, the same concept you already use when you write code that works on "any list" or "any comparable type."
+
+### A Small Julia-Specific Bonus
+
+Angeris also shows an extra Julia-specific trick: the subtype lattice ends up reflecting part of the relationship between generic and specific proofs. The real point is still the kernel, the proof terms, and the checker boundary.
+
+## Proving Negation: Zero Does Not Equal One
+
+So far, every proof has been about showing two things are equal. But mathematics also needs *negation*, the ability to prove that something is false. How do you represent "0 ≠ 1" as a type?
+
+### False as an Uninhabitable Type
+
+The trick is elegant. Define a type called `FalseProp` that has *no public constructor*. It's a type that can never have a value. You can write down the type (you can state "False"), but you can never create a value of it (you can never prove False).
+
+Then define "not P" as "a function from P to `FalseProp`." In other words: if assuming P lets you produce a value of `FalseProp`, something went wrong, because `FalseProp` values can't exist. So P must be false.
+
+This is how constructive mathematics works: "not P" means "P leads to a contradiction."
+
+Julia doesn't have real access control, so this is a convention. Users *could* technically call the internal constructor and cheat. (More on this in the limitations section.) But the disciplined version is: the kernel never exports `FalseProp`'s constructor, so legitimate proofs can never produce one.
+
+### The Last Peano Axiom
+
+The final Peano axiom encodes a basic fact about natural numbers: **no successor is zero.** 1 is not 0. 2 is not 0. 47 is not 0. You can always count forward, but you never wrap back around to zero.
+
+In the kernel, this axiom is a function with type `Eq{Succ{N}, Zero} → FalseProp` for any `N`. It says: give me a proof that some successor equals zero, and I'll give you a proof of False. Since `FalseProp` values can never be legitimately created, this means no legitimate proof of `Succ(n) = 0` can exist either. The axiom function is allowed to use the internal `FalseProp` constructor because it's part of the trusted kernel.
+
+### Proving 0 ≠ 1
+
+To prove that `Succ{Zero} ≠ Zero`, i.e. 1 ≠ 0, you write a function of type `Eq{Succ{Zero}, Zero} → FalseProp`:
+
+1. Assume a "bad assumption," a hypothetical proof that `Succ{Zero} = Zero`.
+2. Feed this assumption into the Peano axiom `succ_ne_zero`.
+3. The axiom returns `FalseProp`.
+
+The function compiles and type-checks. Its type signature *is* the statement "1 = 0 implies False," which *is* the statement "1 ≠ 0." Proof complete.
+
+This is proof by contradiction, one of the oldest techniques in mathematics, encoded as a function. You assume something (1 = 0), show that it leads somewhere impossible (`FalseProp`), and conclude the assumption was wrong. "Impossible" is a type with no values. "Leads to impossible" is a function that returns that type.
+
+A complete system would also need the **principle of explosion**: "from False, anything follows." If you somehow had a `FalseProp` value, you could produce a value of *any* type. This sounds absurd, but it's safe because `FalseProp` values can never exist in the first place.
+
+## Induction: Recursion as Proof
+
+Mathematical induction is how you prove things about all natural numbers. The idea: if something is true for 0, and being true for any number means it's also true for the next number, then it's true for all numbers.
+
+Under Curry-Howard, induction doesn't need to be a separate rule. It *is* recursive programming. An inductive proof is a recursive function that:
+
+1. **Base case**: given `Zero`, return a proof of P(Zero).
+2. **Inductive step**: given `Succ{N}` and a proof of P(N) (obtained by recursion), construct a proof of P(Succ{N}).
+
+If this function compiles, the induction is valid. The compiler verifies that every case is handled and every return type matches the goal.
+
+The universal proof of "for all n, n + 1 = Succ(n)" already uses this pattern. It recurses on the structure of `N`: handle the zero case, then handle the successor case by calling yourself on a smaller number. Induction is just what recursion looks like when your return types carry logical content.
+
+Angeris starts coding a standalone `induction` combinator but runs short on time. The idea is a higher-order function (a function that takes other functions as arguments) that accepts a base case proof and a step function, then composes them recursively.
+
+This is where Julia starts to creak. In Lean, function return types can depend on argument *values*. That's what "dependent types" means: the type of the output changes based on the input. In Julia, you can simulate this with parametric types and multiple dispatch, but it's indirect. The type system is powerful enough to encode the proofs, but the ergonomics are not designed for it.
+
+## Where Julia Falls Short
+
+The mini-Lean works, but Julia was not designed for this, and it shows.
+
+### No Private Constructors
+
+Julia has no private fields or constructors. Everything is accessible by name. Angeris demonstrates the problem live by directly typing `Eq{Succ{Zero}, Zero}()`, fabricating a proof that 1 = 0 without going through any axiom.
+
+Once you have one false statement, you can derive anything. (That's the principle of explosion from earlier, except now it's working against you.) The entire system collapses if users cheat. In Lean, the kernel is a hard trust boundary with genuinely private constructors, so this can't happen. In Julia, it's an honor system.
+
+### No Tactics, Only Manual Proofs
+
+Lean has a tactic language that automates routine proof steps. `ring` solves ring equalities, `simp` simplifies expressions, `omega` handles linear arithmetic. When you need to prove 2 + 2 = 4 in Lean, it's one line.
+
+In the mini-Lean, every proof is assembled by hand, axiom by axiom. Extending the 1+1=2 proof to 2+1=3 means more unrolling, more congruences, more transitivities. Angeris hits type errors live and spends minutes debugging, muttering "I have no idea what the hell is wrong here." He gets it working without fully understanding what changed, shrugs, and moves on.
+
+This is the best demonstration of what tactic automation buys you. In Lean, you'd write `by omega` and the proof would be done. The tactic system knows how to solve arithmetic equalities automatically. It can verify 100 + 100 = 200 just as easily as 1 + 1 = 2, because it has algorithms instead of manual unrolling. Lean also has `simp` (simplify using known facts), `norm_num` (verified numeric computation), and the ability to write custom tactics.
+
+The gap between the mini-Lean and production Lean is almost entirely in automation, not in the foundational ideas. The engine is the same. Lean just has power steering.
+
+### Type Error Messages Are Unhelpful
+
+When a proof step fails in Lean, you see your proof state: what you're trying to prove, what you already know, and where things went wrong. In Julia, you get a generic type mismatch error with no context. Debugging means sprinkling `typeof()` calls everywhere and staring at intermediate values. It's printf debugging, but for types.
+
+## Performance: The @generated Trick
+
+One practical note: Julia recomputes type-level operations on every call by default. For proofs with deep type nesting (imagine proving something about the number 100, which is `Succ` wrapped 100 times), this gets slow. Julia's `@generated` functions can cache type-level computations so the proof verification only happens once per unique set of type parameters.
+
+## What Production Provers Add
+
+This exercise shows what theorem provers are at the kernel level, and what the layers above buy you.
+
+### The Kernel Is the Same
+
+Lean, at its core, works exactly like this mini-Lean. Small trusted kernel, untrusted proof code on top, type checker enforcing the boundary. The difference is scale and scope: Lean's kernel handles dependent types, universe polymorphism, and inductive types. The mini-Lean handles Peano arithmetic. But the architecture is the same.
+
+Lean's 200,000+ verified mathematical declarations all reduce to checks against a kernel of a few thousand lines of C++.
+
+### What Lean Adds on Top
+
+| Layer | Mini-Lean | Lean |
+|-------|-----------|------|
+| **Kernel** | 61 lines, Peano arithmetic | ~4,000 lines C++, dependent type theory |
+| **Trust boundary** | Convention (honor system) | Enforced (private constructors) |
+| **Proof style** | Manual axiom chaining | Tactics (`simp`, `omega`, `ring`, `rw`) |
+| **Automation** | None | Decision procedures, simplifier, custom tactics |
+| **Error messages** | Generic type mismatch | Proof state: goals, hypotheses, context |
+| **Expressiveness** | Natural numbers, equality | Arbitrary mathematics |
+| **Library** | None | mathlib (200,000+ declarations) |
+| **Tooling** | Julia REPL | VS Code, LSP, widgets, documentation |
+
+The automation layer is the biggest gap. Tactics let you work at the level of mathematical reasoning instead of mechanical axiom chaining. `by omega` replaces twenty lines of manual unrolling. `simp [lemma1, lemma2]` replaces long chains of rewrites. Custom tactics let library authors package proof strategies so users don't have to reinvent them.
+
+### The Universe Tower
+
+Angeris hints at deeper possibilities. Julia has a `Type` type, the type of types. And `Type` itself has a type (`Type{Type}`), and so on. This creates a hierarchy that type theorists call a **universe tower**, where each level can talk about things at the level below.
+
+Why does this matter? Without it, you can create paradoxes. If you allow a "set of all sets," you get Russell's paradox: does the set of all sets that don't contain themselves contain itself? (If it does, it doesn't. If it doesn't, it does.) The universe tower prevents this by saying: types at level 1 can only talk about types at level 0, types at level 2 can only talk about types at level 1, and so on. No level can talk about itself.
+
+In Lean, this hierarchy is carefully designed. `Prop` (propositions) lives at one level. `Type` (data types) lives at another. `Type 1` (the universe containing `Type`) lives above that. Julia has hints of the same structure, you can write `Type{Type}` and it's a valid expression, but it's more of an accident of the implementation than a deliberate logical framework.
+
+### Some Host Type Systems Can Do This Too
+
+This works in Julia because Julia's type system is unusually rich in the right ways: parametric types, abstract supertypes, and multiple dispatch that can drive type-level reduction. Some other languages can host fragments of the same idea too. Haskell with GADTs can get close. TypeScript can encode surprising pieces of it. But this is not something you get automatically from "having generics."
+
+The lesson is specific: once a host type system is expressive enough, you can start smuggling logical reasoning into it. Julia happens to be just strong enough to make the architecture visible.
+
+## Conclusion
+
+From scratch, with no macros and no dependencies, Angeris builds a working theorem prover in 61 lines of Julia. The kernel defines natural numbers, equality, addition, and six axioms. From these primitives alone, he proves 1+1=2, proves n+1=Succ(n) for all n, and proves 0≠1.
+
+The construction makes visible what is usually hidden: theorem provers are not magic. They are a small trusted kernel, a type checker, and a sharp boundary between the two. Everything else, the tactics, the libraries, the tooling, is engineering built on that foundation.
+
+The [next article](/series/theorem-proving/writing-your-first-proofs-in-lean/) in this series puts that engine to work: writing real proofs in Lean, with all the automation the mini-Lean is missing.
+
+---
+
+### Building a Tiny Theorem Prover in Python
+
+*Published: 2026-03-19*
+
+> A tiny theorem prover is just a term language, a checker, and a small trusted kernel. We build one in plain Python to make the architecture explicit.
+
+URL: https://federicocarrone.com/series/theorem-proving/tiny-theorem-prover-python/
+
+The [first article](/series/theorem-proving/propositions-are-types-proofs-are-programs/) in this series explained the Curry-Howard correspondence: propositions are types, proofs are programs. That tells you *why* theorem proving fits so naturally with programming languages. It does not yet tell you what the machine looks like.
+
+A theorem prover, concretely, is smaller than most people expect. A tiny theorem prover is just:
+
+1. a language for terms
+2. a language for types / propositions
+3. a checker that decides whether a term has a type
+4. a tiny trusted kernel that defines the legal moves
+
+This article builds that architecture in plain Python. We are not abusing Python's own type system. Python is just the implementation language. The prover we build has its *own* terms, its *own* propositions, and its *own* checker.
+
+That distinction matters. The goal here is not to show off host-language cleverness. I want the moving parts to be impossible to miss.
+
+<!-- more -->
+
+## The Smallest Useful Core
+
+If you strip theorem proving down to the bone, you do not need arithmetic, tactics, automation, or even a parser. You need a handful of term forms and a handful of typing rules.
+
+For a first prover, the right target is:
+
+- implication
+- variables
+- function abstraction
+- function application
+- named assumptions in a context
+
+This is enough to represent the simply typed lambda calculus, which under Curry-Howard corresponds to intuitionistic propositional logic.
+
+That means we can already represent and verify proofs of statements like:
+
+- `A -> A`
+- `A -> B -> A`
+- `(A -> B) -> (B -> C) -> A -> C`
+
+These are not toy programming examples. They are logical theorems.
+
+## Terms, Propositions, and Contexts
+
+We need three datatypes:
+
+- **Types**: propositions like `A`, `B`, or `A -> B`
+- **Terms**: proofs/programs like variables, lambdas, and applications
+- **Contexts**: the assumptions currently in scope
+
+In Python:
+
+```python
+from dataclasses import dataclass
+
+
+class Type:
+    pass
+
+
+@dataclass(frozen=True)
+class Atom(Type):
+    name: str
+
+
+@dataclass(frozen=True)
+class Arrow(Type):
+    left: Type
+    right: Type
+
+
+class Term:
+    pass
+
+
+@dataclass(frozen=True)
+class Var(Term):
+    name: str
+
+
+@dataclass(frozen=True)
+class Lam(Term):
+    param: str
+    param_type: Type
+    body: Term
+
+
+@dataclass(frozen=True)
+class App(Term):
+    fn: Term
+    arg: Term
+```
+
+The context is just a mapping from variable names to types:
+
+```python
+Context = dict[str, Type]
+```
+
+That mapping is the whole proof language.
+
+Why these constructors?
+
+- `Var(x)` means "use the assumption named `x`"
+- `Lam(x, A, body)` means "assume `x : A`, then prove `body`"
+- `App(f, a)` means "apply a proof of `A -> B` to a proof of `A` to get a proof of `B`"
+
+That is exactly how implication works in natural deduction.
+
+## The Checker Is the Kernel
+
+Now we write the only thing that really matters: the checker.
+
+```python
+def infer(ctx: Context, term: Term) -> Type:
+    if isinstance(term, Var):
+        if term.name not in ctx:
+            raise TypeError(f"unbound variable: {term.name}")
+        return ctx[term.name]
+
+    if isinstance(term, Lam):
+        new_ctx = dict(ctx)
+        new_ctx[term.param] = term.param_type
+        body_type = infer(new_ctx, term.body)
+        return Arrow(term.param_type, body_type)
+
+    if isinstance(term, App):
+        fn_type = infer(ctx, term.fn)
+        arg_type = infer(ctx, term.arg)
+
+        if not isinstance(fn_type, Arrow):
+            raise TypeError(f"attempted to apply non-function: {fn_type}")
+
+        if fn_type.left != arg_type:
+            raise TypeError(
+                f"function expected {fn_type.left}, got {arg_type}"
+            )
+
+        return fn_type.right
+
+    raise TypeError(f"unknown term: {term}")
+```
+
+This is the trusted kernel.
+
+If `infer` is correct, then any term it accepts is a valid proof of the type it returns. If `infer` is wrong, the system is unsound. Theorem provers target tiny kernels because every line of this function is code you have to trust.
+
+## What the Rules Mean Logically
+
+Each branch of `infer` is one proof rule.
+
+### Variables
+
+```python
+infer(ctx, Var("x")) == ctx["x"]
+```
+
+Logically, this means:
+
+- if `x : A` is in your assumptions
+- then you may conclude `A`
+
+That is the rule of assumption.
+
+### Lambdas
+
+```python
+infer(ctx, Lam("x", A, body)) == Arrow(A, body_type)
+```
+
+Logically:
+
+- assume `A`
+- under that assumption, derive `B`
+- therefore derive `A -> B`
+
+That is implication introduction.
+
+### Applications
+
+```python
+infer(ctx, App(f, a))
+```
+
+Logically:
+
+- if `f` proves `A -> B`
+- and `a` proves `A`
+- then `f(a)` proves `B`
+
+That is implication elimination, better known as modus ponens.
+
+The checker enforces logical inference rules directly.
+
+## First Proof: A -> A
+
+The identity function is the simplest proof in the system:
+
+```python
+A = Atom("A")
+
+identity = Lam("x", A, Var("x"))
+print(infer({}, identity))
+```
+
+The inferred type is:
+
+```python
+Arrow(Atom("A"), Atom("A"))
+```
+
+Under Curry-Howard, that means the term proves `A -> A`.
+
+`fun x => x` is both:
+
+- a program that returns its input
+- a proof that if `A` holds, then `A` holds
+
+The same term inhabits both interpretations.
+
+## A Slightly Less Trivial Proof: A -> B -> A
+
+Now prove that if `A` holds and `B` holds, then `A` holds.
+
+```python
+A = Atom("A")
+B = Atom("B")
+
+proof = Lam("x", A, Lam("y", B, Var("x")))
+print(infer({}, proof))
+```
+
+The inferred type is:
+
+```python
+Arrow(A, Arrow(B, A))
+```
+
+Logically, that is:
+
+`A -> B -> A`
+
+The proof is just "ignore the second assumption and return the first one."
+
+Ordinary functional programming and formal proof are the same structure seen two ways.
+
+## Composition: (A -> B) -> (B -> C) -> A -> C
+
+Now something that feels like actual reasoning:
+
+```python
+A = Atom("A")
+B = Atom("B")
+C = Atom("C")
+
+compose = Lam(
+    "f", Arrow(A, B),
+    Lam(
+        "g", Arrow(B, C),
+        Lam(
+            "x", A,
+            App(Var("g"), App(Var("f"), Var("x")))
+        )
+    )
+)
+
+print(infer({}, compose))
+```
+
+The checker returns:
+
+```python
+Arrow(Arrow(A, B), Arrow(Arrow(B, C), Arrow(A, C)))
+```
+
+This is proof as composition of evidence:
+
+- `f` turns evidence of `A` into evidence of `B`
+- `g` turns evidence of `B` into evidence of `C`
+- so together they turn evidence of `A` into evidence of `C`
+
+In logic, that is a theorem. In programming, it is function composition.
+
+The same term carries both readings.
+
+## What This Tiny Prover Cannot Yet Do
+
+At this point we have a real prover, but it is extremely small.
+
+It cannot yet express:
+
+- conjunction (`A and B`)
+- disjunction (`A or B`)
+- quantifiers over values
+- equality
+- natural numbers
+- induction
+- computation inside types
+
+That is fine. The first implementation exists to make the kernel architecture legible.
+
+Even in this tiny form, you can already see the whole pattern:
+
+- terms are proofs
+- types are propositions
+- checking is proof verification
+
+Everything more advanced is an extension of that base.
+
+## The Next Useful Extension: Pairs
+
+If you wanted to grow this prover one step, the best next move would be conjunction.
+
+Add:
+
+- a `PairType(A, B)`
+- a `PairTerm(a, b)`
+- projections `Fst` and `Snd`
+
+Then the checker gets three more rules:
+
+- if `a : A` and `b : B`, then `(a, b) : A and B`
+- if `p : A and B`, then `fst(p) : A`
+- if `p : A and B`, then `snd(p) : B`
+
+That would let you prove statements like:
+
+- `A -> B -> (A and B)`
+- `(A and B) -> A`
+- `(A and B) -> B`
+
+The architecture would not change. You would just add more term forms and more rules.
+
+That is the recurring theme in theorem provers: small, explicit rules compose into powerful systems.
+
+## What Lean Adds Beyond This
+
+The toy checker here and Lean are the same kind of machine, but Lean adds several layers you immediately miss once you try to prove anything nontrivial:
+
+- **Dependent types**: types can mention values
+- **Definitional equality**: terms can reduce during checking
+- **Inductive types**: natural numbers, lists, trees, equality, all built into the core theory
+- **Elaboration**: Lean fills in omitted arguments, infers implicits, and resolves notation
+- **Tactics**: you work at the level of proof state instead of raw lambda terms
+- **Automation**: simplifiers, arithmetic solvers, rewriting, decision procedures
+- **A real trust boundary**: private constructors, kernel isolation, no honor system
+
+But none of that changes the central picture. There is still a kernel. There are still terms. There are still types. There is still a checker.
+
+That is why building even a tiny prover is so clarifying. It separates the parts that make the logic work from the parts that make the system pleasant to use.
+
+## Why Python Is the Right Language for This Article
+
+Python's type system is too weak for the Julia-style trick of making the host language do the proving. That is exactly why it is useful here.
+
+In this article, the prover is explicit:
+
+- the terms are your dataclasses
+- the propositions are your dataclasses
+- the checker is your function
+- the trust boundary is code you can point at with one finger
+
+Nothing is hidden in the host language. That makes Python a good teaching language for the architecture, even though it would be a bad language for host-type-system metaprogramming.
+
+## The Real Lesson
+
+The distance from ordinary interpreter code to a theorem prover kernel is much smaller than most programmers think. You start with:
+
+- a syntax
+- a few inference rules
+- a checker that enforces them
+
+That is enough to get a real notion of proof.
+
+Lean is the same architecture, pushed further and engineered better.
+
+The [next article](/series/theorem-proving/programming-a-mini-lean-in-julias-type-system/) shows the complementary perspective: instead of implementing the prover explicitly, it embeds a tiny one inside Julia's own type system. Same ideas, different lesson.
+
+---
+
+### Propositions Are Types, Proofs Are Programs
+
+*Published: 2026-03-18*
+
+> The Curry-Howard correspondence says that types and logical propositions are the same thing. Understanding why changes how you think about both programming and mathematics.
+
+URL: https://federicocarrone.com/series/theorem-proving/curry-howard/
+
+In the 1930s, Haskell Curry noticed something strange. He was working on combinatory logic, a system for manipulating abstract functions, and he realized that the rules governing his combinators looked identical to the rules of a logical system called intuitionistic propositional logic. It was as if he'd found two different maps of the same territory.
+
+Three decades later, William Howard found the same thing in a richer setting. He showed that the simply typed lambda calculus, the foundation of functional programming, corresponds precisely to natural deduction, a standard system of logical proof. Every type corresponds to a proposition. Every program corresponds to a proof. Every function corresponds to an implication.
+
+This is the **Curry-Howard correspondence**, and it is not a metaphor or a loose analogy.
+
+<!-- more -->
+
+## What Is Mathematics?
+
+Mathematics looks like calculation from the outside: multiply these numbers, solve for x, compute an integral. But calculation is to mathematics what typing is to programming: a basic skill, not the thing itself.
+
+Mathematics is the study of what must be true given a set of starting assumptions. You pick your axioms, the statements you accept without proof (like "zero is a natural number" or "every natural number has a successor"). Then you apply rules of inference to derive new statements. If you follow the rules exactly, your conclusions are guaranteed to be true within that system. Not probably true. Not true according to experiment. Logically, necessarily true.
+
+A **proof** is what makes this work. A proof is a chain of steps, each one justified by a rule, starting from axioms and ending at the thing you want to show. Think of it like a board game. You don't argue about whether a chess move is legal. Either the piece can go there or it can't. A proof is a complete record of legal moves from the starting position to the final claim.
+
+This has a remarkable consequence: proofs are mechanical. You don't need intuition or genius to *check* a proof. You just need to verify that each step follows from the rules. A machine could do it. In fact, that's exactly what interactive theorem provers do. Systems like Lean, Coq, and Agda let you write mathematical proofs as code. If the code compiles, the proof is valid. If it doesn't, you made a mistake, and the system tells you where.
+
+These tools are not toys. Lean's math library has over 200,000 formally verified mathematical declarations. Coq was used to build CompCert, a verified C compiler used in aerospace. The seL4 microkernel, verified in Isabelle/HOL, runs in military helicopters. HACL\*, a verified cryptographic library, ships in Firefox and Linux.
+
+- **Propositions** are statements that are either true or false: "1 + 1 = 2", "every even number greater than 2 is the sum of two primes"
+- **Proofs** are step-by-step derivations that a proposition is true
+- **Axioms** are the starting propositions you accept without proof
+- **Rules of inference** tell you how to derive new truths from existing ones (like: if you know A and you know "A implies B," you can conclude B)
+- A proof is valid when every step follows from the rules, and checking that is mechanical.
+
+Mathematics is a rule-following game precise enough for a machine to verify.
+
+## What Is a Type, Really?
+
+Most programmers first meet types as labels: `int`, `string`, `bool`, `List<User>`. That is useful, but it hides the interesting part. A type is not just a category. It is a claim about what values are allowed and what operations make sense on them.
+
+When you write `x: int`, you are making a claim: "x will always be an integer." The compiler holds you to it. A type is a **constraint the compiler verifies before your code runs.**
+
+Simple types express simple constraints: `int` means "this is an integer." More complex types express more complex constraints:
+
+- `List<String>` means "a list where every element is a string"
+- `(String) -> Int` means "a function that takes a string and returns an integer"
+- In Rust, `&'a str` means "a string reference that is guaranteed to be valid for lifetime `'a`"
+
+The compiler checks all of these *before* the program runs. If the constraints do not hold, the code will not compile.
+
+Every time the compiler accepts your code, it has *proven* something. When Rust accepts a program, it has proven there are no dangling pointers, no data races, no use-after-free bugs. These are real theorems about your program's behavior, verified at compile time. The Rust compiler is a specialized theorem prover that does not call itself one.
+
+But not every type system can express every claim. Rust's types can talk about memory ownership and lifetimes, but they can't state "every even number greater than 2 is the sum of two primes." TypeScript's types can talk about object shapes, but not about sorting correctness. These languages expose *fragments* of a deeper idea: types are machine-checked claims. Proof assistants like Lean take that idea all the way, so the claims can talk about mathematics itself, not just strings, lists, or lifetimes.
+
+Behind this sits a formal model of computation, just like logic sits behind mathematical proof. The one that matters most here is the lambda calculus: variables, functions, and function application. When you write ordinary code, you are already working in descendants of that tradition. Curry-Howard matters because it connects that world of typed programs to the world of formal proofs.
+
+## Two Formal Worlds
+
+So we have two formal worlds:
+
+| | Mathematics | Computation |
+|---|---|---|
+| **Objects** | Propositions | Types |
+| **Evidence** | Proofs | Programs (values) |
+| **Rules** | Rules of inference | Typing rules |
+| **Checking** | Proof verification | Type checking |
+| **Foundation** | Formal logic | Lambda calculus |
+
+Both are rule-following games. Both have precise foundations from the 1930s. Both can be checked mechanically.
+
+Curry-Howard says they are the same game.
+
+## The Correspondence
+
+The table above is the high-level view. Curry-Howard makes each row precise and mechanical:
+
+| Logic | Programming |
+|-------|-------------|
+| A statement that might be true or false | A type |
+| A proof that a statement is true | A value of that type |
+| "If A then B" | A function from type A to type B |
+| "Both A and B" | A pair (A, B) |
+| "Either A or B" | A tagged union / sum type |
+| "For all x, P(x) is true" | A generic function that works for any x |
+| "False" (a contradiction) | A type with no values |
+
+This is not logic borrowing programming syntax, or programming borrowing logical notation. It's a structural equivalence: the rules that make proofs valid and the rules that make programs type-check are the same rules, discovered independently in two different fields.
+
+### Statements Are Types
+
+The math statement "1 + 1 = 2" corresponds to a specific type. If you can create a value of that type by following the rules, the statement is true. If no such value can exist, the statement is false.
+
+In a proof assistant like Lean, you'd write the type as `1 + 1 = 2` directly. In the tiny prover we'll build in the [next article](/series/theorem-proving/building-a-tiny-theorem-prover-in-python/), it will look more explicit and more mechanical. The notation differs. The idea is the same: the proposition *is* the type.
+
+### Proofs Are Values
+
+In programming, you prove a type "exists" by constructing a value of it. `42` proves that the type `Int` is inhabited. `[1, 2, 3]` proves that `List<Int>` is inhabited. Similarly, if you can construct a value of a proposition-type using only legitimate rules, you've proven the proposition.
+
+This is why the correspondence is exact, not approximate. A proof isn't a story about why something is true. It's a concrete object, a term that the type checker can inspect, decompose, and verify mechanically.
+
+### Functions Are Implications
+
+A function from type A to type B says: "give me evidence of A, and I'll produce evidence of B." That's exactly what "if A then B" means in logic. The function body is the derivation.
+
+If you have a function `f: A -> B` and you have a value `a: A`, then `f(a)` gives you a value of type `B`. In logic: if you know "A implies B" and you know "A," then you know "B." That's *modus ponens*, one of the oldest rules of inference, and it's literally function application.
+
+### Pairs Are Conjunctions
+
+A pair `(a, b)` where `a: A` and `b: B` is evidence that both A and B hold. To construct it, you need evidence of each. To use it, you can project out either component. This matches exactly how conjunction (logical "and") works: to prove "A and B," prove both; given "A and B," you can conclude either.
+
+### Sum Types Are Disjunctions
+
+A tagged union (like Rust's `enum` or Haskell's `Either`) that holds either a value of type A or a value of type B is evidence that at least one of A or B holds. To construct it, you need evidence of one. To use it, you must handle both cases. This is logical "or": to prove "A or B," prove one of them; given "A or B," reason by cases.
+
+### Generic Functions Are Universal Statements
+
+"For all n, P(n) is true" just means: write a function that takes *any* `n` and returns a value of type `P(n)`. If the function compiles for all inputs, you've proven the universal statement. No special quantifier machinery needed. It's just generic programming, the same thing you do when you write a function that works on any list regardless of element type.
+
+### False Is an Empty Type
+
+A proposition that can never be proven corresponds to a type with no values. You can write down the type (you can *state* the proposition), but you can never construct a value of it (you can never *prove* it). "Not P" then means "a function from P to the empty type": if assuming P lets you produce a value of an uninhabited type, something went wrong, and P must be false. This is proof by contradiction encoded as a function.
+
+## Why This Matters
+
+### Compilers Are Already Proving Theorems
+
+This means type-checking, the thing compilers already do when they reject `"hello" + 3`, is a form of proof verification. When Rust accepts your code, it has proven memory safety. When Haskell type-checks code with GADTs, it has proven that your invariants hold. When a verified smart contract passes its type checker, properties like "this function never transfers more tokens than the balance" are established at compile time.
+
+The mechanism is the same across all these systems. The difference is scope. Rust proves a fixed set of memory properties. Lean proves whatever you ask it to.
+
+### Proof Assistants Are Programming Languages
+
+Lean, Coq, and Agda are not separate from the programming world. They are programming languages where the type system is expressive enough to state arbitrary mathematical propositions. "Prove this theorem" means "construct a value of this type." The tools, tactics, and automation are all about making that construction easier, but underneath, it's the same activity as writing a program that type-checks.
+
+### The Boundary Between Programming and Mathematics Is Artificial
+
+The distinction between programming and proving is artificial. A sorting function that returns a value of type "a sorted list plus a proof that it's a permutation of the input" is doing both at once: computing and proving. Dependently typed languages like Lean, Agda, and Idris let you write programs that carry their correctness proofs with them.
+
+## Scope and Limits
+
+The correspondence is exact in the right formal systems (the simply typed lambda calculus corresponds to intuitionistic propositional logic, System F corresponds to second-order logic, and so on). But real programming languages are messy. Most have features that break the correspondence:
+
+- **General recursion.** If a language lets you write infinite loops, you can "prove" anything: a non-terminating function of type `A -> B` technically has the right type but produces no evidence. Proof assistants require termination to keep the logic sound.
+- **Exceptions and effects.** Throwing an exception from inside a function of type `A -> B` means you never actually produce a `B`. Side effects similarly weaken the logical interpretation.
+- **Unsound escape hatches.** Rust's `unsafe`, Haskell's `unsafePerformIO`, TypeScript's `any` all break the correspondence by letting you bypass the type checker.
+
+This is why proof assistants are strict: no general recursion without termination proofs, no uncontrolled effects, no escape hatches. The restrictions that make them harder to program in are exactly the restrictions that keep the logic sound.
+
+Everyday programming languages expose fragments of Curry-Howard. Proof assistants are what you get when you take it all the way.
+
+## Where to Go From Here
+
+The [next article](/series/theorem-proving/building-a-tiny-theorem-prover-in-python/) builds a tiny theorem prover from scratch in Python. You'll see the exact architecture: terms, types, a checker, and a trust boundary you can point at with one finger. After that, the [Julia article](/series/theorem-proving/programming-a-mini-lean-in-julias-type-system/) shows the same ideas embedded inside a host language's type system, where the compiler itself becomes the proof checker.
+
+## Further Reading
+
+- [Fede's Guide to Type Systems](/articles/type-systems/). If you want more background on how type systems work in practice, from generics to dependent types, before diving into the proofs.
+- "Propositions as Types" by Philip Wadler. The best overview of the correspondence, its history, and why it keeps showing up. Available free online.
+- "Types and Programming Languages" by Benjamin Pierce. The standard textbook. Chapters 9-11 cover the simply typed lambda calculus; chapter 30 covers the correspondence.
+- "The Little Typer" by Friedman and Christiansen. A gentle, Socratic introduction to dependent types, where Curry-Howard becomes the central design principle.
+- "Software Foundations" (free online). An interactive, proof-based introduction using Coq.
+
+---
