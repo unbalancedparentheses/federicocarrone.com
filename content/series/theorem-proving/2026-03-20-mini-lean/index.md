@@ -9,9 +9,9 @@ keywords=["theorem proving", "julia", "lean", "curry-howard", "type systems", "f
 [extra]
 author = "Federico Carrone"
 pinned = false
-header_image = "/images/paintings/arnolfini-portrait.webp"
-header_image_caption = "<em>The Arnolfini Portrait</em>, Jan van Eyck, 1434"
-header_image_alt = "A man and woman stand in a richly furnished room, a convex mirror on the wall behind them reflecting the entire scene"
+header_image = "/images/paintings/las-meninas.webp"
+header_image_caption = "<em>Las Meninas</em>, Diego Velázquez, 1656"
+header_image_alt = "A painter stands at a large canvas in a palace room, surrounded by attendants, a mirror on the far wall reflecting the royal couple"
 +++
 
 This article is based on Guillermo Angeris's talk ["Programming a (mini-)Lean in Julia's type system"](https://youtu.be/Bp3kP6mJNqs).

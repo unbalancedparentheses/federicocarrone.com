@@ -9,9 +9,9 @@ keywords=["lean", "theorem proving", "formal verification", "tactics", "inductio
 [extra]
 author = "Federico Carrone"
 pinned = false
-header_image = "/images/paintings/lady-writing.webp"
-header_image_caption = "<em>A Lady Writing</em>, Johannes Vermeer, c. 1665"
-header_image_alt = "A young woman in a yellow jacket pauses while writing a letter, looking up from her desk"
+header_image = "/images/paintings/alchemist.webp"
+header_image_caption = "<em>The Alchymist</em>, Joseph Wright of Derby, 1771"
+header_image_alt = "A kneeling figure watches in awe as a glowing substance emerges from an experiment in a dark vaulted laboratory"
 +++
 
 The [first article](/series/theorem-proving/propositions-are-types-proofs-are-programs/) in this series explained the Curry-Howard correspondence: propositions are types, proofs are programs. The [second](/series/theorem-proving/building-a-tiny-theorem-prover-in-python/) built a tiny theorem prover from scratch in Python. The [third](/series/theorem-proving/programming-a-mini-lean-in-julias-type-system/) embedded the same ideas inside Julia's type system.
