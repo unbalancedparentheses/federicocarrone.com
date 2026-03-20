@@ -2,16 +2,16 @@
 title = "What Concrete Makes Worse"
 slug = "what-concrete-makes-worse"
 date = "2026-03-24"
-draft = true
+draft = false
 description = "Concrete's constraints have real costs. Linear cleanup is verbose, no closures hurt composition, the ecosystem barely exists, and I changed my mind about at least one design decision along the way. Here is what the language actually makes harder."
 [taxonomies]
 keywords=["concrete", "programming-languages", "linear-types", "tradeoffs", "language-design"]
 [extra]
 author = "Federico Carrone"
 pinned = false
-header_image = "/images/paintings/the-harvesters.webp"
-header_image_caption = "<em>The Harvesters</em>, Pieter Bruegel the Elder, 1565"
-header_image_alt = "Peasants resting and working in a golden wheat field under a wide summer sky, a village and harbor visible in the distance"
+header_image = "/images/paintings/arnolfini-portrait.webp"
+header_image_caption = "<em>The Arnolfini Portrait</em>, Jan van Eyck, 1434"
+header_image_alt = "A man and woman standing in a domestic interior, hands joined in a formal gesture, a convex mirror and chandelier behind them"
 +++
 
 > Series note: this is the tradeoffs entry in the Concrete series.
