@@ -26,7 +26,9 @@
 {# Articles #}
 {% set articles_section = get_section(path = "articles/_index.md") -%}
 {% for page in articles_section.pages -%}
+  {% if not page.extra.unlisted -%}
   {% set_global all_items = all_items | concat(with=[page]) -%}
+  {% endif -%}
 {% endfor -%}
 
 {# Series episodes #}
@@ -34,14 +36,18 @@
 {% for section_path in series_section.subsections -%}
   {% set subsection = get_section(path = section_path) -%}
   {% for page in subsection.pages -%}
+    {% if not page.extra.unlisted -%}
     {% set_global all_items = all_items | concat(with=[page]) -%}
+    {% endif -%}
   {% endfor -%}
 {% endfor -%}
 
 {# Talks #}
 {% set talks_section = get_section(path = "talks/_index.md") -%}
 {% for page in talks_section.pages -%}
+  {% if not page.extra.unlisted -%}
   {% set_global all_items = all_items | concat(with=[page]) -%}
+  {% endif -%}
 {% endfor -%}
 
 {# Sort by date descending #}

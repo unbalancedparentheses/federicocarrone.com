@@ -20,9 +20,11 @@
 
     <div role="list">
     {% for page in pages -%}
+      {% if not page.extra.unlisted -%}
       <div role="listitem" class="article-poster" property="itemListElement" typeof="Article">
         {{- article::poster(page = page) -}}
       </div>
+      {% endif -%}
     {% endfor %}
     </div>
     {% endfor %}

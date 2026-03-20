@@ -17,6 +17,7 @@
 
   <div class="talks-gallery">
   {% for page in section.pages %}
+    {% if not page.extra.unlisted -%}
     <div class="talks-item">
       <a href="https://youtube.com/watch?v={{ page.extra.youtube_id }}"><img src="/images/talks/{{ page.extra.thumbnail }}" alt="{{ page.title }}" loading="lazy" decoding="async"></a>
       <div class="content">
@@ -24,6 +25,7 @@
         <span class="date">{{ page.date | date(format = "%b %Y") }}{% if page.extra.event %} · {{ page.extra.event }}{% endif %}</span>
       </div>
     </div>
+    {% endif -%}
   {% endfor %}
   </div>
 </article>

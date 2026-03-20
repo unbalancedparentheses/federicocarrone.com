@@ -94,6 +94,8 @@ def get_articles():
         meta, body = parse_frontmatter(index.read_text())
         if meta.get("draft"):
             continue
+        if meta.get("extra", {}).get("unlisted"):
+            continue
         if meta.get("title"):
             slug = re.sub(r"^\d{4}-\d{2}-\d{2}-", "", d.name)
             articles.append({
@@ -125,6 +127,8 @@ def get_series():
                 continue
             ep_meta, ep_body = parse_frontmatter(ep_index.read_text())
             if ep_meta.get("draft"):
+                continue
+            if ep_meta.get("extra", {}).get("unlisted"):
                 continue
             if ep_meta.get("title"):
                 ep_slug = re.sub(r"^\d{4}-\d{2}-\d{2}-", "", ep_dir.name)

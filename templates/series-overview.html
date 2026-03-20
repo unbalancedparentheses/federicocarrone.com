@@ -44,6 +44,7 @@
 
     <div role="list">
     {% for page in section.pages | reverse  %}
+      {% if not page.extra.unlisted -%}
       <div role="listitem" class="article-poster" property="hasPart" typeof="Article">
         {% if page.extra.header_image %}
         <a href="{{ page.permalink | safe }}">
@@ -58,6 +59,7 @@
         </div>
         {% endif %}
       </div>
+      {% endif -%}
     {% endfor %}
     </div>
 
