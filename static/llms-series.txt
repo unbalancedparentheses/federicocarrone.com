@@ -18,25 +18,64 @@ URL: https://federicocarrone.com/series/concrete/
 
 URL: https://federicocarrone.com/series/concrete/when-the-compiler-is-the-oracle/
 
-I have been building [Concrete](https://github.com/unbalancedparentheses/concrete2) for a while now. The language has a capability system, a three-way trust split, linear ownership, and a set of structured reports the compiler can produce about any program. I built these because I think they make better systems software. But something happened this week that I did not design for, and it might be the most important thing the language does.
+I have been building [Concrete](https://github.com/unbalancedparentheses/concrete2) for a while now. Something happened this week that I did not plan for, and it might be the most important thing the language does.
 
-I let an AI agent improve a Concrete program using only the compiler's reports as feedback. No profiler. No benchmarks. No flamegraphs. The agent read the reports, tried refactorings, checked if the reports improved, and kept or reverted. It worked remarkably well, and I think the reason it worked says something about what compilers should be.
+I let an AI agent improve a Concrete program using only the compiler's reports as feedback. No profiler. No benchmarks. The agent read what the compiler knew about the program, tried refactorings, checked if the compiler's answers improved, and kept or reverted. It worked better than I expected. To explain why, I need to start with what Concrete is and what makes it different.
 
 <!-- more -->
 
-## What Concrete reports look like
+## What Concrete is
 
-Most compilers are gatekeepers. They accept your program or reject it. If they accept it, you get a binary. If they reject it, you get error messages. That is the entire interaction surface.
+Concrete is a systems language — it compiles to native code through LLVM, has explicit memory layout, manual ownership, FFI to C, and no garbage collector. It sits in the same space as Rust, Zig, and C. But it makes a set of design bets that none of those languages make, and those bets are what made this week's experiment possible.
 
-Concrete's compiler does something else. It answers questions about your program:
+**The grammar is LL(1).** The entire language parses with one token of lookahead. No ambiguous constructs, no context-dependent parsing. This is a deliberate constraint. It means every program has exactly one parse, every tool sees the same structure, and the syntactic surface is genuinely small. You can fit the grammar in your head.
 
-- `--report proof` tells you which functions are pure enough to be formally proved. No capabilities, not trusted, no extern calls. These are the functions where you could write a Lean theorem about their behavior.
-- `--report alloc` tells you where allocation happens, where cleanup happens, and where defer is used.
-- `--report authority` tells you, for each capability (File, Network, Alloc, Console, etc.), which functions require it and through which call chain. Not just "this function allocates" but "this function allocates because it calls `store`, which calls `vec_push`."
+**Ownership is linear, not affine.** In Rust, ownership is affine: values can be used at most once, but you can also forget about them and the compiler will silently insert a Drop call. In Concrete, owned values must be consumed exactly once. If you forget to clean up a resource, the program does not compile. Cleanup is explicit with `destroy` and `defer`. This is stricter than Rust and more annoying to write, but it means the compiler can reason about resource lifetimes completely — there is no invisible cleanup code executing behind your back.
 
-These are not lints. They are structured facts derived from the same semantic analysis that type-checks the code. Same code, same report, every time.
+**Capabilities replace the ambient authority model.** This is the big one. In every mainstream systems language, any function can do anything the process is allowed to do. A function with no special annotations can open files, make network connections, allocate unbounded memory, and call into C. You find out what a function actually does by reading its implementation, or by trusting its documentation.
 
-Here is what the proof report actually looks like on the JSON parser before any changes:
+In Concrete, every function declares what it is allowed to do:
+
+```
+fn sha256(data: &Bytes) with(Alloc) -> String { ... }
+fn serve(port: u16) with(Network, Alloc, Console) -> Int { ... }
+fn allow_command(cmd: Command, policy: Policy) -> Decision { ... }
+```
+
+`sha256` can allocate but provably cannot touch the filesystem or network. `serve` can use the network, allocate, and write to the console, but cannot read files. `allow_command` has no capability annotation at all — it is pure. The compiler enforces this: a function can only call functions whose capabilities are a subset of its own. No exceptions.
+
+There are nine capabilities: `File`, `Network`, `Clock`, `Env`, `Random`, `Process`, `Console`, `Alloc`, and `Unsafe`. If a function does not declare one, it cannot transitively reach any function that uses it. This is not a convention — it is the type system.
+
+**Trust is split three ways.** Rust has one keyword for everything the compiler cannot check: `unsafe`. In Concrete, that splits into three distinct mechanisms:
+
+- **Capabilities** (`with(File, Network)`) — semantic effects visible to callers. "This function does I/O." In the function signature.
+- **`trusted`** — containment of pointer-level tricks behind a safe API. Permits pointer arithmetic, raw dereference, raw assignment. Does NOT permit FFI, does NOT suppress capabilities, does NOT relax linearity.
+- **`with(Unsafe)`** — authority to cross foreign boundaries. FFI, transmute. Required even inside `trusted` code.
+
+When you see `trusted fn load_policy(path: &String) with(File, Alloc)`, you know: it does pointer work internally, it reads files and allocates, it cannot touch the network. In Rust you would see `unsafe` and have to read the body to learn any of that.
+
+**The compiler is written in Lean 4.** Not because I wanted a proof assistant but because Lean is a good language. But it created a structural opportunity: every Concrete program becomes a Lean data structure (Core IR) during compilation. That same data structure is what Lean's theorem prover can reason about. This means the path from "systems code that runs on hardware" to "theorem about that code's behavior" goes through one codebase, not two separate tools. We have 17 proven theorems over a pure Core fragment today. Narrow, but the architecture is designed to grow.
+
+**No hidden behavior.** No implicit destructors at scope exit. No exception unwinding. No operator overloading. No closures. No trait objects. No Deref coercions. No macro system. What you read is what executes. This makes the language less convenient than Rust in many ways, and I think that is the right trade for the domain Concrete targets: firmware, security boundaries, cryptographic policy, safety-critical components, and anything that needs to be small, explicit, and auditable.
+
+## The compiler as an oracle
+
+All of these design choices produce the same structural consequence: the compiler knows a great deal about what every function in your program does, and it knows it from the type system, not from heuristics.
+
+Most compilers throw this knowledge away after producing a binary. Concrete keeps it and exposes it. The compiler has eight report modes:
+
+- `--report proof` — which functions are pure enough to formally prove (no capabilities, not trusted, no extern calls)
+- `--report authority` — for each capability, which functions require it and through which transitive call chain
+- `--report alloc` — where allocation, cleanup, and defer happen
+- `--report unsafe` — trust boundaries, extern functions, unsafe crossings
+- `--report caps` — per-function capability sets
+- `--report layout` — struct sizes, alignment, field offsets
+- `--report interface` — public API surface
+- `--report mono` — what monomorphized generic code exists
+
+These are not lints or warnings. They are structured facts derived from the same semantic analysis that type-checks the code. Same code, same report, every time. Deterministic.
+
+Here is what the proof report actually looks like on our JSON parser:
 
 ```
 === Proof Eligibility Report ===
@@ -72,29 +111,35 @@ module Parser:
 Totals: 27 functions, 14 eligible for ProofCore, 13 excluded
 ```
 
-Every function, a verdict, and a reason. The agent does not need to guess what "proof-eligible" means or parse ambiguous output. It reads the totals line, tries a refactoring, reads it again.
+Every function, a verdict, and a reason. And here is the authority report showing the transitive call chains:
+
+```
+capability Alloc (13 functions):
+  pub store  <- store -> vec_push
+      parse_string  <- parse_string -> store
+  pub parse_value  <- parse_value -> parse_string
+      parse_array  <- parse_array -> vec_push
+      parse_object  <- parse_object -> vec_push
+      parse_kv  <- parse_kv -> parse_string
+```
+
+`parse_value` needs Alloc because it calls `parse_string`, which calls `store`, which calls `vec_push`. The compiler does not just say "this function allocates." It tells you the full path. A human reviewer reads this and knows exactly which dependency to cut. An agent reads this and has a target.
 
 ## The experiment
 
-I took Concrete's JSON parser, a 719-line recursive-descent parser that handles objects, arrays, strings, numbers, booleans, and null. Real code that has been pressure-tested against real inputs. The kind of program you would actually write.
+I pointed an AI agent at Concrete's JSON parser — 719 lines, recursive-descent, handles the full JSON spec minus floats and unicode escapes. Real code that has been pressure-tested. The agent's only tools were the compiler's reports and the ability to edit code and run the program.
 
-The starting point:
+Starting point: **14/27 functions proof-eligible (51.9%)**.
 
-```
---report proof: 14/27 functions proof-eligible (51.9%)
-```
+The question: can the agent, guided only by structured compiler reports, systematically improve this program?
 
-14 pure functions (constructors, character checks, whitespace skipping, keyword matching, number parsing), 13 that require `Alloc` or `Console` because they build data structures or print output.
-
-The question I wanted to answer: can an agent, using only the compiler's structured reports, systematically improve this program along axes the compiler can see?
-
-## Round 1: extracting pure logic
+### Round 1: extracting pure logic
 
 The agent read the proof report and noticed that several excluded functions had pure decision logic buried inside them.
 
 `parse_string` handles escape sequences. The mapping from `\n` to character code 10, `\"` to 34, `\\` to 92, and so on is pure decision logic. It does not allocate. It does not do I/O. But it was inlined inside an allocating function, so the compiler could not see it as a separate proof target.
 
-The agent extracted it:
+The agent extracted it into its own function:
 
 ```
 pub fn map_escape(esc: i32) -> i32 {
@@ -110,21 +155,23 @@ pub fn map_escape(esc: i32) -> i32 {
 }
 ```
 
-Same pattern for character classification in `parse_value` (is this character the start of a string, number, array, or object?), value comparison in the test harness (does this tag match? does this tag-and-data match?), and trailing-content validation in `parse_json`.
+Same pattern for character classification in `parse_value` ("is this character the start of a string, number, array, or object?"), value comparison in the test harness, and trailing-content validation in `parse_json`.
 
-After each extraction, the loop was:
+The loop after each extraction was simple:
 
 1. Run `--report proof`. Did the count go up?
 2. Run the program. Does it still pass?
 3. Yes to both? Keep the change.
 
-After this round: **19/32 proof-eligible (59.4%)**. Five new pure functions, all extracted from effectful code without changing behavior. The effectful functions got thinner. More logic lives in the provable subset.
+After this round: **19/32 proof-eligible (59.4%)**. Five new pure functions, all extracted from effectful code without changing behavior.
 
-## Round 2: eliminating unnecessary allocation
+Here is what matters: the agent did not need to understand what the JSON parser does. It did not need to know what JSON is. It read a structured report, identified functions excluded for a specific reason, found pure logic mixed with effectful logic inside those functions, and separated them. The report was the guide. The compiler confirmed the result.
+
+### Round 2: eliminating unnecessary allocation
 
 Then the agent looked at `--report alloc` and found something interesting.
 
-`parse_value` is the recursive core of the parser. Every JSON value passes through it. And every call was heap-allocating three strings:
+`parse_value` is the recursive core of the parser. Every JSON value passes through it. And every call was heap-allocating three strings just to check keywords:
 
 ```
 let kw_true: String = "true";
@@ -138,9 +185,9 @@ defer drop_string(kw_false);
 // ...same for "null"
 ```
 
-Three malloc/free pairs per call to `parse_value`, just to compare characters. On deeply nested JSON, `parse_value` is recursive. An object like `{"a": {"b": {"c": true}}}` calls it four times. That is twelve unnecessary heap allocations for one small document. On a large JSON file with thousands of values, this adds up to thousands of wasted malloc/free cycles.
+Three malloc/free pairs per call to `parse_value`, just to compare a handful of characters. On deeply nested JSON, `parse_value` is recursive. An object like `{"a": {"b": {"c": true}}}` calls it four times — twelve unnecessary heap allocations for one small document. On a large JSON file with thousands of values, this is thousands of wasted malloc/free cycles.
 
-The fix: match keywords by comparing characters directly, no heap allocation needed.
+The fix was obvious once the report pointed it out: match keywords by comparing characters directly, no heap allocation needed:
 
 ```
 pub fn match_true(s: &String, pos: i32) -> bool {
@@ -153,74 +200,71 @@ pub fn match_true(s: &String, pos: i32) -> bool {
 }
 ```
 
-After this change, `parse_value` disappeared from the alloc report entirely. The agent checked:
+After this change, `parse_value` disappeared from the alloc report entirely.
 
-1. `--report alloc`: `parse_value` gone. Three fewer defer cleanup sites across the program.
-2. `--report proof`: count went up again (the new match functions are pure).
-3. Run the program: still passes.
+Final result: **22/35 proof-eligible (62.9%)**, and `parse_value` no longer allocates just to check keywords.
 
-Final result: **22/35 proof-eligible (62.9%)**, zero unnecessary allocations in the hot path.
+Here is the part I did not expect: both improvements came from the same refactoring. Extracting pure logic and eliminating unnecessary allocation turned out to be the same move. The allocation-free keyword matchers are also pure functions, so they show up in the proof report too. Better architecture and better performance, confirmed by two different reports, from one structural change.
 
-The thing I did not expect: both improvements came from the same refactoring. Extracting pure logic and eliminating unnecessary allocation turned out to be the same move. The allocation-free keyword matchers are also pure functions, so they show up in the proof report too. Better architecture and better performance, confirmed by two different reports, from one structural change. That is not a coincidence. Functions that do less tend to be both faster and more provable.
+That is not a coincidence. Functions that do less tend to be both faster and more provable. The reports made this visible.
 
-## Why this is hard in other languages
+## Why this does not work in other languages
 
 In Rust, finding unnecessary allocations means profiling. You run benchmarks, fire up a heap profiler, look at flamegraphs, try to figure out which allocations are incidental versus essential, refactor, re-profile, and hope the numbers improved. The compiler itself tells you nothing about allocation patterns. It says pass or fail, and that is it.
 
-An AI agent doing this in Rust would have to:
-- Generate benchmark code
-- Run benchmarks (noisy, depends on system load, warm-up, measurement method)
-- Parse profiler output (tool-specific, often visual)
-- Guess which allocations are unnecessary based on heuristics
-- Refactor and re-benchmark
-- Hope the benchmark noise did not mask the improvement or create a false positive
+An AI agent doing this in Rust would have to generate benchmark code, run benchmarks (noisy, depends on system load), parse profiler output (tool-specific, often visual), guess which allocations are unnecessary, refactor, re-benchmark, and hope the noise did not mask the signal.
 
-In Concrete, the agent:
-- Read `--report alloc`. Saw three `defer drop_string(...)` sites in `parse_value`.
-- Read `--report authority`. Saw `parse_value` needs `Alloc` partly because of keyword strings.
-- Replaced keyword matching with allocation-free character comparisons.
-- Read `--report alloc` again. `parse_value` gone from the report.
-- Done.
+In Concrete, the agent read `--report alloc`, saw three cleanup sites in `parse_value`, read `--report authority` to understand the call chain, replaced the allocations with direct character comparisons, and confirmed with `--report alloc` that `parse_value` disappeared from the report. Done. No profiler. No benchmark noise. Deterministic signal.
 
-No profiler. No benchmark noise. The signal is deterministic: same code, same report. The compiler did not just confirm the program was correct. It told the agent where the allocation waste was and confirmed it was eliminated.
+But the deeper point is not that Concrete's tooling is better for this task. It is that Rust's compiler *cannot* answer these questions even in principle. Rust does not track allocation as a semantic property. It has no capability system. It does not distinguish between "this function allocates because it needs to" and "this function allocates incidentally because of a convenience pattern." The information does not exist in the compiler's model. You cannot report what you do not track.
+
+This is a language design question, not a tooling question. You cannot bolt this onto an existing language after the fact. The tracking has to be in the type system and the function signatures. If `with(Alloc)` is not in the language, the compiler cannot compute the transitive authority chain for allocation. If capabilities are not in function signatures, the compiler cannot determine which functions are pure. The reports exist because the language was designed to make them possible.
 
 ## The feedback signal problem
 
-This gets at something fundamental about automated code optimization.
+Andrej Karpathy has been talking about "autoresearch": automated loops where an agent tries changes and uses some signal to decide whether to keep them. The bottleneck is always the fitness function.
 
-Andrej Karpathy has been talking about "autoresearch": automated loops where an agent tries changes and uses some signal to decide whether to keep them. The bottleneck is always the fitness function. If your signal is noisy, the loop does not converge reliably. If your signal is expensive to compute, the loop is slow. If your signal is ambiguous, the agent makes wrong decisions.
+Benchmark numbers are noisy. A 2% improvement might be measurement error. A 5% regression might be system load. Test suites are binary — pass or fail, no gradient. Static analysis tools produce warnings that may or may not matter. None of these give an agent a clean signal to optimize against.
 
-Benchmark numbers are noisy. A 2% improvement might be measurement error. A 5% regression might be system load. You need statistical rigor, multiple runs, warm-up periods, and even then the signal is probabilistic.
+Compiler reports are deterministic. "Is `parse_value` in the alloc report?" has exactly one answer. "How many functions are proof-eligible?" is a number that does not change between runs. "What is the transitive authority chain for this capability?" is a structured fact the agent can parse and reason about. These are not approximations. They are exact properties of the program's semantic structure.
 
-Compiler reports are deterministic. "Is `parse_value` in the alloc report?" is a yes/no question with exactly one answer. "How many functions are proof-eligible?" is a number that does not change between runs. "What is the transitive authority chain for this capability?" is a structured fact that the agent can parse and reason about.
+This turns program optimization into a search problem with a reliable fitness function. That is what makes it tractable for automated agents.
 
-This turns one class of program optimization into a search problem with a reliable fitness function. That is what makes it tractable for automated agents.
+## The research directions, and why they all become fitness functions
 
-## What the reports can optimize
+The experiment used three reports. But we have been developing research directions for Concrete that each add new axes:
 
-We used three reports. But the same loop works for every report Concrete produces:
+**Authority budgets.** Capabilities today are per-function. Authority budgets extend them to modules and packages: "this module may only use `Alloc`; anything that transitively reaches `Network` is a compile error." At the package level: "dependency `json_parser` may only use `Alloc`." If the next release adds logging, your build breaks. The transitive capability set is already computed; budget checking is set containment. This is the supply-chain security feature — you do not need to read 50,000 lines of dependency code to know it cannot phone home. For an agent: automatically restructure code until a module's capability set fits its declared budget.
 
-**Authority narrowing.** `--report authority` shows which functions need which capabilities and why. An agent can try to restructure code so a function no longer transitively reaches `Network`. If the authority report changes, it worked. "This function only needs File because of one logging call; restructure so the core logic becomes pure" is a well-defined optimization target.
+**Allocation budgets.** `with(Alloc)` is currently binary. The proposal classifies functions as NoAlloc, Bounded (allocates but provably bounded), or Unbounded. The compiler walks the call graph to classify. In safety-critical code — medical devices, avionics, industrial control — you often need to prove that a function cannot allocate unboundedly. Today that is a manual audit. With allocation budgets, the compiler classifies it. For an agent: systematically push functions from Unbounded to Bounded to NoAlloc, with the compiler confirming each step.
 
-**Proof surface expansion.** `--report proof` shows which functions are pure enough to prove. An agent can systematically extract pure computation from effectful functions, growing the provable subset. We went from 51.9% to 62.9% in the JSON parser. The same technique works anywhere pure logic is mixed with allocation or I/O.
+**Execution cost tracking.** Structural classification of functions: does it loop? Is the loop bounded? Is it recursive? What is the max static call depth? Concrete is unusually tractable for this because there is no dynamic dispatch, no closures, no hidden allocation, and the SSA CFG is clean. For bounded functions, you can compute abstract instruction counts. Combined with allocation budgets: "this function runs in bounded time with bounded allocation" is a statement you can make to a safety certifier. For an agent: identify unbounded loops and try to make them bounded, with the compiler verifying the classification changed.
 
-**Trust surface reduction.** `--report unsafe` shows where trust boundaries, extern functions, and unsafe crossings are. An agent can try to reduce the number of trusted functions or move unsafe operations behind narrower interfaces. The report confirms whether the trust surface shrank.
+**Semantic diff and trust drift.** Instead of diffing source text between versions, diff the semantic facts. Did any function gain a new capability? Did a new `trusted` boundary appear? Did a function drop out of the proof-eligible set? Did allocation behavior change? The compiler already computes all of these; semantic diff is structured comparison of two report outputs. For CI: not just "do the tests pass?" but "did this PR grow the trust surface?" For an agent: flag and fix regressions in trust properties before they reach code review.
 
-**Allocation minimization.** `--report alloc` shows where allocation and cleanup happen. An agent can try to eliminate allocation sites, replace dynamic allocation with stack allocation, or reduce the number of cleanup paths. The report confirms the change.
+**Proof addon architecture.** The compiler produces stable artifacts (`ValidatedCore`, `ProofCore`). Proof tooling — SMT solvers, symbolic execution, Lean export — is a separate consumer, not fused into compilation. Proof failure is not compile failure. You can ship code that compiles and incrementally expand proof coverage. `ProofCore` is the pure subset: functions with no capabilities, not trusted, no extern calls. The autoresearch experiment (extracting pure logic to grow ProofCore) is exactly the workflow this architecture enables.
 
-Each report is a different optimization axis, and they compose. An agent that simultaneously pushes for fewer allocations, smaller authority sets, and more provable functions, while the compiler verifies that no refactoring accidentally grew the trust surface, is doing something no other tool can offer today.
+Each of these was designed for human consumption. Every single one also produces a fitness function an agent can optimize against. That is not a coincidence. It is the same structural point: if the compiler can state a fact clearly enough for a human to act on, it is clear enough for an agent to act on.
 
-## What I think this means
+## Auditability and optimizability are the same thing
 
 I did not design the report system for AI agents. I designed it for human auditors who need to understand what a program does without reading every line. I wanted a security reviewer to be able to ask "what authority does this module have?" and get an answer from the compiler, not from documentation that might be stale.
 
-But it turns out that "structured, deterministic facts about program properties" is exactly what automated agents need. A human auditor and an AI agent want the same thing: a reliable answer to "what is true about this program?" The difference is that the agent can run the loop thousands of times.
+But it turns out that auditability and machine optimization are the same property viewed from two angles. The properties that make a program auditable — explicit capabilities, visible trust boundaries, trackable allocation — are the same properties that give an agent a reliable fitness function. Making the language honest about what code does, for the benefit of human reviewers, accidentally made it optimizable by machines.
 
-I looked at what else exists. SPARK/Ada has proof obligations but reports on correctness, not authority or allocation structure. Rust has external tools like Miri and cargo-geiger, but those are lints, not compiler-integrated semantic facts, and Rust has no capability system. Koka tracks effects in types but has no report infrastructure that summarizes effect usage across a whole program. F* and Dafny prove deep properties but do not produce structured reports about systems-level concerns like allocation or FFI boundaries. Each piece exists somewhere. I have not found the combination in one system: capabilities, trust, and allocation as compiler-tracked properties, structured reports that expose them as machine-readable facts, and a proof-eligible subset that grows as you extract pure logic, all from the same compiler that type-checks the code.
+An auditable program is one where the compiler can state facts about behavior without running the code. An optimizable program is one where the compiler can confirm that a change improved some property without running benchmarks. Those are the same requirement. If the compiler can say "this function needs Network because of this call chain," a human can audit it and an agent can try to eliminate it. Same fact, two consumers.
 
-This changes what I think about the research directions we have been working on. Authority budgets, allocation budgets, execution cost tracking, semantic diff — I designed all of these for human consumption. Every single one of them also produces a fitness function an agent can optimize against. The JSON parser was one program. Concrete's MAL interpreter has 60 functions with 24 excluded from ProofCore. The same loop should work there, and on every program the compiler can report on.
+I did not think about AI agents when I designed the capability system. I did not think about autoresearch loops when I built the report modes. I was thinking about a human reviewing a firmware update tool and wanting to know "can this function access the network?" The fact that the same answer is useful to an automated optimizer points at something deeper about what compilers should do.
 
-The compiler stops being a gatekeeper that says pass/fail. It becomes an oracle that says here is what is true about your program. That is the primitive everything else builds on.
+## The bet
+
+The JSON parser was one program. Concrete's MAL interpreter has 60 functions with 24 excluded from ProofCore. The same loop should work there, and on every program the compiler can report on. The technique generalizes because the reports generalize.
+
+The vision is a compiler that participates in the development loop as something more than a gatekeeper. Today most compilers say pass or fail. With structured reports, the compiler says here is what is true about your program. With authority budgets, it says here is what you promised would be true, and here is where reality diverges. With semantic diff, it says here is what changed about your program's trust properties since the last version. Each layer gives both humans and agents more to work with, and each layer compounds with the others.
+
+I think we are at the beginning of a different relationship between programmers, compilers, and automated agents. The compiler becomes an oracle — not just a checker, but a source of structured knowledge about program behavior. The agent becomes a tireless optimizer that tries thousands of refactorings and keeps only the ones that move the oracle's answers in the right direction. The programmer sets the goals — which properties matter, what budgets to enforce, what the proof targets are — and reviews the results.
+
+That is the bet behind Concrete. Not just a safer language. A language the compiler can explain, and that machines can improve, because it was designed to be honest about what code does.
 
 ---
 
