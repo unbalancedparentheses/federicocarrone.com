@@ -161,6 +161,8 @@ After this change, `parse_value` disappeared from the alloc report entirely. The
 
 Final result: **22/35 proof-eligible (62.9%)**, zero unnecessary allocations in the hot path.
 
+The thing I did not expect: both improvements came from the same refactoring. Extracting pure logic and eliminating unnecessary allocation turned out to be the same move. The allocation-free keyword matchers are also pure functions, so they show up in the proof report too. Better architecture and better performance, confirmed by two different reports, from one structural change. That is not a coincidence. Functions that do less tend to be both faster and more provable.
+
 ## Why this is hard in other languages
 
 In Rust, finding unnecessary allocations means profiling. You run benchmarks, fire up a heap profiler, look at flamegraphs, try to figure out which allocations are incidental versus essential, refactor, re-profile, and hope the numbers improved. The compiler itself tells you nothing about allocation patterns. It says pass or fail, and that is it.
@@ -208,31 +210,17 @@ We used three reports. But the same loop works for every report Concrete produce
 
 Each report is a different optimization axis, and they compose. An agent that simultaneously pushes for fewer allocations, smaller authority sets, and more provable functions, while the compiler verifies that no refactoring accidentally grew the trust surface, is doing something no other tool can offer today.
 
-## Why no other language has this
-
-I looked at what else exists.
-
-SPARK/Ada is the closest. It has proof obligations and can verify absence of runtime errors and bounded resource usage. But its reports are about correctness, not about authority or allocation structure. And the tooling is not designed for the kind of iterative agent loop we ran.
-
-Rust has external tools like Miri and cargo-geiger that analyze unsafe usage. But these are lints, not compiler-integrated semantic facts. Clippy can warn about unnecessary allocations but cannot tell you the transitive authority chain that explains why a function allocates. And Rust has no capability system at all. You cannot ask "which functions can do network I/O?"
-
-Effect systems in languages like Koka track effects in types, which is close to capabilities. But there is no report infrastructure. You can see effects in the type signature, but you cannot ask the compiler for a structured summary of all effect usage across the whole program and diff it between versions.
-
-Verification languages like F* and Dafny can prove deep properties. But they do not produce structured reports about systems-level concerns like allocation, FFI boundaries, or capability sets.
-
-The thing that seems unique to Concrete is the combination: capabilities, trust, and allocation as compiler-tracked properties, plus structured reports that expose those properties as machine-readable facts, plus a proof-eligible subset that grows as you extract pure logic, all from the same compiler that type-checks the code. Each piece exists somewhere. I have not found all four in one system.
-
 ## What I think this means
 
 I did not design the report system for AI agents. I designed it for human auditors who need to understand what a program does without reading every line. I wanted a security reviewer to be able to ask "what authority does this module have?" and get an answer from the compiler, not from documentation that might be stale.
 
 But it turns out that "structured, deterministic facts about program properties" is exactly what automated agents need. A human auditor and an AI agent want the same thing: a reliable answer to "what is true about this program?" The difference is that the agent can run the loop thousands of times.
 
-This changes what I think about the research directions we have been working on for Concrete. Authority budgets (enforceable capability constraints at module scope), allocation budgets (NoAlloc/Bounded/Unbounded classification), execution cost tracking (bounded vs unbounded loops), semantic diff (diffing trust properties across versions) were all designed for human consumption. Every single one of them also produces a fitness function an agent can optimize against.
+I looked at what else exists. SPARK/Ada has proof obligations but reports on correctness, not authority or allocation structure. Rust has external tools like Miri and cargo-geiger, but those are lints, not compiler-integrated semantic facts, and Rust has no capability system. Koka tracks effects in types but has no report infrastructure that summarizes effect usage across a whole program. F* and Dafny prove deep properties but do not produce structured reports about systems-level concerns like allocation or FFI boundaries. Each piece exists somewhere. I have not found the combination in one system: capabilities, trust, and allocation as compiler-tracked properties, structured reports that expose them as machine-readable facts, and a proof-eligible subset that grows as you extract pure logic, all from the same compiler that type-checks the code.
 
-Authority budgets plus an agent: automatically restructure code until a module's capability set fits its budget. Allocation budgets plus an agent: automatically push functions from Unbounded to Bounded to NoAlloc. Semantic diff plus an agent: automatically flag and fix regressions in trust properties before they reach code review.
+This changes what I think about the research directions we have been working on. Authority budgets, allocation budgets, execution cost tracking, semantic diff — I designed all of these for human consumption. Every single one of them also produces a fitness function an agent can optimize against. The JSON parser was one program. Concrete's MAL interpreter has 60 functions with 24 excluded from ProofCore. The same loop should work there, and on every program the compiler can report on.
 
-The compiler stops being a gatekeeper that says pass/fail and starts being an oracle that says here is what is true about your program. That is the primitive everything else builds on.
+The compiler stops being a gatekeeper that says pass/fail. It becomes an oracle that says here is what is true about your program. That is the primitive everything else builds on.
 
 ---
 

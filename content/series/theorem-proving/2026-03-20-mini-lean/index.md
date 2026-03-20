@@ -221,7 +221,7 @@ This exercise shows what theorem provers are at the kernel level, and what the l
 
 Lean, at its core, works exactly like this mini-Lean. Small trusted kernel, untrusted proof code on top, type checker enforcing the boundary. The difference is scale and scope: Lean's kernel handles dependent types, universe polymorphism, and inductive types. The mini-Lean handles Peano arithmetic. But the architecture is the same.
 
-Lean's 200,000+ verified mathematical declarations all reduce to checks against a kernel of a few thousand lines of C++.
+Lean's large verified mathematical library all reduces to checks against a kernel of a few thousand lines of C++.
 
 ### What Lean Adds on Top
 
@@ -233,7 +233,7 @@ Lean's 200,000+ verified mathematical declarations all reduce to checks against 
 | **Automation** | None | Decision procedures, simplifier, custom tactics |
 | **Error messages** | Generic type mismatch | Proof state: goals, hypotheses, context |
 | **Expressiveness** | Natural numbers, equality | Arbitrary mathematics |
-| **Library** | None | mathlib (200,000+ declarations) |
+| **Library** | None | mathlib (large standard library) |
 | **Tooling** | Julia REPL | VS Code, LSP, widgets, documentation |
 
 The automation layer is the biggest gap. Tactics let you work at the level of mathematical reasoning instead of mechanical axiom chaining. `by omega` replaces twenty lines of manual unrolling. `simp [lemma1, lemma2]` replaces long chains of rewrites. Custom tactics let library authors package proof strategies so users don't have to reinvent them.
