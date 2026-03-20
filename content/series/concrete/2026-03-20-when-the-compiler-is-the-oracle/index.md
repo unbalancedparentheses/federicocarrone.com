@@ -15,7 +15,9 @@ header_image_alt = "A blacksmith and his family gathered around a glowing piece 
 
 I have been building [Concrete](https://github.com/unbalancedparentheses/concrete2) for a while now. Something happened this week that I did not plan for, and it may end up mattering more than the things I set out to build on purpose.
 
-I let an AI agent improve a Concrete program using only the compiler's reports as feedback. No profiler. No benchmarks. The agent read what the compiler knew about the program, tried refactorings, checked if the compiler's answers improved, and kept or reverted. It worked better than I expected. The compiler had made the search space clean enough that the agent did not need to grope around. To explain why, I need to start with what Concrete is and what makes it different.
+I let an AI agent improve a Concrete program using only the compiler's reports as feedback. No profiler. No benchmarks. The agent read what the compiler knew about the program, tried refactorings, checked if the compiler's answers improved, and kept or reverted. It worked better than I expected. The compiler had made the search space clean enough that the agent did not have to wander through benchmark fog.
+
+That is not just an AI trick. It points at why Concrete is useful in the first place. A language that makes authority, allocation, trust boundaries, and proof surface explicit is easier to audit, easier to optimize, and easier to automate against. You do not have to reconstruct the truth from profiler traces, stale docs, and reviewer intuition. The compiler can tell you what is true about the program, and that changes how you build systems software. To explain why, I need to start with what Concrete is and what makes it different.
 
 <!-- more -->
 
@@ -53,7 +55,9 @@ When you see `trusted fn load_policy(path: &String) with(File, Alloc)`, you know
 
 **No hidden behavior.** No implicit destructors at scope exit. No exception unwinding. No operator overloading. No closures. No trait objects. No Deref coercions. No macro system. The code you read is the code that executes. This makes the language less convenient than Rust in many ways, and I think that is the right trade for the domain Concrete targets: firmware, security boundaries, cryptographic policy, and safety-critical components.
 
-Rust is excellent at enforcing safety properties. Concrete is better at making the compiler's knowledge explicit enough that a human or an agent can optimize against it.
+Rust is excellent at enforcing safety properties. Concrete is better at turning the compiler into an instrument panel instead of a check-engine light.
+
+That is the practical claim behind the language. If you are building firmware, security-sensitive infrastructure, cryptographic software, or anything else where hidden behavior is expensive, Concrete gives you a compiler that can answer higher-level questions directly: which functions can allocate, which modules gained authority, which code is pure enough to prove, which trust boundaries moved. In most languages, you piece those answers together from code review, profiling, documentation, and static-analysis tools that only partially agree. In Concrete, they come from the language semantics themselves.
 
 ## The compiler as an oracle
 
@@ -201,7 +205,7 @@ After this change, `parse_value` dropped out of the alloc report.
 
 Final result: **22/35 proof-eligible (62.9%)**, and `parse_value` no longer allocates to check keywords.
 
-That was the point where this stopped feeling like a cute demo.
+That was the point where this stopped feeling like a parlor trick.
 
 ## Doing less is doing more
 
@@ -217,7 +221,7 @@ An agent optimizing for any one of these axes tends to improve the others. That 
 
 ## Why this does not work in other languages
 
-In Rust, finding unnecessary allocations means profiling. You run benchmarks, fire up a heap profiler, look at flamegraphs, try to figure out which allocations are incidental versus essential, refactor, re-profile, and hope the numbers improved. The compiler tells you nothing about allocation patterns. It says pass or fail.
+In Rust, finding unnecessary allocations means profiling. You run benchmarks, fire up a heap profiler, stare at flamegraphs, try to figure out which allocations are incidental versus essential, refactor, re-profile, and hope the numbers improved. The compiler tells you nothing about allocation patterns. It says pass or fail.
 
 An AI agent doing this in Rust would have to generate benchmark code, run benchmarks (noisy, depends on system load), parse profiler output (tool-specific, often visual), guess which allocations are unnecessary, refactor, re-benchmark, and hope the noise did not mask the signal.
 
@@ -231,7 +235,7 @@ This is a language design question. You cannot bolt this onto an existing langua
 
 Andrej Karpathy has been talking about "autoresearch": automated loops where an agent tries changes and uses some signal to decide whether to keep them. The bottleneck is always the fitness function.
 
-Benchmark numbers are noisy. A 2% improvement might be measurement error. A 5% regression might be system load. Test suites are binary: pass or fail, no gradient. Static analysis tools produce warnings that may or may not matter. None of these give an agent a clean signal to optimize against.
+Benchmark numbers are noisy. A 2% improvement might be measurement error. A 5% regression might be system load. Test suites are binary: pass or fail, no gradient. Static analysis tools produce warnings that may or may not matter. None of these give an agent a clean signal to optimize against. Most of the time you are navigating by weather.
 
 Compiler reports are deterministic. "Is `parse_value` in the alloc report?" has one answer. "How many functions are proof-eligible?" is a number that does not change between runs. "The transitive authority chain for this capability" is a structured fact the agent can parse and reason about. These are exact properties of the program's semantic structure.
 
@@ -294,6 +298,6 @@ The JSON parser was one program. Concrete's MAL interpreter has 60 functions wit
 
 The vision is a compiler that participates in the development loop as more than a gatekeeper. Most compilers say pass or fail. With structured reports, the compiler says what is true about your program. With authority budgets, it says what you promised would be true, and where reality diverges. With semantic diff, it says what changed about your program's trust properties since the last version. Each layer gives both humans and agents more to work with, and each layer compounds with the others.
 
-The compiler becomes an oracle: a source of structured knowledge about program behavior. The agent becomes an optimizer that tries thousands of refactorings and keeps the ones that move those answers in the right direction. The programmer sets the goals, picks which properties matter and what budgets to enforce, and reviews the results.
+The compiler becomes an oracle: a source of structured knowledge about program behavior. The agent becomes an optimizer that tries thousands of refactorings and keeps the ones that move those answers in the right direction. The programmer sets the goals, picks which properties matter and what budgets to enforce, and reviews the results. The payoff is not abstract elegance. It is tighter audits, clearer security boundaries, less performance guesswork, and a development loop where both humans and machines are steering from the same map.
 
 That is the bet behind Concrete. A language the compiler can explain, and that machines can improve, because it was designed to be honest about what code does.
