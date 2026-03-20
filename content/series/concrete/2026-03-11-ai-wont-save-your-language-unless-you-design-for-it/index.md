@@ -13,6 +13,9 @@ header_image_caption = "<em>Rain, Steam and Speed</em>, J. M. W. Turner, 1844"
 header_image_alt = "A locomotive emerging from golden rain and mist on a railway bridge, the landscape dissolving into light and atmosphere"
 +++
 
+> Series note: this article assumes the basic Concrete frame is already in place and asks a narrower question about AI-era language adoption.
+> For the series foundation, read [Why Concrete Exists](/series/concrete/the-concrete-programming-language-systems-programming-for-formal-reasoning/). For the main Rust comparison, read [The Rust Effects Debate and Concrete's Case for a Smaller Language](/series/concrete/rusts-grand-vision-and-concretes-answer/).
+
 Edgar Luque recently wrote about how [AI creates a new adoption barrier for programming languages](https://edgl.dev/blog/ai-language-adoption/). His claim is that AI coding assistants need training data, training data only exists for popular languages, and so new languages get bad AI support, which prevents adoption, which in turn prevents training data from accumulating. A self-reinforcing loop that locks in whatever is already dominant.
 
 If you are building a new general-purpose language that competes with Python, Go, or Rust on roughly the same terms, Luque's analysis is devastating. What makes it worse than previous adoption barriers is that you cannot community-effort your way out of it. The AI training pipelines belong to a handful of companies, and those companies will always prioritize the languages where the most data already exists.

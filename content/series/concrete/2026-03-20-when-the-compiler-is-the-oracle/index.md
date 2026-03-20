@@ -13,6 +13,9 @@ header_image_caption = "<em>An Iron Forge</em>, Joseph Wright of Derby, 1772"
 header_image_alt = "A blacksmith and his family gathered around a glowing piece of iron on an anvil, the forge light illuminating their faces in deep shadow"
 +++
 
+> Series note: this is the most practical entry point in the Concrete series.
+> If you want the shorter manifesto first, read [Why Concrete Exists](/series/concrete/the-concrete-programming-language-systems-programming-for-formal-reasoning/). If you want the language reference behind this article, use [Concrete Spec Draft](/concrete/spec/).
+
 I have been building [Concrete](https://github.com/unbalancedparentheses/concrete2) for a while now. Something happened this week that I did not plan for, and it may end up mattering more than the things I set out to build on purpose.
 
 I let an AI agent improve a Concrete program using only the compiler's reports as feedback. No profiler. No benchmarks. The agent read what the compiler knew about the program, tried refactorings, checked if the compiler's answers improved, and kept or reverted. It worked better than I expected. The compiler had made the search space clean enough that the agent did not have to wander through benchmark fog.
