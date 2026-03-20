@@ -20,7 +20,7 @@ URL: https://federicocarrone.com/series/concrete/when-the-compiler-is-the-oracle
 
 I have been building [Concrete](https://github.com/unbalancedparentheses/concrete2) for a while now. Something happened this week that I did not plan for, and it may end up mattering more than the things I set out to build explicitly.
 
-I let an AI agent improve a Concrete program using only the compiler's reports as feedback. No profiler. No benchmarks. The agent read what the compiler knew about the program, tried refactorings, checked if the compiler's answers improved, and kept or reverted. It worked better than I expected. To explain why, I need to start with what Concrete is and what makes it different.
+I let an AI agent improve a Concrete program using only the compiler's reports as feedback. No profiler. No benchmarks. The agent read what the compiler knew about the program, tried refactorings, checked if the compiler's answers improved, and kept or reverted. It worked better than I expected. What surprised me was not that it found one cleanup. It was that the compiler had made the search space clean enough that the agent did not need to grope around. To explain why, I need to start with what Concrete is and what makes it different.
 
 <!-- more -->
 
@@ -206,6 +206,8 @@ After this change, `parse_value` disappeared from the alloc report entirely.
 
 Final result: **22/35 proof-eligible (62.9%)**, and `parse_value` no longer allocates just to check keywords.
 
+That was the point where this stopped feeling like a cute demo to me.
+
 ## The surprise: doing less is doing more
 
 Here is the part I did not expect. Both improvements came from the same refactoring. Extracting pure logic and eliminating unnecessary allocation were not two separate optimization passes. They were the same move.
@@ -283,7 +285,7 @@ Each of these was designed for human consumption. Every single one also produces
 
 ## Auditability and optimizability are the same thing
 
-I did not design the report system for AI agents. I designed it for human auditors who need to understand what a program does without reading every line. I wanted a security reviewer to be able to ask "what authority does this module have?" and get an answer from the compiler, not from documentation that might be stale.
+I did not design the report system for AI agents. I designed it for human auditors who need to understand what a program does without reading every line. I wanted a security reviewer to be able to ask "what authority does this module have?" and get an answer from the compiler, not from documentation that might be stale. I built the reports for auditing. I did not expect them to become an interface for optimization.
 
 But it turns out that auditability and machine optimization are the same property viewed from two angles. The properties that make a program auditable — explicit capabilities, visible trust boundaries, trackable allocation — are the same properties that give an agent a reliable fitness function. Making the language honest about what code does, for the benefit of human reviewers, accidentally made it optimizable by machines.
 
