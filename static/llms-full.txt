@@ -3871,7 +3871,7 @@ Concrete's compiler is written in Lean 4. I did not do this because I wanted to 
 
 After parsing and elaboration, every Concrete program becomes Core IR, a small, explicit, fully typed intermediate representation defined as Lean inductive types:
 
-```lean
+```text
 inductive CExpr where
   | intLit (val : Int) (ty : Ty)
   | boolLit (val : Bool)
@@ -3916,7 +3916,7 @@ To get there I need three pieces that do not exist yet.
 
 **Piece 1: formal evaluation semantics for Core.** A Lean definition that says what Core expressions mean:
 
-```lean
+```text
 -- Sketch, not real code yet
 inductive Eval : Env → CExpr → Value → Prop where
   | intLit : Eval env (.intLit n ty) (.int n)
@@ -3930,7 +3930,7 @@ inductive Eval : Env → CExpr → Value → Prop where
 
 **Piece 3: the proof itself.** Once the first two pieces exist, I can state and prove:
 
-```lean
+```text
 theorem reverse_length (xs : List α) :
     length (concreteFn_reverse xs) = length xs := by
   -- proof using Lean's standard list lemmas
@@ -4935,7 +4935,7 @@ The compiler generates calling convention glue and links the symbol. Foreign sig
 
 Concrete now has an explicit FFI/layout surface:
 
-```con
+```text
 #[repr(C)]
 struct Header {
     len: Uint,
@@ -8012,7 +8012,7 @@ identity = Lam("x", A, Var("x"))
 
 In Lean:
 
-```lean
+```text
 theorem identity (A : Prop) : A -> A :=
   fun hA => hA
 ```
@@ -8032,7 +8032,7 @@ proof = Lam("x", A, Lam("y", B, Var("x")))
 
 In Lean:
 
-```lean
+```text
 theorem keep_first (A B : Prop) : A -> B -> A :=
   fun hA _hB => hA
 ```
@@ -8041,7 +8041,7 @@ Ignore the second assumption, return the first. The proof term is identical in s
 
 The same proof as a **tactic proof**:
 
-```lean
+```text
 theorem keep_first_tac (A B : Prop) : A -> B -> A := by
   intro hA
   intro _hB
@@ -8073,7 +8073,7 @@ compose = Lam(
 
 In Lean:
 
-```lean
+```text
 theorem compose (A B C : Prop) : (A -> B) -> (B -> C) -> A -> C :=
   fun hAB hBC hA => hBC (hAB hA)
 ```
@@ -8082,7 +8082,7 @@ Function application in Lean is just juxtaposition: `hAB hA` applies `hAB` to `h
 
 The tactic version:
 
-```lean
+```text
 theorem compose_tac (A B C : Prop) : (A -> B) -> (B -> C) -> A -> C := by
   intro hAB hBC hA
   apply hBC
@@ -8106,7 +8106,7 @@ You proved three theorems in two systems. The logic is the same. The checker is 
 
 The Python prover handles only implication. It cannot talk about equality, numbers, or computation inside types. Lean can.
 
-```lean
+```text
 theorem one_plus_one : 1 + 1 = 2 := by
   rfl
 ```
@@ -8119,7 +8119,7 @@ This is one of the most important ideas in Lean. A lot of proving is not deep re
 
 When `rfl` is not enough, you can rewrite one equality into another.
 
-```lean
+```text
 theorem add_zero_twice (n : Nat) : (n + 0) + 0 = n := by
   rw [Nat.add_zero]
 ```
@@ -8132,7 +8132,7 @@ This is where Lean starts to feel less like programming and more like symbolic t
 
 Repeated rewriting gets tedious. `simp` is Lean's general-purpose simplifier.
 
-```lean
+```text
 theorem add_zero_twice_simp (n : Nat) : (n + 0) + 0 = n := by
   simp
 ```
@@ -8143,7 +8143,7 @@ theorem add_zero_twice_simp (n : Nat) : (n + 0) + 0 = n := by
 
 For properties that hold for all natural numbers, you need induction.
 
-```lean
+```text
 theorem add_zero (n : Nat) : n + 0 = n := by
   induction n with
   | zero =>
@@ -8187,7 +8187,7 @@ Learn Lean by reading goals, not by memorizing tactics.
 
 So when you see:
 
-```lean
+```text
 ⊢ A -> B -> A
 ```
 

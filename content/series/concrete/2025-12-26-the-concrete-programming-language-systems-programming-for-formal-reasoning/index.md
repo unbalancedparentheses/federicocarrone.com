@@ -760,7 +760,7 @@ The compiler generates calling convention glue and links the symbol. Foreign sig
 
 Concrete now has an explicit FFI/layout surface:
 
-```con
+```text
 #[repr(C)]
 struct Header {
     len: Uint,
