@@ -18,7 +18,7 @@ header_image_alt = "A vast imaginary prison interior with towering stone arches,
 
 Yoshua Wuyts recently wrote about his ["grand vision" for Rust](https://blog.yoshuawuyts.com/a-grand-vision-for-rust/), outlining three directions he thinks the language should pursue: effects, stronger substructural types, and refinement types. The [Hacker News thread](https://news.ycombinator.com/item?id=47256376) that followed split predictably: one camp saw a safer, more principled systems language taking shape while the other saw echoes of Scala, C++, and a language that becomes harder to read than the software it is meant to clarify.
 
-Both camps are seeing something real, and I think resolving the tension between them requires something other than adding more features to Rust. That is where [Concrete](https://github.com/unbalancedparentheses/concrete2) comes in.
+Both camps are seeing something real, and I think resolving the tension between them requires something other than adding more features to Rust. That is where [Concrete](https://github.com/lambdaclass/concrete) comes in.
 
 <!-- more -->
 

@@ -16,7 +16,7 @@ header_image_alt = "A blacksmith and his family gathered around a glowing piece 
 > Series note: this is the most practical entry point in the Concrete series.
 > If you want the shorter manifesto first, read [Why Concrete Exists](/series/concrete/the-concrete-programming-language-systems-programming-for-formal-reasoning/). If you want the language reference behind this article, use [Concrete Spec](/series/concrete/spec/).
 
-I have been building [Concrete](https://github.com/unbalancedparentheses/concrete2) for a while now. Something happened this week that I did not plan for, and it may end up mattering more than the things I set out to build on purpose.
+I have been building [Concrete](https://github.com/lambdaclass/concrete) for a while now. Something happened this week that I did not plan for, and it may end up mattering more than the things I set out to build on purpose.
 
 I let an AI agent improve a Concrete program using only the compiler's reports as feedback. No profiler. No benchmarks. The agent read what the compiler knew about the program, tried refactorings, checked if the compiler's answers improved, and kept or reverted. It worked better than I expected. The compiler had made the search space clean enough that the agent did not have to wander through benchmark fog.
 
@@ -54,7 +54,7 @@ There are nine capabilities: `File`, `Network`, `Clock`, `Env`, `Random`, `Proce
 
 When you see `trusted fn load_policy(path: &String) with(File, Alloc)`, you know: it does pointer work internally, it reads files and allocates, it cannot touch the network. In Rust you would see `unsafe` and have to read the body to learn any of that.
 
-**The compiler is written in Lean 4.** I chose Lean because it is a good language, and it created a structural opportunity: every Concrete program becomes a Lean data structure (Core IR) during compilation. That same data structure is what Lean's theorem prover can reason about. The path from "systems code that runs on hardware" to "theorem about that code's behavior" goes through one codebase, not two separate tools. We have 17 proven theorems over a pure Core fragment today. Narrow, but the architecture is designed to grow.
+**The compiler is written in Lean 4.** I chose Lean because it is a good language, and it created a structural opportunity: every Concrete program becomes a Lean data structure (Core IR) during compilation. That same data structure is what Lean's theorem prover can reason about. The path from "systems code that runs on hardware" to "theorem about that code's behavior" goes through one codebase, not two separate tools. We have 17 proven theorems about internal Core invariants today (compiler-level properties, not yet proofs about user programs). Narrow, but the architecture is designed to grow.
 
 **No hidden behavior.** No implicit destructors at scope exit. No exception unwinding. No operator overloading. No closures. No trait objects. No Deref coercions. No macro system. The code you read is the code that executes. This makes the language less convenient than Rust in many ways, and I think that is the right trade for the domain Concrete targets: firmware, security boundaries, cryptographic policy, and safety-critical components.
 

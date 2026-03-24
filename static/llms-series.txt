@@ -158,7 +158,7 @@ URL: https://federicocarrone.com/series/concrete/when-the-compiler-is-the-oracle
 > Series note: this is the most practical entry point in the Concrete series.
 > If you want the shorter manifesto first, read [Why Concrete Exists](/series/concrete/the-concrete-programming-language-systems-programming-for-formal-reasoning/). If you want the language reference behind this article, use [Concrete Spec](/series/concrete/spec/).
 
-I have been building [Concrete](https://github.com/unbalancedparentheses/concrete2) for a while now. Something happened this week that I did not plan for, and it may end up mattering more than the things I set out to build on purpose.
+I have been building [Concrete](https://github.com/lambdaclass/concrete) for a while now. Something happened this week that I did not plan for, and it may end up mattering more than the things I set out to build on purpose.
 
 I let an AI agent improve a Concrete program using only the compiler's reports as feedback. No profiler. No benchmarks. The agent read what the compiler knew about the program, tried refactorings, checked if the compiler's answers improved, and kept or reverted. It worked better than I expected. The compiler had made the search space clean enough that the agent did not have to wander through benchmark fog.
 
@@ -196,7 +196,7 @@ There are nine capabilities: `File`, `Network`, `Clock`, `Env`, `Random`, `Proce
 
 When you see `trusted fn load_policy(path: &String) with(File, Alloc)`, you know: it does pointer work internally, it reads files and allocates, it cannot touch the network. In Rust you would see `unsafe` and have to read the body to learn any of that.
 
-**The compiler is written in Lean 4.** I chose Lean because it is a good language, and it created a structural opportunity: every Concrete program becomes a Lean data structure (Core IR) during compilation. That same data structure is what Lean's theorem prover can reason about. The path from "systems code that runs on hardware" to "theorem about that code's behavior" goes through one codebase, not two separate tools. We have 17 proven theorems over a pure Core fragment today. Narrow, but the architecture is designed to grow.
+**The compiler is written in Lean 4.** I chose Lean because it is a good language, and it created a structural opportunity: every Concrete program becomes a Lean data structure (Core IR) during compilation. That same data structure is what Lean's theorem prover can reason about. The path from "systems code that runs on hardware" to "theorem about that code's behavior" goes through one codebase, not two separate tools. We have 17 proven theorems about internal Core invariants today (compiler-level properties, not yet proofs about user programs). Narrow, but the architecture is designed to grow.
 
 **No hidden behavior.** No implicit destructors at scope exit. No exception unwinding. No operator overloading. No closures. No trait objects. No Deref coercions. No macro system. The code you read is the code that executes. This makes the language less convenient than Rust in many ways, and I think that is the right trade for the domain Concrete targets: firmware, security boundaries, cryptographic policy, and safety-critical components.
 
@@ -460,7 +460,7 @@ URL: https://federicocarrone.com/series/concrete/proving-systems-code-in-lean/
 > Series note: this is the proof-roadmap entry in the Concrete series.
 > For the language overview, start with [Why Concrete Exists](/series/concrete/the-concrete-programming-language-systems-programming-for-formal-reasoning/) and [Concrete Spec](/series/concrete/spec/). For the most practical compiler-report demo, read [When the Compiler Is the Oracle](/series/concrete/when-the-compiler-is-the-oracle/).
 
-I have been thinking about what it would take to prove [Concrete](https://github.com/unbalancedparentheses/concrete) programs in Lean. Not the compiler itself, but actual user programs: take a function written in Concrete, connect it to its Core IR representation inside the compiler, and prove properties about it using Lean's existing theorem library.
+I have been thinking about what it would take to prove [Concrete](https://github.com/lambdaclass/concrete) programs in Lean. Not the compiler itself, but actual user programs: take a function written in Concrete, connect it to its Core IR representation inside the compiler, and prove properties about it using Lean's existing theorem library.
 
 <!-- more -->
 
@@ -626,7 +626,7 @@ Luque assumes that languages are passive consumers of AI support. But what if a 
 
 Established languages carry enormous amounts of tacit knowledge: idioms, conventions, workarounds, and unwritten rules that live only in the collective practice of millions of developers. Think about Python's `for/else` and the fact that most experienced developers avoid it entirely, or Go's error handling conventions that are nowhere in the language spec, or the subtle difference in Rust between when you should use `unwrap` and when you should propagate with `?`. An LLM needs a massive corpus precisely because it needs to soak up all of this unwritten knowledge through sheer exposure. As I wrote in [Legibility Kills What It Measures](/series/les-circuits-longs/legibility-kills-what-it-measures/), Michael Polanyi called this the tacit dimension: "we know more than we can tell." The bigger a language's tacit dimension, the more training data you need before an AI can navigate it.
 
-A language that strips out enough tacit knowledge changes the loop. When more of what matters is already in the grammar, the types, and the capability annotations, the specification carries much more of the burden. [Concrete](https://github.com/unbalancedparentheses/concrete2) is designed around this principle.
+A language that strips out enough tacit knowledge changes the loop. When more of what matters is already in the grammar, the types, and the capability annotations, the specification carries much more of the burden. [Concrete](https://github.com/lambdaclass/concrete) is designed around this principle.
 
 ## What Concrete Does Differently
 
@@ -685,7 +685,7 @@ URL: https://federicocarrone.com/series/concrete/rusts-grand-vision-and-concrete
 
 Yoshua Wuyts recently wrote about his ["grand vision" for Rust](https://blog.yoshuawuyts.com/a-grand-vision-for-rust/), outlining three directions he thinks the language should pursue: effects, stronger substructural types, and refinement types. The [Hacker News thread](https://news.ycombinator.com/item?id=47256376) that followed split predictably: one camp saw a safer, more principled systems language taking shape while the other saw echoes of Scala, C++, and a language that becomes harder to read than the software it is meant to clarify.
 
-Both camps are seeing something real, and I think resolving the tension between them requires something other than adding more features to Rust. That is where [Concrete](https://github.com/unbalancedparentheses/concrete2) comes in.
+Both camps are seeing something real, and I think resolving the tension between them requires something other than adding more features to Rust. That is where [Concrete](https://github.com/lambdaclass/concrete) comes in.
 
 <!-- more -->
 
@@ -928,6 +928,7 @@ If you want the rest of the argument, read the series in roughly this order:
 3. [The AI Training Data Trap for Programming Languages Has an Exit](/series/concrete/the-ai-training-data-trap-for-programming-languages-has-an-exit/)
 4. [Can I prove Concrete programs in Lean?](/series/concrete/proving-systems-code-in-lean/)
 5. [When the Compiler Is the Oracle](/series/concrete/when-the-compiler-is-the-oracle/)
+6. [What Concrete Makes Worse](/series/concrete/what-concrete-makes-worse/)
 
 If you want the language details rather than the essay version, use [Concrete Spec](/series/concrete/spec/).
 
@@ -1037,7 +1038,7 @@ The network is open to participation without authorization and resistant to cens
 
 The first adopters of Ethereum were technologists experimenting with new mechanisms for ownership and coordination. Most of the culture and products were created for themselves. Over time, a broader range of actors began using the system for financial services.  
 
-The most consequential development has been the rise of stablecoins, digital representations of fiat currency backed by real world assets. Their combined market capitalization exceeds three hundred billion dollars, with a majority circulating on Ethereum. Transaction volumes on blockchain networks now approach those processed by major payment systems.  
+The most consequential development has been the rise of stablecoins, digital representations of fiat currency backed by real world assets. Their combined market capitalization is now measured in hundreds of billions of dollars, with a majority circulating on Ethereum. Transaction volumes on blockchain networks now approach those processed by major payment systems.  
 
 Stablecoins replicate core financial functions such as store of value and transfer of funds without geographic restrictions and with continuous settlement. Their programmability enabled the construction of lending protocols that allow users to lend and borrow assets with risk parameters enforced in software rather than through institutional mediation.  
 
@@ -3105,7 +3106,7 @@ Measured time is divisible and uniform: schedules, deadlines, accounting periods
 
 Lived time works differently. It accumulates. Learning, memory, and judgment develop through it, and each cycle changes the next one. Anything that depends on formation happens here. Snapshots miss the point because the value is in what compounds.
 
-In 2001, Boeing moved its headquarters from Seattle to Chicago. The stated reason was to position the company closer to "Wall Street and governments." Engineers who understood the planes were physically separated from executives who understood the spreadsheets. Over the next two decades, Boeing spent $41.5 billion on stock buybacks while cutting capital expenditure to half of Airbus's rate. Harry Stonecipher, who took over as CEO, said he wanted Boeing "run like a business rather than a great engineering firm." The 737 MAX, designed to avoid the cost of pilot retraining, killed 346 people. This is what happens when lived time is forced into measured time.
+In 2001, Boeing moved its headquarters from Seattle to Chicago. The stated reason was to position the company closer to "Wall Street and governments." Engineers who understood the planes were physically separated from executives who understood the spreadsheets. Over the next two decades, Boeing spent more than $40 billion on stock buybacks while cutting capital expenditure to half of Airbus's rate. Harry Stonecipher, who took over as CEO, said he wanted Boeing "run like a business rather than a great engineering firm." The 737 MAX, designed to avoid the cost of pilot retraining, killed 346 people. This is what happens when lived time is forced into measured time.
 
 Berkshire Hathaway made the opposite bet. Buffett has refused quarterly earnings guidance since 1996. Shareholders are told to judge the business over decades, not quarters. The result is six decades of compounding judgment, the longest sustained record in American corporate history. Same markets, different use of time.
 

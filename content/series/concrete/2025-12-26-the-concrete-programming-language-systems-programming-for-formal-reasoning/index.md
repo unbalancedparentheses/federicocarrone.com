@@ -140,6 +140,7 @@ If you want the rest of the argument, read the series in roughly this order:
 3. [The AI Training Data Trap for Programming Languages Has an Exit](/series/concrete/the-ai-training-data-trap-for-programming-languages-has-an-exit/)
 4. [Can I prove Concrete programs in Lean?](/series/concrete/proving-systems-code-in-lean/)
 5. [When the Compiler Is the Oracle](/series/concrete/when-the-compiler-is-the-oracle/)
+6. [What Concrete Makes Worse](/series/concrete/what-concrete-makes-worse/)
 
 If you want the language details rather than the essay version, use [Concrete Spec](/series/concrete/spec/).
 
