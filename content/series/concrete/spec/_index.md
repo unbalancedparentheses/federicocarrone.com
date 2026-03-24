@@ -1,19 +1,16 @@
 +++
-title = "Concrete Spec Draft"
-slug = "spec"
-date = "2026-03-20"
+title = "Concrete Spec"
+template = "page.html"
 description = "Living language overview and design reference for Concrete."
-[taxonomies]
-keywords=["concrete", "programming-languages", "formal-verification", "type systems"]
 [extra]
 author = "Federico Carrone"
 +++
 
-# Concrete Spec Draft
+# Concrete Spec
 
 This page is the living language overview and design reference for Concrete.
 
-It exists for a different job than the series. The series argues for the design. This page records the language shape, constraints, and current implementation status in one place.
+It exists for a different job than the essays in the series. The series argues for the design. This page records the language shape, constraints, and current implementation status in one place.
 
 If you want the shorter editorial introduction, read [Why Concrete Exists](/series/concrete/the-concrete-programming-language-systems-programming-for-formal-reasoning/).
 

@@ -14,7 +14,7 @@ header_image_alt = "A blacksmith and his family gathered around a glowing piece 
 +++
 
 > Series note: this is the most practical entry point in the Concrete series.
-> If you want the shorter manifesto first, read [Why Concrete Exists](/series/concrete/the-concrete-programming-language-systems-programming-for-formal-reasoning/). If you want the language reference behind this article, use [Concrete Spec Draft](/concrete/spec/).
+> If you want the shorter manifesto first, read [Why Concrete Exists](/series/concrete/the-concrete-programming-language-systems-programming-for-formal-reasoning/). If you want the language reference behind this article, use [Concrete Spec](/series/concrete/spec/).
 
 I have been building [Concrete](https://github.com/unbalancedparentheses/concrete2) for a while now. Something happened this week that I did not plan for, and it may end up mattering more than the things I set out to build on purpose.
 

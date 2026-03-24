@@ -14,7 +14,7 @@ header_image_alt = "Abstract composition of black lines forming rectangles fille
 +++
 
 > This is the foundation piece for the Concrete series.
-> If you want the most practical demonstration first, start with [When the Compiler Is the Oracle](/series/concrete/when-the-compiler-is-the-oracle/). If you want the living language reference, use [Concrete Spec Draft](/concrete/spec/).
+> If you want the most practical demonstration first, start with [When the Compiler Is the Oracle](/series/concrete/when-the-compiler-is-the-oracle/). If you want the living language reference, use [Concrete Spec](/series/concrete/spec/).
 
 Systems programming has a recurring problem. We want to write code close to the machine, but we also want to make strong claims about what that code does. Does it allocate? Does it touch the network? Does it leak resources? Can it be audited without tracing twenty helper functions and three layers of library convention?
 
@@ -141,6 +141,6 @@ If you want the rest of the argument, read the series in roughly this order:
 4. [Can I prove Concrete programs in Lean?](/series/concrete/proving-systems-code-in-lean/)
 5. [When the Compiler Is the Oracle](/series/concrete/when-the-compiler-is-the-oracle/)
 
-If you want the language details rather than the essay version, use [Concrete Spec Draft](/concrete/spec/).
+If you want the language details rather than the essay version, use [Concrete Spec](/series/concrete/spec/).
 
 That is the bet behind Concrete: not a more expressive systems language, but a more legible one. A language that constrains the programmer so the compiler can say more that is actually useful.

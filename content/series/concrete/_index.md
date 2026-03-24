@@ -16,7 +16,7 @@ our_approach = "Concrete takes the opposite path: a smaller language with explic
 
 Concrete is a series about a systems language designed so the compiler can say more than pass or fail.
 
-If you are new to the series, start with [Why Concrete Exists](/series/concrete/the-concrete-programming-language-systems-programming-for-formal-reasoning/). If you want the most practical demonstration first, read [When the Compiler Is the Oracle](/series/concrete/when-the-compiler-is-the-oracle/). If you want the living reference material, use [Concrete Spec Draft](/concrete/spec/).
+If you are new to the series, start with [Why Concrete Exists](/series/concrete/the-concrete-programming-language-systems-programming-for-formal-reasoning/). If you want the most practical demonstration first, read [When the Compiler Is the Oracle](/series/concrete/when-the-compiler-is-the-oracle/). If you want the living reference material, use [Concrete Spec](/series/concrete/spec/).
 
 Suggested reading order:
 

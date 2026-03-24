@@ -40,6 +40,22 @@
     </div>
     {% endif %}
 
+    {% if section.subsections | length > 0 %}
+    <h2>Reference</h2>
+
+    <div role="list">
+    {% for sub_path in section.subsections %}
+      {% set subsection = get_section(path = sub_path) %}
+      <div role="listitem" class="article-poster">
+        <a href="{{ subsection.permalink | safe }}" class="h3">{{ subsection.title }}</a>
+        {% if subsection.description %}
+        <p>{{ subsection.description }}</p>
+        {% endif %}
+      </div>
+    {% endfor %}
+    </div>
+    {% endif %}
+
     <h2>Episodes</h2>
 
     <div role="list">
