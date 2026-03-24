@@ -14,7 +14,7 @@ header_image_caption = "<em>The Course of Empire: Desolation</em>, Thomas Cole, 
 header_image_alt = "Ruins of a once-great civilization overgrown with vegetation under a calm moonlit sky"
 +++
 
-[Ergodic Group](https://ergodicgroup.com/) is built around a basic observation: some systems improve the longer you stay with them. Repetition sharpens execution, experience carries forward, and judgment builds on itself.
+Some systems improve the longer you stay with them. Repetition sharpens execution, experience carries forward, and judgment builds on itself.
 
 At Hermès, a leather worker trains for two years before touching a bag. One artisan makes one bag start to finish, every stitch by hand, fifteen to twenty-four hours of work per piece. This is the opposite of speed at all costs. It is also one of the most successful luxury companies in the world. The constraint is not overhead. It is what the customer is paying for.
 
@@ -46,7 +46,7 @@ Most studios kill projects after one bad screening. Pixar treats bad screenings 
 
 ## Four domains
 
-Ergodic Group works across four domains: mathematics, code, culture, and craft. Most companies live mostly in one of them. The edge comes from connecting them.
+The organizations that endure tend to work across four domains: mathematics, code, culture, and craft. Most live mostly in one. The edge comes from connecting them.
 
 Mathematics sets the structure and the constraints. Code turns that structure into action and tests it against reality. Culture lets intent survive changes in personnel. Craft brings the whole thing back to materials, tolerances, and physical consequences.
 
@@ -70,4 +70,4 @@ In 1984, GM and Toyota opened a joint factory in Fremont, California called NUMM
 
 GM tried to export the lessons. A vice president told employees to "take a picture of every square inch" of NUMMI and replicate it at other plants. It failed everywhere. The visible process looked the same. The results did not. The missing piece was judgment, and judgment does not travel well as a memo. Toyota had not built a checklist. It had built a way of working.
 
-Ergodic Group is built on what NUMMI proved and what GM missed. The value is not in the visible process. It is in the judgment that accumulates when people have time to learn, when the links between domains stay intact, and when repetition actually improves the work.
+The lesson of NUMMI is not about any specific practice. The value is not in the visible process. It is in the judgment that accumulates when people have time to learn, when the links between domains stay intact, and when repetition actually improves the work.

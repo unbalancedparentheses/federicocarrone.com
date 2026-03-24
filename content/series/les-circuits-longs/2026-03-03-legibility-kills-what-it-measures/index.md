@@ -43,7 +43,7 @@ When Robert Moses built highways through these neighborhoods, he was not failing
 
 ## IV.
 
-Every previous technology made specific things legible while leaving vast territories of human life in the dark. The printing press made ideas legible but not the process of thinking. Accounting made finances legible but not the judgment behind a deal.
+Every previous technology made specific things legible while leaving vast territories of human life in the dark. Accounting made finances legible but not the judgment behind a deal. Maps made terrain legible but not the ecology that held it together.
 
 AI is different. It reaches further into the gray zone where people used to rely on feel, memory, and accumulated judgment.
 

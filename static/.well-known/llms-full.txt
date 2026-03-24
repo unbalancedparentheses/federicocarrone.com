@@ -3502,9 +3502,7 @@ Open source and decentralization are not just philosophical preferences for cryp
 
 Our main objective is to help these new internet highways get built in sustainable ways. Economic sustainability matters, but so do resilience, openness, and the ability to resist the usual drift toward centralization. Centralization is almost always easier in the short run. If pure money were the only objective, there would be simpler ways to make it. We treat money as a tool, not the final point.
 
-With or without money, you will find us building.
-
-“Top-down management leveraging command-and-control hierarchies are for the mahogany boardrooms of yesteryear. We are navigators, adventurers, and explorers of the future. We are married to the sea” - Yearn's Blue Pill
+The question is not whether crypto will be useful. It already is, in places most critics never look. The question is whether the systems being built today will be resilient enough to matter when the next round of chaos arrives.
 
 ---
 
@@ -3538,7 +3536,7 @@ Blockchains are not the only systems that benefit from these primitives. As AI-g
 
 More broadly, some industries will face growing pressure to prove they are operating correctly rather than asking users to trust them. Online gaming, ad networks, and other opaque intermediaries are obvious candidates. Fully Homomorphic Encryption, a related primitive that enables computation on encrypted data without exposing it, will play a similar role wherever privacy constraints are binding.
 
-In the past decade, we have launched applications serving tens of millions of users. We are now focused on helping others build startups around these technologies where the technical advantage is real and the use case is concrete.
+As these primitives mature, the gap between what is theoretically possible and what is practically deployable will continue to narrow. The systems that benefit most will be the ones where verification cost has been the binding constraint, and those exist well beyond finance.
 
 ---
 
@@ -3550,7 +3548,7 @@ Concrete is a systems programming language designed for safe and predictable cod
 
 *Published: 2026-03-24*
 
-> Concrete's constraints have real costs. Linear cleanup is verbose, no closures hurt composition, the ecosystem barely exists, and I changed my mind about at least one design decision along the way. Here is what the language actually makes harder.
+> Concrete's constraints have real costs. Linear cleanup is verbose, no closures hurt composition, and the ecosystem barely exists. Here is what the language actually makes harder.
 
 URL: https://federicocarrone.com/series/concrete/what-concrete-makes-worse/
 
@@ -3652,27 +3650,6 @@ The rationale is real. Closures are hidden captures. A closure that captures a m
 But expressiveness has a floor. Below that floor, code stops being clear and starts being bureaucratic. Simple data transformations, map/filter/reduce chains, callback patterns, event handlers, all of these are natural with closures and awkward without them. Concrete is below the floor for this class of problems.
 
 I have thought about whether there is a restricted form of closures that preserves the properties I care about. A closure that can only capture immutable borrows, cannot allocate, and cannot outlive its scope would avoid most of the problems. I have not added it. Partly because I am not sure the complexity is worth it, partly because every feature you add to a small language makes it less small. But the pain is real enough that I keep thinking about it.
-
-## [SECTION: Something I tried and reversed]
-
-<!--
-Federico: this section needs your actual experience. Pick one of these or something else entirely:
-
-Option A: A syntax or feature you added that broke LL(1) or made parsing ambiguous, and you had to pull it.
-
-Option B: A place where you loosened linearity (maybe allowing implicit destroy for certain types, or auto-defer) and then tightened it back because it created inconsistency in the reports or made capabilities harder to track.
-
-Option C: A convenience feature (maybe around string handling, or a shorthand for common patterns) that you shipped, found it interacted badly with the capability system or trust boundaries, and removed.
-
-Option D: An early version of the capability set that was different (more capabilities, fewer, different granularity) and why you changed it.
-
-The structure should be:
-1. What you tried and why it seemed like a good idea
-2. What went wrong in practice
-3. What you learned and what you did instead
-
-This is the most important section in the article. It is what makes the difference between "author acknowledges tradeoffs" and "author has been through the tradeoffs personally." Be specific: show the code that broke or the interaction that surprised you.
--->
 
 ## The missing ecosystem
 
@@ -4002,7 +3979,7 @@ The vision is a compiler that participates in the development loop as more than 
 
 The compiler becomes an oracle: a source of structured knowledge about program behavior. The agent becomes an optimizer that tries thousands of refactorings and keeps the ones that move those answers in the right direction. The programmer sets the goals, picks which properties matter and what budgets to enforce, and reviews the results. The payoff is not abstract elegance. It is tighter audits, clearer security boundaries, less performance guesswork, and a development loop where both humans and machines are steering from the same map.
 
-That is the bet behind Concrete. A language the compiler can explain, and that machines can improve, because it was designed to be honest about what code does.
+A language the compiler can explain, and that machines can improve, because it was designed to be honest about what code does.
 
 ---
 
@@ -4183,7 +4160,7 @@ Luque assumes that languages are passive consumers of AI support. But what if a 
 
 Established languages carry enormous amounts of tacit knowledge: idioms, conventions, workarounds, and unwritten rules that live only in the collective practice of millions of developers. Think about Python's `for/else` and the fact that most experienced developers avoid it entirely, or Go's error handling conventions that are nowhere in the language spec, or the subtle difference in Rust between when you should use `unwrap` and when you should propagate with `?`. An LLM needs a massive corpus precisely because it needs to soak up all of this unwritten knowledge through sheer exposure. As I wrote in [Legibility Kills What It Measures](/series/les-circuits-longs/legibility-kills-what-it-measures/), Michael Polanyi called this the tacit dimension: "we know more than we can tell." The bigger a language's tacit dimension, the more training data you need before an AI can navigate it.
 
-A language that strips out enough tacit knowledge changes the loop. When more of what matters is already in the grammar, the types, and the capability annotations, the specification carries much more of the burden. That is the bet behind [Concrete](https://github.com/unbalancedparentheses/concrete2).
+A language that strips out enough tacit knowledge changes the loop. When more of what matters is already in the grammar, the types, and the capability annotations, the specification carries much more of the burden. [Concrete](https://github.com/unbalancedparentheses/concrete2) is designed around this principle.
 
 ## What Concrete Does Differently
 
@@ -4346,7 +4323,7 @@ Rust tries to stay expressive while adding more guarantees. That makes sense for
 
 Systems programming needs better tools for tracking effects and managing resources. The skeptics are right that language complexity is a risk too, and that type-system features become counterproductive when they make the language harder to hold in your head. Concrete accepts the first point and treats the second as a hard constraint.
 
-If Rust is asking how to become safer without becoming unreadable, my view is that this gets much easier when the language is willing to say no to more things. Concrete is not trying to out-express Rust. It is trying to out-constrain it. That is the bet behind Concrete.
+If Rust is asking how to become safer without becoming unreadable, my view is that this gets much easier when the language is willing to say no to more things. Concrete is not trying to out-express Rust. It is trying to out-constrain it.
 
 ---
 
@@ -4506,23 +4483,13 @@ URL: https://federicocarrone.com/series/ethereum/the-new-financial-backend-of-th
 
 **By Federico Carrone and Roberto Catalan**  
 
-Ethereum is emerging as a general purpose financial backend that reduces the cost and complexity of building financial services while improving their speed and security. For decades the internet accelerated communication but did not create a neutral system for defining ownership or enforcing obligations. Economic activity moved online without the accompanying machinery of rights, records, and jurisdiction. Ethereum fills this gap by embedding these functions in software and enforcing them through a distributed validator set.
+The [previous article](/series/ethereum/the-missing-institution-of-the-internet/) argued that the internet left a gap in institutional infrastructure: it moved information but not ownership. Ethereum fills that gap. This article looks at the specific economic mechanisms through which it does so.
 
-Markets depend on property rights, and property rights depend on reliable systems for recording ownership, supporting transfer, and enforcing obligations. Prices then communicate scarcity and preference, enabling coordination at scale. Technological progress has repeatedly lowered the cost of transmitting information and synchronizing action. Ethereum extends this pattern by lowering the cost of establishing and verifying ownership across borders.
-
-## From internet native to global infrastructure
-
-Ethereum’s early innovation was the introduction of programmable digital assets with defined economic properties. Issuers could establish monetary rules, engineer scarcity, and integrate assets into applications. Before Ethereum, such experimentation required constructing a  network and persuading others to secure it, a process limited to technically sophisticated groups. Ethereum replaced infrastructure duplication with shared security and a general purpose environment, turning issuance from a capital intensive undertaking into a software driven activity.
-
-The more consequential development has been the recognition that Ethereum can reconstruct traditional financial services in a form that is more transparent and less operationally burdensome. Financial institutions devote substantial resources to authorization, accounting, monitoring, dispute resolution, and reporting. Consumer interfaces sit atop complex internal systems designed to prevent error and misconduct. Ethereum substitutes a portion of this apparatus with a shared ledger, a programmable execution environment, and cryptographic enforcement. Administrative complexity is reduced because core functions are delegated to software rather than replicated within each institution.
-
-Ethereum reduces that burden by providing a shared ledger with real time updates, a programmable space for defining rules, and cryptographic enforcement. It does not remove institutions but changes which parts of the financial stack they must build themselves. Issuance becomes simpler, custody more secure, and administration less dependent on proprietary infrastructure.
-
-## Software, trust and the reduction of friction
+## Three frictions
 
 Some economists describe transaction costs through three frictions: triangulation, transfer and trust. Triangulation concerns how economic actors identify each other and agree on terms. Transfer concerns how value moves between them. Trust concerns the enforcement of obligations. Traditional financial architecture manages these frictions through scale, proprietary systems, and coordination among intermediaries.
 
-Ethereum remove middlemen and therefore lowers the three frictions enumerated before. Open marketplaces support discovery of assets and prices. Digital value can settle globally within minutes without the layers of correspondent banking. Obligations can be executed automatically and verified publicly. These capabilities do not eliminate institutional functions but shift part of the work from organizations to software, reducing cost and operational risk.
+Ethereum lowers all three. Open marketplaces support discovery of assets and prices. Digital value can settle globally within minutes without the layers of correspondent banking. Obligations can be executed automatically and verified publicly. It does not remove institutions but changes which parts of the financial stack they must build themselves. Issuance becomes simpler, custody more secure, and administration less dependent on proprietary infrastructure.
 
 New entrants benefit immediately. They can rely on infrastructure maintained by thousands of engineers rather than building their own systems for settlement, custody, and enforcement. Business logic becomes code. Obligations can be automated. Settlement becomes immediate. Users retain custody. This expands the range of viable business models and allows firms to serve markets that incumbents consider too small or too complex.
 
@@ -4548,7 +4515,7 @@ Ethereum already functions as an alternative financial rail. Multiple independen
 
 ## Conclusion
 
-Ethereum converts core financial frictions into software functions, and that changes the economics of building and operating financial services. Institutions become lighter and more focused. Firms that adopt Ethereum early will operate at lower cost and gain a head start against competitors still running on legacy systems.
+Ethereum converts core financial frictions into software functions, and that changes the economics of building and operating financial services. Institutions become lighter, focused on product and distribution rather than internal infrastructure.
 
 Technological transitions begin in niches where incumbents do not meet demand. As systems mature, costs fall and broader adoption becomes feasible. Ethereum followed this path. It began with internet native communities, expanded across emerging markets where users lacked reliable financial tools, and is now positioned to upgrade mainstream markets by making financial companies easier to create and operate.
 
@@ -4913,17 +4880,9 @@ This is also where Taleb and Spitznagel meet. Taleb supplies the philosophical a
 
 ## X. Beyond Equities: Where Convexity is Cheaper
 
-The SPY put strategy works, but it may not be optimal. The same Jensen-Kelly logic applies wherever there is reliable asymmetry between calm and crisis:
+The SPY put strategy works, but it may not be optimal. The same Jensen-Kelly logic applies wherever there is reliable asymmetry between calm and crisis: rates (central banks always cut in panics), FX carry (violent unwinds when risk-off hits), credit (CDS pays off exponentially when spreads blow out), and commodities (extreme directional asymmetry in oil). The Universa insight is to scan across these markets for wherever tail convexity is cheapest *right now*.
 
-**Rates:** Central banks have a reaction function. They always cut in crises. The Fed dropped rates 500bps in 2008 and 150bps in two weeks during COVID. Rate options may underprice these panic-cut scenarios because models assume mean-reversion to stable levels. The trade: earn the risk-free rate, buy OTM calls on SOFR futures.
-
-**FX Carry:** Currencies like AUD/JPY offer 3-5% annual carry. In stable times, you collect the differential. When risk-off hits, carry trades unwind violently. AUD/JPY dropped 40% in weeks during 2008. The carry itself can fund OTM puts on the high-yielder, creating a self-financing hedge.
-
-**Credit:** Investment-grade bonds earn spread, but credit events cluster. CDS protection pays off exponentially when spreads blow out (IG: 50→250bps, HY: 300→2000bps in 2008). The barbell here is: earn IG spread, buy HY CDS protection.
-
-**Commodities:** Oil exhibits extreme asymmetry. It grinds in a \$60-80 range, then spikes to \$140 (supply shock) or crashes to \$20 (demand shock). Deep OTM strangles on crude capture both tails.
-
-The Universa insight is to scan across these markets for wherever tail convexity is cheapest *right now*. Sometimes that's equity vol (2007), sometimes credit (2006), sometimes rates (2019).
+The [previous article](/series/leptokurtic/the-tail-hedge-debate-spitznagel-is-right/#future-work-beyond-equities) develops each of these markets in detail, with specific trade structures and their limitations.
 
 ## XI. How This Fits the Series
 
@@ -6453,7 +6412,7 @@ When Robert Moses built highways through these neighborhoods, he was not failing
 
 ## IV.
 
-Every previous technology made specific things legible while leaving vast territories of human life in the dark. The printing press made ideas legible but not the process of thinking. Accounting made finances legible but not the judgment behind a deal.
+Every previous technology made specific things legible while leaving vast territories of human life in the dark. Accounting made finances legible but not the judgment behind a deal. Maps made terrain legible but not the ecology that held it together.
 
 AI is different. It reaches further into the gray zone where people used to rely on feel, memory, and accumulated judgment.
 
@@ -6533,7 +6492,7 @@ The capacity to stay oriented toward a distant goal, to defer, to invest, to tol
 
 None of this is new. The Stoics understood that wanting easily obtained things produces a character incapable of bearing difficulty. Religious traditions have long held that the meaningful life runs through resistance rather than around it.
 
-What's new is the scale. Previous technologies eliminated specific friction but left other friction intact. The printing press made books abundant but reading still required effort. The internet made information free but you still had to sift through it, evaluate it, decide what mattered. Every digital environment until now required you to bring something it couldn't supply: attention, skill, patience.
+What's new is the scale. Previous technologies eliminated specific friction but left other friction intact. Every digital environment until now required you to bring something it couldn't supply: attention, skill, patience.
 
 A genuinely general AI dissolves this last requirement. It can supply the taste, the context, the judgment. You no longer need to bring anything except the desire to receive. And if that desire is itself shaped by the AI, tuned to whatever maintains engagement, then even the wanting has been outsourced.
 
@@ -6653,7 +6612,7 @@ None of this means the self will vanish. It means the conditions under which it 
 
 URL: https://federicocarrone.com/series/les-circuits-longs/notes-on-culture-infrastructure-time-and-ergodicity/
 
-[Ergodic Group](https://ergodicgroup.com/) is built around a basic observation: some systems improve the longer you stay with them. Repetition sharpens execution, experience carries forward, and judgment builds on itself.
+Some systems improve the longer you stay with them. Repetition sharpens execution, experience carries forward, and judgment builds on itself.
 
 At Hermès, a leather worker trains for two years before touching a bag. One artisan makes one bag start to finish, every stitch by hand, fifteen to twenty-four hours of work per piece. This is the opposite of speed at all costs. It is also one of the most successful luxury companies in the world. The constraint is not overhead. It is what the customer is paying for.
 
@@ -6685,7 +6644,7 @@ Most studios kill projects after one bad screening. Pixar treats bad screenings 
 
 ## Four domains
 
-Ergodic Group works across four domains: mathematics, code, culture, and craft. Most companies live mostly in one of them. The edge comes from connecting them.
+The organizations that endure tend to work across four domains: mathematics, code, culture, and craft. Most live mostly in one. The edge comes from connecting them.
 
 Mathematics sets the structure and the constraints. Code turns that structure into action and tests it against reality. Culture lets intent survive changes in personnel. Craft brings the whole thing back to materials, tolerances, and physical consequences.
 
@@ -6709,7 +6668,7 @@ In 1984, GM and Toyota opened a joint factory in Fremont, California called NUMM
 
 GM tried to export the lessons. A vice president told employees to "take a picture of every square inch" of NUMMI and replicate it at other plants. It failed everywhere. The visible process looked the same. The results did not. The missing piece was judgment, and judgment does not travel well as a memo. Toyota had not built a checklist. It had built a way of working.
 
-Ergodic Group is built on what NUMMI proved and what GM missed. The value is not in the visible process. It is in the judgment that accumulates when people have time to learn, when the links between domains stay intact, and when repetition actually improves the work.
+The lesson of NUMMI is not about any specific practice. The value is not in the visible process. It is in the judgment that accumulates when people have time to learn, when the links between domains stay intact, and when repetition actually improves the work.
 
 ---
 

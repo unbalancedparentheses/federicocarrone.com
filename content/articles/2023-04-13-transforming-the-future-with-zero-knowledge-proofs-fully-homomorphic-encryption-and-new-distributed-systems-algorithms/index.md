@@ -35,4 +35,4 @@ Blockchains are not the only systems that benefit from these primitives. As AI-g
 
 More broadly, some industries will face growing pressure to prove they are operating correctly rather than asking users to trust them. Online gaming, ad networks, and other opaque intermediaries are obvious candidates. Fully Homomorphic Encryption, a related primitive that enables computation on encrypted data without exposing it, will play a similar role wherever privacy constraints are binding.
 
-In the past decade, we have launched applications serving tens of millions of users. We are now focused on helping others build startups around these technologies where the technical advantage is real and the use case is concrete.
+As these primitives mature, the gap between what is theoretically possible and what is practically deployable will continue to narrow. The systems that benefit most will be the ones where verification cost has been the binding constraint, and those exist well beyond finance.

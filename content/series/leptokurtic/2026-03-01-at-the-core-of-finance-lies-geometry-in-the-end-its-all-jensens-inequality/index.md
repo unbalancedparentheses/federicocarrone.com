@@ -281,17 +281,9 @@ This is also where Taleb and Spitznagel meet. Taleb supplies the philosophical a
 
 ## X. Beyond Equities: Where Convexity is Cheaper
 
-The SPY put strategy works, but it may not be optimal. The same Jensen-Kelly logic applies wherever there is reliable asymmetry between calm and crisis:
+The SPY put strategy works, but it may not be optimal. The same Jensen-Kelly logic applies wherever there is reliable asymmetry between calm and crisis: rates (central banks always cut in panics), FX carry (violent unwinds when risk-off hits), credit (CDS pays off exponentially when spreads blow out), and commodities (extreme directional asymmetry in oil). The Universa insight is to scan across these markets for wherever tail convexity is cheapest *right now*.
 
-**Rates:** Central banks have a reaction function. They always cut in crises. The Fed dropped rates 500bps in 2008 and 150bps in two weeks during COVID. Rate options may underprice these panic-cut scenarios because models assume mean-reversion to stable levels. The trade: earn the risk-free rate, buy OTM calls on SOFR futures.
-
-**FX Carry:** Currencies like AUD/JPY offer 3-5% annual carry. In stable times, you collect the differential. When risk-off hits, carry trades unwind violently. AUD/JPY dropped 40% in weeks during 2008. The carry itself can fund OTM puts on the high-yielder, creating a self-financing hedge.
-
-**Credit:** Investment-grade bonds earn spread, but credit events cluster. CDS protection pays off exponentially when spreads blow out (IG: 50→250bps, HY: 300→2000bps in 2008). The barbell here is: earn IG spread, buy HY CDS protection.
-
-**Commodities:** Oil exhibits extreme asymmetry. It grinds in a \$60-80 range, then spikes to \$140 (supply shock) or crashes to \$20 (demand shock). Deep OTM strangles on crude capture both tails.
-
-The Universa insight is to scan across these markets for wherever tail convexity is cheapest *right now*. Sometimes that's equity vol (2007), sometimes credit (2006), sometimes rates (2019).
+The [previous article](/series/leptokurtic/the-tail-hedge-debate-spitznagel-is-right/#future-work-beyond-equities) develops each of these markets in detail, with specific trade structures and their limitations.
 
 ## XI. How This Fits the Series
 

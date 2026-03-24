@@ -303,4 +303,4 @@ The vision is a compiler that participates in the development loop as more than 
 
 The compiler becomes an oracle: a source of structured knowledge about program behavior. The agent becomes an optimizer that tries thousands of refactorings and keeps the ones that move those answers in the right direction. The programmer sets the goals, picks which properties matter and what budgets to enforce, and reviews the results. The payoff is not abstract elegance. It is tighter audits, clearer security boundaries, less performance guesswork, and a development loop where both humans and machines are steering from the same map.
 
-That is the bet behind Concrete. A language the compiler can explain, and that machines can improve, because it was designed to be honest about what code does.
+A language the compiler can explain, and that machines can improve, because it was designed to be honest about what code does.

@@ -34,6 +34,4 @@ Open source and decentralization are not just philosophical preferences for cryp
 
 Our main objective is to help these new internet highways get built in sustainable ways. Economic sustainability matters, but so do resilience, openness, and the ability to resist the usual drift toward centralization. Centralization is almost always easier in the short run. If pure money were the only objective, there would be simpler ways to make it. We treat money as a tool, not the final point.
 
-With or without money, you will find us building.
-
-“Top-down management leveraging command-and-control hierarchies are for the mahogany boardrooms of yesteryear. We are navigators, adventurers, and explorers of the future. We are married to the sea” - Yearn's Blue Pill
+The question is not whether crypto will be useful. It already is, in places most critics never look. The question is whether the systems being built today will be resilient enough to matter when the next round of chaos arrives.
