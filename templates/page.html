@@ -1,13 +1,25 @@
 {% extends "base.html" %}
 
 {% block title -%}
-  {{ page.title }}
+  {% if page is defined -%}
+    {{ page.title }}
+  {%- elif section is defined -%}
+    {{ section.title }}
+  {%- endif %}
 {%- endblock title %}
 
 {% block long_title -%}
-  {{ page.title }}
+  {% if page is defined -%}
+    {{ page.title }}
+  {%- elif section is defined -%}
+    {{ section.title }}
+  {%- endif %}
 {%- endblock long_title %}
 
 {% block body %}
-  {{ page.content | safe }}
+  {% if page is defined -%}
+    {{ page.content | safe }}
+  {%- elif section is defined -%}
+    {{ section.content | safe }}
+  {%- endif %}
 {% endblock body %}
