@@ -1,7 +1,7 @@
 +++
 title = "Writing Your First Proofs in Lean"
 slug = "writing-your-first-proofs-in-lean"
-date = "2026-03-19"
+date = "2026-03-20"
 draft = false
 description = "The same three theorems from the Python prover, now in Lean 4."
 [taxonomies]
