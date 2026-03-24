@@ -3,7 +3,7 @@ title = "What Concrete Makes Worse"
 slug = "what-concrete-makes-worse"
 date = "2026-03-24"
 draft = false
-description = "Concrete's constraints have real costs. Linear cleanup is verbose, no closures hurt composition, the ecosystem barely exists, and I changed my mind about at least one design decision along the way. Here is what the language actually makes harder."
+description = "Concrete's constraints have real costs. Linear cleanup is verbose, no closures hurt composition, and the ecosystem barely exists. Here is what the language actually makes harder."
 [taxonomies]
 keywords=["concrete", "programming-languages", "linear-types", "tradeoffs", "language-design"]
 [extra]
@@ -112,27 +112,6 @@ The rationale is real. Closures are hidden captures. A closure that captures a m
 But expressiveness has a floor. Below that floor, code stops being clear and starts being bureaucratic. Simple data transformations, map/filter/reduce chains, callback patterns, event handlers, all of these are natural with closures and awkward without them. Concrete is below the floor for this class of problems.
 
 I have thought about whether there is a restricted form of closures that preserves the properties I care about. A closure that can only capture immutable borrows, cannot allocate, and cannot outlive its scope would avoid most of the problems. I have not added it. Partly because I am not sure the complexity is worth it, partly because every feature you add to a small language makes it less small. But the pain is real enough that I keep thinking about it.
-
-## [SECTION: Something I tried and reversed]
-
-<!--
-Federico: this section needs your actual experience. Pick one of these or something else entirely:
-
-Option A: A syntax or feature you added that broke LL(1) or made parsing ambiguous, and you had to pull it.
-
-Option B: A place where you loosened linearity (maybe allowing implicit destroy for certain types, or auto-defer) and then tightened it back because it created inconsistency in the reports or made capabilities harder to track.
-
-Option C: A convenience feature (maybe around string handling, or a shorthand for common patterns) that you shipped, found it interacted badly with the capability system or trust boundaries, and removed.
-
-Option D: An early version of the capability set that was different (more capabilities, fewer, different granularity) and why you changed it.
-
-The structure should be:
-1. What you tried and why it seemed like a good idea
-2. What went wrong in practice
-3. What you learned and what you did instead
-
-This is the most important section in the article. It is what makes the difference between "author acknowledges tradeoffs" and "author has been through the tradeoffs personally." Be specific: show the code that broke or the interaction that surprised you.
--->
 
 ## The missing ecosystem
 
