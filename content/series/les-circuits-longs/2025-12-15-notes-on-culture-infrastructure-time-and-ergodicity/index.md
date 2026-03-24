@@ -46,7 +46,7 @@ Most studios kill projects after one bad screening. Pixar treats bad screenings 
 
 ## Four domains
 
-The organizations that endure tend to work across four domains: mathematics, code, culture, and craft. Most live mostly in one. The edge comes from connecting them.
+We built [Ergodic Group](https://ergodicgroup.com/) around the idea that enduring organizations work across four domains: mathematics, code, culture, and craft. Most live mostly in one. The edge comes from connecting them.
 
 Mathematics sets the structure and the constraints. Code turns that structure into action and tests it against reality. Culture lets intent survive changes in personnel. Craft brings the whole thing back to materials, tolerances, and physical consequences.
 

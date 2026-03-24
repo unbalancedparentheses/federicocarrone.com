@@ -951,7 +951,7 @@ URL: https://federicocarrone.com/series/ethereum/the-new-financial-backend-of-th
 
 **By Federico Carrone and Roberto Catalan**  
 
-The [previous article](/series/ethereum/the-missing-institution-of-the-internet/) argued that the internet left a gap in institutional infrastructure: it moved information but not ownership. Ethereum fills that gap. This article looks at the specific economic mechanisms through which it does so.
+The [previous article](/series/ethereum/the-missing-institution-of-the-internet/) argued that the internet left a gap in institutional infrastructure: it moved information but not ownership. Ethereum fills that gap by embedding ownership, transfer, and enforcement into shared software. Financial institutions today spend enormous resources on authorization, accounting, reconciliation, and compliance. Ethereum substitutes a portion of that apparatus with a programmable execution environment and cryptographic enforcement. This article looks at the specific economic mechanisms through which that substitution works.
 
 ## Three frictions
 
@@ -1350,9 +1350,14 @@ This is also where Taleb and Spitznagel meet. Taleb supplies the philosophical a
 
 ## X. Beyond Equities: Where Convexity is Cheaper
 
-The SPY put strategy works, but it may not be optimal. The same Jensen-Kelly logic applies wherever there is reliable asymmetry between calm and crisis: rates (central banks always cut in panics), FX carry (violent unwinds when risk-off hits), credit (CDS pays off exponentially when spreads blow out), and commodities (extreme directional asymmetry in oil). The Universa insight is to scan across these markets for wherever tail convexity is cheapest *right now*.
+The SPY put strategy works, but it may not be optimal. The same Jensen-Kelly logic applies wherever there is reliable asymmetry between calm and crisis:
 
-The [previous article](/series/leptokurtic/the-tail-hedge-debate-spitznagel-is-right/#future-work-beyond-equities) develops each of these markets in detail, with specific trade structures and their limitations.
+- **Rates:** Central banks cut aggressively in crises (500bps in 2008, 150bps in two weeks during COVID). OTM calls on SOFR futures can capture these panic cuts at low carry cost, though stagflation breaks the thesis.
+- **FX carry:** Currencies like AUD/JPY offer 3-5% annual carry that unwinds violently in risk-off events (AUD/JPY dropped 40% in weeks during 2008). The carry itself can fund OTM puts on the high-yielder.
+- **Credit:** IG bonds earn spread, but credit events cluster. CDS protection is convex: IG spreads went from 50 to 250bps in 2008, HY from 300 to 2000bps. The barbell is earn IG spread, buy HY CDS protection.
+- **Commodities:** Oil grinds in a narrow range, then spikes to $140 or crashes to $20. Deep OTM strangles capture both tails, though supply shocks make crude a noisier hedge than the others.
+
+The Universa insight is to scan across these markets for wherever tail convexity is cheapest *right now*. Sometimes that is equity vol, sometimes credit, sometimes rates. The [previous article](/series/leptokurtic/the-tail-hedge-debate-spitznagel-is-right/#future-work-beyond-equities) develops each market in more detail, with specific trade structures, counterexamples, and implementation notes.
 
 ## XI. How This Fits the Series
 
@@ -3116,7 +3121,7 @@ Most studios kill projects after one bad screening. Pixar treats bad screenings 
 
 ## Four domains
 
-The organizations that endure tend to work across four domains: mathematics, code, culture, and craft. Most live mostly in one. The edge comes from connecting them.
+We built [Ergodic Group](https://ergodicgroup.com/) around the idea that enduring organizations work across four domains: mathematics, code, culture, and craft. Most live mostly in one. The edge comes from connecting them.
 
 Mathematics sets the structure and the constraints. Code turns that structure into action and tests it against reality. Culture lets intent survive changes in personnel. Craft brings the whole thing back to materials, tolerances, and physical consequences.
 

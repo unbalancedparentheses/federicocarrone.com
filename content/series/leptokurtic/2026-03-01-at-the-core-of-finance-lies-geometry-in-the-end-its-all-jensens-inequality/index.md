@@ -281,9 +281,14 @@ This is also where Taleb and Spitznagel meet. Taleb supplies the philosophical a
 
 ## X. Beyond Equities: Where Convexity is Cheaper
 
-The SPY put strategy works, but it may not be optimal. The same Jensen-Kelly logic applies wherever there is reliable asymmetry between calm and crisis: rates (central banks always cut in panics), FX carry (violent unwinds when risk-off hits), credit (CDS pays off exponentially when spreads blow out), and commodities (extreme directional asymmetry in oil). The Universa insight is to scan across these markets for wherever tail convexity is cheapest *right now*.
+The SPY put strategy works, but it may not be optimal. The same Jensen-Kelly logic applies wherever there is reliable asymmetry between calm and crisis:
 
-The [previous article](/series/leptokurtic/the-tail-hedge-debate-spitznagel-is-right/#future-work-beyond-equities) develops each of these markets in detail, with specific trade structures and their limitations.
+- **Rates:** Central banks cut aggressively in crises (500bps in 2008, 150bps in two weeks during COVID). OTM calls on SOFR futures can capture these panic cuts at low carry cost, though stagflation breaks the thesis.
+- **FX carry:** Currencies like AUD/JPY offer 3-5% annual carry that unwinds violently in risk-off events (AUD/JPY dropped 40% in weeks during 2008). The carry itself can fund OTM puts on the high-yielder.
+- **Credit:** IG bonds earn spread, but credit events cluster. CDS protection is convex: IG spreads went from 50 to 250bps in 2008, HY from 300 to 2000bps. The barbell is earn IG spread, buy HY CDS protection.
+- **Commodities:** Oil grinds in a narrow range, then spikes to $140 or crashes to $20. Deep OTM strangles capture both tails, though supply shocks make crude a noisier hedge than the others.
+
+The Universa insight is to scan across these markets for wherever tail convexity is cheapest *right now*. Sometimes that is equity vol, sometimes credit, sometimes rates. The [previous article](/series/leptokurtic/the-tail-hedge-debate-spitznagel-is-right/#future-work-beyond-equities) develops each market in more detail, with specific trade structures, counterexamples, and implementation notes.
 
 ## XI. How This Fits the Series
 
