@@ -6,35 +6,49 @@ scope: articles only
 
 ## Articles
 
-### CommitLLM
+### CommitLLM: How to Verify an LLM Inference
 
 *Published: 2026-04-02*
 
-> You have no proof your LLM provider ran the model they claim. We built a cryptographic protocol that fixes this without zero-knowledge proofs.
+> LLM APIs ask you to trust that the provider ran the model and settings they advertise. CommitLLM adds cryptographic receipts and audits without zero-knowledge prover costs.
 
 URL: https://federicocarrone.com/articles/commitllm/
 
-You call an LLM API. The provider says it ran Llama 70B. Maybe it did. Maybe it ran a smaller model, or a quantized version it did not disclose, or it swapped the decode policy, or it patched the output before delivering it. You have no way to tell. The dashboard says Llama 70B and you believe it or you do not.
+You send a prompt to an LLM API. The provider says it ran Llama 70B. Maybe it did. Maybe it served a smaller model to save money, changed the quantization, altered the decode settings, or patched the answer after generation. Today you usually cannot tell. You get text back, an invoice, and a promise.
 
-For casual use, this does not matter. For enterprise procurement, regulated systems, benchmark evaluation, or autonomous agents making consequential decisions, it matters a lot.
+For casual use, a promise is often enough. For enterprise procurement, regulated systems, benchmark evaluation, or agent workflows making consequential decisions, it is not. If the model behind the answer matters, "trust us" is not a satisfying interface.
 
 <!-- more -->
 
-Two approaches exist and neither is satisfying. Statistical fingerprinting can give you evidence but not per-response verification. Zero-knowledge proofs can give you verification but the prover cost is still too high for production serving. You either get weak signals or strong proofs you cannot afford.
+Today you get two unsatisfying options. Statistical fingerprinting can give you evidence, but not exact per-response verification. Zero-knowledge proofs can give you much stronger guarantees, but the prover cost is still too high for production serving. You either get weak signals or strong proofs you cannot afford.
 
-We built [CommitLLM](https://github.com/lambdaclass/commitllm) to sit in the gap. The provider keeps the normal GPU serving path. No proving circuit. No per-response proof generation. The provider serves a response normally, returns a compact receipt, and opens trace data only when challenged. A verifier checks the opening on CPU against committed model weights, deployment configuration, transcript state, and decode policy.
+We built [CommitLLM](https://github.com/lambdaclass/commitllm) to sit in that gap. The provider keeps the normal GPU serving path. No proving circuit. No per-response proof generation. The model answers normally, returns a compact receipt, and only opens internal trace data if the client asks for an audit.
 
-## Transformers are mostly matrix multiplication
+## How one audited response works
 
-The trick that makes this practical is old. Freivalds published it in 1977.
+At a high level, the protocol is simple:
 
-Suppose a provider claims they computed `z = W @ x` for some public weight matrix `W`. Recomputing `W @ x` directly is expensive. But if the verifier has a secret random vector `r` and has precomputed `v = r^T @ W` during setup, then checking whether `v . x == r^T . z` costs one dot product. If the provider used the wrong weights or the wrong output, this fails with overwhelming probability.
+1. The provider commits to the deployment surface: model weights, quantization, tokenizer, chat template, decode policy, and post-processing.
+2. The client sends a prompt and gets back both the model output and a receipt binding that response to the committed deployment.
+3. Most of the time, that is enough. The normal path stays fast.
+4. If the response matters, the client challenges specific tokens and internal states.
+5. The provider opens the requested trace data, and the verifier checks it on CPU against the committed model and configuration.
 
-Transformers are stacks of matrix multiplies with some nonlinear operations in between. Freivalds handles the expensive parts (`W_q`, `W_k`, `W_v`, `W_o`, `W_gate`, `W_up`, `W_down`, `LM_head`). The rest (RMSNorm, RoPE, SiLU, quantization bridges) is small enough to replay exactly.
+The point is not to prove every inference up front. The point is to make cheating risky and cheap to detect without forcing the provider to run a cryptographic proving farm.
+
+## Why this is cheap enough to matter
+
+The practical insight is that transformers spend most of their time doing matrix multiplication. If you can check those multiplies cheaply, the rest becomes manageable.
+
+The trick that makes this work is old. Freivalds published it in 1977. It gives you a way to test whether a matrix multiplication was done correctly without fully recomputing it.
+
+Suppose the provider claims it computed `z = W @ x` for some public weight matrix `W`. Recomputing `W @ x` directly is expensive. But if the verifier has a secret random vector `r` and has precomputed `v = r^T @ W`, then checking whether `v . x == r^T . z` costs only a dot product. If the provider used the wrong weights or produced the wrong output, the check fails with overwhelming probability.
+
+That covers the expensive shell of the transformer: `W_q`, `W_k`, `W_v`, `W_o`, `W_gate`, `W_up`, `W_down`, and `LM_head`. The remaining operations, RMSNorm, RoPE, SiLU, and the quantization bridges, are small enough to replay exactly.
 
 ## What the receipt binds
 
-The receipt does not just bind "some model ran." It binds everything that affects what comes out:
+The receipt does not just bind "some model ran." It binds the full surface that changes what comes out:
 
 - Model identity: a Merkle root over the checkpoint
 - Quantization scheme and configuration
@@ -58,9 +72,11 @@ We are honest about what the protocol can and cannot do.
 
 ## Numbers
 
-12-14% overhead during generation. For Llama 70B, about 1.3 ms per challenged token under routine audit, about 10 ms for a full single-token audit. Verification runs on CPU. No GPU needed on the client side.
+The prototype adds roughly 12-14% overhead during generation. That is the first important number because it means the normal serving path still looks like normal serving. You are not replacing inference with a proof system. You are adding auditability to it.
 
-On the corrected replay path for Qwen2.5-7B-W8A8 and Llama-3.1-8B-W8A8, the attention mismatch beyond 1k tokens is small: worst-case `L_inf` of 8 and 9, more than 99.8% of elements within one quantization bucket.
+For Llama 70B, routine audit costs about 1.3 ms per challenged token, while a full single-token audit costs about 10 ms. Verification runs on CPU. No client-side GPU is required. That is the second important number: the verifier can be lightweight even when the model is not.
+
+On the corrected replay path for Qwen2.5-7B-W8A8 and Llama-3.1-8B-W8A8, the attention mismatch beyond 1k tokens is already narrow: worst-case `L_inf` of 8 and 9, with more than 99.8% of elements staying within one quantization bucket. In plain English, the only part we do not claim as exact is already confined to a tight corridor.
 
 ## Why not ZK
 
@@ -71,6 +87,8 @@ CommitLLM makes a different bet: interactive audit, client-held verifier key, sm
 ## Open work
 
 We need more model families beyond Qwen and Llama, tighter analysis of adversarial freedom after the attention corridor, stronger KV provenance, and Lean formalization of the core protocol properties.
+
+LLM infrastructure has made a strange peace with unverifiability. A provider puts a model name on a dashboard and the customer accepts it because there is no practical alternative. I do not think that equilibrium lasts. If model provenance matters, the interface should not be a logo and a promise. It should be a receipt and the ability to audit it.
 
 The [paper](https://github.com/lambdaclass/commitllm/blob/main/paper/main.pdf), [code](https://github.com/lambdaclass/commitllm), and [roadmap](https://github.com/lambdaclass/commitllm/blob/main/roadmap.md) are public.
 
