@@ -1,9 +1,9 @@
 +++
-title = "CommitLLM: Cryptographic Provenance for LLM Inference"
+title = "CommitLLM"
 slug = "commitllm"
 date = "2026-04-02"
 draft = false
-description = "When you call an LLM provider, you have no proof they ran the model they claim. CommitLLM is a commit-and-audit protocol that closes that gap without zero-knowledge proofs."
+description = "You have no proof your LLM provider ran the model they claim. We built a cryptographic protocol that fixes this without zero-knowledge proofs."
 [taxonomies]
 keywords=["cryptography", "llm", "verification", "inference"]
 [extra]
@@ -14,53 +14,62 @@ header_image_caption = "<em>The Anatomy Lesson of Dr. Nicolaes Tulp</em>, Rembra
 header_image_alt = "A group of surgeons gathered around a corpse on a table while Dr. Tulp demonstrates the musculature of the forearm"
 +++
 
-When you call an LLM provider, you have no proof they ran the model they claim, with the configuration they advertise, or that the output was not tampered with. The provider says "Llama 70B" and you take their word for it. That is fine for casual use. It is not fine for enterprise procurement, regulated deployments, benchmark evaluation, or agent systems where the model behind a decision is a liability question.
+You call an LLM API. The provider says it ran Llama 70B. Maybe it did. Maybe it ran a smaller model, or a quantized version it did not disclose, or it swapped the decode policy, or it patched the output before delivering it. You have no way to tell. The dashboard says Llama 70B and you believe it or you do not.
 
-There are two existing approaches to this problem, and neither works well. Fingerprinting and statistical heuristics can provide signals but not exact per-response verification. Zero-knowledge proof systems provide stronger guarantees but at prover costs that remain impractical for production serving.
-
-[CommitLLM](https://github.com/lambdaclass/commitllm) is a cryptographic commit-and-audit protocol that targets the gap between these two extremes. The provider keeps the normal GPU serving path. No proving circuit, no per-response proof generation. Instead, the provider serves a response normally, returns a compact receipt, and only opens trace data when challenged.
+For casual use, this does not matter. For enterprise procurement, regulated systems, benchmark evaluation, or autonomous agents making consequential decisions, it matters a lot.
 
 <!-- more -->
 
-## The core idea
+Two approaches exist and neither is satisfying. Statistical fingerprinting can give you evidence but not per-response verification. Zero-knowledge proofs can give you verification but the prover cost is still too high for production serving. You either get weak signals or strong proofs you cannot afford.
 
-A transformer is mostly matrix multiplication. CommitLLM exploits this with Freivalds' algorithm: during setup, the verifier samples a secret random vector `r` and precomputes `v = r^T @ W` for each weight matrix family. At audit time, checking `v . x == r^T . z` costs a dot product instead of a full matrix multiply. If the provider used wrong weights or wrong outputs, the check fails with overwhelming probability.
+We built [CommitLLM](https://github.com/lambdaclass/commitllm) to sit in the gap. The provider keeps the normal GPU serving path. No proving circuit. No per-response proof generation. The provider serves a response normally, returns a compact receipt, and opens trace data only when challenged. A verifier checks the opening on CPU against committed model weights, deployment configuration, transcript state, and decode policy.
 
-This gives cheap verification of the expensive parts: `W_q`, `W_k`, `W_v`, `W_o`, `W_gate`, `W_up`, `W_down`, and `LM_head`. The remaining operations (RMSNorm, RoPE, SiLU, quantization bridges) are small enough to replay exactly.
+## Transformers are mostly matrix multiplication
 
-## What gets committed
+The trick that makes this practical is old. Freivalds published it in 1977.
 
-CommitLLM does not only bind "some model ran." It binds the entire deployment surface that affects outputs:
+Suppose a provider claims they computed `z = W @ x` for some public weight matrix `W`. Recomputing `W @ x` directly is expensive. But if the verifier has a secret random vector `r` and has precomputed `v = r^T @ W` during setup, then checking whether `v . x == r^T . z` costs one dot product. If the provider used the wrong weights or the wrong output, this fails with overwhelming probability.
 
-- Model identity (a Merkle root over the checkpoint)
+Transformers are stacks of matrix multiplies with some nonlinear operations in between. Freivalds handles the expensive parts (`W_q`, `W_k`, `W_v`, `W_o`, `W_gate`, `W_up`, `W_down`, `LM_head`). The rest (RMSNorm, RoPE, SiLU, quantization bridges) is small enough to replay exactly.
+
+## What the receipt binds
+
+The receipt does not just bind "some model ran." It binds everything that affects what comes out:
+
+- Model identity: a Merkle root over the checkpoint
 - Quantization scheme and configuration
-- Tokenizer, chat template, preprocessing policy
-- Decode policy (temperature, top-k, top-p, penalties, stop conditions)
+- Tokenizer, chat template, preprocessing
+- Decode policy: temperature, top-k, top-p, penalties, stop conditions
 - Output post-processing
 
-If any of these change, the committed receipt changes. The provider commits before learning the audit challenge.
+Change any of these and the receipt changes. The provider commits before learning which tokens and layers the verifier will challenge.
 
-## The guarantee boundary
+## Where the guarantees are exact and where they are not
 
-Not everything is exact, and the protocol is honest about that:
+We are honest about what the protocol can and cannot do.
 
-- **Exact.** Shell matmuls (via Freivalds), bridge operations, embedding lookup, final-token tail from a captured boundary state, LM-head binding, logits, decode replay, output-policy replay. All checked by information-theoretically sound algebraic verification or canonical recomputation.
-- **Approximate.** The attention interior only. Native GPU FP16/BF16 attention is not bit-reproducible across hardware. CommitLLM constrains it from both sides (shell-verified Q/K/V in, committed post-attention output out) but does not pretend it is exact.
-- **Statistical.** Prefix/KV provenance in routine audit mode. Commitment binding is exact, but correctness of unopened positions depends on challenge sampling. Deep audit upgrades this to exact.
-- **Fail-closed.** Unsupported features are rejected, never silently accepted.
+**Exact.** Shell matmuls (Freivalds), quantization bridges, embedding lookup, the final-token tail from a captured boundary state, LM-head binding, logits, decode replay, output-policy replay. Algebraic verification or canonical recomputation. If it is wrong, the check fails.
 
-## Current measurements
+**Approximate.** The attention interior. Native FP16/BF16 attention is not bit-reproducible across GPUs. We constrain attention from both sides (shell-verified Q/K/V going in, committed post-attention output coming out) but we do not pretend it is exact.
 
-The prototype adds roughly 12-14% overhead during generation. For Llama 70B, verifier cost is about 1.3 ms per challenged token under routine audit and about 10 ms for a full single-token audit. Verification is CPU-only on the client side.
+**Statistical.** Prefix/KV provenance in routine audit mode. The commitment binding is exact, but unopened positions are covered by challenge sampling. Deep audit upgrades this to exact.
 
-On the corrected replay path for Qwen2.5-7B-W8A8 and Llama-3.1-8B-W8A8, the attention corridor is already small: worst-case INT8 mismatch beyond 1k tokens is single-digit (`L_inf` of 8 and 9), with more than 99.8% of elements staying within one quantization bucket.
+**Fail-closed.** Anything the verifier does not know how to replay is rejected. No silent best-effort fallbacks.
 
-## Why not ZK?
+## Numbers
 
-Zero-knowledge proofs give full third-party verifiability but impose large prover overhead. CommitLLM makes a different tradeoff: interactive audit with a client-held verifier key, very small normal-path overhead, and strong model-provenance guarantees. A fully disclosed audit transcript can be re-checked by third parties, but the receipt alone is not a succinct transferable proof. For the use cases that matter most (enterprise, regulated, decentralized compute), the interactive model is sufficient and the cost is orders of magnitude lower.
+12-14% overhead during generation. For Llama 70B, about 1.3 ms per challenged token under routine audit, about 10 ms for a full single-token audit. Verification runs on CPU. No GPU needed on the client side.
 
-## What remains
+On the corrected replay path for Qwen2.5-7B-W8A8 and Llama-3.1-8B-W8A8, the attention mismatch beyond 1k tokens is small: worst-case `L_inf` of 8 and 9, more than 99.8% of elements within one quantization bucket.
 
-The main open work is additional model family validation beyond Qwen and Llama, analysis of residual adversarial freedom after the attention corridor, stronger KV provenance, and Lean formalization of the protocol's core properties.
+## Why not ZK
 
-The [paper](https://github.com/lambdaclass/commitllm/blob/main/paper/main.pdf), [code](https://github.com/lambdaclass/commitllm), and [roadmap](https://github.com/lambdaclass/commitllm/blob/main/roadmap.md) are all public.
+ZK proofs give you a transferable proof object that anyone can verify. That is a stronger property than what CommitLLM provides. The cost is that ZK prover overhead is still orders of magnitude too high for production LLM serving.
+
+CommitLLM makes a different bet: interactive audit, client-held verifier key, small normal-path overhead. A fully disclosed audit transcript can be re-checked by third parties, but the receipt itself is not a succinct proof. For enterprise, regulated deployments, and decentralized compute, the interactive model is enough and the economics work today.
+
+## Open work
+
+We need more model families beyond Qwen and Llama, tighter analysis of adversarial freedom after the attention corridor, stronger KV provenance, and Lean formalization of the core protocol properties.
+
+The [paper](https://github.com/lambdaclass/commitllm/blob/main/paper/main.pdf), [code](https://github.com/lambdaclass/commitllm), and [roadmap](https://github.com/lambdaclass/commitllm/blob/main/roadmap.md) are public.
