@@ -18,68 +18,17 @@ header_image_alt = "A mathematician in Franciscan robes demonstrates a geometric
 
 Yesterday I read Dmitri Sotnikov's article about giving LLMs a symbolic reasoning engine for code analysis. His tool, [Chiasmus](https://github.com/yogthos/chiasmus), parses source code with tree-sitter, turns definitions and calls into logic facts, and lets an LLM ask formal graph questions instead of searching source files one by one.
 
-I think this is the right direction.
+I think this is the right direction. If an agent asks "can user input reach this SQL query?", the answer is a graph property, not a line of text. If it asks "what changes if I touch this function?", the answer is reverse reachability over the call graph. These are structural facts about a program.
 
-If an agent asks "can user input reach this SQL query?", grep is the wrong abstraction. The answer is not a line of text. The answer is a graph property. If an agent asks "what changes if I touch this function?", the answer is reverse reachability over the call graph. If it asks "is there dead code?", the answer is a definition/call/entry-point query. These questions ask for structural facts about a program.
-
-Reading the post made me realize I have been using the wrong phrase for part of Concrete.
-
-Concrete is not only a language with reports.
-
-Concrete is becoming a **fact-producing compiler**.
+Reading the post made me realize I have been using the wrong phrase for part of Concrete. Concrete is not only a language with reports. Concrete is becoming a **fact-producing compiler**.
 
 <!-- more -->
 
-## The problem is not that LLMs forget to grep
+## From syntax to semantics
 
-The usual agent loop for codebase exploration is still primitive.
+Chiasmus recovers structure from existing languages with tree-sitter. That works, and it works for languages that were never designed for this. But there is a ceiling. Tree-sitter sees syntax: `foo` calls `bar`. The Concrete compiler sees that `bar` requires `Network` authority, that `foo` carries that authority in its signature, and that the path crosses a trusted FFI boundary. Those are checked facts, not textual ones.
 
-Search for a name. Read some matches. Search for one caller. Read that. Search for another. Build a little call graph in the context window. Forget half of it. Miss a path through a wrapper. Ask another grep question. Repeat.
-
-This is not because the model is lazy. It is because text search is not a program analysis interface.
-
-A codebase contains facts:
-
-```
-defines(file, function, line)
-calls(caller, callee)
-imports(module, dependency)
-entry_point(main)
-```
-
-Once you have those facts, the question "can A reach B?" is ordinary graph reachability. "Who depends on B?" is reverse reachability. "What is dead?" is "defined, not reachable from an entry point." A solver, database, compiler, or ten-line graph traversal can answer those questions exhaustively. The LLM should translate intent into a query and explain the answer. It should not reconstruct the graph by hunting through source text.
-
-The division of labor is obvious once you see it. The model understands what the human meant. The graph answers whether it is true.
-
-## Concrete starts from checked facts
-
-Chiasmus recovers structure from existing languages. It parses source files with tree-sitter, extracts definitions and calls, serializes them as Prolog facts, and queries those facts.
-
-That is powerful because it works for languages that were not designed for this workflow.
-
-Concrete can start deeper. Tree-sitter can see that `foo` calls `bar`. The Concrete compiler can say that `bar` requires `Network`, that `foo` carries that authority in its signature, and that the path crosses a trusted FFI boundary. Those are not textual facts. They are checked facts.
-
-Concrete has a different opportunity: the compiler already has those facts.
-
-It does not have to guess that `foo()` is a call. It checked it. It resolved the name. It checked the callee's type. It checked the callee's capabilities. It lowered the call into checked Core. It knows which monomorphized function exists after generics. It knows where the authority came from.
-
-That suggests a simple architecture:
-
-```
-Concrete source
-  -> checked compiler facts
-  -> machine-readable report / fact artifact
-  -> query CLI
-  -> editor / CI / review / MCP / agents
-```
-
-The compiler should produce the fact graph as part of its normal work.
-
-## What the compiler knows
-
-The compiler is already producing semantic information that most systems languages never expose as a unified surface.
-
-Today the surface is a human report. For example, an authority report can show where a capability comes from:
+Today the compiler exposes this as a human report. An authority report on our JSON parser shows where allocation comes from:
 
 ```
 capability Alloc (13 functions):
@@ -87,111 +36,19 @@ capability Alloc (13 functions):
       parse_string  <- parse_string -> store
   pub parse_value  <- parse_value -> parse_string
       parse_array  <- parse_array -> vec_push
-      parse_object  <- parse_object -> vec_push
-      parse_kv  <- parse_kv -> parse_string
 ```
 
-The next step is to turn reports like this into facts that other tools can query.
+The compiler tracks capabilities (`File`, `Network`, `Alloc`, etc.) in function signatures and enforces them transitively. It detects recursion and mutual call cycles. It classifies loop boundedness. `--check predictable` rejects unbounded loops, recursion, allocation, FFI, and blocking. It tracks evidence levels (reported, enforced, proved, trusted assumption), proof identity with body fingerprints, and proof staleness. Selected functions connect to Lean proofs.
 
-The facts the compiler tracks fall into three layers. What can this code do? How does it execute? And how much should you trust its claims?
+The question is what happens when you make all of this queryable.
 
-In the compiler today, we track and report:
+## What querying looks like
 
-**Capabilities.** Which functions require `File`, `Network`, `Process`, `Random`, `Console`, `Alloc`, `Unsafe`, and so on. A function cannot call a more powerful function unless its signature declares that authority.
+A reviewer opens a PR that bumps a dependency. The new version reads environment variables three layers deep in a helper. In Rust, nothing in the function signatures changes. In Concrete, the function that calls into that dependency either declared `Env` authority or the build breaks.
 
-**Transitive authority.** Not merely "this function has `File`." The report can show the call chain that explains why authority is required.
+That is one checked fact. Now imagine an agent that can query all of them.
 
-**Allocation.** Which functions allocate or have allocation authority. The predictable profile can reject allocation.
-
-**Trust and FFI boundaries.** Which functions are `trusted`, which extern calls exist, which functions cross the foreign boundary.
-
-**Recursion.** Direct recursion and mutual call cycles are detected from the call graph.
-
-**Loop boundedness.** The compiler classifies functions by loop shape: no loops, structurally bounded loops, unbounded loops, mixed.
-
-**Predictable-profile compatibility.** `--check predictable` can reject direct recursion, mutual recursion, unbounded loops, allocation, FFI, and blocking authority. In the packet-decoder example, the parser core can pass while the I/O shell fails for the right reason.
-
-**Evidence level.** The effects report can distinguish claims that are merely reported, structurally enforced, proof-backed, or dependent on a trusted assumption.
-
-**Proof attachment.** Proof evidence is keyed by qualified function identity and a body fingerprint. A function with the same name but different checked body does not silently keep its proof.
-
-**Proof staleness.** If a function has a registered proof by name but the body fingerprint changes, the report can downgrade the evidence and say the proof is stale.
-
-**Fingerprints.** The compiler can report canonical fingerprints of checked function bodies for proof/evidence attachment.
-
-**Lean proof slices.** Selected Concrete functions can already be connected to Lean proofs through a restricted proof model. The compiler can carry that evidence back into its report as `proved`.
-
-None of this was built for LLMs. It is compiler work. But a fact the compiler can state is a fact an agent can query.
-
-## Reports are not the final interface
-
-Human-readable reports are a good beginning. They are for people.
-
-An agent should not parse a box-drawn table and hope the columns stay aligned. A CI gate should not grep prose. A proof tool should not guess which text line corresponds to an obligation.
-
-Automation needs a durable fact artifact.
-
-Something conceptually closer to:
-
-```
-function(main.decode_header)
-defined_at(main.decode_header, "examples/packet/src/main.con", 42)
-calls(main.recv_and_decode, main.decode_header)
-requires_cap(main.recv_and_decode, Network)
-authority_path(main.recv_and_decode, Network, [main.recv_and_decode, std.net.recv])
-alloc_status(main.decode_header, no_alloc)
-recursion_status(main.decode_header, non_recursive)
-loop_status(main.decode_header, no_loops)
-predictable(main.decode_header, pass)
-evidence(main.decode_header, proved)
-body_fingerprint(main.decode_header, "...")
-proof_obligation(main.decode_header, decode_header_rejects_short, proved)
-```
-
-The encoding does not matter yet. The boundary does: checked compiler facts first, query surface second, LLM integration third.
-
-## What you should be able to ask
-
-Once Concrete has that fact artifact, the first query interface can be boring.
-
-```
-concrete query callers main.decode_header
-concrete query reaches main.main main.decode_header
-concrete query path main.main --to-cap Network
-concrete query authority-path main.main File
-concrete query proof-impact main.parse_byte
-concrete query predictable-failures
-concrete query dead-functions
-```
-
-The answers should be small and structural.
-
-If `main` can reach the network, show the path:
-
-```
-main.main
-  -> main.recv_packet
-  -> std.net.recv_into
-  -> extern.recv
-```
-
-If a proof became stale, show the identity and fingerprint mismatch. If a function fails the predictable profile, show which gate failed and which call or loop caused it. If a parser core can reach allocation, show the allocation path.
-
-This matters because "why" is part of the fact.
-
-A boolean answer is not enough for a review. `reachable: true` tells me something is wrong. The path tells me where to cut.
-
-## Where MCP fits
-
-An MCP server is a natural interface for this.
-
-But it should query the same artifact as everything else: editor integrations, CI checks, review tools, proof tools, command-line queries.
-
-The agent asks:
-
-> Can the packet parser core touch the network?
-
-The tool answers:
+"Can the packet parser core touch the network?"
 
 ```json
 {
@@ -202,17 +59,10 @@ The tool answers:
 }
 ```
 
-Or:
-
-> Why is main not predictable?
-
-And the tool answers:
+"Why is main not predictable?"
 
 ```json
 {
-  "function": "main.main",
-  "profile": "predictable",
-  "status": "fail",
   "violations": [
     {
       "gate": "no_blocking",
@@ -223,80 +73,24 @@ And the tool answers:
 }
 ```
 
-The protocol boundary is simple: the LLM writes the explanation. The compiler supplies the facts.
+"Which dependency widened authority since yesterday?" The compiler can answer that too, because it tracks the full authority chain for every function. The answer is not a guess. It is a path.
 
-## Why this is different from Rust
+The LLM writes the explanation. The compiler supplies the facts.
 
-Rust has excellent compiler-enforced memory safety. Rust also has `cargo metadata`, rustdoc JSON, MIR, rust-analyzer, Clippy, miri, cargo-geiger, cargo-udeps, cargo-audit, perf tools, and a universe of analysis tools.
+## What we have and what comes next
 
-That ecosystem is serious.
+**Working now:** explicit capabilities and enforcement, authority/allocation/unsafe/effects reports, recursion and call-cycle detection, loop-boundedness classification, `--check predictable`, evidence levels, qualified proof identity with body fingerprint matching, stale-proof reporting, Lean proof slices connected to report evidence.
 
-But the deepest Concrete facts come from a different language boundary.
+**Next:** source locations in reports, Elm-like errors for predictable-profile and proof failures, machine-readable fact output, query CLI, semantic diff and trust drift, module policy gates, MCP or equivalent agent interface.
 
-In Rust, whether a function reads files, touches the network, spawns a process, allocates on the heap, blocks on a host call, crosses FFI, calls an unsafe wrapper, or remains within an analyzable execution profile is not part of the ordinary function signature. You can approximate some of it with external tools. But it is not one semantic ledger that the language maintains for every function.
-
-Concrete makes that ledger part of the language.
-
-Consider a routine scenario. A reviewer opens a PR that bumps a dependency. The new version of that dependency now reads environment variables three layers deep in a helper. In Rust, nothing in the function signatures changes. The reviewer has to diff the dependency source or hope the changelog mentions it. In Concrete, the function that calls into that dependency either already declared `Env` authority or the build breaks. The ledger catches it because the ledger exists.
-
-The ledger is useful to humans before AI appears. It is useful in code review, CI, safety cases, dependency audits, proof attachment.
-
-Agents make the payoff more obvious because they punish every place where the truth is implicit. If the only way to discover a property is "read these twenty files carefully," the agent will sometimes fail. If the compiler emits the property as a fact, the agent can query it.
-
-## What we support now, and what comes next
-
-The work splits naturally into three layers.
-
-**Working now:**
-
-- explicit function capabilities
-- capability enforcement
-- authority reports
-- allocation reports
-- unsafe/trusted/extern reports
-- combined effects/evidence reports
-- recursion / call-cycle detection
-- loop-boundedness classification
-- `--check predictable`
-- evidence levels: reported, enforced, proved, trusted assumption
-- qualified proof identity plus body fingerprint matching
-- stale-proof reporting
-- selected Lean proof slices connected back to report evidence
-
-**Next in the compiler/report layer:**
-
-- source file / line / span in human-facing reports
-- Elm-like errors for predictable-profile and proof-evidence failures
-- machine-readable effects/evidence output
-- proof/spec/result registry artifacts instead of hardcoded proof attachment
-- proof-obligation report
-- source-to-ProofCore extraction report
-
-**Next in the query/agent layer:**
-
-- query CLI over compiler facts
-- semantic diff and trust drift
-- module/package policy gates
-- attacker-style demo that adds authority/allocation/proof drift and gets caught
-- agent-readable performance research packet
-- MCP or equivalent agent interface over the same facts
-
-This order makes the agent interface a thin client over real compiler knowledge, not a special side channel.
+The order matters. The fact artifact comes first. Everything else, query CLI, MCP, agent integration, is a thin client over the same checked facts.
 
 ## The compiler should say what is true
 
-The sentence I keep coming back to is simple:
+**A compiler should say what is true about the program.** Not only "type check passed."
 
-**A compiler should say what is true about the program.**
+What can this function touch? Is it recursive? Are its loops bounded? Does it cross FFI? Is the proof current? Which path explains the authority?
 
-Not only "type check passed."
-
-What can this function touch? Can it allocate? Can it block? Is it recursive? Are its loops structurally bounded? Does it cross FFI? Does it depend on trusted code? Is it in the predictable subset? Is the proof current? Which proof obligation backs this claim? Which dependency widened authority since yesterday? Which exact path explains the authority?
-
-Those are program facts.
-
-Concrete produces some of them, enforces some of them, and proves some of them. The goal is to make all of them queryable.
-
-The workflow I want is direct: ask the compiler a question about authority, execution shape, or proof coverage. Get back a checked fact and the path that explains it. Use the same artifact in review, CI, proof tooling, editor tooling, and agent workflows.
+Those are program facts. Concrete produces some, enforces some, and proves some. The goal is to make all of them queryable.
 
 The compiler says what it knows.
