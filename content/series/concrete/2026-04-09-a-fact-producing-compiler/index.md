@@ -16,19 +16,19 @@ header_image_alt = "A mathematician in Franciscan robes demonstrates a geometric
 > Series note: this article continues the argument from [When the Compiler Is the Oracle](/series/concrete/when-the-compiler-is-the-oracle/).
 > It also responds to Dmitri Sotnikov's article [Giving LLMs a Formal Reasoning Engine for Code Analysis](https://yogthos.net/posts/2026-04-08-neurosymbolic-mcp.html). For the foundation of Concrete, start with [Why Concrete Exists](/series/concrete/the-concrete-programming-language-systems-programming-for-formal-reasoning/).
 
-Yesterday I read Dmitri Sotnikov's article about giving LLMs a symbolic reasoning engine for code analysis. His tool, [Chiasmus](https://github.com/yogthos/chiasmus), parses source code with tree-sitter, turns definitions and calls into logic facts, and lets an LLM ask graph questions instead of searching source files one by one.
+When an AI agent explores a codebase, it usually greps for names, reads a few matches, searches for callers, reads those, and tries to piece together a mental model of the program from text fragments. This works about as well as you would expect. The agent is asking structural questions about a program, things like "can user input reach this SQL query?" or "what changes if I touch this function?", but the only tool it has is text search.
 
-I liked that framing. If an agent asks "can user input reach this SQL query?", I want a reachability query. If it asks "what changes if I touch this function?", I want reverse reachability over the call graph. The agent is asking about program structure. It should have a way to query program structure.
+Yesterday I read Dmitri Sotnikov's [article](https://yogthos.net/posts/2026-04-08-neurosymbolic-mcp.html) about giving LLMs a symbolic reasoning engine for code analysis. His tool, [Chiasmus](https://github.com/yogthos/chiasmus), parses source code with tree-sitter (a syntax parser), turns definitions and calls into logic facts, and lets an LLM run graph queries instead of grepping through files. That is a much better interface: the agent asks a structural question and gets a structural answer.
 
-Reading the post gave me a better phrase for part of Concrete: a **fact-producing compiler**.
+Reading the post gave me a better phrase for part of what we are building with Concrete: a **fact-producing compiler**.
 
 <!-- more -->
 
 ## From syntax to semantics
 
-Chiasmus recovers structure from existing languages with tree-sitter. For those languages, syntax is the practical layer to start from.
+Chiasmus works by recovering structure from source code after the fact: it parses files, extracts which functions exist and what calls what, and turns that into queryable facts. For existing languages that were never designed to expose this information, that is the practical approach.
 
-Concrete has a different starting point. Tree-sitter can see that `foo` calls `bar`. The Concrete compiler sees that `bar` requires `Network` authority, that `foo` carries that authority in its signature, and that the path crosses a trusted FFI boundary. Those facts come from type checking and capability checking, and the compiler already computed them.
+Concrete can go further because the compiler already knows more than syntax. Tree-sitter can see that `foo` calls `bar`, but the Concrete compiler also knows that `bar` requires `Network` authority, that `foo` carries that authority in its signature, and that the call chain crosses a trusted FFI boundary. Those are semantic facts that come from type checking and capability checking, not from parsing, and the compiler has already computed them by the time it finishes compiling.
 
 Today the compiler exposes this as a human report. An authority report on our JSON parser shows where allocation comes from:
 
