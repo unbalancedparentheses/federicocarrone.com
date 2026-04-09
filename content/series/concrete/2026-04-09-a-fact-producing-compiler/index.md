@@ -8,9 +8,9 @@ keywords=["concrete", "compilers", "ai", "llm", "formal-verification", "programm
 [extra]
 author = "Federico Carrone"
 pinned = false
-header_image = "/images/paintings/the-geographer.webp"
-header_image_caption = "<em>The Geographer</em>, Johannes Vermeer, 1669"
-header_image_alt = "A geographer leaning over a table with maps and instruments, looking toward a window as light enters the room"
+header_image = "/images/paintings/lady-writing.webp"
+header_image_caption = "<em>A Lady Writing</em>, Johannes Vermeer, c. 1665"
+header_image_alt = "A young woman in a yellow jacket pauses while writing a letter, looking up from her desk"
 +++
 
 > Series note: this article continues the argument from [When the Compiler Is the Oracle](/series/concrete/when-the-compiler-is-the-oracle/).
