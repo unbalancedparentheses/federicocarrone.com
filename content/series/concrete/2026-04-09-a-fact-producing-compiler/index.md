@@ -49,7 +49,7 @@ entry_point(main)
 
 Once you have those facts, the question "can A reach B?" is ordinary graph reachability. "Who depends on B?" is reverse reachability. "What is dead?" is "defined, not reachable from an entry point." A solver, database, compiler, or ten-line graph traversal can answer those questions exhaustively. The LLM should translate intent into a query and explain the answer. It should not reconstruct the graph by hunting through source text.
 
-That is the neurosymbolic point in practical form: let the neural part understand the human question. Let the symbolic part answer the structural question.
+The division of labor is obvious once you see it. The model understands what the human meant. The graph answers whether it is true.
 
 ## Concrete starts one layer deeper
 
@@ -77,7 +77,7 @@ The compiler should produce the fact graph as part of its normal work.
 
 ## What Concrete already knows today
 
-Concrete is still experimental. It does not have the query CLI yet. It does not have an MCP server. It does not have a polished fact artifact format.
+Concrete is still experimental. The query CLI, MCP server, and polished fact artifact format do not exist yet.
 
 But the compiler is already producing semantic information that most systems languages never expose as a unified surface.
 
@@ -95,7 +95,9 @@ capability Alloc (13 functions):
 
 That is useful, but it is only the beginning.
 
-In the compiler today, we can track and report things like:
+The facts the compiler tracks fall into three layers. What can this code do? How does it execute? And how much should you trust its claims?
+
+In the compiler today, we track and report:
 
 **Capabilities.** Which functions require `File`, `Network`, `Process`, `Random`, `Console`, `Alloc`, `Unsafe`, and so on. A function cannot call a more powerful function unless its signature declares that authority.
 
@@ -121,9 +123,7 @@ In the compiler today, we can track and report things like:
 
 **Lean proof slices.** We have started connecting selected Concrete functions to Lean proofs through a restricted proof model. This is small. But it is real enough to make `proved` an evidence level in the compiler's report, not a marketing adjective.
 
-None of this is an LLM feature. It is compiler work.
-
-But once the compiler knows these things, an agent can use them.
+None of this was built for LLMs. It is compiler work. But a fact the compiler can state is a fact an agent can query.
 
 ## Reports are not the final interface
 
@@ -150,7 +150,7 @@ body_fingerprint(main.decode_header, "...")
 proof_obligation(main.decode_header, decode_header_rejects_short, proved)
 ```
 
-I am not proposing this exact syntax. JSON may be right. SQLite may be right. Prolog facts may be right. Lean data may be right. A custom artifact may be right.
+I am not proposing this exact syntax. JSON, SQLite, Prolog facts, a custom format. The encoding does not matter yet.
 
 The important part is the boundary: checked compiler facts first; query surface second; LLM integration third.
 
@@ -192,8 +192,6 @@ An MCP server is a good later interface.
 Not first.
 
 I do not want to start with "ship a Concrete MCP because MCP is fashionable." That gives us a demo before we have the thing the demo should be querying.
-
-The order should be: improve the compiler facts, emit them in a machine-readable format, build a boring query CLI, then let an MCP server be one more client of the same artifact.
 
 The agent asks:
 
@@ -245,7 +243,9 @@ In Rust, whether a function reads files, touches the network, spawns a process, 
 
 Concrete is trying to make that ledger normal.
 
-Not because queries are cool. Because the ledger is useful to humans before AI appears. It is useful in code review. Useful in CI. Useful in safety cases. Useful in dependency audits. Useful in proof attachment.
+Consider a routine scenario. A reviewer opens a PR that bumps a dependency. The new version of that dependency now reads environment variables three layers deep in a helper. In Rust, nothing in the function signatures changes. The reviewer has to diff the dependency source or hope the changelog mentions it. In Concrete, the function that calls into that dependency either already declared `Env` authority or the build breaks. The ledger catches it because the ledger exists.
+
+The ledger is useful to humans before AI appears. It is useful in code review, CI, safety cases, dependency audits, proof attachment.
 
 Agents make the payoff more obvious because they punish every place where the truth is implicit. If the only way to discover a property is "read these twenty files carefully," the agent will sometimes fail. If the compiler emits the property as a fact, the agent can query it.
 
@@ -303,8 +303,6 @@ Those are program facts.
 
 Concrete already produces some of them. It enforces some of them. It proves a tiny subset of them. It should make all of them easier to query.
 
-The future I want is boring to describe and strange to use: you ask your compiler a question about operational power, execution risk, or proof evidence, and it answers with a checked fact and a path.
+The future I want is boring to describe and strange to use: you ask your compiler a question about authority, execution shape, or proof coverage, and it answers with a checked fact and a path. Code review stops being archaeology. CI stops being a pass/fail gate. Agents stop reconstructing program structure from text fragments.
 
-No archaeology. No grep ritual. No "I inspected a few matches and it seems fine."
-
-The compiler says what it knows.
+The compiler says what it knows. Everything else follows from that.
