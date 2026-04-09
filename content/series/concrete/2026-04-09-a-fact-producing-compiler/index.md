@@ -2,7 +2,7 @@
 title = "A Fact-Producing Compiler"
 slug = "a-fact-producing-compiler"
 date = "2026-04-09"
-description = "Concrete is becoming a fact-producing compiler: a compiler that emits queryable facts about authority, allocation, recursion, loop boundedness, predictability, trust, fingerprints, and proof evidence."
+description = "Concrete already reports facts about authority, allocation, recursion, loop boundedness, trust, fingerprints, and proof evidence. The next step is making those facts queryable."
 [taxonomies]
 keywords=["concrete", "compilers", "ai", "llm", "formal-verification", "programming-languages"]
 [extra]
@@ -16,7 +16,9 @@ header_image_alt = "A mathematician in Franciscan robes demonstrates a geometric
 > Series note: this article continues the argument from [When the Compiler Is the Oracle](/series/concrete/when-the-compiler-is-the-oracle/).
 > It also responds to Dmitri Sotnikov's article [Giving LLMs a Formal Reasoning Engine for Code Analysis](https://yogthos.net/posts/2026-04-08-neurosymbolic-mcp.html). For the foundation of Concrete, start with [Why Concrete Exists](/series/concrete/the-concrete-programming-language-systems-programming-for-formal-reasoning/).
 
-Yesterday I read Dmitri Sotnikov's article about giving LLMs a symbolic reasoning engine for code analysis. His tool, [Chiasmus](https://github.com/yogthos/chiasmus), parses source code with tree-sitter, turns definitions and calls into logic facts, and lets an LLM ask formal graph questions instead of searching source files one by one. I liked the framing because it moves the agent out of the grep loop. If an agent asks "can user input reach this SQL query?", you want reachability, not text matches. If it asks "what changes if I touch this function?", you want reverse reachability over the call graph. In both cases the agent is asking about program structure, and structure deserves a structural interface.
+Yesterday I read Dmitri Sotnikov's article about giving LLMs a symbolic reasoning engine for code analysis. His tool, [Chiasmus](https://github.com/yogthos/chiasmus), parses source code with tree-sitter, turns definitions and calls into logic facts, and lets an LLM ask graph questions instead of searching source files one by one.
+
+I liked that framing. If an agent asks "can user input reach this SQL query?", I want a reachability query. If it asks "what changes if I touch this function?", I want reverse reachability over the call graph. The agent is asking about program structure. It should have a way to query program structure.
 
 Reading the post gave me a better phrase for part of Concrete: a **fact-producing compiler**.
 
@@ -24,7 +26,11 @@ Reading the post gave me a better phrase for part of Concrete: a **fact-producin
 
 ## From syntax to semantics
 
-Chiasmus recovers structure from existing languages with tree-sitter. For languages that were never designed to expose program facts, syntax is the practical layer to start from. Concrete has a different starting point. Tree-sitter can see that `foo` calls `bar`, but the Concrete compiler sees that `bar` requires `Network` authority, that `foo` carries that authority in its signature, and that the path crosses a trusted FFI boundary. Those facts come from type checking and capability checking, not from parsing.
+Chiasmus recovers structure from existing languages with tree-sitter. For those languages, syntax is the practical layer to start from.
+
+Concrete has a different starting point. Tree-sitter can see that `foo` calls `bar`. The Concrete compiler sees that `bar` requires `Network` authority, that `foo` carries that authority in its signature, and that the path crosses a trusted FFI boundary.
+
+Those facts come from type checking and capability checking. The compiler already computed them.
 
 Today the compiler exposes this as a human report. An authority report on our JSON parser shows where allocation comes from:
 
@@ -36,7 +42,13 @@ capability Alloc (13 functions):
       parse_array  <- parse_array -> vec_push
 ```
 
-The compiler tracks capabilities (`File`, `Network`, `Alloc`, etc.) in function signatures, enforces them transitively, and can report the path that explains why a function needs some authority. It also tracks execution shape: direct recursion, mutual call cycles, and loop boundedness, with `--check predictable` rejecting unbounded loops, recursion, allocation, FFI, and blocking. On the proof side, evidence levels distinguish reported, enforced, proved, and trusted-assumption claims, and proof evidence is attached by qualified identity and body fingerprint so that changed code cannot silently keep stale proofs. Selected functions already connect back to Lean proofs. Now we need to make all of this queryable.
+The compiler tracks capabilities (`File`, `Network`, `Alloc`, etc.) in function signatures. It enforces them transitively. It can report the path that explains why a function needs some authority.
+
+It also tracks execution shape: direct recursion, mutual call cycles, and loop boundedness. `--check predictable` rejects unbounded loops, recursion, allocation, FFI, and blocking.
+
+On the proof side, reports distinguish between claims that are reported, enforced, proved, or dependent on a trusted assumption. Proof evidence is attached by qualified identity and body fingerprint, so changed code cannot silently keep stale proofs. Selected functions already connect back to Lean proofs.
+
+Now we need to make these compiler facts queryable.
 
 ## What querying looks like
 
@@ -67,15 +79,17 @@ Consider a routine scenario. A reviewer opens a PR that bumps a dependency. The 
 }
 ```
 
-"Which dependency widened authority since yesterday?" Because the compiler tracks the full authority chain for every function, it can return the path. The LLM writes the explanation, the compiler supplies the facts.
+"Which dependency widened authority since yesterday?" Because the compiler tracks the authority chain for every function, it can return the path.
+
+The model can explain the result. The compiler should supply it.
 
 ## What we have and what comes next
 
 **Working now:** authority, allocation, unsafe, effects, and evidence reports. Recursion, call-cycle, and loop-boundedness classification. Predictable-profile checking. Proof identity with body fingerprints, stale-proof reporting, and selected Lean proof evidence.
 
-**Next:** source locations and Elm-like diagnostics for report failures. Machine-readable fact output and a query CLI. Semantic diff, trust drift, and module policy gates. MCP or equivalent agent interface over the same facts.
+**Next:** source locations and Elm-like diagnostics for report failures. Machine-readable fact output and a query CLI. Semantic diff, trust drift, and module policy gates. Then MCP, or an equivalent agent interface, over the same facts.
 
-The fact artifact comes first. Query CLI, MCP, CI checks, review tools, and agent integration should all be thin clients that read the same checked facts.
+The fact artifact comes first. Query CLI, MCP, CI checks, review tools, and agent integration should all read the same checked facts.
 
 ## The compiler should say what is true
 
