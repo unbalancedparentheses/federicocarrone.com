@@ -75,7 +75,7 @@ Concrete source
 
 The compiler should produce the fact graph as part of its normal work.
 
-## What Concrete already knows today
+## What the compiler knows
 
 The compiler is already producing semantic information that most systems languages never expose as a unified surface.
 
@@ -148,9 +148,7 @@ body_fingerprint(main.decode_header, "...")
 proof_obligation(main.decode_header, decode_header_rejects_short, proved)
 ```
 
-I am not proposing this exact syntax. JSON, SQLite, Prolog facts, a custom format. The encoding does not matter yet.
-
-The important part is the boundary: checked compiler facts first; query surface second; LLM integration third.
+The encoding does not matter yet. The boundary does: checked compiler facts first, query surface second, LLM integration third.
 
 ## What you should be able to ask
 
@@ -235,7 +233,7 @@ That ecosystem is serious.
 
 But the deepest Concrete facts come from a different language boundary.
 
-In Rust, whether a function reads files, touches the network, spawns a process, allocates on the heap, blocks on a host call, crosses FFI, calls an unsafe wrapper, or remains within an analyzable execution profile is not part of the ordinary function signature. Some of it can be approximated. Some of it can be linted. Some of it can be discovered from MIR or LLVM. But it is not one semantic ledger that the language maintains for every function.
+In Rust, whether a function reads files, touches the network, spawns a process, allocates on the heap, blocks on a host call, crosses FFI, calls an unsafe wrapper, or remains within an analyzable execution profile is not part of the ordinary function signature. You can approximate some of it with external tools. But it is not one semantic ledger that the language maintains for every function.
 
 Concrete makes that ledger part of the language.
 
@@ -249,7 +247,7 @@ Agents make the payoff more obvious because they punish every place where the tr
 
 The work splits naturally into three layers.
 
-**Working now in the experimental compiler:**
+**Working now:**
 
 - explicit function capabilities
 - capability enforcement
@@ -297,7 +295,7 @@ What can this function touch? Can it allocate? Can it block? Is it recursive? Ar
 
 Those are program facts.
 
-Concrete already produces some of them. It enforces some of them. It proves a tiny subset of them. It should make all of them easier to query.
+Concrete produces some of them, enforces some of them, and proves some of them. The goal is to make all of them queryable.
 
 The workflow I want is direct: ask the compiler a question about authority, execution shape, or proof coverage. Get back a checked fact and the path that explains it. Use the same artifact in review, CI, proof tooling, editor tooling, and agent workflows.
 
