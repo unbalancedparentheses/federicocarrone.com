@@ -2,25 +2,25 @@
 title = "A Fact-Producing Compiler"
 slug = "a-fact-producing-compiler"
 date = "2026-04-09"
-description = "LLM agents should not grep codebases to reconstruct facts the compiler already knows. Concrete is becoming a fact-producing compiler: authority, allocation, recursion, loop boundedness, predictability, trust, fingerprints, and proof evidence as queryable program facts."
+description = "Concrete is becoming a fact-producing compiler: a compiler that emits queryable facts about authority, allocation, recursion, loop boundedness, predictability, trust, fingerprints, and proof evidence."
 [taxonomies]
 keywords=["concrete", "compilers", "ai", "llm", "formal-verification", "programming-languages"]
 [extra]
 author = "Federico Carrone"
 pinned = false
-header_image = "/images/paintings/lady-writing.webp"
-header_image_caption = "<em>A Lady Writing</em>, Johannes Vermeer, c. 1665"
-header_image_alt = "A young woman in a yellow jacket pauses while writing a letter, looking up from her desk"
+header_image = "/images/paintings/portrait-of-luca-pacioli.webp"
+header_image_caption = "<em>Portrait of Luca Pacioli</em>, attributed to Jacopo de' Barbari, c. 1495"
+header_image_alt = "A mathematician in Franciscan robes demonstrates a geometric theorem at a table covered with instruments, a crystal polyhedron suspended beside him"
 +++
 
 > Series note: this article continues the argument from [When the Compiler Is the Oracle](/series/concrete/when-the-compiler-is-the-oracle/).
 > It also responds to Dmitri Sotnikov's article [Giving LLMs a Formal Reasoning Engine for Code Analysis](https://yogthos.net/posts/2026-04-08-neurosymbolic-mcp.html). For the foundation of Concrete, start with [Why Concrete Exists](/series/concrete/the-concrete-programming-language-systems-programming-for-formal-reasoning/).
 
-Yesterday I read Dmitri Sotnikov's article about giving LLMs a symbolic reasoning engine for code analysis. His tool, [Chiasmus](https://github.com/yogthos/chiasmus), parses source code with tree-sitter, turns definitions and calls into logic facts, and lets an LLM ask formal graph questions instead of rummaging through files.
+Yesterday I read Dmitri Sotnikov's article about giving LLMs a symbolic reasoning engine for code analysis. His tool, [Chiasmus](https://github.com/yogthos/chiasmus), parses source code with tree-sitter, turns definitions and calls into logic facts, and lets an LLM ask formal graph questions instead of searching source files one by one.
 
-That is exactly the right direction.
+I think this is the right direction.
 
-If an agent asks "can user input reach this SQL query?", grep is the wrong abstraction. The answer is not a line of text. The answer is a graph property. If an agent asks "what changes if I touch this function?", the answer is reverse reachability over the call graph. If it asks "is there dead code?", the answer is a definition/call/entry-point query. These are not vibes. They are structural facts about a program.
+If an agent asks "can user input reach this SQL query?", grep is the wrong abstraction. The answer is not a line of text. The answer is a graph property. If an agent asks "what changes if I touch this function?", the answer is reverse reachability over the call graph. If it asks "is there dead code?", the answer is a definition/call/entry-point query. These questions ask for structural facts about a program.
 
 Reading the post made me realize I have been using the wrong phrase for part of Concrete.
 
@@ -32,7 +32,7 @@ Concrete is becoming a **fact-producing compiler**.
 
 ## The problem is not that LLMs forget to grep
 
-The usual agent loop for codebase exploration is embarrassingly primitive.
+The usual agent loop for codebase exploration is still primitive.
 
 Search for a name. Read some matches. Search for one caller. Read that. Search for another. Build a little call graph in the context window. Forget half of it. Miss a path through a wrapper. Ask another grep question. Repeat.
 
@@ -40,7 +40,7 @@ This is not because the model is lazy. It is because text search is not a progra
 
 A codebase contains facts:
 
-```text
+```
 defines(file, function, line)
 calls(caller, callee)
 imports(module, dependency)
@@ -51,21 +51,21 @@ Once you have those facts, the question "can A reach B?" is ordinary graph reach
 
 The division of labor is obvious once you see it. The model understands what the human meant. The graph answers whether it is true.
 
-## Concrete starts one layer deeper
+## Concrete starts from checked facts
 
-Chiasmus has to recover structure from existing languages. It parses source files with tree-sitter, extracts definitions and calls, serializes them as Prolog facts, and queries those facts.
+Chiasmus recovers structure from existing languages. It parses source files with tree-sitter, extracts definitions and calls, serializes them as Prolog facts, and queries those facts.
 
 That is powerful because it works for languages that were not designed for this workflow.
 
-But there is a ceiling. Tree-sitter sees syntax: `foo` calls `bar`. It does not see that `bar` requires `Network` authority, that `foo` never declared it, or that the call chain passes through a trusted FFI boundary. Those are type-level and capability-level facts. No amount of parsing recovers them.
+Concrete can start deeper. Tree-sitter can see that `foo` calls `bar`. The Concrete compiler can say that `bar` requires `Network`, that `foo` carries that authority in its signature, and that the path crosses a trusted FFI boundary. Those are not textual facts. They are checked facts.
 
 Concrete has a different opportunity: the compiler already has those facts.
 
 It does not have to guess that `foo()` is a call. It checked it. It resolved the name. It checked the callee's type. It checked the callee's capabilities. It lowered the call into checked Core. It knows which monomorphized function exists after generics. It knows where the authority came from.
 
-So the direction for Concrete should not start with a tree-sitter adapter. The direction should be:
+That suggests a simple architecture:
 
-```text
+```
 Concrete source
   -> checked compiler facts
   -> machine-readable report / fact artifact
@@ -77,13 +77,11 @@ The compiler should produce the fact graph as part of its normal work.
 
 ## What Concrete already knows today
 
-Concrete is still experimental. The query CLI, MCP server, and polished fact artifact format do not exist yet.
+The compiler is already producing semantic information that most systems languages never expose as a unified surface.
 
-But the compiler is already producing semantic information that most systems languages never expose as a unified surface.
+Today the surface is a human report. For example, an authority report can show where a capability comes from:
 
-Right now that surface is still a human report. For example, an authority report can already show where a capability comes from:
-
-```text
+```
 capability Alloc (13 functions):
   pub store  <- store -> vec_push
       parse_string  <- parse_string -> store
@@ -93,7 +91,7 @@ capability Alloc (13 functions):
       parse_kv  <- parse_kv -> parse_string
 ```
 
-That is useful, but it is only the beginning.
+The next step is to turn reports like this into facts that other tools can query.
 
 The facts the compiler tracks fall into three layers. What can this code do? How does it execute? And how much should you trust its claims?
 
@@ -121,21 +119,21 @@ In the compiler today, we track and report:
 
 **Fingerprints.** The compiler can report canonical fingerprints of checked function bodies for proof/evidence attachment.
 
-**Lean proof slices.** We have started connecting selected Concrete functions to Lean proofs through a restricted proof model. This is small. But it is real enough to make `proved` an evidence level in the compiler's report, not a marketing adjective.
+**Lean proof slices.** Selected Concrete functions can already be connected to Lean proofs through a restricted proof model. The compiler can carry that evidence back into its report as `proved`.
 
 None of this was built for LLMs. It is compiler work. But a fact the compiler can state is a fact an agent can query.
 
 ## Reports are not the final interface
 
-Human-readable reports are a good beginning. They are terrible as the final substrate for automation.
+Human-readable reports are a good beginning. They are for people.
 
 An agent should not parse a box-drawn table and hope the columns stay aligned. A CI gate should not grep prose. A proof tool should not guess which text line corresponds to an obligation.
 
-The compiler needs to emit a durable fact artifact.
+Automation needs a durable fact artifact.
 
 Something conceptually closer to:
 
-```text
+```
 function(main.decode_header)
 defined_at(main.decode_header, "examples/packet/src/main.con", 42)
 calls(main.recv_and_decode, main.decode_header)
@@ -158,7 +156,7 @@ The important part is the boundary: checked compiler facts first; query surface 
 
 Once Concrete has that fact artifact, the first query interface can be boring.
 
-```text
+```
 concrete query callers main.decode_header
 concrete query reaches main.main main.decode_header
 concrete query path main.main --to-cap Network
@@ -172,7 +170,7 @@ The answers should be small and structural.
 
 If `main` can reach the network, show the path:
 
-```text
+```
 main.main
   -> main.recv_packet
   -> std.net.recv_into
@@ -187,11 +185,9 @@ A boolean answer is not enough for a review. `reachable: true` tells me somethin
 
 ## Where MCP fits
 
-An MCP server is a good later interface.
+An MCP server is a natural interface for this.
 
-Not first.
-
-I do not want to start with "ship a Concrete MCP because MCP is fashionable." That gives us a demo before we have the thing the demo should be querying.
+But it should query the same artifact as everything else: editor integrations, CI checks, review tools, proof tools, command-line queries.
 
 The agent asks:
 
@@ -229,7 +225,7 @@ And the tool answers:
 }
 ```
 
-The LLM writes the explanation. The compiler supplies the facts.
+The protocol boundary is simple: the LLM writes the explanation. The compiler supplies the facts.
 
 ## Why this is different from Rust
 
@@ -241,7 +237,7 @@ But the deepest Concrete facts come from a different language boundary.
 
 In Rust, whether a function reads files, touches the network, spawns a process, allocates on the heap, blocks on a host call, crosses FFI, calls an unsafe wrapper, or remains within an analyzable execution profile is not part of the ordinary function signature. Some of it can be approximated. Some of it can be linted. Some of it can be discovered from MIR or LLVM. But it is not one semantic ledger that the language maintains for every function.
 
-Concrete is trying to make that ledger normal.
+Concrete makes that ledger part of the language.
 
 Consider a routine scenario. A reviewer opens a PR that bumps a dependency. The new version of that dependency now reads environment variables three layers deep in a helper. In Rust, nothing in the function signatures changes. The reviewer has to diff the dependency source or hope the changelog mentions it. In Concrete, the function that calls into that dependency either already declared `Env` authority or the build breaks. The ledger catches it because the ledger exists.
 
@@ -251,7 +247,7 @@ Agents make the payoff more obvious because they punish every place where the tr
 
 ## What we support now, and what comes next
 
-Status matters, so here is the split.
+The work splits naturally into three layers.
 
 **Working now in the experimental compiler:**
 
@@ -269,7 +265,7 @@ Status matters, so here is the split.
 - stale-proof reporting
 - selected Lean proof slices connected back to report evidence
 
-**Next on the critical path:**
+**Next in the compiler/report layer:**
 
 - source file / line / span in human-facing reports
 - Elm-like errors for predictable-profile and proof-evidence failures
@@ -278,7 +274,7 @@ Status matters, so here is the split.
 - proof-obligation report
 - source-to-ProofCore extraction report
 
-**After that:**
+**Next in the query/agent layer:**
 
 - query CLI over compiler facts
 - semantic diff and trust drift
@@ -287,7 +283,7 @@ Status matters, so here is the split.
 - agent-readable performance research packet
 - MCP or equivalent agent interface over the same facts
 
-This order is important. If we build the agent interface first, we get a demo. If we build the fact artifact first, everything else gets better.
+This order makes the agent interface a thin client over real compiler knowledge, not a special side channel.
 
 ## The compiler should say what is true
 
@@ -303,6 +299,6 @@ Those are program facts.
 
 Concrete already produces some of them. It enforces some of them. It proves a tiny subset of them. It should make all of them easier to query.
 
-The future I want is boring to describe and strange to use: you ask your compiler a question about authority, execution shape, or proof coverage, and it answers with a checked fact and a path. Code review stops being archaeology. CI stops being a pass/fail gate. Agents stop reconstructing program structure from text fragments.
+The workflow I want is direct: ask the compiler a question about authority, execution shape, or proof coverage. Get back a checked fact and the path that explains it. Use the same artifact in review, CI, proof tooling, editor tooling, and agent workflows.
 
-The compiler says what it knows. Everything else follows from that.
+The compiler says what it knows.
