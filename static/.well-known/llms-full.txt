@@ -3655,9 +3655,7 @@ Reading the post gave me a better phrase for part of Concrete: a **fact-producin
 
 Chiasmus recovers structure from existing languages with tree-sitter. For those languages, syntax is the practical layer to start from.
 
-Concrete has a different starting point. Tree-sitter can see that `foo` calls `bar`. The Concrete compiler sees that `bar` requires `Network` authority, that `foo` carries that authority in its signature, and that the path crosses a trusted FFI boundary.
-
-Those facts come from type checking and capability checking. The compiler already computed them.
+Concrete has a different starting point. Tree-sitter can see that `foo` calls `bar`. The Concrete compiler sees that `bar` requires `Network` authority, that `foo` carries that authority in its signature, and that the path crosses a trusted FFI boundary. Those facts come from type checking and capability checking, and the compiler already computed them.
 
 Today the compiler exposes this as a human report. An authority report on our JSON parser shows where allocation comes from:
 
@@ -3669,11 +3667,7 @@ capability Alloc (13 functions):
       parse_array  <- parse_array -> vec_push
 ```
 
-The compiler tracks capabilities (`File`, `Network`, `Alloc`, etc.) in function signatures. It enforces them transitively. It can report the path that explains why a function needs some authority.
-
-It also tracks execution shape: direct recursion, mutual call cycles, and loop boundedness. `--check predictable` rejects unbounded loops, recursion, allocation, FFI, and blocking.
-
-On the proof side, reports distinguish between claims that are reported, enforced, proved, or dependent on a trusted assumption. Proof evidence is attached by qualified identity and body fingerprint, so changed code cannot silently keep stale proofs. Selected functions already connect back to Lean proofs.
+The compiler tracks capabilities (`File`, `Network`, `Alloc`, etc.) in function signatures, enforces them transitively, and can report the path that explains why a function needs some authority. It also tracks execution shape: direct recursion, mutual call cycles, and loop boundedness, with `--check predictable` rejecting unbounded loops, recursion, allocation, FFI, and blocking. On the proof side, reports distinguish between claims that are reported, enforced, proved, or dependent on a trusted assumption. Proof evidence is attached by qualified identity and body fingerprint, so changed code cannot silently keep stale proofs, and selected functions already connect back to Lean proofs.
 
 Now we need to make these compiler facts queryable.
 
