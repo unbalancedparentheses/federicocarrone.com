@@ -36,8 +36,6 @@ The usual agent loop for codebase exploration is embarrassingly primitive.
 
 Search for a name. Read some matches. Search for one caller. Read that. Search for another. Build a little call graph in the context window. Forget half of it. Miss a path through a wrapper. Ask another grep question. Repeat.
 
-If this feels familiar, it is because we do it too. We have trained our tools to be very fast at finding text and then asked the model to reconstruct the program from fragments.
-
 This is not because the model is lazy. It is because text search is not a program analysis interface.
 
 A codebase contains facts:
@@ -59,7 +57,9 @@ Chiasmus has to recover structure from existing languages. It parses source file
 
 That is powerful because it works for languages that were not designed for this workflow.
 
-Concrete has a different opportunity: the compiler already has the facts.
+But there is a ceiling. Tree-sitter sees syntax: `foo` calls `bar`. It does not see that `bar` requires `Network` authority, that `foo` never declared it, or that the call chain passes through a trusted FFI boundary. Those are type-level and capability-level facts. No amount of parsing recovers them.
+
+Concrete has a different opportunity: the compiler already has those facts.
 
 It does not have to guess that `foo()` is a call. It checked it. It resolved the name. It checked the callee's type. It checked the callee's capabilities. It lowered the call into checked Core. It knows which monomorphized function exists after generics. It knows where the authority came from.
 
