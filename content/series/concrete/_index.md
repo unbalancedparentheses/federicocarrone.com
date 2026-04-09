@@ -26,3 +26,4 @@ Suggested reading order:
 4. [Can I prove Concrete programs in Lean?](/series/concrete/proving-systems-code-in-lean/)
 5. [When the Compiler Is the Oracle](/series/concrete/when-the-compiler-is-the-oracle/)
 6. [What Concrete Makes Worse](/series/concrete/what-concrete-makes-worse/)
+7. [A Fact-Producing Compiler](/series/concrete/a-fact-producing-compiler/)
