@@ -38,7 +38,7 @@
     <h2 id="{{ group.title | slugify }}">{{ group.title }}</h2>
     <div class="reading-gallery">
       {% for item in group.items %}
-        <div class="reading-item">
+        <div class="reading-item" id="item-{{ group.title | slugify }}-{{ item.title | slugify }}">
           <img src="{{ item.image }}" alt="{{ item.alt }}" loading="lazy" decoding="async">
           <div class="reading-content">
             <h3>{{ item.title }}{% if item.author %} by {{ item.author }}{% endif %}</h3>
@@ -55,7 +55,7 @@
     <h3 id="{{ group.title | slugify }}-backlog">{{ group.title }}</h3>
     <div class="backlog-gallery">
       {% for item in group.items %}
-        <div class="backlog-item">
+        <div class="backlog-item" id="item-{{ group.title | slugify }}-{{ item.title | slugify }}">
           <a href="{{ item.url }}"><img src="{{ item.image }}" alt="{{ item.alt }}" loading="lazy" decoding="async"></a>
           <a href="{{ item.url }}">{{ item.title }}</a>
           {% if item.rating %}<span class="rating">{{ item.rating }}</span>{% endif %}

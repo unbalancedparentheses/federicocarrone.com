@@ -34,7 +34,7 @@
   {% for group in rec.sections %}
     <div class="screens-gallery">
       {% for item in group.items %}
-        <div class="screens-item">
+        <div class="screens-item" id="item-{{ group.title | slugify }}-{{ item.title | slugify }}">
           <a href="{{ item.url }}"><img src="{{ item.image }}" alt="{{ item.alt }}" loading="lazy" decoding="async"></a>
           <a href="{{ item.url }}">{{ item.title }}</a>
           <span class="rating">{{ group.rating_source | default(value="Metacritic") }} {{ item.rating }}</span>
@@ -49,7 +49,7 @@
     <h3 id="{{ group.title | slugify }}-backlog">{{ group.title }}</h3>
     <div class="backlog-gallery">
       {% for item in group.items %}
-        <div class="backlog-item">
+        <div class="backlog-item" id="item-{{ group.title | slugify }}-{{ item.title | slugify }}">
           <a href="{{ item.url }}"><img src="{{ item.image }}" alt="{{ item.alt }}" loading="lazy" decoding="async"></a>
           <a href="{{ item.url }}">{{ item.title }}</a>
           {% if item.rating %}<span class="rating">{{ item.rating }}</span>{% endif %}

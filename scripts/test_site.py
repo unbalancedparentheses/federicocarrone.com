@@ -279,6 +279,31 @@ def check_generate_collections():
         except json.JSONDecodeError as e:
             error(f"static/collections.json: invalid JSON: {e}")
 
+    stale_embedded_backlog_routes = [
+        "https://federicocarrone.com/anime-backlog/",
+        "https://federicocarrone.com/movies-backlog/",
+        "https://federicocarrone.com/tv-series-backlog/",
+        "https://federicocarrone.com/games-backlog/",
+        "https://federicocarrone.com/music-backlog/",
+        "https://federicocarrone.com/book-backlog/",
+    ]
+    generated_files = [
+        ("static/collections.json", collections_json),
+        ("static/llms.txt", llms_txt),
+        ("static/.well-known/llms.txt", well_known_llms_txt),
+        ("static/llms-full.txt", llms_full),
+        ("static/.well-known/llms-full.txt", well_known_llms_full),
+        ("static/llms-curated.txt", llms_curated),
+        ("static/rss.xml", rss_xml),
+    ]
+    for label, path in generated_files:
+        if not path.exists():
+            continue
+        text = path.read_text(encoding="utf-8")
+        for route in stale_embedded_backlog_routes:
+            if route in text:
+                error(f"{label}: references stale embedded backlog route {route}")
+
 
 def check_no_orphan_images():
     """Warn about painting images not referenced by any content."""

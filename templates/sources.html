@@ -24,7 +24,7 @@
     <h2 id="{{ group.title | slugify }}">{{ group.title }}</h2>
     <ul class="backlog-links">
       {% for item in group.items %}
-        <li>
+        <li id="item-{{ group.title | slugify }}-{{ item.title | slugify }}">
           <a href="{{ item.url }}">
             <span class="backlog-logo">
               {% if item.image %}

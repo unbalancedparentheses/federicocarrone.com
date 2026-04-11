@@ -22,20 +22,20 @@ STATIC = ROOT / "static"
 WELL_KNOWN = STATIC / ".well-known"
 BASE_URL = "https://federicocarrone.com"
 CURATED_COLLECTION_SPECS = [
-    ("anime", "Anime & Animation"),
-    ("anime-backlog", "Anime & Animation Backlog"),
-    ("movies", "Movies"),
-    ("movies-backlog", "Movies Backlog"),
-    ("tv-series", "Series"),
-    ("tv-series-backlog", "Series Backlog"),
-    ("games", "Games"),
-    ("games-backlog", "Games Backlog"),
-    ("music", "Music"),
-    ("music-backlog", "Music Backlog"),
-    ("listening", "YouTube & Podcasts"),
-    ("reading", "Reading"),
-    ("book-backlog", "Book Backlog"),
-    ("sources", "Sources"),
+    {"name": "anime", "title": "Anime & Animation", "page": "anime"},
+    {"name": "anime-backlog", "title": "Anime & Animation Backlog", "page": "anime", "anchor": "backlog"},
+    {"name": "movies", "title": "Movies", "page": "movies"},
+    {"name": "movies-backlog", "title": "Movies Backlog", "page": "movies", "anchor": "backlog"},
+    {"name": "tv-series", "title": "Series", "page": "tv-series"},
+    {"name": "tv-series-backlog", "title": "Series Backlog", "page": "tv-series", "anchor": "backlog"},
+    {"name": "games", "title": "Games", "page": "games"},
+    {"name": "games-backlog", "title": "Games Backlog", "page": "games", "anchor": "backlog"},
+    {"name": "music", "title": "Music", "page": "music"},
+    {"name": "music-backlog", "title": "Music Backlog", "page": "music", "anchor": "backlog"},
+    {"name": "listening", "title": "YouTube & Podcasts", "page": "listening"},
+    {"name": "reading", "title": "Reading", "page": "reading"},
+    {"name": "book-backlog", "title": "Book Backlog", "page": "reading", "anchor": "want-to-read"},
+    {"name": "sources", "title": "Sources", "page": "sources"},
 ]
 LLM_EXPORT_DESCRIPTIONS = [
     ("llms-full.txt", "Full content for LLMs", "Complete text export for articles, series, talks, about, keywords, and curated lists"),
@@ -50,6 +50,26 @@ LLM_EXPORT_DESCRIPTIONS = [
 def load_toml(name: str) -> dict:
     path = DATA / f"{name}.toml"
     return tomllib.loads(path.read_text(encoding="utf-8"))
+
+
+def slugify(value: str) -> str:
+    return re.sub(r"[^a-z0-9]+", "-", value.lower()).strip("-")
+
+
+def collection_page_url(spec: dict) -> str:
+    return f"{BASE_URL}/{spec['page']}/"
+
+
+def collection_public_url(spec: dict) -> str:
+    url = collection_page_url(spec)
+    if spec.get("anchor"):
+        return f"{url}#{spec['anchor']}"
+    return url
+
+
+def collection_item_url(collection: dict, section_title: str, item_title: str) -> str:
+    anchor = f"item-{slugify(section_title)}-{slugify(item_title)}"
+    return f"{collection['page_url']}#{anchor}"
 
 
 def write_text(path: Path, text: str):
@@ -185,13 +205,14 @@ def get_page(path: Path, url: str) -> dict:
     }
 
 
-def get_curated_collection(name: str, title: str) -> dict:
-    data = load_toml(name)
+def get_curated_collection(spec: dict) -> dict:
+    data = load_toml(spec["name"])
     return {
-        "name": name,
-        "title": title,
+        "name": spec["name"],
+        "title": spec["title"],
         "description": data.get("description", ""),
-        "url": f"{BASE_URL}/{name}/",
+        "url": collection_public_url(spec),
+        "page_url": collection_page_url(spec),
         "sections": data.get("sections", []),
     }
 
@@ -237,11 +258,11 @@ def compute_updated_date(articles, series_list, talks, collections) -> str:
 
 def build_collections(updated_date: str):
     collections = []
-    for name, title in CURATED_COLLECTION_SPECS:
-        data = load_toml(name)
+    for spec in CURATED_COLLECTION_SPECS:
+        data = load_toml(spec["name"])
         collections.append({
-            "title": title,
-            "url": f"{BASE_URL}/{name}/",
+            "title": spec["title"],
+            "url": collection_public_url(spec),
             "description": data.get("description", ""),
         })
     return {
@@ -453,9 +474,8 @@ def generate_rss_xml(articles, series_list, talks, about, collections, updated_d
             ),
         })
         for section in collection["sections"]:
-            base_link = collection["url"]
-            for idx, item in enumerate(section.get("items", []), start=1):
-                internal_guid = f"{base_link}#item-{idx}-{re.sub(r'[^a-z0-9]+', '-', item['title'].lower()).strip('-')}"
+            for item in section.get("items", []):
+                item_link = collection_item_url(collection, section["title"], item["title"])
                 description = item.get("description", "")
                 if item.get("url"):
                     description = f"{description} External URL: {item['url']}".strip()
@@ -463,9 +483,9 @@ def generate_rss_xml(articles, series_list, talks, about, collections, updated_d
                     "sort_date": item.get("date", ""),
                     "xml": make_rss_item(
                         f"{collection['title']}: {section['title']} - {item['title']}",
-                        base_link,
+                        item_link,
                         description,
-                        guid=internal_guid,
+                        guid=item_link,
                         pub_date=item.get("date", ""),
                     ),
                 })
@@ -691,7 +711,7 @@ def main():
     talks = get_talks()
     about = get_page(CONTENT / "about" / "_index.md", f"{BASE_URL}/about/")
     sources_page = get_page(CONTENT / "sources" / "_index.md", f"{BASE_URL}/sources/")
-    curated_collections = [get_curated_collection(name, title) for name, title in CURATED_COLLECTION_SPECS]
+    curated_collections = [get_curated_collection(spec) for spec in CURATED_COLLECTION_SPECS]
     keywords = generate_keywords_index(articles, series_list)
     updated_date = compute_updated_date(articles, series_list, talks, curated_collections)
 
