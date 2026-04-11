@@ -92,13 +92,13 @@ I want the same kind of interface for every compiler fact, not just capabilities
 
 The model can explain the result. The compiler should supply it.
 
-## What we have and what comes next
+## What we are making queryable
 
-**Working now:** authority, allocation, unsafe, effects, and evidence reports. Recursion, call-cycle, and loop-boundedness classification. Predictable-profile checking. Proof identity with body fingerprints, stale-proof reporting, and selected Lean proof evidence.
+First, we should expose the facts Concrete is already built around: which functions can allocate, read files, touch the network, call unsafe code, or cross FFI; why each authority is required; which functions recurse or enter call cycles; which loops are bounded; which proof claims are current, proved, enforced, reported, or trusted.
 
-**Next:** source locations and Elm-like diagnostics for report failures. Machine-readable fact output and a query CLI. Semantic diff, trust drift, and module policy gates. Then MCP, or an equivalent agent interface, over the same facts.
+Then it should answer the questions people ask in review. Did this dependency add a path to `File`, `Network`, or `Env`? Did this module become less predictable? Did a proof go stale? Did a trusted boundary move? Did authority widen between yesterday's build and today's?
 
-The fact artifact comes first. Query CLI, MCP, CI checks, review tools, and agent integration should all read the same checked facts.
+The fact artifact comes first. A query CLI, MCP, CI checks, review tools, and agent integration should all read the same checked facts.
 
 ## The compiler should say what is true
 
