@@ -191,6 +191,7 @@ POSTERS = {
     "backlog/now-and-then-here-and-there.jpg": "/vjw3X2Tv1C9zT2StFTdgPEJkxnB.jpg",
     "backlog/yamato-2199.jpg": "/kP0qdJDIV2kHF2CTw8l5RrGyZYE.jpg",
     "backlog/batman-the-animated-series.jpg": "/gcOV7JFbJpNqH8mzSuL8jG1WVy4.jpg",
+    "backlog/batman-mask-of-the-phantasm.jpg": "/wZdRUZX624bTFo2drYrrBjoNL7Y.jpg",
     "backlog/x-men-92.jpg": "/2OFwsFhAobczgJWnVdwd9oZAF2N.jpg",
     "backlog/x-men-97.jpg": "/oudLzoZ9vqcH7BQAOAeHeC7bcjT.jpg",
     "backlog/mind-game.jpg": "/e5mV1iVcjg7nkpJrskQOnFCR4H9.jpg",
