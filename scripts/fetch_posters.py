@@ -38,6 +38,7 @@ POSTERS = {
     "screens/ghost-in-the-shell.jpg": "/9gC88zYUBARRSThcG93MvW14sqx.jpg",
     "screens/akira.jpg": "/neZ0ykEsPqxamsX6o5QNUFILQrz.jpg",
     "screens/legend-of-the-galactic-heroes-die-neue-these.jpg": "/aOXYjnJqGYIELPEMg1shcPXBbhj.jpg",
+    "screens/frieren.jpg": "/dqZENchTd7lp5zht7BdlqM7RBhD.jpg",
 
     # ================================================================
     # SCREENS — Animation
@@ -251,6 +252,10 @@ POSTERS = {
     "backlog/banana-fish.jpg": "/d2TW5Rtd0uCasHlQygsDfWCROl2.jpg",
     "backlog/the-wind-rises.jpg": "/jfwSexzlIzaOgxP9A8bTA6t8YYb.jpg",
     "backlog/twelve-kingdoms.jpg": "/AgFh9KTH7HR6eWypxXD2G7rmDLW.jpg",
+    "backlog/devilman-crybaby.jpg": "/2pQ9xfgDa3L3QpoXfkNhISby2R4.jpg",
+    "backlog/sonny-boy.jpg": "/5R1UmoGInl3mHixVVngApV1Ap3T.jpg",
+    "backlog/redline.jpg": "/yUkH0y9OsY7J08Dvfzi1P0di559.jpg",
+    "backlog/the-boy-and-the-heron.jpg": "/cUZop9T440Bx25P8Ptc0qXkLYEa.jpg",
 
     # ================================================================
     # BACKLOG — Animation
