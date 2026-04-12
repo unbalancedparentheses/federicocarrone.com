@@ -23,17 +23,19 @@
 
   <nav class="reading-nav">
     <span class="reading-nav-label">On this page</span>
+    <a href="#canon">Canon</a>
     {% for group in rec.sections %}
-      <a href="#{{ group.title | slugify }}">{{ group.title }}</a>
+      <a class="reading-nav-sub" href="#{{ group.title | slugify }}">{{ group.title }}</a>
     {% endfor %}
-    <a href="#backlog">Want to Watch</a>
+    <a href="#backlog">Backlog</a>
     {% for group in backlog.sections %}
-      <a class="reading-nav-sub" href="#{{ group.title | slugify }}-backlog">{{ group.title }}</a>
+      <a class="reading-nav-sub" href="#{{ group.title | slugify }}">{{ group.title }}</a>
     {% endfor %}
   </nav>
 
+  <h2 id="canon">Canon</h2>
   {% for group in rec.sections %}
-    <h2 id="{{ group.title | slugify }}">{{ group.title }}</h2>
+    <h3 id="{{ group.title | slugify }}">{{ group.title }}</h3>
     <div class="screens-gallery">
       {% for item in group.items %}
         <div class="screens-item" id="item-{{ group.title | slugify }}-{{ item.title | slugify }}">
@@ -46,9 +48,9 @@
     </div>
   {% endfor %}
 
-  <h2 id="backlog">Want to Watch</h2>
+  <h2 id="backlog">Backlog</h2>
   {% for group in backlog.sections %}
-    <h3 id="{{ group.title | slugify }}-backlog">{{ group.title }}</h3>
+    <h3 id="{{ group.title | slugify }}">{{ group.title }}</h3>
     <div class="backlog-gallery">
       {% for item in group.items %}
         <div class="backlog-item" id="item-{{ group.title | slugify }}-{{ item.title | slugify }}">
