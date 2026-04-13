@@ -25,8 +25,11 @@
     <span class="reading-nav-label">On this page</span>
     <a href="#canon">Canon</a>
     {% for group in rec.sections %}
-      <a class="reading-nav-sub" href="#{{ group.title | slugify }}">{{ group.title }}</a>
+      {% if group.title != "Watched" %}
+        <a class="reading-nav-sub" href="#{{ group.title | slugify }}">{{ group.title }}</a>
+      {% endif %}
     {% endfor %}
+    <a href="#watched">Watched</a>
     <a href="#backlog">Backlog</a>
     {% for group in backlog.sections %}
       <a class="reading-nav-sub" href="#{{ group.title | slugify }}">{{ group.title }}</a>
@@ -35,17 +38,35 @@
 
   <h2 id="canon">Canon</h2>
   {% for group in rec.sections %}
-    <h3 id="{{ group.title | slugify }}">{{ group.title }}</h3>
-    <div class="screens-gallery">
-      {% for item in group.items %}
-        <div class="screens-item" id="item-{{ group.title | slugify }}-{{ item.title | slugify }}">
-          <a href="{{ item.url }}"><img src="{{ item.image }}" alt="{{ item.alt }}" loading="lazy" decoding="async"></a>
-          <a href="{{ item.url }}">{{ item.title }}</a>
-          <span class="rating">{{ group.rating_source | default(value="IMDb") }} {{ item.rating }}</span>
-          {% if item.description %}<p class="screens-description">{{ item.description }}</p>{% endif %}
-        </div>
-      {% endfor %}
-    </div>
+    {% if group.title != "Watched" %}
+      <h3 id="{{ group.title | slugify }}">{{ group.title }}</h3>
+      <div class="screens-gallery">
+        {% for item in group.items %}
+          <div class="screens-item" id="item-{{ group.title | slugify }}-{{ item.title | slugify }}">
+            <a href="{{ item.url }}"><img src="{{ item.image }}" alt="{{ item.alt }}" loading="lazy" decoding="async"></a>
+            <a href="{{ item.url }}">{{ item.title }}</a>
+            <span class="rating">{{ group.rating_source | default(value="IMDb") }} {{ item.rating }}</span>
+            {% if item.description %}<p class="screens-description">{{ item.description }}</p>{% endif %}
+          </div>
+        {% endfor %}
+      </div>
+    {% endif %}
+  {% endfor %}
+
+  <h2 id="watched">Watched</h2>
+  {% for group in rec.sections %}
+    {% if group.title == "Watched" %}
+      <div class="screens-gallery">
+        {% for item in group.items %}
+          <div class="screens-item" id="item-watched-{{ item.title | slugify }}">
+            <a href="{{ item.url }}"><img src="{{ item.image }}" alt="{{ item.alt }}" loading="lazy" decoding="async"></a>
+            <a href="{{ item.url }}">{{ item.title }}</a>
+            <span class="rating">{{ group.rating_source | default(value="IMDb") }} {{ item.rating }}</span>
+            {% if item.description %}<p class="screens-description">{{ item.description }}</p>{% endif %}
+          </div>
+        {% endfor %}
+      </div>
+    {% endif %}
   {% endfor %}
 
   <h2 id="backlog">Backlog</h2>
@@ -57,24 +78,25 @@
       <span id="eventually-backlog" aria-hidden="true"></span>
     {% endif %}
     <h3 id="{{ group_slug }}">{{ group.title }}</h3>
-    <div class="backlog-gallery">
+
+    {% if group.title == "Texture Backlog" %}
+      {# Render with category subheadings #}
+      {% set_global current_cat = "" %}
       {% for item in group.items %}
         {% set item_slug = item.title | slugify %}
-        <div class="backlog-item" id="item-{{ group_slug }}-{{ item_slug }}">
-          {% if group.title == "Priority Backlog" %}
-            <span id="item-watch-soon-{{ item_slug }}" aria-hidden="true"></span>
-            <span id="item-eventually-{{ item_slug }}" aria-hidden="true"></span>
-          {% elif group.title == "Texture Backlog" %}
-            <span id="item-eventually-{{ item_slug }}" aria-hidden="true"></span>
+        {% if item.category is defined and item.category != current_cat %}
+          {% if current_cat != "" %}
+            </div>
           {% endif %}
+          <h4 class="backlog-category" id="{{ item.category | slugify }}">{{ item.category }}</h4>
+          <div class="backlog-gallery">
+          {% set_global current_cat = item.category %}
+        {% endif %}
+        <div class="backlog-item" id="item-{{ group_slug }}-{{ item_slug }}">
+          <span id="item-eventually-{{ item_slug }}" aria-hidden="true"></span>
           {% if item.legacy_slug is defined %}
             <span id="item-{{ group_slug }}-{{ item.legacy_slug }}" aria-hidden="true"></span>
-            {% if group.title == "Priority Backlog" %}
-              <span id="item-watch-soon-{{ item.legacy_slug }}" aria-hidden="true"></span>
-              <span id="item-eventually-{{ item.legacy_slug }}" aria-hidden="true"></span>
-            {% elif group.title == "Texture Backlog" %}
-              <span id="item-eventually-{{ item.legacy_slug }}" aria-hidden="true"></span>
-            {% endif %}
+            <span id="item-eventually-{{ item.legacy_slug }}" aria-hidden="true"></span>
           {% endif %}
           <a href="{{ item.url }}"><img src="{{ item.image }}" alt="{{ item.alt }}" loading="lazy" decoding="async"></a>
           <a href="{{ item.url }}">{{ item.title }}</a>
@@ -83,7 +105,31 @@
           {% if item.description %}<p class="backlog-description">{{ item.description }}</p>{% endif %}
         </div>
       {% endfor %}
-    </div>
+      {% if current_cat != "" %}
+        </div>
+      {% endif %}
+    {% else %}
+      {# Priority Backlog: flat gallery #}
+      <div class="backlog-gallery">
+        {% for item in group.items %}
+          {% set item_slug = item.title | slugify %}
+          <div class="backlog-item" id="item-{{ group_slug }}-{{ item_slug }}">
+            <span id="item-watch-soon-{{ item_slug }}" aria-hidden="true"></span>
+            <span id="item-eventually-{{ item_slug }}" aria-hidden="true"></span>
+            {% if item.legacy_slug is defined %}
+              <span id="item-{{ group_slug }}-{{ item.legacy_slug }}" aria-hidden="true"></span>
+              <span id="item-watch-soon-{{ item.legacy_slug }}" aria-hidden="true"></span>
+              <span id="item-eventually-{{ item.legacy_slug }}" aria-hidden="true"></span>
+            {% endif %}
+            <a href="{{ item.url }}"><img src="{{ item.image }}" alt="{{ item.alt }}" loading="lazy" decoding="async"></a>
+            <a href="{{ item.url }}">{{ item.title }}</a>
+            {% if item.rating %}<span class="rating">{{ item.rating }}</span>{% endif %}
+            {% if item.year %}<span class="year">({{ item.year }})</span>{% endif %}
+            {% if item.description %}<p class="backlog-description">{{ item.description }}</p>{% endif %}
+          </div>
+        {% endfor %}
+      </div>
+    {% endif %}
   {% endfor %}
 </article>
 {% endblock body %}
