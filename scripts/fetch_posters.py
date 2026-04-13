@@ -256,6 +256,7 @@ POSTERS = {
     "backlog/sonny-boy.jpg": "/5R1UmoGInl3mHixVVngApV1Ap3T.jpg",
     "backlog/redline.jpg": "/yUkH0y9OsY7J08Dvfzi1P0di559.jpg",
     "backlog/the-boy-and-the-heron.jpg": "/cUZop9T440Bx25P8Ptc0qXkLYEa.jpg",
+    "backlog/ergo-proxy.jpg": "/tHcce6PKnhNBneSMbadI4jynHpY.jpg",
 
     # ================================================================
     # BACKLOG — Animation

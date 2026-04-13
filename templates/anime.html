@@ -24,11 +24,6 @@
   <nav class="reading-nav">
     <span class="reading-nav-label">On this page</span>
     <a href="#canon">Canon</a>
-    {% for group in rec.sections %}
-      {% if group.title != "Watched" %}
-        <a class="reading-nav-sub" href="#{{ group.title | slugify }}">{{ group.title }}</a>
-      {% endif %}
-    {% endfor %}
     <a href="#watched">Watched</a>
     <a href="#backlog">Backlog</a>
     {% for group in backlog.sections %}
