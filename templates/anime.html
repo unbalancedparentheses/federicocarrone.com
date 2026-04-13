@@ -43,6 +43,9 @@
       <div class="screens-gallery">
         {% for item in group.items %}
           <div class="screens-item" id="item-{{ group.title | slugify }}-{{ item.title | slugify }}">
+            {% if item.legacy_bucket_slug is defined %}
+              <span id="item-{{ item.legacy_bucket_slug }}-{{ item.title | slugify }}" aria-hidden="true"></span>
+            {% endif %}
             <a href="{{ item.url }}"><img src="{{ item.image }}" alt="{{ item.alt }}" loading="lazy" decoding="async"></a>
             <a href="{{ item.url }}">{{ item.title }}</a>
             <span class="rating">{{ group.rating_source | default(value="IMDb") }} {{ item.rating }}</span>
