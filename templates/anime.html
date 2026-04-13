@@ -46,6 +46,7 @@
             <a href="{{ item.url }}"><img src="{{ item.image }}" alt="{{ item.alt }}" loading="lazy" decoding="async"></a>
             <a href="{{ item.url }}">{{ item.title }}</a>
             <span class="rating">{{ group.rating_source | default(value="IMDb") }} {{ item.rating }}</span>
+            {% if item.label is defined %}<span class="screens-label">{{ item.label }}</span>{% endif %}
             {% if item.description %}<p class="screens-description">{{ item.description }}</p>{% endif %}
           </div>
         {% endfor %}
