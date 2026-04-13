@@ -25,6 +25,11 @@
     <span class="reading-nav-label">On this page</span>
     <a href="#canon">Canon</a>
     <a href="#watched">Watched</a>
+    {% for group in rec.sections %}
+      {% if group.bucket is defined and group.bucket == "watched" %}
+        <a class="reading-nav-sub" href="#watched-{{ group.title | slugify }}">{{ group.title }}</a>
+      {% endif %}
+    {% endfor %}
     <a href="#backlog">Backlog</a>
     {% for group in backlog.sections %}
       <a class="reading-nav-sub" href="#{{ group.title | slugify }}">{{ group.title }}</a>
@@ -33,7 +38,7 @@
 
   <h2 id="canon">Canon</h2>
   {% for group in rec.sections %}
-    {% if group.title != "Watched" %}
+    {% if group.bucket is not defined or group.bucket != "watched" %}
       <h3 id="{{ group.title | slugify }}">{{ group.title }}</h3>
       <div class="screens-gallery">
         {% for item in group.items %}
@@ -50,10 +55,14 @@
 
   <h2 id="watched">Watched</h2>
   {% for group in rec.sections %}
-    {% if group.title == "Watched" %}
+    {% if group.bucket is defined and group.bucket == "watched" %}
+      <h3 id="watched-{{ group.title | slugify }}">{{ group.title }}</h3>
       <div class="screens-gallery">
         {% for item in group.items %}
           <div class="screens-item" id="item-watched-{{ item.title | slugify }}">
+            {% if item.legacy_group_slug is defined %}
+              <span id="item-{{ item.legacy_group_slug }}-{{ item.title | slugify }}" aria-hidden="true"></span>
+            {% endif %}
             <a href="{{ item.url }}"><img src="{{ item.image }}" alt="{{ item.alt }}" loading="lazy" decoding="async"></a>
             <a href="{{ item.url }}">{{ item.title }}</a>
             <span class="rating">{{ group.rating_source | default(value="IMDb") }} {{ item.rating }}</span>
