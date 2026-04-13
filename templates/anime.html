@@ -60,22 +60,22 @@
     <div class="backlog-gallery">
       {% for item in group.items %}
         {% set item_slug = item.title | slugify %}
-        {% if group.title == "Priority Backlog" %}
-          <span id="item-watch-soon-{{ item_slug }}" aria-hidden="true"></span>
-          <span id="item-eventually-{{ item_slug }}" aria-hidden="true"></span>
-        {% elif group.title == "Texture Backlog" %}
-          <span id="item-eventually-{{ item_slug }}" aria-hidden="true"></span>
-        {% endif %}
-        {% if item.legacy_slug is defined %}
-          <span id="item-{{ group_slug }}-{{ item.legacy_slug }}" aria-hidden="true"></span>
-          {% if group.title == "Priority Backlog" %}
-            <span id="item-watch-soon-{{ item.legacy_slug }}" aria-hidden="true"></span>
-            <span id="item-eventually-{{ item.legacy_slug }}" aria-hidden="true"></span>
-          {% elif group.title == "Texture Backlog" %}
-            <span id="item-eventually-{{ item.legacy_slug }}" aria-hidden="true"></span>
-          {% endif %}
-        {% endif %}
         <div class="backlog-item" id="item-{{ group_slug }}-{{ item_slug }}">
+          {% if group.title == "Priority Backlog" %}
+            <span id="item-watch-soon-{{ item_slug }}" aria-hidden="true"></span>
+            <span id="item-eventually-{{ item_slug }}" aria-hidden="true"></span>
+          {% elif group.title == "Texture Backlog" %}
+            <span id="item-eventually-{{ item_slug }}" aria-hidden="true"></span>
+          {% endif %}
+          {% if item.legacy_slug is defined %}
+            <span id="item-{{ group_slug }}-{{ item.legacy_slug }}" aria-hidden="true"></span>
+            {% if group.title == "Priority Backlog" %}
+              <span id="item-watch-soon-{{ item.legacy_slug }}" aria-hidden="true"></span>
+              <span id="item-eventually-{{ item.legacy_slug }}" aria-hidden="true"></span>
+            {% elif group.title == "Texture Backlog" %}
+              <span id="item-eventually-{{ item.legacy_slug }}" aria-hidden="true"></span>
+            {% endif %}
+          {% endif %}
           <a href="{{ item.url }}"><img src="{{ item.image }}" alt="{{ item.alt }}" loading="lazy" decoding="async"></a>
           <a href="{{ item.url }}">{{ item.title }}</a>
           {% if item.rating %}<span class="rating">{{ item.rating }}</span>{% endif %}
