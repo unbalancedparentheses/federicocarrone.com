@@ -193,7 +193,13 @@ Social isolation is associated with substantially higher mortality risk, even af
 
 The phone is part of the problem. Social media platforms are engineered to be hard to put down. Variable reward, compulsive checking, fractured attention. Heavy use is consistently linked to worse sleep, higher anxiety, and shorter attention spans.
 
-Rules that actually help: no phone in the first hour after waking, no phone in the bedroom, no screens at meals, leave it behind on walks. Do a longer break sometimes. Even a weekend changes things. The first few hours feel uncomfortable. Then your attention starts to return.
+**Delete your social media accounts.** The largest randomized experiment ever run on this, about 35,000 people before the 2020 U.S. election, found that deactivating Facebook improved happiness, depression, and anxiety by 0.060 standard deviations. Instagram deactivation improved it by 0.041 SD overall, and by 0.111 SD for women under 25. That is not a correlation. That is a randomized controlled trial with direct platform enforcement. Most of the time people freed up went to other apps, not to offline activity, which means the problem is something specific about these platforms, not just screen time in general.
+
+The usual advice is to set limits. Use it less, turn off notifications, take breaks. That works the way moderation works for most addictive things: badly. The architecture of these products is designed to override your intentions. If you would not start using them today knowing what you know, the right move is to stop, not to manage.
+
+Keep a way to message people you care about. Delete the feed.
+
+Rules for the phone itself: no phone in the first hour after waking, no phone in the bedroom, no screens at meals, leave it behind on walks. Do a longer break sometimes. Even a weekend changes things. The first few hours feel uncomfortable. Then your attention starts to return.
 
 ---
 
@@ -367,6 +373,9 @@ Sleep enough. Move daily. Lift. Eat real food. Stay metabolically healthy. Keep 
 **Social connection**
 - Wang et al. (2023). Social isolation and mortality -- 90 cohort studies, 2.2 million participants; social isolation associated with 32% higher all-cause mortality. *Nature Human Behaviour.* [nature.com/articles/s41562-023-01617-6](https://www.nature.com/articles/s41562-023-01617-6)
 - WHO Commission on Social Connection (2025). Loneliness affects 1 in 6 people globally; accounts for roughly 871,000 deaths per year; doubles depression risk; significantly raises stroke, heart disease, diabetes, and cognitive decline risk. [who.int/groups/commission-on-social-connection](https://www.who.int/groups/commission-on-social-connection)
+
+**Social media deactivation**
+- Allcott et al. (2024). Effect of deactivating Facebook and Instagram on emotional state -- 35K participants in two RCTs before the 2020 election; Facebook deactivation improved happiness/depression/anxiety index by 0.060 SD (p<0.001); Instagram by 0.041 SD; Instagram effect driven by women under 25 (0.111 SD, p=0.002); most freed time substituted to other apps, not offline activity, suggesting the effect is specific to these platforms. *PNAS.* [web.stanford.edu/~gentzkow/research/emotional_state.pdf](https://web.stanford.edu/~gentzkow/research/emotional_state.pdf)
 
 **Chronic stress**
 - Kivimaki et al. (2012). Job strain and coronary heart disease -- 197K participants. *Lancet.* [pubmed.ncbi.nlm.nih.gov/22981903](https://pubmed.ncbi.nlm.nih.gov/22981903/)
