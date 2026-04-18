@@ -29,7 +29,7 @@ This is practical guidance, not personal medical advice. If you are pregnant, ha
 
 ## The short version
 
-If you read nothing else, read this. These ten habits capture most of what the research says actually matters.
+If you read nothing else, read this. These eleven habits capture most of what the research says actually matters.
 
 1. Sleep 7-9 hours at consistent times
 2. Walk 7,000-10,000 steps every day
@@ -38,9 +38,10 @@ If you read nothing else, read this. These ten habits capture most of what the r
 5. Eat 1.6-2.2g of protein per kg of bodyweight
 6. Get daylight daily, and regular sun exposure without burning
 7. Maintain close relationships, in person
-8. Minimize alcohol
-9. Do hard cardio at least once a week
-10. Build and maintain muscle and VO2max across your life
+8. Delete social media, or at least delete the feed
+9. Minimize alcohol
+10. Do hard cardio at least once a week
+11. Build and maintain muscle and VO2max across your life
 
 Do these consistently and you are already ahead of most people. Everything below explains why.
 
