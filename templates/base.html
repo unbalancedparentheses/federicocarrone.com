@@ -68,6 +68,8 @@
   {%- endif %}
   {%- if page.extra.header_image %}
   <meta property="og:image" content="https://federicocarrone.com{{ page.extra.header_image }}" />
+  {%- elif page.extra.thumbnail %}
+  <meta property="og:image" content="https://federicocarrone.com/images/talks/{{ page.extra.thumbnail }}" />
   {%- else %}
   <meta property="og:image" content="https://federicocarrone.com/images/twitter-card.png" />
   {%- endif %}
@@ -82,6 +84,8 @@
   {%- endif %}
   {%- if page.extra.header_image %}
   <meta name="twitter:image" content="https://federicocarrone.com{{ page.extra.header_image }}" />
+  {%- elif page.extra.thumbnail %}
+  <meta name="twitter:image" content="https://federicocarrone.com/images/talks/{{ page.extra.thumbnail }}" />
   {%- else %}
   <meta name="twitter:image" content="https://federicocarrone.com/images/twitter-card.png" />
   {%- endif %}
@@ -153,6 +157,7 @@
     <li><a href="/talks"{% if current_path is starting_with("/talks") %} aria-current="page"{% endif %}>Talks</a></li>
     <li><a href="/library"{% if current_path is starting_with("/library") or current_path is starting_with("/anime") or current_path is starting_with("/movies") or current_path is starting_with("/tv-series") or current_path is starting_with("/games") or current_path is starting_with("/listening") or current_path is starting_with("/reading") or current_path is starting_with("/sources") %} aria-current="page"{% endif %}>Library</a></li>
     <li><a href="/about"{% if current_path is starting_with("/about") %} aria-current="page"{% endif %}>About</a></li>
+    <li><a href="/search/"{% if current_path is starting_with("/search") %} aria-current="page"{% endif %} aria-label="Search">Search</a></li>
     <li class="theme-toggle-wrapper"><button id="theme-toggle" class="theme-toggle" aria-label="Toggle theme">☀️</button></li>
   </ul>
 </nav>

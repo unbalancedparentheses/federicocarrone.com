@@ -49,7 +49,7 @@ Concrete is organized around a few hard constraints:
 
 The current compiler pipeline is:
 
-```text
+```
 Source
   -> Parse
   -> Resolve
@@ -92,7 +92,7 @@ That means:
 
 Cleanup is explicit:
 
-```text
+```
 let f = open("data.txt")
 defer destroy(f)
 ```
@@ -120,7 +120,7 @@ Capabilities are static permissions declared on functions.
 
 Examples:
 
-```text
+```
 fn read_file(path: String) with(File) -> String
 fn serve() with(Network, Alloc, Console) -> Int
 fn hash(data: &Bytes) -> Digest

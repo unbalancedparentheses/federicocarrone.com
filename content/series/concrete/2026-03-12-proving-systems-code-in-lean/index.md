@@ -34,7 +34,7 @@ Concrete's compiler is written in Lean 4. I did not do this because I wanted to 
 
 After parsing and elaboration, every Concrete program becomes Core IR, a small, explicit, fully typed intermediate representation defined as Lean inductive types:
 
-```text
+```
 inductive CExpr where
   | intLit (val : Int) (ty : Ty)
   | boolLit (val : Bool)
@@ -79,7 +79,7 @@ To get there I need three pieces that do not exist yet.
 
 **Piece 1: formal evaluation semantics for Core.** A Lean definition that says what Core expressions mean:
 
-```text
+```
 -- Sketch, not real code yet
 inductive Eval : Env → CExpr → Value → Prop where
   | intLit : Eval env (.intLit n ty) (.int n)
@@ -93,7 +93,7 @@ inductive Eval : Env → CExpr → Value → Prop where
 
 **Piece 3: the proof itself.** Once the first two pieces exist, I can state and prove:
 
-```text
+```
 theorem reverse_length (xs : List α) :
     length (concreteFn_reverse xs) = length xs := by
   -- proof using Lean's standard list lemmas

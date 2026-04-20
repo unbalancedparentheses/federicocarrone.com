@@ -162,6 +162,7 @@
         </h3>
         <div class="card-meta">
           <time datetime="{{ page.date }}">{{ page.date | date(format = "%b %d, %Y") }}</time>
+          {% if item_type != "talk" and page.reading_time %} · {{ page.reading_time }} min read{% endif %}
         </div>
         {% if page.description -%}
         <p class="card-description">{{ page.description | truncate(length=160) }}</p>

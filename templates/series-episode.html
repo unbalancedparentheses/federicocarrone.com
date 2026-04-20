@@ -98,12 +98,18 @@
 
     {{ article::related_articles(page = page) }}
 
-    <nav class="previous-next-episodes">
+    <nav class="previous-next-episodes" aria-label="Series navigation">
       {%- if page.higher -%}
-        <a href="{{ page.higher.permalink }}" class="button text-align-start">❮&nbsp;{{ page.higher.title }}</a>
+        <a href="{{ page.higher.permalink }}" class="button text-align-start" rel="prev">
+          <span class="episode-nav-label">❮&nbsp;Previous episode</span>
+          <span class="episode-nav-title">{{ page.higher.title }}</span>
+        </a>
       {%- endif -%}
       {%- if page.lower -%}
-        <a href="{{ page.lower.permalink }}" class="button text-align-end">{{ page.lower.title }}&nbsp;❯</a>
+        <a href="{{ page.lower.permalink }}" class="button text-align-end" rel="next">
+          <span class="episode-nav-label">Next episode&nbsp;❯</span>
+          <span class="episode-nav-title">{{ page.lower.title }}</span>
+        </a>
       {%- endif -%}
     </nav>
   </article>

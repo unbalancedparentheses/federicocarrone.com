@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+
+{% block title -%}
+  Search
+{%- endblock title %}
+
+{% block long_title -%}
+  Search federicocarrone.com
+{%- endblock long_title %}
+
+{% block body %}
+  <nav class="breadcrumbs" aria-label="Breadcrumb">
+    <ol>
+      <li><a href="/">Home</a></li>
+      <li aria-current="page">Search</li>
+    </ol>
+  </nav>
+
+  <section class="search-page">
+    <h1>Search</h1>
+    <p>Search across articles, series, and talks. Results update as you type.</p>
+
+    <form class="search-form" role="search" onsubmit="return false;">
+      <label class="visually-hidden" for="search-input">Search query</label>
+      <input
+        id="search-input"
+        type="search"
+        autocomplete="off"
+        autocapitalize="off"
+        spellcheck="false"
+        placeholder="Try: ethereum, concrete, lean, compounding…"
+        autofocus
+      />
+    </form>
+
+    <p id="search-status" class="search-status" aria-live="polite"></p>
+    <ol id="search-results" class="search-results" aria-live="polite"></ol>
+
+    <noscript>
+      <p>Search requires JavaScript. You can still browse by
+        <a href="/articles/">articles</a>,
+        <a href="/series/">series</a>,
+        <a href="/talks/">talks</a>, or
+        <a href="/keywords/">topics</a>.
+      </p>
+    </noscript>
+  </section>
+
+  <script defer src="{{ get_url(path = '/js/search.js', cachebust = true) }}"></script>
+{% endblock body %}

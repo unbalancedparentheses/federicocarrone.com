@@ -43,7 +43,7 @@ identity = Lam("x", A, Var("x"))
 
 In Lean:
 
-```text
+```
 theorem identity (A : Prop) : A -> A :=
   fun hA => hA
 ```
@@ -63,7 +63,7 @@ proof = Lam("x", A, Lam("y", B, Var("x")))
 
 In Lean:
 
-```text
+```
 theorem keep_first (A B : Prop) : A -> B -> A :=
   fun hA _hB => hA
 ```
@@ -72,7 +72,7 @@ Ignore the second assumption, return the first. The proof term is identical in s
 
 The same proof as a **tactic proof**:
 
-```text
+```
 theorem keep_first_tac (A B : Prop) : A -> B -> A := by
   intro hA
   intro _hB
@@ -104,7 +104,7 @@ compose = Lam(
 
 In Lean:
 
-```text
+```
 theorem compose (A B C : Prop) : (A -> B) -> (B -> C) -> A -> C :=
   fun hAB hBC hA => hBC (hAB hA)
 ```
@@ -113,7 +113,7 @@ Function application in Lean is just juxtaposition: `hAB hA` applies `hAB` to `h
 
 The tactic version:
 
-```text
+```
 theorem compose_tac (A B C : Prop) : (A -> B) -> (B -> C) -> A -> C := by
   intro hAB hBC hA
   apply hBC
@@ -137,7 +137,7 @@ You proved three theorems in two systems. The logic is the same. The checker is 
 
 The Python prover handles only implication. It cannot talk about equality, numbers, or computation inside types. Lean can.
 
-```text
+```
 theorem one_plus_one : 1 + 1 = 2 := by
   rfl
 ```
@@ -150,7 +150,7 @@ This is one of the most important ideas in Lean. A lot of proving is not deep re
 
 When `rfl` is not enough, you can rewrite one equality into another.
 
-```text
+```
 theorem add_zero_twice (n : Nat) : (n + 0) + 0 = n := by
   rw [Nat.add_zero]
 ```
@@ -163,7 +163,7 @@ This is where Lean starts to feel less like programming and more like symbolic t
 
 Repeated rewriting gets tedious. `simp` is Lean's general-purpose simplifier.
 
-```text
+```
 theorem add_zero_twice_simp (n : Nat) : (n + 0) + 0 = n := by
   simp
 ```
@@ -174,7 +174,7 @@ theorem add_zero_twice_simp (n : Nat) : (n + 0) + 0 = n := by
 
 For properties that hold for all natural numbers, you need induction.
 
-```text
+```
 theorem add_zero (n : Nat) : n + 0 = n := by
   induction n with
   | zero =>
@@ -218,7 +218,7 @@ Learn Lean by reading goals, not by memorizing tactics.
 
 So when you see:
 
-```text
+```
 ⊢ A -> B -> A
 ```
 
