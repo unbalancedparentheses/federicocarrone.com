@@ -9,9 +9,9 @@ keywords=["concrete", "programming-languages", "linear-types", "tradeoffs", "lan
 [extra]
 author = "Federico Carrone"
 pinned = false
-header_image = "/images/paintings/arnolfini-portrait.webp"
-header_image_caption = "<em>The Arnolfini Portrait</em>, Jan van Eyck, 1434"
-header_image_alt = "A man and woman standing in a domestic interior, hands joined in a formal gesture, a convex mirror and chandelier behind them"
+header_image = "/images/paintings/raft-of-the-medusa.webp"
+header_image_caption = "<em>The Raft of the Medusa</em>, Théodore Géricault, 1818-1819. Musée du Louvre (public domain)."
+header_image_alt = "Shipwrecked survivors crowded on a wooden raft strain toward a ship on the horizon under a stormy sky"
 +++
 
 > Series note: this is the tradeoffs entry in the Concrete series.

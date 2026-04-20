@@ -8,9 +8,9 @@ keywords=["consciousness", "coordination", "individuality"]
 [extra]
 author = "Federico Carrone"
 pinned = true
-header_image = "/images/paintings/garden-of-earthly-delights.webp"
-header_image_caption = "<em>The Garden of Earthly Delights</em>, Hieronymus Bosch, 1510"
-header_image_alt = "A surreal triptych depicting paradise, earthly pleasures, and hell with fantastical creatures and figures"
+header_image = "/images/paintings/monk-by-the-sea.webp"
+header_image_caption = "<em>The Monk by the Sea</em>, Caspar David Friedrich, 1808-1810. Alte Nationalgalerie, Berlin (public domain)."
+header_image_alt = "A solitary monk stands on a bleak shoreline facing a vast empty sea and sky"
 +++
 
 The core argument is simple: many features of human life that appear stable and natural are historically produced. As society accelerates, a number of these features begin to lose their function and their permanence. I believe consciousness as we know it is one of them.

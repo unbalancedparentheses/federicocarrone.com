@@ -9,9 +9,9 @@ keywords=["theorem proving", "python", "type theory", "formal verification", "lo
 [extra]
 author = "Federico Carrone"
 pinned = false
-header_image = "/images/paintings/anatomy-lesson.webp"
-header_image_caption = "<em>The Anatomy Lesson of Dr. Nicolaes Tulp</em>, Rembrandt, 1632"
-header_image_alt = "A group of surgeons gathered around a cadaver as Dr. Tulp demonstrates the musculature of the arm"
+header_image = "/images/paintings/saenredam-grote-kerk.webp"
+header_image_caption = "<em>Interior of St Bavo's Church, Haarlem (the 'Grote Kerk')</em>, Pieter Jansz. Saenredam, 1648. Google Art Project (public domain)."
+header_image_alt = "A measured perspective view of a whitewashed Gothic church interior with slender columns and a vaulted ceiling"
 +++
 
 The [first article](/series/theorem-proving/propositions-are-types-proofs-are-programs/) in this series explained the Curry-Howard correspondence: propositions are types, proofs are programs. That tells you *why* theorem proving fits so naturally with programming languages. It does not yet tell you what the machine looks like.

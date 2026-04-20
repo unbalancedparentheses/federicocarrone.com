@@ -8,9 +8,9 @@ keywords=["programming-languages", "formal-verification", "type systems", "lean"
 [extra]
 author = "Federico Carrone"
 pinned = false
-header_image = "/images/paintings/composition-mondrian.webp"
-header_image_caption = "<em>Tableau I</em>, Piet Mondrian, 1921"
-header_image_alt = "Abstract composition of black lines forming rectangles filled with primary colors on a white background"
+header_image = "/images/paintings/canaletto-stonemasons-yard.webp"
+header_image_caption = "<em>The Stonemason's Yard</em>, Canaletto, c.1725. National Gallery, London (public domain)."
+header_image_alt = "A Venetian courtyard with stonemasons shaping blocks of marble in the foreground and a church beyond"
 +++
 
 > This is the foundation piece for the Concrete series.
