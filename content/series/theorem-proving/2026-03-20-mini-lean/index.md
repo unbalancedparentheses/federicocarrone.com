@@ -9,9 +9,9 @@ keywords=["theorem proving", "julia", "lean", "curry-howard", "type systems", "f
 [extra]
 author = "Federico Carrone"
 pinned = false
-header_image = "/images/paintings/las-meninas.webp"
-header_image_caption = "<em>Las Meninas</em>, Diego Velázquez, 1656"
-header_image_alt = "A painter stands at a large canvas in a palace room, surrounded by attendants, a mirror on the far wall reflecting the royal couple"
+header_image = "/images/paintings/panini-pantheon.webp"
+header_image_caption = "<em>Interior of the Pantheon, Rome</em>, Giovanni Paolo Panini, c. 1734. National Gallery of Art, Washington (public domain)."
+header_image_alt = "Sunlight pours through the oculus of the Pantheon onto the coffered dome and marble floor"
 +++
 
 This article is based on Guillermo Angeris's talk ["Programming a (mini-)Lean in Julia's type system"](https://youtu.be/Bp3kP6mJNqs).

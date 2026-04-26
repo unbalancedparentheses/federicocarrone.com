@@ -9,9 +9,9 @@ keywords=["Jensen's inequality", "Kelly criterion", "ergodicity economics", "tai
 author = "Federico Carrone"
 pinned = false
 math = true
-header_image = "/images/paintings/the-astronomer.webp"
-header_image_caption = "<em>The Astronomer</em>, Johannes Vermeer, 1668"
-header_image_alt = "A scholar in a dark room reaches toward a celestial globe on a table covered with a rich tapestry"
+header_image = "/images/paintings/cole-the-oxbow.webp"
+header_image_caption = "<em>View from Mount Holyoke, Northampton, Massachusetts, after a Thunderstorm (The Oxbow)</em>, Thomas Cole, 1836. Metropolitan Museum of Art, New York (public domain)."
+header_image_alt = "A wide American river bends through a sunlit valley while a dark thundercloud retreats over forested hills"
 +++
 
 Never cross a river that is on average four feet deep. If the river is eight feet deep in the middle and dry on the sides, the average tells you nothing about whether you will drown. You will drown in the middle, or you won't. There is no averaging across parallel universes where you both survive and die.

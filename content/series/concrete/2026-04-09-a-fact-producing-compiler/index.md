@@ -8,9 +8,9 @@ keywords=["concrete", "compilers", "ai", "llm", "formal-verification", "programm
 [extra]
 author = "Federico Carrone"
 pinned = false
-header_image = "/images/paintings/portrait-of-luca-pacioli.webp"
-header_image_caption = "<em>Portrait of Luca Pacioli</em>, attributed to Jacopo de' Barbari, c. 1495"
-header_image_alt = "A mathematician in Franciscan robes demonstrates a geometric theorem at a table covered with instruments, a crystal polyhedron suspended beside him"
+header_image = "/images/paintings/panini-pantheon.webp"
+header_image_caption = "<em>Interior of the Pantheon, Rome</em>, Giovanni Paolo Panini, c. 1734. National Gallery of Art, Washington (public domain)."
+header_image_alt = "Sunlight pours through the oculus of the Pantheon onto the coffered dome and marble floor"
 +++
 
 > Series note: this article is part of the Concrete series and responds to Dmitri Sotnikov's [Giving LLMs a Formal Reasoning Engine for Code Analysis](https://yogthos.net/posts/2026-04-08-neurosymbolic-mcp.html).

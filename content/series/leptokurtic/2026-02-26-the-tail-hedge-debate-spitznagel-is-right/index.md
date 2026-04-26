@@ -9,9 +9,9 @@ keywords=["options", "tail hedging", "Spitznagel", "AQR", "volatility", "SPY", "
 author = "Federico Carrone"
 pinned = false
 math = true
-header_image = "/images/paintings/storm-on-the-sea-of-galilee.webp"
-header_image_caption = "<em>The Storm on the Sea of Galilee</em>, Rembrandt, 1633"
-header_image_alt = "A ship caught in a violent storm with the disciples struggling against the wind and waves"
+header_image = "/images/paintings/turner-snow-storm.webp"
+header_image_caption = "<em>Snow Storm: Steam-Boat off a Harbour's Mouth</em>, J. M. W. Turner, 1842. Tate Britain, London (public domain)."
+header_image_alt = "A steamship is engulfed by spiraling currents of snow and seawater under a churning grey sky"
 +++
 
 Stock markets crash. The S&P 500 price index fell about 57% from October 9, 2007 to March 9, 2009, and about 34% from February 19, 2020 to March 23, 2020.[^sp500_2007_2009][^sp500_2020] A **put option** is a contract that pays you when the market falls below a certain price (the "strike"). If you hold stocks and also hold puts, the puts can offset some of your losses during a crash. The question is whether the cost of buying puts is worth the protection they provide.

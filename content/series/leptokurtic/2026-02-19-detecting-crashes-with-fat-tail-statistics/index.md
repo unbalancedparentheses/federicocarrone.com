@@ -9,9 +9,9 @@ keywords=["fat tails", "crash detection", "LPPLS", "extreme value theory", "DFA"
 author = "Federico Carrone"
 pinned = false
 math = true
-header_image = "/images/paintings/fall-of-icarus.webp"
-header_image_caption = "<em>Landscape with the Fall of Icarus</em>, Pieter Bruegel the Elder, c. 1560"
-header_image_alt = "A pastoral landscape with a ploughman, shepherd, and ships while Icarus drowns unnoticed in the sea"
+header_image = "/images/paintings/friedrich-sea-of-ice.webp"
+header_image_caption = "<em>The Sea of Ice</em>, Caspar David Friedrich, 1823-1824. Hamburger Kunsthalle, Hamburg (public domain)."
+header_image_alt = "Towering shards of polar ice crush a wooden ship in a desolate frozen sea"
 +++
 
 Financial markets don't follow normal distributions. That is a claim about frequency, not just theory: it tells you how often catastrophic events happen. Under a naive Gaussian model, a crisis on the scale of 2008 lands so deep in the tails that standard risk models treat it as effectively impossible. It happened on a Tuesday.

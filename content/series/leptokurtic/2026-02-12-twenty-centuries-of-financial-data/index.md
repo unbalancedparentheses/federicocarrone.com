@@ -9,9 +9,9 @@ keywords=["forex", "exchange rates", "fat tails", "gold", "silver", "interest ra
 author = "Federico Carrone"
 pinned = false
 math = true
-header_image = "/images/paintings/the-geographer.webp"
-header_image_caption = "<em>The Geographer</em>, Johannes Vermeer, 1668–1669"
-header_image_alt = "A scholar in a blue robe leans over a table studying maps and charts near a sunlit window"
+header_image = "/images/paintings/loc-reading-room.webp"
+header_image_caption = "Main Reading Room of the Library of Congress, Thomas Jefferson Building. Carol M. Highsmith, c. 2007. Library of Congress (public domain)."
+header_image_alt = "The grand circular reading room of the Library of Congress with concentric desks and a domed ceiling"
 +++
 
 In 1252, Florence minted the gold florin. Within decades it became the dominant trade currency of medieval Europe. Merchants in Bruges, Venice, and Constantinople quoted prices against it. By the 1400s, the florin's dominance had faded, replaced by the Venetian ducat. Then the Spanish real. Then the Dutch guilder. Then sterling. Then the dollar. Each transition involved devaluations, defaults, and crises that ruined anyone holding the wrong currency at the wrong time.

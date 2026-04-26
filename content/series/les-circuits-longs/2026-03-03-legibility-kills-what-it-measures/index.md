@@ -8,9 +8,9 @@ keywords = ["ai", "legibility", "tacit knowledge", "philosophy", "culture"]
 [extra]
 author = "Federico Carrone"
 pinned = false
-header_image = "/images/paintings/melencolia-i.webp"
-header_image_caption = "<em>Melencolia I</em>, Albrecht Durer, 1514"
-header_image_alt = "A winged figure sits surrounded by tools of measurement and geometry, a magic square, compass, and polyhedron, lost in thought"
+header_image = "/images/paintings/turner-norham-castle.webp"
+header_image_caption = "<em>Norham Castle, Sunrise</em>, J. M. W. Turner, c. 1845. Tate Britain, London (public domain)."
+header_image_alt = "A medieval castle dissolves into pale gold mist above a still river at sunrise"
 +++
 
 In the 18th century, German foresters invented scientific forestry. They looked at a messy, diverse forest and saw inefficiency. Old trees, young trees, deadwood, underbrush, species with no commercial value. They cleared it all and planted Norway spruce in straight rows, evenly spaced, same age, same species. The forest became legible. You could measure it, manage it, predict its yield with precision.

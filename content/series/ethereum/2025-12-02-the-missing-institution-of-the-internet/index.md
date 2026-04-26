@@ -8,9 +8,9 @@ keywords=["ethereum", "economy", "crypto"]
 [extra]
 authors = ["Federico Carrone", "Roberto Catalan"]
 pinned = true
-header_image = "/images/paintings/school-of-athens.webp"
-header_image_caption = "<em>The School of Athens</em>, Raphael, 1511"
-header_image_alt = "Philosophers gathered in a grand classical hall, with Plato and Aristotle at the center"
+header_image = "/images/paintings/robert-grande-galerie-ruins.webp"
+header_image_caption = "<em>Imaginary View of the Grande Galerie of the Louvre in Ruins</em>, Hubert Robert, 1796. Musée du Louvre (public domain)."
+header_image_alt = "The vaulted Louvre gallery imagined as a roofless ruin overgrown with weeds and broken sculpture"
 +++
 
 **By Federico Carrone and Roberto Catalan**  

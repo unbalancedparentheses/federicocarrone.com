@@ -8,9 +8,9 @@ keywords=["concrete", "programming-languages", "ai", "compilers", "optimization"
 [extra]
 author = "Federico Carrone"
 pinned = false
-header_image = "/images/paintings/iron-forge.webp"
-header_image_caption = "<em>An Iron Forge</em>, Joseph Wright of Derby, 1772"
-header_image_alt = "A blacksmith and his family gathered around a glowing piece of iron on an anvil, the forge light illuminating their faces in deep shadow"
+header_image = "/images/paintings/piranesi-drawbridge.webp"
+header_image_caption = "<em>The Drawbridge</em>, Plate VII from <em>Carceri d'invenzione</em>, Giovanni Battista Piranesi, 1761 (public domain)."
+header_image_alt = "Vast vaulted prison architecture rises through inky space crossed by impossible drawbridges and stairways"
 +++
 
 > Series note: this is the most practical entry point in the Concrete series.

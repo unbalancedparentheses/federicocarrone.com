@@ -9,9 +9,9 @@ keywords=["cryptography", "llm", "verification", "inference"]
 [extra]
 author = "Federico Carrone"
 pinned = false
-header_image = "/images/paintings/anatomy-lesson.webp"
-header_image_caption = "<em>The Anatomy Lesson of Dr. Nicolaes Tulp</em>, Rembrandt, 1632"
-header_image_alt = "A group of surgeons gathered around a corpse on a table while Dr. Tulp demonstrates the musculature of the forearm"
+header_image = "/images/paintings/robert-grande-galerie-ruins.webp"
+header_image_caption = "<em>Imaginary View of the Grande Galerie of the Louvre in Ruins</em>, Hubert Robert, 1796. Musée du Louvre (public domain)."
+header_image_alt = "The vaulted Louvre gallery imagined as a roofless ruin overgrown with weeds and broken sculpture"
 +++
 
 You send a prompt to an LLM API. The provider says it ran Llama 70B. Maybe it did. Maybe it served a smaller model to save money, changed the quantization, altered the decode settings, or patched the answer after generation. Today you usually cannot tell. You get text back, an invoice, and a promise.

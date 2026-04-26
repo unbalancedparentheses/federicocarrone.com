@@ -8,9 +8,9 @@ keywords=["concrete", "lean", "formal verification", "systems programming", "pro
 [extra]
 author = "Federico Carrone"
 pinned = false
-header_image = "/images/paintings/newton-blake.webp"
-header_image_caption = "<em>Newton</em>, William Blake, 1795"
-header_image_alt = "A nude figure crouched on a rocky surface at the bottom of the sea, measuring with a compass on a scroll of geometric diagrams"
+header_image = "/images/paintings/piranesi-drawbridge.webp"
+header_image_caption = "<em>The Drawbridge</em>, Plate VII from <em>Carceri d'invenzione</em>, Giovanni Battista Piranesi, 1761 (public domain)."
+header_image_alt = "Vast vaulted prison architecture rises through inky space crossed by impossible drawbridges and stairways"
 +++
 
 > Series note: this is the proof-roadmap entry in the Concrete series.

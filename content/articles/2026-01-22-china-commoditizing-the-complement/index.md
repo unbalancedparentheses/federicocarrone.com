@@ -8,9 +8,9 @@ keywords=["ai", "geopolitics", "technology", "infrastructure"]
 [extra]
 author = "Federico Carrone"
 pinned = false
-header_image = "/images/paintings/the-ambassadors.webp"
-header_image_caption = "<em>The Ambassadors</em>, Hans Holbein the Younger, 1533"
-header_image_alt = "Two richly dressed ambassadors standing beside a table of scientific instruments with a distorted skull at their feet"
+header_image = "/images/paintings/friedrich-sea-of-ice.webp"
+header_image_caption = "<em>The Sea of Ice</em>, Caspar David Friedrich, 1823-1824. Hamburger Kunsthalle, Hamburg (public domain)."
+header_image_alt = "Towering shards of polar ice crush a wooden ship in a desolate frozen sea"
 +++
 
 China is trying to win by commoditizing the complement. The strategy is working, though not without friction. This is a structural challenge the West should take seriously instead of dismissing.
