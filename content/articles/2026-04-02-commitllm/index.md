@@ -9,9 +9,9 @@ keywords=["cryptography", "llm", "verification", "inference"]
 [extra]
 author = "Federico Carrone"
 pinned = false
-header_image = "/images/photos/sigaba-cipher-machine.webp"
-header_image_caption = "SIGABA cipher machine (Army M-134-C, Navy CSP-888) at the National Cryptologic Museum. Photograph by Daderot, 2013 (CC0 / public domain)."
-header_image_alt = "A WWII era electromechanical cipher machine with banks of rotors, a typewriter keyboard, and exposed metal casing"
+header_image = "/images/photos/apollo-mission-control.webp"
+header_image_caption = "Mission Operations Control Room during Apollo 13. NASA, April 1970 (public domain)."
+header_image_alt = "Rows of consoles glowing with telemetry under the giant projection screens of the Apollo Mission Control Room in Houston"
 +++
 
 You send a prompt to an LLM API. The provider says it ran Llama 70B. Maybe it did. Maybe it served a smaller model to save money, changed the quantization, altered the decode settings, or patched the answer after generation. Today you usually cannot tell. You get text back, an invoice, and a promise.
