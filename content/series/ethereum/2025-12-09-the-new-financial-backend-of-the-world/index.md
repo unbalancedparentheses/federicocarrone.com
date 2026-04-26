@@ -8,9 +8,9 @@ keywords=["ethereum", "economy", "crypto"]
 [extra]
 authors = ["Federico Carrone", "Roberto Catalan"]
 pinned = false
-header_image = "/images/paintings/church-cotopaxi.webp"
-header_image_caption = "<em>Cotopaxi</em>, Frederic Edwin Church, 1862. Detroit Institute of Arts (public domain)."
-header_image_alt = "A volcano erupts in the distance under a blood-red sky as smoke darkens a wide tropical valley"
+header_image = "/images/photos/nyse-trading-floor.webp"
+header_image_caption = "Trading floor of the New York Stock Exchange. Thomas J. O'Halloran, U.S. News and World Report, 1963. Library of Congress (public domain)."
+header_image_alt = "The vast columned interior of the New York Stock Exchange trading floor crowded with desks, posts, and electronic boards"
 +++
 
 **By Federico Carrone and Roberto Catalan**  

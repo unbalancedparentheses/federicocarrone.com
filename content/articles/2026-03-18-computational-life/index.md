@@ -9,9 +9,9 @@ keywords=["artificial life", "self-replication", "emergence", "turing completene
 [extra]
 author = "Federico Carrone"
 pinned = false
-header_image = "/images/paintings/church-cotopaxi.webp"
-header_image_caption = "<em>Cotopaxi</em>, Frederic Edwin Church, 1862. Detroit Institute of Arts (public domain)."
-header_image_alt = "A volcano erupts in the distance under a blood-red sky as smoke darkens a wide tropical valley"
+header_image = "/images/photos/diatoms-microscopy.webp"
+header_image_caption = "Diatoms collected in the McMurdo Sound, Antarctica. Photomicrograph by Prof. Gordon T. Taylor, Stony Brook University, for NOAA, 1983 (public domain)."
+header_image_alt = "A dense field of diatom shells in many shapes, circles, rods, triangles, and stars, each etched with intricate silica patterns"
 +++
 
 Most programmers think Turing completeness is the interesting threshold for a computational system. It gets all the attention. But a lower, stranger threshold matters more for the origin of complex behavior: self-replication.
