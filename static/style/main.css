@@ -2205,7 +2205,6 @@ article {
   width: 100%;
   aspect-ratio: 3/2;
   object-fit: cover;
-  border-radius: var(--space-very-small);
 }
 
 .hero-body {
@@ -2249,125 +2248,144 @@ article {
   margin: 0;
 }
 
-/* Card grid (items 2–13) */
-.card-grid {
+/* Editorial river (items 2+) */
+.river-section {
+  margin-block: var(--space-very-large);
+}
+
+.river-heading {
+  font-size: 0.8em;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  font-weight: 600;
+  color: var(--color-light-darker);
+  margin-block: 0 var(--space-large);
+  padding-block-end: var(--space-small);
+  border-bottom: 1px solid var(--color-dark-lighter);
+}
+
+.river {
+  display: flex;
+  flex-direction: column;
+}
+
+.river-item {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
   gap: var(--space-large);
-  margin-block: var(--space-large);
+  align-items: start;
+  padding-block: var(--space-large);
+  border-bottom: 1px solid var(--color-dark-lighter);
 }
 
-.card {
-  border: 1px solid var(--border-color);
-  border-radius: var(--space-very-small);
-  overflow: hidden;
-  transition: border-color 0.15s;
+.river-item:last-child {
+  border-bottom: none;
 }
 
-.card:hover {
-  border-color: var(--color-accent);
-}
-
-.card-image-link {
+.river-image-link {
   display: block;
+  overflow: hidden;
 }
 
-.card-image {
+.river-image {
   width: 100%;
   aspect-ratio: 3/2;
   object-fit: cover;
+  display: block;
+  transition: transform 0.4s ease;
 }
 
-.card-body {
-  padding: var(--space);
+.river-image-link:hover .river-image {
+  transform: scale(1.02);
 }
 
-.card-label {
+.river-body {
+  padding-block-start: var(--space-very-small);
+}
+
+.river-label {
   font-size: 0.75em;
   text-transform: uppercase;
-  letter-spacing: 0.08em;
-  color: var(--color-light-darker);
+  letter-spacing: 0.12em;
+  color: var(--color-accent);
   font-weight: 600;
 }
 
-.card-title {
-  font-size: 1.1em;
-  margin-block: 0 var(--space-small);
-  line-height: 1.25;
+.river-title {
+  font-size: 1.5em;
+  margin-block: var(--space-very-small) var(--space-small);
+  line-height: 1.2;
+  font-weight: 600;
 }
 
-.card-title a {
+.river-title a {
   color: inherit;
 }
 
-.card-title a:hover {
+.river-title a:hover {
   color: var(--color-accent);
   text-decoration: none;
 }
 
-.card-meta {
-  font-size: 0.8em;
-  color: var(--color-light-darker);
-  margin-block-end: var(--space-small);
+.river-description {
+  font-size: 1em;
+  color: var(--color-dark);
+  line-height: 1.5;
+  margin: 0 0 var(--space-small);
 }
 
-.card-description {
-  font-size: 0.9em;
+.river-meta {
+  font-size: 0.8em;
   color: var(--color-light-darker);
-  line-height: 1.4;
   margin: 0;
 }
 
-/* Ghost theme: hero + cards */
+/* Ghost theme: hero + river */
 [data-theme="ghost"] .hero-image,
-[data-theme="ghost"] .card-image {
+[data-theme="ghost"] .river-image {
   opacity: 0.85;
-  transition: opacity 0.15s;
+  transition: opacity 0.15s, transform 0.4s ease;
 }
 
 [data-theme="ghost"] .hero-image-link:hover .hero-image,
-[data-theme="ghost"] .card:hover .card-image {
+[data-theme="ghost"] .river-image-link:hover .river-image {
   opacity: 1;
 }
 
-[data-theme="ghost"] .card {
-  border-color: var(--color-dark-lighter);
-  transition: border-color 0.2s, box-shadow 0.2s;
-}
-
-[data-theme="ghost"] .card:hover {
-  border-color: var(--color-accent);
-  box-shadow: 0 0 15px var(--glow-accent-subtle);
-  background: color-mix(in srgb, var(--color-accent) 2%, transparent);
+[data-theme="ghost"] .river-item {
+  border-bottom-color: var(--color-dark-lighter);
 }
 
 [data-theme="ghost"] .hero-title a:hover,
-[data-theme="ghost"] .card-title a:hover {
+[data-theme="ghost"] .river-title a:hover {
   text-shadow: 0 0 10px var(--glow-accent);
 }
 
 [data-theme="ghost"] .hero-label,
-[data-theme="ghost"] .card-label {
+[data-theme="ghost"] .river-label {
   color: var(--color-accent);
   text-shadow: 0 0 10px var(--glow-accent-subtle);
 }
 
-/* Mobile: hero + cards + picks */
-@media (max-width: 600px) {
-  .hero-image {
-    aspect-ratio: 3/2;
-    border-radius: 0;
-  }
+[data-theme="ghost"] .river-heading {
+  border-bottom-color: var(--color-dark-lighter);
+}
 
+/* Mobile: hero + river + picks */
+@media (max-width: 700px) {
   .hero-title {
     font-size: 1.6em;
   }
 
-  .card-grid {
+  .river-item {
     grid-template-columns: 1fr;
     gap: var(--space);
+    padding-block: var(--space);
   }
 
+  .river-title {
+    font-size: 1.25em;
+  }
 }
 
 /* Article header image (painting) */

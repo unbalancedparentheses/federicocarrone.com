@@ -118,10 +118,10 @@
   </ul>
 </section>
 
-{# ── Card grid: all items after hero ── #}
-<section class="breakout" vocab="https://schema.org" typeof="ItemList">
-  <h2 property="name">Latest</h2>
-  <div class="card-grid">
+{# ── Editorial river: all items after hero ── #}
+<section class="breakout river-section" vocab="https://schema.org" typeof="ItemList">
+  <h2 class="river-heading" property="name">Latest</h2>
+  <div class="river">
   {% for page in sorted_items -%}
   {% if loop.index >= 2 -%}
     {% if page.path is starting_with("/articles/") -%}
@@ -147,26 +147,26 @@
       {% set item_image = "/images/talks/" ~ page.extra.thumbnail -%}
     {% endif -%}
 
-    <article class="card" property="itemListElement" typeof="Article">
+    <article class="river-item" property="itemListElement" typeof="Article">
       {% if item_image -%}
-      <a href="{{ item_href | safe }}"{% if item_type == "talk" and page.extra.youtube_id %} target="_blank" rel="noopener noreferrer"{% endif %} class="card-image-link">
-        <img class="card-image" src="{{ item_image }}" alt="{{ page.title }}" loading="lazy" />
+      <a href="{{ item_href | safe }}"{% if item_type == "talk" and page.extra.youtube_id %} target="_blank" rel="noopener noreferrer"{% endif %} class="river-image-link">
+        <img class="river-image" src="{{ item_image }}" alt="{{ page.title }}" loading="lazy" />
       </a>
       {% endif -%}
-      <div class="card-body">
-        <span class="card-label">{{ item_label }}</span>
-        <h3 class="card-title">
+      <div class="river-body">
+        <span class="river-label">{{ item_label }}</span>
+        <h3 class="river-title">
           <a href="{{ item_href | safe }}" property="url"{% if item_type == "talk" and page.extra.youtube_id %} target="_blank" rel="noopener noreferrer"{% endif %}>
             <span property="name">{{ page.title | markdown(inline = true) | safe }}</span>
           </a>
         </h3>
-        <div class="card-meta">
+        {% if page.description -%}
+        <p class="river-description">{{ page.description | truncate(length=200) }}</p>
+        {% endif -%}
+        <div class="river-meta">
           <time datetime="{{ page.date }}">{{ page.date | date(format = "%b %d, %Y") }}</time>
           {% if item_type != "talk" and page.reading_time %} · {{ page.reading_time }} min read{% endif %}
         </div>
-        {% if page.description -%}
-        <p class="card-description">{{ page.description | truncate(length=160) }}</p>
-        {% endif -%}
       </div>
     </article>
   {% endif -%}
