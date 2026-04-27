@@ -154,19 +154,17 @@
       </a>
       {% endif -%}
       <div class="river-body">
-        <span class="river-label">{{ item_label }}</span>
+        <div class="river-kicker">
+          <span class="river-label">{{ item_label }}</span>
+          <span class="river-kicker-sep" aria-hidden="true"> · </span>
+          <time datetime="{{ page.date }}">{{ page.date | date(format = "%b %d, %Y") }}</time>
+          {% if item_type != "talk" and page.reading_time %}<span class="river-kicker-sep" aria-hidden="true"> · </span>{{ page.reading_time }} min read{% endif %}
+        </div>
         <h3 class="river-title">
           <a href="{{ item_href | safe }}" property="url"{% if item_type == "talk" and page.extra.youtube_id %} target="_blank" rel="noopener noreferrer"{% endif %}>
             <span property="name">{{ page.title | markdown(inline = true) | safe }}</span>
           </a>
         </h3>
-        {% if page.description -%}
-        <p class="river-description">{{ page.description | truncate(length=200) }}</p>
-        {% endif -%}
-        <div class="river-meta">
-          <time datetime="{{ page.date }}">{{ page.date | date(format = "%b %d, %Y") }}</time>
-          {% if item_type != "talk" and page.reading_time %} · {{ page.reading_time }} min read{% endif %}
-        </div>
       </div>
     </article>
   {% endif -%}

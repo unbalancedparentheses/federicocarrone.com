@@ -2271,10 +2271,10 @@ article {
 
 .river-item {
   display: grid;
-  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-  gap: var(--space-large);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 3fr);
+  gap: var(--space);
   align-items: start;
-  padding-block: var(--space-large);
+  padding-block: var(--space);
   border-bottom: 1px solid var(--color-dark-lighter);
 }
 
@@ -2284,38 +2284,43 @@ article {
 
 .river-image-link {
   display: block;
-  overflow: hidden;
 }
 
 .river-image {
   width: 100%;
-  aspect-ratio: 3/2;
+  aspect-ratio: 4/3;
   object-fit: cover;
   display: block;
-  transition: transform 0.4s ease;
-}
-
-.river-image-link:hover .river-image {
-  transform: scale(1.02);
 }
 
 .river-body {
-  padding-block-start: var(--space-very-small);
+  padding-block-start: 0;
+}
+
+.river-kicker {
+  font-size: 0.78em;
+  color: var(--color-light-darker);
+  letter-spacing: 0.04em;
+  line-height: 1.4;
 }
 
 .river-label {
-  font-size: 0.75em;
   text-transform: uppercase;
-  letter-spacing: 0.12em;
-  color: var(--color-accent);
+  letter-spacing: 0.08em;
   font-weight: 600;
+  color: inherit;
+}
+
+.river-kicker-sep {
+  opacity: 0.6;
 }
 
 .river-title {
-  font-size: 1.5em;
-  margin-block: var(--space-very-small) var(--space-small);
-  line-height: 1.2;
-  font-weight: 600;
+  font-size: 1.2em;
+  margin-block: var(--space-very-small) 0;
+  line-height: 1.25;
+  font-weight: 500;
+  text-wrap: balance;
 }
 
 .river-title a {
@@ -2327,24 +2332,11 @@ article {
   text-decoration: none;
 }
 
-.river-description {
-  font-size: 1em;
-  color: var(--color-dark);
-  line-height: 1.5;
-  margin: 0 0 var(--space-small);
-}
-
-.river-meta {
-  font-size: 0.8em;
-  color: var(--color-light-darker);
-  margin: 0;
-}
-
 /* Ghost theme: hero + river */
 [data-theme="ghost"] .hero-image,
 [data-theme="ghost"] .river-image {
   opacity: 0.85;
-  transition: opacity 0.15s, transform 0.4s ease;
+  transition: opacity 0.15s;
 }
 
 [data-theme="ghost"] .hero-image-link:hover .hero-image,
@@ -2361,8 +2353,7 @@ article {
   text-shadow: 0 0 10px var(--glow-accent);
 }
 
-[data-theme="ghost"] .hero-label,
-[data-theme="ghost"] .river-label {
+[data-theme="ghost"] .hero-label {
   color: var(--color-accent);
   text-shadow: 0 0 10px var(--glow-accent-subtle);
 }
@@ -2379,12 +2370,8 @@ article {
 
   .river-item {
     grid-template-columns: 1fr;
-    gap: var(--space);
+    gap: var(--space-small);
     padding-block: var(--space);
-  }
-
-  .river-title {
-    font-size: 1.25em;
   }
 }
 
