@@ -20,10 +20,9 @@
   <p>Through <a href="https://lambdaclass.com">LambdaClass</a> I build <a href="https://github.com/lambdaclass/ethrex">Ethrex</a>, one of the fastest Ethereum clients, a new programming language called <a href="https://github.com/lambdaclass/concrete">Concrete</a> designed around a formally verified kernel, and <a href="https://github.com/lambdaclass/lambdaworks">Lambdaworks</a>, a cryptographic proof library used in production. I built the underwriting engine for <a href="https://levenue.com">Levenue</a>, Europe's largest revenue-based financing platform. I'm helping develop a bank and a payments platform replacing broken financial rails in Latin America. Through <a href="https://ergodicgroup.com">Ergodic Group</a> I hold companies across distributed systems, AI, gaming, wine, and culture. This site is where I write about what compounds over time rather than what trends today.</p>
 </section>
 
-{# Collect all pages from articles, series, and talks #}
+{# Collect articles and series episodes. Talks live on /talks. #}
 {% set_global all_items = [] -%}
 
-{# Articles #}
 {% set articles_section = get_section(path = "articles/_index.md") -%}
 {% for page in articles_section.pages -%}
   {% if not page.extra.unlisted -%}
@@ -31,7 +30,6 @@
   {% endif -%}
 {% endfor -%}
 
-{# Series episodes #}
 {% set series_section = get_section(path = "series/_index.md") -%}
 {% for section_path in series_section.subsections -%}
   {% set subsection = get_section(path = section_path) -%}
@@ -42,53 +40,29 @@
   {% endfor -%}
 {% endfor -%}
 
-{# Talks #}
-{% set talks_section = get_section(path = "talks/_index.md") -%}
-{% for page in talks_section.pages -%}
-  {% if not page.extra.unlisted -%}
-  {% set_global all_items = all_items | concat(with=[page]) -%}
-  {% endif -%}
-{% endfor -%}
-
-{# Sort by date descending #}
 {% set sorted_items = all_items | sort(attribute = "date") | reverse -%}
 
 {# ── Hero: latest item ── #}
 {% for page in sorted_items -%}
 {% if loop.index == 1 -%}
   {% if page.path is starting_with("/articles/") -%}
-    {% set item_type = "article" -%}
     {% set item_label = "Article" -%}
-  {% elif page.path is starting_with("/talks/") -%}
-    {% set item_type = "talk" -%}
-    {% set item_label = "Talk" -%}
   {% else -%}
-    {% set item_type = "series" -%}
     {% set series_path = page.ancestors | last -%}
     {% set series_sec = get_section(path = series_path) -%}
     {% set item_label = "Series · " ~ series_sec.title -%}
   {% endif -%}
-  {% set item_href = page.permalink -%}
-  {% if item_type == "talk" and page.extra.youtube_id -%}
-    {% set item_href = "https://www.youtube.com/watch?v=" ~ page.extra.youtube_id -%}
-  {% endif -%}
-  {% set item_image = "" -%}
-  {% if page.extra.header_image -%}
-    {% set item_image = page.extra.header_image -%}
-  {% elif page.extra.thumbnail -%}
-    {% set item_image = "/images/talks/" ~ page.extra.thumbnail -%}
-  {% endif -%}
 
 <section class="hero breakout">
-  {% if item_image -%}
-  <a href="{{ item_href | safe }}"{% if item_type == "talk" and page.extra.youtube_id %} target="_blank" rel="noopener noreferrer"{% endif %} class="hero-image-link">
-    <img class="hero-image" src="{{ item_image }}" alt="{{ page.title }}" fetchpriority="high" />
+  {% if page.extra.header_image -%}
+  <a href="{{ page.permalink | safe }}" class="hero-image-link">
+    <img class="hero-image" src="{{ page.extra.header_image }}" alt="{{ page.title }}" fetchpriority="high" />
   </a>
   {% endif -%}
   <div class="hero-body">
     <span class="hero-label">{{ item_label }}</span>
     <h2 class="hero-title">
-      <a href="{{ item_href | safe }}"{% if item_type == "talk" and page.extra.youtube_id %} target="_blank" rel="noopener noreferrer"{% endif %}>
+      <a href="{{ page.permalink | safe }}">
         {{ page.title | markdown(inline = true) | safe }}
       </a>
     </h2>
@@ -125,32 +99,17 @@
   {% for page in sorted_items -%}
   {% if loop.index >= 2 -%}
     {% if page.path is starting_with("/articles/") -%}
-      {% set item_type = "article" -%}
       {% set item_label = "Article" -%}
-    {% elif page.path is starting_with("/talks/") -%}
-      {% set item_type = "talk" -%}
-      {% set item_label = "Talk" -%}
     {% else -%}
-      {% set item_type = "series" -%}
       {% set series_path = page.ancestors | last -%}
       {% set series_sec = get_section(path = series_path) -%}
       {% set item_label = "Series · " ~ series_sec.title -%}
     {% endif -%}
-    {% set item_href = page.permalink -%}
-    {% if item_type == "talk" and page.extra.youtube_id -%}
-      {% set item_href = "https://www.youtube.com/watch?v=" ~ page.extra.youtube_id -%}
-    {% endif -%}
-    {% set item_image = "" -%}
-    {% if page.extra.header_image -%}
-      {% set item_image = page.extra.header_image -%}
-    {% elif page.extra.thumbnail -%}
-      {% set item_image = "/images/talks/" ~ page.extra.thumbnail -%}
-    {% endif -%}
 
     <article class="river-item" property="itemListElement" typeof="Article">
-      {% if item_image -%}
-      <a href="{{ item_href | safe }}"{% if item_type == "talk" and page.extra.youtube_id %} target="_blank" rel="noopener noreferrer"{% endif %} class="river-image-link">
-        <img class="river-image" src="{{ item_image }}" alt="{{ page.title }}" loading="lazy" />
+      {% if page.extra.header_image -%}
+      <a href="{{ page.permalink | safe }}" class="river-image-link">
+        <img class="river-image" src="{{ page.extra.header_image }}" alt="{{ page.title }}" loading="lazy" />
       </a>
       {% endif -%}
       <div class="river-body">
@@ -158,10 +117,10 @@
           <span class="river-label">{{ item_label }}</span>
           <span class="river-kicker-sep" aria-hidden="true"> · </span>
           <time datetime="{{ page.date }}">{{ page.date | date(format = "%b %d, %Y") }}</time>
-          {% if item_type != "talk" and page.reading_time %}<span class="river-kicker-sep" aria-hidden="true"> · </span>{{ page.reading_time }} min read{% endif %}
+          {% if page.reading_time %}<span class="river-kicker-sep" aria-hidden="true"> · </span>{{ page.reading_time }} min read{% endif %}
         </div>
         <h3 class="river-title">
-          <a href="{{ item_href | safe }}" property="url"{% if item_type == "talk" and page.extra.youtube_id %} target="_blank" rel="noopener noreferrer"{% endif %}>
+          <a href="{{ page.permalink | safe }}" property="url">
             <span property="name">{{ page.title | markdown(inline = true) | safe }}</span>
           </a>
         </h3>
