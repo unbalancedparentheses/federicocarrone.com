@@ -261,7 +261,7 @@ Economist Hyman Minsky belongs in this picture too. His core idea was that stabi
 
 ## IX. The Put Strategy as Jensen-Optimal
 
-Spitznagel's tail hedge, 100% SPY plus deep OTM puts, is where the abstract logic becomes a concrete portfolio. He is not simply buying disaster insurance in the conventional sense. He is taking the full chain, compounding, concavity, variance drag, fat tails, and non-ergodicity, and turning it into a specific capital-allocation rule.
+[Spitznagel's tail hedge, 100% SPY plus deep OTM puts](/series/leptokurtic/the-tail-hedge-debate-spitznagel-is-right/), is where the abstract logic becomes a concrete portfolio. He is not simply buying disaster insurance in the conventional sense. He is taking the full chain, compounding, concavity, variance drag, fat tails, and non-ergodicity, and turning it into a specific capital-allocation rule.
 
 That is why Spitznagel is central to this argument rather than an optional practitioner example. Many investors understand the words "fat tails" and still build portfolios as though crashes are just unpleasant drawdowns around a stable mean. Spitznagel's contribution is to force the implication all the way through: if the left tail dominates long-run outcomes, then convexity is not a cosmetic add-on. It belongs inside the core architecture of the portfolio.
 

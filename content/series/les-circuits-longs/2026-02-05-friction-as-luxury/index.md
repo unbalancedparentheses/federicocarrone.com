@@ -47,7 +47,7 @@ Imagine a system that can generate, on demand, a novel calibrated to your tastes
 
 The output might be genuinely good. The novel could be technically accomplished. The music could actually move you. The conversation could be substantive. The problem is what happens to wanting once the gap collapses to zero.
 
-The capacity to stay oriented toward a distant goal, to defer, to invest, to tolerate incompleteness, atrophies when it is never exercised. Not through some dramatic break. Through disuse. The ability to want things that require time does not vanish all at once. It gets weaker, and the weakening may not even feel like a loss because something pleasant keeps arriving on schedule.
+The capacity to stay oriented toward a distant goal, [to defer, to invest, to tolerate incompleteness](/series/les-circuits-longs/notes-on-culture-infrastructure-time-and-ergodicity/), atrophies when it is never exercised. Not through some dramatic break. Through disuse. The ability to want things that require time does not vanish all at once. It gets weaker, and the weakening may not even feel like a loss because something pleasant keeps arriving on schedule.
 
 ## IV.
 

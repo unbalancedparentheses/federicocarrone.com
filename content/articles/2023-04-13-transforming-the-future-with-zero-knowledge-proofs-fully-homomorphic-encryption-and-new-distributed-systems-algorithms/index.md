@@ -19,7 +19,7 @@ The public usually notices breakthroughs in areas like aerospace, energy, or AI.
 
 One of the most important changes has been practical speed. Zero-knowledge proofs have existed since the 1980s, but for a long time they lived mostly in papers because the proving costs were too high for ordinary systems. Over the last decade, and especially in the last few years, that changed. Engineers pushed them much closer to real-world use.
 
-The financial system still depends on intermediaries: auditors, regulators, accountants, banks, and payment networks. That system works when the institutions inside it are trusted and the surrounding state has enough legitimacy to enforce the rules. Bitcoin introduced a different model: a permissionless monetary network where users can move value without asking an intermediary for access. In places where inflation, capital controls, or institutional weakness are part of daily life, that difference is not theoretical. It is immediate.
+The financial system still depends on [intermediaries](/series/ethereum/the-missing-institution-of-the-internet/): auditors, regulators, accountants, banks, and payment networks. That system works when the institutions inside it are trusted and the surrounding state has enough legitimacy to enforce the rules. Bitcoin introduced a different model: a permissionless monetary network where users can move value without asking an intermediary for access. In places where inflation, capital controls, or institutional weakness are part of daily life, that difference is not theoretical. It is immediate.
 
 As trust becomes more uneven, systems that can be independently verified become more attractive. That does not mean social trust disappears. It means more parts of the stack will be built so they rely on less of it.
 
@@ -35,4 +35,4 @@ Blockchains are not the only systems that benefit from these primitives. As AI-g
 
 More broadly, some industries will face growing pressure to prove they are operating correctly rather than asking users to trust them. Online gaming, ad networks, and other opaque intermediaries are obvious candidates. Fully Homomorphic Encryption, a related primitive that enables computation on encrypted data without exposing it, will play a similar role wherever privacy constraints are binding.
 
-As these primitives mature, the gap between what is theoretically possible and what is practically deployable will continue to narrow. The systems that benefit most will be the ones where verification cost has been the binding constraint, and those exist well beyond finance.
+As these primitives mature, the gap between what is theoretically possible and what is practically deployable will continue to narrow. The systems that benefit most will be the ones where verification cost has been the binding constraint, and those exist [well beyond finance](/articles/commitllm/).
