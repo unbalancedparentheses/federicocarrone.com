@@ -20,7 +20,7 @@ For casual use, a promise is often enough. For enterprise procurement, regulated
 
 <!-- more -->
 
-Today you get two unsatisfying options. Statistical fingerprinting can give you evidence, but not exact per-response verification. Zero-knowledge proofs can give you much stronger guarantees, but the prover cost is still too high for production serving. You either get weak signals or strong proofs you cannot afford.
+Today you get two unsatisfying options. Statistical fingerprinting can give you evidence, but not exact per-response verification. [Zero-knowledge proofs](/articles/transforming-the-future-with-zero-knowledge-proofs-fully-homomorphic-encryption-and-new-distributed-systems-algorithms/) can give you much stronger guarantees, but the prover cost is still too high for production serving. You either get weak signals or strong proofs you cannot afford.
 
 We built [CommitLLM](https://github.com/lambdaclass/commitllm) to sit in that gap. The provider keeps the normal GPU serving path. No proving circuit. No per-response proof generation. The model answers normally, returns a compact receipt, and only opens internal trace data if the client asks for an audit.
 
@@ -86,7 +86,7 @@ CommitLLM makes a different bet: interactive audit, client-held verifier key, sm
 
 ## Open work
 
-We need more model families beyond Qwen and Llama, tighter analysis of adversarial freedom after the attention corridor, stronger KV provenance, and Lean formalization of the core protocol properties.
+We need more model families beyond Qwen and Llama, tighter analysis of adversarial freedom after the attention corridor, stronger KV provenance, and [Lean formalization](/series/concrete/proving-systems-code-in-lean/) of the core protocol properties.
 
 LLM infrastructure has made a strange peace with unverifiability. A provider puts a model name on a dashboard and the customer accepts it because there is no practical alternative. I do not think that equilibrium lasts. If model provenance matters, the interface should not be a logo and a promise. It should be a receipt and the ability to audit it.
 
