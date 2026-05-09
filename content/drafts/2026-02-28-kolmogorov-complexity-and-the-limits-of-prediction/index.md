@@ -11,8 +11,6 @@ pinned = false
 math = true
 +++
 
-[ARTICLE OUTLINE - WORK IN PROGRESS]
-
 ## Opening: The Shortest Program
 
 What is the smallest amount of information needed to describe something?
