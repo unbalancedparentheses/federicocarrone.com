@@ -19,7 +19,22 @@
   "uploadDate": "{{ page.date | date(format='%Y-%m-%d') }}",
   "thumbnailUrl": "https://img.youtube.com/vi/{{ page.extra.youtube_id }}/maxresdefault.jpg",
   "embedUrl": "https://www.youtube-nocookie.com/embed/{{ page.extra.youtube_id }}",
-  "contentUrl": "https://www.youtube.com/watch?v={{ page.extra.youtube_id }}"
+  "contentUrl": "https://www.youtube.com/watch?v={{ page.extra.youtube_id }}",
+  "url": "{{ page.permalink | safe }}",
+  "inLanguage": "en",
+  "isPartOf": {
+    "@id": "https://federicocarrone.com/#website"
+  },
+  "creator": {
+    "@id": "https://federicocarrone.com/about/#person"
+  },
+  "author": {
+    "@id": "https://federicocarrone.com/about/#person"
+  }{% if page.extra.event %},
+  "recordedAt": {
+    "@type": "Event",
+    "name": "{{ page.extra.event }}"
+  }{% endif %}
 }
 </script>
 {% endif %}
