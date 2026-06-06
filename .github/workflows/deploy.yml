@@ -28,11 +28,15 @@ jobs:
           extra_nix_config: |
             experimental-features = nix-command flakes
 
+      - name: Regenerate machine-readable exports
+        run: |
+          make generate-collections
+
       - name: Run checks
         run: |
           make check
 
-      - name: Generate machine-readable exports and validate
+      - name: Validate machine-readable exports
         run: |
           make machine-readable
 
