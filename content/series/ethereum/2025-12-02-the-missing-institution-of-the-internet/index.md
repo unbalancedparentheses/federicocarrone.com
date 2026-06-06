@@ -71,7 +71,7 @@ Early evidence suggests that parts of financial intermediation can run at lower 
 
 Artificial intelligence increases productive capacity by automating tasks but does not resolve questions of ownership, governance or compliance. Output may be generated more efficiently, but disputes over entitlement, liability and compensation persist.  
 
-Artificial intelligence and blockchains, but in particular Ethereum, are the two biggest innovations in the decades to come. Between them they address two basic human needs: producing more and coordinating with others. Artificial intelligence will make people more productive, but it will not eliminate the bureaucratic machinery required to verify and enforce outcomes. Ethereum introduces a technology that complements AI: a system where humans and autonomous agents can coordinate, trade, and settle disputes directly through code, without relying on institutions to prove that everyone followed the rules.  
+Artificial intelligence and blockchains, but in particular Ethereum, are the two biggest innovations in the decades to come. Between them they address two basic human needs: producing more and coordinating with others. Artificial intelligence will make people more productive, but it will not eliminate the bureaucratic machinery required to verify and enforce outcomes. Ethereum introduces a technology that complements AI: a system where humans and autonomous agents can coordinate, trade, and settle disputes directly through code, without relying on institutions to prove that everyone followed the rules.
 
 ## Conclusion  
 
