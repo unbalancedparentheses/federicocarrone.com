@@ -9,9 +9,9 @@ keywords=["elixir", "phoenix", "react", "SaaS", "nix"]
 author = "Federico Carrone"
 pinned = false
 entry_point = "For technical leaders evaluating stack choices. Answers: how do you build SaaS without Docker/Kubernetes complexity?"
-header_image = "/images/paintings/loc-reading-room.webp"
-header_image_caption = "Main Reading Room of the Library of Congress, Thomas Jefferson Building. Carol M. Highsmith, c. 2007. Library of Congress (public domain)."
-header_image_alt = "The grand circular reading room of the Library of Congress with concentric desks and a domed ceiling"
+header_image = "/images/paintings/iron-forge.webp"
+header_image_caption = "<em>An Iron Forge</em>, Joseph Wright of Derby, 1772. Tate, London (public domain)."
+header_image_alt = "A family gathered around the white-hot glow of an iron forge at night, the light catching their faces"
 +++
 
 Most SaaS codebases I've seen share the same problems. Authentication that sort of works until someone finds an edge case. Caching layers that nobody fully understands. Deployment scripts held together with hope. The team moves fast early on, then spends years paying down the debt.

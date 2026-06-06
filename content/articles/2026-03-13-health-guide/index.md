@@ -8,9 +8,9 @@ keywords=["health", "longevity", "fitness", "nutrition", "sleep", "supplements"]
 [extra]
 author = "Federico Carrone"
 pinned = false
-header_image = "/images/paintings/cole-the-oxbow.webp"
-header_image_caption = "<em>View from Mount Holyoke, Northampton, Massachusetts, after a Thunderstorm (The Oxbow)</em>, Thomas Cole, 1836. Metropolitan Museum of Art, New York (public domain)."
-header_image_alt = "A wide American river bends through a sunlit valley while a dark thundercloud retreats over forested hills"
+header_image = "/images/paintings/anatomy-lesson.webp"
+header_image_caption = "<em>The Anatomy Lesson of Dr. Nicolaes Tulp</em>, Rembrandt van Rijn, 1632. Mauritshuis, The Hague (public domain)."
+header_image_alt = "Physicians in dark robes gather around a cadaver as Dr. Tulp demonstrates the muscles of the forearm"
 +++
 
 When I was young I loved science and engineering. Like most nerds, I thought thinking was the only thing that mattered. Working out seemed like a vanity project, something for people who cared about how they looked and not much else. I didn't understand the body-mind connection at all. I was a skinny kid who spent all day reading, tinkering with computers, and hanging out with friends. The idea that physical health could affect how well I think would have sounded like nonsense to me.

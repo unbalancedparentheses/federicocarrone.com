@@ -8,9 +8,9 @@ keywords=["concrete", "lean", "formal verification", "systems programming", "pro
 [extra]
 author = "Federico Carrone"
 pinned = false
-header_image = "/images/paintings/piranesi-drawbridge.webp"
-header_image_caption = "<em>The Drawbridge</em>, Plate VII from <em>Carceri d'invenzione</em>, Giovanni Battista Piranesi, 1761 (public domain)."
-header_image_alt = "Vast vaulted prison architecture rises through inky space crossed by impossible drawbridges and stairways"
+header_image = "/images/paintings/portrait-of-luca-pacioli.webp"
+header_image_caption = "<em>Portrait of Luca Pacioli</em>, attributed to Jacopo de' Barbari, 1495. Museo e Real Bosco di Capodimonte, Naples (public domain)."
+header_image_alt = "The mathematician Luca Pacioli at a table of geometric instruments, demonstrating a theorem on a slate with a glass polyhedron suspended beside him"
 +++
 
 > Series note: this is the proof-roadmap entry in the Concrete series.
