@@ -198,15 +198,7 @@ This is the moment where the earlier articles should click together:
 
 ## What Makes Lean Feel Different from Programming
 
-Three things:
-
-1. **The goal is always visible.** You are not just writing code; you are trying to inhabit one specific type. At every step, Lean shows you what remains to be proved.
-
-2. **Context matters more than control flow.** The local hypotheses in scope often matter more than the sequence of commands you typed.
-
-3. **Automation is layered on top of a tiny core.** `rfl`, `rw`, `simp`, and `induction` feel high-level, but underneath Lean is still checking a proof term against a small kernel. The same architecture as the Python and Julia provers, just with much better tooling.
-
-Lean feels alien because ordinary programming trains execution thinking. Lean trains you to think in terms of evidence.
+Working in Lean is less like writing code and more like steering toward a target the tool keeps in front of you. The goal is always visible: you are trying to inhabit one specific type, and at every step Lean prints what remains to prove. The hypotheses in scope usually matter more than the order of commands you typed. And the high-level tactics, `rfl`, `rw`, `simp`, `induction`, all bottom out in a proof term checked against a small kernel, the same architecture as the Python and Julia provers earlier in this series, with far better tooling on top. The mental shift is from tracing how code runs to asking what would count as evidence that a statement holds.
 
 ## A Good Way to Learn
 

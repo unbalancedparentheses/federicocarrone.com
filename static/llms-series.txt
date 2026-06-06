@@ -1694,9 +1694,9 @@ The [previous article](/series/ethereum/the-missing-institution-of-the-internet/
 
 Some economists describe transaction costs through three frictions: triangulation, transfer and trust. Triangulation concerns how economic actors identify each other and agree on terms. Transfer concerns how value moves between them. Trust concerns the enforcement of obligations. Traditional financial architecture manages these frictions through scale, proprietary systems, and coordination among intermediaries.
 
-Ethereum lowers all three. Open marketplaces support discovery of assets and prices. Digital value can settle globally within minutes without the layers of correspondent banking. Obligations can be executed automatically and verified publicly. It does not remove institutions but changes which parts of the financial stack they must build themselves. Issuance becomes simpler, custody more secure, and administration less dependent on proprietary infrastructure.
+Ethereum lowers all three, and the numbers are now hard to wave away. Take transfer: stablecoins, dollar tokens that live on the chain, settled about $27.6 trillion in 2024, more than Visa and Mastercard combined, with roughly 95 percent of that volume on Ethereum and its rollups. Most of that figure is exchange and bot flow rather than honest payments, so discount it heavily, but the payments slice is real and growing, and a dollar can move between two strangers in different countries in seconds for cents, with no chain of correspondent banks in between. Take trust: a loan on Aave never asks who you are. The collateral rules sit in a contract that liquidates the position automatically when it crosses a threshold, and anyone can read that contract before they sign.
 
-New entrants benefit immediately. They can rely on infrastructure maintained by thousands of engineers rather than building their own systems for settlement, custody, and enforcement. Business logic becomes code. Obligations can be automated. Settlement becomes immediate. Users retain custody. This expands the range of viable business models and allows firms to serve markets that incumbents consider too small or too complex.
+None of this removes institutions; it changes which parts of the stack they have to build. A startup offering dollar accounts in Lagos or Buenos Aires no longer builds settlement, custody, and clearing. It inherits them the way a web startup inherits TCP/IP, and spends its effort on product and distribution. That lets firms serve markets incumbents wave off as too small or too complex.
 
 Having a single global ledger also changes operational dynamics. Many institutions operate multiple databases that require frequent reconciliation and remain vulnerable to error. Ethereum maintains a continuously updated and replicated record that cannot be amended retroactively. Redundancy and recoverability become default properties rather than costly internal functions.
 
@@ -1704,9 +1704,9 @@ Security follows the same pattern. Instead of defending a central database, Ethe
 
 ## New financial services and global reach
 
-These features enable services that resemble established financial activities but operate with different cost structures. International transfers can use digital dollars rather than correspondent networks. Loans can enforce collateral rules in code. Local payment systems can interoperate without proprietary standards. Individuals in unstable economies can store value in digital instruments independent of local monetary fragility.
+You can see this in what people actually do with it. In Argentina, where the peso lost more than half its value against the dollar in 2023, ordinary savers hold USDT the way they once held paper dollars in a drawer, except this version moves. Remittances that cost the global average of around 6 percent through a money-transfer operator move as stablecoins for a fraction of that. And the instruments are climbing the respectability ladder: tokenized US Treasury funds grew from about $140 million in early 2024 to roughly $8 billion by late 2025, led by BlackRock's BUIDL at around $2.8 billion, with Franklin Templeton running a government money-market fund whose shareholder records live on seven different chains.
 
-Clearing, custody, reconciliation, monitoring, and enforcement shift from organizational processes into shared software. Companies can focus on product design and distribution rather than maintaining complex internal infrastructure. Scale is achieved by acquiring users, because infrastructure is shared. Value accrues to applications rather than to duplicated internal systems.
+The pattern underneath is always the same. Work that used to live inside an organization, reconciling ledgers, proving balances, enforcing the terms of a deal, moves into shared software that every participant can read. The firm is left with the parts that actually differentiate it, product and distribution, and it grows by winning users rather than by rebuilding plumbing its competitors already have.
 
 The impact is most visible in markets with fragile financial systems. In economies with unstable currencies or slow payment networks, Ethereum provides immediate functional gains. In developed markets the benefits appear incremental but accumulate as more instruments and processes become programmable.
 
@@ -1725,6 +1725,12 @@ Ethereum converts core financial frictions into software functions, and that cha
 Technological transitions begin in niches where incumbents do not meet demand. As systems mature, costs fall and broader adoption becomes feasible. Ethereum followed this path. It began with internet native communities, expanded across emerging markets where users lacked reliable financial tools, and is now positioned to upgrade mainstream markets by making financial companies easier to create and operate.
 
 Software is becoming the organizing principle of financial infrastructure. Ethereum makes that concrete. Regulation and institutional adaptation will shape how far it goes, but the economic incentives already point toward systems that are open, verifiable, and resilient.
+
+## Further reading
+
+- DefiLlama. [Stablecoin market cap and supply](https://defillama.com/stablecoins).
+- The Defiant (2025). [Stablecoins Process $27.6 Trillion in 2024, Surpassing Visa, With 95% Settled on Ethereum](https://thedefiant.io/news/blockchains/stablecoins-process-27-6-trillion-2024-surpassing-visa-95-settled-on-ethereum-4b7c2671).
+- Yellow.com (2025). [Tokenized U.S. Treasuries Hit $7.3B in 2025](https://yellow.com/en-US/research/tokenized-us-treasuries-hit-dollar73b-in-2025-complete-guide-to-digital-treasury-bonds).
 
 ---
 
@@ -1774,7 +1780,7 @@ The network is open to participation without authorization and resistant to cens
 
 The first adopters of Ethereum were technologists experimenting with new mechanisms for ownership and coordination. Most of the culture and products were created for themselves. Over time, a broader range of actors began using the system for financial services.  
 
-The most consequential development has been the [rise of stablecoins](/series/ethereum/the-new-financial-backend-of-the-world/), digital representations of fiat currency backed by real world assets. Their combined market capitalization is now measured in hundreds of billions of dollars, with a majority circulating on Ethereum. Transaction volumes on blockchain networks now approach those processed by major payment systems.  
+The most consequential development has been the [rise of stablecoins](/series/ethereum/the-new-financial-backend-of-the-world/), dollar tokens backed by reserves of cash and short-term Treasuries. Their combined market value passed $300 billion in 2025, dominated by Tether's USDT (about $176 billion) and Circle's USDC (about $74 billion), most of it issued on Ethereum. The flows are no longer a rounding error: stablecoins settled around $27.6 trillion in 2024, edging past Visa and Mastercard combined, roughly 95 percent of it on Ethereum, though much of that volume is exchange and bot activity rather than genuine payments.  
 
 Stablecoins replicate core financial functions such as store of value and transfer of funds without geographic restrictions and with continuous settlement. Their programmability enabled the construction of lending protocols that allow users to lend and borrow assets with risk parameters enforced in software rather than through institutional mediation.  
 
@@ -1786,7 +1792,7 @@ Compare that to [countries like Argentina](/articles/crypto-doctrine/), where in
 
 Several areas of financial activity are migrating to blockchain based systems, including remittances, trade finance and private credit. Others, such as corporate debt markets, remain fragmented and costly but exhibit characteristics that may make them suitable for digital reconstruction on top of Ethereum.  
 
-Plenty can still go wrong. Regulatory uncertainty, operational risk and rough user experience all constrain adoption. Scaling throughput without giving up decentralization remains an open engineering problem. Software vulnerabilities and governance failures have already caused real losses and will cause more.
+Plenty can still go wrong. Regulatory uncertainty, operational risk and rough user experience all constrain adoption. Scaling throughput without giving up decentralization remains an open engineering problem. Software vulnerabilities and governance failures have already cost real money. In 2016 a bug in The DAO drained about $60 million of ether and split the community into Ethereum and Ethereum Classic over whether to claw it back. Cross-chain bridges have fared worse: the Ronin bridge lost about $625 million to North Korea's Lazarus group in March 2022. More is coming.
 
 Early evidence suggests that parts of financial intermediation can run at lower cost and with more transparency than existing systems. Whether that continues depends as much on how regulators and incumbents respond as on the technology itself.  
 
@@ -1803,6 +1809,12 @@ The internet lowered the cost of transmitting information but left digital owner
 It may end up as core infrastructure or it may remain a specialized tool. That depends on regulators, incumbents, and whether the engineering problems get solved. But it has already shown that financial coordination can run at a different cost structure, and that digital property can exist without a central administrator.
 
 The internet built an economy without institutions. Ethereum is an attempt to build them.
+
+## Further reading
+
+- DefiLlama. [Stablecoin market cap and supply](https://defillama.com/stablecoins).
+- The Defiant (2025). [Stablecoins Process $27.6 Trillion in 2024, Surpassing Visa, With 95% Settled on Ethereum](https://thedefiant.io/news/blockchains/stablecoins-process-27-6-trillion-2024-surpassing-visa-95-settled-on-ethereum-4b7c2671).
+- CoinDesk (2022). [Axie Infinity's Ronin Network Suffers $625M Exploit](https://www.coindesk.com/tech/2022/03/29/axie-infinitys-ronin-network-suffers-625m-exploit).
 
 ---
 
@@ -3690,7 +3702,7 @@ That model leaves out something important. Desire is not just a lack waiting to 
 
 When you want something over time, you imagine having it. You plan for it, you make sacrifices toward it. The object accumulates meaning from this process. It gets layered with your effort, your anticipation, your history of reaching. When you finally arrive, you don't just get the object. You get the object plus everything you invested in wanting it. Those two things can't be separated.
 
-That is why anticipation is often richer than arrival, why the best albums sometimes need months rather than minutes, and why relationships built through difficulty have a texture that convenient ones often do not. The resistance is not incidental to the value — it helps produce it.
+That is why anticipation is often richer than arrival, why the best albums sometimes need months rather than minutes, and why relationships built through difficulty have a texture that convenient ones often do not. The resistance is not incidental to the value. It helps produce it.
 
 ## II.
 
@@ -3700,7 +3712,7 @@ You can already see the shape of it in declining attention spans, in the difficu
 
 This doesn't distribute evenly in society. In environments where discomfort is quickly solved, by money, by services, by endless entertainment, the mind gets less practice holding lack. You can grow up surrounded by abundance and still become poor in one specific way: poor in patience for distance.
 
-Structurally, it starts to resemble addiction: craving breaks away from fulfillment. Many substances do not mainly deliver pleasure. They intensify wanting. They train the nervous system to treat discomfort as a cue for relief, and relief as a cue for repetition. A frictionless AI environment could reproduce some of that pattern without chemicals. Boredom, loneliness, uncertainty, and effort all become prompts for instant stimulation. Over time the threshold rises, what once felt absorbing becomes merely adequate, and the rest of life starts to feel slow and underpowered by comparison.
+Structurally, it starts to resemble addiction: craving breaks away from fulfillment. Neuroscience draws the same line. Kent Berridge's work separates wanting from liking, and it is the dopaminergic wanting, not the pleasure, that addictive drugs and variable-reward machines exploit. Slot machines and infinite feeds are built around exactly this, unpredictable payoffs on a schedule that trains the nervous system to treat discomfort as a cue for relief and relief as a cue for repetition. A frictionless AI environment could reproduce some of that pattern without chemicals. Boredom, loneliness, uncertainty, and effort all become prompts for instant stimulation. Over time the threshold rises, what once felt absorbing becomes merely adequate, and the rest of life starts to feel slow and underpowered by comparison.
 
 Consumer capitalism produced a weakened version of this. Desire progressively hollowed out by eliminating friction, but with enough friction remaining that the structure didn't fully collapse. The streaming service still requires you to choose. The algorithm still occasionally surprises you. The simulation of connection is imperfect enough that you sometimes notice it's a simulation.
 
@@ -3714,7 +3726,7 @@ The capacity to stay oriented toward a distant goal, [to defer, to invest, to to
 
 ## IV.
 
-None of this is new. The Stoics understood that wanting easily obtained things produces a character incapable of bearing difficulty. Religious traditions have long held that the meaningful life runs through resistance rather than around it.
+None of this is new. Epictetus drilled his students to want only what was already in their control and to rehearse discomfort on purpose, and Seneca set aside days to live as if poor so that hardship could never be used against him. Fasting in Ramadan, the privations of Lent, and the Rule of Benedict all build scheduled scarcity into a life on the same theory: that meaning runs through resistance rather than around it.
 
 What's new is the scale. Previous technologies eliminated specific friction but left other friction intact. Every digital environment until now required you to bring something it couldn't supply: attention, skill, patience.
 
@@ -3738,7 +3750,7 @@ The atrophying of desire is not some distant hypothetical. You can already see s
 
 The scarcity that matters most in a post AGI world won't be compute or energy. It will be the capacity to want something deeply enough, and for long enough, that the wanting shapes who you are.
 
-If desire is the last scarcity, then slowness, difficulty, and incompleteness aren't obstacles to overcome — they're the conditions of a life worth living.
+If desire is the last scarcity, then slowness, difficulty, and incompleteness are not obstacles to overcome. They are the conditions of a life worth living.
 
 ---
 
@@ -3764,7 +3776,7 @@ Capital behaves as an impersonal intelligence oriented toward speed, abstraction
 
 Fish do not realize they live in water. The medium that sustains them is so constant that it disappears from perception. Some of the most important structures are overlooked for the same reason. Individuality and consciousness belong to that category.
 
-We tend to treat individuality and consciousness as self-evident facts, as if humans have always experienced themselves as bounded selves with an inner voice, a private mental space, and a continuous narrative identity. Because this experience feels natural, it is assumed to be timeless. However, for most of human history people did not describe themselves as individuals in the modern sense. Decisions were not understood as outcomes of inner deliberation, and agency was not located inside a private interior self. Action was organized through rituals, traditions, kinship, and prescribed roles. Meaning arrived from outside the person rather than from introspection. In many societies outside the Western trajectory, this structure remains largely intact.
+We tend to treat individuality and consciousness as self-evident facts, as if humans have always experienced themselves as bounded selves with an inner voice, a private mental space, and a continuous narrative identity. Because this experience feels natural, it is assumed to be timeless. Serious thinkers have argued it is not. Julian Jaynes pointed out that the heroes of the Iliad show almost no inner mental space, hearing the voices of gods where we would hear our own deliberation. Charles Taylor traced how the modern "buffered self," sealed inside its own mind, was assembled over centuries out of religious and philosophical practice, displacing an older "porous self" open to forces from outside. For most of human history people did not describe themselves as individuals in the modern sense. Decisions were not understood as outcomes of inner deliberation, and agency was not located inside a private interior self. Action was organized through rituals, traditions, kinship, and prescribed roles. Meaning arrived from outside the person rather than from introspection. In many societies outside the Western trajectory, this structure remains largely intact.
 
 The idea of a you inside your head observing your own thoughts is therefore a learned construction. It depends on language, habits, metaphors, and social practices that had to be developed and stabilized over time. Inner speech, narrative memory, moral self-examination, and the sense of authorship over action emerged as cultural achievements layered on top of older biological processes.
 
@@ -4068,15 +4080,7 @@ This is the moment where the earlier articles should click together:
 
 ## What Makes Lean Feel Different from Programming
 
-Three things:
-
-1. **The goal is always visible.** You are not just writing code; you are trying to inhabit one specific type. At every step, Lean shows you what remains to be proved.
-
-2. **Context matters more than control flow.** The local hypotheses in scope often matter more than the sequence of commands you typed.
-
-3. **Automation is layered on top of a tiny core.** `rfl`, `rw`, `simp`, and `induction` feel high-level, but underneath Lean is still checking a proof term against a small kernel. The same architecture as the Python and Julia provers, just with much better tooling.
-
-Lean feels alien because ordinary programming trains execution thinking. Lean trains you to think in terms of evidence.
+Working in Lean is less like writing code and more like steering toward a target the tool keeps in front of you. The goal is always visible: you are trying to inhabit one specific type, and at every step Lean prints what remains to prove. The hypotheses in scope usually matter more than the order of commands you typed. And the high-level tactics, `rfl`, `rw`, `simp`, `induction`, all bottom out in a proof term checked against a small kernel, the same architecture as the Python and Julia provers earlier in this series, with far better tooling on top. The mental shift is from tracing how code runs to asking what would count as evidence that a statement holds.
 
 ## A Good Way to Learn
 

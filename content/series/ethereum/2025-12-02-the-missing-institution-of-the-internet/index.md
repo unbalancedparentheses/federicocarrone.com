@@ -51,7 +51,7 @@ The network is open to participation without authorization and resistant to cens
 
 The first adopters of Ethereum were technologists experimenting with new mechanisms for ownership and coordination. Most of the culture and products were created for themselves. Over time, a broader range of actors began using the system for financial services.  
 
-The most consequential development has been the [rise of stablecoins](/series/ethereum/the-new-financial-backend-of-the-world/), digital representations of fiat currency backed by real world assets. Their combined market capitalization is now measured in hundreds of billions of dollars, with a majority circulating on Ethereum. Transaction volumes on blockchain networks now approach those processed by major payment systems.  
+The most consequential development has been the [rise of stablecoins](/series/ethereum/the-new-financial-backend-of-the-world/), dollar tokens backed by reserves of cash and short-term Treasuries. Their combined market value passed $300 billion in 2025, dominated by Tether's USDT (about $176 billion) and Circle's USDC (about $74 billion), most of it issued on Ethereum. The flows are no longer a rounding error: stablecoins settled around $27.6 trillion in 2024, edging past Visa and Mastercard combined, roughly 95 percent of it on Ethereum, though much of that volume is exchange and bot activity rather than genuine payments.  
 
 Stablecoins replicate core financial functions such as store of value and transfer of funds without geographic restrictions and with continuous settlement. Their programmability enabled the construction of lending protocols that allow users to lend and borrow assets with risk parameters enforced in software rather than through institutional mediation.  
 
@@ -63,7 +63,7 @@ Compare that to [countries like Argentina](/articles/crypto-doctrine/), where in
 
 Several areas of financial activity are migrating to blockchain based systems, including remittances, trade finance and private credit. Others, such as corporate debt markets, remain fragmented and costly but exhibit characteristics that may make them suitable for digital reconstruction on top of Ethereum.  
 
-Plenty can still go wrong. Regulatory uncertainty, operational risk and rough user experience all constrain adoption. Scaling throughput without giving up decentralization remains an open engineering problem. Software vulnerabilities and governance failures have already caused real losses and will cause more.
+Plenty can still go wrong. Regulatory uncertainty, operational risk and rough user experience all constrain adoption. Scaling throughput without giving up decentralization remains an open engineering problem. Software vulnerabilities and governance failures have already cost real money. In 2016 a bug in The DAO drained about $60 million of ether and split the community into Ethereum and Ethereum Classic over whether to claw it back. Cross-chain bridges have fared worse: the Ronin bridge lost about $625 million to North Korea's Lazarus group in March 2022. More is coming.
 
 Early evidence suggests that parts of financial intermediation can run at lower cost and with more transparency than existing systems. Whether that continues depends as much on how regulators and incumbents respond as on the technology itself.  
 
@@ -80,3 +80,9 @@ The internet lowered the cost of transmitting information but left digital owner
 It may end up as core infrastructure or it may remain a specialized tool. That depends on regulators, incumbents, and whether the engineering problems get solved. But it has already shown that financial coordination can run at a different cost structure, and that digital property can exist without a central administrator.
 
 The internet built an economy without institutions. Ethereum is an attempt to build them.
+
+## Further reading
+
+- DefiLlama. [Stablecoin market cap and supply](https://defillama.com/stablecoins).
+- The Defiant (2025). [Stablecoins Process $27.6 Trillion in 2024, Surpassing Visa, With 95% Settled on Ethereum](https://thedefiant.io/news/blockchains/stablecoins-process-27-6-trillion-2024-surpassing-visa-95-settled-on-ethereum-4b7c2671).
+- CoinDesk (2022). [Axie Infinity's Ronin Network Suffers $625M Exploit](https://www.coindesk.com/tech/2022/03/29/axie-infinitys-ronin-network-suffers-625m-exploit).
