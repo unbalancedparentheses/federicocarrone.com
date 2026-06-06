@@ -277,8 +277,66 @@ def fig4():
     fig.savefig(OUT + "ising-4-simulation.png", bbox_inches="tight")
     plt.close(fig)
 
+# ---------------------------------------------------------------- Figure 5
+# Critical slowing down: variance and lag-1 autocorrelation rise near the edge.
+def fig5():
+    rng = np.random.default_rng(11)
+    J, N, Tc = 1.0, 800, 1.0   # mean-field critical temperature is T = J = 1
+
+    def run(T, steps, burn):
+        beta = 1.0 / T
+        s = rng.choice([-1, 1], size=N).astype(np.int8)
+        rec = np.empty(steps)
+        for t in range(steps + burn):
+            m = s.mean()
+            p_up = 1.0 / (1.0 + np.exp(-2.0 * beta * J * m))
+            idx = rng.integers(0, N, size=40)
+            s[idx] = np.where(rng.random(40) < p_up, 1, -1)
+            if t >= burn:
+                rec[t - burn] = s.mean()
+        return rec
+
+    far = run(1.5, 3000, 3000)    # far from the edge: small, quick wiggles
+    near = run(1.05, 3000, 3000)  # near the edge: slow, wide excursions
+
+    Ts = np.linspace(1.5, 1.03, 12)
+    var, ar1 = [], []
+    for T in Ts:
+        m = run(T, 8000, 4000)
+        var.append(m.var())
+        d = m - m.mean()
+        ar1.append(np.sum(d[1:] * d[:-1]) / np.sum(d * d))
+    var = np.array(var); ar1 = np.array(ar1)
+
+    fig, axes = plt.subplots(1, 2, figsize=(11, 4.3))
+    axes[0].plot(far, color=BLUE, lw=0.9, label="far from the edge")
+    axes[0].plot(near, color=RED, lw=0.9, label="near the edge")
+    axes[0].set_title("The same crowd, two distances from the edge\n"
+                      "near the tipping point the calm turns slow and wide")
+    axes[0].set_xlabel("time"); axes[0].set_ylabel("mood  m")
+    axes[0].set_ylim(-1.05, 1.05)
+    axes[0].legend(loc="upper right", fontsize=8, frameon=False)
+
+    ax1 = axes[1]
+    ax1.plot(Ts, var, color=BLUE, lw=2.5, marker="o", ms=4)
+    ax1.set_xlim(1.5, 1.0)   # approaching the edge to the right
+    ax1.set_xlabel("temperature  T   (less independent trading) →  approaching the edge")
+    ax1.set_ylabel("variance of the mood", color=BLUE)
+    ax1.tick_params(axis="y", labelcolor=BLUE)
+    ax2 = ax1.twinx()
+    ax2.spines.top.set_visible(False)
+    ax2.plot(Ts, ar1, color=RED, lw=2.5, marker="s", ms=4)
+    ax2.set_ylabel("one-step autocorrelation", color=RED)
+    ax2.tick_params(axis="y", labelcolor=RED)
+    ax2.grid(False)
+    ax1.set_title("Two early-warning signs climb together\n"
+                  "wider swings (variance) and slower recovery (autocorrelation)")
+    fig.tight_layout()
+    fig.savefig(OUT + "ising-5-warning.png", bbox_inches="tight")
+    plt.close(fig)
+
 if __name__ == "__main__":
     import os
     os.makedirs(OUT, exist_ok=True)
-    fig0(); fig1(); fig2(); fig3(); fig4()
-    print("wrote 5 figures to", OUT)
+    fig0(); fig1(); fig2(); fig3(); fig4(); fig5()
+    print("wrote 6 figures to", OUT)
