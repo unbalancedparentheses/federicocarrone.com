@@ -54,7 +54,7 @@ Watch the avalanches over time and the pattern is its own kind of warning.
 
 *Long quiet stretches broken by sudden cascades, all from the same steady drip of identical grains. The quiet is not a different state from the cascade. It is the same state, loading.*
 
-Nothing changes about the input. The grains keep coming at the same rate, all alike. Yet the output is long calm punctuated by sudden collapse. The calm is not safety and the cascade is not an intruder. Every quiet grain nudges the pile a little closer to the next slide. The stillness is the system loading itself.
+Nothing changes about the input. The grains keep coming at the same rate, all alike. Yet the output is long calm punctuated by sudden collapse. The calm and the cascade belong to the same regime, one quietly loading and the other releasing. Every quiet grain nudges the pile a little closer to the next slide. The stillness is the system loading itself.
 
 ## IV. What "self-organized" means
 
@@ -70,7 +70,7 @@ Bak's claim was bigger than sand. The same signature, events of every size with 
 
 The mapping to finance is concrete, not poetic. The grains are risk piling up: leverage taken on, positions crowding into the same trades, stop-loss orders stacked at similar prices, promises to deliver that quietly depend on everyone else delivering. The slow drive is an ordinary calm market, where risk accumulates precisely because nothing has gone wrong lately. The toppling is forced selling: a margin call, a triggered stop, a fund that has to liquidate, which pushes the price down, which trips the next stop, which pushes the price again. One sale sets off the next, exactly like one toppling cell spilling into its neighbors.
 
-And the output is the power law. The distribution of market moves is not a bell curve. The big moves are far too common for that, and they fall on roughly a straight line on a log-log plot, the same shape as the sandpile and the earthquakes. Gabaix and colleagues, sifting tens of millions of trades, found the tail of large price moves following close to an inverse-cube power law, steady across markets and decades. The fat tails from the last essay are the avalanche distribution of a market that has loaded itself to the edge. This is the mechanism under the measurement we ended on last time. Bouchaud's finding that markets sit close to criticality is not a coincidence in search of an explanation. It is what a self-organizing system does.
+And the output is the power law. The distribution of market moves is not a bell curve. The big moves are far too common for that, and they fall on roughly a straight line on a log-log plot, the same shape as the sandpile and the earthquakes. Gabaix and colleagues, sifting tens of millions of trades, found the tail of large price moves following close to an inverse-cube power law, steady across markets and decades. The fat tails from the last essay are the avalanche distribution of a market that has loaded itself to the edge. This is the mechanism under the measurement we ended on last time. Bouchaud's finding that markets sit close to criticality is exactly what a self-organizing system does.
 
 ## VII. Efficiency is the road to the edge
 

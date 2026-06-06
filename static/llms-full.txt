@@ -8,6 +8,298 @@ scope: full text export for articles, series episodes, talks, about, keywords, a
 
 ## Articles
 
+### Formal Verification Moves Trust — It Doesn't Remove It
+
+*Published: 2026-06-06*
+
+> Formal verification doesn't eliminate risk. It relocates it into the spec, the model, and the trusted base. Five runnable Lean 4 proofs that compile cleanly and still sit on real bugs.
+
+URL: https://federicocarrone.com/articles/formal-verification-moves-trust/
+
+I want Ethereum to have more formal verification, not less. That's why I'm writing this.
+
+<!-- more -->
+
+There's a reliable way to discredit the whole formal-methods effort, and it's to oversell it. Let "formally verified" start to mean "safe," and the first time a verified contract gets drained, everyone walks away with the wrong lesson at the worst possible moment. I'd like to head that off, because the tool is genuinely one of the best we have. It just deserves a sharper claim than the one it usually travels under. The people building Lean models of the protocol are doing some of the most valuable work in the ecosystem, and I want to strengthen the claim their work supports, not chip at it. So take it as given throughout that the team is competent and the methods are mature. The gaps I'm about to point at aren't rookie mistakes. They're what's left after a good team has done everything right.
+
+Here's the claim I'll defend:
+
+> Formal verification shrinks one surface, the gap between an implementation and its specification, almost to zero. What it doesn't do is remove risk. It moves risk elsewhere: into the specification, the model, and the trusted base. The failure mode is to mistake that move for an elimination.
+
+A machine-checked theorem doesn't say "the code is correct." Written out in full it says something more guarded:
+
+> the implementation satisfies the specification, inside a model, modulo a trusted base, for the properties someone thought to state.
+
+The first clause is the part verification actually delivers, and it delivers it completely. Tests and fuzzers sample the space of behaviors; a proof covers all of it. Everything after that first clause is human judgment, and the checkmark doesn't touch any of it. The examples below are each a complete, `sorry`-free Lean 4 proof. (The trusted-base one carries a `sorry` on purpose, which I'll flag when we get there.) Each shows the shape of a real bug living in one of those later clauses. The code compiles, and you can run it yourself.
+
+One objection deserves to be raised straight away, because it runs under the whole piece: *"Every one of these is just the spec or the model or the axioms being wrong, and getting those right is the entire point of the verification program. So you're arguing for the program, not against it."* That's true, and it isn't a rebuttal. Getting the spec, model, and trusted base right is the work. My point is that the work isn't obviously easier than writing correct code in the first place, and that some of it can't be audited from inside the proof at all. The danger is cultural. A team that reads the checkmark as having *finished* that work, rather than relocated it, gets bitten by a bug that technically was never there.
+
+I'm not claiming any of this is new. Each of the four gaps is well understood in the formal-methods literature, and a specialist will recognize all of them on sight. What I want to add is emphasis, plus three concrete things: a small runnable demonstration of each gap, a map onto where this ecosystem actually lost the most money, and the discipline that follows. If there's a novel claim, it's only this: don't let a green checkmark quietly stand in for that work.
+
+## First, what verification genuinely closes
+
+The gaps only mean something measured against the power, so start with the power. This is the thing a proof does that no test suite can. Model the machine word, state the property you care about, and the kind of overflow that wrecks a naïve model (the one in "a proof is about a model," below) stops being a risk and becomes impossible:
+
+```haskell
+def checkedAdd (a b : UInt8) : Option UInt8 :=
+  if a.toNat + b.toNat < 256 then some (a + b) else none
+
+-- whenever checkedAdd succeeds, the result is the true sum — no silent wrap, ever
+theorem checkedAdd_never_wraps (a b r : UInt8) (h : checkedAdd a b = some r) :
+    r.toNat = a.toNat + b.toNat := by
+  unfold checkedAdd at h
+  split at h
+  · rename_i hlt; simp only [Option.some.injEq] at h; subst h; rw [UInt8.toNat_add]; omega
+  · contradiction
+```
+
+The quantifier is doing all the work. That `∀ a b` covers all 256 × 256 inputs here, and all 2²⁵⁶ × 2²⁵⁶ at full width, and the proof settles every one of them at once. A fuzzer can only sample that space. The exact bug we'll hit below, a balance dropping when you deposit into it, is now unreachable, and provably so:
+
+```haskell
+theorem checkedAdd_never_loses (a b r : UInt8) (h : checkedAdd a b = some r) :
+    a ≤ r := by
+  have := checkedAdd_never_wraps a b r h
+  rw [UInt8.le_iff_toNat_le]; omega
+```
+
+That's not a small thing. A whole class of bug, gone across every possible input, with a certainty testing can't reach. It's why formal verification is worth the trouble, and why it's worth describing accurately. Keep it in mind; the rest of this is about where its reach stops.
+
+## A proof only constrains what you thought to say
+
+Start with the simplest version. We say what it means to sort, "the output is sorted," and prove an implementation meets it:
+
+```haskell
+inductive Sorted : List Nat → Prop
+  | nil  : Sorted []
+  | one  : ∀ a, Sorted [a]
+  | cons : ∀ a b l, a ≤ b → Sorted (b :: l) → Sorted (a :: b :: l)
+
+def IsSortingSpec (f : List Nat → List Nat) : Prop := ∀ l, Sorted (f l)
+
+def sortBad (_ : List Nat) : List Nat := []
+
+theorem sortBad_correct : IsSortingSpec sortBad := by
+  intro _; exact Sorted.nil
+```
+
+`sortBad` discards your input and returns the empty list. The empty list is sorted, so the proof goes through. What's missing is the requirement that the output be a permutation of the input, and since nobody wrote that down, nothing rules out the cheat. At this size the gap is obvious. The trouble is that the same kind of gap doesn't get any more visible as the system grows. Here it is in a transfer:
+
+```haskell
+def TransferSpec (f : Nat → State → State) : Prop :=
+  ∀ amt s, amt ≤ s.alice →
+    (f amt s).bob = s.bob + amt ∧ (f amt s).alice = s.alice - amt
+
+def transferEvil (amt : Nat) (s : State) : State :=
+  { alice := s.alice - amt, bob := s.bob + amt, deployer := s.deployer + amt }
+
+theorem transferEvil_correct : TransferSpec transferEvil := by
+  intro amt s _; exact ⟨rfl, rfl⟩
+```
+
+`transferEvil` debits Alice and credits Bob exactly as the spec demands. It also quietly credits the deployer on every call. The spec pinned down what happens to Alice and Bob and said nothing about anyone else, so the theft is invisible to it.
+
+To be fair, the stronger property catches the cheat at once:
+
+```haskell
+def CompleteTransferSpec (f : Nat → State → State) : Prop :=
+  ∀ amt s, amt ≤ s.alice →
+    (f amt s).bob = s.bob + amt ∧
+    (f amt s).alice = s.alice - amt ∧
+    (f amt s).deployer = s.deployer        -- the clause that was missing
+
+theorem transferEvil_not_complete : ¬ CompleteTransferSpec transferEvil := by
+  intro h
+  have hd := (h 1 { alice := 1, bob := 0, deployer := 0 } (by decide)).2.2
+  exact Nat.succ_ne_zero 0 hd
+```
+
+"So write the stronger spec." Right, and good methodology pushes you to. Frame conditions turn "what doesn't change" into an explicit obligation; a full functional-correctness spec tries to pin behavior down completely. That's the correct discipline, and serious teams follow it. But look at what it asks for, and what it can't give back. A spec is often far smaller and clearer than the code it governs, and that's much of the reason to write one. Its completeness is a different question, and that's the one you can't discharge. Listing every property an adversary might reach for, every account that has to stay fixed, every invariant that has to survive every interleaving, is open-ended work. No proof hands you that list, and there's no theorem that says "you've now named everything that matters." Verification stays silent about every property you didn't write down, and that's almost exactly where security bugs live.
+
+## A proof is about a model, and you don't ship the model
+
+This is the sharpest of the four, because a better spec won't fix it. The property is stated, the proof is real, and it's still a true theorem about the wrong universe.
+
+Take an invariant nobody would argue with: depositing into your account never lowers your balance. Over the natural numbers it's a theorem:
+
+```haskell
+def depositℕ (balance amount : Nat) : Nat := balance + amount
+
+theorem deposit_never_loses_funds_ℕ (balance amount : Nat) :
+    balance ≤ depositℕ balance amount :=
+  Nat.le_add_right balance amount
+```
+
+The machine you deploy to doesn't have natural numbers. It has fixed-width words, and they wrap around. The same statement, word for word, is now false, and you can prove it false:
+
+```haskell
+def depositWord (balance amount : UInt8) : UInt8 := balance + amount
+
+theorem deposit_CAN_lose_funds_word :
+    ¬ (∀ balance amount : UInt8, balance ≤ depositWord balance amount) := by
+  intro h
+  exact absurd (h 255 1) (by decide)         -- 255 + 1 wraps to 0
+
+example : depositWord 255 1 = 0 := by decide
+```
+
+A maxed-out account that receives one more unit ends up holding nothing. The proof over ℕ "ruled that out," in a universe where it couldn't happen in the first place. This isn't academic. In 2018 the `batchOverflow` bug (CVE-2018-10299) drained the BeautyChain ERC-20 token through exactly this arithmetic: two transfers of 2²⁵⁵ added up to 2²⁵⁶ and wrapped a 256-bit balance back to zero. A conservation proof over ℕ would have signed off on the vulnerable contract.
+
+Now the obvious objection, and it's fair: no competent team models token arithmetic over ℕ. They use bitvector reasoning that captures the machine word exactly, and this particular bug doesn't survive it. Agreed. But the lesson isn't "pick a better integer type." It's that a proof's reach stops at the edge of its model, and you can't see that edge from inside the proof. `UInt8` here is just a stand-in. Swap in a flawless 256-bit word model and you've only moved the edge somewhere else. The model still leaves something out: the gas schedule, the lowering from source to bytecode, the scheduler, the hardware, the bytes that actually get deployed. A loop you proved terminates can still run out of gas and revert, because cost was never in the model. Two clients that each provably refine the same abstract spec can still split the chain, if the spec left the byte encoding open and they filled it in differently.
+
+There's another gap that no integer type touches, and it's concrete rather than philosophical. A proof about a specification is not a proof about the implementation that runs it. You can verify a protocol in Lean and still have said nothing about the client codebases that execute it, because they aren't extracted from the proof. Good teams know this and work at it, either by verifying clients directly or by running the formal spec as a differential-testing oracle against them. Nobody's unaware of the gap. The point is that closing it is a second effort about as large as the first, and the proof about the spec doesn't do it for you. The bit-precise model closes the arithmetic gap and leaves this one wide open.
+
+This isn't a story about careless people. It's the shape of the field's biggest successes. seL4 and CompCert are verified down to assumptions they state openly, about the compiler, the hardware model, and what's simply out of scope, and the risk that remains sits at those boundaries rather than in the verified core. seL4's documentation is refreshingly direct about it: the non-leakage result holds only for the information channels the hardware model represents, so timing side channels outside that model are out of scope, full stop. CompCert is the encouraging version of the same story. Years of fuzzing turned up no bugs in its verified optimizer, only in the unverified code around it. In both cases the proof did its job, and the boundary was where the attention was owed. The step from "the model I proved things about" to "the system that actually runs" is itself an assumption. You can make it smaller and write it down explicitly, and good practice does, but you can't turn it into a theorem from inside the proof, because the real machine isn't a mathematical object the proof can range over.
+
+## "The theorem checks" is not "the system is verified"
+
+A proof is only as sound as the kernel, the axioms in scope, and any shortcuts you took. Here's the fact that carries this section: the kernel checks your proof, but it has no way to check whether your axioms are true. That part is left to people. And a necessary axiom and a ruinous one look identical, same keyword, same green checkmark.
+
+You can't verify anything that uses cryptography without assuming properties you can't prove. That's normal and correct:
+
+```haskell
+axiom Hash : Nat → Nat
+axiom hash_collision_resistant : ∀ a b, Hash a = Hash b → a = b
+
+theorem ids_are_unique (a b : Nat) (h : Hash a = Hash b) : a = b :=
+  hash_collision_resistant a b h
+```
+
+Now a false axiom, except it doesn't look false. Over the integers or the reals, `a * b / b = a` is just true, and anyone who learned algebra there will nod it through. Over a fixed-width word it's false, because the multiplication overflows:
+
+```haskell
+axiom mul_div_cancel : ∀ (a b : UInt8), b ≠ 0 → a * b / b = a
+
+theorem fee_recoverable (price qty : UInt8) (h : qty ≠ 0) :
+    price * qty / qty = price :=
+  mul_div_cancel price qty h
+```
+
+Lean accepts the axiom, and the plausible "the fee is always recoverable" theorem sitting on top of it. It will also prove the axiom false, using nothing but its own standard logic, with no help from the bogus assumption:
+
+```haskell
+theorem mul_div_cancel_is_false : ¬ ∀ (a b : UInt8), b ≠ 0 → a * b / b = a := by
+  intro h
+  exact absurd (h 200 2 (by decide)) (by decide)   -- 200*2 = 144 (mod 256); 144/2 = 72 ≠ 200
+```
+
+So the kernel accepted the axiom and a refutation of that same axiom, side by side, without a word of complaint. It checked the proofs. It never formed an opinion about whether the axiom was true. And that's the realistic danger, not some flagrant `0 = 7` that review would catch on the first pass. It's an axiom that quietly imports intuition from the wrong number system, or describes the environment, a memory model, a cost or timing assumption, and gets it *almost* right. From inside the proof it's indistinguishable from one that's exactly right, and it gets easier to miss as the spec grows. A third hole is quieter still: a proof left unfinished and shipped green.
+
+```haskell
+theorem solvency_preserved
+    (assets liabilities : Nat) (h : liabilities ≤ assets) :
+    liabilities ≤ assets + 1 := by
+  sorry
+```
+
+Lean doesn't lie about that one either. It prints a warning and records `sorryAx`. Whether the warning fails your build is a CI policy decision, not a fact about the proof. "The pipeline is green" can quietly mean "the proof checks, and CI was configured not to reject the thing that would have caught this." The only check that tells the three apart is to ask what each theorem actually rests on:
+
+```haskell
+#print axioms ids_are_unique
+-- [Hash, hash_collision_resistant]  ← necessary; must be reviewed by humans
+#print axioms fee_recoverable
+-- [propext, mul_div_cancel]          ← rests on the false axiom; the kernel raised no objection
+#print axioms mul_div_cancel_is_false
+-- [propext]                          ← refuted using only Lean's standard logic; the axiom was just wrong
+#print axioms solvency_preserved
+-- [sorryAx]                          ← unproven; a warning CI may have ignored
+```
+
+"That's malpractice, not a limitation of FV." For the false axiom, sure. But the necessary axiom isn't malpractice. It's unavoidable, and it's every bit as load-bearing and every bit as unprovable. Every verified system rests on a trusted base: the kernel, the elaborator, any use of `native_decide` (which swaps the kernel out for the compiler), and a set of honest assumptions about cryptography and hardware that might be subtly wrong. You don't get to remove the trusted base. You only get to audit it. So the honest statement is an operational one. A verified project is exactly as strong as its axiom policy, its CI policy, and its dependency audit, and the checkmark vouches for none of those.
+
+## Verification can't save you from a wrong requirement, only state it precisely
+
+This is the deepest case, and the one that should worry the program most, because the proof is real and the spec looks perfectly reasonable. Take a withdrawal, broken into its two real effects: paying the user, which in a live system is the external call that hands control to a possibly hostile caller, and updating the internal record.
+
+```haskell
+def pay   (amt : Nat) (w : World) : World := { w with pocketed := w.pocketed + amt }
+def debit (amt : Nat) (w : World) : World := { w with recorded := w.recorded - amt }
+
+def WithdrawSpec (before after : World) : Prop :=
+  after.pocketed = before.pocketed + before.recorded ∧ after.recorded = 0
+```
+
+The spec reads: after withdrawing the full balance, the user has pocketed that balance and is owed nothing. Reasonable enough. Now two implementations, one that pays before it debits and one that debits before it pays:
+
+```haskell
+def withdrawUnsafe (w : World) : World := let amt := w.recorded; debit amt (pay amt w)
+def withdrawSafe   (w : World) : World := let amt := w.recorded; pay amt (debit amt w)
+
+theorem unsafe_meets_spec (w : World) : WithdrawSpec w (withdrawUnsafe w) := by
+  refine ⟨?_, ?_⟩ <;> simp [withdrawUnsafe, pay, debit]
+
+theorem safe_meets_spec (w : World) : WithdrawSpec w (withdrawSafe w) := by
+  refine ⟨?_, ?_⟩ <;> simp [withdrawSafe, pay, debit]
+```
+
+Both satisfy the spec. The verifier is equally happy with either, and "verified" tells you nothing about which one you'd rather deploy. Run them under reentrancy, though, where the attacker re-enters during `pay`, before the record is updated, and they come apart. The property that separates them is the one nobody wrote down:
+
+```haskell
+-- The attacker re-enters during `pay`, before the record is updated.
+def unsafeUnderReentrancy (w : World) : World :=          -- trace: pay; pay; debit; debit
+  let amt := w.recorded                                  -- both calls see the same balance
+  debit amt (debit amt (pay amt (pay amt w)))
+
+def safeUnderReentrancy (w : World) : World :=            -- debit first ⇒ re-entry sees 0
+  let amt := w.recorded
+  let w1  := debit amt w
+  pay amt (pay w1.recorded (debit w1.recorded w1))
+
+def NoOverWithdrawal (run : World → World) : Prop :=
+  ∀ w, (run w).pocketed ≤ w.pocketed + w.recorded
+
+theorem safe_reentrancy_no_overwithdrawal : NoOverWithdrawal safeUnderReentrancy := by
+  intro w; simp [safeUnderReentrancy, pay, debit]
+
+theorem unsafe_reentrancy_overwithdraws : ¬ NoOverWithdrawal unsafeUnderReentrancy := by
+  intro h
+  exact absurd (h { recorded := 100, pocketed := 0 }) (by decide)   -- pockets 200, not 100
+```
+
+The safe order provably never overpays. The unsafe one provably does: start it with a recorded balance of 100 and it pays out 200. Both carry a clean proof of the same spec. The whole distance between "fine" and "drained" sat in one unstated assumption, that the external call can't re-enter before the state update, which everyone held in their heads and nobody put in the spec. This is The DAO (June 2016) in miniature, where a reentrant call pulled out roughly 3.6 million ETH by re-entering during the payout, before the balance was written down. The proof wasn't fake. The requirement was incomplete, and verification reproduced it faithfully, hole and all.
+
+"A capable team wouldn't stop at a final-state relation. A trace property, an effect-typed spec, or an explicit adversary allowed to re-enter would all catch this." Granted, and that's the right instinct; the tools exist. But every one of them needs you to decide, up front, to model the external call as a re-entry point an attacker controls. That decision is exactly the knowledge the whole ecosystem was missing in 2016. The property had to be known before it could be written, and the richer the formalism, the more of these choices it asks you to get right. You can't prove your property set is complete. You find out it wasn't, usually after the exploit. Verification turns "is this code correct?" into "have we stated every property that matters?", and the second question doesn't come with a checkmark.
+
+## Where this leaves us
+
+I'm not arguing against formal verification. I'm arguing against one way of describing what it buys you.
+
+It does something real and rare. It eliminates the bug class "the code doesn't do what the spec says," completely, across every input the model allows. That class is large and dangerous, and clearing it is worth a great deal of effort. seL4 and CompCert are landmarks precisely because they cleared it for real systems.
+
+What it does is clear that one surface and concentrate the rest of the risk into three places the checkmark doesn't reach:
+
+- the specification, which can be incomplete or faithfully wrong;
+- the model, where you can have a true theorem about the wrong universe, with a refinement gap to the real machine you can't see from inside the proof;
+- the trusted base, the axioms the kernel never judges and the CI policy it never sets.
+
+The losses this ecosystem actually suffered line up with those three, not with the implementation-versus-spec gap a proof closes. The DAO was a requirement nobody had finished. The overflow drains would have slipped past a proof done over the wrong arithmetic model, and would have been caught by one done over the right model, which is the whole point about model choice. Consensus splits live on the boundary between a spec and the independent clients that implement it. A green checkmark feels like it has answered all of these. It hasn't, and in the overflow case it only answers if you happened to pick the model that lets it.
+
+So the slogan shouldn't be "formally verified, therefore safe." Closer to the truth:
+
+> Verification turns an open-ended search for bugs into a precise, bounded list of things you still have to get right: the spec, the model, the trusted base. That list is where the real work now lives, and it deserves more scrutiny once the checkmark is green, not less.
+
+In practice that means treating the gaps as part of the verification work, not as footnotes to it:
+
+- Pair every functional spec with its completeness properties: conservation, "nothing else changes," totality, permutation. Keep asking what the spec leaves unconstrained.
+- Verify over the type you actually deploy, and put the costs in the model. Failing that, write the refinement to the real machine down as an explicit assumption, and treat that assumption as attack surface.
+- Don't let a proof about the spec stand in for a guarantee about the implementation. Verify the client too, or differential-test it against the executable spec. The distance between "the protocol is correct" and "this node is correct" is real work.
+- Run `#print axioms` in CI over every theorem you ship, and make the axiom set and the `sorry` policy things a human signs off on.
+- Write the unstated assumptions down — atomicity, non-reentrancy, ordering — and prove the properties that depend on them, instead of stopping at the final-state spec.
+
+Do that, and verification delivers what it promises. Treat the checkmark as the finish line and you've traded a real audit for the feeling of one. The tool is excellent. The finish line just sits further out than the checkmark suggests, and saying so plainly is, I think, the best way to help an effort that deserves to work.
+
+---
+
+*All five examples — the positive demonstration above plus the four gaps — are complete, compiling Lean 4 source at [github.com/unbalancedparentheses/verified-still-broken](https://github.com/unbalancedparentheses/verified-still-broken), and check under `nix run`. The only warning is the intentional `sorry` in the trusted-base example, whose presence is the point.*
+
+## References
+
+- **The DAO (June 2016), reentrancy, ~3.6M ETH** — Gemini Cryptopedia, [*The DAO Hack*](https://www.gemini.com/cryptopedia/the-dao-hack-makerdao); Chainlink, [*Reentrancy Attacks and The DAO Hack*](https://blog.chain.link/reentrancy-attacks-and-the-dao-hack/).
+- **`batchOverflow` / BeautyChain (BEC), April 2018** — NVD, [CVE-2018-10299](https://nvd.nist.gov/vuln/detail/CVE-2018-10299).
+- **seL4 — what the proofs assume (incl. side channels out of model scope)** — [*What the Proofs Assume*](https://sel4.systems/Verification/assumptions.html).
+- **CompCert — trusted computing base** — Monniaux & Boulmé, [*The Trusted Computing Base of the CompCert Verified Compiler*](https://arxiv.org/pdf/2201.10280); fuzzing result: Yang et al., *Finding and Understanding Bugs in C Compilers* (PLDI 2011).
+
+---
+
 ### Discipline Without Love Optimizes for the Wrong Variable
 
 *Published: 2026-05-21*
@@ -667,7 +959,7 @@ That said, a few are evidence-backed enough to be worth considering. None of the
 |---|---|---|
 | **Berberine** | Activates AMPK, improving insulin sensitivity and reducing blood glucose, HbA1c, and triglycerides. Most useful for people with elevated metabolic markers. Interacts with many medications (statins, metformin, blood pressure drugs, and others) because it inhibits CYP enzymes. | 500mg, 2-3 times per day with meals. This is not a casual supplement if you take medication. |
 | **Arabinoxylan** | Lowers LDL cholesterol through a different mechanism than psyllium (converts cholesterol to bile acids via gut bacteria). Also a prebiotic. Less clinical evidence than psyllium but promising results from a Stanford multiomic trial. | 5-15g per day, with meals. Start low; high doses can cause GI discomfort. |
-| **Prebiotic fiber (inulin)** | Feeds beneficial gut bacteria, especially Bifidobacterium. **Keep doses moderate.** A Stanford trial found that 30g/day triggered systemic inflammation and liver stress markers in most participants. Low doses from food (garlic, onions, bananas) or modest supplementation are fine. High-dose supplementation is not. | 2-5g/day with meals. Do not exceed 10g/day as a supplement. |
+| **Prebiotic fiber (inulin)** | Feeds beneficial gut bacteria, especially Bifidobacterium. **Keep doses moderate.** A Stanford trial found that 30g/day triggered systemic inflammation and liver stress markers in some participants. Low doses from food (garlic, onions, bananas) or modest supplementation are fine. High-dose supplementation is not. | 2-5g/day with meals. Do not exceed 10g/day as a supplement. |
 | **Zinc** | Useful only if bloodwork confirms deficiency. Excess zinc blocks copper absorption. | 15-30mg with food. |
 | **Collagen + Vitamin C** | Supports tendon and connective tissue repair. Take before exercise; blood flow to tendons spikes during training, which is when collagen is incorporated. | 10-15g collagen + 50mg vitamin C, 30-60 minutes before training. |
 | **Ashwagandha** | Reliably reduces cortisol during high-stress periods. Cycle off after 6-8 weeks. Avoid if pregnant, breastfeeding, or if you have thyroid, autoimmune, psychiatric, or hormone-sensitive conditions. | 300-600mg KSM-66 extract, with food. |
@@ -782,7 +1074,7 @@ Sleep enough. Move daily. Lift. Eat real food. Stay metabolically healthy. Keep 
 - Jovanovski et al. (2018). Psyllium and LDL, non-HDL, and apoB -- systematic review and meta-analysis of 28 RCTs; median dose of 10.2g/day significantly reduced LDL. *AJCN.* [pubmed.ncbi.nlm.nih.gov/30239559](https://pubmed.ncbi.nlm.nih.gov/30239559/)
 
 **Arabinoxylan and inulin**
-- Lancaster, Snyder et al. (2022). Arabinoxylan vs inulin in 18 healthy adults -- multiomic trial with escalating doses (10-30g/day); arabinoxylan reduced LDL via bile acid conversion; inulin at 30g/day triggered systemic inflammation and liver stress markers (elevated ALT) in most participants. Individual responses varied widely. *Cell Host & Microbe.* [pubmed.ncbi.nlm.nih.gov/35483363](https://pubmed.ncbi.nlm.nih.gov/35483363/)
+- Lancaster, Snyder et al. (2022). Arabinoxylan vs inulin in 18 healthy adults -- multiomic trial with escalating doses (10-30g/day); arabinoxylan reduced LDL via bile acid conversion; inulin at 30g/day triggered systemic inflammation and liver stress markers (elevated ALT) in some participants. Individual responses varied widely. *Cell Host & Microbe.* [pubmed.ncbi.nlm.nih.gov/35483363](https://pubmed.ncbi.nlm.nih.gov/35483363/)
 
 **Magnesium**
 - Zhang et al. (2022). Magnesium and sleep quality -- meta-analysis. *Nutrients.* [pubmed.ncbi.nlm.nih.gov/35889031](https://pubmed.ncbi.nlm.nih.gov/35889031/)
@@ -3196,7 +3488,7 @@ The ratio of proof code to implementation code is sobering:
 | Project | Implementation | Proof | Ratio |
 |---------|---------------|-------|-------|
 | seL4 | ~10K lines C | ~200K lines proof | 20:1 |
-| CompCert | ~20K lines C | ~100K lines Coq | 5:1 |
+| CompCert | ~20K lines Coq | ~100K lines Coq | 5:1 |
 | Typical F* | varies | 2-10x implementation | 2-10:1 |
 
 This is why verification is reserved for **critical infrastructure**, not business logic. But the ratio is improving as tools mature.
@@ -4448,7 +4740,7 @@ URL: https://federicocarrone.com/series/concrete/rusts-grand-vision-and-concrete
 > Series note: this is the main Rust-comparison entry in the Concrete series.
 > If you are new here, start with [Why Concrete Exists](/series/concrete/the-concrete-programming-language-systems-programming-for-formal-reasoning/). If you want the language reference, use [Concrete Spec](/series/concrete/spec/).
 
-Yoshua Wuyts recently wrote about his ["grand vision" for Rust](https://blog.yoshuawuyts.com/a-grand-vision-for-rust/), outlining three directions he thinks the language should pursue: effects, stronger substructural types, and refinement types. The [Hacker News thread](https://news.ycombinator.com/item?id=47256376) that followed split predictably: one camp saw a safer, more principled systems language taking shape while the other saw echoes of Scala, C++, and a language that becomes harder to read than the software it is meant to clarify.
+Yosh Wuyts recently wrote about his ["grand vision" for Rust](https://blog.yoshuawuyts.com/a-grand-vision-for-rust/), outlining three directions he thinks the language should pursue: effects, stronger substructural types, and refinement types. The [Hacker News thread](https://news.ycombinator.com/item?id=47256376) that followed split predictably: one camp saw a safer, more principled systems language taking shape while the other saw echoes of Scala, C++, and a language that becomes harder to read than the software it is meant to clarify.
 
 Both camps are seeing something real, and I think resolving the tension between them requires something other than adding more features to Rust. That is where [Concrete](https://github.com/lambdaclass/concrete) comes in.
 
@@ -4742,7 +5034,7 @@ You never know the bell curve's width exactly. You estimate it from data, and th
 
 *Start with a bell curve and admit you are unsure of its width. Average over that uncertainty and the result has heavy tails: the rare extremes become far more likely. Being honest about not knowing the parameter turns a thin tail into a fat one.*
 
-The mechanism is clean once you see it. Some of the time the true spread is larger than your best guess, and those wide cases throw out extremes far more often than the narrow cases suppress them, because the extremes scale up faster than they scale down. Mix over your uncertainty and the blend is heavy-tailed even though every ingredient was a bell curve. Taleb and Cirillo call the consequence the forecasting paradox: the distribution you should use to predict is heavier-tailed than the one you fit to the past, so the future is structurally more extreme than the data you trained on. Thin-tailed certainty is not just hard to find. It is unreachable from the inside, because the act of being honestly uncertain manufactures fat tails on its own.
+The mechanism is clean once you see it. Some of the time the true spread is larger than your best guess, and those wide cases throw out extremes far more often than the narrow cases suppress them, because the extremes scale up faster than they scale down. Mix over your uncertainty and the blend is heavy-tailed even though every ingredient was a bell curve. Taleb and Cirillo call the consequence the forecasting paradox: the distribution you should use to predict is heavier-tailed than the one you fit to the past, so the future is structurally more extreme than the data you trained on. Thin-tailed certainty is not merely hard to find, it is unreachable from the inside, because the act of being honestly uncertain manufactures fat tails on its own.
 
 ## III. What this does to the whole series
 
@@ -4754,7 +5046,7 @@ There is a worthy opponent here, and it is not Sornette. It is Paul Embrechts, t
 
 ## IV. So what do you actually do
 
-The wrong lesson is despair. Taleb is not a nihilist, and neither is this series. The right lesson is that you do not need to measure the edge precisely to act well near it.
+The lesson is not despair. Taleb is no nihilist, and neither is this series: you do not need to measure the edge precisely to act well near it.
 
 If you cannot know the probability of the tail, stop trying to forecast it and change your exposure instead. Carry redundancy and slack, the very things the efficiency essay said get optimized away. Cut leverage and tight coupling, because they are what turn a local shock into a cascade. Hold cheap insurance against the moves you cannot rule out, and buy it when it is cheap, which is during the calm. Prefer positions that lose a little if you are wrong and gain a lot if the rare event lands, rather than the reverse. None of this requires knowing when, or how close to the edge, or which grain triggers the slide. It only requires believing that the edge is real and probably nearer than it looks.
 
@@ -4826,15 +5118,17 @@ Point it at markets and two readings emerge, and they seem to contradict each ot
 
 The first is the direct one. Before some financial crises, you can find the early-warning signature in the data: correlations across assets rising, prices mean-reverting more slowly, swings widening during the quiet stretch before the break. The valley is flattening, and the flattening is visible in the calm.
 
-The second comes from economics, and it is older. Hyman Minsky's phrase was that stability is destabilizing. A long calm makes people confident, and confident people take on leverage and risk precisely because nothing has gone wrong lately. That quiet accumulation of leverage is what carries the system toward its edge. The calm does not merely come before the storm. It builds the storm.
+The second comes from economics, and it is older. Hyman Minsky's phrase was that stability is destabilizing. A long calm makes people confident, and confident people take on leverage and risk precisely because nothing has gone wrong lately. That quiet accumulation of leverage is what carries the system toward its edge. The calm does not just precede the storm, it helps build it.
 
-These look opposed only if you forget there are two clocks. On the slow clock, a long calm builds fragility, in Minsky's sense, by lulling everyone into loading up. On the fast clock, right as the system approaches its tipping point, the calm turns subtly twitchy, recovery slowing and swings widening, in Scheffer's sense. The long quiet loads the system; the late, strange quiet signals that it is nearly done loading. Both say the same uncomfortable thing. Calm is not the absence of risk. It is often where the risk is being made.
+You can watch both readings at once in the volatility blow-up of early 2018. Through 2017 American stocks were about as calm as they have ever been, with the VIX, the market's fear gauge, grinding down to record lows near nine and staying there for months. That stillness pulled enormous sums into bets that it would continue, the popular ones being products that pay off a little each quiet day and short volatility to do it. That is the Minsky clock: the calm itself built a tower of crowded, leveraged positions all wagering on more calm. Then on February 5, 2018 a roughly four percent drop in stocks, sharp but hardly historic, more than doubled the VIX in a single session. The crowded short-volatility bets detonated, one widely held inverse-volatility note lost about nine-tenths of its value overnight and was wound down within days, and the unwind fed back into the market it was supposed to be hedging. A modest grain, a pile loaded to the brink, a cascade.
+
+These look opposed only if you forget there are two clocks. On the slow clock, a long calm builds fragility, in Minsky's sense, by lulling everyone into loading up. On the fast clock, right as the system approaches its tipping point, the calm turns subtly twitchy, recovery slowing and swings widening, in Scheffer's sense. The long quiet loads the system; the late, strange quiet signals that it is nearly done loading. Both say the same uncomfortable thing: calm is often where the risk is quietly being made.
 
 ## V. How much to trust it
 
 Do not oversell this, because the same fragility that haunts the rest of the series haunts the warning signs too. They are noisy. They cry wolf, flagging transitions that never come. They are frequently clean only in hindsight, once you already know where the crash was and went looking for the run-up. And measuring how close a system sits to its tipping point is the same unstable, sample-hungry estimate that the next essay is entirely about.
 
-So treat critical slowing down as a yellow light, not a clock. It does not tell you the hour the ground gives way. It tells you the ground is getting soft. That is still worth a great deal, because the instinct it corrects is the dangerous one: reading a long quiet as safety. The calmest market, the one where everyone agrees and nothing seems to move, is exactly the one whose valley may be flattening under it.
+So treat critical slowing down as a yellow light, not a clock. It does not give you the hour the ground gives way, only that the ground is getting soft. That is still worth a great deal, because the instinct it corrects is the dangerous one: reading a long quiet as safety. The calmest market, the one where everyone agrees and nothing seems to move, is exactly the one whose valley may be flattening under it.
 
 Which leaves the question this series has been circling from the start. Every method here depends on one number, how close the system is to its edge, and that number is the hardest thing in the world to measure on a fat-tailed system. The last essay is about why, and about the man who built a career insisting on it.
 
@@ -4987,13 +5281,13 @@ So the disagreement is sharp and clean. Taleb says the giant events are unforese
 
 I find the picture compelling and I would not trade on it, and those two things are not in tension.
 
-The honest reading is that Sornette is on strong ground about the mechanism and much weaker ground about the forecast. That a bubble is faster-than-exponential feedback heading for a break is convincing and well evidenced. That you can read the date of the break off the wobbles is far shakier. The critical time the model returns is not a date, it is a wide, fuzzy probability, and Sornette himself frames the crash as a random event whose odds rise as you approach, not an appointment. The fits look gorgeous after the fact. The live, pre-registered record is thinner and contested, and it suffers the usual selection problem, where the hits get remembered and the misses get explained. A bubble can also deflate without a crash, sliding back down instead of snapping, so the singularity is a hazard that can be avoided, not a destiny.
+The honest reading is that Sornette is on strong ground about the mechanism and much weaker ground about the forecast. That a bubble is faster-than-exponential feedback heading for a break is convincing and well evidenced. That you can read the date of the break off the wobbles is far shakier. The critical time the model returns is not a date but a wide, fuzzy probability, and Sornette himself frames the crash as a random event whose odds rise as you approach. The fits look gorgeous after the fact. The live, pre-registered record is thinner and contested, and it suffers the usual selection problem, where the hits get remembered and the misses get explained. A bubble can also deflate without a crash, sliding back down instead of snapping, so the singularity is a hazard that can be avoided, not a destiny.
 
 None of that kills the idea. It just sets the right expectation. The signature is real. Whether the signature is tradeable is a different and much harder claim, and Sornette is on much firmer footing for the first than the second.
 
 ## V. What it is good for
 
-Used correctly, this is not a market-timing tool. It is a regime detector, and that is still worth a great deal.
+Used correctly, this works as a regime detector rather than a market-timing tool, and that is still worth a great deal.
 
 If a market is climbing faster than exponentially, with the trend bending up even on a log scale, you are not in a normal market. You are in a positive-feedback regime that, by its own internal logic, has to end, and probably end sharply. You cannot say when. You can say that the distribution of what happens next has gone lopsided, that the crash hazard is elevated, and that this is the time to act like the previous essays told you to: trim, hedge, hold the insurance you bought when it was cheap.
 
@@ -5060,7 +5354,7 @@ Watch the avalanches over time and the pattern is its own kind of warning.
 
 *Long quiet stretches broken by sudden cascades, all from the same steady drip of identical grains. The quiet is not a different state from the cascade. It is the same state, loading.*
 
-Nothing changes about the input. The grains keep coming at the same rate, all alike. Yet the output is long calm punctuated by sudden collapse. The calm is not safety and the cascade is not an intruder. Every quiet grain nudges the pile a little closer to the next slide. The stillness is the system loading itself.
+Nothing changes about the input. The grains keep coming at the same rate, all alike. Yet the output is long calm punctuated by sudden collapse. The calm and the cascade belong to the same regime, one quietly loading and the other releasing. Every quiet grain nudges the pile a little closer to the next slide. The stillness is the system loading itself.
 
 ## IV. What "self-organized" means
 
@@ -5076,7 +5370,7 @@ Bak's claim was bigger than sand. The same signature, events of every size with 
 
 The mapping to finance is concrete, not poetic. The grains are risk piling up: leverage taken on, positions crowding into the same trades, stop-loss orders stacked at similar prices, promises to deliver that quietly depend on everyone else delivering. The slow drive is an ordinary calm market, where risk accumulates precisely because nothing has gone wrong lately. The toppling is forced selling: a margin call, a triggered stop, a fund that has to liquidate, which pushes the price down, which trips the next stop, which pushes the price again. One sale sets off the next, exactly like one toppling cell spilling into its neighbors.
 
-And the output is the power law. The distribution of market moves is not a bell curve. The big moves are far too common for that, and they fall on roughly a straight line on a log-log plot, the same shape as the sandpile and the earthquakes. Gabaix and colleagues, sifting tens of millions of trades, found the tail of large price moves following close to an inverse-cube power law, steady across markets and decades. The fat tails from the last essay are the avalanche distribution of a market that has loaded itself to the edge. This is the mechanism under the measurement we ended on last time. Bouchaud's finding that markets sit close to criticality is not a coincidence in search of an explanation. It is what a self-organizing system does.
+And the output is the power law. The distribution of market moves is not a bell curve. The big moves are far too common for that, and they fall on roughly a straight line on a log-log plot, the same shape as the sandpile and the earthquakes. Gabaix and colleagues, sifting tens of millions of trades, found the tail of large price moves following close to an inverse-cube power law, steady across markets and decades. The fat tails from the last essay are the avalanche distribution of a market that has loaded itself to the edge. This is the mechanism under the measurement we ended on last time. Bouchaud's finding that markets sit close to criticality is exactly what a self-organizing system does.
 
 ## VII. Efficiency is the road to the edge
 
@@ -5195,7 +5489,7 @@ Here is the same board with finance labels. The math does not change, only the w
 - The thumb on the scale $h$ is real news and fundamentals.
 - The temperature is the amount of independent, against-the-grain trading that pulls people off the herd.
 
-With that dictionary, the question from the magnet board becomes a question about markets. Can copying alone, with no news, produce a strong, one-sided mood? We already saw the answer on the cold board. Yes. And we saw on the middle board that when the market sits near its tipping point, small news can move it enormously, and large swings can form with no trigger at all. Those are not bugs in the model; they are its headline features.
+With that dictionary, the question from the magnet board becomes a question about markets. Can copying alone, with no news, produce a strong, one-sided mood? We already saw the answer on the cold board. Yes. And we saw on the middle board that when the market sits near its tipping point, small news can move it enormously, and large swings can form with no trigger at all. Both of those are exactly what the model is built to produce.
 
 ## V. Two moods at once
 
@@ -5245,7 +5539,7 @@ Run the model as a real crowd of traders instead of a single average, keep it ne
 
 *A simulated crowd of traders copying each other near the edge (left), and the spread of its daily moves (right). The big swings come from inside, with no big news to blame, and the extreme moves are far more common than a bell curve would ever allow.*
 
-This is the part I care about most. Fat tails are not an exotic add-on or a flaw in the data. A crowd of ordinary people copying their neighbors, with nothing fat-tailed going in anywhere, manufactures fat tails on its own. The leptokurtic, heavy shape of real market returns is simply what a near-critical crowd looks like from the outside.
+This is the part I care about most. Fat tails fall out of the model on their own. A crowd of ordinary people copying their neighbors, with nothing fat-tailed going in anywhere, manufactures fat tails from the inside. The leptokurtic, heavy shape of real market returns is simply what a near-critical crowd looks like from the outside.
 
 ## IX. Why the calm is the dangerous part
 
@@ -5828,7 +6122,7 @@ URL: https://federicocarrone.com/series/leptokurtic/the-tail-hedge-debate-spitzn
 
 [Stock markets crash](/series/leptokurtic/detecting-crashes-with-fat-tail-statistics/). The S&P 500 price index fell about 57% from October 9, 2007 to March 9, 2009, and about 34% from February 19, 2020 to March 23, 2020.[^sp500_2007_2009][^sp500_2020] A **put option** is a contract that pays you when the market falls below a certain price (the "strike"). If you hold stocks and also hold puts, the puts can offset some of your losses during a crash. The question is whether the cost of buying puts is worth the protection they provide.
 
-There are two sides. AQR Capital Management published ["Chasing Your Own Tail (Risk)"](https://www.aqr.com/-/media/AQR/Documents/Insights/White-Papers/AQR-Chasing-Your-Own-Tail-Risk.pdf) ([Nielsen, Villalon, and Berger, 2011](https://www.aqr.com/-/media/AQR/Documents/Insights/White-Papers/AQR-Chasing-Your-Own-Tail-Risk.pdf)). They argue that buying puts systematically costs more than it saves. On the other side, Mark Spitznagel at Universa Investments, where Nassim Taleb is scientific advisor, argues that a small put allocation improves long-term returns ([Spitznagel, 2021](https://www.wiley.com/en-us/Safe+Haven%3A+Investing+for+Financial+Storms-p-9781119401797)). Universa reported a 3,612% gain in March 2020 (via an investor letter, as reported by Bloomberg).[^universa_2020]
+There are two sides. AQR Capital Management published ["Chasing Your Own Tail (Risk)"](https://www.aqr.com/-/media/AQR/Documents/Insights/White-Papers/AQR-Chasing-Your-Own-Tail-Risk.pdf) ([Berger, Nielsen, and Villalon, 2011](https://www.aqr.com/-/media/AQR/Documents/Insights/White-Papers/AQR-Chasing-Your-Own-Tail-Risk.pdf)). They argue that buying puts systematically costs more than it saves. On the other side, Mark Spitznagel at Universa Investments, where Nassim Taleb is scientific advisor, argues that a small put allocation improves long-term returns ([Spitznagel, 2021](https://www.wiley.com/en-us/Safe+Haven%3A+Investing+for+Financial+Storms-p-9781119401797)). Universa reported a 3,612% gain in March 2020 (via an investor letter, as reported by Bloomberg).[^universa_2020]
 
 We tested both claims with [our open-source options backtester](https://github.com/lambdaclass/options_portfolio_backtester) on 17 years of real SPY options data (2008 to 2025), covering three crashes: the 2008 financial crisis, COVID, and the 2022 bear market.
 
@@ -5951,7 +6245,7 @@ This asymmetry happens because a deep OTM put's sensitivity to the market (its *
 
 AQR's published analysis differs from Spitznagel's on two dimensions: the framing (no-leverage vs leveraged overlay) and the put selection (near-ATM vs deep OTM). As we show below, both differences matter, but the put selection is the larger driver. Even in the no-leverage framing, deep OTM puts beat SPY in our sample.
 
-The public debate has been contentious. [Taleb and Asness clashed publicly in May 2020](https://www.bloomberg.com/news/articles/2020-05-21/taleb-spars-with-asness-on-twitter-over-tail-risk-hedges) over whether Universa's March 2020 returns proved the strategy works. [Aaron Brown (ex-AQR) wrote in Bloomberg](https://www.bloomberg.com/opinion/articles/2023-04-06/universa-s-3-126-black-swan-return-is-legit-but-with-an-asterisk) that Universa's percentage returns are "legit but with an asterisk": the 3,612% is on the put allocation, not the total portfolio. [CalPERS' then-CIO Ben Meng argued](https://www.bloomberg.com/news/articles/2020-04-17/calpers-cio-says-his-hedges-worked-better-than-tail-risk-funds) that their alternative hedges outperformed tail-risk funds. These disagreements often reduce to framing: what denominator you use, and whether you funded the puts by selling stocks. AQR's follow-up work ([Israelov (2017)](https://www.aqr.com/Insights/Research/White-Papers/Pathetic-Protection-The-Elusive-Benefits-of-Protective-Puts) and [Hurst, Ooi, and Pedersen (2017)](https://www.aqr.com/insights/research/white-papers/tail-risk-hedging-contrasting-put-and-trend-strategies)) continues to test ATM or near-the-money puts in the sell-stocks-to-fund-puts framing. Neither paper tests the deep OTM overlay that Spitznagel actually runs.
+The public debate has been contentious. [Taleb and Asness clashed publicly in May 2020](https://www.bloomberg.com/news/articles/2020-05-21/taleb-spars-with-asness-on-twitter-over-tail-risk-hedges) over whether Universa's March 2020 returns proved the strategy works. [Aaron Brown (ex-AQR) wrote in Bloomberg](https://www.bloomberg.com/opinion/articles/2023-04-06/universa-s-3-126-black-swan-return-is-legit-but-with-an-asterisk) that Universa's percentage returns are "legit but with an asterisk": the 3,612% is on the put allocation, not the total portfolio. [CalPERS' then-CIO Ben Meng argued](https://www.bloomberg.com/news/articles/2020-04-17/calpers-cio-says-his-hedges-worked-better-than-tail-risk-funds) that their alternative hedges outperformed tail-risk funds. These disagreements often reduce to framing: what denominator you use, and whether you funded the puts by selling stocks. AQR's follow-up work ([Israelov (2019)](https://www.aqr.com/Insights/Research/White-Papers/Pathetic-Protection-The-Elusive-Benefits-of-Protective-Puts) and [Hurst, Ooi, and Pedersen (2017)](https://www.aqr.com/insights/research/white-papers/tail-risk-hedging-contrasting-put-and-trend-strategies)) continues to test ATM or near-the-money puts in the sell-stocks-to-fund-puts framing. Neither paper tests the deep OTM overlay that Spitznagel actually runs.
 
 ## Results
 
@@ -6274,7 +6568,7 @@ This article is research and educational material only. It is not financial advi
 - Hurst, B., Ooi, Y. H., and Pedersen, L. H. (2017). [*Tail Risk Hedging: Contrasting Put and Trend Strategies*](https://www.aqr.com/insights/research/white-papers/tail-risk-hedging-contrasting-put-and-trend-strategies). AQR White Paper.
 - Israelov, R. (2019). [*Pathetic Protection: The Elusive Benefits of Protective Puts*](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=2934538). J. Alternative Investments, 21(3).
 - Kelly, B. and Jiang, H. (2014). [*Tail Risk and Asset Prices*](https://academic.oup.com/rfs/article/27/10/2841/1607080). Review of Financial Studies, 27(10).
-- Nielsen, L., Villalon, D., and Berger, A. (2011). [*Chasing Your Own Tail (Risk)*](https://www.aqr.com/-/media/AQR/Documents/Insights/White-Papers/AQR-Chasing-Your-Own-Tail-Risk.pdf). AQR White Paper.
+- Berger, A., Nielsen, L., and Villalon, D. (2011). [*Chasing Your Own Tail (Risk)*](https://www.aqr.com/-/media/AQR/Documents/Insights/White-Papers/AQR-Chasing-Your-Own-Tail-Risk.pdf). AQR White Paper.
 - Peters, O. (2019). [*The Ergodicity Problem in Economics*](https://www.nature.com/articles/s41567-019-0732-0). Nature Physics, 15.
 - Sornette, D. (2003). [*Why Stock Markets Crash*](https://press.princeton.edu/books/paperback/9780691175959/why-stock-markets-crash). Princeton University Press.
 - Spitznagel, M. (2021). [*Safe Haven: Investing for Financial Storms*](https://www.wiley.com/en-us/Safe+Haven%3A+Investing+for+Financial+Storms-p-9781119401797). Wiley.
@@ -6822,7 +7116,7 @@ The code is open source: [github.com/unbalancedparentheses/fatcrash](https://git
 - Hallerbach, W. (2012). [*A Proof of the Optimality of Volatility Weighting over Time*](https://doi.org/10.2139/ssrn.2042750). Journal of Investment Strategies, 1(4).
 - Rattray, S., Granger, N., Harvey, C. R., and Van Hemert, O. (2020). [*Strategic Rebalancing*](https://doi.org/10.3905/jpm.2020.1.131). Journal of Portfolio Management, 46(6).
 - Jordà, Ò., Schularick, M. and Taylor, A. M. (2019). [*The Rate of Return on Everything, 1870-2015*](https://doi.org/10.1093/qje/qjy004). Quarterly Journal of Economics, 134(3).
-- Nielsen, M. and Sornette, D. (2024). [*Deep LPPLS*](https://arxiv.org/abs/2405.12803). arXiv:2405.12803.
+- Nielsen, J., Sornette, D., and Raissi, M. (2024). [*Deep LPPLS*](https://arxiv.org/abs/2405.12803). arXiv:2405.12803.
 
 ## Disclaimer
 
@@ -6904,7 +7198,7 @@ I assembled [forex-centuries](https://github.com/unbalancedparentheses/forex-cen
 
 | Source | Period | Description |
 |--------|--------|-------------|
-| [IRR Regimes](https://www.ilzetzki.com/irr-data) | 1940-2021 | De facto exchange rate regime classifications, ~190 countries |
+| [IRR Regimes](https://www.ilzetzki.com/irr-data) | 1946-2016 | De facto exchange rate regime classifications, ~190 countries |
 | [Reinhart-Rogoff](https://carmenreinhart.com/data/) | 1800-2016 | Banking, currency, and debt crisis indices; capital control indicators |
 
 The longest individual exchange rate series is the United States at 526 years (1500-2025, inclusive). The United Kingdom has 237 years of continuous data (1789-2025, inclusive). The medieval data covers exchange quotations across Florence, Bruges, Venice, London, and hundreds of other cities across Europe, Byzantium, and North Africa. For GDP per capita, the Maddison Project traces 178 countries back to 1 CE. For interest rates, Schmelzing's dataset provides 707 years of real rates across eight countries. For commodity prices, the Allen-Unger database contains 973 individual series spanning the period when Europe transitioned from medieval to modern market economies.
@@ -7021,7 +7315,7 @@ HKD/USD has 3.2% annualized volatility (barely moves) but excess kurtosis of 261
 
 A **peg** compresses daily volatility to near zero. The central bank intervenes to keep the rate fixed, absorbing shocks with reserves instead of letting the price adjust. But when the peg breaks --- when the central bank runs out of reserves or loses the political will to defend it --- the move is catastrophic. The distribution is a spike at zero with rare but enormous outliers. This is exactly the kind of distribution that **Value at Risk** (VaR) models fail on. VaR estimates the loss you won't exceed with some high probability (say 99%) on a given day. It says risk is low (because daily moves are tiny). The true risk is high (because the peg can snap at any time, and when it does, the loss is 10 to 50 standard deviations).
 
-The regime data from [Ilzetzki, Reinhart, and Rogoff (2019)](https://www.nber.org/papers/w23134), covering 1940-2021, confirms this pattern:
+The regime data from [Ilzetzki, Reinhart, and Rogoff (2019)](https://www.nber.org/papers/w23134), covering 1946-2016, confirms this pattern:
 
 | Regime | N Countries | Volatility | Excess Kurtosis |
 |--------|:-----------:|:----------:|:---------------:|
@@ -8779,6 +9073,7 @@ URL: https://federicocarrone.com/about/
 
 ### ethereum
 
+- [Formal Verification Moves Trust — It Doesn't Remove It](https://federicocarrone.com/articles/formal-verification-moves-trust/): Article
 - [Crypto doctrine](https://federicocarrone.com/articles/crypto-doctrine/): Article
 - [The new financial backend of the world](https://federicocarrone.com/series/ethereum/the-new-financial-backend-of-the-world/): Series (Ethereum)
 - [The missing institution of the Internet](https://federicocarrone.com/series/ethereum/the-missing-institution-of-the-internet/): Series (Ethereum)
@@ -8826,6 +9121,7 @@ URL: https://federicocarrone.com/about/
 
 ### formal verification
 
+- [Formal Verification Moves Trust — It Doesn't Remove It](https://federicocarrone.com/articles/formal-verification-moves-trust/): Article
 - [Can I prove Concrete programs in Lean?](https://federicocarrone.com/series/concrete/proving-systems-code-in-lean/): Series (Concrete)
 - [Writing Your First Proofs in Lean](https://federicocarrone.com/series/theorem-proving/lean-tutorial/): Series (Theorem Proving)
 - [Programming a Mini-Lean in Julia's Type System](https://federicocarrone.com/series/theorem-proving/mini-lean/): Series (Theorem Proving)
@@ -8914,6 +9210,7 @@ URL: https://federicocarrone.com/about/
 
 ### lean
 
+- [Formal Verification Moves Trust — It Doesn't Remove It](https://federicocarrone.com/articles/formal-verification-moves-trust/): Article
 - [Can I prove Concrete programs in Lean?](https://federicocarrone.com/series/concrete/proving-systems-code-in-lean/): Series (Concrete)
 - [The Rust Effects Debate and Concrete's Case for a Smaller Language](https://federicocarrone.com/series/concrete/rusts-grand-vision-and-concretes-answer/): Series (Concrete)
 - [Why Concrete Exists](https://federicocarrone.com/series/concrete/the-concrete-programming-language-systems-programming-for-formal-reasoning/): Series (Concrete)
@@ -9035,6 +9332,7 @@ URL: https://federicocarrone.com/about/
 
 ### programming languages
 
+- [Formal Verification Moves Trust — It Doesn't Remove It](https://federicocarrone.com/articles/formal-verification-moves-trust/): Article
 - [Fede's Guide to Type Systems: From Generics to Dependent Types](https://federicocarrone.com/articles/type-systems/): Article
 
 ### programming-languages

@@ -86,7 +86,7 @@ Here is the same board with finance labels. The math does not change, only the w
 - The thumb on the scale $h$ is real news and fundamentals.
 - The temperature is the amount of independent, against-the-grain trading that pulls people off the herd.
 
-With that dictionary, the question from the magnet board becomes a question about markets. Can copying alone, with no news, produce a strong, one-sided mood? We already saw the answer on the cold board. Yes. And we saw on the middle board that when the market sits near its tipping point, small news can move it enormously, and large swings can form with no trigger at all. Those are not bugs in the model; they are its headline features.
+With that dictionary, the question from the magnet board becomes a question about markets. Can copying alone, with no news, produce a strong, one-sided mood? We already saw the answer on the cold board. Yes. And we saw on the middle board that when the market sits near its tipping point, small news can move it enormously, and large swings can form with no trigger at all. Both of those are exactly what the model is built to produce.
 
 ## V. Two moods at once
 
@@ -136,7 +136,7 @@ Run the model as a real crowd of traders instead of a single average, keep it ne
 
 *A simulated crowd of traders copying each other near the edge (left), and the spread of its daily moves (right). The big swings come from inside, with no big news to blame, and the extreme moves are far more common than a bell curve would ever allow.*
 
-This is the part I care about most. Fat tails are not an exotic add-on or a flaw in the data. A crowd of ordinary people copying their neighbors, with nothing fat-tailed going in anywhere, manufactures fat tails on its own. The leptokurtic, heavy shape of real market returns is simply what a near-critical crowd looks like from the outside.
+This is the part I care about most. Fat tails fall out of the model on their own. A crowd of ordinary people copying their neighbors, with nothing fat-tailed going in anywhere, manufactures fat tails from the inside. The leptokurtic, heavy shape of real market returns is simply what a near-critical crowd looks like from the outside.
 
 ## IX. Why the calm is the dangerous part
 

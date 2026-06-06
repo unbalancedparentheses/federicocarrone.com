@@ -42,7 +42,7 @@ You never know the bell curve's width exactly. You estimate it from data, and th
 
 *Start with a bell curve and admit you are unsure of its width. Average over that uncertainty and the result has heavy tails: the rare extremes become far more likely. Being honest about not knowing the parameter turns a thin tail into a fat one.*
 
-The mechanism is clean once you see it. Some of the time the true spread is larger than your best guess, and those wide cases throw out extremes far more often than the narrow cases suppress them, because the extremes scale up faster than they scale down. Mix over your uncertainty and the blend is heavy-tailed even though every ingredient was a bell curve. Taleb and Cirillo call the consequence the forecasting paradox: the distribution you should use to predict is heavier-tailed than the one you fit to the past, so the future is structurally more extreme than the data you trained on. Thin-tailed certainty is not just hard to find. It is unreachable from the inside, because the act of being honestly uncertain manufactures fat tails on its own.
+The mechanism is clean once you see it. Some of the time the true spread is larger than your best guess, and those wide cases throw out extremes far more often than the narrow cases suppress them, because the extremes scale up faster than they scale down. Mix over your uncertainty and the blend is heavy-tailed even though every ingredient was a bell curve. Taleb and Cirillo call the consequence the forecasting paradox: the distribution you should use to predict is heavier-tailed than the one you fit to the past, so the future is structurally more extreme than the data you trained on. Thin-tailed certainty is not merely hard to find, it is unreachable from the inside, because the act of being honestly uncertain manufactures fat tails on its own.
 
 ## III. What this does to the whole series
 
@@ -54,7 +54,7 @@ There is a worthy opponent here, and it is not Sornette. It is Paul Embrechts, t
 
 ## IV. So what do you actually do
 
-The wrong lesson is despair. Taleb is not a nihilist, and neither is this series. The right lesson is that you do not need to measure the edge precisely to act well near it.
+The lesson is not despair. Taleb is no nihilist, and neither is this series: you do not need to measure the edge precisely to act well near it.
 
 If you cannot know the probability of the tail, stop trying to forecast it and change your exposure instead. Carry redundancy and slack, the very things the efficiency essay said get optimized away. Cut leverage and tight coupling, because they are what turn a local shock into a cascade. Hold cheap insurance against the moves you cannot rule out, and buy it when it is cheap, which is during the calm. Prefer positions that lose a little if you are wrong and gain a lot if the rare event lands, rather than the reverse. None of this requires knowing when, or how close to the edge, or which grain triggers the slide. It only requires believing that the edge is real and probably nearer than it looks.
 

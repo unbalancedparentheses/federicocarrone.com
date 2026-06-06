@@ -62,13 +62,13 @@ So the disagreement is sharp and clean. Taleb says the giant events are unforese
 
 I find the picture compelling and I would not trade on it, and those two things are not in tension.
 
-The honest reading is that Sornette is on strong ground about the mechanism and much weaker ground about the forecast. That a bubble is faster-than-exponential feedback heading for a break is convincing and well evidenced. That you can read the date of the break off the wobbles is far shakier. The critical time the model returns is not a date, it is a wide, fuzzy probability, and Sornette himself frames the crash as a random event whose odds rise as you approach, not an appointment. The fits look gorgeous after the fact. The live, pre-registered record is thinner and contested, and it suffers the usual selection problem, where the hits get remembered and the misses get explained. A bubble can also deflate without a crash, sliding back down instead of snapping, so the singularity is a hazard that can be avoided, not a destiny.
+The honest reading is that Sornette is on strong ground about the mechanism and much weaker ground about the forecast. That a bubble is faster-than-exponential feedback heading for a break is convincing and well evidenced. That you can read the date of the break off the wobbles is far shakier. The critical time the model returns is not a date but a wide, fuzzy probability, and Sornette himself frames the crash as a random event whose odds rise as you approach. The fits look gorgeous after the fact. The live, pre-registered record is thinner and contested, and it suffers the usual selection problem, where the hits get remembered and the misses get explained. A bubble can also deflate without a crash, sliding back down instead of snapping, so the singularity is a hazard that can be avoided, not a destiny.
 
 None of that kills the idea. It just sets the right expectation. The signature is real. Whether the signature is tradeable is a different and much harder claim, and Sornette is on much firmer footing for the first than the second.
 
 ## V. What it is good for
 
-Used correctly, this is not a market-timing tool. It is a regime detector, and that is still worth a great deal.
+Used correctly, this works as a regime detector rather than a market-timing tool, and that is still worth a great deal.
 
 If a market is climbing faster than exponentially, with the trend bending up even on a log scale, you are not in a normal market. You are in a positive-feedback regime that, by its own internal logic, has to end, and probably end sharply. You cannot say when. You can say that the distribution of what happens next has gone lopsided, that the crash hazard is elevated, and that this is the time to act like the previous essays told you to: trim, hedge, hold the insurance you bought when it was cheap.
 
