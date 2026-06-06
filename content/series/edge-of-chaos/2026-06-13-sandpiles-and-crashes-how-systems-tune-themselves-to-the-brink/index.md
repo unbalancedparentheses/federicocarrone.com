@@ -14,7 +14,7 @@ header_image_caption = "<em>Landscape with the Fall of Icarus</em>, attributed t
 header_image_alt = "A calm coastal landscape with a ploughman, a shepherd, and ships, while in the lower corner a pair of legs vanishes into the sea, the only trace of Icarus falling"
 +++
 
-The last essay ended with a puzzle it did not solve. Markets, it argued, sit at a critical point, the knife-edge where a tiny shock can cascade into a huge move. But critical points are fussy. Water turns to ice at one exact temperature. A magnet loses its magnetism at one exact spot on the dial. To sit at a critical point, something usually has to hold the dial there with great care.
+The last essay ended with a puzzle it did not solve. Markets, it argued, sit near a critical point, the knife-edge where a tiny shock can cascade into a huge move. But phase transitions are fussy. Water turns to ice at one exact temperature. A magnet loses its magnetism at one exact spot on the dial. To sit near that kind of edge, something usually has to hold the dial there with great care.
 
 So who holds the market's dial? Who tunes millions of independent traders to balance exactly on the edge?
 
@@ -30,9 +30,9 @@ That is the whole idea, and it boils down to a rule simple enough to run on a gr
 
 ![Two square grids. Left, a speckled map of grain counts from zero to three across the whole pile. Right, mostly empty except for one connected blob of cells, the ones that toppled during a single avalanche.](/images/charts/soc-1-sandpile.png)
 
-*Left, the pile after it has settled into its self-organized state, every cell hovering just below the toppling threshold. Right, the footprint of one avalanche: every cell that toppled after a single grain landed.*
+*Left, the pile after it has settled into its self-organized state, with cells spread below the toppling threshold. Right, the footprint of one avalanche: every cell that toppled after a single grain landed.*
 
-Start the grid empty and drip grains. Early on, little happens. The pile fills up, cells get fuller, the first avalanches appear. Before long it settles into the state on the left, poised everywhere just below the edge of toppling. It got there by itself. No one set the slope. The pile found it and stays there.
+Start the grid empty and drip grains. Early on, little happens. The pile fills up, cells get fuller, the first avalanches appear. Before long it settles into the state on the left, loaded across the grid and close to the edge of toppling. It got there by itself. No one set the slope. The pile found it and stays there.
 
 ## II. Avalanches of every size
 

@@ -142,19 +142,13 @@ This is the part I care about most. Fat tails are not an exotic add-on or a flaw
 
 There is one more twist, and it is the most useful one for anyone with money on the line. A system heading toward a tipping point gives off warning signs, but they are not the ones you would guess. The danger does not show up as drama and rising volatility. It often hides inside the calm.
 
-The reason is simple. Far from the edge, poke the system and it springs back quickly, because the crowd's pull holds everyone in place. Close to the edge, that pull weakens, so after a poke the system drifts back slowly, if at all. Watch the wandering and two things give it away. The system recovers more and more sluggishly, so each moment looks a lot like the one before it, which statisticians measure as rising autocorrelation. And it strays further from where it usually sits, which shows up as rising variance. Slower recovery and wider swings, arriving together, are the fingerprint of a system nearing a transition. The name for it is critical slowing down.
+Far from the edge, poke the system and it springs back fast, because the crowd's pull holds everyone in place. Close to the edge, that pull weakens, so it drifts back slowly and wanders further. Two things give it away. Recovery slows, so each moment looks more like the one before it, which statisticians measure as rising autocorrelation. And the swings get wider, which shows up as rising variance. You can watch both in the model as it walks toward its edge.
 
 ![Two panels. Left, two wandering lines: a calm one with small fast wiggles, and a near-critical one with slow wide excursions. Right, two curves climbing as the system approaches its tipping point, one for the variance of the mood and one for its one-step autocorrelation.](/images/charts/ising-5-warning.png)
 
 *The same model walked toward its tipping point. Far from the edge (left, blue) the mood makes small, quick wiggles and snaps back. Near the edge (left, red) it makes slow, wide excursions. Measured across the approach (right), both the variance and the one-step autocorrelation of the mood climb as the system nears the critical point.*
 
-This did not start as a market idea. It comes from ecology. Marten Scheffer and his colleagues showed that shallow lakes can flip, often suddenly, from clear water to a green, algae-choked state, and that the flip is announced in advance by exactly this signature: the lake recovers more slowly from disturbances, and its measurements grow more autocorrelated and more variable in the run-up. The same warning signs turn up across systems that have nothing else in common. Regional climate shifts. Collapses of fish and wildlife populations. Even transitions in the body, like the onset of an asthma attack or an epileptic seizure, where the signal shows up in breathing or in brain activity before the event. Different machinery, same statistical tell, which is the universality from earlier doing its work again.
-
-People have gone looking for the same fingerprint before market crashes, and it is sometimes there: correlations across stocks rising, prices mean-reverting more slowly, swings widening during the quiet stretch before the break. This is the measurable, falsifiable cousin of Sornette's bubble signatures and Bouchaud's self-organized criticality. It is also why a market where everyone agrees and nothing much seems to move can be the most dangerous one of all.
-
-It explains a paradox traders know in their bones, and that Hyman Minsky put in one line decades ago: stability is destabilizing. A long calm makes people lever up and reach for risk precisely because it feels safe, and that quiet build-up of leverage is what carries the market toward the edge. The calm does not just come before the storm. It helps build it.
-
-One warning, though. Do not oversell this. The signals are noisy, they cry wolf, and they are often only clean once you already know the crash happened. Measuring how close a market sits to its tipping point is exactly the kind of unstable, tail-sensitive estimate that should make you nervous. Treat critical slowing down as a yellow light, not a clock. It tells you the ground is getting soft, not the hour it will give way.
+Slower recovery and wider swings, arriving together, are the fingerprint of a system approaching a transition, and the name for it is critical slowing down. The strange and useful part is that it lives in the quiet, not the storm, which is why a market where everyone agrees and nothing much seems to move can be the most dangerous one of all. A later essay in this series is devoted to this signature, where it comes from, and how far to trust it, so here I will only plant the flag and move on.
 
 ## X. What this is worth, and what it is not
 
@@ -189,10 +183,6 @@ On crashes, criticality, and reflexivity:
 - Johansen, A., Ledoit, O., and Sornette, D. (2000). [*Crashes as Critical Points*](https://arxiv.org/abs/cond-mat/9810071). International Journal of Theoretical and Applied Finance, 3(2).
 - Hardiman, S. J., Bercot, N., and Bouchaud, J.-P. (2013). [*Critical Reflexivity in Financial Markets: a Hawkes Process Analysis*](https://arxiv.org/abs/1302.1405). European Physical Journal B, 86.
 - Bouchaud, J.-P. (2024). [*The Self-Organized Criticality Paradigm in Economics and Finance*](https://arxiv.org/abs/2407.10284). arXiv:2407.10284.
-
-On early-warning signals and critical slowing down:
-
-- Scheffer, M., Bascompte, J., Brock, W. A., et al. (2009). [*Early-warning Signals for Critical Transitions*](https://doi.org/10.1038/nature08227). Nature, 461.
 
 On phase transitions and universality, for the curious:
 
