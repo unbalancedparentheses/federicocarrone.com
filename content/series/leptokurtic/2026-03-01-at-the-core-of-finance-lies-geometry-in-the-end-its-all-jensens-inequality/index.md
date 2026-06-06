@@ -64,7 +64,7 @@ That result sounds abstract, but it is exactly the bridge this story needs. Napi
 
 A function is **concave** if it bends downward. If you draw a straight line between two points on the curve, that line sits below the curve itself. The logarithm is concave. That simple geometric fact turns out to matter enormously in finance, because wealth compounds.
 
-There is a reason the logarithm is the right function here, not just a convenient one. It is the map that turns multiplicative wealth dynamics into additive increments you can sum through time. In raw wealth space, returns multiply. In log space, they add. Jensen's inequality matters because this change of coordinates is not linear: the map bends downward, and that bend is exactly why dispersion in returns becomes a drag on long-run growth.
+There is a reason the logarithm is the right function here, not just a convenient one: it is the map that turns multiplicative wealth dynamics into additive increments you can sum through time. In raw wealth space, returns multiply. In log space, they add. Jensen's inequality matters because this change of coordinates is not linear: the map bends downward, and that bend is exactly why dispersion in returns becomes a drag on long-run growth.
 
 **Jensen's Inequality** states that for a concave function $\varphi$:
 
@@ -133,7 +133,7 @@ then Itô's lemma gives
 
 $$d\ln W_t = \left(\mu - \frac{\sigma^2}{2}\right)dt + \sigma\,dB_t$$
 
-The drift term for **log-wealth** is not $\mu$. It is $\mu - \sigma^2/2$. In other words, the same "variance drag" that appeared above as a local Jensen effect shows up exactly in the canonical continuous-time model of finance.
+The drift term for **log-wealth** is not $\mu$ but $\mu - \sigma^2/2$. In other words, the same "variance drag" that appeared above as a local Jensen effect shows up exactly in the canonical continuous-time model of finance.
 
 If you want to see the difference numerically, a simple path simulation makes the gap visible:
 
@@ -171,11 +171,11 @@ For continuous returns, where $\mu$ is the expected return, $r$ is the risk-free
 
 $$f^* = \frac{\mu - r}{\sigma^2}$$
 
-**Notice what appears in the denominator: variance.** Kelly's formula explicitly shows that optimal position size depends on the ratio of edge to variance. A strategy with twice the edge but twice the variance gets the same allocation as the original. Variance is not just a measure of "risk." It is a direct divisor of optimal exposure.
+**Notice what appears in the denominator: variance.** Kelly's formula explicitly shows that optimal position size depends on the ratio of edge to variance. A strategy with twice the edge but twice the variance gets the same allocation as the original. Variance does more than measure "risk" here; it sets the size of the optimal position directly.
 
 Under the usual favorable-bet assumptions, Kelly betting grows wealth faster than any other fixed-fraction strategy in the long run, dominating the alternatives with probability approaching 1 as time goes to infinity.
 
-Edward O. Thorp was the person who carried this from theory into practice. He used Kelly-style reasoning first in blackjack and then in markets, showing that log-optimal sizing was not just an elegant theorem. It was a workable decision rule under uncertainty.
+Edward O. Thorp was the person who carried this from theory into practice. He used Kelly-style reasoning first in blackjack and then in markets, showing that log-optimal sizing was a workable decision rule under uncertainty, not just an elegant theorem.
 
 Leo Breiman gave the result one of its clearest mathematical statements. In 1961, he showed that the log-optimal strategy asymptotically dominates alternative strategies under broad conditions. Kelly gave the rule. Thorp made it operational. Breiman helped make the long-run claim precise.
 
@@ -193,9 +193,9 @@ Under the standard local approximation around the Kelly optimum, this reduces gr
 
 ## VI. Ergodicity Economics: Time vs. Ensemble
 
-In 2019, physicist Ole Peters published a paper in *Nature Physics* that should have forced a much sharper debate about the foundations of decision theory. Peters is one of the central modern figures in this article's argument because he does not merely add another risk model. He redefines the objective. His broader research program, including earlier work with Alexander Adamou, showed that expected utility theory, the foundation of modern economics, rests on the implicit assumption of **ergodicity**.
+In 2019, physicist Ole Peters published a paper in *Nature Physics* that should have forced a much sharper debate about the foundations of decision theory. Peters is one of the central modern figures in this article's argument because he does not merely add another risk model; he redefines the objective. His broader research program, including earlier work with Alexander Adamou, showed that expected utility theory, the foundation of modern economics, rests on the implicit assumption of **ergodicity**.
 
-To understand the force of that critique, it helps to name the benchmark. In 1944, John von Neumann and Oskar Morgenstern formalized **expected utility theory** in *Theory of Games and Economic Behavior*. Their framework asks which action maximizes average utility across possible states of the world. It became the dominant mathematical language of rational choice. The Peters critique is not aimed at a vague intuition. It is aimed at this formal benchmark.
+To understand the force of that critique, it helps to name the benchmark. In 1944, John von Neumann and Oskar Morgenstern formalized **expected utility theory** in *Theory of Games and Economic Behavior*. Their framework asks which action maximizes average utility across possible states of the world. It became the dominant mathematical language of rational choice. The Peters critique is aimed at this formal benchmark, not at a vague intuition.
 
 A process is ergodic if the time average equals the ensemble average. In ergodic systems, averaging across many parallel realizations gives the same long-run result as following one realization through time.
 
@@ -205,11 +205,11 @@ This is where the distinction between **ensemble optimality** and **pathwise opt
 
 In the Peters-Adamou framing, standard expected-utility theory evaluates choices across possible states of the world, while individual investors experience one path through time. They cannot access parallel universes where they both survived and went bankrupt.
 
-Adamou's contribution matters here because the joint Peters-Adamou work did not just restate the ergodicity objection in abstract terms. It used specific paradoxes, especially the St. Petersburg paradox, to show how changing the time resolution of the problem changes what counts as a rational decision. That made the time-average interpretation concrete rather than merely philosophical.
+Adamou's contribution matters here because the joint Peters-Adamou work did more than restate the ergodicity objection in the abstract: it used specific paradoxes, especially the St. Petersburg paradox, to show how changing the time resolution of the problem changes what counts as a rational decision. That made the time-average interpretation concrete rather than merely philosophical.
 
 The correction is simple: maximize the time-average growth rate. This is exactly Kelly's criterion. The logarithmic utility that Daniel Bernoulli invented to solve the St. Petersburg paradox in 1738 was correct, but economists forgot *why*: it emerges naturally from the non-ergodicity of multiplicative growth.
 
-Jensen's inequality is what makes the two averages different. Because the logarithm is concave, expected log-growth (the time average) is always less than the log of expected growth (the ensemble average). The gap between them is the Jensen gap from Section IV. Non-ergodicity is the reason that gap is not just a mathematical curiosity but a matter of survival: you compound along one path, not across all possible paths.
+Jensen's inequality is what makes the two averages different. Because the logarithm is concave, expected log-growth (the time average) is always less than the log of expected growth (the ensemble average). The gap between them is the Jensen gap from Section IV. Non-ergodicity is what turns that gap into a matter of survival rather than a technicality: you compound along one path, not across all possible paths.
 
 This also clarifies the limit of mean-variance thinking. Markowitz's framework is useful as a first approximation, but it treats risk as a tradeoff between average return and dispersion in a single period. It does not, by itself, encode the asymmetry of compounding through time or the special importance of ruin.
 
@@ -233,13 +233,13 @@ This is why log-optimal sizing heavily penalizes strategies that expose you to r
 
 ## VIII. Fat Tails and Higher Moments
 
-The Taylor expansion of $\ln(1+R)$ does not assume normality. It is a local expansion that is useful when returns are small enough and the relevant moments exist. But financial returns live in **Extremistan** (Taleb's term for domains governed by fat-tailed distributions), where extreme events are far more likely than the normal distribution predicts.
+The Taylor expansion of $\ln(1+R)$ does not assume normality; it is a local expansion that is useful when returns are small enough and the relevant moments exist. But financial returns live in **Extremistan** (Taleb's term for domains governed by fat-tailed distributions), where extreme events are far more likely than the normal distribution predicts.
 
 Mathematician Benoit Mandelbrot is the foundational figure here. Long before Taleb, Mandelbrot argued that speculative prices do not behave like neat Gaussian variables. They jump, cluster, and produce extreme moves far more often than classical models would suggest. Once that is true, the simple variance-based approximation is no longer enough. The tails start to dominate the economics.
 
-Physicist Jean-Philippe Bouchaud pushed this critique further by arguing that the standard equilibrium picture of markets is too clean. His distinct contribution is to connect fat tails to market microstructure and crowd dynamics. Prices are shaped by crowding, feedback, market impact, and institutional structure, not just by tidy distributions around a stable mean. Tail risk is not merely a statistical annoyance. It is built into how markets actually work.
+Physicist Jean-Philippe Bouchaud pushed this critique further by arguing that the standard equilibrium picture of markets is too clean. His distinct contribution is to connect fat tails to market microstructure and crowd dynamics. Prices are shaped by crowding, feedback, market impact, and institutional structure, not just by tidy distributions around a stable mean. Tail risk is built into how markets actually work, not merely a statistical annoyance.
 
-Physicist Didier Sornette adds another layer. He models bubbles and crashes as endogenous critical phenomena generated by positive feedback, imitation, and unstable market structure. In his framework, some of the biggest crashes are not random bolts from the blue. They are the natural end point of a system that has become reflexive and fragile.
+Physicist Didier Sornette adds another layer. He models bubbles and crashes as endogenous critical phenomena generated by positive feedback, imitation, and unstable market structure. In his framework, some of the biggest crashes are the natural end point of a system that has become reflexive and fragile, not random bolts from the blue.
 
 When returns are fat-tailed, higher moments matter. The cleanest way to see that is to expand the logarithm directly around $R=0$. For $|R|<1$,
 
@@ -255,9 +255,9 @@ Strictly speaking, these are **raw moments**, not skewness and kurtosis themselv
 
 Standard option pricing models (Black-Scholes) assume log-normal returns with thin tails. In practice, traders partially correct for this with volatility smiles and skews, but any framework that stays too close to a thin-tailed world will still understate the probability of extreme moves. The exact crash frequency matters less than the broader implication: left-tail events occur materially more often than a naive Gaussian calibration suggests.
 
-**Taleb's barbell strategy** is the practical philosophical response to this entire section. His central point is not just that tails are fatter than standard models admit. It is that the right response to a fat-tailed world is to organize a portfolio so that ordinary outcomes are survivable and extraordinary dislocations become opportunities rather than existential threats. A barbell does exactly that: most of the capital sits in positions that are robust to ordinary noise, while a small allocation buys extreme convexity.
+**Taleb's barbell strategy** is the practical philosophical response to this entire section. His central point goes past the claim that tails are fatter than standard models admit: the right response to a fat-tailed world is to organize a portfolio so that ordinary outcomes are survivable and extraordinary dislocations become opportunities rather than existential threats. A barbell does exactly that: most of the capital sits in positions that are robust to ordinary noise, while a small allocation buys extreme convexity.
 
-That structure matters because it changes the shape of the return distribution itself. The puts have bounded downside (premium paid) and very large upside in crashes. That creates positive skewness, limits exposure to ruinous left-tail states, and preserves the possibility of large gains when the system breaks. In Jensen-Kelly terms, Taleb's contribution is to insist that the objective is not to maximize a smooth average in a well-behaved world. It is to survive and compound in a discontinuous one.
+That structure matters because it changes the shape of the return distribution itself. The puts have bounded downside (premium paid) and very large upside in crashes. That creates positive skewness, limits exposure to ruinous left-tail states, and preserves the possibility of large gains when the system breaks. In Jensen-Kelly terms, Taleb's contribution is to insist that the objective is to survive and compound in a discontinuous world, not to maximize a smooth average in a well-behaved one.
 
 Economist Hyman Minsky belongs in this picture too. His core idea was that stability breeds fragility. Long calm periods encourage leverage, maturity mismatch, and crowded positioning, which makes the eventual break far more violent. That is exactly the kind of environment where average outcomes look benign right up until the left tail arrives. Mandelbrot, Bouchaud, Sornette, and Minsky all push in the same direction: the left tail is part of the structure of the world itself, not a small correction to a calm baseline.
 
@@ -269,9 +269,9 @@ It is worth being precise about what is doing the work here, because two facts a
 
 **The growth engine.** The first leg is full exposure to the market: 100% SPY. This is the part that compounds. Left alone it also carries the full left tail, and as the previous sections showed, the left tail is what does disproportionate damage to long-run growth. The growth engine supplies market exposure and most of the arithmetic return; by itself it does nothing about the variance drag and ruin risk that concavity imposes.
 
-**The convex overlay.** The second leg is a small allocation to deep out-of-the-money puts. Most of the time they expire worthless. In a crash they pay many multiples of premium. Their job is not to add return on average. It is to truncate the left tail, removing the states that compounding punishes most. This is the leg that addresses the geometry the rest of the article is about.
+**The convex overlay.** The second leg is a small allocation to deep out-of-the-money puts. Most of the time they expire worthless. In a crash they pay many multiples of premium. Their job is to truncate the left tail, removing the states that compounding punishes most; adding return on average is not the point. This is the leg that addresses the geometry the rest of the article is about.
 
-Spitznagel is not simply buying disaster insurance in the conventional sense. He is taking the full chain, compounding, concavity, variance drag, fat tails, and non-ergodicity, and turning it into a specific capital-allocation rule. That is why he is central to this argument rather than an optional practitioner example. Many investors understand the words "fat tails" and still build portfolios as though crashes are just unpleasant drawdowns around a stable mean. Spitznagel's contribution is to force the implication all the way through: if the left tail dominates long-run outcomes, then convexity is not a cosmetic add-on. It belongs inside the core architecture of the portfolio.
+Rather than simply buying disaster insurance in the conventional sense, Spitznagel takes the full chain, compounding, concavity, variance drag, fat tails, and non-ergodicity, and turns it into a specific capital-allocation rule. That is why he is central to this argument rather than an optional practitioner example. Many investors understand the words "fat tails" and still build portfolios as though crashes are just unpleasant drawdowns around a stable mean. Spitznagel's contribution is to force the implication all the way through: if the left tail dominates long-run outcomes, then convexity belongs inside the core architecture of the portfolio rather than bolted on as a cosmetic add-on.
 
 Even in the simplest second-order approximation, the mechanism is clear. Recall the approximate growth formula:
 
@@ -344,13 +344,13 @@ What looks like a single modern investing idea is actually a chain in which each
 
 6. **Taleb (2007 to 2012):** Taleb is where the statistical critique of fat tails becomes a doctrine of survival. Ruin, fragility, convexity, and asymmetry stop being technical side notes and become the core portfolio problem. Mandelbrot tells you the tails are fatter than you think. Taleb tells you that once you accept that fact, the whole logic of risk-taking has to change.
 
-7. **Peters and Adamou (2011 to 2019):** Peters and Adamou reopen the foundations of decision theory by showing that non-ergodic multiplicative processes must be evaluated along time paths, not across hypothetical ensembles. This reconnects Kelly to a deeper justification: it is not just a clever betting rule. It is the correct objective for a non-ergodic compounding process.
+7. **Peters and Adamou (2011 to 2019):** Peters and Adamou reopen the foundations of decision theory by showing that non-ergodic multiplicative processes must be evaluated along time paths, not across hypothetical ensembles. This reconnects Kelly to a deeper justification: more than a clever betting rule, it is the correct objective for a non-ergodic compounding process.
 
 8. **Spitznagel (2021):** Spitznagel is the implementation layer. He takes the whole chain, logarithms, concavity, Kelly sizing, fat tails, fragility, and non-ergodicity, and turns it into a practical portfolio architecture built around convex protection and survival through crashes. He is the point where the mathematics ceases to be interpretation and becomes an actual portfolio design.
 
 ## Conclusion: The Geometry of Survival
 
-Jensen's inequality is not just a mathematical curiosity. It is the geometry of survival in a multiplicative world. Wealth is organized by ratios, not differences, and the logarithm is the coordinate system that makes that structure visible. Because that coordinate change is concave, volatility is geometrically destructive: a quadratic drag on compound growth.
+Jensen's inequality is the geometry of survival in a multiplicative world, not a mathematical curiosity. Wealth is organized by ratios, not differences, and the logarithm is the coordinate system that makes that structure visible. Because that coordinate change is concave, volatility is geometrically destructive: a quadratic drag on compound growth.
 
 The long confusion in economics was treating the ensemble average as if it were the investor's lived path. The arithmetic mean looks at what happens across a population of investors in parallel. The geometric mean looks at what happens to you through time. For a single investor compounding over decades, only the time average matters.
 
