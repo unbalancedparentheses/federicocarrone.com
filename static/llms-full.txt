@@ -1038,7 +1038,7 @@ The alternative, using a universal type like `Object` or `any`, throws away type
 
 Abstract over the type itself. Write the function *once* with a type parameter, and it works for *any* type. The crucial property is **parametricity**: the function must behave the same way regardless of what type you plug in. It can't inspect the type or behave differently for integers versus strings.
 
-This constraint is a feature, not a limitation. When a function is parametric in `T`, it can only shuffle `T` values around. It can't create new `T`s out of thin air, can't compare them, can't print them. This means generic functions come with "theorems for free": guarantees about their behavior that follow purely from their type signature.
+That constraint is exactly what makes generics powerful. When a function is parametric in `T`, it can only shuffle `T` values around. It can't create new `T`s out of thin air, can't compare them, can't print them. This means generic functions come with "theorems for free": guarantees about their behavior that follow purely from their type signature.
 
 For example, a function with signature `fn mystery<T>(x: T) -> T` can *only* return `x`. There's nothing else it could possibly return. The type signature alone proves the implementation. In languages where values are freely copyable (like Haskell), `pair :: a -> (a, a)` must return `(x, x)`. The parametricity constraint eliminates every other possibility. (In Rust, move semantics add a wrinkle: `fn pair<T>(x: T) -> (T, T)` won't compile without `T: Clone`, because `x` can only be used once.)
 
@@ -3659,7 +3659,7 @@ As trust becomes more uneven, systems that can be independently verified become 
 
 Bitcoin was designed primarily as a monetary asset and settlement network, so expressive computation on top of it has always been limited by design. Ethereum expanded that design space by allowing more complex programs, which is why lending, exchanges, and other financial applications grew there first. But blockchains still impose severe constraints. Computation is expensive, throughput is limited, and the cost of moving meaningful value is often too high.
 
-This is where zero-knowledge proofs and related distributed-systems primitives become useful. A zero-knowledge proof lets one party show that a computation was done correctly without revealing the underlying data and without forcing everyone else to rerun the computation. The crucial asymmetry is that proving is expensive, but verification is much cheaper. That is what makes the technique economically meaningful rather than just mathematically elegant.
+This is where zero-knowledge proofs and related distributed-systems primitives become useful. A zero-knowledge proof lets one party show that a computation was done correctly without revealing the underlying data and without forcing everyone else to rerun the computation. The key asymmetry is that proving is expensive, but verification is much cheaper. That is what makes the technique economically meaningful rather than just mathematically elegant.
 
 At the beginning it's difficult to grasp, even for engineers, that this technology is possible. The mathematics behind it, until recently, seemed magical, and that's why it was called moon math. Thanks to ZKPs, transferring money in systems similar to Bitcoin becomes cheaper and much faster because there is no need for every node to re-execute each transaction. In some architectures, one node can process all the transactions and prove them using ZKPs, while the rest simply verify them, saving valuable computing resources. Among other things, ZKPs enable creating a financial system that doesn't depend on social trust like traditional finance and that doesn't depend as much on re-executing algorithms as Bitcoin.
 
@@ -4838,11 +4838,11 @@ The internet built an economy without institutions. Ethereum is an attempt to bu
 
 Financial returns have fat tails. Crashes that Gaussian models call impossible happen regularly. This series assembles twenty centuries of financial data, builds a crash-detection toolkit from 17 methods, tests tail hedging with real options data, and then explains the geometric logic tying the whole picture together.
 
-### At the Core of Finance Lies Geometry. In the End, It’s All Jensen’s Inequality.
+### Finance Is Geometry, and It All Comes Back to Jensen’s Inequality
 
 *Published: 2026-03-01*
 
-> How logarithms, Kelly, ergodicity, and tail risk all trace back to one fact: geometry sits at the core of finance, and Jensen's inequality ties the story together.
+> Logarithms, Kelly, ergodicity, and tail risk all reduce to the same fact: wealth compounds multiplicatively, the logarithm is concave, and that is Jensen's inequality.
 
 URL: https://federicocarrone.com/series/leptokurtic/at-the-core-of-finance-lies-geometry-in-the-end-its-all-jensens-inequality/
 
@@ -5101,7 +5101,7 @@ Even in the simplest second-order approximation, the mechanism is clear. Recall 
 
 $$G \approx \mu - \frac{\sigma^2}{2}$$
 
-In this approximation, the comparison is explicit: the hedge is beneficial if the reduction in the variance term, $\sigma^2/2$, is larger than the reduction in the mean term, $\mu$. But that is only the local mean-variance description. The deeper mechanism is that the hedge truncates the left tail, which protects compounding from the states that do the most long-run damage. In symbols:
+In this approximation, the comparison is explicit: the hedge is beneficial if the reduction in the variance term, $\sigma^2/2$, is larger than the reduction in the mean term, $\mu$. But that is only the local mean-variance description. What actually happens is that the hedge truncates the left tail, which protects compounding from the states that do the most long-run damage. In symbols:
 - **The cost:** Puts have negative expected return (they expire worthless ~95% of the time). This reduces $\mu$ by the premium paid, say 0.5% annually.
 - **The benefit:** In a crash, puts can pay off many multiples of premium, truncating the left tail. In a local approximation, that often reduces the effective variance term. More importantly, it removes the states that are most destructive to future compounding.
 
@@ -5190,7 +5190,7 @@ The 250-year mistake in economics was maximizing the wrong average. The arithmet
 
 Tail hedging works because it respects this geometry. It accepts a small, certain reduction in arithmetic return (the put premium) in exchange for protection against the states that do the most damage to compound growth. In a local approximation, that looks like paying to reduce a quadratic variance penalty. In the fuller fat-tailed picture, it is better understood as paying to reduce exposure to ruinous left-tail paths.
 
-The logarithm was invented to help astronomers multiply. Four hundred years later, it reveals why you should buy insurance on your stock portfolio, and why, in a world of compounding returns, survival comes before growth.
+The logarithm was invented to help astronomers multiply. Four hundred years later, it reveals why you should buy insurance on your stock portfolio, and why, when returns compound, survival comes before growth.
 
 ## References
 
@@ -8112,7 +8112,7 @@ URL: https://federicocarrone.com/about/
 
 ### ergodicity economics
 
-- [At the Core of Finance Lies Geometry. In the End, It’s All Jensen’s Inequality.](https://federicocarrone.com/series/leptokurtic/at-the-core-of-finance-lies-geometry-in-the-end-its-all-jensens-inequality/): Series (Leptokurtic)
+- [Finance Is Geometry, and It All Comes Back to Jensen’s Inequality](https://federicocarrone.com/series/leptokurtic/at-the-core-of-finance-lies-geometry-in-the-end-its-all-jensens-inequality/): Series (Leptokurtic)
 
 ### ethereum
 
@@ -8203,7 +8203,7 @@ URL: https://federicocarrone.com/about/
 
 ### Jensen's inequality
 
-- [At the Core of Finance Lies Geometry. In the End, It’s All Jensen’s Inequality.](https://federicocarrone.com/series/leptokurtic/at-the-core-of-finance-lies-geometry-in-the-end-its-all-jensens-inequality/): Series (Leptokurtic)
+- [Finance Is Geometry, and It All Comes Back to Jensen’s Inequality](https://federicocarrone.com/series/leptokurtic/at-the-core-of-finance-lies-geometry-in-the-end-its-all-jensens-inequality/): Series (Leptokurtic)
 
 ### julia
 
@@ -8211,7 +8211,7 @@ URL: https://federicocarrone.com/about/
 
 ### Kelly criterion
 
-- [At the Core of Finance Lies Geometry. In the End, It’s All Jensen’s Inequality.](https://federicocarrone.com/series/leptokurtic/at-the-core-of-finance-lies-geometry-in-the-end-its-all-jensens-inequality/): Series (Leptokurtic)
+- [Finance Is Geometry, and It All Comes Back to Jensen’s Inequality](https://federicocarrone.com/series/leptokurtic/at-the-core-of-finance-lies-geometry-in-the-end-its-all-jensens-inequality/): Series (Leptokurtic)
 
 ### language-design
 
@@ -8245,7 +8245,7 @@ URL: https://federicocarrone.com/about/
 
 ### logarithms
 
-- [At the Core of Finance Lies Geometry. In the End, It’s All Jensen’s Inequality.](https://federicocarrone.com/series/leptokurtic/at-the-core-of-finance-lies-geometry-in-the-end-its-all-jensens-inequality/): Series (Leptokurtic)
+- [Finance Is Geometry, and It All Comes Back to Jensen’s Inequality](https://federicocarrone.com/series/leptokurtic/at-the-core-of-finance-lies-geometry-in-the-end-its-all-jensens-inequality/): Series (Leptokurtic)
 
 ### logic
 
@@ -8298,7 +8298,7 @@ URL: https://federicocarrone.com/about/
 
 ### Peters
 
-- [At the Core of Finance Lies Geometry. In the End, It’s All Jensen’s Inequality.](https://federicocarrone.com/series/leptokurtic/at-the-core-of-finance-lies-geometry-in-the-end-its-all-jensens-inequality/): Series (Leptokurtic)
+- [Finance Is Geometry, and It All Comes Back to Jensen’s Inequality](https://federicocarrone.com/series/leptokurtic/at-the-core-of-finance-lies-geometry-in-the-end-its-all-jensens-inequality/): Series (Leptokurtic)
 
 ### philosophy
 
@@ -8375,7 +8375,7 @@ URL: https://federicocarrone.com/about/
 
 ### Spitznagel
 
-- [At the Core of Finance Lies Geometry. In the End, It’s All Jensen’s Inequality.](https://federicocarrone.com/series/leptokurtic/at-the-core-of-finance-lies-geometry-in-the-end-its-all-jensens-inequality/): Series (Leptokurtic)
+- [Finance Is Geometry, and It All Comes Back to Jensen’s Inequality](https://federicocarrone.com/series/leptokurtic/at-the-core-of-finance-lies-geometry-in-the-end-its-all-jensens-inequality/): Series (Leptokurtic)
 - [The Tail Hedge Debate: Spitznagel Is Right, AQR Is Answering the Wrong Question](https://federicocarrone.com/series/leptokurtic/the-tail-hedge-debate-spitznagel-is-right/): Series (Leptokurtic)
 
 ### SPY
@@ -8400,12 +8400,12 @@ URL: https://federicocarrone.com/about/
 
 ### tail hedging
 
-- [At the Core of Finance Lies Geometry. In the End, It’s All Jensen’s Inequality.](https://federicocarrone.com/series/leptokurtic/at-the-core-of-finance-lies-geometry-in-the-end-its-all-jensens-inequality/): Series (Leptokurtic)
+- [Finance Is Geometry, and It All Comes Back to Jensen’s Inequality](https://federicocarrone.com/series/leptokurtic/at-the-core-of-finance-lies-geometry-in-the-end-its-all-jensens-inequality/): Series (Leptokurtic)
 - [The Tail Hedge Debate: Spitznagel Is Right, AQR Is Answering the Wrong Question](https://federicocarrone.com/series/leptokurtic/the-tail-hedge-debate-spitznagel-is-right/): Series (Leptokurtic)
 
 ### Taleb
 
-- [At the Core of Finance Lies Geometry. In the End, It’s All Jensen’s Inequality.](https://federicocarrone.com/series/leptokurtic/at-the-core-of-finance-lies-geometry-in-the-end-its-all-jensens-inequality/): Series (Leptokurtic)
+- [Finance Is Geometry, and It All Comes Back to Jensen’s Inequality](https://federicocarrone.com/series/leptokurtic/at-the-core-of-finance-lies-geometry-in-the-end-its-all-jensens-inequality/): Series (Leptokurtic)
 - [Detecting Crashes with Fat-Tail Statistics](https://federicocarrone.com/series/leptokurtic/detecting-crashes-with-fat-tail-statistics/): Series (Leptokurtic)
 
 ### technology

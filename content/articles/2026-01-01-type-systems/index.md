@@ -48,7 +48,7 @@ The alternative, using a universal type like `Object` or `any`, throws away type
 
 Abstract over the type itself. Write the function *once* with a type parameter, and it works for *any* type. The crucial property is **parametricity**: the function must behave the same way regardless of what type you plug in. It can't inspect the type or behave differently for integers versus strings.
 
-This constraint is a feature, not a limitation. When a function is parametric in `T`, it can only shuffle `T` values around. It can't create new `T`s out of thin air, can't compare them, can't print them. This means generic functions come with "theorems for free": guarantees about their behavior that follow purely from their type signature.
+That constraint is exactly what makes generics powerful. When a function is parametric in `T`, it can only shuffle `T` values around. It can't create new `T`s out of thin air, can't compare them, can't print them. This means generic functions come with "theorems for free": guarantees about their behavior that follow purely from their type signature.
 
 For example, a function with signature `fn mystery<T>(x: T) -> T` can *only* return `x`. There's nothing else it could possibly return. The type signature alone proves the implementation. In languages where values are freely copyable (like Haskell), `pair :: a -> (a, a)` must return `(x, x)`. The parametricity constraint eliminates every other possibility. (In Rust, move semantics add a wrinkle: `fn pair<T>(x: T) -> (T, T)` won't compile without `T: Clone`, because `x` can only be used once.)
 

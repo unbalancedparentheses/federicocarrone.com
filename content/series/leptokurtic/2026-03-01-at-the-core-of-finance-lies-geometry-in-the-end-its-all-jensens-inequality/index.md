@@ -1,8 +1,8 @@
 +++
-title = "At the Core of Finance Lies Geometry. In the End, It’s All Jensen’s Inequality."
+title = "Finance Is Geometry, and It All Comes Back to Jensen’s Inequality"
 slug = "at-the-core-of-finance-lies-geometry-in-the-end-its-all-jensens-inequality"
 date = "2026-03-01"
-description = "How logarithms, Kelly, ergodicity, and tail risk all trace back to one fact: geometry sits at the core of finance, and Jensen's inequality ties the story together."
+description = "Logarithms, Kelly, ergodicity, and tail risk all reduce to the same fact: wealth compounds multiplicatively, the logarithm is concave, and that is Jensen's inequality."
 [taxonomies]
 keywords=["Jensen's inequality", "Kelly criterion", "ergodicity economics", "tail hedging", "logarithms", "Spitznagel", "Taleb", "Peters"]
 [extra]
@@ -269,7 +269,7 @@ Even in the simplest second-order approximation, the mechanism is clear. Recall 
 
 $$G \approx \mu - \frac{\sigma^2}{2}$$
 
-In this approximation, the comparison is explicit: the hedge is beneficial if the reduction in the variance term, $\sigma^2/2$, is larger than the reduction in the mean term, $\mu$. But that is only the local mean-variance description. The deeper mechanism is that the hedge truncates the left tail, which protects compounding from the states that do the most long-run damage. In symbols:
+In this approximation, the comparison is explicit: the hedge is beneficial if the reduction in the variance term, $\sigma^2/2$, is larger than the reduction in the mean term, $\mu$. But that is only the local mean-variance description. What actually happens is that the hedge truncates the left tail, which protects compounding from the states that do the most long-run damage. In symbols:
 - **The cost:** Puts have negative expected return (they expire worthless ~95% of the time). This reduces $\mu$ by the premium paid, say 0.5% annually.
 - **The benefit:** In a crash, puts can pay off many multiples of premium, truncating the left tail. In a local approximation, that often reduces the effective variance term. More importantly, it removes the states that are most destructive to future compounding.
 
@@ -358,7 +358,7 @@ The 250-year mistake in economics was maximizing the wrong average. The arithmet
 
 Tail hedging works because it respects this geometry. It accepts a small, certain reduction in arithmetic return (the put premium) in exchange for protection against the states that do the most damage to compound growth. In a local approximation, that looks like paying to reduce a quadratic variance penalty. In the fuller fat-tailed picture, it is better understood as paying to reduce exposure to ruinous left-tail paths.
 
-The logarithm was invented to help astronomers multiply. Four hundred years later, it reveals why you should buy insurance on your stock portfolio, and why, in a world of compounding returns, survival comes before growth.
+The logarithm was invented to help astronomers multiply. Four hundred years later, it reveals why you should buy insurance on your stock portfolio, and why, when returns compound, survival comes before growth.
 
 ## References
 
