@@ -80,6 +80,10 @@ Here is the simplest possible example. Suppose your wealth factor is either $1.5
 
 So the average outcome looks flat, but the expected log-growth is negative. Under repeated exposure to the same kind of multiplicative gamble, that means long-run compound growth is negative even though the arithmetic average looks harmless. That is Jensen's inequality in action.
 
+![A concave logarithm curve with the points for a 50% loss and a 50% gain marked, the straight chord between them, and a vertical arrow showing the gap between the log of the average wealth factor and the average of the logs](/images/articles/jensen-concavity.svg)
+
+*The whole effect in one picture. Mark the two outcomes on the curve, ×0.5 and ×1.5, and draw the straight line between them. Averaging first and then taking the log lands on the curve at $\ln(1.0)=0$ (green). Taking the log first and then averaging lands on the chord, below it, at about $-0.14$ (red). Because the logarithm bends down, the second is always lower. That vertical gap is the cost of variance.*
+
 To see this more viscerally, start with \$100:
 - After a 50% gain: $\$100 \times 1.5 = \$150$
 - After a 50% loss: $\$150 \times 0.5 = \$75$
@@ -270,6 +274,10 @@ It is worth being precise about what is doing the work here, because two facts a
 **The growth engine.** The first leg is full exposure to the market: 100% SPY. This is the part that compounds. Left alone it also carries the full left tail, and as the previous sections showed, the left tail is what does disproportionate damage to long-run growth. The growth engine supplies market exposure and most of the arithmetic return; by itself it does nothing about the variance drag and ruin risk that concavity imposes.
 
 **The convex overlay.** The second leg is a small allocation to deep out-of-the-money puts. Most of the time they expire worthless. In a crash they pay many multiples of premium. Their job is to truncate the left tail, removing the states that compounding punishes most; adding return on average is not the point. This is the leg that addresses the geometry the rest of the article is about.
+
+![Payoff diagram against market return: SPY alone is a straight diagonal line; the deep out-of-the-money put is flat at a small loss until the market falls past the strike and then rises steeply; the combined overlay tracks SPY minus the premium on the upside and flattens into a floor on the deep downside](/images/articles/jensen-payoff.svg)
+
+*The two legs and their sum. SPY alone (blue) is pure linear exposure: it carries the full left tail. The deep OTM put (red) costs a small premium most of the time and pays off only in a crash. Add them and you get the overlay (green): it keeps the upside, minus the premium, but its left tail is floored. The growth engine compounds; the convex overlay removes the states that do the most damage to that compounding.*
 
 Rather than simply buying disaster insurance in the conventional sense, Spitznagel takes the full chain, compounding, concavity, variance drag, fat tails, and non-ergodicity, and turns it into a specific capital-allocation rule. That is why he is central to this argument rather than an optional practitioner example. Many investors understand the words "fat tails" and still build portfolios as though crashes are just unpleasant drawdowns around a stable mean. Spitznagel's contribution is to force the implication all the way through: if the left tail dominates long-run outcomes, then convexity belongs inside the core architecture of the portfolio rather than bolted on as a cosmetic add-on.
 
