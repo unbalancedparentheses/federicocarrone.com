@@ -223,9 +223,9 @@ There is no package manager. Dependencies are manual. There is no formatter. Cod
 
 Rust has crates.io, cargo, rustfmt, rust-analyzer, and a library for nearly anything. Zig has a package manager and a growing ecosystem. Concrete has a compiler and a test runner.
 
-This is not a design problem. It is a maturity problem. The compiler works. The language is real. But the surrounding infrastructure that makes a language livable for daily work is early. If you pick Concrete for a project today, you are signing up to build some of that infrastructure yourself, or to wait.
+This is a maturity problem, not a design one. The compiler works. The language is real. But the surrounding infrastructure that makes a language livable for daily work is early. If you pick Concrete for a project today, you are signing up to build some of that infrastructure yourself, or to wait.
 
-I am not going to pretend this does not matter. Tooling is not secondary to language design. A language without a formatter means every team argues about style. A language without an LSP means slower feedback loops. A language without a package manager means dependency management is manual labor. These are not luxuries. They are the difference between a language you can advocate for and a language you use alone.
+I am not going to pretend this does not matter. Tooling is not secondary to language design. A language without a formatter means every team argues about style. A language without an LSP means slower feedback loops. A language without a package manager means dependency management is manual labor. These are not luxuries — they are the difference between a language you can advocate for and one you use alone.
 
 The plan is to build all of it. The formatter is next after the current compiler work stabilizes. The LSP will follow. A package manager is further out. But plans are not tools, and I would rather be honest about what exists today than let someone discover the gaps after committing.
 
@@ -239,7 +239,7 @@ No closures is painful because it eliminates a natural composition pattern. That
 
 The missing ecosystem is the cost of building a new language instead of extending an existing one. That independence is why the grammar is LL(1), why capabilities are built in from the start, why the compiler can be an oracle instead of a gatekeeper.
 
-These are not separate tradeoffs. They are the same tradeoff viewed from different angles. You cannot have the reports without the verbosity. You cannot have the trackable call graph without giving up closures. You cannot have a language designed for machine reasoning without starting from scratch.
+These are not separate tradeoffs; they are the same one viewed from different angles. You cannot have the reports without the verbosity. You cannot have the trackable call graph without giving up closures. You cannot have a language designed for machine reasoning without starting from scratch.
 
 For firmware, security boundaries, cryptographic policy, safety-critical components, I still think the tradeoff is right. The previous articles in this series explain why. This one explains what it costs. Both are true at the same time.
 
@@ -260,7 +260,7 @@ I have been building [Concrete](https://github.com/lambdaclass/concrete) for a w
 
 I let an AI agent improve a Concrete program using only the compiler's reports as feedback. No profiler. No benchmarks. The agent read what the compiler knew about the program, tried refactorings, checked if the compiler's answers improved, and kept or reverted. It worked better than I expected. The compiler had made the search space clean enough that the agent did not have to wander through benchmark fog.
 
-That is not just an AI trick. It points at why Concrete is useful in the first place. A language that makes authority, allocation, trust boundaries, and proof surface explicit is easier to audit, easier to optimize, and easier to automate against. You do not have to reconstruct the truth from profiler traces, stale docs, and reviewer intuition. The compiler can tell you what is true about the program, and that changes how you build systems software. To explain why, I need to start with what Concrete is and what makes it different.
+That is not just an AI trick — it points at why Concrete is useful in the first place. A language that makes authority, allocation, trust boundaries, and proof surface explicit is easier to audit, easier to optimize, and easier to automate against. You do not have to reconstruct the truth from profiler traces, stale docs, and reviewer intuition. The compiler can tell you what is true about the program, and that changes how you build systems software. To explain why, I need to start with what Concrete is and what makes it different.
 
 <!-- more -->
 
@@ -519,7 +519,7 @@ trust boundaries:
   + new trusted function: fast_copy
 ```
 
-The output is not "the lines that changed." It is "the trust properties that changed." A reviewer reads this and knows what to scrutinize. A CI gate reads this and blocks a PR that adds `Network` authority to a module that had none before, because a semantic policy was violated. For an agent: flag trust regressions and try to fix them before they reach code review.
+The output is not "the lines that changed" but "the trust properties that changed." A reviewer reads this and knows what to scrutinize. A CI gate reads this and blocks a PR that adds `Network` authority to a module that had none before, because a semantic policy was violated. For an agent: flag trust regressions and try to fix them before they reach code review.
 
 **Proof addon architecture.** The compiler produces stable artifacts (`ValidatedCore`, `ProofCore`). Proof tooling (SMT solvers, symbolic execution, Lean export) is a separate consumer, not fused into compilation. Proof failure is not compile failure. You can ship code that compiles and grow proof coverage over time. `ProofCore` is the pure subset: functions with no capabilities, not trusted, no extern calls. The autoresearch experiment, extracting pure logic to grow ProofCore, is the workflow this architecture enables.
 
@@ -887,7 +887,7 @@ Rust tries to stay expressive while adding more guarantees. That makes sense for
 
 Systems programming needs better tools for tracking effects and managing resources. The skeptics are right that language complexity is a risk too, and that type-system features become counterproductive when they make the language harder to hold in your head. Concrete accepts the first point and treats the second as a hard constraint.
 
-If Rust is asking how to become safer without becoming unreadable, my view is that this gets much easier when the language is willing to say no to more things. Concrete is not trying to out-express Rust. It is trying to out-constrain it.
+If Rust is asking how to become safer without becoming unreadable, my view is that this gets much easier when the language is willing to say no to more things. Concrete is not trying to out-express Rust — it is trying to out-constrain it.
 
 ---
 
@@ -955,7 +955,7 @@ A function that manages a resource shows its cleanup in the source with `defer d
 
 A piece of low-level implementation trickery can be marked `trusted`, separating internal pointer-level unsafety from externally visible semantic authority.
 
-The result is not just "safer C" or "stricter Rust." It is a language whose semantics are meant to be legible enough that the compiler can answer higher-level questions directly.
+The result is not just "safer C" or "stricter Rust" — it is a language whose semantics are meant to be legible enough that the compiler can answer higher-level questions directly.
 
 That is why the later posts in this series focus on things like:
 
@@ -978,7 +978,7 @@ It is aimed at code where hidden behavior is expensive:
 - safety-critical components
 - systems code that may eventually need formal verification
 
-These are domains where "what can this function do?" is not a stylistic question. It is an audit question. Sometimes it is a certification question.
+These are domains where "what can this function do?" is not a stylistic question but an audit question — sometimes a certification question.
 
 For those domains, I think a smaller and more explicit language is a better trade than a more ergonomic and more magical one.
 
@@ -995,7 +995,7 @@ It is worse than Rust or Zig at many pleasant things:
 
 That is not accidental. It is the price of the design. A later tradeoffs post will make that cost explicit in more detail.
 
-I think those costs are worth paying for some domains and not worth paying for others. The point is not that Concrete has no downsides. The point is that the upsides and downsides come from the same constraints.
+I think those costs are worth paying for some domains and not worth paying for others. The point is not that Concrete has no downsides, but that the upsides and downsides come from the same constraints.
 
 ## Why Lean matters
 
@@ -1241,7 +1241,7 @@ Start with the obvious one. A magnet is many simple parts pulling on each other,
 
 Traders are not pure sheep either. They have private information, private models, and their own reasons to bet against the crowd, and all of that independence is the noise. So a market already comes with both forces the board needs, and nothing has to be bolted on.
 
-The deepest reason is stranger, and physicists call it universality. Near a critical point, systems that look nothing alike up close, magnets, fluids, and plenty of others, end up behaving the same way at large scale. The same few numbers govern all of them and the small details drop out. If that holds, you do not need a correct theory of human psychology to say something useful about a market near its tipping point. You only need a big crowd of copying, partly independent people, and the crowd supplies the rest.
+The deepest reason is stranger, and physicists call it universality. Near a critical point, systems that look nothing alike up close end up behaving the same way at large scale. Here is the classic example. A magnet losing its magnetism as it heats up, and a liquid boiling into gas, are about as different as two things can be. Yet measured near their critical points, both follow the very same curve, with the very same numbers, and you cannot tell them apart from the shape alone. The small details simply stop mattering. If that is true of markets as well, then you do not need a correct theory of human psychology to say something useful about a market near its tipping point. You only need a big crowd of people who copy each other and sometimes do not, and the crowd supplies the rest.
 
 The last reason is the one that should win over a skeptic. A model is only worth something if it matches reality, and this one reproduces the facts the bell curve gets wrong: fat tails, long calm spells broken by bursts of violent volatility, bubbles, crashes, and prices that swing far more than the news can justify. The rest of this post walks through those facts, and each one comes straight out of the same simple board.
 
@@ -1313,7 +1313,7 @@ A model of magnets is not a trading signal. Here is what it actually gives you.
 
 It takes the embarrassment out of the missing news. You stop hunting for a hidden cause behind every large move, because some large moves genuinely come from inside the crowd, and forcing a story onto them just dresses up noise.
 
-It moves your attention from the shock to the setting. The useful question is not "how big is the news," it is "how close is the market to a tipping point." Rising correlations, opinions bunching together, fewer genuine skeptics, thinning liquidity, all of these say the crowd is near the edge, and that tells you more about danger than the headlines do. When everyone is watching everyone else, the market is primed to lurch, and the trigger barely matters.
+It moves your attention from the shock to the setting. The useful question is not "how big is the news," it is "how close is the market to a tipping point." A few signs say the crowd is near the edge: correlations rising, opinions bunching together, fewer genuine skeptics left, liquidity thinning. Those tell you more about danger than the headlines do. When everyone is watching everyone else, the market is primed to lurch, and the trigger barely matters.
 
 Booms and crashes end up under one roof too. They are the same fold crossed in opposite directions, which is why one builds slowly and the other happens fast.
 
@@ -1734,7 +1734,7 @@ $$\text{VRP} = \sigma^2\_{\text{implied}} - \sigma^2\_{\text{realized}}$$
 
 Think of it this way: $\sigma^2\_{\text{implied}}$ is what the market *expects* the variance to be. $\sigma^2\_{\text{realized}}$ is what *actually happens*. The difference is the premium that option buyers pay over fair value.
 
-[Carr and Wu (2009)](https://academic.oup.com/rfs/article-abstract/22/3/1311/1581057) documented that this spread is persistently positive. Put buyers pay more than fair value on average. The reason is that investors are willing to overpay for crash protection, the same way homeowners overpay for fire insurance relative to the expected loss from fire. [Bollerslev, Tauchen, and Zhou (2009)](https://scholars.duke.edu/publication/732839) went further: they showed that the VRP is not just a cost. It *predicts* future stock returns. When the gap between implied and realized variance is wide, future equity returns tend to be higher. The same force that makes puts expensive (fear of crashes) also drives the equity premium that the stock portion of the portfolio earns.
+[Carr and Wu (2009)](https://academic.oup.com/rfs/article-abstract/22/3/1311/1581057) documented that this spread is persistently positive. Put buyers pay more than fair value on average. The reason is that investors are willing to overpay for crash protection, the same way homeowners overpay for fire insurance relative to the expected loss from fire. [Bollerslev, Tauchen, and Zhou (2009)](https://scholars.duke.edu/publication/732839) went further: they showed that the VRP is not just a cost: it *predicts* future stock returns. When the gap between implied and realized variance is wide, future equity returns tend to be higher. The same force that makes puts expensive (fear of crashes) also drives the equity premium that the stock portion of the portfolio earns.
 
 [Israelov (2019)](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=2934538) confirmed the negative average return of puts and titled his paper "Pathetic Protection: The Elusive Benefits of Protective Puts." The [CBOE S&P 500 Put Protection Index (PPUT)](https://cdn.cboe.com/api/global/us_indices/governance/Cboe_SP_500_Put_Protection_Indices_Methodology.pdf) formalizes this as a benchmark: it holds the S&P 500 and buys monthly at-the-money (ATM) puts. It has underperformed the unhedged index over most periods. But ATM puts are the most expensive possible hedge: they have the highest theta decay and the lowest convexity. Testing ATM puts and concluding "puts don't work" is like testing a sedan on a racetrack and concluding "cars are slow." The deep OTM puts Spitznagel uses cost a fraction of ATM puts and have far more convexity.
 
@@ -2105,7 +2105,7 @@ The VIX itself trades around 12 to 15 in calm markets and can spike to 80+ durin
 
 Short-dated ATM or slightly OTM VIX calls can still have very strong convexity because they are sensitive to sharp near-term changes in implied volatility. But that convexity is usually expensive because it is obvious and heavily demanded by investors looking for crash insurance. On top of that, the VIX futures curve is often in **contango** in calm markets, which means forward volatility is already priced above spot. That carry drag makes long VIX exposure expensive to hold over time.
 
-So VIX calls are not weak because they lack convexity. They are often less efficient because the convexity is expensive, the payoff is filtered through the futures curve rather than spot VIX, and volatility mean-reverts quickly after the panic. Whether the remaining edge is still worth paying for is an empirical question.
+So VIX calls are not weak for lack of convexity; they are often less efficient because the convexity is expensive, the payoff is filtered through the futures curve rather than spot VIX, and volatility mean-reverts quickly after the panic. Whether the remaining edge is still worth paying for is an empirical question.
 
 **Commodities.** Oil crashes during demand shocks, which tend to coincide with equity crashes: crude fell from \$145 to \$30 in 2008 and briefly went negative in April 2020. OTM puts on crude oil futures would pay off in exactly these scenarios. The directional thesis is weaker than rates or credit because supply shocks push oil the other way (up during crises like the 1973 embargo or 2022 Ukraine war). This makes crude a noisier hedge than the other markets listed here.
 
@@ -2119,7 +2119,7 @@ If the question is "what is better than SPY puts?", the useful answer is to matc
 - If you are an institution with OTC access and real size, credit hedges may offer the best crisis convexity.
 - If you want the purest panic exposure and can tolerate rich pricing, VIX calls are the cleanest but often the least efficient.
 
-So the practical conclusion is not that one asset dominates. It is that the "best" tail hedge depends on what you already own, what kind of crash you fear, and which markets you can actually trade cheaply and consistently. For most allocators, the strongest implementation is likely to start with equity puts, then diversify a small convexity budget across rates, FX, or credit only when the portfolio, regime, and execution capability justify it.
+So the practical conclusion is not that one asset dominates, but that the "best" tail hedge depends on what you already own, what kind of crash you fear, and which markets you can actually trade cheaply and consistently. For most allocators, the strongest implementation is likely to start with equity puts, then diversify a small convexity budget across rates, FX, or credit only when the portfolio, regime, and execution capability justify it.
 
 Testing these alternatives requires different data (CME futures and options, CDS term structures, FX options, VIX futures and options) and modifications to the backtester. This is ongoing work.
 
@@ -2571,7 +2571,7 @@ Returns in this table are log-returns, which can exceed -100% or +100%. A log-re
 | Brazil | 129 | 1.03 | — | **-3,536%** | +318% |
 | Argentina | 102 | 1.28 | 1.00 | -2,748% | +388% |
 
-Germany's -2,748% in a single year is the Weimar hyperinflation. Brazil's -3,536% reflects the cruzeiro collapse. These aren't outliers. They're exactly what a distribution with $\alpha < 1$ predicts.
+Germany's -2,748% in a single year is the Weimar hyperinflation. Brazil's -3,536% reflects the cruzeiro collapse. These aren't outliers — they're exactly what a distribution with $\alpha < 1$ predicts.
 
 Running all classical methods on the top 30 countries by data length confirms that fat tails and persistence go hand in hand:
 
@@ -3039,7 +3039,7 @@ These kept feeling like separate observations. I no longer think they are.
 
 ## The Speed Mismatch
 
-Every major coordination technology in history has dissolved the form of selfhood that preceded it. Writing destroyed oral memory. The printing press destroyed manuscript culture. Institutions dissolved kinship. None of this is new.
+Every major coordination technology in history has dissolved the form of selfhood that preceded it. Writing destroyed oral memory, the printing press destroyed manuscript culture, and institutions dissolved kinship. None of this is new.
 
 What is new is the asymmetry between how fast things dissolve and how fast things grow.
 
@@ -3051,7 +3051,7 @@ But construction, the formation of new human capacities, new cultural forms, new
 
 The problem is the gap between dissolution speed and construction speed, not dissolution itself.
 
-This reframes a conversation that has been stuck for years. One side says previous transitions worked out, so this one will too. They are wrong for a structural reason: previous transitions worked out because dissolution was slow enough for construction to keep pace. That condition no longer holds. The other side says technology is destroying us. They are also wrong, or at least imprecise. Dissolution is not destruction. Every previous transition dissolved something real and produced something new. The issue is not that dissolution is happening. The issue is that it is happening at a speed that makes construction impossible.
+This reframes a conversation that has been stuck for years. One side says previous transitions worked out, so this one will too. They are wrong for a structural reason: previous transitions worked out because dissolution was slow enough for construction to keep pace. That condition no longer holds. The other side says technology is destroying us. They are also wrong, or at least imprecise. Dissolution is not destruction: every previous transition dissolved something real and produced something new. The issue is not that dissolution is happening, but that it is happening at a speed that makes construction impossible.
 
 ## Friction as Governor
 
@@ -3105,7 +3105,7 @@ URL: https://federicocarrone.com/series/les-circuits-longs/legibility-kills-what
 
 In the 18th century, German foresters invented scientific forestry. They looked at a messy, diverse forest and saw inefficiency. Old trees, young trees, deadwood, underbrush, species with no commercial value. They cleared it all and planted Norway spruce in straight rows, evenly spaced, same age, same species. The forest became legible. You could measure it, manage it, predict its yield with precision.
 
-For one generation, it worked brilliantly. Yields surged. Then the forest began to die. The complex undergrowth had been cycling nutrients, retaining moisture, hosting the insects that pollinated the canopy and the fungi that fed the roots. The foresters had not simplified the forest. They had destroyed the system that kept the forest alive while keeping only the part they could see.
+For one generation, it worked brilliantly. Yields surged. Then the forest began to die. The complex undergrowth had been cycling nutrients, retaining moisture, hosting the insects that pollinated the canopy and the fungi that fed the roots. The foresters had not simplified the forest; they had destroyed the system that kept it alive, preserving only the part they could see.
 
 James Scott tells this story in *Seeing Like a State* to illustrate a pattern that recurs wherever central authorities impose legibility on complex systems. The pattern is simple: make the illegible legible, optimize what you can now see, and lose what you couldn't see but depended on.
 
@@ -3121,7 +3121,7 @@ Michael Polanyi called the missing part the tacit dimension. We know more than w
 
 Goodhart's Law states that when a measure becomes a target, it ceases to be a good measure. Most people know the shallow version of this: the metric gets gamed. Teachers teach to the test. Researchers chase citations instead of doing risky work. Managers optimize the quarter because that is the evaluation cycle they live inside.
 
-But there is a deeper version. Sometimes the measure does not just get gamed. It changes the institution so thoroughly that the old aim starts to look naive, sentimental, or inefficient. Schools measured by test scores do not merely game the scores. [The slow, hard-to-measure work of developing judgment and curiosity](/series/les-circuits-longs/notes-on-culture-infrastructure-time-and-ergodicity/) loses its place in the schedule. The same thing happens in research once citation count becomes a career filter, and in public companies once the quarter becomes the only clock that matters. At first the metric is a proxy. After a while it becomes the institution's memory of what the work is for. The older purpose survives only as rhetoric, then eventually not even that.
+But there is a deeper version. Sometimes the measure does not just get gamed — it changes the institution so thoroughly that the old aim starts to look naive, sentimental, or inefficient. Schools measured by test scores do not merely game the scores. [The slow, hard-to-measure work of developing judgment and curiosity](/series/les-circuits-longs/notes-on-culture-infrastructure-time-and-ergodicity/) loses its place in the schedule. The same thing happens in research once citation count becomes a career filter, and in public companies once the quarter becomes the only clock that matters. At first the metric is a proxy. After a while it becomes the institution's memory of what the work is for. The older purpose survives only as rhetoric, then eventually not even that.
 
 ## III.
 
@@ -3129,7 +3129,7 @@ Scott's central examples are states. He shows how Soviet collectivization, Brasi
 
 Jane Jacobs saw the same thing in cities. A neighborhood that looks chaotic from above (mixed uses, irregular streets, buildings of different ages) is often deeply functional at ground level. The bodega owner watches the street. The mix of commercial and residential keeps foot traffic at all hours. Old buildings provide cheap space for new businesses. Children have places to linger. The street keeps some of its own memory.
 
-When Robert Moses built highways through these neighborhoods, he was not failing to see the order. He was seeing a different kind of order, one that could be drawn on a blueprint and measured by traffic throughput. Once that order wins, the losses show up indirectly: fewer small businesses, weaker street life, less trust, less casual supervision, fewer reasons to stay. What disappears is hard to defend precisely because it was never formalized in the first place.
+When Robert Moses built highways through these neighborhoods, he was not failing to see the order; he was seeing a different kind of order, one that could be drawn on a blueprint and measured by traffic throughput. Once that order wins, the losses show up indirectly: fewer small businesses, weaker street life, less trust, less casual supervision, fewer reasons to stay. What disappears is hard to defend precisely because it was never formalized in the first place.
 
 ## IV.
 
@@ -3149,7 +3149,7 @@ The hard question is whether this destroys tacit knowledge or mostly democratize
 
 Sometimes the answer is plainly positive. The senior engineer's instinct gets encoded and shared. The doctor's clinical eye gets distributed to clinics that would never have had that level of expertise. Craft that once required decades of apprenticeship becomes easier to learn. Real barriers fall, and some of those barriers deserved to fall.
 
-But I do not think the risk is distributed evenly. In medicine, debugging, or rote analysis, making hidden expertise more available may be an unambiguous gain. In craft, judgment, taste, and long-horizon strategy, the trade may be harsher. Some of that knowledge was tacit for a harder reason. The master's sense for a joint is not a rule waiting to be extracted. It is the residue of ten thousand joints, each slightly different, each teaching something that words cannot capture. Replace this with an algorithm and you get something that looks similar but behaves differently at the edges, which is exactly where tacit knowledge earns its keep.
+But I do not think the risk is distributed evenly. In medicine, debugging, or rote analysis, making hidden expertise more available may be an unambiguous gain. In craft, judgment, taste, and long-horizon strategy, the trade may be harsher. Some of that knowledge was tacit for a harder reason. The master's sense for a joint is not a rule waiting to be extracted but the residue of ten thousand joints, each slightly different, each teaching something that words cannot capture. Replace this with an algorithm and you get something that looks similar but behaves differently at the edges, which is exactly where tacit knowledge earns its keep.
 
 Both things are true, but not in equal measure. Some tacit knowledge was just unexploited information, waiting for a sufficiently powerful system to extract it. But some of it was constitutively illegible. It existed only as a pattern in a body, a culture, an institution. Formalizing it does not preserve it. It produces a simplified copy that can fill the same niche for a time, but the original slowly loses the conditions that made it possible.
 
@@ -3157,7 +3157,7 @@ Both things are true, but not in equal measure. Some tacit knowledge was just un
 
 Legibility reaches further than measurement. Friction is a kind of protective opacity: the difficulty of getting what you want is part of what prevents wanting from collapsing into consumption. The inner self is opaque in a related way: it is the part of you that has not been flattened into a readable surface for outside systems. Formation is opaque too. It cannot be judged well through snapshots because what matters only shows up over time. Force it into short, legible evaluation cycles and the same pattern returns. The measure replaces the thing. The thing weakens.
 
-When AI makes the self legible (behavioral prediction, emotional modeling, preference extraction), it does not merely observe the self. It begins to replace the function the self was performing. If an external system knows what you want before you do, the inner process of forming a want loses its purpose. The self does not die dramatically. It becomes unnecessary, the way a muscle atrophies when a machine does its work.
+When AI makes the self legible (behavioral prediction, emotional modeling, preference extraction), it does not merely observe the self — it begins to replace the function the self was performing. If an external system knows what you want before you do, the inner process of forming a want loses its purpose. The self does not die dramatically; it becomes unnecessary, the way a muscle atrophies when a machine does its work.
 
 The German foresters did not hate the forest. They wanted to optimize it, to bring it under rational control, and for one generation they succeeded by removing everything they could not measure. The forest died because what they removed looked like noise only inside the measurement system they had chosen. Outside that system, it was the forest.
 
@@ -3183,11 +3183,11 @@ The deeper problem is what happens to desire. I do not mean ambition in the gene
 
 Economists have a clean model of desire. People have preferences, goods satisfy preferences, welfare rises as more preferences are satisfied. In that framework, a technology that can satisfy almost any preference at negligible cost looks like an obvious good. The only remaining question is who gets access.
 
-That model leaves out something important. Desire is not just a lack waiting to be filled. It has a shape, and that shape depends on certain conditions holding.
+That model leaves out something important. Desire is not just a lack waiting to be filled; it has a shape, and that shape depends on certain conditions holding.
 
 When you want something over time, you imagine having it. You plan for it, you make sacrifices toward it. The object accumulates meaning from this process. It gets layered with your effort, your anticipation, your history of reaching. When you finally arrive, you don't just get the object. You get the object plus everything you invested in wanting it. Those two things can't be separated.
 
-That is why anticipation is often richer than arrival, why the best albums sometimes need months rather than minutes, and why relationships built through difficulty have a texture that convenient ones often do not. The resistance is not incidental to the value. It helps produce it.
+That is why anticipation is often richer than arrival, why the best albums sometimes need months rather than minutes, and why relationships built through difficulty have a texture that convenient ones often do not. The resistance is not incidental to the value — it helps produce it.
 
 ## II.
 
@@ -3207,7 +3207,7 @@ Imagine a system that can generate, on demand, a novel calibrated to your tastes
 
 The output might be genuinely good. The novel could be technically accomplished. The music could actually move you. The conversation could be substantive. The problem is what happens to wanting once the gap collapses to zero.
 
-The capacity to stay oriented toward a distant goal, [to defer, to invest, to tolerate incompleteness](/series/les-circuits-longs/notes-on-culture-infrastructure-time-and-ergodicity/), atrophies when it is never exercised. Not through some dramatic break. Through disuse. The ability to want things that require time does not vanish all at once. It gets weaker, and the weakening may not even feel like a loss because something pleasant keeps arriving on schedule.
+The capacity to stay oriented toward a distant goal, [to defer, to invest, to tolerate incompleteness](/series/les-circuits-longs/notes-on-culture-infrastructure-time-and-ergodicity/), atrophies when it is never exercised. Not through a dramatic break, but through disuse. The ability to want things that require time does not vanish all at once. It gets weaker, and the weakening may not even feel like a loss because something pleasant keeps arriving on schedule.
 
 ## IV.
 
@@ -3223,7 +3223,7 @@ Here is the inversion. Where material abundance is the rule, the things that kee
 
 A handmade object carries the trace of the hands that made it. A wine vintage can't be accelerated. The waiting isn't incidental to what the wine is. A community built around a shared difficult practice, painting, rock climbing, chess, building and fielding armies of miniatures, generates bonds that digitally mediated interaction doesn't replicate, because those bonds are forged in shared difficulty.
 
-These things do not become valuable despite being harder than consuming AI output. They become valuable partly because of that hardness. When satisfaction is frictionless, friction itself becomes the luxury.
+These things become valuable not despite being harder than consuming AI output, but partly because of that hardness. When satisfaction is frictionless, friction itself becomes the luxury.
 
 ## VI.
 
@@ -3235,7 +3235,7 @@ The atrophying of desire is not some distant hypothetical. You can already see s
 
 The scarcity that matters most in a post AGI world won't be compute or energy. It will be the capacity to want something deeply enough, and for long enough, that the wanting shapes who you are.
 
-If desire is the last scarcity, then slowness, difficulty, and incompleteness aren't obstacles to overcome. They're the conditions of a life worth living.
+If desire is the last scarcity, then slowness, difficulty, and incompleteness aren't obstacles to overcome — they're the conditions of a life worth living.
 
 ---
 
@@ -3309,7 +3309,7 @@ URL: https://federicocarrone.com/series/les-circuits-longs/notes-on-culture-infr
 
 Some systems improve the longer you stay with them. Repetition sharpens execution, experience carries forward, and judgment builds on itself.
 
-At Hermès, a leather worker trains for two years before touching a bag. One artisan makes one bag start to finish, every stitch by hand, fifteen to twenty-four hours of work per piece. This is [the opposite of speed at all costs](/series/les-circuits-longs/friction-as-luxury/). It is also one of the most successful luxury companies in the world. The constraint is not overhead. It is what the customer is paying for.
+At Hermès, a leather worker trains for two years before touching a bag. One artisan makes one bag start to finish, every stitch by hand, fifteen to twenty-four hours of work per piece. This is [the opposite of speed at all costs](/series/les-circuits-longs/friction-as-luxury/). It is also one of the most successful luxury companies in the world. The constraint is not overhead — it is what the customer is paying for.
 
 The broader culture moves in the other direction. Cycles shorten. Signals multiply. Decision horizons shrink. A lot of institutions keep moving while quietly losing the judgment they once had. They stay busy, but they stop getting better. Copying outruns learning.
 
@@ -3335,7 +3335,7 @@ Excellence comes from sustained practice under the right constraints. Errors hav
 
 At Pixar, every film is terrible for years before it is good. Ed Catmull describes the process as taking movies "from suck to not-suck." The mechanism is the Braintrust: a group of fellow directors and storytellers who meet every few months to review each film in production. The key detail is that the Braintrust has no authority. The director is not required to take a single suggestion. That keeps candor high without turning feedback into bureaucracy.
 
-Most studios kill projects after one bad screening. Pixar treats bad screenings as information, not verdicts. The difference is not talent. It is structure. Formation takes time, and the Braintrust protects that time by separating honest feedback from the power to cancel.
+Most studios kill projects after one bad screening. Pixar treats bad screenings as information, not verdicts. The difference is structure, not talent. Formation takes time, and the Braintrust protects that time by separating honest feedback from the power to cancel.
 
 ## Four domains
 
@@ -3345,13 +3345,13 @@ Mathematics sets the structure and the constraints. Code turns that structure in
 
 SpaceX shows how these domains work on each other. The math: a technique called lossless convexification lets an onboard computer solve fuel-optimal landing trajectories in real time, computing the exact moment to fire the engines so velocity hits zero at touchdown. The code: autonomous guidance software recomputes trajectories during descent, adjusting for wind and sensor readings, which makes landings on ocean platforms possible. The culture: failures are instrumented, not hidden. Between 2013 and 2016, SpaceX crashed booster after booster, and each crash produced telemetry that led to a specific fix. Hydraulic fluid ran out, so they added more. A throttle valve stuck, so they redesigned it. The craft: when carbon fiber layup produced wrinkles at roughly $200 per kilogram, SpaceX switched Starship to stainless steel at roughly $3 per kilogram. Steel gets stronger at cryogenic temperatures, handles far more heat, and opened reentry profiles that carbon fiber could not. A materials decision changed the vehicle, the software, and the math.
 
-The point is not that these domains coexist. It is that learning compounds when they stay connected.
+The point is not that these domains coexist, but that learning compounds when they stay connected.
 
 ## Ergodicity as a filter
 
 Ergodicity describes a situation where repetition improves the usual outcome because learning carries over from one round to the next.
 
-Claude Shannon spent fifteen years at Bell Labs before publishing "A Mathematical Theory of Communication" in 1948. He was not being graded on quarterly output. Bell Labs gave researchers something modern organizations rarely give anyone: enough uninterrupted time to get to the bottom of a problem. That setup produced the transistor, information theory, Unix, the laser, and cellular telephony. The transistor did not come from a brainstorm. It came from people with different specialties working near each other for years.
+Claude Shannon spent fifteen years at Bell Labs before publishing "A Mathematical Theory of Communication" in 1948. He was not being graded on quarterly output. Bell Labs gave researchers something modern organizations rarely give anyone: enough uninterrupted time to get to the bottom of a problem. That setup produced the transistor, information theory, Unix, the laser, and cellular telephony. The transistor came not from a brainstorm but from people with different specialties working near each other for years.
 
 When AT&T was broken up in 1984, that model disappeared with it. No later technology company has reproduced the same output. The institution itself held the judgment, and that judgment did not survive disassembly.
 
@@ -3363,7 +3363,7 @@ In 1984, GM and Toyota opened a joint factory in Fremont, California called NUMM
 
 GM tried to export the lessons. A vice president told employees to "take a picture of every square inch" of NUMMI and replicate it at other plants. It failed everywhere. The visible process looked the same. The results did not. The missing piece was judgment, and [judgment does not travel well as a memo](/series/les-circuits-longs/legibility-kills-what-it-measures/). Toyota had not built a checklist. It had built a way of working.
 
-The lesson of NUMMI is not about any specific practice. The value is not in the visible process. It is in the judgment that accumulates when people have time to learn, when the links between domains stay intact, and when repetition actually improves the work.
+The lesson of NUMMI is not about any specific practice. The value was never in the visible process; it lay in the judgment that accumulates when people have time to learn, when the links between domains stay intact, and when repetition actually improves the work.
 
 ---
 
@@ -3511,7 +3511,7 @@ theorem one_plus_one : 1 + 1 = 2 := by
 
 `rfl` means reflexivity: both sides reduce to the same normal form, so equality holds by computation. Lean evaluates `1 + 1` to `2`, sees that both sides are identical, and closes the goal.
 
-This is one of the most important ideas in Lean. A lot of proving is not deep reasoning. It is getting both sides of a statement into forms that Lean's reduction machinery can recognize as equal. In the Julia article, proving 1 + 1 = 2 took four steps of manual axiom chaining. In Lean, `rfl` triggers the kernel's reduction and closes the goal.
+This is one of the most important ideas in Lean. A lot of proving is not deep reasoning but getting both sides of a statement into forms that Lean's reduction machinery can recognize as equal. In the Julia article, proving 1 + 1 = 2 took four steps of manual axiom chaining. In Lean, `rfl` triggers the kernel's reduction and closes the goal.
 
 ## Rewriting
 
@@ -3567,7 +3567,7 @@ This is the moment where the earlier articles should click together:
 
 Three things:
 
-1. **The goal is always visible.** You are not just writing code. You are trying to inhabit one specific type. At every step, Lean shows you what remains to be proved.
+1. **The goal is always visible.** You are not just writing code; you are trying to inhabit one specific type. At every step, Lean shows you what remains to be proved.
 
 2. **Context matters more than control flow.** The local hypotheses in scope often matter more than the sequence of commands you typed.
 
@@ -3915,7 +3915,7 @@ That means we can already represent and verify proofs of statements like:
 - `A -> B -> A`
 - `(A -> B) -> (B -> C) -> A -> C`
 
-These are not toy programming examples. They are logical theorems.
+These are not toy programming examples — they are logical theorems.
 
 ## Terms, Propositions, and Contexts
 

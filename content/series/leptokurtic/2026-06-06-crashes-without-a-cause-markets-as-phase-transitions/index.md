@@ -72,7 +72,7 @@ Start with the obvious one. A magnet is many simple parts pulling on each other,
 
 Traders are not pure sheep either. They have private information, private models, and their own reasons to bet against the crowd, and all of that independence is the noise. So a market already comes with both forces the board needs, and nothing has to be bolted on.
 
-The deepest reason is stranger, and physicists call it universality. Near a critical point, systems that look nothing alike up close, magnets, fluids, and plenty of others, end up behaving the same way at large scale. The same few numbers govern all of them and the small details drop out. If that holds, you do not need a correct theory of human psychology to say something useful about a market near its tipping point. You only need a big crowd of copying, partly independent people, and the crowd supplies the rest.
+The deepest reason is stranger, and physicists call it universality. Near a critical point, systems that look nothing alike up close end up behaving the same way at large scale. Here is the classic example. A magnet losing its magnetism as it heats up, and a liquid boiling into gas, are about as different as two things can be. Yet measured near their critical points, both follow the very same curve, with the very same numbers, and you cannot tell them apart from the shape alone. The small details simply stop mattering. If that is true of markets as well, then you do not need a correct theory of human psychology to say something useful about a market near its tipping point. You only need a big crowd of people who copy each other and sometimes do not, and the crowd supplies the rest.
 
 The last reason is the one that should win over a skeptic. A model is only worth something if it matches reality, and this one reproduces the facts the bell curve gets wrong: fat tails, long calm spells broken by bursts of violent volatility, bubbles, crashes, and prices that swing far more than the news can justify. The rest of this post walks through those facts, and each one comes straight out of the same simple board.
 
@@ -144,7 +144,7 @@ A model of magnets is not a trading signal. Here is what it actually gives you.
 
 It takes the embarrassment out of the missing news. You stop hunting for a hidden cause behind every large move, because some large moves genuinely come from inside the crowd, and forcing a story onto them just dresses up noise.
 
-It moves your attention from the shock to the setting. The useful question is not "how big is the news," it is "how close is the market to a tipping point." Rising correlations, opinions bunching together, fewer genuine skeptics, thinning liquidity, all of these say the crowd is near the edge, and that tells you more about danger than the headlines do. When everyone is watching everyone else, the market is primed to lurch, and the trigger barely matters.
+It moves your attention from the shock to the setting. The useful question is not "how big is the news," it is "how close is the market to a tipping point." A few signs say the crowd is near the edge: correlations rising, opinions bunching together, fewer genuine skeptics left, liquidity thinning. Those tell you more about danger than the headlines do. When everyone is watching everyone else, the market is primed to lurch, and the trigger barely matters.
 
 Booms and crashes end up under one roof too. They are the same fold crossed in opposite directions, which is why one builds slowly and the other happens fast.
 
