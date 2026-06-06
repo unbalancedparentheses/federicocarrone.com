@@ -46,7 +46,7 @@ So the board has one knob: how strong the copying is compared to the noise. Turn
 
 ## II. Why the middle setting is special
 
-Forget magnets for a second and think about water. Cool it and nothing dramatic happens for a long time. Then around zero degrees it does something violent and sudden: it turns to ice. A tiny change in temperature can flip the substance into a completely different state. That kind of regime change is called a **phase transition**, and the place where the old behavior gives way to the new one is the critical point.
+Forget magnets for a second and think about water. Cool it and nothing dramatic happens for a long time. Then around zero degrees it does something violent and sudden: it turns to ice. A tiny change in temperature can flip the substance into a completely different state. That kind of regime change is called a **phase transition**. Freezing is the abrupt kind, where the substance snaps cleanly from one state to the other. The critical point is the rarer, knife-edge case, where the system is poised exactly between two states instead of snapping between them.
 
 The Ising board has the same kind of moment. Turn the knob slowly through the critical point and the board stops behaving like a noisy scatter of independent opinions and starts behaving like one collective object. In the ideal infinite model, the shared mood turns on continuously; in a real finite board, the visible change can look abrupt because the whole board has to choose a side. The middle picture above is the board caught at the edge where that choice is most unstable.
 
@@ -126,7 +126,7 @@ The most important setting is the tipping point itself, the same critical point 
 
 Economists since Robert Shiller have had a name for this: excess volatility. Prices move far more than any honest measure of fundamentals can justify, and for decades that has been treated as a puzzle. In this picture there is no puzzle. A market sitting near its tipping point is supposed to overreact, because near the edge the size of the move compared to the size of the news blows up.
 
-So why would a market park itself at this twitchy edge instead of somewhere calm and safe? This is Bouchaud's idea of self-organized criticality, which earlier posts in this series dig into. The proposed story is that nothing tunes the market to the edge from outside, it drifts there on its own: competition wears down the independent judgment that keeps traders apart, and the hunt for an edge makes everyone watch everyone else, which turns the copying up and the independence down. That is a plausible mechanism rather than a measured law, so treat it as the hypothesis it is. What has been measured is the symptom. Treating trades as a chain reaction where each trade can set off others, Bouchaud's group found that the share of trading driven by other trades, rather than by outside information, sits close to the level where the chain reaction would run away, and stays there across samples from 1998 to 2011. As a matter of measurement, markets often operate near that edge.
+So why would a market park itself at this twitchy edge instead of somewhere calm and safe? This is the idea of self-organized criticality, which the next post in this series takes apart on its own. The proposed story is that nothing tunes the market to the edge from outside, it drifts there on its own: competition wears down the independent judgment that keeps traders apart, and the hunt for an edge makes everyone watch everyone else, which turns the copying up and the independence down. That is a plausible mechanism rather than a measured law, so treat it as the hypothesis it is. What has been measured is the symptom. Treating trades as a chain reaction where each trade can set off others, Bouchaud's group found that the share of trading driven by other trades, rather than by outside information, sits close to the level where the chain reaction would run away, and stays there across samples from 1998 to 2011. As a matter of measurement, markets often operate near that edge.
 
 ## VIII. Fat tails, made from the inside
 
@@ -136,7 +136,7 @@ Run the model as a real crowd of traders instead of a single average, keep it ne
 
 *A simulated crowd of traders copying each other near the edge (left), and the spread of its daily moves (right). The big swings come from inside, with no big news to blame, and the extreme moves are far more common than a bell curve would ever allow.*
 
-This is the part I care about most, because it ties the whole series together. Fat tails are not an exotic add-on or a flaw in the data. A crowd of ordinary people copying their neighbors, with nothing fat-tailed going in anywhere, manufactures fat tails on its own. The leptokurtic shape of returns that gives this series its name is simply what a near-critical crowd looks like from the outside.
+This is the part I care about most. Fat tails are not an exotic add-on or a flaw in the data. A crowd of ordinary people copying their neighbors, with nothing fat-tailed going in anywhere, manufactures fat tails on its own. The leptokurtic, heavy shape of real market returns is simply what a near-critical crowd looks like from the outside.
 
 ## IX. Why the calm is the dangerous part
 
@@ -166,7 +166,7 @@ It moves your attention from the shock to the setting. The useful question is no
 
 Booms and crashes end up under one roof too. They are the same fold crossed in opposite directions, which is why one builds slowly and the other happens fast.
 
-The model also carries the same humility as everything else in this series. To use the model you would have to measure how close the market is to its tipping point, and that number is exactly the kind of unstable, tail-sensitive quantity that Nassim Taleb has spent a career warning against trusting. Knowing that crashes are phase transitions does not hand you the date of the next one. It tells you what kind of ground you are standing on, and that it can give way without a push. That alone is reason enough to carry insurance you do not think you need, and to treat a market where everyone agrees as far more fragile than one where people are still arguing.
+The model also carries a built-in humility, and the rest of this series leans on it. To use the model you would have to measure how close the market is to its tipping point, and that number is exactly the kind of unstable, tail-sensitive quantity that Nassim Taleb has spent a career warning against trusting. Knowing that crashes are phase transitions does not hand you the date of the next one. It tells you what kind of ground you are standing on, and that it can give way without a push. That alone is reason enough to carry insurance you do not think you need, and to treat a market where everyone agrees as far more fragile than one where people are still arguing.
 
 ## Further reading
 

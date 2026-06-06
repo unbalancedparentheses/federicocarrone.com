@@ -53,6 +53,7 @@ generate-collections:
 
 figures:
 	$(NIX_RUN) python3 scripts/generate_ising_figures.py
+	$(NIX_RUN) python3 scripts/generate_soc_figures.py
 
 lighthouse:
 	$(NIX_RUN) bash -c '\
