@@ -191,7 +191,7 @@ Under the standard local approximation around the Kelly optimum, this reduces gr
 
 ## VI. Ergodicity Economics: Time vs. Ensemble
 
-In 2019, physicist Ole Peters published a paper in *Nature Physics* that should have ended 250 years of economic confusion. Peters is one of the central modern figures in this article's argument because he does not merely add another risk model. He redefines the objective. His broader research program, including earlier work with Alexander Adamou, showed that expected utility theory, the foundation of modern economics, rests on the implicit assumption of **ergodicity**.
+In 2019, physicist Ole Peters published a paper in *Nature Physics* that should have forced a much sharper debate about the foundations of decision theory. Peters is one of the central modern figures in this article's argument because he does not merely add another risk model. He redefines the objective. His broader research program, including earlier work with Alexander Adamou, showed that expected utility theory, the foundation of modern economics, rests on the implicit assumption of **ergodicity**.
 
 To understand the force of that critique, it helps to name the benchmark. In 1944, John von Neumann and Oskar Morgenstern formalized **expected utility theory** in *Theory of Games and Economic Behavior*. Their framework asks which action maximizes average utility across possible states of the world. It became the dominant mathematical language of rational choice. The Peters critique is not aimed at a vague intuition. It is aimed at this formal benchmark.
 
@@ -261,21 +261,23 @@ Economist Hyman Minsky belongs in this picture too. His core idea was that stabi
 
 ## IX. The Put Strategy as Jensen-Optimal
 
-[Spitznagel's tail hedge, 100% SPY plus deep OTM puts](/series/leptokurtic/the-tail-hedge-debate-spitznagel-is-right/), is where the abstract logic becomes a concrete portfolio. He is not simply buying disaster insurance in the conventional sense. He is taking the full chain, compounding, concavity, variance drag, fat tails, and non-ergodicity, and turning it into a specific capital-allocation rule.
+[Spitznagel's tail hedge, 100% SPY plus deep OTM puts](/series/leptokurtic/the-tail-hedge-debate-spitznagel-is-right/), is where the abstract logic becomes a concrete portfolio. It is best understood as two legs that do different jobs.
 
-That is why Spitznagel is central to this argument rather than an optional practitioner example. Many investors understand the words "fat tails" and still build portfolios as though crashes are just unpleasant drawdowns around a stable mean. Spitznagel's contribution is to force the implication all the way through: if the left tail dominates long-run outcomes, then convexity is not a cosmetic add-on. It belongs inside the core architecture of the portfolio.
+**The growth engine.** The first leg is full exposure to the market: 100% SPY. This is the part that compounds. Left alone it also carries the full left tail, and as the previous sections showed, the left tail is what does disproportionate damage to long-run growth. The growth engine maximizes arithmetic return; by itself it does nothing about the variance drag and ruin risk that concavity imposes.
+
+**The convex overlay.** The second leg is a small allocation to deep out-of-the-money puts. Most of the time they expire worthless. In a crash they pay many multiples of premium. Their job is not to add return on average. It is to truncate the left tail, removing the states that compounding punishes most. This is the leg that addresses the geometry the rest of the article is about.
+
+Spitznagel is not simply buying disaster insurance in the conventional sense. He is taking the full chain, compounding, concavity, variance drag, fat tails, and non-ergodicity, and turning it into a specific capital-allocation rule. That is why he is central to this argument rather than an optional practitioner example. Many investors understand the words "fat tails" and still build portfolios as though crashes are just unpleasant drawdowns around a stable mean. Spitznagel's contribution is to force the implication all the way through: if the left tail dominates long-run outcomes, then convexity is not a cosmetic add-on. It belongs inside the core architecture of the portfolio.
 
 Even in the simplest second-order approximation, the mechanism is clear. Recall the approximate growth formula:
 
 $$G \approx \mu - \frac{\sigma^2}{2}$$
 
-In this approximation, the comparison is explicit: the hedge is beneficial if the reduction in the variance term, $\sigma^2/2$, is larger than the reduction in the mean term, $\mu$. But that is only the local mean-variance description. What actually happens is that the hedge truncates the left tail, which protects compounding from the states that do the most long-run damage. In symbols:
+The two legs map onto the two terms. The growth engine supplies $\mu$. The overlay works on the second term:
 - **The cost:** Puts have negative expected return (they expire worthless ~95% of the time). This reduces $\mu$ by the premium paid, say 0.5% annually.
-- **The benefit:** In a crash, puts can pay off many multiples of premium, truncating the left tail. In a local approximation, that often reduces the effective variance term. More importantly, it removes the states that are most destructive to future compounding.
+- **The benefit:** In a crash, puts can pay off many multiples of premium, truncating the left tail. In a local approximation, that reduces the effective variance term. More importantly, it removes the states that are most destructive to future compounding.
 
-Because the variance drag is quadratic in the local approximation, a modest reduction in tail risk can outweigh a linear premium cost. In the more realistic fat-tailed setting, the stronger statement is that sacrificing some carry can be worthwhile if it materially reduces exposure to ruinous states. Whether the trade is favorable depends on the price of convexity, the strike selection, the roll discipline, and how persistently the market underprices left-tail risk.
-
-This is the geometry of the concave log function at work. The put strategy engineers a return distribution with less destructive left-tail exposure. In a local approximation, you can describe that as reducing the variance penalty more than the mean. In the fuller compounding picture, the more important fact is that the hedge protects you from the states that do disproportionate damage to long-run growth.
+Because the variance drag is quadratic in the local approximation, a modest reduction in tail risk can outweigh a linear premium cost. But that is the conditional part of the claim, and it is worth stating plainly. Jensen and Kelly explain *why* reducing left-tail damage can be worth paying for. They do not guarantee that any particular put is worth its price. The trade works only if convexity is cheap enough relative to the protection it buys, and only if it is implemented with discipline: strike selection, roll mechanics, sizing, and a read on how persistently the market underprices left-tail risk. The mathematics tells you what to look for. It does not promise that the market is currently offering it.
 
 This is also where Taleb and Spitznagel meet. Taleb supplies the philosophical and statistical doctrine: avoid ruin, respect discontinuities, seek convexity. Spitznagel supplies the portfolio expression of that doctrine: keep the growth engine, then add a small convex structure that changes what happens in the worst states. The combination is what makes tail hedging more than a fear trade. It becomes a compounding strategy.
 
@@ -346,7 +348,7 @@ What looks like a single modern investing idea is actually a chain in which each
 
 Jensen's inequality is not just a mathematical curiosity. It is the geometry of survival in a multiplicative world. Wealth is organized by ratios, not differences, and the logarithm is the coordinate system that makes that structure visible. Because that coordinate change is concave, volatility is geometrically destructive: a quadratic drag on compound growth.
 
-The 250-year mistake in economics was maximizing the wrong average. The arithmetic mean looks at what happens across a population of investors in parallel. The geometric mean looks at what happens to you through time. For a single investor compounding over decades, only the time average matters.
+The long confusion in economics was treating the ensemble average as if it were the investor's lived path. The arithmetic mean looks at what happens across a population of investors in parallel. The geometric mean looks at what happens to you through time. For a single investor compounding over decades, only the time average matters.
 
 Tail hedging works because it respects this geometry. It accepts a small, certain reduction in arithmetic return (the put premium) in exchange for protection against the states that do the most damage to compound growth. In a local approximation, that looks like paying to reduce a quadratic variance penalty. In the fuller fat-tailed picture, it is better understood as paying to reduce exposure to ruinous left-tail paths.
 
