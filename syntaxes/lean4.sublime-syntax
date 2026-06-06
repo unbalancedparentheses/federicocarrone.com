@@ -1,0 +1,70 @@
+%YAML 1.2
+---
+# Minimal Lean 4 syntax for syntect/Zola highlighting.
+name: Lean 4
+file_extensions:
+  - lean
+  - lean4
+scope: source.lean4
+
+contexts:
+  main:
+    - include: comments
+    - include: attributes
+    - include: keywords
+    - include: tactics
+    - include: types
+    - include: literals
+    - include: operators
+
+  comments:
+    - match: '/-'
+      scope: punctuation.definition.comment.begin.lean4
+      push:
+        - meta_scope: comment.block.lean4
+        - match: '-/'
+          scope: punctuation.definition.comment.end.lean4
+          pop: true
+    - match: '--'
+      scope: punctuation.definition.comment.lean4
+      push:
+        - meta_scope: comment.line.double-dash.lean4
+        - match: '$'
+          pop: true
+
+  attributes:
+    - match: '@\[[^\]]*\]'
+      scope: storage.modifier.attribute.lean4
+    - match: '#(print|eval|check|reduce)\b'
+      scope: keyword.other.command.lean4
+
+  keywords:
+    - match: '\b(theorem|lemma|def|abbrev|example|instance|class|structure|inductive|axiom|opaque|partial|noncomputable|mutual|namespace|section|end|variable|universe|open|import|export|set_option|attribute|deriving|extends|where|with|do|by|fun|let|in|match|if|then|else|from|have|show|suffices|calc|return|nomatch|protected|private)\b'
+      scope: keyword.control.lean4
+
+  tactics:
+    - match: '\b(intro|intros|exact|apply|refine|simp|simpa|rw|rewrite|omega|decide|native_decide|constructor|cases|rcases|obtain|induction|rfl|contradiction|absurd|subst|unfold|split|rename_i|trivial|assumption|exfalso|left|right|use|sorry|admit)\b'
+      scope: support.function.tactic.lean4
+
+  types:
+    - match: '\b(Prop|Type|Sort|Nat|Int|Bool|String|Char|List|Option|Array|UInt8|UInt16|UInt32|UInt64|True|False|Unit)\b'
+      scope: storage.type.lean4
+
+  literals:
+    - match: '\b0[xX][0-9a-fA-F]+\b'
+      scope: constant.numeric.hex.lean4
+    - match: '\b[0-9]+(\.[0-9]+)?\b'
+      scope: constant.numeric.lean4
+    - match: '"'
+      scope: punctuation.definition.string.begin.lean4
+      push:
+        - meta_scope: string.quoted.double.lean4
+        - match: '\\.'
+          scope: constant.character.escape.lean4
+        - match: '"'
+          scope: punctuation.definition.string.end.lean4
+          pop: true
+
+  operators:
+    - match: ':=|=>|->|→|↦|∀|∃|λ|¬|∧|∨|≤|≥|≠|∈|⟨|⟩|⊢|≡'
+      scope: keyword.operator.lean4

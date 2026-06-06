@@ -1087,6 +1087,8 @@ Sornette's critical time is estimated by fitting a shape to a price run. Bouchau
 
 There is a worthy opponent here, and it is not Sornette. It is Paul Embrechts, the dean of extreme value theory, whose whole discipline is the rigorous estimation of tails: fit the right curve to the exceedances, estimate the tail index, extrapolate past your largest data point in a principled way. To Embrechts, the tail is hard but tractable, and Taleb's pessimism throws away a working toolkit. Taleb's reply is that extreme value theory relocates the problem rather than solving it: now you must estimate the tail index from the few points in the tail, and that estimate is itself unstable and threshold-dependent, which is the errors-on-errors problem wearing a lab coat. That argument is unresolved, and probably unresolvable, because settling it would take exactly the abundant tail data whose absence is the whole point.
 
+Long-Term Capital Management is the monument to all this. The fund was run by some of the most capable people in the field, including Myron Scholes and Robert Merton, who had just shared the 1997 Nobel for the mathematics of options. Its models were calibrated on years of data in which the trades it favored had reliably converged. In 1998, after Russia defaulted on its debt, they stopped converging all at once. The fund lost more than half its capital in a matter of weeks, and the Federal Reserve had to organize a 3.6 billion dollar rescue by fourteen banks to keep the unwinding from dragging the system down with it. The models were not sloppy. They were fit to a past that did not contain the event that killed them, which is the preasymptotic trap with a body count.
+
 ## IV. So what do you actually do
 
 The lesson is not despair. Taleb is no nihilist, and neither is this series: you do not need to measure the edge precisely to act well near it.
@@ -1108,6 +1110,10 @@ Errors on errors and the forecasting paradox:
 
 - Taleb, N. N., and Cirillo, P. (2019). [*Branching Epistemic Uncertainty and Thickness of Tails*](https://arxiv.org/abs/1912.00277). arXiv:1912.00277.
 - Taleb, N. N., and Cirillo, P. (2025). [*The Regress of Uncertainty and the Forecasting Paradox*](https://doi.org/10.3390/risks13120247). Risks, 13(12).
+
+When a fitted model met its tail:
+
+- Federal Reserve History. [*Near Failure of Long-Term Capital Management*](https://www.federalreservehistory.org/essays/ltcm-near-failure).
 
 ---
 
@@ -1244,7 +1250,7 @@ Notice that the two groups disagree about the trend and agree about the headline
 
 This is the measurement under everything the earlier essays asserted. When the first essay said markets sit near a critical point, this is the evidence: a branching ratio next to one is criticality, written in trade data. When the second said markets are sandpiles that self-organize to the edge, this is the slope, measured. When the third described bubbles as runaway feedback, this is the feedback, quantified.
 
-It also explains the strangest market events of all, the flash crashes, where prices collapse and recover in minutes with no news whatsoever. In a system running at a branching ratio near one, you do not need news. A small, ordinary sell order lands in a market primed to amplify it, each execution triggering the next, and the chain runs away for a few minutes before it burns out. That is an avalanche in a market that had loaded itself to the brink, and it is exactly what the Hawkes picture predicts.
+It also explains the strangest market events of all, the flash crashes, where prices collapse and recover in minutes with no news to speak of. May 6, 2010 is the cleanest case. By the SEC and CFTC's joint account, a single fund began selling 75,000 E-mini S&P 500 futures contracts, about 4.1 billion dollars worth, through an algorithm instructed to keep pace with 9 percent of trading volume and to ignore price and time. In a market primed to amplify, each execution triggered the next, the Dow fell roughly 998 points, about 9 percent, in minutes, and then recovered most of it within the half hour. No news arrived to justify any of it. That is an avalanche in a market loaded to the brink, the Hawkes picture playing out in real time: one ordinary sell program whose descendants ran away.
 
 ## V. The catch, which is the next two essays
 
@@ -1265,6 +1271,10 @@ Measuring how reflexive markets are:
 
 - Filimonov, V., and Sornette, D. (2012). [*Quantifying Reflexivity in Financial Markets: Toward a Prediction of Flash Crashes*](https://arxiv.org/abs/1201.3572). Physical Review E, 85.
 - Hardiman, S. J., Bercot, N., and Bouchaud, J.-P. (2013). [*Critical Reflexivity in Financial Markets: a Hawkes Process Analysis*](https://arxiv.org/abs/1302.1405). European Physical Journal B, 86.
+
+The 2010 Flash Crash:
+
+- U.S. SEC and CFTC (2010). [*Findings Regarding the Market Events of May 6, 2010*](https://www.sec.gov/files/marketevents-report.pdf).
 
 ---
 
@@ -1293,6 +1303,12 @@ A bubble is something else. In a bubble the growth rate itself grows. Prices ris
 ![Two panels. Left, on an ordinary scale, an exponential curve and a faster-than-exponential curve start together; the faster one bends upward and shoots toward a vertical wall at a fixed time. Right, on a log scale, the exponential is a straight line while the faster-than-exponential one still curves upward.](/images/charts/fte-1-superexponential.png)
 
 *Exponential growth has a constant rate, so on a log scale it is a straight line. Faster-than-exponential growth keeps curving up even on a log scale, and it runs into a wall at a finite time. That wall is the danger.*
+
+You can see that shape in any real bubble. The Nasdaq Composite more than doubled in 1999 alone, kept accelerating into a peak of 5,048.62 on March 10, 2000, and then gave back 78 percent of its value over the next two and a half years.
+
+![A line through four dated points: the Nasdaq Composite at the end of 1998 and 1999, its March 2000 peak, and its 2002 trough, rising ever more steeply and then collapsing.](/images/charts/realdata-2-nasdaq-dotcom.png)
+
+*The dot-com bubble in the Nasdaq Composite, from a few verified closes. The climb steepens toward the peak, the mark of faster-than-exponential growth, and the fall gives back years of gains.*
 
 The log-scale panel on the right is the quick test. Steady compounding is a straight line there. A bubble is not. It keeps bending upward, because the rate keeps rising, and that upward bend is the fingerprint of the positive feedback that cannot last.
 
@@ -1326,6 +1342,8 @@ I find the picture compelling and I would not trade on it, and those two things 
 
 The honest reading is that Sornette is on strong ground about the mechanism and much weaker ground about the forecast. That a bubble is faster-than-exponential feedback heading for a break is convincing and well evidenced. That you can read the date of the break off the wobbles is far shakier. The critical time the model returns is not a date but a wide, fuzzy probability, and Sornette himself frames the crash as a random event whose odds rise as you approach. The fits look gorgeous after the fact. The live, pre-registered record is thinner and contested, and it suffers the usual selection problem, where the hits get remembered and the misses get explained. A bubble can also deflate without a crash, sliding back down instead of snapping, so the singularity is a hazard that can be avoided, not a destiny.
 
+Sornette's group did put this on the record rather than only claiming hits afterward. In 2009 they ran what they called the Financial Bubble Experiment, posting sealed forecasts in advance and revealing them only later so the calls could not be quietly edited. One flagged the Shanghai Composite as a faster-than-exponential bubble and named a crash window of July 17 to 27, 2009. The index stalled through late July and fell about 20 percent over the first half of August, late and imperfect but close enough to be striking. They have pointed to similar advance reads on the 2008 oil spike and the mid-2000s US housing peak. The hits are real, the misses are too, and telling them apart ahead of time is exactly what the pre-registration was built to force.
+
 None of that kills the idea. It just sets the right expectation. The signature is real. Whether the signature is tradeable is a different and much harder claim, and Sornette is on much firmer footing for the first than the second.
 
 ## V. What it is good for
@@ -1346,6 +1364,10 @@ The bubble-as-critical-point model:
 Dragon kings versus black swans:
 
 - Sornette, D., and Ouillon, G. (2012). [*Dragon-Kings: Mechanisms, Statistical Methods and Empirical Evidence*](https://arxiv.org/abs/1205.1002). The European Physical Journal Special Topics, 205.
+
+The pre-registered Shanghai forecast:
+
+- Jiang, Z.-Q., Zhou, W.-X., Sornette, D., Woodard, R., Bastiaensen, K., and Cauwels, P. (2009). [*The Chinese Equity Bubble: Ready to Burst*](https://arxiv.org/abs/0907.1827). arXiv:0907.1827.
 
 ---
 
@@ -1413,6 +1435,8 @@ Bak's claim was bigger than sand. The same signature, events of every size with 
 
 The mapping to finance is concrete, not poetic. The grains are risk piling up: leverage taken on, positions crowding into the same trades, stop-loss orders stacked at similar prices, promises to deliver that quietly depend on everyone else delivering. The slow drive is an ordinary calm market, where risk accumulates precisely because nothing has gone wrong lately. The toppling is forced selling: a margin call, a triggered stop, a fund that has to liquidate, which pushes the price down, which trips the next stop, which pushes the price again. One sale sets off the next, exactly like one toppling cell spilling into its neighbors.
 
+October 19, 1987 is the textbook case. By then a product called portfolio insurance covered something like 80 billion dollars of holdings, all following the same mechanical rule: when prices fall, sell index futures to hedge. Because everyone ran the same rule, the early decline that Monday told all of them to sell at once, the selling drove prices lower, the lower prices told the programs to sell still more, and the loop fed itself. The Brady Commission that investigated the crash found the ten largest sellers accounted for half of all non-market-maker volume in the futures that day. The Dow fell 22.6 percent in a single session, the worst day in its history, with no news anywhere near large enough to explain it. A pile loaded with identical automatic selling rules, and one ordinary down day to start the slide.
+
 And the output is the power law. The distribution of market moves is not a bell curve. The big moves are far too common for that, and they fall on roughly a straight line on a log-log plot, the same shape as the sandpile and the earthquakes. Gabaix and colleagues, sifting tens of millions of trades, found the tail of large price moves following close to an inverse-cube power law, steady across markets and decades. The fat tails from the last essay are the avalanche distribution of a market that has loaded itself to the edge. This is the mechanism under the measurement we ended on last time. Bouchaud's finding that markets sit close to criticality is exactly what a self-organizing system does.
 
 ## VII. Efficiency is the road to the edge
@@ -1449,6 +1473,10 @@ Power laws in nature and markets:
 Self-organized criticality in finance, and the efficiency tradeoff:
 
 - Bouchaud, J.-P. (2024). [*The Self-Organized Criticality Paradigm in Economics and Finance*](https://arxiv.org/abs/2407.10284). arXiv:2407.10284.
+
+The 1987 cascade:
+
+- Federal Reserve History. [*Stock Market Crash of 1987*](https://www.federalreservehistory.org/essays/stock-market-crash-of-1987).
 
 ---
 
@@ -1583,6 +1611,12 @@ Run the model as a real crowd of traders instead of a single average, keep it ne
 *A simulated crowd of traders copying each other near the edge (left), and the spread of its daily moves (right). The big swings come from inside, with no big news to blame, and the extreme moves are far more common than a bell curve would ever allow.*
 
 This is the part I care about most. Fat tails fall out of the model on their own. A crowd of ordinary people copying their neighbors, with nothing fat-tailed going in anywhere, manufactures fat tails from the inside. The leptokurtic, heavy shape of real market returns is simply what a near-critical crowd looks like from the outside.
+
+And those tails are not a rounding error. Fit a bell curve to the S&P 500's ordinary day-to-day movement, of about one percent, and then ask it about the real crashes.
+
+![A bell curve on a log scale, calibrated to a one percent daily move. Black Monday 1987 at minus 20.47 percent sits far out in the tail where the curve has effectively reached zero, and the worst days of 2008 and 2020 sit in a band around minus 9 to minus 12 percent.](/images/charts/realdata-1-crashes-vs-gaussian.png)
+
+*Black Monday was a move of about twenty standard deviations. A bell curve says a day that bad should wait far longer than the universe has existed. It happened anyway, and the worst days of 2008 and 2020 sit almost as far out. The model that calls these impossible is the one mainstream finance still runs on.*
 
 ## IX. Why the calm is the dangerous part
 
@@ -1850,6 +1884,10 @@ Here is the simplest possible example. Suppose your wealth factor is either $1.5
 
 So the average outcome looks flat, but the expected log-growth is negative. Under repeated exposure to the same kind of multiplicative gamble, that means long-run compound growth is negative even though the arithmetic average looks harmless. That is Jensen's inequality in action.
 
+![A concave logarithm curve with the points for a 50% loss and a 50% gain marked, the straight chord between them, and a vertical arrow showing the gap between the log of the average wealth factor and the average of the logs](/images/articles/jensen-concavity.svg)
+
+*The whole effect in one picture. Mark the two outcomes on the curve, ×0.5 and ×1.5, and draw the straight line between them. Averaging first and then taking the log lands on the curve at $\ln(1.0)=0$ (green). Taking the log first and then averaging lands on the chord, below it, at about $-0.14$ (red). Because the logarithm bends down, the second is always lower. That vertical gap is the cost of variance.*
+
 To see this more viscerally, start with \$100:
 - After a 50% gain: $\$100 \times 1.5 = \$150$
 - After a 50% loss: $\$150 \times 0.5 = \$75$
@@ -1864,6 +1902,10 @@ This asymmetry generalizes. A drawdown and the gain required to recover from it 
 - Lose 80%, need +400% to break even
 
 That convex recovery schedule is another way of seeing the same geometry. Losses damage the base that future growth must compound from.
+
+![A convex curve of the percentage gain required to break even against the size of the loss, rising far above the symmetric gain-equals-loss reference line and curving sharply upward past a 50% loss](/images/articles/jensen-recovery.svg)
+
+*The gain needed to break even, plotted against the loss. If recovery were symmetric it would track the dashed line. Instead it curves away: a 10% loss needs 11%, a 50% loss needs 100%, an 80% loss needs 400%. The deeper the hole, the more disproportionate the climb out, which is the same concavity seen from the other side.*
 
 Apply this to log-wealth:
 
@@ -2040,6 +2082,10 @@ It is worth being precise about what is doing the work here, because two facts a
 **The growth engine.** The first leg is full exposure to the market: 100% SPY. This is the part that compounds. Left alone it also carries the full left tail, and as the previous sections showed, the left tail is what does disproportionate damage to long-run growth. The growth engine supplies market exposure and most of the arithmetic return; by itself it does nothing about the variance drag and ruin risk that concavity imposes.
 
 **The convex overlay.** The second leg is a small allocation to deep out-of-the-money puts. Most of the time they expire worthless. In a crash they pay many multiples of premium. Their job is to truncate the left tail, removing the states that compounding punishes most; adding return on average is not the point. This is the leg that addresses the geometry the rest of the article is about.
+
+![Payoff diagram against market return: SPY alone is a straight diagonal line; the deep out-of-the-money put is flat at a small loss until the market falls past the strike and then rises steeply; the combined overlay tracks SPY minus the premium on the upside and flattens into a floor on the deep downside](/images/articles/jensen-payoff.svg)
+
+*The two legs and their sum. SPY alone (blue) is pure linear exposure: it carries the full left tail. The deep OTM put (red) costs a small premium most of the time and pays off only in a crash. Add them and you get the overlay (green): it keeps the upside, minus the premium, but its left tail is floored. The growth engine compounds; the convex overlay removes the states that do the most damage to that compounding.*
 
 Rather than simply buying disaster insurance in the conventional sense, Spitznagel takes the full chain, compounding, concavity, variance drag, fat tails, and non-ergodicity, and turns it into a specific capital-allocation rule. That is why he is central to this argument rather than an optional practitioner example. Many investors understand the words "fat tails" and still build portfolios as though crashes are just unpleasant drawdowns around a stable mean. Spitznagel's contribution is to force the implication all the way through: if the left tail dominates long-run outcomes, then convexity belongs inside the core architecture of the portfolio rather than bolted on as a cosmetic add-on.
 

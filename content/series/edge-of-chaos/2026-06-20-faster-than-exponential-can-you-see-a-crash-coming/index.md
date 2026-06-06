@@ -32,6 +32,12 @@ A bubble is something else. In a bubble the growth rate itself grows. Prices ris
 
 *Exponential growth has a constant rate, so on a log scale it is a straight line. Faster-than-exponential growth keeps curving up even on a log scale, and it runs into a wall at a finite time. That wall is the danger.*
 
+You can see that shape in any real bubble. The Nasdaq Composite more than doubled in 1999 alone, kept accelerating into a peak of 5,048.62 on March 10, 2000, and then gave back 78 percent of its value over the next two and a half years.
+
+![A line through four dated points: the Nasdaq Composite at the end of 1998 and 1999, its March 2000 peak, and its 2002 trough, rising ever more steeply and then collapsing.](/images/charts/realdata-2-nasdaq-dotcom.png)
+
+*The dot-com bubble in the Nasdaq Composite, from a few verified closes. The climb steepens toward the peak, the mark of faster-than-exponential growth, and the fall gives back years of gains.*
+
 The log-scale panel on the right is the quick test. Steady compounding is a straight line there. A bubble is not. It keeps bending upward, because the rate keeps rising, and that upward bend is the fingerprint of the positive feedback that cannot last.
 
 ## II. The wobble that gives it away
@@ -64,6 +70,8 @@ I find the picture compelling and I would not trade on it, and those two things 
 
 The honest reading is that Sornette is on strong ground about the mechanism and much weaker ground about the forecast. That a bubble is faster-than-exponential feedback heading for a break is convincing and well evidenced. That you can read the date of the break off the wobbles is far shakier. The critical time the model returns is not a date but a wide, fuzzy probability, and Sornette himself frames the crash as a random event whose odds rise as you approach. The fits look gorgeous after the fact. The live, pre-registered record is thinner and contested, and it suffers the usual selection problem, where the hits get remembered and the misses get explained. A bubble can also deflate without a crash, sliding back down instead of snapping, so the singularity is a hazard that can be avoided, not a destiny.
 
+Sornette's group did put this on the record rather than only claiming hits afterward. In 2009 they ran what they called the Financial Bubble Experiment, posting sealed forecasts in advance and revealing them only later so the calls could not be quietly edited. One flagged the Shanghai Composite as a faster-than-exponential bubble and named a crash window of July 17 to 27, 2009. The index stalled through late July and fell about 20 percent over the first half of August, late and imperfect but close enough to be striking. They have pointed to similar advance reads on the 2008 oil spike and the mid-2000s US housing peak. The hits are real, the misses are too, and telling them apart ahead of time is exactly what the pre-registration was built to force.
+
 None of that kills the idea. It just sets the right expectation. The signature is real. Whether the signature is tradeable is a different and much harder claim, and Sornette is on much firmer footing for the first than the second.
 
 ## V. What it is good for
@@ -84,3 +92,7 @@ The bubble-as-critical-point model:
 Dragon kings versus black swans:
 
 - Sornette, D., and Ouillon, G. (2012). [*Dragon-Kings: Mechanisms, Statistical Methods and Empirical Evidence*](https://arxiv.org/abs/1205.1002). The European Physical Journal Special Topics, 205.
+
+The pre-registered Shanghai forecast:
+
+- Jiang, Z.-Q., Zhou, W.-X., Sornette, D., Woodard, R., Bastiaensen, K., and Cauwels, P. (2009). [*The Chinese Equity Bubble: Ready to Burst*](https://arxiv.org/abs/0907.1827). arXiv:0907.1827.

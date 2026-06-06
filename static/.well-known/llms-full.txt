@@ -8,7 +8,7 @@ scope: full text export for articles, series episodes, talks, about, keywords, a
 
 ## Articles
 
-### Formal Verification Moves Trust — It Doesn't Remove It
+### A Proof Is Only as Good as Its Spec
 
 *Published: 2026-06-06*
 
@@ -20,7 +20,7 @@ I want Ethereum to have more formal verification, not less. That's why I'm writi
 
 <!-- more -->
 
-There's a reliable way to discredit the whole formal-methods effort, and it's to oversell it. Let "formally verified" start to mean "safe," and the first time a verified contract gets drained, everyone walks away with the wrong lesson at the worst possible moment. I'd like to head that off, because the tool is genuinely one of the best we have. It just deserves a sharper claim than the one it usually travels under. The people building Lean models of the protocol are doing some of the most valuable work in the ecosystem, and I want to strengthen the claim their work supports, not chip at it. So take it as given throughout that the team is competent and the methods are mature. The gaps I'm about to point at aren't rookie mistakes. They're what's left after a good team has done everything right.
+There's a reliable way to discredit the whole formal-methods effort, and it's to oversell it. Let "formally verified" start to mean "safe," and the first time something wearing that label fails in production, everyone walks away with the wrong lesson at the worst possible moment. And the label is going on far more than smart contracts now: ZK proving circuits, consensus clients, the virtual machine itself. I'd like to head that off, because the tool is genuinely one of the best we have. It just deserves a sharper claim than the one it usually travels under. The people building Lean models of the protocol are doing some of the most valuable work in the ecosystem, and I want to strengthen the claim their work supports, not chip at it. So take it as given throughout that the team is competent and the methods are mature. The gaps I'm about to point at aren't rookie mistakes. They're what's left after a good team has done everything right.
 
 Here's the claim I'll defend:
 
@@ -40,7 +40,7 @@ I'm not claiming any of this is new. Each of the four gaps is well understood in
 
 The gaps only mean something measured against the power, so start with the power. This is the thing a proof does that no test suite can. Model the machine word, state the property you care about, and the kind of overflow that wrecks a naïve model (the one in "a proof is about a model," below) stops being a risk and becomes impossible:
 
-```haskell
+```lean4
 def checkedAdd (a b : UInt8) : Option UInt8 :=
   if a.toNat + b.toNat < 256 then some (a + b) else none
 
@@ -55,7 +55,7 @@ theorem checkedAdd_never_wraps (a b r : UInt8) (h : checkedAdd a b = some r) :
 
 The quantifier is doing all the work. That `∀ a b` covers all 256 × 256 inputs here, and all 2²⁵⁶ × 2²⁵⁶ at full width, and the proof settles every one of them at once. A fuzzer can only sample that space. The exact bug we'll hit below, a balance dropping when you deposit into it, is now unreachable, and provably so:
 
-```haskell
+```lean4
 theorem checkedAdd_never_loses (a b r : UInt8) (h : checkedAdd a b = some r) :
     a ≤ r := by
   have := checkedAdd_never_wraps a b r h
@@ -68,7 +68,7 @@ That's not a small thing. A whole class of bug, gone across every possible input
 
 Start with the simplest version. We say what it means to sort, "the output is sorted," and prove an implementation meets it:
 
-```haskell
+```lean4
 inductive Sorted : List Nat → Prop
   | nil  : Sorted []
   | one  : ∀ a, Sorted [a]
@@ -84,7 +84,7 @@ theorem sortBad_correct : IsSortingSpec sortBad := by
 
 `sortBad` discards your input and returns the empty list. The empty list is sorted, so the proof goes through. What's missing is the requirement that the output be a permutation of the input, and since nobody wrote that down, nothing rules out the cheat. At this size the gap is obvious. The trouble is that the same kind of gap doesn't get any more visible as the system grows. Here it is in a transfer:
 
-```haskell
+```lean4
 def TransferSpec (f : Nat → State → State) : Prop :=
   ∀ amt s, amt ≤ s.alice →
     (f amt s).bob = s.bob + amt ∧ (f amt s).alice = s.alice - amt
@@ -100,7 +100,7 @@ theorem transferEvil_correct : TransferSpec transferEvil := by
 
 To be fair, the stronger property catches the cheat at once:
 
-```haskell
+```lean4
 def CompleteTransferSpec (f : Nat → State → State) : Prop :=
   ∀ amt s, amt ≤ s.alice →
     (f amt s).bob = s.bob + amt ∧
@@ -121,7 +121,7 @@ This is the sharpest of the four, because a better spec won't fix it. The proper
 
 Take an invariant nobody would argue with: depositing into your account never lowers your balance. Over the natural numbers it's a theorem:
 
-```haskell
+```lean4
 def depositℕ (balance amount : Nat) : Nat := balance + amount
 
 theorem deposit_never_loses_funds_ℕ (balance amount : Nat) :
@@ -131,7 +131,7 @@ theorem deposit_never_loses_funds_ℕ (balance amount : Nat) :
 
 The machine you deploy to doesn't have natural numbers. It has fixed-width words, and they wrap around. The same statement, word for word, is now false, and you can prove it false:
 
-```haskell
+```lean4
 def depositWord (balance amount : UInt8) : UInt8 := balance + amount
 
 theorem deposit_CAN_lose_funds_word :
@@ -156,7 +156,7 @@ A proof is only as sound as the kernel, the axioms in scope, and any shortcuts y
 
 You can't verify anything that uses cryptography without assuming properties you can't prove. That's normal and correct:
 
-```haskell
+```lean4
 axiom Hash : Nat → Nat
 axiom hash_collision_resistant : ∀ a b, Hash a = Hash b → a = b
 
@@ -166,7 +166,7 @@ theorem ids_are_unique (a b : Nat) (h : Hash a = Hash b) : a = b :=
 
 Now a false axiom, except it doesn't look false. Over the integers or the reals, `a * b / b = a` is just true, and anyone who learned algebra there will nod it through. Over a fixed-width word it's false, because the multiplication overflows:
 
-```haskell
+```lean4
 axiom mul_div_cancel : ∀ (a b : UInt8), b ≠ 0 → a * b / b = a
 
 theorem fee_recoverable (price qty : UInt8) (h : qty ≠ 0) :
@@ -176,7 +176,7 @@ theorem fee_recoverable (price qty : UInt8) (h : qty ≠ 0) :
 
 Lean accepts the axiom, and the plausible "the fee is always recoverable" theorem sitting on top of it. It will also prove the axiom false, using nothing but its own standard logic, with no help from the bogus assumption:
 
-```haskell
+```lean4
 theorem mul_div_cancel_is_false : ¬ ∀ (a b : UInt8), b ≠ 0 → a * b / b = a := by
   intro h
   exact absurd (h 200 2 (by decide)) (by decide)   -- 200*2 = 144 (mod 256); 144/2 = 72 ≠ 200
@@ -184,7 +184,7 @@ theorem mul_div_cancel_is_false : ¬ ∀ (a b : UInt8), b ≠ 0 → a * b / b = 
 
 So the kernel accepted the axiom and a refutation of that same axiom, side by side, without a word of complaint. It checked the proofs. It never formed an opinion about whether the axiom was true. And that's the realistic danger, not some flagrant `0 = 7` that review would catch on the first pass. It's an axiom that quietly imports intuition from the wrong number system, or describes the environment, a memory model, a cost or timing assumption, and gets it *almost* right. From inside the proof it's indistinguishable from one that's exactly right, and it gets easier to miss as the spec grows. A third hole is quieter still: a proof left unfinished and shipped green.
 
-```haskell
+```lean4
 theorem solvency_preserved
     (assets liabilities : Nat) (h : liabilities ≤ assets) :
     liabilities ≤ assets + 1 := by
@@ -193,7 +193,7 @@ theorem solvency_preserved
 
 Lean doesn't lie about that one either. It prints a warning and records `sorryAx`. Whether the warning fails your build is a CI policy decision, not a fact about the proof. "The pipeline is green" can quietly mean "the proof checks, and CI was configured not to reject the thing that would have caught this." The only check that tells the three apart is to ask what each theorem actually rests on:
 
-```haskell
+```lean4
 #print axioms ids_are_unique
 -- [Hash, hash_collision_resistant]  ← necessary; must be reviewed by humans
 #print axioms fee_recoverable
@@ -210,7 +210,7 @@ Lean doesn't lie about that one either. It prints a warning and records `sorryAx
 
 This is the deepest case, and the one that should worry the program most, because the proof is real and the spec looks perfectly reasonable. Take a withdrawal, broken into its two real effects: paying the user, which in a live system is the external call that hands control to a possibly hostile caller, and updating the internal record.
 
-```haskell
+```lean4
 def pay   (amt : Nat) (w : World) : World := { w with pocketed := w.pocketed + amt }
 def debit (amt : Nat) (w : World) : World := { w with recorded := w.recorded - amt }
 
@@ -220,7 +220,7 @@ def WithdrawSpec (before after : World) : Prop :=
 
 The spec reads: after withdrawing the full balance, the user has pocketed that balance and is owed nothing. Reasonable enough. Now two implementations, one that pays before it debits and one that debits before it pays:
 
-```haskell
+```lean4
 def withdrawUnsafe (w : World) : World := let amt := w.recorded; debit amt (pay amt w)
 def withdrawSafe   (w : World) : World := let amt := w.recorded; pay amt (debit amt w)
 
@@ -233,7 +233,7 @@ theorem safe_meets_spec (w : World) : WithdrawSpec w (withdrawSafe w) := by
 
 Both satisfy the spec. The verifier is equally happy with either, and "verified" tells you nothing about which one you'd rather deploy. Run them under reentrancy, though, where the attacker re-enters during `pay`, before the record is updated, and they come apart. The property that separates them is the one nobody wrote down:
 
-```haskell
+```lean4
 -- The attacker re-enters during `pay`, before the record is updated.
 def unsafeUnderReentrancy (w : World) : World :=          -- trace: pay; pay; debit; debit
   let amt := w.recorded                                  -- both calls see the same balance
@@ -5044,6 +5044,8 @@ Sornette's critical time is estimated by fitting a shape to a price run. Bouchau
 
 There is a worthy opponent here, and it is not Sornette. It is Paul Embrechts, the dean of extreme value theory, whose whole discipline is the rigorous estimation of tails: fit the right curve to the exceedances, estimate the tail index, extrapolate past your largest data point in a principled way. To Embrechts, the tail is hard but tractable, and Taleb's pessimism throws away a working toolkit. Taleb's reply is that extreme value theory relocates the problem rather than solving it: now you must estimate the tail index from the few points in the tail, and that estimate is itself unstable and threshold-dependent, which is the errors-on-errors problem wearing a lab coat. That argument is unresolved, and probably unresolvable, because settling it would take exactly the abundant tail data whose absence is the whole point.
 
+Long-Term Capital Management is the monument to all this. The fund was run by some of the most capable people in the field, including Myron Scholes and Robert Merton, who had just shared the 1997 Nobel for the mathematics of options. Its models were calibrated on years of data in which the trades it favored had reliably converged. In 1998, after Russia defaulted on its debt, they stopped converging all at once. The fund lost more than half its capital in a matter of weeks, and the Federal Reserve had to organize a 3.6 billion dollar rescue by fourteen banks to keep the unwinding from dragging the system down with it. The models were not sloppy. They were fit to a past that did not contain the event that killed them, which is the preasymptotic trap with a body count.
+
 ## IV. So what do you actually do
 
 The lesson is not despair. Taleb is no nihilist, and neither is this series: you do not need to measure the edge precisely to act well near it.
@@ -5065,6 +5067,10 @@ Errors on errors and the forecasting paradox:
 
 - Taleb, N. N., and Cirillo, P. (2019). [*Branching Epistemic Uncertainty and Thickness of Tails*](https://arxiv.org/abs/1912.00277). arXiv:1912.00277.
 - Taleb, N. N., and Cirillo, P. (2025). [*The Regress of Uncertainty and the Forecasting Paradox*](https://doi.org/10.3390/risks13120247). Risks, 13(12).
+
+When a fitted model met its tail:
+
+- Federal Reserve History. [*Near Failure of Long-Term Capital Management*](https://www.federalreservehistory.org/essays/ltcm-near-failure).
 
 ---
 
@@ -5201,7 +5207,7 @@ Notice that the two groups disagree about the trend and agree about the headline
 
 This is the measurement under everything the earlier essays asserted. When the first essay said markets sit near a critical point, this is the evidence: a branching ratio next to one is criticality, written in trade data. When the second said markets are sandpiles that self-organize to the edge, this is the slope, measured. When the third described bubbles as runaway feedback, this is the feedback, quantified.
 
-It also explains the strangest market events of all, the flash crashes, where prices collapse and recover in minutes with no news whatsoever. In a system running at a branching ratio near one, you do not need news. A small, ordinary sell order lands in a market primed to amplify it, each execution triggering the next, and the chain runs away for a few minutes before it burns out. That is an avalanche in a market that had loaded itself to the brink, and it is exactly what the Hawkes picture predicts.
+It also explains the strangest market events of all, the flash crashes, where prices collapse and recover in minutes with no news to speak of. May 6, 2010 is the cleanest case. By the SEC and CFTC's joint account, a single fund began selling 75,000 E-mini S&P 500 futures contracts, about 4.1 billion dollars worth, through an algorithm instructed to keep pace with 9 percent of trading volume and to ignore price and time. In a market primed to amplify, each execution triggered the next, the Dow fell roughly 998 points, about 9 percent, in minutes, and then recovered most of it within the half hour. No news arrived to justify any of it. That is an avalanche in a market loaded to the brink, the Hawkes picture playing out in real time: one ordinary sell program whose descendants ran away.
 
 ## V. The catch, which is the next two essays
 
@@ -5222,6 +5228,10 @@ Measuring how reflexive markets are:
 
 - Filimonov, V., and Sornette, D. (2012). [*Quantifying Reflexivity in Financial Markets: Toward a Prediction of Flash Crashes*](https://arxiv.org/abs/1201.3572). Physical Review E, 85.
 - Hardiman, S. J., Bercot, N., and Bouchaud, J.-P. (2013). [*Critical Reflexivity in Financial Markets: a Hawkes Process Analysis*](https://arxiv.org/abs/1302.1405). European Physical Journal B, 86.
+
+The 2010 Flash Crash:
+
+- U.S. SEC and CFTC (2010). [*Findings Regarding the Market Events of May 6, 2010*](https://www.sec.gov/files/marketevents-report.pdf).
 
 ---
 
@@ -5250,6 +5260,12 @@ A bubble is something else. In a bubble the growth rate itself grows. Prices ris
 ![Two panels. Left, on an ordinary scale, an exponential curve and a faster-than-exponential curve start together; the faster one bends upward and shoots toward a vertical wall at a fixed time. Right, on a log scale, the exponential is a straight line while the faster-than-exponential one still curves upward.](/images/charts/fte-1-superexponential.png)
 
 *Exponential growth has a constant rate, so on a log scale it is a straight line. Faster-than-exponential growth keeps curving up even on a log scale, and it runs into a wall at a finite time. That wall is the danger.*
+
+You can see that shape in any real bubble. The Nasdaq Composite more than doubled in 1999 alone, kept accelerating into a peak of 5,048.62 on March 10, 2000, and then gave back 78 percent of its value over the next two and a half years.
+
+![A line through four dated points: the Nasdaq Composite at the end of 1998 and 1999, its March 2000 peak, and its 2002 trough, rising ever more steeply and then collapsing.](/images/charts/realdata-2-nasdaq-dotcom.png)
+
+*The dot-com bubble in the Nasdaq Composite, from a few verified closes. The climb steepens toward the peak, the mark of faster-than-exponential growth, and the fall gives back years of gains.*
 
 The log-scale panel on the right is the quick test. Steady compounding is a straight line there. A bubble is not. It keeps bending upward, because the rate keeps rising, and that upward bend is the fingerprint of the positive feedback that cannot last.
 
@@ -5283,6 +5299,8 @@ I find the picture compelling and I would not trade on it, and those two things 
 
 The honest reading is that Sornette is on strong ground about the mechanism and much weaker ground about the forecast. That a bubble is faster-than-exponential feedback heading for a break is convincing and well evidenced. That you can read the date of the break off the wobbles is far shakier. The critical time the model returns is not a date but a wide, fuzzy probability, and Sornette himself frames the crash as a random event whose odds rise as you approach. The fits look gorgeous after the fact. The live, pre-registered record is thinner and contested, and it suffers the usual selection problem, where the hits get remembered and the misses get explained. A bubble can also deflate without a crash, sliding back down instead of snapping, so the singularity is a hazard that can be avoided, not a destiny.
 
+Sornette's group did put this on the record rather than only claiming hits afterward. In 2009 they ran what they called the Financial Bubble Experiment, posting sealed forecasts in advance and revealing them only later so the calls could not be quietly edited. One flagged the Shanghai Composite as a faster-than-exponential bubble and named a crash window of July 17 to 27, 2009. The index stalled through late July and fell about 20 percent over the first half of August, late and imperfect but close enough to be striking. They have pointed to similar advance reads on the 2008 oil spike and the mid-2000s US housing peak. The hits are real, the misses are too, and telling them apart ahead of time is exactly what the pre-registration was built to force.
+
 None of that kills the idea. It just sets the right expectation. The signature is real. Whether the signature is tradeable is a different and much harder claim, and Sornette is on much firmer footing for the first than the second.
 
 ## V. What it is good for
@@ -5303,6 +5321,10 @@ The bubble-as-critical-point model:
 Dragon kings versus black swans:
 
 - Sornette, D., and Ouillon, G. (2012). [*Dragon-Kings: Mechanisms, Statistical Methods and Empirical Evidence*](https://arxiv.org/abs/1205.1002). The European Physical Journal Special Topics, 205.
+
+The pre-registered Shanghai forecast:
+
+- Jiang, Z.-Q., Zhou, W.-X., Sornette, D., Woodard, R., Bastiaensen, K., and Cauwels, P. (2009). [*The Chinese Equity Bubble: Ready to Burst*](https://arxiv.org/abs/0907.1827). arXiv:0907.1827.
 
 ---
 
@@ -5370,6 +5392,8 @@ Bak's claim was bigger than sand. The same signature, events of every size with 
 
 The mapping to finance is concrete, not poetic. The grains are risk piling up: leverage taken on, positions crowding into the same trades, stop-loss orders stacked at similar prices, promises to deliver that quietly depend on everyone else delivering. The slow drive is an ordinary calm market, where risk accumulates precisely because nothing has gone wrong lately. The toppling is forced selling: a margin call, a triggered stop, a fund that has to liquidate, which pushes the price down, which trips the next stop, which pushes the price again. One sale sets off the next, exactly like one toppling cell spilling into its neighbors.
 
+October 19, 1987 is the textbook case. By then a product called portfolio insurance covered something like 80 billion dollars of holdings, all following the same mechanical rule: when prices fall, sell index futures to hedge. Because everyone ran the same rule, the early decline that Monday told all of them to sell at once, the selling drove prices lower, the lower prices told the programs to sell still more, and the loop fed itself. The Brady Commission that investigated the crash found the ten largest sellers accounted for half of all non-market-maker volume in the futures that day. The Dow fell 22.6 percent in a single session, the worst day in its history, with no news anywhere near large enough to explain it. A pile loaded with identical automatic selling rules, and one ordinary down day to start the slide.
+
 And the output is the power law. The distribution of market moves is not a bell curve. The big moves are far too common for that, and they fall on roughly a straight line on a log-log plot, the same shape as the sandpile and the earthquakes. Gabaix and colleagues, sifting tens of millions of trades, found the tail of large price moves following close to an inverse-cube power law, steady across markets and decades. The fat tails from the last essay are the avalanche distribution of a market that has loaded itself to the edge. This is the mechanism under the measurement we ended on last time. Bouchaud's finding that markets sit close to criticality is exactly what a self-organizing system does.
 
 ## VII. Efficiency is the road to the edge
@@ -5406,6 +5430,10 @@ Power laws in nature and markets:
 Self-organized criticality in finance, and the efficiency tradeoff:
 
 - Bouchaud, J.-P. (2024). [*The Self-Organized Criticality Paradigm in Economics and Finance*](https://arxiv.org/abs/2407.10284). arXiv:2407.10284.
+
+The 1987 cascade:
+
+- Federal Reserve History. [*Stock Market Crash of 1987*](https://www.federalreservehistory.org/essays/stock-market-crash-of-1987).
 
 ---
 
@@ -5540,6 +5568,12 @@ Run the model as a real crowd of traders instead of a single average, keep it ne
 *A simulated crowd of traders copying each other near the edge (left), and the spread of its daily moves (right). The big swings come from inside, with no big news to blame, and the extreme moves are far more common than a bell curve would ever allow.*
 
 This is the part I care about most. Fat tails fall out of the model on their own. A crowd of ordinary people copying their neighbors, with nothing fat-tailed going in anywhere, manufactures fat tails from the inside. The leptokurtic, heavy shape of real market returns is simply what a near-critical crowd looks like from the outside.
+
+And those tails are not a rounding error. Fit a bell curve to the S&P 500's ordinary day-to-day movement, of about one percent, and then ask it about the real crashes.
+
+![A bell curve on a log scale, calibrated to a one percent daily move. Black Monday 1987 at minus 20.47 percent sits far out in the tail where the curve has effectively reached zero, and the worst days of 2008 and 2020 sit in a band around minus 9 to minus 12 percent.](/images/charts/realdata-1-crashes-vs-gaussian.png)
+
+*Black Monday was a move of about twenty standard deviations. A bell curve says a day that bad should wait far longer than the universe has existed. It happened anyway, and the worst days of 2008 and 2020 sit almost as far out. The model that calls these impossible is the one mainstream finance still runs on.*
 
 ## IX. Why the calm is the dangerous part
 
@@ -5803,6 +5837,10 @@ Here is the simplest possible example. Suppose your wealth factor is either $1.5
 
 So the average outcome looks flat, but the expected log-growth is negative. Under repeated exposure to the same kind of multiplicative gamble, that means long-run compound growth is negative even though the arithmetic average looks harmless. That is Jensen's inequality in action.
 
+![A concave logarithm curve with the points for a 50% loss and a 50% gain marked, the straight chord between them, and a vertical arrow showing the gap between the log of the average wealth factor and the average of the logs](/images/articles/jensen-concavity.svg)
+
+*The whole effect in one picture. Mark the two outcomes on the curve, ×0.5 and ×1.5, and draw the straight line between them. Averaging first and then taking the log lands on the curve at $\ln(1.0)=0$ (green). Taking the log first and then averaging lands on the chord, below it, at about $-0.14$ (red). Because the logarithm bends down, the second is always lower. That vertical gap is the cost of variance.*
+
 To see this more viscerally, start with \$100:
 - After a 50% gain: $\$100 \times 1.5 = \$150$
 - After a 50% loss: $\$150 \times 0.5 = \$75$
@@ -5817,6 +5855,10 @@ This asymmetry generalizes. A drawdown and the gain required to recover from it 
 - Lose 80%, need +400% to break even
 
 That convex recovery schedule is another way of seeing the same geometry. Losses damage the base that future growth must compound from.
+
+![A convex curve of the percentage gain required to break even against the size of the loss, rising far above the symmetric gain-equals-loss reference line and curving sharply upward past a 50% loss](/images/articles/jensen-recovery.svg)
+
+*The gain needed to break even, plotted against the loss. If recovery were symmetric it would track the dashed line. Instead it curves away: a 10% loss needs 11%, a 50% loss needs 100%, an 80% loss needs 400%. The deeper the hole, the more disproportionate the climb out, which is the same concavity seen from the other side.*
 
 Apply this to log-wealth:
 
@@ -5993,6 +6035,10 @@ It is worth being precise about what is doing the work here, because two facts a
 **The growth engine.** The first leg is full exposure to the market: 100% SPY. This is the part that compounds. Left alone it also carries the full left tail, and as the previous sections showed, the left tail is what does disproportionate damage to long-run growth. The growth engine supplies market exposure and most of the arithmetic return; by itself it does nothing about the variance drag and ruin risk that concavity imposes.
 
 **The convex overlay.** The second leg is a small allocation to deep out-of-the-money puts. Most of the time they expire worthless. In a crash they pay many multiples of premium. Their job is to truncate the left tail, removing the states that compounding punishes most; adding return on average is not the point. This is the leg that addresses the geometry the rest of the article is about.
+
+![Payoff diagram against market return: SPY alone is a straight diagonal line; the deep out-of-the-money put is flat at a small loss until the market falls past the strike and then rises steeply; the combined overlay tracks SPY minus the premium on the upside and flattens into a floor on the deep downside](/images/articles/jensen-payoff.svg)
+
+*The two legs and their sum. SPY alone (blue) is pure linear exposure: it carries the full left tail. The deep OTM put (red) costs a small premium most of the time and pays off only in a crash. Add them and you get the overlay (green): it keeps the upside, minus the premium, but its left tail is floored. The growth engine compounds; the convex overlay removes the states that do the most damage to that compounding.*
 
 Rather than simply buying disaster insurance in the conventional sense, Spitznagel takes the full chain, compounding, concavity, variance drag, fat tails, and non-ergodicity, and turns it into a specific capital-allocation rule. That is why he is central to this argument rather than an optional practitioner example. Many investors understand the words "fat tails" and still build portfolios as though crashes are just unpleasant drawdowns around a stable mean. Spitznagel's contribution is to force the implication all the way through: if the left tail dominates long-run outcomes, then convexity belongs inside the core architecture of the portfolio rather than bolted on as a cosmetic add-on.
 
@@ -9073,7 +9119,7 @@ URL: https://federicocarrone.com/about/
 
 ### ethereum
 
-- [Formal Verification Moves Trust — It Doesn't Remove It](https://federicocarrone.com/articles/formal-verification-moves-trust/): Article
+- [A Proof Is Only as Good as Its Spec](https://federicocarrone.com/articles/formal-verification-moves-trust/): Article
 - [Crypto doctrine](https://federicocarrone.com/articles/crypto-doctrine/): Article
 - [The new financial backend of the world](https://federicocarrone.com/series/ethereum/the-new-financial-backend-of-the-world/): Series (Ethereum)
 - [The missing institution of the Internet](https://federicocarrone.com/series/ethereum/the-missing-institution-of-the-internet/): Series (Ethereum)
@@ -9121,7 +9167,7 @@ URL: https://federicocarrone.com/about/
 
 ### formal verification
 
-- [Formal Verification Moves Trust — It Doesn't Remove It](https://federicocarrone.com/articles/formal-verification-moves-trust/): Article
+- [A Proof Is Only as Good as Its Spec](https://federicocarrone.com/articles/formal-verification-moves-trust/): Article
 - [Can I prove Concrete programs in Lean?](https://federicocarrone.com/series/concrete/proving-systems-code-in-lean/): Series (Concrete)
 - [Writing Your First Proofs in Lean](https://federicocarrone.com/series/theorem-proving/lean-tutorial/): Series (Theorem Proving)
 - [Programming a Mini-Lean in Julia's Type System](https://federicocarrone.com/series/theorem-proving/mini-lean/): Series (Theorem Proving)
@@ -9210,7 +9256,7 @@ URL: https://federicocarrone.com/about/
 
 ### lean
 
-- [Formal Verification Moves Trust — It Doesn't Remove It](https://federicocarrone.com/articles/formal-verification-moves-trust/): Article
+- [A Proof Is Only as Good as Its Spec](https://federicocarrone.com/articles/formal-verification-moves-trust/): Article
 - [Can I prove Concrete programs in Lean?](https://federicocarrone.com/series/concrete/proving-systems-code-in-lean/): Series (Concrete)
 - [The Rust Effects Debate and Concrete's Case for a Smaller Language](https://federicocarrone.com/series/concrete/rusts-grand-vision-and-concretes-answer/): Series (Concrete)
 - [Why Concrete Exists](https://federicocarrone.com/series/concrete/the-concrete-programming-language-systems-programming-for-formal-reasoning/): Series (Concrete)
@@ -9332,7 +9378,7 @@ URL: https://federicocarrone.com/about/
 
 ### programming languages
 
-- [Formal Verification Moves Trust — It Doesn't Remove It](https://federicocarrone.com/articles/formal-verification-moves-trust/): Article
+- [A Proof Is Only as Good as Its Spec](https://federicocarrone.com/articles/formal-verification-moves-trust/): Article
 - [Fede's Guide to Type Systems: From Generics to Dependent Types](https://federicocarrone.com/articles/type-systems/): Article
 
 ### programming-languages

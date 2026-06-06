@@ -62,7 +62,7 @@ Notice that the two groups disagree about the trend and agree about the headline
 
 This is the measurement under everything the earlier essays asserted. When the first essay said markets sit near a critical point, this is the evidence: a branching ratio next to one is criticality, written in trade data. When the second said markets are sandpiles that self-organize to the edge, this is the slope, measured. When the third described bubbles as runaway feedback, this is the feedback, quantified.
 
-It also explains the strangest market events of all, the flash crashes, where prices collapse and recover in minutes with no news whatsoever. In a system running at a branching ratio near one, you do not need news. A small, ordinary sell order lands in a market primed to amplify it, each execution triggering the next, and the chain runs away for a few minutes before it burns out. That is an avalanche in a market that had loaded itself to the brink, and it is exactly what the Hawkes picture predicts.
+It also explains the strangest market events of all, the flash crashes, where prices collapse and recover in minutes with no news to speak of. May 6, 2010 is the cleanest case. By the SEC and CFTC's joint account, a single fund began selling 75,000 E-mini S&P 500 futures contracts, about 4.1 billion dollars worth, through an algorithm instructed to keep pace with 9 percent of trading volume and to ignore price and time. In a market primed to amplify, each execution triggered the next, the Dow fell roughly 998 points, about 9 percent, in minutes, and then recovered most of it within the half hour. No news arrived to justify any of it. That is an avalanche in a market loaded to the brink, the Hawkes picture playing out in real time: one ordinary sell program whose descendants ran away.
 
 ## V. The catch, which is the next two essays
 
@@ -83,3 +83,7 @@ Measuring how reflexive markets are:
 
 - Filimonov, V., and Sornette, D. (2012). [*Quantifying Reflexivity in Financial Markets: Toward a Prediction of Flash Crashes*](https://arxiv.org/abs/1201.3572). Physical Review E, 85.
 - Hardiman, S. J., Bercot, N., and Bouchaud, J.-P. (2013). [*Critical Reflexivity in Financial Markets: a Hawkes Process Analysis*](https://arxiv.org/abs/1302.1405). European Physical Journal B, 86.
+
+The 2010 Flash Crash:
+
+- U.S. SEC and CFTC (2010). [*Findings Regarding the Market Events of May 6, 2010*](https://www.sec.gov/files/marketevents-report.pdf).
