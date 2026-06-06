@@ -1179,7 +1179,7 @@ URL: https://federicocarrone.com/series/leptokurtic/
 
 *Published: 2026-03-01*
 
-> Logarithms, Kelly, ergodicity, and tail risk all reduce to the same fact: wealth compounds multiplicatively, the logarithm is concave, and that is Jensen's inequality.
+> Logarithms, Kelly, ergodicity, and tail risk meet at the same geometry: wealth compounds multiplicatively, the logarithm is concave, and Jensen's inequality measures the cost of variability.
 
 URL: https://federicocarrone.com/series/leptokurtic/at-the-core-of-finance-lies-geometry-in-the-end-its-all-jensens-inequality/
 
@@ -1340,7 +1340,7 @@ $$f^* = \frac{\mu - r}{\sigma^2}$$
 
 **Notice what appears in the denominator: variance.** Kelly's formula explicitly shows that optimal position size depends on the ratio of edge to variance. A strategy with twice the edge but twice the variance gets the same allocation as the original. Variance is not just a measure of "risk." It is a direct divisor of optimal exposure.
 
-Kelly betting grows wealth faster than any other strategy in the long run. It dominates all other fixed-fraction strategies with probability approaching 1 as time goes to infinity.
+Under the usual favorable-bet assumptions, Kelly betting grows wealth faster than any other fixed-fraction strategy in the long run, dominating the alternatives with probability approaching 1 as time goes to infinity.
 
 Edward O. Thorp was the person who carried this from theory into practice. He used Kelly-style reasoning first in blackjack and then in markets, showing that log-optimal sizing was not just an elegant theorem. It was a workable decision rule under uncertainty.
 
@@ -1370,7 +1370,7 @@ A process is ergodic if the time average equals the ensemble average. In ergodic
 
 This is where the distinction between **ensemble optimality** and **pathwise optimality** becomes decisive. A strategy can look optimal when you average across many parallel worlds, yet still be disastrous for one person living through one realized sequence of outcomes.
 
-Peters' insight, sharpened in related work with Adamou, is that economists since Bernoulli (1738) have maximized expected *utility*, an ensemble average across parallel states of the world. But individual investors experience *time* averages. They cannot access parallel universes where they both survived and went bankrupt.
+In the Peters-Adamou framing, standard expected-utility theory evaluates choices across possible states of the world, while individual investors experience one path through time. They cannot access parallel universes where they both survived and went bankrupt.
 
 Adamou's contribution matters here because the joint Peters-Adamou work did not just restate the ergodicity objection in abstract terms. It used specific paradoxes, especially the St. Petersburg paradox, to show how changing the time resolution of the problem changes what counts as a rational decision. That made the time-average interpretation concrete rather than merely philosophical.
 
@@ -1432,7 +1432,7 @@ Economist Hyman Minsky belongs in this picture too. His core idea was that stabi
 
 [Spitznagel's tail hedge, 100% SPY plus deep OTM puts](/series/leptokurtic/the-tail-hedge-debate-spitznagel-is-right/), is where the abstract logic becomes a concrete portfolio. It is best understood as two legs that do different jobs.
 
-**The growth engine.** The first leg is full exposure to the market: 100% SPY. This is the part that compounds. Left alone it also carries the full left tail, and as the previous sections showed, the left tail is what does disproportionate damage to long-run growth. The growth engine maximizes arithmetic return; by itself it does nothing about the variance drag and ruin risk that concavity imposes.
+**The growth engine.** The first leg is full exposure to the market: 100% SPY. This is the part that compounds. Left alone it also carries the full left tail, and as the previous sections showed, the left tail is what does disproportionate damage to long-run growth. The growth engine supplies market exposure and most of the arithmetic return; by itself it does nothing about the variance drag and ruin risk that concavity imposes.
 
 **The convex overlay.** The second leg is a small allocation to deep out-of-the-money puts. Most of the time they expire worthless. In a crash they pay many multiples of premium. Their job is not to add return on average. It is to truncate the left tail, removing the states that compounding punishes most. This is the leg that addresses the geometry the rest of the article is about.
 
@@ -1443,14 +1443,14 @@ Even in the simplest second-order approximation, the mechanism is clear. Recall 
 $$G \approx \mu - \frac{\sigma^2}{2}$$
 
 The two legs map onto the two terms. The growth engine supplies $\mu$. The overlay works on the second term:
-- **The cost:** Puts have negative expected return (they expire worthless ~95% of the time). This reduces $\mu$ by the premium paid, say 0.5% annually.
+- **The cost:** Puts have negative expected return, since they usually expire worthless. This reduces $\mu$ by the premium paid, say 0.5% annually.
 - **The benefit:** In a crash, puts can pay off many multiples of premium, truncating the left tail. In a local approximation, that reduces the effective variance term. More importantly, it removes the states that are most destructive to future compounding.
 
 Because the variance drag is quadratic in the local approximation, a modest reduction in tail risk can outweigh a linear premium cost. But that is the conditional part of the claim, and it is worth stating plainly. Jensen and Kelly explain *why* reducing left-tail damage can be worth paying for. They do not guarantee that any particular put is worth its price. The trade works only if convexity is cheap enough relative to the protection it buys, and only if it is implemented with discipline: strike selection, roll mechanics, sizing, and a read on how persistently the market underprices left-tail risk. The mathematics tells you what to look for. It does not promise that the market is currently offering it.
 
 This is also where Taleb and Spitznagel meet. Taleb supplies the philosophical and statistical doctrine: avoid ruin, respect discontinuities, seek convexity. Spitznagel supplies the portfolio expression of that doctrine: keep the growth engine, then add a small convex structure that changes what happens in the worst states. The combination is what makes tail hedging more than a fear trade. It becomes a compounding strategy.
 
-## X. Beyond Equities: Where Convexity is Cheaper
+## X. Beyond Equities: Where Convexity Is Cheaper
 
 The SPY put strategy works, but it may not be optimal. The same Jensen-Kelly logic applies wherever there is reliable asymmetry between calm and crisis:
 
@@ -1521,18 +1521,18 @@ The long confusion in economics was treating the ensemble average as if it were 
 
 Tail hedging works because it respects this geometry. It accepts a small, certain reduction in arithmetic return (the put premium) in exchange for protection against the states that do the most damage to compound growth. In a local approximation, that looks like paying to reduce a quadratic variance penalty. In the fuller fat-tailed picture, it is better understood as paying to reduce exposure to ruinous left-tail paths.
 
-The logarithm was invented to help astronomers multiply. Four hundred years later, it reveals why you should buy insurance on your stock portfolio, and why, when returns compound, survival comes before growth.
+The logarithm was invented to help astronomers multiply. Four hundred years later, it reveals why crash insurance can be worth paying for, and why, when returns compound, survival comes before growth.
 
 ## References
 
-- Bernoulli, J. (1685). *Ars Conjectandi* (posthumous, 1713)
 - Bernoulli, D. (1738). "Specimen Theoriae Novae de Mensura Sortis."
-- Jensen, J. L. W. V. (1906). "Sur les fonctions convexes et les inégalités entre les valeurs moyennes." *Acta Mathematica*, 30.
-- Breiman, L. (1961). "Optimal Gambling Systems for Favorable Games."
-- Bouchaud, J. P. (2008). "Economics Needs a Scientific Revolution." *Nature*, 455.
+- Bernoulli, J. (1685). *Ars Conjectandi* (posthumous, 1713)
 - Bouchaud, J. P. & Potters, M. (2003). *Theory of Financial Risk and Derivative Pricing*. Cambridge University Press.
+- Bouchaud, J. P. (2008). "Economics Needs a Scientific Revolution." *Nature*, 455.
+- Breiman, L. (1961). "Optimal Gambling Systems for Favorable Games."
 - Cover, T. M. (1991). "Universal Portfolios." *Mathematical Finance*, 1(1).
 - Fernholz, R. (2002). *Stochastic Portfolio Theory*. Springer.
+- Jensen, J. L. W. V. (1906). "Sur les fonctions convexes et les inégalités entre les valeurs moyennes." *Acta Mathematica*, 30.
 - Kelly, J. L. (1956). "A New Interpretation of Information Rate." *Bell System Technical Journal*, 35(4).
 - Mandelbrot, B. (1963). "The Variation of Certain Speculative Prices." *The Journal of Business*, 36(4).
 - Mandelbrot, B. & Hudson, R. L. (2004). *The (Mis)Behavior of Markets*. Basic Books.
@@ -1540,12 +1540,12 @@ The logarithm was invented to help astronomers multiply. Four hundred years late
 - Minsky, H. P. (1986). *Stabilizing an Unstable Economy*. Yale University Press.
 - Napier, J. (1614). *Mirifici Logarithmorum Canonis Descriptio*
 - Peters, O. & Adamou, A. (2011). "The Time Resolution of the St Petersburg Paradox." *Philosophical Transactions of the Royal Society A*, 369(1956).
-- Sornette, D. (2003). *Why Stock Markets Crash*. Princeton University Press.
-- Sornette, D. (2017). *Why Stock Markets Crash: Critical Events in Complex Financial Systems* (updated edition). Princeton University Press.
-- Peters, O. (2019). "The Ergodicity Problem in Economics." *Nature Physics*, 15.
 - Peters, O. & Gell-Mann, M. (2016). "Evaluating Gambles Using Dynamics." *Chaos*, 26(2).
+- Peters, O. (2019). "The Ergodicity Problem in Economics." *Nature Physics*, 15.
 - Samuelson, P. A. (1969). "Lifetime Portfolio Selection by Dynamic Stochastic Programming."
 - Shannon, C. E. (1948). "A Mathematical Theory of Communication." *Bell System Technical Journal*, 27.
+- Sornette, D. (2003). *Why Stock Markets Crash*. Princeton University Press.
+- Sornette, D. (2017). *Why Stock Markets Crash: Critical Events in Complex Financial Systems* (updated edition). Princeton University Press.
 - Spitznagel, M. (2021). *Safe Haven: Investing for Financial Storms*. Wiley.
 - Taleb, N. N. (2007). *The Black Swan: The Impact of the Highly Improbable*. Random House.
 - Taleb, N. N. (2012). *Antifragile: Things That Gain from Disorder*. Random House.
