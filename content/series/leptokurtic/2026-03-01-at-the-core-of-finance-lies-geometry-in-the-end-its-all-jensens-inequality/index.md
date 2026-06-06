@@ -99,6 +99,10 @@ This asymmetry generalizes. A drawdown and the gain required to recover from it 
 
 That convex recovery schedule is another way of seeing the same geometry. Losses damage the base that future growth must compound from.
 
+![A convex curve of the percentage gain required to break even against the size of the loss, rising far above the symmetric gain-equals-loss reference line and curving sharply upward past a 50% loss](/images/articles/jensen-recovery.svg)
+
+*The gain needed to break even, plotted against the loss. If recovery were symmetric it would track the dashed line. Instead it curves away: a 10% loss needs 11%, a 50% loss needs 100%, an 80% loss needs 400%. The deeper the hole, the more disproportionate the climb out, which is the same concavity seen from the other side.*
+
 Apply this to log-wealth:
 
 $$\mathbb{E}[\ln(1+R)] \leq \ln(1 + \mathbb{E}[R])$$

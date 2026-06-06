@@ -108,8 +108,40 @@ def payoff():
     plt.close(fig)
 
 
+def recovery():
+    loss = np.linspace(0, 90, 500)
+    gain = loss / (100 - loss) * 100
+
+    fig, ax = plt.subplots(figsize=(6.4, 4.3))
+    ax.plot([0, 90], [0, 90], color=GRAY, ls="--", lw=1.3,
+            label="symmetric (gain = loss)")
+    ax.plot(loss, gain, color=RED, lw=2.2, label="gain needed to break even")
+
+    marks = [(10, "−10% → +11%", (10, -10), "left"),
+             (20, "−20% → +25%", (10, 8), "left"),
+             (50, "−50% → +100%", (12, -2), "left"),
+             (80, "−80% → +400%", (-10, -4), "right")]
+    for L, label, off, ha in marks:
+        G = L / (100 - L) * 100
+        ax.scatter([L], [G], color=RED, zorder=5)
+        ax.annotate(label, xy=(L, G), xytext=off, textcoords="offset points",
+                    fontsize=9, ha=ha, color=RED)
+
+    ax.set_xlabel("loss (%)")
+    ax.set_ylabel("gain needed to recover (%)")
+    ax.set_title("The recovery asymmetry is convex")
+    ax.set_xlim(0, 90)
+    ax.set_ylim(0, 440)
+    ax.legend(loc="upper left", frameon=False, fontsize=9)
+    fig.tight_layout()
+    fig.savefig(OUT + "jensen-recovery.svg")
+    plt.close(fig)
+
+
 if __name__ == "__main__":
     concavity()
     payoff()
+    recovery()
     print("wrote", OUT + "jensen-concavity.svg")
     print("wrote", OUT + "jensen-payoff.svg")
+    print("wrote", OUT + "jensen-recovery.svg")
