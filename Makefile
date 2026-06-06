@@ -1,4 +1,4 @@
-.PHONY: all build build-css watch check test test-scripts test-site machine-readable check-python check-js check-site check-generated add-video fetch-posters fetch-backlog-posters fetch-backlog-logos optimize-images lighthouse
+.PHONY: all build build-css watch check test test-scripts test-site machine-readable check-python check-js check-site check-generated add-video fetch-posters fetch-backlog-posters fetch-backlog-logos optimize-images lighthouse figures
 
 NIX_RUN = nix develop --extra-experimental-features 'nix-command flakes' --command
 
@@ -50,6 +50,9 @@ fetch-backlog-logos:
 
 generate-collections:
 	$(NIX_RUN) python3 scripts/generate_collections.py
+
+figures:
+	$(NIX_RUN) python3 scripts/generate_ising_figures.py
 
 lighthouse:
 	$(NIX_RUN) bash -c '\

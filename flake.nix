@@ -10,6 +10,10 @@
     flake-utils.lib.eachDefaultSystem (system:
       let
         pkgs = nixpkgs.legacyPackages.${system};
+        pythonEnv = pkgs.python3.withPackages (ps: with ps; [
+          numpy
+          matplotlib
+        ]);
       in
       {
         devShells.default = pkgs.mkShell {
@@ -17,7 +21,7 @@
             zola
             nodejs_20
             lightningcss
-            python3
+            pythonEnv
             jpegoptim
             oxipng
           ] ++ pkgs.lib.optionals pkgs.stdenv.isLinux [
