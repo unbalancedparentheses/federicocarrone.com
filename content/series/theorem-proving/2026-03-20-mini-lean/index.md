@@ -3,7 +3,7 @@ title = "Programming a Mini-Lean in Julia's Type System"
 slug = "programming-a-mini-lean-in-julias-type-system"
 date = "2026-03-19T12:00:00"
 draft = false
-description = "Guillermo Angeris builds a working theorem prover in 61 lines of Julia. A tiny trusted kernel, six axioms, and the compiler does the rest. This article walks through the full construction."
+description = "Guillermo Angeris builds a working theorem prover in 61 lines of Julia. A tiny trusted kernel, six axioms, and the compiler does the rest. Here is the construction."
 [taxonomies]
 keywords=["theorem proving", "julia", "lean", "curry-howard", "type systems", "formal verification"]
 [extra]

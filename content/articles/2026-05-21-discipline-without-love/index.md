@@ -2,7 +2,7 @@
 title = "Discipline Without Love Optimizes for the Wrong Variable"
 slug = "discipline-without-love"
 date = "2026-05-21"
-description = "On pain, building, capitalism, discipline, and learning that love is not the reward you get after building enough. It is the purpose itself."
+description = "On pain, building, capitalism, discipline, and realizing I had treated love as something that came after the work."
 [taxonomies]
 keywords=["personal", "building", "love", "discipline", "capitalism"]
 [extra]
