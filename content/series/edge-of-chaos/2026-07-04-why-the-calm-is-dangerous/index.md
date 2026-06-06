@@ -14,7 +14,7 @@ header_image_caption = "A shelf cloud advancing over a calm Adriatic beach, July
 header_image_alt = "A long arched shelf cloud rolling in over a beach where a few people still stand on the calm shoreline"
 +++
 
-So far this series has been about why crashes happen and why you cannot read them off their triggers. This essay is about the one practical thing you might still be able to do. A system on its way to a tipping point often gives off warning signs, and the strange part is where they hide. Not in the drama. Not in rising volatility. The danger hides in the calm, and there is a precise, measurable sense in which a quiet system can be the one closest to breaking.
+So far the series has been about why crashes happen and why you cannot read them off their triggers. This one is about the rare practical payoff: the chance of seeing a break coming. A system heading for a tipping point often gives off warning signs, and the odd thing is where they hide. Not in the drama, and not in rising volatility. They hide in the calm, and there is a precise, measurable sense in which the quietest system is the one closest to breaking.
 
 <!-- more -->
 

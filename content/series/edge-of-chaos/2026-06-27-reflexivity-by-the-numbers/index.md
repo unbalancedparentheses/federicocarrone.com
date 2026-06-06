@@ -14,9 +14,9 @@ header_image_caption = "Hurricane Isabel seen from the International Space Stati
 header_image_alt = "The spiral cloud bands and clear central eye of a hurricane seen from orbit, with the curve of Earth on the horizon"
 +++
 
-The last three essays kept making the same claim in different words. Markets react to themselves. Prices move because prices moved. Most big moves have no outside cause. George Soros built a whole investing philosophy on a version of this and called it reflexivity: markets do not just reflect the world, they act on their own reflection, and the reflection feeds back into the world.
+Three essays in, the same idea keeps surfacing in different words: markets react to themselves. Prices move because prices moved, and the big moves arrive with no outside cause. George Soros built a whole investing philosophy on this and gave it a name, reflexivity. Markets, he said, do not just mirror the world, they act on their own reflection, and that reflection feeds back into the world.
 
-It is a good story. The trouble with a good story is that it explains everything and predicts nothing until someone makes it a number. This essay is about the number. How much of what a market does is the market reacting to itself, and how much is it responding to genuine news from outside? You can measure that, and the tool comes from an unlikely place: the study of earthquakes.
+It is a good story, and the trouble with a good story is that it explains everything and predicts nothing until someone turns it into a number. This essay is about the number: how much of what a market does is the market answering itself, and how much is it answering real news from outside. You can actually measure that, and the tool comes from an unlikely place, the study of earthquakes.
 
 <!-- more -->
 

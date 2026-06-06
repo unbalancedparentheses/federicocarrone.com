@@ -14,9 +14,9 @@ header_image_caption = "A large wave breaking at Santa Cruz, California. Photo: 
 header_image_alt = "A surfer dropping into the face of a tall wave as its lip curls over and crashes into white spray"
 +++
 
-The last two essays were pessimistic about prediction. Crashes are endogenous, the biggest moves have no special cause, and hunting for the grain that triggered the avalanche is hunting for something that was never special. Take that seriously and the only sane response is defense: carry slack, cut leverage, expect the cascade.
+If you believe the last two essays, prediction is mostly a fool's errand. Crashes come from inside, the biggest moves have no cause worth the name, and looking for the grain that set off the avalanche means looking for something that was never special. Take that seriously and the only sane move is defense: carry slack, cut leverage, expect the slide.
 
-Didier Sornette spent a career arguing that this gives up too early. Not about every crash, but about a particular kind: the ones at the end of a bubble. His claim is that a bubble has a shape, that the shape is visible while it is forming, and that the shape lets you say something, with all the usual hedges, about when it will break. This is the optimistic case in this series, and it is worth taking seriously, including where it falls down.
+Didier Sornette spent a career arguing that this gives up too soon. Not for every crash, but for one particular kind, the blow-off top at the end of a bubble. His claim is that a bubble has a shape, that you can see the shape while it is still forming, and that the shape tells you something, with all the usual hedges, about when it will break. This is the optimistic case in the series, and it deserves a fair hearing, including the places it falls apart.
 
 <!-- more -->
 
