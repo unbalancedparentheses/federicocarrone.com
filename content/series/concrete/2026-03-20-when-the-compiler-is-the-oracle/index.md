@@ -20,7 +20,7 @@ I have been building [Concrete](https://github.com/lambdaclass/concrete) for a w
 
 I let an AI agent improve a Concrete program using only the compiler's reports as feedback. No profiler. No benchmarks. The agent read what the compiler knew about the program, tried refactorings, checked if the compiler's answers improved, and kept or reverted. It worked better than I expected. The compiler had made the search space clean enough that the agent did not have to wander through benchmark fog.
 
-That is not just an AI trick. It points at why Concrete is useful in the first place. A language that makes authority, allocation, trust boundaries, and proof surface explicit is easier to audit, easier to optimize, and easier to automate against. You do not have to reconstruct the truth from profiler traces, stale docs, and reviewer intuition. The compiler can tell you what is true about the program, and that changes how you build systems software. To explain why, I need to start with what Concrete is and what makes it different.
+That is not just an AI trick — it points at why Concrete is useful in the first place. A language that makes authority, allocation, trust boundaries, and proof surface explicit is easier to audit, easier to optimize, and easier to automate against. You do not have to reconstruct the truth from profiler traces, stale docs, and reviewer intuition. The compiler can tell you what is true about the program, and that changes how you build systems software. To explain why, I need to start with what Concrete is and what makes it different.
 
 <!-- more -->
 
@@ -279,7 +279,7 @@ trust boundaries:
   + new trusted function: fast_copy
 ```
 
-The output is not "the lines that changed." It is "the trust properties that changed." A reviewer reads this and knows what to scrutinize. A CI gate reads this and blocks a PR that adds `Network` authority to a module that had none before, because a semantic policy was violated. For an agent: flag trust regressions and try to fix them before they reach code review.
+The output is not "the lines that changed" but "the trust properties that changed." A reviewer reads this and knows what to scrutinize. A CI gate reads this and blocks a PR that adds `Network` authority to a module that had none before, because a semantic policy was violated. For an agent: flag trust regressions and try to fix them before they reach code review.
 
 **Proof addon architecture.** The compiler produces stable artifacts (`ValidatedCore`, `ProofCore`). Proof tooling (SMT solvers, symbolic execution, Lean export) is a separate consumer, not fused into compilation. Proof failure is not compile failure. You can ship code that compiles and grow proof coverage over time. `ProofCore` is the pure subset: functions with no capabilities, not trusted, no extern calls. The autoresearch experiment, extracting pure logic to grow ProofCore, is the workflow this architecture enables.
 

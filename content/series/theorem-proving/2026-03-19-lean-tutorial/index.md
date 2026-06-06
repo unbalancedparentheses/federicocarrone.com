@@ -144,7 +144,7 @@ theorem one_plus_one : 1 + 1 = 2 := by
 
 `rfl` means reflexivity: both sides reduce to the same normal form, so equality holds by computation. Lean evaluates `1 + 1` to `2`, sees that both sides are identical, and closes the goal.
 
-This is one of the most important ideas in Lean. A lot of proving is not deep reasoning. It is getting both sides of a statement into forms that Lean's reduction machinery can recognize as equal. In the Julia article, proving 1 + 1 = 2 took four steps of manual axiom chaining. In Lean, `rfl` triggers the kernel's reduction and closes the goal.
+This is one of the most important ideas in Lean. A lot of proving is not deep reasoning but getting both sides of a statement into forms that Lean's reduction machinery can recognize as equal. In the Julia article, proving 1 + 1 = 2 took four steps of manual axiom chaining. In Lean, `rfl` triggers the kernel's reduction and closes the goal.
 
 ## Rewriting
 
@@ -200,7 +200,7 @@ This is the moment where the earlier articles should click together:
 
 Three things:
 
-1. **The goal is always visible.** You are not just writing code. You are trying to inhabit one specific type. At every step, Lean shows you what remains to be proved.
+1. **The goal is always visible.** You are not just writing code; you are trying to inhabit one specific type. At every step, Lean shows you what remains to be proved.
 
 2. **Context matters more than control flow.** The local hypotheses in scope often matter more than the sequence of commands you typed.
 

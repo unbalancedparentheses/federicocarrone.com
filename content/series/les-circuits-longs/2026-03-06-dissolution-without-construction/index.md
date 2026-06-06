@@ -19,7 +19,7 @@ These kept feeling like separate observations. I no longer think they are.
 
 ## The Speed Mismatch
 
-Every major coordination technology in history has dissolved the form of selfhood that preceded it. Writing destroyed oral memory. The printing press destroyed manuscript culture. Institutions dissolved kinship. None of this is new.
+Every major coordination technology in history has dissolved the form of selfhood that preceded it. Writing destroyed oral memory, the printing press destroyed manuscript culture, and institutions dissolved kinship. None of this is new.
 
 What is new is the asymmetry between how fast things dissolve and how fast things grow.
 
@@ -31,7 +31,7 @@ But construction, the formation of new human capacities, new cultural forms, new
 
 The problem is the gap between dissolution speed and construction speed, not dissolution itself.
 
-This reframes a conversation that has been stuck for years. One side says previous transitions worked out, so this one will too. They are wrong for a structural reason: previous transitions worked out because dissolution was slow enough for construction to keep pace. That condition no longer holds. The other side says technology is destroying us. They are also wrong, or at least imprecise. Dissolution is not destruction. Every previous transition dissolved something real and produced something new. The issue is not that dissolution is happening. The issue is that it is happening at a speed that makes construction impossible.
+This reframes a conversation that has been stuck for years. One side says previous transitions worked out, so this one will too. They are wrong for a structural reason: previous transitions worked out because dissolution was slow enough for construction to keep pace. That condition no longer holds. The other side says technology is destroying us. They are also wrong, or at least imprecise. Dissolution is not destruction: every previous transition dissolved something real and produced something new. The issue is not that dissolution is happening, but that it is happening at a speed that makes construction impossible.
 
 ## Friction as Governor
 

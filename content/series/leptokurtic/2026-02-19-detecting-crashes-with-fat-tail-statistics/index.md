@@ -402,7 +402,7 @@ Returns in this table are log-returns, which can exceed -100% or +100%. A log-re
 | Brazil | 129 | 1.03 | — | **-3,536%** | +318% |
 | Argentina | 102 | 1.28 | 1.00 | -2,748% | +388% |
 
-Germany's -2,748% in a single year is the Weimar hyperinflation. Brazil's -3,536% reflects the cruzeiro collapse. These aren't outliers. They're exactly what a distribution with $\alpha < 1$ predicts.
+Germany's -2,748% in a single year is the Weimar hyperinflation. Brazil's -3,536% reflects the cruzeiro collapse. These aren't outliers — they're exactly what a distribution with $\alpha < 1$ predicts.
 
 Running all classical methods on the top 30 countries by data length confirms that fat tails and persistence go hand in hand:
 

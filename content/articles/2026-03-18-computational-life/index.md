@@ -30,7 +30,7 @@ In the 1930s, three people independently formalized what "computation" means:
 
 All three systems turned out to define exactly the same class of computable functions. This equivalence is a proven theorem. The Church-Turing thesis goes further: it conjectures that these formalisms capture *all* of what is effectively computable, not just that they agree with each other.
 
-A system is **Turing-complete** if it can simulate a Turing machine. This sounds like a high bar. It is not.
+A system is **Turing-complete** if it can simulate a Turing machine. This sounds like a high bar; it is not.
 
 ## The Bar Is Absurdly Low
 
@@ -55,7 +55,7 @@ Turing completeness keeps appearing in systems never intended for general comput
 - **TypeScript's type system** (conditional types + recursion)
 - **Minecraft redstone** (logic gates + repeaters)
 
-Nobody sat down and said "let's make CSS Turing-complete." They added features for styling, and those features accidentally crossed the threshold. Turing completeness is not a high peak you climb. It is a shallow pit you fall into.
+Nobody sat down and said "let's make CSS Turing-complete." They added features for styling, and those features accidentally crossed the threshold. Turing completeness is not a high peak you climb but a shallow pit you fall into.
 
 ## The Halting Problem as a Tell
 
@@ -85,7 +85,7 @@ A quine is a program that outputs its own source code. It is a self-description 
 
 A quine runs once, prints itself to stdout, and stops. It does not spread. It does not compete. It does not modify its environment.
 
-The replicators in the paper we are about to discuss do something different. They overwrite their neighbors. When program A executes alongside program B, A writes its own bytes over B's bytes. Now there are two copies of A. Next epoch, both copies can overwrite two more neighbors. The difference is between self-description and self-propagation. Quines describe themselves. Replicators spread.
+The replicators in the paper we are about to discuss do something different. They overwrite their neighbors. When program A executes alongside program B, A writes its own bytes over B's bytes. Now there are two copies of A. Next epoch, both copies can overwrite two more neighbors. The difference is between self-description and self-propagation: quines describe themselves, replicators spread.
 
 ## Self-Replication Is a Lower Bar Than Turing Completeness
 
@@ -186,7 +186,7 @@ The paper tests the same primordial soup setup with other computational substrat
 
 ## What Determines Fertility
 
-The SUBLEQ counterexample is the sharpest result in the paper. It shows that Turing completeness is not what matters. SUBLEQ can compute anything. But it cannot spontaneously produce self-replicators because the shortest one is too long.
+The SUBLEQ counterexample is the sharpest result in the paper. It shows that Turing completeness is not what matters: SUBLEQ can compute anything, yet it cannot spontaneously produce self-replicators, because the shortest one is too long.
 
 What determines whether a computational substrate will spontaneously generate life is not its theoretical power. It is the **length of the shortest self-replicator** the language admits. Short replicators mean a short distance from random noise to a functioning copier. Long replicators mean the soup stays dead forever.
 

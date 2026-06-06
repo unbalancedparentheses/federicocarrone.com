@@ -23,11 +23,11 @@ The deeper problem is what happens to desire. I do not mean ambition in the gene
 
 Economists have a clean model of desire. People have preferences, goods satisfy preferences, welfare rises as more preferences are satisfied. In that framework, a technology that can satisfy almost any preference at negligible cost looks like an obvious good. The only remaining question is who gets access.
 
-That model leaves out something important. Desire is not just a lack waiting to be filled. It has a shape, and that shape depends on certain conditions holding.
+That model leaves out something important. Desire is not just a lack waiting to be filled; it has a shape, and that shape depends on certain conditions holding.
 
 When you want something over time, you imagine having it. You plan for it, you make sacrifices toward it. The object accumulates meaning from this process. It gets layered with your effort, your anticipation, your history of reaching. When you finally arrive, you don't just get the object. You get the object plus everything you invested in wanting it. Those two things can't be separated.
 
-That is why anticipation is often richer than arrival, why the best albums sometimes need months rather than minutes, and why relationships built through difficulty have a texture that convenient ones often do not. The resistance is not incidental to the value. It helps produce it.
+That is why anticipation is often richer than arrival, why the best albums sometimes need months rather than minutes, and why relationships built through difficulty have a texture that convenient ones often do not. The resistance is not incidental to the value — it helps produce it.
 
 ## II.
 
@@ -47,7 +47,7 @@ Imagine a system that can generate, on demand, a novel calibrated to your tastes
 
 The output might be genuinely good. The novel could be technically accomplished. The music could actually move you. The conversation could be substantive. The problem is what happens to wanting once the gap collapses to zero.
 
-The capacity to stay oriented toward a distant goal, [to defer, to invest, to tolerate incompleteness](/series/les-circuits-longs/notes-on-culture-infrastructure-time-and-ergodicity/), atrophies when it is never exercised. Not through some dramatic break. Through disuse. The ability to want things that require time does not vanish all at once. It gets weaker, and the weakening may not even feel like a loss because something pleasant keeps arriving on schedule.
+The capacity to stay oriented toward a distant goal, [to defer, to invest, to tolerate incompleteness](/series/les-circuits-longs/notes-on-culture-infrastructure-time-and-ergodicity/), atrophies when it is never exercised. Not through a dramatic break, but through disuse. The ability to want things that require time does not vanish all at once. It gets weaker, and the weakening may not even feel like a loss because something pleasant keeps arriving on schedule.
 
 ## IV.
 
@@ -63,7 +63,7 @@ Here is the inversion. Where material abundance is the rule, the things that kee
 
 A handmade object carries the trace of the hands that made it. A wine vintage can't be accelerated. The waiting isn't incidental to what the wine is. A community built around a shared difficult practice, painting, rock climbing, chess, building and fielding armies of miniatures, generates bonds that digitally mediated interaction doesn't replicate, because those bonds are forged in shared difficulty.
 
-These things do not become valuable despite being harder than consuming AI output. They become valuable partly because of that hardness. When satisfaction is frictionless, friction itself becomes the luxury.
+These things become valuable not despite being harder than consuming AI output, but partly because of that hardness. When satisfaction is frictionless, friction itself becomes the luxury.
 
 ## VI.
 
@@ -75,4 +75,4 @@ The atrophying of desire is not some distant hypothetical. You can already see s
 
 The scarcity that matters most in a post AGI world won't be compute or energy. It will be the capacity to want something deeply enough, and for long enough, that the wanting shapes who you are.
 
-If desire is the last scarcity, then slowness, difficulty, and incompleteness aren't obstacles to overcome. They're the conditions of a life worth living.
+If desire is the last scarcity, then slowness, difficulty, and incompleteness aren't obstacles to overcome — they're the conditions of a life worth living.

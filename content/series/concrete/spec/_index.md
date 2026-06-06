@@ -97,7 +97,7 @@ let f = open("data.txt")
 defer destroy(f)
 ```
 
-This is stricter than Rust's affine ownership. The point is not elegance. The point is that resource lifetime becomes visible in the program rather than hidden behind implicit Drop behavior.
+This is stricter than Rust's affine ownership. The point is not elegance but visibility: resource lifetime becomes part of the program rather than hidden behind implicit Drop behavior.
 
 `Copy` is explicit and opt-in. A type can only be `Copy` if all of its fields are `Copy` and it has no destructor obligations.
 
@@ -190,7 +190,7 @@ Concrete intentionally avoids a number of familiar features:
 - variable shadowing
 - undefined behavior in safe code
 
-These are not omissions born of neglect. They are design constraints chosen to keep the language explicit, auditable, and mechanically tractable.
+These are not omissions born of neglect — they are design constraints chosen to keep the language explicit, auditable, and mechanically tractable.
 
 ## What You Can Say About Programs
 

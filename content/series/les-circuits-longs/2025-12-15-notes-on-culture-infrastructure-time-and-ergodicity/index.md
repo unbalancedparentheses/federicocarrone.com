@@ -16,7 +16,7 @@ header_image_alt = "Ruins of a once-great civilization overgrown with vegetation
 
 Some systems improve the longer you stay with them. Repetition sharpens execution, experience carries forward, and judgment builds on itself.
 
-At Hermès, a leather worker trains for two years before touching a bag. One artisan makes one bag start to finish, every stitch by hand, fifteen to twenty-four hours of work per piece. This is [the opposite of speed at all costs](/series/les-circuits-longs/friction-as-luxury/). It is also one of the most successful luxury companies in the world. The constraint is not overhead. It is what the customer is paying for.
+At Hermès, a leather worker trains for two years before touching a bag. One artisan makes one bag start to finish, every stitch by hand, fifteen to twenty-four hours of work per piece. This is [the opposite of speed at all costs](/series/les-circuits-longs/friction-as-luxury/). It is also one of the most successful luxury companies in the world. The constraint is not overhead — it is what the customer is paying for.
 
 The broader culture moves in the other direction. Cycles shorten. Signals multiply. Decision horizons shrink. A lot of institutions keep moving while quietly losing the judgment they once had. They stay busy, but they stop getting better. Copying outruns learning.
 
@@ -42,7 +42,7 @@ Excellence comes from sustained practice under the right constraints. Errors hav
 
 At Pixar, every film is terrible for years before it is good. Ed Catmull describes the process as taking movies "from suck to not-suck." The mechanism is the Braintrust: a group of fellow directors and storytellers who meet every few months to review each film in production. The key detail is that the Braintrust has no authority. The director is not required to take a single suggestion. That keeps candor high without turning feedback into bureaucracy.
 
-Most studios kill projects after one bad screening. Pixar treats bad screenings as information, not verdicts. The difference is not talent. It is structure. Formation takes time, and the Braintrust protects that time by separating honest feedback from the power to cancel.
+Most studios kill projects after one bad screening. Pixar treats bad screenings as information, not verdicts. The difference is structure, not talent. Formation takes time, and the Braintrust protects that time by separating honest feedback from the power to cancel.
 
 ## Four domains
 
@@ -52,13 +52,13 @@ Mathematics sets the structure and the constraints. Code turns that structure in
 
 SpaceX shows how these domains work on each other. The math: a technique called lossless convexification lets an onboard computer solve fuel-optimal landing trajectories in real time, computing the exact moment to fire the engines so velocity hits zero at touchdown. The code: autonomous guidance software recomputes trajectories during descent, adjusting for wind and sensor readings, which makes landings on ocean platforms possible. The culture: failures are instrumented, not hidden. Between 2013 and 2016, SpaceX crashed booster after booster, and each crash produced telemetry that led to a specific fix. Hydraulic fluid ran out, so they added more. A throttle valve stuck, so they redesigned it. The craft: when carbon fiber layup produced wrinkles at roughly $200 per kilogram, SpaceX switched Starship to stainless steel at roughly $3 per kilogram. Steel gets stronger at cryogenic temperatures, handles far more heat, and opened reentry profiles that carbon fiber could not. A materials decision changed the vehicle, the software, and the math.
 
-The point is not that these domains coexist. It is that learning compounds when they stay connected.
+The point is not that these domains coexist, but that learning compounds when they stay connected.
 
 ## Ergodicity as a filter
 
 Ergodicity describes a situation where repetition improves the usual outcome because learning carries over from one round to the next.
 
-Claude Shannon spent fifteen years at Bell Labs before publishing "A Mathematical Theory of Communication" in 1948. He was not being graded on quarterly output. Bell Labs gave researchers something modern organizations rarely give anyone: enough uninterrupted time to get to the bottom of a problem. That setup produced the transistor, information theory, Unix, the laser, and cellular telephony. The transistor did not come from a brainstorm. It came from people with different specialties working near each other for years.
+Claude Shannon spent fifteen years at Bell Labs before publishing "A Mathematical Theory of Communication" in 1948. He was not being graded on quarterly output. Bell Labs gave researchers something modern organizations rarely give anyone: enough uninterrupted time to get to the bottom of a problem. That setup produced the transistor, information theory, Unix, the laser, and cellular telephony. The transistor came not from a brainstorm but from people with different specialties working near each other for years.
 
 When AT&T was broken up in 1984, that model disappeared with it. No later technology company has reproduced the same output. The institution itself held the judgment, and that judgment did not survive disassembly.
 
@@ -70,4 +70,4 @@ In 1984, GM and Toyota opened a joint factory in Fremont, California called NUMM
 
 GM tried to export the lessons. A vice president told employees to "take a picture of every square inch" of NUMMI and replicate it at other plants. It failed everywhere. The visible process looked the same. The results did not. The missing piece was judgment, and [judgment does not travel well as a memo](/series/les-circuits-longs/legibility-kills-what-it-measures/). Toyota had not built a checklist. It had built a way of working.
 
-The lesson of NUMMI is not about any specific practice. The value is not in the visible process. It is in the judgment that accumulates when people have time to learn, when the links between domains stay intact, and when repetition actually improves the work.
+The lesson of NUMMI is not about any specific practice. The value was never in the visible process; it lay in the judgment that accumulates when people have time to learn, when the links between domains stay intact, and when repetition actually improves the work.
