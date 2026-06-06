@@ -11,15 +11,17 @@ description = "Complex systems made of many copying, interacting parts can sit n
 complete = false
 +++
 
-Complex systems made of many copying, interacting parts can sit near a critical edge, the narrow band between order and chaos. There, small shocks cascade, large events need no large cause, and the calm itself can be a warning. This series builds that idea from simple models, with pictures, and turns it on markets.
+Some of the most important things markets do look impossible on paper. They crash on days with no news big enough to blame, they go quietest right before they break, and a handful of enormous moves swamp all the ordinary ones put together. The bell curve says none of that should happen, so for a long time it got waved away as bad luck or news we must have missed.
 
-The argument has six steps:
+It is not bad luck. It is what a system does when it is built from many parts that copy and lean on each other. Drive a system like that and it tends to settle in the narrow band between order and chaos, where a small shock can run away and the quiet is really just the system loading up for the next slide. This series builds that idea from the simplest models I could find, with a lot of pictures, and then turns it loose on markets.
 
-1. **Phase transitions:** a copying crowd can flip regimes without a cause its own size.
-2. **Self-organization:** a system can tune itself near the edge without anyone setting the dial.
-3. **Bubble signatures:** some crashes may be partly visible when feedback becomes faster than exponential.
-4. **Reflexivity:** Hawkes processes put a number on how much markets trigger themselves.
-5. **Warning signs:** critical slowing down explains why a quiet system can be close to breaking.
-6. **Limits:** Taleb's objection is the check on the whole project: the distance to the edge is exactly the number fat-tailed systems make hardest to trust.
+It runs in six steps, one per essay:
 
-Read the series as a map, not a trading system. Bouchaud, Sornette, Bak, Scheffer, Minsky, and Taleb all point at the same structure from different sides: measure what you can, but build for the cascades you cannot time.
+1. **Phase transitions.** A crowd copying its neighbors can swing its whole mood with no trigger to match.
+2. **Self-organization.** Nobody sets the dial; the system finds the edge on its own.
+3. **Bubble signatures.** When feedback runs faster than exponential, some crashes show their hand on the way up.
+4. **Reflexivity.** A trick borrowed from earthquake science measures how much a market is just reacting to itself.
+5. **Warning signs.** Why the calm before a break is not safety, and what it quietly gives away.
+6. **The limits.** Taleb's objection, the honest check on all of it: the number you most need, how close the edge is, is the one fat tails hide best.
+
+Read it as a map, not a trading system. Bouchaud, Sornette, Bak, Scheffer, Minsky, and Taleb are all circling the same shape from different sides, and the lesson they share is plain enough: measure what you can, and build for the cascades you will not see coming in time.
