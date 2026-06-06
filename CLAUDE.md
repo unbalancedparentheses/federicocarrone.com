@@ -37,14 +37,27 @@ All `make` targets that need zola/lightningcss/python run through `nix develop` 
 
 ## Thumbnails
 
-Every article and series episode **must** have a `header_image` in its `[extra]` frontmatter (a painting stored in `static/images/paintings/`). Talks use a `thumbnail` field instead (stored in `static/images/talks/`). These images are displayed on the homepage timeline, `/articles/` listing, and `/series/` listing.
+Every article and series episode **must** have a `header_image` in its `[extra]` frontmatter. Two styles are allowed:
 
-Example article/series episode frontmatter:
+- A **painting** stored in `static/images/paintings/` (caption gives title, artist, year, and source).
+- A **Palladium Magazine-style photograph** stored in `static/images/photos/`: evocative, cinematic, often natural, architectural, or atmospheric (murmurations, dunes, storms, structures, the cosmos). Use public-domain or Creative Commons images and **always credit the photographer, license, and source in the caption**.
+
+Each header image **must be unique** — never reuse the same painting or photo across two articles or series episodes. Talks use a `thumbnail` field instead (stored in `static/images/talks/`). These images are displayed on the homepage timeline, `/articles/` listing, and `/series/` listing.
+
+Example article/series episode frontmatter (painting):
 ```toml
 [extra]
 header_image = "/images/paintings/nighthawks.webp"
 header_image_caption = "<em>Nighthawks</em>, Edward Hopper, 1942"
 header_image_alt = "Description of the painting"
+```
+
+Example with a Palladium-style photo:
+```toml
+[extra]
+header_image = "/images/photos/shelf-cloud.webp"
+header_image_caption = "A shelf cloud advancing over a calm beach, 2019. Photo: Marek Wikipedista, CC BY-SA 4.0, via Wikimedia Commons."
+header_image_alt = "A long arched shelf cloud rolling in over a beach where people still stand on the calm shoreline"
 ```
 
 Example talk frontmatter:
