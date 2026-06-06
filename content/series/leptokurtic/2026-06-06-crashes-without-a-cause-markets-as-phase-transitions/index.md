@@ -126,7 +126,7 @@ The most important setting is the tipping point itself, the same critical point 
 
 Economists since Robert Shiller have had a name for this: excess volatility. Prices move far more than any honest measure of fundamentals can justify, and for decades that has been treated as a puzzle. In this picture there is no puzzle. A market sitting near its tipping point is supposed to overreact, because near the edge the size of the move compared to the size of the news blows up.
 
-So why would a market park itself at this twitchy edge instead of somewhere calm and safe? This is Bouchaud's idea of self-organized criticality, which earlier posts in this series dig into. Nothing tunes the market to the edge from outside. It drifts there on its own. Competition eats away at the independent judgment that keeps traders apart, and the hunt for an edge makes everyone watch everyone else. That turns the copying up and the independence down, which is exactly the move toward the tipping point. Bouchaud's group even measured it. Treating trades as a chain reaction where each trade can set off others, they found that the share of trading driven by other trades, rather than by outside information, sits just under the level where the chain reaction would run away. As a matter of measurement, the market lives at the edge.
+So why would a market park itself at this twitchy edge instead of somewhere calm and safe? This is Bouchaud's idea of self-organized criticality, which earlier posts in this series dig into. The proposed story is that nothing tunes the market to the edge from outside, it drifts there on its own: competition wears down the independent judgment that keeps traders apart, and the hunt for an edge makes everyone watch everyone else, which turns the copying up and the independence down. That is a plausible mechanism rather than a measured law, so treat it as the hypothesis it is. What has been measured is the symptom. Treating trades as a chain reaction where each trade can set off others, Bouchaud's group found that the share of trading driven by other trades, rather than by outside information, sits close to the level where the chain reaction would run away, and stays there across samples from 1998 to 2011. As a matter of measurement, markets often operate near that edge.
 
 ## VIII. Fat tails, made from the inside
 
@@ -167,3 +167,33 @@ It moves your attention from the shock to the setting. The useful question is no
 Booms and crashes end up under one roof too. They are the same fold crossed in opposite directions, which is why one builds slowly and the other happens fast.
 
 The model also carries the same humility as everything else in this series. To use the model you would have to measure how close the market is to its tipping point, and that number is exactly the kind of unstable, tail-sensitive quantity that Nassim Taleb has spent a career warning against trusting. Knowing that crashes are phase transitions does not hand you the date of the next one. It tells you what kind of ground you are standing on, and that it can give way without a push. That alone is reason enough to carry insurance you do not think you need, and to treat a market where everyone agrees as far more fragile than one where people are still arguing.
+
+## Further reading
+
+On big moves arriving without news:
+
+- Cutler, D. M., Poterba, J. M., and Summers, L. H. (1989). [*What Moves Stock Prices?*](https://www.nber.org/papers/w2538). Journal of Portfolio Management, 15(3).
+- Joulin, A., Lefèvre, A., Grunberg, D., and Bouchaud, J.-P. (2008). [*Stock Price Jumps: News and Volume Play a Minor Role*](https://arxiv.org/abs/0803.1769). arXiv:0803.1769.
+
+On excess volatility:
+
+- Shiller, R. J. (1981). [*Do Stock Prices Move Too Much to be Justified by Subsequent Changes in Dividends?*](https://www.aeaweb.org/aer/top20/71.3.421-436.pdf). American Economic Review, 71(3).
+
+On the Ising and discrete-choice models of herding:
+
+- Brock, W. A., and Durlauf, S. N. (2001). [*Discrete Choice with Social Interactions*](https://doi.org/10.1111/1467-937X.00168). Review of Economic Studies, 68(2).
+- Kirman, A. (1993). [*Ants, Rationality, and Recruitment*](https://doi.org/10.2307/2118337). Quarterly Journal of Economics, 108(1).
+
+On crashes, criticality, and reflexivity:
+
+- Johansen, A., Ledoit, O., and Sornette, D. (2000). [*Crashes as Critical Points*](https://arxiv.org/abs/cond-mat/9810071). International Journal of Theoretical and Applied Finance, 3(2).
+- Hardiman, S. J., Bercot, N., and Bouchaud, J.-P. (2013). [*Critical Reflexivity in Financial Markets: a Hawkes Process Analysis*](https://arxiv.org/abs/1302.1405). European Physical Journal B, 86.
+- Bouchaud, J.-P. (2024). [*The Self-Organized Criticality Paradigm in Economics and Finance*](https://arxiv.org/abs/2407.10284). arXiv:2407.10284.
+
+On early-warning signals and critical slowing down:
+
+- Scheffer, M., Bascompte, J., Brock, W. A., et al. (2009). [*Early-warning Signals for Critical Transitions*](https://doi.org/10.1038/nature08227). Nature, 461.
+
+On phase transitions and universality, for the curious:
+
+- Sethna, J. P. (2006). [*Statistical Mechanics: Entropy, Order Parameters, and Complexity*](https://sethna.lab.cornell.edu/StatMech/). Oxford University Press (freely available online).
