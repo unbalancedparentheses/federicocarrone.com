@@ -9,9 +9,9 @@ keywords=["reflexivity", "Hawkes process", "branching ratio", "endogeneity", "So
 author = "Federico Carrone"
 pinned = false
 math = true
-header_image = "/images/paintings/the-astronomer.webp"
-header_image_caption = "<em>The Astronomer</em>, Johannes Vermeer, c. 1668. Musée du Louvre, Paris (public domain)."
-header_image_alt = "A scholar in a robe reaches toward a celestial globe by a window, charts and a book on the table before him"
+header_image = "/images/photos/hurricane-from-space.webp"
+header_image_caption = "Hurricane Isabel seen from the International Space Station, 2003. NASA (public domain)."
+header_image_alt = "The spiral cloud bands and clear central eye of a hurricane seen from orbit, with the curve of Earth on the horizon"
 +++
 
 The last three essays kept making the same claim in different words. Markets react to themselves. Prices move because prices moved. Most big moves have no outside cause. George Soros built a whole investing philosophy on a version of this and called it reflexivity: markets do not just reflect the world, they act on their own reflection, and the reflection feeds back into the world.

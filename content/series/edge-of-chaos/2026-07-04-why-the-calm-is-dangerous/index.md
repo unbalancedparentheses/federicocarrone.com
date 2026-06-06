@@ -9,9 +9,9 @@ keywords=["critical slowing down", "early-warning signals", "tipping points", "S
 author = "Federico Carrone"
 pinned = false
 math = true
-header_image = "/images/paintings/turner-norham-castle.webp"
-header_image_caption = "<em>Norham Castle, Sunrise</em>, J. M. W. Turner, c. 1845. Tate, London (public domain)."
-header_image_alt = "A castle dissolving into golden mist above still water at sunrise, a pale sky, and the faint shape of a cow at the water's edge"
+header_image = "/images/photos/shelf-cloud.webp"
+header_image_caption = "A shelf cloud advancing over a calm Adriatic beach, July 2019. Photo: Marek Wikipedista, CC BY-SA 4.0, via Wikimedia Commons."
+header_image_alt = "A long arched shelf cloud rolling in over a beach where a few people still stand on the calm shoreline"
 +++
 
 So far this series has been about why crashes happen and why you cannot read them off their triggers. This essay is about the one practical thing you might still be able to do. A system on its way to a tipping point often gives off warning signs, and the strange part is where they hide. Not in the drama. Not in rising volatility. The danger hides in the calm, and there is a precise, measurable sense in which a quiet system can be the one closest to breaking.

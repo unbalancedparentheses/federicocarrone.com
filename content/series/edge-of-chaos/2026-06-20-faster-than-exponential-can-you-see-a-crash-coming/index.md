@@ -9,9 +9,9 @@ keywords=["Sornette", "log-periodic power law", "bubbles", "finite-time singular
 author = "Federico Carrone"
 pinned = false
 math = true
-header_image = "/images/paintings/storm-on-the-sea-of-galilee.webp"
-header_image_caption = "<em>The Storm on the Sea of Galilee</em>, Rembrandt van Rijn, 1633. Isabella Stewart Gardner Museum, Boston (public domain)."
-header_image_alt = "A small boat pitched almost vertical on a black sea while the crew struggle with the sail and one figure is sick over the side"
+header_image = "/images/photos/breaking-wave.webp"
+header_image_caption = "A large wave breaking at Santa Cruz, California. Photo: Brocken Inaglory, CC BY-SA 3.0, via Wikimedia Commons."
+header_image_alt = "A surfer dropping into the face of a tall wave as its lip curls over and crashes into white spray"
 +++
 
 The last two essays were pessimistic about prediction. Crashes are endogenous, the biggest moves have no special cause, and hunting for the grain that triggered the avalanche is hunting for something that was never special. Take that seriously and the only sane response is defense: carry slack, cut leverage, expect the cascade.

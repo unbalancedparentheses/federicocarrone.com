@@ -9,9 +9,9 @@ keywords=["phase transitions", "Ising model", "herding", "discrete choice", "sel
 author = "Federico Carrone"
 pinned = false
 math = true
-header_image = "/images/paintings/church-cotopaxi.webp"
-header_image_caption = "<em>Cotopaxi</em>, Frederic Edwin Church, 1862. Detroit Institute of Arts (public domain)."
-header_image_alt = "A volcano erupts a dark plume across a smoke-reddened sky, the sun glaring through the haze above a wide valley and a waterfall"
+header_image = "/images/photos/murmuration.webp"
+header_image_caption = "Starling murmuration over Rome's Termini station. Photo: Moskenes, CC BY-SA 4.0, via Wikimedia Commons."
+header_image_alt = "Thousands of starlings wheel together into a single dark, shifting shape against a dusk sky above a palm tree"
 +++
 
 On October 19, 1987, the S&P 500 fell more than 20 percent in a single day. Afterward, economists went looking for the news that did it. They never found it. There was no war, no failed bank, no announcement big enough to move a market that far. The worst day in the history of the American stock market had no obvious cause.

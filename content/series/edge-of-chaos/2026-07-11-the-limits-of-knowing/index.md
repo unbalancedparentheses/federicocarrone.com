@@ -9,9 +9,9 @@ keywords=["Taleb", "fat tails", "preasymptotics", "errors on errors", "extreme v
 author = "Federico Carrone"
 pinned = false
 math = true
-header_image = "/images/paintings/newton-blake.webp"
-header_image_caption = "<em>Newton</em>, William Blake, 1795 (reworked c. 1805). Tate, London (public domain)."
-header_image_alt = "A muscular nude figure of Newton crouched on a rock at the sea floor, bent over a scroll, drawing with a compass, ignoring the dark rocks behind him"
+header_image = "/images/photos/morning-mist.webp"
+header_image_caption = "Sunbeams through morning mist in a forest. Photo: Ronald J Scott, CC BY-SA 4.0, via Wikimedia Commons."
+header_image_alt = "Shafts of light breaking through heavy mist among silhouetted trees, the far forest dissolving into white"
 +++
 
 This series has spent five essays building tools. Bouchaud's branching ratio, Sornette's critical time, Scheffer's slowing-down, all of them measure the same thing in different clothes: how close a system is to its edge. This last essay is about the catch that has been waiting the whole time. That number, the distance to the edge, is the single hardest thing to measure on exactly the kind of system where it matters. Nassim Taleb built a career on this objection, and it is the strongest argument against everything that came before.

@@ -9,9 +9,9 @@ keywords = ["formal verification", "lean", "ethereum", "programming languages"]
 author = "Federico Carrone"
 pinned = false
 math = false
-header_image = "/images/photos/apollo-mission-control.webp"
-header_image_caption = "Apollo 16 Mission Operations Control Room, NASA, 1972 (public domain)"
-header_image_alt = "Flight controllers seated at rows of consoles in NASA's Mission Operations Control Room during the Apollo 16 mission"
+header_image = "/images/photos/bridge-truss.webp"
+header_image_caption = "Trusses beneath the Golden Gate Bridge, Historic American Engineering Record. Photo: Jet Lowe, Library of Congress (public domain)."
+header_image_alt = "A black-and-white view up into the riveted steel trusses and girders of a large bridge"
 +++
 
 I want Ethereum to have more formal verification, not less. That's why I'm writing this.
