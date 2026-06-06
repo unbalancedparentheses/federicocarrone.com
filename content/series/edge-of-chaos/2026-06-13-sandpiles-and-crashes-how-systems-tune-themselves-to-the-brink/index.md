@@ -2,7 +2,7 @@
 title = "Sandpiles and Crashes: How Systems Tune Themselves to the Brink"
 slug = "sandpiles-and-crashes-how-systems-tune-themselves-to-the-brink"
 date = "2026-06-13"
-description = "The last essay left a loose end. Markets sit at a critical edge where small shocks cascade, but critical points are finely tuned, so who keeps a market balanced there? The answer, found in a pile of sand, is that nobody does. Some systems walk to the brink on their own, and that is where their crashes come from."
+description = "The last essay left a loose end. Markets can sit near a critical edge where small shocks cascade, but critical points are usually finely tuned, so who keeps a market balanced there? The answer, found in a pile of sand, is that nobody does. Some systems walk to the brink on their own, and that is where their crashes come from."
 [taxonomies]
 keywords=["self-organized criticality", "sandpile model", "Per Bak", "power laws", "avalanches", "Bouchaud", "efficiency", "fat tails", "crashes"]
 [extra]
@@ -16,7 +16,7 @@ header_image_alt = "A smooth white gypsum dune ribbed with wind ripples, with a 
 
 The last essay ended with a puzzle it did not solve. Markets, it argued, sit near a critical point, the knife-edge where a tiny shock can cascade into a huge move. But phase transitions are fussy. Water turns to ice at one exact temperature. A magnet loses its magnetism at one exact spot on the dial. To sit near that kind of edge, something usually has to hold the dial there with great care.
 
-So who holds the market's dial? Who tunes millions of independent traders to balance exactly on the edge?
+So who holds the market's dial? Who tunes millions of independent traders to balance near the edge?
 
 The answer, worked out in 1987 by three physicists, is that nobody does. Some systems walk to the edge on their own and stay there. Per Bak, Chao Tang, and Kurt Wiesenfeld called it self-organized criticality, and the toy they used to show it was a pile of sand.
 
@@ -58,13 +58,13 @@ Nothing changes about the input. The grains keep coming at the same rate, all al
 
 ## IV. What "self-organized" means
 
-This is the piece the last essay was missing. The magnet needed someone to set the temperature to its critical value by hand. The sandpile needs no one. Three plain ingredients do the tuning automatically: a slow drive, the grains added gently one at a time; a threshold, the rule that a cell holds on until it reaches four and only then lets go; and leakage, the grains that fall off the edges and leave.
+This is the piece the last essay was missing. The magnet model needed someone to set the temperature close to its critical value by hand. The sandpile needs no one. Three plain ingredients do the tuning automatically: a slow drive, the grains added gently one at a time; a threshold, the rule that a cell holds on until it reaches four and only then lets go; and leakage, the grains that fall off the edges and leave.
 
-Put those together and the pile is pushed to the critical slope and pinned there. Drive it too hard and avalanches carry away the excess. Let it slacken and the drive builds it back up. The critical state is not a setting you choose, it is the place the system falls toward from wherever it starts. That is what self-organized criticality means, and it is the answer to the question we opened with. Nobody tunes the market to the edge. A market that keeps loading risk and shedding it in cascades tunes itself.
+Put those together and the pile is pushed toward the critical slope and held near it. Drive it too hard and avalanches carry away the excess. Let it slacken and the drive builds it back up. The critical state is not a setting you choose, it is the place the system falls toward from wherever it starts. That is what self-organized criticality means, and it is the answer to the question we opened with. Nobody tunes the market to the edge. A market that keeps loading risk and shedding it in cascades can tune itself.
 
 ## V. The same fingerprint everywhere
 
-Bak's claim was bigger than sand. The same signature, events of every size with no typical scale and no special cause, turns up across nature. Earthquakes obey it: the Gutenberg-Richter law says that a quake ten times larger is a fixed factor rarer, a straight line on a log-log plot, and a great earthquake is just a small tremor whose rupture kept going. Forest fires follow it, and solar flares, and real snow avalanches, and bursts of firing in networks of neurons, and even the sizes of extinctions in the fossil record. Different machinery, the same law. This is the universality from the last essay again. Near the critical state the details stop mattering and only the statistics survive, which is exactly why a model of sand can have anything to say about a market.
+Bak's claim was bigger than sand. The same signature, events of every size with no typical scale and no special cause, turns up across nature. Earthquakes obey it: the Gutenberg-Richter law says that a quake ten times larger is a fixed factor rarer, a straight line on a log-log plot, and a great earthquake is just a small tremor whose rupture kept going. Forest fires follow it, and solar flares, and real snow avalanches, and bursts of firing in networks of neurons, and even the sizes of extinctions in the fossil record. Different machinery, the same statistical shape. This is the universality from the last essay again. Near the critical state the details stop mattering and only the large-scale pattern survives, which is exactly why a model of sand can have anything to say about a market.
 
 ## VI. Markets are sandpiles
 
@@ -72,7 +72,7 @@ The mapping to finance is concrete, not poetic. The grains are risk piling up: l
 
 October 19, 1987 is the textbook case. By then a product called portfolio insurance covered something like 80 billion dollars of holdings, all following the same mechanical rule: when prices fall, sell index futures to hedge. Because everyone ran the same rule, the early decline that Monday told all of them to sell at once, the selling drove prices lower, the lower prices told the programs to sell still more, and the loop fed itself. The Brady Commission that investigated the crash found the ten largest sellers accounted for half of all non-market-maker volume in the futures that day. The Dow fell 22.6 percent in a single session, the worst day in its history, with no news anywhere near large enough to explain it. A pile loaded with identical automatic selling rules, and one ordinary down day to start the slide.
 
-And the output is the power law. The distribution of market moves is not a bell curve. The big moves are far too common for that, and they fall on roughly a straight line on a log-log plot, the same shape as the sandpile and the earthquakes. Gabaix and colleagues, sifting tens of millions of trades, found the tail of large price moves following close to an inverse-cube power law, steady across markets and decades. The fat tails from the last essay are the avalanche distribution of a market that has loaded itself to the edge. This is the mechanism under the measurement we ended on last time. Bouchaud's finding that markets sit close to criticality is exactly what a self-organizing system does.
+And the output is the power law. The distribution of market moves is not a bell curve. The big moves are far too common for that, and they fall on roughly a straight line on a log-log plot, the same shape as the sandpile and the earthquakes. Gabaix and colleagues, sifting tens of millions of trades, found the tail of large price moves following close to an inverse-cube power law, steady across markets and decades. The fat tails from the last essay are the avalanche distribution of a market that has loaded itself near the edge. This is the mechanism under the measurement we ended on last time. Bouchaud's finding that markets sit close to criticality is what a self-organizing system would lead you to expect.
 
 ## VII. Efficiency is the road to the edge
 
