@@ -1,5 +1,5 @@
 +++
-title = "The AI Training Data Trap for Programming Languages Has an Exit"
+title = "Designing a Programming Language for the AI Era"
 slug = "the-ai-training-data-trap-for-programming-languages-has-an-exit"
 date = "2026-03-11"
 description = "Edgar Luque is right that AI creates a new barrier for programming languages. He is wrong that the barrier is universal. Languages designed for machine generation and machine verification invert the problem entirely."
