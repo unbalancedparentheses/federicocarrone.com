@@ -59,11 +59,11 @@ A genuinely general AI dissolves this last requirement. It can supply the taste,
 
 ## V.
 
-Here is the inversion. In a world of material abundance, the things that keep their value are often the ones that resist the logic of abundance. Their value is tied to the conditions that make them difficult, not to artificial scarcity.
+Here is the inversion. Where material abundance is the rule, the things that keep their value are often the ones that resist its logic. Their value is tied to the conditions that make them difficult, not to artificial scarcity.
 
 A handmade object carries the trace of the hands that made it. A wine vintage can't be accelerated. The waiting isn't incidental to what the wine is. A community built around a shared difficult practice, painting, rock climbing, chess, building and fielding armies of miniatures, generates bonds that digitally mediated interaction doesn't replicate, because those bonds are forged in shared difficulty.
 
-These things do not become valuable despite being harder than consuming AI output. They become valuable partly because of that hardness. In a world of frictionless satisfaction, friction becomes a luxury.
+These things do not become valuable despite being harder than consuming AI output. They become valuable partly because of that hardness. When satisfaction is frictionless, friction itself becomes the luxury.
 
 ## VI.
 

@@ -2,7 +2,7 @@
 title = "At the Core of Finance Lies Geometry. In the End, It’s All Jensen’s Inequality."
 slug = "at-the-core-of-finance-lies-geometry-in-the-end-its-all-jensens-inequality"
 date = "2026-03-01"
-description = "A 400-year journey through logarithms, Kelly, ergodicity, and tail risk to show why geometry sits at the core of finance and why Jensen's inequality ties the whole story together."
+description = "How logarithms, Kelly, ergodicity, and tail risk all trace back to one fact: geometry sits at the core of finance, and Jensen's inequality ties the story together."
 [taxonomies]
 keywords=["Jensen's inequality", "Kelly criterion", "ergodicity economics", "tail hedging", "logarithms", "Spitznagel", "Taleb", "Peters"]
 [extra]
@@ -147,7 +147,7 @@ Kelly's criterion is the optimization consequence of the geometry just described
 
 Long before Kelly, Daniel Bernoulli had already moved in the right direction. In 1738, in his analysis of the St. Petersburg paradox, he proposed logarithmic utility. He did not frame it in terms of time averages or ergodicity, but he correctly saw that the value of money is not linear and that multiplicative risk changes the problem.
 
-Claude Shannon is not just background here. His work is foundational. In 1948, Shannon created information theory, a mathematical framework for reasoning about signal, noise, and transmission. The deep idea is that information can be measured, that uncertainty has structure, and that better information changes what an optimal repeated decision looks like. That is the intellectual foundation Kelly stands on.
+Claude Shannon's work is foundational here. In 1948, Shannon created information theory, a mathematical framework for reasoning about signal, noise, and transmission. The deep idea is that information can be measured, that uncertainty has structure, and that better information changes what an optimal repeated decision looks like. That is the intellectual foundation Kelly stands on.
 
 In Shannon's framework, information has operational value because it improves your ability to act under uncertainty. Kelly's central insight was to take that logic and apply it to betting and capital allocation. If information improves the quality of your edge, then there is an optimal way to convert that edge into compounded wealth growth.
 
@@ -177,9 +177,9 @@ Edward O. Thorp was the person who carried this from theory into practice. He us
 
 Leo Breiman gave the result one of its clearest mathematical statements. In 1961, he showed that the log-optimal strategy asymptotically dominates alternative strategies under broad conditions. Kelly gave the rule. Thorp made it operational. Breiman helped make the long-run claim precise.
 
-Thomas Cover pushed the idea further. His work on **universal portfolios** showed that you can approach the long-run performance of the best constant-rebalanced portfolio in hindsight without knowing the true return distribution in advance. That matters because it extends the Kelly logic from "what is the optimal fraction if I know the edge?" to "how do I adapt toward log-optimal growth when the world is uncertain and my estimates are imperfect?" It is one of the cleanest bridges between growth optimality and learning.
+Thomas Cover pushed the idea further. His work on **universal portfolios** showed that you can approach the long-run performance of the best constant-rebalanced portfolio in hindsight without knowing the true return distribution in advance. This extends the Kelly logic from "what is the optimal fraction if I know the edge?" to "how do I adapt toward log-optimal growth when the world is uncertain and my estimates are imperfect?" It is one of the cleanest bridges between growth optimality and learning.
 
-Robert Fernholz extended the geometric view in a different direction through **stochastic portfolio theory**. His contribution was to show that relative portfolio performance can emerge from market structure itself, diversity, rebalancing, and the geometry of capital flows, not just from forecasting expected returns. That matters here because it reinforces the same deep point: in a multiplicative world, portfolio results are shaped by pathwise structure and compounding mechanics, not only by static one-period expectations.
+Robert Fernholz extended the geometric view in a different direction through **stochastic portfolio theory**. His contribution was to show that relative portfolio performance can emerge from market structure itself, diversity, rebalancing, and the geometry of capital flows, not just from forecasting expected returns. It reinforces the same point: in a multiplicative world, portfolio results are shaped by pathwise structure and compounding mechanics, not only by static one-period expectations.
 
 ### Fractional Kelly
 
@@ -292,7 +292,7 @@ The Universa insight is to scan across these markets for wherever tail convexity
 
 ## XI. How This Fits the Series
 
-This article is the theoretical capstone of the previous three pieces in the *Leptokurtic* series. It is the point where the series stops presenting separate facts and starts presenting one unified structure.
+This article ties together the previous three pieces in the *Leptokurtic* series. It is where the series stops presenting separate facts and shows the single structure underneath them.
 
 The first article, [Twenty Centuries of Financial Data: What 240 Countries and 2,000 Years Reveal](/series/leptokurtic/twenty-centuries-of-financial-data/), used the [forex-centuries](https://github.com/unbalancedparentheses/forex-centuries) repository to show that fat tails, devaluations, regime shifts, and currency breakages are not modern anomalies. They are the historical baseline. That article established the empirical backdrop: the world is structurally more discontinuous than Gaussian finance admits.
 
@@ -300,7 +300,7 @@ The second article, [Detecting Crashes with Fat-Tail Statistics](/series/leptoku
 
 The third article, [The Tail Hedge Debate: Spitznagel Is Right, AQR Is Answering the Wrong Question](/series/leptokurtic/the-tail-hedge-debate-spitznagel-is-right/), used the [options_portfolio_backtester](https://github.com/lambdaclass/options_portfolio_backtester) repository to test the put-overlay debate directly on real SPY options data. That article supplied the portfolio evidence: deep out-of-the-money convexity can improve the realized path of a portfolio when it is funded and sized in the way Spitznagel actually describes.
 
-This article explains *why* those three results belong together. The long-run historical data, the crash-detection toolkit, and the options backtests all point at the same underlying structure: wealth compounds multiplicatively, the logarithm is concave, and variability is not a cosmetic annoyance. It changes the geometry of the process. The previous three pieces supplied the data, the diagnostics, and the implementation. This piece supplies the unifying mathematics, and makes explicit why they are all consequences of the same underlying logic.
+This article explains *why* those three results belong together. The long-run historical data, the crash-detection toolkit, and the options backtests all point at the same underlying structure: wealth compounds multiplicatively, the logarithm is concave, and variability is not a cosmetic annoyance. It changes the geometry of the process. The previous three pieces gave the data, the diagnostics, and the implementation. This one provides the mathematics that connects them and shows why they follow from the same logic.
 
 It is worth being explicit about the division of labor. Jensen's inequality is the geometric core, but it is not the whole story by itself. Jensen explains why concavity penalizes variability. Kelly turns that into a sizing rule. Non-ergodicity explains why the relevant objective is the time path rather than the ensemble average. Fat-tail theory explains why variance alone is often not enough because extreme states dominate the economics. The full argument works because these pieces fit together, not because one theorem replaces all the others.
 
@@ -346,11 +346,13 @@ What looks like a single modern investing idea is actually a chain in which each
 
 19. **Spitznagel (2021):** Spitznagel is the implementation layer, and one of the central modern figures in the article's thesis. He takes the whole chain, logarithms, concavity, Kelly sizing, fat tails, fragility, and non-ergodicity, and turns it into a practical portfolio architecture built around convex protection and survival through crashes. He is the point where the mathematics ceases to be interpretation and becomes an actual portfolio design.
 
-Seen this way, the chain is continuous. Wealth compounds multiplicatively, not additively, so the basic object is a product of wealth factors through time. Logarithms turn that product into a sum, which makes long-run growth analyzable. Once the relevant function is concave, Jensen's inequality tells you that variability lowers time-average growth relative to the arithmetic average. Kelly converts that geometry into a sizing rule: maximize expected log-growth, which means take as much exposure as your edge justifies but no more than your variance can support. Peters and Adamou then show why this is not just a preference for one utility function. In a non-ergodic compounding process, time-average growth is the mathematically relevant objective because a single investor lives through one realized path, not across many parallel worlds. That makes survival a structural requirement rather than a matter of taste. Tail hedging is the portfolio implementation of that logic: accept a small recurring cost in ordinary states to reduce exposure to the rare left-tail states that do the most damage to long-run compounding.
+The chain is continuous. Wealth compounds multiplicatively, not additively, so the basic object is a product of wealth factors through time. Logarithms turn that product into a sum, which makes long-run growth analyzable. Once the relevant function is concave, Jensen's inequality tells you that variability lowers time-average growth relative to the arithmetic average. Kelly converts that geometry into a sizing rule: maximize expected log-growth, which means take as much exposure as your edge justifies but no more than your variance can support.
+
+Peters and Adamou then explain why this is more than a preference for one utility function. In a non-ergodic compounding process, time-average growth is the relevant objective, because a single investor lives through one realized path, not across many parallel worlds. Survival becomes a structural requirement rather than a matter of taste. Tail hedging is the portfolio implementation of that logic: accept a small recurring cost in ordinary states to reduce exposure to the rare left-tail states that do the most damage to long-run compounding.
 
 ## Conclusion: The Geometry of Survival
 
-Jensen's inequality is not just a mathematical curiosity. It is the geometry of survival in a multiplicative world. Wealth is organized by ratios, not differences, and the logarithm is the coordinate system that makes that structure visible. Because that coordinate change is concave, volatility is not just unpleasant. It is geometrically destructive, a quadratic drag on compound growth that compounds over time.
+Jensen's inequality is not just a mathematical curiosity. It is the geometry of survival in a multiplicative world. Wealth is organized by ratios, not differences, and the logarithm is the coordinate system that makes that structure visible. Because that coordinate change is concave, volatility is geometrically destructive: a quadratic drag on compound growth.
 
 The 250-year mistake in economics was maximizing the wrong average. The arithmetic mean looks at what happens across a population of investors in parallel. The geometric mean looks at what happens to you through time. For a single investor compounding over decades, only the time average matters.
 
