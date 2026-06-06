@@ -2206,7 +2206,7 @@ The ratio of proof code to implementation code is sobering:
 | Project | Implementation | Proof | Ratio |
 |---------|---------------|-------|-------|
 | seL4 | ~10K lines C | ~200K lines proof | 20:1 |
-| CompCert | ~20K lines C | ~100K lines Coq | 5:1 |
+| CompCert | ~20K lines Coq | ~100K lines Coq | 5:1 |
 | Typical F* | varies | 2-10x implementation | 2-10:1 |
 
 This is why verification is reserved for **critical infrastructure**, not business logic. But the ratio is improving as tools mature.
