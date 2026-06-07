@@ -6428,6 +6428,8 @@ We tested both claims with [our open-source options backtester](https://github.c
 
 Spitznagel is right about the strategy he actually proposes. AQR's published critique uses near-ATM puts and a no-leverage framing, neither of which matches the portfolio Spitznagel and Universa describe. When we test deep OTM puts, even the no-leverage framing beats SPY. Spitznagel's externally funded overlay still wins by a wider margin.
 
+All headline numbers below are gross of transaction costs, slippage, and taxes. Execution drag is worst exactly at the deep OTM strikes where the strategy's edge concentrates, and this is Israelov's strongest surviving objection. We return to it in the limitations section.
+
 <!-- more -->
 
 ## Why puts are expensive
@@ -6510,6 +6512,8 @@ The variance drain argument and the fat-tail mispricing argument have deeper roo
 **Sornette on endogenous crashes.** [Sornette (2003)](https://press.princeton.edu/books/paperback/9780691175959/why-stock-markets-crash) argues that large crashes are not exogenous shocks but endogenous instabilities, the result of self-reinforcing feedback loops (herding, leverage, procyclical risk management) that build up over months or years before releasing suddenly. His [Log-Periodic Power Law Singularity (LPPLS)](https://en.wikipedia.org/wiki/Didier_Sornette#Log-periodic_power_law_model) model attempts to detect these signatures. This is relevant to our macro-signal finding: standard indicators (VIX, yield curve, credit spreads) measure risk levels but not the endogenous buildup that precedes crashes. Sornette's approach is structurally different (it looks for acceleration patterns in price itself), though its real-time track record remains debated.
 
 **Rare disaster models.** [Barro (2006)](https://academic.oup.com/qje/article-abstract/121/3/823/1917876) formalized the idea that the equity premium itself may be compensation for rare catastrophic events. If investors demand higher average returns because crashes happen, then the equity premium and the tail-hedge premium are two sides of the same coin. [Kelly and Jiang (2014)](https://academic.oup.com/rfs/article/27/10/2841/1607080) showed that time-varying tail risk is priced in equity cross-sections. [Bollerslev, Tauchen, and Zhou (2009)](https://scholars.duke.edu/publication/732839) demonstrated that the variance risk premium predicts future stock returns. The same VRP that makes puts expensive also signals future equity returns.
+
+**Bhansali on offensive risk management.** [Bhansali (2008)](https://www.pm-research.com/content/iijpormgmt/34/4/68) laid out tail hedging as a systematic program before the crisis blew up: which instruments to use (deep OTM puts, payer swaptions), how to size them, and how to budget the cost of carry. Bhansali and Davis (2010) then made the harder argument: the hedge's real value is not insurance against the drop, it is cash exactly when other assets are forced-seller cheap. Monetize the hedge, redeploy into beaten-down risk, and the crash turns from a forced "sell low" into a funded "buy low." Convexity is offensive, not just defensive. Bhansali, Chang, Holdom, and Rappaport (2020) sharpened this with the March 2020 case: most tail programs fail not because the payoff does not come, but because holders freeze and never monetize at the right moment. The discipline is rules-based — harvest at defined multiples or drawdown thresholds, redeploy into risk, then re-establish the hedge. This is also the strongest direct rebuttal to [Israelov's](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=2934538) "just hold less equity" alternative: holding cash gives you a smaller drawdown, but it does not give you a force multiplier at the bottom when you most want to be a buyer.
 
 ## The core disagreement
 
@@ -6862,6 +6866,10 @@ This article is research and educational material only. It is not financial advi
 ## References
 
 - Barro, R. (2006). [*Rare Disasters and Asset Markets in the Twentieth Century*](https://academic.oup.com/qje/article-abstract/121/3/823/1917876). Quarterly J. Economics, 121(3).
+- Bhansali, V. (2008). [*Tail Risk Management*](https://www.pm-research.com/content/iijpormgmt/34/4/68). Journal of Portfolio Management, 34(4).
+- Bhansali, V. (2014). *Tail Risk Hedging: Creating Robust Portfolios for Volatile Markets*. McGraw-Hill.
+- Bhansali, V. and Davis, J. (2010). *Offensive Risk Management: Can Tail Risk Hedging Be Profitable?* Working paper.
+- Bhansali, V., Chang, P., Holdom, J., and Rappaport, M. (2020). *Monetization Matters: Active Tail Risk Management and the Great Virus Crisis*. Working paper.
 - Bollerslev, T., Tauchen, G., and Zhou, H. (2009). [*Expected Stock Returns and Variance Risk Premia*](https://scholars.duke.edu/publication/732839). Review of Financial Studies, 22(11).
 - Bouchaud, J.-P., Iori, G., and Sornette, D. (1996). [*Real-World Options: Smile and Residual Risk*](https://www.cfm.com/wp-content/uploads/2022/12/237-1994-real-world-options-smile-and-residual-risk.pdf). Risk, 9(3).
 - Carr, P. and Wu, L. (2009). [*Variance Risk Premiums*](https://academic.oup.com/rfs/article-abstract/22/3/1311/1581057). Review of Financial Studies, 22(3).
