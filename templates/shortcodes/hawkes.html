@@ -1,0 +1,23 @@
+<figure class="hawkes-fig">
+  <div class="hawkes-sim">
+    <noscript>This interactive simulation needs JavaScript enabled.</noscript>
+  </div>
+  <figcaption>Move the branching ratio toward one. A single outside event starts a family of triggered events; near the critical edge, small sparks produce long clustered cascades.</figcaption>
+</figure>
+<script defer src="{{ get_url(path='/js/hawkes.js', cachebust=true) }}"></script>
+<style>
+.hawkes-fig { margin: 2rem 0 3rem; text-align: center; }
+.hawkes-fig :not(figcaption) { max-height: none; }
+.hawkes-sim { display: flex; flex-direction: column; gap: .75rem; max-width: 560px; width: 100%; margin: 0 auto; }
+.hawkes-canvas { width: 100%; height: auto; border-radius: 6px; border: 1px solid rgba(128,128,128,.35); background: #fff; }
+.hawkes-controls { display: flex; flex-direction: column; gap: .65rem; font-size: .85rem; width: 100%; }
+.hawkes-row { display: flex; flex-direction: column; gap: .15rem; text-align: left; }
+.hawkes-row input[type=range] { width: 100%; }
+.hawkes-label, .hawkes-readout { opacity: .85; font-variant-numeric: tabular-nums; }
+.hawkes-bar { display: flex; align-items: center; gap: .5rem; flex-wrap: wrap; }
+.hawkes-bar button { font: inherit; font-size: .85rem; padding: .25rem .6rem; border: 1px solid rgba(128,128,128,.5); border-radius: 5px; background: transparent; color: inherit; cursor: pointer; }
+.hawkes-bar button:hover { border-color: currentColor; }
+.hawkes-readout { margin-left: auto; }
+.hawkes-fig figcaption { font-size: .85rem; opacity: .8; margin-top: 1rem; max-width: 620px; margin-left: auto; margin-right: auto; }
+@media (max-width: 640px) { .hawkes-readout { margin-left: 0; flex-basis: 100%; text-align: left; } }
+</style>

@@ -1,0 +1,18 @@
+<figure class="slowing-fig">
+  <div class="slowing-sim">
+    <noscript>This interactive simulation needs JavaScript enabled.</noscript>
+  </div>
+  <figcaption>Flatten the valley and the same random knocks produce slower recovery, wider wandering, and higher autocorrelation. That is critical slowing down.</figcaption>
+</figure>
+<script defer src="{{ get_url(path='/js/slowing.js', cachebust=true) }}"></script>
+<style>
+.slowing-fig { margin: 2rem 0 3rem; text-align: center; }
+.slowing-fig :not(figcaption) { max-height: none; }
+.slowing-sim { display: flex; flex-direction: column; gap: .75rem; max-width: 560px; width: 100%; margin: 0 auto; }
+.slowing-canvas { width: 100%; height: auto; border-radius: 6px; border: 1px solid rgba(128,128,128,.35); background: #fff; }
+.slowing-controls { display: flex; flex-direction: column; gap: .65rem; font-size: .85rem; width: 100%; }
+.slowing-row { display: flex; flex-direction: column; gap: .15rem; text-align: left; }
+.slowing-row input[type=range] { width: 100%; }
+.slowing-label, .slowing-readout { opacity: .85; font-variant-numeric: tabular-nums; }
+.slowing-fig figcaption { font-size: .85rem; opacity: .8; margin-top: 1rem; max-width: 620px; margin-left: auto; margin-right: auto; }
+</style>

@@ -1,0 +1,18 @@
+<figure class="inelastic-fig">
+  <div class="inelastic-sim">
+    <noscript>This interactive simulation needs JavaScript enabled.</noscript>
+  </div>
+  <figcaption>Change the flow and the market's elasticity. The same flow barely moves a deep market and moves an inelastic market by a multiple.</figcaption>
+</figure>
+<script defer src="{{ get_url(path='/js/inelastic.js', cachebust=true) }}"></script>
+<style>
+.inelastic-fig { margin: 2rem 0 3rem; text-align: center; }
+.inelastic-fig :not(figcaption) { max-height: none; }
+.inelastic-sim { display: flex; flex-direction: column; gap: .75rem; max-width: 560px; width: 100%; margin: 0 auto; }
+.inelastic-canvas { width: 100%; height: auto; border-radius: 6px; border: 1px solid rgba(128,128,128,.35); background: #fff; }
+.inelastic-controls { display: flex; flex-direction: column; gap: .65rem; font-size: .85rem; width: 100%; }
+.inelastic-row { display: flex; flex-direction: column; gap: .15rem; text-align: left; }
+.inelastic-row input[type=range] { width: 100%; }
+.inelastic-label { opacity: .85; font-variant-numeric: tabular-nums; }
+.inelastic-fig figcaption { font-size: .85rem; opacity: .8; margin-top: 1rem; max-width: 620px; margin-left: auto; margin-right: auto; }
+</style>

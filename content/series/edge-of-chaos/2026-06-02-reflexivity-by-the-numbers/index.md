@@ -34,6 +34,10 @@ Compare what that looks like to events that genuinely do not talk to each other.
 
 The bottom panel is what real market activity looks like, and it has a familiar name on trading desks: volatility clustering. Calm begets calm and turbulence begets turbulence, not because the news arrives in clusters but because each move provokes the next. That clustering is the visible fingerprint of a market exciting itself.
 
+Run the branching version yourself. One outside spark arrives first; every event it triggers can trigger more. Slide the branching ratio toward one and watch the families stretch out.
+
+{{ hawkes() }}
+
 ## II. The one number
 
 Hawkes processes come with a single number that measures exactly what Soros was hand-waving at. It is called the branching ratio, written $n$, and it answers one question: on average, how many further events does each event directly trigger?

@@ -42,6 +42,10 @@ The first is that recovery slows down. The system takes longer to shrug off a di
 
 The reason this is useful is that you can detect it from the outside. You do not need a model of the lake or the market or the climate. You watch the wandering, and if recovery is slowing and swings are widening, the valley is flattening, whatever the valley is made of.
 
+The toy below keeps the shocks the same and changes only the valley. As the valley flattens, the line wanders further and remembers its last position longer.
+
+{{ slowing() }}
+
 ## III. Lakes, climate, and the body
 
 This did not begin as a market idea. It came from ecology, and the leading figure is Marten Scheffer.

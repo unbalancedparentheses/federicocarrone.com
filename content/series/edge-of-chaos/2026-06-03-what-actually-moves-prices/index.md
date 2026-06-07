@@ -54,6 +54,10 @@ That matters because it turns a trading-desk slogan into a parameter. The market
 
 *Low elasticity is just a steep demand curve. The same dollar of flow that barely moves a deep market moves an inelastic one by a multiple, because there are not enough willing counterparties to absorb it near the current price.*
 
+Move the same idea around directly. Keep the flow fixed and steepen the market, or keep the market fixed and push more flow through it.
+
+{{ inelastic() }}
+
 This is why the result is bigger than a clever empirical paper. It shifts the ontology of price. A price is not simply the market's best estimate of discounted fundamentals. It is also the point where constrained balance sheets, mandates, flows, and liquidity meet.
 
 In that world, a price can move because money moved.
