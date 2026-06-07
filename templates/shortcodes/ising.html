@@ -6,10 +6,11 @@
 </figure>
 <script defer src="{{ get_url(path='/js/ising.js', cachebust=true) }}"></script>
 <style>
-.ising-fig { margin: 2rem 0; text-align: center; }
-.ising-sim { display: inline-flex; flex-direction: column; gap: .6rem; max-width: 480px; width: 100%; }
+.ising-fig { margin: 2rem 0 3rem; text-align: center; }
+.ising-fig :not(figcaption) { max-height: none; }
+.ising-sim { display: flex; flex-direction: column; gap: .75rem; max-width: 480px; width: 100%; margin-left: auto; margin-right: auto; overflow: visible; }
 .ising-canvas { width: 100%; height: auto; image-rendering: pixelated; border-radius: 6px; border: 1px solid rgba(128,128,128,.35); background: #fff; }
-.ising-controls { display: flex; flex-direction: column; gap: .5rem; font-size: .85rem; }
+.ising-controls { display: flex; flex-direction: column; gap: .65rem; font-size: .85rem; width: 100%; }
 .ising-row { display: flex; flex-direction: column; gap: .15rem; text-align: left; }
 .ising-row input[type=range] { width: 100%; }
 .ising-label { opacity: .85; }
@@ -17,5 +18,5 @@
 .ising-bar button { font: inherit; font-size: .85rem; padding: .25rem .6rem; border: 1px solid rgba(128,128,128,.5); border-radius: 5px; background: transparent; color: inherit; cursor: pointer; }
 .ising-bar button:hover { border-color: currentColor; }
 .ising-readout { margin-left: auto; opacity: .85; font-variant-numeric: tabular-nums; }
-.ising-fig figcaption { font-size: .85rem; opacity: .8; margin-top: .75rem; max-width: 540px; margin-left: auto; margin-right: auto; }
+.ising-fig figcaption { font-size: .85rem; opacity: .8; margin-top: 1rem; max-width: 540px; margin-left: auto; margin-right: auto; }
 </style>

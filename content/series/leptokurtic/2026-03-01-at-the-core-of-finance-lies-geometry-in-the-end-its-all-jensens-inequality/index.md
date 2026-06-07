@@ -269,7 +269,7 @@ That structure matters because it changes the shape of the return distribution i
 
 Economist Hyman Minsky belongs in this picture too. His core idea was that stability breeds fragility. Long calm periods encourage leverage, maturity mismatch, and crowded positioning, which makes the eventual break far more violent. That is exactly the kind of environment where average outcomes look benign right up until the left tail arrives. Mandelbrot, Bouchaud, Sornette, and Minsky all push in the same direction: the left tail is part of the structure of the world itself, not a small correction to a calm baseline.
 
-It is worth being precise about what is doing the work here, because two facts are at play, not one. Concavity, the Jensen effect, says variability is costly. Fat tails say the variability is larger and more lopsided than a Gaussian world assumes. The first is geometry; the second is a fact about the distribution that geometry acts on. Tail hedging matters because both are true at once: the penalty for dispersion is real, and the dispersion is bigger than the textbook admits.
+It is worth being precise about what is doing the work here, because two facts are at play, not one. Concavity, the Jensen effect, says variability is costly. Fat tails say the variability is larger and more one-sided than a Gaussian world assumes. The first is geometry; the second is a fact about the distribution that geometry acts on. Tail hedging matters because both are true at once: the penalty for dispersion is real, and the dispersion is bigger than the textbook admits.
 
 ## IX. The Put Strategy as Jensen-Optimal
 

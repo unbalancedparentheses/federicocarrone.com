@@ -78,7 +78,7 @@ None of that kills the idea. It just sets the right expectation. The signature i
 
 Used correctly, this works as a regime detector rather than a market-timing tool, and that is still worth a great deal.
 
-If a market is climbing faster than exponentially, with the trend bending up even on a log scale, you are in a positive-feedback regime that, by its own internal logic, has to end, and probably end sharply. You cannot say when. You can say that the distribution of what happens next has gone lopsided, that the crash hazard is elevated, and that this is the time to act like the previous essays told you to: trim, hedge, hold the insurance you bought when it was cheap.
+If a market is climbing faster than exponentially, with the trend bending up even on a log scale, you are in a positive-feedback regime that, by its own internal logic, has to end, and probably end sharply. You cannot say when. You can say that the distribution of what happens next has gone one-sided, that the crash hazard is elevated, and that this is the time to act like the previous essays told you to: trim, hedge, hold the insurance you bought when it was cheap.
 
 The right way to use Sornette is to let his diagnosis tell you when to behave like Taleb. The next essay puts a number on how reflexive markets actually are. After that, the series asks how flows move prices, what the calm itself can tell you, and why the one quantity you would need to trust here, how close the market is to its critical point, is exactly the quantity you cannot.
 

@@ -36,7 +36,7 @@ The first is **copying**. Everyone looks at their four neighbors, up, down, left
 
 The second is **noise**. People are not robots. Now and then someone flips for their own private reasons, ignoring the neighbors entirely. We bundle all of that stubborn independence into one number and call it the temperature. Hot means lots of random flipping. Cold means people mostly do what their neighbors do.
 
-So the board has one knob: how strong the copying is compared to the noise. Turn the knob and watch what the whole board does. There are three things it can do, and the picture below shows all three.
+These two forces pull in opposite directions. Copying drags each person toward their neighbors; temperature scatters them back toward acting on their own. Neither number decides anything by itself, only the balance between them does, and turning copying up has the same effect as cooling the temperature down. So the board really has one knob: how strong the copying is next to the temperature. Turn that knob and watch what the whole board does. There are three things it can do, and the picture below shows all three.
 
 ![Three square grids of red and blue cells. Left, almost all blue with a few stray red dots. Middle, large irregular red and blue regions of many different sizes mixed together. Right, a fine red and blue speckle with no large regions.](/images/charts/ising-0-lattice.png)
 
@@ -66,11 +66,17 @@ Second, big swings need no big trigger. Those large blobs in the middle picture 
 
 Those two facts are the whole reason any of this matters for money.
 
-For readers who like an equation, here is the simplest version of the model boiled down to one line. Let $m$ be how lopsided the crowd is overall, from $-1$ (all blue) to $+1$ (all red). Let $J$ be the strength of copying, $h$ a thumb on the scale pushing one way, and $T$ the temperature, with $\beta = 1/T$. Then the average mood settles wherever
+For readers who like an equation, the whole model fits on one line. Let $m$ be the crowd's overall lean, running from $-1$ (everyone blue) through $0$ (an even split) to $+1$ (everyone red). Let $J$ be how strongly people copy their neighbors, $h$ an outside push toward one color, and $T$ the temperature, the amount of random independent flipping, with $\beta = 1/T$.
+
+Now follow one person. The pull they feel is the copying strength times the crowd's current lean, plus the outside push: $Jm + h$. They turn that pull into their own leaning through an S-shaped curve called $\tanh$, which has one job: it takes any pull, however large, and squashes it into an answer between $-1$ and $+1$. Nobody can lean more than all the way. Average that response over everyone and you get the lean the crowd produces.
+
+Here is the twist. The lean people react to is the same lean they create. So the only states that can last are the ones that feed back into themselves:
 
 $$ m = \tanh\!\big(\beta (J m + h)\big). $$
 
-You do not need to solve it. All it says is that the crowd's mood has to be consistent with itself: the mood everyone reacts to has to be the same mood their reactions produce. The grid pictures keep the local-neighbor version of the story; the later curves use this average-crowd version because it makes the folds and tipping points visible on one page. If equations are not your thing, skip it. The pictures carry the argument.
+You do not solve this by plugging in numbers, because $m$ sits on both sides. You look for a lean that, passed back through everyone's copying, returns itself. Physicists call that a fixed point.
+
+How many fixed points exist is the whole story, and it turns on one combination, $\beta J$, which is just copying strength divided by temperature, the same balance from before. When copying is weak next to the noise ($\beta J < 1$) there is a single fixed point, and it follows the news $h$ smoothly. When copying is strong ($\beta J > 1$) the same equation has three: two stable crowds, mostly-red and mostly-blue, and an unstable balance point between them. That split is the fold, and it is where crashes and melt-ups come from. The grid pictures keep the literal neighbor-by-neighbor story; this average-crowd shortcut is what lets the next figures draw those folds on one page. If equations are not your thing, skip it. The pictures carry the argument.
 
 ## III. Why a magnet model fits markets so well
 
@@ -89,7 +95,7 @@ The last reason is the one that should win over a skeptic. A model is only worth
 Here is the same board with finance labels. The math does not change, only the words.
 
 - Each person is a trader. Red means bullish, betting up. Blue means bearish, betting down.
-- The lopsidedness of the crowd, $m$, is now net demand. More red than blue means more buyers than sellers, which pushes the price up.
+- The crowd's lean, $m$, is now net demand. More red than blue means more buyers than sellers, which pushes the price up.
 - The copying strength $J$ is herding. How much traders move with the crowd.
 - The thumb on the scale $h$ is real news and fundamentals.
 - The temperature is the amount of independent, against-the-grain trading that pulls people off the herd.
