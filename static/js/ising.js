@@ -1,12 +1,12 @@
 // Interactive 2D Ising model on a canvas. No dependencies.
 // Each cell is an agent (+1 / -1) that tends to copy its four neighbours.
-// Temperature T is the strength of independent noise; the external field h is
-// "news" that nudges everyone the same way. The 2D critical temperature for
-// J = 1 is Tc = 2 / ln(1 + sqrt(2)) ~ 2.269.
+// Copying strength J pulls neighbors together; temperature T is the strength of
+// independent noise; the external field h is "news" that nudges everyone the
+// same way. The 2D critical temperature is Tc(J) = 2J / ln(1 + sqrt(2)).
 (function () {
   "use strict";
 
-  var TC = 2 / Math.log(1 + Math.SQRT2);
+  var TC_PER_J = 2 / Math.log(1 + Math.SQRT2);
 
   function clamp(v, lo, hi) { return v < lo ? lo : v > hi ? hi : v; }
 
@@ -53,11 +53,22 @@
     var tSlider = document.createElement("input");
     tSlider.type = "range";
     tSlider.min = "0.6";
-    tSlider.max = "3.6";
+    tSlider.max = "4.5";
     tSlider.step = "0.01";
     tSlider.value = "2.27";
     tWrap.row.appendChild(tSlider);
     controls.appendChild(tWrap.row);
+
+    // copying strength
+    var jWrap = row("");
+    var jSlider = document.createElement("input");
+    jSlider.type = "range";
+    jSlider.min = "0.2";
+    jSlider.max = "1.8";
+    jSlider.step = "0.01";
+    jSlider.value = "1";
+    jWrap.row.appendChild(jSlider);
+    controls.appendChild(jWrap.row);
 
     // field
     var hWrap = row("");
@@ -102,18 +113,19 @@
     randomize();
 
     var T = parseFloat(tSlider.value);
+    var J = parseFloat(jSlider.value);
     var h = parseFloat(hSlider.value);
     var running = true;
 
     // Boltzmann lookup: prob[spIndex][sumIndex], sum in {-4,-2,0,2,4}.
-    // dE = 2*s*(neighbourSum) + 2*s*h  ->  flip accepted if dE<=0 or rand<exp(-dE/T)
+    // dE = 2*s*(J*neighbourSum + h) -> flip accepted if dE<=0 or rand<exp(-dE/T)
     var prob = [new Float64Array(5), new Float64Array(5)];
     function rebuildTable() {
       var sums = [-4, -2, 0, 2, 4];
       for (var si = 0; si < 2; si++) {
         var s = si === 0 ? 1 : -1;
         for (var k = 0; k < 5; k++) {
-          var dE = 2 * s * sums[k] + 2 * s * h;
+          var dE = 2 * s * (J * sums[k] + h);
           prob[si][k] = dE <= 0 ? 1 : Math.exp(-dE / T);
         }
       }
@@ -154,9 +166,14 @@
     }
 
     function updateLabels() {
-      var near = Math.abs(T - TC) < 0.06 ? "  (the critical edge)" : "";
+      var tc = TC_PER_J * J;
+      var beta = 1 / T;
+      var betaJ = J / T;
+      var near = Math.abs(T - tc) < 0.06 ? "  (the critical edge)" : "";
       tWrap.label.textContent = "temperature  T = " + T.toFixed(2) +
-        "   (Tc ≈ " + TC.toFixed(2) + ")" + near;
+        "   (β = " + beta.toFixed(2) + ", Tc(J) ≈ " + tc.toFixed(2) + ")" + near;
+      jWrap.label.textContent = "copying  J = " + J.toFixed(2) +
+        "   (J/T = " + betaJ.toFixed(2) + ")";
       hWrap.label.textContent = "news  h = " + h.toFixed(2);
     }
     updateLabels();
@@ -164,6 +181,11 @@
     // --- events ------------------------------------------------------------
     tSlider.addEventListener("input", function () {
       T = clamp(parseFloat(tSlider.value), 0.05, 10);
+      rebuildTable();
+      updateLabels();
+    });
+    jSlider.addEventListener("input", function () {
+      J = clamp(parseFloat(jSlider.value), 0.01, 5);
       rebuildTable();
       updateLabels();
     });
@@ -181,8 +203,9 @@
       if (!running) render();
     });
     critBtn.addEventListener("click", function () {
-      tSlider.value = TC.toFixed(2);
-      T = TC;
+      var tc = TC_PER_J * J;
+      tSlider.value = tc.toFixed(2);
+      T = tc;
       rebuildTable();
       updateLabels();
     });
