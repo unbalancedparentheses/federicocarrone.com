@@ -7,7 +7,7 @@ Mean-field (Curie-Weiss) model of imitating agents:
   s_i in {-1,+1} : agent i bearish/bullish
   m              : average mood ~ net demand ~ price pressure
   J              : strength of imitation (herding)
-  beta = 1/T     : inverse noise (T = idiosyncratic trading)
+  beta = 1/T     : inverse noise (T = idiosyncratic / independent trading)
   h              : external field (news / fundamentals)
 
 Critical point at beta*J = 1.
@@ -205,7 +205,7 @@ def fig3():
 
     fig, ax1 = plt.subplots(figsize=(7.5, 5))
     ax1.plot(Ts, m_spont, color=BLUE, lw=2.5, label="shared mood |m|  (trend)")
-    ax1.set_xlabel("noise temperature  T   (idiosyncratic trading) →")
+    ax1.set_xlabel("noise temperature  T   (idiosyncratic / independent trading) →")
     ax1.set_ylabel("shared mood  |m|", color=BLUE)
     ax1.tick_params(axis="y", labelcolor=BLUE)
     ax1.set_ylim(-0.03, 1.05)
