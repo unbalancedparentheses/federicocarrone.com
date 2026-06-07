@@ -14,8 +14,8 @@ from matplotlib import rcParams
 from matplotlib.patches import FancyArrowPatch
 
 rcParams.update({
-    "figure.dpi": 130,
-    "savefig.dpi": 130,
+    "figure.dpi": 350,
+    "savefig.dpi": 350,
     "font.size": 11,
     "axes.spines.top": False,
     "axes.spines.right": False,
@@ -115,7 +115,7 @@ def fig_demand_curve():
 
 def fig_risk_feedback():
     """Risk model feedback loop drawn as a clean directed cycle."""
-    fig, ax = plt.subplots(figsize=(8.6, 6.2))
+    fig, ax = plt.subplots(figsize=(11.5, 10.5))
     ax.set_xlim(-1.65, 1.65)
     ax.set_ylim(-1.5, 1.55)
     ax.set_aspect("equal")

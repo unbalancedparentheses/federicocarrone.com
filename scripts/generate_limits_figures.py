@@ -11,7 +11,7 @@ import matplotlib.pyplot as plt
 from matplotlib import rcParams
 
 rcParams.update({
-    "figure.dpi": 130, "savefig.dpi": 130, "font.size": 11,
+    "figure.dpi": 350, "savefig.dpi": 350, "font.size": 11,
     "axes.spines.top": False, "axes.spines.right": False,
     "axes.grid": True, "grid.alpha": 0.25, "axes.titlesize": 12,
     "figure.facecolor": "white",

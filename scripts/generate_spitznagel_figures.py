@@ -22,8 +22,8 @@ from datetime import datetime, timedelta
 from matplotlib import rcParams
 
 rcParams.update({
-    "figure.dpi": 130,
-    "savefig.dpi": 130,
+    "figure.dpi": 350,
+    "savefig.dpi": 350,
     "font.size": 11,
     "axes.spines.top": False,
     "axes.spines.right": False,
