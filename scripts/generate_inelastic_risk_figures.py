@@ -73,38 +73,43 @@ def fig_flow_multiplier():
     plt.close(fig)
 
 
-def fig_flow_feedback():
-    """How flow, price impact, and reflexivity reinforce each other."""
-    fig, ax = plt.subplots(figsize=(8.8, 5.4))
-    ax.axis("off")
+def fig_demand_curve():
+    """Inelasticity drawn as a steep demand curve: a given flow, a large price move."""
+    fig, ax = plt.subplots(figsize=(8.6, 5.2))
+    q = np.linspace(0, 1, 200)
+    elastic = 0.45 * q
+    inelastic = 2.6 * q
+    ax.plot(q, elastic, color=GRAY, lw=2.2, ls="--",
+            label="elastic market (old intuition)")
+    ax.plot(q, inelastic, color=BLUE, lw=2.8,
+            label="inelastic market (the estimate)")
 
-    nodes = {
-        "flow": (0.50, 0.86, "flow\ninto market"),
-        "impact": (0.82, 0.58, "inelastic\ndemand"),
-        "price": (0.68, 0.20, "large\nprice move"),
-        "signals": (0.32, 0.20, "signals,\nrisk limits,\nexpectations"),
-        "trades": (0.18, 0.58, "more\ntrading"),
-    }
-    for _, (x, y, label) in nodes.items():
-        ax.text(x, y, label, ha="center", va="center", color="white", fontsize=11,
-                bbox=dict(boxstyle="round,pad=0.5", fc=BLUE, ec="none", alpha=0.95))
+    qstar = 0.55
+    p_el = 0.45 * qstar
+    p_in = 2.6 * qstar
 
-    edges = [("flow", "impact"), ("impact", "price"), ("price", "signals"),
-             ("signals", "trades"), ("trades", "flow")]
-    for a, b in edges:
-        x1, y1, _ = nodes[a]
-        x2, y2, _ = nodes[b]
-        ax.add_patch(FancyArrowPatch((x1, y1), (x2, y2),
-                                     arrowstyle="-|>", mutation_scale=16,
-                                     lw=2.0, color=GRAY,
-                                     connectionstyle="arc3,rad=0.08"))
+    ax.set_xlim(0, 1)
+    ax.set_ylim(0, 1.7)
 
-    ax.text(0.5, 0.50,
-            "flows move prices;\nprices create more flows",
-            ha="center", va="center", fontsize=14, weight="bold", color=RED)
-    ax.set_title("Inelastic markets turn order flow into feedback")
+    ax.axvline(qstar, color=GRAY, ls=":", lw=1.3)
+    ax.text(qstar + 0.015, 0.05, "the same flow\nenters the market",
+            ha="left", va="bottom", fontsize=9, color=GRAY)
+
+    for p, c in [(p_in, BLUE), (p_el, GRAY)]:
+        ax.plot([0, qstar], [p, p], color=c, ls=":", lw=1.2)
+    ax.scatter([qstar, qstar], [p_in, p_el], color=[BLUE, GRAY], zorder=5, s=40)
+
+    ax.annotate("", xy=(0.05, p_in), xytext=(0.05, p_el),
+                arrowprops=dict(arrowstyle="<->", color=BLUE, lw=1.8))
+    ax.text(0.075, (p_in + p_el) / 2, "the price move\nthe steepness adds",
+            ha="left", va="center", fontsize=9, color=BLUE)
+
+    ax.set_xlabel("net buying flow")
+    ax.set_ylabel("price level")
+    ax.set_title("Inelasticity is a steep demand curve: small flow, large move")
+    ax.legend(frameon=False, loc="lower right", fontsize=9)
     fig.tight_layout()
-    fig.savefig(OUT + "inelastic-2-feedback-loop.png", bbox_inches="tight")
+    fig.savefig(OUT + "inelastic-2-demand-curve.png", bbox_inches="tight")
     plt.close(fig)
 
 
@@ -175,7 +180,7 @@ def fig_monoculture():
 if __name__ == "__main__":
     os.makedirs(OUT, exist_ok=True)
     fig_flow_multiplier()
-    fig_flow_feedback()
+    fig_demand_curve()
     fig_risk_feedback()
     fig_monoculture()
     print("wrote 4 inelastic/risk figures to", OUT)

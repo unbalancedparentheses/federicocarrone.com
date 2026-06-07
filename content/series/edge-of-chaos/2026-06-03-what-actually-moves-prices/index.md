@@ -9,9 +9,9 @@ keywords=["inelastic markets", "Gabaix", "Koijen", "Bouchaud", "price impact", "
 author = "Federico Carrone"
 pinned = false
 math = false
-header_image = "/images/paintings/money-changer.webp"
-header_image_caption = "<em>The Money Changer and His Wife</em>, Quentin Matsys, 1514. Louvre Museum, Paris (public domain)."
-header_image_alt = "A money changer weighs coins beside his wife at a crowded table of ledgers, coins, and small objects"
+header_image = "/images/photos/port-of-miami-aerial.webp"
+header_image_caption = "Aerial view of the Port of Miami container terminal. Photo: James R. Tourtellotte, U.S. Customs and Border Protection (public domain)."
+header_image_alt = "An aerial view of a container terminal: rows of stacked shipping containers, gantry cranes, and a cargo ship docked beside green harbour water"
 +++
 
 The last essay put a number on reflexivity. A branching ratio near one says the market spends most of its time reacting to itself, with one trade setting off the next. That is already a hard blow to the tidy picture where prices mostly digest outside news.
@@ -42,7 +42,7 @@ Gabaix and Koijen's argument starts from who actually holds the market. A large 
 
 If the marginal holders are inelastic, then a flow into equities does not get absorbed quietly. Prices have to move a lot to make the market clear.
 
-That is the one-line result: in aggregate, one dollar of buying can raise market value by about five dollars. Their estimates vary, but the center of gravity is the same. Flows have a multiplier.
+That is the one-line result: in aggregate, one dollar of buying can raise market value by about five dollars, with estimates running from roughly three to eight depending on the method. The center of gravity is the same. Flows have a multiplier.
 
 ## II. Why this is not just "money moves markets"
 
@@ -51,6 +51,10 @@ Every trader already knows flows matter. That is not the interesting part.
 The interesting part is that Gabaix and Koijen turned the intuition into a macro-finance object. They used granular instrumental variables, exploiting the fact that large institutions receive flows for reasons that are partly idiosyncratic to the institution rather than to the whole market. Those flow shocks let them estimate how much the aggregate market moves when money enters or leaves.
 
 That matters because it turns a trading-desk slogan into a parameter. The market's demand curve has a slope. Its elasticity is low. Aggregate prices are sensitive to who has to buy and sell, not only to what the news says.
+
+![A chart of price against net buying flow with two lines rising from the origin. A shallow dashed line is the old elastic intuition, where a given flow barely moves price. A steep blue line is the inelastic estimate, where the same flow produces a large price move. A vertical marker shows one flow size hitting both lines, and a double arrow marks the extra price move the steepness adds.](/images/charts/inelastic-2-demand-curve.png)
+
+*Low elasticity is just a steep demand curve. The same dollar of flow that barely moves a deep market moves an inelastic one by a multiple, because there are not enough willing counterparties to absorb it near the current price.*
 
 This is why the result is bigger than a clever empirical paper. It shifts the ontology of price. A price is not simply the market's best estimate of discounted fundamentals. It is also the point where constrained balance sheets, mandates, flows, and liquidity meet.
 
@@ -64,7 +68,7 @@ At the trade level, large orders move prices. Not linearly, and not only because
 
 Bouchaud's latent-liquidity picture explains why. The visible order book is thin, but the deeper market contains hidden intentions: people willing to buy lower, sell higher, or change their mind as the price moves. Liquidity is not a fixed pile sitting there waiting. It is latent, adaptive, and fragile.
 
-His 2021 reply to Gabaix and Koijen says the macro multiplier and the micro impact law are not separate facts. They are the same inelasticity seen from different distances. At the small scale, an order walks through latent liquidity and moves the price. At the large scale, institutional flows push against a market whose demand is not elastic enough to absorb them.
+His reply to Gabaix and Koijen says the macro multiplier and the micro impact law are not separate facts. They are the same inelasticity seen from different distances. At the small scale, an order walks through latent liquidity and moves the price. At the large scale, institutional flows push against a market whose demand is not elastic enough to absorb them.
 
 The bridge matters. It means the series' two languages, the physics of interacting agents and the economics of aggregate markets, are describing the same object.
 
@@ -74,13 +78,9 @@ The Hawkes-process essay measured how much markets trigger themselves over time.
 
 Inelastic markets measure a different axis: how far prices move when flow arrives. Hawkes gives you the chain reaction. Inelasticity gives you the leverage of each link in the chain.
 
-Put them together and the mechanism is plain. A trade triggers more trades. Those trades hit an inelastic market. Because the market is inelastic, the price moves more than a deep-market story would predict. That price move changes risk limits, signals, leverage, and expectations, which triggers more trades.
+Put them together and the mechanism is plain. A trade triggers more trades. Those trades hit an inelastic market. Because the market is inelastic, the price moves more than a deep-market story would predict. That price move changes leverage, triggers mechanical rebalancing, and shifts what other strategies are about to do, which sends new flow back into the market.
 
-![A circular feedback diagram. Flow enters the market, hits inelastic demand, causes a large price move, changes signals and risk limits, triggers more trading, and feeds back into more flow.](/images/charts/inelastic-2-feedback-loop.png)
-
-*Inelasticity is what gives reflexivity force. One trade can set off more trades, and the market's thin aggregate demand curve turns that chain into a larger price move.*
-
-This is the market doing work on itself.
+This is the market doing work on itself. The final essay in the series follows one sharp version of this loop, where the thing that closes it is not the flow but a risk model that everyone is watching at the same time.
 
 It also clarifies why passive and benchmarked capital can have strange system effects. Indexing may be cheap and rational for the individual investor, but at the system level it can reduce the pool of investors willing to lean hard against flows. If more money is managed by rules that mechanically allocate rather than actively absorb dislocations, the aggregate demand curve can steepen. The market becomes easier to push.
 

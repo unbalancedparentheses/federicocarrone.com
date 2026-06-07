@@ -26,4 +26,4 @@ It runs in eight steps, one per essay:
 7. **The limits.** Taleb's objection, the honest check on all of it: the number you most need, how close the edge is, is the one fat tails hide best.
 8. **Endogenous risk.** Daníelsson's institutional warning: when everyone uses the same risk model, the model can become part of the cascade.
 
-Read it as a map, not a trading system. Bouchaud, Sornette, Bak, Scheffer, Minsky, Taleb, and Daníelsson are all circling the same shape from different sides, and the lesson they share is plain enough: measure what you can, and build for the cascades you will not see coming in time.
+Read it as a map, not a trading system. Bouchaud, Sornette, Bak, Scheffer, Gabaix, Minsky, Taleb, and Daníelsson are all circling the same shape from different sides, and the lesson they share is plain enough: measure what you can, and build for the cascades you will not see coming in time.

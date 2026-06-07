@@ -1,3 +1,5 @@
+{% import "macros/article.html" as article %}
+
 {% extends "base.html" %}
 
 {% block title -%}
@@ -5,7 +7,7 @@
     {{ page.title }}
   {%- elif section is defined -%}
     {{ section.title }}
-  {%- endif %}
+  {%- endif %} | Federico Carrone
 {%- endblock title %}
 
 {% block long_title -%}
@@ -17,9 +19,19 @@
 {%- endblock long_title %}
 
 {% block body %}
-  {% if page is defined -%}
+  <article class="article" typeof="Article">
+    {% if page is defined -%}
+    <header>
+      <h1 property="name">{{ page.title | markdown(inline = true) | safe }}</h1>
+    </header>
+    {{ article::table_of_content(page = page) }}
     {{ page.content | safe }}
-  {%- elif section is defined -%}
+    {%- elif section is defined -%}
+    <header>
+      <h1 property="name">{{ section.title | markdown(inline = true) | safe }}</h1>
+    </header>
+    {{ article::table_of_content(page = section) }}
     {{ section.content | safe }}
-  {%- endif %}
+    {%- endif %}
+  </article>
 {% endblock body %}
