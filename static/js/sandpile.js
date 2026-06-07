@@ -51,9 +51,9 @@
     var speed = document.createElement("input");
     speed.type = "range";
     speed.min = "1";
-    speed.max = "250";
+    speed.max = "80";
     speed.step = "1";
-    speed.value = "40";
+    speed.value = "6";
     speedWrap.row.appendChild(speed);
     controls.appendChild(speedWrap.row);
 
@@ -82,7 +82,6 @@
 
     var heights = new Uint8Array(N * N);
     var marks = new Uint8Array(N * N);
-    var queue = new Int32Array(N * N * 16);
     var avalancheCounts = Object.create(null);
     var totalDrops = 0;
     var lastAvalanche = 0;
@@ -227,14 +226,17 @@
     function render() {
       renderPile();
       renderHistogram();
-      speedWrap.label.textContent = "drive speed = " + speed.value + " grains/frame";
+      var grainsPerFrame = parseInt(speed.value, 10) || 1;
+      var pace = grainsPerFrame <= 3 ? "slow" : grainsPerFrame <= 18 ? "steady" : "fast";
+      speedWrap.label.textContent = "drive speed = " + grainsPerFrame +
+        " grains/frame  (" + pace + ")";
       readout.textContent = "drops = " + totalDrops +
         " · last avalanche = " + lastAvalanche +
         " · max = " + maxAvalanche;
     }
 
     function loop() {
-      var grains = clamp(parseInt(speed.value, 10) || 1, 1, 500);
+      var grains = clamp(parseInt(speed.value, 10) || 1, 1, 80);
       marks.fill(0);
       for (var i = 0; i < grains; i++) addGrain(true, false);
       render();
