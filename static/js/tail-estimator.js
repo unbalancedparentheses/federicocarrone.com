@@ -13,6 +13,8 @@
 
     var canvas = document.createElement("canvas");
     canvas.width = 560; canvas.height = 350; canvas.className = "tail-estimator-canvas";
+    canvas.setAttribute("role", "img");
+    canvas.setAttribute("aria-label", "A rank-size loss plot and a Hill tail-index estimate across thresholds");
     var ctx = canvas.getContext("2d");
     var controls = document.createElement("div");
     controls.className = "tail-estimator-controls";

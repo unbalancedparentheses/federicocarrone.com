@@ -17,6 +17,8 @@
     canvas.width = 560;
     canvas.height = 230;
     canvas.className = "hawkes-canvas";
+    canvas.setAttribute("role", "img");
+    canvas.setAttribute("aria-label", "A timeline of events with a self-exciting intensity curve");
     var ctx = canvas.getContext("2d");
 
     var controls = document.createElement("div");
@@ -126,7 +128,6 @@
 
       ctx.fillStyle = "rgba(51,51,51,.78)";
       ctx.font = "13px serif";
-      ctx.fillText("ticks = events; red curve = self-excited intensity", 28, 20);
       ctx.fillText("time", 498, 196);
     }
 

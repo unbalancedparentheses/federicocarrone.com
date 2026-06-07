@@ -10,6 +10,8 @@
     canvas.width = 560;
     canvas.height = 260;
     canvas.className = "slowing-canvas";
+    canvas.setAttribute("role", "img");
+    canvas.setAttribute("aria-label", "A wandering time series with a flattening valley and variance and autocorrelation bars");
     var ctx = canvas.getContext("2d");
     var controls = document.createElement("div");
     controls.className = "slowing-controls";

@@ -10,6 +10,8 @@
     canvas.width = 560;
     canvas.height = 300;
     canvas.className = "inelastic-canvas";
+    canvas.setAttribute("role", "img");
+    canvas.setAttribute("aria-label", "Price against net buying flow for an elastic and an inelastic market");
     var ctx = canvas.getContext("2d");
     var controls = document.createElement("div");
     controls.className = "inelastic-controls";
@@ -67,7 +69,7 @@
       ctx.beginPath(); ctx.arc(x, yElastic, 4, 0, Math.PI * 2); ctx.fill();
       ctx.fillStyle = "rgba(51,51,51,.78)";
       ctx.font = "13px serif";
-      ctx.fillText("old deep-market intuition", ox + 245, oy - 28);
+      ctx.fillText("deep market", ox + 245, oy - 28);
       ctx.fillText("inelastic market", ox + 235, oy - Math.min(h, m / 8 * h) + 22);
       ctx.fillText("flow", ox + w - 25, oy + 30);
       ctx.save(); ctx.translate(18, 142); ctx.rotate(-Math.PI / 2); ctx.fillText("price move", 0, 0); ctx.restore();

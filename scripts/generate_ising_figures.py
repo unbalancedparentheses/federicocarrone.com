@@ -338,5 +338,5 @@ def fig5():
 if __name__ == "__main__":
     import os
     os.makedirs(OUT, exist_ok=True)
-    fig0(); fig1(); fig2(); fig3(); fig4(); fig5()
-    print("wrote 6 figures to", OUT)
+    fig0(); fig1(); fig2(); fig3(); fig4()
+    print("wrote 5 figures to", OUT)

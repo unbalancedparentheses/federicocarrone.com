@@ -69,9 +69,10 @@
         if (y < minY) minY = y;
         if (y > maxY) maxY = y;
       }
-      var last = pts[pts.length - 1].y;
-      var prev = pts[Math.max(0, pts.length - 8)].y;
-      var accel = Math.max(0, (last - prev) / Math.max(0.001, prev));
+      function baseAt(t) { var ta = Math.max(0.001, tc - t); return 1 + g * (Math.pow(tc, m) - Math.pow(ta, m)); }
+      var bLast = baseAt(pts[pts.length - 1].t);
+      var bPrev = baseAt(pts[Math.max(0, pts.length - 8)].t);
+      var accel = Math.max(0, (bLast - bPrev) / Math.max(0.001, bPrev));
       readout.textContent = "time to model critical point = " +
         Math.max(0, tc - pts[pts.length - 1].t).toFixed(2) +
         "   local acceleration = " + (accel * 100).toFixed(1) + "%";
