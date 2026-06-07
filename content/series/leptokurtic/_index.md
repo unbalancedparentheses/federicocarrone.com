@@ -11,15 +11,13 @@ description = "Financial returns have fat tails. Crashes that Gaussian models ca
 complete = false
 +++
 
-The market does not behave the way undergraduate statistics says it should. Days with no news big enough to blame can take an index apart. Returns the bell curve calls one-in-a-million happen every decade or two. A century of crashes leaves a residue that does not fit the model anyone is trained on.
+Black Monday should not have happened. Under the Gaussian model finance was built on, a twenty-something-sigma day is closer to never than to once-per-universe. It happened anyway. So did 2008, the 2010 flash crash, March 2020, and a long catalogue of others the textbook curve insists do not exist.
 
-That residue is what the word leptokurtic picks out. Fat tails. The events the normal distribution wants to round to zero, but which do most of the actual work in long-run wealth.
+The textbook is wrong. Returns are leptokurtic — fat-tailed — and the rare events the normal distribution wants to round to zero are where most long-run wealth is actually made or destroyed. The series builds the empirical case first, then closes with the geometry that ties it together.
 
-The series builds the case in four steps:
+1. **Twenty centuries of data.** Forex, gold, silver, debt, and GDP from 240 countries, assembled back to 1 CE. Fat tails are universal. Pegged currencies are the worst place to be. Every currency eventually loses to gold.
+2. **Detecting crashes.** A Rust and Python toolkit running fifteen methods (LPPLS, DFA, Hill, GSADF, momentum, others) against 96 historical drawdowns, scored with honest precision and recall. The methods that survive transfer to revenue and profit data, which is where this turns practical.
+3. **The tail-hedge debate.** Spitznagel and AQR are arguing past each other. With seventeen years of real SPY options data, deep out-of-the-money puts beat the index. An externally funded overlay wins by the widest margin. Macro signals are useless for timing.
+4. **Jensen's inequality.** Logarithms, Kelly, ergodicity, and tail risk are all the same piece of geometry. Wealth compounds multiplicatively. The log is concave. Variability has a cost you can write down.
 
-1. **Twenty centuries of data.** Forex, gold, silver, debt, and GDP from 240 countries, assembled back to 1 CE. Fat tails are everywhere you look. Pegged currencies are the worst place to be. Every currency eventually loses to gold.
-2. **Detecting crashes.** A Rust and Python toolkit running fifteen detection methods (LPPLS, DFA, Hill, GSADF, momentum, and others) against 96 historical drawdowns, with honest precision and recall. The methods that survive transfer to revenue and profit data too.
-3. **The tail-hedge debate.** Spitznagel and AQR are arguing past each other. With seventeen years of real SPY options data, deep out-of-the-money puts beat the index. An externally funded overlay wins by the widest margin. Macro timing signals do nothing.
-4. **Jensen's inequality.** Logarithms, Kelly, ergodicity, and tail risk all collapse into one piece of geometry: wealth compounds multiplicatively, the log is concave, and variability has a cost you can write down.
-
-Read it backwards if you want the math first and the data second. Either way the point is the same: fat tails are not a footnote on finance. They are most of what finance actually is.
+Mandelbrot, Taleb, Spitznagel, and Bouchaud are circling the same observation from different sides. The point of the series is to put receipts under it: fat tails are not a footnote on finance, they are most of what finance actually is.

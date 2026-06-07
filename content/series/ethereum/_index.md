@@ -11,13 +11,15 @@ description = "The internet moved information freely but never rebuilt the insti
 complete = false
 +++
 
-The internet is very good at moving information and very bad at owning anything. That asymmetry is the reason most of digital economic life still runs on top of institutions older than the web: banks, courts, registries, custodians, processors. The wires got upgraded. The institutions did not.
+If you grew up somewhere institutions work, the topic is hard to feel viscerally. The internet moves information. Banks, courts, and registries handle ownership. The split feels obvious and the seams stay invisible.
 
-Ethereum is the first credible attempt to fix that lower layer. Not as faster payment rails, not as a digital bank, but as institutional machinery written in software and enforced by a network rather than a jurisdiction.
+Grow up somewhere they do not work and the seams are everything. Savings disappear overnight. Property records get rewritten. Contracts you signed in good faith get reinterpreted under a different government. The system holding the financial world together is not the wires — it is paperwork, jurisdiction, and trust in institutions that are not always there to trust.
 
-The series is still in progress. The first two essays set the frame:
+Ethereum is the first credible attempt to put that lower layer into software. Not as faster payment rails, not as a digital bank, but as institutional machinery enforced by a network rather than by any one country's courts.
 
-1. **The missing institution of the internet.** Information scaled. Ownership did not. Why the gap exists, and what is filling it.
+Two essays set the frame so far:
+
+1. **The missing institution of the internet.** Information scaled. Ownership did not. Why the gap exists, and what is starting to fill it.
 2. **The new financial backend of the world.** What changes for global finance when records, rights, and obligations live in shared infrastructure rather than in any one country's books.
 
-Both essays are deliberately low on jargon. They are written for anyone who has noticed that the financial system is held together by paperwork and is wondering what comes next.
+The series is still in progress. Later episodes will get into execution clients, zero-knowledge proofs, validator design, and native rollups — but every one of them comes back to the same question: what does it take to build coordination machinery that does not depend on any single country still believing in itself tomorrow?

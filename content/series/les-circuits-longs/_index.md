@@ -11,11 +11,11 @@ description = "Dissolution runs at computational speed. Construction runs at bio
 complete = false
 +++
 
-Something is breaking that should not be breakable. Brands that took a century to build are losing it in a quarter. Selves that took an adolescence to form are losing it in a feed. Institutions that needed generations to set are being optimized into something cheaper inside a single product cycle.
+Something is breaking that should not be breakable. Brands that took a century to build are losing it in a quarter. Selves that took an adolescence to form are losing it in a feed. Institutions that took generations to set are getting optimized into something cheaper inside a single product cycle.
 
-The pattern is not unique to any one domain. It is what happens when dissolution runs at machine speed while construction still runs at biological speed. Friction used to be the governor between the two clocks. It is being removed everywhere at once.
+The pattern is not local to any one domain. It is what happens when dissolution runs at machine speed and construction still runs at biological speed. Friction used to be the governor between the two clocks. It is being removed everywhere at once, and what we are watching is the gap that opens up when only one of the speeds gets faster.
 
-The series traces that one mechanism through five different vantages:
+The series circles that one mechanism from five sides:
 
 1. **Permanence, time, and ergodicity.** Some businesses get better with age. Others forget what they were and lose it. The difference is which clock they are running on.
 2. **The death of the inner self.** Individuality is a coordination technology, not a fixed feature of being human. It emerged for reasons that are weakening.
@@ -23,4 +23,4 @@ The series traces that one mechanism through five different vantages:
 4. **Legibility kills what it measures.** A lot of what worked, worked because it could not be seen clearly. Make it legible and it stops working.
 5. **Dissolution without construction.** Every previous technology that dissolved a form of selfhood also cultivated the next one. The current ones only dissolve.
 
-Scott, McLuhan, Polanyi, and Illich are in the background. The argument is plainer than they make it sound: speed without formation is not progress. It is erosion.
+Scott, McLuhan, Polanyi, and Illich are in the background. The argument is plainer than they make it sound: speed without formation is not progress, it is erosion, and erosion does not announce itself.
