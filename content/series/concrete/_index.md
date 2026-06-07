@@ -6,7 +6,7 @@ page_template = "series-episode.html"
 generate_feeds = true
 weight = 1
 insert_anchor_links = "left"
-description = "Concrete is a systems programming language designed for safe and predictable code, with semantics defined by a small core calculus formalized and proven sound in Lean. It combines linear types, static capability tracking, and region-scoped borrowing."
+description = "Concrete is a systems language built so the compiler can say more than pass or fail. Linear types, explicit capabilities, visible cleanup, and a Lean-proven core turn hidden program behavior into facts the compiler can expose."
 [extra]
 complete = false
 core_problem = "Systems languages can enforce safety while still hiding too much of what code actually does. Allocation, authority, cleanup, and trust boundaries often remain scattered across implementation details, conventions, and tooling."

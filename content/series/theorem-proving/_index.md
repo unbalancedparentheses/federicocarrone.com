@@ -6,7 +6,7 @@ page_template = "series-episode.html"
 generate_feeds = true
 weight = 1
 insert_anchor_links = "left"
-description = "A four-part series on the connection between types and proofs: Curry-Howard, a tiny prover in Python, a mini-Lean in Julia, and writing proofs in Lean."
+description = "A proof is a program and a theorem is a type. This series builds that idea from Curry-Howard to a tiny Python prover, a mini-Lean in Julia, and real proofs in Lean 4."
 [extra]
 complete = true
 +++

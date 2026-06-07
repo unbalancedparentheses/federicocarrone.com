@@ -25,7 +25,7 @@ Federico Carrone writes about distributed systems, cryptography, formal verifica
 
 ### Concrete
 
-Concrete is a systems programming language designed for safe and predictable code, with semantics defined by a small core calculus formalized and proven sound in Lean. It combines linear types, static capability tracking, and region-scoped borrowing.
+Concrete is a systems language built so the compiler can say more than pass or fail. Linear types, explicit capabilities, visible cleanup, and a Lean-proven core turn hidden program behavior into facts the compiler can expose.
 
 - [A Fact-Producing Compiler](https://federicocarrone.com/series/concrete/a-fact-producing-compiler/): Concrete already reports facts about authority, allocation, recursion, loop boundedness, trust, fingerprints, and proof evidence. The next step is making those facts queryable.
 - [What Concrete Makes Worse](https://federicocarrone.com/series/concrete/what-concrete-makes-worse/): Concrete's constraints have real costs. Linear cleanup is verbose, no closures hurt composition, and the ecosystem barely exists. Here is what the language actually makes harder.
@@ -74,7 +74,7 @@ Dissolution runs at computational speed. Construction runs at biological speed. 
 
 ### Theorem Proving
 
-A four-part series on the connection between types and proofs: Curry-Howard, a tiny prover in Python, a mini-Lean in Julia, and writing proofs in Lean.
+A proof is a program and a theorem is a type. This series builds that idea from Curry-Howard to a tiny Python prover, a mini-Lean in Julia, and real proofs in Lean 4.
 
 - [Writing Your First Proofs in Lean](https://federicocarrone.com/series/theorem-proving/lean-tutorial/): The same three theorems from the Python prover, now in Lean 4.
 - [Programming a Mini-Lean in Julia's Type System](https://federicocarrone.com/series/theorem-proving/mini-lean/): Guillermo Angeris builds a working theorem prover in 61 lines of Julia. A tiny trusted kernel, six axioms, and the compiler does the rest. Here is the construction.
