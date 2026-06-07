@@ -77,6 +77,11 @@ Critical slowing down and early-warning signals:
 - Scheffer, M., Bascompte, J., Brock, W. A., et al. (2009). [*Early-warning Signals for Critical Transitions*](https://doi.org/10.1038/nature08227). Nature, 461.
 - Scheffer, M., Carpenter, S. R., Lenton, T. M., et al. (2012). [*Anticipating Critical Transitions*](https://doi.org/10.1126/science.1225244). Science, 338(6105).
 
+Whether markets actually show it before a crash:
+
+- Diks, C., Hommes, C., and Wang, J. (2019). [*Critical Slowing Down as an Early Warning Signal for Financial Crises?*](https://doi.org/10.1007/s00181-018-1527-3). Empirical Economics, 57(4).
+- Guttal, V., Raghavendra, S., Goel, N., and Hoarau, Q. (2016). [*Lack of Critical Slowing Down Suggests that Financial Meltdowns Are Not Critical Transitions, yet Rising Variability Could Signal Systemic Risk*](https://doi.org/10.1371/journal.pone.0144198). PLOS ONE, 11(1).
+
 Stability that breeds instability:
 
 - Minsky, H. P. (1992). [*The Financial Instability Hypothesis*](https://www.levyinstitute.org/pubs/wp74.pdf). Levy Economics Institute, Working Paper No. 74.

@@ -208,6 +208,11 @@ On crashes, criticality, and reflexivity:
 - Hardiman, S. J., Bercot, N., and Bouchaud, J.-P. (2013). [*Critical Reflexivity in Financial Markets: a Hawkes Process Analysis*](https://arxiv.org/abs/1302.1405). European Physical Journal B, 86.
 - Bouchaud, J.-P. (2024). [*The Self-Organized Criticality Paradigm in Economics and Finance*](https://arxiv.org/abs/2407.10284). arXiv:2407.10284.
 
+On multiple equilibria, attractors, and routes to chaos:
+
+- Brock, W. A., and Hommes, C. H. (1998). [*Heterogeneous Beliefs and Routes to Chaos in a Simple Asset Pricing Model*](https://doi.org/10.1016/S0165-1889(98)00011-6). Journal of Economic Dynamics and Control, 22(8-9).
+- Gualdi, S., Tarzia, M., Zamponi, F., and Bouchaud, J.-P. (2015). [*Tipping Points in Macroeconomic Agent-Based Models*](https://arxiv.org/abs/1307.5319). Journal of Economic Dynamics and Control, 50.
+
 On phase transitions and universality, for the curious:
 
 - Sethna, J. P. (2006). [*Statistical Mechanics: Entropy, Order Parameters, and Complexity*](https://sethna.lab.cornell.edu/StatMech/). Oxford University Press (freely available online).
