@@ -343,6 +343,8 @@ Third, **early exit (DTE 14) plus the 1.0% budget plus the shallower delta** is 
 
 **All 24 parameter combinations beat SPY on Sharpe.** The worst configuration we tested (120-240 / (-0.15,-0.05) / x30 / 0.5%) gives a Sharpe of 0.64, still above SPY's 0.53. Inside the recommended budget range the result does not depend on threading a parameter needle. What it depends on is the framing (externally funded), not the framing-internal knobs.
 
+A reader purely optimizing on Sharpe would run the (-0.15, -0.05) delta band, not the (-0.10, -0.02) band this article uses as the default everywhere else. We keep the deeper band because it is the configuration Spitznagel and Universa describe in print, and the article's purpose is to test whether a *published* strategy works — not to grid-search the parameter space for an unrelated maximum. A practitioner who cares about Sharpe more than fidelity to the source has the grid in front of them and can pick a different band; the article-default and the grid-best both belong to the same family of "cheap convexity, sized small," they just sit a band apart on the delta dimension.
+
 ### Rebalance frequency
 
 **Rebalancing** means closing existing put positions and buying new ones. All prior results use monthly rebalancing. Testing different frequencies at the 0.5% Spitznagel budget:
@@ -447,17 +449,14 @@ Universa's actual implementation is more sophisticated. They manage rolls contin
 
 ## Code
 
-The backtester and all notebooks are open source:
+The backtester and the reproduction script are both open source:
 
-[github.com/lambdaclass/options_portfolio_backtester](https://github.com/lambdaclass/options_portfolio_backtester)
+- [github.com/lambdaclass/options_portfolio_backtester](https://github.com/lambdaclass/options_portfolio_backtester) — the engine (Python + Rust core via PyO3 and Polars, ~10-50x speedups on hot paths)
+- [github.com/unbalancedparentheses/finance_research/tree/main/research/spitznagel_spy](https://github.com/unbalancedparentheses/finance_research/tree/main/research/spitznagel_spy) — the reproduction script (`run.py`) that produces every table and chart in this article
+- [github.com/unbalancedparentheses/finance_research/blob/main/scripts/verify_blog_numbers.py](https://github.com/unbalancedparentheses/finance_research/blob/main/scripts/verify_blog_numbers.py) — regression test for the article's headline numbers against the current engine
+- [github.com/unbalancedparentheses/finance_research/blob/main/research/spitznagel_spy/FRAMINGS.md](https://github.com/unbalancedparentheses/finance_research/blob/main/research/spitznagel_spy/FRAMINGS.md) — the AQR-vs-Spitznagel framing distinction with both tables side by side
 
-- [spitznagel_case.ipynb](https://github.com/lambdaclass/options_portfolio_backtester/blob/master/notebooks/spitznagel_case.ipynb): full Spitznagel analysis with both framings, AQR vs Universa comparison, grid search, out-of-sample validation
-- [paper_comparison.ipynb](https://github.com/lambdaclass/options_portfolio_backtester/blob/master/notebooks/paper_comparison.ipynb): 10 strategies tested against academic claims
-- [findings.ipynb](https://github.com/lambdaclass/options_portfolio_backtester/blob/master/notebooks/findings.ipynb): allocation sweeps, macro signal evaluation, crash period analysis
-- [volatility_premium.ipynb](https://github.com/lambdaclass/options_portfolio_backtester/blob/master/notebooks/volatility_premium.ipynb): variance risk premium deep dive
-- [trade_analysis.ipynb](https://github.com/lambdaclass/options_portfolio_backtester/blob/master/notebooks/trade_analysis.ipynb): per-trade P&L with signal overlays
-
-The performance-critical paths (inventory joins, grid sweeps, filter evaluation) have an optional Rust core via PyO3 and Polars, providing 10-50x speedups. The parallel grid sweep uses Rayon for shared-memory parallelism.
+To reproduce: clone both repos, follow the install steps in the backtester's README to fetch SPY data, then run `python research/spitznagel_spy/run.py` from inside `finance_research`. Charts land in `research/spitznagel_spy/charts/`. Every table here is pinned by `tests/test_article_reproduction.py` in the backtester, with tolerance 0.5pp on annual return and 0.05 on Sharpe.
 
 ## Disclaimer
 
