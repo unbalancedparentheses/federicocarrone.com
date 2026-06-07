@@ -79,6 +79,11 @@
         if (j === 0) ctx.moveTo(ex, ey); else ctx.lineTo(ex, ey);
       }
       ctx.stroke();
+      var ty = 55 - (1.7 - minA) / (maxA - minA) * 45;
+      ctx.strokeStyle = "rgba(47,133,90,.85)"; ctx.setLineDash([5, 4]); ctx.lineWidth = 1.5;
+      ctx.beginPath(); ctx.moveTo(ox, ty); ctx.lineTo(ox + w, ty); ctx.stroke(); ctx.setLineDash([]);
+      ctx.fillStyle = "rgba(47,133,90,.95)"; ctx.font = "11px serif";
+      ctx.fillText("true α = 1.7", ox + w - 80, ty - 5);
       var cx = ox + (k - 20) / 340 * w;
       var cy = 55 - (alpha - minA) / (maxA - minA) * 45;
       ctx.fillStyle = "#af2a2b"; ctx.beginPath(); ctx.arc(cx, cy, 4, 0, Math.PI * 2); ctx.fill();

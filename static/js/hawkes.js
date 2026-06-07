@@ -1,3 +1,5 @@
+// Interactive Hawkes branching process: each event spawns Poisson(n) offspring,
+// so one spark makes a family of average size 1/(1-n). No dependencies.
 (function () {
   "use strict";
 

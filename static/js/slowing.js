@@ -1,3 +1,5 @@
+// Interactive critical-slowing-down toy: an AR(1) process whose valley flattens
+// as rho approaches 1, so variance and autocorrelation both rise. No dependencies.
 (function () {
   "use strict";
 

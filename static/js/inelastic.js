@@ -1,3 +1,5 @@
+// Interactive inelastic-markets demand curve: a flow hits an elastic line and a
+// steep inelastic line, and the gap is the extra price move. No dependencies.
 (function () {
   "use strict";
 

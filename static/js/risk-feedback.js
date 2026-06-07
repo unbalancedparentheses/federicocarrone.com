@@ -63,8 +63,8 @@
         ctx.stroke();
       }
       plot("p", "#2b6cb0", 0.35, 1.04);
-      plot("risk", "#af2a2b", 0, 1.8);
-      plot("selling", "#706559", 0, 1.2);
+      plot("risk", "#af2a2b", 0, 3.5);
+      plot("selling", "#706559", 0, 2);
       ctx.fillStyle = "rgba(51,51,51,.78)"; ctx.font = "13px serif";
       ctx.fillText("blue price · red measured risk · gray forced selling", ox, 22);
       ctx.fillText("time", ox + w - 30, oy + 28);
