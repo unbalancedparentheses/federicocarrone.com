@@ -12,6 +12,43 @@
 {%- endblock long_title %}
 
 {% block body %}
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "CreativeWorkSeries",
+    "@id": "{{ section.permalink | safe }}#series",
+    "url": "{{ section.permalink | safe }}",
+    "name": "{{ section.title | safe }}",
+    "description": "{{ section.description | safe }}",
+    "inLanguage": "en",
+    "isPartOf": {
+      "@id": "https://federicocarrone.com/#website"
+    },
+    "author": {
+      "@id": "https://federicocarrone.com/about/#person"
+    },
+    "creator": {
+      "@id": "https://federicocarrone.com/about/#person"
+    },
+    "publisher": {
+      "@id": "https://federicocarrone.com/about/#person"
+    },
+    "hasPart": [
+      {%- for page in section.pages -%}
+      {%- if not page.extra.unlisted %}
+      {
+        "@type": "BlogPosting",
+        "url": "{{ page.permalink | safe }}",
+        "headline": "{{ page.title | safe }}",
+        "datePublished": "{{ page.date | date(format='%Y-%m-%d') }}"{% if page.description %},
+        "description": "{{ page.description | safe }}"{% endif %}
+      }{% if not loop.last %},{% endif %}
+      {%- endif -%}
+      {%- endfor %}
+    ]
+  }
+  </script>
+
   <section typeof="CreativeWorkSeries">
     <h1 property="name">{{ section.title }}</h1>
 

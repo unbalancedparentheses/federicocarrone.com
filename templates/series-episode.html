@@ -4,12 +4,12 @@
 {% extends "base.html" %}
 
 {% block title -%}
-  {{ page.title }} | Federico Carrone
+  {{ page.extra.seo_title | default(value=page.title) }} | Federico Carrone
 {%- endblock title %}
 
 {% block long_title -%}
   {% set series = get_section(path = page.ancestors | last) -%}
-  {{ page.title }} — from the series {{ series.title }}
+  {{ page.extra.seo_title | default(value=page.title) }} — from the series {{ series.title }}
 {%- endblock long_title %}
 
 {% block body %}
@@ -68,8 +68,9 @@
     </header>
 
     {% if page.extra.header_image %}
+    {% set header_img_meta = get_image_metadata(path = "static" ~ page.extra.header_image) %}
     <figure class="article-header-image">
-      <img src="{{ page.extra.header_image }}" alt="{{ page.extra.header_image_alt | default(value='') }}" fetchpriority="high" decoding="async" />
+      <img src="{{ page.extra.header_image }}" alt="{{ page.extra.header_image_alt | default(value='') }}" width="{{ header_img_meta.width }}" height="{{ header_img_meta.height }}" fetchpriority="high" decoding="async" />
       {% if page.extra.header_image_caption %}
       <figcaption>{{ page.extra.header_image_caption | safe }}</figcaption>
       {% endif %}
