@@ -22,4 +22,4 @@ The series builds the idea four ways:
 3. **A mini-Lean in Julia.** Guillermo Angeris fits a working prover into 61 lines of Julia by leaning on the type system. Six axioms, and the compiler does the rest.
 4. **Writing proofs in Lean.** The same three theorems from the Python prover, now in Lean 4. The version you actually use.
 
-Curry and Howard noticed the pattern. Martin-Löf built a logic out of it. Lean is where it lives now. This is the only series on the site marked complete — start at the top if you want the idea first, start at episode two if you would rather watch the construction and let the idea fall out of it.
+Curry and Howard noticed the pattern. Martin-Löf built a logic out of it. Lean is where it lives now. Start at the top if you want the idea first; start at episode two if you would rather watch the construction and let the idea fall out of it.

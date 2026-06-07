@@ -15,7 +15,9 @@ If you grew up somewhere institutions work, the topic is hard to feel viscerally
 
 Grow up somewhere they do not work and the seams are everything. Savings disappear overnight. Property records get rewritten. Contracts you signed in good faith get reinterpreted under a different government. The system holding the financial world together is not the wires — it is paperwork, jurisdiction, and trust in institutions that are not always there to trust.
 
-Ethereum is the first credible attempt to put that lower layer into software. Not as faster payment rails, not as a digital bank, but as institutional machinery enforced by a network rather than by any one country's courts.
+Ethereum is the first credible attempt to put that lower layer into software. Not faster payment rails, not a digital bank — institutional machinery. A title that does not depend on a registry staying honest. A custody arrangement that does not depend on a bank staying solvent. A contract that executes itself without anyone having to interpret it. A currency whose total supply is auditable by anyone, in real time. Settlement between two parties with nobody in the middle vouching for either of them.
+
+These are not products. They are the slots in an economy that institutions used to fill, rewritten as programs.
 
 Two essays set the frame so far:
 

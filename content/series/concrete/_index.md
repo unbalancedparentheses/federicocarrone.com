@@ -14,16 +14,18 @@ existing_failures = "Mainstream languages usually solve this by adding more mach
 our_approach = "Concrete takes the opposite path: a smaller language with explicit capabilities, linear ownership, visible cleanup, and a compiler designed to expose semantic facts directly enough for auditing, proof, and automated improvement."
 +++
 
-Concrete is a series about a systems language designed so the compiler can say more than pass or fail.
+Mainstream systems languages have grown enormous, but the compiler is still mostly saying one of two things — it compiles, or it does not. Allocation paths, authority, cleanup, lifetimes, trust boundaries: most of what the program actually does sits just outside what the compiler is allowed to know.
 
-If you are new to the series, start with [Why Concrete Exists](/series/concrete/the-concrete-programming-language-systems-programming-for-formal-reasoning/). If you want the most practical demonstration first, read [When the Compiler Is the Oracle](/series/concrete/when-the-compiler-is-the-oracle/). If you want the living reference material, use [Concrete Spec](/series/concrete/spec/).
+Concrete is built the other way around. A smaller surface language. Linear types. Region-scoped borrowing. Explicit capabilities. Visible cleanup. A core calculus formalized and proven sound in Lean. Each constraint is a place where information gets surfaced instead of buried, and the result is a compiler that can answer questions other compilers cannot.
 
-Suggested reading order:
+The series is the case for that bet. Seven essays, each attacking it from a different angle:
 
-1. [Why Concrete Exists](/series/concrete/the-concrete-programming-language-systems-programming-for-formal-reasoning/)
-2. [The Rust Effects Debate and Concrete's Case for a Smaller Language](/series/concrete/rusts-grand-vision-and-concretes-answer/)
-3. [The AI Training Data Trap for Programming Languages Has an Exit](/series/concrete/the-ai-training-data-trap-for-programming-languages-has-an-exit/)
-4. [Can I prove Concrete programs in Lean?](/series/concrete/proving-systems-code-in-lean/)
-5. [When the Compiler Is the Oracle](/series/concrete/when-the-compiler-is-the-oracle/)
-6. [What Concrete Makes Worse](/series/concrete/what-concrete-makes-worse/)
-7. [A Fact-Producing Compiler](/series/concrete/a-fact-producing-compiler/)
+1. [**Why Concrete exists.**](/series/concrete/the-concrete-programming-language-systems-programming-for-formal-reasoning/) What is missing from the languages we already have, and why making one smaller is the move.
+2. [**Rust's grand vision, Concrete's answer.**](/series/concrete/rusts-grand-vision-and-concretes-answer/) What the Rust effects debate gets right, and where a smaller language ends up with cleaner answers.
+3. [**The AI training-data trap.**](/series/concrete/the-ai-training-data-trap-for-programming-languages-has-an-exit/) Why language ecosystems are getting locked in by the data they leave behind, and how Concrete is designed to escape that.
+4. [**Proving Concrete programs in Lean.**](/series/concrete/proving-systems-code-in-lean/) What it takes to lift programs in a real systems language up into a proof assistant without losing them in translation.
+5. [**When the compiler is the oracle.**](/series/concrete/when-the-compiler-is-the-oracle/) The most direct demonstration in the series — a compiler that answers semantic questions, not just syntactic ones.
+6. [**What Concrete makes worse.**](/series/concrete/what-concrete-makes-worse/) The honest list of trade-offs. Smaller languages cost something.
+7. [**A fact-producing compiler.**](/series/concrete/a-fact-producing-compiler/) Where this is going: compilers that emit machine-readable facts about the program, not just binaries.
+
+If you want the thesis, start with one. If you want the bet made concrete, jump to five and circle back — the compiler-as-oracle essay is where the whole thing becomes legible at once.
