@@ -2,7 +2,7 @@
 title = "Why the Calm Is Dangerous"
 slug = "why-the-calm-is-dangerous"
 date = "2026-06-04"
-description = "A system heading for a tipping point gives off warning signs, and they are not the ones you would guess. The danger does not arrive as drama and rising volatility. It hides in the calm. Ecologists learned to read it in lakes and climate, and the same signature shows up before some market crises. This is the measurable cousin of everything in this series."
+description = "A system heading for a tipping point gives off warning signs in unexpected places. The danger rarely arrives as drama and rising volatility. It hides in the calm. Ecologists learned to read it in lakes and climate, and the same signature shows up before some market crises. This is the measurable cousin of everything in this series."
 [taxonomies]
 keywords=["critical slowing down", "early-warning signals", "tipping points", "Scheffer", "Minsky", "stability is destabilizing", "variance", "autocorrelation"]
 [extra]
@@ -14,7 +14,7 @@ header_image_caption = "Mammatus clouds under a storm sky. Public domain, via Wi
 header_image_alt = "A low ceiling of bulbous, pouch-like mammatus clouds in dim blue-green light, the sky turned strange and heavy"
 +++
 
-So far the series has been about why crashes happen and why you cannot read them off their triggers. This one is about the rare practical payoff: the chance of seeing a break coming. A system heading for a tipping point often gives off warning signs, and the odd thing is where they hide. Not in the drama, and not in rising volatility. They hide in the calm, and there is a precise, measurable sense in which the quietest system is the one closest to breaking.
+So far the series has been about why crashes happen and why you cannot read them off their triggers. This one is about the rare practical payoff: the chance of seeing a break coming. A system heading for a tipping point often gives off warning signs, and the odd thing is where they hide. They hide in the calm, in a precise, measurable sense: the quietest system can be the one closest to breaking.
 
 <!-- more -->
 
@@ -56,7 +56,7 @@ Point it at markets and two readings emerge, and they seem to contradict each ot
 
 The first is the direct one. Before some financial crises, you can find the early-warning signature in the data: correlations across assets rising, prices mean-reverting more slowly, swings widening during the quiet stretch before the break. The valley is flattening, and the flattening is visible in the calm.
 
-The second comes from economics, and it is older. Hyman Minsky's phrase was that stability is destabilizing. A long calm makes people confident, and confident people take on leverage and risk precisely because nothing has gone wrong lately. That quiet accumulation of leverage is what carries the system toward its edge. The calm does not just precede the storm, it helps build it.
+The second comes from economics, and it is older. Hyman Minsky's phrase was that stability is destabilizing. A long calm makes people confident, and confident people take on leverage and risk precisely because nothing has gone wrong lately. That quiet accumulation of leverage is what carries the system toward its edge. The calm helps build the storm.
 
 You can watch both readings at once in the volatility blow-up of early 2018. Through 2017 American stocks were about as calm as they have ever been, with the VIX, the market's fear gauge, grinding down to record lows near nine and staying there for months. That stillness pulled enormous sums into bets that it would continue, the popular ones being products that pay off a little each quiet day and short volatility to do it. That is the Minsky clock: the calm itself built a tower of crowded, leveraged positions all wagering on more calm. Then on February 5, 2018 a roughly four percent drop in stocks, sharp but hardly historic, more than doubled the VIX in a single session. The crowded short-volatility bets detonated, one widely held inverse-volatility note lost about nine-tenths of its value overnight and was wound down within days, and the unwind fed back into the market it was supposed to be hedging. A modest grain, a pile loaded to the brink, a cascade.
 

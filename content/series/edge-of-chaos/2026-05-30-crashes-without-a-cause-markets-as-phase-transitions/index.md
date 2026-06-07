@@ -16,9 +16,9 @@ header_image_alt = "Thousands of starlings spread across a clear sky, forming a 
 
 On October 19, 1987, the S&P 500 lost more than 20 percent.
 
-The strange part is not only the size of the fall. It is that the usual story never arrived. No bank failed that morning. No war started. No earnings report, rate decision, or political announcement came close to explaining a one-day move of that size. People searched for the cause because markets are supposed to need causes. Black Monday mostly refused to provide one.
+The size of the fall was only part of the strangeness. The usual story never arrived. No bank failed that morning. No war started. No earnings report, rate decision, or political announcement came close to explaining a one-day move of that size. People searched for the cause because markets are supposed to need causes. Black Monday mostly refused to provide one.
 
-Bouchaud and his collaborators later found the same problem at a smaller scale. Look at large jumps in individual stocks and the matching headline is often missing. The move is real; the news is not large enough, or not there at all.
+Bouchaud and his collaborators later found the same problem at a smaller scale. Look at large jumps in individual stocks and the matching headline is often missing. The move is real; the news is too small, or absent.
 
 That leaves an uncomfortable possibility: sometimes prices move because the market has already begun to move.
 
@@ -48,6 +48,10 @@ So the board has one knob: how strong the copying is compared to the noise. Turn
 
 **The middle board.** This is the interesting one, and it sits at one exact setting of the knob that physicists call the **critical point**. Here copying and noise are perfectly balanced, and you get neither flood nor static. Instead you get blobs of agreement at every size. Small patches, medium patches, and a few enormous ones, all at once. This is the setting where the board is most alive and most twitchy, and it is where everything interesting happens.
 
+Better yet, run the board yourself. Drag the temperature down toward a cold, agreeing crowd, up into hot static, and hold it near the critical edge to watch blobs of every size form and break apart. Nudge the news and the whole crowd leans one way.
+
+{{ ising() }}
+
 ## II. Why the middle setting is special
 
 Forget magnets for a second and think about water. Cool it and nothing dramatic happens for a long time. Then around zero degrees it does something violent and sudden: it turns to ice. A tiny change in temperature can flip the substance into a completely different state. That kind of regime change is called a **phase transition**. Freezing is the abrupt kind, where the substance snaps cleanly from one state to the other. The critical point is the rarer, knife-edge case, where the system is poised exactly between two states instead of snapping between them.
@@ -70,7 +74,7 @@ You do not need to solve it. All it says is that the crowd's mood has to be cons
 
 ## III. Why a magnet model fits markets so well
 
-Now the harder question. Why would a toy built for atoms tell us anything about the stock market? This is not a loose metaphor. The model has become a real tool in quantitative finance, and there are a few solid reasons for that.
+Now the harder question: why should a toy built for atoms say anything about the stock market? The connection is concrete. The model has become a real tool in quantitative finance, and there are a few solid reasons for that.
 
 Start with the obvious one. A magnet is many simple parts pulling on each other, and so is a market: millions of traders, each watching the price and each other. Swap the four neighbors for everyone you can see and the copying force turns into the most ordinary thing in finance. Fear and greed are contagious. People buy because others are buying and sell because others are selling.
 
@@ -108,7 +112,7 @@ On the right, strong herding, the curve folds back on itself. Over a whole range
 
 ## VI. Why regimes jump instead of slide
 
-That fold has a famous side effect. Where the market sits depends not only on today's news but on the path it took to get there. Physicists call this hysteresis. You already know it from a light switch: it clicks on and off at slightly different pressures, so it tends to stay where it is until you push hard enough.
+That fold has a famous side effect. Where the market sits depends on today's news and on the path it took to get there. Physicists call this hysteresis. You already know it from a light switch: it clicks on and off at slightly different pressures, so it tends to stay where it is until you push hard enough.
 
 ![A loop. As news improves, the market climbs a lower path and then jumps up sharply. As news worsens, it follows an upper path and then drops sharply. The rising and falling paths do not coincide, enclosing a loop, and both transitions are sudden vertical jumps.](/images/charts/ising-2-hysteresis.png)
 
@@ -142,7 +146,7 @@ Run the model as a real crowd of traders instead of a single average, keep it ne
 
 This is the part I care about most. Fat tails fall out of the model on their own. A crowd of ordinary people copying their neighbors, with nothing fat-tailed going in anywhere, manufactures fat tails from the inside. The leptokurtic, heavy shape of real market returns is simply what a near-critical crowd looks like from the outside.
 
-And those tails are not a rounding error. Fit a bell curve to the S&P 500's ordinary day-to-day movement, of about one percent, and then ask it about the real crashes.
+Those tails matter. Fit a bell curve to the S&P 500's ordinary day-to-day movement, of about one percent, and then ask it about the real crashes.
 
 ![A bell curve on a log scale, calibrated to a one percent daily move. Black Monday 1987 at minus 20.47 percent sits far out in the tail where the curve has effectively reached zero, and the worst days of 2008 and 2020 sit in a band around minus 9 to minus 12 percent.](/images/charts/realdata-1-crashes-vs-gaussian.png)
 
@@ -150,7 +154,7 @@ And those tails are not a rounding error. Fit a bell curve to the S&P 500's ordi
 
 ## IX. Why the calm is the dangerous part
 
-There is one more twist, and it is the most useful one for anyone with money on the line. A system heading toward a tipping point gives off warning signs, but they are not the ones you would guess. The danger does not show up as drama and rising volatility. It often hides inside the calm.
+There is one more twist, and it is the most useful one for anyone with money on the line. A system heading toward a tipping point gives off warning signs, but they look different from what you would guess. The danger rarely announces itself as drama and rising volatility. It often hides inside the calm.
 
 Far from the edge, poke the system and it springs back fast, because the crowd's pull holds everyone in place. Close to the edge, that pull weakens, so it drifts back slowly and wanders further. Two things give it away. Recovery slows, so each moment looks more like the one before it, which statisticians measure as rising autocorrelation. And the swings get wider, which shows up as rising variance. You can watch both in the model as it walks toward its edge.
 
@@ -162,11 +166,11 @@ Slower recovery and wider swings, arriving together, are the fingerprint of a sy
 
 ## X. What this is worth, and what it is not
 
-A model of magnets is not a trading signal. Here is what it actually gives you.
+A model of magnets gives orientation rather than orders. Here is what it actually gives you.
 
 It takes the embarrassment out of the missing news. You stop hunting for a hidden cause behind every large move, because some large moves genuinely come from inside the crowd, and forcing a story onto them just dresses up noise.
 
-It moves your attention from the shock to the setting. The useful question is not "how big is the news," it is "how close is the market to a tipping point." A few signs say the crowd is near the edge: correlations rising, opinions bunching together, fewer genuine skeptics left, liquidity thinning. Those tell you more about danger than the headlines do. When everyone is watching everyone else, the market is primed to lurch, and the trigger barely matters.
+It moves your attention from the shock to the setting. The useful question shifts from "how big is the news?" to "how close is the market to a tipping point?" A few signs say the crowd is near the edge: correlations rising, opinions bunching together, fewer genuine skeptics left, liquidity thinning. Those tell you more about danger than the headlines do. When everyone is watching everyone else, the market is primed to lurch, and the trigger barely matters.
 
 Booms and crashes end up under one roof too. They are the same fold crossed in opposite directions, which is why one builds slowly and the other happens fast.
 

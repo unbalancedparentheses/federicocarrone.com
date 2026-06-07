@@ -22,7 +22,7 @@ The old intuition says the answer should be close to one dollar, or maybe less. 
 
 Their estimate is about five dollars.
 
-That is the most important recent bridge into the whole Edge of Chaos story. It says the market is not a vast ocean that passively absorbs orders. It is an inelastic object. Push it with flows and the whole level moves.
+That is the most important recent bridge into the whole Edge of Chaos story. The market is an inelastic object, far from the vast ocean of the old intuition. Push it with flows and the whole level moves.
 
 ![Two panels. Left, a bar chart comparing the deep-market intuition, where one dollar of flow creates one dollar of market value, with the inelastic-market estimate, where one dollar creates about five dollars. Right, a curve showing square-root price impact rising quickly at first and then flattening as order size grows.](/images/charts/inelastic-1-flow-impact.png)
 
@@ -36,7 +36,7 @@ Standard finance begins with a comforting picture. Prices move because informati
 
 That picture has a problem. The biggest price moves often have no news large enough to explain them. We started the series there, with 1987. If prices only reflect fundamentals, a crash without a matching headline is an embarrassment.
 
-The inelastic-markets hypothesis changes the question. Maybe the missing lever is not hidden news. Maybe it is flow.
+The inelastic-markets hypothesis changes the question. Maybe the missing lever is flow rather than hidden news.
 
 Gabaix and Koijen's argument starts from who actually holds the market. A large share of equity is held by institutions with mandates: index funds, pension funds, insurers, target-date funds, balanced funds, and other allocators whose equity share does not swing freely with every price change. They do not act like infinitely elastic value investors waiting to absorb any flow at almost the same price. Many are constrained, benchmarked, rule-bound, or slow.
 
@@ -44,9 +44,9 @@ If the marginal holders are inelastic, then a flow into equities does not get ab
 
 That is the one-line result: in aggregate, one dollar of buying can raise market value by about five dollars, with estimates running from roughly three to eight depending on the method. The center of gravity is the same. Flows have a multiplier.
 
-## II. Why this is not just "money moves markets"
+## II. Why this is bigger than "money moves markets"
 
-Every trader already knows flows matter. That is not the interesting part.
+Every trader already knows flows matter. The interesting part is the measurement.
 
 The interesting part is that Gabaix and Koijen turned the intuition into a macro-finance object. They used granular instrumental variables, exploiting the fact that large institutions receive flows for reasons that are partly idiosyncratic to the institution rather than to the whole market. Those flow shocks let them estimate how much the aggregate market moves when money enters or leaves.
 
@@ -88,9 +88,9 @@ That does not make indexing bad. It means the market structure has changed, and 
 
 ## V. The practical consequence
 
-The practical lesson is not that fundamentals do not matter. They do.
+The practical lesson leaves fundamentals in the picture.
 
-The lesson is that fundamentals are not the only force setting price. Flows, mandates, rebalancing rules, leverage constraints, dealer balance sheets, and liquidity all enter the price. Sometimes they enter quietly. Sometimes they dominate.
+The lesson is that fundamentals share the job with flows, mandates, rebalancing rules, leverage constraints, dealer balance sheets, and liquidity. Sometimes those forces enter quietly. Sometimes they dominate.
 
 That explains why the same piece of news can produce a small move in one regime and a huge move in another. The news is not the whole cause. It is the grain. The slope is the market's inelasticity, crowding, leverage, and feedback.
 

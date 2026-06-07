@@ -13,7 +13,7 @@ complete = false
 
 Some of the most important things markets do look impossible on paper. They crash on days with no news big enough to blame, they go quietest right before they break, and a handful of enormous moves swamp all the ordinary ones put together. The bell curve says none of that should happen, so for a long time it got waved away as bad luck or news we must have missed.
 
-It is not bad luck. It is what a system does when it is built from many parts that copy and lean on each other. Drive a system like that and it tends to settle in the narrow band between order and chaos, where a small shock can run away and the quiet is really just the system loading up for the next slide. This series builds that idea from the simplest models I could find, with a lot of pictures, and then turns it loose on markets.
+Bad luck is the wrong frame. This is what a system does when it is built from many parts that copy and lean on each other. Drive a system like that and it tends to settle in the narrow band between order and chaos, where a small shock can run away and the quiet is really just the system loading up for the next slide. This series builds that idea from the simplest models I could find, with a lot of pictures, and then turns it loose on markets.
 
 It runs in eight steps, one per essay:
 

@@ -38,7 +38,7 @@ You can see that shape in any real bubble. The Nasdaq Composite more than double
 
 *The dot-com bubble in the Nasdaq Composite, from a few verified closes. The climb steepens toward the peak, the mark of faster-than-exponential growth, and the fall gives back years of gains.*
 
-The log-scale panel on the right is the quick test. Steady compounding is a straight line there. A bubble is not. It keeps bending upward, because the rate keeps rising, and that upward bend is the fingerprint of the positive feedback that cannot last.
+The log-scale panel on the right is the quick test. Steady compounding is a straight line there. A bubble keeps bending upward, because the rate keeps rising, and that upward bend is the fingerprint of the positive feedback that cannot last.
 
 ## II. The wobble that gives it away
 
@@ -78,7 +78,7 @@ None of that kills the idea. It just sets the right expectation. The signature i
 
 Used correctly, this works as a regime detector rather than a market-timing tool, and that is still worth a great deal.
 
-If a market is climbing faster than exponentially, with the trend bending up even on a log scale, you are not in a normal market. You are in a positive-feedback regime that, by its own internal logic, has to end, and probably end sharply. You cannot say when. You can say that the distribution of what happens next has gone lopsided, that the crash hazard is elevated, and that this is the time to act like the previous essays told you to: trim, hedge, hold the insurance you bought when it was cheap.
+If a market is climbing faster than exponentially, with the trend bending up even on a log scale, you are in a positive-feedback regime that, by its own internal logic, has to end, and probably end sharply. You cannot say when. You can say that the distribution of what happens next has gone lopsided, that the crash hazard is elevated, and that this is the time to act like the previous essays told you to: trim, hedge, hold the insurance you bought when it was cheap.
 
 In other words, the right way to use Sornette is to let his diagnosis tell you when to behave like Taleb. The next essay puts a number on how reflexive markets actually are. After that, the series asks how flows move prices, what the calm itself can tell you, and why the one quantity you would need to trust here, how close the market is to its critical point, is exactly the quantity you cannot.
 
