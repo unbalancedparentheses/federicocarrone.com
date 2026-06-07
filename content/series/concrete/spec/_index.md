@@ -190,7 +190,7 @@ Concrete intentionally avoids a number of familiar features:
 - variable shadowing
 - undefined behavior in safe code
 
-These are not omissions born of neglect — they are design constraints chosen to keep the language explicit, auditable, and mechanically tractable.
+These are not omissions born of neglect; they are design constraints chosen to keep the language explicit, auditable, and mechanically tractable.
 
 ## What You Can Say About Programs
 

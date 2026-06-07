@@ -10,8 +10,8 @@ author = "Federico Carrone"
 pinned = false
 math = true
 header_image = "/images/photos/breaking-wave.webp"
-header_image_caption = "A large wave breaking at Santa Cruz, California. Photo: Brocken Inaglory, CC BY-SA 3.0, via Wikimedia Commons."
-header_image_alt = "A surfer dropping into the face of a tall wave as its lip curls over and crashes into white spray"
+header_image_caption = "A giant wave at Praia do Norte, Nazaré, Portugal. Photo: Luis Ascenso, CC BY 2.0, via Wikimedia Commons."
+header_image_alt = "A towering wave breaks in black and white while a handful of tiny figures watch from the cliff, dwarfed by it"
 +++
 
 If you believe the last two essays, prediction is mostly a fool's errand. Crashes come from inside, the biggest moves have no cause worth the name, and looking for the grain that set off the avalanche means looking for something that was never special. Take that seriously and the only sane move is defense: carry slack, cut leverage, expect the slide.

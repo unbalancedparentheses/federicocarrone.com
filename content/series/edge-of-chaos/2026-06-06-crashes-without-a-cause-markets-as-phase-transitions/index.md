@@ -10,8 +10,8 @@ author = "Federico Carrone"
 pinned = false
 math = true
 header_image = "/images/photos/murmuration.webp"
-header_image_caption = "Starling murmuration over Rome's Termini station. Photo: Moskenes, CC BY-SA 4.0, via Wikimedia Commons."
-header_image_alt = "Thousands of starlings wheel together into a single dark, shifting shape against a dusk sky above a palm tree"
+header_image_caption = "A starling murmuration. Photo: Skander Zarrad, CC BY-SA 4.0, via Wikimedia Commons."
+header_image_alt = "Thousands of starlings spread across a clear sky, forming a single shifting, mottled mass"
 +++
 
 On October 19, 1987, the S&P 500 fell more than 20 percent in a single day. Afterward, economists went looking for the news that did it. They never found it. There was no war, no failed bank, no announcement big enough to move a market that far. The worst day in the history of the American stock market had no obvious cause.
