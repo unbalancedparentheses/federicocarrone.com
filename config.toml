@@ -38,6 +38,37 @@ paths = "on"
 taxonomies = "on"
 anchors = "on"
 
+# Domains that consistently return 403 / paywall responses to the link
+# checker's user agent even when the URLs render fine for human readers.
+# Skipping them stops `zola check` from flagging links that are not
+# actually broken from a reader's perspective. Add to this list when a
+# crawler-blocked domain shows up in `make check` output; remove a prefix
+# only when the domain starts responding to bots again.
+[link_checker]
+skip_prefixes = [
+    "https://www.bloomberg.com/",
+    "https://papers.ssrn.com/",
+    "https://academic.oup.com/",
+    "https://www.pm-research.com/",
+    "https://jpm.pm-research.com/",
+    "https://jai.pm-research.com/",
+    "https://doi.org/",
+    "https://link.springer.com/",
+    "https://onlinelibrary.wiley.com/",
+    "https://www.sec.gov/",
+    "https://fred.stlouisfed.org/",
+    "https://data.imf.org/",
+    "https://www.cell.com/",
+    "https://www.thelancet.com/",
+    "https://jamanetwork.com/",
+    "https://www.jacc.org/",
+    "https://www.ahajournals.org/",
+    "https://www.mayoclinicproceedings.org/",
+    "https://www.ajpmonline.org/",
+    "https://bmcmedicine.biomedcentral.com/",
+    "https://www.federalreservehistory.org/",
+]
+
 [extra]
 
 [extra.keyword_display]

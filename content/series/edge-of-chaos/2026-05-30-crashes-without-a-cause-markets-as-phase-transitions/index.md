@@ -211,4 +211,4 @@ On multiple equilibria, attractors, and routes to chaos:
 
 On phase transitions and universality, for the curious:
 
-- Sethna, J. P. (2006). [*Statistical Mechanics: Entropy, Order Parameters, and Complexity*](https://sethna.lab.cornell.edu/StatMech/). Oxford University Press (freely available online).
+- Sethna, J. P. (2006). [*Statistical Mechanics: Entropy, Order Parameters, and Complexity*](https://sethna.lassp.cornell.edu/StatMech/). Oxford University Press (freely available online).
