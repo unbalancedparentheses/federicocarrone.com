@@ -9,9 +9,9 @@ keywords=["self-organized criticality", "sandpile model", "Per Bak", "power laws
 author = "Federico Carrone"
 pinned = false
 math = true
-header_image = "/images/photos/sand-dune-grainflow.webp"
-header_image_caption = "Wind ripples and a grainflow avalanche on a dune at White Sands, New Mexico. Photo: Michael C. Rygel, CC BY-SA 3.0, via Wikimedia Commons."
-header_image_alt = "A smooth white gypsum dune ribbed with wind ripples, with a dark streak where sand has avalanched down the steep face"
+header_image = "/images/photos/sossusvlei-dune.webp"
+header_image_caption = "Dune 45 at sunrise, Sossusvlei, Namibia. Photo: Giles Laurent, CC BY-SA 4.0, via Wikimedia Commons."
+header_image_alt = "A towering red sand dune split into a sunlit face and a deep shadow by a sharp curving ridge, small trees at its base for scale"
 +++
 
 The last essay ended with a puzzle it did not solve. Markets, it argued, sit near a critical point, the knife-edge where a tiny shock can cascade into a huge move. But phase transitions are fussy. Water turns to ice at one exact temperature. A magnet loses its magnetism at one exact spot on the dial. To sit near that kind of edge, something usually has to hold the dial there with great care.

@@ -47,10 +47,12 @@
 {% if loop.index == 1 -%}
   {% if page.path is starting_with("/articles/") -%}
     {% set item_label = "Article" -%}
+    {% set item_label_url = "" -%}
   {% else -%}
     {% set series_path = page.ancestors | last -%}
     {% set series_sec = get_section(path = series_path) -%}
     {% set item_label = "Series · " ~ series_sec.title -%}
+    {% set item_label_url = series_sec.permalink -%}
   {% endif -%}
 
 <section class="hero breakout">
@@ -60,7 +62,11 @@
   </a>
   {% endif -%}
   <div class="hero-body">
+    {% if item_label_url -%}
+    <a class="hero-label" href="{{ item_label_url | safe }}">{{ item_label }}</a>
+    {%- else -%}
     <span class="hero-label">{{ item_label }}</span>
+    {%- endif %}
     <h2 class="hero-title">
       <a href="{{ page.permalink | safe }}">
         {{ page.title | markdown(inline = true) | safe }}
@@ -100,10 +106,12 @@
   {% if loop.index >= 2 -%}
     {% if page.path is starting_with("/articles/") -%}
       {% set item_label = "Article" -%}
+      {% set item_label_url = "" -%}
     {% else -%}
       {% set series_path = page.ancestors | last -%}
       {% set series_sec = get_section(path = series_path) -%}
       {% set item_label = "Series · " ~ series_sec.title -%}
+      {% set item_label_url = series_sec.permalink -%}
     {% endif -%}
 
     <article class="river-item" property="itemListElement" typeof="Article">
@@ -113,7 +121,11 @@
       </a>
       {% endif -%}
       <div class="river-body">
+        {% if item_label_url -%}
+        <a class="river-label" href="{{ item_label_url | safe }}">{{ item_label }}</a>
+        {%- else -%}
         <span class="river-label">{{ item_label }}</span>
+        {%- endif %}
         <h3 class="river-title">
           <a href="{{ page.permalink | safe }}" property="url">
             <span property="name">{{ page.title | markdown(inline = true) | safe }}</span>

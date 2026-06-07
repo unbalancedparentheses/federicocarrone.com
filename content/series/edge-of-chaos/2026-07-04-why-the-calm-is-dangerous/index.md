@@ -9,9 +9,9 @@ keywords=["critical slowing down", "early-warning signals", "tipping points", "S
 author = "Federico Carrone"
 pinned = false
 math = true
-header_image = "/images/photos/shelf-cloud.webp"
-header_image_caption = "A shelf cloud advancing over a calm Adriatic beach, July 2019. Photo: Marek Wikipedista, CC BY-SA 4.0, via Wikimedia Commons."
-header_image_alt = "A long arched shelf cloud rolling in over a beach where a few people still stand on the calm shoreline"
+header_image = "/images/photos/mammatus-sky.webp"
+header_image_caption = "Mammatus clouds under a storm sky. Public domain, via Wikimedia Commons."
+header_image_alt = "A low ceiling of bulbous, pouch-like mammatus clouds in dim blue-green light, the sky turned strange and heavy"
 +++
 
 So far the series has been about why crashes happen and why you cannot read them off their triggers. This one is about the rare practical payoff: the chance of seeing a break coming. A system heading for a tipping point often gives off warning signs, and the odd thing is where they hide. Not in the drama, and not in rising volatility. They hide in the calm, and there is a precise, measurable sense in which the quietest system is the one closest to breaking.
