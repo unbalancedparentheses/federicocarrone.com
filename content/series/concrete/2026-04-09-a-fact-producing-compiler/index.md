@@ -22,7 +22,7 @@ Yesterday I read Dmitri Sotnikov's [article](https://yogthos.net/posts/2026-04-0
 
 Reading the post gave me a better phrase for part of what we are building with Concrete: a **fact-producing compiler**.
 
-Concrete is the systems programming language we are building for programs that need auditability. The point is not only to compile code into an executable, but also to compile code into checked statements about what that executable can do.
+Concrete is the systems programming language we are building for programs that need auditability. It compiles code into an executable and into checked statements about what that executable can do.
 
 <!-- more -->
 
@@ -56,7 +56,7 @@ All of this is available today as human-readable reports. The next step is to ma
 
 Consider a routine scenario. A reviewer opens a PR that bumps a dependency. The new version reads environment variables three layers deep in a helper. In Rust, nothing in the function signatures changes and the reviewer has to diff the dependency source or hope the changelog mentions it. In Concrete, the function that calls into that dependency must have declared `Env` authority or the build breaks.
 
-I want the same kind of interface for every compiler fact, not just capabilities. Here is what that could look like. An agent or tool asks a question, and the compiler returns a checked answer:
+I want the same kind of interface for every compiler fact, capabilities included. Here is what that could look like. An agent or tool asks a question, and the compiler returns a checked answer:
 
 "Can the packet parser core touch the network?"
 
@@ -97,6 +97,6 @@ The fact artifact comes first. A query CLI, MCP, CI checks, review tools, and ag
 
 ## The compiler should say what is true
 
-A compiler should say what is true about the program, not only "type check passed." What can this function touch? Is it recursive? Are its loops bounded? Does it cross FFI? Is the proof current? Which path explains the authority?
+A compiler should say what is true about the program, beyond "type check passed." What can this function touch? Is it recursive? Are its loops bounded? Does it cross FFI? Is the proof current? Which path explains the authority?
 
 Those are program facts. Concrete produces some, enforces some, and proves some. Now we are making them queryable.

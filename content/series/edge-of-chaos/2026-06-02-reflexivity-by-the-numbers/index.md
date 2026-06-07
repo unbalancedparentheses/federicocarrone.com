@@ -14,7 +14,7 @@ header_image_caption = "Hurricane Isabel seen from the International Space Stati
 header_image_alt = "The spiral cloud bands and clear central eye of a hurricane seen from orbit, with the curve of Earth on the horizon"
 +++
 
-Three essays in, the same idea keeps surfacing in different words: markets react to themselves. Prices move because prices moved, and the big moves arrive with no outside cause. George Soros built a whole investing philosophy on this and gave it a name, reflexivity. Markets, he said, do not just mirror the world, they act on their own reflection, and that reflection feeds back into the world.
+Three essays in, the same idea keeps surfacing in different words: markets react to themselves. Prices move because prices moved, and the big moves arrive with no outside cause. George Soros built a whole investing philosophy on this and gave it a name, reflexivity. Markets, he said, act on their own reflection, and that reflection feeds back into the world.
 
 It is a good story, and the trouble with a good story is that it explains everything and predicts nothing until someone turns it into a number. This essay is about the number: how much of what a market does is the market answering itself, and how much is it answering real news from outside. You can actually measure that, and the tool comes from an unlikely place, the study of earthquakes.
 
@@ -22,7 +22,7 @@ It is a good story, and the trouble with a good story is that it explains everyt
 
 ## I. Aftershocks
 
-After a big earthquake come aftershocks. The first quake does not just happen and end. It changes the stress in the rock around it, which makes more quakes more likely, which change the stress again. One event breeds others. Seismologists needed a way to describe events that trigger their own offspring, and in 1971 a statistician named Alan Hawkes wrote down the math for it.
+After a big earthquake come aftershocks. The first quake changes the stress in the rock around it, which makes more quakes more likely, which change the stress again. One event breeds others. Seismologists needed a way to describe events that trigger their own offspring, and in 1971 a statistician named Alan Hawkes wrote down the math for it.
 
 The idea is simple enough to say in a sentence. Normally events arrive at some steady background rate. In a Hawkes process, every event that happens temporarily raises the chance of the next one, and that bump fades over time. Each arrival is a little spark that makes more sparks briefly more likely. Quakes have aftershocks. Emails trigger replies that trigger more emails. And trades, it turns out, trigger trades.
 

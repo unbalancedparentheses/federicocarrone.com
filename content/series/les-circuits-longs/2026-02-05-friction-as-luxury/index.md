@@ -23,11 +23,11 @@ The deeper problem is what happens to desire. I do not mean ambition in the gene
 
 Economists have a clean model of desire. People have preferences, goods satisfy preferences, welfare rises as more preferences are satisfied. In that framework, a technology that can satisfy almost any preference at negligible cost looks like an obvious good. The only remaining question is who gets access.
 
-That model leaves out something important. Desire is not just a lack waiting to be filled; it has a shape, and that shape depends on certain conditions holding.
+That model leaves out something important. Desire has a shape, and that shape depends on certain conditions holding.
 
 When you want something over time, you imagine having it. You plan for it, you make sacrifices toward it. The object accumulates meaning from this process. It gets layered with your effort, your anticipation, your history of reaching. When you finally arrive, you don't just get the object. You get the object plus everything you invested in wanting it. Those two things can't be separated.
 
-That is why anticipation is often richer than arrival, why the best albums sometimes need months rather than minutes, and why relationships built through difficulty have a texture that convenient ones often do not. The resistance is not incidental to the value. It helps produce it.
+That is why anticipation is often richer than arrival, why the best albums sometimes need months rather than minutes, and why relationships built through difficulty have a texture that convenient ones often do not. Resistance helps produce the value.
 
 ## II.
 
@@ -71,7 +71,7 @@ The safety, alignment, and job-displacement debates are all real. But they share
 
 That assumption is doing a lot of work.
 
-The atrophying of desire is not some distant hypothetical. You can already see smaller versions of it in what weaker technologies have done to culture. What AGI does to human psychology is not separate from what it does to human politics. It comes first. A population that has lost the capacity to want things at a distance, to stay oriented toward a difficult future, and to find meaning in effort and incompleteness has lost something essential to self-government.
+The atrophying of desire is already visible in what weaker technologies have done to culture. What AGI does to human psychology comes before what it does to human politics. A population that has lost the capacity to want things at a distance, to stay oriented toward a difficult future, and to find meaning in effort and incompleteness has lost something essential to self-government.
 
 The scarcity that matters most in a post AGI world won't be compute or energy. It will be the capacity to want something deeply enough, and for long enough, that the wanting shapes who you are.
 

@@ -26,7 +26,7 @@ Start with the difference between fast and dangerous.
 
 Exponential growth is what compound interest does. A fixed percentage each period, so the thing doubles on a regular schedule. It looks dramatic, but the growth rate is constant. A savings account, a healthy company, a population with steady birth rates: all exponential, all sustainable in the sense that nothing about the rate is speeding up.
 
-A bubble is something else. In a bubble the growth rate itself grows. Prices rise, and the rise pulls in buyers who push prices up faster, which pulls in more buyers still. The thing that is increasing is not just the price but the speed of the price. This is faster-than-exponential growth, and it has a strange property: it does not head toward infinity in the far future, it heads toward infinity at a specific finite time. Mathematicians call that a finite-time singularity. In a market it cannot literally happen, so what the singularity really marks is the moment the trend has to break.
+A bubble is something else. In a bubble the growth rate itself grows. Prices rise, and the rise pulls in buyers who push prices up faster, which pulls in more buyers still. The price rises, and the speed of the rise rises with it. This is faster-than-exponential growth, and it has a strange property: it does not head toward infinity in the far future, it heads toward infinity at a specific finite time. Mathematicians call that a finite-time singularity. In a market it cannot literally happen, so what the singularity really marks is the moment the trend has to break.
 
 ![Two panels. Left, on an ordinary scale, an exponential curve and a faster-than-exponential curve start together; the faster one bends upward and shoots toward a vertical wall at a fixed time. Right, on a log scale, the exponential is a straight line while the faster-than-exponential one still curves upward.](/images/charts/fte-1-superexponential.png)
 
@@ -80,7 +80,7 @@ Used correctly, this works as a regime detector rather than a market-timing tool
 
 If a market is climbing faster than exponentially, with the trend bending up even on a log scale, you are in a positive-feedback regime that, by its own internal logic, has to end, and probably end sharply. You cannot say when. You can say that the distribution of what happens next has gone lopsided, that the crash hazard is elevated, and that this is the time to act like the previous essays told you to: trim, hedge, hold the insurance you bought when it was cheap.
 
-In other words, the right way to use Sornette is to let his diagnosis tell you when to behave like Taleb. The next essay puts a number on how reflexive markets actually are. After that, the series asks how flows move prices, what the calm itself can tell you, and why the one quantity you would need to trust here, how close the market is to its critical point, is exactly the quantity you cannot.
+The right way to use Sornette is to let his diagnosis tell you when to behave like Taleb. The next essay puts a number on how reflexive markets actually are. After that, the series asks how flows move prices, what the calm itself can tell you, and why the one quantity you would need to trust here, how close the market is to its critical point, is exactly the quantity you cannot.
 
 ## Further reading
 

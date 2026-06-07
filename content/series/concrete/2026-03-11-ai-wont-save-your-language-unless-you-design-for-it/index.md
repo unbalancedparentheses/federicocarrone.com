@@ -64,7 +64,7 @@ In Python or JavaScript, many wrong programs still make it past generation and i
 
 In Concrete, the compiler catches it. Forgot to consume a linear value? Compile error. Called a function that does I/O without the right capability? Compile error. Used a value after it was moved? Compile error. The error messages tell the LLM exactly what to fix.
 
-The useful question is not just whether the LLM gets it right on the first try. It is whether the generate-check-fix loop converges quickly. Precise compiler errors help. Silent runtime failures do not.
+The useful question is whether the generate-check-fix loop converges quickly. First attempts matter less than repair speed. Precise compiler errors help. Silent runtime failures do not.
 
 Concrete goes further. It is written in Lean 4 and its core calculus is formalized and proven sound. As the volume of machine-generated code grows, tests and human review will fall further behind. If you want strong correctness guarantees at that scale, formal verification is the endgame.
 

@@ -18,7 +18,7 @@ In the 1930s, Haskell Curry noticed something strange. He was working on combina
 
 Three decades later, William Howard found the same thing in a richer setting. He showed that the simply typed lambda calculus, the foundation of functional programming, corresponds precisely to natural deduction, a standard system of logical proof. Every type corresponds to a proposition. Every program corresponds to a proof. Every function corresponds to an implication.
 
-This is the **Curry-Howard correspondence**, and it is not a metaphor or a loose analogy.
+This is the **Curry-Howard correspondence**: a structural identity between proofs and programs.
 
 <!-- more -->
 
@@ -44,7 +44,7 @@ Mathematics is a rule-following game precise enough for a machine to verify.
 
 ## What Is a Type, Really?
 
-Most programmers first meet types as labels: `int`, `string`, `bool`, `List<User>`. That is useful, but it hides the interesting part. A type is not just a category. It is a claim about what values are allowed and what operations make sense on them.
+Most programmers first meet types as labels: `int`, `string`, `bool`, `List<User>`. That is useful, but it hides the interesting part. A type is a claim about what values are allowed and what operations make sense on them.
 
 When you write `x: int`, you are making a claim: "x will always be an integer." The compiler holds you to it. A type is a **constraint the compiler verifies before your code runs.**
 
@@ -92,7 +92,7 @@ The table above is the high-level view. Curry-Howard makes each row precise and 
 | "For all x, P(x) is true" | A generic function that works for any x |
 | "False" (a contradiction) | A type with no values |
 
-This is not logic borrowing programming syntax, or programming borrowing logical notation. It's a structural equivalence: the rules that make proofs valid and the rules that make programs type-check are the same rules, discovered independently in two different fields.
+This goes deeper than shared notation. The rules that make proofs valid and the rules that make programs type-check are the same rules, discovered independently in two different fields.
 
 ### Statements Are Types
 

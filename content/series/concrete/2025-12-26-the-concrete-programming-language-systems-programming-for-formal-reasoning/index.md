@@ -69,7 +69,7 @@ A function that manages a resource shows its cleanup in the source with `defer d
 
 A piece of low-level implementation trickery can be marked `trusted`, separating internal pointer-level unsafety from externally visible semantic authority.
 
-The result is not just "safer C" or "stricter Rust." It is a language whose semantics are meant to be legible enough that the compiler can answer higher-level questions directly.
+The result goes beyond "safer C" or "stricter Rust." It is a language whose semantics are meant to be legible enough that the compiler can answer higher-level questions directly.
 
 That is why the later posts in this series focus on things like:
 
@@ -107,9 +107,9 @@ It is worse than Rust or Zig at many pleasant things:
 - the ecosystem is early
 - the tooling stack is still immature compared with established languages
 
-That is not accidental. It is the price of the design. A later tradeoffs post will make that cost explicit in more detail.
+That cost comes from the design. A later tradeoffs post will make it explicit in more detail.
 
-I think those costs are worth paying for some domains and not worth paying for others. The point is not that Concrete has no downsides, but that the upsides and downsides come from the same constraints.
+I think those costs are worth paying for some domains and not worth paying for others. Concrete's upsides and downsides come from the same constraints.
 
 ## Why Lean matters
 

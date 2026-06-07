@@ -18,7 +18,7 @@ This article is based on Guillermo Angeris's talk ["Programming a (mini-)Lean in
 
 A theorem prover, stripped to its engine, is a small trusted kernel, a type checker, and a boundary between the two.
 
-Guillermo Angeris answers this by live-coding a toy theorem-proving kernel inside Julia that illustrates how Lean works architecturally. It is not Lean reimplemented in Julia. It is a tiny kernel that makes the trust boundary visible: if you accept the kernel, then anything built on top of it has to pass through the type checker.
+Guillermo Angeris answers this by live-coding a toy theorem-proving kernel inside Julia that illustrates how Lean works architecturally. The result is a tiny kernel that makes the trust boundary visible: if you accept the kernel, then anything built on top of it has to pass through the type checker.
 
 This is the third article in the [Theorem Proving](/series/theorem-proving/) series. The [first article](/series/theorem-proving/propositions-are-types-proofs-are-programs/) covers the Curry-Howard correspondence. The [second](/series/theorem-proving/building-a-tiny-theorem-prover-in-python/) implements a tiny prover explicitly in Python. This article embeds those same ideas inside a host language's type system.
 

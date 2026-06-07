@@ -52,7 +52,7 @@ Watch the avalanches over time and the pattern is its own kind of warning.
 
 ![A plot of avalanche size against grains added, one at a time, on a linear scale. Most of the time the line sits near zero, broken by occasional tall spikes reaching into the thousands.](/images/charts/soc-3-punctuated.png)
 
-*Long quiet stretches broken by sudden cascades, all from the same steady drip of identical grains. The quiet is not a different state from the cascade. It is the same state, loading.*
+*Long quiet stretches broken by sudden cascades, all from the same steady drip of identical grains. The quiet and the cascade are the same state at different moments: loading and release.*
 
 Nothing changes about the input. The grains keep coming at the same rate, all alike. Yet the output is long calm punctuated by sudden collapse. The calm and the cascade belong to the same regime, one quietly loading and the other releasing. Every quiet grain nudges the pile a little closer to the next slide. The stillness is the system loading itself.
 

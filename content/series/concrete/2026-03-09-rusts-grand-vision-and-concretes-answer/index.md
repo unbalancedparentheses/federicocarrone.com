@@ -102,7 +102,7 @@ Refinement types are useful in the right context. They are also expensive, and I
 
 If you read Wuyts's post and think "this is Rust becoming more academic," Concrete might look like it goes even further. It is written in Lean, it talks about kernels and soundness and linearity, and it uses formal language on purpose.
 
-But Concrete is going in the opposite direction: a smaller language with stricter rules. That difference matters. A language becomes hard to read not only when its theory gets deeper, but when there are too many ways to write the same thing, too many implicit behaviors, and too many styles that are all technically valid.
+But Concrete is going in the opposite direction: a smaller language with stricter rules. That difference matters. A language becomes hard to read when its theory gets deeper, when there are too many ways to write the same thing, when implicit behaviors pile up, and when too many styles are all technically valid.
 
 Concrete gets stronger guarantees by taking away options instead of adding them:
 

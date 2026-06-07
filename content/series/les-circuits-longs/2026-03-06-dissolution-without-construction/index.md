@@ -29,9 +29,9 @@ Algorithmic systems dissolve at computational speed. A recommendation engine can
 
 But construction, the formation of new human capacities, new cultural forms, new modes of perception, still happens at biological speed. A person becomes a particular kind of person through years of encounter, revision, failure. A cultural form stabilizes through generations of practice. There is no computational shortcut because the capacity is constituted by the process, not by its output. You cannot compress becoming.
 
-The problem is the gap between dissolution speed and construction speed, not dissolution itself.
+The problem is the gap between dissolution speed and construction speed.
 
-This reframes a conversation that has been stuck for years. One side says previous transitions worked out, so this one will too. They are wrong for a structural reason: previous transitions worked out because dissolution was slow enough for construction to keep pace. That condition no longer holds. The other side says technology is destroying us. They are also wrong, or at least imprecise. Dissolution is not destruction: every previous transition dissolved something real and produced something new. The issue is not that dissolution is happening, but that it is happening at a speed that makes construction impossible.
+This reframes a conversation that has been stuck for years. One side says previous transitions worked out, so this one will too. They are wrong for a structural reason: previous transitions worked out because dissolution was slow enough for construction to keep pace. That condition no longer holds. The other side says technology is destroying us. They are also wrong, or at least imprecise. Dissolution can be the beginning of construction; every previous transition dissolved something real and produced something new. The issue is speed: dissolution now moves fast enough to make construction impossible.
 
 ## Friction as Governor
 
@@ -39,7 +39,7 @@ Desire depends on resistance. The deeper point is that resistance imposes a pace
 
 Friction performs this function at civilizational scale. When the printing press dissolved oral culture, books were expensive. Literacy spread gradually. The oral self did not vanish overnight. It weakened over decades and centuries, and during that time the constructive side, new practices of reading, new institutions, new literary forms, had room to develop. The friction inherent in physical media imposed a speed limit on dissolution, and that speed limit happened to match the speed of human formation.
 
-Friction in taste formation gives a person time to develop the capacity to perceive, not just a set of preferences. Friction in professional training gives the practitioner time to develop judgment that resists articulation. Friction in deliberation gives the self time to form. Remove it and dissolution outruns construction. The gap opens. Nothing grows where the old capacity was.
+Friction in taste formation gives a person time to develop the capacity to perceive, beyond a set of preferences. Friction in professional training gives the practitioner time to develop judgment that resists articulation. Friction in deliberation gives the self time to form. Remove it and dissolution outruns construction. The gap opens. Nothing grows where the old capacity was.
 
 ## Legibility as Accelerant
 
@@ -53,7 +53,7 @@ AI reaches into all of this. It makes taste formation legible through behavioral
 
 ## The Compounding Problem
 
-This is the part that worries me most. Dissolution does not just outrun construction. It degrades the conditions under which construction is possible.
+This is the part that worries me most. Dissolution outruns construction and degrades the conditions under which construction is possible.
 
 Formation requires complete cycles: effort, feedback, adjustment, repeated across lived time. Acceleration fragments these cycles. What spreads fastest diverges from what works best. Imitation spreads faster than learning. Every act of dissolution removes some of the friction, opacity, and time that construction requires. The more functions the self loses, the less capacity remains to develop new ones. The process compounds. Dissolution accelerates while the ground for construction erodes.
 

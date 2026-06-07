@@ -27,7 +27,7 @@ Yesterday I read Dmitri Sotnikov's [article](https://yogthos.net/posts/2026-04-0
 
 Reading the post gave me a better phrase for part of what we are building with Concrete: a **fact-producing compiler**.
 
-Concrete is the systems programming language we are building for programs that need auditability. The point is not only to compile code into an executable, but also to compile code into checked statements about what that executable can do.
+Concrete is the systems programming language we are building for programs that need auditability. It compiles code into an executable and into checked statements about what that executable can do.
 
 <!-- more -->
 
@@ -61,7 +61,7 @@ All of this is available today as human-readable reports. The next step is to ma
 
 Consider a routine scenario. A reviewer opens a PR that bumps a dependency. The new version reads environment variables three layers deep in a helper. In Rust, nothing in the function signatures changes and the reviewer has to diff the dependency source or hope the changelog mentions it. In Concrete, the function that calls into that dependency must have declared `Env` authority or the build breaks.
 
-I want the same kind of interface for every compiler fact, not just capabilities. Here is what that could look like. An agent or tool asks a question, and the compiler returns a checked answer:
+I want the same kind of interface for every compiler fact, capabilities included. Here is what that could look like. An agent or tool asks a question, and the compiler returns a checked answer:
 
 "Can the packet parser core touch the network?"
 
@@ -102,7 +102,7 @@ The fact artifact comes first. A query CLI, MCP, CI checks, review tools, and ag
 
 ## The compiler should say what is true
 
-A compiler should say what is true about the program, not only "type check passed." What can this function touch? Is it recursive? Are its loops bounded? Does it cross FFI? Is the proof current? Which path explains the authority?
+A compiler should say what is true about the program, beyond "type check passed." What can this function touch? Is it recursive? Are its loops bounded? Does it cross FFI? Is the proof current? Which path explains the authority?
 
 Those are program facts. Concrete produces some, enforces some, and proves some. Now we are making them queryable.
 
@@ -169,7 +169,7 @@ fn process(path: &String) with(File, Alloc) -> Result<Report, Error> {
 }
 ```
 
-Six `defer destroy` lines. The function's logic is the same, but half the lines are cleanup ceremony. This is not a cherry-picked example. This is what real Concrete code looks like when you work with multiple resources. The ratio gets worse as functions get more complex.
+Six `defer destroy` lines. The function's logic is the same, but half the lines are cleanup ceremony. Real Concrete code looks like this when you work with multiple resources. The ratio gets worse as functions get more complex.
 
 It is tempting to say "well, at least you can see every cleanup site." That is true. It is the reason the alloc report works, the reason auditors can trace resource lifetimes without reading the implementation of every type, the reason the oracle experiment could identify unnecessary allocations mechanically. But when you are writing the code, you feel the weight.
 
@@ -260,7 +260,7 @@ I have been building [Concrete](https://github.com/lambdaclass/concrete) for a w
 
 I let an AI agent improve a Concrete program using only the compiler's reports as feedback. No profiler. No benchmarks. The agent read what the compiler knew about the program, tried refactorings, checked if the compiler's answers improved, and kept or reverted. It worked better than I expected. The compiler had made the search space clean enough that the agent did not have to wander through benchmark fog.
 
-That is not just an AI trick. It points at why Concrete is useful in the first place. A language that makes authority, allocation, trust boundaries, and proof surface explicit is easier to audit, easier to optimize, and easier to automate against. You do not have to reconstruct the truth from profiler traces, stale docs, and reviewer intuition. The compiler can tell you what is true about the program, and that changes how you build systems software. To explain why, I need to start with what Concrete is and what makes it different.
+That points at why Concrete is useful in the first place. A language that makes authority, allocation, trust boundaries, and proof surface explicit is easier to audit, easier to optimize, and easier to automate against. You do not have to reconstruct the truth from profiler traces, stale docs, and reviewer intuition. The compiler can tell you what is true about the program, and that changes how you build systems software. To explain why, I need to start with what Concrete is and what makes it different.
 
 <!-- more -->
 
@@ -758,7 +758,7 @@ In Python or JavaScript, many wrong programs still make it past generation and i
 
 In Concrete, the compiler catches it. Forgot to consume a linear value? Compile error. Called a function that does I/O without the right capability? Compile error. Used a value after it was moved? Compile error. The error messages tell the LLM exactly what to fix.
 
-The useful question is not just whether the LLM gets it right on the first try. It is whether the generate-check-fix loop converges quickly. Precise compiler errors help. Silent runtime failures do not.
+The useful question is whether the generate-check-fix loop converges quickly. First attempts matter less than repair speed. Precise compiler errors help. Silent runtime failures do not.
 
 Concrete goes further. It is written in Lean 4 and its core calculus is formalized and proven sound. As the volume of machine-generated code grows, tests and human review will fall further behind. If you want strong correctness guarantees at that scale, formal verification is the endgame.
 
@@ -867,7 +867,7 @@ Refinement types are useful in the right context. They are also expensive, and I
 
 If you read Wuyts's post and think "this is Rust becoming more academic," Concrete might look like it goes even further. It is written in Lean, it talks about kernels and soundness and linearity, and it uses formal language on purpose.
 
-But Concrete is going in the opposite direction: a smaller language with stricter rules. That difference matters. A language becomes hard to read not only when its theory gets deeper, but when there are too many ways to write the same thing, too many implicit behaviors, and too many styles that are all technically valid.
+But Concrete is going in the opposite direction: a smaller language with stricter rules. That difference matters. A language becomes hard to read when its theory gets deeper, when there are too many ways to write the same thing, when implicit behaviors pile up, and when too many styles are all technically valid.
 
 Concrete gets stronger guarantees by taking away options instead of adding them:
 
@@ -955,7 +955,7 @@ A function that manages a resource shows its cleanup in the source with `defer d
 
 A piece of low-level implementation trickery can be marked `trusted`, separating internal pointer-level unsafety from externally visible semantic authority.
 
-The result is not just "safer C" or "stricter Rust." It is a language whose semantics are meant to be legible enough that the compiler can answer higher-level questions directly.
+The result goes beyond "safer C" or "stricter Rust." It is a language whose semantics are meant to be legible enough that the compiler can answer higher-level questions directly.
 
 That is why the later posts in this series focus on things like:
 
@@ -993,9 +993,9 @@ It is worse than Rust or Zig at many pleasant things:
 - the ecosystem is early
 - the tooling stack is still immature compared with established languages
 
-That is not accidental. It is the price of the design. A later tradeoffs post will make that cost explicit in more detail.
+That cost comes from the design. A later tradeoffs post will make it explicit in more detail.
 
-I think those costs are worth paying for some domains and not worth paying for others. The point is not that Concrete has no downsides, but that the upsides and downsides come from the same constraints.
+I think those costs are worth paying for some domains and not worth paying for others. Concrete's upsides and downsides come from the same constraints.
 
 ## Why Lean matters
 
@@ -1045,7 +1045,7 @@ URL: https://federicocarrone.com/series/edge-of-chaos/
 
 *Published: 2026-06-06*
 
-> The last essay said the tail is too hard to measure. Jón Daníelsson goes one step further: in finance, the measurement itself changes the thing measured. When everyone uses the same risk model, the model becomes a synchronization device. The answer is not a better number, but a system designed not to need everyone trusting the same number.
+> The last essay said the tail is too hard to measure. Jón Daníelsson goes one step further: in finance, the measurement itself changes the thing measured. When everyone uses the same risk model, the model becomes a synchronization device. The answer is a system designed to survive without everyone trusting the same number.
 
 URL: https://federicocarrone.com/series/edge-of-chaos/when-risk-models-create-risk/
 
@@ -1336,7 +1336,7 @@ The 2018 short-volatility break:
 
 *Published: 2026-06-03*
 
-> The series has argued that markets move themselves, but there is now a clean mainstream number for that claim. Gabaix and Koijen estimate that one dollar flowing into the stock market raises aggregate market value by about five dollars. Bouchaud ties the same result to microstructure and latent liquidity. Prices are not just news made visible; they are flows hitting an inelastic market.
+> The series has argued that markets move themselves, but there is now a clean mainstream number for that claim. Gabaix and Koijen estimate that one dollar flowing into the stock market raises aggregate market value by about five dollars. Bouchaud ties the same result to microstructure and latent liquidity. Prices are news, flows, and market inelasticity made visible.
 
 URL: https://federicocarrone.com/series/edge-of-chaos/what-actually-moves-prices/
 
@@ -1372,11 +1372,9 @@ That is the one-line result: in aggregate, one dollar of buying can raise market
 
 ## II. Why this is bigger than "money moves markets"
 
-Every trader already knows flows matter. The interesting part is the measurement.
+Every trader already knows flows matter. Gabaix and Koijen turned that intuition into a macro-finance object. They used granular instrumental variables, exploiting the fact that large institutions receive flows for reasons that are partly idiosyncratic to the institution rather than to the whole market. Those flow shocks let them estimate how much the aggregate market moves when money enters or leaves.
 
-The interesting part is that Gabaix and Koijen turned the intuition into a macro-finance object. They used granular instrumental variables, exploiting the fact that large institutions receive flows for reasons that are partly idiosyncratic to the institution rather than to the whole market. Those flow shocks let them estimate how much the aggregate market moves when money enters or leaves.
-
-That matters because it turns a trading-desk slogan into a parameter. The market's demand curve has a slope. Its elasticity is low. Aggregate prices are sensitive to who has to buy and sell, not only to what the news says.
+That matters because it turns a trading-desk slogan into a parameter. The market's demand curve has a slope. Its elasticity is low. Aggregate prices are sensitive to who has to buy, who has to sell, and what the news says.
 
 ![A chart of price against net buying flow with two lines rising from the origin. A shallow dashed line is the old elastic intuition, where a given flow barely moves price. A steep blue line is the inelastic estimate, where the same flow produces a large price move. A vertical marker shows one flow size hitting both lines, and a double arrow marks the extra price move the steepness adds.](/images/charts/inelastic-2-demand-curve.png)
 
@@ -1390,9 +1388,9 @@ In that world, a price can move because money moved.
 
 Jean-Philippe Bouchaud immediately recognized the shape of the result, because it is the macro version of what market microstructure had been measuring for years.
 
-At the trade level, large orders move prices. Not linearly, and not only because they contain information. A metaorder, one large parent order split into many smaller trades, tends to follow the square-root law of price impact: the price move grows roughly with the square root of the order's size relative to market volume. Double the order and the impact rises, but less than double.
+At the trade level, large orders move prices in a concave pattern that cannot be reduced to information. A metaorder, one large parent order split into many smaller trades, tends to follow the square-root law of price impact: the price move grows roughly with the square root of the order's size relative to market volume. Double the order and the impact rises, but less than double.
 
-Bouchaud's latent-liquidity picture explains why. The visible order book is thin, but the deeper market contains hidden intentions: people willing to buy lower, sell higher, or change their mind as the price moves. Liquidity is not a fixed pile sitting there waiting. It is latent, adaptive, and fragile.
+Bouchaud's latent-liquidity picture explains why. The visible order book is thin, but the deeper market contains hidden intentions: people willing to buy lower, sell higher, or change their mind as the price moves. Liquidity is latent, adaptive, and fragile rather than a fixed pile sitting there waiting.
 
 His reply to Gabaix and Koijen says the macro multiplier and the micro impact law are not separate facts. They are the same inelasticity seen from different distances. At the small scale, an order walks through latent liquidity and moves the price. At the large scale, institutional flows push against a market whose demand is not elastic enough to absorb them.
 
@@ -1430,7 +1428,7 @@ This is why inelastic markets deserve a place in this series. The old heterodox 
 
 That convergence is new and important.
 
-The series started with crashes without causes. It then built models where crowds flip, sandpiles avalanche, bubbles accelerate, and trades trigger trades. Inelastic markets add the missing empirical bridge: when flows hit the aggregate market, prices move by a multiple of the flow. The edge is not only a metaphor. It is partly a statement about a market whose demand curve is steeper than the old theory allowed.
+The series started with crashes without causes. It then built models where crowds flip, sandpiles avalanche, bubbles accelerate, and trades trigger trades. Inelastic markets add the missing empirical bridge: when flows hit the aggregate market, prices move by a multiple of the flow. The edge is partly a statement about a market whose demand curve is steeper than the old theory allowed.
 
 So the question is no longer "what news moved the market?"
 
@@ -1460,7 +1458,7 @@ The impact-law background:
 
 URL: https://federicocarrone.com/series/edge-of-chaos/reflexivity-by-the-numbers/
 
-Three essays in, the same idea keeps surfacing in different words: markets react to themselves. Prices move because prices moved, and the big moves arrive with no outside cause. George Soros built a whole investing philosophy on this and gave it a name, reflexivity. Markets, he said, do not just mirror the world, they act on their own reflection, and that reflection feeds back into the world.
+Three essays in, the same idea keeps surfacing in different words: markets react to themselves. Prices move because prices moved, and the big moves arrive with no outside cause. George Soros built a whole investing philosophy on this and gave it a name, reflexivity. Markets, he said, act on their own reflection, and that reflection feeds back into the world.
 
 It is a good story, and the trouble with a good story is that it explains everything and predicts nothing until someone turns it into a number. This essay is about the number: how much of what a market does is the market answering itself, and how much is it answering real news from outside. You can actually measure that, and the tool comes from an unlikely place, the study of earthquakes.
 
@@ -1468,7 +1466,7 @@ It is a good story, and the trouble with a good story is that it explains everyt
 
 ## I. Aftershocks
 
-After a big earthquake come aftershocks. The first quake does not just happen and end. It changes the stress in the rock around it, which makes more quakes more likely, which change the stress again. One event breeds others. Seismologists needed a way to describe events that trigger their own offspring, and in 1971 a statistician named Alan Hawkes wrote down the math for it.
+After a big earthquake come aftershocks. The first quake changes the stress in the rock around it, which makes more quakes more likely, which change the stress again. One event breeds others. Seismologists needed a way to describe events that trigger their own offspring, and in 1971 a statistician named Alan Hawkes wrote down the math for it.
 
 The idea is simple enough to say in a sentence. Normally events arrive at some steady background rate. In a Hawkes process, every event that happens temporarily raises the chance of the next one, and that bump fades over time. Each arrival is a little spark that makes more sparks briefly more likely. Quakes have aftershocks. Emails trigger replies that trigger more emails. And trades, it turns out, trigger trades.
 
@@ -1560,7 +1558,7 @@ Start with the difference between fast and dangerous.
 
 Exponential growth is what compound interest does. A fixed percentage each period, so the thing doubles on a regular schedule. It looks dramatic, but the growth rate is constant. A savings account, a healthy company, a population with steady birth rates: all exponential, all sustainable in the sense that nothing about the rate is speeding up.
 
-A bubble is something else. In a bubble the growth rate itself grows. Prices rise, and the rise pulls in buyers who push prices up faster, which pulls in more buyers still. The thing that is increasing is not just the price but the speed of the price. This is faster-than-exponential growth, and it has a strange property: it does not head toward infinity in the far future, it heads toward infinity at a specific finite time. Mathematicians call that a finite-time singularity. In a market it cannot literally happen, so what the singularity really marks is the moment the trend has to break.
+A bubble is something else. In a bubble the growth rate itself grows. Prices rise, and the rise pulls in buyers who push prices up faster, which pulls in more buyers still. The price rises, and the speed of the rise rises with it. This is faster-than-exponential growth, and it has a strange property: it does not head toward infinity in the far future, it heads toward infinity at a specific finite time. Mathematicians call that a finite-time singularity. In a market it cannot literally happen, so what the singularity really marks is the moment the trend has to break.
 
 ![Two panels. Left, on an ordinary scale, an exponential curve and a faster-than-exponential curve start together; the faster one bends upward and shoots toward a vertical wall at a fixed time. Right, on a log scale, the exponential is a straight line while the faster-than-exponential one still curves upward.](/images/charts/fte-1-superexponential.png)
 
@@ -1614,7 +1612,7 @@ Used correctly, this works as a regime detector rather than a market-timing tool
 
 If a market is climbing faster than exponentially, with the trend bending up even on a log scale, you are in a positive-feedback regime that, by its own internal logic, has to end, and probably end sharply. You cannot say when. You can say that the distribution of what happens next has gone lopsided, that the crash hazard is elevated, and that this is the time to act like the previous essays told you to: trim, hedge, hold the insurance you bought when it was cheap.
 
-In other words, the right way to use Sornette is to let his diagnosis tell you when to behave like Taleb. The next essay puts a number on how reflexive markets actually are. After that, the series asks how flows move prices, what the calm itself can tell you, and why the one quantity you would need to trust here, how close the market is to its critical point, is exactly the quantity you cannot.
+The right way to use Sornette is to let his diagnosis tell you when to behave like Taleb. The next essay puts a number on how reflexive markets actually are. After that, the series asks how flows move prices, what the calm itself can tell you, and why the one quantity you would need to trust here, how close the market is to its critical point, is exactly the quantity you cannot.
 
 ## Further reading
 
@@ -1681,7 +1679,7 @@ Watch the avalanches over time and the pattern is its own kind of warning.
 
 ![A plot of avalanche size against grains added, one at a time, on a linear scale. Most of the time the line sits near zero, broken by occasional tall spikes reaching into the thousands.](/images/charts/soc-3-punctuated.png)
 
-*Long quiet stretches broken by sudden cascades, all from the same steady drip of identical grains. The quiet is not a different state from the cascade. It is the same state, loading.*
+*Long quiet stretches broken by sudden cascades, all from the same steady drip of identical grains. The quiet and the cascade are the same state at different moments: loading and release.*
 
 Nothing changes about the input. The grains keep coming at the same rate, all alike. Yet the output is long calm punctuated by sudden collapse. The calm and the cascade belong to the same regime, one quietly loading and the other releasing. Every quiet grain nudges the pile a little closer to the next slide. The stillness is the system loading itself.
 
@@ -2039,7 +2037,7 @@ Corporations filled this vacuum by providing infrastructure for identity, commun
 
 The experience of Zynga illustrates this dynamic. The company developed a profitable games business on Facebook and briefly achieved a valuation exceeding that of Electronic Arts. Its fortunes deteriorated when Facebook revised its policies and altered its revenue share. Zynga owned its intellectual property and its infrastructure but not the environment on which its business model depended, a common position for firms built on platform economies. In digital markets, platforms function as de facto landlords.  
 
-This is not an isolated case but a structural feature of platform centered economies: extensive participation paired with limited control.  
+Platform centered economies make this structural: extensive participation paired with limited control.  
 
 ## Ethereum as an Institutional Experiment  
 
@@ -2276,7 +2274,7 @@ $$f^* = \frac{\mu - r}{\sigma^2}$$
 
 Under the usual favorable-bet assumptions, Kelly betting grows wealth faster than any other fixed-fraction strategy in the long run, dominating the alternatives with probability approaching 1 as time goes to infinity.
 
-Edward O. Thorp was the person who carried this from theory into practice. He used Kelly-style reasoning first in blackjack and then in markets, showing that log-optimal sizing was a workable decision rule under uncertainty, not just an elegant theorem.
+Edward O. Thorp was the person who carried this from theory into practice. He used Kelly-style reasoning first in blackjack and then in markets, showing that log-optimal sizing was a workable decision rule under uncertainty as well as an elegant theorem.
 
 Leo Breiman gave the result one of its clearest mathematical statements. In 1961, he showed that the log-optimal strategy asymptotically dominates alternative strategies under broad conditions. Kelly gave the rule. Thorp made it operational. Breiman helped make the long-run claim precise.
 
@@ -2294,7 +2292,7 @@ Under the standard local approximation around the Kelly optimum, this reduces gr
 
 ## VI. Ergodicity Economics: Time vs. Ensemble
 
-In 2019, physicist Ole Peters published a paper in *Nature Physics* that should have forced a much sharper debate about the foundations of decision theory. Peters is one of the central modern figures in this article's argument because he does not merely add another risk model; he redefines the objective. His broader research program, including earlier work with Alexander Adamou, showed that expected utility theory, the foundation of modern economics, rests on the implicit assumption of **ergodicity**.
+In 2019, physicist Ole Peters published a paper in *Nature Physics* that should have forced a much sharper debate about the foundations of decision theory. Peters is one of the central modern figures in this article's argument because he redefines the objective instead of adding another risk model. His broader research program, including earlier work with Alexander Adamou, showed that expected utility theory, the foundation of modern economics, rests on the implicit assumption of **ergodicity**.
 
 To understand the force of that critique, it helps to name the benchmark. In 1944, John von Neumann and Oskar Morgenstern formalized **expected utility theory** in *Theory of Games and Economic Behavior*. Their framework asks which action maximizes average utility across possible states of the world. It became the dominant mathematical language of rational choice. The Peters critique is aimed at this formal benchmark, not at a vague intuition.
 
@@ -2338,7 +2336,7 @@ The Taylor expansion of $\ln(1+R)$ does not assume normality; it is a local expa
 
 Mathematician Benoit Mandelbrot is the foundational figure here. Long before Taleb, Mandelbrot argued that speculative prices do not behave like neat Gaussian variables. They jump, cluster, and produce extreme moves far more often than classical models would suggest. Once that is true, the simple variance-based approximation is no longer enough. The tails start to dominate the economics.
 
-Physicist Jean-Philippe Bouchaud pushed this critique further by arguing that the standard equilibrium picture of markets is too clean. His distinct contribution is to connect fat tails to market microstructure and crowd dynamics. Prices are shaped by crowding, feedback, market impact, and institutional structure, not just by tidy distributions around a stable mean. Tail risk is built into how markets actually work, not merely a statistical annoyance.
+Physicist Jean-Philippe Bouchaud pushed this critique further by arguing that the standard equilibrium picture of markets is too clean. His distinct contribution is to connect fat tails to market microstructure and crowd dynamics. Prices are shaped by crowding, feedback, market impact, and institutional structure, as well as by distributions around a stable mean. Tail risk is built into how markets actually work, not merely a statistical annoyance.
 
 Physicist Didier Sornette adds another layer. He models bubbles and crashes as endogenous critical phenomena generated by positive feedback, imitation, and unstable market structure. In his framework, some of the biggest crashes are the natural end point of a system that has become reflexive and fragile, not random bolts from the blue.
 
@@ -3855,9 +3853,9 @@ Algorithmic systems dissolve at computational speed. A recommendation engine can
 
 But construction, the formation of new human capacities, new cultural forms, new modes of perception, still happens at biological speed. A person becomes a particular kind of person through years of encounter, revision, failure. A cultural form stabilizes through generations of practice. There is no computational shortcut because the capacity is constituted by the process, not by its output. You cannot compress becoming.
 
-The problem is the gap between dissolution speed and construction speed, not dissolution itself.
+The problem is the gap between dissolution speed and construction speed.
 
-This reframes a conversation that has been stuck for years. One side says previous transitions worked out, so this one will too. They are wrong for a structural reason: previous transitions worked out because dissolution was slow enough for construction to keep pace. That condition no longer holds. The other side says technology is destroying us. They are also wrong, or at least imprecise. Dissolution is not destruction: every previous transition dissolved something real and produced something new. The issue is not that dissolution is happening, but that it is happening at a speed that makes construction impossible.
+This reframes a conversation that has been stuck for years. One side says previous transitions worked out, so this one will too. They are wrong for a structural reason: previous transitions worked out because dissolution was slow enough for construction to keep pace. That condition no longer holds. The other side says technology is destroying us. They are also wrong, or at least imprecise. Dissolution can be the beginning of construction; every previous transition dissolved something real and produced something new. The issue is speed: dissolution now moves fast enough to make construction impossible.
 
 ## Friction as Governor
 
@@ -3865,7 +3863,7 @@ Desire depends on resistance. The deeper point is that resistance imposes a pace
 
 Friction performs this function at civilizational scale. When the printing press dissolved oral culture, books were expensive. Literacy spread gradually. The oral self did not vanish overnight. It weakened over decades and centuries, and during that time the constructive side, new practices of reading, new institutions, new literary forms, had room to develop. The friction inherent in physical media imposed a speed limit on dissolution, and that speed limit happened to match the speed of human formation.
 
-Friction in taste formation gives a person time to develop the capacity to perceive, not just a set of preferences. Friction in professional training gives the practitioner time to develop judgment that resists articulation. Friction in deliberation gives the self time to form. Remove it and dissolution outruns construction. The gap opens. Nothing grows where the old capacity was.
+Friction in taste formation gives a person time to develop the capacity to perceive, beyond a set of preferences. Friction in professional training gives the practitioner time to develop judgment that resists articulation. Friction in deliberation gives the self time to form. Remove it and dissolution outruns construction. The gap opens. Nothing grows where the old capacity was.
 
 ## Legibility as Accelerant
 
@@ -3879,7 +3877,7 @@ AI reaches into all of this. It makes taste formation legible through behavioral
 
 ## The Compounding Problem
 
-This is the part that worries me most. Dissolution does not just outrun construction. It degrades the conditions under which construction is possible.
+This is the part that worries me most. Dissolution outruns construction and degrades the conditions under which construction is possible.
 
 Formation requires complete cycles: effort, feedback, adjustment, repeated across lived time. Acceleration fragments these cycles. What spreads fastest diverges from what works best. Imitation spreads faster than learning. Every act of dissolution removes some of the friction, opacity, and time that construction requires. The more functions the self loses, the less capacity remains to develop new ones. The process compounds. Dissolution accelerates while the ground for construction erodes.
 
@@ -3927,7 +3925,7 @@ Michael Polanyi called the missing part the tacit dimension. We know more than w
 
 Goodhart's Law states that when a measure becomes a target, it ceases to be a good measure. Most people know the shallow version of this: the metric gets gamed. Teachers teach to the test. Researchers chase citations instead of doing risky work. Managers optimize the quarter because that is the evaluation cycle they live inside.
 
-But there is a deeper version. Sometimes the measure does not just get gamed. It changes the institution so thoroughly that the old aim starts to look naive, sentimental, or inefficient. Schools measured by test scores do not merely game the scores. [The slow, hard-to-measure work of developing judgment and curiosity](/series/les-circuits-longs/notes-on-culture-infrastructure-time-and-ergodicity/) loses its place in the schedule. The same thing happens in research once citation count becomes a career filter, and in public companies once the quarter becomes the only clock that matters. At first the metric is a proxy. After a while it becomes the institution's memory of what the work is for. The older purpose survives only as rhetoric, then eventually not even that.
+But there is a deeper version. Sometimes the measure changes the institution so thoroughly that the old aim starts to look naive, sentimental, or inefficient. Schools measured by test scores end up reshaped around the scores. [The slow, hard-to-measure work of developing judgment and curiosity](/series/les-circuits-longs/notes-on-culture-infrastructure-time-and-ergodicity/) loses its place in the schedule. The same thing happens in research once citation count becomes a career filter, and in public companies once the quarter becomes the only clock that matters. At first the metric is a proxy. After a while it becomes the institution's memory of what the work is for. The older purpose survives only as rhetoric, then eventually not even that.
 
 ## III.
 
@@ -3963,7 +3961,7 @@ Both things are true, but not in equal measure. Some tacit knowledge was just un
 
 Legibility reaches further than measurement. Friction is a kind of protective opacity: the difficulty of getting what you want is part of what prevents wanting from collapsing into consumption. The inner self is opaque in a related way: it is the part of you that has not been flattened into a readable surface for outside systems. Formation is opaque too. It cannot be judged well through snapshots because what matters only shows up over time. Force it into short, legible evaluation cycles and the same pattern returns. The measure replaces the thing. The thing weakens.
 
-When AI makes the self legible (behavioral prediction, emotional modeling, preference extraction), it does not merely observe the self. It begins to replace the function the self was performing. If an external system knows what you want before you do, the inner process of forming a want loses its purpose. The self does not die dramatically; it becomes unnecessary, the way a muscle atrophies when a machine does its work.
+When AI makes the self legible (behavioral prediction, emotional modeling, preference extraction), it begins to replace the function the self was performing. If an external system knows what you want before you do, the inner process of forming a want loses its purpose. The self does not die dramatically; it becomes unnecessary, the way a muscle atrophies when a machine does its work.
 
 The German foresters did not hate the forest. They wanted to optimize it, to bring it under rational control, and for one generation they succeeded by removing everything they could not measure. The forest died because what they removed looked like noise only inside the measurement system they had chosen. Outside that system, it was the forest.
 
@@ -3989,11 +3987,11 @@ The deeper problem is what happens to desire. I do not mean ambition in the gene
 
 Economists have a clean model of desire. People have preferences, goods satisfy preferences, welfare rises as more preferences are satisfied. In that framework, a technology that can satisfy almost any preference at negligible cost looks like an obvious good. The only remaining question is who gets access.
 
-That model leaves out something important. Desire is not just a lack waiting to be filled; it has a shape, and that shape depends on certain conditions holding.
+That model leaves out something important. Desire has a shape, and that shape depends on certain conditions holding.
 
 When you want something over time, you imagine having it. You plan for it, you make sacrifices toward it. The object accumulates meaning from this process. It gets layered with your effort, your anticipation, your history of reaching. When you finally arrive, you don't just get the object. You get the object plus everything you invested in wanting it. Those two things can't be separated.
 
-That is why anticipation is often richer than arrival, why the best albums sometimes need months rather than minutes, and why relationships built through difficulty have a texture that convenient ones often do not. The resistance is not incidental to the value. It helps produce it.
+That is why anticipation is often richer than arrival, why the best albums sometimes need months rather than minutes, and why relationships built through difficulty have a texture that convenient ones often do not. Resistance helps produce the value.
 
 ## II.
 
@@ -4037,7 +4035,7 @@ The safety, alignment, and job-displacement debates are all real. But they share
 
 That assumption is doing a lot of work.
 
-The atrophying of desire is not some distant hypothetical. You can already see smaller versions of it in what weaker technologies have done to culture. What AGI does to human psychology is not separate from what it does to human politics. It comes first. A population that has lost the capacity to want things at a distance, to stay oriented toward a difficult future, and to find meaning in effort and incompleteness has lost something essential to self-government.
+The atrophying of desire is already visible in what weaker technologies have done to culture. What AGI does to human psychology comes before what it does to human politics. A population that has lost the capacity to want things at a distance, to stay oriented toward a difficult future, and to find meaning in effort and incompleteness has lost something essential to self-government.
 
 The scarcity that matters most in a post AGI world won't be compute or energy. It will be the capacity to want something deeply enough, and for long enough, that the wanting shapes who you are.
 
@@ -4099,7 +4097,7 @@ The modern self once felt inevitable because it solved concrete problems. It ena
 
 The self depends on performing certain functions, and when those functions migrate outward, the self weakens not through suppression but through redundancy.
 
-The question is not whether individuality was real. It was. It produced philosophy, law, science, art, and institutions that reshaped the world. The question is whether it will remain functional as the systems around it absorb more of what it used to do. A coordination technology that no longer coordinates does not persist on sentimentality alone.
+Individuality was real. It produced philosophy, law, science, art, and institutions that reshaped the world. The question is whether it will remain functional as the systems around it absorb more of what it used to do. A coordination technology that no longer coordinates does not persist on sentimentality alone.
 
 The self will not simply switch off. But the conditions that produced it are changing, and what comes next may look different enough that the word "individuality" stops pointing at anything we would recognize. Whether that transition is a loss, a transformation, or simply the next phase of the same process that produced the self in the first place is not something that can be settled in advance. But it should be named clearly, because what cannot be seen clearly cannot be preserved deliberately.
 
@@ -4115,7 +4113,7 @@ URL: https://federicocarrone.com/series/les-circuits-longs/notes-on-culture-infr
 
 Some systems improve the longer you stay with them. Repetition sharpens execution, experience carries forward, and judgment builds on itself.
 
-At Hermès, a leather worker trains for two years before touching a bag. One artisan makes one bag start to finish, every stitch by hand, fifteen to twenty-four hours of work per piece. This is [the opposite of speed at all costs](/series/les-circuits-longs/friction-as-luxury/). It is also one of the most successful luxury companies in the world. The constraint is not overhead. It is what the customer is paying for.
+At Hermès, a leather worker trains for two years before touching a bag. One artisan makes one bag start to finish, every stitch by hand, fifteen to twenty-four hours of work per piece. This is [the opposite of speed at all costs](/series/les-circuits-longs/friction-as-luxury/). It is also one of the most successful luxury companies in the world. The constraint is part of what the customer is paying for.
 
 The broader culture moves in the other direction. Cycles shorten. Signals multiply. Decision horizons shrink. A lot of institutions keep moving while quietly losing the judgment they once had. They stay busy, but they stop getting better. Copying outruns learning.
 
@@ -4151,7 +4149,7 @@ Mathematics sets the structure and the constraints. Code turns that structure in
 
 SpaceX shows how these domains work on each other. The math: a technique called lossless convexification lets an onboard computer solve fuel-optimal landing trajectories in real time, computing the exact moment to fire the engines so velocity hits zero at touchdown. The code: autonomous guidance software recomputes trajectories during descent, adjusting for wind and sensor readings, which makes landings on ocean platforms possible. The culture: failures are instrumented, not hidden. Between 2013 and 2016, SpaceX crashed booster after booster, and each crash produced telemetry that led to a specific fix. Hydraulic fluid ran out, so they added more. A throttle valve stuck, so they redesigned it. The craft: when carbon fiber layup produced wrinkles at roughly $200 per kilogram, SpaceX switched Starship to stainless steel at roughly $3 per kilogram. Steel gets stronger at cryogenic temperatures, handles far more heat, and opened reentry profiles that carbon fiber could not. A materials decision changed the vehicle, the software, and the math.
 
-The point is not that these domains coexist, but that learning compounds when they stay connected.
+Learning compounds when these domains stay connected.
 
 ## Ergodicity as a filter
 
@@ -4161,7 +4159,7 @@ Claude Shannon spent fifteen years at Bell Labs before publishing "A Mathematica
 
 When AT&T was broken up in 1984, that model disappeared with it. No later technology company has reproduced the same output. The institution itself held the judgment, and that judgment did not survive disassembly.
 
-As acceleration intensifies, most sectors get noisier and more fragile. Coordination gets harder. Institutional memory thins out. Advantages that looked durable turn out to depend on a few people, a few habits, or a distribution edge that disappears. Infrastructure and culture last longer because they are not just products to be sold. They are environments people operate inside. When learning carries forward, time starts working in your favor.
+As acceleration intensifies, most sectors get noisier and more fragile. Coordination gets harder. Institutional memory thins out. Advantages that looked durable turn out to depend on a few people, a few habits, or a distribution edge that disappears. Infrastructure and culture last longer because they are environments people operate inside, not products to be sold. When learning carries forward, time starts working in your favor.
 
 ## Operation
 
@@ -4169,7 +4167,7 @@ In 1984, GM and Toyota opened a joint factory in Fremont, California called NUMM
 
 GM tried to export the lessons. A vice president told employees to "take a picture of every square inch" of NUMMI and replicate it at other plants. It failed everywhere. The visible process looked the same. The results did not. The missing piece was judgment, and [judgment does not travel well as a memo](/series/les-circuits-longs/legibility-kills-what-it-measures/). Toyota had not built a checklist. It had built a way of working.
 
-The lesson of NUMMI is not about any specific practice. The value was never in the visible process; it lay in the judgment that accumulates when people have time to learn, when the links between domains stay intact, and when repetition actually improves the work.
+The NUMMI lesson reaches past any specific practice. The value was never in the visible process; it lay in the judgment that accumulates when people have time to learn, when the links between domains stay intact, and when repetition actually improves the work.
 
 ---
 
@@ -4426,7 +4424,7 @@ This article is based on Guillermo Angeris's talk ["Programming a (mini-)Lean in
 
 A theorem prover, stripped to its engine, is a small trusted kernel, a type checker, and a boundary between the two.
 
-Guillermo Angeris answers this by live-coding a toy theorem-proving kernel inside Julia that illustrates how Lean works architecturally. It is not Lean reimplemented in Julia. It is a tiny kernel that makes the trust boundary visible: if you accept the kernel, then anything built on top of it has to pass through the type checker.
+Guillermo Angeris answers this by live-coding a toy theorem-proving kernel inside Julia that illustrates how Lean works architecturally. The result is a tiny kernel that makes the trust boundary visible: if you accept the kernel, then anything built on top of it has to pass through the type checker.
 
 This is the third article in the [Theorem Proving](/series/theorem-proving/) series. The [first article](/series/theorem-proving/propositions-are-types-proofs-are-programs/) covers the Curry-Howard correspondence. The [second](/series/theorem-proving/building-a-tiny-theorem-prover-in-python/) implements a tiny prover explicitly in Python. This article embeds those same ideas inside a host language's type system.
 
@@ -5065,7 +5063,7 @@ In the 1930s, Haskell Curry noticed something strange. He was working on combina
 
 Three decades later, William Howard found the same thing in a richer setting. He showed that the simply typed lambda calculus, the foundation of functional programming, corresponds precisely to natural deduction, a standard system of logical proof. Every type corresponds to a proposition. Every program corresponds to a proof. Every function corresponds to an implication.
 
-This is the **Curry-Howard correspondence**, and it is not a metaphor or a loose analogy.
+This is the **Curry-Howard correspondence**: a structural identity between proofs and programs.
 
 <!-- more -->
 
@@ -5091,7 +5089,7 @@ Mathematics is a rule-following game precise enough for a machine to verify.
 
 ## What Is a Type, Really?
 
-Most programmers first meet types as labels: `int`, `string`, `bool`, `List<User>`. That is useful, but it hides the interesting part. A type is not just a category. It is a claim about what values are allowed and what operations make sense on them.
+Most programmers first meet types as labels: `int`, `string`, `bool`, `List<User>`. That is useful, but it hides the interesting part. A type is a claim about what values are allowed and what operations make sense on them.
 
 When you write `x: int`, you are making a claim: "x will always be an integer." The compiler holds you to it. A type is a **constraint the compiler verifies before your code runs.**
 
@@ -5139,7 +5137,7 @@ The table above is the high-level view. Curry-Howard makes each row precise and 
 | "For all x, P(x) is true" | A generic function that works for any x |
 | "False" (a contradiction) | A type with no values |
 
-This is not logic borrowing programming syntax, or programming borrowing logical notation. It's a structural equivalence: the rules that make proofs valid and the rules that make programs type-check are the same rules, discovered independently in two different fields.
+This goes deeper than shared notation. The rules that make proofs valid and the rules that make programs type-check are the same rules, discovered independently in two different fields.
 
 ### Statements Are Types
 

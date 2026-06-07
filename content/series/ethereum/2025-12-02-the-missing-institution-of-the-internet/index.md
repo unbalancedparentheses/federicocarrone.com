@@ -35,7 +35,7 @@ Corporations filled this vacuum by providing infrastructure for identity, commun
 
 The experience of Zynga illustrates this dynamic. The company developed a profitable games business on Facebook and briefly achieved a valuation exceeding that of Electronic Arts. Its fortunes deteriorated when Facebook revised its policies and altered its revenue share. Zynga owned its intellectual property and its infrastructure but not the environment on which its business model depended, a common position for firms built on platform economies. In digital markets, platforms function as de facto landlords.  
 
-This is not an isolated case but a structural feature of platform centered economies: extensive participation paired with limited control.  
+Platform centered economies make this structural: extensive participation paired with limited control.  
 
 ## Ethereum as an Institutional Experiment  
 

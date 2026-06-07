@@ -2,7 +2,7 @@
 title = "What Actually Moves Prices"
 slug = "what-actually-moves-prices"
 date = "2026-06-03"
-description = "The series has argued that markets move themselves, but there is now a clean mainstream number for that claim. Gabaix and Koijen estimate that one dollar flowing into the stock market raises aggregate market value by about five dollars. Bouchaud ties the same result to microstructure and latent liquidity. Prices are not just news made visible; they are flows hitting an inelastic market."
+description = "The series has argued that markets move themselves, but there is now a clean mainstream number for that claim. Gabaix and Koijen estimate that one dollar flowing into the stock market raises aggregate market value by about five dollars. Bouchaud ties the same result to microstructure and latent liquidity. Prices are news, flows, and market inelasticity made visible."
 [taxonomies]
 keywords=["inelastic markets", "Gabaix", "Koijen", "Bouchaud", "price impact", "flows", "latent liquidity", "market microstructure", "square-root law", "endogenous markets"]
 [extra]
@@ -46,11 +46,9 @@ That is the one-line result: in aggregate, one dollar of buying can raise market
 
 ## II. Why this is bigger than "money moves markets"
 
-Every trader already knows flows matter. The interesting part is the measurement.
+Every trader already knows flows matter. Gabaix and Koijen turned that intuition into a macro-finance object. They used granular instrumental variables, exploiting the fact that large institutions receive flows for reasons that are partly idiosyncratic to the institution rather than to the whole market. Those flow shocks let them estimate how much the aggregate market moves when money enters or leaves.
 
-The interesting part is that Gabaix and Koijen turned the intuition into a macro-finance object. They used granular instrumental variables, exploiting the fact that large institutions receive flows for reasons that are partly idiosyncratic to the institution rather than to the whole market. Those flow shocks let them estimate how much the aggregate market moves when money enters or leaves.
-
-That matters because it turns a trading-desk slogan into a parameter. The market's demand curve has a slope. Its elasticity is low. Aggregate prices are sensitive to who has to buy and sell, not only to what the news says.
+That matters because it turns a trading-desk slogan into a parameter. The market's demand curve has a slope. Its elasticity is low. Aggregate prices are sensitive to who has to buy, who has to sell, and what the news says.
 
 ![A chart of price against net buying flow with two lines rising from the origin. A shallow dashed line is the old elastic intuition, where a given flow barely moves price. A steep blue line is the inelastic estimate, where the same flow produces a large price move. A vertical marker shows one flow size hitting both lines, and a double arrow marks the extra price move the steepness adds.](/images/charts/inelastic-2-demand-curve.png)
 
@@ -64,9 +62,9 @@ In that world, a price can move because money moved.
 
 Jean-Philippe Bouchaud immediately recognized the shape of the result, because it is the macro version of what market microstructure had been measuring for years.
 
-At the trade level, large orders move prices. Not linearly, and not only because they contain information. A metaorder, one large parent order split into many smaller trades, tends to follow the square-root law of price impact: the price move grows roughly with the square root of the order's size relative to market volume. Double the order and the impact rises, but less than double.
+At the trade level, large orders move prices in a concave pattern that cannot be reduced to information. A metaorder, one large parent order split into many smaller trades, tends to follow the square-root law of price impact: the price move grows roughly with the square root of the order's size relative to market volume. Double the order and the impact rises, but less than double.
 
-Bouchaud's latent-liquidity picture explains why. The visible order book is thin, but the deeper market contains hidden intentions: people willing to buy lower, sell higher, or change their mind as the price moves. Liquidity is not a fixed pile sitting there waiting. It is latent, adaptive, and fragile.
+Bouchaud's latent-liquidity picture explains why. The visible order book is thin, but the deeper market contains hidden intentions: people willing to buy lower, sell higher, or change their mind as the price moves. Liquidity is latent, adaptive, and fragile rather than a fixed pile sitting there waiting.
 
 His reply to Gabaix and Koijen says the macro multiplier and the micro impact law are not separate facts. They are the same inelasticity seen from different distances. At the small scale, an order walks through latent liquidity and moves the price. At the large scale, institutional flows push against a market whose demand is not elastic enough to absorb them.
 
@@ -104,7 +102,7 @@ This is why inelastic markets deserve a place in this series. The old heterodox 
 
 That convergence is new and important.
 
-The series started with crashes without causes. It then built models where crowds flip, sandpiles avalanche, bubbles accelerate, and trades trigger trades. Inelastic markets add the missing empirical bridge: when flows hit the aggregate market, prices move by a multiple of the flow. The edge is not only a metaphor. It is partly a statement about a market whose demand curve is steeper than the old theory allowed.
+The series started with crashes without causes. It then built models where crowds flip, sandpiles avalanche, bubbles accelerate, and trades trigger trades. Inelastic markets add the missing empirical bridge: when flows hit the aggregate market, prices move by a multiple of the flow. The edge is partly a statement about a market whose demand curve is steeper than the old theory allowed.
 
 So the question is no longer "what news moved the market?"
 
