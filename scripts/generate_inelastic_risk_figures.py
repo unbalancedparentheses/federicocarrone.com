@@ -114,37 +114,39 @@ def fig_demand_curve():
 
 
 def fig_risk_feedback():
-    """Risk model feedback loop: measured risk changes behavior."""
-    fig, ax = plt.subplots(figsize=(8.8, 5.4))
+    """Risk model feedback loop drawn as a clean directed cycle."""
+    fig, ax = plt.subplots(figsize=(8.6, 6.2))
+    ax.set_xlim(-1.65, 1.65)
+    ax.set_ylim(-1.5, 1.55)
+    ax.set_aspect("equal")
     ax.axis("off")
 
-    nodes = {
-        "price": (0.50, 0.86, "price\nfalls"),
-        "risk": (0.82, 0.58, "measured\nrisk rises"),
-        "limits": (0.68, 0.20, "risk limits\nbind"),
-        "sales": (0.32, 0.20, "forced\nsales"),
-        "liquidity": (0.18, 0.58, "liquidity\nthins"),
-    }
-    for _, (x, y, label) in nodes.items():
-        ax.text(x, y, label, ha="center", va="center", color="white", fontsize=11,
-                bbox=dict(boxstyle="round,pad=0.5", fc=RED, ec="none", alpha=0.92))
+    labels = ["price\nfalls", "measured\nrisk rises", "risk limits\nbind",
+              "forced\nsales", "liquidity\nthins"]
+    n = len(labels)
+    angles = [np.pi / 2 - i * 2 * np.pi / n for i in range(n)]  # clockwise from top
+    pos = [(np.cos(a), np.sin(a)) for a in angles]
 
-    edges = [("price", "risk"), ("risk", "limits"), ("limits", "sales"),
-             ("sales", "liquidity"), ("liquidity", "price")]
-    for a, b in edges:
-        x1, y1, _ = nodes[a]
-        x2, y2, _ = nodes[b]
-        ax.add_patch(FancyArrowPatch((x1, y1), (x2, y2),
-                                     arrowstyle="-|>", mutation_scale=16,
-                                     lw=2.0, color=GRAY,
-                                     connectionstyle="arc3,rad=0.08"))
+    for i in range(n):
+        x1, y1 = pos[i]
+        x2, y2 = pos[(i + 1) % n]
+        ax.add_patch(FancyArrowPatch(
+            (x1, y1), (x2, y2),
+            connectionstyle="arc3,rad=-0.2",
+            arrowstyle="-|>", mutation_scale=26,
+            lw=2.4, color="#4a5568",
+            shrinkA=30, shrinkB=30, zorder=1))
 
-    ax.text(0.5, 0.50,
-            "the risk number\nenters the system",
-            ha="center", va="center", fontsize=14, weight="bold", color=BLUE)
-    ax.set_title("A risk model can become a feedback loop")
-    fig.tight_layout()
-    fig.savefig(OUT + "risk-1-model-feedback.png", bbox_inches="tight")
+    for (x, y), label in zip(pos, labels):
+        ax.text(x, y, label, ha="center", va="center", color="white",
+                fontsize=11.5, zorder=3,
+                bbox=dict(boxstyle="round,pad=0.5", fc=RED, ec="none"))
+
+    ax.text(0, 0, "the risk number\nenters the system",
+            ha="center", va="center", fontsize=13, weight="bold",
+            color=BLUE, zorder=2)
+    ax.set_title("A risk model can become a feedback loop", fontsize=13)
+    fig.savefig(OUT + "risk-1-feedback-loop.png", bbox_inches="tight")
     plt.close(fig)
 
 
