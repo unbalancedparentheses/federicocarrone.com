@@ -59,6 +59,7 @@ figures:
 	$(NIX_RUN) python3 scripts/generate_warning_figures.py
 	$(NIX_RUN) python3 scripts/generate_limits_figures.py
 	$(NIX_RUN) python3 scripts/generate_realdata_figures.py
+	$(NIX_RUN) python3 scripts/generate_inelastic_risk_figures.py
 
 lighthouse:
 	$(NIX_RUN) bash -c '\

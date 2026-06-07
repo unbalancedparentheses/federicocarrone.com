@@ -24,6 +24,10 @@ Their estimate is about five dollars.
 
 That is the most important recent bridge into the whole Edge of Chaos story. It says the market is not a vast ocean that passively absorbs orders. It is an inelastic object. Push it with flows and the whole level moves.
 
+![Two panels. Left, a bar chart comparing the deep-market intuition, where one dollar of flow creates one dollar of market value, with the inelastic-market estimate, where one dollar creates about five dollars. Right, a curve showing square-root price impact rising quickly at first and then flattening as order size grows.](/images/charts/inelastic-1-flow-impact.png)
+
+*The new macro number and the older microstructure law tell the same story. At the aggregate level, flows have a multiplier. At the trade level, latent liquidity makes impact nonlinear rather than harmless.*
+
 <!-- more -->
 
 ## I. The missing lever
@@ -71,6 +75,10 @@ The Hawkes-process essay measured how much markets trigger themselves over time.
 Inelastic markets measure a different axis: how far prices move when flow arrives. Hawkes gives you the chain reaction. Inelasticity gives you the leverage of each link in the chain.
 
 Put them together and the mechanism is plain. A trade triggers more trades. Those trades hit an inelastic market. Because the market is inelastic, the price moves more than a deep-market story would predict. That price move changes risk limits, signals, leverage, and expectations, which triggers more trades.
+
+![A circular feedback diagram. Flow enters the market, hits inelastic demand, causes a large price move, changes signals and risk limits, triggers more trading, and feeds back into more flow.](/images/charts/inelastic-2-feedback-loop.png)
+
+*Inelasticity is what gives reflexivity force. One trade can set off more trades, and the market's thin aggregate demand curve turns that chain into a larger price move.*
 
 This is the market doing work on itself.
 
