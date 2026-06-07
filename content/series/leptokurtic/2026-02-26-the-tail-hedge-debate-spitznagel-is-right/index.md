@@ -361,7 +361,17 @@ The practical conclusion is unchanged from the simplest reading: roll monthly, h
 
 ### Profit targets
 
-We tested profit target exits at 3x, 5x, 10x, and 20x the premium paid (e.g., a put bought for 100 dollars is sold when it reaches 300 dollars at 3x). The result: profit targets barely matter at monthly rebalancing. Holding the puts until the DTE exit date produces results nearly identical to taking profits at any threshold. This is because the convex payoff of deep OTM puts concentrates in a few extreme events. Taking profits at 3x or 5x caps the upside on exactly the trades that drive the strategy's edge. The 50x payoff during a crash funds years of premium bleed. Capping it at 10x removes most of the value.
+We tested profit target exits at 3x, 5x, 10x, and 20x the premium paid (e.g., a put bought for 100 dollars is sold when it reaches 300 dollars at 3x). Results at the 0.5% Spitznagel budget:
+
+| Profit target | Annual % | Max DD % | Sharpe |
+|---------------|:--------:|:--------:|:------:|
+| no target (hold) | 13.54 | -46.4 | 0.721 |
+| 20x premium | 14.31 | -46.4 | 0.760 |
+| 10x premium | 14.31 | -46.4 | 0.760 |
+| 5x premium | 14.87 | -46.4 | 0.787 |
+| 3x premium | 14.86 | -46.7 | 0.786 |
+
+Profit targets help, and modest targets help most. Exiting at 3x or 5x premium adds roughly 1.3 percentage points of annual return and lifts Sharpe from 0.72 to ~0.79. The mechanism is straightforward: when a put runs from $100 to $300 inside a crash window, the option's price is sitting on a brief spike in implied volatility that often retraces partway before expiry. Capturing the spike and rolling into a fresh contract beats holding the same paper exposure as the vol spike dies. Once the target gets large (10x, 20x) the gain shrinks because the rare 30x+ payoffs that drive the tail get clipped on the way up. Three-to-five times premium sits in the sweet spot — enough to harvest the typical crash payoff, not so tight that you cap the genuinely extreme one.
 
 ### Macro signal timing
 
