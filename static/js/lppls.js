@@ -18,6 +18,8 @@
     var ctx = canvas.getContext("2d");
     var controls = document.createElement("div");
     controls.className = "lppls-controls";
+    var readout = document.createElement("div");
+    readout.className = "lppls-readout";
     var rafId = null;
     var onscreen = true;
     var dirty = true;
@@ -41,6 +43,7 @@
 
     mount.innerHTML = "";
     mount.appendChild(canvas);
+    mount.appendChild(readout);
     mount.appendChild(controls);
 
     function renderFrame() {
@@ -52,7 +55,7 @@
       growth.label.textContent = "trend strength = " + g.toFixed(2);
       feedback.label.textContent = "feedback exponent m = " + m.toFixed(2);
       wobble.label.textContent = "log-periodic wobble = " + c.toFixed(2);
-      critical.label.textContent = "critical time tc = " + tc.toFixed(2);
+      critical.label.textContent = "model critical time tc = " + tc.toFixed(2);
 
       var pts = [];
       var minY = Infinity, maxY = -Infinity;
@@ -66,14 +69,23 @@
         if (y < minY) minY = y;
         if (y > maxY) maxY = y;
       }
+      var last = pts[pts.length - 1].y;
+      var prev = pts[Math.max(0, pts.length - 8)].y;
+      var accel = Math.max(0, (last - prev) / Math.max(0.001, prev));
+      readout.textContent = "time to model critical point = " +
+        Math.max(0, tc - pts[pts.length - 1].t).toFixed(2) +
+        "   local acceleration = " + (accel * 100).toFixed(1) + "%";
 
       ctx.clearRect(0, 0, 560, 300);
       ctx.fillStyle = "#f7f3ec"; ctx.fillRect(0, 0, 560, 300);
-      var ox = 45, oy = 250, w = 485, h = 205;
+      var ox = 54, oy = 248, w = 476, h = 198;
       ctx.strokeStyle = "rgba(112,101,89,.35)";
       ctx.beginPath(); ctx.moveTo(ox, oy); ctx.lineTo(ox + w, oy); ctx.moveTo(ox, oy); ctx.lineTo(ox, oy - h); ctx.stroke();
-      ctx.strokeStyle = "rgba(175,42,43,.55)";
       var tx = ox + tc / 1.25 * w;
+      var windowW = 34;
+      ctx.fillStyle = "rgba(175,42,43,.12)";
+      ctx.fillRect(Math.max(ox, tx - windowW / 2), oy - h, Math.min(windowW, ox + w - tx + windowW / 2), h);
+      ctx.strokeStyle = "rgba(175,42,43,.55)";
       ctx.setLineDash([6, 5]); ctx.beginPath(); ctx.moveTo(tx, oy); ctx.lineTo(tx, oy - h); ctx.stroke(); ctx.setLineDash([]);
       ctx.strokeStyle = "#2b6cb0"; ctx.lineWidth = 2.5; ctx.beginPath();
       for (var j = 0; j < pts.length; j++) {
@@ -83,11 +95,10 @@
       }
       ctx.stroke();
       ctx.fillStyle = "rgba(51,51,51,.78)";
-      ctx.font = "13px serif";
-      ctx.fillText("tc", tx + 5, oy - h + 16);
+      ctx.font = "14px serif";
+      ctx.fillText("model hazard window", Math.max(ox + 4, Math.min(tx - 62, ox + w - 128)), oy - h + 18);
       ctx.fillText("time", ox + w - 30, oy + 28);
-      ctx.save(); ctx.translate(16, 155); ctx.rotate(-Math.PI / 2); ctx.fillText("price", 0, 0); ctx.restore();
-      ctx.fillText("shape explorer: the date is fragile", ox, 22);
+      ctx.save(); ctx.translate(20, 155); ctx.rotate(-Math.PI / 2); ctx.fillText("price", 0, 0); ctx.restore();
     }
 
     function requestRender() {

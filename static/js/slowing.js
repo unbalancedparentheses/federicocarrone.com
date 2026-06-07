@@ -13,6 +13,8 @@
     var ctx = canvas.getContext("2d");
     var controls = document.createElement("div");
     controls.className = "slowing-controls";
+    var readout = document.createElement("div");
+    readout.className = "slowing-readout";
     var row = document.createElement("label");
     row.className = "slowing-row";
     var label = document.createElement("span");
@@ -28,15 +30,25 @@
     controls.appendChild(row);
     mount.innerHTML = "";
     mount.appendChild(canvas);
+    mount.appendChild(readout);
     mount.appendChild(controls);
+    var xs = [];
+    var xState = 0;
+    var running = true;
+    var onscreen = true;
+    var rafId = null;
 
-    function simulate(rho) {
-      var xs = [], x = 0, sigma = 0.16;
-      for (var i = 0; i < 180; i++) {
-        x = rho * x + sigma * (Math.random() * 2 - 1);
-        xs.push(x);
-      }
-      return xs;
+    function seed(rho) {
+      xs = [];
+      xState = 0;
+      for (var i = 0; i < 180; i++) step(rho);
+    }
+
+    function step(rho) {
+      var sigma = 0.16;
+      xState = rho * xState + sigma * (Math.random() * 2 - 1);
+      xs.push(xState);
+      if (xs.length > 180) xs.shift();
     }
 
     function stats(xs) {
@@ -53,11 +65,11 @@
 
     function render() {
       var rho = parseFloat(slider.value);
-      var xs = simulate(rho);
       var st = stats(xs);
       label.textContent = "valley flatness / recovery memory  ρ = " + rho.toFixed(2) +
-        "   variance = " + st.variance.toFixed(3) +
-        "   autocorrelation = " + st.ac.toFixed(2);
+        "   variance = " + st.variance.toFixed(3);
+      readout.textContent = "autocorrelation = " + st.ac.toFixed(2) +
+        "   recovery speed = " + (1 - rho).toFixed(2);
 
       ctx.clearRect(0, 0, 560, 260);
       ctx.fillStyle = "#f7f3ec";
@@ -109,11 +121,46 @@
       bar(365, st.variance, 0.08, "#2b6cb0", "variance");
       bar(445, Math.max(0, st.ac), 1, "#af2a2b", "autocorr");
       ctx.textAlign = "left";
-      ctx.fillText("same shocks, flatter valley", 30, 22);
     }
 
-    slider.addEventListener("input", render);
+    function loop() {
+      var rho = parseFloat(slider.value);
+      step(rho);
+      render();
+      rafId = requestAnimationFrame(loop);
+    }
+
+    function sync() {
+      var active = running && onscreen;
+      if (active && rafId === null) {
+        rafId = requestAnimationFrame(loop);
+      } else if (!active && rafId !== null) {
+        cancelAnimationFrame(rafId);
+        rafId = null;
+        render();
+      }
+    }
+
+    slider.addEventListener("input", function () {
+      seed(parseFloat(slider.value));
+      render();
+    });
+
+    if ("IntersectionObserver" in window) {
+      var io = new IntersectionObserver(function (entries) {
+        onscreen = entries[0].isIntersecting;
+        sync();
+      }, { threshold: 0 });
+      io.observe(mount);
+    }
+
+    if (window.matchMedia &&
+        window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      running = false;
+    }
+    seed(parseFloat(slider.value));
     render();
+    sync();
   }
 
   function init() {

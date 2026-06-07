@@ -13,6 +13,8 @@
       "A price, measured risk, and forced selling loop over time");
     var ctx = canvas.getContext("2d");
     var controls = document.createElement("div"); controls.className = "risk-feedback-controls";
+    var readout = document.createElement("div");
+    readout.className = "risk-feedback-readout";
     var rafId = null;
     var onscreen = true;
     var dirty = true;
@@ -25,7 +27,7 @@
     var leverage = row("leverage", "0", "1", "0.01", "0.65");
     var monoculture = row("monoculture", "0", "1", "0.01", "0.80");
     var liquidity = row("liquidity", "0.2", "1.5", "0.01", "0.60");
-    mount.innerHTML = ""; mount.appendChild(canvas); mount.appendChild(controls);
+    mount.innerHTML = ""; mount.appendChild(canvas); mount.appendChild(readout); mount.appendChild(controls);
 
     function simulate() {
       var lev = parseFloat(leverage.input.value);
@@ -37,12 +39,12 @@
       var p = 1, risk = 0.1, selling = 0, out = [];
       for (var t = 0; t < 80; t++) {
         var shock = t === 10 ? 0.055 : 0;
-        risk = 0.86 * risk + 4.2 * Math.max(0, 1 - p);
-        selling = Math.max(0, lev * mono * (risk - 0.32));
+        risk = Math.min(3.5, 0.86 * risk + 4.2 * Math.max(0, 1 - p));
+        selling = Math.min(2, Math.max(0, lev * mono * (risk - 0.32)));
         p -= shock + selling * (0.018 / liq);
         p += (1 - p) * 0.018;
         p = Math.max(0.35, Math.min(1.04, p));
-        out.push({ p: p, risk: risk, selling: selling });
+        out.push({ p: p, risk: risk, selling: selling, shock: shock });
       }
       return out;
     }
@@ -50,8 +52,17 @@
     function renderFrame() {
       dirty = false;
       var data = simulate();
+      var trough = 1, maxRisk = 0, maxSelling = 0;
+      for (var s = 0; s < data.length; s++) {
+        if (data[s].p < trough) trough = data[s].p;
+        if (data[s].risk > maxRisk) maxRisk = data[s].risk;
+        if (data[s].selling > maxSelling) maxSelling = data[s].selling;
+      }
+      readout.textContent = "max drawdown = " + (Math.max(0, 1 - trough) * 100).toFixed(1) +
+        "%   max measured risk = " + maxRisk.toFixed(2) +
+        "   max forced selling = " + maxSelling.toFixed(2);
       ctx.clearRect(0, 0, 560, 300); ctx.fillStyle = "#f7f3ec"; ctx.fillRect(0, 0, 560, 300);
-      var ox = 45, oy = 245, w = 490, h = 200;
+      var ox = 54, oy = 246, w = 484, h = 196;
       ctx.strokeStyle = "rgba(112,101,89,.35)"; ctx.beginPath(); ctx.moveTo(ox, oy); ctx.lineTo(ox + w, oy); ctx.moveTo(ox, oy); ctx.lineTo(ox, oy - h); ctx.stroke();
       function plot(field, color, min, max) {
         ctx.strokeStyle = color; ctx.lineWidth = 2.3; ctx.beginPath();
@@ -65,10 +76,20 @@
       plot("p", "#2b6cb0", 0.35, 1.04);
       plot("risk", "#af2a2b", 0, 3.5);
       plot("selling", "#706559", 0, 2);
-      ctx.fillStyle = "rgba(51,51,51,.78)"; ctx.font = "13px serif";
-      ctx.fillText("blue price · red measured risk · gray forced selling", ox, 22);
+      var shockX = ox + 10 / (data.length - 1) * w;
+      ctx.strokeStyle = "rgba(51,51,51,.45)";
+      ctx.setLineDash([5, 4]);
+      ctx.lineWidth = 1.4;
+      ctx.beginPath(); ctx.moveTo(shockX, oy); ctx.lineTo(shockX, oy - h); ctx.stroke();
+      ctx.setLineDash([]);
+      ctx.fillStyle = "rgba(51,51,51,.78)"; ctx.font = "14px serif";
+      ctx.fillStyle = "#2b6cb0"; ctx.fillText("price", ox, 22);
+      ctx.fillStyle = "#af2a2b"; ctx.fillText("risk", ox + 48, 22);
+      ctx.fillStyle = "#706559"; ctx.fillText("selling", ox + 84, 22);
+      ctx.fillStyle = "rgba(51,51,51,.78)";
+      ctx.fillText("initial shock", shockX + 6, oy - h + 18);
       ctx.fillText("time", ox + w - 30, oy + 28);
-      ctx.save(); ctx.translate(16, 160); ctx.rotate(-Math.PI / 2); ctx.fillText("level", 0, 0); ctx.restore();
+      ctx.save(); ctx.translate(21, 160); ctx.rotate(-Math.PI / 2); ctx.fillText("normalized level", 0, 0); ctx.restore();
     }
     function requestRender() {
       dirty = true;
