@@ -64,7 +64,7 @@
     tSlider.min = "0.6";
     tSlider.max = "4.5";
     tSlider.step = "0.01";
-    tSlider.value = "2.27";
+    tSlider.value = "2.0";
     tWrap.row.appendChild(tSlider);
     controls.appendChild(tWrap.row);
 
@@ -336,6 +336,10 @@
       playBtn.textContent = "Run";
     }
 
+    // Burn in a few sweeps so the opening frame already shows domains, not
+    // random static (this also gives the paused / reduced-motion case a
+    // structured first frame).
+    step(40);
     render();
     sync();
   }
