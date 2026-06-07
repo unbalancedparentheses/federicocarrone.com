@@ -1,7 +1,7 @@
 +++
 title = "Why the Calm Is Dangerous"
 slug = "why-the-calm-is-dangerous"
-date = "2026-07-04"
+date = "2026-06-04"
 description = "A system heading for a tipping point gives off warning signs, and they are not the ones you would guess. The danger does not arrive as drama and rising volatility. It hides in the calm. Ecologists learned to read it in lakes and climate, and the same signature shows up before some market crises. This is the measurable cousin of everything in this series."
 [taxonomies]
 keywords=["critical slowing down", "early-warning signals", "tipping points", "Scheffer", "Minsky", "stability is destabilizing", "variance", "autocorrelation"]
@@ -68,7 +68,7 @@ Do not oversell this, because the same fragility that haunts the rest of the ser
 
 So treat critical slowing down as a yellow light, not a clock. It does not give you the hour the ground gives way, only that the ground is getting soft. That is still worth a great deal, because the instinct it corrects is the dangerous one: reading a long quiet as safety. The calmest market, the one where everyone agrees and nothing seems to move, is exactly the one whose valley may be flattening under it.
 
-Which leaves the question this series has been circling from the start. Every method here depends on one number, how close the system is to its edge, and that number is the hardest thing in the world to measure on a fat-tailed system. The last essay is about why, and about the man who built a career insisting on it.
+Which leaves the question this series has been circling from the start. Every method here depends on one number, how close the system is to its edge, and that number is the hardest thing in the world to measure on a fat-tailed system. The next essay is about why, and about the man who built a career insisting on it.
 
 ## Further reading
 

@@ -1,7 +1,7 @@
 +++
 title = "Reflexivity by the Numbers"
 slug = "reflexivity-by-the-numbers"
-date = "2026-06-27"
+date = "2026-06-02"
 description = "Everyone agrees markets react to themselves. The question is how much. A statistical tool built for earthquakes turns that vague idea into a single number: the fraction of market activity that is the market reacting to its own moves rather than to outside news. The number turns out to be close to the level where a chain reaction would run away."
 [taxonomies]
 keywords=["reflexivity", "Hawkes process", "branching ratio", "endogeneity", "Soros", "Bouchaud", "Sornette", "flash crash", "volatility clustering"]
@@ -64,13 +64,13 @@ This is the measurement under everything the earlier essays asserted. When the f
 
 It also explains the strangest market events of all, the flash crashes, where prices collapse and recover in minutes with no news to speak of. May 6, 2010 is the cleanest case. By the SEC and CFTC's joint account, a single fund began selling 75,000 E-mini S&P 500 futures contracts, about 4.1 billion dollars worth, through an algorithm instructed to keep pace with 9 percent of trading volume and to ignore price and time. In a market primed to amplify, each execution triggered the next, the Dow fell roughly 998 points, about 9 percent, in minutes, and then recovered most of it within the half hour. No news arrived to justify any of it. That is an avalanche in a market loaded to the brink, the Hawkes picture playing out in real time: one ordinary sell program whose descendants ran away.
 
-## V. The catch, which is the next two essays
+## V. The catch
 
 Be careful about how hard to lean on the exact number, because the disagreement between the two groups is not noise. It comes from choices in the model: how you assume the triggering fades over time, what window you fit, how you handle the fastest timescales. Change those and the branching ratio moves, which is why one careful group reads a rising trend and another reads a flat line from the same kind of data.
 
 That should make you suspicious in a specific way. The branching ratio is telling us the market sits close to a critical point, and "close to a critical point" is precisely where every estimate becomes unstable and sample-hungry. The tool says the system is near the edge, and being near the edge is what makes the tool's own reading shaky. We have measured that the market is reflexive, and the measurement inherits the fragility of the thing it measured.
 
-That tension runs straight into the rest of the series. The next essay asks what the quiet stretches can tell you before a cascade, and the last one presses the hardest question of all: if the number you most want, how close the market is to its edge, is the number you can least trust, what is left to do?
+That tension runs straight into the rest of the series. The next essay asks how hard flows move prices once the chain reaction starts. Then we ask what the quiet stretches can tell you before a cascade, and finally press the hardest question of all: if the number you most want, how close the market is to its edge, is the number you can least trust, what is left to do?
 
 ## Further reading
 

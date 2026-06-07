@@ -1,7 +1,7 @@
 +++
 title = "Crashes Without a Cause: Markets as Phase Transitions"
 slug = "crashes-without-a-cause-markets-as-phase-transitions"
-date = "2026-06-06"
+date = "2026-05-30"
 description = "Big market moves often show up with no news to explain them. A hundred-year-old model of magnets shows why. When people copy each other strongly enough, a market can hold two moods at once, and the smallest nudge tips it from one to the other. We build the model from scratch, with pictures, then turn it on markets."
 [taxonomies]
 keywords=["phase transitions", "Ising model", "herding", "discrete choice", "self-organized criticality", "Bouchaud", "crashes", "fat tails", "excess volatility"]

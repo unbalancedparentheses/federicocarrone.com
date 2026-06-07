@@ -1,7 +1,7 @@
 +++
 title = "The Limits of Knowing"
 slug = "the-limits-of-knowing"
-date = "2026-07-11"
+date = "2026-06-05"
 description = "Every method in this series rests on one number: how close a system sits to its edge. Nassim Taleb spent a career arguing that this is exactly the number you cannot trust. For fat-tailed systems the data needed to pin down the tail converges too slowly, and being honest about your uncertainty fattens the tail further. This is the counterpunch, and where it leaves us."
 [taxonomies]
 keywords=["Taleb", "fat tails", "preasymptotics", "errors on errors", "extreme value theory", "Embrechts", "law of large numbers", "robustness"]
@@ -14,7 +14,7 @@ header_image_caption = "Sunbeams through morning mist in a forest. Photo: Ronald
 header_image_alt = "Shafts of light breaking through heavy mist among silhouetted trees, the far forest dissolving into white"
 +++
 
-Five essays in, we have a toolkit. Bouchaud's branching ratio, Sornette's critical time, Scheffer's slowing-down: different instruments, all pointed at the same quantity, how close a system is to its edge. This last essay is about the catch that has been sitting in the room the whole time. That quantity, the distance to the edge, is the single hardest thing to pin down on exactly the kind of system where it matters most. Nassim Taleb built a career on this objection, and it is the strongest case against everything that came before.
+Six essays in, we have a toolkit. Bouchaud's branching ratio, Sornette's critical time, Gabaix and Koijen's flow multiplier, Scheffer's slowing-down: different instruments, all pointed at the same condition, a system loaded near its edge. This essay is about the catch that has been sitting in the room the whole time. That condition, the distance to the edge, is the single hardest thing to pin down on exactly the kind of system where it matters most. Nassim Taleb built a career on this objection, and it is the strongest case against everything that came before.
 
 <!-- more -->
 
@@ -60,9 +60,9 @@ You might expect all this to end in a shrug: nothing can be known, so nothing ca
 
 If you cannot know the probability of the tail, stop trying to forecast it and change your exposure instead. Carry redundancy and slack, the very things the efficiency essay said get optimized away. Cut leverage and tight coupling, because they are what turn a local shock into a cascade. Hold cheap insurance against the moves you cannot rule out, and buy it when it is cheap, which is during the calm. Prefer positions that lose a little if you are wrong and gain a lot if the rare event lands, rather than the reverse. None of this requires knowing when, or how close to the edge, or which grain triggers the slide. It only requires believing that the edge is real and probably nearer than it looks.
 
-That is how the series resolves. The diagnostics from the earlier essays are not crystal balls and should not be traded as if they were. They are regime detectors, and their honest job is qualitative: to tell you when a market has stopped being an ordinary thin-tailed place and has loaded itself near its critical edge. Sornette's accelerating climb, Bouchaud's branching ratio near one, Scheffer's slowing recovery, all of them are ways of noticing the same condition. And once you have noticed it, you do not try to forecast the crash. You step out of where it would land.
+That is the personal resolution. The diagnostics from the earlier essays are not crystal balls and should not be traded as if they were. They are regime detectors, and their honest job is qualitative: to tell you when a market has stopped being an ordinary thin-tailed place and has loaded itself near its critical edge. Sornette's accelerating climb, Bouchaud's branching ratio near one, Scheffer's slowing recovery, all of them are ways of noticing the same condition. And once you have noticed it, you do not try to forecast the crash. You step out of where it would land.
 
-Blake painted Newton at the bottom of the sea, so absorbed in the diagram under his compass that he never turns to see the dark rock behind him. The figures in this series, Bouchaud, Sornette, Scheffer, are doing real and beautiful work with the compass. Taleb is the one tapping the shoulder, pointing at the dark. You want both. Measure what you can, and build for what you cannot.
+Blake painted Newton at the bottom of the sea, so absorbed in the diagram under his compass that he never turns to see the dark rock behind him. The figures in this series, Bouchaud, Sornette, Scheffer, are doing real and beautiful work with the compass. Taleb is the one tapping the shoulder, pointing at the dark. You want both. Measure what you can, and build for what you cannot. The final essay turns that same lesson from the individual portfolio to the financial system itself.
 
 ## Further reading
 

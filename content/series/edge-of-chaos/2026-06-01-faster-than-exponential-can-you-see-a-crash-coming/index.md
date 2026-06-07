@@ -1,7 +1,7 @@
 +++
 title = "Faster Than Exponential: Can You See a Crash Coming?"
 slug = "faster-than-exponential-can-you-see-a-crash-coming"
-date = "2026-06-20"
+date = "2026-06-01"
 description = "The last essay said big cascades are built in and the trigger tells you nothing. Didier Sornette disagrees, at least about the biggest ones. He argues a bubble grows faster than exponentially toward a finite-time singularity, leaves a telltale wobble on the way up, and that this makes some crashes partly foreseeable. This is the optimistic case, and its limits."
 [taxonomies]
 keywords=["Sornette", "log-periodic power law", "bubbles", "finite-time singularity", "dragon kings", "black swans", "crash prediction", "critical points"]
@@ -80,7 +80,7 @@ Used correctly, this works as a regime detector rather than a market-timing tool
 
 If a market is climbing faster than exponentially, with the trend bending up even on a log scale, you are not in a normal market. You are in a positive-feedback regime that, by its own internal logic, has to end, and probably end sharply. You cannot say when. You can say that the distribution of what happens next has gone lopsided, that the crash hazard is elevated, and that this is the time to act like the previous essays told you to: trim, hedge, hold the insurance you bought when it was cheap.
 
-In other words, the right way to use Sornette is to let his diagnosis tell you when to behave like Taleb. The next essay puts a number on how reflexive markets actually are, the one after that asks what the calm itself can tell you, and the last one presses Taleb's case that the one quantity you would need to trust here, how close the market is to its critical point, is exactly the quantity you cannot.
+In other words, the right way to use Sornette is to let his diagnosis tell you when to behave like Taleb. The next essay puts a number on how reflexive markets actually are. After that, the series asks how flows move prices, what the calm itself can tell you, and why the one quantity you would need to trust here, how close the market is to its critical point, is exactly the quantity you cannot.
 
 ## Further reading
 
