@@ -194,13 +194,38 @@
       rebuildTable();
       updateLabels();
     });
+    // --- loop --------------------------------------------------------------
+    var rafId = null;
+    var onscreen = true;
+
+    function loop() {
+      if (running) step(2);
+      render();
+      rafId = requestAnimationFrame(loop);
+    }
+
+    // Run only when the simulation is both playing and on screen. Off-screen we
+    // cancel the frame loop entirely so a long essay does not keep a Monte Carlo
+    // running in the background.
+    function sync() {
+      var active = running && onscreen;
+      if (active && rafId === null) {
+        rafId = requestAnimationFrame(loop);
+      } else if (!active && rafId !== null) {
+        cancelAnimationFrame(rafId);
+        rafId = null;
+        render();
+      }
+    }
+
     playBtn.addEventListener("click", function () {
       running = !running;
       playBtn.textContent = running ? "Pause" : "Run";
+      sync();
     });
     resetBtn.addEventListener("click", function () {
       randomize();
-      if (!running) render();
+      if (rafId === null) render();
     });
     critBtn.addEventListener("click", function () {
       var tc = TC_PER_J * J;
@@ -210,13 +235,23 @@
       updateLabels();
     });
 
-    // --- loop --------------------------------------------------------------
-    function frame() {
-      if (running) step(2);
-      render();
-      requestAnimationFrame(frame);
+    if ("IntersectionObserver" in window) {
+      var io = new IntersectionObserver(function (entries) {
+        onscreen = entries[0].isIntersecting;
+        sync();
+      }, { threshold: 0 });
+      io.observe(mount);
     }
-    requestAnimationFrame(frame);
+
+    // Start paused for readers who prefer reduced motion.
+    if (window.matchMedia &&
+        window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      running = false;
+      playBtn.textContent = "Run";
+    }
+
+    render();
+    sync();
   }
 
   function init() {
