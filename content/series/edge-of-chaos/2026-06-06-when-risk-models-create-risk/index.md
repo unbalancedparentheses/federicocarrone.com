@@ -126,6 +126,7 @@ On the Millennium Bridge:
 On the 2007 quant quake:
 
 - Khandani, A. E., and Lo, A. W. (2011). [*What Happened to the Quants in August 2007? Evidence from Factors and Transactions Data*](https://web.mit.edu/Alo/www/Papers/august07.pdf). Journal of Financial Markets, 14(1).
+- Goldman Sachs. (2007). [*Goldman Sachs and Various Investors Including C.V. Starr & Co., Inc., Perry Capital LLC and Eli Broad Invest $3 Billion in Global Equity Opportunities Fund*](https://www.goldmansachs.com/pressroom/press-releases/2007/2007-08-13).
 
 On the institutional argument:
 

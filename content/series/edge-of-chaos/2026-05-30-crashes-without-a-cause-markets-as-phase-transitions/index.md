@@ -174,6 +174,8 @@ On big moves arriving without news:
 
 - Cutler, D. M., Poterba, J. M., and Summers, L. H. (1989). [*What Moves Stock Prices?*](https://www.nber.org/papers/w2538). Journal of Portfolio Management, 15(3).
 - Joulin, A., Lefèvre, A., Grunberg, D., and Bouchaud, J.-P. (2008). [*Stock Price Jumps: News and Volume Play a Minor Role*](https://arxiv.org/abs/0803.1769). arXiv:0803.1769.
+- Schwert, G. W. (1990). [*Stock Volatility and the Crash of '87*](https://www.nber.org/papers/w2954). Review of Financial Studies, 3(1).
+- Federal Reserve History. [*Stock Market Crash of 1987*](https://www.federalreservehistory.org/essays/stock-market-crash-of-1987).
 
 On excess volatility:
 

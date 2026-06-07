@@ -80,3 +80,8 @@ Critical slowing down and early-warning signals:
 Stability that breeds instability:
 
 - Minsky, H. P. (1992). [*The Financial Instability Hypothesis*](https://www.levyinstitute.org/pubs/wp74.pdf). Levy Economics Institute, Working Paper No. 74.
+
+The 2018 short-volatility break:
+
+- Credit Suisse AG. (2018). [*Credit Suisse AG Announces that The Nasdaq Stock Market Intends to Suspend Trading of the XIV ETNs Following the Market Close on February 15, 2018 and Institute Delisting Proceedings*](https://www.prnewswire.com/news-releases/credit-suisse-ag-announces-that-the-nasdaq-stock-market-intends-to-suspend-trading-of-the-xiv-etns-following-the-market-close-on-february-15-2018-and-institute-delisting-proceedings-300599025.html).
+- U.S. SEC. (2021). [*In the Matter of S&P Dow Jones Indices LLC*](https://www.sec.gov/files/litigation/admin/2021/33-10943.pdf). Securities Act Release No. 10943.

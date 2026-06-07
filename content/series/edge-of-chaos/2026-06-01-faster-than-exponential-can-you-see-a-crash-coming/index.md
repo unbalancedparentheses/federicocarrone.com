@@ -88,6 +88,7 @@ The bubble-as-critical-point model:
 
 - Johansen, A., Ledoit, O., and Sornette, D. (2000). [*Crashes as Critical Points*](https://arxiv.org/abs/cond-mat/9810071). International Journal of Theoretical and Applied Finance, 3(2).
 - Sornette, D. (2003). [*Why Stock Markets Crash: Critical Events in Complex Financial Systems*](https://press.princeton.edu/books/paperback/9780691175959/why-stock-markets-crash). Princeton University Press.
+- Nasdaq OMX Group. [*NASDAQ Composite Index (NASDAQCOM)*](https://fred.stlouisfed.org/series/NASDAQCOM). Retrieved via FRED, Federal Reserve Bank of St. Louis.
 
 Dragon kings versus black swans:
 
@@ -96,3 +97,4 @@ Dragon kings versus black swans:
 The pre-registered Shanghai forecast:
 
 - Jiang, Z.-Q., Zhou, W.-X., Sornette, D., Woodard, R., Bastiaensen, K., and Cauwels, P. (2009). [*The Chinese Equity Bubble: Ready to Burst*](https://arxiv.org/abs/0907.1827). arXiv:0907.1827.
+- Sornette, D., Woodard, R., Fedorovsky, M., Reimann, S., Woodard, H., and Zhou, W.-X. (2009). [*The Financial Bubble Experiment: Advanced Diagnostics and Forecasts of Bubble Terminations*](https://arxiv.org/abs/0911.0454). arXiv:0911.0454.
