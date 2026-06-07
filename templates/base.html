@@ -79,7 +79,7 @@
   <meta property="og:image:alt" content="Federico Carrone" />
   {%- endif %}
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="{%- if page.title %}{{ page.title }}{% elif section.title %}{{ section.title }}{% else %}federicocarrone.com{% endif -%}" />
+  <meta name="twitter:title" content="{%- if page.title %}{{ page.extra.seo_title | default(value=page.title) }}{% elif section.title %}{{ section.title }}{% else %}federicocarrone.com{% endif -%}" />
   {%- if page.description %}
   <meta name="twitter:description" content="{{ page.description }}" />
   {%- elif section.description %}

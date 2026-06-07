@@ -18,8 +18,8 @@
     "@type": "CreativeWorkSeries",
     "@id": "{{ section.permalink | safe }}#series",
     "url": "{{ section.permalink | safe }}",
-    "name": "{{ section.title | safe }}",
-    "description": "{{ section.description | safe }}",
+    "name": {{ section.title | json_encode | safe }},
+    "description": {{ section.description | json_encode | safe }},
     "inLanguage": "en",
     "isPartOf": {
       "@id": "https://federicocarrone.com/#website"
@@ -34,15 +34,18 @@
       "@id": "https://federicocarrone.com/about/#person"
     },
     "hasPart": [
+      {%- set_global hp_first = true -%}
       {%- for page in section.pages -%}
-      {%- if not page.extra.unlisted %}
+      {%- if not page.extra.unlisted -%}
+      {% if not hp_first %},{% endif -%}
+      {%- set_global hp_first = false %}
       {
         "@type": "BlogPosting",
         "url": "{{ page.permalink | safe }}",
-        "headline": "{{ page.title | safe }}",
+        "headline": {{ page.title | json_encode | safe }},
         "datePublished": "{{ page.date | date(format='%Y-%m-%d') }}"{% if page.description %},
-        "description": "{{ page.description | safe }}"{% endif %}
-      }{% if not loop.last %},{% endif %}
+        "description": {{ page.description | json_encode | safe }}{% endif %}
+      }
       {%- endif -%}
       {%- endfor %}
     ]
