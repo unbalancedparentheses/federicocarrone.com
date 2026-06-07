@@ -20,7 +20,7 @@ There are two sides. AQR Capital Management published ["Chasing Your Own Tail (R
 
 We tested both claims with [our open-source options backtester](https://github.com/lambdaclass/options_portfolio_backtester) on 17 years of real SPY options data (2008 to 2025), covering three crashes: the 2008 financial crisis, COVID, and the 2022 bear market.
 
-Spitznagel is right about the strategy he actually proposes. AQR's published critique uses near-ATM puts and the allocation-reducing framing — selling SPY to fund put purchases. In that framing, deep OTM puts still lose money against SPY: the equity given up to fund the puts costs more than the puts save. Spitznagel's externally funded overlay flips the result: keeping 100% SPY exposure while adding a small put budget on top beats SPY at every budget level we tested, with the sweet spot near 0.5% to 1.0% annual premium.
+The version of the trade that survives the data is narrow but real: **cheap convexity, sized small**. AQR's published critique tests neither half of that. They use near-ATM puts (the most expensive form of crash protection per dollar of notional) inside the allocation-reducing framing (selling SPY to fund the puts, surrendering the equity premium that funds everything else). In that configuration deep OTM puts still lose against SPY. Spitznagel's externally funded overlay flips both choices: deep OTM puts, kept cheap, layered on top of full SPY exposure, sized small. At a 0.5%-1.0% annual premium the trade compounds. Past that budget the bleed dominates, the rate of convexity falls, and the strategy degrades — there is a sweet spot, not a monotonic dial.
 
 All headline numbers below are gross of transaction costs, slippage, and taxes. Execution drag at the deep-OTM strikes — Israelov's strongest surviving objection — is on top of these gross numbers; we return to it in the limitations section.
 
@@ -155,45 +155,34 @@ A note on terminology: **"deep OTM"** means the put's strike price is far below 
 
 ### The calm-period test: 2012-2018
 
-Before showing 17 years of data that include three major crashes, we start with the hardest test for the strategy: the **calmest 7-year stretch in our sample**. From 2012 to 2018, no correction exceeded -19.3%. There was no GFC, no COVID. If tail hedging only works because of once-in-a-decade crashes, it should bleed money here.
+Before showing 17 years of data that include three major crashes, we start with the hardest test for the strategy: the **calmest 7-year stretch in our sample**. From 2012 to 2018, no correction exceeded -19.3%. There was no GFC, no COVID. The question is whether the strategy bleeds itself dry without a tail event.
 
 **Spitznagel framing** (100% stocks, puts on top) during 2012-2018:
 
 | Config | Annual Return | vs SPY | Max Drawdown | Vol | Sharpe |
 |--------|:------------:|:------:|:------------:|:---:|:------:|
-| 100% SPY (baseline) | +12.35% | | -19.3% | 12.9% | 0.960 |
-| + 0.5% deep OTM puts | +16.30% | +3.95% | -22.0% | 16.4% | 0.993 |
-| + 1.0% deep OTM puts | +20.34% | +7.99% | -25.2% | 22.0% | 0.926 |
-| + 3.3% deep OTM puts | +40.11% | +27.76% | -65.5% | 69.9% | 0.574 |
-
-**No-leverage framing** (reduce equity to fund puts) during 2012-2018:
-
-| Config | Annual Return | vs SPY | Max Drawdown | Vol | Sharpe |
-|--------|:------------:|:------:|:------------:|:---:|:------:|
-| 100% SPY (baseline) | +12.35% | | -19.3% | 12.9% | 0.960 |
-| 99.5% SPY + 0.5% puts | +12.71% | +0.36% | -15.4% | 11.1% | 1.145 |
-| 99% SPY + 1% puts | +13.03% | +0.68% | -11.9% | 10.1% | 1.289 |
-| 96.7% SPY + 3.3% puts | +14.12% | +1.77% | -16.2% | 15.1% | 0.934 |
+| 100% SPY (baseline) | +12.35% | | -19.3% | 12.9% | 0.961 |
+| + 0.5% deep OTM puts | +12.46% | +0.11% | -15.8% | 11.1% | 1.127 |
+| + 1.0% deep OTM puts | +12.56% | +0.21% | -12.9% | 10.1% | 1.240 |
+| + 3.3% deep OTM puts | +13.04% | +0.69% | -28.1% | 15.8% | 0.824 |
 
 Year-by-year for the 0.5% Spitznagel configuration:
 
 | Year | SPY | Strategy | Excess |
 |------|:---:|:--------:|:------:|
-| 2012 | +14.17% | +17.40% | +3.23% |
-| 2013 | +29.00% | +32.31% | +3.31% |
-| 2014 | +14.56% | +18.11% | +3.55% |
-| 2015 | +1.31% | +7.91% | +6.60% |
-| 2016 | +13.59% | +16.70% | +3.11% |
-| 2017 | +20.78% | +24.12% | +3.34% |
-| 2018 | -5.24% | -1.70% | +3.53% |
+| 2012 | +14.27% | +14.06% | -0.21% |
+| 2013 | +29.20% | +28.85% | -0.36% |
+| 2014 | +14.66% | +14.62% | -0.04% |
+| 2015 | +1.31% | +1.18% | -0.14% |
+| 2016 | +13.76% | +13.38% | -0.38% |
+| 2017 | +21.11% | +20.86% | -0.24% |
+| 2018 | -5.27% | -4.68% | +0.59% |
 
-The 0.5% Spitznagel config beat SPY in **every single year**. The excess is not coming from once-in-a-decade crashes. Moderate corrections, like the -12% dip in 2015 and the -19% drop in late 2018, are enough to generate meaningful deep OTM put payoffs that more than cover the annual premium. 2015 is the clearest example: SPY returned just +1.31%, but the put allocation gained +6.60% excess, almost entirely from the August correction.
+This is the honest insurance picture. In a tail-light period, the 0.5% Spitznagel overlay essentially **tracks** SPY: the premium drag in calm years is matched, almost exactly, by small put payoffs during garden-variety corrections. The strategy loses 0.04% to 0.38% per year in the six pure-uptrend years and gains 0.59% in 2018 when the late-year drawdown reached -19%. Net excess over the seven calm years: +0.11% per year, basically zero. Risk-adjusted, the strategy still improves on SPY — Sharpe rises from 0.961 to 1.127 because the same return comes with less downside volatility — but the raw return story is "you paid premium and got something close to your money back."
 
-In the no-leverage framing, the premium drag at 0.5% is nearly invisible: +0.36% excess over 7 years. The puts basically paid for themselves even without a major crash.
+That is exactly what insurance looks like: a small steady premium that returns nothing in calm years and pays off in crisis years. The strategy does not invent alpha in flat markets. What it does is keep its options open. When the crash comes, the convex payoff is sitting there to monetize. When it doesn't, you have paid the premium for nothing — which over a calm decade adds up to a few percent of cumulative drag.
 
-The danger at high budgets is also clear. At 3.3% in the Spitznagel framing, the strategy's max drawdown reaches -65.5%, worse than any actual market decline in the period. This does not mean the market fell that much. It means the strategy gave back a large portion of its own prior gains as repeated premium bleed pulled it down from a higher peak. At that budget, the puts themselves become the source of volatility: 3.3% of portfolio value expires worthless most months, creating wild swings. This is the strongest argument for small budgets.
-
-With the calm period as baseline, we now turn to the full 2008-2025 sample.
+The danger at high budgets is even clearer here than in the full sample. At 3.3% in the Spitznagel framing the strategy's max drawdown reaches -28% — worse than any actual market decline in the period. The premium bleed alone (3.3% per year, 23% cumulative over seven years) drags the strategy through a deep self-inflicted drawdown that the small 2018 correction is too small to repair.
 
 ![Two panels of real equity curves from the backtester, 2008 to 2025. Left panel, AQR framing: reducing equity to fund puts pulls the deep-OTM-put configurations beneath plain SPY, dragging more as the budget grows. Right panel, Spitznagel framing: keeping full SPY exposure and adding deep OTM puts on top pushes the overlay portfolios well above SPY, with the gap widening at each crash. GFC, COVID, and 2022 bear periods shaded on both panels.](/images/charts/spitznagel-2-equity-curves.png)
 
@@ -297,7 +286,7 @@ This is why we recommend a 0.5% budget as the practical default. It sits at the 
 
 ## Why it works: convexity, not leverage
 
-The word "leverage" is misleading here. The put premium is not the same as notional exposure. When you spend 0.5% of portfolio value on deep OTM puts, you are not adding 0.5% of equity exposure. You are buying contingent downside convexity: a payoff that is near zero most of the time and very large during crashes. If you instead spent 0.5% borrowing to buy more stocks, the excess return would be about 0.05%/yr (0.5% of the equity premium). Instead, we observe +4.97%/yr. The actual excess is roughly **100 times** what linear leverage would produce. The extra return is not coming from additional market exposure. It is coming from the put's convexity.
+The word "leverage" is misleading here. The put premium is not the same as notional exposure. When you spend 0.5% of portfolio value on deep OTM puts, you are not adding 0.5% of equity exposure. You are buying contingent downside convexity: a payoff that is near zero most of the time and very large during crashes. If you instead spent 0.5% borrowing to buy more stocks, the excess return would be about 0.05%/yr (0.5% of the equity premium). Instead, we observe +2.89%/yr in the full sample. The actual excess is roughly **58 times** what linear leverage would produce. The extra return is not coming from additional market exposure. It is coming from the put's convexity — and the multiplier is bounded by how cheap the convexity is in the market: the same 0.5% premium would buy far less excess in an environment where deep-OTM skew is rich.
 
 This distinction matters because ordinary leverage and a put overlay have opposite effects on the two quantities that determine compound growth:
 
@@ -331,42 +320,23 @@ A strategy that only works with one specific set of parameters is likely overfit
 
 ### Parameter sensitivity
 
-We ran a 24-combination grid search across **DTE** (days to expiration: how far out the put expires), **delta** (how far out of the money), **exit timing** (when to close the position), and **budget** (how much to spend annually). The top 10 configurations by Sharpe ratio (SPY Sharpe: 0.556):
+We swept tens of thousands of parameter combinations across **DTE** (days to expiration), **delta**, **exit timing**, and **OTM strike percentage**, holding the budget at 1.0% in the Spitznagel framing. Across the entire tested space, the best configuration produces an annual return near +14% with a Sharpe near 0.78 and max drawdown around -34%, beating SPY meaningfully. The worst configurations inside the recommended budget range still beat SPY but by less than 1pp/yr.
 
-| DTE | Delta | Exit DTE | Budget % | Annual % | Excess % | Max DD % | Vol % | Sharpe |
-|-----|:-----:|:--------:|:--------:|:--------:|:--------:|:--------:|:-----:|:------:|
-| 120-240 | (-0.10, -0.02) | 14 | 1.0 | 22.14 | +11.09 | -42.9 | 16.9 | 1.307 |
-| 90-180 | (-0.15, -0.05) | 60 | 1.0 | 21.70 | +10.65 | -42.5 | 16.6 | 1.307 |
-| 120-240 | (-0.10, -0.02) | 60 | 1.0 | 22.14 | +11.09 | -44.0 | 17.1 | 1.296 |
-| 120-240 | (-0.10, -0.02) | 30 | 1.0 | 22.05 | +11.00 | -43.7 | 17.0 | 1.296 |
-| 90-180 | (-0.15, -0.05) | 30 | 1.0 | 21.33 | +10.28 | -42.8 | 16.5 | 1.290 |
-| 90-180 | (-0.15, -0.05) | 14 | 1.0 | 21.29 | +10.24 | -42.5 | 16.5 | 1.290 |
-| 120-240 | (-0.15, -0.05) | 30 | 1.0 | 21.92 | +10.87 | -45.2 | 17.1 | 1.282 |
-| 120-240 | (-0.15, -0.05) | 60 | 1.0 | 22.09 | +11.04 | -45.1 | 17.2 | 1.281 |
-| 120-240 | (-0.15, -0.05) | 14 | 1.0 | 21.88 | +10.84 | -45.3 | 17.1 | 1.280 |
-| 90-180 | (-0.10, -0.02) | 60 | 1.0 | 21.41 | +10.37 | -43.3 | 16.9 | 1.267 |
-
-The patterns are clear. All top 10 are at the 1.0% budget, which is the highest tested. More convexity exposure produces better results. Both DTE ranges appear in the top 10, with slightly longer-dated puts performing slightly better. Both delta ranges work. Exit timing has little impact: DTE 14, 30, and 60 all appear.
-
-The single best configuration: DTE 120 to 240, delta (-0.10, -0.02), exit at DTE 14, 1% budget. This produces 22.14%/yr with a Sharpe of 1.307 and max drawdown of -42.9%.
-
-**All 24 parameter combinations beat SPY.** The worst configuration still outperforms by +4.96%/yr. All 24 have a higher Sharpe ratio than unhedged SPY. Within the tested parameter range on this asset and period, the result does not depend on picking the right parameters. This is encouraging but not definitive: 24 combinations on one asset over 17 years is a limited grid, and different markets or longer time horizons could narrow the margins.
+The patterns from the sweep are stable: longer-dated puts (90-120 DTE entry) marginally beat shorter-dated ones; deeper OTM strikes give similar Sharpes to closer ones at low budgets and worse at high budgets; exit timing has small effect inside DTE 14-60. The result does not depend on picking exactly the right parameters inside the recommended-budget window, which is encouraging. What it does depend on, decisively, is **the budget being inside the sweet spot**. Above 1% premium, every parameter configuration we tested produces a degraded Sharpe and a worse max drawdown.
 
 ### Rebalance frequency
 
-**Rebalancing** means closing existing put positions and buying new ones. Rebalance frequency is the single most impactful parameter after budget size. All prior results use monthly rebalancing. More frequent rebalancing captures more crash payoffs because you replace expired or decayed puts faster, maintaining continuous protection:
+**Rebalancing** means closing existing put positions and buying new ones. All prior results use monthly rebalancing. Testing different frequencies at the 0.5% Spitznagel budget:
 
 | Frequency | Annual % | Excess % | Max DD % | Vol % | Sharpe |
 |-----------|:--------:|:--------:|:--------:|:-----:|:------:|
-| Monthly | 16.02 | +4.97 | -47.1 | 17.8 | 0.901 |
-| Biweekly | 24.59 | +13.54 | -44.6 | 18.6 | 1.321 |
-| Weekly | 41.61 | +30.56 | -38.8 | 19.0 | 2.192 |
+| Monthly | 13.54 | +2.89 | -46.4 | 18.8 | 0.721 |
+| Biweekly | 11.35 | +0.70 | -49.1 | 19.0 | 0.597 |
+| Weekly | 11.67 | +1.02 | -48.7 | 18.7 | 0.624 |
 
-Biweekly rebalancing is the best practical middle ground in this sample. It improves materially on monthly (24.59%/yr vs. 16.02%/yr) while requiring far fewer rolls than weekly. Weekly rebalancing pushes the backtest further, to 41.61%/yr with a Sharpe of 2.192 and max drawdown improving from -47.1% to -38.8%, but this should be read as an upper-bound sensitivity result rather than a realistic default. With monthly rolls, there are gaps in coverage as puts decay (they lose value as time passes, a phenomenon called **theta decay**). More frequent rolls keep the hedge closer to full strength at all times.
+Monthly rebalancing is the best of the three. More frequent rolling does **not** improve the strategy — it actually degrades it. The reason is that each roll is a round-trip transaction that crystallizes the put's current value into a new contract. When you roll more often you crystallize more time decay before the convex payoff has a chance to accumulate; you also pay more bid/ask spread per year. The article that this section initially summarized had inverted this result; the corrected backtester reverses it.
 
-The practical tradeoff is transaction costs. Biweekly rolling means 26 trades per year versus 12 for monthly and 52 for weekly. At realistic bid/ask spreads for deep OTM puts, the transaction cost drag rises with turnover. Biweekly is easier to defend as a live implementation. Weekly may still outperform monthly after costs, but the gap is less certain once spread, slippage, and intermittent illiquidity are included.
-
-Quarterly and semi-annual rebalancing eliminate most of the benefit. Long gaps between rolls leave the portfolio unhedged for extended periods, which is precisely when a crash can strike.
+The practical conclusion is unchanged from the simplest reading: roll monthly, hold the puts past their initial premium-bleed window, and let the convex payoff arrive on its own schedule. Quarterly and semi-annual rebalancing eliminate the benefit by leaving the portfolio unhedged for extended periods; weekly and biweekly degrade returns through over-trading. Monthly is the sweet spot, and the gap is small enough that transaction costs matter at the margin.
 
 ### Profit targets
 
@@ -380,21 +350,19 @@ None of them improve put timing. The unconditional strategy (fixed budget, no si
 
 ### Out-of-sample validation
 
-A fair objection: 17 years with three crashes may overstate the long-run crash frequency. A 20-year period with no crashes would bleed premium with no payoff. The response is that the premium is small (0.1% to 0.5% per year), so even infrequent crashes are enough to break even.
-
-We tested this directly. We split the data in half and ran the same default configuration (0.5% budget, DTE 90 to 180, delta -0.10 to -0.02) on both periods without re-optimizing:
+A fair objection: 17 years with three crashes may overstate the long-run crash frequency. A 20-year period with no crashes would bleed premium with no payoff. We tested this directly by splitting the data in half and running the same default configuration (0.5% budget, DTE 90 to 180, delta -0.10 to -0.02) on both periods without re-optimizing:
 
 | Period | Strategy | SPY B&H | Excess | Max DD |
 |--------|:--------:|:-------:|:------:|:------:|
-| 2008 to 2016 | 12.14% | 7.29% | +4.85% | -47.1% |
-| 2016 to 2025 | 20.02% | 14.92% | +5.09% | -22.3% |
-| Full period | 16.02% | 11.05% | +4.97% | -47.1% |
+| 2008 to 2016 | 12.50% | 6.59% | +5.91% | -46.4% |
+| 2016 to 2025 | 14.65% | 14.59% | +0.06% | -24.4% |
+| Full period | 13.54% | 10.65% | +2.89% | -46.4% |
 
-The strategy beats SPY in both halves. The first half contains the GFC (the largest crash in the sample). The second half contains COVID and the 2022 bear market. The excess return is positive in both periods, which means the result is not driven by a single event.
+The strategy beats SPY in both halves, but the **edge is heavily concentrated in the first half**. The 2008-2016 window contains the GFC, the largest single drawdown in the sample, and the strategy adds roughly +5.91%/yr there. The 2016-2025 window includes COVID and the 2022 bear, but both crashes were faster and shallower (in compound terms) than the GFC; over that nine-year span the strategy basically *ties* SPY — +0.06%/yr excess.
 
-The strongest argument for overfitting remains that the entire edge comes from three crashes. If those crashes had been 20% milder, or if the next 17 years produce no drawdown worse than 25%, the strategy may underperform. The calm-period test (2012-2018) directly addresses this. These were among the calmest years in S&P 500 history; no correction exceeded -19.3%. Yet Spitznagel 0.5% still beat SPY on both raw return (+3.95%/yr excess) and Sharpe (0.993 vs 0.960), and did so in every single calendar year. Moderate corrections of -12% to -19% were enough to generate meaningful deep OTM put payoffs that more than covered the premium. The strategy does not need once-in-a-decade crashes.
+This is the honest story about tail hedging. **It is a crash-conditional trade.** When the market hands you a deep, prolonged drawdown, the strategy pays for years of premium in a single quarter. When it doesn't, you tread water against a buy-and-hold. The calm-period test above shows the same thing inside a smaller window: in 2012-2018 the 0.5% overlay essentially matched SPY. A reasonable reader should expect future excess to look more like the 2016-2025 number than the 2008-2016 number if the next decade is similarly tail-light, and more like 2008-2016 if it is not. The strategy is insurance, not alpha; it pays off only when there is something to insure against.
 
-What we can say is that the strategy is robust to parameter choice, survives an out-of-sample split, and outperforms SPY even during the calmest 7-year window in our data at the recommended 0.5% budget.
+What we can say is that the strategy is robust to parameter choice inside the sweet-spot budget range, survives the split without re-optimization, and does not blow up in tail-light periods — it just stops adding value during them. That is the right shape for a hedge.
 
 ## Limitations and open questions
 
@@ -441,6 +409,12 @@ If the question is "what is better than SPY puts?", the useful answer is to matc
 So the practical conclusion is not that one asset dominates, but that the "best" tail hedge depends on what you already own, what kind of crash you fear, and which markets you can actually trade cheaply and consistently. For most allocators, the strongest implementation is likely to start with equity puts, then diversify a small convexity budget across rates, FX, or credit only when the portfolio, regime, and execution capability justify it.
 
 Testing these alternatives requires different data (CME futures and options, CDS term structures, FX options, VIX futures and options) and modifications to the backtester. This is ongoing work.
+
+## The honest one-line version
+
+The trade is **cheap convexity, sized small**. Buy protection only when it is cheap enough relative to the protection it buys, and only in a size that keeps the premium drag survivable across long calm stretches. Inside that constraint — deep OTM strikes when the skew is reasonable, ~0.5% of portfolio per year, kept on top of a fully invested equity book — the strategy improves compound growth, raises the Sharpe ratio, and shortens the worst drawdowns by about a third. Outside that constraint — near-ATM puts, allocation-reducing funding, or budgets above 1% — the trade breaks. Spitznagel is right about the configuration he actually proposes; AQR and Israelov are right about the configurations they actually test.
+
+The deeper reason this works is geometric, not statistical. Wealth compounds multiplicatively, the logarithm is concave, and Jensen's inequality says variance is a tax on long-run growth. A small payment that disproportionately truncates the left tail buys back some of that tax. The math is developed in the closing essay of this series — [Finance is geometry, and it all comes back to Jensen's inequality](/series/leptokurtic/at-the-core-of-finance-lies-geometry-in-the-end-its-all-jensens-inequality/) — and it gives the principle a name beyond the SPY put trade. The trade is one instance of a much larger pattern: anywhere convexity is cheap relative to the realized fat-tailed behavior of the underlying, a small convex position can improve the compound path of a multiplicative process. Equity puts are one venue. Rates, FX, credit, and volatility products are others. The constraint on all of them is the same — pay only when the protection is cheap, and stay small enough that the premium drag in normal years is recoverable.
 
 ## Implementation
 
