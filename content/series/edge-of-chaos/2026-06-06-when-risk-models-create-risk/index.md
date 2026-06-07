@@ -119,6 +119,10 @@ On endogenous risk:
 - Daníelsson, J., Shin, H. S., and Zigrand, J.-P. (2013). [*Endogenous and Systemic Risk*](https://www.nber.org/books-and-chapters/quantifying-systemic-risk/endogenous-and-systemic-risk). In *Quantifying Systemic Risk*, University of Chicago Press.
 - Daníelsson, J. (2002). [*The Emperor has no Clothes: Limits to Risk Modelling*](https://doi.org/10.1016/S0378-4266(02)00263-7). Journal of Banking & Finance, 26(7).
 
+On the Millennium Bridge:
+
+- Strogatz, S. H., Abrams, D. M., McRobie, A., Eckhardt, B., and Ott, E. (2005). [*Crowd Synchrony on the Millennium Bridge*](https://www.nature.com/articles/438043a). Nature, 438(7064).
+
 On the 2007 quant quake:
 
 - Khandani, A. E., and Lo, A. W. (2011). [*What Happened to the Quants in August 2007? Evidence from Factors and Transactions Data*](https://web.mit.edu/Alo/www/Papers/august07.pdf). Journal of Financial Markets, 14(1).

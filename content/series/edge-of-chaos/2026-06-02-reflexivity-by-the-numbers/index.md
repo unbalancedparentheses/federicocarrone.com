@@ -74,6 +74,10 @@ That tension runs straight into the rest of the series. The next essay asks how 
 
 ## Further reading
 
+Where the idea comes from:
+
+- Soros, G. (2013). [*Fallibility, Reflexivity, and the Human Uncertainty Principle*](https://www.tandfonline.com/doi/full/10.1080/1350178X.2013.859415). Journal of Economic Methodology, 20(4).
+
 The self-exciting model and its use in markets:
 
 - Hawkes, A. G. (1971). [*Spectra of Some Self-Exciting and Mutually Exciting Point Processes*](https://doi.org/10.1093/biomet/58.1.83). Biometrika, 58(1).
