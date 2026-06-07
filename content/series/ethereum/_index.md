@@ -11,4 +11,13 @@ description = "The internet moved information freely but never rebuilt the insti
 complete = false
 +++
 
-Modern economic systems rest on two foundations: tools that expand productive capacity and institutions that define who controls their output. The internet transformed how information moves, but it did not reconstruct the institutional machinery that governs ownership and exchange. Digital economic life therefore expanded without a durable system of rights, enforcement, or jurisdiction. Blockchain networks, and Ethereum in particular, address this gap by embedding institutional functions in software and enforcing them through economic incentives and cryptographic verification.
+The internet is very good at moving information and very bad at owning anything. That asymmetry is the reason most of digital economic life still runs on top of institutions older than the web: banks, courts, registries, custodians, processors. The wires got upgraded. The institutions did not.
+
+Ethereum is the first credible attempt to fix that lower layer. Not as faster payment rails, not as a digital bank, but as institutional machinery written in software and enforced by a network rather than a jurisdiction.
+
+The series is still in progress. The first two essays set the frame:
+
+1. **The missing institution of the internet.** Information scaled. Ownership did not. Why the gap exists, and what is filling it.
+2. **The new financial backend of the world.** What changes for global finance when records, rights, and obligations live in shared infrastructure rather than in any one country's books.
+
+Both essays are deliberately low on jargon. They are written for anyone who has noticed that the financial system is held together by paperwork and is wondering what comes next.
