@@ -5,7 +5,7 @@ Mean-field (Curie-Weiss) model of imitating agents:
     m = tanh( beta * (J*m + h) )
 
   s_i in {-1,+1} : agent i bearish/bullish
-  m              : average opinion ~ net demand ~ price pressure
+  m              : average mood ~ net demand ~ price pressure
   J              : strength of imitation (herding)
   beta = 1/T     : inverse noise (T = idiosyncratic trading)
   h              : external field (news / fundamentals)
@@ -104,7 +104,7 @@ def fig1():
     h_sub = np.arctanh(m) / beta - J * m
     axes[0].plot(h_sub, m, color=BLUE, lw=2.5)
     axes[0].set_xlim(-1.5, 1.5)
-    axes[0].set_title("Weak herding  (βJ < 1)\nopinion tracks the news smoothly")
+    axes[0].set_title("Weak herding  (βJ < 1)\nmood tracks the news smoothly")
 
     # supercritical: beta*J > 1 -> folded S-curve, three equilibria in the fold
     beta = 1.6
@@ -127,7 +127,7 @@ def fig1():
         ax.axhline(0, color=GRAY, lw=0.8)
         ax.axvline(0, color=GRAY, lw=0.8)
         ax.set_xlabel("external field  h   (news / fundamentals)")
-        ax.set_ylabel("average opinion  m")
+        ax.set_ylabel("average mood  m")
         ax.set_ylim(-1.05, 1.05)
     fig.tight_layout()
     fig.savefig(OUT + "ising-1-tipping.png", bbox_inches="tight")
@@ -169,7 +169,7 @@ def fig2():
     ax.axhline(0, color=GRAY, lw=0.8)
     ax.axvline(0, color=GRAY, lw=0.8)
     ax.set_xlabel("external field  h   (news / fundamentals)")
-    ax.set_ylabel("average opinion  m   (net demand)")
+    ax.set_ylabel("average mood  m   (net demand)")
     ax.set_title("Hysteresis: the same news gives a different market\n"
                  "depending on which regime you are in")
     ax.legend(loc="lower right", fontsize=9, frameon=False)
@@ -204,9 +204,9 @@ def fig3():
     chi = np.array(chi)
 
     fig, ax1 = plt.subplots(figsize=(7.5, 5))
-    ax1.plot(Ts, m_spont, color=BLUE, lw=2.5, label="spontaneous opinion |m|  (trend)")
+    ax1.plot(Ts, m_spont, color=BLUE, lw=2.5, label="shared mood |m|  (trend)")
     ax1.set_xlabel("noise temperature  T   (idiosyncratic trading) →")
-    ax1.set_ylabel("order parameter  |m|", color=BLUE)
+    ax1.set_ylabel("shared mood  |m|", color=BLUE)
     ax1.tick_params(axis="y", labelcolor=BLUE)
     ax1.set_ylim(-0.03, 1.05)
 
@@ -255,13 +255,13 @@ def fig4():
     axes[0].plot(m_series, color=BLUE, lw=1.0)
     axes[0].plot(h_series * 5, color=GRAY, lw=1.0, alpha=0.7,
                  label="news h (×5, for scale)")
-    axes[0].set_title("Simulated market sentiment\nlong calm, then sudden flips, no big news")
-    axes[0].set_xlabel("time"); axes[0].set_ylabel("net sentiment  m")
+    axes[0].set_title("Simulated market mood\nlong calm, then sudden flips, no big news")
+    axes[0].set_xlabel("time"); axes[0].set_ylabel("net mood  m")
     axes[0].legend(loc="upper right", fontsize=8, frameon=False)
     axes[0].set_ylim(-1.05, 1.05)
 
     # returns histogram vs Gaussian
-    r = rets[np.abs(rets) > 0]
+    r = rets
     std = r.std()
     axes[1].hist(r, bins=60, density=True, color=BLUE, alpha=0.55,
                  label="simulated moves")
@@ -270,7 +270,7 @@ def fig4():
                  color=RED, lw=2, label="Gaussian, same σ")
     axes[1].set_yscale("log")
     axes[1].set_title("Distribution of moves\nfat tails emerge endogenously")
-    axes[1].set_xlabel("change in sentiment  Δm"); axes[1].set_ylabel("density (log)")
+    axes[1].set_xlabel("change in mood  Δm"); axes[1].set_ylabel("density (log)")
     axes[1].legend(fontsize=8, frameon=False)
 
     fig.tight_layout()

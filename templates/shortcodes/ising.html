@@ -2,7 +2,7 @@
   <div class="ising-sim" data-n="220" data-display="440">
     <noscript>This interactive simulation needs JavaScript enabled.</noscript>
   </div>
-  <figcaption>Adjust <strong>copying J</strong>, <strong>temperature T</strong>, and <strong>news h</strong>. High J/T makes one opinion take over; low J/T melts the grid into noise; near <strong>Tc(J)</strong> clusters of every size appear. Blue and red are the two opinions.</figcaption>
+  <figcaption>Adjust <strong>copying J</strong>, <strong>temperature T</strong>, and <strong>news h</strong>. High J/T makes one opinion take over; low J/T melts the grid into noise; near <strong>Tc(J)</strong> clusters of every size appear. The landscape below shows the attractors: valleys are stable moods, and the dot is the current net opinion.</figcaption>
 </figure>
 <script defer src="{{ get_url(path='/js/ising.js', cachebust=true) }}"></script>
 <style>
@@ -10,6 +10,7 @@
 .ising-fig :not(figcaption) { max-height: none; }
 .ising-sim { display: flex; flex-direction: column; gap: .75rem; max-width: 480px; width: 100%; margin-left: auto; margin-right: auto; overflow: visible; }
 .ising-canvas { width: 100%; height: auto; image-rendering: pixelated; border-radius: 6px; border: 1px solid rgba(128,128,128,.35); background: #fff; }
+.ising-attractor { width: 100%; height: auto; border-radius: 6px; border: 1px solid rgba(128,128,128,.25); background: #f1ede5; }
 .ising-controls { display: flex; flex-direction: column; gap: .65rem; font-size: .85rem; width: 100%; }
 .ising-row { display: flex; flex-direction: column; gap: .15rem; text-align: left; }
 .ising-row input[type=range] { width: 100%; }

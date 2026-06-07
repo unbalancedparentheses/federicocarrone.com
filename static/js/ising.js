@@ -35,6 +35,15 @@
     var ctx = canvas.getContext("2d");
     ctx.imageSmoothingEnabled = false;
 
+    var attractor = document.createElement("canvas");
+    attractor.width = display;
+    attractor.height = 140;
+    attractor.className = "ising-attractor";
+    attractor.setAttribute("role", "img");
+    attractor.setAttribute("aria-label",
+      "A live attractor landscape showing stable moods as valleys");
+    var actx = attractor.getContext("2d");
+
     var controls = document.createElement("div");
     controls.className = "ising-controls";
 
@@ -103,6 +112,7 @@
 
     mount.innerHTML = "";
     mount.appendChild(canvas);
+    mount.appendChild(attractor);
     mount.appendChild(controls);
 
     // --- model -------------------------------------------------------------
@@ -162,7 +172,83 @@
       octx.putImageData(img, 0, 0);
       ctx.drawImage(off, 0, 0, N, N, 0, 0, display, display);
       var mag = (2 * m - spins.length) / spins.length;
-      readout.textContent = "net opinion m = " + mag.toFixed(2);
+      readout.textContent = "net mood  m = " + mag.toFixed(2);
+      renderAttractor(mag);
+    }
+
+    function landscape(m) {
+      var tc = Math.max(0.001, TC_PER_J * J);
+      var a = T / tc - 1;
+      var field = h / Math.max(0.001, J);
+      return 0.5 * a * m * m + 0.25 * m * m * m * m - field * m;
+    }
+
+    function renderAttractor(mag) {
+      var w = attractor.width, hgt = attractor.height;
+      var padX = 28, padTop = 20, padBottom = 28;
+      var plotW = w - 2 * padX;
+      var plotH = hgt - padTop - padBottom;
+      var samples = 180;
+      var vals = [];
+      var minV = Infinity, maxV = -Infinity;
+
+      for (var i = 0; i <= samples; i++) {
+        var m = -1 + 2 * i / samples;
+        var v = landscape(m);
+        vals.push(v);
+        if (v < minV) minV = v;
+        if (v > maxV) maxV = v;
+      }
+      var span = Math.max(0.0001, maxV - minV);
+
+      actx.clearRect(0, 0, w, hgt);
+      actx.fillStyle = "rgba(241, 237, 229, 0.7)";
+      actx.fillRect(0, 0, w, hgt);
+
+      actx.strokeStyle = "rgba(112, 101, 89, 0.35)";
+      actx.lineWidth = 1;
+      actx.beginPath();
+      actx.moveTo(padX, padTop + plotH);
+      actx.lineTo(w - padX, padTop + plotH);
+      actx.stroke();
+
+      for (var tick = -1; tick <= 1; tick++) {
+        var tx = padX + (tick + 1) * 0.5 * plotW;
+        actx.beginPath();
+        actx.moveTo(tx, padTop + plotH);
+        actx.lineTo(tx, padTop + plotH + 5);
+        actx.stroke();
+        actx.fillStyle = "rgba(112, 101, 89, 0.85)";
+        actx.font = "12px serif";
+        actx.textAlign = "center";
+        actx.fillText(tick === 0 ? "m = 0" : String(tick), tx, hgt - 7);
+      }
+
+      actx.strokeStyle = "rgba(175, 42, 43, 0.9)";
+      actx.lineWidth = 2;
+      actx.beginPath();
+      for (var j = 0; j <= samples; j++) {
+        var x = padX + j / samples * plotW;
+        var y = padTop + (1 - (vals[j] - minV) / span) * plotH;
+        if (j === 0) actx.moveTo(x, y);
+        else actx.lineTo(x, y);
+      }
+      actx.stroke();
+
+      var mx = padX + (clamp(mag, -1, 1) + 1) * 0.5 * plotW;
+      var my = padTop + (1 - (landscape(mag) - minV) / span) * plotH;
+      actx.fillStyle = mag >= 0 ? "rgb(43, 108, 176)" : "rgb(197, 48, 48)";
+      actx.beginPath();
+      actx.arc(mx, my, 5, 0, Math.PI * 2);
+      actx.fill();
+      actx.strokeStyle = "rgba(255,255,255,0.9)";
+      actx.lineWidth = 2;
+      actx.stroke();
+
+      actx.fillStyle = "rgba(51, 51, 51, 0.78)";
+      actx.font = "13px serif";
+      actx.textAlign = "left";
+      actx.fillText("attractor landscape: valleys are stable moods", padX, 13);
     }
 
     function updateLabels() {

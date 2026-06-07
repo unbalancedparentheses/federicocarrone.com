@@ -5762,17 +5762,17 @@ Second, big swings need no big trigger. Those large blobs in the middle picture 
 
 Those two facts are the whole reason any of this matters for money.
 
-For readers who like an equation, the whole model fits on one line. Let $m$ be the crowd's overall lean, running from $-1$ (everyone blue) through $0$ (an even split) to $+1$ (everyone red). Let $J$ be how strongly people copy their neighbors, $h$ an outside push toward one color, and $T$ the temperature, the amount of random independent flipping, with $\beta = 1/T$.
+For readers who like an equation, the whole model fits on one line. Let $m$ be the crowd's overall mood, running from $-1$ (everyone blue) through $0$ (an even split) to $+1$ (everyone red). Let $J$ be how strongly people copy their neighbors, $h$ an outside push toward one color, and $T$ the temperature, the amount of random independent flipping, with $\beta = 1/T$.
 
-Now follow one person. The pull they feel is the copying strength times the crowd's current lean, plus the outside push: $Jm + h$. They turn that pull into their own leaning through an S-shaped curve called $\tanh$, which has one job: it takes any pull, however large, and squashes it into an answer between $-1$ and $+1$. Nobody can lean more than all the way. Average that response over everyone and you get the lean the crowd produces.
+Now follow one person. The pull they feel is the copying strength times the crowd's current mood, plus the outside push: $Jm + h$. They turn that pull into their own leaning through an S-shaped curve called $\tanh$, which has one job: it takes any pull, however large, and squashes it into an answer between $-1$ and $+1$. Nobody can lean more than all the way. Average that response over everyone and you get the mood the crowd produces.
 
-Here is the twist. The lean people react to is the same lean they create. So the only states that can last are the ones that feed back into themselves:
+Here is the twist. The mood people react to is the same mood they create. So the only states that can last are the ones that feed back into themselves:
 
 $$ m = \tanh\!\big(\beta (J m + h)\big). $$
 
-You do not solve this by plugging in numbers, because $m$ sits on both sides. You look for a lean that, passed back through everyone's copying, returns itself. Physicists call that a fixed point.
+You do not solve this by plugging in numbers, because $m$ sits on both sides. You look for a mood that, passed back through everyone's copying, returns itself. Physicists call that a fixed point.
 
-How many fixed points exist is the whole story, and it turns on one combination, $\beta J$, which is just copying strength divided by temperature, the same balance from before. When copying is weak next to the noise ($\beta J < 1$) there is a single fixed point, and it follows the news $h$ smoothly. When copying is strong ($\beta J > 1$) the same equation has three: two stable crowds, mostly-red and mostly-blue, and an unstable balance point between them. That split is the fold, and it is where crashes and melt-ups come from. The grid pictures keep the literal neighbor-by-neighbor story; this average-crowd shortcut is what lets the next figures draw those folds on one page. If equations are not your thing, skip it. The pictures carry the argument.
+How many fixed points exist is the whole story, and it turns on one combination, $\beta J$, which is just copying strength divided by temperature, the same balance from before. When copying is weak next to the noise ($\beta J < 1$) there is a single fixed point, and it follows the news $h$ smoothly. When copying is strong ($\beta J > 1$) the same equation has three: two stable crowds, mostly-red and mostly-blue, and an unstable balance point between them. That split is the fold, and it is where crashes and melt-ups come from. The grid pictures keep the literal neighbor-by-neighbor story; this average-crowd shortcut is what lets the next figures draw those folds on one page. The simulation above has these exact controls, temperature $T$, copying $J$, and news $h$, and it shows $J/T$ live, so you can push $\beta J$ past one yourself and watch the single mood split in two. If equations are not your thing, skip it. The pictures carry the argument.
 
 ## III. Why a magnet model fits markets so well
 
@@ -5791,7 +5791,7 @@ The last reason is the one that should win over a skeptic. A model is only worth
 Here is the same board with finance labels. The math does not change, only the words.
 
 - Each person is a trader. Red means bullish, betting up. Blue means bearish, betting down.
-- The crowd's lean, $m$, is now net demand. More red than blue means more buyers than sellers, which pushes the price up.
+- The crowd's mood, $m$, is now net demand. More red than blue means more buyers than sellers, which pushes the price up.
 - The copying strength $J$ is herding. How much traders move with the crowd.
 - The thumb on the scale $h$ is real news and fundamentals.
 - The temperature is the amount of independent, against-the-grain trading that pulls people off the herd.
@@ -5823,6 +5823,8 @@ That fold has a famous side effect. Where the market sits depends on today's new
 Start pessimistic and let the news slowly improve. The market grinds up the lower branch, reluctant, and it keeps grinding even past the point where a brighter mood becomes possible, because it is sitting in a stable state and small steps cannot dislodge it. Then the lower branch simply ends. There is nowhere left to stand, and the market jumps up to the optimistic branch. A boom.
 
 Now run it backward. From the optimistic mood, let the news drift down. The market eases along the top branch, comfortable, until that branch runs out and it drops, all at once, to the pessimistic branch. A crash.
+
+This is worth naming, because the idea runs through the rest of the series. Each stable branch is an **attractor**: leave the mood near it and copying pulls it back, the way a ball rolls back to the bottom of a valley. The dashed middle branch is the opposite, a repeller, and it marks the border between two **basins**, the moods that fall toward optimism and the moods that fall toward pessimism. While copying stays strong the crowd has two attractors at once. A boom or a crash is the moment one of them vanishes: the branch you are riding runs out, its valley flattens away, and the crowd has nowhere to sit but the other attractor. The simulation above draws this landscape live, under the grid: the valleys are the attractors and the dot is the current mood. Drag copying up and watch one valley split into two; tilt the news and watch the dot tip from one into the other.
 
 This is what the 1987 detectives were missing. The crash did not need a cause its own size. The market had been walking a branch that was quietly about to end, and the last small step had nothing beneath it. The cause was the shape of the ground, not the size of the trigger. The model itself is symmetric, so it can produce jumps in both directions; real markets add leverage, liquidity stress, and forced selling, which is why the downward jump is usually the one people remember.
 
