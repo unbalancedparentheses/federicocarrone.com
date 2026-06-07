@@ -143,6 +143,8 @@ This asymmetry happens because a deep OTM put's sensitivity to the market (its *
 
 AQR's published analysis differs from Spitznagel's on two dimensions: the framing (no-leverage vs leveraged overlay) and the put selection (near-ATM vs deep OTM). As we show below, both differences matter, but the put selection is the larger driver. Even in the no-leverage framing, deep OTM puts beat SPY in our sample.
 
+![Schematic payoff curves for three strategies that each deploy 1% of capital. Linear leverage moves symmetrically with the market. Near-ATM puts give a linear cushion below their strike. Deep OTM puts stay nearly flat through normal moves and explode in value below their strike, illustrating the convexity advantage.](/images/charts/spitznagel-1-convexity-payoff.png)
+
 The public debate has been contentious. [Taleb and Asness clashed publicly in May 2020](https://www.bloomberg.com/news/articles/2020-05-21/taleb-spars-with-asness-on-twitter-over-tail-risk-hedges) over whether Universa's March 2020 returns proved the strategy works. [Aaron Brown (ex-AQR) wrote in Bloomberg](https://www.bloomberg.com/opinion/articles/2023-04-06/universa-s-3-126-black-swan-return-is-legit-but-with-an-asterisk) that Universa's percentage returns are "legit but with an asterisk": the 3,612% is on the put allocation, not the total portfolio. [CalPERS' then-CIO Ben Meng argued](https://www.bloomberg.com/news/articles/2020-04-17/calpers-cio-says-his-hedges-worked-better-than-tail-risk-funds) that their alternative hedges outperformed tail-risk funds. These disagreements often reduce to framing: what denominator you use, and whether you funded the puts by selling stocks. AQR's follow-up work ([Israelov (2019)](https://www.aqr.com/Insights/Research/White-Papers/Pathetic-Protection-The-Elusive-Benefits-of-Protective-Puts) and [Hurst, Ooi, and Pedersen (2017)](https://www.aqr.com/insights/research/white-papers/tail-risk-hedging-contrasting-put-and-trend-strategies)) continues to test ATM or near-the-money puts in the sell-stocks-to-fund-puts framing. Neither paper tests the deep OTM overlay that Spitznagel actually runs.
 
 ## Results
@@ -192,6 +194,8 @@ In the no-leverage framing, the premium drag at 0.5% is nearly invisible: +0.36%
 The danger at high budgets is also clear. At 3.3% in the Spitznagel framing, the strategy's max drawdown reaches -65.5%, worse than any actual market decline in the period. This does not mean the market fell that much. It means the strategy gave back a large portion of its own prior gains as repeated premium bleed pulled it down from a higher peak. At that budget, the puts themselves become the source of volatility: 3.3% of portfolio value expires worthless most months, creating wild swings. This is the strongest argument for small budgets.
 
 With the calm period as baseline, we now turn to the full 2008-2025 sample.
+
+![Schematic equity curves for SPY and three put-overlay configurations across 2008 to 2025, with the GFC, COVID, and 2022 bear crashes marked. The put-overlay portfolios share the same crash periods but recover faster and compound to higher terminal values.](/images/charts/spitznagel-2-equity-curves.png)
 
 ### No-leverage framing: sell stocks to fund puts (2008-2025)
 
@@ -249,6 +253,8 @@ The following table shows the full picture. **Sharpe ratio** measures risk-adjus
 | + 2.0% deep OTM | 2.00 | 31.73 | +20.69 | 10.3 | -32.0 | 17.7 | 1.790 |
 | + 3.3% deep OTM | 3.30 | 46.60 | +35.55 | 10.8 | -29.2 | 22.7 | 2.056 |
 
+![Two panels plotting put budget on a log axis. Left panel: excess return per 1% of premium is roughly flat at ten across all tested budgets, confirming a stable convexity ratio. Right panel: max drawdown shrinks monotonically from SPY's -52% down to -29% at the largest budget.](/images/charts/spitznagel-4-budget-curves.png)
+
 Two things stand out. First, in this gross backtest, the return per 1% of annual put premium is roughly **10x** across all budget levels. Each 1% of annual premium spent on deep OTM puts generates about 10% of excess return. This ratio is stable across budget levels, which means the convexity of the puts is consistent. It is not an artifact of a single configuration. Transaction costs and bid-ask spreads would reduce this ratio in live trading, but would need to consume the majority of the premium to eliminate the effect.
 
 Second, the Sharpe ratio increases monotonically from 0.556 (SPY alone) to 2.056 (3.3% budget). The strategy improves risk-adjusted returns at every level, not just raw returns. At 0.5% budget, the Sharpe is 0.901 versus 0.556 for unhedged SPY.
@@ -271,6 +277,8 @@ Sharpe treats upside and downside volatility equally. But upside volatility is w
 **Max drawdown duration** drops from 834 trading days (over 3 years) for SPY to 227 days (under 1 year) at 2.0% budget. The portfolio recovers from crashes faster because put payoffs during the crash provide capital to compound during the recovery.
 
 **Skewness** shifts from near zero (0.015, roughly symmetric) to positive (0.691 at 2.0%), meaning the puts create a rightward lean in the return distribution, with more large positive days than large negative ones. This is the distributional signature of convexity: bounded cost on the left, occasional large payoffs on the right.
+
+![Side-by-side histograms of monthly returns. The unhedged SPY distribution is roughly symmetric and has several months below minus eight percent. With a one-percent deep OTM put overlay, the left tail is truncated to zero months below that threshold while the right tail keeps its large positive months.](/images/charts/spitznagel-3-distribution-shift.png)
 
 **Kurtosis** remains high across all configurations (12-17, far above the Gaussian value of 3), confirming that SPY returns have genuinely fat tails. The puts do not eliminate fat tails; they shift which tail is fatter.
 
