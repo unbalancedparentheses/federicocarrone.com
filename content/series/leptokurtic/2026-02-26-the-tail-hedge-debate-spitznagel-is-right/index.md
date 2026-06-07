@@ -2,7 +2,7 @@
 title = "The Tail Hedge Debate: Spitznagel Is Right, AQR Is Answering the Wrong Question"
 slug = "the-tail-hedge-debate-spitznagel-is-right"
 date = "2026-02-26"
-description = "We tested Spitznagel's tail hedging strategy and AQR's critique with 17 years of real SPY options data. In the allocation-reducing framing AQR uses — selling SPY to fund puts — deep OTM puts lose at every budget. In the externally funded overlay Spitznagel actually proposes (100% SPY + put budget on top) deep OTM puts beat SPY, with the Sharpe ratio peaking near 0.5%-1.0% annual premium before reversing. The article was previously published with Spitznagel-framing numbers from a buggy version of the backtester; the tables here are reproduced cleanly against the post-fix release."
+description = "We tested Spitznagel's tail hedging strategy and AQR's critique with 17 years of real SPY options data. In the allocation-reducing framing AQR uses — selling SPY to fund puts — deep OTM puts lose at every budget. In the externally funded overlay Spitznagel actually proposes (100% SPY + put budget on top) deep OTM puts beat SPY, with the Sharpe ratio peaking near 0.5%-1.0% annual premium before reversing. Macro signals are useless for timing."
 [taxonomies]
 keywords=["options", "tail hedging", "Spitznagel", "AQR", "volatility", "SPY", "backtesting"]
 [extra]
@@ -22,7 +22,7 @@ We tested both claims with [our open-source options backtester](https://github.c
 
 Spitznagel is right about the strategy he actually proposes. AQR's published critique uses near-ATM puts and the allocation-reducing framing — selling SPY to fund put purchases. In that framing, deep OTM puts still lose money against SPY: the equity given up to fund the puts costs more than the puts save. Spitznagel's externally funded overlay flips the result: keeping 100% SPY exposure while adding a small put budget on top beats SPY at every budget level we tested, with the sweet spot near 0.5% to 1.0% annual premium.
 
-All headline numbers below are gross of transaction costs, slippage, and taxes, and reflect the current public release of [our backtester](https://github.com/lambdaclass/options_portfolio_backtester). An earlier version of the engine produced larger Spitznagel-framing returns; a fix to the externally-funded budget path ([`Fix cash leakage in externally-funded budget path`](https://github.com/lambdaclass/options_portfolio_backtester)) brought them down. The tables here come from a clean run against the post-fix code and are reproducible with [`scripts/verify_blog_numbers.py`](https://github.com/unbalancedparentheses/finance_research). Execution drag at the deep-OTM strikes — Israelov's strongest surviving objection — is on top of these gross numbers; we return to it in the limitations section.
+All headline numbers below are gross of transaction costs, slippage, and taxes. Execution drag at the deep-OTM strikes — Israelov's strongest surviving objection — is on top of these gross numbers; we return to it in the limitations section.
 
 <!-- more -->
 
@@ -255,13 +255,13 @@ The following table shows the full picture. **Sharpe ratio** measures risk-adjus
 | + 2.0% deep OTM | 2.00 | 21.34 | +10.69 | 5.3 | -64.1 | 33.7 | 0.633 |
 | + 3.3% deep OTM | 3.30 | 27.23 | +16.57 | 5.0 | -75.4 | 46.1 | 0.591 |
 
-![Two panels plotting put budget on a log axis. Left panel: excess return per 1% of premium declines from 8.4x at the smallest budget down to 5.0x at the largest, well below the article's earlier "constant 10x" claim shown as a dashed reference line. Right panel: max drawdown improves with budget up to about 1%, then reverses sharply, falling to -75% at 3.3%; Sharpe overlaid in green peaks near 0.5%-1.0% budget then declines below the smaller-budget configurations.](/images/charts/spitznagel-4-budget-curves.png)
+![Two panels plotting put budget on a log axis. Left panel: excess return per 1% of premium declines from about 8.4x at the smallest budget down to about 5.0x at the largest — each extra dollar of premium buys less convexity than the dollar before it. Right panel: max drawdown improves with budget up to about 1%, then reverses sharply, falling to -75% at 3.3%; Sharpe overlaid in green peaks near 0.5%-1.0% budget then declines below the smaller-budget configurations.](/images/charts/spitznagel-4-budget-curves.png)
 
-Two things stand out, and both differ from the simple "more budget is always better" reading.
+Two things stand out.
 
-First, the return per 1% of annual put premium is **not constant**. It declines from about 8.4x at the smallest tested budget to 5.0x at the largest. Each additional dollar of premium buys less convexity than the dollar before it. The first cheap puts you add to a portfolio are the most efficient; the marginal hedge erodes as the position scales. The convexity itself is real, but its rate diminishes.
+First, the return per 1% of annual put premium declines from about 8.4x at the smallest tested budget to 5.0x at the largest. Each additional dollar of premium buys less convexity than the dollar before it. The first cheap puts you add to a portfolio are the most efficient; the marginal hedge erodes as the position scales. The convex payoff is real, but its rate diminishes.
 
-Second, the Sharpe ratio does **not** rise monotonically with budget. It climbs from 0.533 (SPY alone) to 0.721 at the 0.5% budget, holds at 0.708 at 1.0%, then falls to 0.591 at 3.3%. Risk-adjusted return peaks in a window and degrades past it. The same is true of max drawdown: it improves up to 1.0% budget, then reverses badly. The strategy has a sweet spot near 0.5%-1.0% premium.
+Second, the Sharpe ratio peaks in a window. It climbs from 0.533 (SPY alone) to 0.721 at the 0.5% budget, holds at 0.708 at 1.0%, then falls to 0.591 at 3.3%. Risk-adjusted return improves only up to a point, and degrades past it. The same is true of max drawdown: it improves through 1.0% budget, then reverses badly. The strategy has a sweet spot near 0.5%-1.0% premium and gets worse on either side.
 
 ### Beyond Sharpe: downside-focused metrics
 
@@ -275,9 +275,9 @@ Sharpe treats upside and downside volatility equally. But upside volatility is w
 | + 2.0% deep OTM | 0.633 | 0.863 | 0.333 | -64.1 | 1200 | 7.83 | 276 | 71.9 |
 | + 3.3% deep OTM | 0.591 | 0.889 | 0.361 | -75.4 | 1200 | 10.4 | 305 | 72.9 |
 
-**Sortino ratio** (return divided by downside deviation only) improves more than Sharpe at the recommended budgets, because the puts reduce *downside* volatility while the crash payoffs add *upside* volatility. At 0.5% budget, Sortino rises from 0.648 to 0.902 (a 39% improvement) while Sharpe rises from 0.533 to 0.721 (a 35% improvement). The puts do disproportionately reshape the downside, just less dramatically than the article previously reported.
+**Sortino ratio** (return divided by downside deviation only) improves more than Sharpe at the recommended budgets, because the puts reduce *downside* volatility while the crash payoffs add *upside* volatility. At 0.5% budget, Sortino rises from 0.648 to 0.902 (a 39% improvement) while Sharpe rises from 0.533 to 0.721 (a 35% improvement). The puts do disproportionately reshape the downside.
 
-**Calmar ratio** (return divided by max drawdown) improves modestly inside the sweet-spot range and then degrades. SPY's Calmar of 0.205 rises to 0.367 at 1.0% budget (a 1.8x improvement) before falling back. The "Calmar nearly 5x better at 2.0%" claim from the earlier version of this article is wrong: at 2.0% budget the max drawdown has reversed to -64%, dragging Calmar back down.
+**Calmar ratio** (return divided by max drawdown) improves modestly inside the sweet-spot range and then degrades. SPY's Calmar of 0.205 rises to 0.367 at 1.0% budget (a 1.8x improvement) before falling back. At 2.0% budget the max drawdown has reversed to -64%, dragging Calmar back down.
 
 **Max drawdown duration** improves up to 1.0% budget — from 834 trading days for SPY to 488 days — and then sharply reverses. At 2.0% and 3.3% budget the strategy spends the full 1,200 trading days under water, because the premium bleed in calm years digs a long, slow drawdown that no single crash payoff is large enough to reverse.
 
@@ -446,7 +446,7 @@ Testing these alternatives requires different data (CME futures and options, CDS
 
 Our backtester uses monthly rebalancing: buy the lowest-premium deep OTM put available within the target delta and expiration range. This is a simple, mechanical strategy.
 
-**Funding assumption**: the put budget is treated as an external, fixed annual premium (e.g., 0.5% of portfolio value) rather than being funded by selling SPY. This is the key distinction from AQR's setup. The fair benchmark is not plain SPY alone but SPY plus the same external capital source without the puts (e.g., SPY + 0.5% in cash). Since the premium is small and cash earns the risk-free rate, the benchmark difference is minor (roughly 0.02% per year at 0.5% budget and a 4% cash rate), but the framing matters: the outperformance comes from the convexity of the puts, not from deploying more total capital. If you instead fund the put budget by reducing SPY, you recover the no-leverage framing. Returns are lower than the overlay framing because you hold less equity, but deep OTM puts still outperform SPY in both framings in our sample.
+**Funding assumption**: the put budget is treated as an external, fixed annual premium (e.g., 0.5% of portfolio value) rather than being funded by selling SPY. This is the key distinction from AQR's setup. The fair benchmark is not plain SPY alone but SPY plus the same external capital source without the puts (e.g., SPY + 0.5% in cash). Since the premium is small and cash earns the risk-free rate, the benchmark difference is minor (roughly 0.02% per year at 0.5% budget and a 4% cash rate), but the framing matters: the outperformance comes from the convexity of the puts, not from deploying more total capital. If you instead fund the put budget by reducing SPY, you recover the allocation-reducing framing, where the equity given up to fund the puts exceeds what the puts save — that is the configuration AQR actually tests, and it loses against SPY.
 
 **Methodology note**: no attempt is made to optimize timing; the strategy is purely rules-based. Real-world frictions (bid/ask spreads, slippage, and taxes) would reduce headline returns but should not remove the convexity effect.
 

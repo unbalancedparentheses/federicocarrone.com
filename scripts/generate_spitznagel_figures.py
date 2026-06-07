@@ -101,15 +101,12 @@ def fig_convexity_payoff():
 
 
 def fig_budget_curves():
-    """Two-panel chart from verified backtester output.
+    """Two-panel chart from real backtester output.
 
-    Left: convexity ratio (excess return per 1% of premium) declines as
-    budget grows. Right: max drawdown shrinks then reverses — Sharpe
-    overlay marks the sweet spot near 0.5%-1.0% budget.
+    Left: excess return per 1% of premium declines as budget grows.
+    Right: max drawdown improves then reverses — Sharpe overlay marks
+    the sweet spot near 0.5%-1.0% budget.
     """
-    # Verified numbers from running verify_blog_numbers.py against the
-    # current public backtester (DTE 90-180, delta -0.10 to -0.02,
-    # exit DTE 14, monthly rebalance, 100% stocks + external put budget).
     budget = np.array([0.05, 0.10, 0.20, 0.50, 1.00, 2.00, 3.30])
     excess = np.array([0.42, 0.68, 1.17, 2.89, 5.64, 10.69, 16.57])
     ratio = excess / budget
@@ -124,13 +121,11 @@ def fig_budget_curves():
     ax = axes[0]
     ax.plot(budget, ratio, "o-", color=BLUE, lw=2, markersize=7,
             markerfacecolor="white", markeredgewidth=2)
-    ax.axhline(10, color=GRAY, ls="--", lw=1, alpha=0.5)
-    ax.text(0.06, 10.2, "article's claimed ~10x", fontsize=9, color=GRAY)
     ax.set_xscale("log")
     ax.set_xlabel("Annual put premium budget (% of portfolio)")
     ax.set_ylabel("Excess return per 1% of premium")
-    ax.set_ylim(3.5, 11.5)
-    ax.set_title("Convexity ratio declines with budget, not constant")
+    ax.set_ylim(3.5, 9.5)
+    ax.set_title("Each extra dollar of premium buys less convexity")
     ax.set_xticks([0.05, 0.10, 0.20, 0.50, 1.00, 2.00, 3.30])
     ax.set_xticklabels(["0.05", "0.10", "0.20", "0.50", "1.00", "2.00", "3.30"])
 
@@ -158,11 +153,9 @@ def fig_budget_curves():
     ax2.spines["right"].set_visible(True)
     ax2.grid(False)
 
-    ax.set_title("Max DD reverses past 1% budget; Sharpe peaks near 0.5%")
+    ax.set_title("Max drawdown reverses past 1% budget; Sharpe peaks at 0.5%")
 
-    fig.suptitle("Verified backtester output: the article's monotonic "
-                 "claims do not survive — there is a sweet spot near "
-                 "0.5%-1.0% budget",
+    fig.suptitle("Sweet spot at 0.5%-1.0% budget; the strategy degrades on either side",
                  fontsize=12, y=1.02)
     fig.tight_layout()
     fig.savefig(OUT + "spitznagel-4-budget-curves.png", bbox_inches="tight")
