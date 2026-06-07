@@ -195,7 +195,7 @@ The danger at high budgets is also clear. At 3.3% in the Spitznagel framing, the
 
 With the calm period as baseline, we now turn to the full 2008-2025 sample.
 
-![Schematic equity curves for SPY and three put-overlay configurations across 2008 to 2025, with the GFC, COVID, and 2022 bear crashes marked. The put-overlay portfolios share the same crash periods but recover faster and compound to higher terminal values.](/images/charts/spitznagel-2-equity-curves.png)
+![Two panels of real equity curves from the backtester, 2008 to 2025. Left panel, AQR framing: reducing equity to fund puts pulls the deep-OTM-put configurations beneath plain SPY, dragging more as the budget grows. Right panel, Spitznagel framing: keeping full SPY exposure and adding deep OTM puts on top pushes the overlay portfolios well above SPY, with the gap widening at each crash. GFC, COVID, and 2022 bear periods shaded on both panels.](/images/charts/spitznagel-2-equity-curves.png)
 
 ### No-leverage framing: sell stocks to fund puts (2008-2025)
 
@@ -278,7 +278,7 @@ Sharpe treats upside and downside volatility equally. But upside volatility is w
 
 **Skewness** shifts from near zero (0.015, roughly symmetric) to positive (0.691 at 2.0%), meaning the puts create a rightward lean in the return distribution, with more large positive days than large negative ones. This is the distributional signature of convexity: bounded cost on the left, occasional large payoffs on the right.
 
-![Side-by-side histograms of monthly returns. The unhedged SPY distribution is roughly symmetric and has several months below minus eight percent. With a one-percent deep OTM put overlay, the left tail is truncated to zero months below that threshold while the right tail keeps its large positive months.](/images/charts/spitznagel-3-distribution-shift.png)
+![Side-by-side histograms of daily returns from the real backtest. Left panel, SPY buy-and-hold: skew -0.06, kurtosis 14.2, roughly symmetric fat-tailed distribution. Right panel, SPY plus a 0.5% deep OTM put overlay: skew +0.36, kurtosis 18.3 — the put payoffs extend the right tail with large positive days while the left tail remains. The signature is shifted, not eliminated.](/images/charts/spitznagel-3-distribution-shift.png)
 
 **Kurtosis** remains high across all configurations (12-17, far above the Gaussian value of 3), confirming that SPY returns have genuinely fat tails. The puts do not eliminate fat tails; they shift which tail is fatter.
 
