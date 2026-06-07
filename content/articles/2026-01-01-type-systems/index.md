@@ -1180,13 +1180,13 @@ The SMT solver can fail or timeout on complex predicates. When it works, it's li
 
 Refinement types work well for predicates on values: $\{x : Int \mid x > 0\}$, bounds checks, non-nullity, arithmetic constraints. SMT solvers handle these automatically. But they hit walls.
 
-The first wall is type-level computation. You want `printf "%d + %d = %d"` to have type `Int -> Int -> Int -> String`. The format string determines the type. This isn't a predicate on a value—it's computing a type from a value. Refinement types can't express this.
+The first wall is type-level computation. You want `printf "%d + %d = %d"` to have type `Int -> Int -> Int -> String`. The format string determines the type. This isn't a predicate on a value. It's computing a type from a value. Refinement types can't express this.
 
 The second wall is state. Session types need types that change based on what operations you've performed. Refinement types constrain values but can't express "after calling `open()`, the handle is in state Open." For this you need dependent types or linear types.
 
-The third wall is induction. SMT solvers are decision procedures for specific theories—linear arithmetic, bit vectors, arrays. They don't do induction. Refinement types can say "this list has length > 0" but struggle with "this vector has length n + m." You can write $\{v : Vec \mid len(v) = len(a) + len(b)\}$, and for simple cases SMT solvers can verify it. But proving it across recursive calls—showing each step preserves the invariant—requires induction the solver can't do.
+The third wall is induction. SMT solvers are decision procedures for specific theories: linear arithmetic, bit vectors, arrays. They don't do induction. Refinement types can say "this list has length > 0" but struggle with "this vector has length n + m." You can write $\{v : Vec \mid len(v) = len(a) + len(b)\}$, and for simple cases SMT solvers can verify it. But proving it across recursive calls, showing each step preserves the invariant, requires induction the solver can't do.
 
-F* sits on the boundary—it has both refinement types (SMT-backed) and full dependent types (proof-backed). You start with refinements and escalate to manual proofs when the solver fails. This is a reasonable mental model: refinement types are dependent types where an automated prover handles the easy cases. If an SMT solver can verify your property in a few seconds, refinement types work. If you need type computation, state tracking, or induction, you've crossed into dependent type territory.
+F* sits on the boundary. It has both refinement types (SMT-backed) and full dependent types (proof-backed). You start with refinements and escalate to manual proofs when the solver fails. This is a reasonable mental model: refinement types are dependent types where an automated prover handles the easy cases. If an SMT solver can verify your property in a few seconds, refinement types work. If you need type computation, state tracking, or induction, you've crossed into dependent type territory.
 
 ---
 
@@ -1760,7 +1760,7 @@ This question matters for every generic type. You might expect `List<JsonRespons
 
 The intuition: if you can only *read* from a container (produce), then `List<JsonResponse>` can substitute for `List<HttpResponse>`. You asked for HTTP responses, I give you JSON responses, JSON responses are HTTP responses, everyone's happy. But if you can *write* to a container (consume), it's the reverse. A container that accepts any HTTP response can accept JSON responses. But a container that only accepts JSON responses can't substitute for one that accepts any HTTP response, because someone might try to put an XML response in it.
 
-Mutable containers are the problem case. You can both read and write. Neither subtyping direction is safe. Java's decision to make arrays covariant was a mistake we're still paying for—you can put an Integer into a Number[] that's actually a Double[] at runtime, and it explodes.
+Mutable containers are the problem case. You can both read and write. Neither subtyping direction is safe. Java's decision to make arrays covariant was a mistake we're still paying for. You can put an Integer into a Number[] that's actually a Double[] at runtime, and it explodes.
 
 ```typescript
 // TypeScript: variance annotations

@@ -49,7 +49,7 @@ That means we can already represent and verify proofs of statements like:
 - `A -> B -> A`
 - `(A -> B) -> (B -> C) -> A -> C`
 
-These are not toy programming examples — they are logical theorems.
+These are not toy programming examples. They are logical theorems.
 
 ## Terms, Propositions, and Contexts
 

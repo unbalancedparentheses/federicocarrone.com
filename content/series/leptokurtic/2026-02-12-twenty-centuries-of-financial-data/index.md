@@ -2,7 +2,7 @@
 title = "Twenty Centuries of Financial Data: What 240 Countries and 2,000 Years Reveal"
 slug = "twenty-centuries-of-financial-data"
 date = "2026-02-12"
-description = "We assembled forex-centuries, an open dataset of exchange rates, gold, silver, interest rates, commodity prices, GDP, sovereign debt, and more — 27 sources spanning 1 CE to 2026, covering 240 countries. Fat tails are universal. Pegged currencies are the most dangerous. Every currency loses against gold."
+description = "We assembled forex-centuries, an open dataset of exchange rates, gold, silver, interest rates, commodity prices, GDP, sovereign debt, and more, across 27 sources spanning 1 CE to 2026 and covering 240 countries. Fat tails are universal. Pegged currencies are the most dangerous. Every currency loses against gold."
 [taxonomies]
 keywords=["forex", "exchange rates", "fat tails", "gold", "silver", "interest rates", "commodity prices", "sovereign debt", "volatility", "medieval finance", "currency crisis", "open data"]
 [extra]
@@ -18,7 +18,7 @@ In 1252, Florence minted the gold florin. Within decades it became the dominant 
 
 We have data on all of this. Not estimates. Actual recorded exchange rates, starting from 1106. And not just exchange rates: gold and silver prices from 1257, interest rates from 1311, commodity prices from 1260, GDP per capita from the year 1 CE, sovereign debt ratios from 1800, and crisis indices covering two centuries of banking panics, currency collapses, and sovereign defaults.
 
-I assembled [forex-centuries](https://github.com/unbalancedparentheses/forex-centuries), the most comprehensive open-source collection of long-run financial and economic data available. 27 sources, 1,100+ files, ~240 countries, spanning twenty centuries. Exchange rates, precious metals, interest rates, commodity prices, inflation, GDP, real wages, sovereign debt, regime classifications, and real effective exchange rates — all in one repository with an automated build pipeline, weekly CI updates, and reproducible analysis. No other free repository combines this breadth of asset classes across this depth of history. The only comparable product is [Global Financial Data](https://globalfinancialdata.com/) (commercial, institutional pricing). The goal: provide the raw material for studying how currencies and financial systems behave over centuries, not decades.
+I assembled [forex-centuries](https://github.com/unbalancedparentheses/forex-centuries), the most comprehensive open-source collection of long-run financial and economic data available. 27 sources, 1,100+ files, ~240 countries, spanning twenty centuries. Exchange rates, precious metals, interest rates, commodity prices, inflation, GDP, real wages, sovereign debt, regime classifications, and real effective exchange rates, all in one repository with an automated build pipeline, weekly CI updates, and reproducible analysis. No other free repository combines this breadth of asset classes across this depth of history. The only comparable product is [Global Financial Data](https://globalfinancialdata.com/) (commercial, institutional pricing). The goal: provide the raw material for studying how currencies and financial systems behave over centuries, not decades.
 
 <!-- more -->
 

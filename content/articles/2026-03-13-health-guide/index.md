@@ -97,7 +97,7 @@ People hear "exercise" and think gym membership, running plans, or complicated r
 
 **Aim for 7,000-10,000 steps a day.** The benefit plateaus at different levels depending on age. Roughly 6,000-8,000 for adults over 60, and 8,000-10,000 for younger adults. There is no need to obsess past that. The point is daily movement.
 
-**Lift weights three times a week.** Muscle is not just cosmetic — it is metabolically active tissue. It regulates blood sugar, produces anti-inflammatory signals, and improves how you feel and perform every day. Squats, deadlifts, pressing, rowing, and other compound movements done consistently capture most of the benefit.
+**Lift weights three times a week.** Muscle is not just cosmetic. It is metabolically active tissue. It regulates blood sugar, produces anti-inflammatory signals, and improves how you feel and perform every day. Squats, deadlifts, pressing, rowing, and other compound movements done consistently capture most of the benefit.
 
 **Train balance on purpose.** Good balance prevents injuries, improves athletic performance, and makes everything from hiking to playing sports safer. Five to ten minutes before a workout is enough. Single-leg stands, step-ups, hip stability work.
 

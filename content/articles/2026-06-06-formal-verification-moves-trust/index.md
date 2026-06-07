@@ -42,7 +42,7 @@ The gaps only mean something measured against the power, so start with the power
 def checkedAdd (a b : UInt8) : Option UInt8 :=
   if a.toNat + b.toNat < 256 then some (a + b) else none
 
--- whenever checkedAdd succeeds, the result is the true sum — no silent wrap, ever
+-- whenever checkedAdd succeeds, the result is the true sum, no silent wrap, ever
 theorem checkedAdd_never_wraps (a b r : UInt8) (h : checkedAdd a b = some r) :
     r.toNat = a.toNat + b.toNat := by
   unfold checkedAdd at h
@@ -281,17 +281,17 @@ In practice that means treating the gaps as part of the verification work, not a
 - Verify over the type you actually deploy, and put the costs in the model. Failing that, write the refinement to the real machine down as an explicit assumption, and treat that assumption as attack surface.
 - Don't let a proof about the spec stand in for a guarantee about the implementation. Verify the client too, or differential-test it against the executable spec. The distance between "the protocol is correct" and "this node is correct" is real work.
 - Run `#print axioms` in CI over every theorem you ship, and make the axiom set and the `sorry` policy things a human signs off on.
-- Write the unstated assumptions down — atomicity, non-reentrancy, ordering — and prove the properties that depend on them, instead of stopping at the final-state spec.
+- Write the unstated assumptions down (atomicity, non-reentrancy, ordering) and prove the properties that depend on them, instead of stopping at the final-state spec.
 
 Do that, and verification delivers what it promises. Treat the checkmark as the finish line and you've traded a real audit for the feeling of one. The tool is excellent. The finish line just sits further out than the checkmark suggests, and saying so plainly is, I think, the best way to help an effort that deserves to work.
 
 ---
 
-*All five examples — the positive demonstration above plus the four gaps — are complete, compiling Lean 4 source at [github.com/unbalancedparentheses/verified-still-broken](https://github.com/unbalancedparentheses/verified-still-broken), and check under `nix run`. The only warning is the intentional `sorry` in the trusted-base example, whose presence is the point.*
+*All five examples, the positive demonstration above plus the four gaps, are complete, compiling Lean 4 source at [github.com/unbalancedparentheses/verified-still-broken](https://github.com/unbalancedparentheses/verified-still-broken), and check under `nix run`. The only warning is the intentional `sorry` in the trusted-base example, whose presence is the point.*
 
 ## References
 
-- **The DAO (June 2016), reentrancy, ~3.6M ETH** — Gemini Cryptopedia, [*The DAO Hack*](https://www.gemini.com/cryptopedia/the-dao-hack-makerdao); Chainlink, [*Reentrancy Attacks and The DAO Hack*](https://blog.chain.link/reentrancy-attacks-and-the-dao-hack/).
-- **`batchOverflow` / BeautyChain (BEC), April 2018** — NVD, [CVE-2018-10299](https://nvd.nist.gov/vuln/detail/CVE-2018-10299).
-- **seL4 — what the proofs assume (incl. side channels out of model scope)** — [*What the Proofs Assume*](https://sel4.systems/Verification/assumptions.html).
-- **CompCert — trusted computing base** — Monniaux & Boulmé, [*The Trusted Computing Base of the CompCert Verified Compiler*](https://arxiv.org/pdf/2201.10280); fuzzing result: Yang et al., *Finding and Understanding Bugs in C Compilers* (PLDI 2011).
+- **The DAO (June 2016), reentrancy, ~3.6M ETH.** Gemini Cryptopedia, [*The DAO Hack*](https://www.gemini.com/cryptopedia/the-dao-hack-makerdao); Chainlink, [*Reentrancy Attacks and The DAO Hack*](https://blog.chain.link/reentrancy-attacks-and-the-dao-hack/).
+- **`batchOverflow` / BeautyChain (BEC), April 2018.** NVD, [CVE-2018-10299](https://nvd.nist.gov/vuln/detail/CVE-2018-10299).
+- **seL4, what the proofs assume (incl. side channels out of model scope).** [*What the Proofs Assume*](https://sel4.systems/Verification/assumptions.html).
+- **CompCert, the trusted computing base.** Monniaux & Boulmé, [*The Trusted Computing Base of the CompCert Verified Compiler*](https://arxiv.org/pdf/2201.10280); fuzzing result: Yang et al., *Finding and Understanding Bugs in C Compilers* (PLDI 2011).

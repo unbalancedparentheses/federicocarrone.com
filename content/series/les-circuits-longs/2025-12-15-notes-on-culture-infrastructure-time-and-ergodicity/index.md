@@ -16,7 +16,7 @@ header_image_alt = "Ruins of a once-great civilization overgrown with vegetation
 
 Some systems improve the longer you stay with them. Repetition sharpens execution, experience carries forward, and judgment builds on itself.
 
-At Hermès, a leather worker trains for two years before touching a bag. One artisan makes one bag start to finish, every stitch by hand, fifteen to twenty-four hours of work per piece. This is [the opposite of speed at all costs](/series/les-circuits-longs/friction-as-luxury/). It is also one of the most successful luxury companies in the world. The constraint is not overhead — it is what the customer is paying for.
+At Hermès, a leather worker trains for two years before touching a bag. One artisan makes one bag start to finish, every stitch by hand, fifteen to twenty-four hours of work per piece. This is [the opposite of speed at all costs](/series/les-circuits-longs/friction-as-luxury/). It is also one of the most successful luxury companies in the world. The constraint is not overhead. It is what the customer is paying for.
 
 The broader culture moves in the other direction. Cycles shorten. Signals multiply. Decision horizons shrink. A lot of institutions keep moving while quietly losing the judgment they once had. They stay busy, but they stop getting better. Copying outruns learning.
 

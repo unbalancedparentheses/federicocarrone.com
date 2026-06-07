@@ -42,7 +42,7 @@ The gaps only mean something measured against the power, so start with the power
 def checkedAdd (a b : UInt8) : Option UInt8 :=
   if a.toNat + b.toNat < 256 then some (a + b) else none
 
--- whenever checkedAdd succeeds, the result is the true sum — no silent wrap, ever
+-- whenever checkedAdd succeeds, the result is the true sum, no silent wrap, ever
 theorem checkedAdd_never_wraps (a b r : UInt8) (h : checkedAdd a b = some r) :
     r.toNat = a.toNat + b.toNat := by
   unfold checkedAdd at h
@@ -281,20 +281,20 @@ In practice that means treating the gaps as part of the verification work, not a
 - Verify over the type you actually deploy, and put the costs in the model. Failing that, write the refinement to the real machine down as an explicit assumption, and treat that assumption as attack surface.
 - Don't let a proof about the spec stand in for a guarantee about the implementation. Verify the client too, or differential-test it against the executable spec. The distance between "the protocol is correct" and "this node is correct" is real work.
 - Run `#print axioms` in CI over every theorem you ship, and make the axiom set and the `sorry` policy things a human signs off on.
-- Write the unstated assumptions down — atomicity, non-reentrancy, ordering — and prove the properties that depend on them, instead of stopping at the final-state spec.
+- Write the unstated assumptions down (atomicity, non-reentrancy, ordering) and prove the properties that depend on them, instead of stopping at the final-state spec.
 
 Do that, and verification delivers what it promises. Treat the checkmark as the finish line and you've traded a real audit for the feeling of one. The tool is excellent. The finish line just sits further out than the checkmark suggests, and saying so plainly is, I think, the best way to help an effort that deserves to work.
 
 ---
 
-*All five examples — the positive demonstration above plus the four gaps — are complete, compiling Lean 4 source at [github.com/unbalancedparentheses/verified-still-broken](https://github.com/unbalancedparentheses/verified-still-broken), and check under `nix run`. The only warning is the intentional `sorry` in the trusted-base example, whose presence is the point.*
+*All five examples, the positive demonstration above plus the four gaps, are complete, compiling Lean 4 source at [github.com/unbalancedparentheses/verified-still-broken](https://github.com/unbalancedparentheses/verified-still-broken), and check under `nix run`. The only warning is the intentional `sorry` in the trusted-base example, whose presence is the point.*
 
 ## References
 
-- **The DAO (June 2016), reentrancy, ~3.6M ETH** — Gemini Cryptopedia, [*The DAO Hack*](https://www.gemini.com/cryptopedia/the-dao-hack-makerdao); Chainlink, [*Reentrancy Attacks and The DAO Hack*](https://blog.chain.link/reentrancy-attacks-and-the-dao-hack/).
-- **`batchOverflow` / BeautyChain (BEC), April 2018** — NVD, [CVE-2018-10299](https://nvd.nist.gov/vuln/detail/CVE-2018-10299).
-- **seL4 — what the proofs assume (incl. side channels out of model scope)** — [*What the Proofs Assume*](https://sel4.systems/Verification/assumptions.html).
-- **CompCert — trusted computing base** — Monniaux & Boulmé, [*The Trusted Computing Base of the CompCert Verified Compiler*](https://arxiv.org/pdf/2201.10280); fuzzing result: Yang et al., *Finding and Understanding Bugs in C Compilers* (PLDI 2011).
+- **The DAO (June 2016), reentrancy, ~3.6M ETH.** Gemini Cryptopedia, [*The DAO Hack*](https://www.gemini.com/cryptopedia/the-dao-hack-makerdao); Chainlink, [*Reentrancy Attacks and The DAO Hack*](https://blog.chain.link/reentrancy-attacks-and-the-dao-hack/).
+- **`batchOverflow` / BeautyChain (BEC), April 2018.** NVD, [CVE-2018-10299](https://nvd.nist.gov/vuln/detail/CVE-2018-10299).
+- **seL4, what the proofs assume (incl. side channels out of model scope).** [*What the Proofs Assume*](https://sel4.systems/Verification/assumptions.html).
+- **CompCert, the trusted computing base.** Monniaux & Boulmé, [*The Trusted Computing Base of the CompCert Verified Compiler*](https://arxiv.org/pdf/2201.10280); fuzzing result: Yang et al., *Finding and Understanding Bugs in C Compilers* (PLDI 2011).
 
 ---
 
@@ -739,7 +739,7 @@ People hear "exercise" and think gym membership, running plans, or complicated r
 
 **Aim for 7,000-10,000 steps a day.** The benefit plateaus at different levels depending on age. Roughly 6,000-8,000 for adults over 60, and 8,000-10,000 for younger adults. There is no need to obsess past that. The point is daily movement.
 
-**Lift weights three times a week.** Muscle is not just cosmetic — it is metabolically active tissue. It regulates blood sugar, produces anti-inflammatory signals, and improves how you feel and perform every day. Squats, deadlifts, pressing, rowing, and other compound movements done consistently capture most of the benefit.
+**Lift weights three times a week.** Muscle is not just cosmetic. It is metabolically active tissue. It regulates blood sugar, produces anti-inflammatory signals, and improves how you feel and perform every day. Squats, deadlifts, pressing, rowing, and other compound movements done consistently capture most of the benefit.
 
 **Train balance on purpose.** Good balance prevents injuries, improves athletic performance, and makes everything from hiking to playing sports safer. Five to ten minutes before a workout is enough. Single-leg stands, step-ups, hip stability work.
 
@@ -2460,13 +2460,13 @@ The SMT solver can fail or timeout on complex predicates. When it works, it's li
 
 Refinement types work well for predicates on values: $\{x : Int \mid x > 0\}$, bounds checks, non-nullity, arithmetic constraints. SMT solvers handle these automatically. But they hit walls.
 
-The first wall is type-level computation. You want `printf "%d + %d = %d"` to have type `Int -> Int -> Int -> String`. The format string determines the type. This isn't a predicate on a value—it's computing a type from a value. Refinement types can't express this.
+The first wall is type-level computation. You want `printf "%d + %d = %d"` to have type `Int -> Int -> Int -> String`. The format string determines the type. This isn't a predicate on a value. It's computing a type from a value. Refinement types can't express this.
 
 The second wall is state. Session types need types that change based on what operations you've performed. Refinement types constrain values but can't express "after calling `open()`, the handle is in state Open." For this you need dependent types or linear types.
 
-The third wall is induction. SMT solvers are decision procedures for specific theories—linear arithmetic, bit vectors, arrays. They don't do induction. Refinement types can say "this list has length > 0" but struggle with "this vector has length n + m." You can write $\{v : Vec \mid len(v) = len(a) + len(b)\}$, and for simple cases SMT solvers can verify it. But proving it across recursive calls—showing each step preserves the invariant—requires induction the solver can't do.
+The third wall is induction. SMT solvers are decision procedures for specific theories: linear arithmetic, bit vectors, arrays. They don't do induction. Refinement types can say "this list has length > 0" but struggle with "this vector has length n + m." You can write $\{v : Vec \mid len(v) = len(a) + len(b)\}$, and for simple cases SMT solvers can verify it. But proving it across recursive calls, showing each step preserves the invariant, requires induction the solver can't do.
 
-F* sits on the boundary—it has both refinement types (SMT-backed) and full dependent types (proof-backed). You start with refinements and escalate to manual proofs when the solver fails. This is a reasonable mental model: refinement types are dependent types where an automated prover handles the easy cases. If an SMT solver can verify your property in a few seconds, refinement types work. If you need type computation, state tracking, or induction, you've crossed into dependent type territory.
+F* sits on the boundary. It has both refinement types (SMT-backed) and full dependent types (proof-backed). You start with refinements and escalate to manual proofs when the solver fails. This is a reasonable mental model: refinement types are dependent types where an automated prover handles the easy cases. If an SMT solver can verify your property in a few seconds, refinement types work. If you need type computation, state tracking, or induction, you've crossed into dependent type territory.
 
 ---
 
@@ -3040,7 +3040,7 @@ This question matters for every generic type. You might expect `List<JsonRespons
 
 The intuition: if you can only *read* from a container (produce), then `List<JsonResponse>` can substitute for `List<HttpResponse>`. You asked for HTTP responses, I give you JSON responses, JSON responses are HTTP responses, everyone's happy. But if you can *write* to a container (consume), it's the reverse. A container that accepts any HTTP response can accept JSON responses. But a container that only accepts JSON responses can't substitute for one that accepts any HTTP response, because someone might try to put an XML response in it.
 
-Mutable containers are the problem case. You can both read and write. Neither subtyping direction is safe. Java's decision to make arrays covariant was a mistake we're still paying for—you can put an Integer into a Number[] that's actually a Double[] at runtime, and it explodes.
+Mutable containers are the problem case. You can both read and write. Neither subtyping direction is safe. Java's decision to make arrays covariant was a mistake we're still paying for. You can put an Integer into a Number[] that's actually a Double[] at runtime, and it explodes.
 
 ```typescript
 // TypeScript: variance annotations
@@ -3921,7 +3921,7 @@ One of crypto's prime advantages is that it [kills many of the middlemen and all
 
 Most of us are internet natives. We grew up on IRC, 4chan, Reddit, Hacker News, Twitter, Bitcoin, and Ethereum, and we also have roots in unstable countries. We are the Fremen of crypto, raised in a harsh environment. We know what chaotic societies feel like from the inside, and we know what it takes to build inside them. At the same time, we are builders who like working at the frontier of engineering and scientific change.
 
-Open source and decentralization are not just philosophical preferences for crypto — they are practical conditions for the ecosystem to work. Building in the open, helping other people onboard, and creating systems larger than the original project are part of how crypto survives long term. This can look irrational if you assume the only goal is short-term extraction. It is more legible if you assume the goal is to help a new financial and coordination layer persist.
+Open source and decentralization are not just philosophical preferences for crypto. They are practical conditions for the ecosystem to work. Building in the open, helping other people onboard, and creating systems larger than the original project are part of how crypto survives long term. This can look irrational if you assume the only goal is short-term extraction. It is more legible if you assume the goal is to help a new financial and coordination layer persist.
 
 Our main objective is to help these new internet highways get built in sustainable ways. Economic sustainability matters, but so do resilience, openness, and the ability to resist the usual drift toward centralization. Centralization is almost always easier in the short run. If pure money were the only objective, there would be simpler ways to make it. We treat money as a tool, not the final point.
 

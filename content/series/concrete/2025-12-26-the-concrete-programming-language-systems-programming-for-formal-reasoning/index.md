@@ -69,7 +69,7 @@ A function that manages a resource shows its cleanup in the source with `defer d
 
 A piece of low-level implementation trickery can be marked `trusted`, separating internal pointer-level unsafety from externally visible semantic authority.
 
-The result is not just "safer C" or "stricter Rust" — it is a language whose semantics are meant to be legible enough that the compiler can answer higher-level questions directly.
+The result is not just "safer C" or "stricter Rust." It is a language whose semantics are meant to be legible enough that the compiler can answer higher-level questions directly.
 
 That is why the later posts in this series focus on things like:
 
@@ -92,7 +92,7 @@ It is aimed at code where hidden behavior is expensive:
 - safety-critical components
 - systems code that may eventually need formal verification
 
-These are domains where "what can this function do?" is not a stylistic question but an audit question — sometimes a certification question.
+These are domains where "what can this function do?" is not a stylistic question but an audit question, sometimes a certification question.
 
 For those domains, I think a smaller and more explicit language is a better trade than a more ergonomic and more magical one.
 
