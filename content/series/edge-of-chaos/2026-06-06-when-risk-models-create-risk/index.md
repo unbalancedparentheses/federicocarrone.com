@@ -34,6 +34,10 @@ The inelastic-markets essay earlier in this series showed flows moving prices ag
 
 *The risk model sits inside the market. Its output changes behavior, and that behavior changes the market the model is trying to measure.*
 
+Run the loop directly. Raise leverage or shared-rule monoculture and the same first shock turns into a larger forced-selling cascade; lower liquidity and each sale hits the price harder. Cranking up monoculture is also the portfolio-insurance lesson from 1987: many balance sheets following the same sell-on-decline rule.
+
+{{ risk_feedback() }}
+
 This is the Millennium Bridge in market form. When the London bridge opened in 2000, pedestrians felt a tiny sideways sway and unconsciously adjusted their steps. Those synchronized steps amplified the sway, which synchronized the pedestrians further, which amplified it again. No one planned the movement. No outside shock had to keep pushing. The crowd and the bridge made the instability together.
 
 Markets do the same thing with balance sheets.

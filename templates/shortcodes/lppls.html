@@ -1,0 +1,18 @@
+<figure class="lppls-fig">
+  <div class="lppls-sim">
+    <noscript>This interactive simulation needs JavaScript enabled.</noscript>
+  </div>
+  <figcaption>Move the growth, feedback, wobble, and critical-time controls. The path bends upward faster than exponential growth, while the oscillations compress as the critical time approaches.</figcaption>
+</figure>
+<script defer src="{{ get_url(path='/js/lppls.js', cachebust=true) }}"></script>
+<style>
+.lppls-fig { margin: 2rem 0 3rem; text-align: center; }
+.lppls-fig :not(figcaption) { max-height: none; }
+.lppls-sim { display: flex; flex-direction: column; gap: .75rem; max-width: 560px; width: 100%; margin: 0 auto; }
+.lppls-canvas { width: 100%; height: auto; border-radius: 6px; border: 1px solid rgba(128,128,128,.35); background: #fff; }
+.lppls-controls { display: flex; flex-direction: column; gap: .65rem; font-size: .85rem; }
+.lppls-row { display: flex; flex-direction: column; gap: .15rem; text-align: left; }
+.lppls-row input[type=range] { width: 100%; }
+.lppls-label { opacity: .85; font-variant-numeric: tabular-nums; }
+.lppls-fig figcaption { font-size: .85rem; opacity: .8; margin-top: 1rem; max-width: 620px; margin-left: auto; margin-right: auto; }
+</style>

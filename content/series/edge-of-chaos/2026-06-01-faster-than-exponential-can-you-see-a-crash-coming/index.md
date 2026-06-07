@@ -50,6 +50,10 @@ Here is where Sornette goes past everyone else. He argues that the climb toward 
 
 The technical name is a log-periodic power law, and the intuition behind the wobble is that the herding has a kind of rhythm, a discrete echo that gets compressed in time as the system tightens toward its critical point. You do not need the machinery. The claim is simply that a forming bubble has both an accelerating trend and an accelerating wobble, and that fitting both at once pins down the critical time better than the trend alone. Sornette built an entire research program around this, the Financial Crisis Observatory at ETH Zurich, dedicated to fitting these shapes to live markets and logging the forecasts in advance.
 
+Move the shape yourself. More feedback bends the path harder; more wobble makes the clock more visible; moving the critical time shifts the wall. The point is to see the geometry, not to pretend the date is cleanly measurable from real data.
+
+{{ lppls() }}
+
 ## III. Dragon kings and black swans
 
 This is a direct quarrel with Taleb, and Sornette picked it on purpose.

@@ -52,6 +52,10 @@ Sornette's critical time is estimated by fitting a shape to a price run. Bouchau
 
 There is a worthy opponent here, and it is not Sornette. It is Paul Embrechts, the dean of extreme value theory, whose whole discipline is the rigorous estimation of tails: fit the right curve to the exceedances, estimate the tail index, extrapolate past your largest data point in a principled way. To Embrechts, the tail is hard but tractable, and Taleb's pessimism throws away a working toolkit. Taleb's reply is that extreme value theory relocates the problem rather than solving it: now you must estimate the tail index from the few points in the tail, and that estimate is itself unstable and threshold-dependent, which is the errors-on-errors problem wearing a lab coat. That argument is unresolved, and probably unresolvable, because settling it would take exactly the abundant tail data whose absence is the whole point.
 
+Drag the threshold in the toy below. The Hill estimate uses fewer points as it moves deeper into the tail, and the same sample can wander across very different risk worlds. The estimator is doing exactly what it is supposed to do; the data are what refuse to sit still.
+
+{{ tail_estimator() }}
+
 Long-Term Capital Management is the monument to all this. The fund was run by some of the most capable people in the field, including Myron Scholes and Robert Merton, who had just shared the 1997 Nobel for the mathematics of options. Its models were calibrated on years of data in which the trades it favored had reliably converged. In 1998, after Russia defaulted on its debt, they stopped converging all at once. The fund lost more than half its capital in a matter of weeks, and the Federal Reserve had to organize a 3.6 billion dollar rescue by fourteen banks to keep the unwinding from dragging the system down with it. The models were not sloppy. They were fit to a past that did not contain the event that killed them, which is the preasymptotic trap with a body count.
 
 ## IV. So what do you actually do

@@ -66,6 +66,8 @@ This is the piece the last essay was missing. The magnet model needed someone to
 
 Put those together and the pile drives itself to the critical slope and stays there. Push it too hard and avalanches carry off the excess; let it slacken and the drip builds it back up. The system falls toward the critical state from wherever it starts.
 
+It is worth connecting this to the attractor picture from the last essay. There the critical point was a knife-edge someone had to tune the dial to by hand, the unstable border between two stable moods. Self-organized criticality turns that border into a destination. The slow drive, the threshold, and the leakage make the critical state itself an attractor of the pile's dynamics, and every avalanche is the restoring nudge that carries the pile back to the edge after it slips over. Nothing has to balance the market on the edge by luck or by a careful hand. The loading and the cascades pull it there and keep it there.
+
 One word is worth being exact about. An idealized, infinitely large pile would sit exactly at the critical slope. A real one, finite and constantly disturbed, hovers just below it, tipping over and settling back. That gap is not vagueness in the theory, it is the difference between the clean critical point of an equation and the restless, driven version a market actually lives in. Either way the moral holds, and it answers the question we opened with: nobody tunes the market to the edge, because a market that keeps loading risk and shedding it in cascades tunes itself there.
 
 ## V. The same fingerprint everywhere

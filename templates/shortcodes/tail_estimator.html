@@ -1,0 +1,20 @@
+<figure class="tail-estimator-fig">
+  <div class="tail-estimator-sim">
+    <noscript>This interactive simulation needs JavaScript enabled.</noscript>
+  </div>
+  <figcaption>Move the threshold and watch the Hill tail-index estimate jump. The farther into the tail you go, the fewer observations remain; the estimate gets more relevant and less stable at the same time.</figcaption>
+</figure>
+<script defer src="{{ get_url(path='/js/tail-estimator.js', cachebust=true) }}"></script>
+<style>
+.tail-estimator-fig { margin: 2rem 0 3rem; text-align: center; }
+.tail-estimator-fig :not(figcaption) { max-height: none; }
+.tail-estimator-sim { display: flex; flex-direction: column; gap: .75rem; max-width: 560px; width: 100%; margin: 0 auto; }
+.tail-estimator-canvas { width: 100%; height: auto; border-radius: 6px; border: 1px solid rgba(128,128,128,.35); background: #fff; }
+.tail-estimator-controls { display: flex; flex-direction: column; gap: .65rem; font-size: .85rem; }
+.tail-estimator-row { display: flex; flex-direction: column; gap: .15rem; text-align: left; }
+.tail-estimator-row input[type=range] { width: 100%; }
+.tail-estimator-label { opacity: .85; font-variant-numeric: tabular-nums; }
+.tail-estimator-bar { display: flex; justify-content: center; }
+.tail-estimator-bar button { font: inherit; padding: .25rem .75rem; border: 1px solid rgba(112,101,89,.45); border-radius: 5px; background: rgba(247,243,236,.9); color: inherit; cursor: pointer; }
+.tail-estimator-fig figcaption { font-size: .85rem; opacity: .8; margin-top: 1rem; max-width: 620px; margin-left: auto; margin-right: auto; }
+</style>

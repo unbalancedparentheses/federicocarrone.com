@@ -1,0 +1,18 @@
+<figure class="risk-feedback-fig">
+  <div class="risk-feedback-sim">
+    <noscript>This interactive simulation needs JavaScript enabled.</noscript>
+  </div>
+  <figcaption>A small price shock raises measured risk. If many balance sheets follow the same rule, forced selling pushes the price down, which raises measured risk again.</figcaption>
+</figure>
+<script defer src="{{ get_url(path='/js/risk-feedback.js', cachebust=true) }}"></script>
+<style>
+.risk-feedback-fig { margin: 2rem 0 3rem; text-align: center; }
+.risk-feedback-fig :not(figcaption) { max-height: none; }
+.risk-feedback-sim { display: flex; flex-direction: column; gap: .75rem; max-width: 560px; width: 100%; margin: 0 auto; }
+.risk-feedback-canvas { width: 100%; height: auto; border-radius: 6px; border: 1px solid rgba(128,128,128,.35); background: #fff; }
+.risk-feedback-controls { display: flex; flex-direction: column; gap: .65rem; font-size: .85rem; }
+.risk-feedback-row { display: flex; flex-direction: column; gap: .15rem; text-align: left; }
+.risk-feedback-row input[type=range] { width: 100%; }
+.risk-feedback-label { opacity: .85; font-variant-numeric: tabular-nums; }
+.risk-feedback-fig figcaption { font-size: .85rem; opacity: .8; margin-top: 1rem; max-width: 620px; margin-left: auto; margin-right: auto; }
+</style>

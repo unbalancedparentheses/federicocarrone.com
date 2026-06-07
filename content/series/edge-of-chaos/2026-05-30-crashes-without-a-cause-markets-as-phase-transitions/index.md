@@ -118,7 +118,7 @@ On the right, strong herding, the curve folds back on itself. Over a whole range
 
 ## VI. Why regimes jump instead of slide
 
-That fold has a famous side effect. Where the market sits depends on today's news and on the path it took to get there. Physicists call this hysteresis. You already know it from a light switch: it clicks on and off at slightly different pressures, so it tends to stay where it is until you push hard enough.
+That fold has a famous side effect. Where the market sits depends on today's news and on the path it took to get there. Physicists call this hysteresis: where you end up depends on the path you took, not just on today's news. You already know it from a light switch: it clicks on and off at slightly different pressures, so it tends to stay where it is until you push hard enough.
 
 ![A loop. As news improves, the market climbs a lower path and then jumps up sharply. As news worsens, it follows an upper path and then drops sharply. The rising and falling paths do not coincide, enclosing a loop, and both transitions are sudden vertical jumps.](/images/charts/ising-2-hysteresis.png)
 

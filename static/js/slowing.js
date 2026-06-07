@@ -72,13 +72,13 @@
       ctx.beginPath();
       for (var i = 0; i < xs.length; i++) {
         var x = 30 + i / (xs.length - 1) * 500;
-        var y = 130 - xs[i] * 210;
+        var y = Math.max(8, Math.min(252, 130 - xs[i] * 80));
         if (i === 0) ctx.moveTo(x, y);
         else ctx.lineTo(x, y);
       }
       ctx.stroke();
 
-      var cx = 90, base = 232, width = 150, depth = 65 * (1 - rho) + 7;
+      var cx = 90, base = 232, depth = 65 * (1 - rho) + 7;
       ctx.strokeStyle = "#af2a2b";
       ctx.lineWidth = 2;
       ctx.beginPath();
