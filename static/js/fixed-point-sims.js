@@ -646,6 +646,122 @@
     draw();
   }
 
+  function buildBranchingCriticality(mount) {
+    var c = canvas("Branching process activity below, at, and above critical branching ratio", 360);
+    mount.appendChild(c);
+    var ct = controls(mount);
+    var srow = row(ct, "sigma", 0.55, 1.35, 0.01, 1.00, draw);
+    var bar = buttonBar(ct);
+    var playing = false;
+    button(bar, "Play ratio", function () {
+      playing = !playing;
+      this.textContent = playing ? "Pause" : "Play ratio";
+      if (playing) tick();
+    });
+    button(bar, "Reset", function () {
+      playing = false; srow.input.value = "1.00"; draw();
+    });
+    var ctx = context(c);
+    function wave(sigma, start) {
+      var arr = [start], z = start;
+      for (var t = 1; t <= 42; t++) {
+        var noise = 0.84 + 0.28 * Math.sin(t * 1.7 + start) + 0.10 * Math.cos(t * 0.41 + sigma * 9);
+        z = Math.max(0.02, z * sigma * noise);
+        if (sigma > 1.08) z = Math.min(80, z);
+        arr.push(z);
+      }
+      return arr;
+    }
+    function draw() {
+      var sigma = parseFloat(srow.input.value);
+      srow.label.textContent = "branching ratio sigma = " + sigma.toFixed(2);
+      clear(ctx, c);
+      var ox = 58, oy = 300, w = 570, h = 238;
+      axes(ctx, ox, oy - h, w, h, "time", "activity");
+      var starts = [1.1, 1.6, 2.3, 3.1, 4.4];
+      var colors = ["rgba(185,70,66,.32)", "rgba(63,111,125,.38)", "rgba(103,127,82,.38)", "rgba(185,70,66,.48)", "rgba(52,49,46,.35)"];
+      for (var s = 0; s < starts.length; s++) {
+        var arr = wave(sigma, starts[s]);
+        var max = sigma > 1.08 ? 80 : 16;
+        var pts = [];
+        for (var i = 0; i < arr.length; i++) pts.push([ox + i / 42 * w, oy - Math.min(max, arr[i]) / max * h]);
+        line(ctx, pts, colors[s], 2);
+      }
+      var state = sigma < 0.94 ? "subcritical: shocks die" : (sigma > 1.06 ? "supercritical: runaway risk" : "critical edge: broad avalanches");
+      label(ctx, state, 70, 42, sigma < 0.94 ? blue : (sigma > 1.06 ? red : green));
+      label(ctx, "sigma < 1 dies, sigma > 1 explodes, sigma = 1 propagates", 70, 326, muted);
+    }
+    function tick() {
+      if (!playing) return;
+      var v = parseFloat(srow.input.value) + 0.006;
+      if (v > 1.35) v = 0.55;
+      srow.input.value = v.toFixed(2);
+      draw();
+      requestAnimationFrame(tick);
+    }
+    draw();
+  }
+
+  function buildMarketReflexivity(mount) {
+    var c = canvas("Reflexive price and belief feedback with stable and unstable regimes", 360);
+    mount.appendChild(c);
+    var ct = controls(mount);
+    var frow = row(ct, "feedback", 0.15, 1.25, 0.01, 0.62, draw);
+    var bar = buttonBar(ct);
+    var playing = false;
+    button(bar, "Play feedback", function () {
+      playing = !playing;
+      this.textContent = playing ? "Pause" : "Play feedback";
+      if (playing) tick();
+    });
+    button(bar, "Reset", function () {
+      playing = false; frow.input.value = "0.62"; draw();
+    });
+    var ctx = context(c);
+    function simulate(g) {
+      var p = 0.18, b = -0.12, prices = [], beliefs = [];
+      for (var t = 0; t <= 92; t++) {
+        prices.push(p); beliefs.push(b);
+        var shock = t === 10 ? 0.18 : 0;
+        var pn = 0.72 * p + g * b + shock;
+        var bn = 0.68 * b + g * pn;
+        p = Math.max(-1.3, Math.min(1.3, pn));
+        b = Math.max(-1.3, Math.min(1.3, bn));
+      }
+      return { p: prices, b: beliefs };
+    }
+    function draw() {
+      var g = parseFloat(frow.input.value);
+      frow.label.textContent = "reflexive feedback = " + g.toFixed(2);
+      clear(ctx, c);
+      var ox = 58, oy = 298, w = 570, h = 230;
+      axes(ctx, ox, oy - h, w, h, "time", "deviation");
+      var sim = simulate(g);
+      function pts(arr) {
+        var out = [];
+        for (var i = 0; i < arr.length; i++) out.push([ox + i / (arr.length - 1) * w, oy - (arr[i] + 1.3) / 2.6 * h]);
+        return out;
+      }
+      var zero = oy - (0 + 1.3) / 2.6 * h;
+      ctx.setLineDash([5, 5]); line(ctx, [[ox, zero], [ox + w, zero]], muted, 1.2); ctx.setLineDash([]);
+      line(ctx, pts(sim.p), red, 2.7);
+      line(ctx, pts(sim.b), blue, 2.7);
+      label(ctx, "price", 512, 54, red);
+      label(ctx, "belief", 512, 78, blue);
+      var state = g < 0.62 ? "damped" : (g < 0.88 ? "near critical" : "reflexive amplification");
+      label(ctx, state + ": beliefs and prices update each other", 70, 42, g < 0.62 ? blue : (g < 0.88 ? green : red));
+    }
+    function tick() {
+      if (!playing) return;
+      var v = parseFloat(frow.input.value) + 0.006;
+      if (v > 1.25) v = 0.15;
+      frow.input.value = v.toFixed(2);
+      draw();
+      requestAnimationFrame(tick);
+    }
+    draw();
+  }
+
   var builders = {
     contraction: buildContraction,
     stability: buildStability,
@@ -659,7 +775,9 @@
     ergodicity: buildErgodicity,
     "small-divisors": buildSmallDivisors,
     diagonal: buildDiagonal,
-    recursive: buildRecursive
+    recursive: buildRecursive,
+    "branching-criticality": buildBranchingCriticality,
+    "market-reflexivity": buildMarketReflexivity
   };
 
   function initOne(mount) {

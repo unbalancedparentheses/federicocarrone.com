@@ -11,9 +11,9 @@ keywords = ["markets", "reflexivity", "criticality", "power laws", "ergodicity",
 author = "Federico Carrone"
 pinned = false
 math = true
-header_image = "/images/photos/nyse-trading-floor.webp"
-header_image_caption = "The New York Stock Exchange trading floor. Photo: Thomas Hawk, CC BY-NC 2.0."
-header_image_alt = "A crowded stock exchange trading floor with screens, desks, and traders"
+header_image = "/images/paintings/money-changer.webp"
+header_image_caption = "<em>The Money Changer and His Wife</em>, Quentin Matsys, 1514. Louvre, Paris."
+header_image_alt = "A money changer weighs coins at a table while a woman turns from a book beside him"
 +++
 
 Markets are the cleanest laboratory for self-referential criticality.
@@ -84,6 +84,10 @@ A non-reflexive model would treat beliefs as external or fixed. A reflexive mode
 $$p^\star=F(p^\star,b^\star),\qquad b^\star=G(b^\star,p^\star).$$
 
 Stability is then a Jacobian question. Linearize the two-dimensional map around $(p^\star,b^\star)$. If the eigenvalues stay inside the unit circle, perturbations decay. If an eigenvalue crosses the unit circle, the market can move into oscillation, trend amplification, or regime change. This is the same local-stability logic as the logistic map, but the state now includes beliefs about the state.
+
+### Simulation: Reflexive Feedback
+
+{{ fixed_point_sim(name="market-reflexivity", caption="Increase reflexive feedback. Weak feedback damps price-belief deviations; strong feedback turns small shocks into persistent swings.") }}
 
 ## Scale-Free Statistics
 
@@ -199,11 +203,118 @@ Markets reach criticality through reflexivity, leverage, imitation, constraints,
 
 In both cases, the system is not a passive object described from outside. It is a system whose internal dynamics help determine the object being described. That is why the fixed-point ladder matters. Engine A drives systems onto attractors. Engine B makes self-description unavoidable once a system can represent enough of itself. Where both engines run together, the result is a system that survives in basins, adapts near criticality, produces power-law statistics, and changes regimes hysteretically.
 
-## Further Reading
+## The Same Skeleton
+
+The domains are different, but the pattern repeats:
+
+1. choose a space,
+2. choose a transformation,
+3. apply it repeatedly or let it act on itself,
+4. find what remains invariant,
+5. study whether that invariant object is stable.
+
+| Domain | Space | Transformation | Fixed or invariant object | What can go wrong |
+| --- | --- | --- | --- | --- |
+| Banach contraction | Metric space | $x\mapsto f(x)$ | Unique fixed point $x^\star$ | No completeness, no contraction, multiple limits |
+| Attractors | State space | Time evolution | Point, cycle, or strange attractor | Basin boundaries, unstable fixed points |
+| Logistic map | Interval $[0,1]$ | $x\mapsto rx(1-x)$ | Stable fixed point, then periodic orbit | Bifurcation and loss of stability |
+| Feigenbaum universality | Space of maps | Renormalization $\mathcal{R}$ | Fixed function $\mathcal{R}(g)=g$ | Accumulation of bifurcations into chaos |
+| Strange attractors | Phase space | Stretch and fold | Fractal invariant set | Sensitive dependence on initial conditions |
+| Power laws | Distributions | Rescaling $x\mapsto \lambda x$ | Scale-invariant tail $x^{-\alpha}$ | Infinite variance or infinite mean |
+| Ergodicity economics | Wealth paths | Multiplication through time | Time-average growth rate | Ensemble average differs from lived trajectory |
+| KAM theory | Phase space tori | Perturbed Hamiltonian flow | Surviving quasi-periodic torus | Resonance, small denominators |
+| Gödel/Turing | Syntax encoded as numbers | Diagonal self-application | Self-referential sentence or program | Incompleteness, undecidability |
+| Recursive types | Category of types | Functor $F$ | $\mu F$ or $\nu F$ | Nontermination, infinite unfolding |
+| Lawvere | Category with representation | Abstract diagonal | Fixed point of every endomap | Paradox when self-reference is too strong |
+| Life | Organism state plus genome | Dissipative dynamics plus self-reproduction | Double fixed point: attractor plus quine-like reproductive loop | Death, loss of canalization, runaway instability |
+| Markets | Prices plus strategy ecosystem | Reflexive coarse-graining | Critical or Nash-like fixed point of beliefs, strategies, and prices | Crashes, hysteresis, forced liquidation, ruin |
+
+The table is the series in compressed form. The details matter, but the high-level move is stable: a rule acts on a space, and some object becomes special because the rule cannot move past it. Sometimes the object is stable and useful. Sometimes it is unstable and dangerous. Sometimes it is impossible, and that impossibility becomes a theorem.
+
+## The Whole Ladder
+
+If I compress the whole series into one sentence:
+
+**Repeated transformations create fixed points. Fixed points become attractors. Attractors change under parameters. Those changes can create chaos. Chaos can leave fractal invariant sets. Fractal or renormalized invariance can create power laws. Power laws can make time averages diverge from ensemble averages. Arithmetic governs recurrence and resonance. Once arithmetic can encode syntax, self-reference produces a second fixed-point engine in logic, computation, and category theory. Biology and markets are where the two engines meet: systems that survive in attractor basins while carrying internal descriptions that help reproduce or price the system itself.**
+
+That is the ladder.
+
+Everything else, Feigenbaum, KAM, Gödel, Turing, Zipf, Mandelbrot, Lawvere, Waddington, Kauffman, Soros, Mantegna, Stanley, Kelly, is a different place where the same skeleton becomes visible.
+
+## References And Further Reading
+
+This series is a guided synthesis, not a replacement for the original sources. The references below are the places I would send someone who wants to make each rung precise.
+
+For dynamical systems and chaos:
+
+1. Steven Strogatz, *Nonlinear Dynamics and Chaos*. The best first book for fixed points, stability, bifurcations, and the logistic map.
+2. Robert May, "Simple mathematical models with very complicated dynamics" (1976). The classic short paper that made the logistic map famous outside pure dynamics.
+3. Mitchell Feigenbaum, "Quantitative universality for a class of nonlinear transformations" (1978). The period-doubling universality paper.
+4. Robert Devaney, *An Introduction to Chaotic Dynamical Systems*. A more mathematical route into chaos, symbolic dynamics, and fractals.
+5. Tien-Yien Li and James Yorke, "Period three implies chaos" (1975). The famous theorem behind the slogan.
+6. Stephen Smale, "Differentiable dynamical systems" (1967). A foundational paper for modern dynamical systems.
+7. Heinz-Otto Peitgen and Peter Richter, *The Beauty of Fractals*. A good route into Newton fractals and visual complex dynamics.
+
+For fractals, scaling, and power laws:
+
+1. Benoit Mandelbrot, *The Fractal Geometry of Nature*. The source for the modern fractal worldview.
+2. Per Bak, Chao Tang, and Kurt Wiesenfeld, "Self-organized criticality" (1987). The sandpile paper behind many later power-law stories.
+3. Mark Newman, "Power laws, Pareto distributions and Zipf's law" (2005). A clear survey of where power laws appear and how to reason about them.
+4. Aaron Clauset, Cosma Shalizi, and Mark Newman, "Power-law distributions in empirical data" (2009). Important because it explains how easy it is to fool yourself when fitting power laws.
+5. Kenneth Wilson, "The renormalization group and critical phenomena" (1983 Nobel lecture). The clean conceptual source for renormalization and critical exponents.
+6. Herbert Simon, "On a class of skew distribution functions" (1955). The Yule-Simon preferential-attachment mechanism.
+7. Albert-Laszlo Barabasi and Reka Albert, "Emergence of scaling in random networks" (1999). The modern network version of rich-get-richer scaling.
+
+For ergodicity and multiplicative dynamics:
+
+1. Ole Peters, "The ergodicity problem in economics" (2019). The cleanest entry point into the time-average versus ensemble-average distinction.
+2. Nassim Nicholas Taleb, *The Black Swan* and *Statistical Consequences of Fat Tails*. Useful for the Extremistan intuition and for the dangers of thin-tailed thinking.
+3. John Kelly, "A new interpretation of information rate" (1956). The original Kelly criterion paper, where logarithmic growth becomes operational.
+4. George Birkhoff, "Proof of the ergodic theorem" (1931). The theorem behind time averages equaling space averages.
+5. Lasota and Mackey, *Chaos, Fractals, and Noise*. A useful source for invariant densities and Perron-Frobenius operators.
+
+For number theory inside dynamics:
+
+1. Vladimir Arnold, *Mathematical Methods of Classical Mechanics*. The canonical route into Hamiltonian mechanics and action-angle variables.
+2. Jurgen Moser, *Stable and Random Motions in Dynamical Systems*. A classic treatment of KAM ideas.
+3. Hendrik Broer and Floris Takens, *Dynamical Systems and Chaos*. Useful for connecting invariant tori, bifurcations, and resonance.
+
+For logic, computation, and self-reference:
+
+1. Kurt Gödel, "On formally undecidable propositions of Principia Mathematica and related systems" (1931). The incompleteness paper.
+2. Alan Turing, "On computable numbers, with an application to the Entscheidungsproblem" (1936). The halting problem and the modern idea of computation.
+3. Douglas Hofstadter, *Gödel, Escher, Bach*. Not the most formal source, but still one of the best ways to feel why self-reference matters.
+4. Raymond Smullyan, *Gödel's Incompleteness Theorems*. A gentler logical path into diagonalization.
+5. Haskell Curry and Robert Feys, *Combinatory Logic*. A classical source for fixed-point combinators.
+6. Henk Barendregt, *The Lambda Calculus*. The standard reference for lambda calculus and the Y combinator.
+
+For category theory and fixed points:
+
+1. F. William Lawvere, "Diagonal arguments and cartesian closed categories" (1969). The categorical abstraction of diagonalization.
+2. Joachim Lambek, "A fixpoint theorem for complete categories" (1968). The source of the algebraic view of recursive types.
+3. Steve Awodey, *Category Theory*. A clean modern introduction.
+4. Benjamin Pierce, *Basic Category Theory for Computer Scientists*. Short, practical, and good for programmers.
+5. Bart Jacobs, *Introduction to Coalgebra*. A route from coalgebras to state-based systems and infinite behavior.
+6. Alfred Tarski, "A lattice-theoretical fixpoint theorem and its applications" (1955). The order-theoretic fixed-point theorem behind many least/greatest fixed-point constructions.
+7. Stephen Kleene, *Introduction to Metamathematics*. A classical source for computability and iterative least fixed points.
+8. L. E. J. Brouwer, "Uber Abbildung von Mannigfaltigkeiten" (1911), and Shizuo Kakutani, "A generalization of Brouwer's fixed point theorem" (1941). The topological and set-valued fixed-point theorems behind equilibrium arguments.
+
+For biology, criticality, and self-reproduction:
+
+1. C. H. Waddington, *The Strategy of the Genes*. The source of the developmental landscape metaphor.
+2. Stuart Kauffman, *The Origins of Order*. Attractors, Boolean networks, autocatalysis, and self-organization in biology.
+3. John Beggs and Dietmar Plenz, "Neuronal avalanches in neocortical circuits" (2003). The neural criticality reference.
+4. William Bialek et al., "Statistical mechanics for natural flocks of birds" (2012). Scale-free correlations in collective behavior.
+5. Christopher Langton, "Computation at the edge of chaos" (1990). The cellular-automata version of critical computation.
+6. John von Neumann, *Theory of Self-Reproducing Automata*. The computational ancestor of the genome-as-description story.
+
+For markets, reflexivity, and financial criticality:
 
 1. George Soros, *The Alchemy of Finance*. The canonical reflexivity text.
 2. Rosario Mantegna and H. Eugene Stanley, "Scaling behaviour in the dynamics of an economic index" (1995). The early empirical scaling paper for market returns.
 3. Rama Cont and Jean-Philippe Bouchaud, "Herd behavior and aggregate fluctuations in financial markets" (2000). A clean route from imitation to fat tails.
 4. Jean-Philippe Bouchaud, "Crises and collective socio-economic phenomena" (2013). Markets as collective critical systems.
 5. John Maynard Keynes, *The General Theory of Employment, Interest and Money*, chapter 12. The beauty-contest passage.
-6. Ole Peters and Alexander Adamou, "The ergodicity solution of the cooperation puzzle" (2022). A modern entry into ergodicity economics.
+6. Xavier Gabaix et al., "Institutional investors and stock market volatility" (2006), and Xavier Gabaix and Ralph Koijen, "In search of the origins of financial fluctuations" (2021). The large-flow and inelastic-market view.
+7. Didier Sornette, *Why Stock Markets Crash*. The log-periodic and critical-phenomena route into crashes.
+8. Ole Peters and Alexander Adamou, "The ergodicity solution of the cooperation puzzle" (2022). A modern entry into ergodicity economics.

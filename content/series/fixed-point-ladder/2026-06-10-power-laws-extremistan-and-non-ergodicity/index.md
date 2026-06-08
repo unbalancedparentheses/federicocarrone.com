@@ -11,9 +11,9 @@ keywords = ["power laws", "fat tails", "Extremistan", "non-ergodicity", "Kelly",
 author = "Federico Carrone"
 pinned = false
 math = true
-header_image = "/images/photos/hurricane-from-space.webp"
-header_image_caption = "A hurricane seen from space. NASA image, public domain."
-header_image_alt = "A vast spiral hurricane system seen from orbit"
+header_image = "/images/paintings/turner-snow-storm.webp"
+header_image_caption = "<em>Snow Storm: Steam-Boat off a Harbour's Mouth</em>, J. M. W. Turner, 1842. Tate, London."
+header_image_alt = "A storm scene with a ship caught in a vortex of waves, wind, and snow"
 +++
 
 The previous essay ended with fractals: objects whose structure survives repeated zooming. This essay turns that geometric statement into a statistical one.
@@ -186,6 +186,14 @@ If that sentence feels too compressed, read it this way: when zooming out leaves
 The canonical physics example is Wilson's renormalization group for second-order phase transitions. Near a critical point, a magnet, fluid, or lattice model can look statistically similar after coarse-graining. Details of the microscopic system wash out; critical exponents remain. This is the same kind of universality that Feigenbaum found in period doubling, now appearing in equilibrium statistical physics.
 
 Self-organized criticality is another route. In Bak, Tang, and Wiesenfeld's sandpile model, grains are added slowly until the system organizes itself near a critical state. Avalanches of many sizes appear. The point is not that every power law comes from a sandpile, but that repeated local rules can create scale-free statistics without an external planner tuning the system by hand.
+
+Preferential attachment is a third route, and it is probably the one readers meet most often. If new links, people, capital, or attention attach preferentially to nodes that already have many links, people, capital, or attention, then the large get larger faster. This is the Yule-Simon or rich-get-richer mechanism. It appears in city sizes, word frequencies, citation networks, wealth distributions, internet links, and firm sizes.
+
+The toy rule is simple. If node $i$ has size $k_i$, then the probability that the next unit attaches to it is proportional to $k_i$:
+
+$$P(i)=\frac{k_i}{\sum_j k_j}.$$
+
+That one reinforcement rule can create a heavy-tailed distribution without invoking fractal geometry or a sandpile. The connection to the ladder is still the same: a repeated local transformation changes the distribution, and the long-run distribution approaches a scale-free fixed shape.
 
 There is also a direct probability version of renormalization: the central limit theorem.
 

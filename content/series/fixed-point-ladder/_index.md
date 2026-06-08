@@ -19,7 +19,7 @@ This series follows that one structure through several mathematical worlds. The 
 It runs in six essays:
 
 1. **Fixed Points and Attractors.** Repeated rules, Banach contractions, fixed-point families, Newton iteration, attractors, basins, bifurcations, cobweb diagrams, and the logistic map.
-2. **Chaos, Fractals, and Renormalization.** Period-doubling, Feigenbaum universality, strange attractors, fractal geometry, iterated function systems, and invariant measures.
+2. **Chaos, Fractals, and Renormalization.** Period-doubling, Feigenbaum universality, strange attractors, fractal geometry, iterated function systems, and renormalization fixed points.
 3. **Power Laws, Extremistan, and Non-Ergodicity.** Scale invariance, fat tails, unstable averages, CLT and Lévy-stable fixed points, self-organized criticality, Kelly, and time averages.
 4. **Number Theory, Logic, and the Self-Reference Engine.** KAM, Diophantine approximation, arithmetic as the hinge, Gödel, Turing, quines, the Y combinator, Lawvere, and recursive types.
 5. **Life as a Double Fixed Point.** Homeostasis, development, evolution, DNA, self-reproduction, and why biology sits where dynamical attractors meet self-description.

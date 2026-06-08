@@ -151,6 +151,8 @@ There are other families:
 
 These theorems differ in what kind of structure they require: metric contraction, topology, convexity, or order. But they all answer the same question: when is a rule forced to leave something unchanged?
 
+The order-theoretic case returns later as the notation $\mu F$: the least fixed point of a functor or type constructor. In programming-language semantics, a recursive datatype is built by iterating from the empty approximation upward, exactly the Kleene picture in a different category.
+
 One familiar application is PageRank. A web-surfer distribution is repeatedly multiplied by a transition matrix. The ranking is the stationary vector:
 
 $$\pi=\pi P.$$
@@ -318,7 +320,7 @@ The logistic map is the canonical classroom example:
 
 $$x_{n+1}=r x_n(1-x_n).$$
 
-It is worth slowing down here because the logistic map is not just an example. It is the miniature version of the entire article.
+It is worth slowing down here because the logistic map is not just an example. It is the miniature version of the whole series.
 
 The variable $x_n$ is usually interpreted as a normalized population at time $n$, so $0\leq x_n\leq 1$. The parameter $r$ is the growth rate. The term $rx_n$ says the population grows proportionally to its current size. The term $(1-x_n)$ says growth is limited by crowding. When $x_n$ is small, $1-x_n$ is close to $1$, so growth is easy. When $x_n$ is close to $1$, $1-x_n$ is close to $0$, so growth is suppressed.
 

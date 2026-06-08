@@ -132,6 +132,10 @@ $$\sigma=\mathbb{E}[X_i].$$
 
 If $\sigma<1$, activity dies out. If $\sigma>1$, activity can blow up. At $\sigma=1$, avalanche sizes follow a power law in the ideal model. This is the simplest mathematical reason critical neural dynamics are interesting: criticality maximizes propagation without immediate runaway.
 
+### Simulation: Branching Criticality
+
+{{ fixed_point_sim(name="branching-criticality", caption="Move the branching ratio. Below one, activity dies; above one, it runs away; near one, avalanches span many scales.") }}
+
 Gene-regulatory systems give a second example. Kauffman's Boolean-network models have a simple control knob: how many other genes each gene depends on. Too few dependencies and the system freezes. Too many and perturbations spread chaotically. Around the critical regime, often summarized in the toy model as connectivity near $K\approx 2$, the network can remain structured while still adapting.
 
 Collective behavior gives a third example. Bialek and collaborators argued that starling flocks sit near a ferromagnetic-style critical point: directional correlations can extend across the whole flock instead of dying at a fixed distance. The flock is not merely a crowd of independent birds. It behaves like a correlated system whose correlation length scales with system size.
