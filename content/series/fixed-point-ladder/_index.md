@@ -1,0 +1,28 @@
++++
+title = "The Fixed Point Ladder"
+sort_by = "date"
+template = "series-overview.html"
+page_template = "series-episode.html"
+generate_feeds = true
+weight = 6
+draft = true
+insert_anchor_links = "left"
+description = "A six-part series on repeated rules, fixed points, attractors, chaos, fractals, power laws, non-ergodicity, number theory, self-reference, life, and markets."
+[extra]
+complete = false
++++
+
+Start with a rule and apply it again. Sometimes the rule settles. Sometimes it cycles. Sometimes it folds the state space until chaos appears. Sometimes the invariant object is no longer a point but a set, a probability law, a type, a program, a proof, a lineage, or a market regime.
+
+This series follows that one structure through several mathematical worlds. The aim is not to say that everything is secretly the same object. It is to show that two engines keep reappearing: repeated dynamics, where a rule is applied again and again, and representational closure, where a system becomes rich enough to act on descriptions of itself.
+
+It runs in six essays:
+
+1. **Fixed Points and Attractors.** Repeated rules, Banach contractions, fixed-point families, Newton iteration, attractors, basins, bifurcations, cobweb diagrams, and the logistic map.
+2. **Chaos, Fractals, and Renormalization.** Period-doubling, Feigenbaum universality, strange attractors, fractal geometry, iterated function systems, and invariant measures.
+3. **Power Laws, Extremistan, and Non-Ergodicity.** Scale invariance, fat tails, unstable averages, CLT and Lévy-stable fixed points, self-organized criticality, Kelly, and time averages.
+4. **Number Theory, Logic, and the Self-Reference Engine.** KAM, Diophantine approximation, arithmetic as the hinge, Gödel, Turing, quines, the Y combinator, Lawvere, and recursive types.
+5. **Life as a Double Fixed Point.** Homeostasis, development, evolution, DNA, self-reproduction, and why biology sits where dynamical attractors meet self-description.
+6. **Markets as Critical Fixed Points.** Reflexivity, strategy ecosystems, scale-free return statistics, non-ergodicity, hysteresis, and crises as regime changes.
+
+The payoff is practical but not simple: systems that act on themselves rarely behave like independent averages. They organize around invariant structures, and those structures determine what can be predicted, what can survive, and what can break.

@@ -1,0 +1,23 @@
+<figure class="fixed-point-sim-fig">
+  <div class="fixed-point-sim" data-sim="{{ name }}">
+    <noscript>This interactive simulation needs JavaScript enabled.</noscript>
+  </div>
+  {% if caption %}
+  <figcaption>{{ caption }}</figcaption>
+  {% endif %}
+</figure>
+<script defer src="{{ get_url(path='/js/fixed-point-sims.js', cachebust=true) }}"></script>
+<style>
+.fixed-point-sim-fig { margin: 2rem 0 3rem; text-align: center; }
+.fixed-point-sim-fig :not(figcaption) { max-height: none; }
+.fixed-point-sim { display: flex; flex-direction: column; gap: .7rem; max-width: 680px; width: 100%; margin: 0 auto; }
+.fixed-point-sim canvas { width: 100%; height: auto; border-radius: 6px; border: 1px solid rgba(128,128,128,.35); background: #fff; }
+.fixed-point-sim .fps-controls { display: flex; flex-direction: column; gap: .6rem; font-size: .85rem; }
+.fixed-point-sim .fps-row { display: flex; flex-direction: column; gap: .15rem; text-align: left; }
+.fixed-point-sim .fps-row input[type=range] { width: 100%; }
+.fixed-point-sim .fps-label, .fixed-point-sim .fps-readout { opacity: .85; font-variant-numeric: tabular-nums; line-height: 1.35; }
+.fixed-point-sim .fps-buttons { display: flex; gap: .5rem; flex-wrap: wrap; }
+.fixed-point-sim button { font: inherit; font-size: .85rem; padding: .25rem .6rem; border: 1px solid rgba(128,128,128,.5); border-radius: 5px; background: transparent; color: inherit; cursor: pointer; }
+.fixed-point-sim button:hover { border-color: currentColor; }
+.fixed-point-sim-fig figcaption { font-size: .85rem; opacity: .8; margin-top: 1rem; max-width: 680px; margin-left: auto; margin-right: auto; }
+</style>

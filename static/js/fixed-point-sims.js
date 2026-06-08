@@ -1,0 +1,680 @@
+(function () {
+  "use strict";
+
+  var W = 680, H = 380;
+  var SCALE = 3840 / W;
+  var bg = "#f7f3ec", ink = "#34312e", muted = "rgba(52,49,46,.58)";
+  var red = "#b94642", blue = "#3f6f7d", tan = "#d8ccb9", green = "#677f52";
+
+  function canvas(label, h) {
+    var logicalH = h || H;
+    var c = document.createElement("canvas");
+    c.width = Math.round(W * SCALE);
+    c.height = Math.round(logicalH * SCALE);
+    c.style.aspectRatio = W + " / " + logicalH;
+    c.dataset.logicalWidth = String(W);
+    c.dataset.logicalHeight = String(logicalH);
+    c.setAttribute("role", "img");
+    c.setAttribute("aria-label", label);
+    return c;
+  }
+
+  function context(c) {
+    var ctx = c.getContext("2d");
+    ctx.scale(SCALE, SCALE);
+    return ctx;
+  }
+
+  function clear(ctx, c) {
+    var w = parseFloat(c.dataset.logicalWidth) || W;
+    var h = parseFloat(c.dataset.logicalHeight) || H;
+    ctx.clearRect(0, 0, w, h);
+    ctx.fillStyle = bg;
+    ctx.fillRect(0, 0, w, h);
+  }
+
+  function axes(ctx, x, y, w, h, xl, yl) {
+    ctx.strokeStyle = "rgba(90,82,74,.45)";
+    ctx.lineWidth = 1.5;
+    ctx.beginPath();
+    ctx.moveTo(x, y + h); ctx.lineTo(x + w, y + h);
+    ctx.moveTo(x, y + h); ctx.lineTo(x, y);
+    ctx.stroke();
+    ctx.fillStyle = muted;
+    ctx.font = "15px Georgia, serif";
+    if (xl) ctx.fillText(xl, x + w - 48, y + h + 28);
+    if (yl) { ctx.save(); ctx.translate(x - 36, y + 84); ctx.rotate(-Math.PI / 2); ctx.fillText(yl, 0, 0); ctx.restore(); }
+  }
+
+  function label(ctx, text, x, y, color) {
+    ctx.fillStyle = color || ink;
+    ctx.font = "16px Georgia, serif";
+    ctx.fillText(text, x, y);
+  }
+
+  function line(ctx, pts, color, width) {
+    ctx.strokeStyle = color; ctx.lineWidth = width || 2;
+    ctx.beginPath();
+    for (var i = 0; i < pts.length; i++) {
+      if (i === 0) ctx.moveTo(pts[i][0], pts[i][1]);
+      else ctx.lineTo(pts[i][0], pts[i][1]);
+    }
+    ctx.stroke();
+  }
+
+  function row(parent, title, min, max, step, value, onInput) {
+    var wrap = document.createElement("label");
+    wrap.className = "fps-row";
+    var lab = document.createElement("span");
+    lab.className = "fps-label";
+    var input = document.createElement("input");
+    input.type = "range";
+    input.min = min; input.max = max; input.step = step; input.value = value;
+    wrap.appendChild(lab); wrap.appendChild(input); parent.appendChild(wrap);
+    input.addEventListener("input", onInput);
+    return { title: title, label: lab, input: input };
+  }
+
+  function controls(mount) {
+    var div = document.createElement("div");
+    div.className = "fps-controls";
+    mount.appendChild(div);
+    return div;
+  }
+
+  function button(parent, text, onClick) {
+    var btn = document.createElement("button");
+    btn.type = "button";
+    btn.textContent = text;
+    btn.addEventListener("click", onClick);
+    parent.appendChild(btn);
+    return btn;
+  }
+
+  function buttonBar(parent) {
+    var div = document.createElement("div");
+    div.className = "fps-buttons";
+    parent.appendChild(div);
+    return div;
+  }
+
+  function buildContraction(mount) {
+    var c = canvas("Several initial values converging to a fixed point under x maps to (x plus 1) over 2", 340);
+    mount.appendChild(c);
+    var ctx = context(c);
+    var ct = controls(mount);
+    var bar = buttonBar(ct);
+    var step = 18, playing = false;
+    button(bar, "Replay iteration", function () { step = 0; playing = true; tick(); });
+    function draw(maxStep) {
+      clear(ctx, c);
+      var ox = 58, oy = 286, w = 570, h = 228;
+      axes(ctx, ox, oy - h, w, h, "n", "x");
+      var starts = [-0.5, 0.15, 1.75], colors = [red, blue, green];
+      for (var s = 0; s < starts.length; s++) {
+        var x = starts[s], pts = [];
+        for (var n = 0; n <= maxStep; n++) {
+          var px = ox + n / 18 * w;
+          var py = oy - (x + 0.8) / 2.7 * h;
+          pts.push([px, py]);
+          x = (x + 1) / 2;
+        }
+        line(ctx, pts, colors[s], 2.5);
+      }
+      var y1 = oy - (1 + 0.8) / 2.7 * h;
+      ctx.setLineDash([6, 5]); line(ctx, [[ox, y1], [ox + w, y1]], "rgba(52,49,46,.45)", 1.5); ctx.setLineDash([]);
+      label(ctx, "fixed point x* = 1", ox + w - 128, y1 - 8);
+      label(ctx, "Error halves every step: |x_n - 1| = 2^-n |x_0 - 1|", 70, 38);
+    }
+    function tick() {
+      draw(step);
+      if (!playing) return;
+      step += 1;
+      if (step <= 18) setTimeout(tick, 170);
+      else playing = false;
+    }
+    draw(step);
+  }
+
+  function buildStability(mount) {
+    var c = canvas("Logistic fixed point and derivative stability threshold", 370);
+    mount.appendChild(c);
+    var ct = controls(mount);
+    var read = document.createElement("div"); read.className = "fps-readout"; ct.appendChild(read);
+    var rrow = row(ct, "r", 1.1, 4.0, 0.01, 2.6, draw);
+    var bar = buttonBar(ct);
+    var playing = false, raf = null;
+    button(bar, "Play sweep", function () {
+      playing = !playing;
+      this.textContent = playing ? "Pause" : "Play sweep";
+      if (playing) tick();
+    });
+    button(bar, "Reset", function () {
+      playing = false; rrow.input.value = "2.6"; draw();
+    });
+    var ctx = context(c);
+    function tick() {
+      if (!playing) return;
+      var v = parseFloat(rrow.input.value) + 0.012;
+      if (v > 4.0) v = 1.1;
+      rrow.input.value = v.toFixed(3);
+      draw();
+      raf = requestAnimationFrame(tick);
+    }
+    function draw() {
+      var r = parseFloat(rrow.input.value);
+      rrow.label.textContent = "growth r = " + r.toFixed(2);
+      var xs = 1 - 1 / r, st = Math.abs(2 - r);
+      read.textContent = "x* = " + xs.toFixed(3) + "   |f'(x*)| = " + st.toFixed(3) + (st < 1 ? "   stable" : "   unstable");
+      clear(ctx, c);
+      var ox = 58, top = 54, w = 570, h = 120;
+      axes(ctx, ox, top, w, h, "r", "x*");
+      var pts = [];
+      for (var i = 0; i <= 300; i++) {
+        var rr = 1.1 + i / 300 * 2.9;
+        pts.push([ox + (rr - 1.1) / 2.9 * w, top + h - (1 - 1 / rr) * h]);
+      }
+      line(ctx, pts, blue, 2.5);
+      var xcur = ox + (r - 1.1) / 2.9 * w;
+      ctx.strokeStyle = red; ctx.beginPath(); ctx.moveTo(xcur, top); ctx.lineTo(xcur, top + h); ctx.stroke();
+      var top2 = 230;
+      axes(ctx, ox, top2, w, 90, "r", "|f'|");
+      pts = [];
+      for (i = 0; i <= 300; i++) {
+        rr = 1.1 + i / 300 * 2.9;
+        var yy = Math.min(2, Math.abs(2 - rr));
+        pts.push([ox + (rr - 1.1) / 2.9 * w, top2 + 90 - yy / 2 * 90]);
+      }
+      line(ctx, pts, red, 2.5);
+      var ycrit = top2 + 90 - 1 / 2 * 90;
+      ctx.setLineDash([5, 5]); line(ctx, [[ox, ycrit], [ox + w, ycrit]], muted, 1.2); ctx.setLineDash([]);
+      label(ctx, "|f'(x*)| = 1", ox + 8, ycrit - 8);
+    }
+    draw();
+  }
+
+  function buildCobweb(mount) {
+    var c = canvas("Cobweb diagram for the logistic map showing iteration between y equals f of x and y equals x", 390);
+    mount.appendChild(c);
+    var ct = controls(mount);
+    var rrow = row(ct, "r", 1.5, 4.0, 0.01, 2.8, draw);
+    var xrow = row(ct, "x0", 0.05, 0.95, 0.01, 0.22, draw);
+    var bar = buttonBar(ct);
+    var steps = 32, playing = false;
+    button(bar, "Replay cobweb", function () { steps = 0; playing = true; tick(); });
+    var ctx = context(c);
+    function map(r, x) { return r * x * (1 - x); }
+    function sx(x) { return 70 + x * 520; }
+    function sy(y) { return 328 - y * 260; }
+    function draw() {
+      var r = parseFloat(rrow.input.value), x = parseFloat(xrow.input.value);
+      rrow.label.textContent = "growth r = " + r.toFixed(2);
+      xrow.label.textContent = "initial x0 = " + x.toFixed(2);
+      clear(ctx, c);
+      axes(ctx, 70, 68, 520, 260, "x", "f(x)");
+      var diag = [], curve = [];
+      for (var i = 0; i <= 240; i++) {
+        var xx = i / 240;
+        diag.push([sx(xx), sy(xx)]);
+        curve.push([sx(xx), sy(map(r, xx))]);
+      }
+      line(ctx, diag, "rgba(52,49,46,.45)", 1.5);
+      line(ctx, curve, blue, 2.5);
+      var pts = [], y = 0;
+      pts.push([sx(x), sy(0)]);
+      for (i = 0; i < steps; i++) {
+        y = map(r, x);
+        pts.push([sx(x), sy(y)]);
+        pts.push([sx(y), sy(y)]);
+        x = y;
+      }
+      line(ctx, pts, red, 2);
+      label(ctx, "cobweb: vertical to f(x), horizontal to y = x", 78, 42);
+    }
+    function tick() {
+      draw();
+      if (!playing) return;
+      steps += 1;
+      if (steps <= 32) setTimeout(tick, 130);
+      else playing = false;
+    }
+    draw();
+  }
+
+  function buildLogistic(mount) {
+    var c = canvas("Logistic map bifurcation diagram with selected parameter", 390);
+    mount.appendChild(c);
+    var ct = controls(mount);
+    var rrow = row(ct, "r", 2.5, 4.0, 0.001, 3.55, draw);
+    var bar = buttonBar(ct);
+    var playing = false;
+    button(bar, "Play sweep", function () {
+      playing = !playing;
+      this.textContent = playing ? "Pause" : "Play sweep";
+      if (playing) tick();
+    });
+    button(bar, "Reset", function () {
+      playing = false; rrow.input.value = "3.55"; draw();
+    });
+    var ctx = context(c);
+    var pts = [];
+    for (var i = 0; i < 950; i++) {
+      var r = 2.5 + i / 949 * 1.5;
+      var x = 0.5;
+      for (var t = 0; t < 500; t++) x = r * x * (1 - x);
+      for (t = 0; t < 90; t++) {
+        x = r * x * (1 - x);
+        pts.push([r, x]);
+      }
+    }
+    function draw() {
+      var rcur = parseFloat(rrow.input.value);
+      rrow.label.textContent = "highlighted r = " + rcur.toFixed(3);
+      clear(ctx, c);
+      var ox = 58, oy = 330, w = 570, h = 260;
+      axes(ctx, ox, oy - h, w, h, "r", "long-run x");
+      ctx.fillStyle = "rgba(52,49,46,.28)";
+      for (var j = 0; j < pts.length; j++) {
+        var px = ox + (pts[j][0] - 2.5) / 1.5 * w;
+        var py = oy - pts[j][1] * h;
+        ctx.fillRect(px, py, 1, 1);
+      }
+      var xcur = ox + (rcur - 2.5) / 1.5 * w;
+      ctx.strokeStyle = red; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(xcur, oy); ctx.lineTo(xcur, oy - h); ctx.stroke();
+      label(ctx, "one branch -> two -> four -> chaos with windows", 70, 36);
+    }
+    function tick() {
+      if (!playing) return;
+      var v = parseFloat(rrow.input.value) + 0.004;
+      if (v > 4.0) v = 2.5;
+      rrow.input.value = v.toFixed(3);
+      draw();
+      requestAnimationFrame(tick);
+    }
+    draw();
+  }
+
+  function buildFeigenbaum(mount) {
+    var c = canvas("Period-doubling intervals shrinking toward Feigenbaum's constant", 330);
+    mount.appendChild(c);
+    var ctx = context(c);
+    var ct = controls(mount);
+    var bar = buttonBar(ct);
+    var reveal = 4, playing = false;
+    button(bar, "Replay bars", function () { reveal = 0; playing = true; tick(); });
+    var rs = [3.0, 3.4494897428, 3.54409035, 3.5644072661, 3.5687594, 3.569691609];
+    var ratios = [];
+    for (var i = 2; i < rs.length; i++) ratios.push((rs[i - 1] - rs[i - 2]) / (rs[i] - rs[i - 1]));
+    function draw() {
+      clear(ctx, c);
+      var ox = 62, oy = 270, w = 560, h = 200;
+      axes(ctx, ox, oy - h, w, h, "n", "ratio");
+      for (i = 0; i < Math.min(reveal, ratios.length); i++) {
+        var bh = ratios[i] / 5.2 * h;
+        ctx.fillStyle = i === ratios.length - 1 ? red : blue;
+        ctx.fillRect(ox + 52 + i * 112, oy - bh, 54, bh);
+        label(ctx, ratios[i].toFixed(3), ox + 48 + i * 112, oy - bh - 10);
+      }
+      var y = oy - 4.669 / 5.2 * h;
+      ctx.setLineDash([6, 5]); line(ctx, [[ox, y], [ox + w, y]], ink, 1.2); ctx.setLineDash([]);
+      label(ctx, "delta = 4.669...", ox + w - 118, y - 8);
+      label(ctx, "successive period-doubling intervals shrink by a universal ratio", 70, 36);
+    }
+    function tick() {
+      draw();
+      if (!playing) return;
+      reveal += 1;
+      if (reveal <= ratios.length) setTimeout(tick, 500);
+      else playing = false;
+    }
+    draw();
+  }
+
+  function buildCantor(mount) {
+    var c = canvas("Cantor set construction stage by stage", 320);
+    mount.appendChild(c);
+    var ct = controls(mount);
+    var srow = row(ct, "stage", 0, 7, 1, 4, draw);
+    var bar = buttonBar(ct);
+    var playing = false;
+    button(bar, "Play stages", function () {
+      playing = !playing;
+      this.textContent = playing ? "Pause" : "Play stages";
+      if (playing) tick();
+    });
+    button(bar, "Reset", function () {
+      playing = false; srow.input.value = "0"; draw();
+    });
+    var ctx = context(c);
+    function tick() {
+      if (!playing) return;
+      var v = parseInt(srow.input.value, 10) + 1;
+      if (v > 7) v = 0;
+      srow.input.value = String(v);
+      draw();
+      setTimeout(tick, 650);
+    }
+    function draw() {
+      var stage = parseInt(srow.input.value, 10);
+      srow.label.textContent = "Cantor construction stage = " + stage;
+      clear(ctx, c);
+      label(ctx, "remove the middle third; repeat on what remains", 70, 36);
+      var intervals = [[0, 1]];
+      for (var n = 0; n <= stage; n++) {
+        var y = 82 + n * 34;
+        ctx.fillStyle = red;
+        for (var i = 0; i < intervals.length; i++) {
+          var a = intervals[i][0], b = intervals[i][1];
+          ctx.fillRect(70 + a * 540, y, (b - a) * 540, 14);
+        }
+        var next = [];
+        for (i = 0; i < intervals.length; i++) {
+          a = intervals[i][0]; b = intervals[i][1];
+          var third = (b - a) / 3;
+          next.push([a, a + third], [b - third, b]);
+        }
+        intervals = next;
+      }
+      label(ctx, "dimension D = log(2) / log(3)", 70, 292);
+    }
+    draw();
+  }
+
+  function buildTent(mount) {
+    var c = canvas("Tent map stretch and fold separating nearby points", 350);
+    mount.appendChild(c);
+    var ctx = context(c);
+    var ct = controls(mount);
+    var bar = buttonBar(ct);
+    var maxStep = 28, playing = false;
+    button(bar, "Replay separation", function () { maxStep = 1; playing = true; tick(); });
+    function tent(x) { return 1 - 2 * Math.abs(x - 0.5); }
+    function draw() {
+      clear(ctx, c);
+      var ox = 58, oy = 292, w = 570, h = 230;
+      axes(ctx, ox, oy - h, w, h, "iteration", "x");
+      for (var s = 0; s < 35; s++) {
+        var x = 0.1000 + s * 0.000006;
+        var pts = [];
+        for (var n = 0; n <= maxStep; n++) {
+          pts.push([ox + n / 28 * w, oy - x * h]);
+          x = tent(x);
+        }
+        line(ctx, pts, "rgba(185,70,66,.22)", 1.2);
+      }
+      label(ctx, "nearby starts separate under repeated stretch and fold", 70, 36);
+    }
+    function tick() {
+      draw();
+      if (!playing) return;
+      maxStep += 1;
+      if (maxStep <= 28) setTimeout(tick, 120);
+      else playing = false;
+    }
+    draw();
+  }
+
+  function buildPowerLaw(mount) {
+    var c = canvas("Power law and Gaussian-like tail on log-log axes", 350);
+    mount.appendChild(c);
+    var ctx = context(c);
+    clear(ctx, c);
+    var ox = 64, oy = 292, w = 560, h = 230;
+    axes(ctx, ox, oy - h, w, h, "log x", "log frequency");
+    var p1 = [], p2 = [];
+    for (var i = 0; i <= 220; i++) {
+      var u = i / 220;
+      var x = Math.pow(10, u * 3);
+      var power = Math.pow(x, -1.45);
+      var gauss = Math.exp(-x * x / 60000);
+      p1.push([ox + u * w, oy - (Math.log10(power) + 4.4) / 4.4 * h]);
+      p2.push([ox + u * w, oy - (Math.log10(gauss) + 7.2) / 7.2 * h]);
+    }
+    line(ctx, p1, red, 3);
+    line(ctx, p2, blue, 3);
+    label(ctx, "power law: straight on log-log axes", 78, 42, red);
+    label(ctx, "thin tail: bends down", 420, 122, blue);
+  }
+
+  function buildSampling(mount) {
+    var c = canvas("Running means for Gaussian and Pareto samples", 350);
+    mount.appendChild(c);
+    var ctx = context(c);
+    var ct = controls(mount);
+    var bar = buttonBar(ct);
+    var reveal = 450, playing = false;
+    button(bar, "Replay samples", function () { reveal = 20; playing = true; tick(); });
+    var seed = 11;
+    function rand() { seed = (seed * 1664525 + 1013904223) >>> 0; return seed / 4294967296; }
+    function normal() { return Math.sqrt(-2 * Math.log(Math.max(1e-8, rand()))) * Math.cos(2 * Math.PI * rand()); }
+    var gsum = 0, psum = 0, g = [], p = [];
+    for (var i = 1; i <= 4500; i++) {
+      gsum += 1 + normal();
+      psum += 1 / Math.pow(Math.max(1e-8, rand()), 1 / 1.35);
+      if (i % 10 === 0) { g.push(gsum / i); p.push(psum / i); }
+    }
+    var maxP = Math.min(18, Math.max.apply(null, p));
+    function draw() {
+      clear(ctx, c);
+      var ox = 58, oy = 292, w = 570, h = 230;
+      axes(ctx, ox, oy - h, w, h, "samples", "running mean");
+      var gp = [], pp = [];
+      var upto = Math.min(reveal, g.length);
+      for (i = 0; i < upto; i++) {
+        gp.push([ox + i / (g.length - 1) * w, oy - (g[i] + 1) / 20 * h]);
+        pp.push([ox + i / (p.length - 1) * w, oy - Math.min(maxP, p[i]) / maxP * h]);
+      }
+      line(ctx, gp, blue, 2.5); line(ctx, pp, red, 2.5);
+      label(ctx, "Gaussian mean stabilizes", 76, 42, blue);
+      label(ctx, "Pareto mean keeps jumping", 392, 42, red);
+    }
+    function tick() {
+      draw();
+      if (!playing) return;
+      reveal += 8;
+      if (reveal <= g.length) requestAnimationFrame(tick);
+      else playing = false;
+    }
+    draw();
+  }
+
+  function buildErgodicity(mount) {
+    var c = canvas("Ensemble mean separating from median wealth path", 360);
+    mount.appendChild(c);
+    var ctx = context(c);
+    var ct = controls(mount);
+    var bar = buttonBar(ct);
+    var reveal = 220, playing = false;
+    button(bar, "Replay paths", function () { reveal = 5; playing = true; tick(); });
+    var seed = 22;
+    function rand() { seed = (seed * 1103515245 + 12345) & 0x7fffffff; return seed / 0x80000000; }
+    var paths = [], mean = [], median = [], nPaths = 180, steps = 220;
+    for (var i = 0; i < nPaths; i++) paths.push([1]);
+    for (var t = 1; t <= steps; t++) {
+      var vals = [];
+      for (i = 0; i < nPaths; i++) {
+        var prev = paths[i][t - 1];
+        var r = rand() < 0.012 ? -0.58 : 0.009;
+        paths[i].push(prev * (1 + r));
+        vals.push(paths[i][t]);
+      }
+      vals.sort(function (a, b) { return a - b; });
+      var sum = vals.reduce(function (a, b) { return a + b; }, 0);
+      mean.push(sum / vals.length);
+      median.push(vals[Math.floor(vals.length / 2)]);
+    }
+    var maxY = Math.max.apply(null, mean.concat(median));
+    function path(arr, upto) {
+      var pts = [];
+      var ox = 58, oy = 302, w = 570, h = 240;
+      for (var j = 0; j < Math.min(upto, arr.length); j++) pts.push([ox + j / (arr.length - 1) * w, oy - arr[j] / maxY * h]);
+      return pts;
+    }
+    function draw() {
+      clear(ctx, c);
+      var ox = 58, oy = 302, w = 570, h = 240;
+      axes(ctx, ox, oy - h, w, h, "time", "wealth");
+      line(ctx, path(mean, reveal), red, 3);
+      line(ctx, path(median, reveal), blue, 3);
+      label(ctx, "ensemble mean", 430, 58, red);
+      label(ctx, "median lived path", 430, 82, blue);
+    }
+    function tick() {
+      draw();
+      if (!playing) return;
+      reveal += 4;
+      if (reveal <= steps) requestAnimationFrame(tick);
+      else playing = false;
+    }
+    draw();
+  }
+
+  function buildSmallDivisors(mount) {
+    var c = canvas("Small divisors for rational approximations", 350);
+    mount.appendChild(c);
+    var ctx = context(c);
+    var ct = controls(mount);
+    var bar = buttonBar(ct);
+    var reveal = 360, playing = false;
+    button(bar, "Replay q", function () { reveal = 20; playing = true; tick(); });
+    var phi = (1 + Math.sqrt(5)) / 2, easy = Math.sqrt(2) + 1 / 10000;
+    var ox = 62, oy = 292, w = 560, h = 230;
+    function pts(omega) {
+      var out = [];
+      for (var q = 1; q <= reveal; q++) {
+        var v = Math.abs(q * omega - Math.round(q * omega));
+        var lv = Math.log10(Math.max(1e-5, v));
+        out.push([ox + q / 360 * w, oy - (lv + 5) / 5 * h]);
+      }
+      return out;
+    }
+    function draw() {
+      clear(ctx, c);
+      axes(ctx, ox, oy - h, w, h, "q", "log |q omega - p|");
+      line(ctx, pts(phi), red, 2.5);
+      line(ctx, pts(easy), blue, 2.5);
+      label(ctx, "golden ratio avoids tiny denominators", 78, 42, red);
+      label(ctx, "easier approximations dip lower", 398, 42, blue);
+    }
+    function tick() {
+      draw();
+      if (!playing) return;
+      reveal += 5;
+      if (reveal <= 360) requestAnimationFrame(tick);
+      else playing = false;
+    }
+    draw();
+  }
+
+  function buildDiagonal(mount) {
+    var c = canvas("Diagonal self-reference fixed point", 340);
+    mount.appendChild(c);
+    var ctx = context(c);
+    var ct = controls(mount);
+    var bar = buttonBar(ct);
+    var step = 4, playing = false;
+    button(bar, "Replay diagonal", function () { step = 0; playing = true; tick(); });
+    function box(x, y, w, h, t, s) {
+      ctx.fillStyle = "#fffdfa"; ctx.strokeStyle = red; ctx.lineWidth = 2.5;
+      ctx.fillRect(x, y, w, h); ctx.strokeRect(x, y, w, h);
+      label(ctx, t, x + 16, y + 30);
+      label(ctx, s, x + 16, y + 56, muted);
+    }
+    function draw() {
+      clear(ctx, c);
+      if (step >= 0) box(56, 96, 160, 74, "sentence", "formula G");
+      if (step >= 1) box(278, 96, 170, 74, "code", "number <G>");
+      if (step >= 2) box(510, 96, 190, 74, "template", "phi(x)");
+      ctx.strokeStyle = ink; ctx.lineWidth = 2.5;
+      if (step >= 1) { ctx.beginPath(); ctx.moveTo(216, 133); ctx.lineTo(278, 133); ctx.stroke(); }
+      if (step >= 2) { ctx.beginPath(); ctx.moveTo(448, 133); ctx.lineTo(510, 133); ctx.stroke(); }
+      if (step >= 3) { ctx.beginPath(); ctx.arc(350, 220, 82, 0.2, 5.4); ctx.stroke(); }
+      if (step >= 4) box(178, 260, 360, 62, "fixed point", "G <-> phi(<G>)");
+      label(ctx, "representation is fed back into evaluation", 70, 42);
+    }
+    function tick() {
+      draw();
+      if (!playing) return;
+      step += 1;
+      if (step <= 4) setTimeout(tick, 650);
+      else playing = false;
+    }
+    draw();
+  }
+
+  function buildRecursive(mount) {
+    var c = canvas("Recursive type unfolding as a functor fixed point", 340);
+    mount.appendChild(c);
+    var ct = controls(mount);
+    var drow = row(ct, "depth", 0, 6, 1, 3, draw);
+    var bar = buttonBar(ct);
+    var playing = false;
+    button(bar, "Play unfolding", function () {
+      playing = !playing;
+      this.textContent = playing ? "Pause" : "Play unfolding";
+      if (playing) tick();
+    });
+    button(bar, "Reset", function () {
+      playing = false; drow.input.value = "0"; draw();
+    });
+    var ctx = context(c);
+    function tick() {
+      if (!playing) return;
+      var v = parseInt(drow.input.value, 10) + 1;
+      if (v > 6) v = 0;
+      drow.input.value = String(v);
+      draw();
+      setTimeout(tick, 700);
+    }
+    function draw() {
+      var depth = parseInt(drow.input.value, 10);
+      drow.label.textContent = "unfold list fixed point depth = " + depth;
+      clear(ctx, c);
+      label(ctx, "List(A) = 1 + A x List(A)", 70, 42);
+      var x = 70, y = 145;
+      for (var i = 0; i < depth; i++) {
+        ctx.fillStyle = "#fffdfa"; ctx.strokeStyle = red; ctx.lineWidth = 2;
+        ctx.fillRect(x + i * 78, y, 58, 48); ctx.strokeRect(x + i * 78, y, 58, 48);
+        label(ctx, "A", x + 20 + i * 78, y + 30);
+        ctx.strokeStyle = ink; ctx.beginPath(); ctx.moveTo(x + 58 + i * 78, y + 24); ctx.lineTo(x + 78 + i * 78, y + 24); ctx.stroke();
+      }
+      ctx.fillStyle = tan; ctx.strokeStyle = ink;
+      ctx.fillRect(x + depth * 78, y, 78, 48); ctx.strokeRect(x + depth * 78, y, 78, 48);
+      label(ctx, "empty", x + 12 + depth * 78, y + 30);
+      label(ctx, "finite data is built by repeatedly unfolding one layer", 70, 270);
+    }
+    draw();
+  }
+
+  var builders = {
+    contraction: buildContraction,
+    stability: buildStability,
+    cobweb: buildCobweb,
+    logistic: buildLogistic,
+    feigenbaum: buildFeigenbaum,
+    cantor: buildCantor,
+    tent: buildTent,
+    "power-law": buildPowerLaw,
+    sampling: buildSampling,
+    ergodicity: buildErgodicity,
+    "small-divisors": buildSmallDivisors,
+    diagonal: buildDiagonal,
+    recursive: buildRecursive
+  };
+
+  function initOne(mount) {
+    if (mount.dataset.mounted) return;
+    mount.dataset.mounted = "1";
+    mount.innerHTML = "";
+    var name = mount.dataset.sim;
+    if (builders[name]) builders[name](mount);
+  }
+
+  function init() {
+    var nodes = document.querySelectorAll(".fixed-point-sim");
+    for (var i = 0; i < nodes.length; i++) initOne(nodes[i]);
+  }
+
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
+  else init();
+})();

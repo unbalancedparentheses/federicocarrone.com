@@ -1,0 +1,407 @@
++++
+title = "Chaos, Fractals, and Renormalization"
+slug = "chaos-fractals-and-renormalization"
+date = "2026-06-09"
+description = "How period-doubling creates chaos, why Feigenbaum universality appears, and how fractals become fixed points of set-valued contraction maps."
+draft = true
+insert_anchor_links = "left"
+[taxonomies]
+keywords = ["chaos", "fractals", "Feigenbaum", "renormalization", "Hutchinson operator", "Hénon map"]
+[extra]
+author = "Federico Carrone"
+pinned = false
+math = true
+header_image = "/images/paintings/great-wave.webp"
+header_image_caption = "<em>The Great Wave off Kanagawa</em>, Katsushika Hokusai, c. 1831. Metropolitan Museum of Art, New York (public domain)."
+header_image_alt = "A large curling wave rises over boats with Mount Fuji in the distance"
++++
+
+The previous essay built the local picture. Repeated rules can converge to fixed points, and fixed points can organize nearby trajectories into attractors. But the real subject of this series is not only convergence. It is what happens when convergence starts to fail.
+
+The logistic map gives the cleanest path into the failure:
+
+$$x_{n+1}=r x_n(1-x_n).$$
+
+At small parameter values, the map settles. Increase the parameter, and the attracting fixed point loses stability. The system does not become random immediately. It first becomes periodic. Then the period doubles. Then it doubles again. The road to chaos begins as a sequence of broken attractors.
+
+This essay follows that road from bifurcation to chaos, and then from chaos to geometry. The main surprise is that fractals are not decorative pictures attached to chaos after the fact. They are invariant objects produced by repeated stretching, folding, deleting, rescaling, and returning.
+
+## The Minimum Vocabulary
+
+A **parameter** is a number inside the rule that changes the rule without changing the state variable. In the logistic map:
+
+$$x_{n+1}=r x_n(1-x_n),$$
+
+$x_n$ is the state and $r$ is the parameter. Changing $x_n$ means moving through the system. Changing $r$ means changing the system itself.
+
+A **bifurcation** is a qualitative change in long-run behavior as a parameter changes. The equation may still make sense, and the old fixed point may still exist algebraically, but its stability can change. That is why existence and stability must be separated.
+
+**Chaos** means deterministic unpredictability. The rule has no random term, but nearby starting points separate exponentially. The linear-algebra analogy is an eigenvalue larger than one: a small component in an expanding direction gets amplified. In a nonlinear chaotic system, expansion and folding coexist.
+
+A **fractal** is a set with structure across scales. Often its dimension is not an integer. The word should not mean "complicated picture." The important fact is scale structure: zooming reveals new detail rather than a smooth tangent line.
+
+**Renormalization** means changing scale and asking what remains the same. Instead of studying one orbit, you study a transformation on whole systems. A renormalization fixed point is an object that keeps the same form after coarse-graining or rescaling.
+
+## Bifurcations Create Chaos
+
+Keep increasing the parameter.
+
+The logistic map does not jump straight from order to total disorder. It walks through a very specific cascade:
+
+$$1,2,4,8,16,\ldots$$
+
+The period doubles. Then doubles again. Then doubles again. The parameter intervals between doublings shrink by a universal ratio:
+
+$$\delta \approx 4.669201609\ldots$$
+
+This is Feigenbaum's constant.
+
+Period doubling is not the only route to chaos. It is the one this essay uses because it gives the cleanest fixed-point story in function space.
+
+The other classical routes are:
+
+1. **Quasiperiodic route.** A system lives on a torus with two or more incommensurate frequencies, then the torus breaks down. This is associated with Ruelle and Takens.
+2. **Intermittency route.** A system alternates between long quiet phases and irregular bursts. Pomeau and Manneville studied this route; it often produces power-law-distributed waiting times.
+3. **Crisis route.** A chaotic attractor suddenly changes size or disappears when it collides with an unstable set.
+
+So "bifurcations create chaos" is shorthand. More precisely: changing parameters can destroy simple attractors and produce chaotic invariant sets through several mechanisms. Period doubling is the one where the scaling law is easiest to see.
+
+By **chaos**, I do not mean "random." A chaotic system is deterministic, but tiny differences in initial conditions grow so fast that long-term prediction becomes impossible in practice.
+
+The usual phrase is **sensitive dependence on initial conditions**. If two starting points differ by a tiny amount $\epsilon$, after $n$ steps their distance can grow roughly like:
+
+$$\epsilon e^{\lambda n}$$
+
+for some positive number $\lambda$. That $\lambda$ is the Lyapunov exponent. Positive Lyapunov exponent means nearby points separate exponentially.
+
+So chaos is not absence of rule. It is rule applied so repeatedly that information about the initial state gets amplified beyond usefulness.
+
+The logistic map shows this with almost offensive simplicity. For $r=4$:
+
+$$x_{n+1}=4x_n(1-x_n).$$
+
+Two initial conditions that agree for many decimal places can eventually produce unrelated-looking futures. The rule is deterministic. There is no noise term. But the map repeatedly stretches the interval and folds it back. Each iteration reveals another bit of information about the initial condition and then amplifies it into visible difference.
+
+There is even an exact relationship between the fully chaotic logistic map and the tent map. If:
+
+$$x=\sin^2(\pi\theta),$$
+
+then the logistic map at $r=4$ corresponds to doubling the angle:
+
+$$\theta\mapsto 2\theta \pmod 1.$$
+
+That map is the simplest model of chaos. It shifts binary digits. If:
+
+$$\theta=0.b_1b_2b_3\ldots$$
+
+then:
+
+$$2\theta \pmod 1 = 0.b_2b_3b_4\ldots$$
+
+Each iteration discards the first digit and promotes the next digit. A tiny difference far out in the binary expansion eventually moves to the front. This is sensitive dependence in one line.
+
+This is why chaos is connected to information. The initial condition contains infinitely many digits. The dynamics acts like a machine that reads those digits over time. Finite measurement gives you only finitely many digits, so after enough iterations prediction fails.
+
+The shocking part is not that this number appears in the logistic map. The shocking part is that it appears in many unrelated systems. Fluids, electronic circuits, population models, chemical reactions, and one-dimensional maps with a single hump can all approach chaos through the same ratio.
+
+Why?
+
+Because the systems are not merely similar in ordinary physical space. They are approaching the same fixed point in **function space**.
+
+Renormalization is the operation. You rescale the map around its critical point, compose it with itself, and ask what function remains invariant under that transformation. Feigenbaum found a fixed point not of a number, but of an operator acting on functions.
+
+That is the birth of universality.
+
+The deeper statement is that Feigenbaum's discovery is a renormalization fixed point.
+
+Take a unimodal map, meaning a one-dimensional map with one hump. Near the onset of chaos, look at every second iterate:
+
+$$f^2=f\circ f.$$
+
+Then rescale space so the picture fits back into the same frame. This defines a renormalization operator on maps:
+
+$$\mathcal{R}(f)(x)= -\alpha f(f(-x/\alpha)),$$
+
+where $\alpha$ is the spatial scaling factor. The exact convention varies, but the idea does not: compose the map with itself, zoom back in, and ask what shape remains.
+
+This is the same idea as looking at a coastline from farther away, then rescaling the picture to compare it with the original. The renormalization operator says:
+
+1. compress many small steps into one larger step,
+2. rescale the coordinates,
+3. compare the new rule with the old rule.
+
+Universality means there is a function $g$ satisfying:
+
+$$\mathcal{R}(g)=g.$$
+
+That is not a fixed point of the original dynamical system. It is a fixed point of an operator acting on dynamical systems. Feigenbaum's $\delta$ is an eigenvalue of the linearization of $\mathcal{R}$ around $g$. More concretely, if $r_n$ is the parameter value where period $2^n$ first appears, then:
+
+$$\delta=\lim_{n\to\infty}\frac{r_{n-1}-r_{n-2}}{r_n-r_{n-1}}.$$
+
+The constant is universal because the same renormalization fixed point controls the approach to chaos across a whole class of maps. The details wash out. The operator's fixed point remains.
+
+This is the first moment where the essay should make the reader stop. We began with $x=f(x)$. Now the object satisfying the fixed-point equation is not a number. It is a function. The transformation acts on a space of rules.
+
+The logistic map is the concrete picture behind that abstract sentence. Its bifurcation diagram contains smaller copies of itself. Between chaotic regions there are periodic windows. Inside those windows, period doubling begins again. The same route repeats at smaller scales.
+
+So the logistic map connects three levels at once:
+
+1. **state level:** points move by $x_{n+1}=rx_n(1-x_n)$,
+2. **orbit level:** fixed points become cycles and cycles double,
+3. **rule level:** the whole family of maps approaches a renormalization fixed point.
+
+Fractality enters because the third level feeds back into the second. The repeated branching of attractors is governed by a self-similar scaling law. Zoom into the diagram and you do not get smoothness. You get more structure.
+
+### Simulation: Feigenbaum Ratios
+
+{{ fixed_point_sim(name="feigenbaum", caption="Successive period-doubling intervals shrink toward Feigenbaum's universal constant delta ≈ 4.669.") }}
+
+Numerically locate the first few period-doubling parameters:
+
+$$r_1,r_2,r_3,\ldots$$
+
+Then compute:
+
+$$\frac{r_{n-1}-r_{n-2}}{r_n-r_{n-1}}.$$
+
+These ratios should approach:
+
+$$\delta\approx 4.669.$$
+
+```python
+# Approximate known period-doubling parameters for the logistic map.
+rs = np.array([
+    3.0000000000,
+    3.4494897428,
+    3.5440903500,
+    3.5644072661,
+    3.5687594000,
+    3.5696916090,
+])
+
+ratios = []
+for n in range(2, len(rs)):
+    ratios.append((rs[n - 1] - rs[n - 2]) / (rs[n] - rs[n - 1]))
+
+print(ratios)
+```
+
+What the reader should see: the cascade is not arbitrary. Its intervals shrink at a universal rate. The fixed point has moved from state space to function space.
+
+The fourth lesson:
+
+**Chaos can appear when bifurcations accumulate around a fixed point in function space.**
+
+The bridge from bifurcation to chaos is accumulation.
+
+One bifurcation is a structural change. A cascade of bifurcations is a machine for producing arbitrarily fine distinctions in long-run behavior. At period one, the system remembers almost nothing. At period two, it has two phases. At period four, four phases. After many doublings, the number of distinguishable phases becomes too large for finite observation to resolve.
+
+This matters because chaos is often described psychologically as "disorder." The Feigenbaum route shows the opposite. Chaos is not a failure of determinism. It is determinism iterated through a hierarchy of increasingly fine distinctions.
+
+There is a second bridge here: the object of study moves up one level.
+
+At first we studied points:
+
+$$x\mapsto f(x).$$
+
+Then we studied attractors made of orbits.
+
+Now Feigenbaum asks us to study maps themselves:
+
+$$f\mapsto \mathcal{R}(f).$$
+
+That is a categorical move in spirit, even before category theory enters explicitly. We take the rule that used to act on points and make rules themselves into points of a larger space. The fixed point is no longer a number. It is a universal shape of a function under renormalization.
+
+When the intervals between structural changes shrink geometrically, there is no last simple regime. Order does not disappear because the rule is abandoned. Order dissolves because the rule recursively creates more and more structure than finite measurement can track.
+
+## Chaos Creates Fractals
+
+Chaotic systems stretch and fold.
+
+Stretch.
+
+Fold.
+
+Stretch.
+
+Fold.
+
+Like kneading dough.
+
+Stretching separates nearby points. Folding keeps the system bounded. Do both forever and a smooth region becomes an infinitely layered object.
+
+This is why strange attractors are fractal. The Lorenz attractor is not just a messy butterfly-shaped picture. It is the geometry left behind by repeated stretching and folding. Points that begin close together separate, loop around, get folded back, and separate again.
+
+Since this essay mostly uses discrete-time maps, the Hénon map is an even better strange-attractor example:
+
+$$x_{n+1}=1-a x_n^2+y_n,$$
+
+$$y_{n+1}=b x_n.$$
+
+For the classical parameters $a=1.4$ and $b=0.3$, the orbit settles onto a thin folded set in the plane. It is not a curve and not an area. It is a strange attractor produced by repeated stretching, folding, and contraction.
+
+A **fractal** is an object whose detail does not disappear when you zoom in. A smooth curve becomes simpler at small scales. A fractal keeps producing structure. The word often gets abused, but the basic idea is simple: the object has meaningful structure across many scales.
+
+Graphically, the simplest fractal is the Cantor set. Start with the interval $[0,1]$. Remove the middle third. Then remove the middle third of each remaining interval. Then repeat forever.
+
+![Four stages of the Cantor set construction showing repeated middle-third removal](/images/articles/fixed-point-cantor-set.svg)
+
+### Simulation: Cantor Construction
+
+{{ fixed_point_sim(name="cantor", caption="Move the stage count. The Cantor set is made by repeating the same removal rule, leaving two scaled copies at every stage.") }}
+
+One way to measure this is dimension. A line has dimension 1. A filled square has dimension 2. Some fractals live in between. The Cantor set, for example, has dimension:
+
+$$\frac{\log 2}{\log 3}.$$
+
+Why? At each stage it becomes two copies of itself, each scaled by a factor of $1/3$. If dimension $D$ means "mass scales like length to the $D$," then:
+
+$$2\left(\frac{1}{3}\right)^D=1,$$
+
+so:
+
+$$D=\frac{\log 2}{\log 3}.$$
+
+Here is the deeper connection back to Banach.
+
+The Cantor set is not merely produced by a recursive drawing trick. It is a fixed point of a contraction operator acting on sets.
+
+Define two contractions:
+
+$$S_0(x)=\frac{x}{3},\qquad S_1(x)=\frac{x+2}{3}.$$
+
+Given a compact set $K$, define the Hutchinson operator:
+
+$$\mathcal{H}(K)=S_0(K)\cup S_1(K).$$
+
+The Cantor set $C$ satisfies:
+
+$$C=\mathcal{H}(C).$$
+
+That is a fixed-point equation. The difference is that the object is no longer a number. It is a compact set.
+
+The space of compact sets can be given a distance called the Hausdorff metric. Under that metric, $\mathcal{H}$ is a contraction. So Banach's fixed-point theorem applies again:
+
+> repeated contraction produces a unique fixed point.
+
+This is the cleanest possible bridge between the beginning of the essay and fractals. The Cantor set, Sierpiński triangle, and Barnsley fern are fixed points of contractions on spaces of sets. Fractals are not just aesthetically similar to fixed points. Many of them are literally Banach fixed points in a richer space.
+
+The Mandelbrot set is another fixed-point object in disguise. For each complex number $c$, iterate:
+
+$$z_{n+1}=z_n^2+c,\qquad z_0=0.$$
+
+The question is whether the orbit stays bounded. The boundary is infinitely detailed because the same iterative question is being asked at every scale.
+
+The logistic bifurcation diagram is fractal for a closely related reason. For each value of $r$, you iterate the same map many times and plot the long-run values of $x_n$. The horizontal axis is the parameter $r$. The vertical axis is the attractor.
+
+At first the diagram has one branch: one attracting fixed point.
+
+Then two branches: a period-two attractor.
+
+Then four.
+
+Then eight.
+
+Then a dense-looking chaotic region.
+
+But inside the chaotic region, order returns in windows. A famous one is the period-three window. Inside that window, the same story happens again: period three becomes period six, then twelve, then twenty-four, then chaos. Zoom further and similar structures reappear.
+
+There is a famous theorem hiding behind that sentence. Li and Yorke proved that "period three implies chaos" for interval maps. Sharkovskii's theorem is even stronger: the existence of a period-three orbit forces the existence of orbits of every other period. So the period-three window is not just a curiosity in a picture. It is a sign that the map has crossed into a regime where periodic structure of all orders is available.
+
+This is not exactly self-similarity like the ideal Cantor set, where each copy is perfectly scaled. It is asymptotic and organized by universal constants. But the philosophical point is the same: iteration produces structure at many scales, and renormalization explains why those scales are related.
+
+The logistic map therefore gives a direct path from a one-line recurrence to a fractal-looking object:
+
+$$x_{n+1}=rx_n(1-x_n)$$
+
+becomes:
+
+1. fixed point,
+2. cycle,
+3. bifurcation cascade,
+4. chaos,
+5. self-similar bifurcation diagram,
+6. fractal invariant sets.
+
+This is the reason it deserves so much attention. It is the whole ladder before the ladder becomes abstract.
+
+The stretch-fold mechanism can be made brutally concrete with the tent map:
+
+$$T(x)=1-2|x-\tfrac{1}{2}|.$$
+
+It stretches the unit interval by a factor of two, then folds it back onto itself. The baker's map does the same thing in two dimensions: stretch a square, cut it, stack it. Repeated forever, the map creates sensitivity to initial conditions because the stretching separates nearby points exponentially.
+
+### Simulation: Stretch And Fold
+
+{{ fixed_point_sim(name="tent", caption="The tent map stretches nearby points apart and folds them back into the interval. That is the basic geometry of bounded chaos.") }}
+
+Iterate the tent map from many nearby starting points.
+
+```python
+import numpy as np
+import matplotlib.pyplot as plt
+
+def tent(x):
+    return 1 - 2 * np.abs(x - 0.5)
+
+xs = np.linspace(0.1, 0.1001, 50)
+paths = [xs]
+
+for _ in range(30):
+    paths.append(tent(paths[-1]))
+
+paths = np.array(paths)
+plt.plot(paths, alpha=0.35)
+plt.xlabel("iteration")
+plt.ylabel("x")
+```
+
+What the reader should see: points that start almost indistinguishably close separate quickly. Stretching creates sensitivity; folding keeps the values inside the interval; repetition creates fine structure.
+
+That exponential separation is measured by a Lyapunov exponent:
+
+$$\lambda=\lim_{n\to\infty}\frac{1}{n}\log |(f^n)'(x)|.$$
+
+If $\lambda>0$, nearby initial conditions separate on average. Prediction decays exponentially. But folding keeps the motion bounded, so the system does not simply fly apart. It stays in a finite region while continually producing new distinguishable detail.
+
+For the tent map, this is exact. Away from the folding point, the slope has absolute value $2$, so after $n$ iterates the derivative magnitude is roughly $2^n$. Therefore:
+
+$$\lambda=\lim_{n\to\infty}\frac{1}{n}\log(2^n)=\log 2.$$
+
+The fully chaotic logistic map at $r=4$ has the same Lyapunov exponent, $\log 2$, after the change of variables $x=\sin^2(\pi\theta)$. This is a good example of an abstract definition becoming a number you can actually compute.
+
+## Further Reading
+
+1. Mitchell Feigenbaum, "Quantitative universality for a class of nonlinear transformations" (1978). The period-doubling universality paper.
+2. Tien-Yien Li and James Yorke, "Period three implies chaos" (1975). The paper that gave chaos its modern mathematical name in one-dimensional dynamics.
+3. Robert Devaney, *An Introduction to Chaotic Dynamical Systems*. A clear path through symbolic dynamics, chaos, and fractals.
+4. Michael Barnsley, *Fractals Everywhere*. The standard reference for iterated function systems and the Hutchinson operator.
+5. Edward Lorenz, "Deterministic nonperiodic flow" (1963). The continuous-time strange-attractor classic.
+
+That is the geometric recipe for a strange attractor:
+
+1. stretch to create sensitivity,
+2. fold to keep boundedness,
+3. repeat to generate fine structure.
+
+The fractal is the invariant set of that operation.
+
+The fifth lesson:
+
+**Fractals are the geometry left behind by repeated stretching and folding.**
+
+The bridge from chaos to fractals is bounded instability.
+
+If nearby points separate and nothing folds them back, the system just disperses. If folding happens without stretching, the system just settles. A strange attractor needs both: expansion to create detail, folding to keep the detail in a bounded region.
+
+This is why chaos leaves geometry behind. Sensitive dependence is a statement about trajectories. A fractal attractor is the spatial trace of that sensitivity after infinitely many rounds of stretching and folding. The dynamics says:
+
+$$\text{nearby states separate}.$$
+
+The geometry says:
+
+$$\text{the invariant set has structure at every scale}.$$
+
+Those are two views of the same process. The first view follows points through time. The second view looks at the set that survives after the process has acted forever.
+
+That is why chaotic attractors often have non-integer dimension. They are not curves, because stretching has multiplied their internal detail. They are not areas, because folding and dissipation keep them thinner than a filled region. A fractal is what remains when instability is trapped.
