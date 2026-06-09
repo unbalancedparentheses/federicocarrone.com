@@ -374,11 +374,11 @@ The fully chaotic logistic map at $r=4$ has the same Lyapunov exponent, $\log 2$
 
 ## Further Reading
 
-1. Mitchell Feigenbaum, "Quantitative universality for a class of nonlinear transformations" (1978). The period-doubling universality paper.
-2. Tien-Yien Li and James Yorke, "Period three implies chaos" (1975). The paper that gave chaos its modern mathematical name in one-dimensional dynamics.
-3. Robert Devaney, *An Introduction to Chaotic Dynamical Systems*. A clear path through symbolic dynamics, chaos, and fractals.
-4. Michael Barnsley, *Fractals Everywhere*. The standard reference for iterated function systems and the Hutchinson operator.
-5. Edward Lorenz, "Deterministic nonperiodic flow" (1963). The continuous-time strange-attractor classic.
+1. Mitchell Feigenbaum, [*Quantitative universality for a class of nonlinear transformations*](https://doi.org/10.1007/BF01020332) (1978). The period-doubling universality paper.
+2. Tien-Yien Li and James Yorke, [*Period three implies chaos*](https://doi.org/10.1080/00029890.1975.11994008) (1975). The paper that gave chaos its modern mathematical name in one-dimensional dynamics.
+3. Robert Devaney, [*An Introduction to Chaotic Dynamical Systems*](https://www.routledge.com/An-Introduction-to-Chaotic-Dynamical-Systems/Devaney/p/book/9780367235994). A clear path through symbolic dynamics, chaos, and fractals.
+4. Michael Barnsley, [*Fractals Everywhere*](https://en.wikipedia.org/wiki/Michael_Barnsley). The standard reference for iterated function systems and the Hutchinson operator.
+5. Edward Lorenz, [*Deterministic nonperiodic flow*](https://doi.org/10.1175/1520-0469(1963)020%3C0130:DNF%3E2.0.CO;2) (1963). The continuous-time strange-attractor classic.
 
 That is the geometric recipe for a strange attractor:
 

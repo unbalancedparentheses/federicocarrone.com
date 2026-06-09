@@ -492,8 +492,8 @@ That move is what lets the essay pass from convergence to chaos. Chaos does not 
 
 ## Further Reading
 
-1. Steven Strogatz, *Nonlinear Dynamics and Chaos*. The best first book for fixed points, stability, bifurcations, and the logistic map.
-2. Robert May, "Simple mathematical models with very complicated dynamics" (1976). The classic short paper that made the logistic map famous outside pure dynamics.
-3. James Munkres, *Topology*. Useful background for Brouwer-style fixed-point thinking.
-4. Alfred Tarski, "A lattice-theoretical fixpoint theorem" (1955). The source for Knaster-Tarski fixed points.
-5. Heinz-Otto Peitgen and Peter Richter, *The Beauty of Fractals*. A visual route into Newton fractals and basins of attraction.
+1. Steven Strogatz, [*Nonlinear Dynamics and Chaos*](https://www.routledge.com/Nonlinear-Dynamics-and-Chaos-With-Applications-to-Physics-Biology-Chemistry-and-Engineering/Strogatz/p/book/9780367026509). The best first book for fixed points, stability, bifurcations, and the logistic map.
+2. Robert May, [*Simple mathematical models with very complicated dynamics*](https://doi.org/10.1038/261459a0) (1976). The classic short paper that made the logistic map famous outside pure dynamics.
+3. James Munkres, [*Topology*](https://en.wikipedia.org/wiki/James_Munkres). Useful background for Brouwer-style fixed-point thinking.
+4. Alfred Tarski, [*A lattice-theoretical fixpoint theorem*](https://doi.org/10.2140/pjm.1955.5.285) (1955). The source for Knaster-Tarski fixed points.
+5. Heinz-Otto Peitgen and Peter Richter, [*The Beauty of Fractals*](https://en.wikipedia.org/wiki/The_Beauty_of_Fractals). A visual route into Newton fractals and basins of attraction.

@@ -11,9 +11,9 @@ keywords = ["power laws", "fat tails", "Extremistan", "non-ergodicity", "Kelly",
 author = "Federico Carrone"
 pinned = false
 math = true
-header_image = "/images/paintings/turner-snow-storm.webp"
-header_image_caption = "<em>Snow Storm: Steam-Boat off a Harbour's Mouth</em>, J. M. W. Turner, 1842. Tate, London."
-header_image_alt = "A storm scene with a ship caught in a vortex of waves, wind, and snow"
+header_image = "/images/photos/dust-bowl-1935.webp"
+header_image_caption = "A black blizzard rolling over Stratford, Texas, April 18, 1935. Photo: George E. Marsh, NOAA \"George E. Marsh Album\", public domain, via Wikimedia Commons."
+header_image_alt = "A towering wall of dust looms over a small town's low buildings, dwarfing them as it advances across the flat plain"
 +++
 
 The previous essay ended with fractals: objects whose structure survives repeated zooming. This essay turns that geometric statement into a statistical one.
@@ -452,9 +452,9 @@ This connects back to attractors. In an ergodic system, a single long trajectory
 
 ## Further Reading
 
-1. Benoit Mandelbrot, *The Fractal Geometry of Nature*. The classic source for fractals and scaling.
-2. Mark Newman, "Power laws, Pareto distributions and Zipf's law" (2005). A careful first paper on power-law distributions.
-3. Aaron Clauset, Cosma Shalizi, and Mark Newman, "Power-law distributions in empirical data" (2009). The statistical cautionary reference.
-4. Kenneth Wilson, "The renormalization group and critical phenomena" (1983 Nobel lecture). The clean conceptual source for renormalization and critical exponents.
-5. Ole Peters, "The ergodicity problem in economics" (2019). A direct route into time averages, ensemble averages, and multiplicative wealth.
-6. John Kelly, "A new interpretation of information rate" (1956). The original Kelly criterion paper.
+1. Benoit Mandelbrot, [*The Fractal Geometry of Nature*](https://en.wikipedia.org/wiki/The_Fractal_Geometry_of_Nature). The classic source for fractals and scaling.
+2. Mark Newman, [*Power laws, Pareto distributions and Zipf's law*](https://arxiv.org/abs/cond-mat/0412004) (2005). A careful first paper on power-law distributions.
+3. Aaron Clauset, Cosma Shalizi, and Mark Newman, [*Power-law distributions in empirical data*](https://arxiv.org/abs/0706.1062) (2009). The statistical cautionary reference.
+4. Kenneth Wilson, [*The renormalization group and critical phenomena*](https://doi.org/10.1103/RevModPhys.55.583) (1983 Nobel lecture). The clean conceptual source for renormalization and critical exponents.
+5. Ole Peters, [*The ergodicity problem in economics*](https://doi.org/10.1038/s41567-019-0732-0) (2019). A direct route into time averages, ensemble averages, and multiplicative wealth.
+6. John Kelly, [*A new interpretation of information rate*](https://doi.org/10.1002/j.1538-7305.1956.tb03809.x) (1956). The original Kelly criterion paper.

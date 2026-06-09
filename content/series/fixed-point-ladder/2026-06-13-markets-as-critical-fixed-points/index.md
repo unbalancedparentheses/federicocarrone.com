@@ -249,74 +249,74 @@ This series is a guided synthesis, not a replacement for the original sources. T
 
 For dynamical systems and chaos:
 
-1. Steven Strogatz, *Nonlinear Dynamics and Chaos*. The best first book for fixed points, stability, bifurcations, and the logistic map.
-2. Robert May, "Simple mathematical models with very complicated dynamics" (1976). The classic short paper that made the logistic map famous outside pure dynamics.
-3. Mitchell Feigenbaum, "Quantitative universality for a class of nonlinear transformations" (1978). The period-doubling universality paper.
-4. Robert Devaney, *An Introduction to Chaotic Dynamical Systems*. A more mathematical route into chaos, symbolic dynamics, and fractals.
-5. Tien-Yien Li and James Yorke, "Period three implies chaos" (1975). The famous theorem behind the slogan.
-6. Stephen Smale, "Differentiable dynamical systems" (1967). A foundational paper for modern dynamical systems.
-7. Heinz-Otto Peitgen and Peter Richter, *The Beauty of Fractals*. A good route into Newton fractals and visual complex dynamics.
+1. Steven Strogatz, [*Nonlinear Dynamics and Chaos*](https://www.routledge.com/Nonlinear-Dynamics-and-Chaos-With-Applications-to-Physics-Biology-Chemistry-and-Engineering/Strogatz/p/book/9780367026509). The best first book for fixed points, stability, bifurcations, and the logistic map.
+2. Robert May, [*Simple mathematical models with very complicated dynamics*](https://doi.org/10.1038/261459a0) (1976). The classic short paper that made the logistic map famous outside pure dynamics.
+3. Mitchell Feigenbaum, [*Quantitative universality for a class of nonlinear transformations*](https://doi.org/10.1007/BF01020332) (1978). The period-doubling universality paper.
+4. Robert Devaney, [*An Introduction to Chaotic Dynamical Systems*](https://www.routledge.com/An-Introduction-to-Chaotic-Dynamical-Systems/Devaney/p/book/9780367235994). A more mathematical route into chaos, symbolic dynamics, and fractals.
+5. Tien-Yien Li and James Yorke, [*Period three implies chaos*](https://doi.org/10.1080/00029890.1975.11994008) (1975). The famous theorem behind the slogan.
+6. Stephen Smale, [*Differentiable dynamical systems*](https://doi.org/10.1090/S0002-9904-1967-11798-1) (1967). A foundational paper for modern dynamical systems.
+7. Heinz-Otto Peitgen and Peter Richter, [*The Beauty of Fractals*](https://en.wikipedia.org/wiki/The_Beauty_of_Fractals). A good route into Newton fractals and visual complex dynamics.
 
 For fractals, scaling, and power laws:
 
-1. Benoit Mandelbrot, *The Fractal Geometry of Nature*. The source for the modern fractal worldview.
-2. Per Bak, Chao Tang, and Kurt Wiesenfeld, "Self-organized criticality" (1987). The sandpile paper behind many later power-law stories.
-3. Mark Newman, "Power laws, Pareto distributions and Zipf's law" (2005). A clear survey of where power laws appear and how to reason about them.
-4. Aaron Clauset, Cosma Shalizi, and Mark Newman, "Power-law distributions in empirical data" (2009). Important because it explains how easy it is to fool yourself when fitting power laws.
-5. Kenneth Wilson, "The renormalization group and critical phenomena" (1983 Nobel lecture). The clean conceptual source for renormalization and critical exponents.
-6. Herbert Simon, "On a class of skew distribution functions" (1955). The Yule-Simon preferential-attachment mechanism.
-7. Albert-Laszlo Barabasi and Reka Albert, "Emergence of scaling in random networks" (1999). The modern network version of rich-get-richer scaling.
+1. Benoit Mandelbrot, [*The Fractal Geometry of Nature*](https://en.wikipedia.org/wiki/The_Fractal_Geometry_of_Nature). The source for the modern fractal worldview.
+2. Per Bak, Chao Tang, and Kurt Wiesenfeld, [*Self-organized criticality*](https://doi.org/10.1103/PhysRevLett.59.381) (1987). The sandpile paper behind many later power-law stories.
+3. Mark Newman, [*Power laws, Pareto distributions and Zipf's law*](https://arxiv.org/abs/cond-mat/0412004) (2005). A clear survey of where power laws appear and how to reason about them.
+4. Aaron Clauset, Cosma Shalizi, and Mark Newman, [*Power-law distributions in empirical data*](https://arxiv.org/abs/0706.1062) (2009). Important because it explains how easy it is to fool yourself when fitting power laws.
+5. Kenneth Wilson, [*The renormalization group and critical phenomena*](https://doi.org/10.1103/RevModPhys.55.583) (1983 Nobel lecture). The clean conceptual source for renormalization and critical exponents.
+6. Herbert Simon, [*On a class of skew distribution functions*](https://doi.org/10.1093/biomet/42.3-4.425) (1955). The Yule-Simon preferential-attachment mechanism.
+7. Albert-Laszlo Barabasi and Reka Albert, [*Emergence of scaling in random networks*](https://doi.org/10.1126/science.286.5439.509) (1999). The modern network version of rich-get-richer scaling.
 
 For ergodicity and multiplicative dynamics:
 
-1. Ole Peters, "The ergodicity problem in economics" (2019). The cleanest entry point into the time-average versus ensemble-average distinction.
-2. Nassim Nicholas Taleb, *The Black Swan* and *Statistical Consequences of Fat Tails*. Useful for the Extremistan intuition and for the dangers of thin-tailed thinking.
-3. John Kelly, "A new interpretation of information rate" (1956). The original Kelly criterion paper, where logarithmic growth becomes operational.
-4. George Birkhoff, "Proof of the ergodic theorem" (1931). The theorem behind time averages equaling space averages.
-5. Lasota and Mackey, *Chaos, Fractals, and Noise*. A useful source for invariant densities and Perron-Frobenius operators.
+1. Ole Peters, [*The ergodicity problem in economics*](https://doi.org/10.1038/s41567-019-0732-0) (2019). The cleanest entry point into the time-average versus ensemble-average distinction.
+2. Nassim Nicholas Taleb, [*The Black Swan*](https://en.wikipedia.org/wiki/The_Black_Swan_(Taleb_book)) and [*Statistical Consequences of Fat Tails*](https://arxiv.org/abs/2001.10488). Useful for the Extremistan intuition and for the dangers of thin-tailed thinking.
+3. John Kelly, [*A new interpretation of information rate*](https://doi.org/10.1002/j.1538-7305.1956.tb03809.x) (1956). The original Kelly criterion paper, where logarithmic growth becomes operational.
+4. George Birkhoff, [*Proof of the ergodic theorem*](https://doi.org/10.1073/pnas.17.2.656) (1931). The theorem behind time averages equaling space averages.
+5. Lasota and Mackey, [*Chaos, Fractals, and Noise*](https://doi.org/10.1007/978-1-4612-4286-4). A useful source for invariant densities and Perron-Frobenius operators.
 
 For number theory inside dynamics:
 
-1. Vladimir Arnold, *Mathematical Methods of Classical Mechanics*. The canonical route into Hamiltonian mechanics and action-angle variables.
-2. Jurgen Moser, *Stable and Random Motions in Dynamical Systems*. A classic treatment of KAM ideas.
-3. Hendrik Broer and Floris Takens, *Dynamical Systems and Chaos*. Useful for connecting invariant tori, bifurcations, and resonance.
+1. Vladimir Arnold, [*Mathematical Methods of Classical Mechanics*](https://en.wikipedia.org/wiki/Mathematical_Methods_of_Classical_Mechanics). The canonical route into Hamiltonian mechanics and action-angle variables.
+2. Jurgen Moser, [*Stable and Random Motions in Dynamical Systems*](https://en.wikipedia.org/wiki/J%C3%BCrgen_Moser). A classic treatment of KAM ideas.
+3. Hendrik Broer and Floris Takens, [*Dynamical Systems and Chaos*](https://doi.org/10.1007/978-1-4419-6870-8). Useful for connecting invariant tori, bifurcations, and resonance.
 
 For logic, computation, and self-reference:
 
-1. Kurt Gödel, "On formally undecidable propositions of Principia Mathematica and related systems" (1931). The incompleteness paper.
-2. Alan Turing, "On computable numbers, with an application to the Entscheidungsproblem" (1936). The halting problem and the modern idea of computation.
-3. Douglas Hofstadter, *Gödel, Escher, Bach*. Not the most formal source, but still one of the best ways to feel why self-reference matters.
-4. Raymond Smullyan, *Gödel's Incompleteness Theorems*. A gentler logical path into diagonalization.
-5. Haskell Curry and Robert Feys, *Combinatory Logic*. A classical source for fixed-point combinators.
-6. Henk Barendregt, *The Lambda Calculus*. The standard reference for lambda calculus and the Y combinator.
+1. Kurt Gödel, [*On formally undecidable propositions of Principia Mathematica and related systems*](https://doi.org/10.1007/BF01700692) (1931). The incompleteness paper.
+2. Alan Turing, [*On computable numbers, with an application to the Entscheidungsproblem*](https://doi.org/10.1112/plms/s2-42.1.230) (1936). The halting problem and the modern idea of computation.
+3. Douglas Hofstadter, [*Gödel, Escher, Bach*](https://en.wikipedia.org/wiki/G%C3%B6del,_Escher,_Bach). Not the most formal source, but still one of the best ways to feel why self-reference matters.
+4. Raymond Smullyan, [*Gödel's Incompleteness Theorems*](https://en.wikipedia.org/wiki/Raymond_Smullyan). A gentler logical path into diagonalization.
+5. Haskell Curry and Robert Feys, [*Combinatory Logic*](https://en.wikipedia.org/wiki/Combinatory_logic). A classical source for fixed-point combinators.
+6. Henk Barendregt, [*The Lambda Calculus*](https://en.wikipedia.org/wiki/Lambda_calculus). The standard reference for lambda calculus and the Y combinator.
 
 For category theory and fixed points:
 
-1. F. William Lawvere, "Diagonal arguments and cartesian closed categories" (1969). The categorical abstraction of diagonalization.
-2. Joachim Lambek, "A fixpoint theorem for complete categories" (1968). The source of the algebraic view of recursive types.
-3. Steve Awodey, *Category Theory*. A clean modern introduction.
-4. Benjamin Pierce, *Basic Category Theory for Computer Scientists*. Short, practical, and good for programmers.
-5. Bart Jacobs, *Introduction to Coalgebra*. A route from coalgebras to state-based systems and infinite behavior.
-6. Alfred Tarski, "A lattice-theoretical fixpoint theorem and its applications" (1955). The order-theoretic fixed-point theorem behind many least/greatest fixed-point constructions.
-7. Stephen Kleene, *Introduction to Metamathematics*. A classical source for computability and iterative least fixed points.
-8. L. E. J. Brouwer, "Uber Abbildung von Mannigfaltigkeiten" (1911), and Shizuo Kakutani, "A generalization of Brouwer's fixed point theorem" (1941). The topological and set-valued fixed-point theorems behind equilibrium arguments.
+1. F. William Lawvere, [*Diagonal arguments and cartesian closed categories*](http://www.tac.mta.ca/tac/reprints/articles/15/tr15abs.html) (1969). The categorical abstraction of diagonalization.
+2. Joachim Lambek, [*A fixpoint theorem for complete categories*](https://doi.org/10.1007/BF01110627) (1968). The source of the algebraic view of recursive types.
+3. Steve Awodey, [*Category Theory*](https://global.oup.com/academic/product/category-theory-9780199237180). A clean modern introduction.
+4. Benjamin Pierce, [*Basic Category Theory for Computer Scientists*](https://en.wikipedia.org/wiki/Benjamin_C._Pierce). Short, practical, and good for programmers.
+5. Bart Jacobs, [*Introduction to Coalgebra*](https://doi.org/10.1017/CBO9781316823187). A route from coalgebras to state-based systems and infinite behavior.
+6. Alfred Tarski, [*A lattice-theoretical fixpoint theorem and its applications*](https://doi.org/10.2140/pjm.1955.5.285) (1955). The order-theoretic fixed-point theorem behind many least/greatest fixed-point constructions.
+7. Stephen Kleene, [*Introduction to Metamathematics*](https://en.wikipedia.org/wiki/Stephen_Cole_Kleene). A classical source for computability and iterative least fixed points.
+8. L. E. J. Brouwer, [*Uber Abbildung von Mannigfaltigkeiten*](https://doi.org/10.1007/BF01456931) (1911), and Shizuo Kakutani, [*A generalization of Brouwer's fixed point theorem*](https://doi.org/10.1215/S0012-7094-41-00838-4) (1941). The topological and set-valued fixed-point theorems behind equilibrium arguments.
 
 For biology, criticality, and self-reproduction:
 
-1. C. H. Waddington, *The Strategy of the Genes*. The source of the developmental landscape metaphor.
-2. Stuart Kauffman, *The Origins of Order*. Attractors, Boolean networks, autocatalysis, and self-organization in biology.
-3. John Beggs and Dietmar Plenz, "Neuronal avalanches in neocortical circuits" (2003). The neural criticality reference.
-4. William Bialek et al., "Statistical mechanics for natural flocks of birds" (2012). Scale-free correlations in collective behavior.
-5. Christopher Langton, "Computation at the edge of chaos" (1990). The cellular-automata version of critical computation.
-6. John von Neumann, *Theory of Self-Reproducing Automata*. The computational ancestor of the genome-as-description story.
+1. C. H. Waddington, [*The Strategy of the Genes*](https://en.wikipedia.org/wiki/Conrad_Hal_Waddington). The source of the developmental landscape metaphor.
+2. Stuart Kauffman, [*The Origins of Order*](https://en.wikipedia.org/wiki/Stuart_Kauffman). Attractors, Boolean networks, autocatalysis, and self-organization in biology.
+3. John Beggs and Dietmar Plenz, [*Neuronal avalanches in neocortical circuits*](https://doi.org/10.1523/JNEUROSCI.23-35-11167.2003) (2003). The neural criticality reference.
+4. William Bialek et al., [*Statistical mechanics for natural flocks of birds*](https://doi.org/10.1073/pnas.1118633109) (2012). Scale-free correlations in collective behavior.
+5. Christopher Langton, [*Computation at the edge of chaos*](https://doi.org/10.1016/0167-2789(90)90064-V) (1990). The cellular-automata version of critical computation.
+6. John von Neumann, [*Theory of Self-Reproducing Automata*](https://en.wikipedia.org/wiki/Theory_of_Self-Reproducing_Automata). The computational ancestor of the genome-as-description story.
 
 For markets, reflexivity, and financial criticality:
 
-1. George Soros, *The Alchemy of Finance*. The canonical reflexivity text.
-2. Rosario Mantegna and H. Eugene Stanley, "Scaling behaviour in the dynamics of an economic index" (1995). The early empirical scaling paper for market returns.
-3. Rama Cont and Jean-Philippe Bouchaud, "Herd behavior and aggregate fluctuations in financial markets" (2000). A clean route from imitation to fat tails.
-4. Jean-Philippe Bouchaud, "Crises and collective socio-economic phenomena" (2013). Markets as collective critical systems.
-5. John Maynard Keynes, *The General Theory of Employment, Interest and Money*, chapter 12. The beauty-contest passage.
-6. Xavier Gabaix et al., "Institutional investors and stock market volatility" (2006), and Xavier Gabaix and Ralph Koijen, "In search of the origins of financial fluctuations" (2021). The large-flow and inelastic-market view.
-7. Didier Sornette, *Why Stock Markets Crash*. The log-periodic and critical-phenomena route into crashes.
-8. Ole Peters and Alexander Adamou, "The ergodicity solution of the cooperation puzzle" (2022). A modern entry into ergodicity economics.
+1. George Soros, [*The Alchemy of Finance*](https://en.wikipedia.org/wiki/The_Alchemy_of_Finance). The canonical reflexivity text.
+2. Rosario Mantegna and H. Eugene Stanley, [*Scaling behaviour in the dynamics of an economic index*](https://doi.org/10.1038/376046a0) (1995). The early empirical scaling paper for market returns.
+3. Rama Cont and Jean-Philippe Bouchaud, [*Herd behavior and aggregate fluctuations in financial markets*](https://doi.org/10.1017/S1365100500015029) (2000). A clean route from imitation to fat tails.
+4. Jean-Philippe Bouchaud, [*Crises and collective socio-economic phenomena*](https://doi.org/10.1007/s10955-013-0795-8) (2013). Markets as collective critical systems.
+5. John Maynard Keynes, [*The General Theory of Employment, Interest and Money*](https://en.wikipedia.org/wiki/The_General_Theory_of_Employment,_Interest_and_Money), chapter 12. The beauty-contest passage.
+6. Xavier Gabaix et al., [*Institutional investors and stock market volatility*](https://doi.org/10.1162/qjec.2006.121.2.461) (2006), and Xavier Gabaix and Ralph Koijen, [*In search of the origins of financial fluctuations*](https://www.nber.org/papers/w28967) (2021). The large-flow and inelastic-market view.
+7. Didier Sornette, [*Why Stock Markets Crash*](https://press.princeton.edu/books/paperback/9780691175959/why-stock-markets-crash). The log-periodic and critical-phenomena route into crashes.
+8. Ole Peters and Alexander Adamou, [*The ergodicity solution of the cooperation puzzle*](https://doi.org/10.1098/rsta.2020.0425) (2022). A modern entry into ergodicity economics.

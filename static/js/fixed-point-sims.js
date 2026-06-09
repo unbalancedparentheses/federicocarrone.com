@@ -572,31 +572,47 @@
     var ctx = context(c);
     var ct = controls(mount);
     var bar = buttonBar(ct);
-    var step = 4, playing = false;
+    var step = 5, playing = false;
     button(bar, "Replay diagonal", function () { step = 0; playing = true; tick(); });
     function box(x, y, w, h, t, s) {
       ctx.fillStyle = "#fffdfa"; ctx.strokeStyle = red; ctx.lineWidth = 2.5;
       ctx.fillRect(x, y, w, h); ctx.strokeRect(x, y, w, h);
-      label(ctx, t, x + 16, y + 30);
-      label(ctx, s, x + 16, y + 56, muted);
+      label(ctx, t, x + 14, y + 28);
+      label(ctx, s, x + 14, y + 52, muted);
+    }
+    function head(fx, fy, tx, ty) {
+      var a = Math.atan2(ty - fy, tx - fx), s = 9;
+      ctx.fillStyle = ink; ctx.beginPath();
+      ctx.moveTo(tx, ty);
+      ctx.lineTo(tx - s * Math.cos(a - 0.4), ty - s * Math.sin(a - 0.4));
+      ctx.lineTo(tx - s * Math.cos(a + 0.4), ty - s * Math.sin(a + 0.4));
+      ctx.closePath(); ctx.fill();
+    }
+    function seg(x1, y1, x2, y2) {
+      ctx.strokeStyle = ink; ctx.lineWidth = 2.5;
+      ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
+      head(x1, y1, x2, y2);
+    }
+    function curve(x1, y1, cx, cy, x2, y2) {
+      ctx.strokeStyle = ink; ctx.lineWidth = 2.5;
+      ctx.beginPath(); ctx.moveTo(x1, y1); ctx.quadraticCurveTo(cx, cy, x2, y2); ctx.stroke();
+      head(cx, cy, x2, y2);
     }
     function draw() {
       clear(ctx, c);
-      if (step >= 0) box(56, 96, 160, 74, "sentence", "formula G");
-      if (step >= 1) box(278, 96, 170, 74, "code", "number <G>");
-      if (step >= 2) box(510, 96, 190, 74, "template", "phi(x)");
-      ctx.strokeStyle = ink; ctx.lineWidth = 2.5;
-      if (step >= 1) { ctx.beginPath(); ctx.moveTo(216, 133); ctx.lineTo(278, 133); ctx.stroke(); }
-      if (step >= 2) { ctx.beginPath(); ctx.moveTo(448, 133); ctx.lineTo(510, 133); ctx.stroke(); }
-      if (step >= 3) { ctx.beginPath(); ctx.arc(350, 220, 82, 0.2, 5.4); ctx.stroke(); }
-      if (step >= 4) box(178, 260, 360, 62, "fixed point", "G <-> phi(<G>)");
-      label(ctx, "representation is fed back into evaluation", 70, 42);
+      label(ctx, "representation is fed back into evaluation", 40, 32);
+      if (step >= 0) box(40, 70, 160, 66, "sentence", "formula G");
+      if (step >= 1) { box(260, 70, 150, 66, "code", "number <G>"); seg(200, 103, 258, 103); }
+      if (step >= 2) { box(470, 70, 170, 66, "template", "phi(x)"); seg(410, 103, 468, 103); }
+      if (step >= 3) curve(555, 136, 560, 212, 470, 240);
+      if (step >= 4) box(180, 240, 320, 64, "fixed point", "G <-> phi(<G>)");
+      if (step >= 5) curve(180, 250, 108, 214, 120, 138);
     }
     function tick() {
       draw();
       if (!playing) return;
       step += 1;
-      if (step <= 4) setTimeout(tick, 650);
+      if (step <= 5) setTimeout(tick, 600);
       else playing = false;
     }
     draw();

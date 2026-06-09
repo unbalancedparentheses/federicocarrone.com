@@ -747,3 +747,31 @@ What remains is the fixed-point skeleton.
 The theoretical arc is now complete. We have seen fixed points as limits of iteration, attractors of dynamics, invariant sets of chaos, scaling laws of distributions, small-divisor constraints in arithmetic, and diagonal fixed points in logic and computation.
 
 The last two essays apply that skeleton to the two self-referential systems we actually live inside: biology and markets. Those are not appendices. They are where the two engines meet in the world.
+
+## Further Reading
+
+For KAM theory and number theory inside dynamics:
+
+1. Vladimir Arnold, [*Mathematical Methods of Classical Mechanics*](https://en.wikipedia.org/wiki/Mathematical_Methods_of_Classical_Mechanics). The canonical route into Hamiltonian mechanics, action-angle variables, and the small-divisor problem.
+2. Jurgen Moser, [*Stable and Random Motions in Dynamical Systems*](https://en.wikipedia.org/wiki/J%C3%BCrgen_Moser). A classic treatment of KAM ideas and the survival of invariant tori.
+3. Hendrik Broer and Floris Takens, [*Dynamical Systems and Chaos*](https://doi.org/10.1007/978-1-4419-6870-8). Useful for connecting invariant tori, resonance, and Diophantine conditions to bifurcations.
+
+For logic, computation, and self-reference:
+
+1. Kurt Gödel, [*On formally undecidable propositions of Principia Mathematica and related systems*](https://doi.org/10.1007/BF01700692) (1931). The incompleteness paper, where self-reference first becomes a theorem.
+2. Alan Turing, [*On computable numbers, with an application to the Entscheidungsproblem*](https://doi.org/10.1112/plms/s2-42.1.230) (1936). The halting problem and the modern idea of computation.
+3. Douglas Hofstadter, [*Gödel, Escher, Bach*](https://en.wikipedia.org/wiki/G%C3%B6del,_Escher,_Bach). Not the most formal source, but still one of the best ways to feel why self-reference matters.
+4. Raymond Smullyan, [*Gödel's Incompleteness Theorems*](https://en.wikipedia.org/wiki/Raymond_Smullyan). A gentler logical path into diagonalization.
+5. Haskell Curry and Robert Feys, [*Combinatory Logic*](https://en.wikipedia.org/wiki/Combinatory_logic). A classical source for fixed-point combinators.
+6. Henk Barendregt, [*The Lambda Calculus*](https://en.wikipedia.org/wiki/Lambda_calculus). The standard reference for lambda calculus and the Y combinator.
+
+For category theory and the general shape of fixed points:
+
+1. F. William Lawvere, [*Diagonal arguments and cartesian closed categories*](http://www.tac.mta.ca/tac/reprints/articles/15/tr15abs.html) (1969). The categorical abstraction of diagonalization that unifies Gödel, Turing, and Cantor.
+2. Joachim Lambek, [*A fixpoint theorem for complete categories*](https://doi.org/10.1007/BF01110627) (1968). The source of the algebraic view of recursive types.
+3. Steve Awodey, [*Category Theory*](https://global.oup.com/academic/product/category-theory-9780199237180). A clean modern introduction.
+4. Benjamin Pierce, [*Basic Category Theory for Computer Scientists*](https://en.wikipedia.org/wiki/Benjamin_C._Pierce). Short, practical, and good for programmers.
+5. Bart Jacobs, [*Introduction to Coalgebra*](https://doi.org/10.1017/CBO9781316823187). A route from coalgebras to state-based systems and infinite behavior.
+6. Alfred Tarski, [*A lattice-theoretical fixpoint theorem and its applications*](https://doi.org/10.2140/pjm.1955.5.285) (1955). The order-theoretic fixed-point theorem behind many least and greatest fixed-point constructions.
+7. Stephen Kleene, [*Introduction to Metamathematics*](https://en.wikipedia.org/wiki/Stephen_Cole_Kleene). A classical source for computability and iterative least fixed points.
+8. L. E. J. Brouwer, [*Uber Abbildung von Mannigfaltigkeiten*](https://doi.org/10.1007/BF01456931) (1911), and Shizuo Kakutani, [*A generalization of Brouwer's fixed point theorem*](https://doi.org/10.1215/S0012-7094-41-00838-4) (1941). The topological and set-valued fixed-point theorems behind equilibrium arguments.

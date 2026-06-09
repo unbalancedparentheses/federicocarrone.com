@@ -189,9 +189,9 @@ The deep fact about life is not merely that it is stable. Many dead systems are 
 
 ## Further Reading
 
-1. Stuart Kauffman, *The Origins of Order*. Attractors, Boolean networks, autocatalysis, and self-organization in biology.
-2. C. H. Waddington, *The Strategy of the Genes*. The source of the developmental landscape metaphor.
-3. John Beggs and Dietmar Plenz, "Neuronal avalanches in neocortical circuits" (2003). The neural criticality reference.
-4. William Bialek et al., "Statistical mechanics for natural flocks of birds" (2012). Scale-free correlations in collective behavior.
-5. John von Neumann, *Theory of Self-Reproducing Automata*. The computational ancestor of the genome-as-description story.
-6. Per Bak, *How Nature Works*. The popular route into self-organized criticality.
+1. Stuart Kauffman, [*The Origins of Order*](https://en.wikipedia.org/wiki/Stuart_Kauffman). Attractors, Boolean networks, autocatalysis, and self-organization in biology.
+2. C. H. Waddington, [*The Strategy of the Genes*](https://en.wikipedia.org/wiki/Conrad_Hal_Waddington). The source of the developmental landscape metaphor.
+3. John Beggs and Dietmar Plenz, [*Neuronal avalanches in neocortical circuits*](https://doi.org/10.1523/JNEUROSCI.23-35-11167.2003) (2003). The neural criticality reference.
+4. William Bialek et al., [*Statistical mechanics for natural flocks of birds*](https://doi.org/10.1073/pnas.1118633109) (2012). Scale-free correlations in collective behavior.
+5. John von Neumann, [*Theory of Self-Reproducing Automata*](https://en.wikipedia.org/wiki/Theory_of_Self-Reproducing_Automata). The computational ancestor of the genome-as-description story.
+6. Per Bak, [*How Nature Works*](https://en.wikipedia.org/wiki/Per_Bak). The popular route into self-organized criticality.
