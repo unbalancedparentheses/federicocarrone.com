@@ -205,6 +205,8 @@ Repeat this operation. For distributions with finite variance, the Gaussian is t
 
 But if the variance is infinite, the Gaussian is no longer the right attractor. The fixed points become Lévy stable laws, many of which have power-law tails. Fat tails are not merely "failed Gaussians." They belong to a different basin of attraction in distribution space.
 
+The rescaling exponent is the tell. To keep a finite-variance sum fixed you divide by $\sqrt{n}=n^{1/2}$; a stable law with tail index $\alpha$ instead rescales like $n^{1/\alpha}$. That exponent is not new. It is the same $n^{1/\alpha}$ that governs how fast the maximum grows in the next section. The way fat-tailed sums refuse to shrink and the way fat-tailed maxima refuse to stay small are one fact wearing two faces.
+
 This is one of the cleanest ways to understand Extremistan. A Gaussian world and a power-law world are governed by different renormalization fixed points.
 
 The bridge from fractals to power laws is measurement.

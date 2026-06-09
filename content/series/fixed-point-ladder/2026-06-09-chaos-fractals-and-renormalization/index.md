@@ -292,6 +292,8 @@ $$z_{n+1}=z_n^2+c,\qquad z_0=0.$$
 
 The question is whether the orbit stays bounded. The boundary is infinitely detailed because the same iterative question is being asked at every scale.
 
+The link to fixed points is exact, not decorative. The large heart-shaped region, the main cardioid, is precisely the set of $c$ for which $z^2+c$ has an attracting fixed point: a point $z^\star$ with $z^\star=z^{\star 2}+c$ and multiplier $|2z^\star|<1$. That is the same stability criterion $|f'(x^\star)|<1$ from the logistic map, now in the complex plane. The round buds attached to the cardioid are the parameters where an attracting cycle has replaced the attracting fixed point. The Mandelbrot set is a map of where $z^2+c$ has a stable fixed point, then a stable two-cycle, then four, which is period doubling once again.
+
 The logistic bifurcation diagram is fractal for a closely related reason. For each value of $r$, you iterate the same map many times and plot the long-run values of $x_n$. The horizontal axis is the parameter $r$. The vertical axis is the attractor.
 
 At first the diagram has one branch: one attracting fixed point.

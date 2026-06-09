@@ -94,7 +94,7 @@ $$x^\star = 1.$$
 
 The star in $x^\star$ is just notation. It means "the special value we are solving for." Nothing mystical.
 
-The interesting part is not merely that $1$ solves the equation. The interesting part is that almost every starting point gets pulled there. If $e_n=x_n-1$ is the distance from the fixed point, then:
+The interesting part is not merely that $1$ solves the equation. The interesting part is that every starting point gets pulled there. If $e_n=x_n-1$ is the distance from the fixed point, then:
 
 $$e_{n+1}=\frac{x_n+1}{2}-1=\frac{x_n-1}{2}=\frac{e_n}{2}.$$
 

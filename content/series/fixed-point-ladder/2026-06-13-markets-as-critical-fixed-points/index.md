@@ -73,6 +73,8 @@ $$\text{distribution of strategies}=F(\text{distribution of strategies}).$$
 
 In equilibrium language, this is related to Nash. In Keynes' language, it is the beauty contest. In Soros' language, it is reflexivity. In the language of the previous essay, it is representational closure: the system contains models of itself that help produce itself.
 
+This is where the first two essays pay off. A reflexive fixed point is not automatically an attractor. The logistic fixed point $x^\star=1-1/r$ keeps existing past $r=3$, but it stops attracting: nearby states orbit it instead of settling into it. The market's belief-fixed-point behaves the same way. Leverage, crowding, and the speed of feedback play the role of the parameter $r$, and past a threshold the fixed point loses stability. Prices then do not converge to it. They cycle around it, and the accumulating instabilities are the financial analog of the period-doubling cascade. A bubble is the system spiralling away from an unstable fixed point; a crash is the fold that throws it back into a bounded region. Criticality is not an extra assumption bolted onto markets. It is what a reflexive fixed point looks like once it has lost stability while the dynamics stay bounded.
+
 A minimal reflexive model has two state variables: price $p_t$ and belief $b_t$.
 
 $$p_{t+1}=F(p_t,b_t),$$

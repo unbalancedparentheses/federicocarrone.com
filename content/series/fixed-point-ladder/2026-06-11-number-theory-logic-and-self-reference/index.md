@@ -698,6 +698,8 @@ $$\phi(a_0)(a_0)=g(a_0)=\alpha(\phi(a_0)(a_0)).$$
 
 So $b=\phi(a_0)(a_0)$ is a fixed point of $\alpha$.
 
+The quickest instance runs the implication backward. Take $B=\{0,1\}$ and let $\alpha$ be Boolean negation, which has no fixed point. Lawvere's theorem then forbids the surjection: there is no onto map $A\to\{0,1\}^A$. That is Cantor's theorem. Gödel, Turing, and Russell are the same move with a richer $B$ and a different fixed-point-free $\alpha$: negate provability, flip the halting decider, negate membership. One theorem, read forward for the positive fixed points and backward for the impossibility results.
+
 This little proof is the diagonal argument with the decoration stripped off. Feed an object to the function it represents. Then apply the transformation. Surjectivity forces the transformed diagonal to be represented somewhere. At that point the fixed point appears.
 
 Compare this with Gödel:
