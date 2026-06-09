@@ -16,7 +16,7 @@ header_image_caption = "The double-helix Momo staircase in the Vatican Museums, 
 header_image_alt = "A spiral staircase coiling around itself in a tightening helix, a structure that refers back to its own form at every turn"
 +++
 
-The first three essays were about the first engine: iteration. A rule is applied again and again, and invariant objects appear: fixed points, attractors, invariant sets, invariant measures, scaling laws.
+The [first three essays](/series/fixed-point-ladder/fixed-points-and-attractors/) were about the first engine: iteration. A rule is applied again and again, and invariant objects appear: fixed points, attractors, invariant sets, invariant measures, scaling laws.
 
 This essay introduces the second engine: self-reference.
 

@@ -718,6 +718,69 @@
     draw();
   }
 
+  function buildWaddingtonLandscape(mount) {
+    var c = canvas("Waddington-style potential landscape splitting from one cell-fate basin into two", 360);
+    mount.appendChild(c);
+    var ct = controls(mount);
+    var rrow = row(ct, "r", -1.20, 1.40, 0.01, 0.65, draw);
+    var bar = buttonBar(ct);
+    var playing = false;
+    button(bar, "Play split", function () {
+      playing = !playing;
+      this.textContent = playing ? "Pause" : "Play split";
+      if (playing) tick();
+    });
+    button(bar, "Reset", function () {
+      playing = false; rrow.input.value = "0.65"; draw();
+    });
+    var ctx = context(c);
+    function V(x, r) { return x * x * x * x - r * x * x; }
+    function draw() {
+      var r = parseFloat(rrow.input.value);
+      rrow.label.textContent = "developmental parameter r = " + r.toFixed(2);
+      clear(ctx, c);
+      var ox = 58, oy = 292, w = 570, h = 230;
+      axes(ctx, ox, oy - h, w, h, "cell state x", "landscape V");
+      var vals = [], minv = Infinity, maxv = -Infinity;
+      for (var i = 0; i <= 300; i++) {
+        var x = -1.8 + i / 300 * 3.6;
+        var v = V(x, r);
+        vals.push([x, v]);
+        minv = Math.min(minv, v);
+        maxv = Math.max(maxv, v);
+      }
+      var pad = (maxv - minv) * 0.12 || 1;
+      minv -= pad; maxv += pad;
+      var pts = vals.map(function (p) {
+        return [ox + (p[0] + 1.8) / 3.6 * w, oy - (p[1] - minv) / (maxv - minv) * h];
+      });
+      line(ctx, pts, blue, 3);
+      var y0 = oy - (V(0, r) - minv) / (maxv - minv) * h;
+      ctx.fillStyle = r < 0 ? green : red;
+      ctx.beginPath(); ctx.arc(ox + w / 2, y0, 5, 0, Math.PI * 2); ctx.fill();
+      if (r > 0) {
+        var m = Math.sqrt(r / 2);
+        [-m, m].forEach(function (x) {
+          var y = oy - (V(x, r) - minv) / (maxv - minv) * h;
+          ctx.fillStyle = green;
+          ctx.beginPath(); ctx.arc(ox + (x + 1.8) / 3.6 * w, y, 6, 0, Math.PI * 2); ctx.fill();
+        });
+      }
+      var state = r < 0 ? "one basin: one stable fate" : "two basins: one progenitor splits into two fates";
+      label(ctx, state, 70, 42, r < 0 ? green : red);
+      label(ctx, "V(x;r) = x^4 - r x^2", 70, 326, muted);
+    }
+    function tick() {
+      if (!playing) return;
+      var v = parseFloat(rrow.input.value) + 0.012;
+      if (v > 1.40) v = -1.20;
+      rrow.input.value = v.toFixed(2);
+      draw();
+      requestAnimationFrame(tick);
+    }
+    draw();
+  }
+
   function buildMarketReflexivity(mount) {
     var c = canvas("Reflexive price and belief feedback with stable and unstable regimes", 360);
     mount.appendChild(c);
@@ -778,6 +841,69 @@
     draw();
   }
 
+  function buildLeverageCascade(mount) {
+    var c = canvas("Leverage feedback cascade turning an initial price shock into forced selling and lower prices", 370);
+    mount.appendChild(c);
+    var ct = controls(mount);
+    var lrow = row(ct, "leverage", 1.0, 8.0, 0.1, 4.0, draw);
+    var qrow = row(ct, "liquidity", 0.15, 1.20, 0.01, 0.55, draw);
+    var bar = buttonBar(ct);
+    var playing = false;
+    button(bar, "Play stress", function () {
+      playing = !playing;
+      this.textContent = playing ? "Pause" : "Play stress";
+      if (playing) tick();
+    });
+    button(bar, "Reset", function () {
+      playing = false; lrow.input.value = "4.0"; qrow.input.value = "0.55"; draw();
+    });
+    var ctx = context(c);
+    function simulate(lev, liq) {
+      var price = 1.0, exposure = lev, target = lev, out = [];
+      for (var t = 0; t <= 70; t++) {
+        var shock = t === 8 ? -0.10 : 0;
+        var equity = Math.max(0.05, 1 + exposure * (price - 1));
+        var currentLev = exposure * price / equity;
+        var forced = Math.max(0, currentLev - target) * 0.045;
+        price = Math.max(0.35, price + shock - forced / liq + 0.012 * (1 - price));
+        exposure = Math.max(0.2, exposure - forced);
+        out.push({ price: price, forced: forced, lev: currentLev });
+      }
+      return out;
+    }
+    function draw() {
+      var lev = parseFloat(lrow.input.value), liq = parseFloat(qrow.input.value);
+      lrow.label.textContent = "initial leverage = " + lev.toFixed(1) + "x";
+      qrow.label.textContent = "liquidity depth = " + liq.toFixed(2);
+      clear(ctx, c);
+      var ox = 58, oy = 292, w = 570, h = 230;
+      axes(ctx, ox, oy - h, w, h, "time", "normalized level");
+      var sim = simulate(lev, liq);
+      function pts(key, min, max) {
+        var arr = [];
+        for (var i = 0; i < sim.length; i++) arr.push([ox + i / (sim.length - 1) * w, oy - (sim[i][key] - min) / (max - min) * h]);
+        return arr;
+      }
+      line(ctx, pts("price", 0.35, 1.04), red, 2.8);
+      line(ctx, pts("lev", 0, 10), blue, 2.2);
+      line(ctx, pts("forced", 0, 0.22), green, 2.2);
+      label(ctx, "price", 510, 56, red);
+      label(ctx, "leverage", 510, 80, blue);
+      label(ctx, "forced selling", 510, 104, green);
+      var fragile = lev / liq > 7.5;
+      label(ctx, fragile ? "fragile: price impact forces more selling" : "contained: feedback is absorbed", 70, 42, fragile ? red : green);
+    }
+    function tick() {
+      if (!playing) return;
+      var v = parseFloat(lrow.input.value) + 0.045;
+      if (v > 8.0) v = 1.0;
+      lrow.input.value = v.toFixed(1);
+      draw();
+      requestAnimationFrame(tick);
+    }
+    draw();
+  }
+
   var builders = {
     contraction: buildContraction,
     stability: buildStability,
@@ -793,7 +919,9 @@
     diagonal: buildDiagonal,
     recursive: buildRecursive,
     "branching-criticality": buildBranchingCriticality,
-    "market-reflexivity": buildMarketReflexivity
+    "waddington-landscape": buildWaddingtonLandscape,
+    "market-reflexivity": buildMarketReflexivity,
+    "leverage-cascade": buildLeverageCascade
   };
 
   function initOne(mount) {

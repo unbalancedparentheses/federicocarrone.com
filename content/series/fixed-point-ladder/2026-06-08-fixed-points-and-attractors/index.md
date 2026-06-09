@@ -288,7 +288,7 @@ This is the first major upgrade in the ladder. We stop asking only whether an in
 
 So after fixed points, the next natural question is not "what solves $f(x)=x$?" but "what pulls nearby points toward it?"
 
-## Multiple Attractors Create Bifurcations
+## Parameters Create Bifurcations
 
 Now introduce a parameter.
 

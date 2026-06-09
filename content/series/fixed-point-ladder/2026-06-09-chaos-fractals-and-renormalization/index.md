@@ -16,7 +16,7 @@ header_image_caption = "The Lena River delta branching into the Laptev Sea, seen
 header_image_alt = "A satellite view of a river delta splitting into ever-smaller self-similar channels across a frozen plain"
 +++
 
-The previous essay built the local picture. Repeated rules can converge to fixed points, and fixed points can organize nearby trajectories into attractors. But the real subject of this series is not only convergence. It is what happens when convergence starts to fail.
+The [previous essay](/series/fixed-point-ladder/fixed-points-and-attractors/) built the local picture. Repeated rules can converge to fixed points, and fixed points can organize nearby trajectories into attractors. But the real subject of this series is not only convergence. It is what happens when convergence starts to fail.
 
 The logistic map gives the cleanest path into the failure:
 
@@ -42,7 +42,7 @@ A **fractal** is a set with structure across scales. Often its dimension is not 
 
 **Renormalization** means changing scale and asking what remains the same. Instead of studying one orbit, you study a transformation on whole systems. A renormalization fixed point is an object that keeps the same form after coarse-graining or rescaling.
 
-## Bifurcations Create Chaos
+## Bifurcations Cascade Into Chaos
 
 Keep increasing the parameter.
 
@@ -214,7 +214,7 @@ That is a categorical move in spirit, even before category theory enters explici
 
 When the intervals between structural changes shrink geometrically, there is no last simple regime. Order does not disappear because the rule is abandoned. Order dissolves because the rule recursively creates more and more structure than finite measurement can track.
 
-## Chaos Creates Fractals
+## Chaos Leaves Fractals Behind
 
 Chaotic systems stretch and fold.
 
@@ -372,14 +372,6 @@ $$\lambda=\lim_{n\to\infty}\frac{1}{n}\log(2^n)=\log 2.$$
 
 The fully chaotic logistic map at $r=4$ has the same Lyapunov exponent, $\log 2$, after the change of variables $x=\sin^2(\pi\theta)$. This is a good example of an abstract definition becoming a number you can actually compute.
 
-## Further Reading
-
-1. Mitchell Feigenbaum, [*Quantitative universality for a class of nonlinear transformations*](https://doi.org/10.1007/BF01020332) (1978). The period-doubling universality paper.
-2. Tien-Yien Li and James Yorke, [*Period three implies chaos*](https://doi.org/10.1080/00029890.1975.11994008) (1975). The paper that gave chaos its modern mathematical name in one-dimensional dynamics.
-3. Robert Devaney, [*An Introduction to Chaotic Dynamical Systems*](https://www.routledge.com/An-Introduction-to-Chaotic-Dynamical-Systems/Devaney/p/book/9780367235994). A clear path through symbolic dynamics, chaos, and fractals.
-4. Michael Barnsley, [*Fractals Everywhere*](https://en.wikipedia.org/wiki/Michael_Barnsley). The standard reference for iterated function systems and the Hutchinson operator.
-5. Edward Lorenz, [*Deterministic nonperiodic flow*](https://doi.org/10.1175/1520-0469(1963)020%3C0130:DNF%3E2.0.CO;2) (1963). The continuous-time strange-attractor classic.
-
 That is the geometric recipe for a strange attractor:
 
 1. stretch to create sensitivity,
@@ -407,3 +399,11 @@ $$\text{the invariant set has structure at every scale}.$$
 Those are two views of the same process. The first view follows points through time. The second view looks at the set that survives after the process has acted forever.
 
 That is why chaotic attractors often have non-integer dimension. They are not curves, because stretching has multiplied their internal detail. They are not areas, because folding and dissipation keep them thinner than a filled region. A fractal is what remains when instability is trapped.
+
+## Further Reading
+
+1. Mitchell Feigenbaum, [*Quantitative universality for a class of nonlinear transformations*](https://doi.org/10.1007/BF01020332) (1978). The period-doubling universality paper.
+2. Tien-Yien Li and James Yorke, [*Period three implies chaos*](https://doi.org/10.1080/00029890.1975.11994008) (1975). The paper that gave chaos its modern mathematical name in one-dimensional dynamics.
+3. Robert Devaney, [*An Introduction to Chaotic Dynamical Systems*](https://www.routledge.com/An-Introduction-to-Chaotic-Dynamical-Systems/Devaney/p/book/9780367235994). A clear path through symbolic dynamics, chaos, and fractals.
+4. Michael Barnsley, [*Fractals Everywhere*](https://en.wikipedia.org/wiki/Michael_Barnsley). The standard reference for iterated function systems and the Hutchinson operator.
+5. Edward Lorenz, [*Deterministic nonperiodic flow*](https://doi.org/10.1175/1520-0469(1963)020%3C0130:DNF%3E2.0.CO;2) (1963). The continuous-time strange-attractor classic.

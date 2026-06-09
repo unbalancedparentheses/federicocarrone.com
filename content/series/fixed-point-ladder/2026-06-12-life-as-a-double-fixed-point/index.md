@@ -186,13 +186,17 @@ $$x=\pm\sqrt{\frac{r}{2}}.$$
 
 Now there are two basins. Two fates.
 
+### Simulation: Waddington Landscape
+
+{{ fixed_point_sim(name="waddington-landscape", caption="Move the developmental parameter. One basin becomes two, which is the simplest mathematical picture of a progenitor state splitting into committed fates.") }}
+
 This is not a realistic model of development. It is a clean local picture of what Waddington's landscape means. A parameter changes. The attractor structure changes. A single valley splits into two. The trajectory does not choose a fate by reading a label; it falls into one basin or the other as the landscape deforms.
 
 In real development, $x$ is high-dimensional. The coordinates are expression levels, chromatin states, signaling pathways, cell-cell interactions, and mechanical constraints. But the dynamical idea is the same:
 
 $$\text{cell fate}=\text{attractor of a regulatory system}.$$
 
-This is where the first two essays return. Development uses fixed points and bifurcations, but not in the toy sense of a single number converging. It uses them in a high-dimensional, noisy, historically constrained state space.
+This is where the [first two essays](/series/fixed-point-ladder/fixed-points-and-attractors/) return. Development uses fixed points and bifurcations, but not in the toy sense of a single number converging. It uses them in a high-dimensional, noisy, historically constrained state space.
 
 ## Criticality
 
@@ -350,6 +354,10 @@ That combination is why life belongs after the self-reference essay. It is not m
 The most precise final statement is:
 
 > a living system is a dissipative attractor that carries an encoded description participating in the reproduction of another dissipative attractor of the same kind.
+
+The twelfth lesson:
+
+**Life is a double fixed point: a dissipative attractor that also encodes and reproduces the description needed to rebuild itself.**
 
 That sentence is less romantic than "life is a fixed point," but it is closer to the mathematics.
 
