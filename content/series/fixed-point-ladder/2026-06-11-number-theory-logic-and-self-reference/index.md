@@ -81,7 +81,7 @@ $$T(x)=x.$$
 
 But invariance can also mean that a set maps into itself, a distribution keeps the same shape after rescaling, a torus survives perturbation, a sentence talks about its own code, or a type unfolds into one layer plus another copy of itself.
 
-Number theory sits near the hinge. It is the timekeeper of iteration because it tells you when cycles line up. It is also the encoding substrate of self-reference because Gödel turns syntax into arithmetic. That is why the article passes through recurrence and Diophantine approximation before moving to logic.
+Number theory sits near the hinge. It is the timekeeper of iteration because it tells you when cycles line up. It is also the encoding substrate of self-reference because Gödel turns syntax into arithmetic. That is why this essay passes through recurrence and Diophantine approximation before moving to logic.
 
 The strongest self-reference theorem is Lawvere's. Informally:
 
@@ -96,6 +96,16 @@ That is the skeleton behind Cantor, Tarski, Gödel, and Turing. Boolean negation
 There is one speculative bridge between the two engines. Some iterated systems can become computationally universal. Rule 110 is the famous cellular-automaton example: a simple repeated local rule is rich enough to simulate computation. This is the place where iteration can cross into representation. But the distinction still matters. Chaos is not automatically self-reference, and self-reference is not automatically chaos.
 
 A fixed point by itself is often a boring equation. The mathematics becomes alive when you ask how it is reached, how it breaks, how it changes under perturbation, and whether the same structure reappears one level up.
+
+Here is the slower roadmap.
+
+First, arithmetic enters dynamics as a theory of recurrence. If two frequencies nearly line up after integer numbers of turns, perturbations can reinforce each other. That is KAM and the small-divisor problem.
+
+Second, arithmetic becomes a coding language. Formulas, proofs, and programs can be assigned integers. Once syntax becomes arithmetic, arithmetic can express facts about syntax.
+
+Third, coding permits self-application. A formula can be made to speak about its own code. A program can be made to receive its own source. A type can be defined in terms of one more layer of itself.
+
+Fourth, category theory removes the local costume. Whether the objects are sentences, programs, functions, or types, the same shape keeps appearing: representation, evaluation, diagonalization, fixed point.
 
 ## Why Number Theory Suddenly Appears
 
@@ -370,6 +380,29 @@ This also connects back to fixed points. A resonance is a kind of periodic fixed
 
 This is why the number theory section belongs exactly here in the ladder. We began with repeated application of a function. Once repetition happens in time, recurrence becomes central. Once recurrence becomes central, ratios of frequencies matter. Once ratios matter, rational approximation matters. Once rational approximation matters, continued fractions and Diophantine inequalities enter. And once perturbation theory divides by near-resonances, arithmetic becomes the difference between stable geometry and broken geometry.
 
+## Arithmetic As The Hinge
+
+This is the point where the essay changes engines.
+
+Up to now, arithmetic has been external to the system. Integers count repetitions. Fractions describe frequency ratios. Continued fractions measure near-resonance. Arithmetic is the clock and ruler of dynamics.
+
+Logic uses arithmetic differently. Arithmetic becomes internal representation.
+
+That distinction matters:
+
+| Role of arithmetic | What arithmetic does | Example |
+| --- | --- | --- |
+| Timekeeper | counts returns, periods, resonances | $q\omega\approx p$ |
+| Stability filter | controls small denominators | $|k\cdot\omega|\geq\gamma/|k|^\tau$ |
+| Encoding substrate | turns syntax into numbers | Gödel numbering |
+| Self-reference medium | lets statements refer to their own codes | diagonal lemma |
+
+The first two roles belong to Engine A. They tell us how repeated motion behaves.
+
+The second two roles belong to Engine B. They tell us when a formal system can represent its own expressions and apply rules to those representations.
+
+This is why number theory is not an ornamental detour between dynamics and logic. It is the only natural bridge. The same integers that count returns in time can also count symbols in a formula. Once they do the second job, self-reference becomes mathematical rather than metaphorical.
+
 ## Why Logic Suddenly Appears
 
 Now move to logic.
@@ -386,6 +419,33 @@ There are two levels here:
 Gödel's discovery is that sufficiently strong arithmetic can internalize part of its own meta-language. It can represent statements about formulas as statements about numbers.
 
 This is called **Gödel numbering**. A formula gets assigned a number. A proof gets assigned a number. Statements about syntax become statements about arithmetic.
+
+The idea is less mysterious if you first do it badly.
+
+Imagine assigning numbers to symbols:
+
+| Symbol | Code |
+| --- | --- |
+| $0$ | 1 |
+| $S$ | 2 |
+| $+$ | 3 |
+| $=$ | 4 |
+| $($ | 5 |
+| $)$ | 6 |
+
+A formula is then a finite string of symbols, hence a finite list of numbers. A proof is a finite list of formulas, hence a finite list of finite lists of numbers. With a standard pairing function, or with prime powers, finite lists can be encoded by a single integer.
+
+Gödel's original encoding used prime factorization. A sequence:
+
+$$a_1,a_2,\ldots,a_n$$
+
+can be encoded as:
+
+$$2^{a_1}3^{a_2}5^{a_3}\cdots p_n^{a_n}.$$
+
+Because prime factorization is unique, the sequence can be recovered. This is not the only encoding, but it makes the principle visible: syntax can be stored inside arithmetic.
+
+Once formulas and proofs have numbers, syntactic properties can become arithmetical properties. "This sequence of symbols is a valid formula" becomes a property of an integer. "This sequence of formulas is a valid proof" becomes a relation among integers.
 
 For example, instead of saying:
 
@@ -412,6 +472,25 @@ A sentence can refer to its own code.
 A program can run itself.
 
 A proof system can talk about proofs.
+
+Before Gödel's theorem, see the diagonal move in its simplest table form.
+
+Suppose someone claims to list all yes/no properties of natural numbers:
+
+| | 0 | 1 | 2 | 3 | ... |
+| --- | --- | --- | --- | --- | --- |
+| $P_0$ | 1 | 0 | 1 | 1 | ... |
+| $P_1$ | 0 | 0 | 1 | 0 | ... |
+| $P_2$ | 1 | 1 | 1 | 0 | ... |
+| $P_3$ | 0 | 1 | 0 | 0 | ... |
+
+Now define a new property $D$ by looking along the diagonal and flipping each answer:
+
+$$D(n)=1-P_n(n).$$
+
+Then $D$ differs from $P_0$ at input $0$, differs from $P_1$ at input $1$, differs from $P_2$ at input $2$, and so on. Therefore $D$ was not on the list.
+
+That is Cantor's diagonal argument in its raw form. Gödel and Turing use richer versions of the same trick. The diagonal is where representation meets self-application: take the object with code $n$, ask what it says about $n$, then transform that answer.
 
 The diagonal lemma says, roughly, that for a suitable formula $\varphi(x)$ there is a sentence $G$ such that:
 
@@ -562,6 +641,24 @@ In the category of sets, the objects are sets and the arrows are functions. In a
 
 Category theory asks which patterns depend only on objects, arrows, and composition, not on the internal material of the objects.
 
+Here is the minimum picture.
+
+In ordinary algebra, you often study elements inside a set. In category theory, you often study how objects relate by maps. Instead of asking first what an object is made of, you ask what can be mapped into it, what it maps into, and how those maps compose.
+
+That is why category theory is natural here. Every essay in the series has been about transformations:
+
+| Essay object | Transformation |
+| --- | --- |
+| state | dynamical map |
+| set | Hutchinson operator |
+| distribution | renormalization/coarse-graining |
+| frequency vector | perturbative conjugacy equation |
+| sentence code | formula template |
+| program | evaluation |
+| type | functor |
+
+Category theory is the language that keeps the transformation and forgets the unnecessary material.
+
 So category theory deliberately forgets some information. If you are studying sets, it forgets the individual elements and remembers the functions. If you are studying spaces, it forgets the raw points and remembers the structure-preserving maps. If you are studying programs, it forgets implementation details and remembers how programs compose.
 
 This sounds like losing information, but it can reveal the actual skeleton. The fixed-point story has always been about transformations:
@@ -620,6 +717,25 @@ That equation says a list is either empty, or an element of $A$ paired with anot
 The symbol $\mu F$ means "the least fixed point of $F$." Least here means inductive: build only what can be made in finitely many constructor steps. A finite list is finite because you reach the empty list after finitely many tails.
 
 This is the order-theoretic fixed-point story from the first essay returning in type form. Knaster-Tarski says monotone maps on complete lattices have least fixed points. Kleene says, under the right continuity assumptions, you can construct the least fixed point by starting from the bottom approximation and iterating upward. A recursive type uses the same intuition: start with no values, apply the constructor pattern, apply it again, and take the least stable solution.
+
+For lists, the approximations look like this:
+
+$$
+\begin{aligned}
+X_0 &= \varnothing,\\
+X_1 &= 1+A\times X_0,\\
+X_2 &= 1+A\times X_1,\\
+X_3 &= 1+A\times X_2.
+\end{aligned}
+$$
+
+$X_0$ contains no lists. $X_1$ contains only the empty list. $X_2$ contains the empty list and one-element lists. $X_3$ contains lists of length at most two. Iterating upward gives longer and longer finite lists. The least fixed point is the union of all finite stages.
+
+This is why "least" matters. The equation:
+
+$$X\cong 1+A\times X$$
+
+also has large solutions if you allow infinite or non-well-founded objects. The inductive list type chooses the smallest stable solution: exactly the finite lists.
 
 This is the same equation style as before:
 
