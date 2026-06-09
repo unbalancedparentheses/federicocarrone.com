@@ -11,9 +11,9 @@ keywords = ["markets", "reflexivity", "criticality", "power laws", "ergodicity",
 author = "Federico Carrone"
 pinned = false
 math = true
-header_image = "/images/paintings/money-changer.webp"
-header_image_caption = "<em>The Money Changer and His Wife</em>, Quentin Matsys, 1514. Louvre, Paris."
-header_image_alt = "A money changer weighs coins at a table while a woman turns from a book beside him"
+header_image = "/images/photos/wall-street-crash-crowd-1929.webp"
+header_image_caption = "A crowd massing on Wall Street outside the New York Stock Exchange during the crash, October 1929. Photo: Associated Press, public domain, via Wikimedia Commons."
+header_image_alt = "A dense black-and-white crowd of people filling Wall Street outside the stock exchange during the 1929 market panic"
 +++
 
 Markets are the cleanest laboratory for self-referential criticality.

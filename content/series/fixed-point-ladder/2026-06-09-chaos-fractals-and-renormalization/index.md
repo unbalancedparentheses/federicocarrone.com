@@ -11,9 +11,9 @@ keywords = ["chaos", "fractals", "Feigenbaum", "renormalization", "Hutchinson op
 author = "Federico Carrone"
 pinned = false
 math = true
-header_image = "/images/paintings/great-wave.webp"
-header_image_caption = "<em>The Great Wave off Kanagawa</em>, Katsushika Hokusai, c. 1831. Metropolitan Museum of Art, New York (public domain)."
-header_image_alt = "A large curling wave rises over boats with Mount Fuji in the distance"
+header_image = "/images/photos/lena-river-delta.webp"
+header_image_caption = "The Lena River delta branching into the Laptev Sea, seen from Landsat 7, 2000. Photo: NASA / USGS EROS Data Center, public domain, via Wikimedia Commons."
+header_image_alt = "A satellite view of a river delta splitting into ever-smaller self-similar channels across a frozen plain"
 +++
 
 The previous essay built the local picture. Repeated rules can converge to fixed points, and fixed points can organize nearby trajectories into attractors. But the real subject of this series is not only convergence. It is what happens when convergence starts to fail.

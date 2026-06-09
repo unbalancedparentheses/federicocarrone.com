@@ -11,9 +11,9 @@ keywords = ["fixed points", "attractors", "dynamical systems", "Banach", "Newton
 author = "Federico Carrone"
 pinned = false
 math = true
-header_image = "/images/paintings/newton-blake.webp"
-header_image_caption = "<em>Newton</em>, William Blake, 1795/c. 1805. Tate, London."
-header_image_alt = "Newton bends over a geometric diagram with a compass, absorbed in measurement"
+header_image = "/images/photos/naruto-whirlpool.webp"
+header_image_caption = "A tidal whirlpool drawing the surrounding sea inward in the Naruto Strait, Japan, 2008. Photo: Hellbuny, CC BY-SA 3.0, via Wikimedia Commons."
+header_image_alt = "A swirling vortex of seawater spiralling inward toward its center, ringed by turbulent currents and foam"
 +++
 
 Start with something small: a number, a rule, and the patience to apply the rule again.

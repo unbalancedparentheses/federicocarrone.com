@@ -11,9 +11,9 @@ keywords = ["biology", "criticality", "homeostasis", "Waddington", "Kauffman", "
 author = "Federico Carrone"
 pinned = false
 math = true
-header_image = "/images/paintings/vitruvian-man.webp"
-header_image_caption = "<em>Vitruvian Man</em>, Leonardo da Vinci, c. 1490. Gallerie dell'Accademia, Venice."
-header_image_alt = "A human figure inscribed in a circle and square, showing proportion and structure"
+header_image = "/images/photos/fiddlehead-fern.webp"
+header_image_caption = "A fern frond unfurling from its coiled fiddlehead, Hawaii Volcanoes National Park, 2011. Photo: Wingchi Poon, CC BY-SA 3.0, via Wikimedia Commons."
+header_image_alt = "A young fern frond uncurling from a tight green spiral, each level of the coil repeating the shape of the whole"
 +++
 
 The ladder so far was built from abstract objects: maps, distributions, operators, proofs, programs, and types. Biology is where the abstraction becomes physical. A living organism is not merely a thing that occupies a state. It is a dynamical system that keeps itself inside a viable region of state space while carrying a description that helps reproduce the system itself.
