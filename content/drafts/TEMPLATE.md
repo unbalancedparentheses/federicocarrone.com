@@ -1,6 +1,6 @@
 +++
 title = "Article Title"
-date = "2026-MM-DD"
+date = "2026-01-01"
 description = "One-sentence summary of the article for SEO and social sharing."
 draft = true
 [taxonomies]
