@@ -216,6 +216,8 @@ This is the useful meaning of the edge of chaos. Not maximum disorder. Not perma
 
 There are several versions of the claim, and they should not be mixed carelessly.
 
+There is also a live scientific debate here. Criticality is a powerful explanatory frame, but it is not a universal solvent. A power law can come from sampling artifacts, mixtures of hidden variables, optimization under constraints, preferential attachment, or ordinary heterogeneity. Long correlations can be finite-size effects. Neural avalanches can depend on measurement scale and thresholding. So the burden is not merely to point at a broad distribution and say "critical." The burden is to identify the mechanism, the control parameter, the scaling range, and the alternative explanations.
+
 ### Claim 1: Some Biological Systems Show Critical Signatures
 
 This is the most empirical claim. It says that certain biological systems display measurements associated with critical points: power-law avalanches, long correlation lengths, scale-free fluctuations, and sharp changes in responsiveness.

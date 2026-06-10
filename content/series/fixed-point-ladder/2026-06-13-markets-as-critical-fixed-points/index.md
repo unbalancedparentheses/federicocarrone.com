@@ -202,6 +202,8 @@ Financial systems show repeated signatures of criticality:
 - drawdowns at many scales,
 - correlations that jump during crises.
 
+Mantegna and Stanley documented scaling behavior in the S&P 500 across time scales. Bouchaud and collaborators developed the broader statistical-physics view of markets as collective systems with heavy tails, clustered volatility, and endogenous crises. Gabaix and coauthors connected large market moves to the size distribution of large institutions and trades. Sornette developed the crash-as-critical-phenomenon line through drawdowns, herding, and log-periodic precursors. These are not identical mechanisms, but they point to the same warning: the tails are not small Gaussian errors.
+
 The inverse-cubic law for equity returns is often summarized as:
 
 $$P(|R|>x)\sim x^{-3}.$$
@@ -211,6 +213,20 @@ Precision matters: $\alpha\approx 3$ implies finite variance in the ideal tail-i
 The important claim is not "variance never exists." The important claim is that the Gaussian picture fails badly in the region that matters most: large deviations, clustered volatility, drawdowns, leverage cascades, and the sudden alignment of correlations during crises.
 
 This is why the $\alpha\approx 3$ caveat matters. The inverse-cubic law is fat-tailed but not the same as the Lévy-stable infinite-variance case with $\alpha<2$. A precise article should not claim infinite variance for liquid equity returns as a blanket fact. The stronger and more defensible statement is that return tails are far too heavy for Gaussian risk models, and the dynamics that create the tails also create volatility clustering and crisis correlations.
+
+Volatility clustering is the easiest way to see why "random shocks" is too weak a model. A simple GARCH-style process writes returns as:
+
+$$r_t=\sigma_t\epsilon_t,$$
+
+with conditional variance updating as:
+
+$$\sigma_{t+1}^2=\omega+\alpha r_t^2+\beta\sigma_t^2.$$
+
+The shock $\epsilon_t$ can be ordinary noise. The memory is in $\sigma_t$. A large return today raises tomorrow's conditional volatility through the $\alpha r_t^2$ term. The $\beta\sigma_t^2$ term keeps volatility elevated. That is how large moves cluster without requiring each shock to be independently enormous.
+
+### Simulation: Volatility Clustering
+
+{{ fixed_point_sim(name="volatility-clustering", caption="Change shock feedback and volatility memory. Even with ordinary shocks, the conditional variance remembers large moves, so volatility arrives in clusters instead of independent isolated jumps.") }}
 
 There is another precision point. Fat tails do not by themselves prove criticality.
 
@@ -235,13 +251,13 @@ That is more cautious and more useful. It leaves room for multiple mechanisms wh
 
 ## Coarse-Graining And Universality
 
-Aggregate trades over one minute, one hour, one day, one month. If the statistical shape persists after rescaling, the market is near a fixed point of a coarse-graining operator.
+Aggregate trades over one minute, one hour, one day, one month. If the statistical shape persists after rescaling, the market is near a fixed point of a coarse-graining operator. This is the intuition behind the scaling work of Mantegna and Stanley, and behind the broader econophysics literature that treats returns as distributions transformed by time aggregation.
 
 That is the renormalization-group viewpoint:
 
 $$T(P)=P.$$
 
-Different markets can share tail exponents because they sit in the same basin of attraction. Mantegna and Stanley's work on scaling in financial time series belongs here.
+Different markets can share tail exponents because they sit in the same basin of attraction. The empirical claim is approximate, finite-range, and instrument-dependent, but the recurrence of similar exponents across markets is exactly the kind of pattern that makes a renormalization viewpoint tempting.
 
 This is the finance version of renormalization. Details differ across venues, countries, regulations, participants, and technologies, but some exponents and scaling patterns recur. When details change and exponents persist, universality is the right suspicion.
 
@@ -259,7 +275,7 @@ A critical or fat-tailed world can show slower convergence, tail persistence, vo
 
 This is where the connection to Lawvere should be handled carefully. A financial market is not literally a category satisfying Lawvere's theorem. But it has the same structural problem Lawvere isolates: representation and evaluation live inside the system. Participants represent possible market maps; their actions evaluate those representations against the market; the result changes the object being represented.
 
-That is why markets self-tune faster than many physical systems. A magnet needs an external temperature knob. A market has an internal reflexive knob: leverage, imitation, risk limits, model adoption, and capital flows move in response to the market's own state.
+That is why markets can self-tune faster than many physical systems. A magnet needs an external temperature knob. A market has internal reflexive knobs: leverage, imitation, risk limits, model adoption, and capital flows move in response to the market's own state.
 
 ## Non-Ergodicity
 
@@ -329,7 +345,7 @@ In both cases, the system is not a passive object described from outside. It is 
 
 The thirteenth lesson:
 
-**A market is a reflexive fixed point: prices, beliefs, and strategies solve for one another, so its equilibrium is self-made, critical, and quick to lose stability.**
+**A market is a reflexive fixed-point problem: prices, beliefs, and strategies solve for one another, so its equilibrium is self-made, often critical-like, and quick to lose stability.**
 
 ## The Same Skeleton
 

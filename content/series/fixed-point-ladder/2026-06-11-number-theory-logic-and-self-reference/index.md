@@ -240,6 +240,10 @@ $$d\mu(x)=\frac{1}{\log 2}\frac{dx}{1+x}.$$
 
 So the tool we use for number theory is itself a dynamical system with an invariant distribution. Continued fractions connect recurrence, chaos, invariant measures, and arithmetic in one object.
 
+### Simulation: Gauss Map
+
+{{ fixed_point_sim(name="gauss-map", caption="Move the initial number and replay the orbit. The Gauss map G(x) = {1/x} generates continued-fraction digits, showing that rational approximation is itself driven by a chaotic dynamical system.") }}
+
 Now move to Hamiltonian systems. These are the systems of classical mechanics written in their natural energy-preserving form. A simple pendulum, a planet around the sun, coupled oscillators, these live in Hamiltonian mechanics. The state space is called **phase space**: it contains both positions and momenta. For one particle in one dimension, phase space has coordinates:
 
 $$q=\text{position},\qquad p=\text{momentum}.$$
@@ -817,6 +821,10 @@ So $b=\phi(a_0)(a_0)$ is a fixed point of $\alpha$.
 The quickest instance runs the implication backward. Take $B=\{0,1\}$ and let $\alpha$ be Boolean negation, which has no fixed point. Lawvere's theorem then forbids the surjection: there is no onto map $A\to\{0,1\}^A$. That is Cantor's theorem. Gödel, Turing, and Russell are the same move with a richer $B$ and a different fixed-point-free $\alpha$: negate provability, flip the halting decider, negate membership. One theorem, read forward for the positive fixed points and backward for the impossibility results.
 
 This little proof is the diagonal argument with the decoration stripped off. Feed an object to the function it represents. Then apply the transformation. Surjectivity forces the transformed diagonal to be represented somewhere. At that point the fixed point appears.
+
+### Simulation: Lawvere Diagram
+
+{{ fixed_point_sim(name="lawvere", caption="Replay the categorical skeleton: representation gives evaluation, evaluation gives the diagonal, and the diagonal either forces a fixed point or proves that complete self-representation was impossible.") }}
 
 Compare this with Gödel:
 

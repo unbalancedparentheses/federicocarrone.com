@@ -16,6 +16,48 @@ Start with a rule and apply it again. Sometimes the rule settles. Sometimes it c
 
 This series follows that one structure through several mathematical worlds. The aim is not to say that everything is secretly the same object. It is to show that two engines keep reappearing: repeated dynamics, where a rule is applied again and again, and representational closure, where a system becomes rich enough to act on descriptions of itself.
 
+Read the essays in order. The word "fixed point" changes level as the series moves. At first it means a number unchanged by a function. Then it becomes a point, cycle, or basin in a state space. Then it becomes a fractal set, a probability distribution, a scaling law, a torus, a sentence, a program, a type, a lineage, and finally a market regime. The point is not to flatten those objects into one thing. The point is to watch the same question recur:
+
+> what transformation acts here, and what object does it leave invariant?
+
+The series also separates two engines. Engine A is iteration: apply a rule repeatedly and study the invariant objects it creates. Engine B is self-reference: let a system represent its own rules and act on those representations. Most confusion disappears if you keep those engines separate until the last two essays, where biology and markets show how they can operate together.
+
+## Short Glossary
+
+**Fixed point.** An object unchanged by a transformation: $T(x)=x$.
+
+**Attractor.** A state, cycle, set, or distribution that nearby trajectories approach over time.
+
+**Invariant measure.** A probability distribution left unchanged by the dynamics.
+
+**Bifurcation.** A qualitative change in attractor structure as a parameter changes.
+
+**Renormalization.** A transformation that coarse-grains a system and rescales it, often revealing fixed points in function or distribution space.
+
+**Power law.** A scale-invariant relation such as $P(X>x)\sim x^{-\alpha}$.
+
+**Ergodicity.** The condition under which time averages and ensemble averages agree.
+
+**Resonance.** A near-integer relation among frequencies that can amplify perturbations.
+
+**Diagonalization.** A self-application move: construct an object by feeding its own code or index into a rule.
+
+**Representational closure.** The moment a system can represent enough of its own expressions, rules, or maps for self-reference to become possible.
+
+## What This Is Not Saying
+
+Not every fixed point is stable. Some fixed points exist algebraically but repel nearby trajectories.
+
+Not every attractor is a point. Cycles, strange attractors, invariant measures, and regimes can be the invariant object.
+
+Not every fractal produces a power law, and not every power law comes from a fractal.
+
+Not every power law proves criticality. Scaling can come from several mechanisms.
+
+Not every self-reference is paradox. Some self-reference produces recursion, quines, and useful fixed points.
+
+Markets are not literally Lawvere categories, and organisms are not static mathematical points. The series uses fixed-point language to identify transformations and invariants, not to erase domain-specific mechanisms.
+
 It runs in six essays:
 
 1. **Fixed Points and Attractors.** Repeated rules, Banach contractions, fixed-point families, Newton iteration, attractors, basins, bifurcations, cobweb diagrams, and the logistic map.

@@ -566,6 +566,59 @@
     draw();
   }
 
+  function buildGaussMap(mount) {
+    var c = canvas("Gauss map generating continued fraction digits and an invariant density", 370);
+    mount.appendChild(c);
+    var ct = controls(mount);
+    var xrow = row(ct, "x0", 0.08, 0.96, 0.01, 0.62, draw);
+    var bar = buttonBar(ct);
+    var steps = 22, playing = false;
+    button(bar, "Replay orbit", function () { steps = 1; playing = true; tick(); });
+    button(bar, "Reset", function () { playing = false; xrow.input.value = "0.62"; steps = 22; draw(); });
+    var ctx = context(c);
+    function G(x) { return (1 / x) % 1; }
+    function sx(x) { return 58 + x * 270; }
+    function sy(y) { return 302 - y * 220; }
+    function draw() {
+      var x = parseFloat(xrow.input.value);
+      xrow.label.textContent = "initial x = " + x.toFixed(2);
+      clear(ctx, c);
+      axes(ctx, 58, 82, 270, 220, "x", "G(x)");
+      var pieces = 14;
+      for (var n = 1; n <= pieces; n++) {
+        var a = 1 / (n + 1), b = 1 / n, pts = [];
+        for (var i = 1; i < 50; i++) {
+          var xx = a + i / 50 * (b - a);
+          pts.push([sx(xx), sy(G(xx))]);
+        }
+        line(ctx, pts, n % 2 ? blue : red, 1.4);
+      }
+      var orbit = [], digits = [], cur = x;
+      for (i = 0; i < steps; i++) {
+        orbit.push(cur);
+        digits.push(Math.floor(1 / cur));
+        cur = G(cur);
+        if (cur < 1e-6) break;
+      }
+      for (i = 0; i < orbit.length; i++) {
+        ctx.fillStyle = i === 0 ? red : green;
+        ctx.beginPath(); ctx.arc(sx(orbit[i]), sy(G(orbit[i])), 3.5, 0, Math.PI * 2); ctx.fill();
+      }
+      label(ctx, "G(x) = fractional part of 1/x", 68, 42);
+      label(ctx, "continued-fraction digits: [" + digits.slice(0, 9).join(", ") + (digits.length > 9 ? ", ..." : "") + "]", 356, 108, ink);
+      label(ctx, "the number-theory tool is itself a chaotic map", 356, 142, muted);
+      label(ctx, "invariant density: 1 / (log 2)(1 + x)", 356, 176, muted);
+    }
+    function tick() {
+      draw();
+      if (!playing) return;
+      steps += 1;
+      if (steps <= 22) setTimeout(tick, 170);
+      else playing = false;
+    }
+    draw();
+  }
+
   function buildDiagonal(mount) {
     var c = canvas("Diagonal self-reference fixed point", 340);
     mount.appendChild(c);
@@ -613,6 +666,55 @@
       if (!playing) return;
       step += 1;
       if (step <= 5) setTimeout(tick, 600);
+      else playing = false;
+    }
+    draw();
+  }
+
+  function buildLawvere(mount) {
+    var c = canvas("Lawvere fixed point theorem as representation, evaluation, diagonalization, and fixed point", 360);
+    mount.appendChild(c);
+    var ctx = context(c);
+    var ct = controls(mount);
+    var bar = buttonBar(ct);
+    var step = 4, playing = false;
+    button(bar, "Replay theorem", function () { step = 0; playing = true; tick(); });
+    function box(x, y, w, h, title, sub, color) {
+      ctx.fillStyle = "#fffdfa"; ctx.strokeStyle = color || red; ctx.lineWidth = 2.4;
+      ctx.fillRect(x, y, w, h); ctx.strokeRect(x, y, w, h);
+      label(ctx, title, x + 14, y + 28, ink);
+      label(ctx, sub, x + 14, y + 52, muted);
+    }
+    function arrow(x1, y1, x2, y2, text) {
+      ctx.strokeStyle = ink; ctx.lineWidth = 2.2;
+      ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
+      var a = Math.atan2(y2 - y1, x2 - x1), s = 8;
+      ctx.fillStyle = ink; ctx.beginPath();
+      ctx.moveTo(x2, y2);
+      ctx.lineTo(x2 - s * Math.cos(a - 0.45), y2 - s * Math.sin(a - 0.45));
+      ctx.lineTo(x2 - s * Math.cos(a + 0.45), y2 - s * Math.sin(a + 0.45));
+      ctx.closePath(); ctx.fill();
+      if (text) label(ctx, text, (x1 + x2) / 2 - 30, (y1 + y2) / 2 - 8, muted);
+    }
+    function draw() {
+      clear(ctx, c);
+      label(ctx, "Lawvere: enough representation forces fixed points", 44, 34);
+      if (step >= 0) box(44, 78, 170, 70, "represent", "a -> function A -> B", red);
+      if (step >= 1) { box(258, 78, 160, 70, "evaluate", "phi(a)(a)", blue); arrow(214, 113, 256, 113, ""); }
+      if (step >= 2) { box(468, 78, 160, 70, "transform", "alpha: B -> B", green); arrow(418, 113, 466, 113, ""); }
+      if (step >= 3) {
+        ctx.strokeStyle = ink; ctx.lineWidth = 2.2;
+        ctx.beginPath(); ctx.moveTo(548, 148); ctx.quadraticCurveTo(548, 242, 358, 244); ctx.stroke();
+        arrow(394, 244, 356, 244, "diagonal");
+        box(160, 214, 196, 72, "fixed point", "b = alpha(b)", red);
+      }
+      if (step >= 4) label(ctx, "If alpha has no fixed point, complete self-representation is impossible.", 62, 326, muted);
+    }
+    function tick() {
+      draw();
+      if (!playing) return;
+      step += 1;
+      if (step <= 4) setTimeout(tick, 620);
       else playing = false;
     }
     draw();
@@ -904,6 +1006,62 @@
     draw();
   }
 
+  function buildVolatilityClustering(mount) {
+    var c = canvas("GARCH-like volatility clustering where large shocks raise future volatility", 370);
+    mount.appendChild(c);
+    var ct = controls(mount);
+    var arow = row(ct, "alpha", 0.02, 0.20, 0.01, 0.10, draw);
+    var brow = row(ct, "beta", 0.60, 0.94, 0.01, 0.84, draw);
+    var bar = buttonBar(ct);
+    var seed = 3;
+    button(bar, "New path", function () { seed += 7; draw(); });
+    var ctx = context(c);
+    function rnd(i) {
+      var x = Math.sin((i + 1) * 12.9898 + seed * 78.233) * 43758.5453;
+      return x - Math.floor(x);
+    }
+    function normal(i) {
+      var u = Math.max(1e-6, rnd(i * 2)), v = Math.max(1e-6, rnd(i * 2 + 1));
+      return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v);
+    }
+    function simulate(alpha, beta) {
+      var omega = Math.max(0.00008, 0.0009 * (1 - alpha - beta));
+      var sig2 = 0.0018, out = [];
+      for (var t = 0; t < 170; t++) {
+        var e = normal(t);
+        var r = Math.sqrt(Math.max(0.00001, sig2)) * e;
+        out.push({ r: r, s: Math.sqrt(sig2) });
+        sig2 = omega + alpha * r * r + beta * sig2;
+      }
+      return out;
+    }
+    function draw() {
+      var alpha = parseFloat(arow.input.value), beta = parseFloat(brow.input.value);
+      arow.label.textContent = "shock feedback alpha = " + alpha.toFixed(2);
+      brow.label.textContent = "volatility memory beta = " + beta.toFixed(2);
+      clear(ctx, c);
+      var sim = simulate(alpha, beta);
+      var ox = 58, oy = 294, w = 570, h = 232;
+      axes(ctx, ox, oy - h, w, h, "time", "return / volatility");
+      var maxR = 0.18;
+      var ret = [], vol = [];
+      for (var i = 0; i < sim.length; i++) {
+        var x = ox + i / (sim.length - 1) * w;
+        ret.push([x, oy - (Math.max(-maxR, Math.min(maxR, sim[i].r)) + maxR) / (2 * maxR) * h]);
+        vol.push([x, oy - Math.min(0.12, sim[i].s) / 0.12 * h]);
+      }
+      var zero = oy - h / 2;
+      ctx.setLineDash([5, 5]); line(ctx, [[ox, zero], [ox + w, zero]], muted, 1.1); ctx.setLineDash([]);
+      line(ctx, ret, red, 1.7);
+      line(ctx, vol, blue, 2.6);
+      label(ctx, "returns", 518, 58, red);
+      label(ctx, "conditional volatility", 420, 84, blue);
+      label(ctx, "GARCH: sigma^2[t+1] = omega + alpha r[t]^2 + beta sigma^2[t]", 70, 42, ink);
+      label(ctx, alpha + beta > 0.96 ? "persistent volatility clusters" : "shorter volatility memory", 70, 326, alpha + beta > 0.96 ? red : green);
+    }
+    draw();
+  }
+
   var builders = {
     contraction: buildContraction,
     stability: buildStability,
@@ -916,12 +1074,15 @@
     sampling: buildSampling,
     ergodicity: buildErgodicity,
     "small-divisors": buildSmallDivisors,
+    "gauss-map": buildGaussMap,
     diagonal: buildDiagonal,
+    lawvere: buildLawvere,
     recursive: buildRecursive,
     "branching-criticality": buildBranchingCriticality,
     "waddington-landscape": buildWaddingtonLandscape,
     "market-reflexivity": buildMarketReflexivity,
-    "leverage-cascade": buildLeverageCascade
+    "leverage-cascade": buildLeverageCascade,
+    "volatility-clustering": buildVolatilityClustering
   };
 
   function initOne(mount) {
