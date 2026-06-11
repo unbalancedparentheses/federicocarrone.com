@@ -83,26 +83,50 @@ def payoff():
     put = np.maximum(strike - r, 0.0) - premium
     overlay = spy + put               # floors at strike - premium = -21.5
 
-    fig, ax = plt.subplots(figsize=(6.4, 4.3))
-    ax.axhline(0, color="#cbd5e0", lw=0.8, zorder=0)
-    ax.axvline(0, color="#cbd5e0", lw=0.8, zorder=0)
-    ax.plot(r, spy, color=BLUE, lw=2, label="SPY alone (growth engine)")
-    ax.plot(r, put, color=RED, lw=2, label="deep OTM put (convex overlay)")
-    ax.plot(r, overlay, color=GREEN, lw=2.6, label="SPY + put overlay")
+    fig, ax = plt.subplots(figsize=(9.2, 5.4))
+    ax.axhline(0, color="#cbd5e0", lw=0.9, zorder=0)
+    ax.axvline(0, color="#cbd5e0", lw=0.9, zorder=0)
+    ax.axvline(strike, color=GRAY, lw=1.0, ls=":", zorder=0)
+    ax.axhline(strike - premium, color=GREEN, lw=1.0, ls=":", alpha=0.7, zorder=0)
+    ax.axvspan(-40, strike, color=RED, alpha=0.07, zorder=0)
 
-    ax.text(34, spy[-1] - 4, "keeps the\nupside\n(minus premium)",
-            ha="right", va="top", fontsize=9, color=GREEN)
-    ax.annotate("left tail truncated",
-                xy=(-36, strike - premium), xytext=(-12, -34),
-                arrowprops=dict(arrowstyle="->", color="black", lw=1.0),
-                fontsize=9, ha="left")
+    protection = r <= strike
+    ax.fill_between(r[protection], spy[protection], overlay[protection],
+                    color=GREEN, alpha=0.14, zorder=1)
+
+    ax.plot(r, spy, color=BLUE, lw=2.2, ls="--",
+            label="SPY alone: linear growth engine")
+    ax.plot(r, put, color=RED, lw=2.0,
+            label="deep OTM put: small premium, large crash payoff")
+    ax.plot(r, overlay, color=GREEN, lw=3.0,
+            label="SPY + put: upside kept, disaster floored")
+
+    ax.annotate("crash region\nput starts paying",
+                xy=(strike, -6), xytext=(-33, 13),
+                arrowprops=dict(arrowstyle="->", color=RED, lw=1.2),
+                fontsize=10, ha="left", color=RED)
+    ax.annotate("floor: worst states are truncated",
+                xy=(-35, strike - premium), xytext=(-29, -30),
+                arrowprops=dict(arrowstyle="->", color=GREEN, lw=1.3),
+                fontsize=10, ha="left", color=GREEN)
+    ax.annotate("premium drag in normal markets",
+                xy=(18, 18 - premium), xytext=(10, 29),
+                arrowprops=dict(arrowstyle="->", color=GREEN, lw=1.2),
+                fontsize=10, ha="left", color=GREEN)
+    ax.annotate("put payoff is bounded below\nbut convex to the left",
+                xy=(-32, put[np.searchsorted(r, -32)]), xytext=(-12, 24),
+                arrowprops=dict(arrowstyle="->", color=RED, lw=1.2),
+                fontsize=10, ha="left", color=RED)
+
+    ax.text(strike + 0.8, -38, "strike", color=GRAY, fontsize=9, va="bottom")
+    ax.text(24, strike - premium + 1.3, "portfolio floor", color=GREEN, fontsize=9)
 
     ax.set_xlabel("market return (%)")
-    ax.set_ylabel("portfolio P&L (%)")
-    ax.set_title("The barbell: growth engine plus convex overlay")
+    ax.set_ylabel("portfolio P&L contribution (%)")
+    ax.set_title("Tail-hedge geometry: linear upside, floored catastrophe")
     ax.set_xlim(-40, 40)
     ax.set_ylim(-40, 40)
-    ax.legend(loc="upper left", frameon=False, fontsize=9)
+    ax.legend(loc="upper left", frameon=False, fontsize=9.5)
     fig.tight_layout()
     fig.savefig(OUT + "jensen-payoff.svg")
     plt.close(fig)
