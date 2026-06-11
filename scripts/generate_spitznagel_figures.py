@@ -1,19 +1,21 @@
 """
 Figures for the Spitznagel tail-hedge debate essay.
 
-This script generates only the two schematic figures whose value is purely
+This script generates schematic and table-driven figures whose value is
 pedagogical:
 
   1. Convexity payoff curves: deep OTM put vs ATM put vs linear leverage.
      Pure options math, no backtest data.
-  4. Convexity ratio + drawdown vs put budget. Direct from the article's
+  2. Funding/selection matrix: why AQR and Spitznagel are not testing the
+     same quadrant.
+  3. Drawdown bars: max drawdown by annual put budget.
+  4. Robustness heatmap: split-sample robustness for the working parameter
+     family.
+  5. Convexity ratio + drawdown vs put budget. Direct from the article's
      "Convexity breakdown" table.
 
-The other two figures referenced in the article (spitznagel-2-equity-curves
-and spitznagel-3-distribution-shift) come from the real backtester output
-in lambdaclass/finance_research, specifically
-research/spitznagel_spy/run.py. They are committed PNGs in
-static/images/charts/ and should not be regenerated here.
+The equity-curve, rolling-window, yearly-gap, and risk-metric PNGs come from
+the real backtester output and are committed in static/images/charts/.
 """
 import os
 
@@ -105,15 +107,15 @@ def fig_budget_curves():
 
     Left: excess return per 1% of premium declines as budget grows.
     Right: max drawdown improves then reverses — Sharpe overlay marks
-    the sweet spot near 0.5%-1.0% budget.
+    the sweet spot near 1.0%-3.3% budget.
     """
-    budget = np.array([0.05, 0.10, 0.20, 0.50, 1.00, 2.00, 3.30])
-    excess = np.array([0.42, 0.68, 1.17, 2.89, 5.64, 10.69, 16.57])
+    budget = np.array([0.50, 1.00, 2.00, 3.30, 5.00, 7.00, 10.00])
+    excess = np.array([1.39, 2.54, 4.36, 6.07, 7.59, 8.71, 9.50])
     ratio = excess / budget
     max_dd_spy = -51.9
-    sharpe_spy = 0.533
-    max_dd = np.array([-50.5, -50.2, -49.8, -46.4, -44.4, -64.1, -75.4])
-    sharpe = np.array([0.571, 0.601, 0.644, 0.721, 0.708, 0.633, 0.591])
+    sharpe_spy = 0.534
+    max_dd = np.array([-41.3, -31.2, -30.8, -30.2, -32.3, -38.4, -44.1])
+    sharpe = np.array([0.613, 0.636, 0.597, 0.519, 0.442, 0.380, 0.317])
 
     fig, axes = plt.subplots(1, 2, figsize=(11.5, 4.8))
 
@@ -124,10 +126,10 @@ def fig_budget_curves():
     ax.set_xscale("log")
     ax.set_xlabel("Annual put premium budget (% of portfolio)")
     ax.set_ylabel("Excess return per 1% of premium")
-    ax.set_ylim(3.5, 9.5)
+    ax.set_ylim(0.5, 3.0)
     ax.set_title("Each extra dollar of premium buys less convexity")
-    ax.set_xticks([0.05, 0.10, 0.20, 0.50, 1.00, 2.00, 3.30])
-    ax.set_xticklabels(["0.05", "0.10", "0.20", "0.50", "1.00", "2.00", "3.30"])
+    ax.set_xticks(budget)
+    ax.set_xticklabels(["0.5", "1.0", "2.0", "3.3", "5.0", "7.0", "10.0"])
 
     # Right panel: Max DD has a U-shape; overlay Sharpe on second axis
     ax = axes[1]
@@ -139,9 +141,9 @@ def fig_budget_curves():
     ax.set_xlabel("Annual put premium budget (% of portfolio)")
     ax.set_ylabel("Max drawdown (%)", color=RED)
     ax.tick_params(axis="y", labelcolor=RED)
-    ax.set_ylim(-80, -40)
-    ax.set_xticks([0.05, 0.10, 0.20, 0.50, 1.00, 2.00, 3.30])
-    ax.set_xticklabels(["0.05", "0.10", "0.20", "0.50", "1.00", "2.00", "3.30"])
+    ax.set_ylim(-55, -25)
+    ax.set_xticks(budget)
+    ax.set_xticklabels(["0.5", "1.0", "2.0", "3.3", "5.0", "7.0", "10.0"])
 
     ax2 = ax.twinx()
     ax2.plot(budget, sharpe, "s-", color=GREEN, lw=2, markersize=6,
@@ -149,26 +151,136 @@ def fig_budget_curves():
     ax2.axhline(sharpe_spy, color=GREEN, ls=":", lw=1, alpha=0.5)
     ax2.set_ylabel("Sharpe ratio", color=GREEN)
     ax2.tick_params(axis="y", labelcolor=GREEN)
-    ax2.set_ylim(0.4, 0.85)
+    ax2.set_ylim(0.25, 0.70)
     ax2.spines["right"].set_visible(True)
     ax2.grid(False)
 
-    ax.set_title("Max drawdown reverses past 1% budget; Sharpe peaks at 0.5%")
+    ax.set_title("Drawdown improves through 3.3%; Sharpe peaks earlier")
 
-    fig.suptitle("Sweet spot at 0.5%-1.0% budget; the strategy degrades on either side",
+    fig.suptitle("The practical budget depends on which risk metric you optimize",
                  fontsize=12, y=1.02)
     fig.tight_layout()
     fig.savefig(OUT + "spitznagel-4-budget-curves.png", bbox_inches="tight")
     plt.close(fig)
 
 
+def fig_funding_selection_matrix():
+    """Show the two dimensions in the AQR/Spitznagel disagreement."""
+    fig, ax = plt.subplots(figsize=(12, 7))
+    ax.set_xlim(0, 2)
+    ax.set_ylim(0, 2)
+    ax.set_xticks([0.5, 1.5])
+    ax.set_xticklabels(["Near-ATM puts", "Deep OTM puts"], fontsize=12)
+    ax.set_yticks([0.5, 1.5])
+    ax.set_yticklabels(["Allocation-reducing\nsell SPY to fund puts",
+                        "Externally funded overlay\n100% SPY + puts"], fontsize=12)
+    ax.tick_params(length=0)
+    ax.grid(False)
+
+    cells = [
+        (0, 0, "#f8d7da", "AQR / Israelov test\nfails", "expensive routine downside cushion\nplus equity premium given up"),
+        (1, 0, "#fce8d5", "better instrument,\nwrong funding", "deep puts help, but selling SPY\nto pay for them gives up too much"),
+        (0, 1, "#fff3cd", "wrong instrument,\nbetter funding", "overlay preserves equity exposure,\nbut near-ATM protection is costly"),
+        (1, 1, "#d4edda", "Spitznagel quadrant\nworks in crash regimes", "deep OTM + externally funded\n+6.07pp raw gap vs plain SPY\nat 3.3% budget in this sample"),
+    ]
+
+    for x, y, color, title, body in cells:
+        rect = plt.Rectangle((x, y), 1, 1, facecolor=color, edgecolor="#4a5568", lw=1.4)
+        ax.add_patch(rect)
+        ax.text(x + 0.5, y + 0.63, title, ha="center", va="center",
+                fontsize=14, fontweight="bold", color="#1a202c")
+        ax.text(x + 0.5, y + 0.30, body, ha="center", va="center",
+                fontsize=10.5, color="#2d3748", linespacing=1.25)
+
+    ax.set_title("The debate is two-dimensional: funding and put selection",
+                 fontsize=15, pad=18, fontweight="bold")
+    ax.set_xlabel("What kind of put is bought?", labelpad=16, fontsize=11)
+    for spine in ax.spines.values():
+        spine.set_visible(False)
+
+    fig.tight_layout(pad=2.0)
+    fig.savefig(OUT + "spitznagel-funding-selection-matrix.png", bbox_inches="tight")
+    plt.close(fig)
+
+
+def fig_drawdown_budget_bars():
+    """Max drawdown comparison from the article's budget sweep."""
+    labels = ["SPY", "0.5%", "1.0%", "2.0%", "3.3%", "5.0%", "7.0%", "10.0%"]
+    max_dd = np.array([-51.9, -41.3, -31.2, -30.8, -30.2, -32.3, -38.4, -44.1])
+    colors = [GRAY] + [GREEN if x >= -33 else ORANGE if x >= -42 else RED for x in max_dd[1:]]
+
+    fig, ax = plt.subplots(figsize=(12, 6.4))
+    bars = ax.bar(labels, max_dd, color=colors, edgecolor="#2d3748", linewidth=0.7)
+    ax.axhline(max_dd[0], color=GRAY, ls="--", lw=1.2, alpha=0.7)
+    ax.text(0.15, max_dd[0] - 2.5, "SPY max drawdown: -51.9%", color=GRAY, fontsize=10)
+
+    for bar, value in zip(bars, max_dd):
+        ax.text(bar.get_x() + bar.get_width() / 2, value + 2.0, f"{value:.1f}%",
+                ha="center", va="bottom", fontsize=10, color="#1a202c")
+
+    ax.set_ylim(-60, 0)
+    ax.set_ylabel("Max drawdown (%)")
+    ax.set_xlabel("Annual externally funded put budget")
+    ax.set_title("The overlay truncates the left tail until the put budget becomes too large",
+                 fontsize=14, fontweight="bold")
+    ax.grid(axis="y", alpha=0.25)
+    ax.grid(axis="x", visible=False)
+    fig.tight_layout()
+    fig.savefig(OUT + "spitznagel-drawdown-by-budget.png", bbox_inches="tight")
+    plt.close(fig)
+
+
+def fig_parameter_robustness_heatmap():
+    """Split-sample robustness from the article's parameter table.
+
+    Values are min(H1 raw gap, H2 raw gap), in percentage points per year.
+    Blank cells are combinations not shown in the article table.
+    """
+    depths = [20, 25, 30, 35, 40]
+    rebalances = ["monthly", "bi-monthly"]
+    values = np.array([
+        [np.nan, 1.06, 1.35, 1.51, 0.84],
+        [1.26, 2.29, 2.96, 3.30, 3.32],
+    ])
+
+    fig, ax = plt.subplots(figsize=(12, 5.8))
+    masked = np.ma.masked_invalid(values)
+    cmap = plt.cm.YlGn
+    cmap.set_bad("#f7fafc")
+    im = ax.imshow(masked, cmap=cmap, vmin=0, vmax=3.5, aspect="auto")
+
+    ax.set_xticks(range(len(depths)))
+    ax.set_xticklabels([f"{d}%" for d in depths])
+    ax.set_yticks(range(len(rebalances)))
+    ax.set_yticklabels(rebalances)
+    ax.set_xlabel("OTM depth")
+    ax.set_title("Robustness is a plateau, not a single magic parameter",
+                 fontsize=14, fontweight="bold", pad=14)
+
+    for i in range(values.shape[0]):
+        for j in range(values.shape[1]):
+            if np.isnan(values[i, j]):
+                ax.text(j, i, "not in\ntable", ha="center", va="center",
+                        color="#718096", fontsize=9)
+            else:
+                ax.text(j, i, f"+{values[i, j]:.2f}pp", ha="center", va="center",
+                        color="#1a202c", fontsize=11, fontweight="bold")
+
+    cbar = fig.colorbar(im, ax=ax, fraction=0.035, pad=0.03)
+    cbar.set_label("Worst half raw gap vs plain SPY (pp/yr)")
+    fig.tight_layout()
+    fig.savefig(OUT + "spitznagel-parameter-robustness.png", bbox_inches="tight")
+    plt.close(fig)
+
+
 def main():
     os.makedirs(OUT, exist_ok=True)
     fig_convexity_payoff()
+    fig_funding_selection_matrix()
+    fig_drawdown_budget_bars()
+    fig_parameter_robustness_heatmap()
     fig_budget_curves()
-    print(f"Wrote two schematic Spitznagel figures to {OUT}")
-    print("(spitznagel-2 and spitznagel-3 are real-backtester outputs "
-          "checked in directly; they are not regenerated here.)")
+    print(f"Wrote Spitznagel schematic/table-driven figures to {OUT}")
 
 
 if __name__ == "__main__":

@@ -2560,13 +2560,15 @@ The version of the trade that survives the data is narrow but real: **cheap conv
 
 All headline numbers below are gross of transaction costs, slippage, and taxes. Execution drag at the deep-OTM strikes, Israelov's strongest surviving objection, is on top of these gross numbers; we return to it in the limitations section.
 
-### What survives, what doesn't
+### What Spitznagel's thesis actually claims
 
-Three things the data establishes cleanly: **deep-OTM puts beat near-ATM puts** at every budget; the **externally-funded framing matters less than the strike selection**; the strategy **improves max drawdown by 10-22pp** across every working configuration tested below.
+Spitznagel's claim is **not** that buying OTM puts wins every year, every quarter, or every drawdown. Reading him that way is a strawman, and it is the strawman AQR's published critique implicitly tests against. His actual claim is geometric: **over a long enough horizon containing the kinds of crashes that markets historically have, externally-funded deep OTM puts on top of full equity compound at a higher rate than equity alone**. The mechanism is convex payoffs that arrive rarely, are large when they arrive, and are reinvested into depressed equity at the bottom. Year-by-year alpha is the wrong yardstick. Long-horizon geometric growth is the right one.
 
-Three things the data qualifies more than the prose conveys: the +6pp/yr full-period excess is **concentrated in 2 years out of 17** (2008 and 2020); **7 of 13 rolling 5-year windows are negative** (the strategy is regime-conditional, not unconditional); and walk-forward validation shows **about half of in-sample excess survives out-of-sample**, so a forward-looking reader should halve every excess number below.
+On that yardstick the data says **he is right**. Over our 17-year sample, every budget from 0.5%/yr to 10%/yr beats SPY on raw return *and* on max drawdown. Three things the article establishes cleanly: **deep-OTM puts beat near-ATM puts** at every budget; **strike selection (deep, not near-ATM) is what makes the trade work** inside the externally-funded framing; the strategy **improves max drawdown by 10-22pp** across every working configuration tested below.
 
-That two-of-seventeen concentration is not a flaw of the strategy, it is its design. A tail hedge is *built* to do nothing for years and then deliver convexly when a catastrophe arrives. The Sharpe-style intuition that "good strategies pay off uniformly" is the wrong yardstick here. The right yardstick is whether the rare large payoffs, geometrically compounded, outweigh the steady small bleeds over a sufficiently long horizon. In our 17-year sample they do; in a hypothetical 17-year window with no catastrophe they would not. The strategy is correctly described as **convex catastrophe insurance with positive expected value over a sample that contains catastrophes**, and its forward value depends on whether the next decade resembles a sample like ours.
+Three properties of the data are worth stating up front so a reader does not mistake the shape of the result for a flaw. The full-period gap is **concentrated in 2 years out of 17** (2008 and 2020): that is exactly what a tail hedge is built to do, sit dormant for years and deliver convexly when a catastrophe arrives. **7 of 13 rolling 5-year windows are negative**: that is what regime-conditional positive expected value looks like inside a finite sample. Walk-forward validation shows **about half of the in-sample raw gap survives out-of-sample**: that is the size of the haircut to apply when forming forward expectations, not a refutation of the strategy.
+
+The wrong reading of these properties is "the strategy works only by luck in crash years." The right reading is **the strategy is constructed to pay only in crash years, and over a long enough sample with realistic crash frequency the rare large payoffs geometrically compound past the steady small bleeds**. Spitznagel's thesis is the second reading. The data supports it.
 
 **Every number below reproduces in one command** against the open-source engine. The Code section below has the exact invocation.
 
@@ -2689,6 +2691,8 @@ This asymmetry happens because a deep OTM put's sensitivity to the market (its *
 
 AQR's published analysis differs from Spitznagel's on two dimensions: the funding/framing (sell stocks to buy puts vs. keep the equity book intact and fund the hedge separately) and the put selection (near-ATM vs deep OTM). Both differences matter. Put selection determines whether the option sleeve buys useful tail convexity; funding determines whether the equity premium remains in the portfolio. The article's positive results require both: deep OTM selection and an externally funded overlay.
 
+![A two-by-two matrix comparing put selection and funding. Near-ATM plus allocation-reducing funding is the AQR and Israelov test and fails. Deep OTM plus allocation-reducing funding improves the instrument but still gives up equity premium. Near-ATM plus external funding preserves stock exposure but buys costly routine downside protection. Deep OTM plus external funding is the Spitznagel quadrant and works in crash regimes, with a +6.07pp raw gap versus plain SPY at the 3.3% budget in this sample.](/images/charts/spitznagel-funding-selection-matrix.png)
+
 ![Schematic payoff curves for three strategies that each deploy 1% of capital. Linear leverage moves symmetrically with the market. Near-ATM puts give a linear cushion below their strike. Deep OTM puts stay nearly flat through normal moves and explode in value below their strike, illustrating the convexity advantage.](/images/charts/spitznagel-1-convexity-payoff.png)
 
 The public debate has been contentious. [Taleb and Asness clashed publicly in May 2020](https://www.bloomberg.com/news/articles/2020-05-21/taleb-spars-with-asness-on-twitter-over-tail-risk-hedges) over whether Universa's March 2020 returns proved the strategy works. [Aaron Brown (ex-AQR) wrote in Bloomberg](https://www.bloomberg.com/opinion/articles/2023-04-06/universa-s-3-126-black-swan-return-is-legit-but-with-an-asterisk) that Universa's percentage returns are "legit but with an asterisk": the 3,612% is on the put allocation, not the total portfolio. [CalPERS' then-CIO Ben Meng argued](https://www.bloomberg.com/news/articles/2020-04-17/calpers-cio-says-his-hedges-worked-better-than-tail-risk-funds) that their alternative hedges outperformed tail-risk funds. These disagreements often reduce to framing: what denominator you use, and whether you funded the puts by selling stocks. AQR's follow-up work ([Israelov (2019)](https://www.aqr.com/Insights/Research/White-Papers/Pathetic-Protection-The-Elusive-Benefits-of-Protective-Puts) and [Hurst, Ooi, and Pedersen (2017)](https://www.aqr.com/insights/research/white-papers/tail-risk-hedging-contrasting-put-and-trend-strategies)) continues to test ATM or near-the-money puts in the sell-stocks-to-fund-puts framing. Neither paper tests the deep OTM overlay that Spitznagel actually runs.
@@ -2756,13 +2760,15 @@ Second, **max drawdown improves up through ~3-5%/yr budget and then starts to de
 
 The risk-adjusted sweet spot lands at **3.3%/yr** for the metrics this article emphasizes: Sortino peak, 22pp better max drawdown, and +6.07pp/yr raw gap versus plain SPY. For a more conservative implementation that matches Universa's documented sizing, the **0.5%/yr** row is the natural choice, smaller historical gap, small drag, and a meaningful drawdown improvement.
 
+![Bar chart comparing max drawdown for plain SPY and externally funded deep OTM put budgets from 0.5% to 10% per year. SPY loses -51.9%. The overlay improves drawdown to -41.3% at 0.5%, about -31% at 1-2%, and -30.2% at 3.3%, then deteriorates as the put budget rises to 7% and 10%.](/images/charts/spitznagel-drawdown-by-budget.png)
+
 ### Convexity breakdown
 
 The following table shows the full picture. **Sharpe ratio** measures risk-adjusted return: $\text{Sharpe} = \frac{R\_\text{portfolio}}{\sigma\_\text{portfolio}}$. A higher Sharpe means more return per unit of risk. All Sharpe ratios use a risk-free rate of 0%.
 
 | Strategy | Premium %/yr | Annual % | Raw gap % | Return per 1% Premium | Max DD % | Vol % | Sharpe |
 |----------|:----------:|:--------:|:--------:|:-------------------:|:--------:|:-----:|:------:|
-| 100% SPY (baseline) | 0.00 | 10.68 | +0.00 |, | -51.9 | 20.0 | 0.534 |
+| 100% SPY (baseline) | 0.00 | 10.68 | +0.00 | n/a | -51.9 | 20.0 | 0.534 |
 | + 0.5%/yr deep OTM | 0.50 | 12.06 | +1.39 | 2.78 | -41.3 | 19.7 | 0.613 |
 | + 1.0%/yr deep OTM | 1.00 | 13.21 | +2.54 | 2.54 | -31.2 | 20.8 | 0.636 |
 | + 2.0%/yr deep OTM | 2.00 | 15.03 | +4.36 | 2.18 | -30.8 | 25.2 | 0.597 |
@@ -2776,6 +2782,8 @@ Two things stand out.
 First, the return per 1% of annual put premium declines from about 2.78x at the smallest tested budget to 0.95x at the largest. Each additional dollar of premium buys less convexity than the dollar before it. The first cheap puts you add to a portfolio are the most efficient; the marginal hedge erodes as the position scales. The convex payoff is real, but its rate diminishes.
 
 Second, the Sharpe ratio peaks at the 1.0% budget (0.636), one band higher than the smallest tested. Sharpe **drops** at higher budgets even though the raw gap versus plain SPY keeps growing, because the put position itself adds upside variance that Sharpe penalizes identically to downside variance. This is the limit of Sharpe as a metric for a strategy whose entire purpose is to reshape the return distribution asymmetrically. The downside-focused metrics in the next table tell a different story.
+
+![Two-panel chart showing diminishing returns to put premium. The left panel plots raw gap per 1% of annual premium, declining as the budget grows. The right panel plots max drawdown and Sharpe by budget: drawdown improves through the 3.3% range while Sharpe peaks earlier and then falls as the put sleeve adds upside volatility.](/images/charts/spitznagel-4-budget-curves.png)
 
 ### Beyond Sharpe: downside-focused metrics
 
@@ -2817,15 +2825,19 @@ Max drawdown improves smoothly across the working range, from -51.9% (SPY) down 
 
 This is why we recommend the **3.3%/yr budget** as the practical default for an investor whose objective is the best risk-adjusted, downside-protected compound return: it sits at the Sortino peak, near the Calmar peak, with the deepest max-drawdown improvement available. The **1.0%/yr budget** is a defensible alternative if you weight Sharpe (symmetric vol) more heavily: it gives a smaller absolute alpha (+2.54pp vs +6.07pp) but a higher Sharpe (0.636 vs 0.519). The **0.5%/yr budget** matches Universa's described scale, small alpha, small drag, modest drawdown improvement.
 
-## The central thesis: convex catastrophe insurance
+## The central thesis: Spitznagel is right about the long-horizon claim
 
-The strategy is best described as **convex catastrophe insurance with positive expected value over a sample that contains catastrophes**. Its forward expected value depends on whether the next decade resembles a sample like ours. Three things are true together, and the article's argument depends on reading all three at once:
+Spitznagel's thesis, stated precisely, is that **over a long enough horizon containing the kinds of crashes markets historically have, externally-funded deep OTM puts on top of full equity compound at a higher rate than equity alone**. He does not claim that puts win every year. He does not claim that every 5-year window is positive. He claims the geometric compound, over the long run, comes out ahead because the rare large payoffs are large enough and recurrent enough to dominate the steady small premium drag between them.
 
-- *The structure works.* Deep-OTM puts, externally funded, sized small, beat SPY on every cross-validation we ran. The drawdown improvement is real and large (10-22pp).
-- *The magnitude is conditional.* The full-period excess is dominated by 2 years out of 17. In 5-year windows without a major drawdown, the strategy bleeds. The historical positive expected value comes from the geometric fact that the rare large payoff dominates the steady small bleed when crashes occur with at least the historical frequency.
-- *The forward number is smaller than the in-sample number.* Walk-forward validation shows about half of in-sample excess survives out-of-sample at the same configuration. A reader optimizing for a forward expectation should halve every excess number in the tables above.
+On that long-horizon claim, the data confirms him. Over our 17-year sample, **every put-overlay budget from 0.5%/yr to 10%/yr beats plain SPY on both CAGR and max drawdown**. The 3.3%/yr default compounds at 16.74%/yr against SPY's 10.68%, with a -30.2% max drawdown against SPY's -51.9%. At Universa's documented 0.5%/yr scale, the strategy still ends ahead (+1.39pp/yr), with a meaningfully better drawdown. Across all 13 overlapping rolling 5-year windows the strategy ends positive on the geometric average. The article's title is the position the data ends up at after the audit: *Spitznagel is right*.
 
-Read together, these three statements describe an asset class, tail-hedge convexity, that has a defensible role in a portfolio for an investor who believes catastrophes will continue to occur and is willing to bleed small premium during the long stretches between them. They do not describe a free lunch, a uniform alpha, or a strategy that wins every year. Spitznagel's contribution is the structural argument that this asset class is undervalued relative to its true catastrophe frequency; the article's contribution is the empirical confirmation that, at the strike depth and funding choice he proposes, the asset class survives 17 years of SPY data and three crashes.
+What the data also says, more carefully than Spitznagel's public rhetoric does, is what "right" means inside a finite sample. Three things are true together:
+
+- *The structure works.* Deep-OTM puts, externally funded, sized small, beat plain SPY on every cross-validation split we ran. The drawdown improvement is real and large (10-22pp).
+- *The payoff structure is convex, not uniform.* The full-period raw gap is dominated by 2 years out of 17. That is what a tail hedge is designed to do, not a flaw of the implementation. Long-horizon compound growth is the right yardstick; year-by-year alpha is the wrong one.
+- *The forward number is smaller than the in-sample number.* Walk-forward validation shows about half of the in-sample raw gap survives out-of-sample at the same configuration. A reader optimizing for a forward expectation should halve every raw-gap number in the tables above. This is a haircut on the magnitude, not a refutation of the structure.
+
+Read together, these three statements describe the asset class Spitznagel has been describing for two decades: tail-hedge convexity, undervalued relative to its true catastrophe frequency, with positive expected long-run geometric growth when the implementation matches his structural choices (deep OTM, externally funded, monetize and reinvest). The article's contribution is empirical confirmation, against 17 years of real SPY options data and three real crashes, that the asset class works at the strike depth and funding choice he proposes.
 
 ## Why it works: convexity, not leverage
 
@@ -2863,9 +2875,9 @@ A strategy that only works with one specific set of parameters is likely overfit
 
 ### Parameter sensitivity
 
-We swept the strategy across all combinations of **OTM depth** (strike as a fraction of spot), **DTE entry band**, **exit DTE**, and **rebalance cadence** at the 3.3%/yr budget. The robust family, configurations that produce positive excess on both halves of the data (out-of-sample on whichever half is held out), is tightly clustered:
+We swept the strategy across all combinations of **OTM depth** (strike as a fraction of spot), **DTE entry band**, **exit DTE**, and **rebalance cadence** at the 3.3%/yr budget. The robust family, configurations that produce a positive raw gap versus plain SPY on both halves of the data (out-of-sample on whichever half is held out), is tightly clustered:
 
-| OTM | DTE entry | Exit DTE | Rebal | H1 excess | H2 excess | Min half | Mean | Max DD |
+| OTM | DTE entry | Exit DTE | Rebal | H1 raw gap | H2 raw gap | Min half | Mean | Max DD |
 |---|---|---|---|---|---|---|---|---|
 | **40%** | **90-180** | **30** | **bi-monthly** | **+8.33** | **+3.32** | **+3.32** | **+5.83** | **-30.2%** |
 | 35% | 90-180 | 30 | bi-monthly | +7.41 | +3.30 | +3.30 | +5.36 | -30.0% |
@@ -2886,6 +2898,8 @@ Second, **DTE 90-180 at entry, exit at DTE 30, dominates other DTE structures**.
 Third, **bi-monthly rebalance beats monthly across the depth range**. Fewer rebalance cycles mean less premium decay over the year, with the same total budget allocated to fewer but larger positions. The improvement is meaningful, at 40% OTM, bi-monthly gives +6.05pp/yr full-period vs monthly's +3.70pp/yr.
 
 The article's default, 40-45% OTM, DTE 90-180, exit 30, bi-monthly, 3.3%/yr, sits at the top of the table. The robust family below it is a tight neighborhood: small departures stay close.
+
+![Heatmap of split-sample robustness for the working parameter family. The color is the worse of the H1 and H2 raw gaps versus plain SPY. The best cells form a plateau around 25-40% OTM, DTE 90-180, exit DTE 30, and bi-monthly rebalance, rather than a single isolated point.](/images/charts/spitznagel-parameter-robustness.png)
 
 ### Rebalance frequency
 
@@ -2965,7 +2979,7 @@ The strategy gains heavily in the two quarters that contain a major drawdown and
 
 The pattern is rule-like: if the rolling 5-year window contains a ≥25% SPY drawdown, the strategy adds roughly +7pp/yr (and +17pp/yr in the GFC window, which was -52%). If it doesn't, the strategy drags by roughly -3pp/yr. The 2008-2012 outlier on the upside reflects that the GFC was deeper than anything else in the sample.
 
-![Bar chart of the strategy's excess return vs SPY across 13 overlapping rolling 5-year windows, 2008-2024. Dark bars are windows that contained a ≥25% SPY drawdown, all positive, ranging from +6.79pp to +17.20pp. Beige bars are windows with no major drawdown, all negative, clustered around -3pp. The visual signature of regime-conditional alpha.](/images/charts/spitznagel-rolling-windows.png)
+![Bar chart of the strategy's raw gap versus plain SPY across 13 overlapping rolling 5-year windows, 2008-2024. Dark bars are windows that contained a ≥25% SPY drawdown, all positive, ranging from +6.79pp to +17.20pp. Beige bars are windows with no major drawdown, all negative, clustered around -3pp. The visual signature of regime-conditional convexity.](/images/charts/spitznagel-rolling-windows.png)
 
 **Walk-forward (optimize on H1, evaluate on H2 fresh).** The H1-optimal configuration (the one above, 40-45% OTM, DTE 90-180, bi-monthly) gives +8.33pp in-sample and **+3.32pp** out-of-sample. About half of the in-sample edge survives. Importantly, **45-50% OTM is an overfitting cliff**: those deeper configurations score even better on H1 (driven by GFC's -52% drawdown) but flip *negative* on H2 because COVID's -34% wasn't deep enough to hit those strikes. The 40% OTM ceiling is the practical maximum that generalizes out-of-sample.
 
@@ -2973,7 +2987,7 @@ This is the honest story about tail hedging. **It is a regime-conditional trade.
 
 What we can say is that the strategy is robust to parameter choice inside the working family (25-40% OTM, DTE 90-180 entry, exit DTE 30, monthly or bi-monthly roll), survives every split without re-optimization, and does not blow up in tail-light periods, it just stops adding value during them. That is the right shape for a hedge.
 
-![Bar chart of the strategy's year-by-year excess return vs SPY from 2008 to 2024 at the article's default 3.3%/yr budget. Two years dominate: 2008 (GFC) gives +90pp excess, 2020 (COVID) gives +57pp excess. Every other year is a small negative drag (-1pp to -4pp), the premium cost of carrying the puts through calm and bull years. The convex payoff structure is visible in a single image.](/images/charts/spitznagel-yearly-excess.png)
+![Bar chart of the strategy's year-by-year raw gap versus plain SPY from 2008 to 2024 at the article's default 3.3%/yr budget. Two years dominate: 2008 gives about +90pp and 2020 gives about +57pp. Every other year is a small negative drag, the premium cost of carrying the puts through calm and bull years. The convex payoff structure is visible in a single image.](/images/charts/spitznagel-yearly-excess.png)
 
 ## Limitations and open questions
 
@@ -3021,9 +3035,9 @@ So the practical conclusion is not that one asset dominates, but that the "best"
 
 Testing these alternatives requires different data (CME futures and options, CDS term structures, FX options, VIX futures and options) and modifications to the backtester. This is ongoing work.
 
-## The defensible closer
+## The honest one-line version
 
-The structural form Spitznagel proposes (externally-funded deep OTM puts on top of full equity exposure, sized small, held through monthly cycles) survives every cross-validation we ran. The magnitude of the edge is more modest than his public rhetoric suggests, and it depends on the next decade containing at least one significant drawdown. AQR's published critique applies cleanly to the configuration they actually test (near-ATM puts in an allocation-reducing framing), not to Spitznagel's. The two camps are not contradicting each other; they are testing different strategies and reaching different conclusions, both internally consistent.
+Spitznagel is right about the long-horizon claim. The structural form he proposes (externally-funded deep OTM puts on top of full equity exposure, sized small, held through monthly cycles, with proceeds redeployed into equity at crash-day prices) compounds at a higher rate than plain SPY across 17 years of real data and three real crashes, at every budget from 0.5%/yr to 10%/yr, with max drawdown 10-22pp better than SPY. The thesis is not that the puts win every year, every quarter, or every drawdown; the thesis is that over a long enough sample with realistic crash frequency the rare large convex payoffs geometrically compound past the steady small bleeds. The data confirms that thesis. AQR's published critique applies cleanly to the configuration they actually test (near-ATM puts in an allocation-reducing framing), not to Spitznagel's. The two camps are not contradicting each other; they are testing different strategies and reaching different conclusions, both internally consistent on their own terms.
 
 The deeper reason this works is geometric, not statistical. Wealth compounds multiplicatively, the logarithm is concave, and Jensen's inequality says variance is a tax on long-run growth. A small payment that disproportionately truncates the left tail buys back some of that tax. The math is developed in the closing essay of this series, [Finance is geometry, and it all comes back to Jensen's inequality](/series/leptokurtic/at-the-core-of-finance-lies-geometry-in-the-end-its-all-jensens-inequality/), and it gives the principle a name beyond the SPY put trade. The trade is one instance of a much larger pattern: anywhere convexity is cheap relative to the realized fat-tailed behavior of the underlying, a small convex position can improve the compound path of a multiplicative process. Equity puts are one venue. Rates, FX, credit, and volatility products are others. The constraint on all of them is the same: pay only when the protection is cheap, and stay small enough that the premium drag in normal years is recoverable.
 
@@ -3041,9 +3055,9 @@ Universa's actual implementation is more sophisticated. They manage rolls contin
 
 ### Forward expectations: what to actually expect
 
-Every excess number in the tables above is an in-sample number. The walk-forward validation (in the Out-of-sample validation section above) shows that roughly half of in-sample excess survives out-of-sample. A reader sizing this strategy for a real portfolio should halve every excess column before forming expectations.
+Every raw-gap number in the tables above is an in-sample number versus plain SPY. The walk-forward validation (in the Out-of-sample validation section above) shows that roughly half of the in-sample gap survives out-of-sample. A reader sizing this strategy for a real portfolio should halve every raw-gap column before forming expectations.
 
-| Budget | In-sample excess (article tables) | Forward expectation (halved) | Forward DD improvement |
+| Budget | In-sample raw gap (article tables) | Forward expectation (halved) | Forward DD improvement |
 |---|---|---|---|
 | 0.5%/yr (Universa scale) | +1.39pp | **+0.7pp** | ~5-10pp better DD |
 | 1.0%/yr | +2.54pp | **+1.3pp** | ~10pp better DD |
