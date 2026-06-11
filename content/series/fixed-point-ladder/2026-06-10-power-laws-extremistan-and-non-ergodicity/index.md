@@ -46,7 +46,7 @@ An **ensemble average** averages across many possible worlds or many parallel co
 
 A process is **ergodic** when the time average and ensemble average agree in the relevant long-run sense. It is **non-ergodic** when they do not. Multiplicative wealth, ruin, and path-dependent systems are often non-ergodic.
 
-## From Fractals to Power Laws
+## From Scale Invariance to Power Laws
 
 Now zoom into a fractal.
 
@@ -61,6 +61,12 @@ Again.
 Still similar.
 
 There is no characteristic scale. That is scale invariance.
+
+This section is sometimes summarized as "fractals create power laws," but that sentence is too crude. The real implication is:
+
+$$\text{scale invariance}\Rightarrow\text{power-law form}.$$
+
+Fractals are one geometric source of scale invariance. They are not the only source, and not every fractal measurement gives a clean power law. Markets, cities, earthquakes, languages, and networks can produce scaling through mechanisms that are not literally fractal geometry: preferential attachment, multiplicative growth, criticality, mixtures of regimes, and renormalization. The common object is not "fractal" but "no preferred scale."
 
 A **characteristic scale** is a typical size. Human adult height has a characteristic scale. You can talk about a normal height. Earthquake size, city size, wealth, firm size, and market crashes often do not behave that way. There are many small events, fewer medium events, and rare enormous events, with no single size that organizes the whole distribution.
 
@@ -81,6 +87,36 @@ $$P(\lambda x)=\lambda^{-\alpha}P(x).$$
 The solutions are power laws:
 
 $$P(x)=Cx^{-\alpha}.$$
+
+Here is the more general derivation. Scale invariance first says that rescaling $x$ changes $P$ only by a scale-dependent multiplier:
+
+$$P(\lambda x)=c(\lambda)P(x).$$
+
+Now rescale twice. Scaling by $\mu$ and then by $\lambda$ must agree with scaling once by $\lambda\mu$:
+
+$$P(\lambda\mu x)=c(\lambda)c(\mu)P(x).$$
+
+But the same left-hand side is also:
+
+$$P(\lambda\mu x)=c(\lambda\mu)P(x).$$
+
+So:
+
+$$c(\lambda\mu)=c(\lambda)c(\mu).$$
+
+The regular solutions of this multiplicative equation are:
+
+$$c(\lambda)=\lambda^{-\alpha}.$$
+
+Therefore:
+
+$$P(\lambda x)=\lambda^{-\alpha}P(x),$$
+
+and the compatible shapes are power laws:
+
+$$P(x)=Cx^{-\alpha}.$$
+
+So the power law does not come from visual roughness by itself. It comes from consistency under repeated rescaling.
 
 Here I am using $P(x)$ informally for a scale-dependent quantity. In probability, one has to distinguish two related exponents. If the **density** behaves like $p(x)\sim Cx^{-\beta}$, then the **survival function** behaves like:
 
@@ -155,7 +191,7 @@ Different viewpoint.
 
 The sixth lesson:
 
-**Power laws are the probability version of self-similarity.**
+**Power laws are the probability version of scale invariance. Fractals are one geometric route to that invariance, not the whole story.**
 
 There is another way to see why scale invariance forces power laws. Let:
 

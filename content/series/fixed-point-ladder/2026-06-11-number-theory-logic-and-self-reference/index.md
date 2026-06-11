@@ -368,6 +368,28 @@ The ninth lesson:
 
 The bridge from non-ergodicity to number theory is recurrence.
 
+The previous essay ended with a warning: an ensemble average can be the wrong object when the lived path is one trajectory through time. Once the single trajectory matters, recurrence matters. Does the path return near where it started? Does it revisit the same region often enough for averages to stabilize? Does it miss entire regions? Does a small forcing hit the system at nearly the same phase again and again?
+
+Those are time questions before they are number-theory questions. They become number-theory questions when the motion is rotational, oscillatory, or quasi-periodic.
+
+For the circle rotation:
+
+$$\theta_n=\theta_0+n\omega \pmod 1,$$
+
+a near return means:
+
+$$\theta_n\approx \theta_0 \pmod 1.$$
+
+Subtract $\theta_0$:
+
+$$n\omega\approx p$$
+
+for some integer $p$. Equivalently:
+
+$$|n\omega-p|\approx 0.$$
+
+So the question "does this trajectory come back near where it started?" becomes "how well can $\omega$ be approximated by rationals?" That is the concrete reason recurrence brings arithmetic into the ladder.
+
 Once time matters, repeated motion matters. Once repeated motion matters, the question becomes whether cycles line up, nearly line up, or never line up. That question is arithmetic.
 
 This is the first place where number theory enters not as a separate subject but as the grammar of repetition. A rational ratio means eventual repetition. If:
@@ -870,7 +892,24 @@ What remains is the fixed-point skeleton.
 
 The theoretical arc is now complete. We have seen fixed points as limits of iteration, attractors of dynamics, invariant sets of chaos, scaling laws of distributions, small-divisor constraints in arithmetic, and diagonal fixed points in logic and computation.
 
-The last two essays apply that skeleton to the two self-referential systems we actually live inside: biology and markets. Those are not appendices. They are where the two engines meet in the world.
+There is one last transition to make carefully.
+
+Formal self-reference happens when a system contains a description of one of its own expressions and can feed that description back into its rules. Living and market self-reference are not the same thing, but they have the same structural ingredients: internal description, interpreter, and feedback into future state.
+
+| System | Internal description | Interpreter | Feedback |
+| --- | --- | --- | --- |
+| Logic | Gödel code of a sentence | proof rules | provability statements |
+| Program | source code | evaluator/compiler | execution and recursion |
+| Cell | genome | cellular machinery | development and reproduction |
+| Market | model, price, strategy | traders and capital | orders changing prices |
+
+This table is the bridge from formal self-reference to the world. A cell is not a theorem, and a market is not a lambda term. But both contain descriptions that participate in the dynamics they describe. That is why the last two essays are not appendices. They are where the two engines meet in physical and social systems.
+
+Engine A supplies the attractor structure: bodies maintain viable states; markets move through regimes.
+
+Engine B supplies the representational loop: genomes help build organisms carrying genomes; market models help create the prices that update market models.
+
+The last two essays apply that skeleton to the two self-referential systems we actually live inside: biology and markets.
 
 ## Further Reading
 

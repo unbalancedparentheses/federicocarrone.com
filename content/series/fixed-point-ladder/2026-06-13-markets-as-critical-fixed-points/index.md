@@ -379,7 +379,7 @@ The table is the series in compressed form. The details matter, but the high-lev
 
 If I compress the whole series into one sentence:
 
-**Repeated transformations create fixed points. Fixed points become attractors. Attractors change under parameters. Those changes can create chaos. Chaos can leave fractal invariant sets. Fractal or renormalized invariance can create power laws. Power laws can make time averages diverge from ensemble averages. Arithmetic governs recurrence and resonance. Once arithmetic can encode syntax, self-reference produces a second fixed-point engine in logic, computation, and category theory. Biology and markets are where the two engines meet: systems that survive in attractor basins while carrying internal descriptions that help reproduce or price the system itself.**
+**Repeated transformations create fixed points. Fixed points become attractors. Attractors change under parameters. Those changes can create chaos. Chaos can leave fractal invariant sets. Scale invariance, whether geometric, statistical, or renormalized, creates power-law forms. Power laws can make time averages diverge from ensemble averages. Following one trajectory through time forces the study of recurrence, and recurrence brings arithmetic through rational approximation and resonance. Arithmetic can also encode syntax; once syntax is encoded, self-reference produces a second fixed-point engine in logic, computation, and category theory. Biology and markets are where the two engines meet: systems that survive in attractor basins while carrying internal descriptions that help reproduce or price the system itself.**
 
 That is the ladder.
 
