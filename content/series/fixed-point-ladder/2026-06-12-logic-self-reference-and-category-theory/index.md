@@ -24,6 +24,20 @@ That turn is the whole subject. The same integers that count returns going aroun
 
 The payoff is a new family of fixed points. Not attractors and tori, but Gödel sentences, undecidable programs, quines, the Y combinator, and recursive types. The fixed-point *question* survives the change of engine intact, "what transformation acts here, and what does it leave invariant?", even though the machinery that answers it is entirely new. By the end, a single categorical theorem due to Lawvere will show Gödel, Turing, Cantor, and Russell to be one argument in four disguises.
 
+This is the point where the word "fixed point" changes level. Earlier, a fixed point was a state that a rule did not move:
+
+$$
+f(x^\star)=x^\star.
+$$
+
+Here, a fixed point is a represented object that survives being fed through a rule about its own representation:
+
+$$
+\text{object}\simeq\text{transformation}(\text{description of that object}).
+$$
+
+That is why the phrase reappears without being redundant. Engine A found fixed points by repeating a rule on states. Engine B finds fixed points, or proves their impossibility, by letting descriptions act on themselves.
+
 ## The Minimum Vocabulary
 
 A **formal system** is a rule-governed language for making proofs. It has symbols, formulas, axioms, and rules of inference that turn formulas into other formulas. Arithmetic, the theory of $0$, successor, addition, and multiplication, is the formal system we will care about, because it is strong enough to be turned on itself.
