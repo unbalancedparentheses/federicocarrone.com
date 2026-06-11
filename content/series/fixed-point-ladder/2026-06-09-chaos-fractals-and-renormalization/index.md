@@ -16,7 +16,7 @@ header_image_caption = "The Lena River delta branching into the Laptev Sea, seen
 header_image_alt = "A satellite view of a river delta splitting into ever-smaller self-similar channels across a frozen plain"
 +++
 
-The [previous essay](/series/fixed-point-ladder/fixed-points-and-attractors/) built the local picture. Repeated rules can converge to fixed points, and fixed points can organize nearby trajectories into attractors. But the real subject of this series is not only convergence. It is what happens when convergence starts to fail.
+The [previous essay](@/series/fixed-point-ladder/2026-06-08-fixed-points-and-attractors/index.md) built the local picture. Repeated rules can converge to fixed points, and fixed points can organize nearby trajectories into attractors. But the real subject of this series is not only convergence. It is what happens when convergence starts to fail.
 
 The logistic map gives the cleanest path into the failure:
 
@@ -106,7 +106,7 @@ The shocking part is not that this number appears in the logistic map. The shock
 
 Why?
 
-Because the systems are not merely similar in ordinary physical space. They are approaching the same fixed point in **function space**.
+Because the systems are not just similar in ordinary physical space; they are approaching the same fixed point in **function space**.
 
 Renormalization is the operation. You rescale the map around its critical point, compose it with itself, and ask what function remains invariant under that transformation. Feigenbaum found a fixed point not of a number, but of an operator acting on functions.
 
@@ -264,7 +264,7 @@ $$D=\frac{\log 2}{\log 3}.$$
 
 Here is the deeper connection back to Banach.
 
-The Cantor set is not merely produced by a recursive drawing trick. It is a fixed point of a contraction operator acting on sets.
+The Cantor set is not just the product of a recursive drawing trick; it is a fixed point of a contraction operator acting on sets.
 
 Define two contractions:
 

@@ -7,7 +7,7 @@ generate_feeds = true
 weight = 6
 draft = true
 insert_anchor_links = "left"
-description = "A six-part series on repeated rules, fixed points, attractors, chaos, fractals, power laws, non-ergodicity, number theory, self-reference, life, and markets."
+description = "A seven-part series on repeated rules, fixed points, attractors, chaos, fractals, power laws, non-ergodicity, number theory, self-reference, life, and markets."
 [extra]
 complete = false
 +++
@@ -60,14 +60,15 @@ Not every self-reference is paradox. Some self-reference produces recursion, qui
 
 Markets are not literally Lawvere categories, and organisms are not static mathematical points. The series uses fixed-point language to identify transformations and invariants, not to erase domain-specific mechanisms.
 
-It runs in six essays:
+It runs in seven essays:
 
 1. **Fixed Points and Attractors.** Repeated rules, Banach contractions, fixed-point families, Newton iteration, attractors, basins, bifurcations, cobweb diagrams, and the logistic map.
 2. **Chaos, Fractals, and Renormalization.** Period-doubling, Feigenbaum universality, strange attractors, fractal geometry, iterated function systems, and renormalization fixed points.
 3. **Power Laws, Extremistan, and Non-Ergodicity.** Scale invariance, fat tails, unstable averages, CLT and Lévy-stable fixed points, self-organized criticality, Kelly, and time averages.
-4. **Number Theory, Logic, and the Self-Reference Engine.** KAM, Diophantine approximation, arithmetic as the hinge, Gödel, Turing, quines, the Y combinator, Lawvere, and recursive types.
-5. **Life as a Double Fixed Point.** Homeostasis, development, evolution, DNA, self-reproduction, and why biology sits where dynamical attractors meet self-description.
-6. **Markets as Reflexive Fixed Points.** Reflexivity, strategy ecosystems, scale-free return statistics, non-ergodicity, hysteresis, and crises as regime changes.
+4. **Number Theory and the Arithmetic of Recurrence.** Recurrence, resonance, continued fractions, the Gauss map, KAM theory, Diophantine approximation, and invariant tori. Arithmetic as the hinge between the two engines.
+5. **Logic, Self-Reference, and Category Theory.** Gödel numbering, the diagonal lemma, Turing, quines, the Y combinator, recursive types, coalgebras, and Lawvere's fixed-point theorem.
+6. **Life as a Double Fixed Point.** Homeostasis, development, evolution, DNA, self-reproduction, and why biology sits where dynamical attractors meet self-description.
+7. **Markets as Reflexive Fixed Points.** Reflexivity, strategy ecosystems, scale-free return statistics, non-ergodicity, hysteresis, and crises as regime changes.
 
 Here is the spine before the details:
 

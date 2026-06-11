@@ -1,8 +1,8 @@
 +++
 title = "Life as a Double Fixed Point"
 slug = "life-as-a-double-fixed-point"
-date = "2026-06-12"
-description = "Living systems are not fixed points in the naive sense. They are robust attractors, critical adaptive systems, and self-reproducing machines whose encoded description participates in their own continuation."
+date = "2026-06-13"
+description = "Living systems are not fixed points in the naive sense but robust attractors and self-reproducing machines, whose encoded description takes part in their own continuation."
 draft = true
 insert_anchor_links = "left"
 [taxonomies]
@@ -16,7 +16,7 @@ header_image_caption = "A fern frond unfurling from its coiled fiddlehead, Hawai
 header_image_alt = "A young fern frond uncurling from a tight green spiral, each level of the coil repeating the shape of the whole"
 +++
 
-The ladder so far was built from abstract objects: maps, distributions, operators, proofs, programs, and types. Biology is where the abstraction becomes physical. A living organism is not merely a thing that occupies a state. It is a dynamical system that keeps itself inside a viable region of state space while carrying a description that helps reproduce the system itself.
+The ladder so far was built from abstract objects: maps, distributions, operators, proofs, programs, and types. Biology is where the abstraction becomes physical. A living organism does more than occupy a state. It is a dynamical system that holds itself inside a viable region of state space while carrying a description that helps reproduce the system itself.
 
 That is why the tempting sentence is:
 
@@ -54,7 +54,7 @@ An **absorbing state** is a state that, once reached, cannot be left. For a biol
 
 **Canalization** is developmental robustness. A process is canalized when many small differences in initial condition, noise, or environment still lead to the same functional outcome.
 
-**Self-reproduction** is not just copying matter. It is copying a system that contains a description and machinery for interpreting that description.
+**Self-reproduction** is not the copying of matter but the copying of a system that contains a description, and the machinery to interpret it.
 
 ## The State Space Of A Body
 
@@ -196,7 +196,7 @@ In real development, $x$ is high-dimensional. The coordinates are expression lev
 
 $$\text{cell fate}=\text{attractor of a regulatory system}.$$
 
-This is where the [first two essays](/series/fixed-point-ladder/fixed-points-and-attractors/) return. Development uses fixed points and bifurcations, but not in the toy sense of a single number converging. It uses them in a high-dimensional, noisy, historically constrained state space.
+This is where the [first two essays](@/series/fixed-point-ladder/2026-06-08-fixed-points-and-attractors/index.md) return. Development uses fixed points and bifurcations, but not in the toy sense of a single number converging. It uses them in a high-dimensional, noisy, historically constrained state space.
 
 ## Criticality
 
@@ -220,9 +220,7 @@ There is also a live scientific debate here. Criticality is a powerful explanato
 
 ### Claim 1: Some Biological Systems Show Critical Signatures
 
-This is the most empirical claim. It says that certain biological systems display measurements associated with critical points: power-law avalanches, long correlation lengths, scale-free fluctuations, and sharp changes in responsiveness.
-
-The strongest empirical claim is that many biological systems show signatures consistent with criticality.
+This is the most empirical claim, and the most secure. Some biological systems show the textbook measurements of a critical point: power-law avalanches, correlation lengths that grow with the system, scale-free fluctuations, and sharp changes in responsiveness. That these signatures are *present* is data. What they *mean* is the contested part, and the contest sharpens with each later claim.
 
 Neural systems are the most famous example. Beggs and Plenz reported neural avalanches whose size distribution is close to the $-3/2$ exponent of a critical branching process. In that model, the key number is the branching ratio. If it is below one, activity dies. If it is above one, activity explodes. Near one, activity propagates without immediately vanishing or saturating. That is exactly the critical boundary.
 
@@ -242,7 +240,7 @@ If $\sigma<1$, activity dies out. If $\sigma>1$, activity can blow up. At $\sigm
 
 Gene-regulatory systems give a second example. Kauffman's Boolean-network models have a simple control knob: how many other genes each gene depends on. Too few dependencies and the system freezes. Too many and perturbations spread chaotically. Around the critical regime, often summarized in the toy model as connectivity near $K\approx 2$, the network can remain structured while still adapting.
 
-Collective behavior gives a third example. Bialek and collaborators argued that starling flocks sit near a ferromagnetic-style critical point: directional correlations can extend across the whole flock instead of dying at a fixed distance. The flock is not merely a crowd of independent birds. It behaves like a correlated system whose correlation length scales with system size.
+Collective behavior gives a third example. Bialek and collaborators argued that starling flocks sit near a ferromagnetic-style critical point: directional correlations can extend across the whole flock instead of dying at a fixed distance. The flock behaves less like a crowd of independent birds than like a correlated system whose correlation length scales with its size.
 
 The immune system gives a fourth example. Antibody affinity, T-cell receptor diversity, and immune repertoire statistics often show broad, heavy-tailed structure. The cautious claim is not that every such distribution proves a critical point. The useful claim is that immune adaptation lives in the same tradeoff: enough stability to remember, enough sensitivity to respond to unknown perturbations.
 
@@ -260,25 +258,28 @@ That does not mean every variable should be marginal. Core pH should not live at
 
 ### Claim 3: Evolution May Self-Organize Near Criticality
 
-This is the broadest and most speculative claim. It says that evolution does not merely produce local attractors, but tends to organize adaptive systems near critical points because that is where major reorganizations become possible.
+This is the broadest claim, and the one to hold at arm's length. It says evolution does not merely produce local attractors but actively tends to park adaptive systems near critical points, because that is where large reorganizations stay possible.
 
-The more speculative claim is that biological evolution itself behaves like self-organized criticality. In Bak's sandpile, the pile is not waiting for one final avalanche. It maintains a slope where avalanches of many sizes are always possible. Evolutionary transitions can be read in that language: origin of autocatalytic chemistry, prokaryote to eukaryote, unicellular to multicellular, asexual to sexual reproduction, organism to superorganism.
+The picture is genuinely attractive. In Bak's sandpile, the pile is not waiting for one final avalanche; it maintains a slope on which avalanches of every size remain possible. Read evolutionary history in that language and the major transitions, autocatalytic chemistry, prokaryote to eukaryote, unicellular to multicellular, asexual to sexual, organism to superorganism, look like avalanches in a self-maintained critical landscape. Punctuated equilibrium fits the same frame: long stasis is the system resting in a basin, and the punctuations are jumps between basins. Kauffman's autocatalytic sets supply a candidate mechanism for one such jump. Below a catalytic-density threshold there is chemistry but no self-sustaining closure; above it, a reflexively autocatalytic network maintains itself, a phase transition into a new attractor of organization.
 
-Kauffman's autocatalytic-set picture belongs here. Below the catalytic-density threshold, there is chemistry but no self-sustaining closure. Above it, a reflexively autocatalytic food-generated network can maintain itself. That is a phase transition in reaction-network space: a new attractor of organization becomes available.
+But attractive is not established, and this is the place the series is most likely to overspend its credibility. This rung rests more on analogy than on measurement, so the honest move is to name exactly where the evidence is thin rather than soften every sentence around it:
 
-This also gives a mathematical reading of punctuated equilibrium. Long periods of stasis are not evidence that nothing is happening. They can be the system sitting in a basin. The punctuations are transitions between basins, avalanches in the evolutionary landscape.
+- The neural-avalanche exponent is contested. Subsampling a network that is not actually critical can manufacture a clean $-3/2$ power law, and some cortical recordings fit a slightly subcritical, reverberating regime better than a critical one.
+- $K\approx 2$ is the critical connectivity of a *toy* random Boolean network. That real gene-regulatory networks sit at that boundary is a separate claim, with far weaker support than the tidy number implies.
+- Self-organized criticality as a theory of evolution, the Bak–Sneppen line, is largely a metaphor; its grounding in the fossil and genomic record is thin.
+- The scale-free correlations measured in starling flocks are real and striking; reading them specifically as *criticality*, rather than as one of several models that produce long correlations, is the step in dispute.
 
-That does not mean every biological power law proves criticality. It means the fixed-point ladder gives a disciplined way to ask what kind of invariant structure could produce the observed scaling.
+None of this is a debunking. Criticality remains a productive lens, and Claims 1 and 2 stand on their own. But "evolution aims at the edge of chaos" is a hypothesis wearing the costume of a law, and it should be worn loosely.
 
-The careful version is:
+What survives every one of these doubts is a weaker, sturdier statement, and it is the one to actually stand behind:
 
-> biological systems are often organized so that vital variables sit in robust basins, while adaptive and informational variables sit closer to critical boundaries.
+> biological systems are often organized so that vital variables sit in robust basins, while adaptive and informational variables sit closer to marginal stability.
 
-This avoids the sloppy version:
+That allocation claim asks for no commitment to self-organized criticality as a biological law. It needs only what the earlier essays already earned: feedback makes some directions contract hard, and selection deletes the lineages whose vital variables do not. It also rules out the sloppy version,
 
 > life is chaos.
 
-Life is not chaos. Chaos destroys organisms when it hits the wrong variables. The interesting claim is that living systems allocate stability and sensitivity differently across scales.
+Life is not chaos. Chaos destroys an organism the moment it reaches the wrong variable. The defensible claim is only that living systems allocate stability and sensitivity differently across scales.
 
 ## What Is Being Fixed?
 
@@ -351,7 +352,7 @@ This is where biology is deeper than ordinary dynamical stability. A whirlpool i
 4. an interpreter for that description,
 5. reproduction of both description and interpreter.
 
-That combination is why life belongs after the self-reference essay. It is not merely an example of Engine A. It is the first real-world system in the series where Engine A and Engine B visibly cooperate.
+That combination is why life belongs after the self-reference essay. It is more than an example of Engine A: it is the first real-world system in the series where Engine A and Engine B visibly cooperate.
 
 The most precise final statement is:
 
