@@ -490,6 +490,26 @@ $$\text{long-run destination} \quad\longrightarrow\quad \text{change in the set 
 
 That move is what lets the essay pass from convergence to chaos. Chaos does not arrive from nowhere. It arrives because the attractor structure keeps changing.
 
+The invariant summary of this essay is:
+
+$$
+x_{n+1}=f(x_n)
+$$
+
+creates the first fixed-point question:
+
+$$
+f(x^\star)=x^\star.
+$$
+
+But the real dynamical question is larger:
+
+$$
+f^n(x_0)\longrightarrow A,
+$$
+
+where $A$ may be a point, a cycle, a basin, or a more complicated attractor. Parameters then change $A$. That is the doorway to the next essay: bifurcations, chaos, and fractal invariant sets.
+
 ## Further Reading
 
 1. Steven Strogatz, [*Nonlinear Dynamics and Chaos*](https://www.routledge.com/Nonlinear-Dynamics-and-Chaos-With-Applications-to-Physics-Biology-Chemistry-and-Engineering/Strogatz/p/book/9780367026509). The best first book for fixed points, stability, bifurcations, and the logistic map.

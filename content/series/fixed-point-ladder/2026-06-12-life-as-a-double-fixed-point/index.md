@@ -363,6 +363,26 @@ The twelfth lesson:
 
 That sentence is less romantic than "life is a fixed point," but it is closer to the mathematics.
 
+The invariant summary of this essay is:
+
+$$
+x_t\in V
+$$
+
+for fast viable physiological variables;
+
+$$
+x_{t+1}=F(x_t;r)\longrightarrow A_r
+$$
+
+for development and fate basins; and
+
+$$
+C(G,E)\longrightarrow(C',G'),\qquad G'\approx G
+$$
+
+for reproduction. Life is where those invariants coexist: a body must remain in viable attractors while carrying an internal description that helps produce another viable body.
+
 ## Further Reading
 
 1. Stuart Kauffman, [*The Origins of Order*](https://en.wikipedia.org/wiki/Stuart_Kauffman). Attractors, Boolean networks, autocatalysis, and self-organization in biology.

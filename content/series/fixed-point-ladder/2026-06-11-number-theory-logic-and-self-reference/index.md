@@ -24,6 +24,15 @@ The bridge is arithmetic. Number theory enters dynamics because recurrence means
 
 But arithmetic has a second role. It can encode syntax. Once formulas, programs, and proofs can be turned into numbers, a system can begin to act on representations of itself. That is how the ladder moves from KAM theory to Gödel, Turing, quines, the Y combinator, Lawvere, and recursive types.
 
+So this essay has one hinge and two directions:
+
+| Role of arithmetic | Where it appears | What it controls |
+| --- | --- | --- |
+| Arithmetic as recurrence | rotations, oscillators, Hamiltonian systems | whether trajectories nearly return, resonate, or keep a torus stable |
+| Arithmetic as encoding | formulas, proofs, programs, types | whether a system can name its own expressions and feed those names back into itself |
+
+The first role still belongs to Engine A. It is about repeated motion through time. The second role opens Engine B. It is about systems rich enough to represent and manipulate their own descriptions.
+
 ## The Minimum Vocabulary
 
 A **frequency** is a rate of rotation or oscillation. Two frequencies are **commensurable** if their ratio is rational, like $2/3$. They are **incommensurable** if their ratio is irrational.
@@ -910,6 +919,20 @@ Engine A supplies the attractor structure: bodies maintain viable states; market
 Engine B supplies the representational loop: genomes help build organisms carrying genomes; market models help create the prices that update market models.
 
 The last two essays apply that skeleton to the two self-referential systems we actually live inside: biology and markets.
+
+The invariant summary of this essay is:
+
+$$
+\text{recurrence}\Rightarrow\text{arithmetic constraints}
+$$
+
+and then:
+
+$$
+\text{encoding}+\text{evaluation}+\text{diagonalization}\Rightarrow\text{self-referential fixed points}.
+$$
+
+The same integers that count returns in dynamics become the medium that lets syntax refer to itself. That is why number theory is not a detour. It is the hinge between repeated motion and self-reference.
 
 ## Further Reading
 

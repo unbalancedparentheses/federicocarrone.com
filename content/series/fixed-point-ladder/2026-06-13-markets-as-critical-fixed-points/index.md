@@ -1,8 +1,8 @@
 +++
-title = "Markets as Critical Fixed Points"
+title = "Markets as Reflexive Fixed Points"
 slug = "markets-as-critical-fixed-points"
 date = "2026-06-13"
-description = "Markets are not merely noisy aggregators of information. They are systems where beliefs about prices help determine prices, which makes reflexivity a fixed-point problem with fat tails, non-ergodicity, and hysteresis."
+description = "Markets are not merely noisy aggregators of information. They are systems where beliefs about prices help determine prices, which makes reflexivity a fixed-point problem with critical-like statistics, fat tails, non-ergodicity, and hysteresis."
 draft = true
 insert_anchor_links = "left"
 [taxonomies]
@@ -16,13 +16,15 @@ header_image_caption = "A crowd massing on Wall Street outside the New York Stoc
 header_image_alt = "A dense black-and-white crowd of people filling Wall Street outside the stock exchange during the 1929 market panic"
 +++
 
-Markets are the cleanest laboratory for self-referential criticality.
+Markets are the cleanest laboratory for reflexive dynamics.
 
 Prices are not determined by beliefs alone. Cash flows, constraints, inventories, regulation, leverage, and flows all matter. But beliefs about prices become trades, trades become prices, and prices update beliefs.
 
 That loop is the object.
 
-Biology reaches criticality through selection over evolutionary time. Markets can reach it much faster, because the feedback loop is explicit. Participants model the market while participating in the market. Their models are not external descriptions. They are part of the thing being described.
+Biology reaches critical-like organization through selection, feedback, and development over evolutionary time. Markets can generate critical-like statistics much faster, because the feedback loop is explicit. Participants model the market while participating in the market. Their models are not external descriptions. They are part of the thing being described.
+
+The careful claim is not that every market is literally sitting at a physical critical point. The claim is narrower and stronger: reflexivity, leverage, liquidity, imitation, and coarse-graining can make markets behave like systems near criticality. They produce fat tails, volatility clustering, correlated cascades, hysteresis, and path dependence.
 
 ## The Minimum Vocabulary
 
@@ -346,6 +348,26 @@ In both cases, the system is not a passive object described from outside. It is 
 The thirteenth lesson:
 
 **A market is a reflexive fixed-point problem: prices, beliefs, and strategies solve for one another, so its equilibrium is self-made, often critical-like, and quick to lose stability.**
+
+The invariant summary of this essay is:
+
+$$
+x_{t+1}=F(x_t,\eta_t),
+$$
+
+but with beliefs and strategies inside the state:
+
+$$
+x_t=(p_t,b_t,L_t,Q_t,\sigma_t,C_t).
+$$
+
+At the strategy level the fixed-point problem is:
+
+$$
+\mu_{t+1}=\Phi(\mu_t,\text{prices produced by }\mu_t).
+$$
+
+Markets become reflexive when the descriptions inside $\mu_t$ help create the prices that select the next $\mu_{t+1}$. That is why the output is not a calm equilibrium but a moving regime structure with fat tails, cascades, and hysteresis.
 
 ## The Same Skeleton
 

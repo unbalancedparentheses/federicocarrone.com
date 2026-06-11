@@ -486,6 +486,30 @@ If the rare event kills the process, the process stops before it can average any
 
 This connects back to attractors. In an ergodic system, a single long trajectory eventually explores the relevant space in the right proportions. In a non-ergodic system, the trajectory gets trapped, ruined, amplified, or path-dependent. The basin you fall into matters more than the ensemble average over all basins.
 
+The invariant summary of this essay is:
+
+$$
+P(\lambda x)=\lambda^{-\alpha}P(x)
+\quad\Rightarrow\quad
+P(x)\propto x^{-\alpha}.
+$$
+
+Scale invariance does not always come from fractals. It can come from renormalization, multiplicative growth, preferential attachment, criticality, or self-organized criticality. The shared object is the absence of a characteristic scale.
+
+Once those scale-free distributions enter repeated multiplicative processes, the relevant invariant is not the ensemble expectation:
+
+$$
+\mathbb{E}[W_t],
+$$
+
+but the time-average growth rate:
+
+$$
+\lim_{T\to\infty}\frac{1}{T}\log\frac{W_T}{W_0}.
+$$
+
+The next essay asks why recurrence and self-reference force arithmetic into the story.
+
 ## Further Reading
 
 1. Benoit Mandelbrot, [*The Fractal Geometry of Nature*](https://en.wikipedia.org/wiki/The_Fractal_Geometry_of_Nature). The classic source for fractals and scaling.

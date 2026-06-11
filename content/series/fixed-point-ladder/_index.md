@@ -1,5 +1,5 @@
 +++
-title = "The Fixed Point Ladder"
+title = "When Rules Repeat: The Fixed Point Ladder"
 sort_by = "date"
 template = "series-overview.html"
 page_template = "series-episode.html"
@@ -21,6 +21,8 @@ Read the essays in order. The word "fixed point" changes level as the series mov
 > what transformation acts here, and what object does it leave invariant?
 
 The series also separates two engines. Engine A is iteration: apply a rule repeatedly and study the invariant objects it creates. Engine B is self-reference: let a system represent its own rules and act on those representations. Most confusion disappears if you keep those engines separate until the last two essays, where biology and markets show how they can operate together.
+
+The intended reader knows basic university mathematics: functions, limits, derivatives, linear algebra, and elementary probability. Nothing in the series assumes prior knowledge of dynamical systems, category theory, mathematical logic, KAM theory, or financial criticality. New objects are introduced before they are used.
 
 ## Short Glossary
 
@@ -65,6 +67,17 @@ It runs in six essays:
 3. **Power Laws, Extremistan, and Non-Ergodicity.** Scale invariance, fat tails, unstable averages, CLT and Lévy-stable fixed points, self-organized criticality, Kelly, and time averages.
 4. **Number Theory, Logic, and the Self-Reference Engine.** KAM, Diophantine approximation, arithmetic as the hinge, Gödel, Turing, quines, the Y combinator, Lawvere, and recursive types.
 5. **Life as a Double Fixed Point.** Homeostasis, development, evolution, DNA, self-reproduction, and why biology sits where dynamical attractors meet self-description.
-6. **Markets as Critical Fixed Points.** Reflexivity, strategy ecosystems, scale-free return statistics, non-ergodicity, hysteresis, and crises as regime changes.
+6. **Markets as Reflexive Fixed Points.** Reflexivity, strategy ecosystems, scale-free return statistics, non-ergodicity, hysteresis, and crises as regime changes.
+
+Here is the spine before the details:
+
+| Essay | Space | Transformation | Invariant object | Failure mode |
+| --- | --- | --- | --- | --- |
+| Fixed points and attractors | State space | Repeated map $x_{n+1}=f(x_n)$ | Fixed point, cycle, basin, attractor | Instability, bifurcation, wrong basin |
+| Chaos and fractals | Space of states or maps | Stretch-fold dynamics, renormalization | Strange attractor, fractal set, universal scaling function | Sensitive dependence, prediction horizon |
+| Power laws and non-ergodicity | Distributions and wealth paths | Rescaling, multiplication through time | Tail exponent, time-average growth rate | Extremes, ruin, ensemble/time mismatch |
+| Number theory and self-reference | Frequencies, syntax, programs, types | Recurrence, encoding, diagonalization | Surviving torus, self-referential sentence, quine, recursive type | Resonance, undecidability, paradox |
+| Life | Organism state plus genome | Dissipative feedback plus self-reproduction | Double fixed point: attractor plus self-description | Death, loss of canalization, runaway instability |
+| Markets | Prices plus strategy ecosystem | Beliefs becoming trades becoming prices | Reflexive fixed point of models, flows, and prices | Crashes, hysteresis, forced liquidation, ruin |
 
 The payoff is practical but not simple: systems that act on themselves rarely behave like independent averages. They organize around invariant structures, and those structures determine what can be predicted, what can survive, and what can break.

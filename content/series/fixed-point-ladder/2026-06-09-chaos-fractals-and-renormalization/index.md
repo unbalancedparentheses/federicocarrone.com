@@ -400,6 +400,26 @@ Those are two views of the same process. The first view follows points through t
 
 That is why chaotic attractors often have non-integer dimension. They are not curves, because stretching has multiplied their internal detail. They are not areas, because folding and dissipation keep them thinner than a filled region. A fractal is what remains when instability is trapped.
 
+The invariant summary of this essay is:
+
+$$
+\text{stretch}+\text{fold}+\text{repeat}\Rightarrow\text{fractal invariant set}.
+$$
+
+At the Feigenbaum level the fixed point is no longer a point in state space. It is a function left unchanged by a renormalization operator:
+
+$$
+\mathcal{R}(g)=g.
+$$
+
+At the fractal level the fixed point may be a set left unchanged by an iterated-function-system operator:
+
+$$
+\mathcal{H}(K)=K.
+$$
+
+The point has moved up one level. The next essay moves it up again: from invariant sets to invariant scaling laws and probability tails.
+
 ## Further Reading
 
 1. Mitchell Feigenbaum, [*Quantitative universality for a class of nonlinear transformations*](https://doi.org/10.1007/BF01020332) (1978). The period-doubling universality paper.
