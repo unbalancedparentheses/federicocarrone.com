@@ -105,7 +105,7 @@ def fig_convexity_payoff():
 def fig_budget_curves():
     """Two-panel chart from real backtester output.
 
-    Left: excess return per 1% of premium declines as budget grows.
+    Left: raw gap per 1% of premium declines as budget grows.
     Right: max drawdown improves then reverses — Sharpe overlay marks
     the sweet spot near 1.0%-3.3% budget.
     """
@@ -125,7 +125,7 @@ def fig_budget_curves():
             markerfacecolor="white", markeredgewidth=2)
     ax.set_xscale("log")
     ax.set_xlabel("Annual put premium budget (% of portfolio)")
-    ax.set_ylabel("Excess return per 1% of premium")
+    ax.set_ylabel("Raw gap per 1% of premium")
     ax.set_ylim(0.5, 3.0)
     ax.set_title("Each extra dollar of premium buys less convexity")
     ax.set_xticks(budget)
