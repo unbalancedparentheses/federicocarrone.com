@@ -2135,9 +2135,9 @@ The internet built an economy without institutions. Ethereum is an attempt to bu
 
 ---
 
-## The Fixed Point Ladder
+## When Rules Repeat: The Fixed Point Ladder
 
-A six-part series on repeated rules, fixed points, attractors, chaos, fractals, power laws, non-ergodicity, number theory, self-reference, life, and markets.
+A seven-part series on repeated rules, fixed points, attractors, chaos, fractals, power laws, non-ergodicity, number theory, self-reference, life, and markets.
 
 URL: https://federicocarrone.com/series/fixed-point-ladder/
 
@@ -3077,7 +3077,7 @@ The backtester and the reproduction are both open source:
 
 - [github.com/lambdaclass/options_portfolio_backtester](https://github.com/lambdaclass/options_portfolio_backtester), the engine (Python + Rust core via PyO3 and Polars, ~10-50x speedups on hot paths)
 - [`docs/SPITZNAGEL_RECONSTRUCTION.md`](https://github.com/lambdaclass/options_portfolio_backtester/blob/master/docs/SPITZNAGEL_RECONSTRUCTION.md), the full technical reference for the configuration in this article, including the exact strategy spec, the budget sweep, halves/quarters/rolling-window cross-validation, the walk-forward results, the failure modes, and the modeling caveats
-- [`tests/test_article_reproduction.py`](https://github.com/lambdaclass/options_portfolio_backtester/blob/master/tests/test_article_reproduction.py), CI-pinned regression test for the article's headline numbers; pinned with tolerance 0.5pp on annual return, 1.0pp on max drawdown, 0.05 on Sharpe
+- [`tests/oracles/test_article_reproduction.py`](https://github.com/lambdaclass/options_portfolio_backtester/blob/master/tests/oracles/test_article_reproduction.py), CI-pinned regression test for the article's headline numbers; pinned with tolerance 0.5pp on annual return, 1.0pp on max drawdown, 0.05 on Sharpe
 - [`research/spitznagel_spy/reproduce_article.py`](https://github.com/lambdaclass/options_portfolio_backtester/blob/master/research/spitznagel_spy/reproduce_article.py), single-command reproduction script that prints every table in this article
 
 **Reproducing every table in this article** is one command after the install:
@@ -3091,13 +3091,13 @@ cd options_portfolio_backtester
 nix develop                # or: python -m venv .venv && source .venv/bin/activate && make install-dev
 
 # 3. Fetch the SPY data (~17 years, ~600 MB parquet, SHA-256 pinned)
-python data/fetch_data.py all --symbols SPY
+python scripts/fetch_data.py all --symbols SPY
 
 # 4. Reproduce every table in this article
 python research/spitznagel_spy/reproduce_article.py
 ```
 
-The script prints each table in the article as it runs, in the same order, and finishes in roughly two minutes on a laptop. The numbers match this article within the regression tolerance set in `tests/test_article_reproduction.py`. The CI on the engine repo runs that test on every commit, so any future engine change that would move a published table fails the test and the article gets re-verified before the change merges.
+The script prints each table in the article as it runs, in the same order, and finishes in roughly two minutes on a laptop. The numbers match this article within the regression tolerance set in `tests/oracles/test_article_reproduction.py`. The CI on the engine repo runs that test on every commit, so any future engine change that would move a published table fails the test and the article gets re-verified before the change merges.
 
 ## Disclaimer
 

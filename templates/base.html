@@ -113,7 +113,7 @@
   <script defer src="{{ get_url(path = "/js/reading-progress.js", cachebust = true) }}"></script>
   <script defer src="{{ get_url(path = "/js/ui.js", cachebust = true) }}"></script>
 
-  {%- if page.extra.math %}
+  {%- if page.extra.math or section.extra.math %}
   <link rel="stylesheet" href="{{ get_url(path = "/vendor/katex/katex.min.css") }}" />
   <script defer src="{{ get_url(path = "/vendor/katex/katex.min.js") }}"></script>
   <script defer src="{{ get_url(path = "/vendor/katex/auto-render.min.js") }}"
