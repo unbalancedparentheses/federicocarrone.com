@@ -25,24 +25,46 @@ import matplotlib.pyplot as plt
 import numpy as np
 from matplotlib import rcParams
 
+# Site palette (matches the data-driven charts already in the article).
+BG = "#f5f2e8"      # cream background
+NAVY = "#1a2332"    # primary dark
+TAN = "#a89478"     # warm secondary
+CRIMSON = "#8b1538" # crash / emphasis
+MUTED = "#7d7a73"   # quiet gray-brown for baselines
+
+# Names kept for backwards-compat with the rest of the script. They are
+# remapped onto the site palette so we get visual consistency without
+# rewriting every call site.
+BLUE = NAVY
+RED = CRIMSON
+GRAY = MUTED
+GREEN = TAN
+PURPLE = NAVY
+ORANGE = TAN
+
 rcParams.update({
     "figure.dpi": 350,
     "savefig.dpi": 350,
     "font.size": 11,
+    "font.family": "serif",
+    "font.serif": ["DejaVu Serif", "Georgia", "serif"],
     "axes.spines.top": False,
     "axes.spines.right": False,
     "axes.grid": True,
-    "grid.alpha": 0.25,
+    "grid.alpha": 0.18,
+    "grid.linestyle": "-",
+    "grid.linewidth": 0.5,
     "axes.titlesize": 12,
-    "figure.facecolor": "white",
+    "axes.facecolor": BG,
+    "figure.facecolor": BG,
+    "savefig.facecolor": BG,
+    "axes.edgecolor": "#666",
+    "axes.labelcolor": "#222",
+    "xtick.color": "#222",
+    "ytick.color": "#222",
+    "text.color": "#222",
 })
 
-BLUE = "#2b6cb0"
-RED = "#c53030"
-GRAY = "#718096"
-GREEN = "#2f855a"
-PURPLE = "#6b46c1"
-ORANGE = "#dd6b20"
 OUT = "static/images/charts/"
 
 
@@ -177,20 +199,27 @@ def fig_funding_selection_matrix():
     ax.tick_params(length=0)
     ax.grid(False)
 
+    # Pale tints of the site palette so the matrix reads at a glance.
+    # Bad quadrants get a crimson wash, mixed quadrants get a tan wash,
+    # the working Spitznagel quadrant gets a muted-green (navy with cream).
+    CELL_BAD = "#ecd3d6"      # pale crimson
+    CELL_MIXED_A = "#e7dcc7"  # pale tan
+    CELL_MIXED_B = "#e9e3d1"  # paler tan
+    CELL_GOOD = "#d6dccc"     # pale navy-cream
     cells = [
-        (0, 0, "#f8d7da", "AQR / Israelov test\nfails", "expensive routine downside cushion\nplus equity premium given up"),
-        (1, 0, "#fce8d5", "better instrument,\nwrong funding", "deep puts help, but selling SPY\nto pay for them gives up too much"),
-        (0, 1, "#fff3cd", "wrong instrument,\nbetter funding", "overlay preserves equity exposure,\nbut near-ATM protection is costly"),
-        (1, 1, "#d4edda", "Spitznagel quadrant\nworks in crash regimes", "deep OTM + externally funded\n+6.07pp raw gap vs plain SPY\nat 3.3% budget in this sample"),
+        (0, 0, CELL_BAD, "AQR / Israelov test\nfails", "expensive routine downside cushion\nplus equity premium given up"),
+        (1, 0, CELL_MIXED_A, "better instrument,\nwrong funding", "deep puts help, but selling SPY\nto pay for them gives up too much"),
+        (0, 1, CELL_MIXED_B, "wrong instrument,\nbetter funding", "overlay preserves equity exposure,\nbut near-ATM protection is costly"),
+        (1, 1, CELL_GOOD, "Spitznagel quadrant\nworks in crash regimes", "deep OTM + externally funded\n+6.07pp raw gap vs plain SPY\nat 3.3% budget in this sample"),
     ]
 
     for x, y, color, title, body in cells:
-        rect = plt.Rectangle((x, y), 1, 1, facecolor=color, edgecolor="#4a5568", lw=1.4)
+        rect = plt.Rectangle((x, y), 1, 1, facecolor=color, edgecolor=NAVY, lw=1.4)
         ax.add_patch(rect)
         ax.text(x + 0.5, y + 0.63, title, ha="center", va="center",
-                fontsize=14, fontweight="bold", color="#1a202c")
+                fontsize=14, fontweight="bold", color=NAVY)
         ax.text(x + 0.5, y + 0.30, body, ha="center", va="center",
-                fontsize=10.5, color="#2d3748", linespacing=1.25)
+                fontsize=10.5, color="#3a3a3a", linespacing=1.25)
 
     ax.set_title("The debate is two-dimensional: funding and put selection",
                  fontsize=15, pad=18, fontweight="bold")
@@ -207,16 +236,18 @@ def fig_drawdown_budget_bars():
     """Max drawdown comparison from the article's budget sweep."""
     labels = ["SPY", "0.5%", "1.0%", "2.0%", "3.3%", "5.0%", "7.0%", "10.0%"]
     max_dd = np.array([-51.9, -41.3, -31.2, -30.8, -30.2, -32.3, -38.4, -44.1])
-    colors = [GRAY] + [GREEN if x >= -33 else ORANGE if x >= -42 else RED for x in max_dd[1:]]
+    # SPY in muted gray; budget bars in navy where the strategy is improving
+    # (>=  -33), tan where it is mid-pack, crimson where it has deteriorated.
+    colors = [MUTED] + [NAVY if x >= -33 else TAN if x >= -42 else CRIMSON for x in max_dd[1:]]
 
     fig, ax = plt.subplots(figsize=(12, 6.4))
-    bars = ax.bar(labels, max_dd, color=colors, edgecolor="#2d3748", linewidth=0.7)
-    ax.axhline(max_dd[0], color=GRAY, ls="--", lw=1.2, alpha=0.7)
-    ax.text(0.15, max_dd[0] - 2.5, "SPY max drawdown: -51.9%", color=GRAY, fontsize=10)
+    bars = ax.bar(labels, max_dd, color=colors, edgecolor=NAVY, linewidth=0.7)
+    ax.axhline(max_dd[0], color=MUTED, ls="--", lw=1.2, alpha=0.8)
+    ax.text(0.15, max_dd[0] - 2.5, "SPY max drawdown: -51.9%", color=MUTED, fontsize=10)
 
     for bar, value in zip(bars, max_dd):
         ax.text(bar.get_x() + bar.get_width() / 2, value + 2.0, f"{value:.1f}%",
-                ha="center", va="bottom", fontsize=10, color="#1a202c")
+                ha="center", va="bottom", fontsize=10, color=NAVY)
 
     ax.set_ylim(-60, 0)
     ax.set_ylabel("Max drawdown (%)")
@@ -245,8 +276,12 @@ def fig_parameter_robustness_heatmap():
 
     fig, ax = plt.subplots(figsize=(12, 5.8))
     masked = np.ma.masked_invalid(values)
-    cmap = plt.cm.YlGn
-    cmap.set_bad("#f7fafc")
+    # Continuous gradient from BG cream (low) through tan into navy (high)
+    from matplotlib.colors import LinearSegmentedColormap
+    cmap = LinearSegmentedColormap.from_list(
+        "site", [BG, "#d8c9a4", TAN, "#5b4f3d", NAVY], N=256,
+    )
+    cmap.set_bad(BG)
     im = ax.imshow(masked, cmap=cmap, vmin=0, vmax=3.5, aspect="auto")
 
     ax.set_xticks(range(len(depths)))
@@ -256,15 +291,18 @@ def fig_parameter_robustness_heatmap():
     ax.set_xlabel("OTM depth")
     ax.set_title("Robustness is a plateau, not a single magic parameter",
                  fontsize=14, fontweight="bold", pad=14)
+    ax.grid(False)
 
     for i in range(values.shape[0]):
         for j in range(values.shape[1]):
             if np.isnan(values[i, j]):
                 ax.text(j, i, "not in\ntable", ha="center", va="center",
-                        color="#718096", fontsize=9)
+                        color=MUTED, fontsize=9)
             else:
+                # Pick text color for contrast: light text on the dark cells.
+                txt_color = "#f5f2e8" if values[i, j] >= 2.0 else NAVY
                 ax.text(j, i, f"+{values[i, j]:.2f}pp", ha="center", va="center",
-                        color="#1a202c", fontsize=11, fontweight="bold")
+                        color=txt_color, fontsize=11, fontweight="bold")
 
     cbar = fig.colorbar(im, ax=ax, fraction=0.035, pad=0.03)
     cbar.set_label("Worst half raw gap vs plain SPY (pp/yr)")
