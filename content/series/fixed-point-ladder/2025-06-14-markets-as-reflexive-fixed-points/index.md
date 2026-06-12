@@ -368,21 +368,21 @@ The domains are different, but the pattern repeats:
 4. find what remains invariant,
 5. study whether that invariant object is stable.
 
-| Domain | Space | Transformation | Fixed or invariant object | What can go wrong |
-| --- | --- | --- | --- | --- |
-| Banach contraction | Metric space | $x\mapsto f(x)$ | Unique fixed point $x^\star$ | No completeness, no contraction, multiple limits |
-| Attractors | State space | Time evolution | Point, cycle, or strange attractor | Basin boundaries, unstable fixed points |
-| Logistic map | Interval $[0,1]$ | $x\mapsto rx(1-x)$ | Stable fixed point, then periodic orbit | Bifurcation and loss of stability |
-| Feigenbaum universality | Space of maps | Renormalization $\mathcal{R}$ | Fixed function $\mathcal{R}(g)=g$ | Accumulation of bifurcations into chaos |
-| Strange attractors | Phase space | Stretch and fold | Fractal invariant set | Sensitive dependence on initial conditions |
-| Power laws | Distributions | Rescaling $x\mapsto \lambda x$ | Scale-invariant tail $x^{-\alpha}$ | Infinite variance or infinite mean |
-| Ergodicity economics | Wealth paths | Multiplication through time | Time-average growth rate | Ensemble average differs from lived trajectory |
-| KAM theory | Phase space tori | Perturbed Hamiltonian flow | Surviving quasi-periodic torus | Resonance, small denominators |
-| Gödel/Turing | Syntax encoded as numbers | Diagonal self-application | Self-referential sentence or program | Incompleteness, undecidability |
-| Recursive types | Category of types | Functor $F$ | $\mu F$ or $\nu F$ | Nontermination, infinite unfolding |
-| Lawvere | Category with representation | Abstract diagonal | Fixed point of every endomap | Paradox when self-reference is too strong |
-| Life | Organism state plus genome | Dissipative dynamics plus self-reproduction | Double fixed point: attractor plus quine-like reproductive loop | Death, loss of canalization, runaway instability |
-| Markets | Prices plus strategy ecosystem | Reflexive coarse-graining | Critical-like or Nash-like fixed point of beliefs, strategies, and prices | Crashes, hysteresis, forced liquidation, ruin |
+| Domain | Engine | Space | Transformation | Fixed or invariant object | What can go wrong |
+| --- | --- | --- | --- | --- | --- |
+| Banach contraction | A: iteration | Metric space | $x\mapsto f(x)$ | Unique fixed point $x^\star$ | No completeness, no contraction, multiple limits |
+| Attractors | A: iteration | State space | Time evolution | Point, cycle, or strange attractor | Basin boundaries, unstable fixed points |
+| Logistic map | A: iteration | Interval $[0,1]$ | $x\mapsto rx(1-x)$ | Stable fixed point, then periodic orbit | Bifurcation and loss of stability |
+| Feigenbaum universality | A: iteration | Space of maps | Renormalization $\mathcal{R}$ | Fixed function $\mathcal{R}(g)=g$ | Accumulation of bifurcations into chaos |
+| Strange attractors | A: iteration | Phase space | Stretch and fold | Fractal invariant set | Sensitive dependence on initial conditions |
+| Power laws | A: iteration | Distributions | Rescaling $x\mapsto \lambda x$ | Scale-invariant tail $x^{-\alpha}$ | Infinite variance or infinite mean |
+| Ergodicity economics | A: iteration | Wealth paths | Multiplication through time | Time-average growth rate | Ensemble average differs from lived trajectory |
+| KAM theory | A: iteration | Phase space tori | Perturbed Hamiltonian flow | Surviving quasi-periodic torus | Resonance, small denominators |
+| Gödel/Turing | B: self-reference | Syntax encoded as numbers | Diagonal self-application | Self-referential sentence or program | Incompleteness, undecidability |
+| Recursive types | B: self-reference | Category of types | Functor $F$ | $\mu F$ or $\nu F$ | Nontermination, infinite unfolding |
+| Lawvere | B: self-reference | Category with representation | Abstract diagonal | Fixed point of every endomap | Paradox when self-reference is too strong |
+| Life | A + B | Organism state plus genome | Dissipative dynamics plus self-reproduction | Double fixed point: attractor plus quine-like reproductive loop | Death, loss of canalization, runaway instability |
+| Markets | A + B | Prices plus strategy ecosystem | Reflexive coarse-graining | Critical-like or Nash-like fixed point of beliefs, strategies, and prices | Crashes, hysteresis, forced liquidation, ruin |
 
 The table is the series in compressed form. The details matter, but the high-level move is stable: a rule acts on a space, and some object becomes special because the rule cannot move past it. Sometimes the object is stable and useful. Sometimes it is unstable and dangerous. Sometimes it is impossible, and that impossibility becomes a theorem.
 

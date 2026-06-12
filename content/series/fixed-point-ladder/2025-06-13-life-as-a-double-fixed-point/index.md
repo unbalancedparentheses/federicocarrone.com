@@ -164,7 +164,7 @@ and the regulatory update as:
 
 $$x_{t+1}=F(x_t;r),$$
 
-where $r$ is a developmental parameter: morphogen concentration, position in tissue, time since fertilization, or signaling context. A cell fate is an attractor of $F$. Differentiation is not the cell discovering a label. It is the trajectory falling into a basin as $r$ changes the shape of the state space.
+where $r$ is a developmental parameter: morphogen concentration, position in tissue, time since fertilization, or signaling context. A cell fate is an attractor of $F$. If the underlying chemistry is continuous in time, read $F$ as the return map or sampled update of the regulatory dynamics, the same move used above for heartbeats and cycles. Differentiation is not the cell discovering a label. It is the trajectory falling into a basin as $r$ changes the shape of the state space.
 
 Canalization means the basin is wide. Noise, mutation, and small environmental differences do not immediately kick the cell into the wrong fate. In dynamical language, selection favors attractors with large basins and strong restoring directions for functions that must be reliable.
 
@@ -266,7 +266,7 @@ But attractive is not established, and this is the place the series is most like
 
 - The neural-avalanche exponent is contested. Subsampling a network that is not actually critical can manufacture a clean $-3/2$ power law, and some cortical recordings fit a slightly subcritical, reverberating regime better than a critical one.
 - $K\approx 2$ is the critical connectivity of a *toy* random Boolean network. That real gene-regulatory networks sit at that boundary is a separate claim, with far weaker support than the tidy number implies.
-- Self-organized criticality as a theory of evolution, the Bak–Sneppen line, is largely a metaphor; its grounding in the fossil and genomic record is thin.
+- Self-organized criticality as a theory of evolution, the Bak-Sneppen line, is largely a metaphor. The model shows that a toy fitness-replacement rule can self-organize to criticality; it does not show that real evolution, with ecology, development, population structure, and changing environments, does the same. Its grounding in the fossil and genomic record is therefore much thinner than the toy model makes it feel.
 - The scale-free correlations measured in starling flocks are real and striking; reading them specifically as *criticality*, rather than as one of several models that produce long correlations, is the step in dispute.
 
 None of this is a debunking. Criticality remains a productive lens, and Claims 1 and 2 stand on their own. But "evolution aims at the edge of chaos" is a hypothesis wearing the costume of a law, and it should be worn loosely.
