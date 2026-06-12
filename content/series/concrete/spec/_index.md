@@ -23,14 +23,16 @@ Today the project has:
 - structured diagnostics across semantic passes
 - capability tracking and audit reports
 - explicit IR boundaries, including Core and SSA
-- a built-in test runner
+- source-level contracts (`#[requires]`, `#[ensures]`, loop invariants) compiled into proof obligations with stable ids
+- a `concrete prove` workflow that generates Lean proof workspaces and links registered theorems back to obligations
+- a built-in test runner, an interpreter, a formatter, and supporting tools such as snapshot diffing and a test-case reducer
 - a growing low-level standard library
 
 What it does not yet have:
 
 - a fully formalized kernel connected end to end to the implementation
 - verified elaboration and code generation
-- mature tooling such as a formatter, package manager, and LSP
+- a package manager and an LSP server
 
 ## Design Principles
 
@@ -51,6 +53,7 @@ The current compiler pipeline is:
 Source
   -> Parse
   -> Resolve
+  -> Desugar
   -> Check
   -> Elab
   -> CoreCanonicalize
@@ -63,7 +66,9 @@ Source
   -> clang / linker
 ```
 
-The architectural point is that Concrete has a real semantic boundary at Core IR and a real backend boundary at SSA. That keeps the compiler easier to reason about and creates a plausible place to attach proof tooling.
+`EmitSSA` produces LLVM IR, which clang compiles and links into a native binary. There is also a built-in interpreter as an alternative execution path, useful for running programs without a native toolchain and for cross-checking the backend.
+
+The architectural point is that Concrete has a real semantic boundary at Core IR and a real backend boundary at SSA. Core IR that passes `CoreCheck` is a validated artifact: downstream passes may assume its invariants hold, and the proof tooling attaches there. That keeps the compiler easier to reason about.
 
 ## Types
 
@@ -164,6 +169,32 @@ There are no exceptions and no hidden unwinding paths.
 
 Abort is separate and immediate. It is outside normal cleanup semantics.
 
+## Contracts and Proofs
+
+Functions can carry source-level contracts:
+
+```
+#[requires(0 <= n && n < 32)]
+fn rotr(x: u32, n: u32) -> u32 {
+    return (x >> n) | (x << (32 - n));
+}
+```
+
+A contract is a claim, not a guarantee. The compiler turns each claim into proof obligations with stable ids, then attaches evidence. Preconditions are assumed at function entry and pushed to every caller; postconditions become exit obligations. Loops take explicit invariants and variants.
+
+Evidence is tiered rather than binary. An obligation can be:
+
+- discharged by a registered Lean theorem, kernel-checked
+- closed by a kernel decision procedure such as `omega` or `bv_decide`, with checked certificates and no external SMT solver in the trusted base
+- constant-folded true at a call site
+- assumed, planned, or still missing
+
+The audit report shows the evidence class for every obligation. There is never a single green badge.
+
+`concrete prove` generates a Lean proof workspace for a function, links registered theorems back to their obligations, and supports replay so proofs stay tied to the source they were written against.
+
+This is the part of the language that connects the essays' argument to running code: the compiler does not just accept programs, it emits the facts about them that a proof can attach to.
+
 ## Traits, Modules, and FFI
 
 Traits are static dispatch only. The language avoids trait objects and most of the implicit machinery that tends to make systems languages harder to read and harder to formalize.
@@ -202,6 +233,7 @@ Depending on the function, you may be able to say:
 - its trust boundaries are explicit
 - its cleanup sites are visible
 - it belongs to the proof-eligible fragment
+- its contract obligations are discharged, assumed, or still open — with the evidence class visible in the audit report
 
 That is the main point of the language.
 
@@ -210,8 +242,8 @@ That is the main point of the language.
 Several important areas are still intentionally unfinished:
 
 - concurrency model
-- proof connection from Core IR to Lean theorems over user programs
+- broadening the proof connection: contracts, obligations, and `concrete prove` exist today, but most obligations still end in hand-written Lean proofs rather than automated discharge
 - long-term verified kernel boundary
-- mature tooling around formatting, packages, and editor support
+- a package manager and editor support beyond syntax highlighting
 
 Concrete is not trying to hide that incompleteness. The design and the implementation are meant to converge over time.
