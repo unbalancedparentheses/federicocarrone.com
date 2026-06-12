@@ -11,9 +11,9 @@ keywords = ["number theory", "KAM", "Diophantine approximation", "continued frac
 author = "Federico Carrone"
 pinned = false
 math = true
-header_image = "/images/photos/aloe-phyllotaxis.webp"
-header_image_caption = "An <em>Aristaloe aristata</em> rosette, its leaves set one golden angle apart so that 5, 8, and 13 spirals appear at once, 2019. Photo: Abu Shawka, CC BY-SA 4.0, via Wikimedia Commons."
-header_image_alt = "A succulent rosette seen from above, narrow leaves winding outward in interlocking spirals that never quite line up"
+header_image = "/images/photos/saturn-cassini-rings.webp"
+header_image_caption = "Saturn and its rings, imaged by the Cassini orbiter in 2008. The dark Cassini Division is a band swept nearly empty by orbital resonance with the moon Mimas. NASA / JPL / Space Science Institute, public domain."
+header_image_alt = "Saturn against black space, its pale banded disc encircled by broad rings divided by a dark gap between the bright inner ring and the outer one"
 +++
 
 The [first three essays](@/series/fixed-point-ladder/2026-06-08-fixed-points-and-attractors/index.md) were about one engine: iteration. A rule is applied again and again, and invariant objects appear. Fixed points. Attractors. Invariant sets. Invariant measures. Scaling laws. None of those systems knew anything about themselves. The logistic map does not contain its own formula. It is a rule being turned, and we watched what the turning left behind.
@@ -151,7 +151,7 @@ $$\sqrt{2}=[1;2,2,2,\ldots],\qquad \varphi=[1;1,1,1,\ldots].$$
 
 The golden ratio $\varphi=(1+\sqrt 5)/2$ has the smallest possible partial quotients, all ones, forever. Since large partial quotients are what produce exceptionally good rational approximations, having all ones means the golden ratio *never* offers one. It is, in a precise and provable sense, the hardest irrational number to approximate by fractions. The poetic phrase is that it is "the most irrational number." The concrete content is that $|q\varphi-p|$ refuses to get small too quickly as $q$ grows.
 
-This is not a curiosity. It is the reason the photograph at the top of this essay is a plant. A sunflower head or an aloe rosette places each new seed or leaf one fixed angle of rotation from the last. If that angle is a rational fraction of a full turn, the seeds line up into a few radial spokes and waste space. The golden angle, which is $\varphi$ expressed as a fraction of a circle, is the one rotation that *never* lets the seeds line up, so they pack with no preferred direction and no gaps. Phyllotaxis is the circle-rotation map run in a flower, choosing the most irrational rotation number for the most even packing. The same fact that makes the golden ratio fill a seed head evenly will, in a moment, make a particular orbit in the solar system the most robust one.
+This is not a curiosity; it is why phyllotaxis works. A sunflower head or an aloe rosette places each new seed or leaf one fixed angle of rotation from the last. If that angle is a rational fraction of a full turn, the seeds line up into a few radial spokes and waste space. The golden angle, which is $\varphi$ expressed as a fraction of a circle, is the one rotation that *never* lets the seeds line up, so they pack with no preferred direction and no gaps. Phyllotaxis is the circle-rotation map run in a flower, choosing the most irrational rotation number for the most even packing. The same fact that makes the golden ratio fill a seed head evenly will, in a moment, make a particular orbit in the solar system the most robust one.
 
 ![A conceptual plot comparing small divisors for the golden ratio and an easily approximated irrational number](/images/articles/fixed-point-small-divisors.svg)
 
@@ -278,7 +278,7 @@ Its all-ones continued fraction makes it the hardest number to approximate by ra
 
 ### What the surviving phase space looks like
 
-KAM does not promise a clean split into "all stable" or "all chaotic." It promises a *mixture*, and the mixture has an arithmetic skeleton. Sufficiently irrational tori survive as smooth barriers. Tori near resonances dissolve, and around each resonance appear islands and thin chaotic layers. Between them, the surviving Diophantine tori act as walls that trajectories cannot cross. Discrete arithmetic facts, which ratios are near rational and which are stubbornly irrational, carve continuous geometric structure into the phase space. That is one of the most beautiful statements in mathematical physics: a number-theoretic property of a frequency decides a geometric property of a flow.
+KAM does not promise a clean split into "all stable" or "all chaotic." It promises a *mixture*, and the mixture has an arithmetic skeleton. Sufficiently irrational tori survive as smooth barriers. Tori near resonances dissolve, and around each resonance appear islands and thin chaotic layers. Between them, the surviving Diophantine tori act as walls that trajectories cannot cross. Discrete arithmetic facts, which ratios are near rational and which are stubbornly irrational, carve continuous geometric structure into the phase space. That is one of the most beautiful statements in mathematical physics: a number-theoretic property of a frequency decides a geometric property of a flow. Saturn's rings make the same point visible from a backyard telescope. The dark Cassini Division in the photograph at the top of this essay is a band swept nearly empty because particles orbiting there would fall into a 2:1 resonance with the moon Mimas, the same nudge arriving at nearly the same phase orbit after orbit until it accumulates.
 
 There is a standard way to write the setup. Start from an integrable system in action-angle coordinates, where the unperturbed motion is just rotation,
 
