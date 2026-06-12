@@ -23,7 +23,7 @@ Read the essays in order. The word "fixed point" changes level as the series mov
 
 The series also separates two engines. Engine A is iteration: apply a rule repeatedly and study the invariant objects it creates. Engine B is self-reference: let a system represent its own rules and act on those representations. Most confusion disappears if you keep those engines separate until the last two essays, where biology and markets show how they can operate together.
 
-The intended reader knows basic university mathematics: functions, limits, derivatives, linear algebra, and elementary probability. Nothing in the series assumes prior knowledge of dynamical systems, category theory, mathematical logic, KAM theory, or financial criticality. New objects are introduced before they are used.
+The two engines do not reduce to each other, and two counterexamples are worth holding onto from the start. Peano arithmetic is as expressive as a system can be, and nothing in it fluctuates: self-reference gives it Gödel sentences, not fat tails. A sandpile sheds scale-free avalanches forever while being unable to represent anything at all. Iteration buys fixed points of state, configurations the rule cannot move. Expressiveness buys fixed points of representation, descriptions that fold back onto themselves. The payoff of the series is what happens at the intersection, in systems whose self-descriptions act back on their own dynamics: there the feedback is strong, internal, and self-tuning, and critical-like statistics stop being a fine-tuned knife-edge and become the neighborhood the system lives in.
 
 ## The Whole Argument
 

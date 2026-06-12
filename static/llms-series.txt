@@ -2638,6 +2638,24 @@ That is the ladder.
 
 Everything else, Feigenbaum, KAM, Gödel, Turing, Zipf, Mandelbrot, Lawvere, Waddington, Kauffman, Soros, Mantegna, Stanley, Kelly, is a different place where the same skeleton becomes visible.
 
+## What Expressiveness Buys, And What It Does Not
+
+There is a tempting one-sentence compression of the whole series: make a system expressive enough and power laws and fractals will follow. The sentence is close, and wrong in an instructive way, because the ladder is really two claims that do not reduce to each other.
+
+The two claims also use the series' central phrase in two different senses, and this is the place to keep them apart. A **state fixed point** is a configuration the dynamics cannot move, $f(x^\star)=x^\star$; you find it by running time forward and watching where the system settles. A **representational fixed point** is a description that evaluation hands back unchanged, a quine, a Gödel sentence; you find it by diagonalization, and no time is involved anywhere. Same abstract equation, $T(x)=x$, but a different space and a different transformation. Attractors, power laws, and fat tails all live on the state side. Self-reference lives on the representational side.
+
+Expressiveness alone does not buy power laws. What expressiveness buys, and this is the Lawvere, Gödel, and Turing rung of the ladder, is representational fixed points. Once a system can represent enough of its own maps, diagonalization becomes unavoidable: Gödel sentences, halting problems, Y combinators, quines. But nothing about that makes anything fluctuate. Peano arithmetic is as expressive as a system can be, and it has no fat tails, because it has no dynamics at all.
+
+And power laws do not require expressiveness. The [sandpile](@/series/edge-of-chaos/2025-05-31-sandpiles-and-crashes-how-systems-tune-themselves-to-the-brink/index.md) is the cleanest counterexample: it sheds beautiful scale-free avalanches while being unable to represent anything. Slow drive, threshold, leakage. No beliefs, no models, no self-description. The point cuts the other way too, and this essay already made it: "fat tails, therefore criticality" is an invalid inference, because power laws come from preferential attachment, multiplicative growth, and volatility mixtures just as easily as from critical points.
+
+So the honest compression has three parts rather than one. Iteration and feedback make state fixed points inevitable: attractors, the configurations a system settles into. Expressiveness makes representational fixed points inevitable: the descriptions that fold back onto themselves. And the thesis of the series lives at the intersection: when a system is expressive and its self-descriptions are wired back into its own dynamics, which is what the last two essays have called representational closure, the two senses of fixed point stop being separate subjects. Evaluating the descriptions moves the state, and the state rewrites the descriptions. Self-reference stops being a logical curiosity and becomes a force. Models of the market trade in the market. The genome's description of the organism builds the organism. At that point the feedback loops are strong, internal, and self-tuning, and critical-like behavior, with its power laws, cascades, and hysteresis, becomes a regime the system reaches fast and leaves reluctantly, rather than a knife-edge someone would have to balance it on. A magnet needs an external temperature dial. A market carries its dials inside.
+
+{% pullquote() %}
+Iteration guarantees fixed points of state: configurations the dynamics cannot move. Expressiveness guarantees fixed points of representation: descriptions that fold back onto themselves. When a system's descriptions of itself become part of its state, the two kinds of fixed point entangle, and fat tails, cascades, and hysteresis stop being fine-tuned exceptions and become the neighborhood the system lives in.
+{% end %}
+
+Even at the intersection, the claim is "tends toward," never "will have." The series rests on the mechanism, not the label, and that is why this essay leans on the word *reflexive* rather than *critical*.
+
 ## References And Further Reading
 
 This series is a guided synthesis, not a replacement for the original sources. The references below are the places I would send someone who wants to make each rung precise.
@@ -4833,7 +4851,7 @@ Start with something small: a number, a rule, and the patience to apply the rule
 
 That question is small enough to fit into a first course in analysis, but it opens into a surprising amount of modern mathematics. A repeated rule can settle into a fixed point. A fixed point can become an attractor. An attractor can split. Repeated splitting can become chaos. Chaos can leave behind fractal geometry. Fractal geometry can show up statistically as power laws. Power laws can make averages unstable. Once time and recurrence matter, number theory enters. Once a system can encode and act on itself, logic and computation enter. Once you want the same pattern without caring whether the objects are numbers, programs, proofs, or types, category theory enters.
 
-I will keep the level deliberately concrete. Assume only basic university mathematics: functions, limits, derivatives, sequences, vectors, and a little probability. Whenever a bigger word appears, the word should earn its keep.
+I will keep the level deliberately concrete. Whenever a bigger word appears, the word should earn its keep.
 
 ## The Minimum Vocabulary
 

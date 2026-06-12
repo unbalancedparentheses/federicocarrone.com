@@ -22,7 +22,7 @@ Start with something small: a number, a rule, and the patience to apply the rule
 
 That question is small enough to fit into a first course in analysis, but it opens into a surprising amount of modern mathematics. A repeated rule can settle into a fixed point. A fixed point can become an attractor. An attractor can split. Repeated splitting can become chaos. Chaos can leave behind fractal geometry. Fractal geometry can show up statistically as power laws. Power laws can make averages unstable. Once time and recurrence matter, number theory enters. Once a system can encode and act on itself, logic and computation enter. Once you want the same pattern without caring whether the objects are numbers, programs, proofs, or types, category theory enters.
 
-I will keep the level deliberately concrete. Assume only basic university mathematics: functions, limits, derivatives, sequences, vectors, and a little probability. Whenever a bigger word appears, the word should earn its keep.
+I will keep the level deliberately concrete. Whenever a bigger word appears, the word should earn its keep.
 
 ## The Minimum Vocabulary
 
