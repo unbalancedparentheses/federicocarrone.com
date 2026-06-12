@@ -3,7 +3,7 @@ title = "Logic, Self-Reference, and Category Theory"
 slug = "logic-self-reference-and-category-theory"
 date = "2026-06-12"
 description = "Once arithmetic can encode syntax, a system can act on descriptions of itself. That second engine produces Gödel sentences, quines, the Y combinator, recursive types, and Lawvere's fixed point theorem."
-draft = true
+draft = false
 insert_anchor_links = "left"
 [taxonomies]
 keywords = ["Gödel", "Turing", "self-reference", "Lawvere", "category theory", "recursive types", "Y combinator"]

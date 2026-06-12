@@ -3,7 +3,7 @@ title = "Fixed Points and Attractors"
 slug = "fixed-points-and-attractors"
 date = "2026-06-08"
 description = "The foundation of the ladder: repeated rules, dynamical systems, fixed points, attractors, basins, bifurcations, Newton iteration, and the logistic map."
-draft = true
+draft = false
 insert_anchor_links = "left"
 [taxonomies]
 keywords = ["fixed points", "attractors", "dynamical systems", "Banach", "Newton method", "logistic map"]

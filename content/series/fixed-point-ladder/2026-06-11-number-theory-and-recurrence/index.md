@@ -3,7 +3,7 @@ title = "Number Theory and the Arithmetic of Recurrence"
 slug = "number-theory-and-recurrence"
 date = "2026-06-11"
 description = "Once a rule repeats in time, integers appear. Recurrence, resonance, continued fractions, and KAM theory show how arithmetic decides which motions are stable and which fall apart."
-draft = true
+draft = false
 insert_anchor_links = "left"
 [taxonomies]
 keywords = ["number theory", "KAM", "Diophantine approximation", "continued fractions", "resonance", "invariant tori"]

@@ -3,7 +3,7 @@ title = "Chaos, Fractals, and Renormalization"
 slug = "chaos-fractals-and-renormalization"
 date = "2026-06-09"
 description = "How period-doubling creates chaos, why Feigenbaum universality appears, and how fractals become fixed points of set-valued contraction maps."
-draft = true
+draft = false
 insert_anchor_links = "left"
 [taxonomies]
 keywords = ["chaos", "fractals", "Feigenbaum", "renormalization", "Hutchinson operator", "Hénon map"]

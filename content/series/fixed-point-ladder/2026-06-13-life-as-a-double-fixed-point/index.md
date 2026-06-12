@@ -3,7 +3,7 @@ title = "Life as a Double Fixed Point"
 slug = "life-as-a-double-fixed-point"
 date = "2026-06-13"
 description = "Living systems are not fixed points in the naive sense but robust attractors and self-reproducing machines, whose encoded description takes part in their own continuation."
-draft = true
+draft = false
 insert_anchor_links = "left"
 [taxonomies]
 keywords = ["biology", "criticality", "homeostasis", "Waddington", "Kauffman", "DNA", "self-reproduction", "attractors"]

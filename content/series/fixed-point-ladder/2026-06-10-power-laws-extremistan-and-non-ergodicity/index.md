@@ -3,7 +3,7 @@ title = "Power Laws, Extremistan, and Non-Ergodicity"
 slug = "power-laws-extremistan-and-non-ergodicity"
 date = "2026-06-10"
 description = "Scale invariance becomes power laws; power laws move importance to extremes; extremes make averages unstable through time."
-draft = true
+draft = false
 insert_anchor_links = "left"
 [taxonomies]
 keywords = ["power laws", "fat tails", "Extremistan", "non-ergodicity", "Kelly", "central limit theorem"]

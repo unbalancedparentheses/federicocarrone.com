@@ -5,11 +5,11 @@ template = "series-overview.html"
 page_template = "series-episode.html"
 generate_feeds = true
 weight = 6
-draft = true
+draft = false
 insert_anchor_links = "left"
 description = "A seven-part series on repeated rules, fixed points, attractors, chaos, fractals, power laws, non-ergodicity, number theory, self-reference, life, and markets."
 [extra]
-complete = false
+complete = true
 math = true
 +++
 

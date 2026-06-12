@@ -3,7 +3,7 @@ title = "Markets as Reflexive Fixed Points"
 slug = "markets-as-reflexive-fixed-points"
 date = "2026-06-14"
 description = "Markets are more than noisy aggregators of information: beliefs about prices help determine prices, which makes reflexivity a fixed-point problem with fat tails, non-ergodicity, and hysteresis."
-draft = true
+draft = false
 insert_anchor_links = "left"
 [taxonomies]
 keywords = ["markets", "reflexivity", "criticality", "power laws", "ergodicity", "Soros", "Mantegna", "Stanley", "Kelly"]
