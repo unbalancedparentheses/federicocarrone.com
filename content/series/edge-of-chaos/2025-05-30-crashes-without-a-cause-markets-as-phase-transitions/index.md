@@ -120,6 +120,8 @@ On the right, strong herding, the curve folds back on itself. Over a whole range
 
 That fold has a famous side effect. Where the market sits depends on today's news and on the path it took to get there. Physicists call this hysteresis: where you end up depends on the path you took, not just on today's news. You already know it from a light switch: it clicks on and off at slightly different pressures, so it tends to stay where it is until you push hard enough.
 
+*Before you look at the next picture, make a guess. The market starts in its pessimistic mood and the news slowly, steadily improves. What does the mood do?*
+
 ![A loop. As news improves, the market climbs a lower path and then jumps up sharply. As news worsens, it follows an upper path and then drops sharply. The rising and falling paths do not coincide, enclosing a loop, and both transitions are sudden vertical jumps.](/images/charts/ising-2-hysteresis.png)
 
 *The same small piece of news leaves you in a different market depending on which branch you are riding, and the switch between branches is a jump, not a slide. The crash here is set off by a change in news no bigger than dozens before it that did nothing.*
@@ -134,7 +136,7 @@ This is what the 1987 detectives were missing. The crash did not need a cause it
 
 ## VII. Why prices move more than the news
 
-The most important setting is the tipping point itself, the same critical point from the magnet board. As the market approaches it, its sensitivity to news runs off toward infinity. A vanishingly small headline moves the whole mood by a lot.
+The most important setting is the tipping point itself, the same critical point from the magnet board. *Guess first: as the market walks toward the edge, what happens to the size of its response to one fixed piece of news?*
 
 ![Two curves plotted against the amount of noise. One curve, the strength of the shared mood, rises smoothly from zero as noise falls below the critical level. The other curve, the market's sensitivity to news, is flat and low everywhere except for a tall narrow spike right at the critical point.](/images/charts/ising-3-criticality.png)
 
