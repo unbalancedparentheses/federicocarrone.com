@@ -138,6 +138,8 @@ This is what the 1987 detectives were missing. The crash did not need a cause it
 
 The most important setting is the tipping point itself, the same critical point from the magnet board. *Guess first: as the market walks toward the edge, what happens to the size of its response to one fixed piece of news?*
 
+As the market approaches the critical point, its sensitivity to news runs off toward infinity. A vanishingly small headline moves the whole mood by a lot.
+
 ![Two curves plotted against the amount of noise. One curve, the strength of the shared mood, rises smoothly from zero as noise falls below the critical level. The other curve, the market's sensitivity to news, is flat and low everywhere except for a tall narrow spike right at the critical point.](/images/charts/ising-3-criticality.png)
 
 *A shared mood appears once independent trading drops below the critical level, and the market's sensitivity to news spikes right at the edge. Tiny shocks turn into big moves exactly where the crowd is balanced between its two moods.*
@@ -181,6 +183,19 @@ It moves your attention from the shock to the setting. The useful question shift
 Booms and crashes end up under one roof too. They are the same fold crossed in opposite directions, which is why one builds slowly and the other happens fast.
 
 The model also carries a built-in humility, and the rest of this series leans on it. To use the model you would have to measure how close the market is to its tipping point, and that number is exactly the kind of unstable, tail-sensitive quantity that Nassim Taleb has spent a career warning against trusting. Knowing that crashes are phase transitions does not hand you the date of the next one. It tells you what kind of ground you are standing on, and that it can give way without a push. That alone is reason enough to carry insurance you do not think you need, and to treat a market where everyone agrees as far more fragile than one where people are still arguing.
+
+{% toolkit() %}
+What this essay added to the series' instrument panel.
+
+- **$m$**: the crowd's mood, from $-1$ (everyone bearish) to $+1$ (everyone bullish). In market terms, net demand.
+- **$J$**: copying strength. Herding.
+- **$T$**: independent flipping, the contrarian noise, with $\beta = 1/T$.
+- **$h$**: outside news, a thumb on the scale.
+- **The whole model**: $m = \tanh\big(\beta(Jm + h)\big)$. The only moods that last are the ones that reproduce themselves through everyone's copying, the fixed points.
+- **The one dial**: $\beta J$, copying measured against noise. Below one, a single mood that follows the news smoothly. Above one, two stable moods (attractors) with a knife-edge between them, and switching between them is a jump, not a slide. Exactly at one sits the critical point, where sensitivity to news blows up.
+
+Carried forward: critical point, attractor, fold, hysteresis. The rest of the series keeps asking one question in different ways: how close is the market to that edge?
+{% end %}
 
 ## Further reading
 

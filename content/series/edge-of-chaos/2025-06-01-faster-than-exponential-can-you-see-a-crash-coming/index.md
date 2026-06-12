@@ -28,6 +28,8 @@ Exponential growth is what compound interest does. A fixed percentage each perio
 
 A bubble is something else. In a bubble the growth rate itself grows. Prices rise, and the rise pulls in buyers who push prices up faster, which pulls in more buyers still. The price rises, and the speed of the rise rises with it. This is faster-than-exponential growth, and it has a strange property: it does not head toward infinity in the far future, it heads toward infinity at a specific finite time. Mathematicians call that a finite-time singularity. In a market it cannot literally happen, so what the singularity really marks is the moment the trend has to break.
 
+*Before you look: both curves below start out rising together. What single chart trick would tell healthy compounding apart from a bubble?*
+
 ![Two panels. Left, on an ordinary scale, an exponential curve and a faster-than-exponential curve start together; the faster one bends upward and shoots toward a vertical wall at a fixed time. Right, on a log scale, the exponential is a straight line while the faster-than-exponential one still curves upward.](/images/charts/fte-1-superexponential.png)
 
 *Exponential growth has a constant rate, so on a log scale it is a straight line. Faster-than-exponential growth keeps curving up even on a log scale, and it runs into a wall at a finite time. That wall is the danger.*
@@ -85,6 +87,17 @@ Used correctly, this works as a regime detector rather than a market-timing tool
 If a market is climbing faster than exponentially, with the trend bending up even on a log scale, you are in a positive-feedback regime that, by its own internal logic, has to end, and probably end sharply. You cannot say when. You can say that the distribution of what happens next has gone one-sided, that the crash hazard is elevated, and that this is the time to act like the previous essays told you to: trim, hedge, hold the insurance you bought when it was cheap.
 
 The right way to use Sornette is to let his diagnosis tell you when to behave like Taleb. The next essay puts a number on how reflexive markets actually are. After that, the series asks how flows move prices, what the calm itself can tell you, and why the one quantity you would need to trust here, how close the market is to its critical point, is exactly the quantity you cannot.
+
+{% toolkit() %}
+What this essay added to the series' instrument panel.
+
+- **The test**: steady compounding is a straight line on a log scale. A bubble keeps bending upward even there, because the growth rate itself is growing.
+- **$t_c$**: the critical time, the finite-time singularity a faster-than-exponential trend is racing toward. The trend must break at or before it. The singularity is a hazard, not a destiny; a bubble can also deflate without a crash.
+- **The wobble**: log-periodic oscillations that speed up and squeeze together as $t_c$ approaches. Fitting the trend and the wobble together is Sornette's clock, and it is the shakiest part of the story.
+- **Dragon king vs black swan**: a black swan sits on the power-law line, a rare draw with no warning. A dragon king sits above the line, made by a separate mechanism (runaway feedback), and so partly foreseeable.
+
+Carried forward: a regime detector, not a market timer. Sornette's diagnosis tells you when to behave like Taleb.
+{% end %}
 
 ## Further reading
 

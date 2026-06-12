@@ -144,21 +144,12 @@ Stability is then a Jacobian question. Linearize the two-dimensional map around 
 
 To make this concrete, use the simplest linearized form:
 
-$$
-\begin{pmatrix}
-p_{t+1}\\
-b_{t+1}
-\end{pmatrix}
+{% math() %}
+\begin{pmatrix} p_{t+1} \\ b_{t+1} \end{pmatrix}
 =
-\begin{pmatrix}
-a & c\\
-d & e
-\end{pmatrix}
-\begin{pmatrix}
-p_t\\
-b_t
-\end{pmatrix}.
-$$
+\begin{pmatrix} a & c \\ d & e \end{pmatrix}
+\begin{pmatrix} p_t \\ b_t \end{pmatrix}.
+{% end %}
 
 The coefficient $c$ says beliefs move prices. The coefficient $d$ says prices update beliefs. Reflexivity is the product $cd$. If $cd$ is small, the loop damps. If $cd$ is large, the loop amplifies. The eigenvalues of the matrix tell you which regime you are in.
 

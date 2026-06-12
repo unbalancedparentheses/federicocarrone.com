@@ -305,14 +305,14 @@ The notation $\mu F$ means "the *least* fixed point of $F$," and "least" is doin
 
 For lists, the upward construction is concrete and worth seeing:
 
-$$
+{% math() %}
 \begin{aligned}
-X_0 &= \varnothing,\\
-X_1 &= 1+A\times X_0,\\
-X_2 &= 1+A\times X_1,\\
+X_0 &= \varnothing, \\
+X_1 &= 1+A\times X_0, \\
+X_2 &= 1+A\times X_1, \\
 X_3 &= 1+A\times X_2.
 \end{aligned}
-$$
+{% end %}
 
 $X_0$ contains no lists at all. $X_1$ contains only the empty list. $X_2$ adds the one-element lists. $X_3$ adds lists of length at most two. Iterating forever, the union of all stages is the least fixed point: exactly the finite lists, and nothing infinite. This is why "least" matters. The same equation $X\cong 1+A\times X$ also has larger solutions if you permit infinite or non-well-founded objects; the inductive list type deliberately picks the smallest, which keeps every list finite. It is Kleene's "iterate up from the bottom" in a different category, and it is the same convergence-from-below picture as a contraction settling onto its fixed point in the first essay.
 

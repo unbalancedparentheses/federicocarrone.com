@@ -66,6 +66,8 @@ In that world, a price can move because money moved.
 
 Jean-Philippe Bouchaud immediately recognized the shape of the result, because it is the macro version of what market microstructure had been measuring for years.
 
+*Guess first: double the size of a large order. Does its price impact double?*
+
 At the trade level, large orders move prices in a concave pattern that cannot be reduced to information. A metaorder, one large parent order split into many smaller trades, tends to follow the square-root law of price impact: the price move grows roughly with the square root of the order's size relative to market volume. Double the order and the impact rises, but less than double.
 
 Bouchaud's latent-liquidity picture explains why. The visible order book is thin, but the deeper market contains hidden intentions: people willing to buy lower, sell higher, or change their mind as the price moves. Liquidity is latent, adaptive, and fragile rather than a fixed pile sitting there waiting.
@@ -111,6 +113,17 @@ The series started with crashes without causes. It then built models where crowd
 So the question is no longer "what news moved the market?"
 
 The better question is: what flow hit what liquidity, in what regime, with what feedback waiting behind it?
+
+{% toolkit() %}
+What this essay added to the series' instrument panel.
+
+- **The flow multiplier**: one dollar flowing into the aggregate stock market raises total market value by about five dollars, with estimates running roughly three to eight. The market's demand curve is steep, not deep.
+- **The square-root law**: a large order's price impact grows like the square root of its size relative to market volume. Double the order and the impact rises, but by less than double.
+- **Latent liquidity**: market depth is not a pile of resting orders but hidden, adaptive intentions, which is why impact is concave and liquidity is fragile.
+- **The bridge**: the macro multiplier and the micro impact law are the same inelasticity seen from different distances.
+
+Carried forward: Hawkes gave the chain reaction; the multiplier gives the leverage of each link. Flow times inelasticity is how a small trigger becomes a large move.
+{% end %}
 
 ## Further reading
 

@@ -60,6 +60,8 @@ Regulators like common rules because common rules look fair. Same assets, same r
 
 But a legible system can be a synchronized system. If every bank measures risk the same way, every bank sees risk fall in the boom. If every bank sees risk fall, every bank is allowed to expand. If every bank expands, prices rise, losses look even less likely, and the model approves still more balance-sheet growth. Then the sign flips. Measured risk rises, capital becomes scarce, and everyone tries to shrink at once.
 
+*Before you look: the same shock hits a hundred institutions running one shared model, then a hundred running different ones. Sketch the system-wide selling in each world.*
+
 ![A plot of system-wide selling pressure through time. A red spike shows monoculture, where institutions sell at the same moment. A green, lower, wider curve shows diverse models and constraints spreading the response over time.](/images/charts/risk-2-monoculture.png)
 
 *A common model turns many balance sheets into one reflex. Heterogeneous rules spread the same shock across time and reduce the peak pressure.*
@@ -115,6 +117,18 @@ Taleb's advice is personal: do not stand where the tail lands. Daníelsson's adv
 Measure anyway. Fit the tail, watch the branching ratio, track the bubble, look for slowing recovery, use every instrument this series has described. Just keep the instruments in their place. They exist to help you build slack, diversity, and convexity before the cascade starts, rather than to certify that the cascade cannot happen.
 
 The edge is real. The number is unstable. The system is watching the number. That is why the design matters more than the estimate.
+
+{% toolkit() %}
+What this essay added to the series' instrument panel.
+
+- **Exogenous vs endogenous risk**: the storm exists whether or not you measure it; the stampede is made by the people measuring it. Financial risk is mostly the second kind.
+- **The loop**: a price fall raises measured risk, rising measured risk binds limits, binding limits force sales, sales thin liquidity, and thin liquidity feeds the next fall. The model sits inside the market it measures.
+- **Monoculture**: a shared risk model is a synchronization device. Diversity of models, constraints, and horizons breaks the synchrony, and the mess is doing work.
+- **Micro vs macro prudence**: every institution safe on its own is not the same as the system being safe. Ask who buys when every model says sell.
+- **The design rules**: preserve diversity, raise buffers in the boom, build slack, and treat model outputs as signals rather than commands.
+
+Carried forward: the institutional moral of the whole series. The edge is real, the number is unstable, the system is watching the number, so design beats estimation.
+{% end %}
 
 ## Further reading
 

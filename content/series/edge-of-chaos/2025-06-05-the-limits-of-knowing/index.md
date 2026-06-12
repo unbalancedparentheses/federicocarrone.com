@@ -22,6 +22,8 @@ Six essays in, we have a toolkit. Bouchaud's branching ratio, Sornette's critica
 
 Most of statistics rests on a quiet promise: collect enough data and the average settles down to the truth. Flip a coin a thousand times and the fraction of heads sits near one half. Measure a thousand people and the average height barely moves when you add the next. This is the law of large numbers, and in a thin-tailed world it works beautifully.
 
+*Guess first: keep adding fat-tailed observations and watch the running average. Does it settle the way an average of heights does?*
+
 In a fat-tailed world it barely works at all.
 
 ![Two panels, each a running average against the number of observations. Left, thin-tailed data: the line wobbles at first and quickly flattens to a steady value. Right, fat-tailed data: the line keeps lurching upward in steps, jumping each time a new extreme arrives, never settling.](/images/charts/limits-1-running-average.png)
@@ -67,6 +69,17 @@ If you cannot know the probability of the tail, stop trying to forecast it and c
 That is the personal resolution. The diagnostics from the earlier essays are not crystal balls and should not be traded as if they were. They are regime detectors, and their honest job is qualitative: to tell you when a market has stopped being an ordinary thin-tailed place and has loaded itself near its critical edge. Sornette's accelerating climb, Bouchaud's branching ratio near one, Scheffer's slowing recovery, all of them are ways of noticing the same condition. And once you have noticed it, you do not try to forecast the crash. You step out of where it would land.
 
 Blake painted Newton at the bottom of the sea, so absorbed in the diagram under his compass that he never turns to see the dark rock behind him. The figures in this series, Bouchaud, Sornette, Scheffer, are doing real and beautiful work with the compass. Taleb is the one tapping the shoulder, pointing at the dark. You want both. Measure what you can, and build for what you cannot. The final essay turns that same lesson from the individual portfolio to the financial system itself.
+
+{% toolkit() %}
+This essay does not add an instrument. It adds the error bars on all of them.
+
+- **Preasymptotics**: with fat tails, the running average never settles, and the worst event so far is a poor estimate of the worst possible. The tail is where the risk lives, and the tail is the region you can never sample enough of.
+- **Errors on errors**: admit honest uncertainty about a bell curve's width and the blend comes out fat-tailed. Thin-tailed certainty is unreachable from the inside.
+- **The forecasting paradox**: the distribution you should predict with is heavier-tailed than the one you fit to the past.
+- **The unresolved fight**: Embrechts says the tail is hard but tractable. Taleb says the tail-index estimate is the same instability wearing a lab coat. Settling it would take exactly the tail data that does not exist.
+
+Carried forward: every reading in this series, the branching ratio, the critical time, the warning signs, is an estimate of distance to the edge, and that distance is the quantity fat tails hide best. Use the instruments as regime detectors, and change your exposure instead of forecasting.
+{% end %}
 
 ## Further reading
 

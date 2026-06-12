@@ -44,6 +44,8 @@ Hawkes processes come with a single number that measures exactly what Soros was 
 
 If $n$ is small, a spark fizzles. One event triggers a fraction of an event, which triggers a smaller fraction, and the chain dies almost at once. If $n$ is close to one, a spark nearly sustains itself: each event triggers almost a full event in turn, the chain runs long, and the system hangs on the edge of a runaway. At $n$ equal to one, a single event sets off a chain that, on average, never ends.
 
+*Guess first: at $n = 0.9$, how many events does one outside spark ultimately cause, counting the whole family of descendants?*
+
 There is a clean formula for how big a chain one trigger sets off, counting all its descendants: the average family size is $1/(1-n)$. The closer $n$ creeps to one, the more violently that blows up.
 
 ![Two panels. Left, a curve of average family size against the branching ratio, rising gently and then shooting toward infinity as the ratio nears one, with a band marking where markets are measured. Right, a single bar split into a small slice from outside news and a large slice set off by other trades.](/images/charts/refl-2-branching.png)
@@ -75,6 +77,17 @@ Be careful about how hard to lean on the exact number, because the disagreement 
 That should make you suspicious in a specific way. The branching ratio is telling us the market sits close to a critical point, and "close to a critical point" is precisely where every estimate becomes unstable and sample-hungry. The tool says the system is near the edge, and being near the edge is what makes the tool's own reading shaky. We have measured that the market is reflexive, and the measurement inherits the fragility of the thing it measured.
 
 That tension runs straight into the rest of the series. The next essay asks how hard flows move prices once the chain reaction starts. Then we ask what the quiet stretches can tell you before a cascade, and finally press the hardest question of all: if the number you most want, how close the market is to its edge, is the number you can least trust, what is left to do?
+
+{% toolkit() %}
+What this essay added to the series' instrument panel.
+
+- **$n$**: the branching ratio, the average number of further events each event directly triggers. Soros's reflexivity turned into a dial.
+- **Family size**: one outside spark causes $1/(1-n)$ events in total, counting all descendants. At $n = 0.9$ that is ten; at $n = 1$ the chain on average never ends, which is criticality written in event form.
+- **The split**: roughly a fraction $1 - n$ of market activity is answering the outside world. With the measured $n$ near $0.9$, about nine in ten events are the market answering itself.
+- **The caveat**: the exact reading depends on fitting choices, how the triggering fades, what window, which timescales. That is why careful groups disagree about the trend while agreeing the level is high.
+
+Carried forward: the first measured distance to the edge, and the warning that the measurement inherits the fragility of the thing it measures.
+{% end %}
 
 ## Further reading
 

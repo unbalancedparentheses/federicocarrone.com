@@ -40,7 +40,7 @@ Run it yourself. The red cells are the last avalanche. Most drops barely move an
 
 ## II. Avalanches of every size
 
-Now the surprising part. Record the size of every avalanche, meaning how many topplings each added grain triggers, and count how often each size shows up. You do not get a typical size with rare departures, the way human heights cluster around an average. You get this.
+Now the surprising part. Record the size of every avalanche, meaning how many topplings each added grain triggers, and count how often each size shows up. *Guess first: is there a typical avalanche, the way human heights cluster around an average?* You do not get that. You get this.
 
 ![A log-log plot. Blue dots, the avalanche sizes from the simulation, fall along a straight downward line across four decades. A dashed line marks a power law of slope about minus 1.2. A red curve, labeled as the "typical size" expectation, starts flat and then plunges steeply, far below the dots, at large sizes.](/images/charts/soc-2-powerlaw.png)
 
@@ -99,6 +99,18 @@ The trigger does not tell you whether the big one is coming. Every grain is the 
 But you can know what kind of system you are standing on. If market moves follow a power law, then large cascades are not flukes to be engineered away. They are a permanent feature, and one is coming. You cannot say when, but you can stop being surprised, and you can act on the slope instead of the grain: carry slack, cut leverage and tight coupling where you can, and read a long calm as loading rather than as safety.
 
 That leaves one question hanging. If the big cascades are built in, and the trigger tells you nothing, is there anything in the run-up that does? Can you see the slope turn dangerous before it goes? That is exactly where Sornette says yes and Taleb says no, and it is where this series goes next.
+
+{% toolkit() %}
+What this essay added to the series' instrument panel.
+
+- **$s$**: the size of an avalanche, the number of topplings one added grain sets off.
+- **The fingerprint**: avalanche sizes follow a power law, $P(s) \sim s^{-\alpha}$, a straight line on a log-log plot. No typical size, and no special cause for the big ones; a giant avalanche is a small one that kept going.
+- **The recipe for self-organized criticality**: a slow drive, a threshold, and leakage. Together they make the critical state an attractor. The system walks to the edge and stays there with nobody tuning it.
+- **The reading of calm**: a long quiet stretch is loading, not safety. The quiet and the cascade are the same regime at different moments.
+- **The tradeoff**: efficiency strips out the slack that keeps a system below the edge. Maximally efficient and resilient are the same lever pushed in opposite directions.
+
+Carried forward: the power law and the self-tuned edge. The next essays ask whether the loaded state can be seen before it lets go.
+{% end %}
 
 ## Further reading
 

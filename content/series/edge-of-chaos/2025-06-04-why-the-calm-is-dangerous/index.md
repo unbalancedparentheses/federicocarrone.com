@@ -32,6 +32,8 @@ That flattening is what approaching a tipping point looks like from the inside. 
 
 ## II. Two things you can measure
 
+*Before reading on, guess: the same random knocks hit a ball in a deep valley and a ball in a shallow one. What two differences would show up in a recording of each ball's position?*
+
 Watch a ball in a deep valley. Knock it and it shoots back to the bottom. Watch a ball in a shallow valley. Knock it by the same amount and it eases back slowly, taking its time, and meanwhile the ordinary random jostling pushes it further from the bottom because nothing is pulling it back hard. Two things change as the valley flattens, and both show up in a plain time series.
 
 ![Two panels. Left, two wandering lines under the same random jostling: one stays in a tight band, the other swings wider and moves more slowly. Right, two curves climbing as a system nears its edge, one for the size of the swings and one for how slowly the system recovers.](/images/charts/warn-2-recovery.png)
@@ -73,6 +75,18 @@ Do not oversell this, because the same fragility that haunts the rest of the ser
 So treat critical slowing down as a yellow light, not a clock. It does not give you the hour the ground gives way, only that the ground is getting soft. That is still worth a great deal, because the instinct it corrects is the dangerous one: reading a long quiet as safety. The calmest market, the one where everyone agrees and nothing seems to move, is exactly the one whose valley may be flattening under it.
 
 Which leaves the question this series has been circling from the start. Every method here depends on one number, how close the system is to its edge, and that number is the hardest thing in the world to measure on a fat-tailed system. The next essay is about why, and about the man who built a career insisting on it.
+
+{% toolkit() %}
+What this essay added to the series' instrument panel.
+
+- **Variance**: the width of the wandering. It rises as the valley flattens, because nothing pulls the ball back hard.
+- **Autocorrelation**: how much each moment resembles the one before. It rises as recovery slows.
+- **Critical slowing down**: both rising together, the fingerprint of a flattening valley, readable from the outside with no model of the system's innards.
+- **Two clocks**: on Minsky's slow clock, a long calm builds leverage and fragility. On Scheffer's fast clock, the late calm turns subtly sluggish and wide. The long quiet loads the system; the strange quiet says it is nearly done loading.
+- **The grade**: a yellow light, not a clock. Noisy, prone to crying wolf, cleanest in hindsight.
+
+Carried forward: the series' one practical early warning, and the reason "nothing is moving" is not the same as "nothing is wrong."
+{% end %}
 
 ## Further reading
 

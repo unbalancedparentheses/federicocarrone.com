@@ -27,3 +27,5 @@ It runs in eight steps, one per essay:
 8. **Endogenous risk.** Daníelsson's institutional warning: when everyone uses the same risk model, the model can become part of the cascade.
 
 Read it as a map, not a trading system. Bouchaud, Sornette, Bak, Scheffer, Gabaix, Minsky, Taleb, and Daníelsson are all circling the same shape from different sides, and the lesson they share is plain enough: measure what you can, and build for the cascades you will not see coming in time.
+
+Each essay ends with a toolkit box recording the dials and formulas it added, and the [toolkit page](/series/edge-of-chaos/toolkit/) collects all of them in one place for rereading.
