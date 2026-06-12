@@ -85,7 +85,7 @@ The contrapositive is just as important, and it is where the impossibility theor
 
 > if some transformation has no fixed point, then no representation system can be that complete.
 
-That single sentence, read forwards and backwards, is the skeleton behind Cantor, Tarski, Gödel, and Turing. Boolean negation, "swap true and false," has no fixed point. "Do the opposite of whatever the decider says" has no fixed point. "This sentence is not provable" is the same obstruction written in the language of proof. Self-reference is *generative* when the relevant fixed point exists, and it becomes a *limit theorem* when the fixed point cannot exist. We will earn that sentence properly by the end.
+That single sentence, read forwards and backwards, is the skeleton behind Cantor, Gödel, Turing, and Tarski, whose theorem says a system strong enough for arithmetic cannot define its own truth. Boolean negation, "swap true and false," has no fixed point. "Do the opposite of whatever the decider says" has no fixed point. "This sentence is not provable" is the same obstruction written in the language of proof. Self-reference is *generative* when the relevant fixed point exists, and it becomes a *limit theorem* when the fixed point cannot exist. We will earn that sentence properly by the end.
 
 One honest caveat about the boundary between the engines. Some iterated systems can become powerful enough to compute, and at that point they cross into representation. Rule 110, a one-dimensional cellular automaton with a trivially simple local update, is rich enough to simulate any computation. So the line between "merely iterated" and "self-referential" is not a wall; iteration can climb into representation. But the distinction still earns its keep: chaos is not automatically self-reference, and self-reference is not automatically chaos. Keeping them separate is what let the first four essays stay clean.
 
@@ -170,13 +170,15 @@ The diagonal lemma hands back a sentence $G$ with
 
 $$G \leftrightarrow \text{``}G\text{ is not provable.''}$$
 
-That is Gödel's sentence: a statement asserting, in effect, *I am not provable in this system.* If the system could prove it, the system would prove a falsehood; if the system is sound, it cannot prove $G$, so $G$ is true but unprovable. The system is incomplete, not by a gap that better axioms could fill, but because its own capacity for self-reference manufactured a true sentence it cannot reach.
+That is Gödel's sentence: a statement asserting, in effect, *I am not provable in this system.* If the system could prove it, the system would prove a falsehood; if the system is sound, meaning it proves only true statements, it cannot prove $G$, so $G$ is true but unprovable. The system is incomplete, not by a gap that better axioms could fill, but because its own capacity for self-reference manufactured a true sentence it cannot reach.
 
 The same diagonal skeleton appears across the subject with the property $\varphi$ swapped out:
 
 - Gödel feeds it "not provable" and gets an unprovable truth.
 - Turing feeds it "the program that halts here does not" and gets the undecidability of the halting problem.
 - A quine feeds it the print-yourself operation and gets a program that outputs its own source.
+
+Turing's entry compresses a construction worth seeing once. Suppose a program $H$ could decide halting: given any program $p$ and input $x$, it answers whether $p$ eventually stops when run on $x$. Build a contrarian program $D$ that, handed a program's code $p$, asks $H$ what $p$ does when fed its own code, and then does the opposite: $D$ loops forever where $H$ predicts halting, and stops where $H$ predicts looping. Now run $D$ on its own code. If $H$ says it halts, it loops; if $H$ says it loops, it halts. Either way $H$ is wrong, so no such $H$ can exist. The halting problem is undecidable, and the proof is Cantor's flip with "halts on itself" in place of "is on the list."
 
 ### From logic to running code: quines and the Y combinator
 
@@ -289,7 +291,7 @@ An **algebra** for a functor $F$ is an object $X$ together with a way to collaps
 
 $$F(X)\to X.$$
 
-For lists, that means: given either "empty" or "an element plus a list," produce a list. An inductive data type is the *initial* such algebra, and it is a fixed point of the functor. The type of finite lists, written $\mu F$, satisfies
+For lists, that means: given either "empty" or "an element plus a list," produce a list. An inductive data type is the *initial* such algebra, where initial means every other algebra receives exactly one structure-respecting map from it; it is the category's way of saying "the smallest one, with nothing extra added." The initial algebra is a fixed point of the functor. The type of finite lists, written $\mu F$, satisfies
 
 $$\mu F \cong 1 + A\times \mu F,$$
 
@@ -314,7 +316,7 @@ X_3 &= 1+A\times X_2.
 \end{aligned}
 {% end %}
 
-$X_0$ contains no lists at all. $X_1$ contains only the empty list. $X_2$ adds the one-element lists. $X_3$ adds lists of length at most two. Iterating forever, the union of all stages is the least fixed point: exactly the finite lists, and nothing infinite. This is why "least" matters. The same equation $X\cong 1+A\times X$ also has larger solutions if you permit infinite or non-well-founded objects; the inductive list type deliberately picks the smallest, which keeps every list finite. It is Kleene's "iterate up from the bottom" in a different category, and it is the same convergence-from-below picture as a contraction settling onto its fixed point in the first essay.
+$X_0$ contains no lists at all. $X_1$ contains only the empty list. $X_2$ adds the one-element lists. $X_3$ adds lists of length at most two. Iterating forever, the union of all stages is the least fixed point: exactly the finite lists, and nothing infinite. This is why "least" matters. The same equation $X\cong 1+A\times X$ also has larger solutions if you permit infinite or circular objects; the inductive list type deliberately picks the smallest, which keeps every list finite. It is Kleene's "iterate up from the bottom" in a different category, and it is the same convergence-from-below picture as a contraction settling onto its fixed point in the first essay.
 
 The pattern is now familiar enough to tabulate:
 
@@ -335,7 +337,7 @@ Instead of collapsing one layer into an object, it *unfolds* an object into one 
 
 $$a_0,a_1,a_2,\ldots,$$
 
-is described by the functor $F(X)=A\times X$ ("a head value, plus the rest"), and a stream is a value of the *terminal* coalgebra,
+is described by the functor $F(X)=A\times X$ ("a head value, plus the rest"), and a stream is a value of the *terminal* coalgebra, terminal meaning every other coalgebra maps into it uniquely, the category's way of saying "the largest one,"
 
 $$\nu F \cong A\times \nu F,$$
 
@@ -370,7 +372,7 @@ $$\phi(a_0)(a_0)=g(a_0)=\alpha(\phi(a_0)(a_0)).$$
 
 So the value $b=\phi(a_0)(a_0)$ satisfies $b=\alpha(b)$. It is a fixed point of $\alpha$. We did not assume $\alpha$ had one; the richness of $\phi$ manufactured it.
 
-Now run the implication *backwards*, and the impossibility theorems fall out for free. Take $B=\{0,1\}$ and let $\alpha$ be Boolean negation, which famously has no fixed point (swap $0$ and $1$ and nothing stays put). Lawvere's theorem then forbids the hypothesis: there can be *no* surjection $A\to\{0,1\}^A$. That is Cantor's theorem, that no set surjects onto its own power set. Gödel, Turing, and Russell are the same move with a richer $B$ and a different fixed-point-free $\alpha$: negate provability, flip the halting decider, negate membership. One theorem, read forward for the positive fixed points and backward for the impossibility results.
+Now run the implication *backwards*, and the impossibility theorems fall out for free. Take $B=\{0,1\}$ and let $\alpha$ be Boolean negation, which famously has no fixed point (swap $0$ and $1$ and nothing stays put). Lawvere's theorem then forbids the hypothesis: there can be *no* surjection $A\to\{0,1\}^A$. That is Cantor's theorem, that no set surjects onto its own power set. Gödel, Turing, and Russell are the same move with a richer $B$ and a different fixed-point-free $\alpha$: negate provability, flip the halting decider, negate membership. Russell's version is worth one sentence, since the essay has not built it yet: form the set of all sets that do not contain themselves, and ask whether it contains itself. Each answer forces the other. That is the diagonal with membership as the flipped property, and it is why naive set theory had to be rebuilt. One theorem, read forward for the positive fixed points and backward for the impossibility results.
 
 ### Simulation: Lawvere Diagram
 
