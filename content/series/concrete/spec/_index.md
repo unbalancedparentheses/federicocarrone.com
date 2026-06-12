@@ -74,12 +74,44 @@ The architectural point is that Concrete has a real semantic boundary at Core IR
 
 Concrete includes:
 
-- primitive scalars such as `Bool`, integer types, floats, `Char`, `String`, and `Unit`
+- primitive scalars: `Bool`, `Int` and `Uint` (64-bit by default), sized integers `i8`/`i16`/`i32` and `u8`/`u16`/`u32`, `Float32` and `Float64`, `Char`, `String`, and the unit type `()`
 - records via `struct`
-- algebraic data types via `enum`
-- generic types and traits
-- raw pointers for low-level and FFI work
+- algebraic data types via `enum`, with named fields on variants
+- generic types and traits with bounds
+- raw pointers `*const T` and `*mut T` for low-level and FFI work
 - references via `&T` and `&mut T`
+
+The shape is conventional on purpose:
+
+```
+struct Copy Player { points: Int }
+
+enum MyResult {
+    Ok { value: Int },
+    Err { error: Int },
+}
+
+trait Scorer {
+    fn score(&self) -> Int;
+}
+
+impl Scorer for Player {
+    fn score(&self) -> Int { return self.points * 2; }
+}
+
+fn evaluate<T: Scorer>(entity: &T) -> Int {
+    return entity.score();
+}
+```
+
+`Copy` appears in the type declaration itself, so whether a type is linear or freely copyable is visible at the definition site. Enum values are taken apart with `match`, which must be exhaustive:
+
+```
+match r {
+    MyResult::Ok { value } => { return value; },
+    MyResult::Err { error } => { return error; },
+}
+```
 
 The standard library direction is intentionally ordinary rather than magical. The goal is to shrink compiler-known surface area over time and keep more user-facing behavior in regular library code.
 
@@ -108,14 +140,28 @@ This is stricter than Rust's affine ownership. The goal is visibility: resource 
 
 Borrowing lets code use a value without consuming it, while preserving linear ownership of the underlying resource.
 
+Instead of Rust-style lifetime inference, Concrete uses scoped borrow blocks. A borrow block names the reference and names the region it lives in:
+
+```
+borrow owner as r in Region {
+    // r: &T is available here; owner is frozen
+}
+// owner is usable again; r no longer exists
+
+borrow mut owner as r in Region {
+    // r: &mut T; exclusive access
+}
+```
+
+While the block is active, the owner is frozen: it cannot be read, moved, or borrowed again. On block exit the owner thaws and the reference ceases to exist.
+
 The broad rules are:
 
-- while a value is borrowed, the owned value cannot be used incompatibly
 - immutable borrows can coexist
 - mutable borrows are exclusive
-- references cannot escape their valid region
+- references cannot escape their region: escape analysis rejects a reference that outlives its block
 
-Concrete keeps this model intentionally lexical and explicit. It avoids a large amount of signature-level lifetime machinery, but it does so by accepting a smaller language surface.
+Concrete keeps this model intentionally lexical and explicit. It avoids signature-level lifetime machinery entirely, with no lifetime parameters and no elision rules, but it does so by accepting a smaller language surface.
 
 ## Capabilities
 
@@ -130,6 +176,8 @@ fn hash(data: &Bytes) -> Digest
 ```
 
 A function with no capability annotation is pure. A function that allocates must declare `with(Alloc)`. A function that touches files must declare `with(File)`.
+
+The current capability set is: `File`, `Network`, `Clock`, `Env`, `Random`, `Process`, `Console`, `Alloc`, and `Unsafe`.
 
 Capabilities propagate transitively through the call graph. If `f` calls `g`, and `g` requires `File`, then `f` must also require `File`.
 
@@ -161,7 +209,15 @@ This separation matters because "does pointer tricks internally" and "can call a
 
 ## Errors
 
-Errors are values. Concrete uses `Result<T, E>` with `?` propagation.
+Errors are values. Concrete uses `Result<T, E>` with `?` propagation:
+
+```
+fn read_config(path: String) with(File) -> Result<Config, FsError> {
+    let f = open(path)?;
+    defer destroy(f);
+    return parse(f);
+}
+```
 
 There are no exceptions and no hidden unwinding paths.
 
@@ -199,9 +255,17 @@ This is the part of the language that connects the essays' argument to running c
 
 Traits are static dispatch only. The language avoids trait objects and most of the implicit machinery that tends to make systems languages harder to read and harder to formalize.
 
-Modules use explicit imports and visibility.
+Modules use explicit imports and visibility. Imports name every symbol they bring in; everything is private unless marked `pub`:
 
-FFI exists, but it is deliberately narrow. `extern fn` declarations require FFI-safe types, and foreign boundaries are tracked explicitly through the trust model.
+```
+import std.fs.{ open, FsError };
+```
+
+FFI exists, but it is deliberately narrow. `extern fn` declarations require FFI-safe types (integers, floats, `Bool`, `Char`, raw pointers, and C-layout structs), and foreign boundaries are tracked explicitly through the trust model:
+
+```
+extern fn malloc(size: u64) -> *mut u8;
+```
 
 ## Anti-Features
 
@@ -233,7 +297,7 @@ Depending on the function, you may be able to say:
 - its trust boundaries are explicit
 - its cleanup sites are visible
 - it belongs to the proof-eligible fragment
-- its contract obligations are discharged, assumed, or still open — with the evidence class visible in the audit report
+- its contract obligations are discharged, assumed, or still open, with the evidence class visible in the audit report
 
 That is the main point of the language.
 
