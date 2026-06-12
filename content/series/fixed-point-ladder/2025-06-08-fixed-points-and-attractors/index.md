@@ -146,7 +146,7 @@ There are other families:
 
 1. **Brouwer fixed points.** A continuous map from a disk to itself has a fixed point. No contraction is required. This is the topological theorem behind many equilibrium arguments.
 2. **Kakutani fixed points.** A set-valued version of Brouwer. This is one route to Nash equilibria in game theory.
-3. **Knaster-Tarski fixed points.** A monotone function on a complete lattice has least and greatest fixed points. This is fundamental in logic, semantics, and recursive definitions.
+3. **Knaster-Tarski fixed points.** A monotone function is one that preserves order: if $a\leq b$, then $f(a)\leq f(b)$. On a complete lattice, meaning an ordered collection where every subcollection has a least upper bound and a greatest lower bound, such a function has least and greatest fixed points. This is fundamental in logic, semantics, and recursive definitions.
 4. **Kleene fixed points.** Under continuity conditions on ordered spaces, the least fixed point can be built by iterating from the bottom element.
 
 These theorems differ in what kind of structure they require: metric contraction, topology, convexity, or order. But they all answer the same question: when is a rule forced to leave something unchanged?

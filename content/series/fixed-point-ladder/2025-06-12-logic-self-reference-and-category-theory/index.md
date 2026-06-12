@@ -245,6 +245,8 @@ Once you have watched fixed points fall out of Banach contractions, Gödel sente
 
 That question is what category theory is for, here. It is not abstraction for sport; it is the search for the smallest assumptions that still force a fixed point.
 
+You do not need a course in category theory for what follows. The only habit to borrow is this: when the objects get too different, compare the arrows. A dynamical map, a program, a proof translation, and a type constructor are not the same kind of thing, but each is a transformation that can be composed with another transformation.
+
 ### Just enough category theory
 
 A **category** is a deliberately spare structure:
@@ -285,7 +287,7 @@ A **functor** is a map between categories that preserves this structure. For a p
 
 $$F(X)=1+A\times X.$$
 
-Read the right side as a choice: *either* the single empty case (the $1$), *or* a pair of an $A$ and an $X$ (the $A\times X$). That is exactly the shape of a list: a list is either empty, or it is one element of type $A$ followed by another list. The functor $F$ captures "one layer of list-ness."
+Read the right side as a choice: *either* the single empty case (the $1$), *or* a pair of an $A$ and an $X$ (the $A\times X$). If $A$ is the type of elements, then $X$ is the placeholder for "the rest of the list." That is exactly the shape of a list: a list is either empty, or it is one element of type $A$ followed by another list. The functor $F$ captures "one layer of list-ness."
 
 An **algebra** for a functor $F$ is an object $X$ together with a way to collapse one layer $F(X)$ back down into $X$:
 
@@ -343,6 +345,8 @@ $$\nu F \cong A\times \nu F,$$
 
 read as "a stream is a head element of type $A$ together with another stream." Unlike a list, there is no empty case to stop it. It unfolds forever.
 
+The practical distinction is simple. An algebra builds finite data by consuming one layer at a time. A coalgebra observes an ongoing system by exposing one layer and a next state. Lists are algebraic; streams, automata, and state machines are coalgebraic.
+
 So the algebra/coalgebra split mirrors a distinction the series has circled before: inductive construction builds finite objects from base cases, while coinductive observation describes ongoing processes observed through time. Both are fixed points of functors, $\mu F$ and $\nu F$, the least and the greatest. And the coalgebraic shape, $\text{state}\to\text{observation plus next state}$, is exactly a dynamical system: automata, transition systems, infinite processes, and feedback loops all fit it. Category theory turns out to be the language in which recursive data and ongoing dynamics are two readings of one fixed-point idea, which is why it can sit at the seam between the logic of this essay and the living, trading systems of the next two.
 
 ### Lawvere's theorem: the bare diagonal
@@ -355,6 +359,8 @@ The skeleton it isolates is four steps:
 2. represented maps can be evaluated,
 3. evaluation can be diagonalized,
 4. diagonalization forces a fixed point.
+
+In less compressed language: if a system can name every operation on itself, then one of those named operations can be fed its own name. That self-application is the diagonal move. Lawvere's theorem says that, under the right structural assumptions, this move forces a fixed point.
 
 One informal phrasing: *if every function $A\to B$ can be represented by some element of $A$, then every map $B\to B$ has a fixed point.* Let me earn that in set-theoretic clothing, slowly, because the proof is just the diagonal argument with the decoration stripped off.
 

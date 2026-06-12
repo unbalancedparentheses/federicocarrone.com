@@ -230,6 +230,8 @@ Integrable systems are rare and special. Real systems are integrable systems plu
 
 KAM theory's answer is strange and precise: **it depends on arithmetic.** Tori whose frequencies are "sufficiently irrational" survive a small perturbation. Tori whose frequencies are close to a resonance are destroyed first. Stability is sorted not by energy or size but by how well a frequency vector can be approximated by integer relations.
 
+For this section, keep one picture in mind: a torus is a smooth track in phase space, and KAM asks whether that track survives when the system is nudged. The arithmetic enters because repeated nudges are harmless when they arrive out of phase, but dangerous when they keep arriving almost in sync.
+
 A resonance among several frequencies is the multi-dimensional version of the near-period. It occurs when
 
 $$k\cdot \omega \approx 0$$
@@ -261,6 +263,8 @@ If $k\cdot\omega$ is tiny, the correction is enormous, because we are dividing b
 If $k\cdot\omega$ is exactly zero, the correction is infinite. The perturbation is in perfect resonance with the motion and cannot be removed by any small change of coordinates at all.
 
 This is the **small-divisor problem**, and it is the same arithmetic we met on the circle, now with stakes. There, $|q\omega-p|$ being small meant a near-period. Here, $|k\cdot\omega|$ being small means a near-resonance that perturbation theory divides by. The survival of a geometric structure, an entire invariant torus in phase space, comes down to whether these denominators can be kept away from zero.
+
+The engineering analogy is resonance in a bridge or circuit. A tiny input is not dangerous by itself; it becomes dangerous when the timing lines up so the response adds instead of cancels. KAM is the high-dimensional, geometric version of that timing problem.
 
 ### The Diophantine condition
 
@@ -299,6 +303,8 @@ KAM does not say the old tori sit unchanged. It says many of them *deform* into 
 $$\text{flow}\circ K = K\circ \text{rotation}_\omega.$$
 
 Read it as: embed the torus, then flow, and you get the same result as rotating first, then embedding. The unknown $K$ is not a number, and not even a point. It is a whole geometric surface left invariant by the dynamics. KAM is the question of whether that invariant surface survives perturbation, and the answer is decided by the arithmetic of $\omega$.
+
+The takeaway is modest but important: KAM is not asking a student to memorize a theorem. It is showing that stability can depend on arithmetic. Two systems can look physically similar, but the one whose frequencies avoid near-integer relations can keep a smooth invariant torus while the resonant one breaks into islands and chaos.
 
 The ninth lesson:
 
