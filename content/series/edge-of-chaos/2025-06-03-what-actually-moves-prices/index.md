@@ -1,7 +1,7 @@
 +++
 title = "What Actually Moves Prices"
 slug = "what-actually-moves-prices"
-date = "2026-06-03"
+date = "2025-06-03"
 description = "The series has argued that markets move themselves, but there is now a clean mainstream number for that claim. Gabaix and Koijen estimate that one dollar flowing into the stock market raises aggregate market value by about five dollars. Bouchaud ties the same result to microstructure and latent liquidity. Prices are news, flows, and market inelasticity made visible."
 [taxonomies]
 keywords=["inelastic markets", "Gabaix", "Koijen", "Bouchaud", "price impact", "flows", "latent liquidity", "market microstructure", "square-root law", "endogenous markets"]

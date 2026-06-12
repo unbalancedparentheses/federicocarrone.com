@@ -1,7 +1,7 @@
 +++
 title = "Number Theory and the Arithmetic of Recurrence"
 slug = "number-theory-and-recurrence"
-date = "2026-06-11"
+date = "2025-06-11"
 description = "Once a rule repeats in time, integers appear. Recurrence, resonance, continued fractions, and KAM theory show how arithmetic decides which motions are stable and which fall apart."
 draft = false
 insert_anchor_links = "left"
@@ -16,7 +16,7 @@ header_image_caption = "Saturn and its rings, imaged by the Cassini orbiter in 2
 header_image_alt = "Saturn against black space, its pale banded disc encircled by broad rings divided by a dark gap between the bright inner ring and the outer one"
 +++
 
-The [first three essays](@/series/fixed-point-ladder/2026-06-08-fixed-points-and-attractors/index.md) were about one engine: iteration. A rule is applied again and again, and invariant objects appear. Fixed points. Attractors. Invariant sets. Invariant measures. Scaling laws. None of those systems knew anything about themselves. The logistic map does not contain its own formula. It is a rule being turned, and we watched what the turning left behind.
+The [first three essays](@/series/fixed-point-ladder/2025-06-08-fixed-points-and-attractors/index.md) were about one engine: iteration. A rule is applied again and again, and invariant objects appear. Fixed points. Attractors. Invariant sets. Invariant measures. Scaling laws. None of those systems knew anything about themselves. The logistic map does not contain its own formula. It is a rule being turned, and we watched what the turning left behind.
 
 This essay is still about that engine, but it follows it to a place that looks, at first, like a different subject entirely: number theory.
 
@@ -24,7 +24,7 @@ The reason number theory has to enter is simple once you say it out loud. **The 
 
 That is the whole content of this essay. Whether a motion is stable can come down to whether a single ratio is rational, and if it is irrational, *how* irrational it is. By the end, a frequency being "hard to approximate by fractions" will be the difference between a structure that survives a disturbance and one that disintegrates.
 
-There is also a second, deeper role for arithmetic waiting at the far end. The same integers that count returns can also be used to *encode* things: formulas, programs, proofs. When that happens, a system can begin to act on descriptions of itself, and the series changes engines. But that is the [next essay](@/series/fixed-point-ladder/2026-06-12-logic-self-reference-and-category-theory/index.md). Here, arithmetic is still the clock and the ruler of dynamics, not yet a language a system speaks about itself.
+There is also a second, deeper role for arithmetic waiting at the far end. The same integers that count returns can also be used to *encode* things: formulas, programs, proofs. When that happens, a system can begin to act on descriptions of itself, and the series changes engines. But that is the [next essay](@/series/fixed-point-ladder/2025-06-12-logic-self-reference-and-category-theory/index.md). Here, arithmetic is still the clock and the ruler of dynamics, not yet a language a system speaks about itself.
 
 ## The Minimum Vocabulary
 
@@ -198,7 +198,7 @@ And like the chaotic maps of the second essay, the Gauss map has an invariant me
 
 $$d\mu(x)=\frac{1}{\log 2}\frac{dx}{1+x}.$$
 
-This is the distribution left unchanged when you push a whole density of starting numbers through $G$ once, exactly the kind of invariant object the [power-laws essay](@/series/fixed-point-ladder/2026-06-10-power-laws-extremistan-and-non-ergodicity/index.md) introduced as a fixed point of the operator that moves distributions forward. So continued fractions tie together recurrence, chaos, invariant measures, and arithmetic in one small map. The instrument we built to study the ladder turns out to be another rung of it.
+This is the distribution left unchanged when you push a whole density of starting numbers through $G$ once, exactly the kind of invariant object the [power-laws essay](@/series/fixed-point-ladder/2025-06-10-power-laws-extremistan-and-non-ergodicity/index.md) introduced as a fixed point of the operator that moves distributions forward. So continued fractions tie together recurrence, chaos, invariant measures, and arithmetic in one small map. The instrument we built to study the ladder turns out to be another rung of it.
 
 ### Simulation: Gauss Map
 
@@ -306,7 +306,7 @@ The ninth lesson:
 
 ## The Bridge: From Non-Ergodicity to Recurrence
 
-Why does number theory belong *here*, right after the [previous essay](@/series/fixed-point-ladder/2026-06-10-power-laws-extremistan-and-non-ergodicity/index.md) on non-ergodicity, rather than as a detour?
+Why does number theory belong *here*, right after the [previous essay](@/series/fixed-point-ladder/2025-06-10-power-laws-extremistan-and-non-ergodicity/index.md) on non-ergodicity, rather than as a detour?
 
 That essay ended with a warning: an ensemble average can be the wrong object when the lived path is a single trajectory through time. The instant the single trajectory becomes the thing you care about, recurrence becomes the question. Does the path return near where it started? Does it revisit a region often enough for averages to settle? Does it miss whole regions entirely? Does a small periodic forcing keep hitting the system at nearly the same phase?
 
@@ -341,7 +341,7 @@ The first two rows are this essay, the iteration engine. The bottom two rows are
 
 That is the threshold of representational closure, and it is where iteration's invariant objects, attractors and tori, give way to a new family: Gödel sentences, halting problems, quines, the Y combinator, and recursive types. The same fixed-point question carries across, but the engine driving it is different.
 
-We have now followed the iteration engine as far as it goes, from a number pulled toward $1$ all the way to an invariant torus held together by the golden ratio. The [next essay](@/series/fixed-point-ladder/2026-06-12-logic-self-reference-and-category-theory/index.md) turns the hinge: it lets arithmetic encode syntax, and watches self-reference become the second engine that manufactures fixed points.
+We have now followed the iteration engine as far as it goes, from a number pulled toward $1$ all the way to an invariant torus held together by the golden ratio. The [next essay](@/series/fixed-point-ladder/2025-06-12-logic-self-reference-and-category-theory/index.md) turns the hinge: it lets arithmetic encode syntax, and watches self-reference become the second engine that manufactures fixed points.
 
 ## Further Reading
 

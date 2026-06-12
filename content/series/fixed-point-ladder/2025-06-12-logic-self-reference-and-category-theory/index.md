@@ -1,7 +1,7 @@
 +++
 title = "Logic, Self-Reference, and Category Theory"
 slug = "logic-self-reference-and-category-theory"
-date = "2026-06-12"
+date = "2025-06-12"
 description = "Once arithmetic can encode syntax, a system can act on descriptions of itself. That second engine produces Gödel sentences, quines, the Y combinator, recursive types, and Lawvere's fixed point theorem."
 draft = false
 insert_anchor_links = "left"
@@ -16,7 +16,7 @@ header_image_caption = "The double-helix Momo staircase in the Vatican Museums, 
 header_image_alt = "A spiral staircase coiling around itself in a tightening helix, a structure that refers back to its own form at every turn"
 +++
 
-The [previous essay](@/series/fixed-point-ladder/2026-06-11-number-theory-and-recurrence/index.md) followed the first engine, iteration, to its end. A rule applied again and again produces fixed points, attractors, invariant measures, scaling laws, and finally the invariant tori of KAM theory, held together or torn apart by the arithmetic of a single frequency. Through all of it, arithmetic stayed *outside* the system. Integers counted returns. Continued fractions measured resonance. The numbers were a ruler we held up against the motion.
+The [previous essay](@/series/fixed-point-ladder/2025-06-11-number-theory-and-recurrence/index.md) followed the first engine, iteration, to its end. A rule applied again and again produces fixed points, attractors, invariant measures, scaling laws, and finally the invariant tori of KAM theory, held together or torn apart by the arithmetic of a single frequency. Through all of it, arithmetic stayed *outside* the system. Integers counted returns. Continued fractions measured resonance. The numbers were a ruler we held up against the motion.
 
 This essay turns the hinge. It uses arithmetic the second way: not as a ruler held against the system, but as a *language the system speaks about itself.*
 
@@ -301,7 +301,7 @@ which is the equation "a list is either empty, or an element of $A$ paired with 
 
 {{ fixed_point_sim(name="recursive", caption="A finite list is built by repeatedly unfolding List(A) = 1 + A x List(A) until the empty case stops the recursion.") }}
 
-The notation $\mu F$ means "the *least* fixed point of $F$," and "least" is doing real work. It is the order-theoretic fixed-point story from the [first essay](@/series/fixed-point-ladder/2026-06-08-fixed-points-and-attractors/index.md) returning in type form. Knaster and Tarski proved that monotone maps on complete lattices have least and greatest fixed points; Kleene showed that, under the right continuity assumptions, you can *build* the least one by starting from the bottom and iterating upward. A recursive type is built the same way: start with no values, apply the constructor pattern, apply it again, and take the smallest stable solution.
+The notation $\mu F$ means "the *least* fixed point of $F$," and "least" is doing real work. It is the order-theoretic fixed-point story from the [first essay](@/series/fixed-point-ladder/2025-06-08-fixed-points-and-attractors/index.md) returning in type form. Knaster and Tarski proved that monotone maps on complete lattices have least and greatest fixed points; Kleene showed that, under the right continuity assumptions, you can *build* the least one by starting from the bottom and iterating upward. A recursive type is built the same way: start with no values, apply the constructor pattern, apply it again, and take the smallest stable solution.
 
 For lists, the upward construction is concrete and worth seeing:
 
@@ -408,7 +408,7 @@ Formal self-reference happens when a system contains a description of one of its
 | Cell | genome | cellular machinery | development and reproduction |
 | Market | model, price, strategy | traders and capital | orders changing prices |
 
-This table is the bridge from formal self-reference to the lived world. A cell is not a theorem, and a market is not a lambda term. But each contains descriptions that participate in the very dynamics they describe. That is why the [last two essays](@/series/fixed-point-ladder/2026-06-13-life-as-a-double-fixed-point/index.md) are not appendices stapled to a math survey. They are where the two engines visibly run together:
+This table is the bridge from formal self-reference to the lived world. A cell is not a theorem, and a market is not a lambda term. But each contains descriptions that participate in the very dynamics they describe. That is why the [last two essays](@/series/fixed-point-ladder/2025-06-13-life-as-a-double-fixed-point/index.md) are not appendices stapled to a math survey. They are where the two engines visibly run together:
 
 Engine A supplies the attractor structure. Bodies hold themselves inside viable states; markets move through regimes.
 

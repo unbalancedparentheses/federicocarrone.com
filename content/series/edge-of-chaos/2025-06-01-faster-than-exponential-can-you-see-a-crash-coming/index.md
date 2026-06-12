@@ -1,7 +1,7 @@
 +++
 title = "Faster Than Exponential: Can You See a Crash Coming?"
 slug = "faster-than-exponential-can-you-see-a-crash-coming"
-date = "2026-06-01"
+date = "2025-06-01"
 description = "The last essay said big cascades are built in and the trigger tells you nothing. Didier Sornette disagrees, at least about the biggest ones. He argues a bubble grows faster than exponentially toward a finite-time singularity, leaves a telltale wobble on the way up, and that this makes some crashes partly foreseeable. This is the optimistic case, and its limits."
 [taxonomies]
 keywords=["Sornette", "log-periodic power law", "bubbles", "finite-time singularity", "dragon kings", "black swans", "crash prediction", "critical points"]

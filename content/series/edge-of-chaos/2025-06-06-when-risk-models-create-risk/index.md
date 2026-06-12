@@ -1,7 +1,7 @@
 +++
 title = "When Risk Models Create Risk"
 slug = "when-risk-models-create-risk"
-date = "2026-06-06"
+date = "2025-06-06"
 description = "The last essay said the tail is too hard to measure. Jón Daníelsson goes one step further: in finance, the measurement itself changes the thing measured. When everyone uses the same risk model, the model becomes a synchronization device. The answer is a system designed to survive without everyone trusting the same number."
 [taxonomies]
 keywords=["Daníelsson", "endogenous risk", "VaR", "systemic risk", "risk models", "monoculture", "macroprudential regulation", "Taleb", "Minsky", "financial stability"]

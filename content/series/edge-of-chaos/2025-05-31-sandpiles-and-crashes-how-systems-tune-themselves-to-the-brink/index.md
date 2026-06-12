@@ -1,7 +1,7 @@
 +++
 title = "Sandpiles and Crashes: How Systems Tune Themselves to the Brink"
 slug = "sandpiles-and-crashes-how-systems-tune-themselves-to-the-brink"
-date = "2026-05-31"
+date = "2025-05-31"
 description = "The last essay left a loose end. Markets can sit near a critical edge where small shocks cascade, but critical points are usually finely tuned, so who keeps a market balanced there? The answer, found in a pile of sand, is that nobody does. Some systems walk to the brink on their own, and that is where their crashes come from."
 [taxonomies]
 keywords=["self-organized criticality", "sandpile model", "Per Bak", "power laws", "avalanches", "Bouchaud", "efficiency", "fat tails", "crashes"]

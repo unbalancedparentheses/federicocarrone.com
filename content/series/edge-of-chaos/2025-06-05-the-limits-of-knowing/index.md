@@ -1,7 +1,7 @@
 +++
 title = "The Limits of Knowing"
 slug = "the-limits-of-knowing"
-date = "2026-06-05"
+date = "2025-06-05"
 description = "Every method in this series rests on one number: how close a system sits to its edge. Nassim Taleb spent a career arguing that this is exactly the number you cannot trust. For fat-tailed systems the data needed to pin down the tail converges too slowly, and being honest about your uncertainty fattens the tail further. This is the counterpunch, and where it leaves us."
 [taxonomies]
 keywords=["Taleb", "fat tails", "preasymptotics", "errors on errors", "extreme value theory", "Embrechts", "law of large numbers", "robustness"]

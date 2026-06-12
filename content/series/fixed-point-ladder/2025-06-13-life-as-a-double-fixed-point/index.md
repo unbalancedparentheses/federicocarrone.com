@@ -1,7 +1,7 @@
 +++
 title = "Life as a Double Fixed Point"
 slug = "life-as-a-double-fixed-point"
-date = "2026-06-13"
+date = "2025-06-13"
 description = "Living systems are not fixed points in the naive sense but robust attractors and self-reproducing machines, whose encoded description takes part in their own continuation."
 draft = false
 insert_anchor_links = "left"
@@ -196,7 +196,7 @@ In real development, $x$ is high-dimensional. The coordinates are expression lev
 
 $$\text{cell fate}=\text{attractor of a regulatory system}.$$
 
-This is where the [first two essays](@/series/fixed-point-ladder/2026-06-08-fixed-points-and-attractors/index.md) return. Development uses fixed points and bifurcations, but not in the toy sense of a single number converging. It uses them in a high-dimensional, noisy, historically constrained state space.
+This is where the [first two essays](@/series/fixed-point-ladder/2025-06-08-fixed-points-and-attractors/index.md) return. Development uses fixed points and bifurcations, but not in the toy sense of a single number converging. It uses them in a high-dimensional, noisy, historically constrained state space.
 
 ## Criticality
 

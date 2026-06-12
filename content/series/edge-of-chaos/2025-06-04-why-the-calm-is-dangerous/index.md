@@ -1,7 +1,7 @@
 +++
 title = "Why the Calm Is Dangerous"
 slug = "why-the-calm-is-dangerous"
-date = "2026-06-04"
+date = "2025-06-04"
 description = "A system heading for a tipping point gives off warning signs in unexpected places. The danger rarely arrives as drama and rising volatility. It hides in the calm. Ecologists learned to read it in lakes and climate, and the same signature shows up before some market crises. This is the measurable cousin of everything in this series."
 [taxonomies]
 keywords=["critical slowing down", "early-warning signals", "tipping points", "Scheffer", "Minsky", "stability is destabilizing", "variance", "autocorrelation"]

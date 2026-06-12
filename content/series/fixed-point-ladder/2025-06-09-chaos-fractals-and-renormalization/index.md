@@ -1,7 +1,7 @@
 +++
 title = "Chaos, Fractals, and Renormalization"
 slug = "chaos-fractals-and-renormalization"
-date = "2026-06-09"
+date = "2025-06-09"
 description = "How period-doubling creates chaos, why Feigenbaum universality appears, and how fractals become fixed points of set-valued contraction maps."
 draft = false
 insert_anchor_links = "left"
@@ -16,7 +16,7 @@ header_image_caption = "The Lena River delta branching into the Laptev Sea, seen
 header_image_alt = "A satellite view of a river delta splitting into ever-smaller self-similar channels across a frozen plain"
 +++
 
-The [previous essay](@/series/fixed-point-ladder/2026-06-08-fixed-points-and-attractors/index.md) built the local picture. Repeated rules can converge to fixed points, and fixed points can organize nearby trajectories into attractors. But the real subject of this series is not only convergence. It is what happens when convergence starts to fail.
+The [previous essay](@/series/fixed-point-ladder/2025-06-08-fixed-points-and-attractors/index.md) built the local picture. Repeated rules can converge to fixed points, and fixed points can organize nearby trajectories into attractors. But the real subject of this series is not only convergence. It is what happens when convergence starts to fail.
 
 The logistic map gives the cleanest path into the failure:
 

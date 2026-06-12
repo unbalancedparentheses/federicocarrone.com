@@ -1,7 +1,7 @@
 +++
 title = "Reflexivity by the Numbers"
 slug = "reflexivity-by-the-numbers"
-date = "2026-06-02"
+date = "2025-06-02"
 description = "Everyone agrees markets react to themselves. The question is how much. A statistical tool built for earthquakes turns that vague idea into a single number: the fraction of market activity that is the market reacting to its own moves rather than to outside news. The number turns out to be close to the level where a chain reaction would run away."
 [taxonomies]
 keywords=["reflexivity", "Hawkes process", "branching ratio", "endogeneity", "Soros", "Bouchaud", "Sornette", "flash crash", "volatility clustering"]

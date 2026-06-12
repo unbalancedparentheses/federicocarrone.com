@@ -1,7 +1,7 @@
 +++
 title = "Markets as Reflexive Fixed Points"
 slug = "markets-as-reflexive-fixed-points"
-date = "2026-06-14"
+date = "2025-06-14"
 description = "Markets are more than noisy aggregators of information: beliefs about prices help determine prices, which makes reflexivity a fixed-point problem with fat tails, non-ergodicity, and hysteresis."
 draft = false
 insert_anchor_links = "left"
@@ -122,9 +122,9 @@ That is why the fixed-point equation belongs at the level of the strategy ecosys
 
 $$\text{distribution of strategies}=F(\text{distribution of strategies}).$$
 
-In equilibrium language, this is related to Nash. In Keynes' language, it is the beauty contest. In Soros' language, it is reflexivity. In the language of the [previous essay](@/series/fixed-point-ladder/2026-06-13-life-as-a-double-fixed-point/index.md), it is representational closure: the system contains models of itself that help produce itself.
+In equilibrium language, this is related to Nash. In Keynes' language, it is the beauty contest. In Soros' language, it is reflexivity. In the language of the [previous essay](@/series/fixed-point-ladder/2025-06-13-life-as-a-double-fixed-point/index.md), it is representational closure: the system contains models of itself that help produce itself.
 
-This is where the [first two essays](@/series/fixed-point-ladder/2026-06-08-fixed-points-and-attractors/index.md) pay off. A reflexive fixed point is not automatically an attractor. The logistic fixed point $x^\star=1-1/r$ keeps existing past $r=3$, but it stops attracting: nearby states orbit it instead of settling into it. The market's belief-fixed-point can behave the same way. Leverage, crowding, and the speed of feedback play the role of control parameters. Past a threshold, the fixed point can lose stability. Prices then do not converge to it. They may oscillate, trend, overshoot, or jump between regimes.
+This is where the [first two essays](@/series/fixed-point-ladder/2025-06-08-fixed-points-and-attractors/index.md) pay off. A reflexive fixed point is not automatically an attractor. The logistic fixed point $x^\star=1-1/r$ keeps existing past $r=3$, but it stops attracting: nearby states orbit it instead of settling into it. The market's belief-fixed-point can behave the same way. Leverage, crowding, and the speed of feedback play the role of control parameters. Past a threshold, the fixed point can lose stability. Prices then do not converge to it. They may oscillate, trend, overshoot, or jump between regimes.
 
 This is not a proof that every reflexive market is critical. It is a mechanism. Reflexivity supplies feedback. Leverage amplifies feedback. Liquidity constraints make feedback nonlinear. When those forces interact across many scales of capital and time, the system can produce the empirical signatures associated with criticality: clustered volatility, fat tails, drawdowns of many sizes, and sudden correlation spikes.
 

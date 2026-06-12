@@ -1,7 +1,7 @@
 +++
 title = "Power Laws, Extremistan, and Non-Ergodicity"
 slug = "power-laws-extremistan-and-non-ergodicity"
-date = "2026-06-10"
+date = "2025-06-10"
 description = "Scale invariance becomes power laws; power laws move importance to extremes; extremes make averages unstable through time."
 draft = false
 insert_anchor_links = "left"
@@ -16,7 +16,7 @@ header_image_caption = "A black blizzard rolling over Stratford, Texas, April 18
 header_image_alt = "A towering wall of dust looms over a small town's low buildings, dwarfing them as it advances across the flat plain"
 +++
 
-The [previous essay](@/series/fixed-point-ladder/2026-06-09-chaos-fractals-and-renormalization/index.md) ended with fractals: objects whose structure survives repeated zooming. This essay turns that geometric statement into a statistical one.
+The [previous essay](@/series/fixed-point-ladder/2025-06-09-chaos-fractals-and-renormalization/index.md) ended with fractals: objects whose structure survives repeated zooming. This essay turns that geometric statement into a statistical one.
 
 If an object has no characteristic length scale, then counting it often produces a power law. If a distribution has a power-law tail, then extremes stop being negligible. If extremes stop being negligible, then averages become unstable. If the process is multiplicative or has absorbing ruin states, then the average over many possible worlds can become irrelevant to the trajectory one person actually lives.
 
