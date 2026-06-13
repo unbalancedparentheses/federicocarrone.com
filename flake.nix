@@ -24,6 +24,7 @@
             pythonEnv
             jpegoptim
             oxipng
+            libwebp
           ] ++ pkgs.lib.optionals pkgs.stdenv.isLinux [
             pkgs.chromium
           ];

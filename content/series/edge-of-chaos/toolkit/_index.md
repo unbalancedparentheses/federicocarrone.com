@@ -7,11 +7,11 @@ author = "Federico Carrone"
 math = true
 +++
 
-The essays in [The Edge of Chaos](/series/edge-of-chaos/) argue the ideas. This page only records the instruments: every symbol, formula, and warning light the series uses, in the order the essays introduce them. It is meant for rereading, not for a first pass; the formulas mean little without the pictures and arguments behind them.
+The essays in [The Edge of Chaos](@/series/edge-of-chaos/_index.md) argue the ideas. This page only records the instruments: every symbol, formula, and warning light the series uses, in the order the essays introduce them. It is meant for rereading, not for a first pass; the formulas mean little without the pictures and arguments behind them.
 
 ## The mood equation
 
-From [Crashes Without a Cause](/series/edge-of-chaos/crashes-without-a-cause-markets-as-phase-transitions/).
+From [Crashes Without a Cause](@/series/edge-of-chaos/2025-05-30-crashes-without-a-cause-markets-as-phase-transitions/index.md).
 
 | Symbol | Meaning |
 |---|---|
@@ -32,7 +32,7 @@ The one dial is $\beta J$, copying measured against noise:
 
 ## The sandpile
 
-From [Sandpiles and Crashes](/series/edge-of-chaos/sandpiles-and-crashes-how-systems-tune-themselves-to-the-brink/).
+From [Sandpiles and Crashes](@/series/edge-of-chaos/2025-05-31-sandpiles-and-crashes-how-systems-tune-themselves-to-the-brink/index.md).
 
 | Symbol | Meaning |
 |---|---|
@@ -47,7 +47,7 @@ The recipe for self-organized criticality is a slow drive, a threshold, and leak
 
 ## The bubble clock
 
-From [Faster Than Exponential](/series/edge-of-chaos/faster-than-exponential-can-you-see-a-crash-coming/).
+From [Faster Than Exponential](@/series/edge-of-chaos/2025-06-01-faster-than-exponential-can-you-see-a-crash-coming/index.md).
 
 | Symbol | Meaning |
 |---|---|
@@ -57,7 +57,7 @@ The test: steady compounding is a straight line on a log scale; a bubble keeps b
 
 ## The echo meter
 
-From [Reflexivity by the Numbers](/series/edge-of-chaos/reflexivity-by-the-numbers/).
+From [Reflexivity by the Numbers](@/series/edge-of-chaos/2025-06-02-reflexivity-by-the-numbers/index.md).
 
 | Symbol | Meaning |
 |---|---|
@@ -69,7 +69,7 @@ At $n = 0.9$ one spark causes ten events; at $n = 1$ the chain never ends, criti
 
 ## The flow multiplier
 
-From [What Actually Moves Prices](/series/edge-of-chaos/what-actually-moves-prices/).
+From [What Actually Moves Prices](@/series/edge-of-chaos/2025-06-03-what-actually-moves-prices/index.md).
 
 | Quantity | Reading |
 |---|---|
@@ -80,7 +80,7 @@ Latent liquidity, hidden and adaptive rather than a resting pile, is why impact 
 
 ## The warning lights
 
-From [Why the Calm Is Dangerous](/series/edge-of-chaos/why-the-calm-is-dangerous/).
+From [Why the Calm Is Dangerous](@/series/edge-of-chaos/2025-06-04-why-the-calm-is-dangerous/index.md).
 
 | Quantity | Reading |
 |---|---|
@@ -91,7 +91,7 @@ Both rising together is critical slowing down, the fingerprint of an approaching
 
 ## The error bars
 
-From [The Limits of Knowing](/series/edge-of-chaos/the-limits-of-knowing/).
+From [The Limits of Knowing](@/series/edge-of-chaos/2025-06-05-the-limits-of-knowing/index.md).
 
 - Preasymptotics: with fat tails the running average never settles, and the worst so far underestimates the worst possible.
 - Errors on errors: honest uncertainty about a thin tail produces a fat one.
@@ -101,7 +101,7 @@ Every instrument above estimates distance to the edge, and that distance is the 
 
 ## The design rules
 
-From [When Risk Models Create Risk](/series/edge-of-chaos/when-risk-models-create-risk/).
+From [When Risk Models Create Risk](@/series/edge-of-chaos/2025-06-06-when-risk-models-create-risk/index.md).
 
 The loop: a price fall raises measured risk, rising measured risk binds limits, binding limits force sales, sales thin liquidity, and thin liquidity feeds the next fall. A shared risk model is a synchronization device. The rules that follow:
 

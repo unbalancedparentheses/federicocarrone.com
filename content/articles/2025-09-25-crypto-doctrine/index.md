@@ -26,7 +26,7 @@ Memes do not only make you laugh anymore, memes are now winning elections.
 
 These use cases will grow with time and probably new ones will be found. The world is becoming more chaotic and more divided each day. Crypto benefits from that kind of environment because it reduces the number of places where trust has to be taken on faith.
 
-One of crypto's prime advantages is that it [kills many of the middlemen and allows us to coordinate](/series/ethereum/the-missing-institution-of-the-internet/) even in the harshest environments. Trust assumptions fall because more of the system is enforced by incentives, compilers, distributed systems, and cryptography. That does not remove politics or disagreement; it just narrows the set of things people need to argue about.
+One of crypto's prime advantages is that it [kills many of the middlemen and allows us to coordinate](@/series/ethereum/2025-12-02-the-missing-institution-of-the-internet/index.md) even in the harshest environments. Trust assumptions fall because more of the system is enforced by incentives, compilers, distributed systems, and cryptography. That does not remove politics or disagreement; it just narrows the set of things people need to argue about.
 
 Most of us are internet natives. We grew up on IRC, 4chan, Reddit, Hacker News, Twitter, Bitcoin, and Ethereum, and we also have roots in unstable countries. We are the Fremen of crypto, raised in a harsh environment. We know what chaotic societies feel like from the inside, and we know what it takes to build inside them. At the same time, we are builders who like working at the frontier of engineering and scientific change.
 

@@ -20,7 +20,7 @@ A theorem prover, stripped to its engine, is a small trusted kernel, a type chec
 
 Guillermo Angeris answers this by live-coding a toy theorem-proving kernel inside Julia that illustrates how Lean works architecturally. The result is a tiny kernel that makes the trust boundary visible: if you accept the kernel, then anything built on top of it has to pass through the type checker.
 
-This is the third article in the [Theorem Proving](/series/theorem-proving/) series. The [first article](/series/theorem-proving/propositions-are-types-proofs-are-programs/) covers the Curry-Howard correspondence. The [second](/series/theorem-proving/building-a-tiny-theorem-prover-in-python/) implements a tiny prover explicitly in Python. This article embeds those same ideas inside a host language's type system.
+This is the third article in the [Theorem Proving](@/series/theorem-proving/_index.md) series. The [first article](@/series/theorem-proving/2026-03-18-curry-howard/index.md) covers the Curry-Howard correspondence. The [second](@/series/theorem-proving/2026-03-19-tiny-theorem-prover-python/index.md) implements a tiny prover explicitly in Python. This article embeds those same ideas inside a host language's type system.
 
 <!-- more -->
 
@@ -258,4 +258,4 @@ From scratch, with no macros and no dependencies, Angeris builds a working theor
 
 The construction makes visible what is usually hidden: theorem provers are not magic. They are a small trusted kernel, a type checker, and a sharp boundary between the two. Everything else, the tactics, the libraries, the tooling, is engineering built on that foundation.
 
-The [next article](/series/theorem-proving/writing-your-first-proofs-in-lean/) in this series puts that engine to work: writing real proofs in Lean, with all the automation the mini-Lean is missing.
+The [next article](@/series/theorem-proving/2026-03-19-lean-tutorial/index.md) in this series puts that engine to work: writing real proofs in Lean, with all the automation the mini-Lean is missing.

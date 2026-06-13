@@ -10,7 +10,7 @@ This page is the living language overview and design reference for Concrete.
 
 It exists for a different job than the essays in the series. The series argues for the design. This page records the language shape, constraints, and current implementation status in one place.
 
-If you want the shorter editorial introduction, read [Why Concrete Exists](/series/concrete/the-concrete-programming-language-systems-programming-for-formal-reasoning/).
+If you want the shorter editorial introduction, read [Why Concrete Exists](@/series/concrete/2025-12-26-the-concrete-programming-language-systems-programming-for-formal-reasoning/index.md).
 
 ## Status
 

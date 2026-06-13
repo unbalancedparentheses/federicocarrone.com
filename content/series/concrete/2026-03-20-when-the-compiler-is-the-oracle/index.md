@@ -14,7 +14,7 @@ header_image_alt = "Vast vaulted prison architecture rises through inky space cr
 +++
 
 > Series note: this is the most practical entry point in the Concrete series.
-> If you want the shorter manifesto first, read [Why Concrete Exists](/series/concrete/the-concrete-programming-language-systems-programming-for-formal-reasoning/). If you want the language reference behind this article, use [Concrete Spec](/series/concrete/spec/).
+> If you want the shorter manifesto first, read [Why Concrete Exists](@/series/concrete/2025-12-26-the-concrete-programming-language-systems-programming-for-formal-reasoning/index.md). If you want the language reference behind this article, use [Concrete Spec](@/series/concrete/spec/_index.md).
 
 I have been building [Concrete](https://github.com/lambdaclass/concrete) for a while now. Something happened this week that I did not plan for, and it may end up mattering more than the things I set out to build on purpose.
 

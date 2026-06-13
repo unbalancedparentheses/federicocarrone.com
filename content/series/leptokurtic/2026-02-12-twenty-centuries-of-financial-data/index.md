@@ -9,7 +9,7 @@ keywords=["forex", "exchange rates", "fat tails", "gold", "silver", "interest ra
 author = "Federico Carrone"
 pinned = false
 math = true
-header_image = "/images/paintings/loc-reading-room.webp"
+header_image = "/images/photos/loc-reading-room.webp"
 header_image_caption = "Main Reading Room of the Library of Congress, Thomas Jefferson Building. Carol M. Highsmith, c. 2007. Library of Congress (public domain)."
 header_image_alt = "The grand circular reading room of the Library of Congress with concentric desks and a domed ceiling"
 +++
@@ -89,7 +89,7 @@ All derived exchange rate data uses a consistent quoting convention: foreign cur
 
 ## What fat tails mean
 
-Before diving into the results, a brief primer on the key concepts. If you have read the companion article on [crash detection](/series/leptokurtic/detecting-crashes-with-fat-tail-statistics/), you can skip this section.
+Before diving into the results, a brief primer on the key concepts. If you have read the companion article on [crash detection](@/series/leptokurtic/2026-02-19-detecting-crashes-with-fat-tail-statistics/index.md), you can skip this section.
 
 ### Log returns
 

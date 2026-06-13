@@ -16,7 +16,7 @@ header_image_alt = "Ruins of a once-great civilization overgrown with vegetation
 
 Some systems improve the longer you stay with them. Repetition sharpens execution, experience carries forward, and judgment builds on itself.
 
-At Hermès, a leather worker trains for two years before touching a bag. One artisan makes one bag start to finish, every stitch by hand, fifteen to twenty-four hours of work per piece. This is [the opposite of speed at all costs](/series/les-circuits-longs/friction-as-luxury/). It is also one of the most successful luxury companies in the world. The constraint is part of what the customer is paying for.
+At Hermès, a leather worker trains for two years before touching a bag. One artisan makes one bag start to finish, every stitch by hand, fifteen to twenty-four hours of work per piece. This is [the opposite of speed at all costs](@/series/les-circuits-longs/2026-02-05-friction-as-luxury/index.md). It is also one of the most successful luxury companies in the world. The constraint is part of what the customer is paying for.
 
 The broader culture moves in the other direction. Cycles shorten. Signals multiply. Decision horizons shrink. A lot of institutions keep moving while quietly losing the judgment they once had. They stay busy, but they stop getting better. Copying outruns learning.
 
@@ -68,6 +68,6 @@ As acceleration intensifies, most sectors get noisier and more fragile. Coordina
 
 In 1984, GM and Toyota opened a joint factory in Fremont, California called NUMMI. Toyota sent over four hundred trainers from Japan for months of side-by-side work with American employees. Absenteeism dropped from twenty percent to two percent. Defect rates fell to the lowest in the United States.
 
-GM tried to export the lessons. A vice president told employees to "take a picture of every square inch" of NUMMI and replicate it at other plants. It failed everywhere. The visible process looked the same. The results did not. The missing piece was judgment, and [judgment does not travel well as a memo](/series/les-circuits-longs/legibility-kills-what-it-measures/). Toyota had not built a checklist. It had built a way of working.
+GM tried to export the lessons. A vice president told employees to "take a picture of every square inch" of NUMMI and replicate it at other plants. It failed everywhere. The visible process looked the same. The results did not. The missing piece was judgment, and [judgment does not travel well as a memo](@/series/les-circuits-longs/2026-03-03-legibility-kills-what-it-measures/index.md). Toyota had not built a checklist. It had built a way of working.
 
 The NUMMI lesson reaches past any specific practice. The value was never in the visible process; it lay in the judgment that accumulates when people have time to learn, when the links between domains stay intact, and when repetition actually improves the work.

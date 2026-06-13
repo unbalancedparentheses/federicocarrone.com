@@ -15,7 +15,7 @@ header_image_alt = "A luminous classical harbour at golden hour: ships at anchor
 
 **By Federico Carrone and Roberto Catalan**  
 
-The [previous article](/series/ethereum/the-missing-institution-of-the-internet/) argued that the internet left a gap in institutional infrastructure: it moved information but not ownership. Ethereum fills that gap by embedding ownership, transfer, and enforcement into shared software. Financial institutions today spend enormous resources on authorization, accounting, reconciliation, and compliance. Ethereum substitutes a portion of that apparatus with a programmable execution environment and cryptographic enforcement. This article looks at the specific economic mechanisms through which that substitution works.
+The [previous article](@/series/ethereum/2025-12-02-the-missing-institution-of-the-internet/index.md) argued that the internet left a gap in institutional infrastructure: it moved information but not ownership. Ethereum fills that gap by embedding ownership, transfer, and enforcement into shared software. Financial institutions today spend enormous resources on authorization, accounting, reconciliation, and compliance. Ethereum substitutes a portion of that apparatus with a programmable execution environment and cryptographic enforcement. This article looks at the specific economic mechanisms through which that substitution works.
 
 ## Three frictions
 

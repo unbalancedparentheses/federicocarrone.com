@@ -14,7 +14,7 @@ header_image_alt = "A Venetian courtyard with stonemasons shaping blocks of marb
 +++
 
 > This is the foundation piece for the Concrete series.
-> If you want the most practical demonstration first, start with [When the Compiler Is the Oracle](/series/concrete/when-the-compiler-is-the-oracle/). If you want the living language reference, use [Concrete Spec](/series/concrete/spec/).
+> If you want the most practical demonstration first, start with [When the Compiler Is the Oracle](@/series/concrete/2026-03-20-when-the-compiler-is-the-oracle/index.md). If you want the living language reference, use [Concrete Spec](@/series/concrete/spec/_index.md).
 
 Systems programming has a recurring problem. We want to write code close to the machine, but we also want to make strong claims about what that code does. Does it allocate? Does it touch the network? Does it leak resources? Can it be audited without tracing twenty helper functions and three layers of library convention?
 
@@ -137,14 +137,14 @@ So the right way to read this series is not "finished language announcement." It
 
 If you want the rest of the argument, read the series in roughly this order:
 
-1. [Why Concrete Exists](/series/concrete/the-concrete-programming-language-systems-programming-for-formal-reasoning/)
-2. [The Rust Effects Debate and Concrete's Case for a Smaller Language](/series/concrete/rusts-grand-vision-and-concretes-answer/)
-3. [The AI Training Data Trap for Programming Languages Has an Exit](/series/concrete/the-ai-training-data-trap-for-programming-languages-has-an-exit/)
-4. [Can I prove Concrete programs in Lean?](/series/concrete/proving-systems-code-in-lean/)
-5. [When the Compiler Is the Oracle](/series/concrete/when-the-compiler-is-the-oracle/)
-6. [What Concrete Makes Worse](/series/concrete/what-concrete-makes-worse/)
-7. [A Fact-Producing Compiler](/series/concrete/a-fact-producing-compiler/)
+1. [Why Concrete Exists](@/series/concrete/2025-12-26-the-concrete-programming-language-systems-programming-for-formal-reasoning/index.md)
+2. [The Rust Effects Debate and Concrete's Case for a Smaller Language](@/series/concrete/2026-03-09-rusts-grand-vision-and-concretes-answer/index.md)
+3. [The AI Training Data Trap for Programming Languages Has an Exit](@/series/concrete/2026-03-11-ai-wont-save-your-language-unless-you-design-for-it/index.md)
+4. [Can I prove Concrete programs in Lean?](@/series/concrete/2026-03-12-proving-systems-code-in-lean/index.md)
+5. [When the Compiler Is the Oracle](@/series/concrete/2026-03-20-when-the-compiler-is-the-oracle/index.md)
+6. [What Concrete Makes Worse](@/series/concrete/2026-03-24-what-concrete-makes-worse/index.md)
+7. [A Fact-Producing Compiler](@/series/concrete/2026-04-09-a-fact-producing-compiler/index.md)
 
-If you want the language details rather than the essay version, use [Concrete Spec](/series/concrete/spec/).
+If you want the language details rather than the essay version, use [Concrete Spec](@/series/concrete/spec/_index.md).
 
 That is the bet behind Concrete: not a more expressive systems language, but a more legible one. A language that constrains the programmer so the compiler can say more that is actually useful.

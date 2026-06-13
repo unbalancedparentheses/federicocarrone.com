@@ -15,7 +15,7 @@ header_image_alt = "Shipwrecked survivors crowded on a wooden raft strain toward
 +++
 
 > Series note: this is the tradeoffs entry in the Concrete series.
-> For the foundation, start with [Why Concrete Exists](/series/concrete/the-concrete-programming-language-systems-programming-for-formal-reasoning/). For the most practical demo, read [When the Compiler Is the Oracle](/series/concrete/when-the-compiler-is-the-oracle/).
+> For the foundation, start with [Why Concrete Exists](@/series/concrete/2025-12-26-the-concrete-programming-language-systems-programming-for-formal-reasoning/index.md). For the most practical demo, read [When the Compiler Is the Oracle](@/series/concrete/2026-03-20-when-the-compiler-is-the-oracle/index.md).
 
 The previous articles in this series argued that Concrete's design constraints are worth it. Explicit capabilities make code auditable. Linear types prevent resource leaks at compile time. No hidden behavior means the compiler can report what your program actually does. I believe all of that. But I have been writing Concrete code for long enough to know where the constraints bite, and I have not been honest enough about that in public.
 

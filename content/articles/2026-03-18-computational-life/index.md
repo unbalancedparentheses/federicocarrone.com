@@ -216,7 +216,7 @@ What would a substrate need to support behaviors beyond replication? The paper d
 
 The other things I have been writing about run in the opposite direction.
 
-In the [type systems article](/articles/type-systems/), the whole point is that humans design constraints and the compiler enforces them. Types are structure we impose on programs to prevent mistakes. In the [theorem proving series](/series/theorem-proving/), we go further: types become logical propositions, and the compiler verifies mathematical truth. Both are stories about humans carefully building formal structure and machines checking it.
+In the [type systems article](@/articles/2026-01-01-type-systems/index.md), the whole point is that humans design constraints and the compiler enforces them. Types are structure we impose on programs to prevent mistakes. In the [theorem proving series](@/series/theorem-proving/_index.md), we go further: types become logical propositions, and the compiler verifies mathematical truth. Both are stories about humans carefully building formal structure and machines checking it.
 
 This paper is the opposite. Nobody designed the self-replicators. Nobody wrote a type system or a proof checker. The structure emerged from noise through simple interaction rules. The programs in the soup have no types, no correctness properties, no formal guarantees. They just copy and mutate and compete.
 

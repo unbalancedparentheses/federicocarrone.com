@@ -14,7 +14,7 @@ header_image_caption = "<em>The Alchymist</em>, Joseph Wright of Derby, 1771"
 header_image_alt = "A kneeling figure watches in awe as a glowing substance emerges from an experiment in a dark vaulted laboratory"
 +++
 
-The [first article](/series/theorem-proving/propositions-are-types-proofs-are-programs/) in this series explained the Curry-Howard correspondence: propositions are types, proofs are programs. The [second](/series/theorem-proving/building-a-tiny-theorem-prover-in-python/) built a tiny theorem prover from scratch in Python. The [third](/series/theorem-proving/programming-a-mini-lean-in-julias-type-system/) embedded the same ideas inside Julia's type system.
+The [first article](@/series/theorem-proving/2026-03-18-curry-howard/index.md) in this series explained the Curry-Howard correspondence: propositions are types, proofs are programs. The [second](@/series/theorem-proving/2026-03-19-tiny-theorem-prover-python/index.md) built a tiny theorem prover from scratch in Python. The [third](@/series/theorem-proving/2026-03-20-mini-lean/index.md) embedded the same ideas inside Julia's type system.
 
 Now we use the real tool. This article takes the exact same theorems you proved by hand in Python and shows them in Lean 4. You will see what changes and what stays the same: the syntax shifts, the logic does not.
 

@@ -98,7 +98,7 @@ This goes deeper than shared notation. The rules that make proofs valid and the 
 
 The math statement "1 + 1 = 2" corresponds to a specific type. If you can create a value of that type by following the rules, the statement is true. If no such value can exist, the statement is false.
 
-In a proof assistant like Lean, you'd write the type as `1 + 1 = 2` directly. In the tiny prover we'll build in the [next article](/series/theorem-proving/building-a-tiny-theorem-prover-in-python/), it will look more explicit and more mechanical. The notation differs. The idea is the same: the proposition *is* the type.
+In a proof assistant like Lean, you'd write the type as `1 + 1 = 2` directly. In the tiny prover we'll build in the [next article](@/series/theorem-proving/2026-03-19-tiny-theorem-prover-python/index.md), it will look more explicit and more mechanical. The notation differs. The idea is the same: the proposition *is* the type.
 
 ### Proofs Are Values
 
@@ -158,11 +158,11 @@ Everyday programming languages expose fragments of Curry-Howard. Proof assistant
 
 ## Where to Go From Here
 
-The [next article](/series/theorem-proving/building-a-tiny-theorem-prover-in-python/) builds a tiny theorem prover from scratch in Python. You'll see the exact architecture: terms, types, a checker, and a trust boundary you can point at with one finger. After that, the [Julia article](/series/theorem-proving/programming-a-mini-lean-in-julias-type-system/) shows the same ideas embedded inside a host language's type system, where the compiler itself becomes the proof checker.
+The [next article](@/series/theorem-proving/2026-03-19-tiny-theorem-prover-python/index.md) builds a tiny theorem prover from scratch in Python. You'll see the exact architecture: terms, types, a checker, and a trust boundary you can point at with one finger. After that, the [Julia article](@/series/theorem-proving/2026-03-20-mini-lean/index.md) shows the same ideas embedded inside a host language's type system, where the compiler itself becomes the proof checker.
 
 ## Further Reading
 
-- [Fede's Guide to Type Systems](/articles/type-systems/). If you want more background on how type systems work in practice, from generics to dependent types, before diving into the proofs.
+- [Fede's Guide to Type Systems](@/articles/2026-01-01-type-systems/index.md). If you want more background on how type systems work in practice, from generics to dependent types, before diving into the proofs.
 - "Propositions as Types" by Philip Wadler. The best overview of the correspondence, its history, and why it keeps showing up. Available free online.
 - "Types and Programming Languages" by Benjamin Pierce. The standard textbook. Chapters 9-11 cover the simply typed lambda calculus; chapter 30 covers the correspondence.
 - "The Little Typer" by Friedman and Christiansen. A gentle, Socratic introduction to dependent types, where Curry-Howard becomes the central design principle.

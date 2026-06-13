@@ -14,7 +14,7 @@ header_image_caption = "<em>Interior of St Bavo's Church, Haarlem (the 'Grote Ke
 header_image_alt = "A measured perspective view of a whitewashed Gothic church interior with slender columns and a vaulted ceiling"
 +++
 
-The [first article](/series/theorem-proving/propositions-are-types-proofs-are-programs/) in this series explained the Curry-Howard correspondence: propositions are types, proofs are programs. That tells you *why* theorem proving fits so naturally with programming languages. It does not yet tell you what the machine looks like.
+The [first article](@/series/theorem-proving/2026-03-18-curry-howard/index.md) in this series explained the Curry-Howard correspondence: propositions are types, proofs are programs. That tells you *why* theorem proving fits so naturally with programming languages. It does not yet tell you what the machine looks like.
 
 A theorem prover, concretely, is smaller than most people expect. A tiny theorem prover is just:
 
@@ -385,4 +385,4 @@ That is enough to get a real notion of proof.
 
 Lean is the same architecture, pushed further and engineered better.
 
-The [next article](/series/theorem-proving/programming-a-mini-lean-in-julias-type-system/) shows the complementary perspective: instead of implementing the prover explicitly, it embeds a tiny one inside Julia's own type system. Same ideas, different lesson.
+The [next article](@/series/theorem-proving/2026-03-20-mini-lean/index.md) shows the complementary perspective: instead of implementing the prover explicitly, it embeds a tiny one inside Julia's own type system. Same ideas, different lesson.
