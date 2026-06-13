@@ -8,9 +8,9 @@ keywords=["ethereum", "economy", "crypto"]
 [extra]
 authors = ["Federico Carrone", "Roberto Catalan"]
 pinned = false
-header_image = "/images/photos/nyse-trading-floor.webp"
-header_image_caption = "Trading floor of the New York Stock Exchange. Thomas J. O'Halloran, U.S. News and World Report, 1963. Library of Congress (public domain)."
-header_image_alt = "The vast columned interior of the New York Stock Exchange trading floor crowded with desks, posts, and electronic boards"
+header_image = "/images/paintings/claude-lorrain-seaport.webp"
+header_image_caption = "<em>Seaport with the Embarkation of the Queen of Sheba</em>, Claude Lorrain, 1648. National Gallery, London, public domain, via Wikimedia Commons."
+header_image_alt = "A luminous classical harbour at golden hour: ships at anchor, figures loading rowboats from the quay, a colonnaded palace on the right and a ruined arch on the left, the low sun mirrored across the calm water."
 +++
 
 **By Federico Carrone and Roberto Catalan**  
