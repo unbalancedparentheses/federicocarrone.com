@@ -35,6 +35,14 @@ binji replied with the obvious objection, and then with something more interesti
 
 That exchange is useful because it separates the problem into two parts. Vitalik names the missing artifact: a list of trust dependencies. binji names the missing interface: something that can read that list without making every user become a security engineer. [Concrete](@/series/concrete/2025-12-26-the-concrete-programming-language-systems-programming-for-formal-reasoning/index.md), the programming language I have been writing about, sits exactly between those two needs. It does not solve the whole problem. It does build the part that should not be prose in the first place.
 
+{% toolkit(label="Key takeaways") %}
+- A trust nutrition label should be a compiler artifact, not vendor prose. Concrete already produces the math-and-code half of one as a byproduct of compiling.
+- The label has real fields: the capabilities a program uses, every trusted and unsafe boundary, and a per-obligation evidence class (proved, assumed, or trusted) down to a named trusted computing base and the axioms the proofs rest on.
+- It is verifiable, not asserted. The reports are deterministic and `concrete diff` fails closed when trust weakens between versions.
+- It deliberately stops at one half. It says nothing about which actors you trust or for how long, and the verification is partial: the backend and final binary stay trusted. The honest output is "here is what is proven, by what, and what is not."
+- For agents, that means trust should come from the kernel-checked artifact, not the agent's say-so.
+{% end %}
+
 ## The label has two halves, and people read it as one
 
 Vitalik's label is really two lists. One is the math and the code a system depends on: which proofs, which trusted components, which foreign boundaries, which permissions. The other is which actors' honest behavior it relies on, and for how long. Those are different kinds of dependency, and the most useful thing you can do with the tweet is keep them apart.
