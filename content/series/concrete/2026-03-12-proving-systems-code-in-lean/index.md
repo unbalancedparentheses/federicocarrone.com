@@ -2,7 +2,7 @@
 title = "Can I prove Concrete programs in Lean?"
 slug = "proving-systems-code-in-lean"
 date = "2026-03-12"
-description = "The original roadmap for proving Concrete programs in Lean, updated now that the project has source contracts, proof obligations, Lean-checked evidence, stale detection, and an explicit trusted base."
+description = "The original roadmap for proving Concrete programs in Lean, updated now that part of that bridge exists: source contracts, proof obligations, Lean-checked evidence, stale detection, and an explicit trusted base."
 [taxonomies]
 keywords=["concrete", "lean", "formal verification", "systems programming", "proofs"]
 [extra]
@@ -16,9 +16,9 @@ header_image_alt = "The mathematician Luca Pacioli at a table of geometric instr
 > Series note: this is the proof-roadmap entry in the Concrete series.
 > For the language overview, start with [Why Concrete Exists](/series/concrete/the-concrete-programming-language-systems-programming-for-formal-reasoning/) and [Concrete Spec](/series/concrete/spec/). For the most practical compiler-report demo, read [When the Compiler Is the Oracle](/series/concrete/when-the-compiler-is-the-oracle/).
 
-I wrote the first version of this essay when proving [Concrete](https://github.com/lambdaclass/concrete) programs in Lean was still mostly a plan. The question was: can we take a function written in Concrete, connect it to an internal representation inside the compiler, and prove properties about it using Lean's existing theorem library?
+I wrote the first version of this essay when proving [Concrete](https://github.com/lambdaclass/concrete) programs in Lean was still mostly a plan. The question was simple and a little risky: can we take a function written in Concrete, connect it to something inside the compiler, and prove a real property about it in Lean?
 
-The answer is now no longer hypothetical. Not for the whole language, and not for the final binary, but for a real subset: Concrete has source contracts, proof obligations, in-source proof links, body fingerprints, stale detection, Lean-checked examples, kernel-decision discharge through `omega` and `bv_decide`, and an audit surface that keeps all of those evidence classes separate.
+Part of that answer now exists. Not for the whole language, and not for the final binary, but for a real subset. Concrete can take a source contract, turn it into an obligation, attach a Lean-checked proof or a decision-procedure result, and tell you when that evidence no longer matches the code. The important part is not that every claim turns green. It is that the tool refuses to mix up "proved," "assumed," "trusted," and "not done yet."
 
 <!-- more -->
 
@@ -129,11 +129,11 @@ Concrete does not have Rust's ecosystem or C's installed base. I am betting that
 
 Here is where this actually stands now.
 
-What exists: the compiler as a real Lean 4 codebase; an extracted proof representation; source contracts; runtime-safety obligations; in-source `#[proof_by]` and `#[proof_fingerprint]` links; `proved_by_lean` and `proved_by_kernel_decision` evidence classes; `concrete prove`; proof-status reports; stale detection; an evidence-class corpus; and examples where Concrete functions carry Lean-checked evidence.
+What exists now is the first working version of the bridge I was imagining. A Concrete function can carry a contract. The compiler can turn that contract, or a runtime-safety concern like an array bound, into an obligation. A proof can be linked back to the source. A fingerprint ties that proof to the current body. If the body changes, the proof stops being current instead of silently remaining trusted.
 
-The examples matter. `constant_time_tag` has a source-linked value-correctness proof while keeping machine timing as a separate assumption. `hmac_sha256` carries a deeper SHA-256/HMAC refinement story. Runtime-safety examples discharge bounds, division, and overflow obligations through `omega` and `bv_decide`. Negative examples show the other side: assumptions remain assumptions, fabricated proof names are caught by `concrete prove --check`, stale proofs go stale, and vacuous contracts do not get to look like real proofs.
+The examples matter because they show the shape of the promise and the boundary at the same time. `constant_time_tag` proves value correctness, but it does not pretend to prove machine-level timing. `hmac_sha256` carries a deeper refinement story. Bounds, division, and overflow obligations can be discharged by `omega` or `bv_decide`. The negative examples are just as important: assumptions remain assumptions, fake proof names get caught by `concrete prove --check`, stale proofs go stale, and vacuous contracts do not get to dress up as real proofs.
 
-What still does not exist is just as important: no formal proof of the whole checker, no verified Core-to-SSA-to-LLVM lowering chain, no proof that the final binary implements the proof model, no whole-program compositional verification story. The proof model uses idealized semantics in places where the binary has fixed-width integers, layout, LLVM, a runtime, an operating system, and hardware. Concrete now proves real selected claims, but it does not prove the whole program correct end to end.
+What still does not exist is just as important. There is no formal proof of the whole checker. There is no verified path from Core through SSA and LLVM to the final binary. There is no whole-program verification story. The proof model is cleaner than the machine that eventually runs the code, and that gap has to stay visible. Concrete now proves real selected claims, but it does not prove the whole program correct end to end.
 
 ## Where I expect problems
 

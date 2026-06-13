@@ -177,7 +177,7 @@ The systems-language world and the crypto-trust world are circling the same obje
 
 *Published: 2026-04-09*
 
-> Concrete already reports facts about authority, allocation, recursion, loop boundedness, trust, fingerprints, runtime-safety obligations, and proof evidence. The next step is making the whole fact surface easy for agents, CI, and review tools to query.
+> Concrete already knows a lot about what a program relies on: authority, allocation, recursion, trust, safety obligations, and proof evidence. The next step is making those facts easy for agents, CI, and reviewers to use.
 
 URL: https://federicocarrone.com/series/concrete/a-fact-producing-compiler/
 
@@ -218,7 +218,7 @@ The compiler tracks capabilities (`File`, `Network`, `Alloc`, etc.) in function 
 
 For proofs, the same rule applies. A report can say whether a claim was merely reported by the compiler, enforced by a compiler check, proved in Lean (a proof assistant), or accepted because of a trusted assumption. Proof evidence is attached to the function name and body fingerprint, so changed code cannot silently keep stale proofs.
 
-All of this started as human-readable reports. The project has since moved further toward the shape this article argues for: JSON proof bundles, obligation ledgers, proof-status reports, audit surfaces, and deterministic diffing. The remaining work is to make the whole fact surface pleasant to query, so agents, CI, and review tools can all read the same checked artifact.
+All of this started as human-readable reports. Since then, the project has moved closer to the thing this article is arguing for: one artifact that review tools, CI, and agents can all read. The reports now have more proof status, more obligation tracking, more audit detail, and better drift detection. The remaining work is not to invent the facts. It is to make the whole surface pleasant to query.
 
 ## What querying looks like
 
@@ -370,13 +370,13 @@ let expensive: Vec<_> = items.iter().filter(|i| i.price > threshold).collect();
 
 The closure captures `threshold` from the enclosing scope. One line, obvious what it does.
 
-In Concrete, you cannot capture implicitly. The function you pass to `filter` can only use its arguments. If you need context, you have to restructure: pass the threshold as an additional parameter, write a specialized function, or use an explicit function pointer plus a context value. Recent callable-value work makes that last option more practical than it was when this article was first written, but it does not make the cost disappear. The context is visible, the callback's capabilities are visible, and the syntax is more deliberate than a one-line closure.
+In Concrete, you cannot capture implicitly. The function you pass to `filter` can only use its arguments. If it needs the threshold, you have to say so: pass it as another argument, write a specialized helper, or pass an explicit function pointer with an explicit context value. Recent callable-value work makes that last option much more usable than it was when this article was first written. It still does not feel like a Rust closure, and that is the point. The context is visible. The callback's capabilities are visible. The compiler can see the shape of the thing you are doing.
 
 The rationale is real. Closures are hidden captures. A closure that captures a mutable reference is implicit aliasing. A closure that captures an owned value is an implicit move. A closure that captures by clone is an implicit allocation. In Concrete, all data flow is visible: function arguments go in, return values come out. Nothing is smuggled through a captured environment.
 
 But expressiveness has a floor. Below that floor, code stops being clear and starts being bureaucratic. Simple data transformations, map/filter/reduce chains, callback patterns, event handlers, all of these are natural with closures and heavier when callback state has to be explicit. Concrete is still below the ergonomic floor for this class of problems.
 
-The direction that has survived is not "add closures back." It is bound callbacks: an explicit function pointer plus explicit context, with capabilities carried on the callback type and scoped borrows prevented from escaping. That is less pleasant than closures, but much easier to audit. It preserves the thing Concrete cares about most: no hidden data flow.
+The answer Concrete has settled on is not to sneak closures back in. It is bound callbacks: an explicit function pointer plus explicit context, with capabilities carried on the callback type and scoped borrows prevented from escaping. That is less pleasant while you are writing the code, but much easier to audit later. It preserves the thing Concrete cares about most: no hidden data flow.
 
 ## The missing ecosystem
 
@@ -457,7 +457,7 @@ The concrete capability vocabulary includes `File`, `Network`, `Clock`, `Env`, `
 
 When you see `trusted fn load_policy(path: &String) with(File, Alloc)`, you know: it does pointer work internally, it reads files and allocates, it cannot touch the network. In Rust you would see `unsafe` and have to read the body to learn any of that.
 
-**The compiler is written in Lean 4.** I chose Lean because it is a good language, and it created a structural opportunity: every Concrete program becomes Lean data during compilation. That data can feed proof tooling without crossing into a separate parser and model. Since this article was first written, the proof side has moved from internal invariants toward user-visible evidence: source contracts, `concrete prove`, proof-status reports, stale detection, and examples with Lean-checked function claims. The path is still not end-to-end binary verification, but it is no longer just architectural potential.
+**The compiler is written in Lean 4.** I chose Lean because it is a good language, and it created a structural opportunity: every Concrete program becomes Lean data during compilation. That data can feed proof tooling without crossing into a separate parser and model. The thing I hoped would happen has started to happen: you can write source contracts, turn them into proof obligations, attach Lean-checked evidence, and see when that evidence goes stale. This is still not end-to-end binary verification. It is a working bridge from ordinary systems code toward machine-checked claims about that code.
 
 **No hidden behavior.** No implicit destructors at scope exit. No exception unwinding. No operator overloading. No hidden-capture closures. No trait objects. No Deref coercions. No macro system. The code you read is the code that executes. This makes the language less convenient than Rust in many ways, and I think that is the right trade for the domain Concrete targets: firmware, security boundaries, cryptographic policy, and safety-critical components.
 
@@ -665,7 +665,7 @@ This is supply-chain security enforced by the compiler. In Rust or Go, a depende
 
 **Allocation budgets.** `with(Alloc)` is currently binary. The proposal classifies functions as NoAlloc, Bounded (allocates but provably bounded), or Unbounded. The compiler walks the call graph to classify. In safety-critical code for medical devices, avionics, or industrial control, you often need to prove that a function cannot allocate unboundedly. Today that is a manual audit. With allocation budgets, the compiler classifies it. For an agent: push functions from Unbounded to Bounded to NoAlloc, with the compiler confirming each step.
 
-**Execution cost tracking.** Structural classification of functions: does it loop? Is the loop bounded? Is it recursive? The max static call depth? Concrete is tractable for this because there is no dynamic dispatch, no hidden-capture closures, no hidden allocation, and the SSA CFG is clean. Explicit callbacks still exist, but their function type, context, and capabilities are visible to the compiler. For bounded functions, you can compute abstract instruction counts. Combined with allocation budgets: "this function runs in bounded time with bounded allocation" is a statement you can make to a safety certifier. For an agent: identify unbounded loops and try to make them bounded, with the compiler verifying the classification changed.
+**Execution cost tracking.** Ask the questions a reviewer actually cares about: does this function loop, is the loop bounded, is there recursion, how deep can the static call chain go? Concrete makes those questions more tractable because there is no dynamic dispatch, no hidden-capture closures, no hidden allocation, and the SSA CFG is clean. Explicit callbacks still exist, but the function, context, and capabilities are all visible. For bounded functions, you can compute abstract instruction counts. Combined with allocation budgets, "this function runs in bounded time with bounded allocation" becomes the kind of sentence you can take to a safety certifier. For an agent: identify unbounded loops and try to make them bounded, with the compiler verifying the classification changed.
 
 **Semantic diff and trust drift.** Today, code review means reading source diffs. You see that someone changed 200 lines across four files. You try to figure out if anything important changed about the program's behavior. You might miss that a helper function now transitively reaches the network, or that a previously pure function started allocating.
 
@@ -715,16 +715,16 @@ A language the compiler can explain, and that machines can improve, because it w
 
 *Published: 2026-03-12*
 
-> The original roadmap for proving Concrete programs in Lean, updated now that the project has source contracts, proof obligations, Lean-checked evidence, stale detection, and an explicit trusted base.
+> The original roadmap for proving Concrete programs in Lean, updated now that part of that bridge exists: source contracts, proof obligations, Lean-checked evidence, stale detection, and an explicit trusted base.
 
 URL: https://federicocarrone.com/series/concrete/proving-systems-code-in-lean/
 
 > Series note: this is the proof-roadmap entry in the Concrete series.
 > For the language overview, start with [Why Concrete Exists](/series/concrete/the-concrete-programming-language-systems-programming-for-formal-reasoning/) and [Concrete Spec](/series/concrete/spec/). For the most practical compiler-report demo, read [When the Compiler Is the Oracle](/series/concrete/when-the-compiler-is-the-oracle/).
 
-I wrote the first version of this essay when proving [Concrete](https://github.com/lambdaclass/concrete) programs in Lean was still mostly a plan. The question was: can we take a function written in Concrete, connect it to an internal representation inside the compiler, and prove properties about it using Lean's existing theorem library?
+I wrote the first version of this essay when proving [Concrete](https://github.com/lambdaclass/concrete) programs in Lean was still mostly a plan. The question was simple and a little risky: can we take a function written in Concrete, connect it to something inside the compiler, and prove a real property about it in Lean?
 
-The answer is now no longer hypothetical. Not for the whole language, and not for the final binary, but for a real subset: Concrete has source contracts, proof obligations, in-source proof links, body fingerprints, stale detection, Lean-checked examples, kernel-decision discharge through `omega` and `bv_decide`, and an audit surface that keeps all of those evidence classes separate.
+Part of that answer now exists. Not for the whole language, and not for the final binary, but for a real subset. Concrete can take a source contract, turn it into an obligation, attach a Lean-checked proof or a decision-procedure result, and tell you when that evidence no longer matches the code. The important part is not that every claim turns green. It is that the tool refuses to mix up "proved," "assumed," "trusted," and "not done yet."
 
 <!-- more -->
 
@@ -835,11 +835,11 @@ Concrete does not have Rust's ecosystem or C's installed base. I am betting that
 
 Here is where this actually stands now.
 
-What exists: the compiler as a real Lean 4 codebase; an extracted proof representation; source contracts; runtime-safety obligations; in-source `#[proof_by]` and `#[proof_fingerprint]` links; `proved_by_lean` and `proved_by_kernel_decision` evidence classes; `concrete prove`; proof-status reports; stale detection; an evidence-class corpus; and examples where Concrete functions carry Lean-checked evidence.
+What exists now is the first working version of the bridge I was imagining. A Concrete function can carry a contract. The compiler can turn that contract, or a runtime-safety concern like an array bound, into an obligation. A proof can be linked back to the source. A fingerprint ties that proof to the current body. If the body changes, the proof stops being current instead of silently remaining trusted.
 
-The examples matter. `constant_time_tag` has a source-linked value-correctness proof while keeping machine timing as a separate assumption. `hmac_sha256` carries a deeper SHA-256/HMAC refinement story. Runtime-safety examples discharge bounds, division, and overflow obligations through `omega` and `bv_decide`. Negative examples show the other side: assumptions remain assumptions, fabricated proof names are caught by `concrete prove --check`, stale proofs go stale, and vacuous contracts do not get to look like real proofs.
+The examples matter because they show the shape of the promise and the boundary at the same time. `constant_time_tag` proves value correctness, but it does not pretend to prove machine-level timing. `hmac_sha256` carries a deeper refinement story. Bounds, division, and overflow obligations can be discharged by `omega` or `bv_decide`. The negative examples are just as important: assumptions remain assumptions, fake proof names get caught by `concrete prove --check`, stale proofs go stale, and vacuous contracts do not get to dress up as real proofs.
 
-What still does not exist is just as important: no formal proof of the whole checker, no verified Core-to-SSA-to-LLVM lowering chain, no proof that the final binary implements the proof model, no whole-program compositional verification story. The proof model uses idealized semantics in places where the binary has fixed-width integers, layout, LLVM, a runtime, an operating system, and hardware. Concrete now proves real selected claims, but it does not prove the whole program correct end to end.
+What still does not exist is just as important. There is no formal proof of the whole checker. There is no verified path from Core through SSA and LLVM to the final binary. There is no whole-program verification story. The proof model is cleaner than the machine that eventually runs the code, and that gap has to stay visible. Concrete now proves real selected claims, but it does not prove the whole program correct end to end.
 
 ## Where I expect problems
 
@@ -898,7 +898,7 @@ Every design choice points in the same direction: minimize ambiguity, maximize w
 
 **Linear types.** Owned values must be consumed exactly once. The compiler rejects code that forgets to clean up a resource or uses one after it was moved. This is the kind of bug that LLMs are particularly bad at catching, because it requires tracking state across an entire function body.
 
-**One way to do things.** No closures and lambdas with hidden captures, no exceptions and result types overlapping, no five different iteration styles. Concrete has been growing explicit function-pointer and callback machinery, but the important constraint remains the same: captured state and callback capabilities have to be visible. Less surface area means fewer opportunities to pick the wrong approach.
+**One way to do things.** No closures and lambdas with hidden captures, no exceptions and result types overlapping, no five different iteration styles. Concrete has been growing explicit callbacks, but they are deliberately plain: the function, the context, and the capabilities are visible. Less surface area means fewer opportunities to pick the wrong approach.
 
 Rust is the closest existing language to this list, which is exactly why it is the right comparison. But Rust still carries a large tacit layer around the core language: implicit destructors via `Drop` that run at scope exit, no capability system, operator overloading through traits, lifetime elision rules, `Deref` coercions, macro-heavy APIs, and ecosystem conventions around async, error handling, and trait patterns. Rust reduced tacit knowledge compared to C++, but a substantial amount still lives in practice rather than in the spec. Concrete pushes further in the same direction.
 
@@ -920,7 +920,7 @@ In Concrete, the compiler catches it. Forgot to consume a linear value? Compile 
 
 The useful question is whether the generate-check-fix loop converges quickly. First attempts matter less than repair speed. Precise compiler errors help. Silent runtime failures do not.
 
-Concrete goes further. It is written in Lean 4, and the proof path is now real rather than merely aspirational: selected source contracts lower to obligations, some obligations are discharged by Lean theorems or Lean-owned decision procedures, and stale proof links are detected by fingerprints. That is not a proof of the whole compiler, and it is not end-to-end binary verification. It is the useful beginning of a proof-backed toolchain. As the volume of machine-generated code grows, tests and human review will fall further behind. If you want strong correctness guarantees at that scale, formal verification is the endgame.
+Concrete goes further. It is written in Lean 4, and the proof path is now real rather than merely aspirational. You can put a contract next to a function, turn that contract into obligations, and attach evidence to the result. Sometimes that evidence is a Lean theorem. Sometimes it is a decision procedure. Sometimes it is only an assumption or an unfinished proof, and the report says so. That is not a proof of the whole compiler, and it is not end-to-end binary verification. It is the useful beginning of a proof-backed toolchain. As the volume of machine-generated code grows, tests and human review will fall further behind. If you want strong correctness guarantees at that scale, formal verification is the endgame.
 
 ## What Follows From This
 
@@ -1167,7 +1167,7 @@ I do not think "written in Lean" is the main reason to care about Concrete. The 
 
 ## What exists today
 
-Concrete is no longer just a sketch. The compiler is a real Lean 4 codebase with a staged pipeline, a substantial test suite, an expanding standard library, source contracts, proof-status reports, an evidence-class corpus, and audit-oriented report modes.
+Concrete is no longer just a sketch. The compiler is a real Lean 4 codebase with a staged pipeline, a substantial test suite, an expanding standard library, contracts in source, proof reports, and audit-oriented report modes.
 
 What does not yet exist is just as important:
 
@@ -1175,7 +1175,7 @@ What does not yet exist is just as important:
 - no mature formatter, package manager, or LSP
 - no broad adoption story yet
 
-What has changed since this foundation piece was first written is the proof surface. Concrete now has in-source proof links, body fingerprints, `proved_by_lean` and `proved_by_kernel_decision` evidence classes, stale detection, external-solver accounting, and examples where real functions carry Lean-checked evidence. The honest claim is still not "the compiler is verified." It is stronger in a narrower way: selected claims about selected functions can now be proved, reported, diffed, and audited without collapsing everything into one badge.
+The biggest change since this foundation piece was first written is that the proof story has stopped being just a direction. Some functions now carry proof links in the source. If the function changes, the proof can go stale instead of quietly staying green. Reports distinguish a Lean-checked theorem from a compiler-enforced fact, a solver result, an assumption, or a missing proof. The honest claim is still not "the compiler is verified." It is narrower and more useful: selected claims about selected functions can now be proved, reported, diffed, and audited without pretending they are all the same kind of guarantee.
 
 So the right way to read this series is not "finished language announcement." It is "a case for a particular design direction, with some parts already working and others still being built."
 

@@ -14,9 +14,9 @@ existing_failures = "Mainstream languages usually solve this by adding more mach
 our_approach = "Concrete takes the opposite path: a smaller language with explicit capabilities, linear ownership, visible cleanup, and a compiler designed to expose semantic facts directly enough for auditing, proof, and automated improvement."
 +++
 
-Mainstream systems languages have grown enormous, but the compiler is still mostly saying one of two things — it compiles, or it does not. Allocation paths, authority, cleanup, lifetimes, trust boundaries: most of what the program actually does sits just outside what the compiler is allowed to know.
+Mainstream systems languages have grown enormous, but the compiler still mostly says one of two things: it compiles, or it does not. Allocation paths, authority, cleanup, lifetimes, trust boundaries: most of what the program actually does sits just outside what the compiler is allowed to tell you.
 
-Concrete is built the other way around. A smaller surface language. Linear types. Region-scoped borrowing. Explicit capabilities. Visible cleanup. Source contracts, proof obligations, and Lean-checked evidence. Each constraint is a place where information gets surfaced instead of buried, and the result is a compiler that can answer questions other compilers cannot.
+Concrete is built the other way around. A smaller surface language. Linear types. Region-scoped borrowing. Explicit capabilities. Visible cleanup. Source contracts and Lean-checked evidence. Each constraint is there to make something visible, so the compiler can answer questions other compilers usually leave to code review.
 
 The series is the case for that bet. Eight essays, each attacking it from a different angle:
 

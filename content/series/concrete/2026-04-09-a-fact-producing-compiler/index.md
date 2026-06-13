@@ -2,7 +2,7 @@
 title = "A Fact-Producing Compiler"
 slug = "a-fact-producing-compiler"
 date = "2026-04-09"
-description = "Concrete already reports facts about authority, allocation, recursion, loop boundedness, trust, fingerprints, runtime-safety obligations, and proof evidence. The next step is making the whole fact surface easy for agents, CI, and review tools to query."
+description = "Concrete already knows a lot about what a program relies on: authority, allocation, recursion, trust, safety obligations, and proof evidence. The next step is making those facts easy for agents, CI, and reviewers to use."
 [taxonomies]
 keywords=["concrete", "compilers", "ai", "llm", "formal-verification", "programming-languages"]
 [extra]
@@ -50,7 +50,7 @@ The compiler tracks capabilities (`File`, `Network`, `Alloc`, etc.) in function 
 
 For proofs, the same rule applies. A report can say whether a claim was merely reported by the compiler, enforced by a compiler check, proved in Lean (a proof assistant), or accepted because of a trusted assumption. Proof evidence is attached to the function name and body fingerprint, so changed code cannot silently keep stale proofs.
 
-All of this started as human-readable reports. The project has since moved further toward the shape this article argues for: JSON proof bundles, obligation ledgers, proof-status reports, audit surfaces, and deterministic diffing. The remaining work is to make the whole fact surface pleasant to query, so agents, CI, and review tools can all read the same checked artifact.
+All of this started as human-readable reports. Since then, the project has moved closer to the thing this article is arguing for: one artifact that review tools, CI, and agents can all read. The reports now have more proof status, more obligation tracking, more audit detail, and better drift detection. The remaining work is not to invent the facts. It is to make the whole surface pleasant to query.
 
 ## What querying looks like
 

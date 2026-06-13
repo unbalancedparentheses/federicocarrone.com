@@ -121,7 +121,7 @@ I do not think "written in Lean" is the main reason to care about Concrete. The 
 
 ## What exists today
 
-Concrete is no longer just a sketch. The compiler is a real Lean 4 codebase with a staged pipeline, a substantial test suite, an expanding standard library, source contracts, proof-status reports, an evidence-class corpus, and audit-oriented report modes.
+Concrete is no longer just a sketch. The compiler is a real Lean 4 codebase with a staged pipeline, a substantial test suite, an expanding standard library, contracts in source, proof reports, and audit-oriented report modes.
 
 What does not yet exist is just as important:
 
@@ -129,7 +129,7 @@ What does not yet exist is just as important:
 - no mature formatter, package manager, or LSP
 - no broad adoption story yet
 
-What has changed since this foundation piece was first written is the proof surface. Concrete now has in-source proof links, body fingerprints, `proved_by_lean` and `proved_by_kernel_decision` evidence classes, stale detection, external-solver accounting, and examples where real functions carry Lean-checked evidence. The honest claim is still not "the compiler is verified." It is stronger in a narrower way: selected claims about selected functions can now be proved, reported, diffed, and audited without collapsing everything into one badge.
+The biggest change since this foundation piece was first written is that the proof story has stopped being just a direction. Some functions now carry proof links in the source. If the function changes, the proof can go stale instead of quietly staying green. Reports distinguish a Lean-checked theorem from a compiler-enforced fact, a solver result, an assumption, or a missing proof. The honest claim is still not "the compiler is verified." It is narrower and more useful: selected claims about selected functions can now be proved, reported, diffed, and audited without pretending they are all the same kind of guarantee.
 
 So the right way to read this series is not "finished language announcement." It is "a case for a particular design direction, with some parts already working and others still being built."
 

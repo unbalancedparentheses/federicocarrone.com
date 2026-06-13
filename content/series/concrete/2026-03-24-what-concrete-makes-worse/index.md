@@ -105,13 +105,13 @@ let expensive: Vec<_> = items.iter().filter(|i| i.price > threshold).collect();
 
 The closure captures `threshold` from the enclosing scope. One line, obvious what it does.
 
-In Concrete, you cannot capture implicitly. The function you pass to `filter` can only use its arguments. If you need context, you have to restructure: pass the threshold as an additional parameter, write a specialized function, or use an explicit function pointer plus a context value. Recent callable-value work makes that last option more practical than it was when this article was first written, but it does not make the cost disappear. The context is visible, the callback's capabilities are visible, and the syntax is more deliberate than a one-line closure.
+In Concrete, you cannot capture implicitly. The function you pass to `filter` can only use its arguments. If it needs the threshold, you have to say so: pass it as another argument, write a specialized helper, or pass an explicit function pointer with an explicit context value. Recent callable-value work makes that last option much more usable than it was when this article was first written. It still does not feel like a Rust closure, and that is the point. The context is visible. The callback's capabilities are visible. The compiler can see the shape of the thing you are doing.
 
 The rationale is real. Closures are hidden captures. A closure that captures a mutable reference is implicit aliasing. A closure that captures an owned value is an implicit move. A closure that captures by clone is an implicit allocation. In Concrete, all data flow is visible: function arguments go in, return values come out. Nothing is smuggled through a captured environment.
 
 But expressiveness has a floor. Below that floor, code stops being clear and starts being bureaucratic. Simple data transformations, map/filter/reduce chains, callback patterns, event handlers, all of these are natural with closures and heavier when callback state has to be explicit. Concrete is still below the ergonomic floor for this class of problems.
 
-The direction that has survived is not "add closures back." It is bound callbacks: an explicit function pointer plus explicit context, with capabilities carried on the callback type and scoped borrows prevented from escaping. That is less pleasant than closures, but much easier to audit. It preserves the thing Concrete cares about most: no hidden data flow.
+The answer Concrete has settled on is not to sneak closures back in. It is bound callbacks: an explicit function pointer plus explicit context, with capabilities carried on the callback type and scoped borrows prevented from escaping. That is less pleasant while you are writing the code, but much easier to audit later. It preserves the thing Concrete cares about most: no hidden data flow.
 
 ## The missing ecosystem
 

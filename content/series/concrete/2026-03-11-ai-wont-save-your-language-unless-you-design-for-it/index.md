@@ -44,7 +44,7 @@ Every design choice points in the same direction: minimize ambiguity, maximize w
 
 **Linear types.** Owned values must be consumed exactly once. The compiler rejects code that forgets to clean up a resource or uses one after it was moved. This is the kind of bug that LLMs are particularly bad at catching, because it requires tracking state across an entire function body.
 
-**One way to do things.** No closures and lambdas with hidden captures, no exceptions and result types overlapping, no five different iteration styles. Concrete has been growing explicit function-pointer and callback machinery, but the important constraint remains the same: captured state and callback capabilities have to be visible. Less surface area means fewer opportunities to pick the wrong approach.
+**One way to do things.** No closures and lambdas with hidden captures, no exceptions and result types overlapping, no five different iteration styles. Concrete has been growing explicit callbacks, but they are deliberately plain: the function, the context, and the capabilities are visible. Less surface area means fewer opportunities to pick the wrong approach.
 
 Rust is the closest existing language to this list, which is exactly why it is the right comparison. But Rust still carries a large tacit layer around the core language: implicit destructors via `Drop` that run at scope exit, no capability system, operator overloading through traits, lifetime elision rules, `Deref` coercions, macro-heavy APIs, and ecosystem conventions around async, error handling, and trait patterns. Rust reduced tacit knowledge compared to C++, but a substantial amount still lives in practice rather than in the spec. Concrete pushes further in the same direction.
 
@@ -66,7 +66,7 @@ In Concrete, the compiler catches it. Forgot to consume a linear value? Compile 
 
 The useful question is whether the generate-check-fix loop converges quickly. First attempts matter less than repair speed. Precise compiler errors help. Silent runtime failures do not.
 
-Concrete goes further. It is written in Lean 4, and the proof path is now real rather than merely aspirational: selected source contracts lower to obligations, some obligations are discharged by Lean theorems or Lean-owned decision procedures, and stale proof links are detected by fingerprints. That is not a proof of the whole compiler, and it is not end-to-end binary verification. It is the useful beginning of a proof-backed toolchain. As the volume of machine-generated code grows, tests and human review will fall further behind. If you want strong correctness guarantees at that scale, formal verification is the endgame.
+Concrete goes further. It is written in Lean 4, and the proof path is now real rather than merely aspirational. You can put a contract next to a function, turn that contract into obligations, and attach evidence to the result. Sometimes that evidence is a Lean theorem. Sometimes it is a decision procedure. Sometimes it is only an assumption or an unfinished proof, and the report says so. That is not a proof of the whole compiler, and it is not end-to-end binary verification. It is the useful beginning of a proof-backed toolchain. As the volume of machine-generated code grows, tests and human review will fall further behind. If you want strong correctness guarantees at that scale, formal verification is the endgame.
 
 ## What Follows From This
 
