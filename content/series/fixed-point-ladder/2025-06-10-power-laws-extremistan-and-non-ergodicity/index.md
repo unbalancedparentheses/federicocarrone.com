@@ -219,7 +219,7 @@ There is one more principled derivation, and it is the cleanest of all: maximum 
 
 $$p(x)\propto \exp(-\beta\log x)=x^{-\beta},$$
 
-a power law, with $\beta$ the multiplier that enforces the constraint and $\beta>1$ so the density normalizes above $x_{\min}$. Fix the mean of $x$ instead and you get an exponential; fix the mean of $x^2$ and you get a Gaussian. The power law is simply what minimal commitment looks like when the natural ruler is logarithmic. It is the informational twin of the renormalization picture: scale invariance forces power laws geometrically, and a log-scale constraint forces them by entropy.
+a power law, with $\beta$ the multiplier that enforces the constraint and $\beta>1$ so the density normalizes above $x_{\min}$. Fix the mean of $x$ instead and you get an exponential; fix the mean of $x^2$ on the whole real line and you get a Gaussian. The power law is simply what minimal commitment looks like when the natural ruler is logarithmic. It is the informational twin of the renormalization picture: scale invariance forces power laws geometrically, and a log-scale constraint forces them by entropy.
 
 Log-space linearity is also why power laws are so often the statistical shadow of renormalization. If the system looks the same after coarse-graining, its observables often become eigenfunctions of a scaling operator. The exponent $\alpha$ is the eigenvalue written in statistical form.
 
@@ -323,7 +323,7 @@ For $n$ Pareto observations with tail index $\alpha$, the maximum grows like:
 
 $$n^{1/\alpha}.$$
 
-That is the whole Extremistan difference. In Mediocristan, the maximum grows logarithmically. In Extremistan, it grows as a power of sample size. More observations do not merely refine the average. They create room for a new dominant event.
+That is the whole Extremistan difference. In Mediocristan, the maximum grows like the square root of a logarithm. In Extremistan, it grows as a power of sample size. More observations do not merely refine the average. They create room for a new dominant event.
 
 This is why the sample mean can look stable for a while and then jump. It was not converging in the way your Gaussian-trained intuition expected. It was waiting for a new maximum.
 

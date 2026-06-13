@@ -3729,7 +3729,7 @@ $$\sqrt{2}=[1;2,2,2,\ldots],\qquad \varphi=[1;1,1,1,\ldots].$$
 
 The golden ratio $\varphi=(1+\sqrt 5)/2$ has the smallest possible partial quotients, all ones, forever. Since large partial quotients are what produce exceptionally good rational approximations, having all ones means the golden ratio *never* offers one. It is, in a precise and provable sense, the hardest irrational number to approximate by fractions. The poetic phrase is that it is "the most irrational number." The concrete content is that $|q\varphi-p|$ refuses to get small too quickly as $q$ grows.
 
-This is not a curiosity; it is why phyllotaxis works. A sunflower head or an aloe rosette places each new seed or leaf one fixed angle of rotation from the last. If that angle is a rational fraction of a full turn, the seeds line up into a few radial spokes and waste space. The golden angle, which is $\varphi$ expressed as a fraction of a circle, is the one rotation that *never* lets the seeds line up, so they pack with no preferred direction and no gaps. Phyllotaxis is the circle-rotation map run in a flower, choosing the most irrational rotation number for the most even packing. The same fact that makes the golden ratio fill a seed head evenly will, in a moment, make a particular orbit in the solar system the most robust one.
+This is not a curiosity; it is why phyllotaxis works. A sunflower head or an aloe rosette places each new seed or leaf one fixed angle of rotation from the last. If that angle is a rational fraction of a full turn, the seeds line up into a few radial spokes and waste space. The golden angle is a fraction $1/\varphi^2$ of a full turn, about $137.5^\circ$, equivalently the complementary turn $1/\varphi$ modulo one full rotation. It is the rotation that *never* lets the seeds line up, so they pack with no preferred direction and no gaps. Phyllotaxis is the circle-rotation map run in a flower, choosing the most irrational rotation number for the most even packing. The same fact that makes the golden ratio fill a seed head evenly will, in a moment, make a particular orbit in the solar system the most robust one.
 
 ![A conceptual plot comparing small divisors for the golden ratio and an easily approximated irrational number](/images/articles/fixed-point-small-divisors.svg)
 
@@ -4157,7 +4157,7 @@ There is one more principled derivation, and it is the cleanest of all: maximum 
 
 $$p(x)\propto \exp(-\beta\log x)=x^{-\beta},$$
 
-a power law, with $\beta$ the multiplier that enforces the constraint and $\beta>1$ so the density normalizes above $x_{\min}$. Fix the mean of $x$ instead and you get an exponential; fix the mean of $x^2$ and you get a Gaussian. The power law is simply what minimal commitment looks like when the natural ruler is logarithmic. It is the informational twin of the renormalization picture: scale invariance forces power laws geometrically, and a log-scale constraint forces them by entropy.
+a power law, with $\beta$ the multiplier that enforces the constraint and $\beta>1$ so the density normalizes above $x_{\min}$. Fix the mean of $x$ instead and you get an exponential; fix the mean of $x^2$ on the whole real line and you get a Gaussian. The power law is simply what minimal commitment looks like when the natural ruler is logarithmic. It is the informational twin of the renormalization picture: scale invariance forces power laws geometrically, and a log-scale constraint forces them by entropy.
 
 Log-space linearity is also why power laws are so often the statistical shadow of renormalization. If the system looks the same after coarse-graining, its observables often become eigenfunctions of a scaling operator. The exponent $\alpha$ is the eigenvalue written in statistical form.
 
@@ -4261,7 +4261,7 @@ For $n$ Pareto observations with tail index $\alpha$, the maximum grows like:
 
 $$n^{1/\alpha}.$$
 
-That is the whole Extremistan difference. In Mediocristan, the maximum grows logarithmically. In Extremistan, it grows as a power of sample size. More observations do not merely refine the average. They create room for a new dominant event.
+That is the whole Extremistan difference. In Mediocristan, the maximum grows like the square root of a logarithm. In Extremistan, it grows as a power of sample size. More observations do not merely refine the average. They create room for a new dominant event.
 
 This is why the sample mean can look stable for a while and then jump. It was not converging in the way your Gaussian-trained intuition expected. It was waiting for a new maximum.
 
