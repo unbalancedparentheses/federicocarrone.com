@@ -4125,7 +4125,13 @@ $$P(x)=e^C x^{-\alpha}.$$
 
 So a power law is not an arbitrary curve. It is the unique distributional shape compatible with translation invariance in log-space. Zooming becomes shifting. Self-similarity becomes linearity.
 
-That is why power laws are so often the statistical shadow of renormalization. If the system looks the same after coarse-graining, its observables often become eigenfunctions of a scaling operator. The exponent $\alpha$ is the eigenvalue written in statistical form.
+There is one more principled derivation, and it is the cleanest of all: maximum entropy. Fix only one thing about a positive quantity, its mean *logarithm* $\mathbb{E}[\log x]$. That is the natural constraint when the quantity spans many orders of magnitude, where what stays stable is the typical number of digits rather than the typical value. Among all densities on $x\ge x_{\min}$ that honor that constraint, the one assuming nothing further is the maximum-entropy density: maximize $-\int p\log p$ subject to normalization and fixed $\mathbb{E}[\log x]$. The Lagrange conditions give
+
+$$p(x)\propto \exp(-\beta\log x)=x^{-\beta},$$
+
+a power law, with $\beta$ the multiplier that enforces the constraint. Fix the mean of $x$ instead and you get an exponential; fix the mean of $x^2$ and you get a Gaussian. The power law is simply what minimal commitment looks like when the natural ruler is logarithmic. It is the informational twin of the renormalization picture: scale invariance forces power laws geometrically, and a log-scale constraint forces them by entropy.
+
+Log-space linearity is also why power laws are so often the statistical shadow of renormalization. If the system looks the same after coarse-graining, its observables often become eigenfunctions of a scaling operator. The exponent $\alpha$ is the eigenvalue written in statistical form.
 
 If that sentence feels too compressed, read it this way: when zooming out leaves the system with the same form, the quantities you measure must transform predictably under zooming. The simplest predictable transformation is multiplication by a constant. Power laws are exactly the functions that do that.
 
