@@ -18,7 +18,7 @@ Mainstream systems languages have grown enormous, but the compiler is still most
 
 Concrete is built the other way around. A smaller surface language. Linear types. Region-scoped borrowing. Explicit capabilities. Visible cleanup. A core calculus formalized and proven sound in Lean. Each constraint is a place where information gets surfaced instead of buried, and the result is a compiler that can answer questions other compilers cannot.
 
-The series is the case for that bet. Seven essays, each attacking it from a different angle:
+The series is the case for that bet. Eight essays, each attacking it from a different angle:
 
 1. [**Why Concrete exists.**](/series/concrete/the-concrete-programming-language-systems-programming-for-formal-reasoning/) What is missing from the languages we already have, and why making one smaller is the move.
 2. [**Rust's grand vision, Concrete's answer.**](/series/concrete/rusts-grand-vision-and-concretes-answer/) What the Rust effects debate gets right, and where a smaller language ends up with cleaner answers.
@@ -27,5 +27,6 @@ The series is the case for that bet. Seven essays, each attacking it from a diff
 5. [**When the compiler is the oracle.**](/series/concrete/when-the-compiler-is-the-oracle/) The most direct demonstration in the series — a compiler that answers semantic questions, not just syntactic ones.
 6. [**What Concrete makes worse.**](/series/concrete/what-concrete-makes-worse/) The honest list of trade-offs. Smaller languages cost something.
 7. [**A fact-producing compiler.**](/series/concrete/a-fact-producing-compiler/) Where this is going: compilers that emit machine-readable facts about the program, not just binaries.
+8. [**Nutrition labels for trust.**](/series/concrete/nutrition-labels-for-trust/) Vitalik Buterin wants software to ship a list of its trust dependencies; this is how a fact-producing compiler already builds the machine-and-math half of that label.
 
 If you want the thesis, start with one. If you want the bet made concrete, jump to five and circle back — the compiler-as-oracle essay is where the whole thing becomes legible at once.
