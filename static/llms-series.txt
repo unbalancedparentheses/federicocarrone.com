@@ -20,7 +20,9 @@ URL: https://federicocarrone.com/series/concrete/nutrition-labels-for-trust/
 
 The man in the painting at the top of this page is doing the oldest verification job there is. He is weighing each coin on a balance, one at a time, because the face stamped on a coin is a claim and its weight is the evidence, and a money changer who confused the two went broke. He does not trust the mint. He trusts the scale.
 
-Five hundred years later, almost all of our software asks us to trust the stamp. It ships with a name, a logo, a reassuring sentence about security, and no scale anywhere. Vitalik Buterin put the missing scale into one sentence:
+Five hundred years later, almost all of our software asks us to trust the stamp. It ships with a name, a logo, a reassuring sentence about security, and no scale anywhere. The bill for trusting the stamp comes due in supply-chain backdoors, dependencies nobody audited, and "verified" badges that turn out to have meant a marketing review, and it usually arrives late and all at once.
+
+Vitalik Buterin put the missing scale into one sentence:
 
 > In an ideal world all software and hardware would have "nutrition labels" that provide a full list of trust dependencies - what math and which actors' honest behavior (and on what time scale) the system is relying on to provide its core functionality and implied guarantees.
 >
@@ -52,7 +54,7 @@ That ledger has real fields, not slogans.
 
 **Capabilities.** Concrete tracks effects as a visible capability vocabulary: the concrete permissions `File`, `Network`, `Process`, `Console`, `Clock`, `Random`, `Env`, `Alloc`, and `Unsafe`, plus a `Std` macro that expands to the standard set and user-defined aliases that expand at parse time. A function with no annotation is pure. A function that allocates on the heap must say `with(Alloc)`. A function that touches the network must say `with(Network)`, and so must everything that transitively calls it. The label cannot under-report, because a program that uses an effect it did not declare does not compile.
 
-**Trusted boundaries.** Every place the program steps outside what the checker can guarantee is marked and locatable: `trusted fn`, `trusted impl`, `trusted extern fn`, and every `with(Unsafe)` site. You can ask the compiler to enumerate them, and it answers with a list and source spans rather than a shrug. "Does pointer tricks internally" and "can call arbitrary foreign code" are different risks, and they get different markers.
+**Trusted boundaries.** Every place the program steps outside what the checker can guarantee is marked and locatable: `trusted fn`, `trusted impl`, `trusted extern fn`, and functions or calls carrying `with(Unsafe)`. You can ask the compiler to enumerate them, and it answers with a list and source spans rather than a shrug. "Does pointer tricks internally" and "can call arbitrary foreign code" are different risks, and they get different markers.
 
 **Evidence classes.** This is the part that matters most, and it is where Concrete refuses the thing every other label does. There is no single green checkmark. Every obligation carries an evidence class that says exactly how it is justified: `proved_by_lean` for a kernel-checked theorem, `proved_by_kernel_decision` for a decision procedure, `solver_trusted` for an external solver result, `tested_by_oracle`, `assumed`, `trusted`, `stale`, `unproven`, and more. "It type-checks," "it is proven," and "we are taking the author's word for it" are different colors on the label, and they are kept different on purpose. It is the money changer's distinction restored to software: the coin you weighed, the coin you did not, and the coin you are choosing to take on faith.
 
@@ -68,11 +70,13 @@ How it gets discharged is where I want to be careful, because the honest version
 
 Make that concrete. Suppose a function reads a config file. The facts the compiler emits about it might read like this: it requires `File` and nothing else, so it cannot reach the network or allocate behind your back without the label changing; it crosses one trusted boundary, a single audited `extern fn` into the operating system's read call, named and located; its precondition that the buffer index stays in bounds is `proved_by_kernel_decision`; and its claim that the bytes parse into a valid config is `assumed`, because nobody has written that proof yet. Four facts, four different kinds of trust, none of them collapsed into a checkmark. You learn more from that than from a green "verified" badge, precisely because it shows you where the badge would have been lying.
 
-This is the precise line between formal verification and the rest of the label. Capabilities and boundaries are enforced or reported by the type system, which is strong but mechanical. A contract that reaches `proved_by_lean` is verified in the full sense: a machine checked a proof that the property holds. The label shows you which of your guarantees are which, and refuses to let the merely enforced pose as the proven.
+This is the precise line between formal verification and the rest of the label. Capabilities and boundaries are enforced or reported by the type system, which is strong but mechanical. A contract that reaches `proved_by_lean` or `proved_by_kernel_decision` is verified in the relevant sense: the toolchain checked a proof or proof-producing decision procedure for that property. The label shows you which of your guarantees are which, and refuses to let the merely enforced pose as the proven.
 
 ## The label includes itself
 
 The best part is that Concrete turns the question back on its own machinery. It enumerates its own trusted computing base: the layers you must trust for any of its proofs to mean anything. The checker and compiler. The Lean kernel. The proof-attachment and fingerprint machinery. The LLVM backend. The runtime, the operating system, the hardware. And the foreign code behind every `extern fn`. Most systems hide this list. Concrete prints it.
+
+There is a famous reason this is the only honest move. In 1984, accepting the Turing Award, Ken Thompson showed that you cannot fully trust code you did not write yourself, and that the rot reaches all the way down to the compiler: a compiler can carry a backdoor that survives even after its own source is scrubbed clean, by recognizing when it is compiling itself and quietly reinserting the trick. The lesson is not that everything is hopeless. It is that "trust me, the compiler is clean" is never a real answer. The real answer is to name, exactly, what trusting the compiler commits you to. A compiler that prints its own trusted base and the axioms its proofs stand on is Thompson's question answered out loud instead of waved away.
 
 It even prints the axioms. An axiom-inventory gate runs over every theorem and fails the build on anything undocumented. The mathematical assumptions the proofs are allowed to lean on are named: `propext`, `Classical.choice`, `Quot.sound`, and the flagged native-code trust tier for compiled certificate checking. That is the literal answer to Vitalik's "what math are you relying on," extracted automatically rather than asserted in a README.
 
@@ -96,13 +100,13 @@ But his own resolution points straight back at the kind of artifact Concrete pro
 
 Concrete's label is machine-consumable, not human prose. It is stable structured data with identifiers, source spans, dependencies, and evidence classes. An agent reads it directly. The cognitive load binji worries about is a problem for a human staring at a label, not for an agent parsing facts.
 
-And Concrete's conclusions arrive with proofs the kernel already checked. binji wants the agent to prove the logic behind its recommendation. With Concrete, the load-bearing logic was proven by the Lean kernel, independently of any agent. The agent does not have to be trusted to produce the proof. It only has to point at a proof that already exists and that it cannot forge.
+And Concrete's strongest conclusions arrive with proofs the kernel already checked, or with explicitly weaker labels when they do not. binji wants the agent to prove the logic behind its recommendation. With Concrete, the load-bearing proof evidence was checked independently of any agent. The agent does not have to be trusted to produce that evidence. It only has to point at evidence that already exists and that it cannot forge without changing the artifact.
 
 ## Trust should come from the artifact, not the agent
 
 That reframes the agentic-trust conversation, which usually assumes the agent must be the source of trust, so the agent itself must be aligned, audited, and believed. Concrete suggests the inverse. Push verification down into the artifact, and the agent's job shrinks from manufacturing trust to routing it. The agent becomes a consumer of facts it cannot fake.
 
-The division of labor comes out clean. Concrete is the verified-input layer. The agent is the personalized load-bearer. The kernel is what both ultimately rely on, and it is small, named, and checkable. Trust flows from the kernel up through the proofs to the label to the agent to the user, and every link except the human at the top is mechanical.
+The division of labor comes out clean. Concrete is the verified-input layer. The agent is the personalized load-bearer. The kernel is the proof anchor for the strongest evidence, and the remaining trusted layers are named instead of hidden. Trust flows from checked proofs and explicit assumptions into the label, then from the label to the agent and the user. The point is not that trust disappears. The point is that the trust the agent routes is grounded in artifacts it did not invent.
 
 One caution keeps this honest, and it is the same kind of caution as before. Concrete answers the input problem, trustworthy facts about an artifact. It does not answer the alignment problem, whether the agent faithfully serves the user. It makes the agent's inputs unforgeable. It does not make the agent good. Anyone who conflates the two is selling the overreach this whole approach exists to refuse.
 
