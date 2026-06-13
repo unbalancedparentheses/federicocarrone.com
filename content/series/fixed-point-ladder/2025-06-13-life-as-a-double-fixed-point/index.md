@@ -384,6 +384,13 @@ $$
 
 for reproduction. Life is where those invariants coexist: a body must remain in viable attractors while carrying an internal description that helps produce another viable body.
 
+{% toolkit(label="Takeaway") %}
+- **Space:** organism state together with its genome.
+- **Transformation:** dissipative dynamics that hold the body in viable states, plus self-reproduction.
+- **Invariant object:** a double fixed point, an attractor of the body plus a quine-like reproductive loop.
+- **Failure mode:** death, loss of canalization, runaway instability.
+{% end %}
+
 ## Further Reading
 
 1. Stuart Kauffman, [*The Origins of Order*](https://en.wikipedia.org/wiki/Stuart_Kauffman). Attractors, Boolean networks, autocatalysis, and self-organization in biology.

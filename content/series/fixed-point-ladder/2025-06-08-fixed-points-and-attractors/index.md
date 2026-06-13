@@ -510,6 +510,13 @@ $$
 
 where $A$ may be a point, a cycle, a basin, or a more complicated attractor. Parameters then change $A$. That is the doorway to the next essay: bifurcations, chaos, and fractal invariant sets.
 
+{% toolkit(label="Takeaway") %}
+- **Space:** a state space, from a single number on a line to a metric space of states.
+- **Transformation:** a rule applied again and again, $x_{n+1}=f(x_n)$.
+- **Invariant object:** a fixed point, and then the attractor or cycle that nearby orbits fall into.
+- **Failure mode:** instability, a bifurcation that breaks the fixed point, or convergence to the wrong basin.
+{% end %}
+
 ## Further Reading
 
 1. Steven Strogatz, [*Nonlinear Dynamics and Chaos*](https://www.routledge.com/Nonlinear-Dynamics-and-Chaos-With-Applications-to-Physics-Biology-Chemistry-and-Engineering/Strogatz/p/book/9780367026509). The best first book for fixed points, stability, bifurcations, and the logistic map.

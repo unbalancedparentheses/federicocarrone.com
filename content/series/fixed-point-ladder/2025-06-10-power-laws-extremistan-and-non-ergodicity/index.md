@@ -219,7 +219,7 @@ There is one more principled derivation, and it is the cleanest of all: maximum 
 
 $$p(x)\propto \exp(-\beta\log x)=x^{-\beta},$$
 
-a power law, with $\beta$ the multiplier that enforces the constraint. Fix the mean of $x$ instead and you get an exponential; fix the mean of $x^2$ and you get a Gaussian. The power law is simply what minimal commitment looks like when the natural ruler is logarithmic. It is the informational twin of the renormalization picture: scale invariance forces power laws geometrically, and a log-scale constraint forces them by entropy.
+a power law, with $\beta$ the multiplier that enforces the constraint and $\beta>1$ so the density normalizes above $x_{\min}$. Fix the mean of $x$ instead and you get an exponential; fix the mean of $x^2$ and you get a Gaussian. The power law is simply what minimal commitment looks like when the natural ruler is logarithmic. It is the informational twin of the renormalization picture: scale invariance forces power laws geometrically, and a log-scale constraint forces them by entropy.
 
 Log-space linearity is also why power laws are so often the statistical shadow of renormalization. If the system looks the same after coarse-graining, its observables often become eigenfunctions of a scaling operator. The exponent $\alpha$ is the eigenvalue written in statistical form.
 
@@ -515,6 +515,13 @@ $$
 $$
 
 The next essay asks why recurrence and self-reference force arithmetic into the story.
+
+{% toolkit(label="Takeaway") %}
+- **Space:** probability distributions, and wealth paths followed through time.
+- **Transformation:** rescaling the variable, $x\mapsto\lambda x$; and multiplication through time.
+- **Invariant object:** a scale-invariant tail, $x^{-\alpha}$; and the time-average growth rate.
+- **Failure mode:** unstable averages, ensemble mean diverging from the lived path, ruin.
+{% end %}
 
 ## Further Reading
 

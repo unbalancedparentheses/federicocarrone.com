@@ -414,6 +414,13 @@ Iteration guarantees fixed points of state: configurations the dynamics cannot m
 
 Even at the intersection, the claim is "tends toward," never "will have." The series rests on the mechanism, not the label, and that is why this essay leans on the word *reflexive* rather than *critical*.
 
+{% toolkit(label="Takeaway") %}
+- **Space:** prices together with the ecosystem of strategies trading on them.
+- **Transformation:** reflexive coarse-graining, beliefs becoming trades becoming prices becoming beliefs.
+- **Invariant object:** a critical-like or Nash-like fixed point of beliefs, strategies, and prices.
+- **Failure mode:** crashes, hysteresis, forced liquidation, ruin.
+{% end %}
+
 ## References And Further Reading
 
 This series is a guided synthesis, not a replacement for the original sources. The references below are the places I would send someone who wants to make each rung precise.

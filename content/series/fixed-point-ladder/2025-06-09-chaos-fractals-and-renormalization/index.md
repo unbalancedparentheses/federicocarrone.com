@@ -444,6 +444,13 @@ $$
 
 The point has moved up one level. The next essay moves it up again: from invariant sets to invariant scaling laws and probability tails.
 
+{% toolkit(label="Takeaway") %}
+- **Space:** a space of states, and one level up, a space of maps.
+- **Transformation:** stretch-and-fold dynamics on states; renormalization on maps.
+- **Invariant object:** a fractal strange attractor; and a renormalization fixed-point function, $\mathcal{R}(g)=g$.
+- **Failure mode:** sensitive dependence on initial conditions and the prediction horizon it imposes.
+{% end %}
+
 ## Further Reading
 
 1. Mitchell Feigenbaum, [*Quantitative universality for a class of nonlinear transformations*](https://doi.org/10.1007/BF01020332) (1978). The period-doubling universality paper.

@@ -349,6 +349,13 @@ That is the threshold of representational closure, and it is where iteration's i
 
 We have now followed the iteration engine as far as it goes, from a number pulled toward $1$ all the way to an invariant torus held together by the golden ratio. The [next essay](@/series/fixed-point-ladder/2025-06-12-logic-self-reference-and-category-theory/index.md) turns the hinge: it lets arithmetic encode syntax, and watches self-reference become the second engine that manufactures fixed points.
 
+{% toolkit(label="Takeaway") %}
+- **Space:** the invariant tori of phase space, the multi-clock version of a circle.
+- **Transformation:** a perturbed Hamiltonian flow, an integrable system plus a small tug.
+- **Invariant object:** the quasi-periodic tori whose frequencies are sufficiently irrational to survive.
+- **Failure mode:** resonance and small denominators, which tear the near-rational tori apart.
+{% end %}
+
 ## Further Reading
 
 For number theory inside dynamics:

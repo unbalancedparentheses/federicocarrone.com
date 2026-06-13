@@ -426,6 +426,13 @@ Engine B supplies the representational loop. Genomes help build the organisms th
 
 The final two essays apply this skeleton to the two self-referential systems we actually live inside: biology and markets.
 
+{% toolkit(label="Takeaway") %}
+- **Space:** syntax encoded as numbers, and categories of types or representable maps.
+- **Transformation:** diagonal self-application, a functor $F$, or Lawvere's abstract diagonal.
+- **Invariant object:** a self-referential sentence or program, a recursive type $\mu F$ or $\nu F$, a forced fixed point.
+- **Failure mode:** incompleteness, undecidability, paradox, nontermination.
+{% end %}
+
 ## Further Reading
 
 For logic, computation, and self-reference:
