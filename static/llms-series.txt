@@ -2395,6 +2395,8 @@ To make this concrete, use the simplest linearized form:
 
 The coefficient $c$ says beliefs move prices. The coefficient $d$ says prices update beliefs. Reflexivity is the product $cd$. If $cd$ is small, the loop damps. If $cd$ is large, the loop amplifies. The eigenvalues of the matrix tell you which regime you are in.
 
+This is also where two famous worldviews turn out to be the same equation read at different values. Reflexivity has a sign. When the loop is self-correcting, a belief that pushes the price too high invites the trades that pull it back, the eigenvalues sit inside the unit circle, and prices track fundamentals: that is the efficient-market picture. When the loop is self-reinforcing, a belief that pushes the price up invites trades that validate the belief and push it further, an eigenvalue crosses the unit circle, and you get bubbles and crashes: that is Soros's reflexivity. They are not rival theories of how markets work. They are the same two-variable map at $|cd|<1$ and $|cd|>1$, the [stability threshold](@/series/fixed-point-ladder/2025-06-08-fixed-points-and-attractors/index.md) from the first essay, now deciding whether a market self-corrects or runs away. The disagreement is empirical, about which regime a given market is in and when, not about the mathematics.
+
 This is the same mathematics as a two-dimensional feedback controller. Finance adds a nasty feature: the coefficients themselves change during stress. Liquidity $Q_t$ falls, leverage constraints bind, and volatility estimates rise. So the matrix that looked stable in calm conditions can become unstable exactly when it matters.
 
 ### Simulation: Reflexive Feedback
@@ -2872,6 +2874,8 @@ This is non-ergodicity in evolutionary form.
 The ensemble of possible organisms is enormous. Most architectures do not survive long enough to be sampled through time. The time average over surviving lineages is not the ensemble average over all conceivable biological machines. Selection is not merely optimizing an objective function; it is deleting trajectories that hit the absorbing barrier.
 
 That is why biological stability should not be read as proof of design in the narrow engineering sense. It is often survivorship made visible.
+
+This is the [Kelly criterion](@/series/fixed-point-ladder/2025-06-10-power-laws-extremistan-and-non-ergodicity/index.md) wearing a lab coat. A lineage in a fluctuating environment grows, over generations, not at its average fitness but at the *geometric mean* of fitness across environments, which is the same $\mathbb{E}[\log\,\cdot]$ object the ergodicity essay derived for a gambler avoiding ruin. So evolution favors bet-hedging: a genotype that lowers its arithmetic-mean fitness to raise its geometric mean, spreading germination across years or diversifying offspring, can displace a competitor that is better on average but occasionally crashes to zero. The gambler optimizing long-run wealth and the lineage optimizing long-run survival are solving the identical log-optimal problem. Non-ergodicity is not a quirk of finance; it is the mathematics of any system that has to keep multiplying through time without hitting zero.
 
 There is a useful linear-algebra summary. Near a viable state $x^\star$, approximate the biological dynamics by its Jacobian:
 
@@ -3871,6 +3875,8 @@ so the angles turn at frequencies $\omega$ and the actions $I$ stay fixed, pinni
 $$H(I,\theta)=H_0(I)+\epsilon H_1(I,\theta).$$
 
 Removing it order by order produces exactly the small-divisor denominators $k\cdot\omega$ described above. Where those denominators stay large, the expansion converges and the torus survives, slightly bent. Where they vanish, the expansion breaks and the torus is destroyed.
+
+There is a principle here that reaches well past celestial mechanics: what survives a disturbance is what stays *out of phase* with it. Resonance, things lining up, is the road to catastrophe; irrationality, refusing to line up, is the road to robustness. The same move recurs wherever a system has to survive repeated shocks. A sunflower avoids wasted spokes by giving every seed an irrational turn. A portfolio survives a crash by holding positions that do not all move together. A financial system survives a shock when its institutions run *different* risk models, and detonates when they run the same one and deleverage in unison, the [monoculture failure](@/series/edge-of-chaos/2025-06-06-when-risk-models-create-risk/index.md) that closes the companion series. Diversification, biodiversity, and a surviving KAM torus are one defense seen in three places: stay off-resonance, and a shock that would align and amplify instead arrives scattered and averages away.
 
 ### KAM as a fixed-point statement
 

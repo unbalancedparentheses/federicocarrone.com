@@ -153,6 +153,8 @@ To make this concrete, use the simplest linearized form:
 
 The coefficient $c$ says beliefs move prices. The coefficient $d$ says prices update beliefs. Reflexivity is the product $cd$. If $cd$ is small, the loop damps. If $cd$ is large, the loop amplifies. The eigenvalues of the matrix tell you which regime you are in.
 
+This is also where two famous worldviews turn out to be the same equation read at different values. Reflexivity has a sign. When the loop is self-correcting, a belief that pushes the price too high invites the trades that pull it back, the eigenvalues sit inside the unit circle, and prices track fundamentals: that is the efficient-market picture. When the loop is self-reinforcing, a belief that pushes the price up invites trades that validate the belief and push it further, an eigenvalue crosses the unit circle, and you get bubbles and crashes: that is Soros's reflexivity. They are not rival theories of how markets work. They are the same two-variable map at $|cd|<1$ and $|cd|>1$, the [stability threshold](@/series/fixed-point-ladder/2025-06-08-fixed-points-and-attractors/index.md) from the first essay, now deciding whether a market self-corrects or runs away. The disagreement is empirical, about which regime a given market is in and when, not about the mathematics.
+
 This is the same mathematics as a two-dimensional feedback controller. Finance adds a nasty feature: the coefficients themselves change during stress. Liquidity $Q_t$ falls, leverage constraints bind, and volatility estimates rise. So the matrix that looked stable in calm conditions can become unstable exactly when it matters.
 
 ### Simulation: Reflexive Feedback

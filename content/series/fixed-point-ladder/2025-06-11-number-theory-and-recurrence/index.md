@@ -294,6 +294,8 @@ $$H(I,\theta)=H_0(I)+\epsilon H_1(I,\theta).$$
 
 Removing it order by order produces exactly the small-divisor denominators $k\cdot\omega$ described above. Where those denominators stay large, the expansion converges and the torus survives, slightly bent. Where they vanish, the expansion breaks and the torus is destroyed.
 
+There is a principle here that reaches well past celestial mechanics: what survives a disturbance is what stays *out of phase* with it. Resonance, things lining up, is the road to catastrophe; irrationality, refusing to line up, is the road to robustness. The same move recurs wherever a system has to survive repeated shocks. A sunflower avoids wasted spokes by giving every seed an irrational turn. A portfolio survives a crash by holding positions that do not all move together. A financial system survives a shock when its institutions run *different* risk models, and detonates when they run the same one and deleverage in unison, the [monoculture failure](@/series/edge-of-chaos/2025-06-06-when-risk-models-create-risk/index.md) that closes the companion series. Diversification, biodiversity, and a surviving KAM torus are one defense seen in three places: stay off-resonance, and a shock that would align and amplify instead arrives scattered and averages away.
+
 ### KAM as a fixed-point statement
 
 This connects back to the spine of the series; it is another fixed-point story wearing unfamiliar clothes.
