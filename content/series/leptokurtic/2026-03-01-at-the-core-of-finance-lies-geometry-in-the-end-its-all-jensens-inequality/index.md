@@ -306,7 +306,7 @@ The SPY put strategy works, but it may not be optimal. The same Jensen-Kelly log
 - **Credit:** IG bonds earn spread, but credit events cluster. CDS protection is convex: IG CDX spreads moved from roughly 50bps to the mid-200s in 2008, while HY CDX moved from the low hundreds toward the 1,500–1,600bps region. The barbell is earn IG spread, buy HY CDS protection.
 - **Commodities:** Oil grinds in a narrow range, then spikes above $140 or crashes into the $30s. Deep OTM strangles capture both tails, though supply shocks make crude a noisier hedge than the others.
 
-The Universa insight is to scan across these markets for wherever tail convexity is cheapest *right now*. Sometimes that is equity vol, sometimes credit, sometimes rates. The [previous article](@/series/leptokurtic/2026-02-26-the-tail-hedge-debate-spitznagel-is-right/index.md) develops each market in more detail, with specific trade structures, counterexamples, and implementation notes.
+The Universa insight is to scan across these markets for wherever tail convexity is cheapest *right now*. Sometimes that is equity vol, sometimes credit, sometimes rates. The [previous article](@/series/leptokurtic/2026-02-26-the-tail-hedge-debate-spitznagel-is-right/index.md#future-work-beyond-equities) develops each market in more detail, with specific trade structures, counterexamples, and implementation notes.
 
 ## XI. How This Fits the Series
 
