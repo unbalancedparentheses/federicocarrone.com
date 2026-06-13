@@ -2,7 +2,7 @@
 title = "Can I prove Concrete programs in Lean?"
 slug = "proving-systems-code-in-lean"
 date = "2026-03-12"
-description = "I want to prove Concrete programs in Lean. The compiler already produces native Lean data as its IR, and the language is small enough that formalization might actually be tractable."
+description = "The original roadmap for proving Concrete programs in Lean, updated now that the project has source contracts, proof obligations, Lean-checked evidence, stale detection, and an explicit trusted base."
 [taxonomies]
 keywords=["concrete", "lean", "formal verification", "systems programming", "proofs"]
 [extra]
@@ -16,7 +16,9 @@ header_image_alt = "The mathematician Luca Pacioli at a table of geometric instr
 > Series note: this is the proof-roadmap entry in the Concrete series.
 > For the language overview, start with [Why Concrete Exists](/series/concrete/the-concrete-programming-language-systems-programming-for-formal-reasoning/) and [Concrete Spec](/series/concrete/spec/). For the most practical compiler-report demo, read [When the Compiler Is the Oracle](/series/concrete/when-the-compiler-is-the-oracle/).
 
-I have been thinking about what it would take to prove [Concrete](https://github.com/lambdaclass/concrete) programs in Lean. Not the compiler itself, but actual user programs: take a function written in Concrete, connect it to its Core IR representation inside the compiler, and prove properties about it using Lean's existing theorem library.
+I wrote the first version of this essay when proving [Concrete](https://github.com/lambdaclass/concrete) programs in Lean was still mostly a plan. The question was: can we take a function written in Concrete, connect it to an internal representation inside the compiler, and prove properties about it using Lean's existing theorem library?
+
+The answer is now no longer hypothetical. Not for the whole language, and not for the final binary, but for a real subset: Concrete has source contracts, proof obligations, in-source proof links, body fingerprints, stale detection, Lean-checked examples, kernel-decision discharge through `omega` and `bv_decide`, and an audit surface that keeps all of those evidence classes separate.
 
 <!-- more -->
 
@@ -59,7 +61,7 @@ Parse → Resolve → Check → Elaborate → CoreCheck → Mono → Lower → S
 
 Core is the semantic authority. Everything before it is surface convenience; everything after it is lowering toward machine code. When I started thinking about where a proof boundary would go, Core was the obvious answer. It was already there.
 
-## The idea
+## The original idea
 
 Here is what I want to do. Take a Concrete function, say one that reverses a list:
 
@@ -75,9 +77,9 @@ fn reverse<T>(xs: List<T>) -> List<T> {
 
 The compiler already elaborates this into a `CExpr` value in Lean. I want to connect that `CExpr` to Lean's existing list library and prove something about it, like that it preserves length.
 
-To get there I need three pieces that do not exist yet.
+When I wrote this, I thought I needed three pieces that did not exist yet.
 
-**Piece 1: formal evaluation semantics for Core.** A Lean definition that says what Core expressions mean:
+**Piece 1: formal evaluation semantics for the proof representation.** A Lean definition that says what extracted expressions mean:
 
 ```
 -- Sketch, not real code yet
@@ -89,7 +91,7 @@ inductive Eval : Env → CExpr → Value → Prop where
   -- ...
 ```
 
-**Piece 2: a connection between Core and Lean mathematics.** I need to show that "this Core term, when evaluated" means the same thing as "this Lean function over Lean lists." This is the hardest part, because you are connecting running code to the math you actually care about.
+**Piece 2: a connection between extracted code and Lean mathematics.** I need to show that "this extracted term, when evaluated" means the same thing as "this Lean function over Lean lists." This is the hardest part, because you are connecting running code to the math you actually care about.
 
 **Piece 3: the proof itself.** Once the first two pieces exist, I can state and prove:
 
@@ -101,7 +103,7 @@ theorem reverse_length (xs : List α) :
   -- of the Concrete function's Core representation
 ```
 
-But here is why I keep thinking about this. Lean already has thousands of lemmas about lists, natural numbers, ordering, algebraic structures. I would not be rebuilding any of that. I would be reusing it on code that compiles down to native machine instructions with explicit ownership, no GC, no runtime. The connection layer is real work to build, but it is work you pay for once and reuse across every function you verify.
+That basic shape survived, but the implementation became more honest. The proof boundary is not "the whole compiler is now a theorem." It is an extracted proof representation, a source-linked theorem, a fingerprint that ties the theorem to the current body, and an evidence class that says exactly what was proved and what remains trusted.
 
 ## Why I think Concrete's design makes this feasible
 
@@ -113,7 +115,7 @@ Capabilities make effects visible in the type system. If a function has no capab
 
 The trust boundaries double as proof boundaries. Safe code is compiler-checked. `trusted` code hides pointer-level implementation behind a safe API. `Unsafe` covers foreign calls and raw system access. The language already marks where each one is, so I do not have to figure out where trust enters the picture.
 
-No operator overloading, no implicit conversions, no closures, no exceptions, no trait objects, no Deref coercions. I originally left these out because I think they make code harder to read and audit. It turns out they also make formalization harder. Not having them keeps Core small.
+No operator overloading, no implicit conversions, no closures with hidden captures, no exceptions, no trait objects, no Deref coercions. I originally left these out because I think they make code harder to read and audit. It turns out they also make formalization harder. Not having them keeps the proof surface small.
 
 ## How I compare this to other projects
 
@@ -123,21 +125,15 @@ What I want is something different: write real low-level code in Concrete, with 
 
 Concrete does not have Rust's ecosystem or C's installed base. I am betting that a small, explicit language can make the proof part cheap enough to be worth it anyway.
 
-## What exists and what I still need to build
+## What changed since the roadmap
 
-Here is where this actually stands.
+Here is where this actually stands now.
 
-What exists: the compiler (~14,300 lines of Lean 4), Core IR as Lean inductive types, explicit pipeline boundaries, CoreCheck validating semantic invariants, ~490 test programs, real compiled programs, and audit reports for capabilities, unsafe boundaries, allocation, and layout.
+What exists: the compiler as a real Lean 4 codebase; an extracted proof representation; source contracts; runtime-safety obligations; in-source `#[proof_by]` and `#[proof_fingerprint]` links; `proved_by_lean` and `proved_by_kernel_decision` evidence classes; `concrete prove`; proof-status reports; stale detection; an evidence-class corpus; and examples where Concrete functions carry Lean-checked evidence.
 
-What does not exist: formal evaluation semantics for Core, a typing judgment as a Lean proposition, or any actual proof about any Concrete program. The pieces are lined up but nobody has written a proof yet.
+The examples matter. `constant_time_tag` has a source-linked value-correctness proof while keeping machine timing as a separate assumption. `hmac_sha256` carries a deeper SHA-256/HMAC refinement story. Runtime-safety examples discharge bounds, division, and overflow obligations through `omega` and `bv_decide`. Negative examples show the other side: assumptions remain assumptions, fabricated proof names are caught by `concrete prove --check`, stale proofs go stale, and vacuous contracts do not get to look like real proofs.
 
-I have a rough order in mind.
-
-First, formalize a pure Core fragment: integer and boolean literals, binary operations, let bindings, function calls, pattern matching. Maybe 15 constructors. Small enough to formalize in weeks, not months.
-
-Then, one proof of one function. I want to take something trivial, like summing a list, and push it through the full pipeline: Concrete source to Core to Lean proof. The proof itself does not matter. What matters is whether the pipeline actually works end to end.
-
-After that, grow the provable fragment: structs, enums, borrows, loops. Last, prove that the compiler passes preserve meaning, from elaboration through lowering to SSA. That depends on everything else being solid first.
+What still does not exist is just as important: no formal proof of the whole checker, no verified Core-to-SSA-to-LLVM lowering chain, no proof that the final binary implements the proof model, no whole-program compositional verification story. The proof model uses idealized semantics in places where the binary has fixed-width integers, layout, LLVM, a runtime, an operating system, and hardware. Concrete now proves real selected claims, but it does not prove the whole program correct end to end.
 
 ## Where I expect problems
 
@@ -149,8 +145,8 @@ Mutable heap code is where things start getting expensive again. Separation logi
 
 Concurrency is last. Real concurrency proofs need explicit models of scheduling, memory ordering, and synchronization, and I do not want to formalize any of that before the simpler cases work well. Concrete defers concurrency to later phases of the language for this reason.
 
-There is another problem I have not mentioned yet: even after formal evaluation semantics are defined for Core, those semantics could diverge from what the compiler's lowering passes actually do. But this is a single boundary inside a single codebase, not two separate tools that have to agree on what C or Rust means. Closing that gap (proving lowering preserves semantics) is itself a well-defined proof target for later.
+There is another problem I have not mentioned yet: even after a proof representation has clean evaluation semantics, those semantics can still diverge from what the compiler's lowering passes actually do. But this is a single boundary inside a single codebase, not two separate tools that have to agree on what C or Rust means. Closing that gap, proving lowering preserves semantics, is still a well-defined proof target for later.
 
 ## What comes next
 
-None of this has been proved yet. The compiler exists, the IR exists, the pipeline exists. The proofs do not. One real proof of one real function will tell me whether this actually works. That is what I am working on next.
+The next step is no longer "one proof of one real function." That happened. The next step is scale and honesty: grow the provable subset, keep evidence classes separate, make proof authoring less painful, tighten the soundness connection between extracted proof terms and the compiler pipeline, and keep the trusted computing base visible enough that nobody mistakes a local proof for a universal guarantee.

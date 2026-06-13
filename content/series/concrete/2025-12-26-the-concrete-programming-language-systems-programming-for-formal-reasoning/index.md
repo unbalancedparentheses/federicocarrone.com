@@ -103,7 +103,7 @@ Concrete is not a convenience-first language.
 It is worse than Rust or Zig at many pleasant things:
 
 - resource-heavy code is more verbose because cleanup is explicit
-- higher-order composition is weaker because there are no closures
+- higher-order composition is more explicit because there are no closures with hidden captures
 - the ecosystem is early
 - the tooling stack is still immature compared with established languages
 
@@ -121,13 +121,15 @@ I do not think "written in Lean" is the main reason to care about Concrete. The 
 
 ## What exists today
 
-Concrete is no longer just a sketch. The compiler is a real Lean 4 codebase with a staged pipeline, a substantial test suite, an expanding standard library, and audit-oriented report modes.
+Concrete is no longer just a sketch. The compiler is a real Lean 4 codebase with a staged pipeline, a substantial test suite, an expanding standard library, source contracts, proof-status reports, an evidence-class corpus, and audit-oriented report modes.
 
 What does not yet exist is just as important:
 
 - no fully verified end-to-end kernel connected to the implemented compiler
 - no mature formatter, package manager, or LSP
 - no broad adoption story yet
+
+What has changed since this foundation piece was first written is the proof surface. Concrete now has in-source proof links, body fingerprints, `proved_by_lean` and `proved_by_kernel_decision` evidence classes, stale detection, external-solver accounting, and examples where real functions carry Lean-checked evidence. The honest claim is still not "the compiler is verified." It is stronger in a narrower way: selected claims about selected functions can now be proved, reported, diffed, and audited without collapsing everything into one badge.
 
 So the right way to read this series is not "finished language announcement." It is "a case for a particular design direction, with some parts already working and others still being built."
 

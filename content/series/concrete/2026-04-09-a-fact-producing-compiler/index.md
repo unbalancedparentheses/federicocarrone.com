@@ -2,7 +2,7 @@
 title = "A Fact-Producing Compiler"
 slug = "a-fact-producing-compiler"
 date = "2026-04-09"
-description = "Concrete already reports facts about authority, allocation, recursion, loop boundedness, trust, fingerprints, and proof evidence. The next step is making those facts queryable."
+description = "Concrete already reports facts about authority, allocation, recursion, loop boundedness, trust, fingerprints, runtime-safety obligations, and proof evidence. The next step is making the whole fact surface easy for agents, CI, and review tools to query."
 [taxonomies]
 keywords=["concrete", "compilers", "ai", "llm", "formal-verification", "programming-languages"]
 [extra]
@@ -50,7 +50,7 @@ The compiler tracks capabilities (`File`, `Network`, `Alloc`, etc.) in function 
 
 For proofs, the same rule applies. A report can say whether a claim was merely reported by the compiler, enforced by a compiler check, proved in Lean (a proof assistant), or accepted because of a trusted assumption. Proof evidence is attached to the function name and body fingerprint, so changed code cannot silently keep stale proofs.
 
-All of this is available today as human-readable reports. The next step is to make these facts machine-queryable so that agents, CI, and review tools can use them directly.
+All of this started as human-readable reports. The project has since moved further toward the shape this article argues for: JSON proof bundles, obligation ledgers, proof-status reports, audit surfaces, and deterministic diffing. The remaining work is to make the whole fact surface pleasant to query, so agents, CI, and review tools can all read the same checked artifact.
 
 ## What querying looks like
 
@@ -89,7 +89,7 @@ The model can explain the result. The compiler should supply it.
 
 ## What we are making queryable
 
-First, we should expose the facts Concrete is already built around: which functions can allocate, read files, touch the network, call unsafe code, or cross FFI; why each authority is required; which functions recurse or enter call cycles; which loops are bounded; which proof claims are current, proved, enforced, reported, or trusted.
+First, we should expose the facts Concrete is already built around: which functions can allocate, read files, touch the network, call unsafe code, or cross FFI; why each authority is required; which functions recurse or enter call cycles; which loops are bounded; which runtime-safety obligations exist; which proof claims are current, proved, stale, missing, assumed, enforced, reported, or trusted.
 
 Then it should answer the questions people ask in review. Did this dependency add a path to `File`, `Network`, or `Env`? Did this module become less predictable? Did a proof go stale? Did a trusted boundary move? Did authority widen between yesterday's build and today's?
 
@@ -99,4 +99,4 @@ The fact artifact comes first. A query CLI, MCP, CI checks, review tools, and ag
 
 A compiler should say what is true about the program, beyond "type check passed." What can this function touch? Is it recursive? Are its loops bounded? Does it cross FFI? Is the proof current? Which path explains the authority?
 
-Those are program facts. Concrete produces some, enforces some, and proves some. Now we are making them queryable.
+Those are program facts. Concrete produces some, enforces some, proves some, and labels the rest. The direction is not just better reports. It is a compiler artifact that other tools can safely build on.

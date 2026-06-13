@@ -58,7 +58,7 @@ I take this concern as a design constraint for Concrete. If a feature makes the 
 - no implicit destruction
 - no hidden allocation
 - no exceptions
-- no closures
+- no hidden-capture closures
 - no trait objects
 - no operator overloading
 - no user-defined effects

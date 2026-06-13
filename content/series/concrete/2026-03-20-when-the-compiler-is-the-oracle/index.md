@@ -42,9 +42,9 @@ fn serve(port: u16) with(Network, Alloc, Console) -> Int { ... }
 fn allow_command(cmd: Command, policy: Policy) -> Decision { ... }
 ```
 
-`sha256` can allocate but cannot touch the filesystem or network. The compiler proves this from the type system. `serve` can use the network, allocate, and write to the console, but cannot read files. `allow_command` has no capability annotation at all. It is pure. The compiler enforces this: a function can only call functions whose capabilities are a subset of its own.
+`sha256` can allocate but cannot touch the filesystem or network. The compiler enforces this from the type system. `serve` can use the network, allocate, and write to the console, but cannot read files. `allow_command` has no capability annotation at all. It is pure. A function can only call functions whose capabilities are a subset of its own.
 
-There are nine capabilities: `File`, `Network`, `Clock`, `Env`, `Random`, `Process`, `Console`, `Alloc`, and `Unsafe`. If a function does not declare one, it cannot transitively reach any function that uses it. The type system enforces this, not convention.
+The concrete capability vocabulary includes `File`, `Network`, `Clock`, `Env`, `Random`, `Process`, `Console`, `Alloc`, and `Unsafe`, with `Std` and user-defined aliases expanding into those concrete names. If a function does not declare one, it cannot transitively reach any function that uses it. The type system enforces this, not convention.
 
 **Trust is split three ways.** Rust has one keyword for everything the compiler cannot check: `unsafe`. In Concrete, that splits into three distinct mechanisms:
 
@@ -54,9 +54,9 @@ There are nine capabilities: `File`, `Network`, `Clock`, `Env`, `Random`, `Proce
 
 When you see `trusted fn load_policy(path: &String) with(File, Alloc)`, you know: it does pointer work internally, it reads files and allocates, it cannot touch the network. In Rust you would see `unsafe` and have to read the body to learn any of that.
 
-**The compiler is written in Lean 4.** I chose Lean because it is a good language, and it created a structural opportunity: every Concrete program becomes a Lean data structure (Core IR) during compilation. That same data structure is what Lean's theorem prover can reason about. The path from "systems code that runs on hardware" to "theorem about that code's behavior" goes through one codebase, not two separate tools. We have 17 proven theorems about internal Core invariants today (compiler-level properties, not yet proofs about user programs). Narrow, but the architecture is designed to grow.
+**The compiler is written in Lean 4.** I chose Lean because it is a good language, and it created a structural opportunity: every Concrete program becomes Lean data during compilation. That data can feed proof tooling without crossing into a separate parser and model. Since this article was first written, the proof side has moved from internal invariants toward user-visible evidence: source contracts, `concrete prove`, proof-status reports, stale detection, and examples with Lean-checked function claims. The path is still not end-to-end binary verification, but it is no longer just architectural potential.
 
-**No hidden behavior.** No implicit destructors at scope exit. No exception unwinding. No operator overloading. No closures. No trait objects. No Deref coercions. No macro system. The code you read is the code that executes. This makes the language less convenient than Rust in many ways, and I think that is the right trade for the domain Concrete targets: firmware, security boundaries, cryptographic policy, and safety-critical components.
+**No hidden behavior.** No implicit destructors at scope exit. No exception unwinding. No operator overloading. No hidden-capture closures. No trait objects. No Deref coercions. No macro system. The code you read is the code that executes. This makes the language less convenient than Rust in many ways, and I think that is the right trade for the domain Concrete targets: firmware, security boundaries, cryptographic policy, and safety-critical components.
 
 Rust is excellent at enforcing safety properties. Concrete is better at turning the compiler into an instrument panel instead of a check-engine light.
 
@@ -66,9 +66,10 @@ That is the practical claim behind the language. If you are building firmware, s
 
 All of these design choices produce the same structural consequence: the compiler knows a great deal about what every function in your program does, and it knows it from the type system, not from heuristics.
 
-Most compilers throw this knowledge away after producing a binary. Concrete keeps it and exposes it. The compiler has eight report modes:
+Most compilers throw this knowledge away after producing a binary. Concrete keeps it and exposes it. The exact report surface has grown, but the important modes include:
 
-- `--report proof`: which functions are pure enough to prove (no capabilities, not trusted, no extern calls)
+- `--report eligibility`: which functions are pure enough to prove, and which proof gates they fail
+- `--report proof-status`: which claims are proved, stale, missing, blocked, ineligible, or trusted
 - `--report authority`: for each capability, which functions require it and through which transitive call chain
 - `--report alloc`: where allocation, cleanup, and defer happen
 - `--report unsafe`: trust boundaries, extern functions, unsafe crossings
@@ -79,7 +80,7 @@ Most compilers throw this knowledge away after producing a binary. Concrete keep
 
 These are structured facts derived from the same semantic analysis that type-checks the code. Same code, same report, same result. Deterministic.
 
-The proof report on our JSON parser looks like this:
+The proof-eligibility report on our JSON parser looked like this:
 
 ```
 === Proof Eligibility Report ===
@@ -163,7 +164,7 @@ Same pattern for character classification in `parse_value` ("is this character t
 
 The loop after each extraction was simple:
 
-1. Run `--report proof`. Did the count go up?
+1. Run the eligibility/proof-status reports. Did the proof-eligible count go up?
 2. Run the program. Does it still pass?
 3. Yes to both? Keep the change.
 
@@ -261,7 +262,7 @@ This is supply-chain security enforced by the compiler. In Rust or Go, a depende
 
 **Allocation budgets.** `with(Alloc)` is currently binary. The proposal classifies functions as NoAlloc, Bounded (allocates but provably bounded), or Unbounded. The compiler walks the call graph to classify. In safety-critical code for medical devices, avionics, or industrial control, you often need to prove that a function cannot allocate unboundedly. Today that is a manual audit. With allocation budgets, the compiler classifies it. For an agent: push functions from Unbounded to Bounded to NoAlloc, with the compiler confirming each step.
 
-**Execution cost tracking.** Structural classification of functions: does it loop? Is the loop bounded? Is it recursive? The max static call depth? Concrete is tractable for this because there is no dynamic dispatch, no closures, no hidden allocation, and the SSA CFG is clean. For bounded functions, you can compute abstract instruction counts. Combined with allocation budgets: "this function runs in bounded time with bounded allocation" is a statement you can make to a safety certifier. For an agent: identify unbounded loops and try to make them bounded, with the compiler verifying the classification changed.
+**Execution cost tracking.** Structural classification of functions: does it loop? Is the loop bounded? Is it recursive? The max static call depth? Concrete is tractable for this because there is no dynamic dispatch, no hidden-capture closures, no hidden allocation, and the SSA CFG is clean. Explicit callbacks still exist, but their function type, context, and capabilities are visible to the compiler. For bounded functions, you can compute abstract instruction counts. Combined with allocation budgets: "this function runs in bounded time with bounded allocation" is a statement you can make to a safety certifier. For an agent: identify unbounded loops and try to make them bounded, with the compiler verifying the classification changed.
 
 **Semantic diff and trust drift.** Today, code review means reading source diffs. You see that someone changed 200 lines across four files. You try to figure out if anything important changed about the program's behavior. You might miss that a helper function now transitively reaches the network, or that a previously pure function started allocating.
 

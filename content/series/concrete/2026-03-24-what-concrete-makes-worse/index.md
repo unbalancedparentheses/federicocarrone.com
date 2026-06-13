@@ -3,7 +3,7 @@ title = "What Concrete Makes Worse"
 slug = "what-concrete-makes-worse"
 date = "2026-03-24"
 draft = false
-description = "Concrete's constraints have real costs. Linear cleanup is verbose, no closures hurt composition, and the ecosystem barely exists. Here is what the language actually makes harder."
+description = "Concrete's constraints have real costs. Linear cleanup is verbose, hidden-capture closures are gone, and the ecosystem is still early. Here is what the language actually makes harder."
 [taxonomies]
 keywords=["concrete", "programming-languages", "linear-types", "tradeoffs", "language-design"]
 [extra]
@@ -77,7 +77,7 @@ The worst case is error paths. If a function opens resource A, then tries to ope
 
 I think the tradeoff is correct for the domains Concrete targets. But I no longer describe it as "more annoying to write" as if it were a minor inconvenience. It is a substantial ergonomic cost that you pay on every function that manages resources.
 
-## No closures hurts composition
+## No hidden-capture closures hurts composition
 
 In Rust, filtering a list is one line:
 
@@ -85,7 +85,7 @@ In Rust, filtering a list is one line:
 let active: Vec<_> = users.iter().filter(|u| u.is_active()).collect();
 ```
 
-In Concrete, there are no closures. No lambdas. No anonymous functions. You write a named function and pass it:
+In Concrete, there are no closures in the Rust or JavaScript sense. No lambdas with invisible captures. You write a named function and pass it:
 
 ```
 fn is_active(user: &User) -> Bool {
@@ -105,13 +105,13 @@ let expensive: Vec<_> = items.iter().filter(|i| i.price > threshold).collect();
 
 The closure captures `threshold` from the enclosing scope. One line, obvious what it does.
 
-In Concrete, you cannot capture. The function you pass to `filter` can only use its arguments. If you need context, you have to restructure: pass the threshold as an additional parameter, or write a specialized function, or redesign the API to take a function pointer plus a context value. Each option is more code and more indirection for something that was one line with closures.
+In Concrete, you cannot capture implicitly. The function you pass to `filter` can only use its arguments. If you need context, you have to restructure: pass the threshold as an additional parameter, write a specialized function, or use an explicit function pointer plus a context value. Recent callable-value work makes that last option more practical than it was when this article was first written, but it does not make the cost disappear. The context is visible, the callback's capabilities are visible, and the syntax is more deliberate than a one-line closure.
 
 The rationale is real. Closures are hidden captures. A closure that captures a mutable reference is implicit aliasing. A closure that captures an owned value is an implicit move. A closure that captures by clone is an implicit allocation. In Concrete, all data flow is visible: function arguments go in, return values come out. Nothing is smuggled through a captured environment.
 
-But expressiveness has a floor. Below that floor, code stops being clear and starts being bureaucratic. Simple data transformations, map/filter/reduce chains, callback patterns, event handlers, all of these are natural with closures and awkward without them. Concrete is below the floor for this class of problems.
+But expressiveness has a floor. Below that floor, code stops being clear and starts being bureaucratic. Simple data transformations, map/filter/reduce chains, callback patterns, event handlers, all of these are natural with closures and heavier when callback state has to be explicit. Concrete is still below the ergonomic floor for this class of problems.
 
-I have thought about whether there is a restricted form of closures that preserves the properties I care about. A closure that can only capture immutable borrows, cannot allocate, and cannot outlive its scope would avoid most of the problems. I have not added it. Partly because I am not sure the complexity is worth it, partly because every feature you add to a small language makes it less small. But the pain is real enough that I keep thinking about it.
+The direction that has survived is not "add closures back." It is bound callbacks: an explicit function pointer plus explicit context, with capabilities carried on the callback type and scoped borrows prevented from escaping. That is less pleasant than closures, but much easier to audit. It preserves the thing Concrete cares about most: no hidden data flow.
 
 ## The missing ecosystem
 
@@ -133,10 +133,10 @@ Every pain point in this article traces back to the same design decisions that m
 
 Linear cleanup is verbose because every resource lifetime is explicit. That explicitness is why the alloc report works, why the compiler can tell you exactly where allocation happens and through which call chain.
 
-No closures is painful because it eliminates a natural composition pattern. That elimination is why all data flow is visible, why capabilities are trackable through the call graph, why the proof surface is not contaminated by hidden captures.
+No hidden-capture closures is painful because it eliminates a natural composition pattern. That elimination is why all data flow is visible, why callback capabilities are trackable through the call graph, why the proof surface is not contaminated by invisible captures.
 
 The missing ecosystem is the cost of building a new language instead of extending an existing one. That independence is why the grammar is LL(1), why capabilities are built in from the start, why the compiler can be an oracle instead of a gatekeeper.
 
-These are not separate tradeoffs; they are the same one viewed from different angles. You cannot have the reports without the verbosity. You cannot have the trackable call graph without giving up closures. You cannot have a language designed for machine reasoning without starting from scratch.
+These are not separate tradeoffs; they are the same one viewed from different angles. You cannot have the reports without the verbosity. You cannot have the trackable call graph without making callback state explicit. You cannot have a language designed for machine reasoning without starting from scratch.
 
 For firmware, security boundaries, cryptographic policy, safety-critical components, I still think the tradeoff is right. The previous articles in this series explain why. This one explains what it costs. Both are true at the same time.

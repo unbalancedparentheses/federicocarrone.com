@@ -177,7 +177,7 @@ fn hash(data: &Bytes) -> Digest
 
 A function with no capability annotation is pure. A function that allocates must declare `with(Alloc)`. A function that touches files must declare `with(File)`.
 
-The current capability set is: `File`, `Network`, `Clock`, `Env`, `Random`, `Process`, `Console`, `Alloc`, and `Unsafe`.
+The current concrete capability set is: `File`, `Network`, `Clock`, `Env`, `Random`, `Process`, `Console`, `Alloc`, and `Unsafe`. `Std` is a macro for the standard safe capabilities, and user-defined capability aliases expand before the rest of the compiler sees them.
 
 Capabilities propagate transitively through the call graph. If `f` calls `g`, and `g` requires `File`, then `f` must also require `File`.
 
@@ -241,7 +241,7 @@ A contract is a claim, not a guarantee. The compiler turns each claim into proof
 Evidence is tiered rather than binary. An obligation can be:
 
 - discharged by a registered Lean theorem, kernel-checked
-- closed by a kernel decision procedure such as `omega` or `bv_decide`, with checked certificates and no external SMT solver in the trusted base
+- closed by a Lean-owned decision procedure such as `omega` or `bv_decide`, with no external SMT solver in the trusted base for that obligation; `bv_decide` still carries the native-code trust documented in the axiom inventory
 - constant-folded true at a call site
 - assumed, planned, or still missing
 
@@ -275,7 +275,7 @@ Concrete intentionally avoids a number of familiar features:
 - hidden allocation
 - implicit destruction
 - exceptions
-- closures
+- hidden-capture closures
 - trait objects
 - operator overloading
 - reflection and eval
