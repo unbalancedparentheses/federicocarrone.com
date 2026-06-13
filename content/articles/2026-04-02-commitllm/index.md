@@ -9,9 +9,9 @@ keywords=["cryptography", "llm", "verification", "inference"]
 [extra]
 author = "Federico Carrone"
 pinned = false
-header_image = "/images/photos/apollo-mission-control.webp"
-header_image_caption = "Mission Operations Control Room during Apollo 13. NASA, April 1970 (public domain)."
-header_image_alt = "Rows of consoles glowing with telemetry under the giant projection screens of the Apollo Mission Control Room in Houston"
+header_image = "/images/paintings/air-pump-experiment.webp"
+header_image_caption = "<em>An Experiment on a Bird in the Air Pump</em>, Joseph Wright of Derby, 1768. National Gallery, London, public domain, via Wikimedia Commons."
+header_image_alt = "By candlelight, a group leans in around a glass globe holding a bird as a natural philosopher works the vacuum pump, the watching faces caught between wonder and dread."
 +++
 
 You send a prompt to an LLM API. The provider says it ran Llama 70B. Maybe it did. Maybe it served a smaller model to save money, changed the quantization, altered the decode settings, or patched the answer after generation. Today you usually cannot tell. You get text back, an invoice, and a promise.
