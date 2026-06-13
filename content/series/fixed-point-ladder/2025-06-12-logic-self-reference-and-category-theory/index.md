@@ -439,10 +439,11 @@ For logic, computation, and self-reference:
 
 1. Kurt Gödel, [*On formally undecidable propositions of Principia Mathematica and related systems*](https://doi.org/10.1007/BF01700692) (1931). The incompleteness paper, where self-reference first becomes a theorem.
 2. Alan Turing, [*On computable numbers, with an application to the Entscheidungsproblem*](https://doi.org/10.1112/plms/s2-42.1.230) (1936). The halting problem and the modern idea of computation.
-3. Douglas Hofstadter, [*Gödel, Escher, Bach*](https://en.wikipedia.org/wiki/G%C3%B6del,_Escher,_Bach). Not the most formal source, but still one of the best ways to feel why self-reference matters.
-4. Raymond Smullyan, [*Gödel's Incompleteness Theorems*](https://en.wikipedia.org/wiki/Raymond_Smullyan). A gentler logical path into diagonalization.
-5. Haskell Curry and Robert Feys, [*Combinatory Logic*](https://en.wikipedia.org/wiki/Combinatory_logic). A classical source for fixed-point combinators.
-6. Henk Barendregt, [*The Lambda Calculus*](https://en.wikipedia.org/wiki/Lambda_calculus). The standard reference for lambda calculus and the Y combinator.
+3. Alfred Tarski, [*The concept of truth in formalized languages*](https://en.wikipedia.org/wiki/Tarski%27s_undefinability_theorem) (1936). Undefinability: a system strong enough for arithmetic cannot define its own truth.
+4. Douglas Hofstadter, [*Gödel, Escher, Bach*](https://en.wikipedia.org/wiki/G%C3%B6del,_Escher,_Bach). Not the most formal source, but still one of the best ways to feel why self-reference matters.
+5. Raymond Smullyan, [*Gödel's Incompleteness Theorems*](https://en.wikipedia.org/wiki/Raymond_Smullyan). A gentler logical path into diagonalization.
+6. Haskell Curry and Robert Feys, [*Combinatory Logic*](https://en.wikipedia.org/wiki/Combinatory_logic). A classical source for fixed-point combinators.
+7. Henk Barendregt, [*The Lambda Calculus*](https://en.wikipedia.org/wiki/Lambda_calculus). The standard reference for lambda calculus and the Y combinator.
 
 For category theory and the general shape of fixed points:
 

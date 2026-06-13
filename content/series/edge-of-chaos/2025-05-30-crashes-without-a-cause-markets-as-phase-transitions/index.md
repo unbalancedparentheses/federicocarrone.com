@@ -210,10 +210,16 @@ On excess volatility:
 
 - Shiller, R. J. (1981). [*Do Stock Prices Move Too Much to be Justified by Subsequent Changes in Dividends?*](https://www.aeaweb.org/aer/top20/71.3.421-436.pdf). American Economic Review, 71(3).
 
+On fat tails and the stylized facts of returns:
+
+- Mandelbrot, B. B. (1963). [*The Variation of Certain Speculative Prices*](https://doi.org/10.1086/294632). Journal of Business, 36(4). The origin of fat tails in finance.
+- Cont, R. (2001). [*Empirical Properties of Asset Returns: Stylized Facts and Statistical Issues*](https://doi.org/10.1080/713665670). Quantitative Finance, 1(2).
+
 On the Ising and discrete-choice models of herding:
 
 - Brock, W. A., and Durlauf, S. N. (2001). [*Discrete Choice with Social Interactions*](https://doi.org/10.1111/1467-937X.00168). Review of Economic Studies, 68(2).
 - Kirman, A. (1993). [*Ants, Rationality, and Recruitment*](https://doi.org/10.2307/2118337). Quarterly Journal of Economics, 108(1).
+- Lux, T., and Marchesi, M. (1999). [*Scaling and Criticality in a Stochastic Multi-Agent Model of a Financial Market*](https://doi.org/10.1038/16865). Nature, 397.
 
 On crashes, criticality, and reflexivity:
 

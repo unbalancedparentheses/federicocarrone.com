@@ -458,3 +458,5 @@ The point has moved up one level. The next essay moves it up again: from invaria
 3. Robert Devaney, [*An Introduction to Chaotic Dynamical Systems*](https://www.routledge.com/An-Introduction-to-Chaotic-Dynamical-Systems/Devaney/p/book/9780367235994). A clear path through symbolic dynamics, chaos, and fractals.
 4. Michael Barnsley, [*Fractals Everywhere*](https://en.wikipedia.org/wiki/Michael_Barnsley). The standard reference for iterated function systems and the Hutchinson operator.
 5. Edward Lorenz, [*Deterministic nonperiodic flow*](https://doi.org/10.1175/1520-0469(1963)020%3C0130:DNF%3E2.0.CO;2) (1963). The continuous-time strange-attractor classic.
+6. David Ruelle and Floris Takens, [*On the nature of turbulence*](https://doi.org/10.1007/BF01646553) (1971). The paper that named the strange attractor.
+7. Jean-Pierre Eckmann and David Ruelle, [*Ergodic theory of chaos and strange attractors*](https://doi.org/10.1103/RevModPhys.57.617) (1985). The canonical review tying chaos, Lyapunov exponents, and invariant measures together.

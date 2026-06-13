@@ -524,3 +524,4 @@ where $A$ may be a point, a cycle, a basin, or a more complicated attractor. Par
 3. James Munkres, [*Topology*](https://en.wikipedia.org/wiki/James_Munkres). Useful background for Brouwer-style fixed-point thinking.
 4. Alfred Tarski, [*A lattice-theoretical fixpoint theorem*](https://doi.org/10.2140/pjm.1955.5.285) (1955). The source for Knaster-Tarski fixed points.
 5. Heinz-Otto Peitgen and Peter Richter, [*The Beauty of Fractals*](https://en.wikipedia.org/wiki/The_Beauty_of_Fractals). A visual route into Newton fractals and basins of attraction.
+6. Henri Poincaré, [*Science and Method*](https://en.wikipedia.org/wiki/Science_and_Method) (1908). Where dynamical-systems thinking and sensitive dependence on initial conditions begin: small differences in the initial conditions producing very great ones in the final phenomena.

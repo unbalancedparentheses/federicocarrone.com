@@ -438,6 +438,9 @@ For dynamical systems and chaos:
 5. Tien-Yien Li and James Yorke, [*Period three implies chaos*](https://doi.org/10.1080/00029890.1975.11994008) (1975). The famous theorem behind the slogan.
 6. Stephen Smale, [*Differentiable dynamical systems*](https://doi.org/10.1090/S0002-9904-1967-11798-1) (1967). A foundational paper for modern dynamical systems.
 7. Heinz-Otto Peitgen and Peter Richter, [*The Beauty of Fractals*](https://en.wikipedia.org/wiki/The_Beauty_of_Fractals). A good route into Newton fractals and visual complex dynamics.
+8. Henri Poincaré, [*Science and Method*](https://en.wikipedia.org/wiki/Science_and_Method) (1908). Where dynamical-systems thinking and sensitive dependence on initial conditions begin.
+9. David Ruelle and Floris Takens, [*On the nature of turbulence*](https://doi.org/10.1007/BF01646553) (1971). The paper that named the strange attractor.
+10. Jean-Pierre Eckmann and David Ruelle, [*Ergodic theory of chaos and strange attractors*](https://doi.org/10.1103/RevModPhys.57.617) (1985). The canonical review of chaos, Lyapunov exponents, and invariant measures.
 
 For fractals, scaling, and power laws:
 
@@ -448,6 +451,7 @@ For fractals, scaling, and power laws:
 5. Kenneth Wilson, [*The renormalization group and critical phenomena*](https://doi.org/10.1103/RevModPhys.55.583) (1983 Nobel lecture). The clean conceptual source for renormalization and critical exponents.
 6. Herbert Simon, [*On a class of skew distribution functions*](https://doi.org/10.1093/biomet/42.3-4.425) (1955). The Yule-Simon preferential-attachment mechanism.
 7. Albert-Laszlo Barabasi and Reka Albert, [*Emergence of scaling in random networks*](https://doi.org/10.1126/science.286.5439.509) (1999). The modern network version of rich-get-richer scaling.
+8. Edwin Jaynes, [*Information theory and statistical mechanics*](https://doi.org/10.1103/PhysRev.106.620) (1957). Maximum entropy, the information-theoretic route to power-law forms.
 
 For ergodicity and multiplicative dynamics:
 
@@ -456,12 +460,14 @@ For ergodicity and multiplicative dynamics:
 3. John Kelly, [*A new interpretation of information rate*](https://doi.org/10.1002/j.1538-7305.1956.tb03809.x) (1956). The original Kelly criterion paper, where logarithmic growth becomes operational.
 4. George Birkhoff, [*Proof of the ergodic theorem*](https://doi.org/10.1073/pnas.17.2.656) (1931). The theorem behind time averages equaling space averages.
 5. Lasota and Mackey, [*Chaos, Fractals, and Noise*](https://doi.org/10.1007/978-1-4612-4286-4). A useful source for invariant densities and Perron-Frobenius operators.
+6. Ole Peters and Murray Gell-Mann, [*Evaluating gambles using dynamics*](https://doi.org/10.1063/1.4940236) (2016). The sharpest single statement of the time-average argument.
 
 For number theory inside dynamics:
 
 1. Vladimir Arnold, [*Mathematical Methods of Classical Mechanics*](https://en.wikipedia.org/wiki/Mathematical_Methods_of_Classical_Mechanics). The canonical route into Hamiltonian mechanics and action-angle variables.
 2. Jurgen Moser, [*Stable and Random Motions in Dynamical Systems*](https://en.wikipedia.org/wiki/J%C3%BCrgen_Moser). A classic treatment of KAM ideas.
 3. Hendrik Broer and Floris Takens, [*Dynamical Systems and Chaos*](https://doi.org/10.1007/978-1-4419-6870-8). Useful for connecting invariant tori, bifurcations, and resonance.
+4. Andrey Kolmogorov, [*On conservation of conditionally periodic motions for a small change in Hamilton's function*](https://en.wikipedia.org/wiki/Kolmogorov%E2%80%93Arnold%E2%80%93Moser_theorem) (1954). The original KAM note, the K in KAM.
 
 For logic, computation, and self-reference:
 
@@ -471,6 +477,7 @@ For logic, computation, and self-reference:
 4. Raymond Smullyan, [*Gödel's Incompleteness Theorems*](https://en.wikipedia.org/wiki/Raymond_Smullyan). A gentler logical path into diagonalization.
 5. Haskell Curry and Robert Feys, [*Combinatory Logic*](https://en.wikipedia.org/wiki/Combinatory_logic). A classical source for fixed-point combinators.
 6. Henk Barendregt, [*The Lambda Calculus*](https://en.wikipedia.org/wiki/Lambda_calculus). The standard reference for lambda calculus and the Y combinator.
+7. Alfred Tarski, [*The concept of truth in formalized languages*](https://en.wikipedia.org/wiki/Tarski%27s_undefinability_theorem) (1936). Undefinability: a system strong enough for arithmetic cannot define its own truth.
 
 For category theory and fixed points:
 

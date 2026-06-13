@@ -362,8 +362,9 @@ We have now followed the iteration engine as far as it goes, from a number pulle
 
 For number theory inside dynamics:
 
-1. Vladimir Arnold, [*Mathematical Methods of Classical Mechanics*](https://en.wikipedia.org/wiki/Mathematical_Methods_of_Classical_Mechanics). The canonical route into Hamiltonian mechanics, action-angle variables, and the small-divisor problem.
-2. Jurgen Moser, [*Stable and Random Motions in Dynamical Systems*](https://en.wikipedia.org/wiki/J%C3%BCrgen_Moser). A classic treatment of KAM ideas and the survival of invariant tori.
-3. Hendrik Broer and Floris Takens, [*Dynamical Systems and Chaos*](https://doi.org/10.1007/978-1-4419-6870-8). Useful for connecting invariant tori, resonance, and Diophantine conditions to bifurcations.
-4. A. Ya. Khinchin, [*Continued Fractions*](https://en.wikipedia.org/wiki/Continued_fraction). The short classic on continued fractions, convergents, and how well numbers can be approximated by rationals.
-5. G. H. Hardy and E. M. Wright, [*An Introduction to the Theory of Numbers*](https://en.wikipedia.org/wiki/An_Introduction_to_the_Theory_of_Numbers). Background on Diophantine approximation and the special role of the golden ratio.
+1. Andrey Kolmogorov, [*On conservation of conditionally periodic motions for a small change in Hamilton's function*](https://en.wikipedia.org/wiki/Kolmogorov%E2%80%93Arnold%E2%80%93Moser_theorem) (1954). The original KAM note, the K in KAM.
+2. Vladimir Arnold, [*Mathematical Methods of Classical Mechanics*](https://en.wikipedia.org/wiki/Mathematical_Methods_of_Classical_Mechanics). The canonical route into Hamiltonian mechanics, action-angle variables, and the small-divisor problem.
+3. Jurgen Moser, [*Stable and Random Motions in Dynamical Systems*](https://en.wikipedia.org/wiki/J%C3%BCrgen_Moser). A classic treatment of KAM ideas and the survival of invariant tori.
+4. Hendrik Broer and Floris Takens, [*Dynamical Systems and Chaos*](https://doi.org/10.1007/978-1-4419-6870-8). Useful for connecting invariant tori, resonance, and Diophantine conditions to bifurcations.
+5. A. Ya. Khinchin, [*Continued Fractions*](https://en.wikipedia.org/wiki/Continued_fraction). The short classic on continued fractions, convergents, and how well numbers can be approximated by rationals.
+6. G. H. Hardy and E. M. Wright, [*An Introduction to the Theory of Numbers*](https://en.wikipedia.org/wiki/An_Introduction_to_the_Theory_of_Numbers). Background on Diophantine approximation and the special role of the golden ratio.

@@ -108,3 +108,4 @@ Measuring how reflexive markets are:
 The 2010 Flash Crash:
 
 - U.S. SEC and CFTC (2010). [*Findings Regarding the Market Events of May 6, 2010*](https://www.sec.gov/files/marketevents-report.pdf).
+- Kirilenko, A., Kyle, A. S., Samadi, M., and Tuzun, T. (2017). [*The Flash Crash: High-Frequency Trading in an Electronic Market*](https://doi.org/10.1111/jofi.12498). Journal of Finance, 72(3). The academic anatomy of the cascade.

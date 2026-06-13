@@ -138,3 +138,4 @@ The microstructure interpretation:
 The impact-law background:
 
 - Toth, B., Lempérière, Y., Deremble, C., de Lataillade, J., Kockelkoren, J., and Bouchaud, J.-P. (2011). [*Anomalous Price Impact and the Critical Nature of Liquidity in Financial Markets*](https://arxiv.org/abs/1105.1694). Physical Review X, 1.
+- Bouchaud, J.-P., Bonart, J., Donier, J., and Gould, M. (2018). [*Trades, Quotes and Prices: Financial Markets Under the Microscope*](https://doi.org/10.1017/9781316659335). Cambridge University Press. The book-length treatment of impact and latent liquidity.
