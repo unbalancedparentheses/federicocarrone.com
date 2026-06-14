@@ -22,19 +22,19 @@ include_content = true
 truncate_content_length = 400
 
 [markdown]
-highlight_code = true
-highlight_theme = "css"
-extra_syntaxes_and_themes = ["syntaxes"]
 smart_punctuation = true
 bottom_footnotes = true
 render_emoji = false
 external_links_target_blank = true
 external_links_no_follow = false
 external_links_no_referrer = false
-# lazy_async_image rewrites <img> tags, but in this Zola version that rewrite
-# corrupts heading anchor ids for every heading that follows an image (~116
-# broken section anchors site-wide). Disabled until the upstream bug is fixed.
+# lazy_async_image still corrupts heading anchor ids for headings that follow an
+# image, in Zola 0.22.1 as well (upstream bug). Keep disabled until it is fixed.
 lazy_async_image = false
+
+[markdown.highlighting]
+theme = "github-dark"
+style = "class"
 
 [slugify]
 paths = "on"

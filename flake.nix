@@ -3,13 +3,17 @@
 
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
+    # Zola is pinned via its own nixpkgs so it can track newer releases (0.22+,
+    # Giallo highlighter) without bumping every other tool in the shell.
+    nixpkgs-zola.url = "github:NixOS/nixpkgs/nixos-unstable";
     flake-utils.url = "github:numtide/flake-utils";
   };
 
-  outputs = { self, nixpkgs, flake-utils }:
+  outputs = { self, nixpkgs, nixpkgs-zola, flake-utils }:
     flake-utils.lib.eachDefaultSystem (system:
       let
         pkgs = nixpkgs.legacyPackages.${system};
+        zola = nixpkgs-zola.legacyPackages.${system}.zola;
         pythonEnv = pkgs.python3.withPackages (ps: with ps; [
           numpy
           matplotlib
