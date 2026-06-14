@@ -36,6 +36,14 @@ One objection deserves to be raised straight away, because it runs under the who
 
 I'm not claiming any of this is new. Each of the four gaps is well understood in the formal-methods literature, and a specialist will recognize all of them on sight. What I want to add is emphasis, plus three concrete things: a small runnable demonstration of each gap, a map onto where this ecosystem actually lost the most money, and the discipline that follows. If there's a novel claim, it's only this: don't let a green checkmark quietly stand in for that work.
 
+{% toolkit(label="Key takeaways") %}
+- Formal verification shrinks one surface, the gap between an implementation and its specification, almost to zero. It does not remove risk; it moves risk into the spec, the model, and the trusted base.
+- Written out in full, a machine-checked theorem says: the implementation satisfies the specification, inside a model, modulo a trusted base, for the properties someone thought to state. Only the first clause is what verification delivers.
+- Each gap is shown with a complete, runnable Lean 4 proof that compiles cleanly and still sits on a real bug: a "sorting" function that returns the empty list, a transfer that quietly pays the deployer, an overflow that a wrong model cannot see.
+- The danger is cultural. A team that reads the checkmark as having finished the work, rather than relocated it, gets bitten by a bug that technically was never there, and the failures map onto where this ecosystem actually lost money.
+- This is an argument for more verification stated accurately, not against it.
+{% end %}
+
 ## First, what verification genuinely closes
 
 The gaps only mean something measured against the power, so start with the power. This is the thing a proof does that no test suite can. Model the machine word, state the property you care about, and the kind of overflow that wrecks a naïve model (the one in "a proof is about a model," below) stops being a risk and becomes impossible:
@@ -346,9 +354,17 @@ For casual use, a promise is often enough. For enterprise procurement, regulated
 
 <!-- more -->
 
-Today you get two unsatisfying options. Statistical fingerprinting can give you evidence, but not exact per-response verification. [Zero-knowledge proofs](/articles/transforming-the-future-with-zero-knowledge-proofs-fully-homomorphic-encryption-and-new-distributed-systems-algorithms/) can give you much stronger guarantees, but the prover cost is still too high for production serving. You either get weak signals or strong proofs you cannot afford.
+Today you get two unsatisfying options. Statistical fingerprinting can give you evidence, but not exact per-response verification. [Zero-knowledge proofs](@/articles/2023-04-13-transforming-the-future-with-zero-knowledge-proofs-fully-homomorphic-encryption-and-new-distributed-systems-algorithms/index.md) can give you much stronger guarantees, but the prover cost is still too high for production serving. You either get weak signals or strong proofs you cannot afford.
 
 We built [CommitLLM](https://github.com/lambdaclass/commitllm) to sit in that gap. The provider keeps the normal GPU serving path. No proving circuit. No per-response proof generation. The model answers normally, returns a compact receipt, and only opens internal trace data if the client asks for an audit.
+
+{% toolkit(label="Key takeaways") %}
+- LLM APIs ask you to trust that the provider ran the model and settings it advertised. Today you usually cannot tell, and for procurement, regulated systems, or consequential agents that is not enough.
+- CommitLLM binds each response to a committed deployment surface (weights, quantization, tokenizer, chat template, decode policy, post-processing) with a compact receipt, and opens internal trace data only when the client challenges it.
+- It is cheap enough to use in production: about 12 to 14 percent generation overhead, CPU-side verification (roughly 1.3 ms per challenged token, 10 ms for a full audit), so the normal serving path stays normal.
+- It is honest about guarantee strength: the matmul shell is exact via Freivalds, the attention interior is only approximate and confined to a tight corridor, and anything unreplayable is rejected fail-closed.
+- It is not zero-knowledge: an interactive audit with a client-held key, not a transferable succinct proof, but the economics work today where ZK does not.
+{% end %}
 
 ## How one audited response works
 
@@ -412,7 +428,7 @@ CommitLLM makes a different bet: interactive audit, client-held verifier key, sm
 
 ## Open work
 
-We need more model families beyond Qwen and Llama, tighter analysis of adversarial freedom after the attention corridor, stronger KV provenance, and [Lean formalization](/series/concrete/proving-systems-code-in-lean/) of the core protocol properties.
+We need more model families beyond Qwen and Llama, tighter analysis of adversarial freedom after the attention corridor, stronger KV provenance, and [Lean formalization](@/series/concrete/2026-03-12-proving-systems-code-in-lean/index.md) of the core protocol properties.
 
 LLM infrastructure has made a strange peace with unverifiability. A provider puts a model name on a dashboard and the customer accepts it because there is no practical alternative. I do not think that equilibrium lasts. If model provenance matters, the interface should not be a logo and a promise. It should be a receipt and the ability to audit it.
 
@@ -433,6 +449,14 @@ Most programmers think Turing completeness is the interesting threshold for a co
 A [recent paper](https://arxiv.org/abs/2406.19108) by Agüera y Arcas et al. shows that self-replicating programs spontaneously emerge from soups of random code. No one designs them. No fitness function selects for them. They assemble themselves from noise, take over the soup, and keep evolving. I reproduced the core result in about 300 lines of code.
 
 <!-- more -->
+
+{% toolkit(label="Key takeaways") %}
+- Turing completeness is treated as the interesting threshold, but it is a low bar that almost any flexible system falls into by accident. Self-replication is a lower and stranger threshold, and it matters more for the origin of complex behavior.
+- Self-replication is not the same as a quine. It needs self-modification: programs that rewrite their own code as they run.
+- In Agüera y Arcas et al., self-replicators emerge spontaneously from a soup of random code, with no designer and no fitness function. They assemble from noise, take over the soup, and keep evolving.
+- The emergence is real, not an artifact of initialization: seeded random soups still cross from no replicators to replicators dominating.
+- The core result is simple enough to reproduce in about 300 lines.
+{% end %}
 
 ## What Is Turing Completeness
 
@@ -630,7 +654,7 @@ What would a substrate need to support behaviors beyond replication? The paper d
 
 The other things I have been writing about run in the opposite direction.
 
-In the [type systems article](/articles/type-systems/), the whole point is that humans design constraints and the compiler enforces them. Types are structure we impose on programs to prevent mistakes. In the [theorem proving series](/series/theorem-proving/), we go further: types become logical propositions, and the compiler verifies mathematical truth. Both are stories about humans carefully building formal structure and machines checking it.
+In the [type systems article](@/articles/2026-01-01-type-systems/index.md), the whole point is that humans design constraints and the compiler enforces them. Types are structure we impose on programs to prevent mistakes. In the [theorem proving series](@/series/theorem-proving/_index.md), we go further: types become logical propositions, and the compiler verifies mathematical truth. Both are stories about humans carefully building formal structure and machines checking it.
 
 This paper is the opposite. Nobody designed the self-replicators. Nobody wrote a type system or a proof checker. The structure emerged from noise through simple interaction rules. The programs in the soup have no types, no correctness properties, no formal guarantees. They just copy and mutate and compete.
 
@@ -3919,7 +3943,7 @@ Memes do not only make you laugh anymore, memes are now winning elections.
 
 These use cases will grow with time and probably new ones will be found. The world is becoming more chaotic and more divided each day. Crypto benefits from that kind of environment because it reduces the number of places where trust has to be taken on faith.
 
-One of crypto's prime advantages is that it [kills many of the middlemen and allows us to coordinate](/series/ethereum/the-missing-institution-of-the-internet/) even in the harshest environments. Trust assumptions fall because more of the system is enforced by incentives, compilers, distributed systems, and cryptography. That does not remove politics or disagreement; it just narrows the set of things people need to argue about.
+One of crypto's prime advantages is that it [kills many of the middlemen and allows us to coordinate](@/series/ethereum/2025-12-02-the-missing-institution-of-the-internet/index.md) even in the harshest environments. Trust assumptions fall because more of the system is enforced by incentives, compilers, distributed systems, and cryptography. That does not remove politics or disagreement; it just narrows the set of things people need to argue about.
 
 Most of us are internet natives. We grew up on IRC, 4chan, Reddit, Hacker News, Twitter, Bitcoin, and Ethereum, and we also have roots in unstable countries. We are the Fremen of crypto, raised in a harsh environment. We know what chaotic societies feel like from the inside, and we know what it takes to build inside them. At the same time, we are builders who like working at the frontier of engineering and scientific change.
 
@@ -3945,7 +3969,7 @@ The public usually notices breakthroughs in areas like aerospace, energy, or AI.
 
 One of the most important changes has been practical speed. Zero-knowledge proofs go back to a 1985 paper by Goldwasser, Micali, and Rackoff, but for decades they lived mostly in papers because proving was far too slow. Two things changed that. Zcash shipped zk-SNARKs in production in 2016 and made them genuinely usable with its 2018 Sapling upgrade, which cut proving memory by roughly 97 percent and proving time by about 80 percent. And a newer generation of proof systems pushed the cost down further while keeping the output tiny: a Groth16 proof is only a few hundred bytes and verifies in milliseconds, no matter how large the computation it stands in for.
 
-The financial system still depends on [intermediaries](/series/ethereum/the-missing-institution-of-the-internet/): auditors, regulators, accountants, banks, and payment networks. That system works when the institutions inside it are trusted and the surrounding state has enough legitimacy to enforce the rules. Bitcoin introduced a different model: a permissionless monetary network where users can move value without asking an intermediary for access. In places where inflation, capital controls, or institutional weakness are part of daily life, that difference is not theoretical. It is immediate.
+The financial system still depends on [intermediaries](@/series/ethereum/2025-12-02-the-missing-institution-of-the-internet/index.md): auditors, regulators, accountants, banks, and payment networks. That system works when the institutions inside it are trusted and the surrounding state has enough legitimacy to enforce the rules. Bitcoin introduced a different model: a permissionless monetary network where users can move value without asking an intermediary for access. In places where inflation, capital controls, or institutional weakness are part of daily life, that difference is not theoretical. It is immediate.
 
 As trust becomes more uneven, systems that can be independently verified become more attractive. That does not mean social trust disappears. It means more parts of the stack will be built so they rely on less of it.
 
@@ -3961,7 +3985,7 @@ Blockchains are not the only systems that benefit from these primitives. As AI-g
 
 More broadly, some industries will face growing pressure to prove they are operating correctly rather than asking users to trust them. Online gaming, ad networks, and other opaque intermediaries are obvious candidates. Fully Homomorphic Encryption, a related primitive that enables computation on encrypted data without exposing it, will play a similar role wherever privacy constraints are binding.
 
-The shift is already visible in the numbers: proving that once took minutes now takes seconds, and a proof a few hundred bytes long can stand in for a computation that would be ruinous to re-run. The systems that benefit most are the ones where the cost of checking, not the cost of doing, has been the binding constraint, and those exist [well beyond finance](/articles/commitllm/).
+The shift is already visible in the numbers: proving that once took minutes now takes seconds, and a proof a few hundred bytes long can stand in for a computation that would be ruinous to re-run. The systems that benefit most are the ones where the cost of checking, not the cost of doing, has been the binding constraint, and those exist [well beyond finance](@/articles/2026-04-02-commitllm/index.md).
 
 ---
 
@@ -4173,7 +4197,7 @@ The systems-language world and the crypto-trust world are circling the same obje
 URL: https://federicocarrone.com/series/concrete/a-fact-producing-compiler/
 
 > Series note: this article is part of the Concrete series and responds to Dmitri Sotnikov's [Giving LLMs a Formal Reasoning Engine for Code Analysis](https://yogthos.net/posts/2026-04-08-neurosymbolic-mcp.html).
-> Related: [When the Compiler Is the Oracle](/series/concrete/when-the-compiler-is-the-oracle/) and [Why Concrete Exists](/series/concrete/the-concrete-programming-language-systems-programming-for-formal-reasoning/).
+> Related: [When the Compiler Is the Oracle](@/series/concrete/2026-03-20-when-the-compiler-is-the-oracle/index.md) and [Why Concrete Exists](@/series/concrete/2025-12-26-the-concrete-programming-language-systems-programming-for-formal-reasoning/index.md).
 
 When an AI agent explores a codebase, it usually greps for names, reads a few matches, searches for callers, reads those, and tries to piece together a mental model of the program from text fragments. This works about as well as you would expect. The agent is asking structural questions about a program, things like "can user input reach this SQL query?" or "what changes if I touch this function?", but the only tool it has is text search.
 
@@ -4271,7 +4295,7 @@ Those are program facts. Concrete produces some, enforces some, proves some, and
 URL: https://federicocarrone.com/series/concrete/what-concrete-makes-worse/
 
 > Series note: this is the tradeoffs entry in the Concrete series.
-> For the foundation, start with [Why Concrete Exists](/series/concrete/the-concrete-programming-language-systems-programming-for-formal-reasoning/). For the most practical demo, read [When the Compiler Is the Oracle](/series/concrete/when-the-compiler-is-the-oracle/).
+> For the foundation, start with [Why Concrete Exists](@/series/concrete/2025-12-26-the-concrete-programming-language-systems-programming-for-formal-reasoning/index.md). For the most practical demo, read [When the Compiler Is the Oracle](@/series/concrete/2026-03-20-when-the-compiler-is-the-oracle/index.md).
 
 The previous articles in this series argued that Concrete's design constraints are worth it. Explicit capabilities make code auditable. Linear types prevent resource leaks at compile time. No hidden behavior means the compiler can report what your program actually does. I believe all of that. But I have been writing Concrete code for long enough to know where the constraints bite, and I have not been honest enough about that in public.
 
@@ -4408,7 +4432,7 @@ For firmware, security boundaries, cryptographic policy, safety-critical compone
 URL: https://federicocarrone.com/series/concrete/when-the-compiler-is-the-oracle/
 
 > Series note: this is the most practical entry point in the Concrete series.
-> If you want the shorter manifesto first, read [Why Concrete Exists](/series/concrete/the-concrete-programming-language-systems-programming-for-formal-reasoning/). If you want the language reference behind this article, use [Concrete Spec](/series/concrete/spec/).
+> If you want the shorter manifesto first, read [Why Concrete Exists](@/series/concrete/2025-12-26-the-concrete-programming-language-systems-programming-for-formal-reasoning/index.md). If you want the language reference behind this article, use [Concrete Spec](@/series/concrete/spec/_index.md).
 
 I have been building [Concrete](https://github.com/lambdaclass/concrete) for a while now. Something happened this week that I did not plan for, and it may end up mattering more than the things I set out to build on purpose.
 
@@ -4711,7 +4735,7 @@ A language the compiler can explain, and that machines can improve, because it w
 URL: https://federicocarrone.com/series/concrete/proving-systems-code-in-lean/
 
 > Series note: this is the proof-roadmap entry in the Concrete series.
-> For the language overview, start with [Why Concrete Exists](/series/concrete/the-concrete-programming-language-systems-programming-for-formal-reasoning/) and [Concrete Spec](/series/concrete/spec/). For the most practical compiler-report demo, read [When the Compiler Is the Oracle](/series/concrete/when-the-compiler-is-the-oracle/).
+> For the language overview, start with [Why Concrete Exists](@/series/concrete/2025-12-26-the-concrete-programming-language-systems-programming-for-formal-reasoning/index.md) and [Concrete Spec](@/series/concrete/spec/_index.md). For the most practical compiler-report demo, read [When the Compiler Is the Oracle](@/series/concrete/2026-03-20-when-the-compiler-is-the-oracle/index.md).
 
 I wrote the first version of this essay when proving [Concrete](https://github.com/lambdaclass/concrete) programs in Lean was still mostly a plan. The question was simple and a little risky: can we take a function written in Concrete, connect it to something inside the compiler, and prove a real property about it in Lean?
 
@@ -4859,7 +4883,7 @@ The next step is no longer "one proof of one real function." That happened. The 
 URL: https://federicocarrone.com/series/concrete/ai-wont-save-your-language-unless-you-design-for-it/
 
 > Series note: this article assumes the basic Concrete frame is already in place and asks a narrower question about AI-era language adoption.
-> For the series foundation, read [Why Concrete Exists](/series/concrete/the-concrete-programming-language-systems-programming-for-formal-reasoning/). For the main Rust comparison, read [The Rust Effects Debate and Concrete's Case for a Smaller Language](/series/concrete/rusts-grand-vision-and-concretes-answer/).
+> For the series foundation, read [Why Concrete Exists](@/series/concrete/2025-12-26-the-concrete-programming-language-systems-programming-for-formal-reasoning/index.md). For the main Rust comparison, read [The Rust Effects Debate and Concrete's Case for a Smaller Language](@/series/concrete/2026-03-09-rusts-grand-vision-and-concretes-answer/index.md).
 
 Edgar Luque recently wrote about how [AI creates a new adoption barrier for programming languages](https://edgl.dev/blog/ai-language-adoption/). His claim is that AI coding assistants need training data, training data only exists for popular languages, and so new languages get bad AI support, which prevents adoption, which in turn prevents training data from accumulating. A self-reinforcing loop that locks in whatever is already dominant.
 
@@ -4873,7 +4897,7 @@ But there is a blind spot in the argument.
 
 Luque assumes that languages are passive consumers of AI support. But what if a language is designed so that machines can reason about it *better* than they reason about established languages, because it is simple and explicit enough that an LLM can work largely from the specification?
 
-Established languages carry enormous amounts of tacit knowledge: idioms, conventions, workarounds, and unwritten rules that live only in the collective practice of millions of developers. Think about Python's `for/else` and the fact that most experienced developers avoid it entirely, or Go's error handling conventions that are nowhere in the language spec, or the subtle difference in Rust between when you should use `unwrap` and when you should propagate with `?`. An LLM needs a massive corpus precisely because it needs to soak up all of this unwritten knowledge through sheer exposure. As I wrote in [Legibility Kills What It Measures](/series/les-circuits-longs/legibility-kills-what-it-measures/), Michael Polanyi called this the tacit dimension: "we know more than we can tell." The bigger a language's tacit dimension, the more training data you need before an AI can navigate it.
+Established languages carry enormous amounts of tacit knowledge: idioms, conventions, workarounds, and unwritten rules that live only in the collective practice of millions of developers. Think about Python's `for/else` and the fact that most experienced developers avoid it entirely, or Go's error handling conventions that are nowhere in the language spec, or the subtle difference in Rust between when you should use `unwrap` and when you should propagate with `?`. An LLM needs a massive corpus precisely because it needs to soak up all of this unwritten knowledge through sheer exposure. As I wrote in [Legibility Kills What It Measures](@/series/les-circuits-longs/2026-03-03-legibility-kills-what-it-measures/index.md), Michael Polanyi called this the tacit dimension: "we know more than we can tell." The bigger a language's tacit dimension, the more training data you need before an AI can navigate it.
 
 A language that strips out enough tacit knowledge changes the loop. When more of what matters is already in the grammar, the types, and the capability annotations, the specification carries much more of the burden. [Concrete](https://github.com/lambdaclass/concrete) is designed around this principle.
 
@@ -4930,7 +4954,7 @@ The AI adoption barrier is real. For most new languages, it makes adoption harde
 URL: https://federicocarrone.com/series/concrete/rusts-grand-vision-and-concretes-answer/
 
 > Series note: this is the main Rust-comparison entry in the Concrete series.
-> If you are new here, start with [Why Concrete Exists](/series/concrete/the-concrete-programming-language-systems-programming-for-formal-reasoning/). If you want the language reference, use [Concrete Spec](/series/concrete/spec/).
+> If you are new here, start with [Why Concrete Exists](@/series/concrete/2025-12-26-the-concrete-programming-language-systems-programming-for-formal-reasoning/index.md). If you want the language reference, use [Concrete Spec](@/series/concrete/spec/_index.md).
 
 Yosh Wuyts recently wrote about his ["grand vision" for Rust](https://blog.yoshuawuyts.com/a-grand-vision-for-rust/), outlining three directions he thinks the language should pursue: effects, stronger substructural types, and refinement types. The [Hacker News thread](https://news.ycombinator.com/item?id=47256376) that followed split predictably: one camp saw a safer, more principled systems language taking shape while the other saw echoes of Scala, C++, and a language that becomes harder to read than the software it is meant to clarify.
 
@@ -5051,7 +5075,7 @@ If Rust is asking how to become safer without becoming unreadable, my view is th
 URL: https://federicocarrone.com/series/concrete/the-concrete-programming-language-systems-programming-for-formal-reasoning/
 
 > This is the foundation piece for the Concrete series.
-> If you want the most practical demonstration first, start with [When the Compiler Is the Oracle](/series/concrete/when-the-compiler-is-the-oracle/). If you want the living language reference, use [Concrete Spec](/series/concrete/spec/).
+> If you want the most practical demonstration first, start with [When the Compiler Is the Oracle](@/series/concrete/2026-03-20-when-the-compiler-is-the-oracle/index.md). If you want the living language reference, use [Concrete Spec](@/series/concrete/spec/_index.md).
 
 Systems programming has a recurring problem. We want to write code close to the machine, but we also want to make strong claims about what that code does. Does it allocate? Does it touch the network? Does it leak resources? Can it be audited without tracing twenty helper functions and three layers of library convention?
 
@@ -5174,15 +5198,15 @@ So the right way to read this series is not "finished language announcement." It
 
 If you want the rest of the argument, read the series in roughly this order:
 
-1. [Why Concrete Exists](/series/concrete/the-concrete-programming-language-systems-programming-for-formal-reasoning/)
-2. [The Rust Effects Debate and Concrete's Case for a Smaller Language](/series/concrete/rusts-grand-vision-and-concretes-answer/)
-3. [The AI Training Data Trap for Programming Languages Has an Exit](/series/concrete/the-ai-training-data-trap-for-programming-languages-has-an-exit/)
-4. [Can I prove Concrete programs in Lean?](/series/concrete/proving-systems-code-in-lean/)
-5. [When the Compiler Is the Oracle](/series/concrete/when-the-compiler-is-the-oracle/)
-6. [What Concrete Makes Worse](/series/concrete/what-concrete-makes-worse/)
-7. [A Fact-Producing Compiler](/series/concrete/a-fact-producing-compiler/)
+1. [Why Concrete Exists](@/series/concrete/2025-12-26-the-concrete-programming-language-systems-programming-for-formal-reasoning/index.md)
+2. [The Rust Effects Debate and Concrete's Case for a Smaller Language](@/series/concrete/2026-03-09-rusts-grand-vision-and-concretes-answer/index.md)
+3. [The AI Training Data Trap for Programming Languages Has an Exit](@/series/concrete/2026-03-11-ai-wont-save-your-language-unless-you-design-for-it/index.md)
+4. [Can I prove Concrete programs in Lean?](@/series/concrete/2026-03-12-proving-systems-code-in-lean/index.md)
+5. [When the Compiler Is the Oracle](@/series/concrete/2026-03-20-when-the-compiler-is-the-oracle/index.md)
+6. [What Concrete Makes Worse](@/series/concrete/2026-03-24-what-concrete-makes-worse/index.md)
+7. [A Fact-Producing Compiler](@/series/concrete/2026-04-09-a-fact-producing-compiler/index.md)
 
-If you want the language details rather than the essay version, use [Concrete Spec](/series/concrete/spec/).
+If you want the language details rather than the essay version, use [Concrete Spec](@/series/concrete/spec/_index.md).
 
 That is the bet behind Concrete: not a more expressive systems language, but a more legible one. A language that constrains the programmer so the compiler can say more that is actually useful.
 
@@ -6272,7 +6296,7 @@ URL: https://federicocarrone.com/series/ethereum/the-new-financial-backend-of-th
 
 **By Federico Carrone and Roberto Catalan**  
 
-The [previous article](/series/ethereum/the-missing-institution-of-the-internet/) argued that the internet left a gap in institutional infrastructure: it moved information but not ownership. Ethereum fills that gap by embedding ownership, transfer, and enforcement into shared software. Financial institutions today spend enormous resources on authorization, accounting, reconciliation, and compliance. Ethereum substitutes a portion of that apparatus with a programmable execution environment and cryptographic enforcement. This article looks at the specific economic mechanisms through which that substitution works.
+The [previous article](@/series/ethereum/2025-12-02-the-missing-institution-of-the-internet/index.md) argued that the internet left a gap in institutional infrastructure: it moved information but not ownership. Ethereum fills that gap by embedding ownership, transfer, and enforcement into shared software. Financial institutions today spend enormous resources on authorization, accounting, reconciliation, and compliance. Ethereum substitutes a portion of that apparatus with a programmable execution environment and cryptographic enforcement. This article looks at the specific economic mechanisms through which that substitution works.
 
 ## Three frictions
 
@@ -6328,7 +6352,7 @@ URL: https://federicocarrone.com/series/ethereum/the-missing-institution-of-the-
 
 **By Federico Carrone and Roberto Catalan**  
 
-Modern economic systems rest on two foundations: tools that expand productive capacity and institutions that define who controls their output. The internet transformed how information moves, but it did not reconstruct the institutional machinery that governs ownership and exchange. Digital economic life therefore expanded without a durable system of rights, enforcement, or jurisdiction. Blockchain networks, and Ethereum in particular, address this gap by embedding institutional functions in software and enforcing them through economic incentives and [cryptographic verification](/articles/transforming-the-future-with-zero-knowledge-proofs-fully-homomorphic-encryption-and-new-distributed-systems-algorithms/).  
+Modern economic systems rest on two foundations: tools that expand productive capacity and institutions that define who controls their output. The internet transformed how information moves, but it did not reconstruct the institutional machinery that governs ownership and exchange. Digital economic life therefore expanded without a durable system of rights, enforcement, or jurisdiction. Blockchain networks, and Ethereum in particular, address this gap by embedding institutional functions in software and enforcing them through economic incentives and [cryptographic verification](@/articles/2023-04-13-transforming-the-future-with-zero-knowledge-proofs-fully-homomorphic-encryption-and-new-distributed-systems-algorithms/index.md).  
 
 ## Technology, Culture and Institutional Design  
 
@@ -6364,13 +6388,13 @@ The network is open to participation without authorization and resistant to cens
 
 The first adopters of Ethereum were technologists experimenting with new mechanisms for ownership and coordination. Most of the culture and products were created for themselves. Over time, a broader range of actors began using the system for financial services.  
 
-The most consequential development has been the [rise of stablecoins](/series/ethereum/the-new-financial-backend-of-the-world/), dollar tokens backed by reserves of cash and short-term Treasuries. Their combined market value passed $300 billion in 2025, dominated by Tether's USDT (about $176 billion) and Circle's USDC (about $74 billion), most of it issued on Ethereum. The flows are no longer a rounding error: stablecoins settled around $27.6 trillion in 2024, edging past Visa and Mastercard combined, roughly 95 percent of it on Ethereum, though much of that volume is exchange and bot activity rather than genuine payments.  
+The most consequential development has been the [rise of stablecoins](@/series/ethereum/2025-12-09-the-new-financial-backend-of-the-world/index.md), dollar tokens backed by reserves of cash and short-term Treasuries. Their combined market value passed $300 billion in 2025, dominated by Tether's USDT (about $176 billion) and Circle's USDC (about $74 billion), most of it issued on Ethereum. The flows are no longer a rounding error: stablecoins settled around $27.6 trillion in 2024, edging past Visa and Mastercard combined, roughly 95 percent of it on Ethereum, though much of that volume is exchange and bot activity rather than genuine payments.  
 
 Stablecoins replicate core financial functions such as store of value and transfer of funds without geographic restrictions and with continuous settlement. Their programmability enabled the construction of lending protocols that allow users to lend and borrow assets with risk parameters enforced in software rather than through institutional mediation.  
 
 These systems differ from traditional financial infrastructure. Participation is global rather than jurisdictional. Switching costs are low because services are built on interoperable standards. Exit is immediate. Risk is transparent though often misunderstood.  
 
-Compare that to [countries like Argentina](/articles/crypto-doctrine/), where interoperability between banks and fintech wallets, something as trivial as scanning a QR code, is still an ongoing regulatory battle. Incumbents try to use their market position to avoid being interoperable. On Ethereum, interoperability is structural. Individuals can receive payment, convert assets, provide liquidity and borrow collateralized funds within minutes from a mobile device. In legacy systems, similar transactions take days and incur high fees. Adoption reflects demand for neutral infrastructure in environments where intermediation is unreliable.  
+Compare that to [countries like Argentina](@/articles/2025-09-25-crypto-doctrine/index.md), where interoperability between banks and fintech wallets, something as trivial as scanning a QR code, is still an ongoing regulatory battle. Incumbents try to use their market position to avoid being interoperable. On Ethereum, interoperability is structural. Individuals can receive payment, convert assets, provide liquidity and borrow collateralized funds within minutes from a mobile device. In legacy systems, similar transactions take days and incur high fees. Adoption reflects demand for neutral infrastructure in environments where intermediation is unreliable.  
 
 ## Implications  
 
@@ -9893,7 +9917,7 @@ It is worth being precise about what is doing the work here, because two facts a
 
 ## IX. The Put Strategy as Jensen-Optimal
 
-[Spitznagel's tail hedge, 100% SPY plus deep OTM puts](/series/leptokurtic/the-tail-hedge-debate-spitznagel-is-right/), is where the abstract logic becomes a concrete portfolio. It is best understood as two legs that do different jobs.
+[Spitznagel's tail hedge, 100% SPY plus deep OTM puts](@/series/leptokurtic/2026-02-26-the-tail-hedge-debate-spitznagel-is-right/index.md), is where the abstract logic becomes a concrete portfolio. It is best understood as two legs that do different jobs.
 
 **The growth engine.** The first leg is full exposure to the market: 100% SPY. This is the part that compounds. Left alone it also carries the full left tail, and as the previous sections showed, the left tail is what does disproportionate damage to long-run growth. The growth engine supplies market exposure and most of the arithmetic return; by itself it does nothing about the variance drag and ruin risk that concavity imposes.
 
@@ -9926,11 +9950,11 @@ The SPY put strategy works, but it may not be optimal. The same Jensen-Kelly log
 - **Credit:** IG bonds earn spread, but credit events cluster. CDS protection is convex: IG CDX spreads moved from roughly 50bps to the mid-200s in 2008, while HY CDX moved from the low hundreds toward the 1,500–1,600bps region. The barbell is earn IG spread, buy HY CDS protection.
 - **Commodities:** Oil grinds in a narrow range, then spikes above $140 or crashes into the $30s. Deep OTM strangles capture both tails, though supply shocks make crude a noisier hedge than the others.
 
-The Universa insight is to scan across these markets for wherever tail convexity is cheapest *right now*. Sometimes that is equity vol, sometimes credit, sometimes rates. The [previous article](/series/leptokurtic/the-tail-hedge-debate-spitznagel-is-right/#future-work-beyond-equities) develops each market in more detail, with specific trade structures, counterexamples, and implementation notes.
+The Universa insight is to scan across these markets for wherever tail convexity is cheapest *right now*. Sometimes that is equity vol, sometimes credit, sometimes rates. The [previous article](@/series/leptokurtic/2026-02-26-the-tail-hedge-debate-spitznagel-is-right/index.md#future-work-beyond-equities) develops each market in more detail, with specific trade structures, counterexamples, and implementation notes.
 
 ## XI. How This Fits the Series
 
-The previous three pieces in the *Leptokurtic* series looked separate, but they are all instances of the same structure. [Twenty Centuries of Financial Data](/series/leptokurtic/twenty-centuries-of-financial-data/) established the empirical backdrop: fat tails, devaluations, and regime shifts are the historical baseline, not modern anomalies. [Detecting Crashes with Fat-Tail Statistics](/series/leptokurtic/detecting-crashes-with-fat-tail-statistics/) moved to live diagnostics, showing that crashes have detectable precursors and tail behavior that standard tools miss. [The Tail Hedge Debate](/series/leptokurtic/the-tail-hedge-debate-spitznagel-is-right/) tested the put overlay on real SPY options data and found that deep out-of-the-money convexity can improve a portfolio's realized path when funded and sized the way Spitznagel describes. Those three supplied the data, the diagnostics, and the implementation; this one supplies the mathematics that connects them.
+The previous three pieces in the *Leptokurtic* series looked separate, but they are all instances of the same structure. [Twenty Centuries of Financial Data](@/series/leptokurtic/2026-02-12-twenty-centuries-of-financial-data/index.md) established the empirical backdrop: fat tails, devaluations, and regime shifts are the historical baseline, not modern anomalies. [Detecting Crashes with Fat-Tail Statistics](@/series/leptokurtic/2026-02-19-detecting-crashes-with-fat-tail-statistics/index.md) moved to live diagnostics, showing that crashes have detectable precursors and tail behavior that standard tools miss. [The Tail Hedge Debate](@/series/leptokurtic/2026-02-26-the-tail-hedge-debate-spitznagel-is-right/index.md) tested the put overlay on real SPY options data and found that deep out-of-the-money convexity can improve a portfolio's realized path when funded and sized the way Spitznagel describes. Those three supplied the data, the diagnostics, and the implementation; this one supplies the mathematics that connects them.
 
 It is worth being explicit about the division of labor. Jensen's inequality is the geometric core, but it is not the whole story by itself. Jensen explains why concavity penalizes variability. Kelly turns that into a sizing rule. Non-ergodicity explains why the relevant objective is the time path rather than the ensemble average. Fat-tail theory explains why variance alone is often not enough because extreme states dominate the economics. The full argument works because these pieces fit together, not because one theorem replaces all the others.
 
@@ -10029,7 +10053,7 @@ The logarithm was invented to help astronomers multiply. Four hundred years late
 
 URL: https://federicocarrone.com/series/leptokurtic/the-tail-hedge-debate-spitznagel-is-right/
 
-[Stock markets crash](/series/leptokurtic/detecting-crashes-with-fat-tail-statistics/). The S&P 500 price index fell about 57% from October 9, 2007 to March 9, 2009, and about 34% from February 19, 2020 to March 23, 2020.[^sp500_2007_2009][^sp500_2020] A **put option** is a contract that pays you when the market falls below a certain price (the "strike"). If you hold stocks and also hold puts, the puts can offset some of your losses during a crash. The question is whether the cost of buying puts is worth the protection they provide.
+[Stock markets crash](@/series/leptokurtic/2026-02-19-detecting-crashes-with-fat-tail-statistics/index.md). The S&P 500 price index fell about 57% from October 9, 2007 to March 9, 2009, and about 34% from February 19, 2020 to March 23, 2020.[^sp500_2007_2009][^sp500_2020] A **put option** is a contract that pays you when the market falls below a certain price (the "strike"). If you hold stocks and also hold puts, the puts can offset some of your losses during a crash. The question is whether the cost of buying puts is worth the protection they provide.
 
 There are two sides. AQR Capital Management published ["Chasing Your Own Tail (Risk)"](https://www.aqr.com/-/media/AQR/Documents/Insights/White-Papers/AQR-Chasing-Your-Own-Tail-Risk.pdf) ([Berger, Nielsen, and Villalon, 2011](https://www.aqr.com/-/media/AQR/Documents/Insights/White-Papers/AQR-Chasing-Your-Own-Tail-Risk.pdf)). They argue that buying puts systematically costs more than it saves. On the other side, Mark Spitznagel at Universa Investments, where Nassim Taleb is scientific advisor, argues that a small put allocation improves long-term returns ([Spitznagel, 2021](https://www.wiley.com/en-us/Safe+Haven%3A+Investing+for+Financial+Storms-p-9781119401797)). Universa reported a 3,612% gain in March 2020 (via an investor letter, as reported by Bloomberg).[^universa_2020]
 
@@ -10075,7 +10099,7 @@ This reasoning is incomplete. It looks only at the average return of the put (th
 
 ## How volatility destroys compounding
 
-If you invest money and earn the same return every year, your wealth compounds smoothly. But if returns fluctuate, even with the same *average*, you end up with less. This is called [**variance drain**](/series/leptokurtic/at-the-core-of-finance-lies-geometry-in-the-end-its-all-jensens-inequality/), and it's the key to understanding why Spitznagel's strategy works.
+If you invest money and earn the same return every year, your wealth compounds smoothly. But if returns fluctuate, even with the same *average*, you end up with less. This is called [**variance drain**](@/series/leptokurtic/2026-03-01-at-the-core-of-finance-lies-geometry-in-the-end-its-all-jensens-inequality/index.md), and it's the key to understanding why Spitznagel's strategy works.
 
 The geometric (compound) growth rate of a portfolio is approximately (for returns that are small relative to 1, under lognormal assumptions):
 
@@ -10114,7 +10138,7 @@ Taleb makes a related but distinct argument in [*The Black Swan*](https://en.wik
 
 Standard option pricing models (like [Black-Scholes](https://en.wikipedia.org/wiki/Black%E2%80%93Scholes_model)) assume returns follow something close to a **normal (Gaussian) distribution**. In a normal distribution, events far from the average are extraordinarily rare. A crash on the scale of 2008 or 2020 sits far enough into the tails that Gaussian models treat it as effectively negligible for ordinary portfolio construction.
 
-In reality, over the 2008 to 2025 sample we study here, SPY experienced multiple drawdowns of roughly 30% or worse, including 2008-09 and 2020, with 2022 close behind. Real markets have **fat tails**: [extreme events are far more frequent than Gaussian models predict](/series/leptokurtic/twenty-centuries-of-financial-data/). The probability of a large crash is not astronomically small. It is orders of magnitude higher than a thin-tailed model would suggest.
+In reality, over the 2008 to 2025 sample we study here, SPY experienced multiple drawdowns of roughly 30% or worse, including 2008-09 and 2020, with 2022 close behind. Real markets have **fat tails**: [extreme events are far more frequent than Gaussian models predict](@/series/leptokurtic/2026-02-12-twenty-centuries-of-financial-data/index.md). The probability of a large crash is not astronomically small. It is orders of magnitude higher than a thin-tailed model would suggest.
 
 This has a direct consequence for put pricing. Option markets do price skew: deep OTM puts trade at higher implied volatility than ATM options, reflecting some awareness of tail risk. But even after skew is priced, **deep OTM puts may still be cheap relative to the realized frequency of crashes**. The VRP shows that puts are expensive relative to realized volatility in normal times. But the relevant comparison for deep OTM puts is not average realized volatility; it is the actual frequency and magnitude of extreme drawdowns. The observed frequency of large drawdowns in our sample is far higher than a Gaussian baseline would imply.
 
@@ -10524,7 +10548,7 @@ The thesis is not that the puts win every year. It is that over a long enough sa
 
 AQR's published critique is internally consistent inside the configuration they actually test (near-ATM puts in an allocation-reducing framing). It just does not speak to Spitznagel's configuration. The two camps are not contradicting each other. They are testing different strategies and reaching the conclusions appropriate to each.
 
-The deeper reason this works is geometric, not statistical. Wealth compounds multiplicatively, the logarithm is concave, and Jensen's inequality says variance is a tax on long-run growth. A small payment that disproportionately truncates the left tail buys back some of that tax. The math is developed in the closing essay of this series, [Finance is geometry, and it all comes back to Jensen's inequality](/series/leptokurtic/at-the-core-of-finance-lies-geometry-in-the-end-its-all-jensens-inequality/), and it gives the principle a name beyond the SPY put trade. The trade is one instance of a much larger pattern: anywhere convexity is cheap relative to the realized fat-tailed behavior of the underlying, a small convex position can improve the compound path of a multiplicative process. Equity puts are one venue. Rates, FX, credit, and volatility products are others. The constraint on all of them is the same: pay only when the protection is cheap, and stay small enough that the premium drag in normal years is recoverable.
+The deeper reason this works is geometric, not statistical. Wealth compounds multiplicatively, the logarithm is concave, and Jensen's inequality says variance is a tax on long-run growth. A small payment that disproportionately truncates the left tail buys back some of that tax. The math is developed in the closing essay of this series, [Finance is geometry, and it all comes back to Jensen's inequality](@/series/leptokurtic/2026-03-01-at-the-core-of-finance-lies-geometry-in-the-end-its-all-jensens-inequality/index.md), and it gives the principle a name beyond the SPY put trade. The trade is one instance of a much larger pattern: anywhere convexity is cheap relative to the realized fat-tailed behavior of the underlying, a small convex position can improve the compound path of a multiplicative process. Equity puts are one venue. Rates, FX, credit, and volatility products are others. The constraint on all of them is the same: pay only when the protection is cheap, and stay small enough that the premium drag in normal years is recoverable.
 
 ## Implementation
 
@@ -10617,7 +10641,7 @@ This article is research and educational material only. It is not financial advi
 
 URL: https://federicocarrone.com/series/leptokurtic/detecting-crashes-with-fat-tail-statistics/
 
-[Financial markets don't follow normal distributions](/series/leptokurtic/twenty-centuries-of-financial-data/). That is a claim about frequency, not just theory: it tells you how often catastrophic events happen. Under a naive Gaussian model, a crisis on the scale of 2008 lands so deep in the tails that standard risk models treat it as effectively impossible. It happened on a Tuesday.
+[Financial markets don't follow normal distributions](@/series/leptokurtic/2026-02-12-twenty-centuries-of-financial-data/index.md). That is a claim about frequency, not just theory: it tells you how often catastrophic events happen. Under a naive Gaussian model, a crisis on the scale of 2008 lands so deep in the tails that standard risk models treat it as effectively impossible. It happened on a Tuesday.
 
 The problem is that we keep using tools designed for thin-tailed worlds. **Value at Risk** (**VaR**) models that assume normality. Risk metrics that treat the 2008 crash as an "outlier" rather than a regular feature of financial returns.
 
@@ -11131,7 +11155,7 @@ These methods won't tell you *why* revenue is deteriorating, you still need busi
 
 8. **Most methods transfer beyond market prices.** Tail estimation, persistence detection, momentum, and EVT work on any time series, revenue, profit, unit economics. LPPLS doesn't transfer (it models speculative dynamics), but Hill, DFA, Hurst, momentum reversal, and GPD work on company-level data. The challenge is sample size: quarterly data gives ~80 observations vs. 5,000+ daily prices. Use monthly data when possible.
 
-Beyond crash detection, fatcrash includes two portfolio-level tools. **Constant volatility targeting** ([Hallerbach, 2012](https://doi.org/10.2139/ssrn.2042750)) sizes positions inversely to realized volatility: when vol spikes, reduce exposure; when vol is low, increase it. This is the Bouchaud-school response to crash risk, don't predict crashes, just mechanically reduce exposure when the market gets rough. The **rebalance risk signal** ([Rattray, Granger, Harvey, and Van Hemert, 2020](https://doi.org/10.3905/jpm.2020.1.131)) addresses a subtler problem: mechanical rebalancing (buying stocks after they fall to maintain a target allocation) is negative convexity. During persistent drawdowns where DFA shows trending dynamics and momentum is negative, "buying the dip" amplifies losses. The signal combines DFA persistence with momentum direction to warn when rebalancing is dangerous. Tail hedging via deep OTM puts is the convex alternative to these mechanical responses; I cover that debate in [The Tail Hedge Debate: Spitznagel Is Right](/series/leptokurtic/the-tail-hedge-debate-spitznagel-is-right/).
+Beyond crash detection, fatcrash includes two portfolio-level tools. **Constant volatility targeting** ([Hallerbach, 2012](https://doi.org/10.2139/ssrn.2042750)) sizes positions inversely to realized volatility: when vol spikes, reduce exposure; when vol is low, increase it. This is the Bouchaud-school response to crash risk, don't predict crashes, just mechanically reduce exposure when the market gets rough. The **rebalance risk signal** ([Rattray, Granger, Harvey, and Van Hemert, 2020](https://doi.org/10.3905/jpm.2020.1.131)) addresses a subtler problem: mechanical rebalancing (buying stocks after they fall to maintain a target allocation) is negative convexity. During persistent drawdowns where DFA shows trending dynamics and momentum is negative, "buying the dip" amplifies losses. The signal combines DFA persistence with momentum direction to warn when rebalancing is dangerous. Tail hedging via deep OTM puts is the convex alternative to these mechanical responses; I cover that debate in [The Tail Hedge Debate: Spitznagel Is Right](@/series/leptokurtic/2026-02-26-the-tail-hedge-debate-spitznagel-is-right/index.md).
 
 The code is open source: [github.com/unbalancedparentheses/fatcrash](https://github.com/unbalancedparentheses/fatcrash). The forex data comes from [forex-centuries](https://github.com/unbalancedparentheses/forex-centuries).
 
@@ -11233,7 +11257,7 @@ All derived exchange rate data uses a consistent quoting convention: foreign cur
 
 ## What fat tails mean
 
-Before diving into the results, a brief primer on the key concepts. If you have read the companion article on [crash detection](/series/leptokurtic/detecting-crashes-with-fat-tail-statistics/), you can skip this section.
+Before diving into the results, a brief primer on the key concepts. If you have read the companion article on [crash detection](@/series/leptokurtic/2026-02-19-detecting-crashes-with-fat-tail-statistics/index.md), you can skip this section.
 
 ### Log returns
 
@@ -11553,7 +11577,7 @@ Michael Polanyi called the missing part the tacit dimension. We know more than w
 
 Goodhart's Law states that when a measure becomes a target, it ceases to be a good measure. Most people know the shallow version of this: the metric gets gamed. Teachers teach to the test. Researchers chase citations instead of doing risky work. Managers optimize the quarter because that is the evaluation cycle they live inside.
 
-But there is a deeper version. Sometimes the measure changes the institution so thoroughly that the old aim starts to look naive, sentimental, or inefficient. Schools measured by test scores end up reshaped around the scores. [The slow, hard-to-measure work of developing judgment and curiosity](/series/les-circuits-longs/notes-on-culture-infrastructure-time-and-ergodicity/) loses its place in the schedule. The same thing happens in research once citation count becomes a career filter, and in public companies once the quarter becomes the only clock that matters. At first the metric is a proxy. After a while it becomes the institution's memory of what the work is for. The older purpose survives only as rhetoric, then eventually not even that.
+But there is a deeper version. Sometimes the measure changes the institution so thoroughly that the old aim starts to look naive, sentimental, or inefficient. Schools measured by test scores end up reshaped around the scores. [The slow, hard-to-measure work of developing judgment and curiosity](@/series/les-circuits-longs/2025-12-15-notes-on-culture-infrastructure-time-and-ergodicity/index.md) loses its place in the schedule. The same thing happens in research once citation count becomes a career filter, and in public companies once the quarter becomes the only clock that matters. At first the metric is a proxy. After a while it becomes the institution's memory of what the work is for. The older purpose survives only as rhetoric, then eventually not even that.
 
 ## III.
 
@@ -11639,7 +11663,7 @@ Imagine a system that can generate, on demand, a novel calibrated to your tastes
 
 The output might be genuinely good. The novel could be technically accomplished. The music could actually move you. The conversation could be substantive. The problem is what happens to wanting once the gap collapses to zero.
 
-The capacity to stay oriented toward a distant goal, [to defer, to invest, to tolerate incompleteness](/series/les-circuits-longs/notes-on-culture-infrastructure-time-and-ergodicity/), atrophies when it is never exercised. Not through a dramatic break, but through disuse. The ability to want things that require time does not vanish all at once. It gets weaker, and the weakening may not even feel like a loss because something pleasant keeps arriving on schedule.
+The capacity to stay oriented toward a distant goal, [to defer, to invest, to tolerate incompleteness](@/series/les-circuits-longs/2025-12-15-notes-on-culture-infrastructure-time-and-ergodicity/index.md), atrophies when it is never exercised. Not through a dramatic break, but through disuse. The ability to want things that require time does not vanish all at once. It gets weaker, and the weakening may not even feel like a loss because something pleasant keeps arriving on schedule.
 
 ## IV.
 
@@ -11741,7 +11765,7 @@ URL: https://federicocarrone.com/series/les-circuits-longs/notes-on-culture-infr
 
 Some systems improve the longer you stay with them. Repetition sharpens execution, experience carries forward, and judgment builds on itself.
 
-At Hermès, a leather worker trains for two years before touching a bag. One artisan makes one bag start to finish, every stitch by hand, fifteen to twenty-four hours of work per piece. This is [the opposite of speed at all costs](/series/les-circuits-longs/friction-as-luxury/). It is also one of the most successful luxury companies in the world. The constraint is part of what the customer is paying for.
+At Hermès, a leather worker trains for two years before touching a bag. One artisan makes one bag start to finish, every stitch by hand, fifteen to twenty-four hours of work per piece. This is [the opposite of speed at all costs](@/series/les-circuits-longs/2026-02-05-friction-as-luxury/index.md). It is also one of the most successful luxury companies in the world. The constraint is part of what the customer is paying for.
 
 The broader culture moves in the other direction. Cycles shorten. Signals multiply. Decision horizons shrink. A lot of institutions keep moving while quietly losing the judgment they once had. They stay busy, but they stop getting better. Copying outruns learning.
 
@@ -11793,7 +11817,7 @@ As acceleration intensifies, most sectors get noisier and more fragile. Coordina
 
 In 1984, GM and Toyota opened a joint factory in Fremont, California called NUMMI. Toyota sent over four hundred trainers from Japan for months of side-by-side work with American employees. Absenteeism dropped from twenty percent to two percent. Defect rates fell to the lowest in the United States.
 
-GM tried to export the lessons. A vice president told employees to "take a picture of every square inch" of NUMMI and replicate it at other plants. It failed everywhere. The visible process looked the same. The results did not. The missing piece was judgment, and [judgment does not travel well as a memo](/series/les-circuits-longs/legibility-kills-what-it-measures/). Toyota had not built a checklist. It had built a way of working.
+GM tried to export the lessons. A vice president told employees to "take a picture of every square inch" of NUMMI and replicate it at other plants. It failed everywhere. The visible process looked the same. The results did not. The missing piece was judgment, and [judgment does not travel well as a memo](@/series/les-circuits-longs/2026-03-03-legibility-kills-what-it-measures/index.md). Toyota had not built a checklist. It had built a way of working.
 
 The NUMMI lesson reaches past any specific practice. The value was never in the visible process; it lay in the judgment that accumulates when people have time to learn, when the links between domains stay intact, and when repetition actually improves the work.
 
@@ -11811,7 +11835,7 @@ A proof is a program and a theorem is a type. This series builds that idea from 
 
 URL: https://federicocarrone.com/series/theorem-proving/lean-tutorial/
 
-The [first article](/series/theorem-proving/propositions-are-types-proofs-are-programs/) in this series explained the Curry-Howard correspondence: propositions are types, proofs are programs. The [second](/series/theorem-proving/building-a-tiny-theorem-prover-in-python/) built a tiny theorem prover from scratch in Python. The [third](/series/theorem-proving/programming-a-mini-lean-in-julias-type-system/) embedded the same ideas inside Julia's type system.
+The [first article](@/series/theorem-proving/2026-03-18-curry-howard/index.md) in this series explained the Curry-Howard correspondence: propositions are types, proofs are programs. The [second](@/series/theorem-proving/2026-03-19-tiny-theorem-prover-python/index.md) built a tiny theorem prover from scratch in Python. The [third](@/series/theorem-proving/2026-03-20-mini-lean/index.md) embedded the same ideas inside Julia's type system.
 
 Now we use the real tool. This article takes the exact same theorems you proved by hand in Python and shows them in Lean 4. You will see what changes and what stays the same: the syntax shifts, the logic does not.
 
@@ -12052,7 +12076,7 @@ A theorem prover, stripped to its engine, is a small trusted kernel, a type chec
 
 Guillermo Angeris answers this by live-coding a toy theorem-proving kernel inside Julia that illustrates how Lean works architecturally. The result is a tiny kernel that makes the trust boundary visible: if you accept the kernel, then anything built on top of it has to pass through the type checker.
 
-This is the third article in the [Theorem Proving](/series/theorem-proving/) series. The [first article](/series/theorem-proving/propositions-are-types-proofs-are-programs/) covers the Curry-Howard correspondence. The [second](/series/theorem-proving/building-a-tiny-theorem-prover-in-python/) implements a tiny prover explicitly in Python. This article embeds those same ideas inside a host language's type system.
+This is the third article in the [Theorem Proving](@/series/theorem-proving/_index.md) series. The [first article](@/series/theorem-proving/2026-03-18-curry-howard/index.md) covers the Curry-Howard correspondence. The [second](@/series/theorem-proving/2026-03-19-tiny-theorem-prover-python/index.md) implements a tiny prover explicitly in Python. This article embeds those same ideas inside a host language's type system.
 
 <!-- more -->
 
@@ -12290,7 +12314,7 @@ From scratch, with no macros and no dependencies, Angeris builds a working theor
 
 The construction makes visible what is usually hidden: theorem provers are not magic. They are a small trusted kernel, a type checker, and a sharp boundary between the two. Everything else, the tactics, the libraries, the tooling, is engineering built on that foundation.
 
-The [next article](/series/theorem-proving/writing-your-first-proofs-in-lean/) in this series puts that engine to work: writing real proofs in Lean, with all the automation the mini-Lean is missing.
+The [next article](@/series/theorem-proving/2026-03-19-lean-tutorial/index.md) in this series puts that engine to work: writing real proofs in Lean, with all the automation the mini-Lean is missing.
 
 ---
 
@@ -12302,7 +12326,7 @@ The [next article](/series/theorem-proving/writing-your-first-proofs-in-lean/) i
 
 URL: https://federicocarrone.com/series/theorem-proving/tiny-theorem-prover-python/
 
-The [first article](/series/theorem-proving/propositions-are-types-proofs-are-programs/) in this series explained the Curry-Howard correspondence: propositions are types, proofs are programs. That tells you *why* theorem proving fits so naturally with programming languages. It does not yet tell you what the machine looks like.
+The [first article](@/series/theorem-proving/2026-03-18-curry-howard/index.md) in this series explained the Curry-Howard correspondence: propositions are types, proofs are programs. That tells you *why* theorem proving fits so naturally with programming languages. It does not yet tell you what the machine looks like.
 
 A theorem prover, concretely, is smaller than most people expect. A tiny theorem prover is just:
 
@@ -12673,7 +12697,7 @@ That is enough to get a real notion of proof.
 
 Lean is the same architecture, pushed further and engineered better.
 
-The [next article](/series/theorem-proving/programming-a-mini-lean-in-julias-type-system/) shows the complementary perspective: instead of implementing the prover explicitly, it embeds a tiny one inside Julia's own type system. Same ideas, different lesson.
+The [next article](@/series/theorem-proving/2026-03-20-mini-lean/index.md) shows the complementary perspective: instead of implementing the prover explicitly, it embeds a tiny one inside Julia's own type system. Same ideas, different lesson.
 
 ---
 
@@ -12769,7 +12793,7 @@ This goes deeper than shared notation. The rules that make proofs valid and the 
 
 The math statement "1 + 1 = 2" corresponds to a specific type. If you can create a value of that type by following the rules, the statement is true. If no such value can exist, the statement is false.
 
-In a proof assistant like Lean, you'd write the type as `1 + 1 = 2` directly. In the tiny prover we'll build in the [next article](/series/theorem-proving/building-a-tiny-theorem-prover-in-python/), it will look more explicit and more mechanical. The notation differs. The idea is the same: the proposition *is* the type.
+In a proof assistant like Lean, you'd write the type as `1 + 1 = 2` directly. In the tiny prover we'll build in the [next article](@/series/theorem-proving/2026-03-19-tiny-theorem-prover-python/index.md), it will look more explicit and more mechanical. The notation differs. The idea is the same: the proposition *is* the type.
 
 ### Proofs Are Values
 
@@ -12829,11 +12853,11 @@ Everyday programming languages expose fragments of Curry-Howard. Proof assistant
 
 ## Where to Go From Here
 
-The [next article](/series/theorem-proving/building-a-tiny-theorem-prover-in-python/) builds a tiny theorem prover from scratch in Python. You'll see the exact architecture: terms, types, a checker, and a trust boundary you can point at with one finger. After that, the [Julia article](/series/theorem-proving/programming-a-mini-lean-in-julias-type-system/) shows the same ideas embedded inside a host language's type system, where the compiler itself becomes the proof checker.
+The [next article](@/series/theorem-proving/2026-03-19-tiny-theorem-prover-python/index.md) builds a tiny theorem prover from scratch in Python. You'll see the exact architecture: terms, types, a checker, and a trust boundary you can point at with one finger. After that, the [Julia article](@/series/theorem-proving/2026-03-20-mini-lean/index.md) shows the same ideas embedded inside a host language's type system, where the compiler itself becomes the proof checker.
 
 ## Further Reading
 
-- [Fede's Guide to Type Systems](/articles/type-systems/). If you want more background on how type systems work in practice, from generics to dependent types, before diving into the proofs.
+- [Fede's Guide to Type Systems](@/articles/2026-01-01-type-systems/index.md). If you want more background on how type systems work in practice, from generics to dependent types, before diving into the proofs.
 - "Propositions as Types" by Philip Wadler. The best overview of the correspondence, its history, and why it keeps showing up. Available free online.
 - "Types and Programming Languages" by Benjamin Pierce. The standard textbook. Chapters 9-11 cover the simply typed lambda calculus; chapter 30 covers the correspondence.
 - "The Little Typer" by Friedman and Christiansen. A gentle, Socratic introduction to dependent types, where Curry-Howard becomes the central design principle.

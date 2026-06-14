@@ -24,6 +24,14 @@ Today you get two unsatisfying options. Statistical fingerprinting can give you 
 
 We built [CommitLLM](https://github.com/lambdaclass/commitllm) to sit in that gap. The provider keeps the normal GPU serving path. No proving circuit. No per-response proof generation. The model answers normally, returns a compact receipt, and only opens internal trace data if the client asks for an audit.
 
+{% toolkit(label="Key takeaways") %}
+- LLM APIs ask you to trust that the provider ran the model and settings it advertised. Today you usually cannot tell, and for procurement, regulated systems, or consequential agents that is not enough.
+- CommitLLM binds each response to a committed deployment surface (weights, quantization, tokenizer, chat template, decode policy, post-processing) with a compact receipt, and opens internal trace data only when the client challenges it.
+- It is cheap enough to use in production: about 12 to 14 percent generation overhead, CPU-side verification (roughly 1.3 ms per challenged token, 10 ms for a full audit), so the normal serving path stays normal.
+- It is honest about guarantee strength: the matmul shell is exact via Freivalds, the attention interior is only approximate and confined to a tight corridor, and anything unreplayable is rejected fail-closed.
+- It is not zero-knowledge: an interactive audit with a client-held key, not a transferable succinct proof, but the economics work today where ZK does not.
+{% end %}
+
 ## How one audited response works
 
 At a high level, the protocol is simple:

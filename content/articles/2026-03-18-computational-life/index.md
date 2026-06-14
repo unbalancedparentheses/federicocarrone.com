@@ -20,6 +20,14 @@ A [recent paper](https://arxiv.org/abs/2406.19108) by Agüera y Arcas et al. sho
 
 <!-- more -->
 
+{% toolkit(label="Key takeaways") %}
+- Turing completeness is treated as the interesting threshold, but it is a low bar that almost any flexible system falls into by accident. Self-replication is a lower and stranger threshold, and it matters more for the origin of complex behavior.
+- Self-replication is not the same as a quine. It needs self-modification: programs that rewrite their own code as they run.
+- In Agüera y Arcas et al., self-replicators emerge spontaneously from a soup of random code, with no designer and no fitness function. They assemble from noise, take over the soup, and keep evolving.
+- The emergence is real, not an artifact of initialization: seeded random soups still cross from no replicators to replicators dominating.
+- The core result is simple enough to reproduce in about 300 lines.
+{% end %}
+
 ## What Is Turing Completeness
 
 In the 1930s, three people independently formalized what "computation" means:

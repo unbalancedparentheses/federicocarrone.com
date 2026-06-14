@@ -34,6 +34,14 @@ One objection deserves to be raised straight away, because it runs under the who
 
 I'm not claiming any of this is new. Each of the four gaps is well understood in the formal-methods literature, and a specialist will recognize all of them on sight. What I want to add is emphasis, plus three concrete things: a small runnable demonstration of each gap, a map onto where this ecosystem actually lost the most money, and the discipline that follows. If there's a novel claim, it's only this: don't let a green checkmark quietly stand in for that work.
 
+{% toolkit(label="Key takeaways") %}
+- Formal verification shrinks one surface, the gap between an implementation and its specification, almost to zero. It does not remove risk; it moves risk into the spec, the model, and the trusted base.
+- Written out in full, a machine-checked theorem says: the implementation satisfies the specification, inside a model, modulo a trusted base, for the properties someone thought to state. Only the first clause is what verification delivers.
+- Each gap is shown with a complete, runnable Lean 4 proof that compiles cleanly and still sits on a real bug: a "sorting" function that returns the empty list, a transfer that quietly pays the deployer, an overflow that a wrong model cannot see.
+- The danger is cultural. A team that reads the checkmark as having finished the work, rather than relocated it, gets bitten by a bug that technically was never there, and the failures map onto where this ecosystem actually lost money.
+- This is an argument for more verification stated accurately, not against it.
+{% end %}
+
 ## First, what verification genuinely closes
 
 The gaps only mean something measured against the power, so start with the power. This is the thing a proof does that no test suite can. Model the machine word, state the property you care about, and the kind of overflow that wrecks a naïve model (the one in "a proof is about a model," below) stops being a risk and becomes impossible:

@@ -34,6 +34,14 @@ One objection deserves to be raised straight away, because it runs under the who
 
 I'm not claiming any of this is new. Each of the four gaps is well understood in the formal-methods literature, and a specialist will recognize all of them on sight. What I want to add is emphasis, plus three concrete things: a small runnable demonstration of each gap, a map onto where this ecosystem actually lost the most money, and the discipline that follows. If there's a novel claim, it's only this: don't let a green checkmark quietly stand in for that work.
 
+{% toolkit(label="Key takeaways") %}
+- Formal verification shrinks one surface, the gap between an implementation and its specification, almost to zero. It does not remove risk; it moves risk into the spec, the model, and the trusted base.
+- Written out in full, a machine-checked theorem says: the implementation satisfies the specification, inside a model, modulo a trusted base, for the properties someone thought to state. Only the first clause is what verification delivers.
+- Each gap is shown with a complete, runnable Lean 4 proof that compiles cleanly and still sits on a real bug: a "sorting" function that returns the empty list, a transfer that quietly pays the deployer, an overflow that a wrong model cannot see.
+- The danger is cultural. A team that reads the checkmark as having finished the work, rather than relocated it, gets bitten by a bug that technically was never there, and the failures map onto where this ecosystem actually lost money.
+- This is an argument for more verification stated accurately, not against it.
+{% end %}
+
 ## First, what verification genuinely closes
 
 The gaps only mean something measured against the power, so start with the power. This is the thing a proof does that no test suite can. Model the machine word, state the property you care about, and the kind of overflow that wrecks a naïve model (the one in "a proof is about a model," below) stops being a risk and becomes impossible:
@@ -344,9 +352,17 @@ For casual use, a promise is often enough. For enterprise procurement, regulated
 
 <!-- more -->
 
-Today you get two unsatisfying options. Statistical fingerprinting can give you evidence, but not exact per-response verification. [Zero-knowledge proofs](/articles/transforming-the-future-with-zero-knowledge-proofs-fully-homomorphic-encryption-and-new-distributed-systems-algorithms/) can give you much stronger guarantees, but the prover cost is still too high for production serving. You either get weak signals or strong proofs you cannot afford.
+Today you get two unsatisfying options. Statistical fingerprinting can give you evidence, but not exact per-response verification. [Zero-knowledge proofs](@/articles/2023-04-13-transforming-the-future-with-zero-knowledge-proofs-fully-homomorphic-encryption-and-new-distributed-systems-algorithms/index.md) can give you much stronger guarantees, but the prover cost is still too high for production serving. You either get weak signals or strong proofs you cannot afford.
 
 We built [CommitLLM](https://github.com/lambdaclass/commitllm) to sit in that gap. The provider keeps the normal GPU serving path. No proving circuit. No per-response proof generation. The model answers normally, returns a compact receipt, and only opens internal trace data if the client asks for an audit.
+
+{% toolkit(label="Key takeaways") %}
+- LLM APIs ask you to trust that the provider ran the model and settings it advertised. Today you usually cannot tell, and for procurement, regulated systems, or consequential agents that is not enough.
+- CommitLLM binds each response to a committed deployment surface (weights, quantization, tokenizer, chat template, decode policy, post-processing) with a compact receipt, and opens internal trace data only when the client challenges it.
+- It is cheap enough to use in production: about 12 to 14 percent generation overhead, CPU-side verification (roughly 1.3 ms per challenged token, 10 ms for a full audit), so the normal serving path stays normal.
+- It is honest about guarantee strength: the matmul shell is exact via Freivalds, the attention interior is only approximate and confined to a tight corridor, and anything unreplayable is rejected fail-closed.
+- It is not zero-knowledge: an interactive audit with a client-held key, not a transferable succinct proof, but the economics work today where ZK does not.
+{% end %}
 
 ## How one audited response works
 
@@ -410,7 +426,7 @@ CommitLLM makes a different bet: interactive audit, client-held verifier key, sm
 
 ## Open work
 
-We need more model families beyond Qwen and Llama, tighter analysis of adversarial freedom after the attention corridor, stronger KV provenance, and [Lean formalization](/series/concrete/proving-systems-code-in-lean/) of the core protocol properties.
+We need more model families beyond Qwen and Llama, tighter analysis of adversarial freedom after the attention corridor, stronger KV provenance, and [Lean formalization](@/series/concrete/2026-03-12-proving-systems-code-in-lean/index.md) of the core protocol properties.
 
 LLM infrastructure has made a strange peace with unverifiability. A provider puts a model name on a dashboard and the customer accepts it because there is no practical alternative. I do not think that equilibrium lasts. If model provenance matters, the interface should not be a logo and a promise. It should be a receipt and the ability to audit it.
 
@@ -431,6 +447,14 @@ Most programmers think Turing completeness is the interesting threshold for a co
 A [recent paper](https://arxiv.org/abs/2406.19108) by Agüera y Arcas et al. shows that self-replicating programs spontaneously emerge from soups of random code. No one designs them. No fitness function selects for them. They assemble themselves from noise, take over the soup, and keep evolving. I reproduced the core result in about 300 lines of code.
 
 <!-- more -->
+
+{% toolkit(label="Key takeaways") %}
+- Turing completeness is treated as the interesting threshold, but it is a low bar that almost any flexible system falls into by accident. Self-replication is a lower and stranger threshold, and it matters more for the origin of complex behavior.
+- Self-replication is not the same as a quine. It needs self-modification: programs that rewrite their own code as they run.
+- In Agüera y Arcas et al., self-replicators emerge spontaneously from a soup of random code, with no designer and no fitness function. They assemble from noise, take over the soup, and keep evolving.
+- The emergence is real, not an artifact of initialization: seeded random soups still cross from no replicators to replicators dominating.
+- The core result is simple enough to reproduce in about 300 lines.
+{% end %}
 
 ## What Is Turing Completeness
 
@@ -628,7 +652,7 @@ What would a substrate need to support behaviors beyond replication? The paper d
 
 The other things I have been writing about run in the opposite direction.
 
-In the [type systems article](/articles/type-systems/), the whole point is that humans design constraints and the compiler enforces them. Types are structure we impose on programs to prevent mistakes. In the [theorem proving series](/series/theorem-proving/), we go further: types become logical propositions, and the compiler verifies mathematical truth. Both are stories about humans carefully building formal structure and machines checking it.
+In the [type systems article](@/articles/2026-01-01-type-systems/index.md), the whole point is that humans design constraints and the compiler enforces them. Types are structure we impose on programs to prevent mistakes. In the [theorem proving series](@/series/theorem-proving/_index.md), we go further: types become logical propositions, and the compiler verifies mathematical truth. Both are stories about humans carefully building formal structure and machines checking it.
 
 This paper is the opposite. Nobody designed the self-replicators. Nobody wrote a type system or a proof checker. The structure emerged from noise through simple interaction rules. The programs in the soup have no types, no correctness properties, no formal guarantees. They just copy and mutate and compete.
 
@@ -3917,7 +3941,7 @@ Memes do not only make you laugh anymore, memes are now winning elections.
 
 These use cases will grow with time and probably new ones will be found. The world is becoming more chaotic and more divided each day. Crypto benefits from that kind of environment because it reduces the number of places where trust has to be taken on faith.
 
-One of crypto's prime advantages is that it [kills many of the middlemen and allows us to coordinate](/series/ethereum/the-missing-institution-of-the-internet/) even in the harshest environments. Trust assumptions fall because more of the system is enforced by incentives, compilers, distributed systems, and cryptography. That does not remove politics or disagreement; it just narrows the set of things people need to argue about.
+One of crypto's prime advantages is that it [kills many of the middlemen and allows us to coordinate](@/series/ethereum/2025-12-02-the-missing-institution-of-the-internet/index.md) even in the harshest environments. Trust assumptions fall because more of the system is enforced by incentives, compilers, distributed systems, and cryptography. That does not remove politics or disagreement; it just narrows the set of things people need to argue about.
 
 Most of us are internet natives. We grew up on IRC, 4chan, Reddit, Hacker News, Twitter, Bitcoin, and Ethereum, and we also have roots in unstable countries. We are the Fremen of crypto, raised in a harsh environment. We know what chaotic societies feel like from the inside, and we know what it takes to build inside them. At the same time, we are builders who like working at the frontier of engineering and scientific change.
 
@@ -3943,7 +3967,7 @@ The public usually notices breakthroughs in areas like aerospace, energy, or AI.
 
 One of the most important changes has been practical speed. Zero-knowledge proofs go back to a 1985 paper by Goldwasser, Micali, and Rackoff, but for decades they lived mostly in papers because proving was far too slow. Two things changed that. Zcash shipped zk-SNARKs in production in 2016 and made them genuinely usable with its 2018 Sapling upgrade, which cut proving memory by roughly 97 percent and proving time by about 80 percent. And a newer generation of proof systems pushed the cost down further while keeping the output tiny: a Groth16 proof is only a few hundred bytes and verifies in milliseconds, no matter how large the computation it stands in for.
 
-The financial system still depends on [intermediaries](/series/ethereum/the-missing-institution-of-the-internet/): auditors, regulators, accountants, banks, and payment networks. That system works when the institutions inside it are trusted and the surrounding state has enough legitimacy to enforce the rules. Bitcoin introduced a different model: a permissionless monetary network where users can move value without asking an intermediary for access. In places where inflation, capital controls, or institutional weakness are part of daily life, that difference is not theoretical. It is immediate.
+The financial system still depends on [intermediaries](@/series/ethereum/2025-12-02-the-missing-institution-of-the-internet/index.md): auditors, regulators, accountants, banks, and payment networks. That system works when the institutions inside it are trusted and the surrounding state has enough legitimacy to enforce the rules. Bitcoin introduced a different model: a permissionless monetary network where users can move value without asking an intermediary for access. In places where inflation, capital controls, or institutional weakness are part of daily life, that difference is not theoretical. It is immediate.
 
 As trust becomes more uneven, systems that can be independently verified become more attractive. That does not mean social trust disappears. It means more parts of the stack will be built so they rely on less of it.
 
@@ -3959,6 +3983,6 @@ Blockchains are not the only systems that benefit from these primitives. As AI-g
 
 More broadly, some industries will face growing pressure to prove they are operating correctly rather than asking users to trust them. Online gaming, ad networks, and other opaque intermediaries are obvious candidates. Fully Homomorphic Encryption, a related primitive that enables computation on encrypted data without exposing it, will play a similar role wherever privacy constraints are binding.
 
-The shift is already visible in the numbers: proving that once took minutes now takes seconds, and a proof a few hundred bytes long can stand in for a computation that would be ruinous to re-run. The systems that benefit most are the ones where the cost of checking, not the cost of doing, has been the binding constraint, and those exist [well beyond finance](/articles/commitllm/).
+The shift is already visible in the numbers: proving that once took minutes now takes seconds, and a proof a few hundred bytes long can stand in for a computation that would be ruinous to re-run. The systems that benefit most are the ones where the cost of checking, not the cost of doing, has been the binding constraint, and those exist [well beyond finance](@/articles/2026-04-02-commitllm/index.md).
 
 ---
