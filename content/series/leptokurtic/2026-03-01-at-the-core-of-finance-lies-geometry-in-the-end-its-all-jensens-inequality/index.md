@@ -28,6 +28,13 @@ None of the parts are mine. Kelly, Peters, Spitznagel, and Taleb each worked one
 
 <!-- more -->
 
+{% toolkit(label="Key takeaways") %}
+- Wealth compounds multiplicatively, but ordinary intuition is additive. The logarithm is the change of coordinates between the two, and the gap that opens up between them is Jensen's inequality.
+- Losses compound against a larger base than gains build from (lose 50 percent and you need 100 percent to recover), so the average outcome across hypothetical worlds can badly mislead about survival along your one path through time.
+- The practical payoff: reducing variance can be worth more than increasing returns, because volatility drag eats geometric growth.
+- It is one picture, not four. Kelly (bet sizing), Peters (ergodicity), Spitznagel (volatility drag and convexity), and Taleb (fat tails) are each working out a different piece of the same geometric fact.
+{% end %}
+
 ## I. The Invention of Linearization (1614)
 
 In the early 17th century, astronomers were drowning in calculation. Johannes Kepler had just published his laws of planetary motion, and navigators were trying to compute positions using spherical trigonometry. A single problem might require multiplying two seven-digit numbers, a process that took skilled calculators half an hour and was prone to error.

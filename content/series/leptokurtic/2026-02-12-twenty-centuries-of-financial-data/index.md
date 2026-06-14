@@ -22,6 +22,14 @@ I assembled [forex-centuries](https://github.com/unbalancedparentheses/forex-cen
 
 <!-- more -->
 
+{% toolkit(label="Key takeaways") %}
+- forex-centuries assembles the most comprehensive open-source long-run financial dataset available: 27 sources, 1,100+ files, about 240 countries, twenty centuries, with exchange rates from 1106 and GDP per capita from the year 1.
+- Reserve-currency dominance is always temporary. The baton passed from the florin to the ducat, the real, the guilder, sterling, and the dollar, and every handoff was paid for with devaluations, defaults, and crises.
+- Long-run currency returns are wildly fat-tailed, with excess kurtosis in the thousands and many currencies in the infinite-variance regime ($\alpha < 2$), so Gaussian volatility and VaR are the wrong instruments.
+- Every currency loses against gold over the long run, and fixed pegs hide risk until they break: calm readings, then a cliff.
+- The whole dataset is open source and reproducible, with an automated build pipeline and weekly updates.
+{% end %}
+
 ## The dataset
 
 ### Exchange rates

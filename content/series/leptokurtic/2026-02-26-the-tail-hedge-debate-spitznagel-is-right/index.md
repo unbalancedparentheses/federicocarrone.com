@@ -39,6 +39,14 @@ Every number below reproduces in one command against the open-source engine. The
 
 <!-- more -->
 
+{% toolkit(label="Key takeaways") %}
+- The debate: AQR argues that systematically buying puts costs more than it saves; Spitznagel and Universa argue a small put allocation improves long-run returns. We tested both on 17 years of real SPY options data (2008 to 2025) with an open-source backtester.
+- The version that survives the data is narrow but real: cheap convexity, sized small, chosen by strike depth (deep out-of-the-money) rather than delta, and funded externally on top of full equity rather than by selling stock to pay for it.
+- AQR's published critique tests neither half. It uses near-the-money puts inside an allocation-reducing framing, where deep OTM puts still lose. Flip both choices and the overlay beats plain SPY across the window.
+- The edge is lumpy and regime-conditional: it concentrates in 2008 and 2020, 7 of 13 rolling five-year windows are negative, and walk-forward keeps about half the in-sample gap. That is what positive expected value looks like when payoffs are this convex, not a flaw.
+- All headline numbers are gross of costs. Deep-OTM execution drag, the strongest surviving objection, sits on top and is handled in the limitations.
+{% end %}
+
 ## Why puts are expensive
 
 To understand this debate, we need to start with how options are priced.

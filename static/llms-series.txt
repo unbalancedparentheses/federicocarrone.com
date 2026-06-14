@@ -459,6 +459,13 @@ That points at why Concrete is useful in the first place. A language that makes 
 
 <!-- more -->
 
+{% toolkit(label="Key takeaways") %}
+- An AI agent improved a Concrete program using only the compiler's reports as feedback: no profiler, no benchmarks. It read what the compiler knew, tried refactorings, kept the ones that improved the reports, and reverted the rest.
+- It worked because Concrete makes authority, allocation, trust boundaries, and proof surface explicit, so the compiler can state what is true about a program instead of leaving it to be reconstructed from profiler traces, stale docs, and reviewer intuition.
+- That is the general point: a language whose compiler emits real semantic facts is easier to audit, to optimize, and to automate against.
+- The agent did better than expected because the search space was clean: the compiler removed the benchmark fog it would otherwise have had to wander through.
+{% end %}
+
 ## What Concrete is
 
 Concrete is a systems language. It compiles to native code through LLVM, has explicit memory layout, manual ownership, FFI to C, and no garbage collector. It sits in the same space as Rust and Zig. But it makes a set of design bets that those languages do not make, and those bets are what made this week's experiment possible.
@@ -5697,6 +5704,13 @@ None of the parts are mine. Kelly, Peters, Spitznagel, and Taleb each worked one
 
 <!-- more -->
 
+{% toolkit(label="Key takeaways") %}
+- Wealth compounds multiplicatively, but ordinary intuition is additive. The logarithm is the change of coordinates between the two, and the gap that opens up between them is Jensen's inequality.
+- Losses compound against a larger base than gains build from (lose 50 percent and you need 100 percent to recover), so the average outcome across hypothetical worlds can badly mislead about survival along your one path through time.
+- The practical payoff: reducing variance can be worth more than increasing returns, because volatility drag eats geometric growth.
+- It is one picture, not four. Kelly (bet sizing), Peters (ergodicity), Spitznagel (volatility drag and convexity), and Taleb (fat tails) are each working out a different piece of the same geometric fact.
+{% end %}
+
 ## I. The Invention of Linearization (1614)
 
 In the early 17th century, astronomers were drowning in calculation. Johannes Kepler had just published his laws of planetary motion, and navigators were trying to compute positions using spherical trigonometry. A single problem might require multiplying two seven-digit numbers, a process that took skilled calculators half an hour and was prone to error.
@@ -6101,6 +6115,14 @@ The wrong reading of all this is that the strategy works only by luck in crash y
 Every number below reproduces in one command against the open-source engine. The Code section at the end has the exact invocation.
 
 <!-- more -->
+
+{% toolkit(label="Key takeaways") %}
+- The debate: AQR argues that systematically buying puts costs more than it saves; Spitznagel and Universa argue a small put allocation improves long-run returns. We tested both on 17 years of real SPY options data (2008 to 2025) with an open-source backtester.
+- The version that survives the data is narrow but real: cheap convexity, sized small, chosen by strike depth (deep out-of-the-money) rather than delta, and funded externally on top of full equity rather than by selling stock to pay for it.
+- AQR's published critique tests neither half. It uses near-the-money puts inside an allocation-reducing framing, where deep OTM puts still lose. Flip both choices and the overlay beats plain SPY across the window.
+- The edge is lumpy and regime-conditional: it concentrates in 2008 and 2020, 7 of 13 rolling five-year windows are negative, and walk-forward keeps about half the in-sample gap. That is what positive expected value looks like when payoffs are this convex, not a flaw.
+- All headline numbers are gross of costs. Deep-OTM execution drag, the strongest surviving objection, sits on top and is handled in the limitations.
+{% end %}
 
 ## Why puts are expensive
 
@@ -6674,6 +6696,14 @@ I built [fatcrash](https://github.com/unbalancedparentheses/fatcrash), a Rust+Py
 
 <!-- more -->
 
+{% toolkit(label="Key takeaways") %}
+- Markets are fat-tailed: events that Gaussian risk models call near-impossible (2008) happen on a regular Tuesday, so VaR and variance-based tools are fitting the wrong distribution.
+- I built fatcrash, an open-source toolkit of 15 classical methods (Rust core, Python shell), to test whether fat-tail statistics can flag crashes before they happen, validated on 39 drawdowns and 96 crash windows across forex and equities.
+- The best single detectors are regime and bubble methods: LPPLS for bubbles (about 89 to 90 percent recall) and DFA for regime shifts (82 percent); tail-index methods like Hill and Pickands have moderate recall and low precision and are best as ensemble components.
+- No single method is enough. A combined detector that fires only when methods agree reaches about 79 percent recall while filtering most false positives.
+- The deeper finding: variance-based finance (MPT, CAPM, Black-Scholes) is fragile here. 71 percent of countries land in the infinite-variance regime ($\alpha < 2$), hyperinflation is common rather than an outlier, and most of these methods transfer beyond prices to revenue and profit data.
+{% end %}
+
 ## What are fat tails?
 
 A **fat-tailed distribution** is one where extreme events happen far more often than a bell curve (Gaussian distribution) would predict. In a normal distribution, an event five standard deviations from the mean is essentially impossible, roughly a one-in-3.5-million chance. In a fat-tailed distribution, such events are uncommon but not rare. They show up regularly in financial data.
@@ -7214,6 +7244,14 @@ We have data on all of this. Not estimates. Actual recorded exchange rates, star
 I assembled [forex-centuries](https://github.com/unbalancedparentheses/forex-centuries), the most comprehensive open-source collection of long-run financial and economic data available. 27 sources, 1,100+ files, ~240 countries, spanning twenty centuries. Exchange rates, precious metals, interest rates, commodity prices, inflation, GDP, real wages, sovereign debt, regime classifications, and real effective exchange rates, all in one repository with an automated build pipeline, weekly CI updates, and reproducible analysis. No other free repository combines this breadth of asset classes across this depth of history. The only comparable product is [Global Financial Data](https://globalfinancialdata.com/) (commercial, institutional pricing). The goal: provide the raw material for studying how currencies and financial systems behave over centuries, not decades.
 
 <!-- more -->
+
+{% toolkit(label="Key takeaways") %}
+- forex-centuries assembles the most comprehensive open-source long-run financial dataset available: 27 sources, 1,100+ files, about 240 countries, twenty centuries, with exchange rates from 1106 and GDP per capita from the year 1.
+- Reserve-currency dominance is always temporary. The baton passed from the florin to the ducat, the real, the guilder, sterling, and the dollar, and every handoff was paid for with devaluations, defaults, and crises.
+- Long-run currency returns are wildly fat-tailed, with excess kurtosis in the thousands and many currencies in the infinite-variance regime ($\alpha < 2$), so Gaussian volatility and VaR are the wrong instruments.
+- Every currency loses against gold over the long run, and fixed pegs hide risk until they break: calm readings, then a cliff.
+- The whole dataset is open source and reproducible, with an automated build pipeline and weekly updates.
+{% end %}
 
 ## The dataset
 

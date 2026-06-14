@@ -22,6 +22,14 @@ I built [fatcrash](https://github.com/unbalancedparentheses/fatcrash), a Rust+Py
 
 <!-- more -->
 
+{% toolkit(label="Key takeaways") %}
+- Markets are fat-tailed: events that Gaussian risk models call near-impossible (2008) happen on a regular Tuesday, so VaR and variance-based tools are fitting the wrong distribution.
+- I built fatcrash, an open-source toolkit of 15 classical methods (Rust core, Python shell), to test whether fat-tail statistics can flag crashes before they happen, validated on 39 drawdowns and 96 crash windows across forex and equities.
+- The best single detectors are regime and bubble methods: LPPLS for bubbles (about 89 to 90 percent recall) and DFA for regime shifts (82 percent); tail-index methods like Hill and Pickands have moderate recall and low precision and are best as ensemble components.
+- No single method is enough. A combined detector that fires only when methods agree reaches about 79 percent recall while filtering most false positives.
+- The deeper finding: variance-based finance (MPT, CAPM, Black-Scholes) is fragile here. 71 percent of countries land in the infinite-variance regime ($\alpha < 2$), hyperinflation is common rather than an outlier, and most of these methods transfer beyond prices to revenue and profit data.
+{% end %}
+
 ## What are fat tails?
 
 A **fat-tailed distribution** is one where extreme events happen far more often than a bell curve (Gaussian distribution) would predict. In a normal distribution, an event five standard deviations from the mean is essentially impossible, roughly a one-in-3.5-million chance. In a fat-tailed distribution, such events are uncommon but not rare. They show up regularly in financial data.

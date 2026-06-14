@@ -24,6 +24,13 @@ That points at why Concrete is useful in the first place. A language that makes 
 
 <!-- more -->
 
+{% toolkit(label="Key takeaways") %}
+- An AI agent improved a Concrete program using only the compiler's reports as feedback: no profiler, no benchmarks. It read what the compiler knew, tried refactorings, kept the ones that improved the reports, and reverted the rest.
+- It worked because Concrete makes authority, allocation, trust boundaries, and proof surface explicit, so the compiler can state what is true about a program instead of leaving it to be reconstructed from profiler traces, stale docs, and reviewer intuition.
+- That is the general point: a language whose compiler emits real semantic facts is easier to audit, to optimize, and to automate against.
+- The agent did better than expected because the search space was clean: the compiler removed the benchmark fog it would otherwise have had to wander through.
+{% end %}
+
 ## What Concrete is
 
 Concrete is a systems language. It compiles to native code through LLVM, has explicit memory layout, manual ownership, FFI to C, and no garbage collector. It sits in the same space as Rust and Zig. But it makes a set of design bets that those languages do not make, and those bets are what made this week's experiment possible.
