@@ -130,6 +130,7 @@ Carried forward: Hawkes gave the chain reaction; the multiplier gives the levera
 The macro result:
 
 - Gabaix, X., and Koijen, R. S. J. (2021). [*In Search of the Origins of Financial Fluctuations: The Inelastic Markets Hypothesis*](https://www.nber.org/papers/w28967). NBER Working Paper No. 28967.
+- Gabaix, X., and Koijen, R. S. J. (2024). [*Granular Instrumental Variables*](https://doi.org/10.1086/728743). Journal of Political Economy, 132(7). The estimation method behind the multiplier.
 
 The microstructure interpretation:
 
@@ -138,4 +139,10 @@ The microstructure interpretation:
 The impact-law background:
 
 - Toth, B., Lempérière, Y., Deremble, C., de Lataillade, J., Kockelkoren, J., and Bouchaud, J.-P. (2011). [*Anomalous Price Impact and the Critical Nature of Liquidity in Financial Markets*](https://arxiv.org/abs/1105.1694). Physical Review X, 1.
+- Bouchaud, J.-P., Farmer, J. D., and Lillo, F. (2009). [*How Markets Slowly Digest Changes in Supply and Demand*](https://arxiv.org/abs/0809.0822). In *Handbook of Financial Markets: Dynamics and Evolution*, Elsevier. The canonical review of impact and latent liquidity.
 - Bouchaud, J.-P., Bonart, J., Donier, J., and Gould, M. (2018). [*Trades, Quotes and Prices: Financial Markets Under the Microscope*](https://doi.org/10.1017/9781316659335). Cambridge University Press. The book-length treatment of impact and latent liquidity.
+- Maitrier, G., Loeper, G., Kanazawa, K., and Bouchaud, J.-P. (2025). [*The "Double" Square-Root Law: Evidence for the Mechanical Origin of Market Impact*](https://arxiv.org/abs/2502.16246). arXiv:2502.16246. Tokyo Stock Exchange data showing impact is mechanical, not informational.
+
+Why arbitrage does not flatten the demand curve:
+
+- Shleifer, A., and Vishny, R. W. (1997). [*The Limits of Arbitrage*](https://doi.org/10.1111/j.1540-6261.1997.tb03807.x). Journal of Finance, 52(1).

@@ -137,6 +137,12 @@ On endogenous risk:
 - Daníelsson, J., Shin, H. S., and Zigrand, J.-P. (2013). [*Endogenous and Systemic Risk*](https://www.nber.org/books-and-chapters/quantifying-systemic-risk/endogenous-and-systemic-risk). In *Quantifying Systemic Risk*, University of Chicago Press.
 - Daníelsson, J. (2002). [*The Emperor has no Clothes: Limits to Risk Modelling*](https://doi.org/10.1016/S0378-4266(02)00263-7). Journal of Banking & Finance, 26(7).
 
+On liquidity spirals and the leverage cycle:
+
+- Brunnermeier, M. K., and Pedersen, L. H. (2009). [*Market Liquidity and Funding Liquidity*](https://doi.org/10.1093/rfs/hhn098). Review of Financial Studies, 22(6). The "liquidity spiral" the simulation above models.
+- Adrian, T., and Shin, H. S. (2010). [*Liquidity and Leverage*](https://doi.org/10.1016/j.jfi.2008.12.002). Journal of Financial Intermediation, 19(3).
+- Aymanns, C., and Farmer, J. D. (2015). [*The Dynamics of the Leverage Cycle*](https://ideas.repec.org/a/eee/dyncon/v50y2015icp155-179.html). Journal of Economic Dynamics and Control, 50. A leverage-cycle agent-based model.
+
 On the Millennium Bridge:
 
 - Strogatz, S. H., Abrams, D. M., McRobie, A., Eckhardt, B., and Ott, E. (2005). [*Crowd Synchrony on the Millennium Bridge*](https://www.nature.com/articles/438043a). Nature, 438(7064).
@@ -153,4 +159,4 @@ On the institutional argument:
 On AI as the new monoculture:
 
 - Daníelsson, J., and Uthemann, A. (2023). [*On the Use of Artificial Intelligence in Financial Regulations and the Impact on Financial Stability*](https://arxiv.org/abs/2310.11293). arXiv:2310.11293.
-- Daníelsson, J., and Uthemann, A. (2024). [*Artificial Intelligence and Financial Crises*](https://arxiv.org/abs/2407.17048). arXiv:2407.17048.
+- Daníelsson, J., and Uthemann, A. (2025). [*Artificial Intelligence and Financial Crises*](https://eprints.lse.ac.uk/128657/). Journal of Financial Stability, 80.

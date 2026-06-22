@@ -87,6 +87,7 @@ The statistics of fat tails:
 
 - Taleb, N. N. (2020). [*Statistical Consequences of Fat Tails*](https://arxiv.org/abs/2001.10488). STEM Academic Press.
 - Embrechts, P., Klüppelberg, C., and Mikosch, T. (1997). [*Modelling Extremal Events for Insurance and Finance*](https://link.springer.com/book/10.1007/978-3-642-33483-2). Springer.
+- Hill, B. M. (1975). [*A Simple General Approach to Inference About the Tail of a Distribution*](https://doi.org/10.1214/aos/1176343247). Annals of Statistics, 3(5). The tail-index estimator behind the simulation above.
 
 Errors on errors and the forecasting paradox:
 

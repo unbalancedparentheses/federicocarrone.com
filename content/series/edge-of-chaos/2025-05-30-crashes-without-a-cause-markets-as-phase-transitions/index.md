@@ -220,6 +220,7 @@ On the Ising and discrete-choice models of herding:
 - Brock, W. A., and Durlauf, S. N. (2001). [*Discrete Choice with Social Interactions*](https://doi.org/10.1111/1467-937X.00168). Review of Economic Studies, 68(2).
 - Kirman, A. (1993). [*Ants, Rationality, and Recruitment*](https://doi.org/10.2307/2118337). Quarterly Journal of Economics, 108(1).
 - Lux, T., and Marchesi, M. (1999). [*Scaling and Criticality in a Stochastic Multi-Agent Model of a Financial Market*](https://doi.org/10.1038/16865). Nature, 397.
+- Cont, R., and Bouchaud, J.-P. (2000). [*Herd Behavior and Aggregate Fluctuations in Financial Markets*](http://rama.cont.perso.math.cnrs.fr/pdf/herd.pdf). Macroeconomic Dynamics, 4(2).
 
 On crashes, criticality, and reflexivity:
 
@@ -235,3 +236,8 @@ On multiple equilibria, attractors, and routes to chaos:
 On phase transitions and universality, for the curious:
 
 - Sethna, J. P. (2006). [*Statistical Mechanics: Entropy, Order Parameters, and Complexity*](https://sethna.lassp.cornell.edu/StatMech/). Oxford University Press (freely available online).
+
+On complexity economics, broadly:
+
+- Arthur, W. B. (2021). [*Foundations of Complexity Economics*](https://www.nature.com/articles/s42254-020-00273-3). Nature Reviews Physics, 3(2).
+- Farmer, J. D. (2024). [*Making Sense of Chaos: A Better Economics for a Better World*](https://yalebooks.yale.edu/book/9780300283327/making-sense-of-chaos/). Yale University Press. The book-length statement of this whole worldview.
