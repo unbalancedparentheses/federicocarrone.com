@@ -116,3 +116,7 @@ The pre-registered Shanghai forecast:
 
 - Jiang, Z.-Q., Zhou, W.-X., Sornette, D., Woodard, R., Bastiaensen, K., and Cauwels, P. (2009). [*The Chinese Equity Bubble: Ready to Burst*](https://arxiv.org/abs/0907.1827). arXiv:0907.1827.
 - Sornette, D., Woodard, R., Fedorovsky, M., Reimann, S., Woodard, H., and Zhou, W.-X. (2009). [*The Financial Bubble Experiment: Advanced Diagnostics and Forecasts of Bubble Terminations*](https://arxiv.org/abs/0911.0454). arXiv:0911.0454.
+
+On video:
+
+- Didier Sornette, [*How we can predict the next financial crisis*](https://www.youtube.com/watch?v=C_eFjLZqXt8) (TED). The dragon-king and log-periodic argument in fifteen minutes.

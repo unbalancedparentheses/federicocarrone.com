@@ -123,3 +123,7 @@ Rust tries to stay expressive while adding more guarantees. That makes sense for
 Systems programming needs better tools for tracking effects and managing resources. The skeptics are right that language complexity is a risk too, and that type-system features become counterproductive when they make the language harder to hold in your head. Concrete accepts the first point and treats the second as a hard constraint.
 
 If Rust is asking how to become safer without becoming unreadable, my view is that this gets much easier when the language is willing to say no to more things. Concrete is not trying to out-express Rust. It is trying to out-constrain it.
+
+## Further watching
+
+- Rich Hickey, [*Simple Made Easy*](https://www.youtube.com/watch?v=SxdOUGdseq4) (Strange Loop). The canonical case that simple, meaning unentangled, beats easy, which is the whole argument for a smaller language said in another vocabulary.

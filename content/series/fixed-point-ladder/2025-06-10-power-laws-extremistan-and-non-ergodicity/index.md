@@ -533,3 +533,4 @@ The next essay asks why recurrence and self-reference force arithmetic into the 
 6. Ole Peters, [*The ergodicity problem in economics*](https://doi.org/10.1038/s41567-019-0732-0) (2019). A direct route into time averages, ensemble averages, and multiplicative wealth.
 7. Ole Peters and Murray Gell-Mann, [*Evaluating gambles using dynamics*](https://doi.org/10.1063/1.4940236) (2016). The sharpest single statement of the time-average argument.
 8. John Kelly, [*A new interpretation of information rate*](https://doi.org/10.1002/j.1538-7305.1956.tb03809.x) (1956). The original Kelly criterion paper.
+9. Geoffrey West, [*Why Cities Keep on Growing, Corporations Always Die, and Life Gets Faster*](https://www.youtube.com/watch?v=jOnWowd-7HQ) (The Long Now Foundation). A talk on the scaling laws and power-law exponents that run across biology, cities, and companies.

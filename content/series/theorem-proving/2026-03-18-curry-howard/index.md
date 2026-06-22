@@ -163,7 +163,7 @@ The [next article](@/series/theorem-proving/2026-03-19-tiny-theorem-prover-pytho
 ## Further Reading
 
 - [Fede's Guide to Type Systems](@/articles/2026-01-01-type-systems/index.md). If you want more background on how type systems work in practice, from generics to dependent types, before diving into the proofs.
-- "Propositions as Types" by Philip Wadler. The best overview of the correspondence, its history, and why it keeps showing up. Available free online.
+- "Propositions as Types" by Philip Wadler. The best overview of the correspondence, its history, and why it keeps showing up. Available free online, and as a [conference talk](https://www.youtube.com/watch?v=IOiZatlZtGU) (Strange Loop).
 - "Types and Programming Languages" by Benjamin Pierce. The standard textbook. Chapters 9-11 cover the simply typed lambda calculus; chapter 30 covers the correspondence.
 - "The Little Typer" by Friedman and Christiansen. A gentle, Socratic introduction to dependent types, where Curry-Howard becomes the central design principle.
 - "Software Foundations" (free online). An interactive, proof-based introduction using Coq.
