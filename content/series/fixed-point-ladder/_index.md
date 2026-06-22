@@ -31,11 +31,11 @@ Two examples keep the metaphor honest. Peano arithmetic is expressive enough to 
 
 The series is long, so here is the path before the details begin. Each essay chooses a space, chooses a transformation, and asks what it leaves invariant. Arithmetic sits in the middle because it belongs to both sides: it measures recurrence in dynamics, and it lets syntax encode itself in logic.
 
-**Engine A — iteration.**
+**Engine A, iteration.**
 
 > repetition → invariance → state fixed points → attractors → bifurcations → chaos → invariant sets → invariant measures → scale invariance → power laws → extreme dominance → non-ergodicity → recurrence → arithmetic
 
-**Engine B — self-reference.**
+**Engine B, self-reference.**
 
 > arithmetic → encoding → self-reference → representational fixed points or impossibility → recursion and undecidability
 

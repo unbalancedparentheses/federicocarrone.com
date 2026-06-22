@@ -15,7 +15,7 @@ If you grew up somewhere institutions work, the topic is hard to feel viscerally
 
 Grow up somewhere they do not work and the seams are everything. Savings disappear overnight. Property records get rewritten. Contracts you signed in good faith get reinterpreted under a different government. The system holding the financial world together is paperwork, jurisdiction, and trust in institutions that are not always there to trust.
 
-Ethereum is the first credible attempt to put that lower layer into software. Not faster payment rails, not a digital bank — institutional machinery. A title that does not depend on a registry staying honest. A custody arrangement that does not depend on a bank staying solvent. A contract that executes itself without anyone having to interpret it. A currency whose total supply is auditable by anyone, in real time. Settlement between two parties with nobody in the middle vouching for either of them.
+Ethereum is the first credible attempt to put that lower layer into software. Not faster payment rails, not a digital bank: institutional machinery. A title that does not depend on a registry staying honest. A custody arrangement that does not depend on a bank staying solvent. A contract that executes itself without anyone having to interpret it. A currency whose total supply is auditable by anyone, in real time. Settlement between two parties with nobody in the middle vouching for either of them.
 
 These are not products. They are the slots in an economy that institutions used to fill, rewritten as programs.
 
@@ -24,4 +24,4 @@ Two essays set the frame so far:
 1. **The missing institution of the internet.** Information scaled. Ownership did not. Why the gap exists, and what is starting to fill it.
 2. **The new financial backend of the world.** What changes for global finance when records, rights, and obligations live in shared infrastructure rather than in any one country's books.
 
-The series is still in progress. Later episodes will get into execution clients, zero-knowledge proofs, validator design, and native rollups — but every one of them comes back to the same question: what does it take to build coordination machinery that does not depend on any single country still believing in itself tomorrow?
+The series is still in progress. Later episodes will get into execution clients, zero-knowledge proofs, validator design, and native rollups, but every one of them comes back to the same question: what does it take to build coordination machinery that does not depend on any single country still believing in itself tomorrow?

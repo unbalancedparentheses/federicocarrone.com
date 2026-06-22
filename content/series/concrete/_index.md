@@ -24,9 +24,9 @@ The series is the case for that bet. Eight essays, each attacking it from a diff
 2. [**Rust's grand vision, Concrete's answer.**](@/series/concrete/2026-03-09-rusts-grand-vision-and-concretes-answer/index.md) What the Rust effects debate gets right, and where a smaller language ends up with cleaner answers.
 3. [**The AI training-data trap.**](@/series/concrete/2026-03-11-ai-wont-save-your-language-unless-you-design-for-it/index.md) Why language ecosystems are getting locked in by the data they leave behind, and how Concrete is designed to escape that.
 4. [**Proving Concrete programs in Lean.**](@/series/concrete/2026-03-12-proving-systems-code-in-lean/index.md) The original proof-roadmap entry, now updated with what landed: source contracts, proof status, stale detection, and Lean-checked examples.
-5. [**When the compiler is the oracle.**](@/series/concrete/2026-03-20-when-the-compiler-is-the-oracle/index.md) The most direct demonstration in the series — a compiler that answers semantic questions, not just syntactic ones.
+5. [**When the compiler is the oracle.**](@/series/concrete/2026-03-20-when-the-compiler-is-the-oracle/index.md) The most direct demonstration in the series: a compiler that answers semantic questions, not just syntactic ones.
 6. [**What Concrete makes worse.**](@/series/concrete/2026-03-24-what-concrete-makes-worse/index.md) The honest list of trade-offs. Smaller languages cost something.
 7. [**A fact-producing compiler.**](@/series/concrete/2026-04-09-a-fact-producing-compiler/index.md) Where this is going: compilers that emit machine-readable facts about authority, proof evidence, trust, and runtime risk, not just binaries.
 8. [**Nutrition labels for trust.**](@/series/concrete/2026-06-13-nutrition-labels-for-trust/index.md) Vitalik Buterin wants software to ship a list of its trust dependencies; this is how a fact-producing compiler already builds the machine-and-math half of that label.
 
-If you want the thesis, start with one. If you want the bet made concrete, jump to five and circle back — the compiler-as-oracle essay is where the whole thing becomes legible at once.
+If you want the thesis, start with one. If you want the bet made concrete, jump to five and circle back: the compiler-as-oracle essay is where the whole thing becomes legible at once.
