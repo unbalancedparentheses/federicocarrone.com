@@ -15,21 +15,21 @@ math = true
 
 Start with a rule and apply it again. Sometimes the rule settles. Sometimes it cycles. Sometimes it folds the state space until chaos appears. Sometimes the invariant object is no longer a point but a set, a probability law, a type, a program, a proof, a lineage, or a market regime.
 
-This series follows that one structure through several mathematical worlds. The aim is not to say that everything is secretly the same object. It is to show that two engines keep reappearing: repeated dynamics, where a rule is applied again and again, and representational closure, where a system becomes rich enough to act on descriptions of itself.
+This series follows that shape through several mathematical worlds. I am not trying to prove that a market, a proof, a fractal, and an organism are all secretly the same thing. They are not. The useful pattern is smaller and stranger: again and again, you ask what space a rule acts on, what the rule does, and what survives being acted on.
 
-Read the essays in order. The word "fixed point" changes level as the series moves. At first it means a number unchanged by a function. Then it becomes a point, cycle, or basin in a state space. Then it becomes a fractal set, a probability distribution, a scaling law, a torus, a sentence, a program, a type, a lineage, and finally a market regime. The point is not to flatten those objects into one thing. The point is to watch the same question recur:
+Read the essays in order. The word "fixed point" changes level as the series moves. At first it means a number unchanged by a function. Then it becomes a point, cycle, or basin in a state space. Then a fractal set, a probability distribution, a scaling law, a torus, a sentence, a program, a type, a lineage, and finally a market regime. The objects change. The question keeps coming back:
 
 > what transformation acts here, and what object does it leave invariant?
 
-You do not need every theorem detail on a first pass. Each essay introduces machinery, but the load-bearing structure is always three things: the **space** the rule acts on, the **transformation** being applied, and the **invariant object** it leaves behind. Track those three and the proofs become optional depth rather than a toll gate. Each essay ends with a Takeaway box naming exactly those, so you can read for the shape first and the details second.
+You do not need every theorem detail on a first pass. Track three things: the **space**, the **transformation**, and the **invariant object**. That is enough to follow the climb. The proofs and formulas are there when you want the harder version.
 
-The series also separates two engines. Engine A is iteration: apply a rule repeatedly and study the invariant objects it creates. Engine B is self-reference: let a system represent its own rules and act on those representations. Most confusion disappears if you keep those engines separate until the last two essays, where biology and markets show how they can operate together.
+There are really two kinds of repetition in the series. The first is ordinary iteration: apply a rule again and again, and watch what it settles into. The second is self-reference: a system becomes rich enough to represent something about itself, then acts on that representation. Keeping those apart prevents a lot of bad metaphor.
 
-The two engines do not reduce to each other, and two counterexamples are worth holding onto from the start. Peano arithmetic is as expressive as a system can be, and nothing in it fluctuates: self-reference gives it Gödel sentences, not fat tails. A sandpile sheds scale-free avalanches forever while being unable to represent anything at all. Iteration buys fixed points of state, configurations the rule cannot move. Expressiveness buys fixed points of representation, descriptions that fold back onto themselves. The payoff of the series is what happens at the intersection, in systems whose self-descriptions act back on their own dynamics: there the feedback is strong, internal, and self-tuning, and critical-like statistics stop being a fine-tuned knife-edge and become the neighborhood the system lives in.
+Two examples keep the metaphor honest. Peano arithmetic is expressive enough to talk about its own sentences, but it does not fluctuate; self-reference gives it Gödel sentences, not fat tails. A sandpile gives you scale-free avalanches, but it represents nothing. Iteration gives fixed points of state. Self-reference gives fixed points of description. Biology and markets become interesting because both are present at once: the system has dynamics, and some of its internal descriptions feed back into those dynamics.
 
 ## The Whole Argument
 
-The series is long, so here is the entire path in one place before the details begin. Every essay runs the same move, choose a space, choose a transformation, ask what it leaves invariant, and each hands the next a new link. The chain divides cleanly into the two engines, with arithmetic as the hinge between them.
+The series is long, so here is the path before the details begin. Each essay chooses a space, chooses a transformation, and asks what it leaves invariant. Arithmetic sits in the middle because it belongs to both sides: it measures recurrence in dynamics, and it lets syntax encode itself in logic.
 
 **Engine A — iteration.**
 
@@ -43,13 +43,11 @@ The series is long, so here is the entire path in one place before the details b
 
 > life and markets, the systems where both engines interact.
 
-Arithmetic sits at the end of the first column and the start of the second on purpose: it is the hinge where iteration hands the series over to self-reference.
-
 The phrase "fixed point" appears twice on purpose. The first time it means a **state fixed point**: a point $x^\star$ unchanged by a dynamical rule, $f(x^\star)=x^\star$. The second time it means a **representational fixed point**: a sentence, program, proof, type, or construction that folds back onto its own description. Same abstract equation, $T(x)=x$, different level. The first belongs to Engine A, iteration. The second belongs to Engine B, self-reference.
 
 > The ladder begins with fixed points of dynamics and ends with fixed points of self-reference. Same abstract shape, one level up.
 
-Read left to right, that is the climb. Repeated rules create invariant objects; the simplest is a fixed point, which becomes an attractor once you watch what nearby states approach. A parameter turns one system into a family, and the attractors are born, move, and split at bifurcations. Enough bifurcations open into chaos, and chaos leaves two kinds of invariant behind: fractal invariant sets in space, and, in the statistics, an invariant measure, a distribution the dynamics leaves fixed ($\rho=\mathcal{P}\rho$ for the transfer operator $\mathcal{P}$). That measure is the bridge from a single unpredictable trajectory to stable long-run statistics. Scale invariance, geometric or statistical, then shows up as power laws; power laws move importance to the extreme, where a few events dominate the sum; and extremes unfolding through time break ergodicity, so the average over many worlds stops describing the one path you live. Following that single trajectory forces the study of recurrence, recurrence brings arithmetic, and arithmetic controls resonance and stability. Arithmetic can also encode syntax, encoding lets a system refer to itself, and self-reference then forks: either it manufactures a fixed point, which is recursion, the Y combinator, a recursive type, or it proves one is impossible, which is Gödel incompleteness and the undecidability of halting. Life and markets are the systems where both engines run at once.
+Read left to right, that is the climb. Repeated rules create invariant objects. The simplest one is a fixed point; once nearby states fall into it, it becomes an attractor. Vary a parameter and attractors are born, move, split, or disappear. Push that far enough and you get chaos. Chaos does not remove invariance; it leaves stranger invariants behind: fractal sets in state space and invariant measures in probability space. Those measures lead to scale invariance and power laws. Power laws move importance into the extremes. Extremes through time break the comfort of ensemble averages. A single trajectory then forces you to care about recurrence, and recurrence brings arithmetic into the story. The same arithmetic can encode syntax, and once syntax can talk about itself the whole series moves up a level: Gödel sentences, quines, recursive types, and undecidable programs. Life and markets are where both kinds of repetition run together.
 
 One caution before the climb. **These arrows are the path this series takes, not a set of universal causal laws.** Stated carefully, the real claims are weaker, and more useful:
 
@@ -60,7 +58,7 @@ One caution before the climb. **These arrows are the path this series takes, not
 - encoding syntax *enables* self-reference;
 - self-reference *forces* a fixed point, or proves one is impossible.
 
-So read the chain as a map of the terrain, not a proof. Each arrow is built, and qualified, in the essay that owns it.
+So read the chain as a route through the terrain, not as a theorem. Each arrow gets built, and qualified, in the essay that owns it.
 
 ## Short Glossary
 
@@ -119,4 +117,4 @@ Here is the spine before the details:
 | Life | Organism state plus genome | Dissipative feedback plus self-reproduction | Double fixed point: attractor plus self-description | Death, loss of canalization, runaway instability |
 | Markets | Prices plus strategy ecosystem | Beliefs becoming trades becoming prices | Reflexive fixed point of models, flows, and prices | Crashes, hysteresis, forced liquidation, ruin |
 
-The payoff is practical but not simple: systems that act on themselves rarely behave like independent averages. They organize around invariant structures, and those structures determine what can be predicted, what can survive, and what can break.
+The practical lesson is uncomfortable: systems that act on themselves rarely behave like independent averages. They organize around invariant structures, and those structures determine what can be predicted, what can survive, and what can break.

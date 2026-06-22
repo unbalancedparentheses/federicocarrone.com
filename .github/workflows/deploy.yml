@@ -32,9 +32,10 @@ jobs:
         run: |
           make generate-collections
 
-      - name: Run checks
+      - name: Run checks and tests
         run: |
           make check
+          make test-site
 
       - name: Validate machine-readable exports
         run: |
