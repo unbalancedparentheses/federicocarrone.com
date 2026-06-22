@@ -204,7 +204,7 @@ A root of $g$ is a fixed point of $N$, because if $g(x^\star)=0$, then:
 
 $$N(x^\star)=x^\star.$$
 
-When Newton's method works well, it converges extremely fast. Near a simple root, the error often squares at each step. This is called quadratic convergence.
+When Newton's method works well, it converges extremely fast. Near a simple root, the error squares at each step. This is called quadratic convergence.
 
 But Newton's method also foreshadows fractals. In the complex plane, if a polynomial has several roots, each starting point flows toward one of them. Color each initial point by the root it reaches. The basins of attraction often have fractal boundaries. Newton fractals tie together fixed points, attractors, basins, and fractal geometry in one practical algorithm.
 
@@ -262,7 +262,7 @@ This formula says: the basin of $A$ is the set of starting points that eventuall
 
 This set is often more important than the attractor itself. It tells you which initial conditions end up in the same long-run regime. In a system with one basin, prediction is mostly about speed of convergence. In a system with several basins, prediction becomes about boundaries. A tiny perturbation near a basin boundary can send the same system into a different future.
 
-That is why attractors are already political, economic, and psychological objects, not just mathematical ones. A habit, a market regime, a cultural equilibrium, a protocol standard, a language ecosystem, a personal addiction, all can be understood as basins. The attractor is not merely where things go. It is what pulls many different histories into the same shape.
+That is why attractors are already political, economic, and psychological objects, not just mathematical ones. A habit, a market regime, a cultural equilibrium, a protocol standard, a language ecosystem, a personal addiction, all can be understood as basins. More than a destination, the attractor is what pulls many different histories into the same shape.
 
 This also explains why "fixed point" is too small a phrase for many real systems. A society may never settle to one literal state. A market never stops moving. A mind never freezes. But the trajectory can still be confined to a region, a style, a recurring pattern. The fixed point has become an invariant form of motion.
 
@@ -320,7 +320,7 @@ The logistic map is the canonical classroom example:
 
 $$x_{n+1}=r x_n(1-x_n).$$
 
-Slow down here: the logistic map is not just an example, it is the miniature version of the whole series.
+Slow down here: the logistic map is the miniature version of the whole series.
 
 The variable $x_n$ is usually interpreted as a normalized population at time $n$, so $0\leq x_n\leq 1$. The parameter $r$ is the growth rate. The term $rx_n$ says the population grows proportionally to its current size. The term $(1-x_n)$ says growth is limited by crowding. When $x_n$ is small, $1-x_n$ is close to $1$, so growth is easy. When $x_n$ is close to $1$, $1-x_n$ is close to $0$, so growth is suppressed.
 

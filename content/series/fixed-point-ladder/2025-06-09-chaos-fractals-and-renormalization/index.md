@@ -106,7 +106,7 @@ The shocking part is not that this number appears in the logistic map. The shock
 
 Why?
 
-Because the systems are not just similar in ordinary physical space; they are approaching the same fixed point in **function space**.
+Because the resemblance runs deeper than ordinary physical space: the systems are approaching the same fixed point in **function space**.
 
 Renormalization is the operation. You rescale the map around its critical point, compose it with itself, and ask what function remains invariant under that transformation. Feigenbaum found a fixed point not of a number, but of an operator acting on functions.
 
@@ -134,7 +134,7 @@ Universality means there is a function $g$ satisfying:
 
 $$\mathcal{R}(g)=g.$$
 
-That is not a fixed point of the original dynamical system. It is a fixed point of an operator acting on dynamical systems. Feigenbaum's $\delta$ is an eigenvalue of the linearization of $\mathcal{R}$ around $g$. More concretely, if $r_n$ is the parameter value where period $2^n$ first appears, then:
+That is not a fixed point of the original dynamical system. It is a fixed point of an operator acting on dynamical systems. Feigenbaum's $\delta$ is the expanding eigenvalue of the linearization of $\mathcal{R}$ around $g$. More concretely, if $r_n$ is the parameter value where period $2^n$ first appears, then:
 
 $$\delta=\lim_{n\to\infty}\frac{r_{n-1}-r_{n-2}}{r_n-r_{n-1}}.$$
 
@@ -230,7 +230,7 @@ Like kneading dough.
 
 Stretching separates nearby points. Folding keeps the system bounded. Do both forever and a smooth region becomes an infinitely layered object.
 
-This is why strange attractors are fractal. The Lorenz attractor is not just a messy butterfly-shaped picture. It is the geometry left behind by repeated stretching and folding. Points that begin close together separate, loop around, get folded back, and separate again.
+This is why strange attractors are fractal. The Lorenz attractor is the geometry left behind by repeated stretching and folding, not a decorative butterfly shape. Points that begin close together separate, loop around, get folded back, and separate again.
 
 Since this essay mostly uses discrete-time maps, the Hénon map is an even better strange-attractor example:
 
@@ -264,7 +264,7 @@ $$D=\frac{\log 2}{\log 3}.$$
 
 Here is the deeper connection back to Banach.
 
-The Cantor set is not just the product of a recursive drawing trick; it is a fixed point of a contraction operator acting on sets.
+The Cantor set is a fixed point of a contraction operator acting on sets, not only the product of a recursive drawing trick.
 
 Define two contractions:
 
@@ -286,7 +286,7 @@ The space of compact sets can be given a distance called the Hausdorff metric. I
 
 > repeated contraction produces a unique fixed point.
 
-This is the cleanest possible bridge between the beginning of the essay and fractals. The Cantor set, Sierpiński triangle, and Barnsley fern are fixed points of contractions on spaces of sets. Fractals are not just aesthetically similar to fixed points. Many of them are literally Banach fixed points in a richer space.
+This is the cleanest possible bridge between the beginning of the essay and fractals. The Cantor set, Sierpiński triangle, and Barnsley fern are fixed points of contractions on spaces of sets. Many of them are literally Banach fixed points in a richer space, not just aesthetic relatives of one.
 
 ### Why roughness is generic
 

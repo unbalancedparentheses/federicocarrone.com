@@ -30,9 +30,9 @@ In a fat-tailed world it barely works at all.
 
 *Left, with thin tails the average settles fast, so a modest sample tells you the truth. Right, with fat tails the average keeps jumping with each new extreme and never settles, so no sample you will ever collect pins it down.*
 
-Look at the right panel. The running average does not converge. It sits flat for a while, then a single huge observation arrives and yanks it upward, and this happens again and again, forever. The sample is dominated by its largest member, and the largest member keeps being beaten. For a fat-tailed quantity, the thing you most want to know, the size of the typical large event, is the thing your data refuses to reveal, because the data is always one big surprise away from rewriting it.
+Look at the right panel. When the tail is heavy enough, the running average barely settles. It sits flat for a while, then a single huge observation arrives and yanks it upward, and for the fattest tails this repeats without end. The sample is dominated by its largest member, and the largest member keeps being beaten. For a fat-tailed quantity, the thing you most want to know, the size of the typical large event, is the thing your data refuses to reveal, because the data is always one big surprise away from rewriting it.
 
-Taleb's word for this is preasymptotics. The textbook results are about what happens with infinite data. With the finite data you actually have, a fat-tailed world is a place where the worst event so far is never a good estimate of the worst possible, where the mean may be unknowable, and where the next observation can dominate everything before it. The tail is where all the risk lives, and the tail is precisely the region you can never sample enough of.
+Taleb's word for this is preasymptotics. The textbook results are about what happens with infinite data. With the finite data you actually have, a fat-tailed world is a place where the worst event so far is never a good estimate of the worst possible, where the mean can be undefined or, when it exists, converge painfully slowly, and where the next observation can dominate everything before it. The tail is where all the risk lives, and the tail is precisely the region you can never sample enough of.
 
 ## II. Honesty makes it worse
 

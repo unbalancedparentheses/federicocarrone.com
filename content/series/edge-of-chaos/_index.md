@@ -11,7 +11,7 @@ description = "Complex systems made of many copying, interacting parts can sit n
 complete = false
 +++
 
-Some of the most important things markets do look impossible on paper. They crash on days with no news big enough to blame, they go quietest right before they break, and a handful of enormous moves swamp all the ordinary ones put together. The bell curve says none of that should happen, so for a long time it got waved away as bad luck or news we must have missed.
+Some of the most important things markets do look impossible on paper. They crash on days with no news big enough to blame, they go quietest right before they break, and a handful of enormous moves carry most of the risk, dwarfing the ordinary ones. The bell curve says none of that should happen, so for a long time it got waved away as bad luck or news we must have missed.
 
 Bad luck is the wrong frame. This is what a system does when it is built from many parts that copy and lean on each other. Drive a system like that and it tends to settle in the narrow band between order and chaos, where a small shock can run away and the quiet is really just the system loading up for the next slide. This series builds that idea from the simplest models I could find, with a lot of pictures, and then turns it loose on markets.
 
@@ -26,6 +26,6 @@ It runs in eight steps, one per essay:
 7. **The limits.** Taleb's objection, the honest check on all of it: the number you most need, how close the edge is, is the one fat tails hide best.
 8. **Endogenous risk.** Daníelsson's institutional warning: when everyone uses the same risk model, the model can become part of the cascade.
 
-Read it as a map, not a trading system. Bouchaud, Sornette, Bak, Scheffer, Gabaix, Minsky, Taleb, and Daníelsson are all circling the same shape from different sides, and the lesson they share is plain enough: measure what you can, and build for the cascades you will not see coming in time.
+Read it as a map, not a trading system. Bouchaud, Sornette, Bak, Scheffer, Gabaix, Minsky, Taleb, and Daníelsson are all circling the same territory from different sides, not always by the same mechanism, and the lesson they share is plain enough: measure what you can, and build for the cascades you will not see coming in time.
 
 Each essay ends with a toolkit box recording the dials and formulas it added, and the [toolkit page](@/series/edge-of-chaos/toolkit/_index.md) collects all of them in one place for rereading.
