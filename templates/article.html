@@ -71,6 +71,8 @@
 
     {{ page.content | safe }}
 
+    {{ article::colophon() }}
+
     {{ newsletter::form() }}
 
     {% set share_url = page.permalink | urlencode_strict %}
