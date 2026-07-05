@@ -26,6 +26,7 @@ import urllib.error
 import urllib.request
 
 API_URL = 'https://text.external-api.pangram.com/task'
+BULK_URL = 'https://text.external-api.pangram.com/bulk'
 SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
 KEY_FILE = os.path.join(SCRIPT_DIR, '.pangram-api-key')
 
@@ -83,6 +84,43 @@ def predict(text, key, timeout=300, poll_interval=1.0):
     sys.exit('Timed out waiting for Pangram result')
 
 
+def predict_bulk(texts, key, timeout=600, poll_interval=2.0):
+    """Detect many texts in one job (20% cheaper than per-task calls).
+
+    texts is a list of (path, text) pairs; returns {path: result}.
+    """
+    job = api_request(BULK_URL, key,
+                      {'items': [{'id': path, 'text': text} for path, text in texts]})
+    bulk_id = job['bulk_id']
+    deadline = time.time() + timeout
+    while time.time() < deadline:
+        status = api_request(f'{BULK_URL}/{bulk_id}', key)
+        state = status.get('status') or status.get('stage')
+        if state in ('succeeded', 'failed', 'partial'):
+            break
+        time.sleep(poll_interval)
+    else:
+        sys.exit('Timed out waiting for Pangram bulk results')
+
+    results = {}
+    offset = 0
+    while True:
+        page = api_request(f'{BULK_URL}/{bulk_id}/results?offset={offset}&limit=100', key)
+        for item in page.get('items', []):
+            if item.get('result'):
+                results[item.get('id')] = item['result']
+            else:
+                print(f'== {item.get("id")}: failed'
+                      f' ({item.get("error", "unknown error")})', file=sys.stderr)
+        for item in page.get('failed_items') or []:
+            print(f'== {item.get("id")}: failed'
+                  f' ({item.get("error", "unknown error")})', file=sys.stderr)
+        offset += page.get('limit', 100)
+        if offset >= page.get('total_items', 0):
+            break
+    return results
+
+
 def report(path, result, threshold):
     print(f'\n== {path}')
     print(f'   verdict: {result.get("prediction_short", "?")}'
@@ -116,7 +154,7 @@ def main():
     if not args.dry_run:
         key = read_api_key()
 
-    flagged = 0
+    texts = []
     for path in args.files:
         with open(path) as f:
             text = strip_markup(f.read())
@@ -126,7 +164,17 @@ def main():
         if args.dry_run:
             print(f'== {path}\n{text}\n')
             continue
-        flagged += report(path, predict(text, key), args.threshold)
+        texts.append((path, text))
+
+    flagged = 0
+    if len(texts) == 1:
+        path, text = texts[0]
+        flagged = report(path, predict(text, key), args.threshold)
+    elif texts:
+        results = predict_bulk(texts, key)
+        for path, _ in texts:
+            if path in results:
+                flagged += report(path, results[path], args.threshold)
 
     sys.exit(1 if flagged else 0)
 
