@@ -46,11 +46,11 @@ capability Alloc (13 functions):
 
 Read one line like this: `parse_value` needs allocation because it calls `parse_string`, which eventually stores bytes in a vector.
 
-The compiler tracks capabilities (`File`, `Network`, `Alloc`, etc.) in function signatures, enforces them transitively, and can report the path that explains why a function needs some authority. It also tracks execution shape: direct recursion, mutual call cycles, and loop boundedness. The `predictable` profile is stricter: it rejects unbounded loops, recursion, allocation, FFI, and blocking.
+The compiler tracks capabilities (`File`, `Network`, `Alloc`, etc.) in function signatures, enforces them transitively, and can report the path that explains why a function needs some authority. It also tracks execution shape: direct recursion, mutual call cycles, and loop boundedness. The `predictable` profile is the stricter direction: today Concrete reports and checks parts of bounded execution, while the fully enforced profile is still being tightened.
 
 For proofs, the same rule applies. A report can say whether a claim was merely reported by the compiler, enforced by a compiler check, proved in Lean (a proof assistant), or accepted because of a trusted assumption. Proof evidence is attached to the function name and body fingerprint, so changed code cannot silently keep stale proofs.
 
-All of this started as human-readable reports. Since then, the project has moved closer to the thing this article is arguing for: one artifact that review tools, CI, and agents can all read. The reports now have more proof status, more obligation tracking, more audit detail, and better drift detection. The remaining work is not to invent the facts. It is to make the whole surface pleasant to query.
+All of this started as human-readable reports. Since then, the project has moved closer to the thing this article is arguing for: one artifact that review tools, CI, and agents can all read. The reports now have proof bundles, source-contract obligations, VC ledgers, traceability output, audit summaries, and better drift detection. The remaining work is not to invent the facts. It is to make the whole surface pleasant to query.
 
 ## What querying looks like
 

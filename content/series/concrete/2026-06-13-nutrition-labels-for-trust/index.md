@@ -100,13 +100,13 @@ Delete `with(Console)` from `greet` and the program stops compiling, because `gr
 
 A permissions screen says an app can use the network. A software bill of materials says a binary contains some library at some version. Concrete's label can say something a list of dependencies cannot: that a specific property of a specific function has been mechanically proven, and by what.
 
-The mechanism is ordinary design by contract, pointed at verification. A function carries `#[requires]` and `#[ensures]` clauses and loop invariants. Each becomes a proof obligation with a stable identifier. A precondition is assumed at the function's entry and pushed onto every caller, so it cannot be quietly dropped; the obligation moves to whoever calls the function and has to be discharged there.
+The mechanism is ordinary design by contract, pointed at verification. A function carries `#[requires]` and `#[ensures]` clauses and loop invariants. Each becomes a proof obligation with a stable identifier. A precondition is assumed at the function's entry and surfaced at every caller, so it cannot be quietly dropped; depending on the active policy, the caller either discharges it or carries an explicit unproven obligation.
 
 How it gets discharged is where the marketing version would usually start lying. Concrete is kernel-first. The decision procedures `omega`, for linear integer arithmetic, and `bv_decide`, for bitvectors, produce certificates that are checked inside the toolchain, so using them adds no external solver to the trusted base. But the caveats stay visible. `bv_decide` relies on a compiled LRAT checker, which brings a named tier of native-code trust; it is not pure kernel reduction, and the axiom inventory says so. Concrete can also hand a condition to an external SMT solver. When it does, the result is labeled `solver_trusted`, and that solver binary becomes part of the trusted base for that obligation. Trust has not vanished. The label tells you which kind of trust you just used.
 
 `concrete prove` is the workflow that makes this usable. It generates a Lean proof workspace for a function, links registered theorems back to their obligations, and supports replay so a proof stays bound to the exact source it was written against. A fingerprint, now a truncated SHA-256 over the function's structure, detects when the code drifts out from under its proof, and the evidence class flips to `stale`. The label cannot keep claiming "proven" about a function that has since changed.
 
-Here is the proof half in real code, just as small. A bit rotation that is only correct while the shift stays in range:
+Here is the proof half in real code, just as small. A bit rotation whose precondition says the shift must stay in range:
 
 ```rust
 #[requires(0 <= n && n < 32)]
@@ -124,7 +124,7 @@ call rotr(x, 40)       requires 0 <= n && n < 32   ->  failed_at_callsite
 call rotr(x, k)        requires 0 <= n && n < 32   ->  unproven_at_callsite
 ```
 
-Four calls, four honest verdicts. A constant in range folds to proved. A value fixed earlier by a `let` is handed to a decision procedure and closed with a checked certificate. A constant out of range is not a lint, it is a compile error. And an argument the compiler cannot pin down stays `unproven`, labeled exactly that, never quietly rounded up to fine. The last line is the one that matters most: the label would rather tell you it does not know than tell you a comforting lie. That is the money changer setting a coin aside because the scale was inconclusive, instead of waving it through.
+Four calls, four honest verdicts. A constant in range folds to proved. A value fixed earlier by a `let` is handed to a decision procedure and closed with checked evidence. A constant out of range is reported as a violation, and policy can make that a hard failure. An argument the compiler cannot pin down stays `unproven`, labeled exactly that, never quietly rounded up to fine. The last line is the one that matters most: the label would rather tell you it does not know than tell you a comforting lie. That is the money changer setting a coin aside because the scale was inconclusive, instead of waving it through.
 
 Return to the config example. The useful fact is not that the program is "verified." It is that its `File` authority is visible, its absence of `Network` and `Alloc` authority is checked, its operating-system boundary is named, one bounds obligation is discharged by `omega`, one semantic parsing claim is only `assumed`, and one old proof has gone `stale`. Six facts, six different kinds of trust, none of them collapsed into a checkmark. You learn more from that than from a green "verified" badge, precisely because it shows you where the badge would have been lying.
 

@@ -77,6 +77,9 @@ Most compilers throw this knowledge away after producing a binary. Concrete keep
 
 - `--report eligibility`: which functions are pure enough to prove, and which proof gates they fail
 - `--report proof-status`: which claims are proved, stale, missing, blocked, ineligible, or trusted
+- `--report proof-bundle`: a JSON evidence bundle with proof state, assumptions, registry entries, and dependency facts
+- `--report contracts`, `--report vcs`, and `--report obligation-ledger`: source contracts, generated verification conditions, and obligation status
+- `--report audit` and `--report traceability`: evidence classes, trusted boundaries, and source-to-backend facts
 - `--report authority`: for each capability, which functions require it and through which transitive call chain
 - `--report alloc`: where allocation, cleanup, and defer happen
 - `--report unsafe`: trust boundaries, extern functions, unsafe crossings
@@ -256,7 +259,7 @@ This turns program optimization into a search problem with a reliable fitness fu
 
 The experiment used three reports. But we have been developing research directions for Concrete that each add new axes:
 
-**Authority budgets.** Capabilities today are per-function. Authority budgets extend them to modules and packages. Imagine you depend on a JSON parsing library. You declare:
+**Authority budgets.** Capabilities today are real per-function facts. Authority budgets extend that idea to modules and packages. Imagine you depend on a JSON parsing library. You declare:
 
 ```
 #[authority(Alloc)]
@@ -265,7 +268,7 @@ import json_parser;
 
 That is a contract: `json_parser` may only use `Alloc`. If the maintainer's next release adds a logging call, even buried three layers deep in a helper function, your build breaks. The dependency violated its authority budget. You did not need to read the changelog or audit the source. The compiler checked the transitive capability set, which it already computes, and found it exceeded the budget.
 
-This is supply-chain security enforced by the compiler. In Rust or Go, a dependency can add network access, file system reads, or environment variable lookups without you knowing unless you audit the code or catch it in review. In Concrete, the authority budget makes this a compile error. For an agent: restructure code until a module's capability set fits its declared budget.
+This is the supply-chain direction: make authority drift fail closed instead of relying on a changelog or manual audit. In Rust or Go, a dependency can add network access, file system reads, or environment variable lookups without you knowing unless you audit the code or catch it in review. In Concrete, the underlying capability facts already exist; the budget layer is the policy gate that would turn a widened authority set into a compile-time failure. For an agent: restructure code until a module's capability set fits its declared budget.
 
 **Allocation budgets.** `with(Alloc)` is currently binary. The proposal classifies functions as NoAlloc, Bounded (allocates but provably bounded), or Unbounded. The compiler walks the call graph to classify. In safety-critical code for medical devices, avionics, or industrial control, you often need to prove that a function cannot allocate unboundedly. Today that is a manual audit. With allocation budgets, the compiler classifies it. For an agent: push functions from Unbounded to Bounded to NoAlloc, with the compiler confirming each step.
 
@@ -289,7 +292,7 @@ trust boundaries:
 
 The output is not "the lines that changed" but "the trust properties that changed." A reviewer reads this and knows what to scrutinize. A CI gate reads this and blocks a PR that adds `Network` authority to a module that had none before, because a semantic policy was violated. For an agent: flag trust regressions and try to fix them before they reach code review.
 
-**Proof addon architecture.** The compiler produces stable artifacts (`ValidatedCore`, `ProofCore`). Proof tooling (SMT solvers, symbolic execution, Lean export) is a separate consumer, not fused into compilation. Proof failure is not compile failure. You can ship code that compiles and grow proof coverage over time. `ProofCore` is the pure subset: functions with no capabilities, not trusted, no extern calls. The autoresearch experiment, extracting pure logic to grow ProofCore, is the workflow this architecture enables.
+**Proof addon architecture.** The compiler produces stable semantic artifacts and evidence reports (`Core`, `ProofCore`, proof status, proof bundles). Proof tooling, including Lean, kernel decision procedures, and optional external solvers, consumes those facts instead of being fused into ordinary compilation. Proof failure is not automatically compile failure unless a profile or policy says it is. You can ship code that compiles and grow proof coverage over time. `ProofCore` is the pure subset: functions with no capabilities, not trusted, no extern calls. The autoresearch experiment, extracting pure logic to grow ProofCore, is the workflow this architecture enables.
 
 Each of these was designed for human consumption. Each also produces a fitness function an agent can optimize against. If the compiler can state a fact clearly enough for a human to act on, it is clear enough for an agent to act on too.
 

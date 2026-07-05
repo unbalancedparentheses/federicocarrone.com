@@ -105,13 +105,13 @@ Delete `with(Console)` from `greet` and the program stops compiling, because `gr
 
 A permissions screen says an app can use the network. A software bill of materials says a binary contains some library at some version. Concrete's label can say something a list of dependencies cannot: that a specific property of a specific function has been mechanically proven, and by what.
 
-The mechanism is ordinary design by contract, pointed at verification. A function carries `#[requires]` and `#[ensures]` clauses and loop invariants. Each becomes a proof obligation with a stable identifier. A precondition is assumed at the function's entry and pushed onto every caller, so it cannot be quietly dropped; the obligation moves to whoever calls the function and has to be discharged there.
+The mechanism is ordinary design by contract, pointed at verification. A function carries `#[requires]` and `#[ensures]` clauses and loop invariants. Each becomes a proof obligation with a stable identifier. A precondition is assumed at the function's entry and surfaced at every caller, so it cannot be quietly dropped; depending on the active policy, the caller either discharges it or carries an explicit unproven obligation.
 
 How it gets discharged is where the marketing version would usually start lying. Concrete is kernel-first. The decision procedures `omega`, for linear integer arithmetic, and `bv_decide`, for bitvectors, produce certificates that are checked inside the toolchain, so using them adds no external solver to the trusted base. But the caveats stay visible. `bv_decide` relies on a compiled LRAT checker, which brings a named tier of native-code trust; it is not pure kernel reduction, and the axiom inventory says so. Concrete can also hand a condition to an external SMT solver. When it does, the result is labeled `solver_trusted`, and that solver binary becomes part of the trusted base for that obligation. Trust has not vanished. The label tells you which kind of trust you just used.
 
 `concrete prove` is the workflow that makes this usable. It generates a Lean proof workspace for a function, links registered theorems back to their obligations, and supports replay so a proof stays bound to the exact source it was written against. A fingerprint, now a truncated SHA-256 over the function's structure, detects when the code drifts out from under its proof, and the evidence class flips to `stale`. The label cannot keep claiming "proven" about a function that has since changed.
 
-Here is the proof half in real code, just as small. A bit rotation that is only correct while the shift stays in range:
+Here is the proof half in real code, just as small. A bit rotation whose precondition says the shift must stay in range:
 
 ```rust
 #[requires(0 <= n && n < 32)]
@@ -129,7 +129,7 @@ call rotr(x, 40)       requires 0 <= n && n < 32   ->  failed_at_callsite
 call rotr(x, k)        requires 0 <= n && n < 32   ->  unproven_at_callsite
 ```
 
-Four calls, four honest verdicts. A constant in range folds to proved. A value fixed earlier by a `let` is handed to a decision procedure and closed with a checked certificate. A constant out of range is not a lint, it is a compile error. And an argument the compiler cannot pin down stays `unproven`, labeled exactly that, never quietly rounded up to fine. The last line is the one that matters most: the label would rather tell you it does not know than tell you a comforting lie. That is the money changer setting a coin aside because the scale was inconclusive, instead of waving it through.
+Four calls, four honest verdicts. A constant in range folds to proved. A value fixed earlier by a `let` is handed to a decision procedure and closed with checked evidence. A constant out of range is reported as a violation, and policy can make that a hard failure. An argument the compiler cannot pin down stays `unproven`, labeled exactly that, never quietly rounded up to fine. The last line is the one that matters most: the label would rather tell you it does not know than tell you a comforting lie. That is the money changer setting a coin aside because the scale was inconclusive, instead of waving it through.
 
 Return to the config example. The useful fact is not that the program is "verified." It is that its `File` authority is visible, its absence of `Network` and `Alloc` authority is checked, its operating-system boundary is named, one bounds obligation is discharged by `omega`, one semantic parsing claim is only `assumed`, and one old proof has gone `stale`. Six facts, six different kinds of trust, none of them collapsed into a checkmark. You learn more from that than from a green "verified" badge, precisely because it shows you where the badge would have been lying.
 
@@ -246,11 +246,11 @@ capability Alloc (13 functions):
 
 Read one line like this: `parse_value` needs allocation because it calls `parse_string`, which eventually stores bytes in a vector.
 
-The compiler tracks capabilities (`File`, `Network`, `Alloc`, etc.) in function signatures, enforces them transitively, and can report the path that explains why a function needs some authority. It also tracks execution shape: direct recursion, mutual call cycles, and loop boundedness. The `predictable` profile is stricter: it rejects unbounded loops, recursion, allocation, FFI, and blocking.
+The compiler tracks capabilities (`File`, `Network`, `Alloc`, etc.) in function signatures, enforces them transitively, and can report the path that explains why a function needs some authority. It also tracks execution shape: direct recursion, mutual call cycles, and loop boundedness. The `predictable` profile is the stricter direction: today Concrete reports and checks parts of bounded execution, while the fully enforced profile is still being tightened.
 
 For proofs, the same rule applies. A report can say whether a claim was merely reported by the compiler, enforced by a compiler check, proved in Lean (a proof assistant), or accepted because of a trusted assumption. Proof evidence is attached to the function name and body fingerprint, so changed code cannot silently keep stale proofs.
 
-All of this started as human-readable reports. Since then, the project has moved closer to the thing this article is arguing for: one artifact that review tools, CI, and agents can all read. The reports now have more proof status, more obligation tracking, more audit detail, and better drift detection. The remaining work is not to invent the facts. It is to make the whole surface pleasant to query.
+All of this started as human-readable reports. Since then, the project has moved closer to the thing this article is arguing for: one artifact that review tools, CI, and agents can all read. The reports now have proof bundles, source-contract obligations, VC ledgers, traceability output, audit summaries, and better drift detection. The remaining work is not to invent the facts. It is to make the whole surface pleasant to query.
 
 ## What querying looks like
 
@@ -414,15 +414,15 @@ The answer Concrete has settled on is not to sneak closures back in. It is bound
 
 If you try Concrete today, you will hit walls that have nothing to do with the language's design.
 
-There is no package manager. Dependencies are manual. There is no formatter. Code style is whatever you decide it is. There is no LSP, so your editor gives you nothing: no autocomplete, no inline errors, no go-to-definition. The standard library has more than 30 modules, which sounds like a lot until you need something it does not cover and realize you are writing it from scratch or calling C through FFI.
+There is no package manager. Dependencies are manual. The formatter exists now, but it is still young compared with `rustfmt` or `zig fmt`. There is no LSP, so your editor gives you little: no mature autocomplete, no inline semantic errors, no go-to-definition. The standard library has more than 30 modules, which sounds like a lot until you need something it does not cover and realize you are writing it from scratch or calling C through FFI.
 
-Rust has crates.io, cargo, rustfmt, rust-analyzer, and a library for nearly anything. Zig has a package manager and a growing ecosystem. Concrete has a compiler and a test runner.
+Rust has crates.io, cargo, rustfmt, rust-analyzer, and a library for nearly anything. Zig has a package manager and a growing ecosystem. Concrete has a compiler, a test runner, a formatter, and early audit/proof tooling.
 
 This is a maturity problem, not a design one. The compiler works. The language is real. But the surrounding infrastructure that makes a language livable for daily work is early. If you pick Concrete for a project today, you are signing up to build some of that infrastructure yourself, or to wait.
 
-I am not going to pretend this does not matter. Tooling is not secondary to language design. A language without a formatter means every team argues about style. A language without an LSP means slower feedback loops. A language without a package manager means dependency management is manual labor. These are not luxuries. They are the difference between a language you can advocate for and one you use alone.
+I am not going to pretend this does not matter. Tooling is not secondary to language design. An immature formatter still leaves style and editor integration feeling rough. A language without an LSP means slower feedback loops. A language without a package manager means dependency management is manual labor. These are not luxuries. They are the difference between a language you can advocate for and one you use alone.
 
-The plan is to build all of it. The formatter is next after the current compiler work stabilizes. The LSP will follow. A package manager is further out. But plans are not tools, and I would rather be honest about what exists today than let someone discover the gaps after committing.
+The plan is to build the rest of it. The LSP is the next major quality-of-life gap. A package manager is further out. But plans are not tools, and I would rather be honest about what exists today than let someone discover the gaps after committing.
 
 ## The cost and the payoff come from the same source
 
@@ -512,6 +512,9 @@ Most compilers throw this knowledge away after producing a binary. Concrete keep
 
 - `--report eligibility`: which functions are pure enough to prove, and which proof gates they fail
 - `--report proof-status`: which claims are proved, stale, missing, blocked, ineligible, or trusted
+- `--report proof-bundle`: a JSON evidence bundle with proof state, assumptions, registry entries, and dependency facts
+- `--report contracts`, `--report vcs`, and `--report obligation-ledger`: source contracts, generated verification conditions, and obligation status
+- `--report audit` and `--report traceability`: evidence classes, trusted boundaries, and source-to-backend facts
 - `--report authority`: for each capability, which functions require it and through which transitive call chain
 - `--report alloc`: where allocation, cleanup, and defer happen
 - `--report unsafe`: trust boundaries, extern functions, unsafe crossings
@@ -691,7 +694,7 @@ This turns program optimization into a search problem with a reliable fitness fu
 
 The experiment used three reports. But we have been developing research directions for Concrete that each add new axes:
 
-**Authority budgets.** Capabilities today are per-function. Authority budgets extend them to modules and packages. Imagine you depend on a JSON parsing library. You declare:
+**Authority budgets.** Capabilities today are real per-function facts. Authority budgets extend that idea to modules and packages. Imagine you depend on a JSON parsing library. You declare:
 
 ```
 #[authority(Alloc)]
@@ -700,7 +703,7 @@ import json_parser;
 
 That is a contract: `json_parser` may only use `Alloc`. If the maintainer's next release adds a logging call, even buried three layers deep in a helper function, your build breaks. The dependency violated its authority budget. You did not need to read the changelog or audit the source. The compiler checked the transitive capability set, which it already computes, and found it exceeded the budget.
 
-This is supply-chain security enforced by the compiler. In Rust or Go, a dependency can add network access, file system reads, or environment variable lookups without you knowing unless you audit the code or catch it in review. In Concrete, the authority budget makes this a compile error. For an agent: restructure code until a module's capability set fits its declared budget.
+This is the supply-chain direction: make authority drift fail closed instead of relying on a changelog or manual audit. In Rust or Go, a dependency can add network access, file system reads, or environment variable lookups without you knowing unless you audit the code or catch it in review. In Concrete, the underlying capability facts already exist; the budget layer is the policy gate that would turn a widened authority set into a compile-time failure. For an agent: restructure code until a module's capability set fits its declared budget.
 
 **Allocation budgets.** `with(Alloc)` is currently binary. The proposal classifies functions as NoAlloc, Bounded (allocates but provably bounded), or Unbounded. The compiler walks the call graph to classify. In safety-critical code for medical devices, avionics, or industrial control, you often need to prove that a function cannot allocate unboundedly. Today that is a manual audit. With allocation budgets, the compiler classifies it. For an agent: push functions from Unbounded to Bounded to NoAlloc, with the compiler confirming each step.
 
@@ -724,7 +727,7 @@ trust boundaries:
 
 The output is not "the lines that changed" but "the trust properties that changed." A reviewer reads this and knows what to scrutinize. A CI gate reads this and blocks a PR that adds `Network` authority to a module that had none before, because a semantic policy was violated. For an agent: flag trust regressions and try to fix them before they reach code review.
 
-**Proof addon architecture.** The compiler produces stable artifacts (`ValidatedCore`, `ProofCore`). Proof tooling (SMT solvers, symbolic execution, Lean export) is a separate consumer, not fused into compilation. Proof failure is not compile failure. You can ship code that compiles and grow proof coverage over time. `ProofCore` is the pure subset: functions with no capabilities, not trusted, no extern calls. The autoresearch experiment, extracting pure logic to grow ProofCore, is the workflow this architecture enables.
+**Proof addon architecture.** The compiler produces stable semantic artifacts and evidence reports (`Core`, `ProofCore`, proof status, proof bundles). Proof tooling, including Lean, kernel decision procedures, and optional external solvers, consumes those facts instead of being fused into ordinary compilation. Proof failure is not automatically compile failure unless a profile or policy says it is. You can ship code that compiles and grow proof coverage over time. `ProofCore` is the pure subset: functions with no capabilities, not trusted, no extern calls. The autoresearch experiment, extracting pure logic to grow ProofCore, is the workflow this architecture enables.
 
 Each of these was designed for human consumption. Each also produces a fitness function an agent can optimize against. If the compiler can state a fact clearly enough for a human to act on, it is clear enough for an agent to act on too.
 

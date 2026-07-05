@@ -25,6 +25,7 @@ Today the project has:
 - explicit IR boundaries, including Core and SSA
 - source-level contracts (`#[requires]`, `#[ensures]`, loop invariants) compiled into proof obligations with stable ids
 - a `concrete prove` workflow that generates Lean proof workspaces and links registered theorems back to obligations
+- proof-status, proof-bundle, VC, traceability, audit, and diff reports that keep evidence classes separate
 - a built-in test runner, an interpreter, a formatter, and supporting tools such as snapshot diffing and a test-case reducer
 - a growing low-level standard library
 
@@ -160,6 +161,7 @@ The broad rules are:
 - immutable borrows can coexist
 - mutable borrows are exclusive
 - references cannot escape their region: escape analysis rejects a reference that outlives its block
+- safe-callable functions cannot return references, directly, nested inside aggregates, or through generic instantiation
 
 Concrete keeps this model intentionally lexical and explicit. It avoids signature-level lifetime machinery entirely, with no lifetime parameters and no elision rules, but it does so by accepting a smaller language surface.
 
