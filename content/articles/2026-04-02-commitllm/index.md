@@ -20,7 +20,7 @@ For casual use, a promise is often enough. For enterprise procurement, regulated
 
 <!-- more -->
 
-Today you get two unsatisfying options. Statistical fingerprinting can give you evidence, but not exact per-response verification. [Zero-knowledge proofs](@/articles/2023-04-13-transforming-the-future-with-zero-knowledge-proofs-fully-homomorphic-encryption-and-new-distributed-systems-algorithms/index.md) can give you much stronger guarantees, but the prover cost is still too high for production serving. You either get weak signals or strong proofs you cannot afford.
+Today you get two unsatisfying options. Statistical fingerprinting can give you evidence, but not exact per-response verification. Zero-knowledge proofs can give you much stronger guarantees, but the prover cost is still too high for production serving. You either get weak signals or strong proofs you cannot afford.
 
 We built [CommitLLM](https://github.com/lambdaclass/commitllm) to sit in that gap. The provider keeps the normal GPU serving path. No proving circuit. No per-response proof generation. The model answers normally, returns a compact receipt, and only opens internal trace data if the client asks for an audit.
 
