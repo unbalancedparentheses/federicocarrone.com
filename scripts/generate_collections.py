@@ -579,7 +579,7 @@ def generate_llms_index_txt(articles, series_list, talks, about, collections, ke
     )
     append_text_block(
         lines,
-        "Federico Carrone writes about distributed systems, cryptography, formal verification, programming language design, institutional design, and what compounds over time.",
+        "Federico Carrone writes about distributed systems, cryptography, formal verification, programming language design, institutional design, and what compounds over time. He writes mostly for himself, with an LLM helping organize his thoughts and arguments; the ideas, positions, and mistakes are his own.",
     )
     lines.append(generate_llms_txt(articles, series_list, talks, about, collections))
     lines.append("")
