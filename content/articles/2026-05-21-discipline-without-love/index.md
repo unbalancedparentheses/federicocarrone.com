@@ -8,9 +8,9 @@ keywords=["personal", "building", "love", "discipline", "capitalism"]
 [extra]
 author = "Federico Carrone"
 pinned = false
-header_image = "/images/paintings/creation-of-adam.webp"
-header_image_caption = "<em>The Creation of Adam</em>, Michelangelo, 1512"
-header_image_alt = "Two hands nearly touching, God reaching toward Adam on the ceiling of the Sistine Chapel"
+header_image = "/images/paintings/fall-of-icarus.webp"
+header_image_caption = "<em>Landscape with the Fall of Icarus</em>, after Pieter Bruegel the Elder, c. 1560"
+header_image_alt = "A ploughman works a field above a bright bay while ships pass in the distance and Icarus falls almost unnoticed into the sea"
 +++
 
 The last year and a half, but particularly the last six months, were incredible but also very very tough. I went through difficult personal problems and had to expand my tolerance for pain to extremes I didn't know existed. You don't fight pain by toughening up. You fight it by controlling what you let near you. I left alcohol, lowered my consumption of caffeine to bare minimums, deleted my instagram and removed most of the people I didn't care about from my life and I doubled down on living with friends family and partners I love.

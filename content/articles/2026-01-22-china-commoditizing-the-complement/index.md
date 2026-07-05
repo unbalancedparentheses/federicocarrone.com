@@ -8,9 +8,9 @@ keywords=["ai", "geopolitics", "technology", "infrastructure"]
 [extra]
 author = "Federico Carrone"
 pinned = false
-header_image = "/images/photos/shanghai-at-night.webp"
-header_image_caption = "Shanghai at night, photographed from the International Space Station. Expedition 30 crew, NASA, March 2012 (public domain)."
-header_image_alt = "Sprawling night view of Shanghai from orbit, the glowing arteries of the city tracing the bend of the Huangpu River into darkness"
+header_image = "/images/articles/china-ai-industrial-logistics.png"
+header_image_caption = "Editorial image of industrial logistics and AI infrastructure, generated for this article, 2026."
+header_image_alt = "A vast industrial port and factory landscape with cranes, containers, solar-roofed facilities, and red network lines running across the machinery"
 +++
 
 China is trying to win by commoditizing the complement. The strategy is working, though not without friction. This is a structural challenge the West should take seriously instead of dismissing.
