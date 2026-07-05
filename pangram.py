@@ -149,6 +149,8 @@ def main():
                         help='flag windows scoring at or above this (default 0.5)')
     parser.add_argument('--dry-run', action='store_true',
                         help='print the cleaned prose instead of calling the API')
+    parser.add_argument('--json', action='store_true',
+                        help='print raw results as JSON keyed by path')
     args = parser.parse_args()
 
     if not args.dry_run:
@@ -166,15 +168,22 @@ def main():
             continue
         texts.append((path, text))
 
-    flagged = 0
     if len(texts) == 1:
         path, text = texts[0]
-        flagged = report(path, predict(text, key), args.threshold)
+        results = {path: predict(text, key)}
     elif texts:
         results = predict_bulk(texts, key)
-        for path, _ in texts:
-            if path in results:
-                flagged += report(path, results[path], args.threshold)
+    else:
+        results = {}
+
+    if args.json:
+        print(json.dumps(results, indent=2))
+        sys.exit(0)
+
+    flagged = 0
+    for path, _ in texts:
+        if path in results:
+            flagged += report(path, results[path], args.threshold)
 
     sys.exit(1 if flagged else 0)
 
