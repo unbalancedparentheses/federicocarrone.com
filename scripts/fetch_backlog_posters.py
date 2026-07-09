@@ -55,6 +55,11 @@ TMDB_POSTERS = {
     "tar.jpg": "/dRVAlaU0vbG6hMf2K45NSiIyoUe.jpg",
     "the-zone-of-interest.jpg": "/hUu9zyZmDd8VZegKi1iK1Vk0RYS.jpg",
     "tokyo-godfathers.jpg": "/sPC66btzQlzuRdPKiSDYZ5Hvxgc.jpg",
+    "fool-night.jpg": "/vTTr4YG3qIUq6E5uahU0fWSWch7.jpg",
+    "gundam-hathaway-circe.jpg": "/6YkVpc9Dn1L2FHNlLOybpSKeGc7.jpg",
+    "cyberpunk-edgerunners-2.jpg": "/2GTseVGLsAZlw25PXFMi3UuI77.jpg",
+    "ghost-in-the-shell-2026.jpg": "/nUXjSyXAQZhOf32e6lkLX6C6Rf3.jpg",
+    "the-agency.jpg": "/zoLZbm5gtTQurjMxp5VOdHIpMmz.jpg",
 }
 
 # Open Library book covers (by ISBN)
