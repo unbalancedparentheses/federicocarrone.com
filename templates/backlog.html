@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+
+{% block title -%}
+  {{ section.title }} — federicocarrone.com
+{%- endblock title %}
+
+{% block long_title -%}
+  {{ section.title }} — federicocarrone.com
+{%- endblock long_title %}
+
+{% block body %}
+<article class="screens">
+  <header>
+    <h1>{{ section.title }}</h1>
+  </header>
+
+  {% set backlog = load_data(path = section.extra.data_file) %}
+
+  <p class="backlog-back"><a href="{{ section.extra.back_url }}">&larr; {{ section.extra.back_label }}</a></p>
+
+  {% if section.content %}
+    {{ section.content | safe }}
+  {% endif %}
+
+  {% if backlog.sections | length > 1 %}
+  <nav class="reading-nav">
+    <span class="reading-nav-label">On this page</span>
+    {% for group in backlog.sections %}
+      <a href="#{{ group.title | slugify }}-backlog">{{ group.title }}</a>
+    {% endfor %}
+  </nav>
+  {% endif %}
+
+  {% for group in backlog.sections %}
+    <h2 id="{{ group.title | slugify }}-backlog">{{ group.title }}</h2>
+    <div class="backlog-gallery">
+      {% for item in group.items %}
+        <div class="backlog-item" id="item-{{ group.title | slugify }}-{{ item.title | slugify }}">
+          <a href="{{ item.url }}"><img src="{{ item.image }}" alt="{{ item.alt }}" loading="lazy" decoding="async"></a>
+          <a href="{{ item.url }}">{{ item.title }}</a>
+          {% if item.rating %}<span class="rating">{{ item.rating }}</span>{% endif %}
+          {% if item.year %}<span class="year">({{ item.year }})</span>{% endif %}
+          {% if item.description %}<p class="backlog-description">{{ item.description }}</p>{% endif %}
+        </div>
+      {% endfor %}
+    </div>
+  {% endfor %}
+</article>
+{% endblock body %}

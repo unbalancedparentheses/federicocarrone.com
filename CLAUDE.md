@@ -27,10 +27,11 @@ All `make` targets that need zola/lightningcss/python run through `nix develop` 
 - **Articles**: `content/articles/` — standalone blog posts
 - **Series**: `content/series/` — multi-part article series (e.g. Ethereum, Concrete)
 - **Talks**: `content/talks/` — talks and podcast appearances
-- **Anime & Animation**: `content/anime/_index.md` — anime and animation recommendations plus backlog
-- **Movies**: `content/movies/_index.md` — movie recommendations by genre plus backlog
-- **Series**: `content/tv-series/_index.md` — TV series recommendations plus backlog (URL is `/tv-series/` to avoid conflict with blog series)
-- **Games**: `content/games/_index.md` — game recommendations plus backlog (sorted by Metacritic rating)
+- **Anime & Animation**: `content/anime/_index.md` — recommendations only (backlog is a separate page)
+- **Movies**: `content/movies/_index.md` — movie recommendations by genre (backlog is a separate page)
+- **Series**: `content/tv-series/_index.md` — TV series recommendations (URL is `/tv-series/` to avoid conflict with blog series; backlog is a separate page)
+- **Games**: `content/games/_index.md` — game recommendations, sorted by Metacritic rating (backlog is a separate page)
+- **Watch/play backlogs**: each medium's "want to watch/play" list lives on its own page at `content/<medium>/backlog/_index.md` (URL `/<medium>/backlog/`). Data stays in `data/<medium>-backlog.toml`. Rendered by `templates/backlog.html` (movies/tv-series/games) or `templates/anime-backlog.html` (anime, which has Priority/Texture tiers and category subheadings). The recommendations page keeps an `id="backlog"` callout linking to it so old `/<medium>/#backlog` deep links still resolve.
 - **YouTube & Podcasts**: `content/listening/_index.md` — YouTube podcasts and videos grouped by year (newest first within each year). When a new year starts, add a new `## YYYY` heading and `<div class="listening-gallery">` section above the previous year.
 - **Reading**: `content/reading/_index.md` — book recommendations grouped by theme plus book backlog
 - **About**: `content/about/_index.md`

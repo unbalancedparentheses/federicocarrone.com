@@ -15,7 +15,6 @@
   </header>
 
   {% set rec = load_data(path = "data/anime.toml") %}
-  {% set backlog = load_data(path = "data/anime-backlog.toml") %}
 
   {% if section.content %}
     {{ section.content | safe }}
@@ -30,10 +29,7 @@
         <a class="reading-nav-sub" href="#watched-{{ group.title | slugify }}">{{ group.title }}</a>
       {% endif %}
     {% endfor %}
-    <a href="#backlog">Backlog</a>
-    {% for group in backlog.sections %}
-      <a class="reading-nav-sub" href="#{{ group.title | slugify }}">{{ group.title }}</a>
-    {% endfor %}
+    <a href="/anime/backlog/">Backlog &rarr;</a>
   </nav>
 
   <h2 id="canon">Canon</h2>
@@ -78,67 +74,10 @@
     {% endif %}
   {% endfor %}
 
-  <h2 id="backlog">Backlog</h2>
-  {% for group in backlog.sections %}
-    {% set group_slug = group.title | slugify %}
-    {% if group.title == "Priority Backlog" %}
-      <span id="watch-soon-backlog" aria-hidden="true"></span>
-    {% elif group.title == "Texture Backlog" %}
-      <span id="eventually-backlog" aria-hidden="true"></span>
-    {% endif %}
-    <h3 id="{{ group_slug }}">{{ group.title }}</h3>
-
-    {% if group.title == "Texture Backlog" %}
-      {# Render with category subheadings #}
-      {% set_global current_cat = "" %}
-      {% for item in group.items %}
-        {% set item_slug = item.title | slugify %}
-        {% if item.category is defined and item.category != current_cat %}
-          {% if current_cat != "" %}
-            </div>
-          {% endif %}
-          <h4 class="backlog-category" id="{{ item.category | slugify }}">{{ item.category }}</h4>
-          <div class="backlog-gallery">
-          {% set_global current_cat = item.category %}
-        {% endif %}
-        <div class="backlog-item" id="item-{{ group_slug }}-{{ item_slug }}">
-          <span id="item-eventually-{{ item_slug }}" aria-hidden="true"></span>
-          {% if item.legacy_slug is defined %}
-            <span id="item-{{ group_slug }}-{{ item.legacy_slug }}" aria-hidden="true"></span>
-            <span id="item-eventually-{{ item.legacy_slug }}" aria-hidden="true"></span>
-          {% endif %}
-          <a href="{{ item.url }}"><img src="{{ item.image }}" alt="{{ item.alt }}" loading="lazy" decoding="async"></a>
-          <a href="{{ item.url }}">{{ item.title }}</a>
-          {% if item.rating %}<span class="rating">{{ item.rating }}</span>{% endif %}
-          {% if item.year %}<span class="year">({{ item.year }})</span>{% endif %}
-          {% if item.description %}<p class="backlog-description">{{ item.description }}</p>{% endif %}
-        </div>
-      {% endfor %}
-      {% if current_cat != "" %}
-        </div>
-      {% endif %}
-    {% else %}
-      {# Priority Backlog: flat gallery #}
-      <div class="backlog-gallery">
-        {% for item in group.items %}
-          {% set item_slug = item.title | slugify %}
-          <div class="backlog-item" id="item-{{ group_slug }}-{{ item_slug }}">
-            <span id="item-watch-soon-{{ item_slug }}" aria-hidden="true"></span>
-            <span id="item-eventually-{{ item_slug }}" aria-hidden="true"></span>
-            {% if item.legacy_slug is defined %}
-              <span id="item-{{ group_slug }}-{{ item.legacy_slug }}" aria-hidden="true"></span>
-              <span id="item-watch-soon-{{ item.legacy_slug }}" aria-hidden="true"></span>
-              <span id="item-eventually-{{ item.legacy_slug }}" aria-hidden="true"></span>
-            {% endif %}
-            <a href="{{ item.url }}"><img src="{{ item.image }}" alt="{{ item.alt }}" loading="lazy" decoding="async"></a>
-            <a href="{{ item.url }}">{{ item.title }}</a>
-            {% if item.rating %}<span class="rating">{{ item.rating }}</span>{% endif %}
-            {% if item.year %}<span class="year">({{ item.year }})</span>{% endif %}
-            {% if item.description %}<p class="backlog-description">{{ item.description }}</p>{% endif %}
-          </div>
-        {% endfor %}
-      </div>
-    {% endif %}
-  {% endfor %}
+  <aside id="backlog" class="backlog-callout">
+    <h2>Backlog</h2>
+    <p>Everything I want to watch next lives on its own page.</p>
+    <p><a href="/anime/backlog/">Browse the anime &amp; animation backlog &rarr;</a></p>
+  </aside>
 </article>
 {% endblock body %}
