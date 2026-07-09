@@ -108,15 +108,21 @@
       <h2>YouTube & Podcasts</h2>
       <p>YouTube podcasts and videos I keep coming back to, grouped by year.</p>
     </a>
-    <a href="/reading" class="library-card">
-      <div class="library-thumbs library-thumbs--books">
-        {% for item in reading.sections.0.items | slice(end=4) %}
-          <img src="{{ item.image }}" alt="" loading="lazy" decoding="async">
-        {% endfor %}
+    <div class="library-card">
+      <a href="/reading" class="library-card-main">
+        <div class="library-thumbs library-thumbs--books">
+          {% for item in reading.sections.0.items | slice(end=4) %}
+            <img src="{{ item.image }}" alt="" loading="lazy" decoding="async">
+          {% endfor %}
+        </div>
+        <h2>Reading</h2>
+        <p>Book recommendations by theme.</p>
+      </a>
+      <div class="library-card-actions">
+        <a href="/reading" class="library-btn library-btn--primary">Recommendations</a>
+        <a href="/reading/backlog/" class="library-btn">Backlog</a>
       </div>
-      <h2>Reading</h2>
-      <p>Book recommendations by theme.</p>
-    </a>
+    </div>
     <a href="/sources" class="library-card">
       <div class="library-thumbs library-thumbs--logos">
         {% for item in sources.sections.0.items | slice(end=4) %}

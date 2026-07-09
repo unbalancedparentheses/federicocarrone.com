@@ -15,7 +15,6 @@
   </header>
 
   {% set data = load_data(path = "data/reading.toml") %}
-  {% set backlog = load_data(path = "data/book-backlog.toml") %}
 
   {% if section.content %}
     {{ section.content | safe }}
@@ -27,10 +26,7 @@
       {% for group in data.sections %}
         <a href="#{{ group.title | slugify }}">{{ group.title }}</a>
       {% endfor %}
-      <a href="#want-to-read">Want to Read</a>
-      {% for group in backlog.sections %}
-        <a class="reading-nav-sub" href="#{{ group.title | slugify }}-backlog">{{ group.title }}</a>
-      {% endfor %}
+      <a href="/reading/backlog/">Want to Read &rarr;</a>
     </nav>
   {% endif %}
 
@@ -50,20 +46,10 @@
     </div>
   {% endfor %}
 
-  <h2 id="want-to-read">Want to Read</h2>
-  {% for group in backlog.sections %}
-    <h3 id="{{ group.title | slugify }}-backlog">{{ group.title }}</h3>
-    <div class="backlog-gallery">
-      {% for item in group.items %}
-        <div class="backlog-item" id="item-{{ group.title | slugify }}-{{ item.title | slugify }}">
-          <a href="{{ item.url }}"><img src="{{ item.image }}" alt="{{ item.alt }}" loading="lazy" decoding="async"></a>
-          <a href="{{ item.url }}">{{ item.title }}</a>
-          {% if item.rating %}<span class="rating">{{ item.rating }}</span>{% endif %}
-          {% if item.year %}<span class="year">({{ item.year }})</span>{% endif %}
-          {% if item.description %}<p class="backlog-description">{{ item.description }}</p>{% endif %}
-        </div>
-      {% endfor %}
-    </div>
-  {% endfor %}
+  <aside id="want-to-read" class="backlog-callout">
+    <h2>Want to Read</h2>
+    <p>Everything I want to read next lives on its own page.</p>
+    <p><a href="/reading/backlog/">Browse the reading backlog &rarr;</a></p>
+  </aside>
 </article>
 {% endblock body %}
