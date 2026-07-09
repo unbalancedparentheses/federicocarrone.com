@@ -2677,7 +2677,8 @@ figure.article-header-image {
 }
 
 .library-card {
-  display: block;
+  display: flex;
+  flex-direction: column;
   padding: var(--space-large);
   background: var(--color-lighter);
   border-left: 4px solid var(--color-accent);
@@ -2704,23 +2705,42 @@ figure.article-header-image {
   }
 }
 
-.library-card-backlog {
+.library-card-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-small);
+  margin-top: auto;
+  padding-top: var(--space);
+}
+
+.library-btn {
   display: inline-block;
-  margin-top: var(--space);
-  padding: 0.3em 0.75em;
+  padding: 0.35em 0.9em;
   border: 1px solid var(--color-accent);
   border-radius: 999px;
   font-size: var(--text-size-small);
   font-weight: 600;
   text-decoration: none;
-  transition: background 0.2s, color 0.2s;
+  color: var(--color-accent);
+  transition: background 0.2s, color 0.2s, border-color 0.2s;
 }
 
-.library-card-backlog:hover,
-.library-card-backlog:focus {
+.library-btn:hover,
+.library-btn:focus {
   background: var(--color-accent);
   color: var(--color-lighter);
   text-decoration: none;
+}
+
+.library-btn--primary {
+  background: var(--color-accent);
+  color: var(--color-lighter);
+}
+
+.library-btn--primary:hover,
+.library-btn--primary:focus {
+  background: var(--color-accent-darker);
+  border-color: var(--color-accent-darker);
 }
 
 .library-thumbs {
