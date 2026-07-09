@@ -60,6 +60,7 @@ TMDB_POSTERS = {
     "cyberpunk-edgerunners-2.jpg": "/2GTseVGLsAZlw25PXFMi3UuI77.jpg",
     "ghost-in-the-shell-2026.jpg": "/nUXjSyXAQZhOf32e6lkLX6C6Rf3.jpg",
     "the-agency.jpg": "/zoLZbm5gtTQurjMxp5VOdHIpMmz.jpg",
+    "neuromancer.jpg": "/rLuRg2j9RNsPM8T4QWlzt8tNiCf.jpg",
 }
 
 # Open Library book covers (by ISBN)
