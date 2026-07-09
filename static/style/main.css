@@ -2706,9 +2706,21 @@ figure.article-header-image {
 
 .library-card-backlog {
   display: inline-block;
-  margin-top: var(--space-small);
+  margin-top: var(--space);
+  padding: 0.3em 0.75em;
+  border: 1px solid var(--color-accent);
+  border-radius: 999px;
   font-size: var(--text-size-small);
   font-weight: 600;
+  text-decoration: none;
+  transition: background 0.2s, color 0.2s;
+}
+
+.library-card-backlog:hover,
+.library-card-backlog:focus {
+  background: var(--color-accent);
+  color: var(--color-lighter);
+  text-decoration: none;
 }
 
 .library-thumbs {
