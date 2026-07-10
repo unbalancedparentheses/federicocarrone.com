@@ -113,6 +113,8 @@ POSTERS = {
     "screens/band-of-brothers.jpg": "/zReEqSIxMjGAFcfEDi4lanQOV6R.jpg",
     "screens/the-wire.jpg": "/4lbclFySvugI51fwsyxBTOm4DqK.jpg",
     "screens/the-sopranos.jpg": "/57okJJUBK0AaijxLh3RjNUaMvFI.jpg",
+    "screens/the-mandalorian.jpg": "/sWgBv7LV2PRoQgkxwlibdGXKz1S.jpg",
+    "screens/andor.jpg": "/khZqmwHQicTYoS7Flreb9EddFZC.jpg",
     "screens/game-of-thrones.jpg": "/1XS1oqL89opfnbLl8WnZY1O1uJx.jpg",
     "screens/sherlock.jpg": "/7WTsnHkbA0FaG6R9twfFde0I9hl.jpg",
     "screens/the-office.jpg": "/qWnJzyZhyy74gjpSjIXWmuk0ifX.jpg",
