@@ -61,6 +61,9 @@ TMDB_POSTERS = {
     "ghost-in-the-shell-2026.jpg": "/nUXjSyXAQZhOf32e6lkLX6C6Rf3.jpg",
     "the-agency.jpg": "/zoLZbm5gtTQurjMxp5VOdHIpMmz.jpg",
     "neuromancer.jpg": "/rLuRg2j9RNsPM8T4QWlzt8tNiCf.jpg",
+    "mad-men.jpg": "/7v8iCNzKFpdlrCMcqCoJyn74Nsa.jpg",
+    "gomorrah.jpg": "/cXsagSyQQki9vTbV3TTxRCGIIlQ.jpg",
+    "halt-and-catch-fire.jpg": "/AtKo2gANo2QBgZN9ebTAa8hXnvv.jpg",
 }
 
 # Open Library book covers (by ISBN)
