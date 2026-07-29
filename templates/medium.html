@@ -1,0 +1,90 @@
+{#
+  Generic recommendations page for a medium whose data is a flat list of groups.
+
+  movies.html, tv-series.html and games.html were byte-identical apart from the
+  title, the data path and three labels, so they are one template driven by
+  [extra] in the section's _index.md:
+
+    data          = "data/movies.toml"     required
+    group_headings = true                  a visible h2 per data group
+    single_heading = "Recommended"         used when group_headings is false
+    rating_source  = "IMDb"                fallback when a group omits its own
+    backlog_url    = "/movies/backlog/"    omit for a medium with no backlog
+    backlog_label  = "Want to Watch"
+    backlog_blurb  = "…"
+
+  Item anchor ids match the older per-medium templates exactly, so existing
+  deep links keep resolving.
+#}
+{% extends "base.html" %}
+
+{% block title -%}
+  {{ section.title }} — federicocarrone.com
+{%- endblock title %}
+
+{% block long_title -%}
+  {{ section.title }} — federicocarrone.com
+{%- endblock long_title %}
+
+{% macro gallery(group, rating_source) %}
+  <div class="screens-gallery">
+    {% for item in group.items %}
+      <div class="screens-item" id="item-{{ group.title | slugify }}-{{ item.title | slugify }}">
+        <a href="{{ item.url }}"><img src="{{ item.image }}" alt="{{ item.alt }}" loading="lazy" decoding="async"></a>
+        <a href="{{ item.url }}">{{ item.title }}</a>
+        {% if item.rating %}<span class="rating">{{ group.rating_source | default(value = rating_source) }} {{ item.rating }}</span>{% endif %}
+        {% if item.label is defined %}<span class="screens-label">{{ item.label }}</span>{% endif %}
+        {% if item.description %}<p class="screens-description">{{ item.description }}</p>{% endif %}
+      </div>
+    {% endfor %}
+  </div>
+{% endmacro gallery %}
+
+{% block body %}
+{%- set rec = load_data(path = section.extra.data) -%}
+{%- set rating_source = section.extra.rating_source | default(value = "IMDb") -%}
+{%- set group_headings = section.extra.group_headings | default(value = false) -%}
+<article class="screens">
+  <header>
+    <h1>{{ section.title }}</h1>
+  </header>
+
+  {% if section.content %}
+    {{ section.content | safe }}
+  {% endif %}
+
+  <nav class="reading-nav">
+    <span class="reading-nav-label">On this page</span>
+    {% if group_headings %}
+      {% for group in rec.sections %}
+        <a href="#{{ group.title | slugify }}">{{ group.title }}</a>
+      {% endfor %}
+    {% else %}
+      <a href="#recommended">{{ section.extra.single_heading | default(value = "Recommended") }}</a>
+    {% endif %}
+    {% if section.extra.backlog_url %}
+      <a href="{{ section.extra.backlog_url }}">{{ section.extra.backlog_label }} &rarr;</a>
+    {% endif %}
+  </nav>
+
+  {% if group_headings %}
+    {% for group in rec.sections %}
+      <h2 id="{{ group.title | slugify }}">{{ group.title }}</h2>
+      {{ self::gallery(group = group, rating_source = rating_source) }}
+    {% endfor %}
+  {% else %}
+    <h2 id="recommended">{{ section.extra.single_heading | default(value = "Recommended") }}</h2>
+    {% for group in rec.sections %}
+      {{ self::gallery(group = group, rating_source = rating_source) }}
+    {% endfor %}
+  {% endif %}
+
+  {% if section.extra.backlog_url %}
+  <aside id="backlog" class="backlog-callout">
+    <h2>{{ section.extra.backlog_label }}</h2>
+    <p>{{ section.extra.backlog_blurb }}</p>
+    <p><a href="{{ section.extra.backlog_url }}">Browse the {{ section.title | lower }} backlog &rarr;</a></p>
+  </aside>
+  {% endif %}
+</article>
+{% endblock body %}

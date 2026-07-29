@@ -1,17 +1,49 @@
-{% macro poster(page) %}
-  {% if page.extra.header_image %}
-  <a href="{{ page.permalink | safe }}">
-    <img class="poster-thumb" src="{{ page.extra.header_image }}" alt="{{ page.title }}" loading="lazy" width="600" height="400" />
-  </a>
-  {% endif %}
-  <a href="{{ page.permalink | safe }}" class="h2" property="url"><span property="name">{{ page.title | markdown(inline = true) | safe }}</span></a>
-  {{ self::metadata(page = page, full = false) }}
-  {% if page.description %}
-  <div property="description">
-    {{ page.description | markdown(inline = false) | safe }}
-  </div>
-  {% endif %}
-{% endmacro %}
+{#
+  One scannable row per piece, for listing and taxonomy pages. `series_label`
+  is shown when a row can come from more than one place (a keyword page mixes
+  standalone articles with series episodes).
+#}
+{% macro archive_row(page, series_label) %}
+  <li class="archive-item">
+    <span class="archive-date"><time datetime="{{ page.date }}">{{ page.date | date(format = "%b %d, %Y") }}</time></span>
+    <span>
+      <a class="archive-title" href="{{ page.permalink | safe }}">{{ page.title | markdown(inline = true) | safe }}</a>
+      {%- if series_label %} <span class="archive-series">{{ series_label }}</span>{% endif -%}
+    </span>
+    <span class="archive-meta">{% if page.reading_time %}{{ page.reading_time }} min{% endif %}</span>
+  </li>
+{% endmacro archive_row %}
+
+{#
+  Featured entry, same shape as the homepage river so a listing and the home
+  page read as one system.
+#}
+{% macro river_item(page, label, label_url) %}
+  <article class="river-item">
+    {% if page.extra.header_image -%}
+    <a href="{{ page.permalink | safe }}" class="river-image-link">
+      <img class="river-image" src="{{ page.extra.header_image }}" alt="{{ page.title }}" loading="lazy" />
+    </a>
+    {% endif -%}
+    <div class="river-body">
+      {% if label -%}
+        {% if label_url -%}
+        <a class="river-label" href="{{ label_url | safe }}">{{ label }}</a>
+        {%- else -%}
+        <span class="river-label">{{ label }}</span>
+        {%- endif %}
+      {% endif -%}
+      <h3 class="river-title"><a href="{{ page.permalink | safe }}">{{ page.title | markdown(inline = true) | safe }}</a></h3>
+      {% if page.description -%}
+      <p class="river-description">{{ page.description | truncate(length = 200) }}</p>
+      {% endif -%}
+      <div class="river-meta">
+        <time datetime="{{ page.date }}">{{ page.date | date(format = "%b %d, %Y") }}</time>
+        {% if page.reading_time %} · {{ page.reading_time }} min read{% endif %}
+      </div>
+    </div>
+  </article>
+{% endmacro river_item %}
 
 {% macro metadata(page, full) %}
   <div class="metadata">

@@ -38,8 +38,15 @@
         <div class="backlog-item" id="item-{{ group.title | slugify }}-{{ item.title | slugify }}">
           <a href="{{ item.url }}"><img src="{{ item.image }}" alt="{{ item.alt }}" loading="lazy" decoding="async"></a>
           <a href="{{ item.url }}">{{ item.title }}</a>
-          {% if item.rating %}<span class="rating">{{ item.rating }}</span>{% endif %}
-          {% if item.year %}<span class="year">({{ item.year }})</span>{% endif %}
+          {# Same labelled-rating component as the recommendations pages: a bare
+             number does not say where it came from. #}
+          {% if item.rating or item.year %}
+          <span class="rating">
+            {%- if item.rating %}{{ group.rating_source | default(value = section.extra.rating_source | default(value = "IMDb")) }} {{ item.rating }}{% endif -%}
+            {%- if item.rating and item.year %} · {% endif -%}
+            {%- if item.year %}{{ item.year }}{% endif -%}
+          </span>
+          {% endif %}
           {% if item.description %}<p class="backlog-description">{{ item.description }}</p>{% endif %}
         </div>
       {% endfor %}

@@ -37,9 +37,17 @@ p, h1, h2, h3, h4, h5, h6 {
   --color-dark-lighter: #cfc6b6;   /* borders, subtle accents */
   --color-dark-blue: #f1ede5;      /* code blocks / pre background */
 
-  --color-accent: #af2a2b;         /* links, accent */
+  /**
+   * Colour roles. Accent red means "interactive": links, buttons, focus.
+   * Anything decorative (rules, drop caps, status badges, quote bars) uses
+   * --color-rule or --color-ornament so red keeps carrying one meaning.
+   */
+  --color-accent: #af2a2b;         /* interactive only: links, buttons */
   --color-accent-darker: #8c1c21;  /* hover accent, conversation bg */
-  --color-accent2: #8b1e23;        /* header bar, labels */
+  --color-accent2: #8b1e23;        /* brand: the nav bar */
+
+  --color-rule: #cfc6b6;           /* decorative rules and left bars */
+  --color-ornament: #8a7f70;       /* non-interactive marks, status badges */
 
   --space-very-very-small: .2rem;
   --space-very-small: .25rem;
@@ -51,8 +59,17 @@ p, h1, h2, h3, h4, h5, h6 {
   --border-width: 2px;
   --border-color: var(--color-dark-lighter);
 
-  --text-size: 1.125rem;
-  --text-line-height: 1.5;
+  /**
+   * Type scale, 1.25 ratio off --text-size. Sizes are in em so nested
+   * contexts (cards, asides) scale with their container.
+   */
+  --text-size: 1.1875rem;
+  --text-line-height: 1.55;
+
+  --size-h1: 1.95em;
+  --size-h2: 1.56em;
+  --size-h3: 1.25em;
+  --size-label: 0.8em;
 }
 
 body {
@@ -163,7 +180,7 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 h1 {
-  font-size: 2.2em;
+  font-size: var(--size-h1);
 }
 
 /* Heading anchor links */
@@ -192,20 +209,17 @@ h1 {
 }
 
 h2, .h2 {
-  font-size: 1.6em;
+  font-size: var(--size-h2);
 }
 
 h3, .h3 {
-  font-size: 1.2em;
+  font-size: var(--size-h3);
 }
 
 p {
   --paragraph-margin: 1.5rem;
 
-  text-align: justify;
   text-wrap: pretty;
-  hyphens: auto;
-  hyphenate-limit-chars: 8 4 4;
   orphans: 3;
   widows: 3;
   margin-block: var(--paragraph-margin);
@@ -216,6 +230,23 @@ p {
 
   &:last-child {
     margin-block-end: 0;
+  }
+}
+
+/**
+ * Justification is a long-measure effect. It belongs to article prose and
+ * nowhere else: at the short measure of a Library card or a footer column it
+ * opens word rivers. Below 600px even the article measure is too short for it.
+ */
+@media (min-width: 601px) {
+  :is(.article, .series-episode) > p,
+  :is(.article, .series-episode) > :is(ul, ol) li > p,
+  :is(.article, .series-episode) > blockquote p,
+  :is(.article, .series-episode) > details p,
+  .footnote-definition p {
+    text-align: justify;
+    hyphens: auto;
+    hyphenate-limit-chars: 8 4 4;
   }
 }
 
@@ -506,7 +537,7 @@ blockquote {
   font-size: 1.05em;
   padding: var(--space);
   padding-left: var(--space-large);
-  border-left: 4px var(--color-accent) solid;
+  border-left: 4px var(--color-ornament) solid;
   background: var(--color-dark-blue);
   border-radius: 0 var(--space-very-small) var(--space-very-small) 0;
 }
@@ -589,11 +620,11 @@ details {
 }
 
 main {
-  margin-block: var(--space-very-large);
+  margin-block: var(--space-large) var(--space-very-large);
 }
 
 .breadcrumbs {
-  margin-block-end: var(--space-large);
+  margin-block-end: var(--space);
 
   ol {
     display: flex;
@@ -644,8 +675,8 @@ main {
   background: var(--color-accent2);
 
   > ul {
-    display: grid;
-    grid-template-columns: repeat(11, auto);
+    display: flex;
+    flex-wrap: wrap;
     justify-content: center;
     gap: var(--space);
     padding: 0;
@@ -654,7 +685,6 @@ main {
 
     @media (max-width: 900px) {
       display: none;
-      grid-template-columns: 1fr;
       height: auto;
       padding-block: var(--space-small);
       gap: 0;
@@ -988,7 +1018,7 @@ article {
   padding-right: 0.08em;
   padding-top: 0.05em;
   font-family: "Iowan Old Style", "Palatino Linotype", "URW Palladio L", P052, serif;
-  color: var(--color-accent);
+  color: currentColor;
   font-weight: bold;
 }
 
@@ -1059,7 +1089,9 @@ article {
   padding: var(--space-very-very-small) var(--space-small);
   vertical-align: text-top;
   border-radius: var(--space-very-small);
-  background: var(--color-accent2);
+  background: var(--color-ornament);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
 }
 
 .conversation {
@@ -1217,11 +1249,15 @@ article {
   margin-block: var(--space-large);
   padding: var(--space);
   padding-inline-start: var(--space-large);
-  border-left: 4px var(--color-accent) solid;
+  border-left: 4px var(--color-rule) solid;
 }
 
-/* Sticky ToC sidebar on wide viewports */
-@media (min-width: 100em) {
+/**
+ * Sticky ToC sidebar. The old 100em gate meant 1600px, so almost no laptop
+ * ever saw it. 80em puts it within reach of a 1280px screen, which is where
+ * the empty side margin first gets wide enough to hold it.
+ */
+@media (min-width: 80em) {
   :is(.article, .series-episode) .toc {
     float: right;
     width: 16rem;
@@ -1425,14 +1461,9 @@ article {
     padding-inline: var(--padding-inline);
   }
 
-  p {
-    text-align: left !important;
-    hyphens: none !important;
-  }
-
   :root {
-    --text-size: 1rem;
-    --text-line-height: 1.5;
+    --text-size: 1.0625rem;
+    --text-line-height: 1.55;
     --space-very-large: 2rem;
     --space-large: 1.25rem;
   }
@@ -1471,6 +1502,255 @@ article {
   }
 }
 
+/**
+ * Archive rows.
+ *
+ * A listing page's job is to let you find something, which a stack of
+ * full-width paintings actively prevents: at roughly 500px per entry the
+ * archive could not be scanned at all. The newest entries keep the river
+ * treatment so the art direction still leads the page, and everything older
+ * becomes one scannable row per piece.
+ */
+.archive {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.archive-item {
+  display: grid;
+  grid-template-columns: 6.5rem minmax(0, 1fr) auto;
+  gap: var(--space);
+  align-items: baseline;
+  padding-block: var(--space-small);
+  border-bottom: 1px solid var(--color-rule);
+  margin: 0;
+}
+
+.archive-item::before {
+  content: none;
+}
+
+.archive-item:last-child {
+  border-bottom: none;
+}
+
+.archive-date {
+  font-size: 0.85em;
+  color: var(--color-light-darker);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.archive-title {
+  color: var(--color-dark);
+  text-wrap: pretty;
+}
+
+.archive-title:hover,
+.archive-title:focus {
+  color: var(--color-accent);
+  text-decoration: none;
+}
+
+.archive-series {
+  color: var(--color-light-darker);
+  font-size: 0.85em;
+}
+
+.archive-meta {
+  font-size: 0.8em;
+  color: var(--color-light-darker);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+@media (max-width: 600px) {
+  .archive-item {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+
+  .archive-date {
+    grid-column: 1 / -1;
+    order: -1;
+  }
+}
+
+/**
+ * Series list. A series is a collection, not a post, so it shows its shape:
+ * how many episodes exist and whether the argument is finished. One dot per
+ * published episode, plus a hollow dot while the series is still running.
+ */
+.series-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-large);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.series-row {
+  display: grid;
+  grid-template-columns: 96px minmax(0, 1fr);
+  gap: var(--space-large);
+  align-items: start;
+  padding-block-end: var(--space-large);
+  border-bottom: 1px solid var(--color-rule);
+  margin: 0;
+}
+
+.series-row::before {
+  content: none;
+}
+
+.series-row:last-child {
+  border-bottom: none;
+  padding-block-end: 0;
+}
+
+.series-row-thumb {
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border-radius: var(--space-very-small);
+}
+
+.series-row h2 {
+  margin-block: 0 var(--space-very-small);
+  font-size: var(--size-h3);
+}
+
+.series-row h2 a {
+  color: var(--color-dark);
+}
+
+.series-row h2 a:hover,
+.series-row h2 a:focus {
+  color: var(--color-accent);
+  text-decoration: none;
+}
+
+.series-row p {
+  margin-block: var(--space-small) 0;
+  font-size: 0.95em;
+}
+
+.series-shape {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-small);
+  font-size: 0.85em;
+  color: var(--color-light-darker);
+  font-variant-numeric: tabular-nums;
+}
+
+.series-dots {
+  display: inline-flex;
+  gap: 3px;
+  align-items: center;
+}
+
+.series-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--color-ornament);
+}
+
+.series-dot--open {
+  background: none;
+  border: 1px solid var(--color-ornament);
+}
+
+@media (max-width: 600px) {
+  .series-row {
+    grid-template-columns: 64px minmax(0, 1fr);
+    gap: var(--space);
+  }
+}
+
+/**
+ * Episode list on a series overview. Numbered, because the order is the
+ * argument, and thumbnailed rather than full-width so an eight-part series
+ * can be taken in at once.
+ */
+.series-summary {
+  margin-block: var(--space) var(--space-large);
+  padding-block-end: var(--space-large);
+  border-bottom: 1px solid var(--color-rule);
+}
+
+.episode-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.episode-row {
+  display: grid;
+  grid-template-columns: 1.75rem 88px minmax(0, 1fr);
+  gap: var(--space);
+  align-items: start;
+  margin: 0;
+  padding-block: var(--space);
+  border-bottom: 1px solid var(--color-rule);
+}
+
+.episode-row::before {
+  content: none;
+}
+
+.episode-row:last-child {
+  border-bottom: none;
+}
+
+.episode-num {
+  font-size: 0.9em;
+  font-variant-numeric: tabular-nums;
+  color: var(--color-ornament);
+  text-align: right;
+  padding-block-start: 0.15em;
+}
+
+.episode-thumb {
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border-radius: var(--space-very-small);
+}
+
+.episode-body h3 {
+  margin-block: 0 var(--space-very-small);
+  font-size: var(--size-h3);
+}
+
+.episode-body h3 a {
+  color: var(--color-dark);
+}
+
+.episode-body h3 a:hover,
+.episode-body h3 a:focus {
+  color: var(--color-accent);
+  text-decoration: none;
+}
+
+.episode-body .metadata {
+  font-size: 0.85em;
+}
+
+.episode-body p {
+  margin-block: var(--space-small) 0;
+  font-size: 0.95em;
+}
+
+@media (max-width: 600px) {
+  .episode-row {
+    grid-template-columns: 1.5rem 64px minmax(0, 1fr);
+    gap: var(--space-small);
+  }
+}
 
 /* Print styles */
 @media print {
@@ -1530,6 +1810,11 @@ article {
   --color-accent-lighter: #86efac;
   --color-accent-darker: #22c55e;
   --color-accent2: #fbbf24;
+
+  /* Derived from the phosphor accent so rules stay visible on near-black
+     without borrowing the bright accent, which means "interactive" here too. */
+  --color-rule: color-mix(in srgb, var(--color-accent) 25%, var(--color-light));
+  --color-ornament: #607860;
 
   /* Glow effects using color-mix for transparency */
   --glow-accent: color-mix(in srgb, var(--color-accent) 40%, transparent);
@@ -1647,7 +1932,7 @@ article {
 }
 
 [data-theme="ghost"] .toc {
-  border-left-color: var(--color-accent);
+  border-left-color: var(--color-rule);
 }
 
 [data-theme="ghost"] .newsletter {
@@ -1732,9 +2017,15 @@ article {
   margin-top: var(--space-small);
 }
 
-.screens-item .rating {
+/**
+ * One rating component for every medium. The source name ("IMDb", "Metacritic",
+ * "Goodreads") comes from the data file, never from CSS content, so a page can
+ * mix sources and still label them correctly.
+ */
+.rating {
   display: block;
   font-size: 0.8em;
+  font-variant-numeric: tabular-nums;
   color: var(--color-light-darker);
   margin-top: var(--space-very-small);
 }
@@ -1829,7 +2120,7 @@ article {
 .backlog-callout {
   margin-block: var(--space-very-large);
   padding: var(--space);
-  border-left: 3px solid var(--color-accent);
+  border-left: 3px solid var(--color-rule);
   background: var(--color-dark-blue);
 }
 
@@ -1908,7 +2199,7 @@ article {
   flex-direction: column;
   gap: var(--space-small);
   font-size: 0.9em;
-  border-left: 2px solid var(--color-accent);
+  border-left: 2px solid var(--color-rule);
   padding-left: var(--space);
 }
 
@@ -1971,15 +2262,7 @@ article {
 }
 
 .reading-item .rating {
-  display: block;
-  font-size: 0.85em;
-  color: var(--color-light-darker);
-  margin-bottom: var(--space-small);
-}
-
-
-.reading-item .rating::before {
-  content: "Goodreads ";
+  margin-block: 0 var(--space-small);
 }
 
 .reading-item .reading-content p {
@@ -2126,52 +2409,159 @@ article {
 
 /* Homepage sections */
 .positioning {
-  margin-block-end: var(--space-very-large);
-  padding-block-end: var(--space-very-large);
-  border-bottom: 1px solid var(--color-dark-lighter);
+  margin-block-end: var(--space-large);
+  padding-block-end: var(--space-large);
+  border-bottom: 1px solid var(--color-rule);
 }
 
 .positioning h1 {
-  font-size: 1.8em;
+  font-size: var(--size-h1);
   margin-block-end: var(--space);
 }
 
+.positioning-note {
+  font-size: 0.9em;
+  color: var(--color-light-darker);
+}
+
+/**
+ * Start here: the canon, and the homepage's primary action.
+ *
+ * It used to be eight consecutive accent-coloured links with parenthetical
+ * notes, which made the most important block on the site the noisiest and the
+ * hardest to scan. Titles now carry text colour and the rationale is muted, so
+ * the eye reads titles first; numbering says these are meant to be read in
+ * order rather than picked at random.
+ */
 .start-here {
   margin-block: var(--space-very-large);
   padding: var(--space-large);
   background: var(--color-lighter);
-  border-left: 4px solid var(--color-accent);
+  border-left: 4px solid var(--color-rule);
 }
 
 .start-here h2 {
-  margin-block: 0 var(--space-small);
-  font-size: 0.8em;
+  margin-block: 0 var(--space);
+  font-size: var(--size-label);
   text-transform: uppercase;
   letter-spacing: 0.08em;
   font-weight: 600;
   color: var(--color-light-darker);
 }
 
-.start-here ul {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-very-small);
+.start-here ol {
+  counter-reset: start-here;
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
 .start-here li {
+  counter-increment: start-here;
+  display: grid;
+  grid-template-columns: 1.75rem minmax(0, 1fr);
+  gap: var(--space-small);
   margin: 0;
-  padding: 0;
+  padding-block: var(--space-small);
+  border-bottom: 1px solid var(--color-rule);
+}
+
+.start-here li:last-child {
+  border-bottom: none;
+  padding-block-end: 0;
 }
 
 .start-here li::before {
-  content: none;
+  content: counter(start-here);
+  position: static;
+  display: block;
+  width: auto;
+  font-size: 0.85em;
+  font-variant-numeric: tabular-nums;
+  color: var(--color-ornament);
+  text-align: right;
+  line-height: inherit;
+}
+
+.start-here a {
+  color: var(--color-dark);
+  text-wrap: pretty;
+}
+
+.start-here a:hover,
+.start-here a:focus {
+  color: var(--color-accent);
+  text-decoration: none;
+}
+
+/* Title and note share the second column; only the counter sits in the first. */
+.start-here li > * {
+  grid-column: 2;
 }
 
 .picks-note {
+  display: block;
+  grid-column: 2;
   color: var(--color-light-darker);
+  font-size: 0.88em;
+}
+
+/**
+ * What is running right now. Series are the longest-running work on the site,
+ * so an unfinished one is the most useful thing to offer a returning reader.
+ */
+.now {
+  margin-block: var(--space-very-large);
+}
+
+.now h2 {
+  margin-block: 0 var(--space);
+  font-size: var(--size-label);
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  font-weight: 600;
+  color: var(--color-light-darker);
+  padding-block-end: var(--space-small);
+  border-bottom: 1px solid var(--color-rule);
+}
+
+.now-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.now-item {
+  margin: 0;
+  display: grid;
+  gap: var(--space-very-small);
+}
+
+.now-item::before {
+  content: none;
+}
+
+.now-item a {
+  color: var(--color-dark);
+  font-size: 1.05em;
+}
+
+.now-item a:hover,
+.now-item a:focus {
+  color: var(--color-accent);
+  text-decoration: none;
+}
+
+.now-next {
+  font-size: 0.9em;
+  color: var(--color-light-darker);
+}
+
+.archive-more {
+  margin-block-start: var(--space-large);
   font-size: 0.9em;
 }
 
@@ -2209,7 +2599,7 @@ article {
 
 [data-theme="ghost"] .start-here {
   background: var(--color-lighter);
-  border-left-color: var(--color-accent);
+  border-left-color: var(--color-rule);
 }
 
 [data-theme="ghost"] .topic-pill {
@@ -2245,14 +2635,15 @@ article {
 }
 
 .hero-label {
-  font-size: 0.8em;
+  font-size: var(--size-label);
   text-transform: uppercase;
   letter-spacing: 0.08em;
-  color: var(--color-accent);
+  color: var(--color-ornament);
   font-weight: 600;
 }
 
 a.hero-label {
+  color: var(--color-accent);
   text-decoration: none;
 }
 
@@ -2261,8 +2652,13 @@ a.hero-label:focus {
   text-decoration: underline;
 }
 
+/**
+ * Smaller than the page h1 on purpose. At 2.2em the latest article's title was
+ * larger than the site owner's name directly above it, so the two competed for
+ * first read.
+ */
 .hero-title {
-  font-size: 2.2em;
+  font-size: var(--size-h2);
   margin-block: var(--space-very-small) var(--space-small);
   line-height: 1.2;
 }
@@ -2348,11 +2744,12 @@ a.hero-label:focus {
   font-size: 0.75em;
   text-transform: uppercase;
   letter-spacing: 0.12em;
-  color: var(--color-accent);
+  color: var(--color-ornament);
   font-weight: 600;
 }
 
 a.river-label {
+  color: var(--color-accent);
   text-decoration: none;
 }
 
@@ -2411,8 +2808,8 @@ a.river-label:focus {
   text-shadow: 0 0 10px var(--glow-accent);
 }
 
-[data-theme="ghost"] .hero-label,
-[data-theme="ghost"] .river-label {
+[data-theme="ghost"] a.hero-label,
+[data-theme="ghost"] a.river-label {
   color: var(--color-accent);
   text-shadow: 0 0 10px var(--glow-accent-subtle);
 }
@@ -2438,8 +2835,21 @@ a.river-label:focus {
   }
 }
 
-/* Article header image (painting) */
+/**
+ * Article header image (painting or photograph).
+ *
+ * Every header is cropped to one editorial ratio so the shape of an article
+ * is the same whatever the source image happens to be, and so the opening
+ * paragraph is always reachable without scrolling. Uncropped images let a
+ * portrait painting push the prose a full screen down.
+ *
+ * Per-article overrides, both set in [extra] frontmatter:
+ *   header_image_position = "center 20%"   moves the crop's focal point
+ *   header_image_ratio    = "4 / 3"        opts a specific image out of 16:9
+ */
 figure.article-header-image {
+  --header-image-ratio: 16 / 9;
+
   margin-inline: calc(-1 * var(--breakout-size, 0px));
   margin-block-end: var(--space-large);
   background: none;
@@ -2447,15 +2857,19 @@ figure.article-header-image {
   max-width: calc(100vw - var(--padding-inline, 1rem) * 2);
 
   img {
-    max-width: 100%;
-    height: auto;
-    max-height: 70vh;
+    width: 100%;
+    aspect-ratio: var(--header-image-ratio);
+    object-fit: cover;
+    object-position: var(--header-image-position, center);
+    max-height: 46vh;
     display: block;
     margin-inline: auto;
   }
 
   figcaption {
     margin-block-start: var(--space-small);
+    margin-inline: 0;
+    max-width: 100%;
     font-size: 0.95em;
     color: var(--color-light-darker);
     text-align: left;
@@ -2465,15 +2879,13 @@ figure.article-header-image {
 
 @media (max-width: 600px) {
   figure.article-header-image {
+    --header-image-ratio: 4 / 3;
+
     margin-inline: calc(-1 * var(--padding-inline));
     max-width: none;
 
     img {
-      max-width: 100%;
-      height: auto;
-      max-height: 70vh;
-      display: block;
-      margin-inline: auto;
+      max-height: 44vh;
     }
 
     figcaption {
@@ -2488,13 +2900,13 @@ figure.article-header-image {
   margin-block: var(--space-large);
   padding: var(--space);
   background: var(--color-dark-blue);
-  border-left: 3px solid var(--color-accent);
+  border-left: 3px solid var(--color-ornament);
   color: var(--color-light-darker);
 }
 
 [data-theme="ghost"] .entry-point {
   background: var(--color-lighter);
-  border-left-color: var(--color-accent);
+  border-left-color: var(--color-ornament);
 }
 
 /* Series intro structure */
@@ -2507,13 +2919,15 @@ figure.article-header-image {
 .series-intro-section {
   padding: var(--space);
   background: var(--color-lighter);
-  border-left: 3px solid var(--color-accent);
+  border-left: 3px solid var(--color-rule);
 }
 
 .series-intro-section h3 {
   margin-block: 0 var(--space-small);
   font-size: 1em;
-  color: var(--color-accent);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--color-light-darker);
 }
 
 .series-intro-section p {
@@ -2522,7 +2936,7 @@ figure.article-header-image {
 
 [data-theme="ghost"] .series-intro-section {
   background: var(--color-lighter);
-  border-left-color: var(--color-accent);
+  border-left-color: var(--color-rule);
 }
 
 /* Pullquote shortcode */
@@ -2532,8 +2946,8 @@ figure.article-header-image {
   font-size: 1.25em;
   font-style: italic;
   text-align: center;
-  color: var(--color-accent);
-  border-block: 2px solid var(--color-accent);
+  color: var(--color-dark);
+  border-block: 2px solid var(--color-ornament);
 }
 
 .pullquote p {
@@ -2546,7 +2960,7 @@ figure.article-header-image {
   margin-block: var(--space-very-large);
   padding: var(--space);
   padding-left: var(--space-large);
-  border-left: 4px var(--color-accent) solid;
+  border-left: 4px var(--color-ornament) solid;
   background: var(--color-dark-blue);
   border-radius: 0 var(--space-very-small) var(--space-very-small) 0;
 }
@@ -2593,14 +3007,12 @@ figure.article-header-image {
 .fixed-point-sim-fig figcaption { font-size: .85rem; opacity: .8; margin-top: 1rem; max-width: 680px; margin-left: auto; margin-right: auto; }
 
 [data-theme="ghost"] .pullquote {
-  color: var(--color-accent);
-  border-color: var(--color-accent);
-  text-shadow: 0 0 20px var(--glow-accent-subtle);
+  color: var(--color-dark);
+  border-color: var(--color-ornament);
 }
 
 [data-theme="ghost"] :is(.article, .series-episode) > p:first-of-type::first-letter {
-  color: var(--color-accent);
-  text-shadow: 0 0 15px var(--glow-accent-subtle);
+  color: currentColor;
 }
 
 /* About page sections */
@@ -2667,7 +3079,21 @@ figure.article-header-image {
 
 /* Library page */
 .library h1 {
+  margin-block-end: var(--space);
+}
+
+.library-intro {
   margin-block-end: var(--space-large);
+  color: var(--color-light-darker);
+  max-width: 60ch;
+}
+
+/* The first few titles in a collection, so a card says what is inside it. */
+.library-picks {
+  margin-block: var(--space-small) 0;
+  font-size: 0.85em;
+  color: var(--color-light-darker);
+  text-wrap: pretty;
 }
 
 .library-grid {
@@ -2679,17 +3105,18 @@ figure.article-header-image {
 .library-card {
   display: flex;
   flex-direction: column;
+  height: 100%;
   padding: var(--space-large);
   background: var(--color-lighter);
-  border-left: 4px solid var(--color-accent);
+  border-left: 4px solid var(--color-rule);
   text-decoration: none;
   color: inherit;
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
   transition: border-color 0.2s, box-shadow 0.2s, transform 0.2s;
 
-  &:hover, &:focus {
+  &:hover, &:focus-within {
     text-decoration: none;
-    border-left-color: var(--color-accent-darker);
+    border-left-color: var(--color-accent);
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
     transform: translateY(-2px);
   }
@@ -2734,7 +3161,14 @@ figure.article-header-image {
   border-color: var(--color-accent);
 }
 
+/**
+ * Every card's thumbnail band is the same height whatever it holds. Sizing by
+ * aspect-ratio instead made each band as tall as its own medium's artwork
+ * (2:3 posters, 1:1 sleeves, 16:9 stills), so no two cards in a row lined up.
+ */
 .library-thumbs {
+  --library-thumb-height: 7.5rem;
+
   display: grid;
   grid-template-columns: repeat(4, 1fr);
   gap: var(--space-very-small);
@@ -2745,24 +3179,17 @@ figure.article-header-image {
 
 .library-thumbs img {
   width: 100%;
-  aspect-ratio: 2/3;
+  height: var(--library-thumb-height);
   object-fit: cover;
   transition: opacity 0.2s;
 }
 
-.library-thumbs--wide img {
-  aspect-ratio: 16/9;
-}
-
-.library-thumbs--square img {
-  aspect-ratio: 1;
-}
-
+/* Logos are artwork with margins of their own: fit them, do not crop them. */
 .library-thumbs--logos img {
-  aspect-ratio: 1;
+  object-fit: contain;
   border-radius: 6px;
   background: rgba(0, 0, 0, 0.03);
-  padding: 2px;
+  padding: 4px;
 }
 
 .library-card:hover .library-thumbs img {
@@ -2771,18 +3198,17 @@ figure.article-header-image {
 
 .library-card h2 {
   margin-block: 0 var(--space-small);
-  font-size: 1.1em;
+  font-size: var(--size-h3);
 }
 
 .library-card p {
   margin: 0;
-  font-size: var(--text-size-small);
-  opacity: 0.8;
+  font-size: 0.9em;
 }
 
 [data-theme="ghost"] .library-card {
   background: var(--color-lighter);
-  border-left-color: var(--color-accent);
+  border-left-color: var(--color-rule);
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
 }
 
@@ -2801,7 +3227,7 @@ figure.article-header-image {
 }
 
 [data-theme="ghost"] .reading-nav {
-  border-left-color: var(--color-accent);
+  border-left-color: var(--color-rule);
 }
 
 [data-theme="ghost"] .reading-nav a {
@@ -2828,13 +3254,26 @@ figure.article-header-image {
 }
 
 .keyword-pill {
-  display: inline-block;
+  display: inline-flex;
+  align-items: baseline;
+  gap: var(--space-small);
   padding: var(--space-small) var(--space);
   background: var(--color-dark-blue);
-  border: 1px solid var(--color-dark-lighter);
+  border: 1px solid var(--color-rule);
   border-radius: var(--space-very-small);
   font-size: 0.95em;
   transition: background-color 0.15s, border-color 0.15s;
+}
+
+.keyword-count {
+  font-size: 0.8em;
+  font-variant-numeric: tabular-nums;
+  color: var(--color-light-darker);
+}
+
+.keyword-pill:hover .keyword-count,
+.keyword-pill:focus .keyword-count {
+  color: inherit;
 }
 
 .keyword-pill:hover {

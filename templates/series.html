@@ -12,17 +12,17 @@
 
 {% block body %}
   <section typeof="ItemList">
-    <p>Some arguments need more room than a single
+    <h1>{{ section.title }}</h1>
+
+    <p class="archive-intro">Some arguments need more room than a single
     <a href="{{ get_url(path = "@/articles/_index.md") }}">essay</a> gives them.
     These series build one idea across several episodes, from the frame to the
     machinery to the consequences.</p>
 
-    <div role="list">
+    <ul class="series-list">
     {% for section_path in section.subsections | reverse %}
-      <div role="listitem" class="series-poster" property="itemListElement" typeof="CreativeWorkSeries">
-        {{- series::poster(section = get_section(path = section_path)) -}}
-      </div>
+      {{ series::row(section = get_section(path = section_path)) }}
     {% endfor %}
-    </div>
+    </ul>
   </section>
 {% endblock body %}

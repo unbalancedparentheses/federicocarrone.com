@@ -13,13 +13,40 @@
 {%- endblock long_title %}
 
 {% block body %}
+{#
+  Homepage order, in priority order rather than chronological order:
+
+    1. who this is, in two paragraphs
+    2. Start here, the canon and the primary action for a first-time visitor
+    3. the latest piece, with its painting, so the art direction still leads
+    4. series currently running, for a returning reader
+    5. a compact dated list of recent work, then out to the full archives
+
+  The previous version ran a positioning essay, a full-bleed hero, the canon
+  and a complete editorial river of every piece ever published, all competing
+  for the same attention.
+#}
 <section class="positioning">
   <h1>Federico Carrone</h1>
   <p>I grew up in Argentina, where you learn early that money breaks, institutions fail, and the systems people depend on are more fragile than anyone admits. That shaped everything I build now.</p>
 
   <p>Through <a href="https://lambdaclass.com">LambdaClass</a> I build <a href="https://github.com/lambdaclass/ethrex">Ethrex</a>, one of the fastest Ethereum clients, a new programming language called <a href="https://github.com/lambdaclass/concrete">Concrete</a> designed around a formally verified kernel, and <a href="https://github.com/lambdaclass/lambdaworks">Lambdaworks</a>, a cryptographic proof library used in production. I'm helping develop a bank and a payments platform replacing broken financial rails in Latin America. Through <a href="https://ergodicgroup.com">Ergodic Group</a> I hold companies across distributed systems, AI, gaming, wine, and culture. This site is where I write about what compounds over time rather than what trends today.</p>
 
-  <p>These days I write with an LLM, mostly Claude. I was skeptical for years. What I actually type are ideas in fast, messy drafts, with bad grammar and worse spelling, and the model organizes them and makes them better. The ideas and arguments are mine, and so are the mistakes. I don't really write this for others. Making it public just forces me to improve it.</p>
+  <p class="positioning-note">Written with an LLM in the loop, like everything here. The ideas and the mistakes are mine. <a href="/about/#how-i-write">More on how I write</a>.</p>
+</section>
+
+<section class="start-here breakout">
+  <h2>Start here</h2>
+  <ol>
+    <li><a href="/series/les-circuits-longs/notes-on-culture-infrastructure-time-and-ergodicity/">Notes on permanence, time, and ergodicity</a> <span class="picks-note">The philosophical foundation behind everything else.</span></li>
+    <li><a href="/series/ethereum/the-missing-institution-of-the-internet/">The missing institution of the Internet</a> <span class="picks-note">Why Ethereum matters as infrastructure, not speculation.</span></li>
+    <li><a href="/articles/transforming-the-future-with-zero-knowledge-proofs-fully-homomorphic-encryption-and-new-distributed-systems-algorithms/">Transforming the Future with ZKPs</a> <span class="picks-note">The cryptography that makes trustless systems possible.</span></li>
+    <li><a href="/series/leptokurtic/the-tail-hedge-debate-spitznagel-is-right/">The Tail Hedge Debate: Spitznagel Is Right, AQR Is Answering the Wrong Question</a> <span class="picks-note">The practical portfolio case for convexity.</span></li>
+    <li><a href="/series/leptokurtic/at-the-core-of-finance-lies-geometry-in-the-end-its-all-jensens-inequality/">At the Core of Finance Lies Geometry. In the End, It’s All Jensen’s Inequality.</a> <span class="picks-note">The mathematical capstone: compounding, Kelly, Jensen, and survival.</span></li>
+    <li><a href="/series/les-circuits-longs/the-death-of-the-inner-self/">The Death of the Inner Self</a> <span class="picks-note">On consciousness, identity, and what technology dissolves.</span></li>
+    <li><a href="/series/les-circuits-longs/friction-as-luxury/">Friction as Luxury</a> <span class="picks-note">Why scarcity and difficulty create value.</span></li>
+    <li><a href="/articles/health-guide/">Fede's Guide to a Healthier Life</a> <span class="picks-note">An ordered, evidence-based health guide for nerds.</span></li>
+  </ol>
 </section>
 
 {# Collect articles and series episodes. Talks live on /talks. #}
@@ -44,7 +71,7 @@
 
 {% set sorted_items = all_items | sort(attribute = "date") | reverse -%}
 
-{# ── Hero: latest item ── #}
+{# ── Hero: the newest piece, the one place a full painting still leads ── #}
 {% for page in sorted_items -%}
 {% if loop.index == 1 -%}
   {% if page.path is starting_with("/articles/") -%}
@@ -86,65 +113,69 @@
 {% endif -%}
 {% endfor -%}
 
-<section class="start-here breakout">
-  <h2>Start here</h2>
-  <ul>
-    <li><a href="/series/les-circuits-longs/notes-on-culture-infrastructure-time-and-ergodicity/">Notes on permanence, time, and ergodicity</a> <span class="picks-note">(the philosophical foundation behind everything else)</span></li>
-    <li><a href="/series/ethereum/the-missing-institution-of-the-internet/">The missing institution of the Internet</a> <span class="picks-note">(why Ethereum matters as infrastructure, not speculation)</span></li>
-    <li><a href="/articles/transforming-the-future-with-zero-knowledge-proofs-fully-homomorphic-encryption-and-new-distributed-systems-algorithms/">Transforming the Future with ZKPs</a> <span class="picks-note">(the cryptography that makes trustless systems possible)</span></li>
-    <li><a href="/series/leptokurtic/the-tail-hedge-debate-spitznagel-is-right/">The Tail Hedge Debate: Spitznagel Is Right, AQR Is Answering the Wrong Question</a> <span class="picks-note">(the practical portfolio case for convexity)</span></li>
-    <li><a href="/series/leptokurtic/at-the-core-of-finance-lies-geometry-in-the-end-its-all-jensens-inequality/">At the Core of Finance Lies Geometry. In the End, It’s All Jensen’s Inequality.</a> <span class="picks-note">(the mathematical capstone: compounding, Kelly, Jensen, and survival)</span></li>
-    <li><a href="/series/les-circuits-longs/the-death-of-the-inner-self/">The Death of the Inner Self</a> <span class="picks-note">(on consciousness, identity, and what technology dissolves)</span></li>
-    <li><a href="/series/les-circuits-longs/friction-as-luxury/">Friction as Luxury</a> <span class="picks-note">(why scarcity and difficulty create value)</span></li>
-    <li><a href="/articles/health-guide/">Fede's Guide to a Healthier Life</a> <span class="picks-note">(an ordered, evidence-based health guide for nerds)</span></li>
+{# ──
+  Series still running, ordered by how recently each one published rather than
+  by directory name, so this block answers "what is he working on now".
+── #}
+{% set_global running = [] -%}
+{% for page in sorted_items -%}
+  {% if not page.path is starting_with("/articles/") -%}
+    {% set candidate = page.ancestors | last -%}
+    {% set candidate_section = get_section(path = candidate) -%}
+    {% if not candidate_section.extra.complete and not running is containing(candidate) and running | length < 3 -%}
+      {% set_global running = running | concat(with = [candidate]) -%}
+    {% endif -%}
+  {% endif -%}
+{% endfor -%}
+
+{% if running | length > 0 %}
+<section class="now breakout">
+  <h2>Series in progress</h2>
+  <ul class="now-list">
+  {% for section_path in running %}
+    {%- set s = get_section(path = section_path) -%}
+    {%- set_global eps = [] -%}
+    {%- for page in s.pages -%}
+      {%- if not page.extra.unlisted -%}
+        {%- set_global eps = eps | concat(with = [page]) -%}
+      {%- endif -%}
+    {%- endfor -%}
+    <li class="now-item">
+      <a href="{{ s.permalink | safe }}">{{ s.title }}</a>
+      <span class="series-shape">
+        <span class="series-dots" aria-hidden="true">
+          {%- for page in eps -%}<span class="series-dot"></span>{%- endfor -%}
+          <span class="series-dot series-dot--open"></span>
+        </span>
+        <span>{{ eps | length }} episode{% if eps | length != 1 %}s{% endif %} so far</span>
+      </span>
+      {# section.pages is newest first, so the most recent episode is `first`. #}
+      {%- set latest_episode = eps | first -%}
+      {% if latest_episode %}
+      <span class="now-next">Latest: <a href="{{ latest_episode.permalink | safe }}">{{ latest_episode.title }}</a></span>
+      {% endif %}
+    </li>
+  {% endfor %}
   </ul>
 </section>
+{% endif %}
 
-{# ── Editorial river: all items after hero ── #}
+{# ── Recent work, dated and compact ── #}
 <section class="breakout river-section" vocab="https://schema.org" typeof="ItemList">
-  <h2 class="river-heading" property="name">Latest</h2>
-  <div class="river">
-  {% for page in sorted_items -%}
-  {% if loop.index >= 2 -%}
+  <h2 class="river-heading" property="name">Recent</h2>
+  <ol class="archive">
+  {% for page in sorted_items | slice(start = 1, end = 9) -%}
     {% if page.path is starting_with("/articles/") -%}
-      {% set item_label = "Article" -%}
-      {% set item_label_url = "" -%}
+      {% set item_label = "" -%}
     {% else -%}
       {% set series_path = page.ancestors | last -%}
       {% set series_sec = get_section(path = series_path) -%}
       {% set item_label = "Series · " ~ series_sec.title -%}
-      {% set item_label_url = series_sec.permalink -%}
     {% endif -%}
-
-    <article class="river-item" property="itemListElement" typeof="Article">
-      {% if page.extra.header_image -%}
-      <a href="{{ page.permalink | safe }}" class="river-image-link">
-        <img class="river-image" src="{{ page.extra.header_image }}" alt="{{ page.title }}" loading="lazy" />
-      </a>
-      {% endif -%}
-      <div class="river-body">
-        {% if item_label_url -%}
-        <a class="river-label" href="{{ item_label_url | safe }}">{{ item_label }}</a>
-        {%- else -%}
-        <span class="river-label">{{ item_label }}</span>
-        {%- endif %}
-        <h3 class="river-title">
-          <a href="{{ page.permalink | safe }}" property="url">
-            <span property="name">{{ page.title | markdown(inline = true) | safe }}</span>
-          </a>
-        </h3>
-        {% if page.description -%}
-        <p class="river-description">{{ page.description | truncate(length=200) }}</p>
-        {% endif -%}
-        <div class="river-meta">
-          <time datetime="{{ page.date }}">{{ page.date | date(format = "%b %d, %Y") }}</time>
-          {% if page.reading_time %} · {{ page.reading_time }} min read{% endif %}
-        </div>
-      </div>
-    </article>
-  {% endif -%}
+    {{ article::archive_row(page = page, series_label = item_label) }}
   {% endfor -%}
-  </div>
+  </ol>
+  <p class="archive-more"><a href="/articles/">All articles</a> · <a href="/series/">All series</a> · <a href="/talks/">Talks</a></p>
 </section>
 
 <script type="application/ld+json">

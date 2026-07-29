@@ -31,7 +31,8 @@ All `make` targets that need zola/lightningcss/python run through `nix develop` 
 - **Movies**: `content/movies/_index.md` — movie recommendations by genre (backlog is a separate page)
 - **Series**: `content/tv-series/_index.md` — TV series recommendations (URL is `/tv-series/` to avoid conflict with blog series; backlog is a separate page)
 - **Games**: `content/games/_index.md` — game recommendations, sorted by Metacritic rating (backlog is a separate page)
-- **Backlogs**: each medium's "want to watch/play/read" list lives on its own page at `content/<medium>/backlog/_index.md` (URL `/<medium>/backlog/`), for anime, movies, tv-series, games, and reading. Data stays in `data/<medium>-backlog.toml` (books use `data/book-backlog.toml`). Rendered by `templates/backlog.html` (the generic one: movies/tv-series/games/reading) or `templates/anime-backlog.html` (anime, which has Priority/Texture tiers and category subheadings). The recommendations page keeps an `id="backlog"` (or `id="want-to-read"`) callout linking to it so old `/<medium>/#backlog` deep links still resolve. The Library grid card for each of these media shows paired **Recommendations** / **Backlog** buttons (`.library-btn`). Music's backlog is effectively empty, so it stays a plain single card.
+- Movies, Series and Games all render through the generic **`templates/medium.html`**, configured from `[extra]` in each section's `_index.md` (`data`, `rating_source`, `group_headings`, `single_heading`, `backlog_url`, `backlog_label`, `backlog_blurb`). Add a new poster-grid medium by writing a data file and an `_index.md`, not a template. Anime keeps its own template for the Canon/Watched buckets, and Music, Reading, YouTube & Podcasts, and Sources keep theirs because their layouts genuinely differ.
+- **Backlogs**: each medium's "want to watch/play/read" list lives on its own page at `content/<medium>/backlog/_index.md` (URL `/<medium>/backlog/`), for anime, movies, tv-series, games, and reading. Data stays in `data/<medium>-backlog.toml` (books use `data/book-backlog.toml`). Rendered by `templates/backlog.html` (the generic one: movies/tv-series/games/reading) or `templates/anime-backlog.html` (anime, which has Priority/Texture tiers and category subheadings). The recommendations page keeps an `id="backlog"` (or `id="want-to-read"`) callout linking to it so old `/<medium>/#backlog` deep links still resolve. Every Library grid card shows a **Recommendations** button, plus a second button pointing at that medium's backlog when it has one (Music points at its in-page `#backlog` section). YouTube & Podcasts and Sources have no backlog and show a single button; the actions row is always present so the card grid keeps its rhythm.
 - **YouTube & Podcasts**: `content/listening/_index.md` — YouTube podcasts and videos grouped by year (newest first within each year). When a new year starts, add a new `## YYYY` heading and `<div class="listening-gallery">` section above the previous year.
 - **Reading**: `content/reading/_index.md` — book recommendations grouped by theme plus book backlog
 - **About**: `content/about/_index.md`
@@ -43,7 +44,14 @@ Every article and series episode **must** have a `header_image` in its `[extra]`
 - A **painting** stored in `static/images/paintings/` (caption gives title, artist, year, and source).
 - A **Palladium Magazine-style photograph** stored in `static/images/photos/`: evocative, cinematic, often natural, architectural, or atmospheric (murmurations, dunes, storms, structures, the cosmos). Use public-domain or Creative Commons images and **always credit the photographer, license, and source in the caption**.
 
-Each header image **must be unique** — never reuse the same painting or photo across two articles or series episodes. Talks use a `thumbnail` field instead (stored in `static/images/talks/`). These images are displayed on the homepage timeline, `/articles/` listing, and `/series/` listing.
+Each header image **must be unique** — never reuse the same painting or photo across two articles or series episodes. Talks use a `thumbnail` field instead (stored in `static/images/talks/`). These images are displayed on the homepage hero, the `/articles/` listing, and the `/series/` listing.
+
+Header images are cropped to a single editorial ratio (16:9 on desktop, 4:3 below 600px) with `object-fit: cover`, so every article has the same shape and the opening paragraph is always above the fold. Two optional `[extra]` keys tune the crop per article:
+
+- `header_image_position = "center 25%"` — moves the focal point when the default centre crop cuts the subject.
+- `header_image_ratio = "4 / 3"` — opts one image out of 16:9 when it cannot survive the crop.
+
+Check a new header image at a normal window height and set `header_image_position` if the crop loses the subject.
 
 Example article/series episode frontmatter (painting):
 ```toml
@@ -72,3 +80,15 @@ thumbnail = "talk-name.jpg"
 Home — Articles — Series — Talks — Library — About
 
 Library groups: Anime & Animation, Movies, Series, Games, Music, YouTube & Podcasts, Reading, Sources
+
+## Design System
+
+All styling lives in `static/style/main.css` as plain CSS with nesting. There is no framework and no build step beyond minification (`make build-css`). Four rules hold the design together:
+
+**Accent colour means interactive.** `--color-accent` is for links, buttons, hover, and focus, and nothing else. Decorative rules and left bars use `--color-rule`; non-interactive marks, status badges, and quiet emphasis use `--color-ornament`. Drop caps inherit `currentColor`. When a label can be either a link or plain text (the hero and river labels), the plain version is `--color-ornament` and only the `a.` version takes the accent. The ghost theme redefines all four tokens, so this holds in both themes.
+
+**One type scale.** `--text-size` plus `--size-h1` / `--size-h2` / `--size-h3` / `--size-label`, a 1.25 ratio in em. Do not hardcode heading sizes. A page's `h1` should stay the largest thing on it: `.hero-title` is deliberately `--size-h2` so the latest article does not outrank the site owner's name on the homepage.
+
+**Justification is for article prose only.** The rule is scoped to `.article` / `.series-episode` and gated above 600px. Never justify card, listing, or footer copy: the short measure opens word rivers. This was a global `p` rule once and it leaked into every Library card.
+
+**Listings are rows, not posters.** `.archive` / `.archive-item` for articles and topic pages, `.series-row` for the series listing, `.episode-row` for a series overview, `.river-item` for the one or two featured entries that still lead with their painting. Media thumbnail bands (`.library-thumbs`) size by a fixed height rather than aspect ratio so cards of different media line up.

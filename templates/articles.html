@@ -12,21 +12,42 @@
 
 {% block body %}
   <section typeof="ItemList">
-    <p>Articles treat various subjects in a single page, contrary to
+    <h1>{{ section.title }}</h1>
+
+    <p class="archive-intro">Articles treat various subjects in a single page, contrary to
     <a href="{{ get_url(path = "@/series/_index.md") }}">series</a>.</p>
 
-    {% for year, pages in section.pages | group_by(attribute = "year") %}
-    <h1 class="separator"><span>{{ year}}</span></h1>
+    {#
+      The newest pieces lead with their painting; the rest of the archive is a
+      scannable list. Listing every entry as a full-width image made the page
+      impossible to search by eye.
+    #}
+    {%- set_global listed = [] -%}
+    {%- for page in section.pages -%}
+      {%- if not page.extra.unlisted -%}
+        {%- set_global listed = listed | concat(with = [page]) -%}
+      {%- endif -%}
+    {%- endfor -%}
 
-    <div role="list">
-    {% for page in pages -%}
-      {% if not page.extra.unlisted -%}
-      <div role="listitem" class="article-poster" property="itemListElement" typeof="Article">
-        {{- article::poster(page = page) -}}
-      </div>
-      {% endif -%}
-    {% endfor %}
+    {% if listed | length > 0 %}
+    <h2 class="river-heading">Latest</h2>
+    <div class="river river-featured">
+      {% for page in listed | slice(end = 2) %}
+        {{ article::river_item(page = page, label = "Article", label_url = "") }}
+      {% endfor %}
     </div>
-    {% endfor %}
+    {% endif %}
+
+    {% if listed | length > 2 %}
+      {% for year, pages in listed | slice(start = 2) | group_by(attribute = "year") %}
+      <h2 class="separator"><span>{{ year }}</span></h2>
+
+      <ol class="archive">
+      {% for page in pages %}
+        {{ article::archive_row(page = page, series_label = "") }}
+      {% endfor %}
+      </ol>
+      {% endfor %}
+    {% endif %}
   </section>
 {% endblock body %}
