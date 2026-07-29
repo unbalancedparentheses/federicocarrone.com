@@ -10,6 +10,7 @@ keywords=["theorem proving", "julia", "lean", "curry-howard", "type systems", "f
 author = "Federico Carrone"
 pinned = false
 header_image = "/images/paintings/panini-pantheon.webp"
+header_image_uncropped = true
 header_image_caption = "<em>Interior of the Pantheon, Rome</em>, Giovanni Paolo Panini, c. 1734. National Gallery of Art, Washington (public domain)."
 header_image_alt = "Sunlight pours through the oculus of the Pantheon onto the coffered dome and marble floor"
 +++

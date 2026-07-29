@@ -10,6 +10,7 @@ author = "Federico Carrone"
 pinned = false
 math = false
 header_image = "/images/paintings/the-ambassadors.webp"
+header_image_uncropped = true
 header_image_caption = "<em>The Ambassadors</em>, Hans Holbein the Younger, 1533"
 header_image_alt = "Two richly dressed ambassadors stand beside instruments of measurement, books, and globes, with a distorted skull stretched across the foreground"
 +++

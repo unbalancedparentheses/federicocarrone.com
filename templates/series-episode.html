@@ -76,7 +76,7 @@
     {%- if page.extra.header_image_ratio -%}
       {%- set crop = crop ~ "--header-image-ratio:" ~ page.extra.header_image_ratio ~ ";" -%}
     {%- endif -%}
-    <figure class="article-header-image">
+    <figure class="article-header-image{% if page.extra.header_image_uncropped %} is-uncropped{% endif %}">
       <img src="{{ page.extra.header_image }}" alt="{{ page.extra.header_image_alt | default(value='') }}" width="{{ header_img_meta.width }}" height="{{ header_img_meta.height }}"{% if crop %} style="{{ crop }}"{% endif %} fetchpriority="high" decoding="async" />
       {% if page.extra.header_image_caption %}
       <figcaption>{{ page.extra.header_image_caption | safe }}</figcaption>

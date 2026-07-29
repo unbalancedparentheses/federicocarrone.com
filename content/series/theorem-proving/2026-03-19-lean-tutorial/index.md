@@ -10,6 +10,7 @@ keywords=["lean", "theorem proving", "formal verification", "tactics", "inductio
 author = "Federico Carrone"
 pinned = false
 header_image = "/images/paintings/alchemist.webp"
+header_image_uncropped = true
 header_image_caption = "<em>The Alchymist</em>, Joseph Wright of Derby, 1771"
 header_image_alt = "A kneeling figure watches in awe as a glowing substance emerges from an experiment in a dark vaulted laboratory"
 +++

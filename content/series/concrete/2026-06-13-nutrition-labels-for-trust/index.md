@@ -9,6 +9,7 @@ keywords=["concrete", "formal-verification", "trust", "capabilities", "trusted-c
 author = "Federico Carrone"
 pinned = false
 header_image = "/images/paintings/money-changer.webp"
+header_image_uncropped = true
 header_image_caption = "<em>The Money Changer and His Wife</em>, Quentin Matsys, 1514. Musée du Louvre, public domain, via Wikimedia Commons."
 header_image_alt = "A money changer weighs coins on a small balance scale while his wife pauses over an illuminated book to watch the scale; the table is strewn with coins, pearls, and a convex mirror reflecting a figure outside the frame."
 +++

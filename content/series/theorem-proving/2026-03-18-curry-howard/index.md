@@ -10,6 +10,7 @@ keywords=["curry-howard", "type theory", "theorem proving", "logic", "formal ver
 author = "Federico Carrone"
 pinned = false
 header_image = "/images/paintings/knight-death-and-the-devil.webp"
+header_image_uncropped = true
 header_image_caption = "<em>Knight, Death and the Devil</em>, Albrecht Dürer, 1513. National Gallery of Art, Washington (public domain)."
 header_image_alt = "An armored knight on horseback rides steadfastly through a narrow pass, flanked by figures of Death and the Devil"
 +++

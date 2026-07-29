@@ -12,6 +12,7 @@ author = "Federico Carrone"
 pinned = false
 math = true
 header_image = "/images/photos/vatican-spiral-staircase.webp"
+header_image_uncropped = true
 header_image_caption = "The double-helix Momo staircase in the Vatican Museums, Rome, 2009. Photo: NormanB, CC BY-SA 3.0, via Wikimedia Commons."
 header_image_alt = "A spiral staircase coiling around itself in a tightening helix, a structure that refers back to its own form at every turn"
 +++

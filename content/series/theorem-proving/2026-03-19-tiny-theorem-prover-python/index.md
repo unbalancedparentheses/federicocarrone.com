@@ -10,6 +10,7 @@ keywords=["theorem proving", "python", "type theory", "formal verification", "lo
 author = "Federico Carrone"
 pinned = false
 header_image = "/images/paintings/saenredam-grote-kerk.webp"
+header_image_uncropped = true
 header_image_caption = "<em>Interior of St Bavo's Church, Haarlem (the 'Grote Kerk')</em>, Pieter Jansz. Saenredam, 1648. Google Art Project (public domain)."
 header_image_alt = "A measured perspective view of a whitewashed Gothic church interior with slender columns and a vaulted ceiling"
 +++

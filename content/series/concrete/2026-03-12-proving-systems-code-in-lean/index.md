@@ -9,6 +9,7 @@ keywords=["concrete", "lean", "formal verification", "systems programming", "pro
 author = "Federico Carrone"
 pinned = false
 header_image = "/images/paintings/portrait-of-luca-pacioli.webp"
+header_image_uncropped = true
 header_image_caption = "<em>Portrait of Luca Pacioli</em>, attributed to Jacopo de' Barbari, 1495. Museo e Real Bosco di Capodimonte, Naples (public domain)."
 header_image_alt = "The mathematician Luca Pacioli at a table of geometric instruments, demonstrating a theorem on a slate with a glass polyhedron suspended beside him"
 +++

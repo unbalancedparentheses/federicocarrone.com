@@ -9,6 +9,7 @@ keywords=["futbol", "optimization", "goodhart", "variance", "tactics", "systems"
 author = "Federico Carrone"
 pinned = false
 header_image = "/images/paintings/rousseau-football-players.webp"
+header_image_uncropped = true
 header_image_caption = "<em>The Football Players</em>, Henri Rousseau, 1908"
 header_image_alt = "Four mustachioed players in striped kit leaping after a ball in an autumn forest clearing, painted in Rousseau's naive style"
 +++

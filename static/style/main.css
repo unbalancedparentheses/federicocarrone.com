@@ -1331,7 +1331,7 @@ article {
 
 .log-entry {
   padding: var(--space);
-  border-left: 3px solid var(--color-accent);
+  border-left: 3px solid var(--color-rule);
   background: var(--color-lighter);
 
   time {
@@ -2843,9 +2843,10 @@ a.river-label:focus {
  * paragraph is always reachable without scrolling. Uncropped images let a
  * portrait painting push the prose a full screen down.
  *
- * Per-article overrides, both set in [extra] frontmatter:
- *   header_image_position = "center 20%"   moves the crop's focal point
- *   header_image_ratio    = "4 / 3"        opts a specific image out of 16:9
+ * Per-article overrides, all set in [extra] frontmatter:
+ *   header_image_position  = "center 20%"  moves the crop's focal point
+ *   header_image_ratio     = "4 / 3"       opts a specific image out of 16:9
+ *   header_image_uncropped = true          shows the whole picture, uncropped
  */
 figure.article-header-image {
   --header-image-ratio: 16 / 9;
@@ -2874,6 +2875,28 @@ figure.article-header-image {
     color: var(--color-light-darker);
     text-align: left;
     text-wrap: balance;
+  }
+}
+
+/**
+ * Some compositions cannot be cropped at all. A vertical Dürer engraving loses
+ * the knight's head, the hourglass and the skull at any landscape ratio, and
+ * Holbein's Ambassadors loses the anamorphic skull that is the whole point of
+ * the painting. These render whole and centred inside the same height budget:
+ * a smaller picture, but the picture. Sizing by height rather than width is
+ * what keeps the opening paragraph above the fold.
+ */
+figure.article-header-image.is-uncropped {
+  img {
+    width: auto;
+    height: auto;
+    aspect-ratio: auto;
+    max-width: 100%;
+    max-height: 46vh;
+  }
+
+  figcaption {
+    text-align: center;
   }
 }
 
@@ -2971,7 +2994,7 @@ figure.article-header-image {
   font-weight: bold;
   letter-spacing: 0.15em;
   text-transform: uppercase;
-  color: var(--color-accent);
+  color: var(--color-light-darker);
 }
 
 .toolkit :last-child {
@@ -3021,6 +3044,17 @@ figure.article-header-image {
   font-size: 1.1em;
 }
 
+.about-summary h1 {
+  margin-block-end: var(--space-small);
+}
+
+/* Lede: sets up the page, so it reads above the body copy without shouting. */
+.about-tagline {
+  font-size: 1.15em;
+  color: var(--color-light-darker);
+  text-wrap: pretty;
+}
+
 .company-cards {
   margin-block: var(--space-very-large);
 }
@@ -3033,7 +3067,7 @@ figure.article-header-image {
   padding: var(--space-large);
   margin-block-end: var(--space);
   background: var(--color-lighter);
-  border-left: 4px solid var(--color-accent);
+  border-left: 4px solid var(--color-rule);
 }
 
 .company-card h3 {
@@ -3069,7 +3103,7 @@ figure.article-header-image {
 
 [data-theme="ghost"] .company-card {
   background: var(--color-lighter);
-  border-left-color: var(--color-accent);
+  border-left-color: var(--color-rule);
 }
 
 [data-theme="ghost"] .working-together {

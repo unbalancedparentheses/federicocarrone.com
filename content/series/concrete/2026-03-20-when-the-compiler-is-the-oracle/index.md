@@ -9,6 +9,7 @@ keywords=["concrete", "programming-languages", "ai", "compilers", "optimization"
 author = "Federico Carrone"
 pinned = false
 header_image = "/images/paintings/piranesi-drawbridge.webp"
+header_image_uncropped = true
 header_image_caption = "<em>The Drawbridge</em>, Plate VII from <em>Carceri d'invenzione</em>, Giovanni Battista Piranesi, 1761 (public domain)."
 header_image_alt = "Vast vaulted prison architecture rises through inky space crossed by impossible drawbridges and stairways"
 +++
