@@ -1,0 +1,50 @@
+{#
+  One definition of a media card, shared by every Library page.
+
+  The card markup was previously copied seven times across five templates
+  (twice inside anime.html alone), which is how the pages drifted apart: one
+  labelled its rating source from the data, another hardcoded it in CSS, and a
+  third printed a bare number.
+
+  `id` and `aliases` are passed in rather than derived, because each page has
+  its own anchor scheme and several carry legacy aliases so old deep links keep
+  resolving. That is the part that genuinely differs per medium; the card is
+  not.
+
+  The rating and alias markup is written out in both macros rather than
+  factored into a third: `self::` does not resolve when these are called from
+  inside another template's macro, which is exactly how medium.html uses them.
+#}
+
+{# A recommendation: poster, title, labelled rating, optional label and note. #}
+{% macro screens_item(item, rating_source, id, aliases) %}
+  <div class="screens-item" id="{{ id }}">
+    {%- for alias in aliases %}
+    <span id="{{ alias }}" aria-hidden="true"></span>
+    {%- endfor %}
+    <a href="{{ item.url }}"><img src="{{ item.image }}" alt="{{ item.alt }}" loading="lazy" decoding="async"></a>
+    <a href="{{ item.url }}">{{ item.title }}{% if item.artist %} · {{ item.artist }}{% endif %}</a>
+    {% if item.rating %}<span class="rating">{{ rating_source }} {{ item.rating }}</span>{% endif %}
+    {% if item.label is defined %}<span class="screens-label">{{ item.label }}</span>{% endif %}
+    {% if item.description %}<p class="screens-description">{{ item.description }}</p>{% endif %}
+  </div>
+{% endmacro screens_item %}
+
+{# A queued item: same shape, plus the year, since nothing here is ranked yet. #}
+{% macro backlog_item(item, rating_source, id, aliases) %}
+  <div class="backlog-item" id="{{ id }}">
+    {%- for alias in aliases %}
+    <span id="{{ alias }}" aria-hidden="true"></span>
+    {%- endfor %}
+    <a href="{{ item.url }}"><img src="{{ item.image }}" alt="{{ item.alt }}" loading="lazy" decoding="async"></a>
+    <a href="{{ item.url }}">{{ item.title }}{% if item.artist %} · {{ item.artist }}{% endif %}</a>
+    {% if item.rating or item.year %}
+    <span class="rating">
+      {%- if item.rating %}{{ rating_source }} {{ item.rating }}{% endif -%}
+      {%- if item.rating and item.year %} · {% endif -%}
+      {%- if item.year %}{{ item.year }}{% endif -%}
+    </span>
+    {% endif %}
+    {% if item.description %}<p class="backlog-description">{{ item.description }}</p>{% endif %}
+  </div>
+{% endmacro backlog_item %}

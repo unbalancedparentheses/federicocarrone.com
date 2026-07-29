@@ -16,6 +16,8 @@
   Item anchor ids match the older per-medium templates exactly, so existing
   deep links keep resolving.
 #}
+{% import "macros/media.html" as media %}
+
 {% extends "base.html" %}
 
 {% block title -%}
@@ -27,15 +29,16 @@
 {%- endblock long_title %}
 
 {% macro gallery(group, rating_source) %}
+  {%- set group_slug = group.title | slugify -%}
   <div class="screens-gallery">
     {% for item in group.items %}
-      <div class="screens-item" id="item-{{ group.title | slugify }}-{{ item.title | slugify }}">
-        <a href="{{ item.url }}"><img src="{{ item.image }}" alt="{{ item.alt }}" loading="lazy" decoding="async"></a>
-        <a href="{{ item.url }}">{{ item.title }}</a>
-        {% if item.rating %}<span class="rating">{{ group.rating_source | default(value = rating_source) }} {{ item.rating }}</span>{% endif %}
-        {% if item.label is defined %}<span class="screens-label">{{ item.label }}</span>{% endif %}
-        {% if item.description %}<p class="screens-description">{{ item.description }}</p>{% endif %}
-      </div>
+      {%- set item_slug = item.title | slugify -%}
+      {{ media::screens_item(
+        item = item,
+        rating_source = group.rating_source | default(value = rating_source),
+        id = "item-" ~ group_slug ~ "-" ~ item_slug,
+        aliases = []
+      ) }}
     {% endfor %}
   </div>
 {% endmacro gallery %}
