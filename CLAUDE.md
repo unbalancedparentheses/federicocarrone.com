@@ -46,12 +46,13 @@ Every article and series episode **must** have a `header_image` in its `[extra]`
 
 Each header image **must be unique** — never reuse the same painting or photo across two articles or series episodes. Talks use a `thumbnail` field instead (stored in `static/images/talks/`). These images are displayed on the homepage hero, the `/articles/` listing, and the `/series/` listing.
 
-Header images are cropped to a single editorial ratio (16:9 on desktop, 4:3 below 600px) with `object-fit: cover`, so every article has the same shape and the opening paragraph is always above the fold. Two optional `[extra]` keys tune the crop per article:
+Header images are cropped to a single editorial ratio (16:9 on desktop, 4:3 below 600px) with `object-fit: cover`, so every article has the same shape and the opening paragraph is always above the fold. Three optional `[extra]` keys tune this per article:
 
 - `header_image_position = "center 25%"` — moves the focal point when the default centre crop cuts the subject.
-- `header_image_ratio = "4 / 3"` — opts one image out of 16:9 when it cannot survive the crop.
+- `header_image_ratio = "4 / 3"` — opts one image out of 16:9 while still cropping.
+- `header_image_uncropped = true` — shows the whole picture, sized by height instead of width. Use this for vertical or square compositions that no landscape crop survives: a Dürer engraving loses the knight's head and the skull, Holbein's *Ambassadors* loses the anamorphic skull the painting exists for. The result is a smaller, centred image, and the fold guarantee still holds.
 
-Check a new header image at a normal window height and set `header_image_position` if the crop loses the subject.
+Check a new header image at a normal window height. Roughly: landscape sources (ratio above ~1.3) are fine on the default, and anything portrait or square wants `header_image_uncropped`.
 
 Example article/series episode frontmatter (painting):
 ```toml
@@ -92,3 +93,16 @@ All styling lives in `static/style/main.css` as plain CSS with nesting. There is
 **Justification is for article prose only.** The rule is scoped to `.article` / `.series-episode` and gated above 600px. Never justify card, listing, or footer copy: the short measure opens word rivers. This was a global `p` rule once and it leaked into every Library card.
 
 **Listings are rows, not posters.** `.archive` / `.archive-item` for articles and topic pages, `.series-row` for the series listing, `.episode-row` for a series overview, `.river-item` for the one or two featured entries that still lead with their painting. Media thumbnail bands (`.library-thumbs`) size by a fixed height rather than aspect ratio so cards of different media line up.
+
+## Templates
+
+Shared markup lives in `templates/macros/`:
+
+- **`image.html`** — every `<img>` on the site goes through `image::img`, which emits `srcset` variants via Zola's `resize_image`. Never hand-write an `<img>` tag; pass `sizes` describing the box the image actually occupies. Variants keep the source format on purpose: forcing WebP aborts the build on a grayscale JPEG (one exists in `static/images`), and SVG sources skip resizing entirely.
+- **`media.html`** — `screens_item` and `backlog_item`, the one definition of a Library card. The anchor `id` and any legacy aliases are passed in by the caller, because each medium has its own anchor scheme and old deep links must keep resolving.
+- **`series.html`** — `series::row`, used by both `/series/` and the "Other series" block.
+- **`article.html`** — `archive_row`, `river_item`, `metadata`, `table_of_content`, `related_articles`, `colophon`.
+
+**Never use `self::` to call one macro from another.** Tera resolves it against whichever macro file the *calling template* imported first, so adding an import above an existing one silently breaks unrelated pages, and importing a file into itself to get a namespace overflows the stack. Duplicate the few lines, or pass the values in.
+
+When changing a template that renders anchor ids, verify them: build, then diff `grep -o 'id="[^"]*"'` across `public/` against the previous commit (a git worktree at the old revision works well). Deep links into the Library pages depend on those ids exactly.
