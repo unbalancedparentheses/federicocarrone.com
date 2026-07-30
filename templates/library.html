@@ -1,3 +1,4 @@
+{% import "macros/image.html" as image %}
 {% extends "base.html" %}
 
 {% block title -%}
@@ -26,7 +27,7 @@
         {%- for group in collection.sections -%}
           {%- for item in group.items -%}
             {%- if shown < 4 %}
-            <img src="{{ item.image }}" alt="" loading="lazy" decoding="async">
+            {{ image::img(path = item.image, alt = "", class = "", sizes = "90px", widths = [90, 180], eager = false, style = "") }}
             {%- set_global shown = shown + 1 -%}
             {%- endif -%}
           {%- endfor -%}

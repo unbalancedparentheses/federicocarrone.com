@@ -1,3 +1,4 @@
+{% import "macros/image.html" as image %}
 {% import "macros/article.html" as article %}
 {% import "macros/series.html" as series %}
 
@@ -132,7 +133,7 @@
         <span class="episode-num" aria-hidden="true">{{ loop.index }}</span>
         {% if page.extra.header_image %}
         <a href="{{ page.permalink | safe }}">
-          <img class="episode-thumb" src="{{ page.extra.header_image }}" alt="{{ page.title }}" loading="lazy" />
+          {{ image::img(path = page.extra.header_image, alt = page.title, class = "episode-thumb", sizes = "88px", widths = [88, 176], eager = false, style = "") }}
         </a>
         {% else %}
         <span></span>

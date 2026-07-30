@@ -1,3 +1,4 @@
+{% import "macros/image.html" as image %}
 {% import "macros/article.html" as article %}
 
 {#
@@ -23,7 +24,7 @@
     {%- set cover_episode = row_episodes | first -%}
     {% if cover_episode and cover_episode.extra.header_image %}
     <a href="{{ section.permalink | safe }}">
-      <img class="series-row-thumb" src="{{ cover_episode.extra.header_image }}" alt="{{ section.title }}" loading="lazy" />
+      {{ image::img(path = cover_episode.extra.header_image, alt = section.title, class = "series-row-thumb", sizes = "96px", widths = [96, 192], eager = false, style = "") }}
     </a>
     {% else %}
     <span></span>

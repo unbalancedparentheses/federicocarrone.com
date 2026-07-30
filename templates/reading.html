@@ -1,3 +1,4 @@
+{% import "macros/image.html" as image %}
 {% extends "base.html" %}
 
 {% block title -%}
@@ -35,7 +36,7 @@
     <div class="reading-gallery">
       {% for item in group.items %}
         <div class="reading-item" id="item-{{ group.title | slugify }}-{{ item.title | slugify }}">
-          <img src="{{ item.image }}" alt="{{ item.alt }}" loading="lazy" decoding="async">
+          {{ image::img(path = item.image, alt = item.alt, class = "", sizes = "120px", widths = [120, 240], eager = false, style = "") }}
           <div class="reading-content">
             <h3>{{ item.title }}{% if item.author %} by {{ item.author }}{% endif %}</h3>
             {% if item.rating %}<span class="rating">{{ group.rating_source | default(value="Goodreads") }} {{ item.rating }}</span>{% endif %}

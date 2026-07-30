@@ -1,3 +1,5 @@
+{% import "macros/image.html" as image %}
+
 {#
   One scannable row per piece, for listing and taxonomy pages. `series_label`
   is shown when a row can come from more than one place (a keyword page mixes
@@ -22,7 +24,15 @@
   <article class="river-item">
     {% if page.extra.header_image -%}
     <a href="{{ page.permalink | safe }}" class="river-image-link">
-      <img class="river-image" src="{{ page.extra.header_image }}" alt="{{ page.title }}" loading="lazy" />
+      {{ image::img(
+        path = page.extra.header_image,
+        alt = page.title,
+        class = "river-image",
+        sizes = "(max-width: 700px) 100vw, 350px",
+        widths = [360, 720],
+        eager = false,
+        style = ""
+      ) }}
     </a>
     {% endif -%}
     <div class="river-body">
@@ -123,31 +133,51 @@
 <p class="ai-colophon">Written with an LLM in the loop, like everything here. The ideas and the mistakes are mine. <a href="/about/#how-i-write">More on how I write</a>.</p>
 {% endmacro %}
 
-{% macro render_toc_items(items) %}
-  {% for item in items %}
-    {% set clean_title = item.title | striptags | trim %}
-    {% set has_children = item.children and item.children | length > 0 %}
-    {% if clean_title | length > 0 %}
-      <li>
-        <a href="{{ item.permalink | safe }}">{{ item.title | striptags }}</a>
-        {% if has_children %}
-        <ul>
-          {{ self::render_toc_items(items = item.children) }}
-        </ul>
-        {% endif %}
-      </li>
-    {% elif has_children %}
-      {{ self::render_toc_items(items = item.children) }}
-    {% endif %}
-  {% endfor %}
-{% endmacro %}
+{#
+  Table of contents, written as explicit nesting rather than recursion.
 
+  A recursive macro has to call itself, and in Tera `self::` resolves against
+  whichever macro file the calling template imported *first*, so adding any
+  import above this one silently broke every article with a ToC. Importing this
+  file into itself to get a namespace overflows the stack. Three levels of
+  loops covers h2/h3/h4, which is as deep as the headings here go, and it
+  depends on nothing about import order.
+#}
 {% macro table_of_content(page) %}
   {% if page.toc and page.toc | length > 2 %}
   <nav class="toc" aria-label="Table of contents">
     <h2>Table of contents</h2>
     <ul>
-    {{ self::render_toc_items(items = page.toc) }}
+    {%- for h2 in page.toc %}
+      {%- set h2_title = h2.title | striptags | trim %}
+      {%- if h2_title | length > 0 %}
+      <li>
+        <a href="{{ h2.permalink | safe }}">{{ h2.title | striptags }}</a>
+        {%- if h2.children and h2.children | length > 0 %}
+        <ul>
+          {%- for h3 in h2.children %}
+            {%- set h3_title = h3.title | striptags | trim %}
+            {%- if h3_title | length > 0 %}
+            <li>
+              <a href="{{ h3.permalink | safe }}">{{ h3.title | striptags }}</a>
+              {%- if h3.children and h3.children | length > 0 %}
+              <ul>
+                {%- for h4 in h3.children %}
+                  {%- set h4_title = h4.title | striptags | trim %}
+                  {%- if h4_title | length > 0 %}
+                  <li><a href="{{ h4.permalink | safe }}">{{ h4.title | striptags }}</a></li>
+                  {%- endif %}
+                {%- endfor %}
+              </ul>
+              {%- endif %}
+            </li>
+            {%- endif %}
+          {%- endfor %}
+        </ul>
+        {%- endif %}
+      </li>
+      {%- endif %}
+    {%- endfor %}
     </ul>
   </nav>
   {% endif %}

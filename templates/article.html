@@ -1,4 +1,5 @@
 {% import "macros/article.html" as article %}
+{% import "macros/image.html" as image %}
 {% import "macros/newsletter.html" as newsletter %}
 
 {% extends "base.html" %}
@@ -54,7 +55,6 @@
     </header>
 
     {% if page.extra.header_image %}
-    {% set header_img_meta = get_image_metadata(path = "static" ~ page.extra.header_image) %}
     {%- set crop = "" -%}
     {%- if page.extra.header_image_position -%}
       {%- set crop = crop ~ "--header-image-position:" ~ page.extra.header_image_position ~ ";" -%}
@@ -63,7 +63,15 @@
       {%- set crop = crop ~ "--header-image-ratio:" ~ page.extra.header_image_ratio ~ ";" -%}
     {%- endif -%}
     <figure class="article-header-image{% if page.extra.header_image_uncropped %} is-uncropped{% endif %}">
-      <img src="{{ page.extra.header_image }}" alt="{{ page.extra.header_image_alt | default(value='') }}" width="{{ header_img_meta.width }}" height="{{ header_img_meta.height }}"{% if crop %} style="{{ crop }}"{% endif %} fetchpriority="high" decoding="async" />
+      {{ image::img(
+        path = page.extra.header_image,
+        alt = page.extra.header_image_alt | default(value = ""),
+        class = "",
+        sizes = "(max-width: 900px) 100vw, 850px",
+        widths = [480, 768, 1024, 1440],
+        eager = true,
+        style = crop
+      ) }}
       {% if page.extra.header_image_caption %}
       <figcaption>{{ page.extra.header_image_caption | safe }}</figcaption>
       {% endif %}

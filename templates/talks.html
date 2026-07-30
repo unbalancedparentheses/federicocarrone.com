@@ -1,3 +1,4 @@
+{% import "macros/image.html" as image %}
 {% extends "base.html" %}
 
 {% block title -%}
@@ -19,7 +20,7 @@
   {% for page in section.pages %}
     {% if not page.extra.unlisted -%}
     <div class="talks-item">
-      <a href="https://youtube.com/watch?v={{ page.extra.youtube_id }}"><img src="/images/talks/{{ page.extra.thumbnail }}" alt="{{ page.title }}" loading="lazy" decoding="async"></a>
+      <a href="https://youtube.com/watch?v={{ page.extra.youtube_id }}">{{ image::img(path = "/images/talks/" ~ page.extra.thumbnail, alt = page.title, class = "", sizes = "(max-width: 600px) 100vw, 300px", widths = [300, 600], eager = false, style = "") }}</a>
       <div class="content">
         <a class="title" href="https://youtube.com/watch?v={{ page.extra.youtube_id }}">{{ page.title }}</a>
         <span class="date">{{ page.date | date(format = "%b %Y") }}{% if page.extra.event %} · {{ page.extra.event }}{% endif %}</span>

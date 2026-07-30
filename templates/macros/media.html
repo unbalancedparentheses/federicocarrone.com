@@ -1,3 +1,5 @@
+{% import "macros/image.html" as image %}
+
 {#
   One definition of a media card, shared by every Library page.
 
@@ -22,7 +24,7 @@
     {%- for alias in aliases %}
     <span id="{{ alias }}" aria-hidden="true"></span>
     {%- endfor %}
-    <a href="{{ item.url }}"><img src="{{ item.image }}" alt="{{ item.alt }}" loading="lazy" decoding="async"></a>
+    <a href="{{ item.url }}">{{ image::img(path = item.image, alt = item.alt, class = "", sizes = "(max-width: 600px) 45vw, 200px", widths = [200, 400], eager = false, style = "") }}</a>
     <a href="{{ item.url }}">{{ item.title }}{% if item.artist %} · {{ item.artist }}{% endif %}</a>
     {% if item.rating %}<span class="rating">{{ rating_source }} {{ item.rating }}</span>{% endif %}
     {% if item.label is defined %}<span class="screens-label">{{ item.label }}</span>{% endif %}
@@ -36,7 +38,7 @@
     {%- for alias in aliases %}
     <span id="{{ alias }}" aria-hidden="true"></span>
     {%- endfor %}
-    <a href="{{ item.url }}"><img src="{{ item.image }}" alt="{{ item.alt }}" loading="lazy" decoding="async"></a>
+    <a href="{{ item.url }}">{{ image::img(path = item.image, alt = item.alt, class = "", sizes = "(max-width: 600px) 45vw, 200px", widths = [200, 400], eager = false, style = "") }}</a>
     <a href="{{ item.url }}">{{ item.title }}{% if item.artist %} · {{ item.artist }}{% endif %}</a>
     {% if item.rating or item.year %}
     <span class="rating">
