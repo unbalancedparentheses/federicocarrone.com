@@ -30,6 +30,6 @@ In English:
 
 Thank you to her. Also to Senator Silvina García Larraburu, president of the commission, and Senator Víctor Zimmermann, its vice president, who handed out the diplomas.
 
-[LambdaClass](https://x.com/class_lambda) is not me. [Ergodic](https://ergodicgroup.com) is not me. They are groups of people who decided to spend their lives building things together. Most of them will never receive a diploma with their name on it. Same for everyone who organized a meetup, answered the same beginner question for the hundredth time without making the person feel stupid, read one of my drafts and told me when it was bad, or put up with the version of me that disappears into a problem for weeks.
+[LambdaClass](https://x.com/class_lambda) is not me. [Ergodic](https://ergodicgroup.com) is not me. They are groups of people who decided to spend their lives building things together. Most of them will never receive a diploma with their name on it.
 
 The diploma has one name on it. That is not how any of this actually happened. If at some point you built something with me, this one is yours too. Gracias.
