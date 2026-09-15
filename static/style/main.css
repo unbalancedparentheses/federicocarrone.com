@@ -2992,3 +2992,36 @@ figure.article-header-image {
     padding: 0 0.1em;
   }
 }
+
+/* The about page's two-column tables (projects, Start here) live in <main>,
+   not <article>, so they get none of the overflow-x treatment article tables
+   do. They do not overflow — they compress, and a 2-word project name beside a
+   12-word description turns into a very tall row. Stack them on phones: the
+   header row is only "Project / What it is", which the stacked shape already
+   says, so it goes. */
+@media (max-width: 34rem) {
+  .work-table,
+  .work-table tbody,
+  .work-table tr,
+  .work-table td {
+    display: block;
+    width: 100%;
+  }
+  .work-table thead { display: none; }
+  .work-table tr {
+    border: var(--border-width) var(--border-color) solid;
+    margin-block-end: var(--space-small);
+  }
+  .work-table td {
+    border: 0;
+    padding: var(--space-very-small) var(--space-small);
+  }
+  .work-table td:first-child {
+    font-weight: 600;
+    padding-block-start: var(--space-small);
+  }
+  .work-table td:last-child {
+    color: var(--color-light-darker);
+    padding-block-end: var(--space-small);
+  }
+}
