@@ -9,7 +9,7 @@ keywords=["artificial life", "self-replication", "emergence", "turing completene
 [extra]
 author = "Federico Carrone"
 pinned = false
-header_image = "/images/articles/computational-life-self-replicators.png"
+header_image = "/images/articles/computational-life-self-replicators.webp"
 header_image_caption = "Editorial image of self-replicating program clusters emerging from random computational noise, generated for this article, 2026."
 header_image_alt = "Glowing clusters of tiny program-like cells spread across a dark computational field, forming branching colonies from scattered noise"
 +++

@@ -8,7 +8,7 @@ keywords=["ai", "geopolitics", "technology", "infrastructure"]
 [extra]
 author = "Federico Carrone"
 pinned = false
-header_image = "/images/articles/china-ai-industrial-logistics.png"
+header_image = "/images/articles/china-ai-industrial-logistics.webp"
 header_image_caption = "Editorial image of industrial logistics and AI infrastructure, generated for this article, 2026."
 header_image_alt = "A vast industrial port and factory landscape with cranes, containers, solar-roofed facilities, and red network lines running across the machinery"
 +++
