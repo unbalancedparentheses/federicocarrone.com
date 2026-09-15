@@ -131,5 +131,5 @@ Self-organized criticality in finance, and the efficiency tradeoff:
 
 The 1987 cascade:
 
-- Presidential Task Force on Market Mechanisms. (1988). [*Report of the Presidential Task Force on Market Mechanisms*](https://www.sechistorical.org/collection/papers/1980/1988_0101_BradyReport.pdf).
+- Presidential Task Force on Market Mechanisms. (1988). [*Report of the Presidential Task Force on Market Mechanisms*](https://archive.org/details/reportofpresiden01unit).
 - Federal Reserve History. [*Stock Market Crash of 1987*](https://www.federalreservehistory.org/essays/stock-market-crash-of-1987).
