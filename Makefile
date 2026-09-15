@@ -1,4 +1,4 @@
-.PHONY: all build build-css watch check test test-scripts test-site machine-readable check-python check-js check-site check-generated check-ai add-video fetch-posters fetch-backlog-posters fetch-backlog-logos optimize-images lighthouse figures
+.PHONY: all build build-css watch check test test-scripts test-site machine-readable check-python check-js check-site check-generated check-links check-ai add-video fetch-posters fetch-backlog-posters fetch-backlog-logos optimize-images lighthouse figures
 
 NIX_RUN = nix develop --extra-experimental-features 'nix-command flakes' --command
 
@@ -35,6 +35,11 @@ check-js:
 
 check-site:
 	$(NIX_RUN) zola check --skip-external-links
+
+# Not part of `make check`: it hits the network, so it is slow and fails on
+# whatever happens to be down. Run it now and then, and before a release.
+check-links:
+	$(NIX_RUN) python3 scripts/check_links.py
 
 check-ai:
 	@test -n "$(FILE)" || { echo "Usage: make check-ai FILE=content/articles/<article>/index.md"; exit 1; }
