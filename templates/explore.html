@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+
+{% block title -%}
+  Explore | Federico Carrone
+{%- endblock title %}
+
+{% block long_title -%}
+  Explore
+{%- endblock long_title %}
+
+{% block body %}
+<article class="article">
+  <header>
+    <h1>Explore</h1>
+  </header>
+
+  {{ section.content | safe }}
+
+  {# Each page declares its demos in [extra].demos as "anchor|Title" pairs, so
+     the index can link straight to a simulation rather than only to the page
+     holding it. Keeping the list in frontmatter rather than parsing the body
+     means the index never drifts from a heading someone renamed. #}
+  <div class="explore-groups">
+    {% for page in section.pages %}
+    <section class="explore-group">
+      <h2><a href="{{ page.permalink | safe }}">{{ page.title }}</a></h2>
+      {% if page.description %}<p class="explore-group-blurb">{{ page.description }}</p>{% endif %}
+      <ul class="explore-list">
+        {% for demo in page.extra.demos %}
+        {% set parts = demo | split(pat="|") %}
+        <li><a href="{{ page.permalink | safe }}#{{ parts[0] }}">{{ parts[1] }}</a></li>
+        {% endfor %}
+      </ul>
+    </section>
+    {% endfor %}
+  </div>
+</article>
+{% endblock body %}

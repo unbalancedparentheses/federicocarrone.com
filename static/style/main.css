@@ -3025,3 +3025,61 @@ figure.article-header-image {
     padding-block-end: var(--space-small);
   }
 }
+
+/* Explore: standalone entry points to the simulations that live inside the
+   essays. The demos bring their own styles from their shortcodes; everything
+   here is the scaffolding around them. */
+.explore-groups { margin-top: 2.5rem; }
+.explore-group { margin-block-end: 2.5rem; }
+.explore-group h2 { margin-block-end: .3rem; }
+.explore-group-blurb {
+  margin-block: .3rem .8rem;
+  color: var(--color-light-darker);
+  font-size: .95rem;
+  text-align: left;
+}
+/* Article lists carry an absolutely-positioned "•" via `> li::before`, which
+   lands on top of the text once the list is a grid. Same opt-out the backlog
+   link lists use. */
+.explore-list > li::before,
+.explore-jump li::before { content: none; }
+
+.explore-list li { margin-block: 0; padding-block: .2rem; }
+
+.explore-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr));
+  gap: .2rem 1.5rem;
+  list-style: none;
+  padding-left: 0;
+}
+.explore-eyebrow {
+  margin-block-end: .2rem;
+  font-size: .8rem;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  text-align: left;
+}
+.explore-lede {
+  color: var(--color-light-darker);
+  text-align: left;
+}
+/* A reader arriving on a shared anchor lands mid-page; this says what else is
+   here without scrolling past several canvases to find out. */
+.explore-jump {
+  margin-block: 1.5rem 2.5rem;
+  padding: .9rem 1.1rem;
+  border: 1px solid var(--color-dark-lighter);
+  border-radius: 6px;
+}
+.explore-jump ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .3rem 1.2rem;
+  list-style: none;
+  padding-left: 0;
+  margin: 0;
+  font-size: .9rem;
+}
+/* Anchor targets sit under the sticky heading otherwise. */
+.explore-article h2 { scroll-margin-top: 1.5rem; }

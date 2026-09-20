@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+
+{% block title -%}
+  {{ page.title }} | Explore | Federico Carrone
+{%- endblock title %}
+
+{% block long_title -%}
+  {{ page.title }}
+{%- endblock long_title %}
+
+{% block body %}
+<article class="article explore-article">
+  <header>
+    <p class="explore-eyebrow"><a href="/explore/">Explore</a></p>
+    <h1>{{ page.title }}</h1>
+    {% if page.description %}<p class="explore-lede">{{ page.description }}</p>{% endif %}
+  </header>
+
+  {# Jump list, from the same [extra].demos the index reads. A reader landing
+     here from a shared anchor can see what else is on the page without
+     scrolling past several canvases to find out. #}
+  {% if page.extra.demos %}
+  <nav class="explore-jump" aria-label="Simulations on this page">
+    <ul>
+      {% for demo in page.extra.demos %}
+      {% set parts = demo | split(pat="|") %}
+      <li><a href="#{{ parts[0] }}">{{ parts[1] }}</a></li>
+      {% endfor %}
+    </ul>
+  </nav>
+  {% endif %}
+
+  {{ page.content | safe }}
+</article>
+{% endblock body %}

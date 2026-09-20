@@ -34,6 +34,7 @@ All `make` targets that need zola/lightningcss/python run through `nix develop` 
 - **Backlogs**: each medium's "want to watch/play/read" list lives on its own page at `content/<medium>/backlog/_index.md` (URL `/<medium>/backlog/`), for anime, movies, tv-series, games, and reading. Data stays in `data/<medium>-backlog.toml` (books use `data/book-backlog.toml`). Rendered by `templates/backlog.html` (the generic one: movies/tv-series/games/reading) or `templates/anime-backlog.html` (anime, which has Priority/Texture tiers and category subheadings). The recommendations page keeps an `id="backlog"` (or `id="want-to-read"`) callout linking to it so old `/<medium>/#backlog` deep links still resolve. The Library grid card for each of these media shows paired **Recommendations** / **Backlog** buttons (`.library-btn`). Music's backlog is effectively empty, so it stays a plain single card.
 - **YouTube & Podcasts**: `content/listening/_index.md` — YouTube podcasts and videos grouped by year (newest first within each year). When a new year starts, add a new `## YYYY` heading and `<div class="listening-gallery">` section above the previous year.
 - **Reading**: `content/reading/_index.md` — book recommendations grouped by theme plus book backlog
+- **Explore**: `content/explore/` — standalone entry points to the interactive simulations that live inside the essays. Three pages grouped by subject; each demo is an `<h2>` with a stable anchor, listed in the page's `[extra].demos` as `"anchor|Title"` pairs, which is what `templates/explore.html` and the on-page jump list read. Adding a simulation means adding the section *and* its `demos` entry. Each entry states a question, embeds the existing shortcode, gives a guided experiment, and states assumptions and limits — the demos are models that generate their own data, never fits to real market data, and the pages have to say so.
 - **About**: `content/about/_index.md`
 
 ## Thumbnails
@@ -69,6 +70,6 @@ thumbnail = "talk-name.jpg"
 
 ## Navbar Order
 
-Home — Articles — Series — Talks — Library — About
+Home — Articles — Series — Talks — Explore — Library — About
 
 Library groups: Anime & Animation, Movies, Series, Games, Music, YouTube & Podcasts, Reading, Sources
