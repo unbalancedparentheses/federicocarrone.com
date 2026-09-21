@@ -24,20 +24,21 @@ collapse, debasement, the end of a reserve currency — is outside the window.
 
 ## Status
 
-This page describes one commit, [`f79a85b`](https://github.com/unbalancedparentheses/forex-centuries/tree/f79a85bf6ae0dbad8d79ea56902caef43c7bd947),
-committed 26 February 2026. Cite that, not the branch: `main` moves, and a
-citation that points at a moving branch does not identify what anyone actually
-used.
+This page documents the repository snapshot committed on 26 February 2026.
+Observation dates vary by source; the commit date does not establish data
+freshness. Cite the snapshot rather than the branch: `main` moves, and a
+citation pointing at a moving branch does not identify what anyone used.
 
-The repository runs a scheduled *Weekly Data Update*, and **every recorded run
-of it has failed** — all thirty, most recently on 21 September 2026, at the
-"Update sources" step. The data is therefore current as of the pinned commit and
-not more recent than that, whatever the schedule implies. The failure is in the
-fetchers, not in the committed data.
+The repository runs a scheduled *Weekly Data Update*. Every run recorded in the
+GitHub Actions history has failed — thirty of thirty, most recently on
+21 September 2026, at the "Update sources" step. That is the observed state of
+the refresh job. It says nothing either way about whether the committed data is
+sound, and it does mean no automated refresh has landed since the last manual
+commit.
 
-There is no DOI and no tagged release yet, so the citation below pins a commit
-hash instead. Minting a DOI through Zenodo would give a stable identifier per
-release; a hash is the honest substitute until then.
+The repository currently has no DOI, and no tags or releases, so the citation
+below pins a commit hash. Minting a DOI through Zenodo would give a stable
+identifier per release; a hash is the substitute until then.
 
 ## Coverage
 
@@ -47,7 +48,7 @@ release; a hash is the honest substitute until then.
 | Exchange rates | Bilateral FX vs USD, GBP, and cross rates | ~243 countries | 1106 – 2026 |
 | Gold | Gold prices in GBP and USD | Global | 1257 – 2025 |
 | Silver | Silver prices and the gold/silver ratio | Global | 1687 – 2025 |
-| Commodity prices | 973 historical plus ~70 modern series | European and Asian cities, then global | 1260 – present |
+| Commodity prices | 973 historical plus ~70 modern series | European and Asian cities, then global | 1260 – 2026 |
 | Interest rates | Real and nominal, short and long term | 8 countries historical; UK and US nominal | 1311 – 2025 |
 | Inflation / CPI | Consumer price indices | ~180 countries | 1500 – 2025 |
 | Real wages | Labourers' real wage in subsistence ratios | ~40 countries | 1820 – 2000+ |
@@ -57,6 +58,11 @@ release; a hash is the honest substitute until then.
 | Swedish historical macro | FX, CPI, wages, GDP, money supply, stocks, bonds | Sweden | 1277 – 2026 |
 | Historical financial statistics | Official and market FX, rates, money supply, central bank balance sheets | Various | ~1500 – 1950 |
 | Macroeconomic panel | 59 variables across FX, CPI, rates, GDP, credit, housing, equities | 18 advanced economies | 1870 – 2017 |
+
+End dates are the last observation in the provider's file at this commit, not
+the provider's current coverage — World Bank exchange rates stop at 2024 here
+and World Bank commodity prices at January 2026, both of which have moved on
+upstream since.
 
 Depth by series: 2,000+ years for GDP (Maddison, from 1 CE), 900 for medieval
 exchange rates (MEMDB, 1106), 768 for gold (MeasuringWorth, 1257), 707 for real
@@ -85,8 +91,8 @@ of any source you rely on, and cite that source in addition to this dataset.
 | [IMF IFS via Code for IATI](https://github.com/codeforIATI/imf-exchangerates) | 173 currencies vs USD, monthly | 1955 – 2025 |
 | [BIS](https://data.bis.org/bulkdownload) | Bilateral and effective rates, ~190 economies | 1957 – 2026 |
 | [Sveriges Riksbank](https://www.riksbank.se/en-gb/statistics/) | 53 SEK bilateral series, daily | 1900 – 2026 |
-| [World Bank FX](https://data.worldbank.org/indicator/PA.NUS.FCRF) | Official rates, all members | 1960 – present |
-| [World Bank Commodities](https://www.worldbank.org/en/research/commodity-markets) | ~70 commodity prices | 1960 – present |
+| [World Bank FX](https://data.worldbank.org/indicator/PA.NUS.FCRF) | Official rates, all members | 1960 – 2024 |
+| [World Bank Commodities](https://www.worldbank.org/en/research/commodity-markets) | ~70 commodity prices | 1960 – Jan 2026 |
 | [JST Macrohistory](https://www.macrohistory.net/database/) | 18 economies, 59 variables | 1870 – 2017 |
 | [Penn World Table](https://www.rug.nl/ggdc/productivity/pwt/) | 185 countries, FX and PPP | 1950 – 2023 |
 | [MeasuringWorth](https://www.measuringworth.com/datasets/) | FX, gold, interest rates, US CPI | 1257 – 2025 |
@@ -179,7 +185,7 @@ No DOI yet, so cite the snapshot by hash:
   title        = {forex-centuries: Twenty Centuries of Exchange Rate, Gold,
                   Silver, Interest Rate, and Commodity Price Data (1 CE--2026)},
   year         = {2026},
-  howpublished = {\url{https://github.com/unbalancedparentheses/forex-centuries}},
+  howpublished = {\url{https://github.com/unbalancedparentheses/forex-centuries/tree/f79a85bf6ae0dbad8d79ea56902caef43c7bd947}},
   note         = {Snapshot f79a85bf6ae0dbad8d79ea56902caef43c7bd947,
                   committed 2026-02-26}
 }
@@ -188,7 +194,7 @@ No DOI yet, so cite the snapshot by hash:
 Federico Carrone, *forex-centuries: Twenty Centuries of Exchange Rate, Gold,
 Silver, Interest Rate, and Commodity Price Data (1 CE–2026)*, 2026. Snapshot
 `f79a85b`, committed 26 February 2026.
-<https://github.com/unbalancedparentheses/forex-centuries>
+<https://github.com/unbalancedparentheses/forex-centuries/tree/f79a85bf6ae0dbad8d79ea56902caef43c7bd947>
 
 Cite the underlying providers too. The compilation is a convenience; the
 measurements are theirs.

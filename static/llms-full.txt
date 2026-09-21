@@ -11174,7 +11174,7 @@ In 1252, Florence minted the gold florin. Within decades it became the dominant 
 
 We have data on all of this. Not estimates. Actual recorded exchange rates, starting from 1106. And not just exchange rates: gold and silver prices from 1257, interest rates from 1311, commodity prices from 1260, GDP per capita from the year 1 CE, sovereign debt ratios from 1800, and crisis indices covering two centuries of banking panics, currency collapses, and sovereign defaults.
 
-I assembled [forex-centuries](https://github.com/unbalancedparentheses/forex-centuries), the most comprehensive open-source collection of long-run financial and economic data available. 27 sources, 1,100+ files, ~240 countries, spanning twenty centuries. Exchange rates, precious metals, interest rates, commodity prices, inflation, GDP, real wages, sovereign debt, regime classifications, and real effective exchange rates, all in one repository with an automated build pipeline, weekly CI updates, and reproducible analysis. No other free repository combines this breadth of asset classes across this depth of history. The only comparable product is [Global Financial Data](https://globalfinancialdata.com/) (commercial, institutional pricing). The goal: provide the raw material for studying how currencies and financial systems behave over centuries, not decades.
+I assembled [forex-centuries](https://github.com/unbalancedparentheses/forex-centuries), the most comprehensive open-source collection of long-run financial and economic data available. 27 sources, 1,100+ files, ~240 countries, spanning twenty centuries. Exchange rates, precious metals, interest rates, commodity prices, inflation, GDP, real wages, sovereign debt, regime classifications, and real effective exchange rates, all in one repository with an automated build pipeline and reproducible analysis. A weekly CI job is scheduled to refresh the automated sources; it is currently failing, so the committed data is what the last successful update left. No other free repository combines this breadth of asset classes across this depth of history. The only comparable product is [Global Financial Data](https://globalfinancialdata.com/) (commercial, institutional pricing). The goal: provide the raw material for studying how currencies and financial systems behave over centuries, not decades.
 
 <!-- more -->
 
@@ -11183,7 +11183,7 @@ I assembled [forex-centuries](https://github.com/unbalancedparentheses/forex-cen
 - Reserve-currency dominance is always temporary. The baton passed from the florin to the ducat, the real, the guilder, sterling, and the dollar, and every handoff was paid for with devaluations, defaults, and crises.
 - Long-run currency returns are wildly fat-tailed, with excess kurtosis in the thousands and many currencies in the infinite-variance regime ($\alpha < 2$), so Gaussian volatility and VaR are the wrong instruments.
 - Every currency loses against gold over the long run, and fixed pegs hide risk until they break: calm readings, then a cliff.
-- The whole dataset is open source and reproducible, with an automated build pipeline and weekly updates.
+- The whole dataset is open source and reproducible, with an automated build pipeline. The weekly refresh job is scheduled but currently failing.
 {% end %}
 
 ## The dataset
@@ -11433,7 +11433,7 @@ The full dataset and build pipeline are open source:
 [github.com/unbalancedparentheses/forex-centuries](https://github.com/unbalancedparentheses/forex-centuries)
 
 The repository includes:
-- Raw data from all 27 sources (1,100+ files), 23 of which are automatically fetched by a weekly CI pipeline
+- Raw data from all 27 sources (1,100+ files), 23 of which are fetched by a weekly CI pipeline that is scheduled but currently failing
 - A 12-step ETL pipeline that normalizes, deduplicates, and cross-validates
 - Derived datasets:
   - Unified yearly panel (24,656 rows, 243 countries), normalized daily rates (271,228 rows), log returns, rolling volatility
