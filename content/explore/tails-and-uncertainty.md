@@ -37,7 +37,7 @@ large events.
 Lognormals look straight over a range, and the tail is exactly where you have
 fewest observations, so the eye is being asked to judge the noisiest part.
 
-[Essay: Power Laws, Extremistan, and Non-Ergodicity](/series/fixed-point-ladder/power-laws-extremistan-and-non-ergodicity/) · [Source](https://github.com/unbalancedparentheses/federicocarrone.com/blob/main/static/js/fixed-point-sims.js)
+[Essay: Power Laws, Extremistan, and Non-Ergodicity](/series/fixed-point-ladder/power-laws-extremistan-and-non-ergodicity/) · [Source](https://federicocarrone.com/js/fixed-point-sims.js)
 
 ## When averaging stops working {#sampling}
 
@@ -54,7 +54,7 @@ and the sample mean has no fixed target to converge to. That is a property of
 the generator here; establishing it for real data is the hard problem the next
 demo is about.
 
-[Essay: Power Laws, Extremistan, and Non-Ergodicity](/series/fixed-point-ladder/power-laws-extremistan-and-non-ergodicity/) · [Source](https://github.com/unbalancedparentheses/federicocarrone.com/blob/main/static/js/fixed-point-sims.js)
+[Essay: Power Laws, Extremistan, and Non-Ergodicity](/series/fixed-point-ladder/power-laws-extremistan-and-non-ergodicity/) · [Source](https://federicocarrone.com/js/fixed-point-sims.js)
 
 ## Time versus ensemble averages {#ergodicity}
 
@@ -70,7 +70,7 @@ goes nowhere. Both numbers are correct; they answer different questions.
 barrier. The gap between time and ensemble averages is a property of
 multiplicative dynamics, not a universal fact about averages.
 
-[Essay: Power Laws, Extremistan, and Non-Ergodicity](/series/fixed-point-ladder/power-laws-extremistan-and-non-ergodicity/) · [Source](https://github.com/unbalancedparentheses/federicocarrone.com/blob/main/static/js/fixed-point-sims.js)
+[Essay: Power Laws, Extremistan, and Non-Ergodicity](/series/fixed-point-ladder/power-laws-extremistan-and-non-ergodicity/) · [Source](https://federicocarrone.com/js/fixed-point-sims.js)
 
 ## Estimating the tail index {#tail-estimator}
 
@@ -89,7 +89,7 @@ a low threshold contaminates the estimate with the body, a high one leaves too
 few points. Here the true answer is known, which is the one luxury real data
 never gives you.
 
-[Essay: The Limits of Knowing](/series/edge-of-chaos/the-limits-of-knowing/) · [Source](https://github.com/unbalancedparentheses/federicocarrone.com/blob/main/static/js/tail-estimator.js)
+[Essay: The Limits of Knowing](/series/edge-of-chaos/the-limits-of-knowing/) · [Source](https://federicocarrone.com/js/tail-estimator.js)
 
 ## Critical slowing down {#slowing}
 
@@ -106,7 +106,7 @@ approaching a bifurcation, and a weak detector in practice. It also appears
 without any transition following, it needs long clean records to measure, and a
 system can tip from a shock large enough not to care how stable the valley was.
 
-[Essay: Why the Calm Is Dangerous](/series/edge-of-chaos/why-the-calm-is-dangerous/) · [Source](https://github.com/unbalancedparentheses/federicocarrone.com/blob/main/static/js/slowing.js)
+[Essay: Why the Calm Is Dangerous](/series/edge-of-chaos/why-the-calm-is-dangerous/) · [Source](https://federicocarrone.com/js/slowing.js)
 
 ## Faster-than-exponential shape {#lppls}
 
@@ -126,4 +126,4 @@ the curve. Fitted on real prices, LPPLS critical times are notoriously unstable
 across windows — refits move the predicted date, and a moving prediction is not
 a prediction.
 
-[Essay: Faster Than Exponential](/series/edge-of-chaos/faster-than-exponential-can-you-see-a-crash-coming/) · [Source](https://github.com/unbalancedparentheses/federicocarrone.com/blob/main/static/js/lppls.js)
+[Essay: Faster Than Exponential](/series/edge-of-chaos/faster-than-exponential-can-you-see-a-crash-coming/) · [Source](https://federicocarrone.com/js/lppls.js)

@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+
+{% block title -%}
+  Data | Federico Carrone
+{%- endblock title %}
+
+{% block long_title -%}
+  Data
+{%- endblock long_title %}
+
+{% block body %}
+<article class="article">
+  <header>
+    <h1>Data</h1>
+  </header>
+
+  {{ section.content | safe }}
+
+  <div class="explore-groups">
+    {% for page in section.pages %}
+    <section class="explore-group">
+      <h2><a href="{{ page.permalink | safe }}">{{ page.title }}</a></h2>
+      {% if page.description %}<p class="explore-group-blurb">{{ page.description }}</p>{% endif %}
+    </section>
+    {% endfor %}
+  </div>
+</article>
+{% endblock body %}

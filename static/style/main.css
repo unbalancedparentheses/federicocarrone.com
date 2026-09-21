@@ -3083,3 +3083,24 @@ figure.article-header-image {
 }
 /* Anchor targets sit under the sticky heading otherwise. */
 .explore-article h2 { scroll-margin-top: 1.5rem; }
+
+/* Dataset facts: the things a citing reader has to see before they cite —
+   which snapshot, when, and under what terms. */
+.dataset-facts {
+  margin-block: 1.5rem 2.5rem;
+  padding: .9rem 1.1rem;
+  border: 1px solid var(--color-dark-lighter);
+  border-radius: 6px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+  gap: .6rem 1.5rem;
+  font-size: .9rem;
+}
+.dataset-facts dt {
+  color: var(--color-light-darker);
+  font-size: .78rem;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+}
+.dataset-facts dd { margin: 0; }
+.dataset-facts code { font-size: .95em; }

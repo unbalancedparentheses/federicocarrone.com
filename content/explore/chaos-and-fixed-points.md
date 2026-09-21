@@ -41,7 +41,7 @@ you began.
 particular map, and it works because that map is a contraction. Most iterations
 are not, and nothing here tells you whether a given one is.
 
-[Essay: Fixed Points and Attractors](/series/fixed-point-ladder/fixed-points-and-attractors/) · [Source](https://github.com/unbalancedparentheses/federicocarrone.com/blob/main/static/js/fixed-point-sims.js)
+[Essay: Fixed Points and Attractors](/series/fixed-point-ladder/fixed-points-and-attractors/) · [Source](https://federicocarrone.com/js/fixed-point-sims.js)
 
 ## Reading iteration off a graph {#cobweb}
 
@@ -57,7 +57,7 @@ steeply it spirals out. The slope at the crossing is the whole story.
 Higher-dimensional systems have no equivalent picture, which is part of why
 they are harder to reason about.
 
-[Essay: Fixed Points and Attractors](/series/fixed-point-ladder/fixed-points-and-attractors/) · [Source](https://github.com/unbalancedparentheses/federicocarrone.com/blob/main/static/js/fixed-point-sims.js)
+[Essay: Fixed Points and Attractors](/series/fixed-point-ladder/fixed-points-and-attractors/) · [Source](https://federicocarrone.com/js/fixed-point-sims.js)
 
 ## Losing stability {#stability}
 
@@ -73,7 +73,7 @@ unobservable in practice.
 happens to states already near the fixed point and nothing about behaviour that
 starts far away.
 
-[Essay: Fixed Points and Attractors](/series/fixed-point-ladder/fixed-points-and-attractors/) · [Source](https://github.com/unbalancedparentheses/federicocarrone.com/blob/main/static/js/fixed-point-sims.js)
+[Essay: Fixed Points and Attractors](/series/fixed-point-ladder/fixed-points-and-attractors/) · [Source](https://federicocarrone.com/js/fixed-point-sims.js)
 
 ## The logistic map {#logistic}
 
@@ -89,7 +89,7 @@ returns without warning.
 to initial conditions, not noise — the same start always gives the same path.
 That distinction matters, because real data has both.
 
-[Essay: Chaos, Fractals, and Renormalization](/series/fixed-point-ladder/chaos-fractals-and-renormalization/) · [Source](https://github.com/unbalancedparentheses/federicocarrone.com/blob/main/static/js/fixed-point-sims.js)
+[Essay: Chaos, Fractals, and Renormalization](/series/fixed-point-ladder/chaos-fractals-and-renormalization/) · [Source](https://federicocarrone.com/js/fixed-point-sims.js)
 
 ## Feigenbaum's constant {#feigenbaum}
 
@@ -105,7 +105,7 @@ convecting fluids as well as in this map.
 quadratic maximum. It is a real theorem about a real class, not a claim that
 every system approaching chaos does this.
 
-[Essay: Chaos, Fractals, and Renormalization](/series/fixed-point-ladder/chaos-fractals-and-renormalization/) · [Source](https://github.com/unbalancedparentheses/federicocarrone.com/blob/main/static/js/fixed-point-sims.js)
+[Essay: Chaos, Fractals, and Renormalization](/series/fixed-point-ladder/chaos-fractals-and-renormalization/) · [Source](https://federicocarrone.com/js/fixed-point-sims.js)
 
 ## Stretch and fold {#tent}
 
@@ -120,7 +120,7 @@ entire mechanism.
 *Assumptions and limits.* Piecewise-linear and idealized, which is what makes
 the mechanism visible. Smooth systems do the same thing less legibly.
 
-[Essay: Chaos, Fractals, and Renormalization](/series/fixed-point-ladder/chaos-fractals-and-renormalization/) · [Source](https://github.com/unbalancedparentheses/federicocarrone.com/blob/main/static/js/fixed-point-sims.js)
+[Essay: Chaos, Fractals, and Renormalization](/series/fixed-point-ladder/chaos-fractals-and-renormalization/) · [Source](https://federicocarrone.com/js/fixed-point-sims.js)
 
 ## The Cantor set {#cantor}
 
@@ -135,7 +135,7 @@ of the previous one — the set is a fixed point of its own construction rule.
 stages. The screen shows a finite approximation, and pixels put a floor on how
 far the self-similarity can be drawn.
 
-[Essay: Chaos, Fractals, and Renormalization](/series/fixed-point-ladder/chaos-fractals-and-renormalization/) · [Source](https://github.com/unbalancedparentheses/federicocarrone.com/blob/main/static/js/fixed-point-sims.js)
+[Essay: Chaos, Fractals, and Renormalization](/series/fixed-point-ladder/chaos-fractals-and-renormalization/) · [Source](https://federicocarrone.com/js/fixed-point-sims.js)
 
 ## One basin becomes two {#waddington-landscape}
 
@@ -151,7 +151,7 @@ the outcome depends on which side a small nudge lands.
 concrete as a pitchfork bifurcation in one variable. Real differentiation
 involves many interacting genes and is not one-dimensional.
 
-[Essay: Life as a Double Fixed Point](/series/fixed-point-ladder/life-as-a-double-fixed-point/) · [Source](https://github.com/unbalancedparentheses/federicocarrone.com/blob/main/static/js/fixed-point-sims.js)
+[Essay: Life as a Double Fixed Point](/series/fixed-point-ladder/life-as-a-double-fixed-point/) · [Source](https://federicocarrone.com/js/fixed-point-sims.js)
 
 ## Continued fractions as dynamics {#gauss-map}
 
@@ -167,7 +167,7 @@ orbit.
 has left the true one entirely — an honest demonstration of sensitivity, and a
 reason not to read late digits as exact.
 
-[Essay: Number Theory and the Arithmetic of Recurrence](/series/fixed-point-ladder/number-theory-and-recurrence/) · [Source](https://github.com/unbalancedparentheses/federicocarrone.com/blob/main/static/js/fixed-point-sims.js)
+[Essay: Number Theory and the Arithmetic of Recurrence](/series/fixed-point-ladder/number-theory-and-recurrence/) · [Source](https://federicocarrone.com/js/fixed-point-sims.js)
 
 ## Small divisors {#small-divisors}
 
@@ -182,7 +182,7 @@ divisors that wreck perturbation series.
 *Assumptions and limits.* An illustration of Diophantine approximation over a
 finite range of denominators, not a proof of any result about it.
 
-[Essay: Number Theory and the Arithmetic of Recurrence](/series/fixed-point-ladder/number-theory-and-recurrence/) · [Source](https://github.com/unbalancedparentheses/federicocarrone.com/blob/main/static/js/fixed-point-sims.js)
+[Essay: Number Theory and the Arithmetic of Recurrence](/series/fixed-point-ladder/number-theory-and-recurrence/) · [Source](https://federicocarrone.com/js/fixed-point-sims.js)
 
 ## Data types as fixed points {#recursive}
 
@@ -198,7 +198,7 @@ forever.
 strictness, laziness, and the question of which such equations have solutions —
 all of which a real type system has to answer.
 
-[Essay: Logic, Self-Reference, and Category Theory](/series/fixed-point-ladder/logic-self-reference-and-category-theory/) · [Source](https://github.com/unbalancedparentheses/federicocarrone.com/blob/main/static/js/fixed-point-sims.js)
+[Essay: Logic, Self-Reference, and Category Theory](/series/fixed-point-ladder/logic-self-reference-and-category-theory/) · [Source](https://federicocarrone.com/js/fixed-point-sims.js)
 
 ## The diagonal argument {#diagonal}
 
@@ -214,7 +214,7 @@ in — the self-reference is produced by the feedback.
 Gödel's version requires arithmetization, which is the hard part and is not
 shown here.
 
-[Essay: Logic, Self-Reference, and Category Theory](/series/fixed-point-ladder/logic-self-reference-and-category-theory/) · [Source](https://github.com/unbalancedparentheses/federicocarrone.com/blob/main/static/js/fixed-point-sims.js)
+[Essay: Logic, Self-Reference, and Category Theory](/series/fixed-point-ladder/logic-self-reference-and-category-theory/) · [Source](https://federicocarrone.com/js/fixed-point-sims.js)
 
 ## Lawvere's fixed-point theorem {#lawvere}
 
@@ -230,4 +230,4 @@ impossibility results are the second branch.
 abstract statement to any specific incompleteness theorem takes real work that
 this replay skips.
 
-[Essay: Logic, Self-Reference, and Category Theory](/series/fixed-point-ladder/logic-self-reference-and-category-theory/) · [Source](https://github.com/unbalancedparentheses/federicocarrone.com/blob/main/static/js/fixed-point-sims.js)
+[Essay: Logic, Self-Reference, and Category Theory](/series/fixed-point-ladder/logic-self-reference-and-category-theory/) · [Source](https://federicocarrone.com/js/fixed-point-sims.js)

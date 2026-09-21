@@ -38,7 +38,7 @@ no agents, prices, or money. It demonstrates that scale-free avalanches can be
 self-organized rather than tuned. It is not evidence that any particular market
 is a sandpile.
 
-[Essay: Sandpiles and Crashes](/series/edge-of-chaos/sandpiles-and-crashes-how-systems-tune-themselves-to-the-brink/) · [Source](https://github.com/unbalancedparentheses/federicocarrone.com/blob/main/static/js/sandpile.js)
+[Essay: Sandpiles and Crashes](/series/edge-of-chaos/sandpiles-and-crashes-how-systems-tune-themselves-to-the-brink/) · [Source](https://federicocarrone.com/js/sandpile.js)
 
 ## Branching ratio {#branching-criticality}
 
@@ -54,7 +54,7 @@ single spark can keep going.
 spawns offspring with a fixed mean. Real cascades happen in finite systems with
 correlated offspring and exhaustible fuel, all of which cut the tail short.
 
-[Essay: Life as a Double Fixed Point](/series/fixed-point-ladder/life-as-a-double-fixed-point/) · [Source](https://github.com/unbalancedparentheses/federicocarrone.com/blob/main/static/js/fixed-point-sims.js)
+[Essay: Life as a Double Fixed Point](/series/fixed-point-ladder/life-as-a-double-fixed-point/) · [Source](https://federicocarrone.com/js/fixed-point-sims.js)
 
 ## Self-exciting events {#hawkes}
 
@@ -70,7 +70,7 @@ the cluster sustains itself long after the original outside event.
 market. A branching ratio near one is a property of this generator, not a
 measurement of anything real.
 
-[Essay: Reflexivity by the Numbers](/series/edge-of-chaos/reflexivity-by-the-numbers/) · [Source](https://github.com/unbalancedparentheses/federicocarrone.com/blob/main/static/js/hawkes.js)
+[Essay: Reflexivity by the Numbers](/series/edge-of-chaos/reflexivity-by-the-numbers/) · [Source](https://federicocarrone.com/js/hawkes.js)
 
 ## Herding on a lattice {#ising}
 
@@ -86,7 +86,7 @@ Then sit just below the critical point and watch clusters of every size form.
 that collective swings can emerge from local copying with no news; it says
 nothing about which real episodes were of this kind.
 
-[Essay: Crashes Without a Cause](/series/edge-of-chaos/crashes-without-a-cause-markets-as-phase-transitions/) · [Source](https://github.com/unbalancedparentheses/federicocarrone.com/blob/main/static/js/ising.js)
+[Essay: Crashes Without a Cause](/series/edge-of-chaos/crashes-without-a-cause-markets-as-phase-transitions/) · [Source](https://federicocarrone.com/js/ising.js)
 
 ## Reflexive feedback {#market-reflexivity}
 
@@ -102,7 +102,7 @@ outlives it.
 trading mechanics. It is a picture of the loop Soros described, not a model of
 how any market implements it.
 
-[Essay: Markets as Reflexive Fixed Points](/series/fixed-point-ladder/markets-as-reflexive-fixed-points/) · [Source](https://github.com/unbalancedparentheses/federicocarrone.com/blob/main/static/js/fixed-point-sims.js)
+[Essay: Markets as Reflexive Fixed Points](/series/fixed-point-ladder/markets-as-reflexive-fixed-points/) · [Source](https://federicocarrone.com/js/fixed-point-sims.js)
 
 ## Volatility clustering {#volatility-clustering}
 
@@ -118,7 +118,7 @@ and the calm and violent stretches appear.
 clustering by construction. That demonstrates the mechanism is *sufficient* to
 produce the pattern, not that it is the mechanism operating in real returns.
 
-[Essay: Markets as Reflexive Fixed Points](/series/fixed-point-ladder/markets-as-reflexive-fixed-points/) · [Source](https://github.com/unbalancedparentheses/federicocarrone.com/blob/main/static/js/fixed-point-sims.js)
+[Essay: Markets as Reflexive Fixed Points](/series/fixed-point-ladder/markets-as-reflexive-fixed-points/) · [Source](https://federicocarrone.com/js/fixed-point-sims.js)
 
 ## Risk models creating risk {#risk-feedback}
 
@@ -133,7 +133,7 @@ initial shock stays the same size; the response does not.
 horizon, or willingness to buy. A sketch of the mechanism behind a deleveraging
 spiral rather than a model of one.
 
-[Essay: When Risk Models Create Risk](/series/edge-of-chaos/when-risk-models-create-risk/) · [Source](https://github.com/unbalancedparentheses/federicocarrone.com/blob/main/static/js/risk-feedback.js)
+[Essay: When Risk Models Create Risk](/series/edge-of-chaos/when-risk-models-create-risk/) · [Source](https://federicocarrone.com/js/risk-feedback.js)
 
 ## Leverage cascade {#leverage-cascade}
 
@@ -149,7 +149,7 @@ the fragility is in the combination, not in either number.
 in at a discount, no differences between holders. Real cascades stop for reasons
 this model has no way to represent.
 
-[Essay: Markets as Reflexive Fixed Points](/series/fixed-point-ladder/markets-as-reflexive-fixed-points/) · [Source](https://github.com/unbalancedparentheses/federicocarrone.com/blob/main/static/js/fixed-point-sims.js)
+[Essay: Markets as Reflexive Fixed Points](/series/fixed-point-ladder/markets-as-reflexive-fixed-points/) · [Source](https://federicocarrone.com/js/fixed-point-sims.js)
 
 ## Inelastic markets {#inelastic}
 
@@ -166,4 +166,4 @@ Gabaix and Koijen put it around five for US equities; this demo lets you set it
 to whatever you like, which makes it a way to build intuition rather than
 evidence for any particular value.
 
-[Essay: What Actually Moves Prices](/series/edge-of-chaos/what-actually-moves-prices/) · [Source](https://github.com/unbalancedparentheses/federicocarrone.com/blob/main/static/js/inelastic.js)
+[Essay: What Actually Moves Prices](/series/edge-of-chaos/what-actually-moves-prices/) · [Source](https://federicocarrone.com/js/inelastic.js)
