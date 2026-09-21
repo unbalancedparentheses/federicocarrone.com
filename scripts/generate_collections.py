@@ -195,6 +195,41 @@ def get_talks():
     return talks
 
 
+def get_flat_section(dirname: str) -> list:
+    """Pages of a weight-ordered section (explore, data).
+
+    Unlike articles and talks these are not dated and not one-directory-per-page,
+    and `extra.demos` carries the anchors that make individual simulations
+    addressable, so they are read here rather than inferred from the body.
+    """
+    section_dir = CONTENT / dirname
+    if not section_dir.is_dir():
+        return []
+    pages = []
+    for f in sorted(section_dir.glob("*.md")):
+        if f.name.startswith("_"):
+            continue
+        meta, body = parse_frontmatter(f.read_text())
+        if meta.get("draft") or not meta.get("title"):
+            continue
+        extra = meta.get("extra") or {}
+        demos = []
+        for entry in extra.get("demos") or []:
+            anchor, _, label = str(entry).partition("|")
+            if anchor and label:
+                demos.append({"anchor": anchor, "title": label})
+        pages.append({
+            "title": meta["title"],
+            "description": meta.get("description", ""),
+            "url": f"{BASE_URL}/{dirname}/{f.stem}/",
+            "weight": meta.get("weight", 0),
+            "demos": demos,
+            "body": body,
+        })
+    pages.sort(key=lambda x: x["weight"])
+    return pages
+
+
 def get_page(path: Path, url: str) -> dict:
     meta, body = parse_frontmatter(path.read_text())
     return {
@@ -369,6 +404,10 @@ def build_navigation_lines():
     append_named_link(lines, "All Articles", f"{BASE_URL}/articles/", "Complete list of articles")
     append_named_link(lines, "All Series", f"{BASE_URL}/series/", "Complete list of article series")
     append_named_link(lines, "Topics", f"{BASE_URL}/keywords/", "Browse articles by keyword")
+    if (CONTENT / "explore").is_dir():
+        append_named_link(lines, "Explore", f"{BASE_URL}/explore/", "Interactive simulations from the essays")
+    if (CONTENT / "data").is_dir():
+        append_named_link(lines, "Data", f"{BASE_URL}/data/", "Open datasets with coverage, provenance, and citable snapshots")
     append_named_link(lines, "RSS Feed", f"{BASE_URL}/rss.xml", "Full-site RSS export")
     append_named_link(lines, "Atom Feed", f"{BASE_URL}/atom.xml", "Zola-generated article/section feed")
     for filename, label, description in LLM_EXPORT_DESCRIPTIONS:
@@ -532,6 +571,27 @@ def generate_llms_txt(articles, series_list, talks, about, collections):
     for t in talks:
         append_named_link(lines, t["title"], t["url"], t.get("description", ""))
     lines.append("")
+
+    explore_pages = get_flat_section("explore")
+    if explore_pages:
+        lines.append("## Explore")
+        lines.append("")
+        append_text_block(lines, "Interactive simulations from the essays, each addressable on its own anchor.")
+        for page in explore_pages:
+            lines.append(f"### {page['title']}")
+            lines.append("")
+            append_text_block(lines, page.get("description", ""))
+            for demo in page["demos"]:
+                append_named_link(lines, demo["title"], f"{page['url']}#{demo['anchor']}")
+            lines.append("")
+
+    data_pages = get_flat_section("data")
+    if data_pages:
+        lines.append("## Data")
+        lines.append("")
+        for page in data_pages:
+            append_named_link(lines, page["title"], page["url"], page.get("description", ""))
+        lines.append("")
 
     lines.append("## About")
     lines.append("")
