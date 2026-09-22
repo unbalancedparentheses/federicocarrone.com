@@ -1,4 +1,4 @@
-.PHONY: all build build-css watch check test test-scripts test-site machine-readable check-python check-js check-site check-generated check-links check-ai add-video fetch-posters fetch-backlog-posters fetch-backlog-logos optimize-images lighthouse figures
+.PHONY: all build build-css watch check test test-scripts test-site machine-readable check-python check-js check-site check-generated check-links check-ai generate-explore-map add-video fetch-posters fetch-backlog-posters fetch-backlog-logos optimize-images lighthouse figures
 
 NIX_RUN = nix develop --extra-experimental-features 'nix-command flakes' --command
 
@@ -26,6 +26,10 @@ test-site: generate-collections
 
 check-generated:
 	$(NIX_RUN) python3 scripts/generate_collections.py --check
+	$(NIX_RUN) python3 scripts/generate_explore_map.py --check
+
+generate-explore-map:
+	$(NIX_RUN) python3 scripts/generate_explore_map.py
 
 check-python:
 	$(NIX_RUN) python3 -m py_compile scripts/*.py

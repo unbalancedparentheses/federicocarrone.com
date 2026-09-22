@@ -17,3 +17,13 @@
 .risk-feedback-label { opacity: .85; font-variant-numeric: tabular-nums; }
 .risk-feedback-fig figcaption { font-size: .85rem; opacity: .8; margin-top: 1rem; max-width: 620px; margin-left: auto; margin-right: auto; }
 </style>
+
+{# Link to this simulation's standalone entry in Explore; suppressed on the
+   Explore pages themselves, where it would point at the current section. #}
+{%- set current_path = page.path | default(value="") -%}
+{%- if not current_path is starting_with("/explore") -%}
+{%- set explore_map = load_data(path="data/explore-map.toml") -%}
+{%- for sim in explore_map.sim -%}
+{%- if sim.anchor == "risk-feedback" %}<p class="explore-backlink"><a href="/explore/{{ sim.page }}/#{{ sim.anchor }}">Open this simulation in Explore &rarr;</a></p>{% endif -%}
+{%- endfor -%}
+{%- endif -%}

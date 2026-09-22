@@ -1,7 +1,7 @@
 +++
 title = "Tails and Uncertainty"
 weight = 3
-description = "What you can and cannot know from data: recognizing fat tails, when averages stop converging, time versus ensemble averages, and two early-warning signals with honest limits."
+description = "What you can and cannot know from data: recognizing power-law tails, when sample averaging stops converging, time versus ensemble averages and ergodicity, the Hill tail-index estimator, critical slowing down, and faster-than-exponential LPPLS bubble shape."
 [extra]
 demos = [
   "power-law|Recognizing a fat tail",

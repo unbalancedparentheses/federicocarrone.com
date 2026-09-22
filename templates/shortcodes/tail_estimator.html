@@ -19,3 +19,13 @@
 .tail-estimator-bar button { font: inherit; padding: .25rem .75rem; border: 1px solid rgba(112,101,89,.45); border-radius: 5px; background: rgba(247,243,236,.9); color: inherit; cursor: pointer; }
 .tail-estimator-fig figcaption { font-size: .85rem; opacity: .8; margin-top: 1rem; max-width: 620px; margin-left: auto; margin-right: auto; }
 </style>
+
+{# Link to this simulation's standalone entry in Explore; suppressed on the
+   Explore pages themselves, where it would point at the current section. #}
+{%- set current_path = page.path | default(value="") -%}
+{%- if not current_path is starting_with("/explore") -%}
+{%- set explore_map = load_data(path="data/explore-map.toml") -%}
+{%- for sim in explore_map.sim -%}
+{%- if sim.anchor == "tail-estimator" %}<p class="explore-backlink"><a href="/explore/{{ sim.page }}/#{{ sim.anchor }}">Open this simulation in Explore &rarr;</a></p>{% endif -%}
+{%- endfor -%}
+{%- endif -%}

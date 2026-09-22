@@ -1,0 +1,25 @@
+{# Link from a simulation embedded in an essay to its standalone page in
+   Explore.
+
+   The anchor is resolved from the Explore section's own frontmatter rather
+   than a hand-maintained map, so moving a demo between subject pages updates
+   every essay that embeds it with no further edits. `demos` entries are
+   "anchor|Title" pairs; the anchor is the shortcode's `name` for
+   fixed_point_sim, and the shortcode's own key for the standalone ones.
+
+   Printing inside the loop avoids `set_global`, which is scoped to the macro
+   body in Tera and would not survive the nesting.
+
+   `current` suppresses the link on the Explore pages themselves, where it
+   would point at the section the reader is already in. #}
+{% macro backlink(name, current="") %}
+{%- if not current is starting_with("/explore") -%}
+{%- set explore = get_section(path="explore/_index.md") -%}
+{%- for p in explore.pages -%}
+{%- for d in p.extra.demos | default(value=[]) -%}
+{%- set parts = d | split(pat="|") -%}
+{%- if parts[0] == name %}<p class="explore-backlink"><a href="{{ p.permalink | safe }}#{{ parts[0] }}">Open this simulation in Explore &rarr;</a></p>{% endif -%}
+{%- endfor -%}
+{%- endfor -%}
+{%- endif -%}
+{% endmacro backlink %}

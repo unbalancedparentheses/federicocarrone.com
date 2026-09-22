@@ -29,3 +29,5 @@ It runs in eight steps, one per essay:
 Read it as a map, not a trading system. Bouchaud, Sornette, Bak, Scheffer, Gabaix, Minsky, Taleb, and Daníelsson are all circling the same territory from different sides, not always by the same mechanism, and the lesson they share is plain enough: measure what you can, and build for the cascades you will not see coming in time.
 
 Each essay ends with a toolkit box recording the dials and formulas it added, and the [toolkit page](@/series/edge-of-chaos/toolkit/_index.md) collects all of them in one place for rereading.
+
+The simulations built for this series are collected in [Explore](/explore/), each with the question it answers and what it assumes: the [feedback and cascade models](/explore/feedback-and-cascades/) from the first five essays, and the [detection models](/explore/tails-and-uncertainty/) from the last three.

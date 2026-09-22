@@ -1,7 +1,7 @@
 +++
 title = "Feedback and Cascades"
 weight = 1
-description = "Systems where an event makes the next event more likely: self-organized criticality, self-excitation, herding, forced selling, and the multiplier on flow."
+description = "Systems where an event makes the next event more likely: sandpile avalanches, the branching ratio, self-exciting Hawkes events, herding on an Ising lattice, reflexive feedback, volatility clustering, risk models creating risk, leverage cascades, and inelastic markets."
 [extra]
 demos = [
   "sandpile|Sandpile avalanches",

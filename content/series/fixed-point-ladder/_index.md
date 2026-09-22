@@ -118,3 +118,5 @@ Here is the spine before the details:
 | Markets | Prices plus strategy ecosystem | Beliefs becoming trades becoming prices | Reflexive fixed point of models, flows, and prices | Crashes, hysteresis, forced liquidation, ruin |
 
 The practical lesson is uncomfortable: systems that act on themselves rarely behave like independent averages. They organize around invariant structures, and those structures determine what can be predicted, what can survive, and what can break.
+
+The twenty simulations built for this series are collected in [Explore](/explore/), each with the question it answers and what it assumes: [chaos and fixed points](/explore/chaos-and-fixed-points/), the [feedback and cascade models](/explore/feedback-and-cascades/), and [tails and uncertainty](/explore/tails-and-uncertainty/).
