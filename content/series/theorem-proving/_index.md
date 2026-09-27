@@ -10,7 +10,7 @@ description = "A proof is a program and a theorem is a type. This series builds 
 [extra]
 complete = true
 header_image = "/images/photos/colossus-bletchley.webp"
-header_image_caption = "A Colossus codebreaking computer at Bletchley Park operated by Dorothy Du Boisson and Elsie Booker, 1944 or 1945. Photo: unknown photographer, The National Archives (UK), public domain, via Wikimedia Commons."
+header_image_caption = "A Colossus Mark 2 codebreaking computer at Bletchley Park, operated by two members of the Women’s Royal Naval Service, 1944 or 1945. Photo: unknown photographer, The National Archives (UK), public domain, via Wikimedia Commons."
 header_image_note = "Colossus tested logical hypotheses about German cipher settings mechanically, at speed. It is an early case of the idea behind this series: reasoning written down precisely enough for a machine to check it."
 header_image_alt = "Two women operating a large wartime electronic machine with racks of valves, switch panels, and a paper tape running over pulleys"
 +++

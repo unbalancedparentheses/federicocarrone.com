@@ -9,7 +9,7 @@ keywords=["concrete", "programming-languages", "ai", "compilers", "optimization"
 author = "Federico Carrone"
 pinned = false
 header_image = "/images/photos/tide-predicting-machine.webp"
-header_image_caption = "Tide Predicting Machine No. 2, used by the U.S. Coast and Geodetic Survey from 1910 to 1965, NOAA, Silver Spring, Maryland, 2016. Photo: Steven Fine, CC0, via Wikimedia Commons."
+header_image_caption = "Tide Predicting Machine No. 2, “Old Brass Brains,” built by the U.S. Coast and Geodetic Survey and used to predict tides from the 1910s until 1965, now kept by NOAA in Silver Spring, Maryland. Photo: Steven Fine, 2016, CC0, via Wikimedia Commons."
 header_image_note = "This brass machine answered one question exactly: turn the crank and it gave the height and time of every tide for a year. A compiler can be an oracle in the same way, a deterministic machine an agent can query and get the same answer every time."
 header_image_alt = "Rows of brass pulleys, gears and sliding frames on the copper-coloured side of a large mechanical analog computer, with a chain running across the wheels"
 +++
