@@ -78,6 +78,9 @@
       them) will not show a WebP. Pages use their header image, series use
       theirs, everything else the site card. -#}
   {%- set share_src = page.extra.header_image | default(value = section.extra.header_image | default(value = "")) -%}
+  {%- if not share_src and page.extra.thumbnail -%}
+    {%- set share_src = "/images/talks/" ~ page.extra.thumbnail -%}
+  {%- endif -%}
   {%- if share_src and not share_src is ending_with(".svg") -%}
     {%- set share_img = resize_image(path = "static" ~ share_src, width = 1200, height = 630, op = "fill", format = "jpg", quality = 82) -%}
     {%- set share_url = share_img.url -%}

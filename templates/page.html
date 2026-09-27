@@ -18,20 +18,34 @@
   {%- endif %}
 {%- endblock long_title %}
 
+{% block body_class %} has-hero{% endblock body_class %}
+
 {% block body %}
+  {%- if page is defined -%}{%- set item = page -%}{%- else -%}{%- set item = section -%}{%- endif -%}
+  {%- set parent_path = item.ancestors | last | default(value = "") -%}
   <article class="article" typeof="Article">
-    {% if page is defined -%}
-    <header>
-      <h1 property="name">{{ page.title | markdown(inline = true) | safe }}</h1>
+    <header class="page-hero full-width no-image">
+      <div class="page-hero-body">
+        {%- if parent_path and parent_path != "_index.md" %}
+        {%- set parent = get_section(path = parent_path) %}
+        <a class="eyebrow" href="{{ parent.permalink | safe }}">{{ parent.title }}</a>
+        {%- endif %}
+        <h1 property="name">{{ item.title | markdown(inline = true) | safe }}</h1>
+        {%- if item.description %}
+        <p class="page-hero-dek">{{ item.description }}</p>
+        {%- endif %}
+      </div>
     </header>
-    {{ article::table_of_content(page = page) }}
-    {{ page.content | safe }}
-    {%- elif section is defined -%}
-    <header>
-      <h1 property="name">{{ section.title | markdown(inline = true) | safe }}</h1>
-    </header>
-    {{ article::table_of_content(page = section) }}
-    {{ section.content | safe }}
-    {%- endif %}
+
+    <div class="reading paper">
+      {% if item.toc and item.toc | length > 2 -%}
+      <aside class="reading-rail">
+        {{ article::table_of_content(page = item) }}
+      </aside>
+      {%- endif %}
+      <div class="prose">
+        {{ item.content | safe }}
+      </div>
+    </div>
   </article>
 {% endblock body %}
