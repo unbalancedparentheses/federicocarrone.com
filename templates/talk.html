@@ -8,6 +8,8 @@
   {{ page.title }} — federicocarrone.com
 {%- endblock long_title %}
 
+{% block body_class %} has-hero{% endblock body_class %}
+
 {% block body %}
 {% if page.extra.youtube_id %}
 <script type="application/ld+json">
@@ -39,21 +41,27 @@
 </script>
 {% endif %}
 
-<article class="talk">
-  <header>
-    <h1>{{ page.title }}</h1>
-    <div class="metadata">
-      <time datetime="{{ page.date }}">{{ page.date | date(format = "%B %d, %Y") }}</time>
-      {% if page.extra.event %}
-      <span>{{ page.extra.event }}</span>
-      {% endif %}
+<article class="article talk">
+  <header class="page-hero full-width no-image">
+    <div class="page-hero-body">
+      <a class="eyebrow" href="/talks/">Talk</a>
+      <h1>{{ page.title }}</h1>
+      {% if page.description %}<p class="page-hero-dek">{{ page.description }}</p>{% endif %}
+      <div class="page-hero-meta">
+        <time datetime="{{ page.date }}">{{ page.date | date(format = "%B %-d, %Y") }}</time>
+        {% if page.extra.event %}<span>{{ page.extra.event }}</span>{% endif %}
+      </div>
     </div>
   </header>
 
-  {{ page.content | safe }}
+  <div class="reading paper">
+    <div class="prose">
+      {{ page.content | safe }}
 
-  <nav class="talk-nav">
-    <a href="/talks">← Back to Talks</a>
-  </nav>
+      <div class="end-matter">
+        <p><a href="/talks/">All talks</a></p>
+      </div>
+    </div>
+  </div>
 </article>
 {% endblock body %}

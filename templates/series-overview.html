@@ -58,6 +58,8 @@
   <section typeof="CreativeWorkSeries" class="full-width content-grid">
     {{ article::hero(item = section, eyebrow = "Series", eyebrow_url = "/series/", show_meta = false) }}
 
+    <div class="reading paper series-reading full-width">
+      <div class="prose">
     {#
       The shape of the series up front: how many episodes exist, how long the
       whole argument runs, and whether it is finished.
@@ -73,7 +75,7 @@
       {%- set_global series_reading_time = series_reading_time + page.reading_time -%}
     {%- endfor -%}
 
-    <div class="series-summary series-shape" style="margin-block-start: 3rem">
+    <div class="series-summary series-shape">
       <span class="series-dots" aria-hidden="true">
         {%- for page in listed_episodes -%}<span class="series-dot"></span>{%- endfor -%}
         {%- if not section.extra.complete -%}<span class="series-dot series-dot--open"></span>{%- endif -%}
@@ -157,6 +159,9 @@
     {% if not section.extra.complete %}
     <p class="series-status">This series is in progress. More episodes are coming.</p>
     {% endif %}
+
+      </div>
+    </div>
 
     {# Cross-link other series #}
     {% set all_series = get_section(path = "series/_index.md") %}

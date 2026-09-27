@@ -74,9 +74,21 @@
   {%- else %}
   <meta property="og:url" content="https://federicocarrone.com" />
   {%- endif %}
-  {%- if page.extra.header_image %}
-  <meta property="og:image" content="https://federicocarrone.com{{ page.extra.header_image | safe }}" />
-  <meta property="og:image:alt" content="{{ page.extra.header_image_alt | default(value=page.title) }}" />
+  {#- Link previews get a 1200x630 JPEG: several platforms (LinkedIn among
+      them) will not show a WebP. Pages use their header image, series use
+      theirs, everything else the site card. -#}
+  {%- set share_src = page.extra.header_image | default(value = section.extra.header_image | default(value = "")) -%}
+  {%- if share_src and not share_src is ending_with(".svg") -%}
+    {%- set share_img = resize_image(path = "static" ~ share_src, width = 1200, height = 630, op = "fill", format = "jpg", quality = 82) -%}
+    {%- set share_url = share_img.url -%}
+  {%- else -%}
+    {%- set share_url = "" -%}
+  {%- endif %}
+  {%- if share_url %}
+  <meta property="og:image" content="{{ share_url | safe }}" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="{{ page.extra.header_image_alt | default(value = section.extra.header_image_alt | default(value = page.title | default(value = section.title))) }}" />
   {%- elif page.extra.thumbnail %}
   <meta property="og:image" content="https://federicocarrone.com/images/talks/{{ page.extra.thumbnail }}" />
   <meta property="og:image:alt" content="{{ page.title | default(value='Federico Carrone') }}" />
@@ -93,8 +105,8 @@
   {%- else %}
   <meta name="twitter:description" content="Federico Carrone. Building Ethereum infrastructure, programming languages, and formally verified systems. Writing on what compounds over time." />
   {%- endif %}
-  {%- if page.extra.header_image %}
-  <meta name="twitter:image" content="https://federicocarrone.com{{ page.extra.header_image | safe }}" />
+  {%- if share_url %}
+  <meta name="twitter:image" content="{{ share_url | safe }}" />
   {%- elif page.extra.thumbnail %}
   <meta name="twitter:image" content="https://federicocarrone.com/images/talks/{{ page.extra.thumbnail }}" />
   {%- else %}
@@ -188,8 +200,8 @@
     {%- endif %}
     "inLanguage": "en",
     "datePublished": "{{ page.date | date(format="%Y-%m-%d") }}"{% if page.updated %},
-    "dateModified": "{{ page.updated | date(format="%Y-%m-%d") }}"{% endif %}{% if page.extra.header_image %},
-    "image": "https://federicocarrone.com{{ page.extra.header_image | safe }}"{% elif page.extra.thumbnail %},
+    "dateModified": "{{ page.updated | date(format="%Y-%m-%d") }}"{% endif %}{% if share_url %},
+    "image": "{{ share_url | safe }}"{% elif page.extra.thumbnail %},
     "image": "https://federicocarrone.com/images/talks/{{ page.extra.thumbnail }}"{% else %},
     "image": "https://federicocarrone.com/images/twitter-card.png"{% endif %}{% if page.description %},
     "description": "{{ page.description | safe }}"{% endif %}{% if page.taxonomies.keywords %},

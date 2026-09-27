@@ -12,16 +12,6 @@
 
 {% block body %}
   {%- set display_term = config.extra.keyword_display | get(key=term.name, default=term.name) -%}
-  <nav class="breadcrumbs" aria-label="Breadcrumb">
-    <ol>
-      <li><a href="/">Home</a></li>
-      <li><a href="{{ get_url(path = "/keywords") }}">Topics</a></li>
-      <li aria-current="page">{{ display_term }}</li>
-    </ol>
-  </nav>
-
-  <h1>{{ display_term }}</h1>
-
   {%- set_global tagged = [] -%}
   {%- for page in term.pages -%}
     {%- if not page.extra.unlisted -%}
@@ -29,20 +19,28 @@
     {%- endif -%}
   {%- endfor -%}
 
-  <p class="archive-intro">{{ tagged | length }} piece{% if tagged | length != 1 %}s{% endif %} on this topic.
-  <a href="{{ get_url(path = "/keywords") }}">All topics</a>.</p>
+  <section class="full-width content-grid">
+    <header class="listing-head">
+      <div>
+        <a class="eyebrow" href="{{ get_url(path = "/keywords") }}">Topic</a>
+        <h1>{{ display_term }}</h1>
+        <p>{{ tagged | length }} piece{% if tagged | length != 1 %}s{% endif %} on this topic. <a href="{{ get_url(path = "/keywords") }}">All topics</a></p>
+      </div>
+    </header>
 
-  {# A topic page is an archive slice, so it uses the same rows as the listings. #}
-  <ol class="archive">
-  {% for page in tagged %}
-    {%- if page.path is starting_with("/articles/") -%}
-      {%- set label = "" -%}
-    {%- else -%}
-      {%- set series_path = page.ancestors | last -%}
-      {%- set series_sec = get_section(path = series_path) -%}
-      {%- set label = "Series · " ~ series_sec.title -%}
-    {%- endif -%}
-    {{ article::archive_row(page = page, series_label = label) }}
-  {% endfor %}
-  </ol>
+    {# A topic page is an archive slice, so it uses the same cards as the listings. #}
+    <div class="year-group year-group--flat">
+      <ul class="card-grid">
+      {% for page in tagged %}
+        {%- if page.path is starting_with("/articles/") -%}
+          {%- set label = "Essay" -%}
+        {%- else -%}
+          {%- set series_sec = get_section(path = page.ancestors | last) -%}
+          {%- set label = series_sec.title -%}
+        {%- endif -%}
+        <li>{{ article::card(page = page, label = label) }}</li>
+      {% endfor %}
+      </ul>
+    </div>
+  </section>
 {% endblock %}

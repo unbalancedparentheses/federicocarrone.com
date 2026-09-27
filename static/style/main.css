@@ -5247,9 +5247,12 @@ main > :is(.search-page, .keywords-page) {
 /* Jump links as a row of quiet buttons. */
 .reading-nav {
   display: flex;
+  flex-direction: row;
   flex-wrap: wrap;
+  justify-content: flex-start;
   align-items: center;
   gap: 0.5rem;
+  text-align: left;
   margin-block: 1.5rem 0.5rem;
   padding: 0;
   border: 0;
@@ -5495,4 +5498,45 @@ main > .archive-intro {
   background: var(--color-lighter);
   color: var(--color-dark);
   font-family: var(--font-ui);
+}
+
+.reading-nav .reading-nav-sub {
+  padding-inline-start: 0.85rem;
+  font-size: 0.875rem;
+  color: var(--color-muted);
+}
+
+.listing-head--flush {
+  margin-inline: 0;
+}
+
+.year-group--flat {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+/* Series overview: the introduction and episode list sit on paper like
+   every other long read; the display face stays on episode titles. */
+.series-reading .prose {
+  .series-summary {
+    margin: 0 0 2rem;
+    font-family: var(--font-ui);
+    font-size: 0.9rem;
+    color: var(--color-light-darker);
+  }
+
+  .episode-row h3 {
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: 1.35em;
+    line-height: 1.15;
+  }
+
+  .episode-row h3 a {
+    color: var(--color-dark);
+  }
+
+  .episode-row p, .episode-row [property="description"] p {
+    font-size: 0.9em;
+    color: var(--color-muted);
+  }
 }
