@@ -349,6 +349,7 @@ POSTERS = {
     "music/in-rainbows.jpg": "https://coverartarchive.org/release/3b408cb5-7d51-4188-b07c-fabcf308cda3/front-500",
     "music/the-dark-side-of-the-moon.jpg": "https://coverartarchive.org/release/ac496d60-9b3a-497c-b650-1810f0b730bf/front-500",
     "music/wish-you-were-here.jpg": "https://coverartarchive.org/release/16aa82e4-061b-4c9c-8540-105e8398909d/front-500",
+    "music/statues.jpg": "https://coverartarchive.org/release-group/7088bb38-bf23-30bc-843b-9d7bd5e8ce2c/front-500",
 
     # ================================================================
     # BACKLOG — Books (Open Library)
