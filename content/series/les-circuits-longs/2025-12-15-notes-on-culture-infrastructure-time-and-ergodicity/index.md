@@ -9,9 +9,10 @@ keywords=["ergodic", "culture", "infrastructure", "philosophy"]
 [extra]
 author = "Federico Carrone"
 pinned = true
-header_image = "/images/paintings/course-of-empire-desolation.webp"
-header_image_caption = "<em>The Course of Empire: Desolation</em>, Thomas Cole, 1836"
-header_image_alt = "Ruins of a once-great civilization overgrown with vegetation under a calm moonlit sky"
+header_image = "/images/photos/ise-naiku-rebuilding-1953.webp"
+header_image_caption = "Aerial view of the Inner Shrine at Ise, Japan, 26 August 1953, with the newly built shrine (top) beside the old one (bottom) during the 59th rebuilding. Photo: Teruo Honda, Asahi Shimbun, public domain, via Wikimedia Commons."
+header_image_note = "Ise is torn down and rebuilt on the neighbouring plot every twenty years and has been for about thirteen centuries. The building is new, the craft that makes it is old, and permanence lives in the repetition."
+header_image_alt = "A black and white aerial photograph of two walled rectangular compounds of wooden shrine buildings side by side in a dense forest"
 +++
 
 Some systems improve the longer you stay with them. Repetition sharpens execution, experience carries forward, and judgment builds on itself.

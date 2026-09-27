@@ -9,9 +9,10 @@ keywords=["Daníelsson", "endogenous risk", "VaR", "systemic risk", "risk models
 author = "Federico Carrone"
 pinned = false
 math = false
-header_image = "/images/photos/el-ejido-greenhouses.webp"
-header_image_caption = "The greenhouses of El Ejido, Almería, Spain. Photo: kallerna, CC BY-SA 4.0, via Wikimedia Commons."
-header_image_alt = "An aerial view of endless white greenhouses covering the land to the horizon, a vast uniform agricultural monoculture"
+header_image = "/images/photos/amsterdam-exchange-1987.webp"
+header_image_caption = "The trading floor of the Amsterdam Stock Exchange after the crash, 21 October 1987. Photo: Bart Molendijk / Anefo, Nationaal Archief, CC0, via Wikimedia Commons."
+header_image_note = "Two days earlier, portfolio insurance, a risk model many large funds ran at once, told them all to sell into the same falling market, and the crash spread from New York to every exchange. When everyone trusts the same number, the model itself synchronises the selling."
+header_image_alt = "Black-and-white view from a balcony over a vaulted exchange hall: a bronze statue of Mercury in the foreground, a large quotation board on the far wall, and scattered traders on the patterned floor below"
 +++
 
 The last essay ended with Taleb's objection. The tail is where the risk is, and the tail is exactly the part of the distribution the data refuses to pin down. If you cannot know the probability of ruin, stop pretending you can. Change your exposure instead.

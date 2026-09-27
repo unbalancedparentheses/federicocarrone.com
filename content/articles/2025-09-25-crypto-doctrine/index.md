@@ -8,9 +8,10 @@ keywords=["crypto", "ethereum", "coordination", "culture"]
 [extra]
 author = "Federico Carrone"
 pinned = false
-header_image = "/images/paintings/tower-of-babel.webp"
-header_image_caption = "<em>The Tower of Babel</em>, Pieter Bruegel the Elder, 1563"
-header_image_alt = "A massive tower under construction rising toward the sky, surrounded by a sprawling landscape"
+header_image = "/images/photos/berlin-bank-inflation-1923.webp"
+header_image_caption = "<em>In a Berlin Bank</em>: a clerk among walls of banknote bundles during the German hyperinflation, 1923. Photo: Bain News Service, public domain, via Wikimedia Commons (Library of Congress)."
+header_image_note = "When a currency collapses, money becomes paper stacked to the ceiling and trust in the institution behind it goes with it. Crypto found its first real users in places where that experience is ordinary."
+header_image_alt = "A man in a suit reaches up to a floor-to-ceiling wall of stacked banknote bundles in a bank vault lit by a single hanging lamp"
 +++
 
 # Crypto and the accelerated and chaotic 21st Century

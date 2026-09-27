@@ -8,9 +8,11 @@ keywords=["ethereum", "economy", "crypto"]
 [extra]
 authors = ["Federico Carrone", "Roberto Catalan"]
 pinned = true
-header_image = "/images/paintings/robert-grande-galerie-ruins.webp"
-header_image_caption = "<em>Imaginary View of the Grande Galerie of the Louvre in Ruins</em>, Hubert Robert, 1796. Musée du Louvre (public domain)."
-header_image_alt = "The vaulted Louvre gallery imagined as a roofless ruin overgrown with weeds and broken sculpture"
+header_image = "/images/photos/land-office-line-1893.webp"
+header_image_caption = "Settlers lined up at the U.S. Land Office in Perry, Oklahoma Territory, waiting to file their claims, 23 September 1893. National Archives and Records Administration (public domain), via Wikimedia Commons."
+header_image_note = "Days after the Cherokee Strip land run, thousands had staked a plot, but a claim only became property once a public office recorded it. The internet built the land rush for information without building the land office, and this essay argues Ethereum is an attempt at that missing registry."
+header_image_position = "center 35%"
+header_image_alt = "A dense crowd of men in hats standing in the street outside a wooden clapboard land office, a sign for contesting lawyers on a building behind them, a handwritten caption across the bottom of the print"
 +++
 
 **By Federico Carrone and Roberto Catalan**  

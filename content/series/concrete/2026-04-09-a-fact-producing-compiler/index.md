@@ -8,9 +8,10 @@ keywords=["concrete", "compilers", "ai", "llm", "formal-verification", "programm
 [extra]
 author = "Federico Carrone"
 pinned = false
-header_image = "/images/paintings/philosopher-orrery.webp"
-header_image_caption = "<em>A Philosopher Lecturing on the Orrery</em>, Joseph Wright of Derby, c. 1766. Derby Museum and Art Gallery (public domain)."
-header_image_alt = "Figures lean in around a brass orrery lit from within, studying the clockwork model of the planets"
+header_image = "/images/photos/naca-manometer-board.webp"
+header_image_caption = "Computers reading the manometer board of the 16-foot wind tunnel, NACA Ames Aeronautical Laboratory, California, January 1943. Photo: NACA, public domain, via Wikimedia Commons."
+header_image_note = "The tunnel turned airflow into a row of labelled columns, test 25, run 31, that anyone could read and write down. A fact-producing compiler does the same for code, putting what a program relies on where reviewers, CI and agents can read it."
+header_image_alt = "Two women sit before a wall of vertical glass manometer tubes labelled with the test and run number; one points to a column with a pencil while the other records readings on a clipboard"
 +++
 
 > Series note: this article is part of the Concrete series and responds to Dmitri Sotnikov's [Giving LLMs a Formal Reasoning Engine for Code Analysis](https://yogthos.net/posts/2026-04-08-neurosymbolic-mcp.html).

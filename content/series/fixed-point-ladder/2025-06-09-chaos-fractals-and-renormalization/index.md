@@ -11,9 +11,10 @@ keywords = ["chaos", "fractals", "Feigenbaum", "renormalization", "Hutchinson op
 author = "Federico Carrone"
 pinned = false
 math = true
-header_image = "/images/photos/lena-river-delta.webp"
-header_image_caption = "The Lena River delta branching into the Laptev Sea, seen from Landsat 7, 2000. Photo: NASA / USGS EROS Data Center, public domain, via Wikimedia Commons."
-header_image_alt = "A satellite view of a river delta splitting into ever-smaller self-similar channels across a frozen plain"
+header_image = "/images/photos/lena-delta-landsat-2000.webp"
+header_image_caption = "The Lena River delta on the Laptev Sea, Siberia, in a false-colour Landsat 7 image, 27 February 2000. Photo: NASA / USGS EROS Data Center, public domain, via Wikimedia Commons."
+header_image_note = "The delta is one branching rule applied at every scale: channels split into smaller channels that split again. It is the kind of object the essay describes as the fixed point of a contraction on sets."
+header_image_alt = "A satellite view in false colour of a river fanning out into a tree of purple channels that divide again and again across green and ochre tundra dotted with dark lakes, ending at a deep blue sea"
 +++
 
 The [previous essay](@/series/fixed-point-ladder/2025-06-08-fixed-points-and-attractors/index.md) built the local picture. Repeated rules can converge to fixed points, and fixed points can organize nearby trajectories into attractors. But the real subject of this series is not only convergence. It is what happens when convergence starts to fail.

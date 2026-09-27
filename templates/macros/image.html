@@ -1,0 +1,51 @@
+{#
+  Responsive image.
+
+  Nothing on the site used srcset, so a phone downloaded the same 1600px
+  painting a desktop did. This emits WebP variants at build time via Zola's
+  resize_image and leaves the original as the src fallback.
+
+  Arguments:
+    path     absolute site path, e.g. "/images/paintings/x.webp"
+    alt      alt text (pass "" for decorative images)
+    class    optional class attribute
+    sizes    CSS `sizes` value describing the rendered width
+    widths   ascending list of candidate widths
+    eager    true for the LCP image, which must not be lazy-loaded
+    style    optional inline style (used for per-article crop overrides)
+
+  Widths are skipped when they exceed the source, so we never upscale. Because
+  `widths` ascends, the skipped ones are always a suffix of the list, which is
+  why a separator *before* each entry is safe and needs no accumulator: a
+  trailing comma is impossible.
+
+  Variants keep the source format (`op = "auto"`) rather than forcing WebP.
+  Forcing it fails the whole build on a grayscale JPEG, which Zola's encoder
+  cannot write to WebP, and one such file already exists in static/images. The
+  photographs are WebP already and their variants stay WebP (a JPEG variant of
+  a 2400px hero is roughly 70% heavier); posters stay JPEG and win on pixel
+  count alone. To force WebP everywhere, every JPEG source has to be RGB first.
+#}
+{% macro img(path, alt, class, sizes, widths, eager, style) %}
+{%- if path is ending_with(".svg") -%}
+{#- Vectors are already resolution independent, and resize_image cannot read
+    them at all. The Sources page mixes SVG and raster logos. -#}
+<img src="{{ path }}"
+  {%- if class %} class="{{ class }}"{% endif %}
+  alt="{{ alt }}"
+  {%- if style %} style="{{ style }}"{% endif %}
+  {%- if eager %} fetchpriority="high"{% else %} loading="lazy"{% endif %} decoding="async" />
+{%- else -%}
+{%- set meta = get_image_metadata(path = "static" ~ path) -%}
+{#- WebP sources stay WebP; everything else keeps its own format (see above). -#}
+{%- if path is ending_with(".webp") -%}{%- set fmt = "webp" -%}{%- else -%}{%- set fmt = "auto" -%}{%- endif -%}
+<img src="{{ path }}"
+  {%- if class %} class="{{ class }}"{% endif %}
+  srcset="{% for w in widths %}{% if w <= meta.width %}{% if not loop.first %}, {% endif %}{% set variant = resize_image(path = "static" ~ path, width = w, op = "fit_width", format = fmt, quality = 78) %}{{ variant.url | safe }} {{ w }}w{% endif %}{% endfor %}"
+  sizes="{{ sizes }}"
+  width="{{ meta.width }}" height="{{ meta.height }}"
+  alt="{{ alt }}"
+  {%- if style %} style="{{ style }}"{% endif %}
+  {%- if eager %} fetchpriority="high"{% else %} loading="lazy"{% endif %} decoding="async" />
+{%- endif -%}
+{% endmacro img %}

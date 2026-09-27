@@ -9,9 +9,10 @@ keywords=["fat tails", "crash detection", "LPPLS", "extreme value theory", "DFA"
 author = "Federico Carrone"
 pinned = false
 math = true
-header_image = "/images/paintings/friedrich-sea-of-ice.webp"
-header_image_caption = "<em>The Sea of Ice</em>, Caspar David Friedrich, 1823-1824. Hamburger Kunsthalle, Hamburg (public domain)."
-header_image_alt = "Towering shards of polar ice crush a wooden ship in a desolate frozen sea"
+header_image = "/images/photos/photoelastic-stress-fringes.webp"
+header_image_caption = "Isochromatic fringes around a steel platelet set in epoxy resin, seen under polarised light, Laboratory for Physical Modeling of Structures and Photoelasticity, University of Trento. Photo: SSMG-ITALY, CC BY-SA 3.0, via Wikimedia Commons."
+header_image_note = "Photoelasticity makes invisible stress visible, and the coloured fringes crowd together at the tips where a crack would start. Crash detection tries to do the same for markets: find the build-up while there is still time to act on it."
+header_image_alt = "Concentric rainbow-coloured bands of red, violet, blue and yellow bunching around the two ends of a thin horizontal white line on a teal and olive field, with a dark ring pattern at its centre"
 +++
 
 [Financial markets don't follow normal distributions](@/series/leptokurtic/2026-02-12-twenty-centuries-of-financial-data/index.md). That is a claim about frequency, not just theory: it tells you how often catastrophic events happen. Under a naive Gaussian model, a crisis on the scale of 2008 lands so deep in the tails that standard risk models treat it as effectively impossible. It happened on a Tuesday.

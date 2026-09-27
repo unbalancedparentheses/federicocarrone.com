@@ -9,9 +9,10 @@ keywords=["theorem proving", "julia", "lean", "curry-howard", "type systems", "f
 [extra]
 author = "Federico Carrone"
 pinned = false
-header_image = "/images/paintings/panini-pantheon.webp"
-header_image_caption = "<em>Interior of the Pantheon, Rome</em>, Giovanni Paolo Panini, c. 1734. National Gallery of Art, Washington (public domain)."
-header_image_alt = "Sunlight pours through the oculus of the Pantheon onto the coffered dome and marble floor"
+header_image = "/images/photos/pascaline-1642.webp"
+header_image_caption = "A Pascaline, the calculating machine Blaise Pascal built and signed in 1642, Musée des Arts et Métiers, Paris. Photo: David Monniaux, CC BY-SA 3.0, via Wikimedia Commons."
+header_image_note = "The Pascaline adds by turning a wheel one step at a time and carrying to the next wheel, arithmetic built from the successor. The mini-Lean does the same with types, getting 1 + 1 = 2 out of a few rules."
+header_image_alt = "A brass box with a row of six spoked dials along its front and small result windows along the top edge"
 +++
 
 This article is based on Guillermo Angeris's talk ["Programming a (mini-)Lean in Julia's type system"](https://youtu.be/Bp3kP6mJNqs).

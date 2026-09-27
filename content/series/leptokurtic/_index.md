@@ -9,6 +9,10 @@ insert_anchor_links = "left"
 description = "Financial returns have fat tails. Crashes that Gaussian models call impossible happen regularly. This series assembles twenty centuries of financial data, builds a crash-detection toolkit from 17 methods, tests tail hedging with real options data, and then explains the geometric logic tying the whole picture together."
 [extra]
 complete = false
+header_image = "/images/photos/rogue-wave-biscay.webp"
+header_image_caption = "A merchant ship labouring in heavy seas as a huge wave looms ahead, Bay of Biscay, c. 1940. Photo: NOAA, public domain, via Wikimedia Commons."
+header_image_note = "For decades, ocean models built on the normal distribution said waves this size almost never happen, and sailors kept meeting them. Fat tails in finance are the same story: the extreme event is rarer than the ordinary one but far more common than the bell curve allows."
+header_image_alt = "A black-and-white photograph taken from the deck of a tanker as a towering dark wall of water rises across the horizon ahead of its bow"
 +++
 
 Black Monday should not have happened. Under the Gaussian model finance was built on, a twenty-something-sigma day is closer to never than to once-per-universe. It happened anyway. So did 2008, the 2010 flash crash, March 2020, and a long catalogue of others the textbook curve insists do not exist.

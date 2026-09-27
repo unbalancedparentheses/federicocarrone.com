@@ -8,9 +8,10 @@ keywords = ["ai", "legibility", "tacit knowledge", "philosophy", "culture"]
 [extra]
 author = "Federico Carrone"
 pinned = false
-header_image = "/images/photos/center-pivot-irrigation.webp"
-header_image_caption = "Center pivot irrigation rings carved into the desert. U.S. Geological Survey, 2009 (public domain)."
-header_image_alt = "Aerial view of perfectly circular green crop fields produced by center pivot irrigation cut into a brown arid landscape"
+header_image = "/images/photos/harz-dead-spruce.webp"
+header_image_caption = "Dead Norway spruce on the Brocken, Harz, Germany, 2020, after drought and bark beetle outbreaks swept through even-aged plantations. Photo: Hajotthu, CC BY 3.0, via Wikimedia Commons."
+header_image_note = "Germany's spruce monocultures are the heirs of the scientific forestry Scott describes. Planted in uniform rows for measurable yield, whole stands like this one died together when conditions changed."
+header_image_alt = "A hillside of tall grey dead spruce trees standing in dense uniform ranks, with fallen trunks and dry branches in the foreground"
 +++
 
 In the 18th century, German foresters invented scientific forestry. They looked at a messy, diverse forest and saw inefficiency. Old trees, young trees, deadwood, underbrush, species with no commercial value. They cleared it all and planted Norway spruce in straight rows, evenly spaced, same age, same species. The forest became legible. You could measure it, manage it, predict its yield with precision.

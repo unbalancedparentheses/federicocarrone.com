@@ -1,3 +1,5 @@
+{% import "macros/media.html" as media %}
+
 {% extends "base.html" %}
 
 {% block title -%}
@@ -36,18 +38,20 @@
   {% for group in rec.sections %}
     {% if group.bucket is not defined or group.bucket != "watched" %}
       <h3 id="{{ group.title | slugify }}">{{ group.title }}</h3>
+      {%- set group_slug = group.title | slugify -%}
       <div class="screens-gallery">
         {% for item in group.items %}
-          <div class="screens-item" id="item-{{ group.title | slugify }}-{{ item.title | slugify }}">
-            {% if item.legacy_bucket_slug is defined %}
-              <span id="item-{{ item.legacy_bucket_slug }}-{{ item.title | slugify }}" aria-hidden="true"></span>
-            {% endif %}
-            <a href="{{ item.url }}"><img src="{{ item.image }}" alt="{{ item.alt }}" loading="lazy" decoding="async"></a>
-            <a href="{{ item.url }}">{{ item.title }}</a>
-            <span class="rating">{{ group.rating_source | default(value="IMDb") }} {{ item.rating }}</span>
-            {% if item.label is defined %}<span class="screens-label">{{ item.label }}</span>{% endif %}
-            {% if item.description %}<p class="screens-description">{{ item.description }}</p>{% endif %}
-          </div>
+          {%- set item_slug = item.title | slugify -%}
+          {%- set aliases = [] -%}
+          {%- if item.legacy_bucket_slug is defined -%}
+            {%- set aliases = ["item-" ~ item.legacy_bucket_slug ~ "-" ~ item_slug] -%}
+          {%- endif -%}
+          {{ media::screens_item(
+            item = item,
+            rating_source = group.rating_source | default(value = "IMDb"),
+            id = "item-" ~ group_slug ~ "-" ~ item_slug,
+            aliases = aliases
+          ) }}
         {% endfor %}
       </div>
     {% endif %}
@@ -59,16 +63,17 @@
       <h3 id="watched-{{ group.title | slugify }}">{{ group.title }}</h3>
       <div class="screens-gallery">
         {% for item in group.items %}
-          <div class="screens-item" id="item-watched-{{ item.title | slugify }}">
-            {% if item.legacy_group_slug is defined %}
-              <span id="item-{{ item.legacy_group_slug }}-{{ item.title | slugify }}" aria-hidden="true"></span>
-            {% endif %}
-            <a href="{{ item.url }}"><img src="{{ item.image }}" alt="{{ item.alt }}" loading="lazy" decoding="async"></a>
-            <a href="{{ item.url }}">{{ item.title }}</a>
-            <span class="rating">{{ group.rating_source | default(value="IMDb") }} {{ item.rating }}</span>
-            {% if item.label is defined %}<span class="screens-label">{{ item.label }}</span>{% endif %}
-            {% if item.description %}<p class="screens-description">{{ item.description }}</p>{% endif %}
-          </div>
+          {%- set item_slug = item.title | slugify -%}
+          {%- set aliases = [] -%}
+          {%- if item.legacy_group_slug is defined -%}
+            {%- set aliases = ["item-" ~ item.legacy_group_slug ~ "-" ~ item_slug] -%}
+          {%- endif -%}
+          {{ media::screens_item(
+            item = item,
+            rating_source = group.rating_source | default(value = "IMDb"),
+            id = "item-watched-" ~ item_slug,
+            aliases = aliases
+          ) }}
         {% endfor %}
       </div>
     {% endif %}

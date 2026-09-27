@@ -9,9 +9,11 @@ keywords=["curry-howard", "type theory", "theorem proving", "logic", "formal ver
 [extra]
 author = "Federico Carrone"
 pinned = false
-header_image = "/images/paintings/knight-death-and-the-devil.webp"
-header_image_caption = "<em>Knight, Death and the Devil</em>, Albrecht Dürer, 1513. National Gallery of Art, Washington (public domain)."
-header_image_alt = "An armored knight on horseback rides steadfastly through a narrow pass, flanked by figures of Death and the Devil"
+header_image = "/images/photos/rosetta-stone.webp"
+header_image_uncropped = true
+header_image_caption = "The Rosetta Stone, 196 BC, British Museum, London. Photo: Hans Hillewaert, CC BY-SA 4.0, via Wikimedia Commons."
+header_image_note = "The same decree is carved in three scripts, and reading one let scholars read another. Curry-Howard is a correspondence of the same kind: logic and programming turn out to be two scripts for one text."
+header_image_alt = "A dark grey granodiorite slab with a broken top edge, its face covered in three bands of inscriptions in hieroglyphic, Demotic and Greek scripts"
 +++
 
 In the 1930s, Haskell Curry noticed something strange. He was working on combinatory logic, a system for manipulating abstract functions, and he realized that the rules governing his combinators looked identical to the rules of a logical system called intuitionistic propositional logic. It was as if he'd found two different maps of the same territory.

@@ -1,3 +1,4 @@
+{% import "macros/image.html" as image %}
 {% import "macros/article.html" as article %}
 {% import "macros/series.html" as series %}
 
@@ -10,6 +11,8 @@
 {% block long_title -%}
   {{ section.title }}
 {%- endblock long_title %}
+
+{% block body_class %} has-hero{% endblock body_class %}
 
 {% block body %}
   <script type="application/ld+json">
@@ -52,8 +55,35 @@
   }
   </script>
 
-  <section typeof="CreativeWorkSeries">
-    <h1 property="name">{{ section.title }}</h1>
+  <section typeof="CreativeWorkSeries" class="full-width content-grid">
+    {{ article::hero(item = section, eyebrow = "Series", eyebrow_url = "/series/", show_meta = false) }}
+
+    {#
+      The shape of the series up front: how many episodes exist, how long the
+      whole argument runs, and whether it is finished.
+    #}
+    {%- set_global listed_episodes = [] -%}
+    {%- for page in section.pages -%}
+      {%- if not page.extra.unlisted -%}
+        {%- set_global listed_episodes = listed_episodes | concat(with = [page]) -%}
+      {%- endif -%}
+    {%- endfor -%}
+    {%- set_global series_reading_time = 0 -%}
+    {%- for page in listed_episodes -%}
+      {%- set_global series_reading_time = series_reading_time + page.reading_time -%}
+    {%- endfor -%}
+
+    <div class="series-summary series-shape" style="margin-block-start: 3rem">
+      <span class="series-dots" aria-hidden="true">
+        {%- for page in listed_episodes -%}<span class="series-dot"></span>{%- endfor -%}
+        {%- if not section.extra.complete -%}<span class="series-dot series-dot--open"></span>{%- endif -%}
+      </span>
+      <span>{{ listed_episodes | length }} episode{% if listed_episodes | length != 1 %}s{% endif %}</span>
+      <span>·</span>
+      <span>{{ series_reading_time }} min in total</span>
+      <span>·</span>
+      <span class="label">{% if section.extra.complete %}Complete{% else %}In progress{% endif %}</span>
+    </div>
 
     {{ section.content | safe }}
 
@@ -98,48 +128,49 @@
 
     <h2>Episodes</h2>
 
-    <div role="list">
+    <ol class="episode-list">
     {% for page in section.pages | reverse  %}
       {% if not page.extra.unlisted -%}
-      <div role="listitem" class="article-poster" property="hasPart" typeof="Article">
+      <li class="episode-row" property="hasPart" typeof="Article">
+        <span class="episode-num" aria-hidden="true">{{ loop.index }}</span>
         {% if page.extra.header_image %}
         <a href="{{ page.permalink | safe }}">
-          <img class="poster-thumb" src="{{ page.extra.header_image }}" alt="{{ page.title }}" loading="lazy" width="600" height="400" />
+          {{ image::img(path = page.extra.header_image, alt = page.title, class = "episode-thumb", sizes = "(max-width: 600px) 96px, 208px", widths = [240, 480], eager = false, style = "") }}
         </a>
+        {% else %}
+        <span></span>
         {% endif %}
-        <a href="{{ page.permalink | safe }}" class="h3" property="url">Episode&#160;{{ loop.index }} &#8211; <span property="name">{{ page.title | markdown(inline=true) | safe }}</span></a>
-        {{ article::metadata(page = page, full = false) }}
-        {% if page.description %}
-        <div property="description">
-        {{ page.description | markdown(inline = false) | safe }}
+        <div class="episode-body">
+          <h3><a href="{{ page.permalink | safe }}" property="url"><span class="visually-hidden">Episode {{ loop.index }}: </span><span property="name">{{ page.title | markdown(inline=true) | safe }}</span></a></h3>
+          {{ article::metadata(page = page, full = false) }}
+          {% if page.description %}
+          <div property="description">
+          {{ page.description | markdown(inline = false) | safe }}
+          </div>
+          {% endif %}
         </div>
-        {% endif %}
-      </div>
+      </li>
       {% endif -%}
     {% endfor %}
-    </div>
+    </ol>
 
-    {% if section.extra.complete -%}
-    <p>This series is complete!</p>
-    {%- else -%}
-    <p>This series is in progress, stay tuned!</p>
-    {%- endif %}
+    {% if not section.extra.complete %}
+    <p class="series-status">This series is in progress. More episodes are coming.</p>
+    {% endif %}
 
     {# Cross-link other series #}
     {% set all_series = get_section(path = "series/_index.md") %}
     {% if all_series.subsections | length > 1 %}
-    <nav class="related-articles" aria-label="Other series">
-      <h2>Other series</h2>
-      <div role="list">
+    <nav aria-label="Other series" class="other-series">
+      <div class="section-head"><h2>Other series</h2><a href="/series/">All series</a></div>
+      <ul class="tile-grid">
         {% for sub_path in all_series.subsections %}
           {% set other = get_section(path = sub_path) %}
           {% if other.title != section.title %}
-          <div role="listitem" class="series-poster">
-            {{- series::poster(section = other) -}}
-          </div>
+          {{ series::tile(section = other) }}
           {% endif %}
         {% endfor %}
-      </div>
+      </ul>
     </nav>
     {% endif %}
   </section>

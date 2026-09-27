@@ -11,9 +11,10 @@ keywords = ["number theory", "KAM", "Diophantine approximation", "continued frac
 author = "Federico Carrone"
 pinned = false
 math = true
-header_image = "/images/photos/saturn-cassini-rings.webp"
-header_image_caption = "Saturn and its rings, imaged by the Cassini orbiter in 2008. The dark Cassini Division is a band swept nearly empty by orbital resonance with the moon Mimas. NASA / JPL / Space Science Institute, public domain."
-header_image_alt = "Saturn against black space, its pale banded disc encircled by broad rings divided by a dark gap between the bright inner ring and the outer one"
+header_image = "/images/photos/antikythera-mechanism.webp"
+header_image_caption = "The main fragment of the Antikythera mechanism, a Greek astronomical gear computer of c. 150-100 BC, National Archaeological Museum, Athens, 2019. Photo: Zde, CC BY-SA 4.0, via Wikimedia Commons."
+header_image_note = "Its gear trains encode ratios such as 235 lunar months in 19 years, the rational approximations that make the calendars of the Sun and Moon come back into step. Recurrence becomes arithmetic, and the arithmetic is cut into bronze."
+header_image_alt = "A corroded green bronze fragment with a large four-spoked gear wheel and smaller gears embedded in it, mounted on a clear acrylic stand in a dimly lit museum case with other fragments at the edges"
 +++
 
 The [first three essays](@/series/fixed-point-ladder/2025-06-08-fixed-points-and-attractors/index.md) were about one engine: iteration. A rule is applied again and again, and invariant objects appear. Fixed points. Attractors. Invariant sets. Invariant measures. Scaling laws. None of those systems knew anything about themselves. The logistic map does not contain its own formula. It is a rule being turned, and we watched what the turning left behind.

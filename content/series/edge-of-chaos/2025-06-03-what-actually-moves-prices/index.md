@@ -9,9 +9,10 @@ keywords=["inelastic markets", "Gabaix", "Koijen", "Bouchaud", "price impact", "
 author = "Federico Carrone"
 pinned = false
 math = false
-header_image = "/images/photos/port-of-miami-aerial.webp"
-header_image_caption = "Aerial view of the Port of Miami container terminal. Photo: James R. Tourtellotte, U.S. Customs and Border Protection (public domain)."
-header_image_alt = "An aerial view of a container terminal: rows of stacked shipping containers, gantry cranes, and a cargo ship docked beside green harbour water"
+header_image = "/images/photos/chicago-board-of-trade-1949.webp"
+header_image_caption = "Traders in the pit of the Chicago Board of Trade, 1949. Photo: Stanley Kubrick for <em>Look</em> magazine, Library of Congress (public domain), via Wikimedia Commons."
+header_image_note = "Prices are made by people like these absorbing orders that someone has to fill. When the pool of willing counterparties is shallow, as Gabaix and Koijen find for the whole stock market, every dollar of flow moves the price by several."
+header_image_alt = "Black-and-white photo of men in shirts and ties standing on the stepped floor of a trading pit, some with arms raised signalling, others watching intently, one in the foreground with a hand over his mouth"
 +++
 
 The last essay put a number on reflexivity. A branching ratio near one says the market spends most of its time reacting to itself, with one trade setting off the next. That is already a hard blow to the tidy picture where prices mostly digest outside news.

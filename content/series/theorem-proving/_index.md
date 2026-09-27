@@ -9,6 +9,10 @@ insert_anchor_links = "left"
 description = "A proof is a program and a theorem is a type. This series builds that idea from Curry-Howard to a tiny Python prover, a mini-Lean in Julia, and real proofs in Lean 4."
 [extra]
 complete = true
+header_image = "/images/photos/colossus-bletchley.webp"
+header_image_caption = "A Colossus codebreaking computer at Bletchley Park operated by Dorothy Du Boisson and Elsie Booker, 1944 or 1945. Photo: unknown photographer, The National Archives (UK), public domain, via Wikimedia Commons."
+header_image_note = "Colossus tested logical hypotheses about German cipher settings mechanically, at speed. It is an early case of the idea behind this series: reasoning written down precisely enough for a machine to check it."
+header_image_alt = "Two women operating a large wartime electronic machine with racks of valves, switch panels, and a paper tape running over pulleys"
 +++
 
 A proof is a program. A theorem is a type. Once you see that you cannot unsee it, and a lot of what looks like two separate fields turns out to be one field photographed from two sides.

@@ -70,8 +70,12 @@ $ make check
 
 ## License
 
-Copyright to Federico Carrone, with a BSD-3-Clause, see the `LICENSE.md` file to
-learn more.
+The site's code (templates, stylesheets, scripts, build tooling) is BSD-3-Clause,
+Copyright Ivan Enderlin and Federico Carrone. See the `LICENSE` file.
+
+The written content is not covered by that licence, and the paintings and
+photographs used as header images carry their own licensing, credited in each
+article's caption.
 
 
 [federicocarrone.com]: https://federicocarrone.com

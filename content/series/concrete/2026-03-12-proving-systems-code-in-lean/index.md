@@ -8,9 +8,10 @@ keywords=["concrete", "lean", "formal verification", "systems programming", "pro
 [extra]
 author = "Federico Carrone"
 pinned = false
-header_image = "/images/paintings/portrait-of-luca-pacioli.webp"
-header_image_caption = "<em>Portrait of Luca Pacioli</em>, attributed to Jacopo de' Barbari, 1495. Museo e Real Bosco di Capodimonte, Naples (public domain)."
-header_image_alt = "The mathematician Luca Pacioli at a table of geometric instruments, demonstrating a theorem on a slate with a glass polyhedron suspended beside him"
+header_image = "/images/photos/gotthard-bridge-load-test.webp"
+header_image_caption = "Load test of the Chärstelenbach bridge near Amsteg on the Gotthard Railway, with five locomotives on the span, c. 1882. Photo: Florentin Joseph Charnaux, CC0, via Wikimedia Commons (SBB Historic)."
+header_image_note = "Before a railway bridge opened, engineers parked locomotives on it and measured the deflection against the calculation. A Lean proof is that same test run on the specification, and like the bridge it is only as good as the load you chose to put on it."
+header_image_alt = "Five steam locomotives stand in a row on an iron lattice railway bridge carried on tall stone piers over a misty Alpine gorge"
 +++
 
 > Series note: this is the proof-roadmap entry in the Concrete series.

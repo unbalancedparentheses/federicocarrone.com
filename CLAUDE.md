@@ -31,7 +31,8 @@ All `make` targets that need zola/lightningcss/python run through `nix develop` 
 - **Movies**: `content/movies/_index.md` — movie recommendations by genre (backlog is a separate page)
 - **Series**: `content/tv-series/_index.md` — TV series recommendations (URL is `/tv-series/` to avoid conflict with blog series; backlog is a separate page)
 - **Games**: `content/games/_index.md` — game recommendations, sorted by Metacritic rating (backlog is a separate page)
-- **Backlogs**: each medium's "want to watch/play/read" list lives on its own page at `content/<medium>/backlog/_index.md` (URL `/<medium>/backlog/`), for anime, movies, tv-series, games, and reading. Data stays in `data/<medium>-backlog.toml` (books use `data/book-backlog.toml`). Rendered by `templates/backlog.html` (the generic one: movies/tv-series/games/reading) or `templates/anime-backlog.html` (anime, which has Priority/Texture tiers and category subheadings). The recommendations page keeps an `id="backlog"` (or `id="want-to-read"`) callout linking to it so old `/<medium>/#backlog` deep links still resolve. The Library grid card for each of these media shows paired **Recommendations** / **Backlog** buttons (`.library-btn`). Music's backlog is effectively empty, so it stays a plain single card.
+- Movies, Series and Games all render through the generic **`templates/medium.html`**, configured from `[extra]` in each section's `_index.md` (`data`, `rating_source`, `group_headings`, `single_heading`, `backlog_url`, `backlog_label`, `backlog_blurb`). Add a new poster-grid medium by writing a data file and an `_index.md`, not a template. Anime keeps its own template for the Canon/Watched buckets, and Music, Reading, YouTube & Podcasts, and Sources keep theirs because their layouts genuinely differ.
+- **Backlogs**: each medium's "want to watch/play/read" list lives on its own page at `content/<medium>/backlog/_index.md` (URL `/<medium>/backlog/`), for anime, movies, tv-series, games, and reading. Data stays in `data/<medium>-backlog.toml` (books use `data/book-backlog.toml`). Rendered by `templates/backlog.html` (the generic one: movies/tv-series/games/reading) or `templates/anime-backlog.html` (anime, which has Priority/Texture tiers and category subheadings). The recommendations page keeps an `id="backlog"` (or `id="want-to-read"`) callout linking to it so old `/<medium>/#backlog` deep links still resolve. Every Library grid card shows a **Recommendations** button, plus a second button pointing at that medium's backlog when it has one (Music points at its in-page `#backlog` section). YouTube & Podcasts and Sources have no backlog and show a single button; the actions row is always present so the card grid keeps its rhythm.
 - **YouTube & Podcasts**: `content/listening/_index.md` — YouTube podcasts and videos grouped by year (newest first within each year). When a new year starts, add a new `## YYYY` heading and `<div class="listening-gallery">` section above the previous year.
 - **Reading**: `content/reading/_index.md` — book recommendations grouped by theme plus book backlog
 - **Explore**: `content/explore/` — standalone entry points to the interactive simulations that live inside the essays. Three pages grouped by subject; each demo is an `<h2>` with a stable anchor, listed in the page's `[extra].demos` as `"anchor|Title"` pairs, which is what `templates/explore.html` and the on-page jump list read. Adding a simulation means adding the section *and* its `demos` entry. Each entry states a question, embeds the existing shortcode, gives a guided experiment, and states assumptions and limits — the demos are models that generate their own data, never fits to real market data, and the pages have to say so.
@@ -39,27 +40,28 @@ All `make` targets that need zola/lightningcss/python run through `nix develop` 
 
 ## Thumbnails
 
-Every article and series episode **must** have a `header_image` in its `[extra]` frontmatter. Two styles are allowed:
+Every article, series episode, and series `_index.md` **must** have a `header_image` in its `[extra]` frontmatter. The house style is **scientific and historical photography**, stored in `static/images/photos/` as WebP (2400px wide where the source allows, `cwebp -q 78`): NASA, NOAA, USGS, Library of Congress, NARA, museum collections, early science and engineering photographs. No paintings and no generic mood shots. Prefer public domain; CC BY and CC BY-SA are fine with credit.
 
-- A **painting** stored in `static/images/paintings/` (caption gives title, artist, year, and source).
-- A **Palladium Magazine-style photograph** stored in `static/images/photos/`: evocative, cinematic, often natural, architectural, or atmospheric (murmurations, dunes, storms, structures, the cosmos). Use public-domain or Creative Commons images and **always credit the photographer, license, and source in the caption**.
+Each image carries an idea that pairs with the essay's argument, like a museum label, and the frontmatter says both what the picture is and why it is there:
 
-Each header image **must be unique** — never reuse the same painting or photo across two articles or series episodes. Talks use a `thumbnail` field instead (stored in `static/images/talks/`). These images are displayed on the homepage timeline, `/articles/` listing, and `/series/` listing.
+- `header_image_caption`: what it is, place, year, then the credit and licence.
+- `header_image_note`: one or two plain sentences on why this picture belongs to this piece. Rendered in the caption strip under the hero.
+- `header_image_alt`: a literal description of what is visible.
 
-Example article/series episode frontmatter (painting):
+Each header image **must be unique** across articles, episodes, and series. Talks use a `thumbnail` field instead (stored in `static/images/talks/`). The homepage hero (Earthrise) is fixed in `templates/index.html`.
+
+Heroes are full-bleed and cropped with `object-fit: cover`, so landscape sources work best. Two optional `[extra]` keys tune this:
+
+- `header_image_position = "center 35%"` moves the focal point when the default centre crop cuts the subject.
+- `header_image_uncropped = true` is for portrait or square sources: the hero switches to a two-column layout with the title beside the whole picture.
+
+Example:
 ```toml
 [extra]
-header_image = "/images/paintings/nighthawks.webp"
-header_image_caption = "<em>Nighthawks</em>, Edward Hopper, 1942"
-header_image_alt = "Description of the painting"
-```
-
-Example with a Palladium-style photo:
-```toml
-[extra]
-header_image = "/images/photos/shelf-cloud.webp"
-header_image_caption = "A shelf cloud advancing over a calm beach, 2019. Photo: Marek Wikipedista, CC BY-SA 4.0, via Wikimedia Commons."
-header_image_alt = "A long arched shelf cloud rolling in over a beach where people still stand on the calm shoreline"
+header_image = "/images/photos/difference-engine.webp"
+header_image_caption = "Babbage's Difference Engine No. 2, a working build of his 1847 to 1849 design. Photo: Jitze Couperus, CC BY 2.0, via Wikimedia Commons."
+header_image_note = "The engine computes exactly what its design says, to the last digit. Whether the design asks the right question is something the machine cannot tell you."
+header_image_alt = "Brass columns of numbered gear wheels on a working Babbage Difference Engine"
 ```
 
 Example talk frontmatter:
@@ -70,6 +72,33 @@ thumbnail = "talk-name.jpg"
 
 ## Navbar Order
 
-Home — Articles — Series — Talks — Explore — Library — About
+Federico Carrone (brand, links home) — Articles — Series — Talks — Explore — Library — About — Search
 
 Library groups: Anime & Animation, Movies, Series, Games, Music, YouTube & Podcasts, Reading, Sources
+
+## Design System
+
+All styling lives in `static/style/main.css` as plain CSS with nesting. There is no framework and no build step beyond minification (`make build-css`). The look is "cinema": a near-black shell with full-bleed photography, and a light paper surface for reading.
+
+**Two grounds, one set of tokens.** `:root` defines the dark palette; `.paper` redefines the same tokens (`--color-light`, `--color-dark`, `--color-accent`, ...) for the light reading surface. Components only ever use tokens, so they work on either ground. Article and episode bodies sit in `.reading.paper`; everything else is dark. There is no theme toggle.
+
+**Type.** Three self-hosted faces in `static/fonts/` (SIL OFL): Gloock for display (`--font-display`, headings, card titles), Newsreader for reading (`--font-text`, body), Hanken Grotesk for interface text (`--font-ui`, labels, meta, nav). Uppercase labels use `.eyebrow`.
+
+**Accent colour means interactive.** `--color-accent` (pale blue on dark, ink blue on paper) is for links, buttons, hover, and focus, and nothing else. Decorative rules use `--color-rule`; non-interactive marks use `--color-ornament`.
+
+**Justification is for article prose only.** The rule is scoped to `.prose` and gated above 600px. Never justify card, listing, or footer copy.
+
+**Shared pieces.** `.page-hero` (full-bleed hero, used by articles, episodes, series, and the homepage) plus `.hero-caption` (the caption strip), `.section-head`, `.card-grid` / `.card`, `.tile-grid` / `.tile` (series), `.listing-head` and `.year-group` (listings), `.shelf` (Library). Pages with a hero set `{% block body_class %} has-hero{% endblock %}` so the header overlays the photo.
+
+## Templates
+
+Shared markup lives in `templates/macros/`:
+
+- **`image.html`** — every `<img>` on the site goes through `image::img`, which emits `srcset` variants via Zola's `resize_image`. Never hand-write an `<img>` tag; pass `sizes` describing the box the image actually occupies. WebP sources get WebP variants at quality 78; every other source keeps its own format, because forcing WebP aborts the build on a grayscale JPEG (one exists in `static/images`). SVG sources skip resizing entirely.
+- **`media.html`** — `screens_item` and `backlog_item`, the one definition of a Library card. The anchor `id` and any legacy aliases are passed in by the caller, because each medium has its own anchor scheme and old deep links must keep resolving.
+- **`series.html`** — `series::tile`, the image tile used on the homepage, `/series/`, and "Other series"; `series::row` is the older text row, kept for reuse.
+- **`article.html`** — `hero` (full-bleed hero plus caption strip), `card`, `archive_row`, `river_item`, `metadata`, `table_of_content`, `related_articles` (the "Read next" cards), `colophon`.
+
+**Never use `self::` to call one macro from another.** Tera resolves it against whichever macro file the *calling template* imported first, so adding an import above an existing one silently breaks unrelated pages, and importing a file into itself to get a namespace overflows the stack. Duplicate the few lines, or pass the values in.
+
+When changing a template that renders anchor ids, verify them: build, then diff `grep -o 'id="[^"]*"'` across `public/` against the previous commit (a git worktree at the old revision works well). Deep links into the Library pages depend on those ids exactly.

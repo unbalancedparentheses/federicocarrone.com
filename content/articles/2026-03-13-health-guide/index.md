@@ -6,11 +6,13 @@ description = "An ordered, evidence-based health guide for nerds who used to thi
 [taxonomies]
 keywords=["health", "longevity", "fitness", "nutrition", "sleep", "supplements"]
 [extra]
+header_image = "/images/photos/vesalius-muscle-man.webp"
+header_image_caption = "Muscle man from Andreas Vesalius, <em>De humani corporis fabrica</em>, 1543. Wellcome Collection, CC BY 4.0, via Wikimedia Commons."
+header_image_note = "Vesalius learned the body by looking at it instead of trusting the textbooks. That is the method of this guide too."
+header_image_alt = "Woodcut of a standing human figure with the skin removed to show the muscles, set in a landscape"
+header_image_uncropped = true
 author = "Federico Carrone"
 pinned = false
-header_image = "/images/paintings/anatomy-lesson.webp"
-header_image_caption = "<em>The Anatomy Lesson of Dr. Nicolaes Tulp</em>, Rembrandt van Rijn, 1632. Mauritshuis, The Hague (public domain)."
-header_image_alt = "Physicians in dark robes gather around a cadaver as Dr. Tulp demonstrates the muscles of the forearm"
 +++
 
 When I was young I loved science and engineering. Like most nerds, I thought thinking was the only thing that mattered. Working out seemed like a vanity project, something for people who cared about how they looked and not much else. I didn't understand the body-mind connection at all. I was a skinny kid who spent all day reading, tinkering with computers, and hanging out with friends. The idea that physical health could affect how well I think would have sounded like nonsense to me.

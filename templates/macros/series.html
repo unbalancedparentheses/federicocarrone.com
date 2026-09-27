@@ -1,38 +1,77 @@
+{% import "macros/image.html" as image %}
 {% import "macros/article.html" as article %}
 
-{% macro poster(section) %}
-  {% if section.pages | length > 0 and section.pages | first %}
-    {% set first_page = section.pages | first %}
-    {% if first_page.extra.header_image %}
-  <a href="{{ section.permalink | safe }}">
-    <img class="poster-thumb" src="{{ first_page.extra.header_image }}" alt="{{ section.title }}" loading="lazy" width="600" height="400" />
-  </a>
-    {% endif %}
-  {% endif %}
-  <a href="{{ section.permalink | safe }}" class="h2" property="url"><span property="name">{{ section.title | markdown(inline = true) | safe }}</span></a>
-  <span class="label">
-  {%- if section.extra.complete -%}
-  complete
-  {%- else -%}
-  in progress
-  {%- endif -%}
-  </span>
-  <div class="metadata">
-    {%- set total_reading_time = 0 -%}
-    {%- for page in section.pages -%}
-    {%- if loop.index == 1 -%}
-    <time title="Published date" datetime="{{ page.date }}" property="datePublished">
-      {{- page.date | date(format = "%B %d, %Y") -}}
-    </time>
+{#
+  One row per series, shared by the /series/ listing and the "Other series"
+  block at the foot of a series overview. Shows the collection's shape: one dot
+  per published episode, a hollow dot while it is still running, the episode
+  count, and the total reading time.
+#}
+{% macro row(section) %}
+  {%- set_global row_episodes = [] -%}
+  {%- for page in section.pages -%}
+    {%- if not page.extra.unlisted -%}
+      {%- set_global row_episodes = row_episodes | concat(with = [page]) -%}
     {%- endif -%}
-    {%- set_global total_reading_time = total_reading_time + page.reading_time -%}
-    {%- endfor -%}
-    <span title="Reading time" property="timeRequired" content="PT{{ total_reading_time }}M">
-      {%- set number_of_episodes = section.pages | length -%}
-      {{- total_reading_time ~ " minutes read over <strong>" ~ number_of_episodes ~ " episodes</strong>" -}}
-    </span>
-  </div>
-  <div property="description">
-    <p>{{ section.description }}</p>
-  </div>
-{% endmacro %}
+  {%- endfor -%}
+  {%- set_global row_reading_time = 0 -%}
+  {%- for page in row_episodes -%}
+    {%- set_global row_reading_time = row_reading_time + page.reading_time -%}
+  {%- endfor -%}
+
+  <li class="series-row" property="itemListElement" typeof="CreativeWorkSeries">
+    {# section.pages is newest first, so this is the most recent episode's art. #}
+    {%- set cover_episode = row_episodes | first -%}
+    {% if cover_episode and cover_episode.extra.header_image %}
+    <a href="{{ section.permalink | safe }}">
+      {{ image::img(path = cover_episode.extra.header_image, alt = section.title, class = "series-row-thumb", sizes = "96px", widths = [96, 192], eager = false, style = "") }}
+    </a>
+    {% else %}
+    <span></span>
+    {% endif %}
+    <div>
+      <h2><a href="{{ section.permalink | safe }}" property="url"><span property="name">{{ section.title }}</span></a></h2>
+      <div class="series-shape">
+        <span class="series-dots" aria-hidden="true">
+          {%- for page in row_episodes -%}<span class="series-dot"></span>{%- endfor -%}
+          {%- if not section.extra.complete -%}<span class="series-dot series-dot--open"></span>{%- endif -%}
+        </span>
+        <span>{{ row_episodes | length }} episode{% if row_episodes | length != 1 %}s{% endif %}</span>
+        <span>·</span>
+        <span>{{ row_reading_time }} min</span>
+        <span>·</span>
+        <span class="label">{% if section.extra.complete %}Complete{% else %}In progress{% endif %}</span>
+      </div>
+      {% if section.description %}
+      <p property="description">{{ section.description }}</p>
+      {% endif %}
+    </div>
+  </li>
+{% endmacro row %}
+
+{#
+  Image tile for a series: its own `header_image` when the series has one,
+  otherwise the newest episode's. Used on the homepage and the /series/ page.
+#}
+{% macro tile(section) %}
+  {%- set_global tile_episodes = [] -%}
+  {%- for page in section.pages -%}
+    {%- if not page.extra.unlisted -%}
+      {%- set_global tile_episodes = tile_episodes | concat(with = [page]) -%}
+    {%- endif -%}
+  {%- endfor -%}
+  {%- set cover = section.extra.header_image | default(value = "") -%}
+  {%- if not cover and tile_episodes | length > 0 -%}
+    {%- set cover = tile_episodes[0].extra.header_image | default(value = "") -%}
+  {%- endif -%}
+  {%- set focal = section.extra.header_image_position | default(value = "center") -%}
+  <li property="itemListElement" typeof="CreativeWorkSeries">
+    <a class="tile" href="{{ section.permalink | safe }}" property="url">
+      {%- if cover %}
+      {{ image::img(path = cover, alt = "", class = "", sizes = "(max-width: 700px) 100vw, 25vw", widths = [480, 800, 1200], eager = false, style = "object-position:" ~ focal) }}
+      {%- endif %}
+      <span class="tile-title" property="name">{{ section.title }}</span>
+      <span class="tile-meta">{{ tile_episodes | length }} episode{% if tile_episodes | length != 1 %}s{% endif %} · {% if section.extra.complete %}complete{% else %}in progress{% endif %}</span>
+    </a>
+  </li>
+{% endmacro tile %}

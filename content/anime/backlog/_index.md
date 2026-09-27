@@ -4,6 +4,7 @@ description = "Anime and animation I want to watch next"
 template = "anime-backlog.html"
 [extra]
 data_file = "data/anime-backlog.toml"
+rating_source = "IMDb"
 back_url = "/anime"
 back_label = "Back to anime recommendations"
 +++

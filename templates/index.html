@@ -1,4 +1,5 @@
 {% import "macros/article.html" as article %}
+{% import "macros/image.html" as image %}
 {% import "macros/series.html" as series %}
 {% import "macros/newsletter.html" as newsletter %}
 
@@ -12,15 +13,35 @@
   federicocarrone.com
 {%- endblock long_title %}
 
+{% block body_class %} has-hero is-home{% endblock body_class %}
+
 {% block body %}
-<section class="positioning">
-  <h1>Federico Carrone</h1>
-  <p>I grew up in Argentina, where you learn early that money breaks, institutions fail, and the systems people depend on are more fragile than anyone admits. That shaped everything I build now.</p>
+{#
+  Homepage, in priority order:
 
-  <p>Through <a href="https://lambdaclass.com">LambdaClass</a> I build <a href="https://github.com/lambdaclass/ethrex">Ethrex</a>, one of the fastest Ethereum clients, a new programming language called <a href="https://github.com/lambdaclass/concrete">Concrete</a> designed around a formally verified kernel, and <a href="https://github.com/lambdaclass/lambdaworks">Lambdaworks</a>, a cryptographic proof library used in production. With our partners at <a href="https://gattaca.com">Gattaca</a> we built <a href="https://pamm.wtf">propAMM</a>, Ethereum infrastructure that billions of dollars flow through every week. I'm helping develop a bank and a payments platform replacing broken financial rails in Latin America. I also direct the academic committee of the <a href="https://ccsd.uba.ar/">Centro de Criptografía y Sistemas Distribuidos</a>, the cryptography and distributed systems center of the University of Buenos Aires. Through <a href="https://ergodicgroup.com">Ergodic Group</a> I hold companies across distributed systems, AI, gaming, wine, and culture. This site is where I write about things that take a long time to play out.</p>
-
-  <p>These days I write with an LLM, mostly Claude. The ideas and the arguments are mine, and so are the mistakes; <a href="/about/#how-i-write">how that works</a> is on the about page.</p>
-</section>
+    1. who this is, over one full-bleed photograph
+    2. the latest piece, large, then the next three as cards
+    3. Start here, the canon for a first-time visitor, then Explore
+    4. series as image tiles, most recently active first
+    5. a strip from the Library, which is half of what this site is
+#}
+<header class="page-hero home-hero">
+  {{ image::img(
+    path = "/images/photos/earthrise.webp",
+    alt = "Earth rising over the grey lunar horizon, seen from Apollo 8",
+    class = "",
+    sizes = "100vw",
+    widths = [640, 1024, 1600, 2400],
+    eager = true,
+    style = ""
+  ) }}
+  <div class="page-hero-body">
+    <h1>Federico Carrone</h1>
+    <p class="page-hero-dek">I grew up in Argentina, where you learn early that money breaks, institutions fail, and the systems people depend on are more fragile than anyone admits. Through <a href="https://lambdaclass.com">LambdaClass</a> I build <a href="https://github.com/lambdaclass/ethrex">Ethrex</a>, one of the fastest Ethereum clients, <a href="https://github.com/lambdaclass/concrete">Concrete</a>, a programming language designed around a formally verified kernel, and <a href="https://github.com/lambdaclass/lambdaworks">Lambdaworks</a>, a cryptographic proof library used in production. With our partners at <a href="https://gattaca.com">Gattaca</a> we built <a href="https://pamm.wtf">propAMM</a>, Ethereum infrastructure that billions of dollars flow through every week. I direct the academic committee of the <a href="https://ccsd.uba.ar/">Centro de Criptografía y Sistemas Distribuidos</a> at the University of Buenos Aires, and through <a href="https://ergodicgroup.com">Ergodic Group</a> I hold companies across distributed systems, AI, gaming, wine, and culture. This site is where I write about things that take a long time to play out.</p>
+    <p class="page-hero-meta">These days I write with an LLM, mostly Claude. The ideas and the arguments are mine, and so are the mistakes.&nbsp;<a href="/about/#how-i-write">How that works</a></p>
+  </div>
+  <p class="home-credit">Earthrise, Apollo 8, 24 December 1968. Photo: William Anders, NASA, public domain.</p>
+</header>
 
 {# Collect articles and series episodes. Talks live on /talks. #}
 {% set_global all_items = [] -%}
@@ -44,116 +65,119 @@
 
 {% set sorted_items = all_items | sort(attribute = "date") | reverse -%}
 
-{# ── Hero: latest item ── #}
-{% for page in sorted_items -%}
-{% if loop.index == 1 -%}
-  {% if page.path is starting_with("/articles/") -%}
-    {% set item_label = "Article" -%}
-    {% set item_label_url = "" -%}
-  {% else -%}
-    {% set series_path = page.ancestors | last -%}
-    {% set series_sec = get_section(path = series_path) -%}
-    {% set item_label = "Series · " ~ series_sec.title -%}
-    {% set item_label_url = series_sec.permalink -%}
-  {% endif -%}
+<section class="home-section" aria-labelledby="latest-heading">
+  <div class="section-head"><h2 id="latest-heading">Latest</h2><a href="/articles/">All articles</a></div>
 
-<section class="hero breakout">
-  {% if page.extra.header_image -%}
-  <a href="{{ page.permalink | safe }}" class="hero-image-link">
-    <img class="hero-image" src="{{ page.extra.header_image }}" alt="{{ page.title }}" fetchpriority="high" />
-  </a>
+  {% for page in sorted_items | slice(end = 1) -%}
+  {% if page.path is starting_with("/articles/") -%}
+    {% set item_label = "Essay" -%}
+  {% else -%}
+    {% set series_sec = get_section(path = page.ancestors | last) -%}
+    {% set item_label = "Series · " ~ series_sec.title -%}
   {% endif -%}
-  <div class="hero-body">
-    {% if item_label_url -%}
-    <a class="hero-label" href="{{ item_label_url | safe }}">{{ item_label }}</a>
-    {%- else -%}
-    <span class="hero-label">{{ item_label }}</span>
+  {%- set focal = page.extra.header_image_position | default(value = "center") %}
+  <a class="lead-story" href="{{ page.permalink | safe }}">
+    {%- if page.extra.header_image %}
+    {{ image::img(
+      path = page.extra.header_image,
+      alt = page.extra.header_image_alt | default(value = ""),
+      class = "",
+      sizes = "(max-width: 800px) 100vw, 60vw",
+      widths = [640, 1024, 1600],
+      eager = false,
+      style = "object-position:" ~ focal
+    ) }}
     {%- endif %}
-    <h2 class="hero-title">
-      <a href="{{ page.permalink | safe }}">
-        {{ page.title | markdown(inline = true) | safe }}
-      </a>
-    </h2>
-    <div class="hero-meta">
-      <time datetime="{{ page.date }}">{{ page.date | date(format = "%b %d, %Y") }}</time>
-      {% if page.reading_time %} · {{ page.reading_time }} min read{% endif %}
-    </div>
-    {% if page.description -%}
-    <p class="hero-description">{{ page.description }}</p>
+    <span class="lead-story-body">
+      <span class="eyebrow">{{ item_label }}</span>
+      <span class="card-title">{{ page.title | markdown(inline = true) | striptags | safe }}</span>
+      {%- if page.description %}
+      <span class="card-dek">{{ page.description }}</span>
+      {%- endif %}
+      <span class="card-meta"><time datetime="{{ page.date }}">{{ page.date | date(format = "%B %-d, %Y") }}</time>{% if page.reading_time %} · {{ page.reading_time }} min read{% endif %}</span>
+      {%- if page.extra.header_image_caption %}
+      <span class="lead-story-credit">{{ page.extra.header_image_caption | striptags }}</span>
+      {%- endif %}
+    </span>
+  </a>
+  {%- endfor %}
+
+  <ul class="card-grid">
+  {% for page in sorted_items | slice(start = 1, end = 4) -%}
+    {% if page.path is starting_with("/articles/") -%}
+      {% set item_label = "Essay" -%}
+    {% else -%}
+      {% set series_sec = get_section(path = page.ancestors | last) -%}
+      {% set item_label = series_sec.title -%}
     {% endif -%}
-  </div>
+    <li>{{ article::card(page = page, label = item_label) }}</li>
+  {% endfor -%}
+  </ul>
 </section>
-{% endif -%}
+
+<section class="home-section" aria-labelledby="start-heading">
+  <div class="section-head"><h2 id="start-heading">Start here</h2></div>
+  <ol class="start-list">
+    <li><a href="/series/les-circuits-longs/notes-on-culture-infrastructure-time-and-ergodicity/">Notes on permanence, time, and ergodicity</a> <span class="picks-note">The philosophical foundation behind everything else.</span></li>
+    <li><a href="/series/ethereum/the-missing-institution-of-the-internet/">The missing institution of the Internet</a> <span class="picks-note">Why Ethereum matters as infrastructure, not speculation.</span></li>
+    <li><a href="/articles/transforming-the-future-with-zero-knowledge-proofs-fully-homomorphic-encryption-and-new-distributed-systems-algorithms/">Transforming the Future with ZKPs</a> <span class="picks-note">The cryptography that makes trustless systems possible.</span></li>
+    <li><a href="/series/leptokurtic/the-tail-hedge-debate-spitznagel-is-right/">The Tail Hedge Debate</a> <span class="picks-note">The practical portfolio case for convexity.</span></li>
+    <li><a href="/series/leptokurtic/at-the-core-of-finance-lies-geometry-in-the-end-its-all-jensens-inequality/">At the Core of Finance Lies Geometry</a> <span class="picks-note">Compounding, Kelly, Jensen, and survival.</span></li>
+    <li><a href="/series/les-circuits-longs/the-death-of-the-inner-self/">The Death of the Inner Self</a> <span class="picks-note">On consciousness, identity, and what technology dissolves.</span></li>
+    <li><a href="/series/les-circuits-longs/friction-as-luxury/">Friction as Luxury</a> <span class="picks-note">Why scarcity and difficulty create value.</span></li>
+    <li><a href="/articles/health-guide/">Fede's Guide to a Healthier Life</a> <span class="picks-note">An ordered, evidence-based health guide for nerds.</span></li>
+  </ol>
+</section>
+
+<section class="home-section" aria-labelledby="explore-heading">
+  <div class="section-head"><h2 id="explore-heading">Explore</h2><a href="/explore/">All simulations</a></div>
+  <ul class="explore-band">
+    <li><a href="/explore/feedback-and-cascades/#sandpile"><strong>Drop grains on a sandpile</strong><span>Watch a system tune itself to the edge of collapse.</span></a></li>
+    <li><a href="/explore/"><strong>Adjust a model&rsquo;s assumptions</strong><span>28 simulations built for the essays.</span></a></li>
+    <li><a href="/data/forex-centuries/"><strong>Download the historical data</strong><span>Exchange rates, gold, and commodity prices back to the year 1.</span></a></li>
+  </ul>
+</section>
+
+{#
+  Series, ordered by how recently each one published, so the first tiles
+  answer "what is he working on now".
+#}
+{% set_global series_order = [] -%}
+{% for page in sorted_items -%}
+  {% if not page.path is starting_with("/articles/") -%}
+    {% set candidate = page.ancestors | last -%}
+    {% if not series_order is containing(candidate) -%}
+      {% set_global series_order = series_order | concat(with = [candidate]) -%}
+    {% endif -%}
+  {% endif -%}
 {% endfor -%}
 
-<section class="start-here breakout">
-  <h2>Start here</h2>
-  <ul>
-    <li><a href="/series/les-circuits-longs/notes-on-culture-infrastructure-time-and-ergodicity/">Notes on permanence, time, and ergodicity</a> <span class="picks-note">(where the ideas behind the rest of it come from)</span></li>
-    <li><a href="/series/ethereum/the-missing-institution-of-the-internet/">The missing institution of the Internet</a> <span class="picks-note">(why Ethereum matters as infrastructure, not speculation)</span></li>
-    <li><a href="/articles/transforming-the-future-with-zero-knowledge-proofs-fully-homomorphic-encryption-and-new-distributed-systems-algorithms/">Transforming the Future with ZKPs</a> <span class="picks-note">(the cryptography that makes trustless systems possible)</span></li>
-    <li><a href="/series/leptokurtic/the-tail-hedge-debate-spitznagel-is-right/">The Tail Hedge Debate: Spitznagel Is Right, AQR Is Answering the Wrong Question</a> <span class="picks-note">(the practical portfolio case for convexity)</span></li>
-    <li><a href="/series/leptokurtic/at-the-core-of-finance-lies-geometry-in-the-end-its-all-jensens-inequality/">At the Core of Finance Lies Geometry. In the End, It’s All Jensen’s Inequality.</a> <span class="picks-note">(compounding, Kelly, Jensen, and survival)</span></li>
-    <li><a href="/series/les-circuits-longs/the-death-of-the-inner-self/">The Death of the Inner Self</a> <span class="picks-note">(on consciousness, identity, and what technology dissolves)</span></li>
-    <li><a href="/series/les-circuits-longs/friction-as-luxury/">Friction as Luxury</a> <span class="picks-note">(why scarcity and difficulty create value)</span></li>
-    <li><a href="/articles/health-guide/">Fede's Guide to a Healthier Life</a> <span class="picks-note">(an ordered, evidence-based health guide for nerds)</span></li>
+<section class="home-section" aria-labelledby="series-heading">
+  <div class="section-head"><h2 id="series-heading">Series</h2><a href="/series/">All {{ series_order | length }} series</a></div>
+  <ul class="tile-grid">
+  {% for section_path in series_order | slice(end = 4) %}
+    {%- set s = get_section(path = section_path) -%}
+    {{ series::tile(section = s) }}
+  {% endfor %}
   </ul>
 </section>
 
-<section class="explore-callout breakout">
-  <h2>Explore</h2>
-  <ul>
-    <li><a href="/explore/feedback-and-cascades/#sandpile">Drop grains on a sandpile</a> <span class="picks-note">and watch a system tune itself to the edge of collapse</span></li>
-    <li><a href="/explore/">Adjust a model&rsquo;s assumptions</a> <span class="picks-note">across 28 simulations built for the essays</span></li>
-    <li><a href="/data/forex-centuries/">Download the historical data</a> <span class="picks-note">exchange rates, gold, and commodity prices back to the year 1</span></li>
+<section class="home-section" aria-labelledby="library-heading">
+  <div class="section-head"><h2 id="library-heading">From the library</h2><a href="/library/">Anime, movies, series, games, music, books</a></div>
+  <ul class="poster-strip">
+  {%- for medium in ["anime", "games", "movies", "tv-series"] -%}
+    {%- set collection = load_data(path = "data/" ~ medium ~ ".toml") -%}
+    {%- set_global taken = 0 -%}
+    {%- for group in collection.sections -%}
+      {%- for item in group.items -%}
+        {%- if taken < 2 and item.image %}
+    <li><a href="/{{ medium }}/" title="{{ item.title }}">{{ image::img(path = item.image, alt = item.title, class = "", sizes = "(max-width: 700px) 25vw, 12vw", widths = [160, 320], eager = false, style = "") }}</a></li>
+          {%- set_global taken = taken + 1 -%}
+        {%- endif -%}
+      {%- endfor -%}
+    {%- endfor -%}
+  {%- endfor %}
   </ul>
-</section>
-
-{# ── Editorial river: all items after hero ── #}
-<section class="breakout river-section" vocab="https://schema.org" typeof="ItemList">
-  <h2 class="river-heading" property="name">Latest</h2>
-  <div class="river">
-  {% for page in sorted_items -%}
-  {% if loop.index >= 2 -%}
-    {% if page.path is starting_with("/articles/") -%}
-      {% set item_label = "Article" -%}
-      {% set item_label_url = "" -%}
-    {% else -%}
-      {% set series_path = page.ancestors | last -%}
-      {% set series_sec = get_section(path = series_path) -%}
-      {% set item_label = "Series · " ~ series_sec.title -%}
-      {% set item_label_url = series_sec.permalink -%}
-    {% endif -%}
-
-    <article class="river-item" property="itemListElement" typeof="Article">
-      {% if page.extra.header_image -%}
-      <a href="{{ page.permalink | safe }}" class="river-image-link">
-        <img class="river-image" src="{{ page.extra.header_image }}" alt="{{ page.title }}" loading="lazy" />
-      </a>
-      {% endif -%}
-      <div class="river-body">
-        {% if item_label_url -%}
-        <a class="river-label" href="{{ item_label_url | safe }}">{{ item_label }}</a>
-        {%- else -%}
-        <span class="river-label">{{ item_label }}</span>
-        {%- endif %}
-        <h3 class="river-title">
-          <a href="{{ page.permalink | safe }}" property="url">
-            <span property="name">{{ page.title | markdown(inline = true) | safe }}</span>
-          </a>
-        </h3>
-        {% if page.description -%}
-        <p class="river-description">{{ page.description | truncate(length=200) }}</p>
-        {% endif -%}
-        <div class="river-meta">
-          <time datetime="{{ page.date }}">{{ page.date | date(format = "%b %d, %Y") }}</time>
-          {% if page.reading_time %} · {{ page.reading_time }} min read{% endif %}
-        </div>
-      </div>
-    </article>
-  {% endif -%}
-  {% endfor -%}
-  </div>
 </section>
 
 <script type="application/ld+json">

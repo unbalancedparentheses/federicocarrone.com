@@ -9,9 +9,10 @@ keywords=["keyword1", "keyword2", "keyword3"]
 author = "Federico Carrone"
 pinned = false
 math = true
-# header_image = "/images/paintings/alchemist.webp"
-# header_image_caption = "<em>The Alchemist</em>, Artist, Year"
-# header_image_alt = "Descriptive alt text for accessibility"
+# header_image = "/images/photos/<slug>.webp"
+# header_image_caption = "What it is, place, year. Photo: Author, License, via Wikimedia Commons."
+# header_image_note = "One or two sentences on why this picture belongs to this piece."
+# header_image_alt = "Literal description of what is visible"
 +++
 
 ## Opening Hook

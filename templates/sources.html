@@ -1,3 +1,4 @@
+{% import "macros/image.html" as image %}
 {% extends "base.html" %}
 
 {% block title -%}
@@ -28,7 +29,7 @@
           <a href="{{ item.url }}">
             <span class="backlog-logo">
               {% if item.image %}
-                <img src="{{ item.image }}" alt="{{ item.alt | default(value = item.title) }}" loading="lazy" decoding="async">
+                {{ image::img(path = item.image, alt = item.alt | default(value = item.title), class = "", sizes = "48px", widths = [48, 96], eager = false, style = "") }}
               {% endif %}
             </span>
             <span class="backlog-label">{{ item.title }}</span>

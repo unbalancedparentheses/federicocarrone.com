@@ -1,3 +1,5 @@
+{% import "macros/media.html" as media %}
+
 {% extends "base.html" %}
 
 {% block title -%}
@@ -51,18 +53,16 @@
           <div class="backlog-gallery">
           {% set_global current_cat = item.category %}
         {% endif %}
-        <div class="backlog-item" id="item-{{ group_slug }}-{{ item_slug }}">
-          <span id="item-eventually-{{ item_slug }}" aria-hidden="true"></span>
-          {% if item.legacy_slug is defined %}
-            <span id="item-{{ group_slug }}-{{ item.legacy_slug }}" aria-hidden="true"></span>
-            <span id="item-eventually-{{ item.legacy_slug }}" aria-hidden="true"></span>
-          {% endif %}
-          <a href="{{ item.url }}"><img src="{{ item.image }}" alt="{{ item.alt }}" loading="lazy" decoding="async"></a>
-          <a href="{{ item.url }}">{{ item.title }}</a>
-          {% if item.rating %}<span class="rating">{{ item.rating }}</span>{% endif %}
-          {% if item.year %}<span class="year">({{ item.year }})</span>{% endif %}
-          {% if item.description %}<p class="backlog-description">{{ item.description }}</p>{% endif %}
-        </div>
+        {%- set aliases = ["item-eventually-" ~ item_slug] -%}
+        {%- if item.legacy_slug is defined -%}
+          {%- set aliases = aliases | concat(with = ["item-" ~ group_slug ~ "-" ~ item.legacy_slug, "item-eventually-" ~ item.legacy_slug]) -%}
+        {%- endif -%}
+        {{ media::backlog_item(
+          item = item,
+          rating_source = section.extra.rating_source | default(value = "IMDb"),
+          id = "item-" ~ group_slug ~ "-" ~ item_slug,
+          aliases = aliases
+        ) }}
       {% endfor %}
       {% if current_cat != "" %}
         </div>
@@ -72,20 +72,16 @@
       <div class="backlog-gallery">
         {% for item in group.items %}
           {% set item_slug = item.title | slugify %}
-          <div class="backlog-item" id="item-{{ group_slug }}-{{ item_slug }}">
-            <span id="item-watch-soon-{{ item_slug }}" aria-hidden="true"></span>
-            <span id="item-eventually-{{ item_slug }}" aria-hidden="true"></span>
-            {% if item.legacy_slug is defined %}
-              <span id="item-{{ group_slug }}-{{ item.legacy_slug }}" aria-hidden="true"></span>
-              <span id="item-watch-soon-{{ item.legacy_slug }}" aria-hidden="true"></span>
-              <span id="item-eventually-{{ item.legacy_slug }}" aria-hidden="true"></span>
-            {% endif %}
-            <a href="{{ item.url }}"><img src="{{ item.image }}" alt="{{ item.alt }}" loading="lazy" decoding="async"></a>
-            <a href="{{ item.url }}">{{ item.title }}</a>
-            {% if item.rating %}<span class="rating">{{ item.rating }}</span>{% endif %}
-            {% if item.year %}<span class="year">({{ item.year }})</span>{% endif %}
-            {% if item.description %}<p class="backlog-description">{{ item.description }}</p>{% endif %}
-          </div>
+          {%- set aliases = ["item-watch-soon-" ~ item_slug, "item-eventually-" ~ item_slug] -%}
+          {%- if item.legacy_slug is defined -%}
+            {%- set aliases = aliases | concat(with = ["item-" ~ group_slug ~ "-" ~ item.legacy_slug, "item-watch-soon-" ~ item.legacy_slug, "item-eventually-" ~ item.legacy_slug]) -%}
+          {%- endif -%}
+          {{ media::backlog_item(
+            item = item,
+            rating_source = section.extra.rating_source | default(value = "IMDb"),
+            id = "item-" ~ group_slug ~ "-" ~ item_slug,
+            aliases = aliases
+          ) }}
         {% endfor %}
       </div>
     {% endif %}

@@ -1,22 +1,24 @@
 {% extends "base.html" %}
 
 {% block title -%}
-  Keywords
+  Topics — federicocarrone.com
 {%- endblock title %}
 
 {% block long_title -%}
-  Keywords
+  Topics — federicocarrone.com
 {%- endblock long_title %}
 
 {% block body %}
-  <h1>Keywords</h1>
+  <h1>Topics</h1>
 
-  <p>Browse articles by topic:</p>
+  <p class="archive-intro">Every subject covered across the articles and series,
+  with how much has been written on each.</p>
 
+  {# A topic with one piece and a topic with fifteen should not look identical. #}
   <div class="keywords-list">
     {% for term in terms -%}
       {% set display_term = config.extra.keyword_display | get(key=term.name, default=term.name) %}
-      <a href="/keywords/{{ term.name | slugify }}/" class="keyword-pill">{{ display_term }}</a>
+      <a href="/keywords/{{ term.name | slugify }}/" class="keyword-pill">{{ display_term }}<span class="keyword-count">{{ term.pages | length }}</span></a>
     {% endfor %}
   </div>
 {% endblock %}

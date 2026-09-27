@@ -1,3 +1,4 @@
+{% import "macros/image.html" as image %}
 {% extends "base.html" %}
 
 {% block title -%}
@@ -8,130 +9,64 @@
   Library — federicocarrone.com
 {%- endblock long_title %}
 
+{#
+  One shelf per medium: a heading, how many picks it holds, the two buttons,
+  and the first few covers. `square` switches to album-cover proportions.
+  `backlog` is the second button's target; an empty string means the medium
+  has no separate backlog and the shelf keeps a single button.
+#}
+{% macro shelf(href, heading, blurb, data, square, backlog, backlog_label) %}
+  {%- set collection = load_data(path = data) -%}
+  {%- set_global total = 0 -%}
+  {%- set_global covers = [] -%}
+  {%- for group in collection.sections -%}
+    {%- for item in group.items -%}
+      {%- set_global total = total + 1 -%}
+      {%- if covers | length < 5 and item.image -%}
+        {%- set_global covers = covers | concat(with = [item]) -%}
+      {%- endif -%}
+    {%- endfor -%}
+  {%- endfor -%}
+  <section class="shelf">
+    <div class="shelf-info">
+      <h2><a href="{{ href }}" style="color: inherit">{{ heading }}</a></h2>
+      <p>{{ total }} {{ blurb }}</p>
+      <div class="shelf-actions">
+        <a href="{{ href }}" class="shelf-button">Recommendations</a>
+        {%- if backlog %}
+        <a href="{{ backlog }}" class="shelf-button">{{ backlog_label }}</a>
+        {%- endif %}
+      </div>
+    </div>
+    <div class="shelf-covers{% if square %} is-square{% endif %}">
+      {%- for item in covers %}
+      <a href="{{ href }}" title="{{ item.title }}">{{ image::img(path = item.image, alt = item.alt | default(value = item.title), class = "", sizes = "10rem", widths = [160, 320], eager = false, style = "") }}</a>
+      {%- endfor %}
+      {%- set shown = covers | length -%}
+      {%- if total > shown %}
+      <a href="{{ href }}" class="shelf-more"><strong>+{{ total - shown }}</strong>more</a>
+      {%- endif %}
+    </div>
+  </section>
+{% endmacro shelf %}
+
 {% block body %}
-<section class="library">
-  <h1>Library</h1>
+<section class="library full-width content-grid">
+  <header class="listing-head">
+    <h1>Library</h1>
+    <p>What I'd hand a friend who asked, and what is next in each queue. Ratings and sources come from the data files behind each page.</p>
+  </header>
 
-  {% set anime = load_data(path = "data/anime.toml") %}
-  {% set movies = load_data(path = "data/movies.toml") %}
-  {% set series = load_data(path = "data/tv-series.toml") %}
-  {% set games = load_data(path = "data/games.toml") %}
-  {% set music = load_data(path = "data/music.toml") %}
-  {% set listening = load_data(path = "data/listening.toml") %}
-  {% set reading = load_data(path = "data/reading.toml") %}
-  {% set sources = load_data(path = "data/sources.toml") %}
+  {{ self::shelf(href = "/anime/", heading = "Anime & Animation", blurb = "picks, Canon and Watched", data = "data/anime.toml", square = false, backlog = "/anime/backlog/", backlog_label = "Backlog") }}
+  {{ self::shelf(href = "/movies/", heading = "Movies", blurb = "picks by genre", data = "data/movies.toml", square = false, backlog = "/movies/backlog/", backlog_label = "Want to Watch") }}
+  {{ self::shelf(href = "/tv-series/", heading = "Series", blurb = "picks", data = "data/tv-series.toml", square = false, backlog = "/tv-series/backlog/", backlog_label = "Want to Watch") }}
+  {{ self::shelf(href = "/games/", heading = "Games", blurb = "picks, sorted by rating", data = "data/games.toml", square = false, backlog = "/games/backlog/", backlog_label = "Want to Play") }}
+  {{ self::shelf(href = "/reading/", heading = "Reading", blurb = "books by theme", data = "data/reading.toml", square = false, backlog = "/reading/backlog/", backlog_label = "Want to Read") }}
+  {{ self::shelf(href = "/music/", heading = "Music", blurb = "albums by genre", data = "data/music.toml", square = true, backlog = "/music/#backlog", backlog_label = "Want to Listen") }}
 
-  <div class="library-grid">
-    <div class="library-card">
-      <a href="/anime" class="library-card-main">
-        <div class="library-thumbs">
-          {% for item in anime.sections.0.items | slice(end=4) %}
-            <img src="{{ item.image }}" alt="" loading="lazy" decoding="async">
-          {% endfor %}
-        </div>
-        <h2>Anime & Animation</h2>
-        <p>Anime and animation I recommend.</p>
-      </a>
-      <div class="library-card-actions">
-        <a href="/anime" class="library-btn library-btn--primary">Recommendations</a>
-        <a href="/anime/backlog/" class="library-btn">Backlog</a>
-      </div>
-    </div>
-    <div class="library-card">
-      <a href="/movies" class="library-card-main">
-        <div class="library-thumbs">
-          {% for item in movies.sections.0.items | slice(end=4) %}
-            <img src="{{ item.image }}" alt="" loading="lazy" decoding="async">
-          {% endfor %}
-        </div>
-        <h2>Movies</h2>
-        <p>Movie recommendations by genre.</p>
-      </a>
-      <div class="library-card-actions">
-        <a href="/movies" class="library-btn library-btn--primary">Recommendations</a>
-        <a href="/movies/backlog/" class="library-btn">Backlog</a>
-      </div>
-    </div>
-    <div class="library-card">
-      <a href="/tv-series" class="library-card-main">
-        <div class="library-thumbs">
-          {% for item in series.sections.0.items | slice(end=4) %}
-            <img src="{{ item.image }}" alt="" loading="lazy" decoding="async">
-          {% endfor %}
-        </div>
-        <h2>Series</h2>
-        <p>TV series I recommend.</p>
-      </a>
-      <div class="library-card-actions">
-        <a href="/tv-series" class="library-btn library-btn--primary">Recommendations</a>
-        <a href="/tv-series/backlog/" class="library-btn">Backlog</a>
-      </div>
-    </div>
-    <div class="library-card">
-      <a href="/games" class="library-card-main">
-        <div class="library-thumbs">
-          {% for item in games.sections.0.items | slice(end=4) %}
-            <img src="{{ item.image }}" alt="" loading="lazy" decoding="async">
-          {% endfor %}
-        </div>
-        <h2>Games</h2>
-        <p>Games I recommend.</p>
-      </a>
-      <div class="library-card-actions">
-        <a href="/games" class="library-btn library-btn--primary">Recommendations</a>
-        <a href="/games/backlog/" class="library-btn">Backlog</a>
-      </div>
-    </div>
-    <a href="/music" class="library-card">
-      {% if music.sections %}
-        <div class="library-thumbs library-thumbs--square">
-          {% set count = 0 %}
-          {% for section in music.sections %}
-            {% for item in section.items %}
-              {% if count < 4 %}
-                <img src="{{ item.image }}" alt="" loading="lazy" decoding="async">
-                {% set_global count = count + 1 %}
-              {% endif %}
-            {% endfor %}
-          {% endfor %}
-        </div>
-      {% endif %}
-      <h2>Music</h2>
-      <p>Album recommendations by genre.</p>
-    </a>
-    <a href="/listening" class="library-card">
-      <div class="library-thumbs library-thumbs--wide">
-        {% for item in listening.sections.0.items | slice(end=4) %}
-          <img src="{{ item.image }}" alt="" loading="lazy" decoding="async">
-        {% endfor %}
-      </div>
-      <h2>YouTube & Podcasts</h2>
-      <p>YouTube podcasts and videos I keep coming back to, grouped by year.</p>
-    </a>
-    <div class="library-card">
-      <a href="/reading" class="library-card-main">
-        <div class="library-thumbs library-thumbs--books">
-          {% for item in reading.sections.0.items | slice(end=4) %}
-            <img src="{{ item.image }}" alt="" loading="lazy" decoding="async">
-          {% endfor %}
-        </div>
-        <h2>Reading</h2>
-        <p>Book recommendations by theme.</p>
-      </a>
-      <div class="library-card-actions">
-        <a href="/reading" class="library-btn library-btn--primary">Recommendations</a>
-        <a href="/reading/backlog/" class="library-btn">Backlog</a>
-      </div>
-    </div>
-    <a href="/sources" class="library-card">
-      <div class="library-thumbs library-thumbs--logos">
-        {% for item in sources.sections.0.items | slice(end=4) %}
-          <img src="{{ item.image }}" alt="" loading="lazy" decoding="async">
-        {% endfor %}
-      </div>
-      <h2>Sources</h2>
-      <p>Blogs, newsletters, and feeds I follow.</p>
-    </a>
+  <div class="shelf-links">
+    <a href="/listening/"><strong>YouTube &amp; Podcasts</strong><span>Talks and podcasts I keep returning to, by year.</span></a>
+    <a href="/sources/"><strong>Sources</strong><span>Blogs, newsletters, and feeds I follow.</span></a>
   </div>
 </section>
 {% endblock body %}

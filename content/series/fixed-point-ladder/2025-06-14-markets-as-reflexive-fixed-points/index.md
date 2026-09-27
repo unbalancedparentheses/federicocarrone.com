@@ -11,9 +11,10 @@ keywords = ["markets", "reflexivity", "criticality", "power laws", "ergodicity",
 author = "Federico Carrone"
 pinned = false
 math = true
-header_image = "/images/photos/wall-street-crash-crowd-1929.webp"
-header_image_caption = "A crowd massing on Wall Street outside the New York Stock Exchange during the crash, October 1929. Photo: Associated Press, public domain, via Wikimedia Commons."
-header_image_alt = "A dense black-and-white crowd of people filling Wall Street outside the stock exchange during the 1929 market panic"
+header_image = "/images/photos/american-union-bank-run-1931.webp"
+header_image_caption = "A crowd outside the American Union Bank during a run, New York, 1931. Photo: National Archives, public domain, via Wikimedia Commons."
+header_image_note = "A bank run is a belief that makes itself true: if enough depositors expect the bank to fail and withdraw, it fails. The price of the bank is set by what people think the price will be, which is reflexivity as a fixed point."
+header_image_alt = "A black-and-white photograph of a dense crowd in hats and suits packed on the pavement outside a corner bank with a large sign reading American Union Bank, a delivery truck in the foreground"
 +++
 
 Markets are the cleanest laboratory for reflexive dynamics.

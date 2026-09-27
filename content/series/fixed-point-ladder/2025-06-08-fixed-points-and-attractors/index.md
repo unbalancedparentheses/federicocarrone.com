@@ -11,9 +11,10 @@ keywords = ["fixed points", "attractors", "dynamical systems", "Banach", "Newton
 author = "Federico Carrone"
 pinned = false
 math = true
-header_image = "/images/photos/naruto-whirlpool.webp"
-header_image_caption = "A tidal whirlpool drawing the surrounding sea inward in the Naruto Strait, Japan, 2008. Photo: Hellbuny, CC BY-SA 3.0, via Wikimedia Commons."
-header_image_alt = "A swirling vortex of seawater spiralling inward toward its center, ringed by turbulent currents and foam"
+header_image = "/images/photos/kitt-peak-star-trails.webp"
+header_image_caption = "Star trails circling the celestial pole above Kitt Peak National Observatory, Arizona, 2025. Photo: DESI Collaboration/DOE/KPNO/NOIRLab/NSF/AURA/L. Tyas, CC BY 4.0, via Wikimedia Commons."
+header_image_note = "As the Earth turns, every star in a long exposure draws an arc around a single point that does not move. The whole sky is transformed and one point is left where it was, which is what a fixed point is."
+header_image_alt = "Hundreds of concentric star trails wheeling around a dark centre in the night sky above a mountaintop observatory with a white domed telescope and scattered city lights on the horizon"
 +++
 
 Start with something small: a number, a rule, and the patience to apply the rule again.

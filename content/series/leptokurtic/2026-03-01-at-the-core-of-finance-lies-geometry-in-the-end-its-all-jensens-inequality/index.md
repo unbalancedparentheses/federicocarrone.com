@@ -9,9 +9,10 @@ keywords=["Jensen's inequality", "Kelly criterion", "ergodicity economics", "tai
 author = "Federico Carrone"
 pinned = false
 math = true
-header_image = "/images/paintings/cole-the-oxbow.webp"
-header_image_caption = "<em>View from Mount Holyoke, Northampton, Massachusetts, after a Thunderstorm (The Oxbow)</em>, Thomas Cole, 1836. Metropolitan Museum of Art, New York (public domain)."
-header_image_alt = "A wide American river bends through a sunlit valley while a dark thundercloud retreats over forested hills"
+header_image = "/images/photos/nautilus-cutaway.webp"
+header_image_caption = "A nautilus shell cut in half to show its chambers. Photo: Chris 73, CC BY-SA 3.0, via Wikimedia Commons."
+header_image_note = "Each chamber is the previous one scaled by the same factor, so the shell grows by multiplication and traces a logarithmic spiral. Wealth compounds the same way, which is why the logarithm is the right ruler for it."
+header_image_alt = "A sectioned nautilus shell on a stone surface, its pearly chambers winding inward in a tightening spiral to a small dark centre"
 +++
 
 Never cross a river that is on average four feet deep. If the river is eight feet deep in the middle and dry on the sides, the average tells you nothing about whether you will drown. You will drown in the middle, or you won't. There is no averaging across parallel universes where you both survive and die.

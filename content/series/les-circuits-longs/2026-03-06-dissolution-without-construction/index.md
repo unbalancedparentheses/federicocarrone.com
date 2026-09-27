@@ -8,9 +8,11 @@ keywords=["consciousness", "coordination", "individuality", "technology", "accel
 [extra]
 author = "Federico Carrone"
 pinned = true
-header_image = "/images/paintings/abbey-in-the-oakwood.webp"
-header_image_caption = "<em>Abbey in the Oakwood</em>, Caspar David Friedrich, 1809-1810"
-header_image_alt = "A ruined Gothic abbey surrounded by bare oak trees in a winter landscape, with monks carrying a coffin through the snow"
+header_image = "/images/photos/pruitt-igoe-demolition.webp"
+header_image_position = "center 55%"
+header_image_caption = "Demolition of the Pruitt-Igoe housing project, St. Louis, Missouri, 1972. Photo: U.S. Department of Housing and Urban Development, public domain, via Wikimedia Commons."
+header_image_note = "Pruitt-Igoe took years to plan and build and was meant to shape a community for generations; the explosives brought the towers down in seconds. The gap between those two speeds is the essay's subject."
+header_image_alt = "A row of eleven-storey apartment blocks buckling and collapsing into clouds of dust, with intact towers and the Gateway Arch behind"
 +++
 
 I have been circling the same problem for a while now. Friction produces value. Legibility destroys what it measures. Formation requires lived time. The modern self is dissolving through redundancy. Previous technological shifts gave people decades to adapt, and this one might give them months.

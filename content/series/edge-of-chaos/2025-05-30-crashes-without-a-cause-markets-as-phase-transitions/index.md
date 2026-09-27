@@ -9,9 +9,10 @@ keywords=["phase transitions", "Ising model", "herding", "discrete choice", "sel
 author = "Federico Carrone"
 pinned = false
 math = true
-header_image = "/images/photos/murmuration.webp"
-header_image_caption = "A starling murmuration. Photo: Skander Zarrad, CC BY-SA 4.0, via Wikimedia Commons."
-header_image_alt = "Thousands of starlings spread across a clear sky, forming a single shifting, mottled mass"
+header_image = "/images/photos/magnetic-domains-steel.webp"
+header_image_caption = "Magnetic domains in grain-oriented electrical steel, 2012. Photo: Matesy, CC BY-SA 3.0, via Wikimedia Commons."
+header_image_note = "Each stripe is a region where billions of atomic magnets have lined up with their neighbours, the pattern the Ising model was built to explain. The direction comes from neighbours copying neighbours, and the borders between domains are where a small push can flip a whole region."
+header_image_alt = "A grey microscope image of fine parallel stripes grouped into patches, each patch with its own stripe width and angle, separated by ragged boundaries"
 +++
 
 On October 19, 1987, the S&P 500 lost more than 20 percent.

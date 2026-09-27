@@ -11,21 +11,30 @@
 {%- endblock long_title %}
 
 {% block body %}
-  <section typeof="ItemList">
-    <p>Articles treat various subjects in a single page, contrary to
-    <a href="{{ get_url(path = "@/series/_index.md") }}">series</a>.</p>
+  <section typeof="ItemList" class="full-width content-grid">
+    {%- set_global listed = [] -%}
+    {%- for page in section.pages -%}
+      {%- if not page.extra.unlisted -%}
+        {%- set_global listed = listed | concat(with = [page]) -%}
+      {%- endif -%}
+    {%- endfor -%}
 
-    {% for year, pages in section.pages | group_by(attribute = "year") %}
-    <h1 class="separator"><span>{{ year}}</span></h1>
-
-    <div role="list">
-    {% for page in pages -%}
-      {% if not page.extra.unlisted -%}
-      <div role="listitem" class="article-poster" property="itemListElement" typeof="Article">
-        {{- article::poster(page = page) -}}
+    <header class="listing-head">
+      <div>
+        <h1>{{ section.title }}</h1>
+        <p>{{ listed | length }} essays, each complete in a single page. Longer arguments live in
+        <a href="{{ get_url(path = "@/series/_index.md") }}">series</a>.</p>
       </div>
-      {% endif -%}
-    {% endfor %}
+    </header>
+
+    {% for year, pages in listed | group_by(attribute = "year") %}
+    <div class="year-group">
+      <h2>{{ year }}</h2>
+      <ul class="card-grid">
+      {% for page in pages %}
+        <li>{{ article::card(page = page, label = "") }}</li>
+      {% endfor %}
+      </ul>
     </div>
     {% endfor %}
   </section>

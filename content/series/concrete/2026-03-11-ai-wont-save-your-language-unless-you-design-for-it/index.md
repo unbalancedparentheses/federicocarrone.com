@@ -8,9 +8,10 @@ keywords=["programming-languages", "ai", "llm", "concrete"]
 [extra]
 author = "Federico Carrone"
 pinned = false
-header_image = "/images/paintings/rain-steam-and-speed.webp"
-header_image_caption = "<em>Rain, Steam and Speed</em>, J. M. W. Turner, 1844"
-header_image_alt = "A locomotive emerging from golden rain and mist on a railway bridge, the landscape dissolving into light and atmosphere"
+header_image = "/images/photos/jacquard-loom-punchcards.webp"
+header_image_caption = "A Jacquard loom with its chain of punched pattern cards, National Museum of Scotland, Edinburgh, 2019. Photo: Stephencdickson, CC BY-SA 4.0, via Wikimedia Commons."
+header_image_note = "The Jacquard cards were a language written for a machine to read, and the weave checked every card against the pattern as it ran. A language designed for machine generation and machine verification starts from the same premise."
+header_image_alt = "A wooden Jacquard loom with hundreds of taut threads fanning down on the left and a long chain of punched wooden cards hanging on the right"
 +++
 
 > Series note: this article assumes the basic Concrete frame is already in place and asks a narrower question about AI-era language adoption.

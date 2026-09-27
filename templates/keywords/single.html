@@ -3,25 +3,46 @@
 {% extends "base.html" %}
 
 {% block title -%}
-  {{ config.extra.keyword_display | get(key=term.name, default=term.name) }} — Keywords
+  {{ config.extra.keyword_display | get(key=term.name, default=term.name) }} — Topics
 {%- endblock title %}
 
 {% block long_title -%}
-  {{ config.extra.keyword_display | get(key=term.name, default=term.name) }} — Keywords
+  {{ config.extra.keyword_display | get(key=term.name, default=term.name) }} — Topics
 {%- endblock long_title %}
 
 {% block body %}
-  <h1>{{ config.extra.keyword_display | get(key=term.name, default=term.name) }}</h1>
+  {%- set display_term = config.extra.keyword_display | get(key=term.name, default=term.name) -%}
+  <nav class="breadcrumbs" aria-label="Breadcrumb">
+    <ol>
+      <li><a href="/">Home</a></li>
+      <li><a href="{{ get_url(path = "/keywords") }}">Topics</a></li>
+      <li aria-current="page">{{ display_term }}</li>
+    </ol>
+  </nav>
 
-  <p>Not the keyword you're looking for? <a href="{{ get_url(path = "/keywords") }}">See all keywords</a>.</p>
+  <h1>{{ display_term }}</h1>
 
-  <div role="list">
-  {% for page in term.pages  -%}
-    {% if not page.extra.unlisted -%}
-    <div role="listitem" class="article-poster">
-      {{- article::poster(page = page) -}}
-    </div>
-    {% endif -%}
+  {%- set_global tagged = [] -%}
+  {%- for page in term.pages -%}
+    {%- if not page.extra.unlisted -%}
+      {%- set_global tagged = tagged | concat(with = [page]) -%}
+    {%- endif -%}
+  {%- endfor -%}
+
+  <p class="archive-intro">{{ tagged | length }} piece{% if tagged | length != 1 %}s{% endif %} on this topic.
+  <a href="{{ get_url(path = "/keywords") }}">All topics</a>.</p>
+
+  {# A topic page is an archive slice, so it uses the same rows as the listings. #}
+  <ol class="archive">
+  {% for page in tagged %}
+    {%- if page.path is starting_with("/articles/") -%}
+      {%- set label = "" -%}
+    {%- else -%}
+      {%- set series_path = page.ancestors | last -%}
+      {%- set series_sec = get_section(path = series_path) -%}
+      {%- set label = "Series · " ~ series_sec.title -%}
+    {%- endif -%}
+    {{ article::archive_row(page = page, series_label = label) }}
   {% endfor %}
-  </div>
+  </ol>
 {% endblock %}

@@ -1,3 +1,5 @@
+{% import "macros/media.html" as media %}
+
 {% extends "base.html" %}
 
 {% block title -%}
@@ -32,16 +34,17 @@
   {% endif %}
 
   {% for group in backlog.sections %}
-    <h2 id="{{ group.title | slugify }}-backlog">{{ group.title }}</h2>
+    {%- set group_slug = group.title | slugify -%}
+    <h2 id="{{ group_slug }}-backlog">{{ group.title }}</h2>
     <div class="backlog-gallery">
       {% for item in group.items %}
-        <div class="backlog-item" id="item-{{ group.title | slugify }}-{{ item.title | slugify }}">
-          <a href="{{ item.url }}"><img src="{{ item.image }}" alt="{{ item.alt }}" loading="lazy" decoding="async"></a>
-          <a href="{{ item.url }}">{{ item.title }}</a>
-          {% if item.rating %}<span class="rating">{{ item.rating }}</span>{% endif %}
-          {% if item.year %}<span class="year">({{ item.year }})</span>{% endif %}
-          {% if item.description %}<p class="backlog-description">{{ item.description }}</p>{% endif %}
-        </div>
+        {%- set item_slug = item.title | slugify -%}
+        {{ media::backlog_item(
+          item = item,
+          rating_source = group.rating_source | default(value = section.extra.rating_source | default(value = "IMDb")),
+          id = "item-" ~ group_slug ~ "-" ~ item_slug,
+          aliases = []
+        ) }}
       {% endfor %}
     </div>
   {% endfor %}
