@@ -6,6 +6,8 @@ description = "Most analyses of how AI will impact society focus on the economy.
 [taxonomies]
 keywords = ["ai", "civilization", "institutions", "coordination", "work", "philosophy"]
 [extra]
+# First published in 421; search engines should rank that version.
+canonical_url = "https://www.421.news/en/when-civilization-escapes-the-human/"
 header_image = "/images/photos/iss-europe-city-lights.webp"
 header_image_caption = "Orbital twilight over the city lights of Europe, seen from the International Space Station above southern France, 9 May 2021. Photo: NASA, public domain."
 header_image_note = "From orbit, civilization looks like a single living thing: lights connected by roads and cables, with no one person visible in it. The picture was taken by a machine we built to look at ourselves from outside."

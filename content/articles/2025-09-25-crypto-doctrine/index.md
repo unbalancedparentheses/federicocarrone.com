@@ -14,7 +14,7 @@ header_image_note = "When a currency collapses, money becomes paper stacked to t
 header_image_alt = "A man in a suit reaches up to a floor-to-ceiling wall of stacked banknote bundles in a bank vault lit by a single hanging lamp"
 +++
 
-# Crypto and the accelerated and chaotic 21st Century
+## Crypto and the accelerated and chaotic 21st Century
 
 Crypto has been most useful where trust is weakest. In practice, it has found product-market fit in two places:
 

@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+{#-
+  Zola's default sitemap, minus two kinds of URL that tell search engines
+  not to index them: topic pages with a single piece (base.html marks them
+  noindex) and pages whose canonical points to another site.
+-#}
+{%- set_global skip = [] -%}
+{%- set kw = get_taxonomy(kind = "keywords") -%}
+{%- for t in kw.items -%}
+  {%- if t.pages | length < 2 -%}{%- set_global skip = skip | concat(with = [t.permalink]) -%}{%- endif -%}
+{%- endfor -%}
+{%- set articles = get_section(path = "articles/_index.md") -%}
+{%- for p in articles.pages -%}
+  {%- if p.extra.canonical_url -%}{%- set_global skip = skip | concat(with = [p.permalink]) -%}{%- endif -%}
+{%- endfor %}
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+    {%- for sitemap_entry in entries %}
+    {%- if not skip is containing(sitemap_entry.permalink) %}
+    <url>
+        <loc>{{ sitemap_entry.permalink | escape_xml | safe }}</loc>
+        {%- if sitemap_entry.updated %}
+        <lastmod>{{ sitemap_entry.updated }}</lastmod>
+        {%- endif %}
+    </url>
+    {%- endif %}
+    {%- endfor %}
+</urlset>

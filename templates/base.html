@@ -35,22 +35,28 @@
   <link rel="dns-prefetch" href="https://api-gateway.umami.dev" />
 
   <meta name="author" content="Federico Carrone" />
-  <meta name="robots" content="index, follow" />
-  {%- if page.description %}
-  <meta name="description" content="{{ page.description }}" />
-  {%- elif section.description %}
-  <meta name="description" content="{{ section.description }}" />
-  {%- else %}
-  <meta name="description" content="Federico Carrone. Building Ethereum infrastructure, programming languages, and formally verified systems. Writing on what compounds over time." />
+  {#- One description for the meta, Open Graph and Twitter tags. Topic pages
+      describe themselves; a topic with a single piece is kept out of the
+      index, since it is only a thinner copy of that piece. -#}
+  {%- set meta_robots = "index, follow" -%}
+  {%- if page.description -%}
+    {%- set meta_desc = page.description -%}
+  {%- elif section.description -%}
+    {%- set meta_desc = section.description -%}
+  {%- elif term is defined -%}
+    {%- set term_name = config.extra.keyword_display | get(key = term.name, default = term.name) -%}
+    {%- set term_count = term.pages | length -%}
+    {%- set term_noun = "piece" -%}
+    {%- if term_count != 1 %}{% set term_noun = "pieces" %}{% endif -%}
+    {%- set meta_desc = term_count ~ " " ~ term_noun ~ " by Federico Carrone on " ~ term_name ~ "." -%}
+    {%- if term_count < 2 %}{% set meta_robots = "noindex, follow" %}{% endif -%}
+  {%- else -%}
+    {%- set meta_desc = "Federico Carrone. Building Ethereum infrastructure, programming languages, and formally verified systems. Writing on what compounds over time." -%}
   {%- endif %}
+  <meta name="robots" content="{{ meta_robots }}" />
+  <meta name="description" content="{{ meta_desc }}" />
   <meta property="og:title" content="{%- block long_title -%}federicocarrone.com{%- endblock long_title -%}" />
-  {%- if page.description %}
-  <meta property="og:description" content="{{ page.description }}" />
-  {%- elif section.description %}
-  <meta property="og:description" content="{{ section.description }}" />
-  {%- else %}
-  <meta property="og:description" content="Federico Carrone. Building Ethereum infrastructure, programming languages, and formally verified systems. Writing on what compounds over time." />
-  {%- endif %}
+  <meta property="og:description" content="{{ meta_desc }}" />
   <meta property="og:site_name" content="federicocarrone.com" />
   <meta property="og:locale" content="en_US" />
   {%- if page.date %}
@@ -101,13 +107,7 @@
   {%- endif %}
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="{%- if page.title %}{{ page.extra.seo_title | default(value=page.title) }}{% elif section.title %}{{ section.title }}{% else %}federicocarrone.com{% endif -%}" />
-  {%- if page.description %}
-  <meta name="twitter:description" content="{{ page.description }}" />
-  {%- elif section.description %}
-  <meta name="twitter:description" content="{{ section.description }}" />
-  {%- else %}
-  <meta name="twitter:description" content="Federico Carrone. Building Ethereum infrastructure, programming languages, and formally verified systems. Writing on what compounds over time." />
-  {%- endif %}
+  <meta name="twitter:description" content="{{ meta_desc }}" />
   {%- if share_url %}
   <meta name="twitter:image" content="{{ share_url | safe }}" />
   {%- elif page.extra.thumbnail %}
@@ -118,7 +118,9 @@
   <meta name="twitter:site" content="@federicocarrone" />
   <meta name="twitter:creator" content="@federicocarrone" />
 
-  {%- if page.permalink %}
+  {%- if page.extra.canonical_url %}
+  <link rel="canonical" href="{{ page.extra.canonical_url | safe }}" />
+  {%- elif page.permalink %}
   <link rel="canonical" href="{{ page.permalink | safe }}" />
   {%- elif section.permalink %}
   <link rel="canonical" href="{{ section.permalink | safe }}" />
@@ -175,7 +177,13 @@
       "@type": "Person",
       "@id": "https://federicocarrone.com/about/#person",
       "name": "Federico Carrone",
-      "url": "https://federicocarrone.com/about/"
+      "url": "https://federicocarrone.com/about/",
+      "sameAs": [
+        "https://x.com/federicocarrone",
+        "https://github.com/unbalancedparentheses",
+        "https://lambdaclass.com",
+        "https://ergodicgroup.com"
+      ]
     },
     "publisher": {
       "@type": "Person",
