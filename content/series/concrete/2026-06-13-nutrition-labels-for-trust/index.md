@@ -10,7 +10,7 @@ author = "Federico Carrone"
 pinned = false
 header_image = "/images/photos/seattle-scale-inspector.webp"
 header_image_caption = "A Department of Weights and Measures inspector testing a heavy scale with standard weights, Seattle, November 1916. Photo: Seattle Municipal Archives, CC BY 2.0, via Wikimedia Commons."
-header_image_note = "Nobody trusted a merchant's scale because the merchant said it was accurate; an inspector checked it against known weights. A trust label for software needs the same kind of check: claims the compiler produces and verifies."
+header_image_note = "Nobody trusted a merchant’s scale because the merchant said it was accurate; an inspector checked it against known weights. A trust label for software needs the same kind of check: claims the compiler produces and verifies."
 header_image_alt = "A man in a hat and overcoat adjusts the beam of a scale inside a shed window while a wheeled cart stacked with rectangular test weights stands beside him"
 +++
 

@@ -10,7 +10,7 @@ author = "Federico Carrone"
 pinned = false
 header_image = "/images/photos/harz-dead-spruce.webp"
 header_image_caption = "Dead Norway spruce on the Brocken, Harz, Germany, 2020, after drought and bark beetle outbreaks swept through even-aged plantations. Photo: Hajotthu, CC BY 3.0, via Wikimedia Commons."
-header_image_note = "Germany's spruce monocultures are the heirs of the scientific forestry Scott describes. Planted in uniform rows for measurable yield, whole stands like this one died together when conditions changed."
+header_image_note = "Germany’s spruce monocultures are the heirs of the scientific forestry Scott describes. Planted in uniform rows for measurable yield, whole stands like this one died together when conditions changed."
 header_image_alt = "A hillside of tall grey dead spruce trees standing in dense uniform ranks, with fallen trunks and dry branches in the foreground"
 +++
 

@@ -9,8 +9,8 @@ keywords = ["ai", "philosophy", "culture"]
 author = "Federico Carrone"
 pinned = false
 header_image = "/images/photos/ponting-erebus-sledge-1911.webp"
-header_image_caption = "A dog-sledge team on the sea ice below Mount Erebus, Antarctica, 15 January 1911, during Scott's Terra Nova expedition. Photo: Herbert Ponting, public domain, via Wikimedia Commons."
-header_image_note = "The volcano sits across miles of ice that can only be crossed on foot and by sledge. The distance is the whole point of the picture, and the essay's point is that wanting depends on that kind of distance."
+header_image_caption = "A dog-sledge team on the sea ice below Mount Erebus, Antarctica, 15 January 1911, during Scott’s Terra Nova expedition. Photo: Herbert Ponting, public domain, via Wikimedia Commons."
+header_image_note = "The volcano sits across miles of ice that can only be crossed on foot and by sledge. The distance is the whole point of the picture, and the essay’s point is that wanting depends on that kind of distance."
 header_image_alt = "Two men and a sledge with resting dogs silhouetted on bright sea ice, with a smoking snow-covered volcano rising far behind them"
 +++
 

@@ -10,7 +10,7 @@ description = "The internet moved information freely but never rebuilt the insti
 [extra]
 header_image = "/images/photos/apollo-11-launch.webp"
 header_image_caption = "Apollo 11 lifts off on a Saturn V, Kennedy Space Center, 16 July 1969. Photo: NASA, public domain."
-header_image_note = "The Saturn V was infrastructure built by an institution for a job no single company could do. The series argues Ethereum is that kind of project for the internet's economy."
+header_image_note = "The Saturn V was infrastructure built by an institution for a job no single company could do. The series argues Ethereum is that kind of project for the internet’s economy."
 header_image_alt = "The Saturn V rocket rising past the launch tower on a column of flame and smoke"
 header_image_uncropped = true
 complete = false

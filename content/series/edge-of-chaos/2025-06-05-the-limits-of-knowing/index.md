@@ -13,7 +13,7 @@ header_image = "/images/photos/flood-marks-dessau.webp"
 header_image_caption = "High-water marks for the floods of 1909, August 2002 and June 2013 on a building in Dessau-Roßlau, Germany, 2013. Photo: M_H.DE, CC BY-SA 4.0, via Wikimedia Commons."
 header_image_note = "Each plaque marked a flood high enough to be worth recording, and each was later overtopped by a worse one. A fat-tailed record works this way: the largest event so far is a poor guide to the largest possible, because the data is always one surprise away from being rewritten."
 header_image_position = "center 75%"
-header_image_alt = "Three flood-level plaques fixed to a weathered sandstone wall at different heights: a small one near the grass, a rectangular 'Hochwasser August 2002' plate above it, and an oval '06. Juni 2013' plate highest of all"
+header_image_alt = "Three flood-level plaques fixed to a weathered sandstone wall at different heights: a small one near the grass, a rectangular 'Hochwasser August 2002’ plate above it, and an oval '06. Juni 2013’ plate highest of all"
 +++
 
 Six essays in, we have a toolkit. Bouchaud's branching ratio, Sornette's critical time, Gabaix and Koijen's flow multiplier, Scheffer's slowing-down: different instruments, all pointed at the same condition, a system loaded near its edge. This essay is about the catch that has been sitting in the room the whole time. That condition, the distance to the edge, is the single hardest thing to pin down on exactly the kind of system where it matters most. Nassim Taleb built a career on this objection, and it is the strongest case against everything that came before.

@@ -11,7 +11,7 @@ author = "Federico Carrone"
 pinned = false
 header_image = "/images/photos/hoover-dam-formwork-blocks.webp"
 header_image_caption = "Timber formwork for the columns of Hoover Dam, looking upstream from the Nevada side, July 1933. Photo: unknown U.S. Bureau of Reclamation photographer, public domain, via Wikimedia Commons (National Archives 293931)."
-header_image_note = "Pouring the dam as separate blocks, each with its own forms and cooling pipes, was slow and costly, and it was the price of concrete that would not crack as it cooled. Concrete's verbose cleanup and missing conveniences are that kind of cost, paid on purpose."
+header_image_note = "Pouring the dam as separate blocks, each with its own forms and cooling pipes, was slow and costly, and it was the price of concrete that would not crack as it cooled. Concrete’s verbose cleanup and missing conveniences are that kind of cost, paid on purpose."
 header_image_alt = "A dense field of wooden formwork boxes, ladders and scaffolding rising in stepped blocks at the base of a rocky canyon wall, with small figures of workers on top"
 +++
 

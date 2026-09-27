@@ -11,7 +11,7 @@ pinned = false
 math = true
 header_image = "/images/photos/tacoma-narrows-oscillation.webp"
 header_image_caption = "The Tacoma Narrows Bridge twisting on the morning of its collapse, Washington, 7 November 1940. Frame from film by F. B. Farquharson, University of Washington, reproduced in the Historic American Engineering Record (public domain), via Wikimedia Commons."
-header_image_note = "The bridge had been nicknamed Galloping Gertie for months: its wobble was visible, measured and filmed long before the failure. The oscillation grew until the deck tore apart, the engineering version of Sornette's claim that a system racing toward a breaking point can leave a readable signature on the way up."
+header_image_note = "The bridge had been nicknamed Galloping Gertie for months: its wobble was visible, measured and filmed long before the failure. The oscillation grew until the deck tore apart, the engineering version of Sornette’s claim that a system racing toward a breaking point can leave a readable signature on the way up."
 header_image_alt = "A grainy black-and-white film still looking down a suspension bridge roadway whose deck is twisted sharply to one side, an abandoned car tilted on the slope, the suspender cables slanting"
 +++
 

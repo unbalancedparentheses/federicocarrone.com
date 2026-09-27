@@ -11,7 +11,7 @@ description = "Dissolution runs at computational speed. Construction runs at bio
 complete = false
 header_image = "/images/photos/cologne-cathedral-crane-1858.webp"
 header_image_caption = "Cologne Cathedral during its completion, seen from the south, 28 August 1858. The medieval crane still stands on the unfinished south tower. Photo: unknown photographer (inscribed Olga Hompesch), Rijksmuseum, CC0, via Wikimedia Commons."
-header_image_note = "Work on the cathedral stopped around 1473 and the builders' crane stayed on the tower for four centuries until the work resumed. Construction runs at the pace of generations, which is the clock this series keeps measuring against faster ones."
+header_image_note = "Work on the cathedral stopped around 1473 and the builders’ crane stayed on the tower for four centuries until the work resumed. Construction runs at the pace of generations, which is the clock this series keeps measuring against faster ones."
 header_image_alt = "A sepia view over rooftops of Cologne Cathedral with its choir finished, scaffolding on the nave and transept, and a wooden crane on top of the stump of the south tower"
 +++
 

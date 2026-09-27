@@ -10,27 +10,40 @@
   {{ page.title }}
 {%- endblock long_title %}
 
+{% block body_class %} has-hero{% endblock body_class %}
+
 {% block body %}
 <article class="article explore-article">
-  <header>
-    <p class="explore-eyebrow"><a href="/data/">Data</a></p>
-    <h1>{{ page.title }}</h1>
-    {% if page.description %}<p class="explore-lede">{{ page.description }}</p>{% endif %}
+  <header class="page-hero full-width no-image">
+    <div class="page-hero-body">
+      <a class="eyebrow" href="/data/">Data</a>
+      <h1>{{ page.title }}</h1>
+      {% if page.description %}<p class="page-hero-dek">{{ page.description }}</p>{% endif %}
+    </div>
   </header>
 
-  {# Anything a citing reader must see before they cite: which snapshot this
-     page describes, and whether the data is still being updated. Kept in
-     frontmatter so it cannot drift into the prose and be missed on an edit. #}
-  {% if page.extra.snapshot %}
-  <dl class="dataset-facts">
-    <div><dt>Snapshot</dt><dd><a href="{{ page.extra.snapshot_url }}"><code>{{ page.extra.snapshot }}</code></a></dd></div>
-    <div><dt>Committed</dt><dd>{{ page.extra.snapshot_date }}</dd></div>
-    <div><dt>Code license</dt><dd>{{ page.extra.code_license }}</dd></div>
-    <div><dt>Data terms</dt><dd>{{ page.extra.data_terms }}</dd></div>
-  </dl>
-  {% endif %}
+  <div class="reading paper">
+    {% if page.toc and page.toc | length > 2 -%}
+    <aside class="reading-rail">
+      {{ article::table_of_content(page = page) }}
+    </aside>
+    {%- endif %}
 
-  {{ article::table_of_content(page = page) }}
-  {{ page.content | safe }}
+    <div class="prose">
+      {# Anything a citing reader must see before they cite: which snapshot this
+         page describes, and whether the data is still being updated. Kept in
+         frontmatter so it cannot drift into the prose and be missed on an edit. #}
+      {% if page.extra.snapshot %}
+      <dl class="dataset-facts">
+        <div><dt>Snapshot</dt><dd><a href="{{ page.extra.snapshot_url }}"><code>{{ page.extra.snapshot }}</code></a></dd></div>
+        <div><dt>Committed</dt><dd>{{ page.extra.snapshot_date }}</dd></div>
+        <div><dt>Code license</dt><dd>{{ page.extra.code_license }}</dd></div>
+        <div><dt>Data terms</dt><dd>{{ page.extra.data_terms }}</dd></div>
+      </dl>
+      {% endif %}
+
+      {{ page.content | safe }}
+    </div>
+  </div>
 </article>
 {% endblock body %}

@@ -11,7 +11,7 @@ pinned = true
 header_image = "/images/photos/pruitt-igoe-demolition.webp"
 header_image_position = "center 55%"
 header_image_caption = "Demolition of the Pruitt-Igoe housing project, St. Louis, Missouri, 1972. Photo: U.S. Department of Housing and Urban Development, public domain, via Wikimedia Commons."
-header_image_note = "Pruitt-Igoe took years to plan and build and was meant to shape a community for generations; the explosives brought the towers down in seconds. The gap between those two speeds is the essay's subject."
+header_image_note = "Pruitt-Igoe took years to plan and build and was meant to shape a community for generations; the explosives brought the towers down in seconds. The gap between those two speeds is the essay’s subject."
 header_image_alt = "A row of eleven-storey apartment blocks buckling and collapsing into clouds of dust, with intact towers and the Gateway Arch behind"
 +++
 

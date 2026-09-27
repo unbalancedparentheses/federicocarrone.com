@@ -9,20 +9,25 @@
 {%- endblock long_title %}
 
 {% block body %}
-<article class="article">
-  <header>
-    <h1>Data</h1>
+<section class="full-width content-grid">
+  <header class="listing-head">
+    <div>
+      <h1>Data</h1>
+      <div class="listing-intro">{{ section.content | safe }}</div>
+    </div>
   </header>
 
-  {{ section.content | safe }}
-
-  <div class="explore-groups">
-    {% for page in section.pages %}
-    <section class="explore-group">
+  {% for page in section.pages %}
+  <section class="shelf explore-shelf">
+    <div class="shelf-info">
       <h2><a href="{{ page.permalink | safe }}">{{ page.title }}</a></h2>
+      {% if page.extra.snapshot %}<p>Snapshot <code>{{ page.extra.snapshot }}</code>, {{ page.extra.snapshot_date }}</p>{% endif %}
+      <div class="shelf-actions"><a class="shelf-button" href="{{ page.permalink | safe }}">Open dataset</a></div>
+    </div>
+    <div class="explore-shelf-body">
       {% if page.description %}<p class="explore-group-blurb">{{ page.description }}</p>{% endif %}
-    </section>
-    {% endfor %}
-  </div>
-</article>
+    </div>
+  </section>
+  {% endfor %}
+</section>
 {% endblock body %}

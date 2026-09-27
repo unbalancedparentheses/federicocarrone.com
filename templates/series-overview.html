@@ -142,7 +142,7 @@
         {% endif %}
         <div class="episode-body">
           <h3><a href="{{ page.permalink | safe }}" property="url"><span class="visually-hidden">Episode {{ loop.index }}: </span><span property="name">{{ page.title | markdown(inline=true) | safe }}</span></a></h3>
-          {{ article::metadata(page = page, full = false) }}
+          <p class="episode-meta"><time datetime="{{ page.date }}" property="datePublished">{{ page.date | date(format = "%B %-d, %Y") }}</time>{% if page.reading_time %} · {{ page.reading_time }} min read{% endif %}</p>
           {% if page.description %}
           <div property="description">
           {{ page.description | markdown(inline = false) | safe }}

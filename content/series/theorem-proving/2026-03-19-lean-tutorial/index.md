@@ -10,8 +10,8 @@ keywords=["lean", "theorem proving", "formal verification", "tactics", "inductio
 author = "Federico Carrone"
 pinned = false
 header_image = "/images/photos/leibniz-stepped-reckoner.webp"
-header_image_caption = "Leibniz's calculating machine, the original of about 1690, at the Herrenhausen Palace museum, Hanover. Photo: Hajotthu, CC BY 3.0, via Wikimedia Commons."
-header_image_note = "Leibniz hoped that disputes could one day be settled by saying \"let us calculate\", and built this machine to do arithmetic by turning a crank. Lean is a working version of that hope: a proof you can hand to a machine and have checked."
+header_image_caption = "Leibniz’s calculating machine, the original of about 1690, at the Herrenhausen Palace museum, Hanover. Photo: Hajotthu, CC BY 3.0, via Wikimedia Commons."
+header_image_note = "Leibniz hoped that disputes could one day be settled by saying “let us calculate”, and built this machine to do arithmetic by turning a crank. Lean is a working version of that hope: a proof you can hand to a machine and have checked."
 header_image_alt = "An ornate brass calculating mechanism with a row of stepped drums and a crank handle inside an open wooden case"
 +++
 

@@ -11,7 +11,7 @@ pinned = false
 math = true
 header_image = "/images/photos/sand-dune-avalanche-slope.webp"
 header_image_caption = "Avalanche chutes on the slip face of a dune, Great Sand Dunes National Park, Colorado, 2018. Photo: Patrick Myers, National Park Service (public domain), via Wikimedia Commons."
-header_image_note = "Wind keeps adding grains until the slip face sits at its angle of repose, and then it sheds sand in slides of every size, from a trickle to the deep central chute. Nobody tunes the slope to that edge; the pile walks there by itself, which is Bak's sandpile in the wild."
+header_image_note = "Wind keeps adding grains until the slip face sits at its angle of repose, and then it sheds sand in slides of every size, from a trickle to the deep central chute. Nobody tunes the slope to that edge; the pile walks there by itself, which is Bak’s sandpile in the wild."
 header_image_alt = "A steep wall of sand streaked from top to bottom with long avalanche grooves of many widths, one deep chute cutting through the middle, a strip of blue sky above"
 +++
 

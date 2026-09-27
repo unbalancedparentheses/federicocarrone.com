@@ -7,7 +7,7 @@ description = "Formal verification doesn't eliminate risk. It relocates it into 
 keywords = ["formal verification", "lean", "ethereum", "programming languages"]
 [extra]
 header_image = "/images/photos/difference-engine.webp"
-header_image_caption = "Babbage's Difference Engine No. 2, a working build of the design he drew between 1847 and 1849. Photo: Jitze Couperus, CC BY 2.0, via Wikimedia Commons."
+header_image_caption = "Babbage’s Difference Engine No. 2, a working build of the design he drew between 1847 and 1849. Photo: Jitze Couperus, CC BY 2.0, via Wikimedia Commons."
 header_image_note = "The engine computes exactly what its design says, to the last digit. Whether the design asks the right question is something the machine cannot tell you."
 header_image_alt = "Brass columns of numbered gear wheels on a working Babbage Difference Engine"
 author = "Federico Carrone"

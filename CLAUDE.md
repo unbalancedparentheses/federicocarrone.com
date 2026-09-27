@@ -86,7 +86,7 @@ All styling lives in `static/style/main.css` as plain CSS with nesting. There is
 
 **Accent colour means interactive.** `--color-accent` (pale blue on dark, ink blue on paper) is for links, buttons, hover, and focus, and nothing else. Decorative rules use `--color-rule`; non-interactive marks use `--color-ornament`.
 
-**Justification is for article prose only.** The rule is scoped to `.prose` and gated above 600px. Never justify card, listing, or footer copy.
+**No justification.** Prose is set ragged right with light hyphenation (scoped to `.prose`, above 600px); justification opened word gaps at this size and measure. Prose uses old-style figures; tables, code and meta use lining tabular figures. Section headings (h2) are Gloock; h3 and below use Newsreader and Hanken Grotesk, since the display cut looks cramped small.
 
 **Shared pieces.** `.page-hero` (full-bleed hero, used by articles, episodes, series, and the homepage) plus `.hero-caption` (the caption strip), `.section-head`, `.card-grid` / `.card`, `.tile-grid` / `.tile` (series), `.listing-head` and `.year-group` (listings), `.shelf` (Library). Pages with a hero set `{% block body_class %} has-hero{% endblock %}` so the header overlays the photo.
 

@@ -253,9 +253,10 @@ p {
 }
 
 /**
- * Justification is a long-measure effect. It belongs to article prose and
- * nowhere else: at the short measure of a Library card or a footer column it
- * opens word rivers. Below 600px even the article measure is too short for it.
+ * Prose is set ragged right. At the size and measure of the reading column
+ * justification opened visible gaps between words (the larger opening
+ * paragraph worst of all), and a browser has no paragraph-level line breaking
+ * to close them. Light hyphenation keeps the rag even instead.
  */
 @media (min-width: 601px) {
   .prose > p,
@@ -263,9 +264,8 @@ p {
   .prose > blockquote p,
   .prose > details p,
   .footnote-definition p {
-    text-align: justify;
     hyphens: auto;
-    hyphenate-limit-chars: 8 4 4;
+    hyphenate-limit-chars: 7 3 3;
   }
 }
 
@@ -5051,4 +5051,273 @@ footer .footer {
   span {
     color: var(--color-muted);
   }
+}
+
+/* ---- Explore and Data --------------------------------------------------- */
+
+/* A hero with no photograph: the same dark band, sized to its text. */
+.page-hero.no-image {
+  min-height: 0;
+  padding-block: 9rem 3.5rem;
+  border-bottom: 1px solid var(--color-dark-lighter);
+
+  &::after {
+    display: none;
+  }
+}
+
+.listing-intro {
+  max-width: 44em;
+
+  p {
+    margin: 0.9rem 0 0;
+    font-size: 1.15rem;
+    line-height: 1.55;
+    color: var(--color-muted);
+    text-align: left;
+  }
+}
+
+.explore-shelf {
+  .shelf-info h2 a {
+    color: var(--color-dark);
+  }
+
+  .shelf-info code {
+    font-size: 0.8rem;
+  }
+}
+
+.explore-shelf-body {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+
+  .explore-group-blurb {
+    margin: 0;
+    max-width: 48em;
+    font-size: 1.05rem;
+    line-height: 1.55;
+    color: var(--color-muted);
+  }
+
+  .explore-list {
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr));
+    gap: 0;
+    border-top: 1px solid var(--color-dark-lighter);
+
+    li {
+      padding: 0;
+      border-bottom: 1px solid var(--color-dark-lighter);
+    }
+
+    a {
+      display: block;
+      padding: 0.7rem 1rem 0.7rem 0;
+      font-family: var(--font-ui);
+      font-size: 0.95rem;
+      color: var(--color-dark);
+
+      &:hover, &:focus {
+        color: var(--color-accent);
+        text-decoration: none;
+      }
+    }
+  }
+}
+
+.dataset-facts {
+  margin-block: 0 2.5rem;
+  border-radius: 0;
+  background: var(--color-lighter);
+  font-family: var(--font-ui);
+}
+
+/* ---- Ratings: a labelled badge per source ------------------------------- */
+
+.ratings {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.4rem;
+  margin-block: 0.5rem 0.3rem;
+}
+
+.rating {
+  display: inline-flex;
+  align-items: stretch;
+  margin: 0;
+  border: 1px solid var(--color-dark-lighter);
+  font-family: var(--font-ui);
+  font-size: 0.75rem;
+  line-height: 1;
+  color: var(--color-dark);
+}
+
+.rating-source {
+  display: flex;
+  align-items: center;
+  padding: 0.35rem 0.5rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  font-size: 0.65rem;
+  color: var(--color-light-darker);
+}
+
+.rating-value {
+  display: flex;
+  align-items: center;
+  padding: 0.35rem 0.55rem;
+  font-size: 0.95rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  background: var(--color-lighter);
+}
+
+/* Metacritic's own colour bands: green 75+, yellow 50 to 74, red below 50.
+   These are status colours, not the interactive accent. */
+.rating--metacritic .rating-value {
+  color: #0a0a0b;
+}
+
+.rating--metacritic.is-high .rating-value { background: #66cc33; }
+.rating--metacritic.is-mid .rating-value { background: #ffcc33; }
+.rating--metacritic.is-low .rating-value { background: #ff6874; }
+
+.rating-year {
+  display: block;
+  font-family: var(--font-ui);
+  font-size: 0.8rem;
+  color: var(--color-light-darker);
+}
+
+/* ---- Typography pass ---------------------------------------------------- */
+
+/* Light text on a dark ground reads thinner than the same weight on paper,
+   so the dark surfaces set Newsreader a hair heavier. */
+body {
+  font-weight: 420;
+}
+
+.paper {
+  font-weight: 400;
+}
+
+/* Gloock's word space is tight at display sizes. */
+h1, h2, h3, .card-title, .tile-title, .lead-story .card-title {
+  word-spacing: 0.04em;
+}
+
+.prose {
+  /* Old-style figures sit with lowercase text; tables, code and the
+     contents rail keep lining, tabular figures so columns align. */
+  font-variant-numeric: oldstyle-nums proportional-nums;
+  text-align: left;
+
+  :is(table, pre, code, kbd, .toolkit, figcaption) {
+    font-variant-numeric: lining-nums tabular-nums;
+  }
+
+  > p, > ul, > ol {
+    margin-block: 0 1.1em;
+  }
+
+  /* Headings: Gloock for the section level, the text face for sub-levels,
+     where a display cut at small sizes looks cramped. */
+  h3 {
+    font-family: var(--font-text);
+    font-weight: 600;
+    font-size: 1.12em;
+    line-height: 1.3;
+    letter-spacing: 0;
+  }
+
+  h4 {
+    font-family: var(--font-ui);
+    font-size: 0.8em;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--color-light-darker);
+  }
+
+  :is(h2, h3) code {
+    font-size: 0.8em;
+    background: none;
+    padding: 0;
+  }
+
+  /* Numbers and bullets hang in the margin so the text edge stays straight. */
+  > ol, > ul {
+    padding-inline-start: 0;
+  }
+
+  > ol {
+    list-style-position: outside;
+    margin-inline-start: 0;
+
+    > li {
+      padding-inline-start: 0.2em;
+    }
+
+    > li::marker {
+      font-variant-numeric: lining-nums tabular-nums;
+      color: var(--color-light-darker);
+    }
+  }
+
+  > ul > li::before {
+    left: -1.2em;
+    width: 1.2em;
+    color: var(--color-light-darker);
+  }
+
+  li + li {
+    margin-block-start: 0.35em;
+  }
+
+  strong {
+    font-weight: 600;
+  }
+}
+
+@media (max-width: 700px) {
+  .prose > ol {
+    padding-inline-start: 1.4em;
+  }
+
+  .prose > ul {
+    padding-inline-start: 1.2em;
+  }
+}
+
+/* Inline code: a quiet tint, not a chip. */
+.prose, .toolkit {
+  :not(pre) > code {
+    padding: 0.05em 0.28em;
+    border-radius: 3px;
+    background: #e9e9e5;
+    font-size: 0.8em;
+    color: #2a2a2e;
+  }
+}
+
+/* The caption note is a sentence or two; keep it to a readable measure. */
+.hero-caption-note {
+  max-width: 62ch;
+}
+
+.episode-meta {
+  margin: 0.4rem 0 0.6rem;
+  font-family: var(--font-ui);
+  font-size: 0.875rem;
+  color: var(--color-light-darker);
+}
+
+.episode-num {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  line-height: 1;
+  color: var(--color-light-darker);
 }

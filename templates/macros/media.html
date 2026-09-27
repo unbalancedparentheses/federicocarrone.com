@@ -26,7 +26,19 @@
     {%- endfor %}
     <a href="{{ item.url }}">{{ image::img(path = item.image, alt = item.alt, class = "", sizes = "(max-width: 600px) 45vw, 200px", widths = [200, 400], eager = false, style = "") }}</a>
     <a href="{{ item.url }}">{{ item.title }}{% if item.artist %} · {{ item.artist }}{% endif %}</a>
-    {% if item.rating %}<span class="rating">{{ rating_source }} {{ item.rating }}</span>{% endif %}
+    {%- set mc = item.metacritic | default(value = "") -%}
+    {%- if not mc and rating_source == "Metacritic" -%}{%- set mc = item.rating | default(value = "") -%}{%- endif -%}
+    {%- if item.rating or mc %}
+    <span class="ratings">
+      {%- if item.rating and rating_source != "Metacritic" %}
+      <span class="rating"><span class="rating-source">{{ rating_source }}</span> <strong class="rating-value">{{ item.rating }}</strong></span>
+      {%- endif %}
+      {%- if mc %}
+      {%- set mc_n = mc | int -%}
+      <span class="rating rating--metacritic {% if mc_n >= 75 %}is-high{% elif mc_n >= 50 %}is-mid{% else %}is-low{% endif %}"><span class="rating-source">Metacritic</span> <strong class="rating-value">{{ mc }}</strong></span>
+      {%- endif %}
+    </span>
+    {%- endif %}
     {% if item.label is defined %}<span class="screens-label">{{ item.label }}</span>{% endif %}
     {% if item.description %}<p class="screens-description">{{ item.description }}</p>{% endif %}
   </div>
@@ -40,13 +52,22 @@
     {%- endfor %}
     <a href="{{ item.url }}">{{ image::img(path = item.image, alt = item.alt, class = "", sizes = "(max-width: 600px) 45vw, 200px", widths = [200, 400], eager = false, style = "") }}</a>
     <a href="{{ item.url }}">{{ item.title }}{% if item.artist %} · {{ item.artist }}{% endif %}</a>
-    {% if item.rating or item.year %}
-    <span class="rating">
-      {%- if item.rating %}{{ rating_source }} {{ item.rating }}{% endif -%}
-      {%- if item.rating and item.year %} · {% endif -%}
-      {%- if item.year %}{{ item.year }}{% endif -%}
+    {%- set mc = item.metacritic | default(value = "") -%}
+    {%- if not mc and rating_source == "Metacritic" -%}{%- set mc = item.rating | default(value = "") -%}{%- endif -%}
+    {%- if item.rating or mc %}
+    <span class="ratings">
+      {%- if item.rating and rating_source != "Metacritic" %}
+      <span class="rating"><span class="rating-source">{{ rating_source }}</span> <strong class="rating-value">{{ item.rating }}</strong></span>
+      {%- endif %}
+      {%- if mc %}
+      {%- set mc_n = mc | int -%}
+      <span class="rating rating--metacritic {% if mc_n >= 75 %}is-high{% elif mc_n >= 50 %}is-mid{% else %}is-low{% endif %}"><span class="rating-source">Metacritic</span> <strong class="rating-value">{{ mc }}</strong></span>
+      {%- endif %}
     </span>
-    {% endif %}
+    {%- endif %}
+    {%- if item.year %}
+    <span class="rating-year">{{ item.year }}</span>
+    {%- endif %}
     {% if item.description %}<p class="backlog-description">{{ item.description }}</p>{% endif %}
   </div>
 {% endmacro backlog_item %}

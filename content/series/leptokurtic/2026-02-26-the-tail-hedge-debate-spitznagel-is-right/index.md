@@ -13,7 +13,7 @@ math = true
 header_image = "/images/photos/galveston-seawall-1905.webp"
 header_image_caption = "Sea Wall No. 3 near the Rapid Fire Battery at Fort Crockett, Galveston, Texas, 31 July 1905, built after the 1900 hurricane. Photo: U.S. National Archives and Records Administration, public domain, via Wikimedia Commons."
 header_image_note = "Galveston paid for its seawall in the years when nothing happened, and in 1915 a hurricane as strong as the one of 1900 hit and the city stood. A tail hedge should be judged the same way, by the storm it lets you survive."
-header_image_alt = "A black-and-white photograph of a new curved concrete seawall running away from the camera, its seaward face sloping and banked with broken rock, a surveyor's tripod on top and railway tracks behind it"
+header_image_alt = "A black-and-white photograph of a new curved concrete seawall running away from the camera, its seaward face sloping and banked with broken rock, a surveyor’s tripod on top and railway tracks behind it"
 +++
 
 [Stock markets crash](@/series/leptokurtic/2026-02-19-detecting-crashes-with-fat-tail-statistics/index.md). The S&P 500 price index fell about 57% from October 9, 2007 to March 9, 2009, and about 34% from February 19, 2020 to March 23, 2020.[^sp500_2007_2009][^sp500_2020] A **put option** is a contract that pays you when the market falls below a certain price (the "strike"). If you hold stocks and also hold puts, the puts can offset some of your losses during a crash. The question is whether the cost of buying puts is worth the protection they provide.

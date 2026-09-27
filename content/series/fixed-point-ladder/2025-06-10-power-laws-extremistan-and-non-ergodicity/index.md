@@ -12,7 +12,7 @@ author = "Federico Carrone"
 pinned = false
 math = true
 header_image = "/images/photos/tunguska-kulik-1929.webp"
-header_image_caption = "Trees flattened by the 1908 Tunguska explosion, photographed during Leonid Kulik's expedition, Siberia, 1929. Photo: Leonid Kulik expedition, public domain, via Wikimedia Commons."
+header_image_caption = "Trees flattened by the 1908 Tunguska explosion, photographed during Leonid Kulik’s expedition, Siberia, 1929. Photo: Leonid Kulik expedition, public domain, via Wikimedia Commons."
 header_image_note = "A single airburst in 1908 levelled about 2,000 square kilometres of forest. That is Extremistan: one event outweighs thousands of ordinary ones, and their average tells you almost nothing about it."
 header_image_alt = "A black-and-white photograph of a Siberian hillside where hundreds of bare tree trunks lie flattened in the same direction, with a few snapped standing poles and patches of snow"
 +++
