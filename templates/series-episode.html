@@ -13,17 +13,10 @@
   {{ page.extra.seo_title | default(value=page.title) }} — from the series {{ series.title }}
 {%- endblock long_title %}
 
+{% block body_class %} has-hero{% endblock body_class %}
+
 {% block body %}
   {% set series = get_section(path = page.ancestors | last) -%}
-
-  <nav class="breadcrumbs" aria-label="Breadcrumb">
-    <ol>
-      <li><a href="/">Home</a></li>
-      <li><a href="/series/">Series</a></li>
-      <li><a href="{{ series.path | safe }}">{{ series.title }}</a></li>
-      <li aria-current="page">{{ page.title }}</li>
-    </ol>
-  </nav>
 
   <script type="application/ld+json">
   {
@@ -58,77 +51,66 @@
   </script>
 
   <article class="series-episode" typeof="Article">
-    <header>
-      <h1 property="name">{{ page.title | markdown(inline = true) | safe }}</h1>
+    <span property="isPartOf" typeof="CreativeWorkSeries" hidden><span property="name">{{ series.title }}</span><link property="url" href="{{ series.permalink | safe }}" /></span>
+    {{ article::hero(item = page, eyebrow = "Series · " ~ series.title, eyebrow_url = series.path, show_meta = true) }}
 
-      <nav property="isPartOf" typeof="CreativeWorkSeries">
-        <p>From the series <a href="{{ series.path | safe }}" property="url"><span property="name">{{ series.title }}</span></a>.</p>
-      </nav>
+    <div class="reading paper">
+      {% if page.toc and page.toc | length > 2 -%}
+      <aside class="reading-rail">
+        {{ article::table_of_content(page = page) }}
+      </aside>
+      {%- endif %}
 
-      {{ article::metadata(page = page, full = true) }}
-    </header>
+      <div class="prose">
+        {% if page.extra.entry_point %}
+        <p class="entry-point"><em>{{ page.extra.entry_point }}</em></p>
+        {% endif %}
 
-    {% if page.extra.header_image %}
-    {%- set crop = "" -%}
-    {%- if page.extra.header_image_position -%}
-      {%- set crop = crop ~ "--header-image-position:" ~ page.extra.header_image_position ~ ";" -%}
-    {%- endif -%}
-    {%- if page.extra.header_image_ratio -%}
-      {%- set crop = crop ~ "--header-image-ratio:" ~ page.extra.header_image_ratio ~ ";" -%}
-    {%- endif -%}
-    <figure class="article-header-image{% if page.extra.header_image_uncropped %} is-uncropped{% endif %}">
-      {{ image::img(
-        path = page.extra.header_image,
-        alt = page.extra.header_image_alt | default(value = ""),
-        class = "",
-        sizes = "(max-width: 900px) 100vw, 850px",
-        widths = [480, 768, 1024, 1440],
-        eager = true,
-        style = crop
-      ) }}
-      {% if page.extra.header_image_caption %}
-      <figcaption>{{ page.extra.header_image_caption | safe }}</figcaption>
-      {% endif %}
-    </figure>
-    {% endif %}
+        {{ page.content | safe }}
 
-    {% if page.extra.entry_point %}
-    <p class="entry-point"><em>{{ page.extra.entry_point }}</em></p>
-    {% endif %}
+        <div class="end-matter">
+          <nav class="previous-next-episodes" aria-label="Series navigation">
+            {%- if page.higher -%}
+              <a href="{{ page.higher.permalink }}" class="button text-align-start" rel="prev">
+                <span class="episode-nav-label">Previous episode</span>
+                <span class="episode-nav-title">{{ page.higher.title }}</span>
+              </a>
+            {%- endif -%}
+            {%- if page.lower -%}
+              <a href="{{ page.lower.permalink }}" class="button text-align-end" rel="next">
+                <span class="episode-nav-label">Next episode</span>
+                <span class="episode-nav-title">{{ page.lower.title }}</span>
+              </a>
+            {%- endif -%}
+          </nav>
 
-    {{ article::table_of_content(page = page) }}
+          <p class="series-backlink">From the series <a href="{{ series.path | safe }}">{{ series.title }}</a>.</p>
 
-    {{ page.content | safe }}
+          {{ article::colophon() }}
 
-    {{ article::colophon() }}
+          {% if page.taxonomies.keywords %}
+          <ul class="tag-list" aria-label="Keywords">
+            {%- for keyword in page.taxonomies.keywords %}
+            <li><a href="/keywords/{{ keyword | slugify }}">{{ config.extra.keyword_display | get(key=keyword, default=keyword) }}</a></li>
+            {%- endfor %}
+          </ul>
+          {% endif %}
 
-    {{ newsletter::form() }}
+          {% set share_url = page.permalink | urlencode_strict %}
+          {% set share_text = page.title | urlencode_strict %}
+          <nav class="share-bar" aria-label="Share this article">
+            <span class="share-label">Share</span>
+            <a href="https://x.com/intent/tweet?url={{ share_url }}&text={{ share_text }}" target="_blank" rel="noopener noreferrer" title="Share on X">X</a>
+            <a href="https://www.linkedin.com/sharing/share-offsite/?url={{ share_url }}" target="_blank" rel="noopener noreferrer" title="Share on LinkedIn">LinkedIn</a>
+            <a href="mailto:?subject={{ share_text }}&body={{ share_url }}" title="Share via email">Email</a>
+            <button class="share-copy" data-url="{{ page.permalink }}" title="Copy link">Copy link</button>
+          </nav>
 
-    {% set share_url = page.permalink | urlencode_strict %}
-    {% set share_text = page.title | urlencode_strict %}
-    <nav class="share-bar" aria-label="Share this article">
-      <span class="share-label">Share</span>
-      <a href="https://x.com/intent/tweet?url={{ share_url }}&text={{ share_text }}" target="_blank" rel="noopener noreferrer" title="Share on X">X</a>
-      <a href="https://www.linkedin.com/sharing/share-offsite/?url={{ share_url }}" target="_blank" rel="noopener noreferrer" title="Share on LinkedIn">LinkedIn</a>
-      <a href="mailto:?subject={{ share_text }}&body={{ share_url }}" title="Share via email">Email</a>
-      <button class="share-copy" data-url="{{ page.permalink }}" title="Copy link">Copy link</button>
-    </nav>
+          {{ newsletter::form() }}
+        </div>
+      </div>
+    </div>
 
     {{ article::related_articles(page = page) }}
-
-    <nav class="previous-next-episodes" aria-label="Series navigation">
-      {%- if page.higher -%}
-        <a href="{{ page.higher.permalink }}" class="button text-align-start" rel="prev">
-          <span class="episode-nav-label">❮&nbsp;Previous episode</span>
-          <span class="episode-nav-title">{{ page.higher.title }}</span>
-        </a>
-      {%- endif -%}
-      {%- if page.lower -%}
-        <a href="{{ page.lower.permalink }}" class="button text-align-end" rel="next">
-          <span class="episode-nav-label">Next episode&nbsp;❯</span>
-          <span class="episode-nav-title">{{ page.lower.title }}</span>
-        </a>
-      {%- endif -%}
-    </nav>
   </article>
 {% endblock body %}

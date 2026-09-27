@@ -12,6 +12,8 @@
   {{ section.title }}
 {%- endblock long_title %}
 
+{% block body_class %} has-hero{% endblock body_class %}
+
 {% block body %}
   <script type="application/ld+json">
   {
@@ -53,8 +55,8 @@
   }
   </script>
 
-  <section typeof="CreativeWorkSeries">
-    <h1 property="name">{{ section.title }}</h1>
+  <section typeof="CreativeWorkSeries" class="full-width content-grid">
+    {{ article::hero(item = section, eyebrow = "Series", eyebrow_url = "/series/", show_meta = false) }}
 
     {#
       The shape of the series up front: how many episodes exist, how long the
@@ -71,7 +73,7 @@
       {%- set_global series_reading_time = series_reading_time + page.reading_time -%}
     {%- endfor -%}
 
-    <div class="series-summary series-shape">
+    <div class="series-summary series-shape" style="margin-block-start: 3rem">
       <span class="series-dots" aria-hidden="true">
         {%- for page in listed_episodes -%}<span class="series-dot"></span>{%- endfor -%}
         {%- if not section.extra.complete -%}<span class="series-dot series-dot--open"></span>{%- endif -%}
@@ -133,7 +135,7 @@
         <span class="episode-num" aria-hidden="true">{{ loop.index }}</span>
         {% if page.extra.header_image %}
         <a href="{{ page.permalink | safe }}">
-          {{ image::img(path = page.extra.header_image, alt = page.title, class = "episode-thumb", sizes = "88px", widths = [88, 176], eager = false, style = "") }}
+          {{ image::img(path = page.extra.header_image, alt = page.title, class = "episode-thumb", sizes = "(max-width: 600px) 96px, 208px", widths = [240, 480], eager = false, style = "") }}
         </a>
         {% else %}
         <span></span>
@@ -159,13 +161,13 @@
     {# Cross-link other series #}
     {% set all_series = get_section(path = "series/_index.md") %}
     {% if all_series.subsections | length > 1 %}
-    <nav aria-label="Other series">
-      <h2>Other series</h2>
-      <ul class="series-list">
+    <nav aria-label="Other series" class="other-series">
+      <div class="section-head"><h2>Other series</h2><a href="/series/">All series</a></div>
+      <ul class="tile-grid">
         {% for sub_path in all_series.subsections %}
           {% set other = get_section(path = sub_path) %}
           {% if other.title != section.title %}
-          {{ series::row(section = other) }}
+          {{ series::tile(section = other) }}
           {% endif %}
         {% endfor %}
       </ul>

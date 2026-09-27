@@ -13,42 +13,35 @@
   federicocarrone.com
 {%- endblock long_title %}
 
+{% block body_class %} has-hero is-home{% endblock body_class %}
+
 {% block body %}
 {#
-  Homepage order, in priority order rather than chronological order:
+  Homepage, in priority order:
 
-    1. who this is, in two paragraphs
-    2. Start here, the canon and the primary action for a first-time visitor
-    3. the latest piece, with its painting, so the art direction still leads
-    4. series currently running, for a returning reader
-    5. a compact dated list of recent work, then out to the full archives
-
-  The previous version ran a positioning essay, a full-bleed hero, the canon
-  and a complete editorial river of every piece ever published, all competing
-  for the same attention.
+    1. who this is, over one full-bleed photograph
+    2. the latest piece, large, then the next three as cards
+    3. Start here, the canon for a first-time visitor
+    4. series as image tiles, most recently active first
+    5. a strip from the Library, which is half of what this site is
 #}
-<section class="positioning">
-  <h1>Federico Carrone</h1>
-  <p>I grew up in Argentina, where you learn early that money breaks, institutions fail, and the systems people depend on are more fragile than anyone admits. That shaped everything I build now.</p>
-
-  <p>Through <a href="https://lambdaclass.com">LambdaClass</a> I build <a href="https://github.com/lambdaclass/ethrex">Ethrex</a>, one of the fastest Ethereum clients, a new programming language called <a href="https://github.com/lambdaclass/concrete">Concrete</a> designed around a formally verified kernel, and <a href="https://github.com/lambdaclass/lambdaworks">Lambdaworks</a>, a cryptographic proof library used in production. I'm helping develop a bank and a payments platform replacing broken financial rails in Latin America. Through <a href="https://ergodicgroup.com">Ergodic Group</a> I hold companies across distributed systems, AI, gaming, wine, and culture. This site is where I write about what compounds over time rather than what trends today.</p>
-
-  <p class="positioning-note">Written with an LLM in the loop, like everything here. The ideas and the mistakes are mine. <a href="/about/#how-i-write">More on how I write</a>.</p>
-</section>
-
-<section class="start-here breakout">
-  <h2>Start here</h2>
-  <ol>
-    <li><a href="/series/les-circuits-longs/notes-on-culture-infrastructure-time-and-ergodicity/">Notes on permanence, time, and ergodicity</a> <span class="picks-note">The philosophical foundation behind everything else.</span></li>
-    <li><a href="/series/ethereum/the-missing-institution-of-the-internet/">The missing institution of the Internet</a> <span class="picks-note">Why Ethereum matters as infrastructure, not speculation.</span></li>
-    <li><a href="/articles/transforming-the-future-with-zero-knowledge-proofs-fully-homomorphic-encryption-and-new-distributed-systems-algorithms/">Transforming the Future with ZKPs</a> <span class="picks-note">The cryptography that makes trustless systems possible.</span></li>
-    <li><a href="/series/leptokurtic/the-tail-hedge-debate-spitznagel-is-right/">The Tail Hedge Debate: Spitznagel Is Right, AQR Is Answering the Wrong Question</a> <span class="picks-note">The practical portfolio case for convexity.</span></li>
-    <li><a href="/series/leptokurtic/at-the-core-of-finance-lies-geometry-in-the-end-its-all-jensens-inequality/">At the Core of Finance Lies Geometry. In the End, It’s All Jensen’s Inequality.</a> <span class="picks-note">The mathematical capstone: compounding, Kelly, Jensen, and survival.</span></li>
-    <li><a href="/series/les-circuits-longs/the-death-of-the-inner-self/">The Death of the Inner Self</a> <span class="picks-note">On consciousness, identity, and what technology dissolves.</span></li>
-    <li><a href="/series/les-circuits-longs/friction-as-luxury/">Friction as Luxury</a> <span class="picks-note">Why scarcity and difficulty create value.</span></li>
-    <li><a href="/articles/health-guide/">Fede's Guide to a Healthier Life</a> <span class="picks-note">An ordered, evidence-based health guide for nerds.</span></li>
-  </ol>
-</section>
+<header class="page-hero home-hero">
+  {{ image::img(
+    path = "/images/photos/earthrise.webp",
+    alt = "Earth rising over the grey lunar horizon, seen from Apollo 8",
+    class = "",
+    sizes = "100vw",
+    widths = [640, 1024, 1600, 2400],
+    eager = true,
+    style = ""
+  ) }}
+  <div class="page-hero-body">
+    <h1>Federico Carrone</h1>
+    <p class="page-hero-dek">I grew up in Argentina, where you learn early that money breaks and institutions fail. Through <a href="https://lambdaclass.com">LambdaClass</a> I build <a href="https://github.com/lambdaclass/ethrex">Ethrex</a>, one of the fastest Ethereum clients, <a href="https://github.com/lambdaclass/concrete">Concrete</a>, a programming language designed around a formally verified kernel, and <a href="https://github.com/lambdaclass/lambdaworks">Lambdaworks</a>, a cryptographic proof library used in production. Through <a href="https://ergodicgroup.com">Ergodic Group</a> I hold companies across distributed systems, AI, gaming, wine, and culture. This site is where I write about what compounds over time.</p>
+    <p class="page-hero-meta">Written with an LLM in the loop, like everything here. The ideas and the mistakes are mine.&nbsp;<a href="/about/#how-i-write">How I write</a></p>
+  </div>
+  <p class="home-credit">Earthrise, Apollo 8, 24 December 1968. Photo: William Anders, NASA, public domain.</p>
+</header>
 
 {# Collect articles and series episodes. Talks live on /talks. #}
 {% set_global all_items = [] -%}
@@ -72,119 +65,110 @@
 
 {% set sorted_items = all_items | sort(attribute = "date") | reverse -%}
 
-{# ── Hero: the newest piece, the one place a full painting still leads ── #}
-{% for page in sorted_items -%}
-{% if loop.index == 1 -%}
-  {% if page.path is starting_with("/articles/") -%}
-    {% set item_label = "Article" -%}
-    {% set item_label_url = "" -%}
-  {% else -%}
-    {% set series_path = page.ancestors | last -%}
-    {% set series_sec = get_section(path = series_path) -%}
-    {% set item_label = "Series · " ~ series_sec.title -%}
-    {% set item_label_url = series_sec.permalink -%}
-  {% endif -%}
+<section class="home-section" aria-labelledby="latest-heading">
+  <div class="section-head"><h2 id="latest-heading">Latest</h2><a href="/articles/">All articles</a></div>
 
-<section class="hero breakout">
-  {% if page.extra.header_image -%}
-  <a href="{{ page.permalink | safe }}" class="hero-image-link">
+  {% for page in sorted_items | slice(end = 1) -%}
+  {% if page.path is starting_with("/articles/") -%}
+    {% set item_label = "Essay" -%}
+  {% else -%}
+    {% set series_sec = get_section(path = page.ancestors | last) -%}
+    {% set item_label = "Series · " ~ series_sec.title -%}
+  {% endif -%}
+  {%- set focal = page.extra.header_image_position | default(value = "center") %}
+  <a class="lead-story" href="{{ page.permalink | safe }}">
+    {%- if page.extra.header_image %}
     {{ image::img(
       path = page.extra.header_image,
-      alt = page.title,
-      class = "hero-image",
-      sizes = "(max-width: 900px) 100vw, 850px",
-      widths = [480, 768, 1024, 1440],
-      eager = true,
-      style = ""
+      alt = page.extra.header_image_alt | default(value = ""),
+      class = "",
+      sizes = "(max-width: 800px) 100vw, 60vw",
+      widths = [640, 1024, 1600],
+      eager = false,
+      style = "object-position:" ~ focal
     ) }}
-  </a>
-  {% endif -%}
-  <div class="hero-body">
-    {% if item_label_url -%}
-    <a class="hero-label" href="{{ item_label_url | safe }}">{{ item_label }}</a>
-    {%- else -%}
-    <span class="hero-label">{{ item_label }}</span>
     {%- endif %}
-    <h2 class="hero-title">
-      <a href="{{ page.permalink | safe }}">
-        {{ page.title | markdown(inline = true) | safe }}
-      </a>
-    </h2>
-    <div class="hero-meta">
-      <time datetime="{{ page.date }}">{{ page.date | date(format = "%b %d, %Y") }}</time>
-      {% if page.reading_time %} · {{ page.reading_time }} min read{% endif %}
-    </div>
-    {% if page.description -%}
-    <p class="hero-description">{{ page.description }}</p>
-    {% endif -%}
-  </div>
-</section>
-{% endif -%}
-{% endfor -%}
+    <span class="lead-story-body">
+      <span class="eyebrow">{{ item_label }}</span>
+      <span class="card-title">{{ page.title | markdown(inline = true) | striptags | safe }}</span>
+      {%- if page.description %}
+      <span class="card-dek">{{ page.description }}</span>
+      {%- endif %}
+      <span class="card-meta"><time datetime="{{ page.date }}">{{ page.date | date(format = "%B %-d, %Y") }}</time>{% if page.reading_time %} · {{ page.reading_time }} min read{% endif %}</span>
+      {%- if page.extra.header_image_caption %}
+      <span class="lead-story-credit">{{ page.extra.header_image_caption | striptags }}</span>
+      {%- endif %}
+    </span>
+  </a>
+  {%- endfor %}
 
-{# ──
-  Series still running, ordered by how recently each one published rather than
-  by directory name, so this block answers "what is he working on now".
-── #}
-{% set_global running = [] -%}
+  <ul class="card-grid">
+  {% for page in sorted_items | slice(start = 1, end = 4) -%}
+    {% if page.path is starting_with("/articles/") -%}
+      {% set item_label = "Essay" -%}
+    {% else -%}
+      {% set series_sec = get_section(path = page.ancestors | last) -%}
+      {% set item_label = series_sec.title -%}
+    {% endif -%}
+    <li>{{ article::card(page = page, label = item_label) }}</li>
+  {% endfor -%}
+  </ul>
+</section>
+
+<section class="home-section" aria-labelledby="start-heading">
+  <div class="section-head"><h2 id="start-heading">Start here</h2></div>
+  <ol class="start-list">
+    <li><a href="/series/les-circuits-longs/notes-on-culture-infrastructure-time-and-ergodicity/">Notes on permanence, time, and ergodicity</a> <span class="picks-note">The philosophical foundation behind everything else.</span></li>
+    <li><a href="/series/ethereum/the-missing-institution-of-the-internet/">The missing institution of the Internet</a> <span class="picks-note">Why Ethereum matters as infrastructure, not speculation.</span></li>
+    <li><a href="/articles/transforming-the-future-with-zero-knowledge-proofs-fully-homomorphic-encryption-and-new-distributed-systems-algorithms/">Transforming the Future with ZKPs</a> <span class="picks-note">The cryptography that makes trustless systems possible.</span></li>
+    <li><a href="/series/leptokurtic/the-tail-hedge-debate-spitznagel-is-right/">The Tail Hedge Debate</a> <span class="picks-note">The practical portfolio case for convexity.</span></li>
+    <li><a href="/series/leptokurtic/at-the-core-of-finance-lies-geometry-in-the-end-its-all-jensens-inequality/">At the Core of Finance Lies Geometry</a> <span class="picks-note">Compounding, Kelly, Jensen, and survival.</span></li>
+    <li><a href="/series/les-circuits-longs/the-death-of-the-inner-self/">The Death of the Inner Self</a> <span class="picks-note">On consciousness, identity, and what technology dissolves.</span></li>
+    <li><a href="/series/les-circuits-longs/friction-as-luxury/">Friction as Luxury</a> <span class="picks-note">Why scarcity and difficulty create value.</span></li>
+    <li><a href="/articles/health-guide/">Fede's Guide to a Healthier Life</a> <span class="picks-note">An ordered, evidence-based health guide for nerds.</span></li>
+  </ol>
+</section>
+
+{#
+  Series, ordered by how recently each one published, so the first tiles
+  answer "what is he working on now".
+#}
+{% set_global series_order = [] -%}
 {% for page in sorted_items -%}
   {% if not page.path is starting_with("/articles/") -%}
     {% set candidate = page.ancestors | last -%}
-    {% set candidate_section = get_section(path = candidate) -%}
-    {% if not candidate_section.extra.complete and not running is containing(candidate) and running | length < 3 -%}
-      {% set_global running = running | concat(with = [candidate]) -%}
+    {% if not series_order is containing(candidate) -%}
+      {% set_global series_order = series_order | concat(with = [candidate]) -%}
     {% endif -%}
   {% endif -%}
 {% endfor -%}
 
-{% if running | length > 0 %}
-<section class="now breakout">
-  <h2>Series in progress</h2>
-  <ul class="now-list">
-  {% for section_path in running %}
+<section class="home-section" aria-labelledby="series-heading">
+  <div class="section-head"><h2 id="series-heading">Series</h2><a href="/series/">All {{ series_order | length }} series</a></div>
+  <ul class="tile-grid">
+  {% for section_path in series_order | slice(end = 4) %}
     {%- set s = get_section(path = section_path) -%}
-    {%- set_global eps = [] -%}
-    {%- for page in s.pages -%}
-      {%- if not page.extra.unlisted -%}
-        {%- set_global eps = eps | concat(with = [page]) -%}
-      {%- endif -%}
-    {%- endfor -%}
-    <li class="now-item">
-      <a href="{{ s.permalink | safe }}">{{ s.title }}</a>
-      <span class="series-shape">
-        <span class="series-dots" aria-hidden="true">
-          {%- for page in eps -%}<span class="series-dot"></span>{%- endfor -%}
-          <span class="series-dot series-dot--open"></span>
-        </span>
-        <span>{{ eps | length }} episode{% if eps | length != 1 %}s{% endif %} so far</span>
-      </span>
-      {# section.pages is newest first, so the most recent episode is `first`. #}
-      {%- set latest_episode = eps | first -%}
-      {% if latest_episode %}
-      <span class="now-next">Latest: <a href="{{ latest_episode.permalink | safe }}">{{ latest_episode.title }}</a></span>
-      {% endif %}
-    </li>
+    {{ series::tile(section = s) }}
   {% endfor %}
   </ul>
 </section>
-{% endif %}
 
-{# ── Recent work, dated and compact ── #}
-<section class="breakout river-section" vocab="https://schema.org" typeof="ItemList">
-  <h2 class="river-heading" property="name">Recent</h2>
-  <ol class="archive">
-  {% for page in sorted_items | slice(start = 1, end = 9) -%}
-    {% if page.path is starting_with("/articles/") -%}
-      {% set item_label = "" -%}
-    {% else -%}
-      {% set series_path = page.ancestors | last -%}
-      {% set series_sec = get_section(path = series_path) -%}
-      {% set item_label = "Series · " ~ series_sec.title -%}
-    {% endif -%}
-    {{ article::archive_row(page = page, series_label = item_label) }}
-  {% endfor -%}
-  </ol>
-  <p class="archive-more"><a href="/articles/">All articles</a> · <a href="/series/">All series</a> · <a href="/talks/">Talks</a></p>
+<section class="home-section" aria-labelledby="library-heading">
+  <div class="section-head"><h2 id="library-heading">From the library</h2><a href="/library/">Anime, movies, series, games, music, books</a></div>
+  <ul class="poster-strip">
+  {%- for medium in ["anime", "games", "movies", "tv-series"] -%}
+    {%- set collection = load_data(path = "data/" ~ medium ~ ".toml") -%}
+    {%- set_global taken = 0 -%}
+    {%- for group in collection.sections -%}
+      {%- for item in group.items -%}
+        {%- if taken < 2 and item.image %}
+    <li><a href="/{{ medium }}/" title="{{ item.title }}">{{ image::img(path = item.image, alt = item.title, class = "", sizes = "(max-width: 700px) 25vw, 12vw", widths = [160, 320], eager = false, style = "") }}</a></li>
+          {%- set_global taken = taken + 1 -%}
+        {%- endif -%}
+      {%- endfor -%}
+    {%- endfor -%}
+  {%- endfor %}
+  </ul>
 </section>
 
 <script type="application/ld+json">

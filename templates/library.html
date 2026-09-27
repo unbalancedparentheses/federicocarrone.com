@@ -10,69 +10,63 @@
 {%- endblock long_title %}
 
 {#
-  One card shape for every medium.
-
-  `thumbs` picks the crop treatment, `backlog` is the second button's target
-  (an empty string means this medium has no separate backlog, and the card
-  keeps a single button rather than losing the row and breaking the grid's
-  rhythm). `picks` names the first few entries so the hub says what is inside
-  each collection instead of only naming it.
+  One shelf per medium: a heading, how many picks it holds, the two buttons,
+  and the first few covers. `square` switches to album-cover proportions.
+  `backlog` is the second button's target; an empty string means the medium
+  has no separate backlog and the shelf keeps a single button.
 #}
-{% macro card(href, heading, blurb, data, thumbs, backlog, backlog_label) %}
+{% macro shelf(href, heading, blurb, data, square, backlog, backlog_label) %}
   {%- set collection = load_data(path = data) -%}
-  <div class="library-card">
-    <a href="{{ href }}" class="library-card-main">
-      <div class="library-thumbs{% if thumbs %} library-thumbs--{{ thumbs }}{% endif %}">
-        {%- set_global shown = 0 -%}
-        {%- for group in collection.sections -%}
-          {%- for item in group.items -%}
-            {%- if shown < 4 %}
-            {{ image::img(path = item.image, alt = "", class = "", sizes = "90px", widths = [90, 180], eager = false, style = "") }}
-            {%- set_global shown = shown + 1 -%}
-            {%- endif -%}
-          {%- endfor -%}
-        {%- endfor -%}
+  {%- set_global total = 0 -%}
+  {%- set_global covers = [] -%}
+  {%- for group in collection.sections -%}
+    {%- for item in group.items -%}
+      {%- set_global total = total + 1 -%}
+      {%- if covers | length < 5 and item.image -%}
+        {%- set_global covers = covers | concat(with = [item]) -%}
+      {%- endif -%}
+    {%- endfor -%}
+  {%- endfor -%}
+  <section class="shelf">
+    <div class="shelf-info">
+      <h2><a href="{{ href }}" style="color: inherit">{{ heading }}</a></h2>
+      <p>{{ total }} {{ blurb }}</p>
+      <div class="shelf-actions">
+        <a href="{{ href }}" class="shelf-button">Recommendations</a>
+        {%- if backlog %}
+        <a href="{{ backlog }}" class="shelf-button">{{ backlog_label }}</a>
+        {%- endif %}
       </div>
-      <h2>{{ heading }}</h2>
-      <p>{{ blurb }}</p>
-      {%- set_global picks = [] -%}
-      {%- for group in collection.sections -%}
-        {%- for item in group.items -%}
-          {%- if picks | length < 3 -%}
-            {%- set_global picks = picks | concat(with = [item.title]) -%}
-          {%- endif -%}
-        {%- endfor -%}
-      {%- endfor -%}
-      {%- if picks | length > 0 %}
-      <p class="library-picks">{{ picks | join(sep = " · ") }}</p>
-      {%- endif %}
-    </a>
-    <div class="library-card-actions">
-      <a href="{{ href }}" class="library-btn library-btn--primary">Recommendations</a>
-      {%- if backlog %}
-      <a href="{{ backlog }}" class="library-btn">{{ backlog_label }}</a>
+    </div>
+    <div class="shelf-covers{% if square %} is-square{% endif %}">
+      {%- for item in covers %}
+      <a href="{{ href }}" title="{{ item.title }}">{{ image::img(path = item.image, alt = item.alt | default(value = item.title), class = "", sizes = "10rem", widths = [160, 320], eager = false, style = "") }}</a>
+      {%- endfor %}
+      {%- set shown = covers | length -%}
+      {%- if total > shown %}
+      <a href="{{ href }}" class="shelf-more"><strong>+{{ total - shown }}</strong>more</a>
       {%- endif %}
     </div>
-  </div>
-{% endmacro card %}
+  </section>
+{% endmacro shelf %}
 
 {% block body %}
-<section class="library">
-  <h1>Library</h1>
+<section class="library full-width content-grid">
+  <header class="listing-head">
+    <h1>Library</h1>
+    <p>What I'd hand a friend who asked, and what is next in each queue. Ratings and sources come from the data files behind each page.</p>
+  </header>
 
-  <p class="library-intro">What I keep coming back to, and what is next in each
-  queue. Ratings and sources come from the data files behind each page, so these
-  lists stay honest about where a number came from.</p>
+  {{ self::shelf(href = "/anime/", heading = "Anime & Animation", blurb = "picks, Canon and Watched", data = "data/anime.toml", square = false, backlog = "/anime/backlog/", backlog_label = "Backlog") }}
+  {{ self::shelf(href = "/movies/", heading = "Movies", blurb = "picks by genre", data = "data/movies.toml", square = false, backlog = "/movies/backlog/", backlog_label = "Want to Watch") }}
+  {{ self::shelf(href = "/tv-series/", heading = "Series", blurb = "picks", data = "data/tv-series.toml", square = false, backlog = "/tv-series/backlog/", backlog_label = "Want to Watch") }}
+  {{ self::shelf(href = "/games/", heading = "Games", blurb = "picks, sorted by rating", data = "data/games.toml", square = false, backlog = "/games/backlog/", backlog_label = "Want to Play") }}
+  {{ self::shelf(href = "/reading/", heading = "Reading", blurb = "books by theme", data = "data/reading.toml", square = false, backlog = "/reading/backlog/", backlog_label = "Want to Read") }}
+  {{ self::shelf(href = "/music/", heading = "Music", blurb = "albums by genre", data = "data/music.toml", square = true, backlog = "/music/#backlog", backlog_label = "Want to Listen") }}
 
-  <div class="library-grid">
-    {{ self::card(href = "/anime/", heading = "Anime & Animation", blurb = "Anime and animation I recommend.", data = "data/anime.toml", thumbs = "", backlog = "/anime/backlog/", backlog_label = "Backlog") }}
-    {{ self::card(href = "/movies/", heading = "Movies", blurb = "Movie recommendations by genre.", data = "data/movies.toml", thumbs = "", backlog = "/movies/backlog/", backlog_label = "Want to Watch") }}
-    {{ self::card(href = "/tv-series/", heading = "Series", blurb = "TV series I recommend.", data = "data/tv-series.toml", thumbs = "", backlog = "/tv-series/backlog/", backlog_label = "Want to Watch") }}
-    {{ self::card(href = "/games/", heading = "Games", blurb = "Games I recommend, sorted by rating.", data = "data/games.toml", thumbs = "", backlog = "/games/backlog/", backlog_label = "Want to Play") }}
-    {{ self::card(href = "/reading/", heading = "Reading", blurb = "Book recommendations by theme.", data = "data/reading.toml", thumbs = "", backlog = "/reading/backlog/", backlog_label = "Want to Read") }}
-    {{ self::card(href = "/music/", heading = "Music", blurb = "Album recommendations by genre.", data = "data/music.toml", thumbs = "square", backlog = "/music/#backlog", backlog_label = "Want to Listen") }}
-    {{ self::card(href = "/listening/", heading = "YouTube & Podcasts", blurb = "Talks and podcasts I keep returning to, by year.", data = "data/listening.toml", thumbs = "wide", backlog = "", backlog_label = "") }}
-    {{ self::card(href = "/sources/", heading = "Sources", blurb = "Blogs, newsletters, and feeds I follow.", data = "data/sources.toml", thumbs = "logos", backlog = "", backlog_label = "") }}
+  <div class="shelf-links">
+    <a href="/listening/"><strong>YouTube &amp; Podcasts</strong><span>Talks and podcasts I keep returning to, by year.</span></a>
+    <a href="/sources/"><strong>Sources</strong><span>Blogs, newsletters, and feeds I follow.</span></a>
   </div>
 </section>
 {% endblock body %}

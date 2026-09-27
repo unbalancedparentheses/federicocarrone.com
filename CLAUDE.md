@@ -39,35 +39,28 @@ All `make` targets that need zola/lightningcss/python run through `nix develop` 
 
 ## Thumbnails
 
-Every article and series episode **must** have a `header_image` in its `[extra]` frontmatter. Two styles are allowed:
+Every article, series episode, and series `_index.md` **must** have a `header_image` in its `[extra]` frontmatter. The house style is **scientific and historical photography**, stored in `static/images/photos/` as WebP (2400px wide where the source allows, `cwebp -q 78`): NASA, NOAA, USGS, Library of Congress, NARA, museum collections, early science and engineering photographs. No paintings and no generic mood shots. Prefer public domain; CC BY and CC BY-SA are fine with credit.
 
-- A **painting** stored in `static/images/paintings/` (caption gives title, artist, year, and source).
-- A **Palladium Magazine-style photograph** stored in `static/images/photos/`: evocative, cinematic, often natural, architectural, or atmospheric (murmurations, dunes, storms, structures, the cosmos). Use public-domain or Creative Commons images and **always credit the photographer, license, and source in the caption**.
+Each image carries an idea that pairs with the essay's argument, like a museum label, and the frontmatter says both what the picture is and why it is there:
 
-Each header image **must be unique** — never reuse the same painting or photo across two articles or series episodes. Talks use a `thumbnail` field instead (stored in `static/images/talks/`). These images are displayed on the homepage hero, the `/articles/` listing, and the `/series/` listing.
+- `header_image_caption`: what it is, place, year, then the credit and licence.
+- `header_image_note`: one or two plain sentences on why this picture belongs to this piece. Rendered in the caption strip under the hero.
+- `header_image_alt`: a literal description of what is visible.
 
-Header images are cropped to a single editorial ratio (16:9 on desktop, 4:3 below 600px) with `object-fit: cover`, so every article has the same shape and the opening paragraph is always above the fold. Three optional `[extra]` keys tune this per article:
+Each header image **must be unique** across articles, episodes, and series. Talks use a `thumbnail` field instead (stored in `static/images/talks/`). The homepage hero (Earthrise) is fixed in `templates/index.html`.
 
-- `header_image_position = "center 25%"` — moves the focal point when the default centre crop cuts the subject.
-- `header_image_ratio = "4 / 3"` — opts one image out of 16:9 while still cropping.
-- `header_image_uncropped = true` — shows the whole picture, sized by height instead of width. Use this for vertical or square compositions that no landscape crop survives: a Dürer engraving loses the knight's head and the skull, Holbein's *Ambassadors* loses the anamorphic skull the painting exists for. The result is a smaller, centred image, and the fold guarantee still holds.
+Heroes are full-bleed and cropped with `object-fit: cover`, so landscape sources work best. Two optional `[extra]` keys tune this:
 
-Check a new header image at a normal window height. Roughly: landscape sources (ratio above ~1.3) are fine on the default, and anything portrait or square wants `header_image_uncropped`.
+- `header_image_position = "center 35%"` moves the focal point when the default centre crop cuts the subject.
+- `header_image_uncropped = true` is for portrait or square sources: the hero switches to a two-column layout with the title beside the whole picture.
 
-Example article/series episode frontmatter (painting):
+Example:
 ```toml
 [extra]
-header_image = "/images/paintings/nighthawks.webp"
-header_image_caption = "<em>Nighthawks</em>, Edward Hopper, 1942"
-header_image_alt = "Description of the painting"
-```
-
-Example with a Palladium-style photo:
-```toml
-[extra]
-header_image = "/images/photos/shelf-cloud.webp"
-header_image_caption = "A shelf cloud advancing over a calm beach, 2019. Photo: Marek Wikipedista, CC BY-SA 4.0, via Wikimedia Commons."
-header_image_alt = "A long arched shelf cloud rolling in over a beach where people still stand on the calm shoreline"
+header_image = "/images/photos/difference-engine.webp"
+header_image_caption = "Babbage's Difference Engine No. 2, a working build of his 1847 to 1849 design. Photo: Jitze Couperus, CC BY 2.0, via Wikimedia Commons."
+header_image_note = "The engine computes exactly what its design says, to the last digit. Whether the design asks the right question is something the machine cannot tell you."
+header_image_alt = "Brass columns of numbered gear wheels on a working Babbage Difference Engine"
 ```
 
 Example talk frontmatter:
@@ -78,30 +71,32 @@ thumbnail = "talk-name.jpg"
 
 ## Navbar Order
 
-Home — Articles — Series — Talks — Library — About
+Federico Carrone (brand, links home) — Articles — Series — Talks — Library — About — Search
 
 Library groups: Anime & Animation, Movies, Series, Games, Music, YouTube & Podcasts, Reading, Sources
 
 ## Design System
 
-All styling lives in `static/style/main.css` as plain CSS with nesting. There is no framework and no build step beyond minification (`make build-css`). Four rules hold the design together:
+All styling lives in `static/style/main.css` as plain CSS with nesting. There is no framework and no build step beyond minification (`make build-css`). The look is "cinema": a near-black shell with full-bleed photography, and a light paper surface for reading.
 
-**Accent colour means interactive.** `--color-accent` is for links, buttons, hover, and focus, and nothing else. Decorative rules and left bars use `--color-rule`; non-interactive marks, status badges, and quiet emphasis use `--color-ornament`. Drop caps inherit `currentColor`. When a label can be either a link or plain text (the hero and river labels), the plain version is `--color-ornament` and only the `a.` version takes the accent. The ghost theme redefines all four tokens, so this holds in both themes.
+**Two grounds, one set of tokens.** `:root` defines the dark palette; `.paper` redefines the same tokens (`--color-light`, `--color-dark`, `--color-accent`, ...) for the light reading surface. Components only ever use tokens, so they work on either ground. Article and episode bodies sit in `.reading.paper`; everything else is dark. There is no theme toggle.
 
-**One type scale.** `--text-size` plus `--size-h1` / `--size-h2` / `--size-h3` / `--size-label`, a 1.25 ratio in em. Do not hardcode heading sizes. A page's `h1` should stay the largest thing on it: `.hero-title` is deliberately `--size-h2` so the latest article does not outrank the site owner's name on the homepage.
+**Type.** Three self-hosted faces in `static/fonts/` (SIL OFL): Gloock for display (`--font-display`, headings, card titles), Newsreader for reading (`--font-text`, body), Hanken Grotesk for interface text (`--font-ui`, labels, meta, nav). Uppercase labels use `.eyebrow`.
 
-**Justification is for article prose only.** The rule is scoped to `.article` / `.series-episode` and gated above 600px. Never justify card, listing, or footer copy: the short measure opens word rivers. This was a global `p` rule once and it leaked into every Library card.
+**Accent colour means interactive.** `--color-accent` (pale blue on dark, ink blue on paper) is for links, buttons, hover, and focus, and nothing else. Decorative rules use `--color-rule`; non-interactive marks use `--color-ornament`.
 
-**Listings are rows, not posters.** `.archive` / `.archive-item` for articles and topic pages, `.series-row` for the series listing, `.episode-row` for a series overview, `.river-item` for the one or two featured entries that still lead with their painting. Media thumbnail bands (`.library-thumbs`) size by a fixed height rather than aspect ratio so cards of different media line up.
+**Justification is for article prose only.** The rule is scoped to `.prose` and gated above 600px. Never justify card, listing, or footer copy.
+
+**Shared pieces.** `.page-hero` (full-bleed hero, used by articles, episodes, series, and the homepage) plus `.hero-caption` (the caption strip), `.section-head`, `.card-grid` / `.card`, `.tile-grid` / `.tile` (series), `.listing-head` and `.year-group` (listings), `.shelf` (Library). Pages with a hero set `{% block body_class %} has-hero{% endblock %}` so the header overlays the photo.
 
 ## Templates
 
 Shared markup lives in `templates/macros/`:
 
-- **`image.html`** — every `<img>` on the site goes through `image::img`, which emits `srcset` variants via Zola's `resize_image`. Never hand-write an `<img>` tag; pass `sizes` describing the box the image actually occupies. Variants keep the source format on purpose: forcing WebP aborts the build on a grayscale JPEG (one exists in `static/images`), and SVG sources skip resizing entirely.
+- **`image.html`** — every `<img>` on the site goes through `image::img`, which emits `srcset` variants via Zola's `resize_image`. Never hand-write an `<img>` tag; pass `sizes` describing the box the image actually occupies. WebP sources get WebP variants at quality 78; every other source keeps its own format, because forcing WebP aborts the build on a grayscale JPEG (one exists in `static/images`). SVG sources skip resizing entirely.
 - **`media.html`** — `screens_item` and `backlog_item`, the one definition of a Library card. The anchor `id` and any legacy aliases are passed in by the caller, because each medium has its own anchor scheme and old deep links must keep resolving.
-- **`series.html`** — `series::row`, used by both `/series/` and the "Other series" block.
-- **`article.html`** — `archive_row`, `river_item`, `metadata`, `table_of_content`, `related_articles`, `colophon`.
+- **`series.html`** — `series::tile`, the image tile used on the homepage, `/series/`, and "Other series"; `series::row` is the older text row, kept for reuse.
+- **`article.html`** — `hero` (full-bleed hero plus caption strip), `card`, `archive_row`, `river_item`, `metadata`, `table_of_content`, `related_articles` (the "Read next" cards), `colophon`.
 
 **Never use `self::` to call one macro from another.** Tera resolves it against whichever macro file the *calling template* imported first, so adding an import above an existing one silently breaks unrelated pages, and importing a file into itself to get a namespace overflows the stack. Duplicate the few lines, or pass the values in.
 

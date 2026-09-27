@@ -117,11 +117,23 @@
     {% endfor %}
   {% endfor %}
   {% if related | length > 0 %}
-  <nav class="related-articles" aria-label="Related articles">
-    <h2>Related articles</h2>
-    <ul>
+  <nav class="read-next" aria-label="Read next">
+    <div class="section-head"><h2>Read next</h2></div>
+    <ul class="card-grid">
       {% for rel in related %}
-      <li><a href="{{ rel.permalink | safe }}">{{ rel.title }}</a></li>
+      <li>
+        <a class="card" href="{{ rel.permalink | safe }}">
+          {%- if rel.extra.header_image %}
+          {{ image::img(path = rel.extra.header_image, alt = rel.extra.header_image_alt | default(value = ""), class = "card-image", sizes = "(max-width: 700px) 100vw, 30vw", widths = [480, 800, 1200], eager = false, style = "") }}
+          {%- else %}
+          <span class="card-image card-image--empty" aria-hidden="true"></span>
+          {%- endif %}
+          <span class="card-title">{{ rel.title }}</span>
+          {%- if rel.description %}
+          <span class="card-dek">{{ rel.description }}</span>
+          {%- endif %}
+        </a>
+      </li>
       {% endfor %}
     </ul>
   </nav>
@@ -182,3 +194,106 @@
   </nav>
   {% endif %}
 {% endmacro %}
+
+{#
+  Full-bleed hero for an article, a series episode, or a series overview, plus
+  the caption strip under it. `item` is a page or a section. The caption strip
+  carries three things: a label, `header_image_note` (why this picture belongs
+  to this piece) and `header_image_caption` (what it is, and the credit).
+
+  Metadata is written out here rather than by calling `metadata`, because a
+  macro calling a sibling macro needs `self::`, which Tera resolves against the
+  caller's first import (see table_of_content below).
+#}
+{% macro hero(item, eyebrow, eyebrow_url, show_meta) %}
+  {%- set crop = "" -%}
+  {%- if item.extra.header_image_position -%}
+    {%- set crop = "--header-image-position:" ~ item.extra.header_image_position ~ ";" -%}
+  {%- endif -%}
+  <header class="page-hero full-width{% if item.extra.header_image_uncropped %} is-uncropped{% endif %}{% if not item.extra.header_image %} no-image{% endif %}"{% if crop %} style="{{ crop }}"{% endif %}>
+    {%- if item.extra.header_image %}
+    {{ image::img(
+      path = item.extra.header_image,
+      alt = item.extra.header_image_alt | default(value = ""),
+      class = "",
+      sizes = "100vw",
+      widths = [640, 1024, 1600, 2400],
+      eager = true,
+      style = ""
+    ) }}
+    {%- endif %}
+    <div class="page-hero-body">
+      {%- if eyebrow %}
+        {%- if eyebrow_url %}
+      <a class="eyebrow" href="{{ eyebrow_url | safe }}">{{ eyebrow }}</a>
+        {%- else %}
+      <span class="eyebrow">{{ eyebrow }}</span>
+        {%- endif %}
+      {%- endif %}
+      <h1 property="name">{{ item.title | markdown(inline = true) | safe }}</h1>
+      {%- if item.description %}
+      <p class="page-hero-dek">{{ item.description }}</p>
+      {%- endif %}
+      {%- if show_meta %}
+      <div class="page-hero-meta">
+        <time datetime="{{ item.date }}" property="datePublished">{{ item.date | date(format = "%B %-d, %Y") }}</time>
+        {%- if item.reading_time %}
+        <span property="timeRequired" content="PT{{ item.reading_time }}M">{{ item.reading_time }} min read</span>
+        {%- endif %}
+        {%- if item.taxonomies.keywords %}
+        <span property="keywords" content="{{ item.taxonomies.keywords | join(sep = ", ") }}">
+          {%- for keyword in item.taxonomies.keywords -%}
+            {%- set display_keyword = config.extra.keyword_display | get(key=keyword, default=keyword) -%}
+            <a href="/keywords/{{ keyword | slugify }}">{{ display_keyword }}</a>{% if not loop.last %} · {% endif %}
+          {%- endfor -%}
+        </span>
+        {%- endif %}
+      </div>
+      {%- endif %}
+    </div>
+  </header>
+  {%- if item.extra.header_image_caption or item.extra.header_image_note %}
+  <p class="hero-caption full-width">
+    <span class="eyebrow">On the image</span>
+    {%- if item.extra.header_image_note %}
+    <span class="hero-caption-note">{{ item.extra.header_image_note | safe }}</span>
+    <span>{{ item.extra.header_image_caption | default(value = "") | safe }}</span>
+    {%- else %}
+    <span class="hero-caption-note">{{ item.extra.header_image_caption | safe }}</span>
+    <span></span>
+    {%- endif %}
+  </p>
+  {%- endif %}
+{% endmacro hero %}
+
+{#
+  One image card: used by listings, the homepage and "Read next". Pages
+  without a header image get an empty frame of the same shape so the grid
+  keeps its rhythm.
+#}
+{% macro card(page, label) %}
+  {%- set focal = page.extra.header_image_position | default(value = "center") -%}
+  <a class="card" href="{{ page.permalink | safe }}">
+    {%- if page.extra.header_image %}
+    {{ image::img(
+      path = page.extra.header_image,
+      alt = page.extra.header_image_alt | default(value = ""),
+      class = "card-image",
+      sizes = "(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 30vw",
+      widths = [480, 800, 1200],
+      eager = false,
+      style = "object-position:" ~ focal
+    ) }}
+    {%- else %}
+    <span class="card-image card-image--empty" aria-hidden="true"></span>
+    {%- endif %}
+    {%- if label %}
+    <span class="eyebrow">{{ label }}</span>
+    {%- endif %}
+    <span class="card-title">{{ page.title | markdown(inline = true) | striptags | safe }}</span>
+    {%- if page.description %}
+    <span class="card-dek">{{ page.description }}</span>
+    {%- endif %}
+    <span class="card-meta"><time datetime="{{ page.date }}">{{ page.date | date(format = "%b %-d, %Y") }}</time>{% if page.reading_time %} · {{ page.reading_time }} min{% endif %}</span>
+  </a>
+{% endmacro card %}

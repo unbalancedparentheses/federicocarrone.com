@@ -11,18 +11,23 @@
 {%- endblock long_title %}
 
 {% block body %}
-  <section typeof="ItemList">
-    <h1>{{ section.title }}</h1>
+  <section typeof="ItemList" class="full-width content-grid">
+    <header class="listing-head">
+      <div>
+        <h1>{{ section.title }}</h1>
+        <p>Some arguments need more room than a single
+        <a href="{{ get_url(path = "@/articles/_index.md") }}">essay</a> gives them.
+        These series build one idea across several episodes, from the frame to the
+        machinery to the consequences.</p>
+      </div>
+    </header>
 
-    <p class="archive-intro">Some arguments need more room than a single
-    <a href="{{ get_url(path = "@/articles/_index.md") }}">essay</a> gives them.
-    These series build one idea across several episodes, from the frame to the
-    machinery to the consequences.</p>
-
-    <ul class="series-list">
-    {% for section_path in section.subsections | reverse %}
-      {{ series::row(section = get_section(path = section_path)) }}
-    {% endfor %}
-    </ul>
+    <div class="home-section">
+      <ul class="tile-grid tile-grid--large">
+      {% for section_path in section.subsections | reverse %}
+        {{ series::tile(section = get_section(path = section_path)) }}
+      {% endfor %}
+      </ul>
+    </div>
   </section>
 {% endblock body %}

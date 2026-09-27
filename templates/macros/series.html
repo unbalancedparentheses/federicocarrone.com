@@ -48,3 +48,30 @@
     </div>
   </li>
 {% endmacro row %}
+
+{#
+  Image tile for a series: its own `header_image` when the series has one,
+  otherwise the newest episode's. Used on the homepage and the /series/ page.
+#}
+{% macro tile(section) %}
+  {%- set_global tile_episodes = [] -%}
+  {%- for page in section.pages -%}
+    {%- if not page.extra.unlisted -%}
+      {%- set_global tile_episodes = tile_episodes | concat(with = [page]) -%}
+    {%- endif -%}
+  {%- endfor -%}
+  {%- set cover = section.extra.header_image | default(value = "") -%}
+  {%- if not cover and tile_episodes | length > 0 -%}
+    {%- set cover = tile_episodes[0].extra.header_image | default(value = "") -%}
+  {%- endif -%}
+  {%- set focal = section.extra.header_image_position | default(value = "center") -%}
+  <li property="itemListElement" typeof="CreativeWorkSeries">
+    <a class="tile" href="{{ section.permalink | safe }}" property="url">
+      {%- if cover %}
+      {{ image::img(path = cover, alt = "", class = "", sizes = "(max-width: 700px) 100vw, 25vw", widths = [480, 800, 1200], eager = false, style = "object-position:" ~ focal) }}
+      {%- endif %}
+      <span class="tile-title" property="name">{{ section.title }}</span>
+      <span class="tile-meta">{{ tile_episodes | length }} episode{% if tile_episodes | length != 1 %}s{% endif %} · {% if section.extra.complete %}complete{% else %}in progress{% endif %}</span>
+    </a>
+  </li>
+{% endmacro tile %}

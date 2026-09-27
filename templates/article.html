@@ -12,14 +12,9 @@
   {{ page.extra.seo_title | default(value=page.title) }}
 {%- endblock long_title %}
 
+{% block body_class %} has-hero{% endblock body_class %}
+
 {% block body %}
-  <nav class="breadcrumbs" aria-label="Breadcrumb">
-    <ol>
-      <li><a href="/">Home</a></li>
-      <li><a href="/articles/">Articles</a></li>
-      <li aria-current="page">{{ page.title }}</li>
-    </ol>
-  </nav>
 
   <script type="application/ld+json">
   {
@@ -48,57 +43,47 @@
   </script>
 
   <article class="article" typeof="Article">
-    <header>
-      <h1 property="name">{{ page.title | markdown(inline = true) | safe }}</h1>
+    {{ article::hero(item = page, eyebrow = "Essay", eyebrow_url = "/articles/", show_meta = true) }}
 
-      {{ article::metadata(page = page, full = true) }}
-    </header>
+    <div class="reading paper">
+      {% if page.toc and page.toc | length > 2 -%}
+      <aside class="reading-rail">
+        {{ article::table_of_content(page = page) }}
+      </aside>
+      {%- endif %}
 
-    {% if page.extra.header_image %}
-    {%- set crop = "" -%}
-    {%- if page.extra.header_image_position -%}
-      {%- set crop = crop ~ "--header-image-position:" ~ page.extra.header_image_position ~ ";" -%}
-    {%- endif -%}
-    {%- if page.extra.header_image_ratio -%}
-      {%- set crop = crop ~ "--header-image-ratio:" ~ page.extra.header_image_ratio ~ ";" -%}
-    {%- endif -%}
-    <figure class="article-header-image{% if page.extra.header_image_uncropped %} is-uncropped{% endif %}">
-      {{ image::img(
-        path = page.extra.header_image,
-        alt = page.extra.header_image_alt | default(value = ""),
-        class = "",
-        sizes = "(max-width: 900px) 100vw, 850px",
-        widths = [480, 768, 1024, 1440],
-        eager = true,
-        style = crop
-      ) }}
-      {% if page.extra.header_image_caption %}
-      <figcaption>{{ page.extra.header_image_caption | safe }}</figcaption>
-      {% endif %}
-    </figure>
-    {% endif %}
+      <div class="prose">
+        {% if page.extra.entry_point %}
+        <p class="entry-point"><em>{{ page.extra.entry_point }}</em></p>
+        {% endif %}
 
-    {% if page.extra.entry_point %}
-    <p class="entry-point"><em>{{ page.extra.entry_point }}</em></p>
-    {% endif %}
+        {{ page.content | safe }}
 
-    {{ article::table_of_content(page = page) }}
+        <div class="end-matter">
+          {{ article::colophon() }}
 
-    {{ page.content | safe }}
+          {% if page.taxonomies.keywords %}
+          <ul class="tag-list" aria-label="Keywords">
+            {%- for keyword in page.taxonomies.keywords %}
+            <li><a href="/keywords/{{ keyword | slugify }}">{{ config.extra.keyword_display | get(key=keyword, default=keyword) }}</a></li>
+            {%- endfor %}
+          </ul>
+          {% endif %}
 
-    {{ article::colophon() }}
+          {% set share_url = page.permalink | urlencode_strict %}
+          {% set share_text = page.title | urlencode_strict %}
+          <nav class="share-bar" aria-label="Share this article">
+            <span class="share-label">Share</span>
+            <a href="https://x.com/intent/tweet?url={{ share_url }}&text={{ share_text }}" target="_blank" rel="noopener noreferrer" title="Share on X">X</a>
+            <a href="https://www.linkedin.com/sharing/share-offsite/?url={{ share_url }}" target="_blank" rel="noopener noreferrer" title="Share on LinkedIn">LinkedIn</a>
+            <a href="mailto:?subject={{ share_text }}&body={{ share_url }}" title="Share via email">Email</a>
+            <button class="share-copy" data-url="{{ page.permalink }}" title="Copy link">Copy link</button>
+          </nav>
 
-    {{ newsletter::form() }}
-
-    {% set share_url = page.permalink | urlencode_strict %}
-    {% set share_text = page.title | urlencode_strict %}
-    <nav class="share-bar" aria-label="Share this article">
-      <span class="share-label">Share</span>
-      <a href="https://x.com/intent/tweet?url={{ share_url }}&text={{ share_text }}" target="_blank" rel="noopener noreferrer" title="Share on X">X</a>
-      <a href="https://www.linkedin.com/sharing/share-offsite/?url={{ share_url }}" target="_blank" rel="noopener noreferrer" title="Share on LinkedIn">LinkedIn</a>
-      <a href="mailto:?subject={{ share_text }}&body={{ share_url }}" title="Share via email">Email</a>
-      <button class="share-copy" data-url="{{ page.permalink }}" title="Copy link">Copy link</button>
-    </nav>
+          {{ newsletter::form() }}
+        </div>
+      </div>
+    </div>
 
     {{ article::related_articles(page = page) }}
   </article>

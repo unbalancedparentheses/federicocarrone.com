@@ -11,17 +11,7 @@
 {%- endblock long_title %}
 
 {% block body %}
-  <section typeof="ItemList">
-    <h1>{{ section.title }}</h1>
-
-    <p class="archive-intro">Articles treat various subjects in a single page, contrary to
-    <a href="{{ get_url(path = "@/series/_index.md") }}">series</a>.</p>
-
-    {#
-      The newest pieces lead with their painting; the rest of the archive is a
-      scannable list. Listing every entry as a full-width image made the page
-      impossible to search by eye.
-    #}
+  <section typeof="ItemList" class="full-width content-grid">
     {%- set_global listed = [] -%}
     {%- for page in section.pages -%}
       {%- if not page.extra.unlisted -%}
@@ -29,25 +19,23 @@
       {%- endif -%}
     {%- endfor -%}
 
-    {% if listed | length > 0 %}
-    <h2 class="river-heading">Latest</h2>
-    <div class="river river-featured">
-      {% for page in listed | slice(end = 2) %}
-        {{ article::river_item(page = page, label = "Article", label_url = "") }}
-      {% endfor %}
-    </div>
-    {% endif %}
+    <header class="listing-head">
+      <div>
+        <h1>{{ section.title }}</h1>
+        <p>{{ listed | length }} essays, each complete in a single page. Longer arguments live in
+        <a href="{{ get_url(path = "@/series/_index.md") }}">series</a>.</p>
+      </div>
+    </header>
 
-    {% if listed | length > 2 %}
-      {% for year, pages in listed | slice(start = 2) | group_by(attribute = "year") %}
-      <h2 class="separator"><span>{{ year }}</span></h2>
-
-      <ol class="archive">
+    {% for year, pages in listed | group_by(attribute = "year") %}
+    <div class="year-group">
+      <h2>{{ year }}</h2>
+      <ul class="card-grid">
       {% for page in pages %}
-        {{ article::archive_row(page = page, series_label = "") }}
+        <li>{{ article::card(page = page, label = "") }}</li>
       {% endfor %}
-      </ol>
-      {% endfor %}
-    {% endif %}
+      </ul>
+    </div>
+    {% endfor %}
   </section>
 {% endblock body %}
