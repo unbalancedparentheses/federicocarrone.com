@@ -8,9 +8,10 @@ keywords = ["ai", "philosophy", "culture"]
 [extra]
 author = "Federico Carrone"
 pinned = false
-header_image = "/images/paintings/hunters-in-the-snow.webp"
-header_image_caption = "<em>Hunters in the Snow</em>, Pieter Bruegel the Elder, 1565"
-header_image_alt = "Hunters and their dogs returning through a snow-covered village with frozen ponds and distant mountains"
+header_image = "/images/photos/ponting-erebus-sledge-1911.webp"
+header_image_caption = "A dog-sledge team on the sea ice below Mount Erebus, Antarctica, 15 January 1911, during Scott's Terra Nova expedition. Photo: Herbert Ponting, public domain, via Wikimedia Commons."
+header_image_note = "The volcano sits across miles of ice that can only be crossed on foot and by sledge. The distance is the whole point of the picture, and the essay's point is that wanting depends on that kind of distance."
+header_image_alt = "Two men and a sledge with resting dogs silhouetted on bright sea ice, with a smoking snow-covered volcano rising far behind them"
 +++
 
 ## The Last Scarcity

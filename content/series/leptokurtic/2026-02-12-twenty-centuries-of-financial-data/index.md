@@ -9,9 +9,10 @@ keywords=["forex", "exchange rates", "fat tails", "gold", "silver", "interest ra
 author = "Federico Carrone"
 pinned = false
 math = true
-header_image = "/images/photos/loc-reading-room.webp"
-header_image_caption = "Main Reading Room of the Library of Congress, Thomas Jefferson Building. Carol M. Highsmith, c. 2007. Library of Congress (public domain)."
-header_image_alt = "The grand circular reading room of the Library of Congress with concentric desks and a domed ceiling"
+header_image = "/images/photos/silver-coin-hoard.webp"
+header_image_caption = "A hoard of English silver coins of Elizabeth I, James I and Charles I, buried in the seventeenth century, at the British Museum, London, 2007. Photo: Hans Hillewaert, CC BY-SA 3.0, via Wikimedia Commons."
+header_image_note = "Someone buried these coins because they trusted silver more than the times. A hoard is a record of prices, debasement and fear left in the ground, the same kind of evidence the essay assembles across twenty centuries."
+header_image_alt = "A heap of worn silver coins stamped with shields and crosses, overlapping in a dense layer that fills the whole frame"
 +++
 
 In 1252, Florence minted the gold florin. Within decades it became the dominant trade currency of medieval Europe. Merchants in Bruges, Venice, and Constantinople quoted prices against it. By the 1400s, the florin's dominance had faded, replaced by the Venetian ducat. Then the Spanish real. Then the Dutch guilder. Then sterling. Then the dollar. Each transition involved devaluations, defaults, and crises that ruined anyone holding the wrong currency at the wrong time.

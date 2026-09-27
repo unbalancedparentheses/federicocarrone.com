@@ -7,11 +7,12 @@ description = "LLM APIs ask you to trust that the provider ran the model and set
 [taxonomies]
 keywords=["cryptography", "llm", "verification", "inference"]
 [extra]
+header_image = "/images/photos/very-large-array.webp"
+header_image_caption = "The Very Large Array radio telescope on the Plains of San Agustin, New Mexico, 2002. Image: Jesse Allen, NASA Earth Observatory, public domain."
+header_image_note = "Twenty-seven dishes each record the same signal, and the array only trusts what they agree on. CommitLLM asks for the same kind of cross-checkable record from an LLM provider."
+header_image_alt = "Aerial view of the Y-shaped Very Large Array spread across a pale desert plain"
 author = "Federico Carrone"
 pinned = false
-header_image = "/images/paintings/air-pump-experiment.webp"
-header_image_caption = "<em>An Experiment on a Bird in the Air Pump</em>, Joseph Wright of Derby, 1768. National Gallery, London, public domain, via Wikimedia Commons."
-header_image_alt = "By candlelight, a group leans in around a glass globe holding a bird as a natural philosopher works the vacuum pump, the watching faces caught between wonder and dread."
 +++
 
 You send a prompt to an LLM API. The provider says it ran Llama 70B. Maybe it did. Maybe it served a smaller model to save money, changed the quantization, altered the decode settings, or patched the answer after generation. Today you usually cannot tell. You get text back, an invoice, and a promise.

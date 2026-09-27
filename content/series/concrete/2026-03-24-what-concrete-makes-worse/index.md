@@ -9,9 +9,10 @@ keywords=["concrete", "programming-languages", "linear-types", "tradeoffs", "lan
 [extra]
 author = "Federico Carrone"
 pinned = false
-header_image = "/images/paintings/raft-of-the-medusa.webp"
-header_image_caption = "<em>The Raft of the Medusa</em>, Théodore Géricault, 1818-1819. Musée du Louvre (public domain)."
-header_image_alt = "Shipwrecked survivors crowded on a wooden raft strain toward a ship on the horizon under a stormy sky"
+header_image = "/images/photos/hoover-dam-formwork-blocks.webp"
+header_image_caption = "Timber formwork for the columns of Hoover Dam, looking upstream from the Nevada side, July 1933. Photo: unknown U.S. Bureau of Reclamation photographer, public domain, via Wikimedia Commons (National Archives 293931)."
+header_image_note = "Pouring the dam as separate blocks, each with its own forms and cooling pipes, was slow and costly, and it was the price of concrete that would not crack as it cooled. Concrete's verbose cleanup and missing conveniences are that kind of cost, paid on purpose."
+header_image_alt = "A dense field of wooden formwork boxes, ladders and scaffolding rising in stepped blocks at the base of a rocky canyon wall, with small figures of workers on top"
 +++
 
 > Series note: this is the tradeoffs entry in the Concrete series.

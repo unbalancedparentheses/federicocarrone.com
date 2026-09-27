@@ -9,9 +9,10 @@ keywords=["Sornette", "log-periodic power law", "bubbles", "finite-time singular
 author = "Federico Carrone"
 pinned = false
 math = true
-header_image = "/images/photos/volcano-eruption-night.webp"
-header_image_caption = "Night eruption of Jabal al-Tair Island, Red Sea, 2007. U.S. Navy photo, public domain."
-header_image_alt = "A volcanic island glows fiery red against a black night sea, smoke rising toward a bright moon"
+header_image = "/images/photos/tacoma-narrows-oscillation.webp"
+header_image_caption = "The Tacoma Narrows Bridge twisting on the morning of its collapse, Washington, 7 November 1940. Frame from film by F. B. Farquharson, University of Washington, reproduced in the Historic American Engineering Record (public domain), via Wikimedia Commons."
+header_image_note = "The bridge had been nicknamed Galloping Gertie for months: its wobble was visible, measured and filmed long before the failure. The oscillation grew until the deck tore apart, the engineering version of Sornette's claim that a system racing toward a breaking point can leave a readable signature on the way up."
+header_image_alt = "A grainy black-and-white film still looking down a suspension bridge roadway whose deck is twisted sharply to one side, an abandoned car tilted on the slope, the suspender cables slanting"
 +++
 
 If you believe the last two essays, prediction is mostly a fool's errand. Crashes come from inside, the biggest moves have no cause worth the name, and looking for the grain that set off the avalanche means looking for something that was never special. Take that seriously and the only sane move is defense: carry slack, cut leverage, expect the slide.

@@ -9,6 +9,11 @@ draft = false
 insert_anchor_links = "left"
 description = "A seven-part series on repeated rules, fixed points, attractors, chaos, fractals, power laws, non-ergodicity, number theory, self-reference, life, and markets."
 [extra]
+header_image = "/images/photos/bentley-snowflakes.webp"
+header_image_caption = "Snowflakes photographed by Wilson Bentley, Jericho, Vermont, 1902. NOAA Historic NWS Collection, public domain."
+header_image_note = "Every snowflake is one rule applied again and again as it falls, and no two come out alike."
+header_image_alt = "A grid of photomicrographs of individual six-sided snowflakes on black"
+header_image_uncropped = true
 complete = true
 math = true
 +++

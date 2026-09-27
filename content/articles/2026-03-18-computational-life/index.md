@@ -7,11 +7,13 @@ description = "Turing completeness is a shallow pit you fall into. Self-replicat
 [taxonomies]
 keywords=["artificial life", "self-replication", "emergence", "turing completeness", "computational biology"]
 [extra]
+header_image = "/images/photos/pillars-of-creation.webp"
+header_image_caption = "The Pillars of Creation in the Eagle Nebula, Hubble Space Telescope, 2014. Image: NASA, ESA and the Hubble Heritage Team (STScI/AURA), public domain."
+header_image_note = "Stars condense out of cold gas and dust with nobody arranging them. The self-replicating programs in this essay condense out of random code the same way."
+header_image_alt = "Towering columns of dark gas and dust lit from above against a glowing blue-green nebula"
+header_image_position = "center 35%"
 author = "Federico Carrone"
 pinned = false
-header_image = "/images/articles/computational-life-self-replicators.png"
-header_image_caption = "Editorial image of self-replicating program clusters emerging from random computational noise, generated for this article, 2026."
-header_image_alt = "Glowing clusters of tiny program-like cells spread across a dark computational field, forming branching colonies from scattered noise"
 +++
 
 Most programmers think Turing completeness is the interesting threshold for a computational system. It gets all the attention. But a lower, stranger threshold matters more for the origin of complex behavior: self-replication.

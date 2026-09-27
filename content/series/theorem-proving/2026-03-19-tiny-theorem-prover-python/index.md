@@ -9,10 +9,11 @@ keywords=["theorem proving", "python", "type theory", "formal verification", "lo
 [extra]
 author = "Federico Carrone"
 pinned = false
-header_image = "/images/paintings/saenredam-grote-kerk.webp"
+header_image = "/images/photos/kilogram-bell-jar.webp"
 header_image_uncropped = true
-header_image_caption = "<em>Interior of St Bavo's Church, Haarlem (the 'Grote Kerk')</em>, Pieter Jansz. Saenredam, 1648. Google Art Project (public domain)."
-header_image_alt = "A measured perspective view of a whitewashed Gothic church interior with slender columns and a vaulted ceiling"
+header_image_caption = "A replica of the prototype kilogram under its double bell jar, National Institute of Standards and Technology. Photo: NIST, public domain, via Wikimedia Commons."
+header_image_note = "For more than a century every measurement of mass was checked against one small metal cylinder kept under glass. A proof kernel plays the same role: a small trusted object everything else is checked against."
+header_image_alt = "A polished metal cylinder under two nested glass bell jars on a round base, lit against a black background"
 +++
 
 The [first article](@/series/theorem-proving/2026-03-18-curry-howard/index.md) in this series explained the Curry-Howard correspondence: propositions are types, proofs are programs. That tells you *why* theorem proving fits so naturally with programming languages. It does not yet tell you what the machine looks like.

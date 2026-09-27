@@ -8,9 +8,10 @@ keywords=["programming-languages", "formal-verification", "rust", "type systems"
 [extra]
 author = "Federico Carrone"
 pinned = false
-header_image = "/images/paintings/carceri-gothic-arch.webp"
-header_image_caption = "<em>The Gothic Arch</em>, Giovanni Battista Piranesi, 1761"
-header_image_alt = "A vast imaginary prison interior with towering stone arches, staircases, and walkways receding into shadow"
+header_image = "/images/photos/forth-bridge-human-cantilever.webp"
+header_image_caption = "Living model of the cantilever principle of the Forth Bridge, arranged for Benjamin Baker, Scotland, c. 1887. Kaichi Watanabe sits in the centre. Photographer unknown, public domain, via Wikimedia Commons."
+header_image_note = "Baker explained the whole load path of the largest bridge of its day with two chairs, four sticks, two piles of bricks and three men. A design whose principle is that small can be reasoned about; one assembled from accumulated features cannot."
+header_image_alt = "Two seated men hold wooden struts out from their shoulders to piles of bricks, and between them a third man is suspended on a plank, with a drawing of the Forth Bridge mounted on the shed wall behind"
 +++
 
 > Series note: this is the main Rust-comparison entry in the Concrete series.

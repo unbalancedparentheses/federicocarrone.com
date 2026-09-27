@@ -8,9 +8,10 @@ keywords=["ethereum", "economy", "crypto"]
 [extra]
 authors = ["Federico Carrone", "Roberto Catalan"]
 pinned = false
-header_image = "/images/paintings/claude-lorrain-seaport.webp"
-header_image_caption = "<em>Seaport with the Embarkation of the Queen of Sheba</em>, Claude Lorrain, 1648. National Gallery, London, public domain, via Wikimedia Commons."
-header_image_alt = "A luminous classical harbour at golden hour: ships at anchor, figures loading rowboats from the quay, a colonnaded palace on the right and a ruined arch on the left, the low sun mirrored across the calm water."
+header_image = "/images/photos/yap-rai-stones.webp"
+header_image_caption = "Rai stones lining a stone-money bank in Gal village, Kanifay, Yap, Federated States of Micronesia, 2013. Photo: stevenson_john, CC BY-SA 2.0, via Wikimedia Commons."
+header_image_note = "On Yap, large stone discs changed owners without ever being moved: the whole community kept track of who owned which one. That is the job of a financial backend, a shared record of ownership and obligation that everyone can rely on without carrying the asset around."
+header_image_alt = "A row of large carved stone discs with central holes standing upright along a grassy path under tall palm trees"
 +++
 
 **By Federico Carrone and Roberto Catalan**  

@@ -11,9 +11,10 @@ keywords = ["power laws", "fat tails", "Extremistan", "non-ergodicity", "Kelly",
 author = "Federico Carrone"
 pinned = false
 math = true
-header_image = "/images/photos/dust-bowl-1935.webp"
-header_image_caption = "A black blizzard rolling over Stratford, Texas, April 18, 1935. Photo: George E. Marsh, NOAA \"George E. Marsh Album\", public domain, via Wikimedia Commons."
-header_image_alt = "A towering wall of dust looms over a small town's low buildings, dwarfing them as it advances across the flat plain"
+header_image = "/images/photos/tunguska-kulik-1929.webp"
+header_image_caption = "Trees flattened by the 1908 Tunguska explosion, photographed during Leonid Kulik's expedition, Siberia, 1929. Photo: Leonid Kulik expedition, public domain, via Wikimedia Commons."
+header_image_note = "A single airburst in 1908 levelled about 2,000 square kilometres of forest. That is Extremistan: one event outweighs thousands of ordinary ones, and their average tells you almost nothing about it."
+header_image_alt = "A black-and-white photograph of a Siberian hillside where hundreds of bare tree trunks lie flattened in the same direction, with a few snapped standing poles and patches of snow"
 +++
 
 The [previous essay](@/series/fixed-point-ladder/2025-06-09-chaos-fractals-and-renormalization/index.md) ended with fractals: objects whose structure survives repeated zooming. This essay turns that geometric statement into a statistical one.

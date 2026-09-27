@@ -6,11 +6,12 @@ description = "On pain, building, capitalism, discipline, and realizing I had tr
 [taxonomies]
 keywords=["personal", "building", "love", "discipline", "capitalism"]
 [extra]
+header_image = "/images/photos/adams-tetons-snake-river.webp"
+header_image_caption = "<em>The Tetons and the Snake River</em>, Grand Teton National Park, Wyoming, 1942. Photo: Ansel Adams, National Archives, public domain."
+header_image_note = "Adams brought years of technical discipline to this picture, and it is still a picture of a place he loved. The craft served the love."
+header_image_alt = "Black-and-white photograph of the Snake River winding below the jagged Teton range"
 author = "Federico Carrone"
 pinned = false
-header_image = "/images/paintings/fall-of-icarus.webp"
-header_image_caption = "<em>Landscape with the Fall of Icarus</em>, after Pieter Bruegel the Elder, c. 1560"
-header_image_alt = "A ploughman works a field above a bright bay while ships pass in the distance and Icarus falls almost unnoticed into the sea"
 +++
 
 The last year and a half, but particularly the last six months, were incredible but also very very tough. I went through difficult personal problems and had to expand my tolerance for pain to extremes I didn't know existed. You don't fight pain by toughening up. You fight it by controlling what you let near you. I left alcohol, lowered my consumption of caffeine to bare minimums, deleted my instagram and removed most of the people I didn't care about from my life and I doubled down on living with friends family and partners I love.

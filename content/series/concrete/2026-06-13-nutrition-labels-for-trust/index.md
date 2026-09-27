@@ -8,10 +8,10 @@ keywords=["concrete", "formal-verification", "trust", "capabilities", "trusted-c
 [extra]
 author = "Federico Carrone"
 pinned = false
-header_image = "/images/paintings/money-changer.webp"
-header_image_uncropped = true
-header_image_caption = "<em>The Money Changer and His Wife</em>, Quentin Matsys, 1514. Musée du Louvre, public domain, via Wikimedia Commons."
-header_image_alt = "A money changer weighs coins on a small balance scale while his wife pauses over an illuminated book to watch the scale; the table is strewn with coins, pearls, and a convex mirror reflecting a figure outside the frame."
+header_image = "/images/photos/seattle-scale-inspector.webp"
+header_image_caption = "A Department of Weights and Measures inspector testing a heavy scale with standard weights, Seattle, November 1916. Photo: Seattle Municipal Archives, CC BY 2.0, via Wikimedia Commons."
+header_image_note = "Nobody trusted a merchant's scale because the merchant said it was accurate; an inspector checked it against known weights. A trust label for software needs the same kind of check: claims the compiler produces and verifies."
+header_image_alt = "A man in a hat and overcoat adjusts the beam of a scale inside a shed window while a wheeled cart stacked with rectangular test weights stands beside him"
 +++
 
 The man in the painting at the top of this page is doing the oldest verification job there is. He is weighing each coin on a balance, one at a time, because the face stamped on a coin is a claim and its weight is the evidence, and a money changer who confused the two went broke. He does not trust the mint. He trusts the scale.

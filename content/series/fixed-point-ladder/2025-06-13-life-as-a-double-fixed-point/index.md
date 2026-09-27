@@ -11,9 +11,10 @@ keywords = ["biology", "criticality", "homeostasis", "Waddington", "Kauffman", "
 author = "Federico Carrone"
 pinned = false
 math = true
-header_image = "/images/photos/fiddlehead-fern.webp"
-header_image_caption = "A fern frond unfurling from its coiled fiddlehead, Hawaii Volcanoes National Park, 2011. Photo: Wingchi Poon, CC BY-SA 3.0, via Wikimedia Commons."
-header_image_alt = "A young fern frond uncurling from a tight green spiral, each level of the coil repeating the shape of the whole"
+header_image = "/images/photos/volvox-daughter-colonies.webp"
+header_image_caption = "Colonies of the green alga <em>Volvox</em>, each carrying daughter colonies inside it, seen through a dark-field microscope. Photo: Josef Reischig, CC BY-SA 3.0, via Wikimedia Commons."
+header_image_note = "Each sphere holds smaller spheres that will become copies of it, built from the instructions it carries. It is a living system that keeps itself intact and reproduces itself at the same time, the double fixed point of the title."
+header_image_alt = "Two glowing spheres made of hundreds of tiny cells against a black background, each sphere holding several golden daughter colonies inside it, with a scale bar reading 0.1 mm"
 +++
 
 The ladder so far was built from abstract objects: maps, distributions, operators, proofs, programs, and types. Biology is where the abstraction becomes physical. A living organism does more than occupy a state. It is a dynamical system that holds itself inside a viable region of state space while carrying a description that helps reproduce the system itself.

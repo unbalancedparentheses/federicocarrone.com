@@ -9,9 +9,10 @@ keywords=["critical slowing down", "early-warning signals", "tipping points", "S
 author = "Federico Carrone"
 pinned = false
 math = true
-header_image = "/images/photos/mammatus-sky.webp"
-header_image_caption = "Mammatus clouds under a storm sky. Public domain, via Wikimedia Commons."
-header_image_alt = "A low ceiling of bulbous, pouch-like mammatus clouds in dim blue-green light, the sky turned strange and heavy"
+header_image = "/images/photos/mount-st-helens-day-before.webp"
+header_image_caption = "Mount St. Helens seen from Johnston Ridge, Washington, 17 May 1980, one day before the eruption. Photo: Harry Glicken, U.S. Geological Survey (public domain), via Wikimedia Commons."
+header_image_note = "The mountain looks quiet, yet for weeks its north flank had been swelling outward by more than a metre a day. The next morning the slope collapsed. The warning was in the loss of resilience, and very little of it showed on the surface."
+header_image_alt = "A snow-streaked volcanic peak under a clear blue sky, rising above a dense forest of dark conifers with a few bare snags in the foreground"
 +++
 
 So far the series has been about why crashes happen and why you cannot read them off their triggers. This one is about the rare practical payoff: the chance of seeing a break coming. A system heading for a tipping point often gives off warning signs, and the odd thing is where they hide. They hide in the calm, in a precise, measurable sense: the quietest system can be the one closest to breaking.

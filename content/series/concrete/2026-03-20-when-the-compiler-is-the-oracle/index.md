@@ -8,10 +8,10 @@ keywords=["concrete", "programming-languages", "ai", "compilers", "optimization"
 [extra]
 author = "Federico Carrone"
 pinned = false
-header_image = "/images/paintings/piranesi-drawbridge.webp"
-header_image_uncropped = true
-header_image_caption = "<em>The Drawbridge</em>, Plate VII from <em>Carceri d'invenzione</em>, Giovanni Battista Piranesi, 1761 (public domain)."
-header_image_alt = "Vast vaulted prison architecture rises through inky space crossed by impossible drawbridges and stairways"
+header_image = "/images/photos/tide-predicting-machine.webp"
+header_image_caption = "Tide Predicting Machine No. 2, used by the U.S. Coast and Geodetic Survey from 1910 to 1965, NOAA, Silver Spring, Maryland, 2016. Photo: Steven Fine, CC0, via Wikimedia Commons."
+header_image_note = "This brass machine answered one question exactly: turn the crank and it gave the height and time of every tide for a year. A compiler can be an oracle in the same way, a deterministic machine an agent can query and get the same answer every time."
+header_image_alt = "Rows of brass pulleys, gears and sliding frames on the copper-coloured side of a large mechanical analog computer, with a chain running across the wheels"
 +++
 
 > Series note: this is the most practical entry point in the Concrete series.

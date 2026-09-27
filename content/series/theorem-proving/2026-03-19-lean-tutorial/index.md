@@ -9,10 +9,10 @@ keywords=["lean", "theorem proving", "formal verification", "tactics", "inductio
 [extra]
 author = "Federico Carrone"
 pinned = false
-header_image = "/images/paintings/alchemist.webp"
-header_image_uncropped = true
-header_image_caption = "<em>The Alchymist</em>, Joseph Wright of Derby, 1771"
-header_image_alt = "A kneeling figure watches in awe as a glowing substance emerges from an experiment in a dark vaulted laboratory"
+header_image = "/images/photos/leibniz-stepped-reckoner.webp"
+header_image_caption = "Leibniz's calculating machine, the original of about 1690, at the Herrenhausen Palace museum, Hanover. Photo: Hajotthu, CC BY 3.0, via Wikimedia Commons."
+header_image_note = "Leibniz hoped that disputes could one day be settled by saying \"let us calculate\", and built this machine to do arithmetic by turning a crank. Lean is a working version of that hope: a proof you can hand to a machine and have checked."
+header_image_alt = "An ornate brass calculating mechanism with a row of stepped drums and a crank handle inside an open wooden case"
 +++
 
 The [first article](@/series/theorem-proving/2026-03-18-curry-howard/index.md) in this series explained the Curry-Howard correspondence: propositions are types, proofs are programs. The [second](@/series/theorem-proving/2026-03-19-tiny-theorem-prover-python/index.md) built a tiny theorem prover from scratch in Python. The [third](@/series/theorem-proving/2026-03-20-mini-lean/index.md) embedded the same ideas inside Julia's type system.

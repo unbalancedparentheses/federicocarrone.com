@@ -8,9 +8,11 @@ keywords=["consciousness", "coordination", "individuality"]
 [extra]
 author = "Federico Carrone"
 pinned = true
-header_image = "/images/paintings/monk-by-the-sea.webp"
-header_image_caption = "<em>The Monk by the Sea</em>, Caspar David Friedrich, 1808-1810. Alte Nationalgalerie, Berlin (public domain)."
-header_image_alt = "A solitary monk stands on a bleak shoreline facing a vast empty sea and sky"
+header_image = "/images/photos/boulevard-du-temple-1838.webp"
+header_image_position = "center 65%"
+header_image_caption = "<em>Boulevard du Temple</em>, Paris, 1838, a daguerreotype and the earliest known photograph of a person. Photo: Louis Daguerre, public domain, via Wikimedia Commons."
+header_image_note = "The exposure lasted several minutes, so the moving traffic left no trace and only a man standing still to have his boots polished was recorded. A self shows up where something holds still long enough to register."
+header_image_alt = "An early grey daguerreotype of a Paris boulevard seen from above, with tall buildings and trees, an empty street, and one small figure standing at the lower right"
 +++
 
 The core argument is simple: many features of human life that appear stable and natural are historically produced. As society accelerates, a number of these features begin to lose their function and their permanence. I believe consciousness as we know it is one of them.

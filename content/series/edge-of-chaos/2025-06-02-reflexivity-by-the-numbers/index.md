@@ -9,9 +9,10 @@ keywords=["reflexivity", "Hawkes process", "branching ratio", "endogeneity", "So
 author = "Federico Carrone"
 pinned = false
 math = true
-header_image = "/images/photos/hurricane-from-space.webp"
-header_image_caption = "Hurricane Isabel seen from the International Space Station, 2003. NASA (public domain)."
-header_image_alt = "The spiral cloud bands and clear central eye of a hurricane seen from orbit, with the curve of Earth on the horizon"
+header_image = "/images/photos/seismogram-drum.webp"
+header_image_caption = "A seismogram on the recording drum of a historical seismometer, Institute of Geophysics of the Czech Academy of Sciences, Prague, 2018. Photo: Petr Brož, CC BY-SA 4.0, via Wikimedia Commons."
+header_image_note = "The statistics this essay applies to markets were invented for records like this one, where each earthquake raises the odds of aftershocks. Read a price series the same way and you can count how much of the activity is the market shaking in response to its own earlier moves."
+header_image_alt = "Close-up of a white paper drum wrapped with fine parallel ink traces, one band of dense jagged marks cutting across them, a thin metal stylus resting on the paper"
 +++
 
 Three essays in, the same idea keeps surfacing in different words: markets react to themselves. Prices move because prices moved, and the big moves arrive with no outside cause. George Soros built a whole investing philosophy on this and gave it a name, reflexivity. Markets, he said, act on their own reflection, and that reflection feeds back into the world.

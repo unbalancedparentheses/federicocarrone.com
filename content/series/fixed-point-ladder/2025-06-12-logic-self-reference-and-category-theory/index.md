@@ -11,10 +11,11 @@ keywords = ["Gödel", "Turing", "self-reference", "Lawvere", "category theory", 
 author = "Federico Carrone"
 pinned = false
 math = true
-header_image = "/images/photos/vatican-spiral-staircase.webp"
+header_image = "/images/photos/voyager-golden-record-cover.webp"
 header_image_uncropped = true
-header_image_caption = "The double-helix Momo staircase in the Vatican Museums, Rome, 2009. Photo: NormanB, CC BY-SA 3.0, via Wikimedia Commons."
-header_image_alt = "A spiral staircase coiling around itself in a tightening helix, a structure that refers back to its own form at every turn"
+header_image_caption = "The cover of the Voyager Golden Record, <em>The Sounds of Earth</em>, launched in 1977. Photo: NASA/JPL, public domain, via Wikimedia Commons."
+header_image_note = "The engraved diagrams tell whoever finds the record how to play it, written in a unit of time (the hydrogen transition) that the cover itself defines. It is a message that carries the instructions for reading itself."
+header_image_alt = "A round gold disc engraved with line diagrams: a record and stylus seen from above and from the side, binary-coded timing marks, a waveform, a rectangle containing a circle, a starburst of lines and two small linked circles"
 +++
 
 The [previous essay](@/series/fixed-point-ladder/2025-06-11-number-theory-and-recurrence/index.md) followed the first engine, iteration, to its end. A rule applied again and again produces fixed points, attractors, invariant measures, scaling laws, and finally the invariant tori of KAM theory, held together or torn apart by the arithmetic of a single frequency. Through all of it, arithmetic stayed *outside* the system. Integers counted returns. Continued fractions measured resonance. The numbers were a ruler we held up against the motion.

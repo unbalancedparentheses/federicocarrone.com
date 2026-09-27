@@ -6,11 +6,13 @@ description = "What happens to the West's services advantage when strong AI mode
 [taxonomies]
 keywords=["ai", "geopolitics", "technology", "infrastructure"]
 [extra]
+header_image = "/images/photos/black-marble-asia.webp"
+header_image_caption = "Asia and Australia at night, a composite of Suomi NPP satellite data from 2012. Image: NASA Goddard Space Flight Center, public domain."
+header_image_note = "Industrial capacity shows up from orbit as light. The essay asks what happens when that capacity is pointed at making strong AI models free."
+header_image_alt = "Night view of the globe centred on Asia, with the lights of India, China, Korea and Japan glowing gold"
+header_image_position = "center 40%"
 author = "Federico Carrone"
 pinned = false
-header_image = "/images/articles/china-ai-industrial-logistics.png"
-header_image_caption = "Editorial image of industrial logistics and AI infrastructure, generated for this article, 2026."
-header_image_alt = "A vast industrial port and factory landscape with cranes, containers, solar-roofed facilities, and red network lines running across the machinery"
 +++
 
 China is trying to win by commoditizing the complement. The strategy is working, though not without friction. This is a structural challenge the West should take seriously instead of dismissing.

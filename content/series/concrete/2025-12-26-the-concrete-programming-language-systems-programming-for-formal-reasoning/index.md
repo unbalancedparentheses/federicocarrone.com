@@ -8,9 +8,10 @@ keywords=["programming-languages", "formal-verification", "type systems", "lean"
 [extra]
 author = "Federico Carrone"
 pinned = false
-header_image = "/images/paintings/canaletto-stonemasons-yard.webp"
-header_image_caption = "<em>The Stonemason's Yard</em>, Canaletto, c.1725. National Gallery, London (public domain)."
-header_image_alt = "A Venetian courtyard with stonemasons shaping blocks of marble in the foreground and a church beyond"
+header_image = "/images/photos/hoover-dam-tunnel-lining.webp"
+header_image_caption = "Pouring the side-wall lining of Diversion Tunnel No. 4, Hoover Dam, July 1932. Photo: unknown U.S. Bureau of Reclamation photographer, public domain, via Wikimedia Commons (National Archives 293698)."
+header_image_note = "Raw blasted rock on one side, a smooth poured wall on the other, and the steel form that turns one into the other. Concrete exists to do that to systems code: take behavior that is rough and implicit and give it a surface the compiler can measure."
+header_image_alt = "Inside a huge circular tunnel, a lit steel formwork carriage stands between a rough blasted rock wall and a smooth curved concrete lining, with workers and a truck on the wet floor"
 +++
 
 > This is the foundation piece for the Concrete series.
