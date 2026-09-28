@@ -635,7 +635,7 @@ def generate_llms_index_txt(articles, series_list, talks, about, collections, ke
     )
     append_text_block(
         lines,
-        "> Personal website of Federico Carrone. Building Ethereum infrastructure, programming languages, and formally verified systems through LambdaClass. Holding companies in distributed systems, AI, gaming, wine, and culture through Ergodic Group.",
+        "> Personal website of Federico Carrone, who builds and writes at the intersection of technology and culture. Ethereum infrastructure, cryptography, and programming languages through LambdaClass; 421, a magazine about culture and technology; companies in distributed systems, AI, gaming, wine, and culture through Ergodic Group.",
     )
     append_text_block(
         lines,
