@@ -72,7 +72,7 @@ thumbnail = "talk-name.jpg"
 
 ## Navbar Order
 
-Federico Carrone (brand, links home) — Articles — Series — Talks — Library — Explore — Data — About — Search
+Federico Carrone (brand, links home) — About — Articles — Series — Talks — Library — Explore — Data — Search
 
 Library groups: Anime & Animation, Movies, Series, Games, Music, YouTube & Podcasts, Reading, Sources
 
