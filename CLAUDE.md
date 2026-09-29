@@ -84,7 +84,7 @@ All styling lives in `static/style/main.css` as plain CSS with nesting. There is
 
 **Type.** Three self-hosted faces in `static/fonts/` (SIL OFL): Gloock for display (`--font-display`, headings, card titles), Newsreader for reading (`--font-text`, body), Hanken Grotesk for interface text (`--font-ui`, labels, meta, nav). Uppercase labels use `.eyebrow`.
 
-**Accent colour means interactive.** `--color-accent` (pale blue on dark, ink blue on paper) is for links, buttons, hover, and focus, and nothing else. Decorative rules use `--color-rule`; non-interactive marks use `--color-ornament`.
+**Links are ink, not blue.** Links in running text take the colour of the surrounding text with a thin underline that darkens on hover; names set in the display face (project and company names, card titles) carry no underline until hovered. `--color-accent` survives only as the keyboard focus ring. Decorative rules use `--color-rule`; non-interactive marks use `--color-ornament`.
 
 **No justification.** Prose is set ragged right with light hyphenation (scoped to `.prose`, above 600px); justification opened word gaps at this size and measure. Prose uses old-style figures; tables, code and meta use lining tabular figures. Section headings (h2) are Gloock; h3 and below use Newsreader and Hanken Grotesk, since the display cut looks cramped small.
 
