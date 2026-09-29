@@ -13,6 +13,8 @@
     widths   ascending list of candidate widths
     eager    true for the LCP image, which must not be lazy-loaded
     style    optional inline style (used for per-article crop overrides)
+    quality  optional encoder quality for the variants (default 78); the
+             About portrait uses a higher value
 
   Widths are skipped when they exceed the source, so we never upscale. Because
   `widths` ascends, the skipped ones are always a suffix of the list, which is
@@ -26,7 +28,7 @@
   a 2400px hero is roughly 70% heavier); posters stay JPEG and win on pixel
   count alone. To force WebP everywhere, every JPEG source has to be RGB first.
 #}
-{% macro img(path, alt, class, sizes, widths, eager, style) %}
+{% macro img(path, alt, class, sizes, widths, eager, style, quality=78) %}
 {%- if path is ending_with(".svg") -%}
 {#- Vectors are already resolution independent, and resize_image cannot read
     them at all. The Sources page mixes SVG and raster logos. -#}
@@ -41,7 +43,7 @@
 {%- if path is ending_with(".webp") -%}{%- set fmt = "webp" -%}{%- else -%}{%- set fmt = "auto" -%}{%- endif -%}
 <img src="{{ path }}"
   {%- if class %} class="{{ class }}"{% endif %}
-  srcset="{% for w in widths %}{% if w <= meta.width %}{% if not loop.first %}, {% endif %}{% set variant = resize_image(path = "static" ~ path, width = w, op = "fit_width", format = fmt, quality = 78) %}{{ variant.url | safe }} {{ w }}w{% endif %}{% endfor %}"
+  srcset="{% for w in widths %}{% if w <= meta.width %}{% if not loop.first %}, {% endif %}{% set variant = resize_image(path = "static" ~ path, width = w, op = "fit_width", format = fmt, quality = quality) %}{{ variant.url | safe }} {{ w }}w{% endif %}{% endfor %}"
   sizes="{{ sizes }}"
   width="{{ meta.width }}" height="{{ meta.height }}"
   alt="{{ alt }}"
