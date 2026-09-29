@@ -4851,3 +4851,78 @@ main > .search-page > h1 {
   line-height: 0;
   text-decoration: none;
 }
+
+/* ---- Up next (homepage) ------------------------------------------------- */
+
+.up-next {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  gap: 1rem 1.5rem;
+  padding: 0;
+  list-style: none;
+
+  > li {
+    margin: 0;
+
+    &::before {
+      display: none;
+    }
+  }
+}
+
+.up-next-item {
+  display: grid;
+  grid-template-columns: 4.5rem minmax(0, 1fr);
+  gap: 1rem;
+  align-items: center;
+  color: var(--color-dark);
+
+  img {
+    width: 4.5rem;
+    aspect-ratio: 2 / 3;
+    object-fit: cover;
+  }
+
+  &:hover, &:focus {
+    text-decoration: none;
+
+    .up-next-title {
+      text-decoration: underline;
+      text-decoration-thickness: 1px;
+      text-underline-offset: 4px;
+    }
+  }
+}
+
+.up-next-body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.up-next-title {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  line-height: 1.15;
+}
+
+/* About: a portrait beside the name, the night sky of the photo running
+   into the page. */
+.about-hero.is-uncropped {
+  align-items: center;
+  padding-block: 8rem 4rem;
+
+  > img, > picture {
+    max-height: 78vh;
+    max-width: min(40vw, 30rem);
+  }
+
+  @media (max-width: 700px) {
+    padding-block: 6rem 2.5rem;
+
+    > img, > picture {
+      max-height: 70vh;
+      max-width: 100%;
+    }
+  }
+}

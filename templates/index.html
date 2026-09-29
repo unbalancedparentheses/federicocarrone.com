@@ -13,6 +13,32 @@
   federicocarrone.com
 {%- endblock long_title %}
 
+{#
+  The first item of a backlog's "Soon" group, so the homepage says what is
+  next without anyone keeping a separate "now" list up to date.
+#}
+{% macro up_next(data, group, label, href) %}
+  {%- set collection = load_data(path = data) -%}
+  {%- set_global picked = "" -%}
+  {%- for g in collection.sections -%}
+    {%- if g.title == group and g.items | length > 0 and not picked -%}
+      {%- set_global picked = g.items | first -%}
+    {%- endif -%}
+  {%- endfor -%}
+  {%- if picked %}
+  <li>
+    <a class="up-next-item" href="{{ href }}">
+      {{ image::img(path = picked.image, alt = picked.alt | default(value = picked.title), class = "", sizes = "4.5rem", widths = [90, 180], eager = false, style = "") }}
+      <span class="up-next-body">
+        <span class="eyebrow">{{ label }}</span>
+        <span class="up-next-title">{{ picked.title }}</span>
+        {%- if picked.year %}<span class="card-meta">{{ picked.year }}</span>{% endif %}
+      </span>
+    </a>
+  </li>
+  {%- endif %}
+{% endmacro up_next %}
+
 {% block body_class %} has-hero is-home{% endblock body_class %}
 
 {% block body %}
@@ -23,7 +49,7 @@
     2. the latest piece, large, then the next three as cards
     3. Start here, the canon for a first-time visitor, then Explore
     4. series as image tiles, most recently active first
-    5. a strip from the Library, which is half of what this site is
+    5. what is up next from the backlogs, then a strip from the Library
 #}
 <header class="page-hero home-hero">
   {{ image::img(
@@ -159,6 +185,16 @@
     {%- set s = get_section(path = section_path) -%}
     {{ series::tile(section = s) }}
   {% endfor %}
+  </ul>
+</section>
+
+<section class="home-section" aria-labelledby="up-next-heading">
+  <div class="section-head"><h2 id="up-next-heading">Up next</h2><a href="/library/">From the backlogs</a></div>
+  <ul class="up-next">
+    {{ self::up_next(data = "data/book-backlog.toml", group = "Read Soon", label = "Reading", href = "/reading/backlog/") }}
+    {{ self::up_next(data = "data/movies-backlog.toml", group = "Watch Soon", label = "Watching", href = "/movies/backlog/") }}
+    {{ self::up_next(data = "data/tv-series-backlog.toml", group = "Watch Soon", label = "Watching", href = "/tv-series/backlog/") }}
+    {{ self::up_next(data = "data/games-backlog.toml", group = "Play Soon", label = "Playing", href = "/games/backlog/") }}
   </ul>
 </section>
 
