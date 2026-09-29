@@ -5045,3 +5045,35 @@ main > .search-page > h1 {
 .about-hero .about-hero-where {
   display: block;
 }
+
+/* About hero, final pass: the portrait fades out on its left and along its
+   bottom, so it dissolves into the black before the paper starts; the dark
+   band under it gives the page the same pause the other heroes have. */
+@media (min-width: 801px) {
+  .about-hero {
+    padding-block-end: 5rem;
+
+    > img, > picture {
+      -webkit-mask-image:
+        linear-gradient(to right, transparent 0%, #000 38%),
+        linear-gradient(to bottom, #000 80%, transparent 100%);
+      -webkit-mask-composite: source-in;
+      mask-image:
+        linear-gradient(to right, transparent 0%, #000 38%),
+        linear-gradient(to bottom, #000 80%, transparent 100%);
+      mask-composite: intersect;
+    }
+
+    &::after {
+      display: none;
+    }
+
+    .page-hero-dek {
+      font-size: clamp(1.2rem, 1.7vw, 1.5rem);
+    }
+  }
+
+  .about-hero .hero-credit {
+    bottom: 2rem;
+  }
+}
