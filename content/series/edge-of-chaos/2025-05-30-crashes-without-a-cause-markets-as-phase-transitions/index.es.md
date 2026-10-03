@@ -3,6 +3,9 @@ title = "Crashes sin causa: los mercados como transiciones de fase"
 slug = "crashes-without-a-cause-markets-as-phase-transitions"
 date = "2025-05-30"
 description = "Los grandes movimientos del mercado muchas veces aparecen sin ninguna noticia que los explique. Un modelo de imanes de hace cien años muestra por qué. Cuando la gente se copia con suficiente fuerza, un mercado puede sostener dos ánimos a la vez, y el empujón más chico lo hace pasar de uno al otro. Armamos el modelo desde cero, con imágenes, y después lo aplicamos a los mercados."
+[taxonomies]
+keywords=["phase transitions", "Ising model", "herding", "discrete choice", "self-organized criticality", "Bouchaud", "crashes", "fat tails", "excess volatility"]
+
 [extra]
 source_hash = "ef66c707f504e9e0"
 author = "Federico Carrone"

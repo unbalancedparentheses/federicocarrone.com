@@ -3,6 +3,9 @@ title = "Disolución sin construcción"
 slug = "dissolution-without-construction"
 date = "2026-03-06"
 description = "Cada tecnología de coordinación anterior que disolvió una forma de ser uno mismo también cultivó la siguiente. Los sistemas algorítmicos actuales solo disuelven. El problema es el desfase de velocidades."
+[taxonomies]
+keywords=["consciousness", "coordination", "individuality", "technology", "acceleration"]
+
 [extra]
 source_hash = "571462f22ee09b2f"
 author = "Federico Carrone"

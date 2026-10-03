@@ -3,6 +3,9 @@ title = "El nuevo backend financiero del mundo"
 slug = "the-new-financial-backend-of-the-world"
 date = "2025-12-09"
 description = "Ethereum está surgiendo como un backend financiero neutral, que baja el costo de los servicios financieros globales al codificar la propiedad y las obligaciones en infraestructura compartida."
+[taxonomies]
+keywords=["ethereum", "economy", "crypto"] 
+
 [extra]
 source_hash = "42733429b0e29c01"
 authors = ["Federico Carrone", "Roberto Catalan"]

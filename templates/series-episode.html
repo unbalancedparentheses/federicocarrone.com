@@ -102,9 +102,11 @@
           {%- endif %}
 
           {% if page.taxonomies.keywords %}
-          <ul class="tag-list" aria-label="Keywords">
+          <ul class="tag-list" aria-label="{% if lang == "es" %}Temas{% else %}Keywords{% endif %}">
             {%- for keyword in page.taxonomies.keywords %}
-            <li><a href="/keywords/{{ keyword | slugify }}">{{ config.extra.keyword_display | get(key=keyword, default=keyword) }}</a></li>
+            {%- set kw_name = config.extra.keyword_display | get(key=keyword, default=keyword) %}
+            {%- if lang == "es" %}{% set kw_name = config.extra.keyword_display_es | get(key=keyword, default=kw_name) %}{% endif %}
+            <li><a href="{% if lang == "es" %}/es{% endif %}/keywords/{{ keyword | slugify }}/">{{ kw_name }}</a></li>
             {%- endfor %}
           </ul>
           {% endif %}

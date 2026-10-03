@@ -3,6 +3,9 @@ title = "Qué mueve realmente los precios"
 slug = "what-actually-moves-prices"
 date = "2025-06-03"
 description = "La serie viene argumentando que los mercados se mueven a sí mismos, pero ahora hay un número limpio y aceptado por la corriente principal para esa afirmación. Gabaix y Koijen estiman que un dólar que entra al mercado accionario sube el valor agregado del mercado en unos cinco dólares. Bouchaud vincula el mismo resultado con la microestructura y la liquidez latente. Los precios son noticias, flujos e inelasticidad del mercado hechos visibles."
+[taxonomies]
+keywords=["inelastic markets", "Gabaix", "Koijen", "Bouchaud", "price impact", "flows", "latent liquidity", "market microstructure", "square-root law", "endogenous markets"]
+
 [extra]
 source_hash = "349d9f23d0c5829b"
 author = "Federico Carrone"

@@ -1,26 +1,33 @@
 {% extends "base.html" %}
 
 {% block title -%}
-  Topics — federicocarrone.com
+  {% if lang == "es" %}Temas{% else %}Topics{% endif %} — federicocarrone.com
 {%- endblock title %}
 
 {% block long_title -%}
-  Topics — federicocarrone.com
+  {% if lang == "es" %}Temas{% else %}Topics{% endif %} — federicocarrone.com
 {%- endblock long_title %}
 
 {% block body %}
+  {%- if lang == "es" %}{% set lp = "/es" %}{% else %}{% set lp = "" %}{% endif %}
   <header class="listing-head listing-head--flush">
     <div>
+      {%- if lang == "es" %}
+      <h1>Temas</h1>
+      <p>Todos los temas de los artículos y las series, con cuánto escribí sobre cada uno.</p>
+      {%- else %}
       <h1>Topics</h1>
       <p>Every subject covered across the articles and series, with how much has been written on each.</p>
+      {%- endif %}
     </div>
   </header>
 
   {# A topic with one piece and a topic with fifteen should not look identical. #}
   <div class="keywords-list">
     {% for term in terms -%}
-      {% set display_term = config.extra.keyword_display | get(key=term.name, default=term.name) %}
-      <a href="/keywords/{{ term.name | slugify }}/" class="keyword-pill">{{ display_term }}<span class="keyword-count">{{ term.pages | length }}</span></a>
+      {%- set display_term = config.extra.keyword_display | get(key=term.name, default=term.name) %}
+      {%- if lang == "es" %}{% set display_term = config.extra.keyword_display_es | get(key=term.name, default=display_term) %}{% endif %}
+      <a href="{{ lp }}/keywords/{{ term.name | slugify }}/" class="keyword-pill">{{ display_term }}<span class="keyword-count">{{ term.pages | length }}</span></a>
     {% endfor %}
   </div>
 {% endblock %}

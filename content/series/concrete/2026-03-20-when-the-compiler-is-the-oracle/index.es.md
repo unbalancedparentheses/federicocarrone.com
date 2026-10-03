@@ -3,6 +3,9 @@ title = "Cuando el compilador es el oráculo"
 slug = "when-the-compiler-is-the-oracle"
 date = "2026-03-20"
 description = "Corrí un loop al estilo autoresearch sobre un programa en Concrete. El compilador le dijo a un agente dónde se podían mejorar la autoridad, la asignación de memoria y la superficie de prueba, y le confirmó cuándo esas propiedades cambiaban. Sin profiler, sin ruido de benchmarks. Tu compilador puede responder preguntas en vez de decir pasa/no pasa."
+[taxonomies]
+keywords=["concrete", "programming-languages", "ai", "compilers", "optimization"]
+
 [extra]
 source_hash = "1409b741759687ec"
 author = "Federico Carrone"

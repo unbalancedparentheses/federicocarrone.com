@@ -3,6 +3,9 @@ title = "Por qué la calma es peligrosa"
 slug = "why-the-calm-is-dangerous"
 date = "2025-06-04"
 description = "Un sistema que se acerca a un punto de quiebre emite señales de alerta en lugares inesperados. El peligro rara vez llega como drama y volatilidad en alza. Se esconde en la calma. Los ecólogos aprendieron a leerlo en lagos y en el clima, y la misma firma aparece antes de algunas crisis de mercado. Este es el primo medible de todo lo que hay en esta serie."
+[taxonomies]
+keywords=["critical slowing down", "early-warning signals", "tipping points", "Scheffer", "Minsky", "stability is destabilizing", "variance", "autocorrelation"]
+
 [extra]
 source_hash = "a47473a88f544f85"
 author = "Federico Carrone"

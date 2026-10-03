@@ -3,6 +3,9 @@ title = "Gracias al Senado de la Nación Argentina"
 slug = "senate-scientific-merit"
 date = 2025-11-12
 description = "El Senado argentino me otorgó una Mención de Honor al Valor Científico. Gracias, y una nota sobre quiénes se la ganaron de verdad."
+[taxonomies]
+keywords = ["personal", "argentina", "community", "building"]
+
 [extra]
 source_hash = "98596b8585f87819"
 author = "Federico Carrone"

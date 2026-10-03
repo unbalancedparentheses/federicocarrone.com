@@ -3,6 +3,9 @@ title = "Detectar crashes con estadística de colas pesadas"
 slug = "detecting-crashes-with-fat-tail-statistics"
 date = "2026-02-19"
 description = "Armamos fatcrash, un toolkit en Rust+Python con 15 métodos de detección de crashes: LPPLS, DFA, EVT, Hill, Kappa, Hurst, GSADF, momentum/reversión, velocidad de precios y más. Lo probamos sobre 96 drawdowns en BTC, SPY, oro, 23 pares de divisas y crisis de acciones, con métricas honestas de precisión/recall/F1. Además: qué métodos se trasladan a datos de facturación y ganancias."
+[taxonomies]
+keywords=["fat tails", "crash detection", "LPPLS", "extreme value theory", "DFA", "Hurst", "Taleb", "Sornette", "Bouchaud", "bitcoin", "finance", "rust", "revenue", "profit", "momentum", "volatility targeting"]
+
 [extra]
 source_hash = "c067c03ff79f536e"
 author = "Federico Carrone"

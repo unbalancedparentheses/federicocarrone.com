@@ -3,6 +3,9 @@ title = "Resolver el fútbol como si fuera ajedrez"
 slug = "solving-futbol-like-chess"
 date = "2026-07-05"
 description = "El fútbol europeo optimizó lo medible y convergió en un monocultivo. Sobre la varianza, el uno contra uno, los bloques bajos y el peligro de optimizar indicadores indirectos."
+[taxonomies]
+keywords=["futbol", "optimization", "goodhart", "variance", "tactics", "systems"]
+
 [extra]
 source_hash = "9dec386d5fd99ecc"
 header_image = "/images/photos/muybridge-horse-in-motion.webp"

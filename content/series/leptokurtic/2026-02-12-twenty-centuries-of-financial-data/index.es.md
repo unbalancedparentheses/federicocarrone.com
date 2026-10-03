@@ -3,6 +3,9 @@ title = "Veinte siglos de datos financieros: lo que revelan 240 países y 2.000 
 slug = "twenty-centuries-of-financial-data"
 date = "2026-02-12"
 description = "Armamos forex-centuries, un dataset abierto de tipos de cambio, oro, plata, tasas de interés, precios de materias primas, PBI, deuda soberana y más, con 27 fuentes que van del año 1 d. C. a 2026 y cubren 240 países. Las colas pesadas son universales. Las monedas con tipo de cambio fijo son las más peligrosas. Toda moneda pierde contra el oro."
+[taxonomies]
+keywords=["forex", "exchange rates", "fat tails", "gold", "silver", "interest rates", "commodity prices", "sovereign debt", "volatility", "medieval finance", "currency crisis", "open data"]
+
 [extra]
 source_hash = "087ae348c38041b0"
 author = "Federico Carrone"

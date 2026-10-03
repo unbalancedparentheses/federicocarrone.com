@@ -3,6 +3,9 @@ title = "La guía de Fede sobre sistemas de tipos: de generics a tipos dependien
 slug = "type-systems"
 date = 2026-01-01
 description = "Una guía práctica de sistemas de tipos, desde los generics de todos los días hasta los tipos dependientes que prueban corrección, con ejemplos en Rust, Scala e Idris"
+[taxonomies]
+keywords=["programming languages", "type systems", "rust", "functional programming"]
+
 [extra]
 source_hash = "fd3d632a9458e4c9"
 header_image = "/images/photos/eniac-front-panels.webp"

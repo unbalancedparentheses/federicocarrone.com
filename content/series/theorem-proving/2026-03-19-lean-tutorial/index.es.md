@@ -4,6 +4,9 @@ slug = "writing-your-first-proofs-in-lean"
 date = "2026-03-20"
 draft = false
 description = "Los mismos tres teoremas del demostrador en Python, ahora en Lean 4."
+[taxonomies]
+keywords=["lean", "theorem proving", "formal verification", "tactics", "induction", "lean 4"]
+
 [extra]
 source_hash = "39acbe35aaccedcb"
 author = "Federico Carrone"

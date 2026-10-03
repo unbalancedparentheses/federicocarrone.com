@@ -4,6 +4,9 @@ slug = "commitllm"
 date = "2026-04-02"
 draft = false
 description = "Las APIs de LLM te piden que confíes en que el proveedor corrió el modelo y la configuración que anuncia. CommitLLM agrega recibos criptográficos y auditorías sin el costo de un prover de conocimiento cero."
+[taxonomies]
+keywords=["cryptography", "llm", "verification", "inference"]
+
 [extra]
 source_hash = "e32706778ebf66b1"
 header_image = "/images/photos/very-large-array.webp"

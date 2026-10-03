@@ -3,6 +3,9 @@ title = "¿Puedo probar programas de Concrete en Lean?"
 slug = "proving-systems-code-in-lean"
 date = "2026-03-12"
 description = "La hoja de ruta original para probar programas de Concrete en Lean, actualizada ahora que parte de ese puente existe: contratos en el código fuente, obligaciones de prueba, evidencia verificada por Lean, detección de pruebas desactualizadas y una base trusted explícita."
+[taxonomies]
+keywords=["concrete", "lean", "formal verification", "systems programming", "proofs"]
+
 [extra]
 source_hash = "5f71f7af244700ac"
 author = "Federico Carrone"

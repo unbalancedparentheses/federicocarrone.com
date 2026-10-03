@@ -5,6 +5,9 @@ date = "2025-06-14"
 description = "Los mercados son más que agregadores ruidosos de información: las creencias sobre los precios ayudan a determinar los precios, y eso convierte a la reflexividad en un problema de punto fijo con colas pesadas, no ergodicidad e histéresis."
 draft = false
 insert_anchor_links = "left"
+[taxonomies]
+keywords = ["markets", "reflexivity", "criticality", "power laws", "ergodicity", "Soros", "Mantegna", "Stanley", "Kelly"]
+
 [extra]
 source_hash = "91c7723314b9e88b"
 author = "Federico Carrone"

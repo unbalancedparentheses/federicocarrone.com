@@ -4,6 +4,9 @@ slug = "what-concrete-makes-worse"
 date = "2026-03-24"
 draft = false
 description = "Las restricciones de Concrete tienen costos reales. La limpieza lineal es verbosa, las closures con capturas ocultas no existen y el ecosistema todavía está verde. Esto es lo que el lenguaje realmente hace más difícil."
+[taxonomies]
+keywords=["concrete", "programming-languages", "linear-types", "tradeoffs", "language-design"]
+
 [extra]
 source_hash = "6b5877a9c41a23ff"
 author = "Federico Carrone"

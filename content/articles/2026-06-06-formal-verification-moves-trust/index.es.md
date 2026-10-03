@@ -3,6 +3,9 @@ title = "Una prueba vale lo que vale su spec"
 slug = "formal-verification-moves-trust"
 date = 2026-06-06
 description = "La verificación formal no elimina el riesgo. Lo traslada a la spec, al modelo y a la trusted base. Cinco pruebas ejecutables en Lean 4 que compilan sin errores y aun así esconden bugs reales."
+[taxonomies]
+keywords = ["formal verification", "lean", "ethereum", "programming languages"]
+
 [extra]
 source_hash = "b8d2c243b65b2bbe"
 header_image = "/images/photos/difference-engine.webp"

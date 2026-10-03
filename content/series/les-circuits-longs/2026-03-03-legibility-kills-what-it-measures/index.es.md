@@ -3,6 +3,9 @@ title = "La legibilidad mata lo que mide"
 slug = "legibility-kills-what-it-measures"
 date = "2026-03-03"
 description = "¿Qué pasa cuando la IA vuelve todo legible? Las cosas que funcionaban porque no se podían ver con claridad pueden dejar de funcionar cuando se pueden ver."
+[taxonomies]
+keywords = ["ai", "legibility", "tacit knowledge", "philosophy", "culture"]
+
 [extra]
 source_hash = "107a6df222e8bdbc"
 author = "Federico Carrone"

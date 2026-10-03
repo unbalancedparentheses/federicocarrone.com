@@ -3,15 +3,21 @@
 {% extends "base.html" %}
 
 {% block title -%}
-  {{ config.extra.keyword_display | get(key=term.name, default=term.name) }} — Topics
+  {%- set display_term = config.extra.keyword_display | get(key=term.name, default=term.name) -%}
+  {%- if lang == "es" %}{% set display_term = config.extra.keyword_display_es | get(key=term.name, default=display_term) %}{% endif -%}
+  {{ display_term }} — {% if lang == "es" %}Temas{% else %}Topics{% endif %}
 {%- endblock title %}
 
 {% block long_title -%}
-  {{ config.extra.keyword_display | get(key=term.name, default=term.name) }} — Topics
+  {%- set display_term = config.extra.keyword_display | get(key=term.name, default=term.name) -%}
+  {%- if lang == "es" %}{% set display_term = config.extra.keyword_display_es | get(key=term.name, default=display_term) %}{% endif -%}
+  {{ display_term }} — {% if lang == "es" %}Temas{% else %}Topics{% endif %}
 {%- endblock long_title %}
 
 {% block body %}
   {%- set display_term = config.extra.keyword_display | get(key=term.name, default=term.name) -%}
+  {%- if lang == "es" %}{% set display_term = config.extra.keyword_display_es | get(key=term.name, default=display_term) %}{% endif -%}
+  {%- if lang == "es" %}{% set lp = "/es" %}{% else %}{% set lp = "" %}{% endif -%}
   {%- set_global tagged = [] -%}
   {%- for page in term.pages -%}
     {%- if not page.extra.unlisted -%}
@@ -22,9 +28,13 @@
   <section class="full-width content-grid">
     <header class="listing-head">
       <div>
-        <a class="eyebrow" href="{{ get_url(path = "/keywords") }}">Topic</a>
+        <a class="eyebrow" href="{{ lp }}/keywords/">{% if lang == "es" %}Tema{% else %}Topic{% endif %}</a>
         <h1>{{ display_term }}</h1>
-        <p>{{ tagged | length }} piece{% if tagged | length != 1 %}s{% endif %} on this topic. <a href="{{ get_url(path = "/keywords") }}">All topics</a></p>
+        {%- if lang == "es" %}
+        <p>{{ tagged | length }} texto{% if tagged | length != 1 %}s{% endif %} sobre este tema. <a href="/es/keywords/">Todos los temas</a></p>
+        {%- else %}
+        <p>{{ tagged | length }} piece{% if tagged | length != 1 %}s{% endif %} on this topic. <a href="/keywords/">All topics</a></p>
+        {%- endif %}
       </div>
     </header>
 
@@ -32,13 +42,13 @@
     <div class="year-group year-group--flat">
       <ul class="card-grid">
       {% for page in tagged %}
-        {%- if page.path is starting_with("/articles/") -%}
-          {%- set label = "Essay" -%}
+        {%- if page.path is containing("/articles/") -%}
+          {%- set label = trans(key = "essay", lang = lang) -%}
         {%- else -%}
           {%- set series_sec = get_section(path = page.ancestors | last) -%}
           {%- set label = series_sec.title -%}
         {%- endif -%}
-        <li>{{ article::card(page = page, label = label) }}</li>
+        <li>{{ article::card(page = page, label = label, lang = lang) }}</li>
       {% endfor %}
       </ul>
     </div>

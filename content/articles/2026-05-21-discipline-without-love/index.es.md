@@ -3,6 +3,9 @@ title = "La disciplina sin amor optimiza la variable equivocada"
 slug = "discipline-without-love"
 date = "2026-05-21"
 description = "Sobre el dolor, construir, el capitalismo, la disciplina, y darme cuenta de que había tratado al amor como algo que venía después del trabajo."
+[taxonomies]
+keywords=["personal", "building", "love", "discipline", "capitalism"]
+
 [extra]
 source_hash = "7901169a2ddc6cc5"
 header_image = "/images/photos/adams-tetons-snake-river.webp"

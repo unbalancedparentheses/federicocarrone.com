@@ -3,6 +3,9 @@ title = "China intenta commoditizar el complemento"
 slug = "china-commoditizing-the-complement"
 date = "2026-01-22"
 description = "¿Qué pasa con la ventaja de Occidente en servicios cuando los modelos de IA potentes son gratis, portables y corren en cualquier laptop?"
+[taxonomies]
+keywords=["ai", "geopolitics", "technology", "infrastructure"]
+
 [extra]
 source_hash = "d5c8760c4fe0a235"
 header_image = "/images/photos/black-marble-asia.webp"

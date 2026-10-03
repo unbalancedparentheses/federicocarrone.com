@@ -5,6 +5,9 @@ date = "2025-06-11"
 description = "Apenas una regla se repite en el tiempo, aparecen los enteros. La recurrencia, la resonancia, las fracciones continuas y la teoría KAM muestran cómo la aritmética decide qué movimientos son estables y cuáles se desarman."
 draft = false
 insert_anchor_links = "left"
+[taxonomies]
+keywords = ["number theory", "KAM", "Diophantine approximation", "continued fractions", "resonance", "invariant tori"]
+
 [extra]
 source_hash = "870faf110d8c9245"
 author = "Federico Carrone"

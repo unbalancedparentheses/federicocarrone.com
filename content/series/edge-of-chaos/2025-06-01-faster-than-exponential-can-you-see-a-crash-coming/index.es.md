@@ -3,6 +3,9 @@ title = "Más rápido que exponencial: ¿se puede ver venir un crash?"
 slug = "faster-than-exponential-can-you-see-a-crash-coming"
 date = "2025-06-01"
 description = "El ensayo anterior decía que las grandes cascadas vienen de adentro y que el disparador no te dice nada. Didier Sornette no está de acuerdo, al menos sobre las más grandes. Sostiene que una burbuja crece más rápido que exponencialmente hacia una singularidad en tiempo finito, deja un temblor revelador en la subida, y que eso hace que algunos crashes sean en parte previsibles. Este es el caso optimista, y sus límites."
+[taxonomies]
+keywords=["Sornette", "log-periodic power law", "bubbles", "finite-time singularity", "dragon kings", "black swans", "crash prediction", "critical points"]
+
 [extra]
 source_hash = "ff7cba1cf107b147"
 author = "Federico Carrone"

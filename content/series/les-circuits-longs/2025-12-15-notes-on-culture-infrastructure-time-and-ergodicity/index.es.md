@@ -4,6 +4,9 @@ slug = "notes-on-culture-infrastructure-time-and-ergodicity"
 date = "2025-12-15"
 description = "Algunos negocios mejoran con el tiempo. Otros pierden el coraje, los estándares y la memoria. Este texto es sobre esa diferencia."
 
+[taxonomies]
+keywords=["ergodic", "culture", "infrastructure", "philosophy"]
+
 [extra]
 source_hash = "b10f04e60e8eedc5"
 author = "Federico Carrone"

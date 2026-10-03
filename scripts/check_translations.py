@@ -7,7 +7,7 @@ structurally in step with it. Runs in `make check`, so it runs on every push.
 Errors (exit 1):
   - no English original next to the Spanish file
   - frontmatter that does not parse
-  - slug, date or header image that differ from the English page
+  - slug, date, header image or keywords that differ from the English page
   - a different number of code fences or shortcodes, or a missing <!-- more -->
   - an em dash
   - "tú" verb forms or "vosotros": the site's Spanish is Argentine (voseo)
@@ -97,6 +97,21 @@ DATA = ROOT / "data"
 DATA_FIELDS = ("description", "category", "label")
 
 
+def check_keywords():
+    """Every keyword used in English needs a Spanish name for the topic pages."""
+    cfg = tomllib.loads((ROOT / "config.toml").read_text(encoding="utf-8"))
+    names = cfg.get("extra", {}).get("keyword_display_es", {})
+    errors = []
+    for p in sorted(CONTENT.rglob("*.md")):
+        if p.name.endswith(".es.md") or "drafts" in p.relative_to(CONTENT).parts:
+            continue
+        front, _, err = split(p)
+        for kw in ([] if err else front.get("taxonomies", {}).get("keywords", [])):
+            if kw not in names and not kw[:1].isupper():  # proper names read the same
+                errors.append(f"{p.relative_to(ROOT)}: keyword {kw!r} has no Spanish name in [extra.keyword_display_es]")
+    return errors
+
+
 def check_data():
     errors = []
     for path in sorted(DATA.glob("*.toml")):
@@ -148,6 +163,9 @@ def check():
         for key in ("slug", "date"):
             if key in en_front and str(es_front.get(key)) != str(en_front.get(key)):
                 errors.append(f"{rel}: {key} differs from the English page")
+        en_kw = en_front.get("taxonomies", {}).get("keywords", [])
+        if en_kw != es_front.get("taxonomies", {}).get("keywords", []):
+            errors.append(f"{rel}: keywords differ from the English page (copy [taxonomies] as is)")
         en_x, es_x = en_front.get("extra", {}), es_front.get("extra", {})
         if en_x.get("header_image") != es_x.get("header_image"):
             errors.append(f"{rel}: header_image differs from the English page")
@@ -184,6 +202,7 @@ def check():
         warnings.append(f"{p.relative_to(ROOT)}: no Spanish version")
 
     errors += check_data()
+    errors += check_keywords()
 
     for w in warnings:
         print(f"warning: {w}")

@@ -3,6 +3,9 @@ title = "Las finanzas son geometría, y todo vuelve a la desigualdad de Jensen"
 slug = "at-the-core-of-finance-lies-geometry-in-the-end-its-all-jensens-inequality"
 date = "2026-03-01"
 description = "Los logaritmos, Kelly, la ergodicidad y el riesgo de cola se encuentran en la misma geometría: la riqueza se capitaliza de forma multiplicativa, el logaritmo es cóncavo y la desigualdad de Jensen mide el costo de la variabilidad."
+[taxonomies]
+keywords=["Jensen's inequality", "Kelly criterion", "ergodicity economics", "tail hedging", "logarithms", "Spitznagel", "Taleb", "Peters"]
+
 [extra]
 source_hash = "e85ca4c24ee435b7"
 author = "Federico Carrone"

@@ -3,6 +3,9 @@ title = "Por qué existe Concrete"
 slug = "the-concrete-programming-language-systems-programming-for-formal-reasoning"
 date = "2025-12-26"
 description = "Concrete es un lenguaje de sistemas diseñado para que el compilador pueda razonar sobre lo que hace el código: autoridad, asignación de memoria, lifetimes de recursos y superficie de prueba."
+[taxonomies]
+keywords=["programming-languages", "formal-verification", "type systems", "lean", "concrete"]
+
 [extra]
 source_hash = "4dc3e6508a94ec01"
 author = "Federico Carrone"

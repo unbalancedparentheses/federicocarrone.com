@@ -3,6 +3,9 @@ title = "El debate sobre efectos en Rust y el argumento de Concrete a favor de u
 slug = "rusts-grand-vision-and-concretes-answer"
 date = "2026-03-09"
 description = "Wuyts tiene razón sobre los efectos y el ownership. Los escépticos de Hacker News tienen razón sobre la complejidad. Concrete acepta las dos cosas y les dice que no a los tipos refinados."
+[taxonomies]
+keywords=["programming-languages", "formal-verification", "rust", "type systems", "lean"]
+
 [extra]
 source_hash = "917b491eb96a9293"
 author = "Federico Carrone"

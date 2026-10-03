@@ -5,6 +5,9 @@ date = "2025-06-13"
 description = "Los sistemas vivos no son puntos fijos en el sentido ingenuo sino atractores robustos y máquinas que se autorreproducen, cuya descripción codificada participa en su propia continuación."
 draft = false
 insert_anchor_links = "left"
+[taxonomies]
+keywords = ["biology", "criticality", "homeostasis", "Waddington", "Kauffman", "DNA", "self-reproduction", "attractors"]
+
 [extra]
 source_hash = "8f4f01c6aac71c64"
 author = "Federico Carrone"

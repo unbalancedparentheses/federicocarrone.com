@@ -4,6 +4,9 @@ slug = "programming-a-mini-lean-in-julias-type-system"
 date = "2026-03-19T12:00:00"
 draft = false
 description = "Guillermo Angeris arma un demostrador de teoremas que funciona en 61 líneas de Julia. Un kernel de confianza chiquito, seis axiomas, y el compilador hace el resto. Esta es la construcción."
+[taxonomies]
+keywords=["theorem proving", "julia", "lean", "curry-howard", "type systems", "formal verification"]
+
 [extra]
 source_hash = "e4a95a6aa9bf456a"
 author = "Federico Carrone"

@@ -3,6 +3,9 @@ title = "La fricción como lujo: qué perdemos cuando la IA nos da lo que querem
 slug = "friction-as-luxury"
 date = "2026-02-05"
 description = "La escasez que más importa en un mundo post AGI no va a ser el cómputo ni la energía. Va a ser el deseo mismo."
+[taxonomies]
+keywords = ["ai", "philosophy", "culture"]
+
 [extra]
 source_hash = "6f70eaf1abe07df7"
 author = "Federico Carrone"

@@ -3,6 +3,9 @@ title = "Los límites del conocimiento"
 slug = "the-limits-of-knowing"
 date = "2025-06-05"
 description = "Todos los métodos de esta serie se apoyan en un número: qué tan cerca de su borde está un sistema. Nassim Taleb pasó una carrera entera argumentando que ese es justo el número en el que no podés confiar. En los sistemas de colas pesadas, los datos necesarios para fijar la cola convergen demasiado lento, y ser honesto sobre tu incertidumbre engorda la cola todavía más. Este es el contragolpe, y el lugar donde nos deja."
+[taxonomies]
+keywords=["Taleb", "fat tails", "preasymptotics", "errors on errors", "extreme value theory", "Embrechts", "law of large numbers", "robustness"]
+
 [extra]
 source_hash = "c471118e549cff2c"
 author = "Federico Carrone"

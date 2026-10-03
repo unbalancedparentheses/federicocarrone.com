@@ -3,6 +3,9 @@ title = "Etiquetas nutricionales para la confianza"
 slug = "nutrition-labels-for-trust"
 date = "2026-06-13"
 description = "Vitalik Buterin quiere etiquetas nutricionales de confianza para el software. Concrete muestra cómo se ve la mitad de máquina y matemática cuando la produce el compilador en lugar de un proveedor que escribe prosa."
+[taxonomies]
+keywords=["concrete", "formal-verification", "trust", "capabilities", "trusted-computing-base", "agents", "programming-languages"]
+
 [extra]
 source_hash = "91b2ca56def4a1c0"
 author = "Federico Carrone"

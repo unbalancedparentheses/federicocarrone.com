@@ -4,6 +4,9 @@ slug = "building-a-tiny-theorem-prover-in-python"
 date = "2026-03-19"
 draft = false
 description = "Un pequeño demostrador de teoremas es apenas un lenguaje de términos, un checker y un kernel chico de confianza. Construimos uno en Python puro para dejar la arquitectura a la vista."
+[taxonomies]
+keywords=["theorem proving", "python", "type theory", "formal verification", "logic", "curry-howard"]
+
 [extra]
 source_hash = "95110237fdeff626"
 author = "Federico Carrone"

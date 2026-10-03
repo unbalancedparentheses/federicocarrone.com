@@ -5,6 +5,9 @@ date = "2025-06-08"
 description = "La base de la escalera: reglas repetidas, sistemas dinámicos, puntos fijos, atractores, cuencas, bifurcaciones, la iteración de Newton y el mapa logístico."
 draft = false
 insert_anchor_links = "left"
+[taxonomies]
+keywords = ["fixed points", "attractors", "dynamical systems", "Banach", "Newton method", "logistic map"]
+
 [extra]
 source_hash = "d7292e347d89ebcf"
 author = "Federico Carrone"

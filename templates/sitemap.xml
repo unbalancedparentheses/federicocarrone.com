@@ -6,7 +6,8 @@
 -#}
 {%- set_global skip = [] -%}
 {%- set kw = get_taxonomy(kind = "keywords") -%}
-{%- for t in kw.items -%}
+{%- set kw_es = get_taxonomy(kind = "keywords", lang = "es") -%}
+{%- for t in kw.items | concat(with = kw_es.items) -%}
   {%- if t.pages | length < 2 -%}{%- set_global skip = skip | concat(with = [t.permalink]) -%}{%- endif -%}
 {%- endfor -%}
 {%- set articles = get_section(path = "articles/_index.md") -%}

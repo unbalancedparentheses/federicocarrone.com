@@ -3,6 +3,9 @@ title = "Diseñar un lenguaje de programación para la era de la IA"
 slug = "the-ai-training-data-trap-for-programming-languages-has-an-exit"
 date = "2026-03-11"
 description = "Edgar Luque tiene razón en que la IA crea una nueva barrera para los lenguajes de programación. Se equivoca en que la barrera sea universal. Los lenguajes diseñados para la generación y la verificación por máquinas invierten el problema por completo."
+[taxonomies]
+keywords=["programming-languages", "ai", "llm", "concrete"]
+
 [extra]
 source_hash = "1b6aa7c7118c2463"
 author = "Federico Carrone"

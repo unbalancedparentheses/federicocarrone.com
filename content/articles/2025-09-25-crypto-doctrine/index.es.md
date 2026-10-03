@@ -3,6 +3,9 @@ title = "Doctrina cripto"
 slug = "crypto-doctrine"
 date = "2025-09-25"
 description = "Cripto encontró product-market fit donde la confianza es más débil: economías con inflación o censura, y comunidades nativas de internet que necesitan coordinación y mercados programables."
+[taxonomies]
+keywords=["crypto", "ethereum", "coordination", "culture"]
+
 [extra]
 source_hash = "d00bf678332ce847"
 author = "Federico Carrone"

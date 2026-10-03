@@ -3,6 +3,9 @@ title = "La guía de Fede para una vida más sana"
 slug = "health-guide"
 date = "2026-03-13"
 description = "Una guía de salud ordenada y basada en evidencia para nerds que alguna vez creyeron que el cuerpo no importaba."
+[taxonomies]
+keywords=["health", "longevity", "fitness", "nutrition", "sleep", "supplements"]
+
 [extra]
 source_hash = "a5938523f0529611"
 header_image = "/images/photos/vesalius-muscle-man.webp"

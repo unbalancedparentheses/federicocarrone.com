@@ -3,6 +3,9 @@ title = "La muerte del yo interior"
 slug = "the-death-of-the-inner-self"
 date = "2025-12-23"
 description = "La individualidad es una tecnología de coordinación. Surgió en condiciones históricas concretas, y esas condiciones se están debilitando a medida que el cómputo, el capital y los circuitos de retroalimentación automatizados absorben las funciones que antes cumplía."
+[taxonomies]
+keywords=["consciousness", "coordination", "individuality"]
+
 [extra]
 source_hash = "cbfdbd1acf30584d"
 author = "Federico Carrone"

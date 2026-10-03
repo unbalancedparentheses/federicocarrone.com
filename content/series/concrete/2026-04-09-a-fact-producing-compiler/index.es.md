@@ -3,6 +3,9 @@ title = "Un compilador que produce hechos"
 slug = "a-fact-producing-compiler"
 date = "2026-04-09"
 description = "Concrete ya sabe mucho sobre aquello de lo que depende un programa: autoridad, asignación de memoria, recursión, confianza, obligaciones de seguridad y evidencia de prueba. El próximo paso es hacer que esos hechos sean fáciles de usar para agentes, CI y revisores."
+[taxonomies]
+keywords=["concrete", "compilers", "ai", "llm", "formal-verification", "programming-languages"]
+
 [extra]
 source_hash = "cd04497598becc7d"
 author = "Federico Carrone"

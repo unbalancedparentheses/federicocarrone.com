@@ -3,6 +3,9 @@ title = "La reflexividad en números"
 slug = "reflexivity-by-the-numbers"
 date = "2025-06-02"
 description = "Todos coinciden en que los mercados reaccionan a sí mismos. La pregunta es cuánto. Una herramienta estadística pensada para terremotos convierte esa idea vaga en un único número: la fracción de la actividad del mercado que es el mercado reaccionando a sus propios movimientos y no a noticias de afuera. El número resulta estar cerca del nivel en el que una reacción en cadena se desbocaría."
+[taxonomies]
+keywords=["reflexivity", "Hawkes process", "branching ratio", "endogeneity", "Soros", "Bouchaud", "Sornette", "flash crash", "volatility clustering"]
+
 [extra]
 source_hash = "df0c6ce4e3a49d21"
 author = "Federico Carrone"

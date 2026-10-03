@@ -5,6 +5,9 @@ date = "2025-06-12"
 description = "Una vez que la aritmética puede codificar sintaxis, un sistema puede actuar sobre descripciones de sí mismo. Ese segundo motor produce oraciones de Gödel, quines, el combinador Y, tipos recursivos y el teorema del punto fijo de Lawvere."
 draft = false
 insert_anchor_links = "left"
+[taxonomies]
+keywords = ["Gödel", "Turing", "self-reference", "Lawvere", "category theory", "recursive types", "Y combinator"]
+
 [extra]
 source_hash = "9bbf8bbcf8735c9b"
 author = "Federico Carrone"

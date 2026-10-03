@@ -9,6 +9,17 @@
   {%- set_global alt_url = page.extra.translation_url | default(value = "") -%}
   {%- set trs = page.translations | default(value = section.translations | default(value = [])) -%}
   {%- for t in trs %}{% if t.lang != lang %}{% set_global alt_url = t.permalink %}{% endif %}{% endfor -%}
+  {#- Topic pages share their slugs across languages. -#}
+  {%- if not alt_url and (term is defined or terms is defined) -%}
+    {%- if lang == "es" %}{% set other = "en" %}{% else %}{% set other = "es" %}{% endif -%}
+    {%- set other_term = "" -%}
+    {%- if term is defined %}{% set other_term = get_taxonomy_term(kind = "keywords", term = term.name, lang = other, required = false) %}{% endif -%}
+    {%- if terms is defined or other_term -%}
+      {%- if lang == "es" %}{% set_global alt_url = current_path | replace(from = "/es/", to = "/") %}{% else %}{% set_global alt_url = "/es" ~ current_path %}{% endif -%}
+    {%- else -%}
+      {%- if lang == "es" %}{% set_global alt_url = "/keywords/" %}{% else %}{% set_global alt_url = "/es/keywords/" %}{% endif -%}
+    {%- endif -%}
+  {%- endif -%}
   <meta http-equiv="content-type" content="text/html; charset=utf-8" />
 
   <meta
@@ -53,10 +64,17 @@
     {%- set meta_desc = section.description -%}
   {%- elif term is defined -%}
     {%- set term_name = config.extra.keyword_display | get(key = term.name, default = term.name) -%}
+    {%- if lang == "es" %}{% set term_name = config.extra.keyword_display_es | get(key = term.name, default = term_name) %}{% endif -%}
     {%- set term_count = term.pages | length -%}
-    {%- set term_noun = "piece" -%}
-    {%- if term_count != 1 %}{% set term_noun = "pieces" %}{% endif -%}
-    {%- set meta_desc = term_count ~ " " ~ term_noun ~ " by Federico Carrone on " ~ term_name ~ "." -%}
+    {%- if lang == "es" -%}
+      {%- set term_noun = "texto" -%}
+      {%- if term_count != 1 %}{% set term_noun = "textos" %}{% endif -%}
+      {%- set meta_desc = term_count ~ " " ~ term_noun ~ " de Federico Carrone sobre " ~ term_name ~ "." -%}
+    {%- else -%}
+      {%- set term_noun = "piece" -%}
+      {%- if term_count != 1 %}{% set term_noun = "pieces" %}{% endif -%}
+      {%- set meta_desc = term_count ~ " " ~ term_noun ~ " by Federico Carrone on " ~ term_name ~ "." -%}
+    {%- endif -%}
     {%- if term_count < 2 %}{% set meta_robots = "noindex, follow" %}{% endif -%}
   {%- else -%}
     {%- if lang == "es" -%}
@@ -70,7 +88,7 @@
   <meta property="og:title" content="{%- block long_title -%}federicocarrone.com{%- endblock long_title -%}" />
   <meta property="og:description" content="{{ meta_desc }}" />
   <meta property="og:site_name" content="federicocarrone.com" />
-  <meta property="og:locale" content="en_US" />
+  <meta property="og:locale" content="{% if lang == "es" %}es_AR{% else %}en_US{% endif %}" />
   {%- if page.date %}
   <meta property="article:published_time" content="{{ page.date | date(format="%Y-%m-%dT%H:%M:%SZ") }}" />
   {%- endif %}
@@ -317,7 +335,7 @@
       <h2>{{ trans(key = "footer_browse", lang = lang) }}</h2>
 
       <ul>
-        <li><a href="/keywords/"{% if lang == "es" %} hreflang="en"{% endif %}>{% if lang == "es" %}Temas{% else %}Topics{% endif %}</a></li>
+        <li><a href="{{ lp }}/keywords/">{% if lang == "es" %}Temas{% else %}Topics{% endif %}</a></li>
         <li><a href="{{ get_url(path = "rss.xml", trailing_slash = false) }}">RSS</a></li>
         <li><a href="{{ get_url(path = "atom.xml", trailing_slash = false) }}">Atom</a></li>
       </ul>

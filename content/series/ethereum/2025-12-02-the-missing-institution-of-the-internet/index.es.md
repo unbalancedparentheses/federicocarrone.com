@@ -3,6 +3,9 @@ title = "La institución que le falta a internet"
 slug = "the-missing-institution-of-the-internet"
 date = "2025-12-02"
 description = "Internet abarató el movimiento de la información, pero dejó la propiedad en manos de plataformas y jurisdicciones. Ethereum es un intento de arreglar esa capa faltante."
+[taxonomies]
+keywords=["ethereum", "economy", "crypto"] 
+
 [extra]
 source_hash = "1bb665d2ad9cecbc"
 authors = ["Federico Carrone", "Roberto Catalan"]

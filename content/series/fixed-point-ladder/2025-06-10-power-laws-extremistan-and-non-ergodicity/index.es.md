@@ -5,6 +5,9 @@ date = "2025-06-10"
 description = "La invariancia de escala se vuelve ley de potencia; las leyes de potencia mueven la importancia hacia los extremos; los extremos vuelven inestables los promedios a lo largo del tiempo."
 draft = false
 insert_anchor_links = "left"
+[taxonomies]
+keywords = ["power laws", "fat tails", "Extremistan", "non-ergodicity", "Kelly", "central limit theorem"]
+
 [extra]
 source_hash = "c153785e4607d703"
 author = "Federico Carrone"

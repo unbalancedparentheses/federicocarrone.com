@@ -4,6 +4,9 @@ slug = "computational-life"
 date = "2026-03-18"
 draft = false
 description = "La Turing completitud es un pozo poco profundo en el que uno cae. La autorreplicación es uno todavía menos profundo. Un paper reciente muestra que los programas autorreplicantes emergen espontáneamente de sopas de código aleatorio, sin que nadie los diseñe."
+[taxonomies]
+keywords=["artificial life", "self-replication", "emergence", "turing completeness", "computational biology"]
+
 [extra]
 source_hash = "58b3eb95da1793b5"
 header_image = "/images/photos/pillars-of-creation.webp"

@@ -3,6 +3,9 @@ title = "Cuando los modelos de riesgo crean riesgo"
 slug = "when-risk-models-create-risk"
 date = "2025-06-06"
 description = "El ensayo anterior dijo que la cola es demasiado difícil de medir. Jón Daníelsson va un paso más allá: en finanzas, la medición misma cambia lo que se mide. Cuando todos usan el mismo modelo de riesgo, el modelo se vuelve un mecanismo de sincronización. La respuesta es un sistema diseñado para sobrevivir sin que todos confíen en el mismo número."
+[taxonomies]
+keywords=["Daníelsson", "endogenous risk", "VaR", "systemic risk", "risk models", "monoculture", "macroprudential regulation", "Taleb", "Minsky", "financial stability"]
+
 [extra]
 source_hash = "a869a2439937b3c2"
 author = "Federico Carrone"

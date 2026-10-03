@@ -4,6 +4,9 @@ slug = "propositions-are-types-proofs-are-programs"
 date = "2026-03-18"
 draft = false
 description = "La correspondencia de Curry-Howard dice que los tipos y las proposiciones lógicas son lo mismo. Entender por qué cambia cómo pensás tanto la programación como la matemática."
+[taxonomies]
+keywords=["curry-howard", "type theory", "theorem proving", "logic", "formal verification"]
+
 [extra]
 source_hash = "d58bffc39025266f"
 author = "Federico Carrone"

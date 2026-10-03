@@ -3,6 +3,9 @@ title = "Pilas de arena y crashes: cómo los sistemas se afinan solos hasta el b
 slug = "sandpiles-and-crashes-how-systems-tune-themselves-to-the-brink"
 date = "2025-05-31"
 description = "El ensayo anterior dejó un cabo suelto. Los mercados pueden estar cerca de un borde crítico donde los shocks chicos se propagan en cascada, pero los puntos críticos suelen requerir un ajuste muy fino, así que ¿quién mantiene a un mercado en equilibrio ahí? La respuesta, encontrada en una pila de arena, es que nadie. Algunos sistemas caminan solos hasta el borde, y de ahí vienen sus crashes."
+[taxonomies]
+keywords=["self-organized criticality", "sandpile model", "Per Bak", "power laws", "avalanches", "Bouchaud", "efficiency", "fat tails", "crashes"]
+
 [extra]
 source_hash = "7e062ff4a1d115cb"
 author = "Federico Carrone"
