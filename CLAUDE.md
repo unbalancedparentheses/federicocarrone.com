@@ -70,6 +70,20 @@ Example talk frontmatter:
 thumbnail = "talk-name.jpg"
 ```
 
+## Spanish
+
+The site has a Spanish version under `/es/` (Zola's multilingual support). A page is translated by adding `index.es.md` (or `_index.es.md` for a section) next to the English file; Spanish interface strings live in `[languages.es.translations]` in `config.toml` and are read with `trans()`. The About page's Spanish text is in `templates/about-es.html`.
+
+**Always write Spanish as an Argentine.** The author is from Argentina, so every translation and every Spanish string on the site uses Rioplatense Spanish:
+
+- Voseo whenever the text addresses the reader: "vos podés", "tenés", "mirá", "fijate", "querete". Never "tú" or "usted" forms.
+- Argentine vocabulary and idiom over Spain's or a neutral register: "armar empresas", "laburo" only where the English is that informal, "pibe", "potrero", "las inferiores", "colgarse del travesaño" rather than "aparcar el autobús", "computadora" rather than "ordenador", "celular" rather than "móvil".
+- Argentine number format: "1.000", "34.000 millones", "99,8%".
+- The author's own voice: plain, direct, personal. Same rules as English prose: no em dashes, no AI tics (mirrored pairs, colon reveals, fragment lists), nothing self-important.
+- Keep English technical terms that Argentine engineers actually use (type checker, borrow checker, commit, paper), giving the Spanish term with the English in parentheses the first time when one exists.
+
+Translated pages carry `machine_translated = true` in `[extra]`, which shows a "Traducción automática… todavía sin revisar" note linking to the original; remove the key once the author has reviewed the page. Drop `[taxonomies]` from Spanish pages (Spanish has no keyword pages). A cross-post whose official Spanish version lives elsewhere (e.g. on 421) gets `translation_url` in the English page's `[extra]` instead of a translation, so the ES/EN switch points there.
+
 ## Navbar Order
 
 Federico Carrone (brand, links home) — About — Articles — Series — Talks — Library — Explore — Data — Search

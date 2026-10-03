@@ -1,0 +1,234 @@
+{% import "macros/article.html" as article %}
+{% import "macros/image.html" as image %}
+{% import "macros/series.html" as series %}
+
+{% extends "base.html" %}
+
+{% block title -%}
+  Sobre mí — federicocarrone.com
+{%- endblock title %}
+
+{% block long_title -%}
+  Sobre mí — federicocarrone.com
+{%- endblock long_title %}
+
+{% block body_class %} has-hero{% endblock body_class %}
+
+{% block body %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "@id": "https://federicocarrone.com/about/#person",
+  "name": "Federico Carrone",
+  "givenName": "Federico",
+  "familyName": "Carrone",
+  "url": "https://federicocarrone.com/about/",
+  "email": "mailto:mail@fcarrone.com",
+  "jobTitle": "Founder",
+  "description": "Founder building Ethereum infrastructure, programming languages, and formally verified systems.",
+  "sameAs": [
+    "https://x.com/federicocarrone",
+    "https://github.com/unbalancedparentheses",
+    "https://www.linkedin.com/in/federicocarrone/"
+  ],
+  "worksFor": [
+    { "@id": "https://lambdaclass.com/#organization" },
+    { "@id": "https://ergodicgroup.com/#organization" }
+  ],
+  "affiliation": [
+    { "@id": "https://ccsd.uba.ar/#organization" }
+  ],
+  "knowsAbout": [
+    "Ethereum",
+    "Zero-knowledge proofs",
+    "Programming language design",
+    "Formal verification",
+    "Type systems",
+    "Distributed systems",
+    "Cryptography"
+  ]
+}
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "@id": "https://lambdaclass.com/#organization",
+  "name": "LambdaClass",
+  "url": "https://lambdaclass.com",
+  "founder": {
+    "@id": "https://federicocarrone.com/about/#person"
+  }
+}
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "@id": "https://ergodicgroup.com/#organization",
+  "name": "Ergodic Group",
+  "url": "https://ergodicgroup.com",
+  "founder": {
+    "@id": "https://federicocarrone.com/about/#person"
+  }
+}
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ResearchOrganization",
+  "@id": "https://ccsd.uba.ar/#organization",
+  "name": "Centro de Criptografía y Sistemas Distribuidos",
+  "alternateName": "CCSD",
+  "url": "https://ccsd.uba.ar/",
+  "parentOrganization": {
+    "@type": "CollegeOrUniversity",
+    "name": "Universidad de Buenos Aires",
+    "url": "https://www.uba.ar/"
+  },
+  "member": {
+    "@id": "https://federicocarrone.com/about/#person"
+  }
+}
+</script>
+
+<article class="article about-page">
+  <header class="page-hero full-width about-hero">
+    {{ image::img(
+      path = "/images/photos/federico-carrone-paris.webp",
+      alt = "Federico Carrone de noche en un puente sobre el Sena, de brazos cruzados, con Notre-Dame iluminada detrás",
+      class = "",
+      sizes = "(max-width: 800px) 100vw, 58vw",
+      widths = [640, 1024, 1600, 2400, 2884],
+      eager = true,
+      style = "",
+      quality = 90
+    ) }}
+    <div class="page-hero-body">
+      <span class="eyebrow">Sobre mí</span>
+      <h1>Federico Carrone</h1>
+      <p class="page-hero-dek">Construyo y escribo en la intersección entre tecnología y cultura.</p>
+      <p class="page-hero-meta about-hero-where">Buenos Aires · <a href="https://lambdaclass.com">LambdaClass</a> · <a href="https://ergodicgroup.com">Ergodic Group</a> · <a href="https://www.421.news/es/">421</a></p>
+    </div>
+    <p class="hero-credit">París</p>
+  </header>
+
+  <div class="reading paper">
+    <aside class="reading-rail">
+      <nav class="toc" aria-label="En esta página">
+        <h2>En esta página</h2>
+        <ul>
+          <li><a href="#now">Ahora</a></li>
+          <li><a href="#companies">Empresas</a></li>
+          <li><a href="#who-i-am">Quién soy</a></li>
+          <li><a href="#how-i-think">Cómo pienso</a></li>
+          <li><a href="#how-i-write">Cómo escribo</a></li>
+          <li><a href="#find-me">Contacto</a></li>
+        </ul>
+      </nav>
+    </aside>
+
+    <div class="prose">
+      <p class="mt-notice">Traducción automática del original en inglés, todavía sin revisar. <a href="/about/" hreflang="en" lang="en">Leer el original</a>.</p>
+
+      <p>Empecé a armar empresas en Buenos Aires, donde la gente da por hecho que todo lo que no está diseñado para sobrevivir a una falla tarde o temprano va a fallar. Esa costumbre de esperar que las cosas se rompan me sirvió mucho para construir infraestructura.</p>
+
+      <h2 id="now">Ahora</h2>
+      <p>Hoy la mayor parte de mi tiempo va a:</p>
+
+      <dl class="project-list">
+        <div><dt><a href="https://github.com/lambdaclass/ethrex">Ethrex</a></dt><dd>Uno de los clientes de ejecución de Ethereum más rápidos.</dd></div>
+        <div><dt><a href="https://github.com/lambdaclass/concrete">Concrete</a></dt><dd>Un lenguaje de programación con un kernel verificado formalmente.</dd></div>
+        <div><dt><a href="https://github.com/lambdaclass/lambdaworks">Lambdaworks</a></dt><dd>Una biblioteca de pruebas criptográficas que se usa en producción.</dd></div>
+        <div><dt><a href="http://pamm.wtf/">pamm.wtf</a></dt><dd>Infraestructura de Ethereum que construimos con nuestros socios. Por ella pasan miles de millones de dólares por mes.</dd></div>
+        <div><dt><a href="https://github.com/lambdaclass/spawned">Spawned</a></dt><dd>Una biblioteca de Rust para límites de concurrencia al estilo de Erlang.</dd></div>
+        <div><dt><a href="https://github.com/lambdaclass/CommitLLM">CommitLLM</a></dt><dd>Un protocolo criptográfico de compromiso y auditoría para la inferencia de LLM de pesos abiertos.</dd></div>
+        <div><dt><a href="https://github.com/Commit-Boost/commit-boost-client">CommitBoost</a></dt><dd>Un sidecar para validadores de Ethereum que soporta protocolos de compromiso de proponentes hechos por la comunidad.</dd></div>
+        <div><dt><a href="https://github.com/lambdaclass/options_portfolio_backtester">Options Portfolio Backtester</a></dt><dd>Un backtester de opciones de código abierto, con ejecución realista y un núcleo en Rust.</dd></div>
+        <div><dt><a href="https://ccsd.uba.ar/">CCSD</a></dt><dd>El centro de criptografía y sistemas distribuidos de la Universidad de Buenos Aires. Trabaja en criptografía poscuántica, consenso y privacidad, y dirijo su comité académico.</dd></div>
+        <div><dt><a href="https://www.421.news/es/">421</a></dt><dd>Una revista sobre cultura y tecnología.</dd></div>
+      </dl>
+
+      <p>En noviembre de 2025 la Comisión de Ciencia y Tecnología del Senado argentino me otorgó una Mención de Honor al Valor Científico. <a href="/es/articles/senate-scientific-merit/">Un agradecimiento, y quiénes se lo ganaron de verdad</a>.</p>
+
+      <figure class="about-figure">
+        <a href="/es/articles/senate-scientific-merit/">
+          {{ image::img(
+            path = "/images/photos/carrone-senate.webp",
+            alt = "Cuatro personas frente a un fondo azul del Senado argentino; una sostiene el diploma mientras las demás aplauden",
+            class = "",
+            sizes = "(max-width: 700px) 100vw, 24rem",
+            widths = [480, 1056],
+            eager = false,
+            style = ""
+          ) }}
+        </a>
+        <figcaption>Recibiendo la Mención de Honor al Valor Científico, Salón Azul, Congreso Nacional, 12 de noviembre de 2025.</figcaption>
+      </figure>
+
+      <p>La tecnología es la mayor parte de mi trabajo, pero no todo. También invierto en IA, gaming, vino y cultura, y en todo eso busco cosas que conserven su valor cuando cambian las modas.</p>
+
+      <h2 id="companies">Empresas</h2>
+      <div class="company-pair">
+        <section>
+          <h3><a href="https://lambdaclass.com">LambdaClass</a></h3>
+          <p>Fundé LambdaClass hace más de una década para construir infraestructura de la que dependen otros equipos. Trabajamos en ingeniería de protocolos, programación de sistemas y verificación formal, incluyendo infraestructura de Ethereum, criptografía de conocimiento cero y el lenguaje de programación Concrete.</p>
+        </section>
+        <section>
+          <h3><a href="https://ergodicgroup.com">Ergodic Group</a></h3>
+          <p>Un holding privado con inversiones en sistemas distribuidos, IA, gaming, vino y cultura. Busco negocios que se vuelvan más valiosos con el tiempo.</p>
+        </section>
+      </div>
+
+      <p>El holding lleva el nombre de la convergencia de largo plazo. En la empresa de software intentamos demostrar que nuestros sistemas son correctos en lugar de suponerlo. Lo que escribo trata sobre por qué la paciencia y la fricción importan más que la velocidad. Para mí todo está conectado, porque en todos los casos intento construir cosas que aguanten el paso del tiempo.</p>
+
+      <h2 id="who-i-am">Quién soy</h2>
+
+      <p>Crecí en Argentina leyendo a Julio Verne y con ganas de conocer el mundo. Pasé mis primeros veintipico viajando y tomando más riesgos de los que debía, y me equivoqué bastante en el camino.</p>
+
+      <p>Cuando tenía unos veinticinco años almorcé con mi tío en Madrid y le dije, con más confianza que sensatez, que iba a cambiar mi vida y armar empresas. Esa conversación cambió mucho para mí. Fundé LambdaClass hace más de una década, después Ergodic Group, y ahora estoy construyendo 421.</p>
+
+      <p>Vivo en Buenos Aires. Tengo una rutina estricta, entreno y leo mucha filosofía e historia. Veo anime y películas y juego videojuegos con la misma atención que le dedico a los papers. Me importan el vino y la arquitectura, y mucho más la gente que tengo cerca.</p>
+
+      <h2 id="how-i-think">Cómo pienso</h2>
+
+      <p>Creo que hay una diferencia entre el tiempo vivido y el tiempo medido. El tiempo medido es igual en todas partes y se puede intercambiar. El tiempo vivido se acumula, y cada año cambia lo que viene después. La mayor parte de lo que importa se pierde cuando lo forzás a entrar en métricas y plazos.</p>
+
+      <p>De día trabajo en sistemas formales, pruebas, sistemas de tipos y kernels verificados, donde podés comprobar si algo es correcto en lugar de discutirlo. De noche leo filósofos que dicen que la certeza es imposible.</p>
+
+      <p>Creciendo en Argentina vi romperse la moneda más de una vez, y vi que nadie viene a rescatarte cuando pasa. Una moneda rota no pone a prueba tu carácter, simplemente rompe a la gente. Los mercados son una de las mejores formas que encontramos los humanos para coordinarnos, pero no se arreglan solos cuando a alguien le conviene. Por eso construyo sistemas cuyas garantías vienen de cómo están hechos y no de promesas. Confío más en el código que hace cumplir reglas que en las instituciones que dicen hacerlo.</p>
+
+      <p>Creo que las personas importan más que las instituciones, y aun así construyo protocolos pensados para que no haga falta confiar en nadie, porque los sistemas que necesitan que todos sean buenos no funcionan. El costo es que podemos terminar construyendo un mundo que no necesita a la clase de persona por la que vale la pena construirlo. Escribí sobre eso en <a href="https://www.421.news/es/civilizacion-humano/">Cuando la civilización se escapa de lo humano</a>.</p>
+
+      <p>La tecnología sola no me alcanza. Necesita cultura, belleza y alguna idea de en qué debería convertirse una persona. Por eso empecé 421, y por eso la Biblioteca de este sitio me importa tanto como los ensayos.</p>
+
+      <p>Elegir cosas difíciles me hizo bien: entrenar, competir, tomar riesgos y trabajar en cosas que pueden fallar. Las cosas difíciles que simplemente te pasan son distintas, y te pueden romper.</p>
+
+      <p>Desde afuera, el software, la criptografía, las finanzas, la educación, el vino, los juegos, la arquitectura y la filosofía parecen intereses separados. Para mí son versiones de la misma pregunta: cómo construir algo que dure y que siga vivo.</p>
+
+      <h2 id="how-i-write">Cómo escribo</h2>
+
+      <p>Hoy escribo con un LLM, sobre todo Claude. Fui escéptico durante años. Lo que realmente tipeo son ideas en borradores rápidos y desprolijos, con mala gramática y peor ortografía, y el modelo las ordena y las mejora. Las ideas y los argumentos son míos, y los errores también. En realidad no escribo esto para otros. Hacerlo público me obliga a mejorarlo.</p>
+
+      <p>El proceso es simple. Escribo borradores y los discuto con el modelo hasta que la ortografía, la gramática y el ritmo son los que quiero. Si escribe algo que yo no defendería en persona, esa frase se va. No se publica nada que no sostendría en una discusión.</p>
+
+      <blockquote class="about-close">
+        <p>Las ideas importan solo en la medida en que sobreviven al contacto con la realidad a lo largo del tiempo.</p>
+      </blockquote>
+
+      <h2 id="find-me">Contacto</h2>
+      <p>Leo todo lo que me llega por mail. Respondo cuando puedo; a veces tardo semanas.</p>
+      <ul class="find-me">
+        <li><a href="mailto:mail@fcarrone.com">mail@fcarrone.com</a></li>
+        <li><a href="https://x.com/federicocarrone">X</a></li>
+        <li><a href="https://github.com/unbalancedparentheses">GitHub</a></li>
+        <li><a href="https://www.linkedin.com/in/federicocarrone/">LinkedIn</a></li>
+      </ul>
+    </div>
+  </div>
+</article>
+{% endblock body %}

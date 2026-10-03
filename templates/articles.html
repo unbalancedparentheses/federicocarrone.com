@@ -22,8 +22,12 @@
     <header class="listing-head">
       <div>
         <h1>{{ section.title }}</h1>
+        {%- if lang == "es" %}
+        <p>{{ listed | length }} ensayos traducidos al español. Las series y el resto del sitio están, por ahora, <a href="/articles/" hreflang="en">en inglés</a>.</p>
+        {%- else %}
         <p>{{ listed | length }} essays, each complete in a single page. Longer arguments live in
         <a href="{{ get_url(path = "@/series/_index.md") }}">series</a>.</p>
+        {%- endif %}
       </div>
     </header>
 
@@ -32,7 +36,7 @@
       <h2>{{ year }}</h2>
       <ul class="card-grid">
       {% for page in pages %}
-        <li>{{ article::card(page = page, label = "") }}</li>
+        <li>{{ article::card(page = page, label = "", lang = lang) }}</li>
       {% endfor %}
       </ul>
     </div>

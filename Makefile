@@ -1,4 +1,4 @@
-.PHONY: all build build-css watch check test test-scripts test-site machine-readable check-python check-js check-site check-generated check-links check-ai generate-explore-map add-video fetch-posters fetch-backlog-posters fetch-backlog-logos optimize-images lighthouse figures
+.PHONY: check-translations stamp-translations all build build-css watch check test test-scripts test-site machine-readable check-python check-js check-site check-generated check-links check-ai generate-explore-map add-video fetch-posters fetch-backlog-posters fetch-backlog-logos optimize-images lighthouse figures
 
 NIX_RUN = nix develop --extra-experimental-features 'nix-command flakes' --command
 
@@ -13,7 +13,7 @@ build-css:
 watch: build-css generate-collections
 	$(NIX_RUN) zola serve
 
-check: check-python check-js check-site check-generated
+check: check-python check-js check-site check-generated check-translations
 
 test: check-python check-js check-site test-site
 
@@ -36,6 +36,14 @@ check-python:
 
 check-js:
 	$(NIX_RUN) sh -c 'for f in static/js/*.js; do node --check "$$f"; done'
+
+# Spanish pages against their English originals (structure, voseo, staleness).
+check-translations:
+	$(NIX_RUN) python3 scripts/check_translations.py
+
+# After translating or re-translating a page, record the English it came from.
+stamp-translations:
+	$(NIX_RUN) python3 scripts/check_translations.py --stamp $(FILES)
 
 check-site:
 	$(NIX_RUN) zola check --skip-external-links

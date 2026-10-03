@@ -1,6 +1,14 @@
 <!doctype html>
-<html lang="en">
+<html lang="{{ lang }}">
 <head>
+  {#- Language plumbing. `lp` prefixes links to sections that exist in the
+      current language; `alt_url` is this page's counterpart in the other
+      language (or an external official translation), used by the switch and
+      by hreflang. -#}
+  {%- if lang == "es" %}{% set lp = "/es" %}{% else %}{% set lp = "" %}{% endif -%}
+  {%- set_global alt_url = page.extra.translation_url | default(value = "") -%}
+  {%- set trs = page.translations | default(value = section.translations | default(value = [])) -%}
+  {%- for t in trs %}{% if t.lang != lang %}{% set_global alt_url = t.permalink %}{% endif %}{% endfor -%}
   <meta http-equiv="content-type" content="text/html; charset=utf-8" />
 
   <meta
@@ -51,7 +59,11 @@
     {%- set meta_desc = term_count ~ " " ~ term_noun ~ " by Federico Carrone on " ~ term_name ~ "." -%}
     {%- if term_count < 2 %}{% set meta_robots = "noindex, follow" %}{% endif -%}
   {%- else -%}
-    {%- set meta_desc = "Federico Carrone. Building and writing at the intersection of technology and culture: Ethereum infrastructure, cryptography, programming languages, and 421, a magazine about culture and technology." -%}
+    {%- if lang == "es" -%}
+      {%- set meta_desc = "Federico Carrone. Construyo y escribo en la intersección entre tecnología y cultura: infraestructura de Ethereum, criptografía, lenguajes de programación y 421, una revista sobre cultura y tecnología." -%}
+    {%- else -%}
+      {%- set meta_desc = "Federico Carrone. Building and writing at the intersection of technology and culture: Ethereum infrastructure, cryptography, programming languages, and 421, a magazine about culture and technology." -%}
+    {%- endif -%}
   {%- endif %}
   <meta name="robots" content="{{ meta_robots }}" />
   <meta name="description" content="{{ meta_desc }}" />
@@ -118,6 +130,14 @@
   <meta name="twitter:site" content="@federicocarrone" />
   <meta name="twitter:creator" content="@federicocarrone" />
 
+  {%- if trs | length > 1 %}
+  {%- for t in trs %}
+  <link rel="alternate" hreflang="{{ t.lang }}" href="{{ t.permalink | safe }}" />
+  {%- if t.lang == "en" %}
+  <link rel="alternate" hreflang="x-default" href="{{ t.permalink | safe }}" />
+  {%- endif %}
+  {%- endfor %}
+  {%- endif %}
   {%- if page.extra.canonical_url %}
   <link rel="canonical" href="{{ page.extra.canonical_url | safe }}" />
   {%- elif page.permalink %}
@@ -234,18 +254,23 @@
 
 {%- set current_path = current_path | default(value="/") -%}
 <header class="site-header full-width">
-  <a class="site-brand" href="/">Federico Carrone</a>
+  {%- set cp = current_path -%}
+  {%- if lang == "es" %}{% set cp = current_path | replace(from = "/es/", to = "/") %}{% endif %}
+  <a class="site-brand" href="{{ lp }}/">Federico Carrone</a>
   <nav id="menu" aria-label="Main navigation">
     <button id="menu-toggle" class="menu-toggle" aria-label="Toggle menu" aria-expanded="false">&#9776;</button>
     <ul>
-      <li><a href="/about"{% if current_path is starting_with("/about") %} aria-current="page"{% endif %}>About</a></li>
-      <li><a href="{{ get_url(path = '@/articles/_index.md' )}}"{% if current_path is starting_with("/articles") %} aria-current="page"{% endif %}>Articles</a></li>
-      <li><a href="{{ get_url(path = '@/series/_index.md') }}"{% if current_path is starting_with("/series") %} aria-current="page"{% endif %}>Series</a></li>
-      <li><a href="/talks"{% if current_path is starting_with("/talks") %} aria-current="page"{% endif %}>Talks</a></li>
-      <li><a href="/library"{% if current_path is starting_with("/library") or current_path is starting_with("/anime") or current_path is starting_with("/movies") or current_path is starting_with("/tv-series") or current_path is starting_with("/games") or current_path is starting_with("/music") or current_path is starting_with("/listening") or current_path is starting_with("/reading") or current_path is starting_with("/sources") %} aria-current="page"{% endif %}>Library</a></li>
-      <li><a href="/explore/"{% if current_path is starting_with("/explore") %} aria-current="page"{% endif %}>Explore</a></li>
-      <li><a href="/data/"{% if current_path is starting_with("/data") %} aria-current="page"{% endif %}>Data</a></li>
-      <li><a href="/search/"{% if current_path is starting_with("/search") %} aria-current="page"{% endif %}>Search</a></li>
+      <li><a href="{{ lp }}/about/"{% if cp is starting_with("/about") %} aria-current="page"{% endif %}>{{ trans(key = "nav_about", lang = lang) }}</a></li>
+      <li><a href="{{ lp }}/articles/"{% if cp is starting_with("/articles") %} aria-current="page"{% endif %}>{{ trans(key = "nav_articles", lang = lang) }}</a></li>
+      <li><a href="/series/"{% if cp is starting_with("/series") %} aria-current="page"{% endif %}>{{ trans(key = "nav_series", lang = lang) }}</a></li>
+      <li><a href="/talks/"{% if cp is starting_with("/talks") %} aria-current="page"{% endif %}>{{ trans(key = "nav_talks", lang = lang) }}</a></li>
+      <li><a href="/library/"{% if cp is starting_with("/library") or cp is starting_with("/anime") or cp is starting_with("/movies") or cp is starting_with("/tv-series") or cp is starting_with("/games") or cp is starting_with("/music") or cp is starting_with("/listening") or cp is starting_with("/reading") or cp is starting_with("/sources") %} aria-current="page"{% endif %}>{{ trans(key = "nav_library", lang = lang) }}</a></li>
+      <li><a href="/explore/"{% if cp is starting_with("/explore") %} aria-current="page"{% endif %}>{{ trans(key = "nav_explore", lang = lang) }}</a></li>
+      <li><a href="/data/"{% if cp is starting_with("/data") %} aria-current="page"{% endif %}>{{ trans(key = "nav_data", lang = lang) }}</a></li>
+      <li><a href="/search/"{% if cp is starting_with("/search") %} aria-current="page"{% endif %}>{{ trans(key = "nav_search", lang = lang) }}</a></li>
+      {%- if alt_url %}
+      <li class="lang-switch"><a href="{{ alt_url | safe }}" hreflang="{% if lang == "es" %}en{% else %}es{% endif %}" lang="{% if lang == "es" %}en{% else %}es{% endif %}" title="{{ trans(key = "switch_label", lang = lang) }}">{{ trans(key = "switch_short", lang = lang) }}</a></li>
+      {%- endif %}
     </ul>
   </nav>
 </header>
@@ -259,11 +284,11 @@
 <footer class="full-width content-grid">
   <div class="footer">
     <div class="footer-brand">
-      <a class="site-brand" href="/">Federico Carrone</a>
+      <a class="site-brand" href="{{ lp }}/">Federico Carrone</a>
       <p>Buenos Aires. Writing on what compounds over time.</p>
     </div>
     <div>
-      <h2>Contact me</h2>
+      <h2>{{ trans(key = "footer_contact", lang = lang) }}</h2>
 
       <ul>
         <li><a href="mailto:mail@fcarrone.com" title="Email">mail@fcarrone.com</a></li>
@@ -273,7 +298,7 @@
       </ul>
     </div>
     <div>
-      <h2>Companies</h2>
+      <h2>{{ trans(key = "footer_companies", lang = lang) }}</h2>
 
       <ul>
         <li><a href="https://ergodicgroup.com">ergodicgroup.com</a></li>
@@ -282,7 +307,7 @@
     </div>
 
     <div>
-      <h2>Browse</h2>
+      <h2>{{ trans(key = "footer_browse", lang = lang) }}</h2>
 
       <ul>
         <li><a href="/keywords/">Topics</a></li>

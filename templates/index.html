@@ -37,10 +37,15 @@
   ) }}
   <div class="page-hero-body">
     <h1>Federico Carrone</h1>
+    {%- if lang == "es" %}
+    <p class="page-hero-dek">Construyo y escribo en la intersección entre tecnología y cultura. Hace más de una década fundé <a href="https://lambdaclass.com">LambdaClass</a>, donde hacemos <a href="https://github.com/lambdaclass/ethrex">Ethrex</a>, <a href="https://github.com/lambdaclass/concrete">Concrete</a> y <a href="https://github.com/lambdaclass/lambdaworks">Lambdaworks</a>, y con nuestros socios construimos <a href="http://pamm.wtf/">pamm.wtf</a>: por estos sistemas pasan miles de millones de dólares por mes. En las últimas dos décadas, con los equipos con los que trabajé, ayudé a construir sistemas que usan millones de personas en distintas industrias. Del lado de la cultura estoy construyendo <a href="https://www.421.news/es/">421</a>, una revista sobre cultura y tecnología. Dirijo el comité académico del <a href="https://ccsd.uba.ar/">Centro de Criptografía y Sistemas Distribuidos</a> de la Universidad de Buenos Aires, y a través de <a href="https://ergodicgroup.com">Ergodic Group</a> tengo empresas en sistemas distribuidos, IA, gaming, vino y cultura. Acá escribo sobre cosas que tardan mucho en desarrollarse.</p>
+    <p class="page-hero-meta">Escrito con un LLM, sobre todo Claude. Las ideas y los errores son míos. <a href="/about/#how-i-write" hreflang="en">Cómo funciona</a> (en inglés)</p>
+    {%- else %}
     <p class="page-hero-dek">I build and write at the intersection of technology and culture. More than a decade ago I founded <a href="https://lambdaclass.com">LambdaClass</a>, where we make <a href="https://github.com/lambdaclass/ethrex">Ethrex</a>, <a href="https://github.com/lambdaclass/concrete">Concrete</a>, and <a href="https://github.com/lambdaclass/lambdaworks">Lambdaworks</a>, and with our partners we built <a href="http://pamm.wtf/">pamm.wtf</a>: billions of dollars flow through these systems every month. Over the last two decades, with the teams I’ve worked with, I’ve helped build systems used by millions of people across different industries. On the culture side I’m building <a href="https://www.421.news/en/">421</a>, a magazine about culture and technology. I direct the academic committee of the <a href="https://ccsd.uba.ar/">Centro de Criptografía y Sistemas Distribuidos</a> at the University of Buenos Aires, and through <a href="https://ergodicgroup.com">Ergodic Group</a> I hold companies across distributed systems, AI, gaming, wine, and culture. Here I write about things that take a long time to play out.</p>
     <p class="page-hero-meta">Written with an LLM, mostly Claude. The ideas and the mistakes are mine. <a href="/about/#how-i-write">How that works</a></p>
+    {%- endif %}
   </div>
-  <p class="home-credit">Earthrise, Apollo 8, 24 December 1968. Photo: William Anders, NASA, public domain.</p>
+  <p class="home-credit">{% if lang == "es" %}Salida de la Tierra, Apollo 8, 24 de diciembre de 1968. Foto: William Anders, NASA, dominio público.{% else %}Earthrise, Apollo 8, 24 December 1968. Photo: William Anders, NASA, public domain.{% endif %}</p>
 </header>
 
 {# Collect articles and series episodes. Talks live on /talks. #}
@@ -64,13 +69,20 @@
 {% endfor -%}
 
 {% set sorted_items = all_items | sort(attribute = "date") | reverse -%}
+{#- Spanish shows only what has been translated: the articles. -#}
+{%- if lang == "es" -%}
+  {%- set es_articles = get_section(path = "articles/_index.es.md") -%}
+  {%- set latest_items = es_articles.pages -%}
+{%- else -%}
+  {%- set latest_items = sorted_items -%}
+{%- endif %}
 
 <section class="home-section" aria-labelledby="latest-heading">
-  <div class="section-head"><h2 id="latest-heading">Latest</h2><a href="/articles/">All articles</a></div>
+  <div class="section-head"><h2 id="latest-heading">{% if lang == "es" %}Últimos{% else %}Latest{% endif %}</h2><a href="{% if lang == "es" %}/es/articles/{% else %}/articles/{% endif %}">{% if lang == "es" %}Todos los artículos{% else %}All articles{% endif %}</a></div>
 
-  {% for page in sorted_items | slice(end = 1) -%}
-  {% if page.path is starting_with("/articles/") -%}
-    {% set item_label = "Essay" -%}
+  {% for page in latest_items | slice(end = 1) -%}
+  {% if page.path is containing("/articles/") -%}
+    {% set item_label = trans(key = "essay", lang = lang) -%}
   {% else -%}
     {% set series_sec = get_section(path = page.ancestors | last) -%}
     {% set item_label = "Series · " ~ series_sec.title -%}
@@ -94,7 +106,7 @@
       {%- if page.description %}
       <span class="card-dek">{{ page.description }}</span>
       {%- endif %}
-      <span class="card-meta"><time datetime="{{ page.date }}">{{ page.date | date(format = "%B %-d, %Y") }}</time>{% if page.reading_time %} · {{ page.reading_time }} min read{% endif %}</span>
+      <span class="card-meta"><time datetime="{{ page.date }}">{% if lang == "es" %}{{ page.date | date(format = "%-d de %B de %Y", locale = "es_AR") }}{% else %}{{ page.date | date(format = "%B %-d, %Y") }}{% endif %}</time>{% if page.reading_time %} · {{ page.reading_time }} {{ trans(key = "min_read", lang = lang) }}{% endif %}</span>
       {%- if page.extra.header_image_caption %}
       <span class="lead-story-credit">{{ page.extra.header_image_caption | striptags }}</span>
       {%- endif %}
@@ -103,18 +115,19 @@
   {%- endfor %}
 
   <ul class="card-grid">
-  {% for page in sorted_items | slice(start = 1, end = 4) -%}
-    {% if page.path is starting_with("/articles/") -%}
-      {% set item_label = "Essay" -%}
+  {% for page in latest_items | slice(start = 1, end = 4) -%}
+    {% if page.path is containing("/articles/") -%}
+      {% set item_label = trans(key = "essay", lang = lang) -%}
     {% else -%}
       {% set series_sec = get_section(path = page.ancestors | last) -%}
       {% set item_label = series_sec.title -%}
     {% endif -%}
-    <li>{{ article::card(page = page, label = item_label) }}</li>
+    <li>{{ article::card(page = page, label = item_label, lang = lang) }}</li>
   {% endfor -%}
   </ul>
 </section>
 
+{%- if lang != "es" %}
 <section class="home-section" aria-labelledby="start-heading">
   <div class="section-head"><h2 id="start-heading">Start here</h2></div>
   <ol class="start-list">
@@ -127,13 +140,14 @@
     <li><a href="/articles/health-guide/">Fede's Guide to a Healthier Life</a> <span class="picks-note">An ordered, evidence-based health guide for nerds.</span></li>
   </ol>
 </section>
+{%- endif %}
 
 <section class="home-section" aria-labelledby="explore-heading">
-  <div class="section-head"><h2 id="explore-heading">Explore</h2><a href="/explore/">All simulations</a></div>
+  <div class="section-head"><h2 id="explore-heading">{% if lang == "es" %}Explorar{% else %}Explore{% endif %}</h2><a href="/explore/">{% if lang == "es" %}Todas las simulaciones{% else %}All simulations{% endif %}</a></div>
   <ul class="explore-band">
-    <li><a href="/explore/feedback-and-cascades/#sandpile"><strong>Drop grains on a sandpile</strong><span>Watch a system tune itself to the edge of collapse.</span></a></li>
-    <li><a href="/explore/"><strong>Adjust a model&rsquo;s assumptions</strong><span>28 simulations built for the essays.</span></a></li>
-    <li><a href="/data/forex-centuries/"><strong>Download the historical data</strong><span>Exchange rates, gold, and commodity prices back to the year&nbsp;1.</span></a></li>
+    <li><a href="/explore/feedback-and-cascades/#sandpile"><strong>{% if lang == "es" %}Tirá granos sobre una pila de arena{% else %}Drop grains on a sandpile{% endif %}</strong><span>{% if lang == "es" %}Mirá cómo un sistema se lleva solo al borde del colapso.{% else %}Watch a system tune itself to the edge of collapse.{% endif %}</span></a></li>
+    <li><a href="/explore/"><strong>{% if lang == "es" %}Cambiá los supuestos de un modelo{% else %}Adjust a model&rsquo;s assumptions{% endif %}</strong><span>{% if lang == "es" %}28 simulaciones hechas para los ensayos.{% else %}28 simulations built for the essays.{% endif %}</span></a></li>
+    <li><a href="/data/forex-centuries/"><strong>{% if lang == "es" %}Descargá los datos históricos{% else %}Download the historical data{% endif %}</strong><span>{% if lang == "es" %}Tipos de cambio, oro y precios de materias primas desde el año&nbsp;1.{% else %}Exchange rates, gold, and commodity prices back to the year&nbsp;1.{% endif %}</span></a></li>
   </ul>
 </section>
 
@@ -152,7 +166,7 @@
 {% endfor -%}
 
 <section class="home-section" aria-labelledby="series-heading">
-  <div class="section-head"><h2 id="series-heading">Series</h2><a href="/series/">All {{ series_order | length }} series</a></div>
+  <div class="section-head"><h2 id="series-heading">Series</h2><a href="/series/">{% if lang == "es" %}Las {{ series_order | length }} series (en inglés){% else %}All {{ series_order | length }} series{% endif %}</a></div>
   <ul class="tile-grid">
   {% for section_path in series_order | slice(end = 4) %}
     {%- set s = get_section(path = section_path) -%}
@@ -162,7 +176,7 @@
 </section>
 
 <section class="home-section" aria-labelledby="library-heading">
-  <div class="section-head"><h2 id="library-heading">From the library</h2><a href="/library/">Anime, movies, series, games, music, books</a></div>
+  <div class="section-head"><h2 id="library-heading">{% if lang == "es" %}De la biblioteca{% else %}From the library{% endif %}</h2><a href="/library/">{% if lang == "es" %}Anime, películas, series, juegos, música, libros{% else %}Anime, movies, series, games, music, books{% endif %}</a></div>
   <ul class="poster-strip">
   {%- for medium in ["anime", "games", "movies", "tv-series"] -%}
     {%- set collection = load_data(path = "data/" ~ medium ~ ".toml") -%}

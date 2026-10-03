@@ -45,16 +45,22 @@
   </script>
 
   <article class="article" typeof="Article">
-    {{ article::hero(item = page, eyebrow = "Essay", eyebrow_url = "/articles/", show_meta = true) }}
+    {%- if lang == "es" %}{% set list_url = "/es/articles/" %}{% else %}{% set list_url = "/articles/" %}{% endif %}
+    {{ article::hero(item = page, eyebrow = trans(key = "essay", lang = lang), eyebrow_url = list_url, show_meta = true, lang = lang) }}
 
     <div class="reading paper">
       {% if page.toc and page.toc | length > 2 -%}
       <aside class="reading-rail">
-        {{ article::table_of_content(page = page) }}
+        {{ article::table_of_content(page = page, lang = lang) }}
       </aside>
       {%- endif %}
 
       <div class="prose">
+        {%- if page.extra.machine_translated %}
+        {%- set_global original_url = "" -%}
+        {%- for t in page.translations %}{% if t.lang == "en" %}{% set_global original_url = t.permalink %}{% endif %}{% endfor %}
+        <p class="mt-notice">Traducción automática del original en inglés, todavía sin revisar.{% if original_url %} <a href="{{ original_url | safe }}" hreflang="en" lang="en">Leer el original</a>.{% endif %}</p>
+        {%- endif %}
         {% if page.extra.entry_point %}
         <p class="entry-point"><em>{{ page.extra.entry_point }}</em></p>
         {% endif %}
@@ -62,7 +68,11 @@
         {{ page.content | safe }}
 
         <div class="end-matter">
+          {%- if lang == "es" %}
+          <p class="ai-colophon">Escrito con un LLM, como todo lo de este sitio. Las ideas y los errores son míos. <a href="/about/#how-i-write">Cómo escribo</a> (en inglés).</p>
+          {%- else %}
           {{ article::colophon() }}
+          {%- endif %}
 
           {% if page.taxonomies.keywords %}
           <ul class="tag-list" aria-label="Keywords">
@@ -75,18 +85,22 @@
           {% set share_url = page.permalink | urlencode_strict %}
           {% set share_text = page.title | urlencode_strict %}
           <nav class="share-bar" aria-label="Share this article">
-            <span class="share-label">Share</span>
+            <span class="share-label">{{ trans(key = "share", lang = lang) }}</span>
             <a href="https://x.com/intent/tweet?url={{ share_url }}&text={{ share_text }}" target="_blank" rel="noopener noreferrer" title="Share on X">X</a>
             <a href="https://www.linkedin.com/sharing/share-offsite/?url={{ share_url }}" target="_blank" rel="noopener noreferrer" title="Share on LinkedIn">LinkedIn</a>
             <a href="mailto:?subject={{ share_text }}&body={{ share_url }}" title="Share via email">Email</a>
-            <button class="share-copy" data-url="{{ page.permalink }}" title="Copy link">Copy link</button>
+            <button class="share-copy" data-url="{{ page.permalink }}" title="{{ trans(key = "copy_link", lang = lang) }}">{{ trans(key = "copy_link", lang = lang) }}</button>
           </nav>
 
+          {%- if lang != "es" %}
           {{ newsletter::form() }}
+          {%- endif %}
         </div>
       </div>
     </div>
 
+    {%- if lang != "es" %}
     {{ article::related_articles(page = page) }}
+    {%- endif %}
   </article>
 {% endblock body %}
