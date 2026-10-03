@@ -3,6 +3,17 @@
 (function () {
   "use strict";
 
+  var ES = document.documentElement.lang === "es";
+  function tr(en, es) { return ES ? es : en; }
+  // Argentine number format in Spanish: "1.234,56"; English is untouched.
+  function num(x, d) {
+    var s = x.toFixed(d);
+    if (!ES) return s;
+    var p = s.split(".");
+    p[0] = p[0].replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+    return p.join(",");
+  }
+
   function pareto(alpha) {
     return Math.pow(1 - Math.random(), -1 / alpha);
   }
@@ -14,7 +25,7 @@
     var canvas = document.createElement("canvas");
     canvas.width = 560; canvas.height = 350; canvas.className = "tail-estimator-canvas";
     canvas.setAttribute("role", "img");
-    canvas.setAttribute("aria-label", "A rank-size loss plot and a Hill tail-index estimate across thresholds");
+    canvas.setAttribute("aria-label", tr("A rank-size loss plot and a Hill tail-index estimate across thresholds", "Un gráfico rango-tamaño de pérdidas y la estimación de Hill del índice de cola para distintos umbrales"));
     var ctx = canvas.getContext("2d");
     var controls = document.createElement("div");
     controls.className = "tail-estimator-controls";
@@ -31,7 +42,7 @@
     bar.className = "tail-estimator-bar";
     var resample = document.createElement("button");
     resample.type = "button";
-    resample.textContent = "Resample";
+    resample.textContent = tr("Resample", "Nueva muestra");
     bar.appendChild(resample);
     controls.appendChild(bar);
     mount.innerHTML = ""; mount.appendChild(canvas); mount.appendChild(readout); mount.appendChild(controls);
@@ -52,19 +63,19 @@
     }
 
     function regime(alpha) {
-      if (alpha <= 1) return "infinite mean";
-      if (alpha <= 2) return "finite mean, infinite variance";
-      return "finite variance";
+      if (alpha <= 1) return tr("infinite mean", "media infinita");
+      if (alpha <= 2) return tr("finite mean, infinite variance", "media finita, varianza infinita");
+      return tr("finite variance", "varianza finita");
     }
 
     function render() {
       var k = parseInt(threshold.value, 10);
       var alpha = hill(k);
-      label.textContent = "tail threshold: top k = " + k +
-        " observations   Hill alpha = " + alpha.toFixed(2);
-      readout.textContent = "alpha = " + alpha.toFixed(2) +
-        "   regime: " + regime(alpha) +
-        "   points used = " + k + " of " + sample.length;
+      label.textContent = tr("tail threshold: top k = ", "umbral de cola: las k = ") + k +
+        tr(" observations   Hill alpha = ", " observaciones más grandes   alpha de Hill = ") + num(alpha, 2);
+      readout.textContent = "alpha = " + num(alpha, 2) +
+        tr("   regime: ", "   régimen: ") + regime(alpha) +
+        tr("   points used = ", "   puntos usados = ") + k + tr(" of ", " de ") + sample.length;
 
       ctx.clearRect(0, 0, 560, 350);
       ctx.fillStyle = "#f7f3ec"; ctx.fillRect(0, 0, 560, 350);
@@ -95,9 +106,9 @@
         ctx.font = "12px serif";
         ctx.fillText(text, ox + 4, yTop + 13);
       }
-      band(maxA, 2, "finite variance", "rgba(43,108,176,.08)");
-      band(2, 1, "infinite variance", "rgba(213,196,158,.16)");
-      band(1, minA, "infinite mean", "rgba(175,42,43,.08)");
+      band(maxA, 2, tr("finite variance", "varianza finita"), "rgba(43,108,176,.08)");
+      band(2, 1, tr("infinite variance", "varianza infinita"), "rgba(213,196,158,.16)");
+      band(1, minA, tr("infinite mean", "media infinita"), "rgba(175,42,43,.08)");
       function refLine(a, text, color) {
         var yy = alphaY(a);
         ctx.strokeStyle = color;
@@ -109,8 +120,8 @@
         ctx.font = "12px serif";
         ctx.fillText(text, ox + w - 158, yy - 4);
       }
-      refLine(2, "alpha = 2: variance line", "rgba(43,108,176,.82)");
-      refLine(1, "alpha = 1: mean line", "rgba(175,42,43,.78)");
+      refLine(2, tr("alpha = 2: variance line", "alpha = 2: línea de varianza"), "rgba(43,108,176,.82)");
+      refLine(1, tr("alpha = 1: mean line", "alpha = 1: línea de la media"), "rgba(175,42,43,.78)");
       ctx.strokeStyle = "rgba(51,51,51,.75)"; ctx.lineWidth = 2; ctx.beginPath();
       for (var j = 0; j < estimates.length; j++) {
         var ex = ox + (estimates[j].k - 20) / 340 * w;
@@ -122,15 +133,15 @@
       ctx.strokeStyle = "rgba(47,133,90,.85)"; ctx.setLineDash([5, 4]); ctx.lineWidth = 1.5;
       ctx.beginPath(); ctx.moveTo(ox, ty); ctx.lineTo(ox + w, ty); ctx.stroke(); ctx.setLineDash([]);
       ctx.fillStyle = "rgba(47,133,90,.95)"; ctx.font = "12px serif";
-      ctx.fillText("true α = 1.7", ox + w - 80, ty - 5);
+      ctx.fillText(tr("true α = 1.7", "α real = 1,7"), ox + w - 80, ty - 5);
       var cx = ox + (k - 20) / 340 * w;
       var cy = alphaY(alpha);
       ctx.fillStyle = "#af2a2b"; ctx.beginPath(); ctx.arc(cx, cy, 4, 0, Math.PI * 2); ctx.fill();
 
       ctx.fillStyle = "rgba(51,51,51,.78)"; ctx.font = "14px serif";
-      ctx.fillText("rank", ox + w - 25, oy + 28);
-      ctx.fillText("Hill alpha", ox, 110);
-      ctx.save(); ctx.translate(21, 180); ctx.rotate(-Math.PI / 2); ctx.fillText("loss size", 0, 0); ctx.restore();
+      ctx.fillText(tr("rank", "rango"), ox + w - 25, oy + 28);
+      ctx.fillText(tr("Hill alpha", "alpha de Hill"), ox, 110);
+      ctx.save(); ctx.translate(21, 180); ctx.rotate(-Math.PI / 2); ctx.fillText(tr("loss size", "tamaño de la pérdida"), 0, 0); ctx.restore();
     }
 
     threshold.addEventListener("input", render);

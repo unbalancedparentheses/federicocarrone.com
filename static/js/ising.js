@@ -6,6 +6,17 @@
 (function () {
   "use strict";
 
+  var ES = document.documentElement.lang === "es";
+  function tr(en, es) { return ES ? es : en; }
+  // Argentine number format in Spanish: "1.234,56"; English is untouched.
+  function num(x, d) {
+    var s = x.toFixed(d);
+    if (!ES) return s;
+    var p = s.split(".");
+    p[0] = p[0].replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+    return p.join(",");
+  }
+
   var TC_PER_J = 2 / Math.log(1 + Math.SQRT2);
 
   function clamp(v, lo, hi) { return v < lo ? lo : v > hi ? hi : v; }
@@ -24,7 +35,7 @@
     canvas.className = "ising-canvas";
     canvas.setAttribute("role", "img");
     canvas.setAttribute("aria-label",
-      "A grid of agents flipping between two colours as temperature changes");
+      tr("A grid of agents flipping between two colours as temperature changes", "Una grilla de agentes que cambian entre dos colores a medida que cambia la temperatura"));
 
     var off = document.createElement("canvas");
     off.width = N;
@@ -41,7 +52,7 @@
     attractor.className = "ising-attractor";
     attractor.setAttribute("role", "img");
     attractor.setAttribute("aria-label",
-      "A live attractor landscape showing stable moods as valleys");
+      tr("A live attractor landscape showing stable moods as valleys", "Un paisaje de atractores en vivo que muestra los estados de ánimo estables como valles"));
     var actx = attractor.getContext("2d");
 
     var controls = document.createElement("div");
@@ -95,13 +106,13 @@
     bar.className = "ising-bar";
     var playBtn = document.createElement("button");
     playBtn.type = "button";
-    playBtn.textContent = "Pause";
+    playBtn.textContent = tr("Pause", "Pausar");
     var resetBtn = document.createElement("button");
     resetBtn.type = "button";
-    resetBtn.textContent = "Randomise";
+    resetBtn.textContent = tr("Randomise", "Mezclá");
     var critBtn = document.createElement("button");
     critBtn.type = "button";
-    critBtn.textContent = "Go to Tc";
+    critBtn.textContent = tr("Go to Tc", "Saltá a Tc");
     var readout = document.createElement("span");
     readout.className = "ising-readout";
     bar.appendChild(playBtn);
@@ -172,7 +183,7 @@
       octx.putImageData(img, 0, 0);
       ctx.drawImage(off, 0, 0, N, N, 0, 0, display, display);
       var mag = (2 * m - spins.length) / spins.length;
-      readout.textContent = "net mood  m = " + mag.toFixed(2);
+      readout.textContent = tr("net mood  m = ", "opinión neta  m = ") + num(mag, 2);
       renderAttractor(mag);
     }
 
@@ -248,19 +259,19 @@
       actx.fillStyle = "rgba(51, 51, 51, 0.78)";
       actx.font = "13px serif";
       actx.textAlign = "left";
-      actx.fillText("attractor landscape: valleys are stable moods", padX, 13);
+      actx.fillText(tr("attractor landscape: valleys are stable moods", "paisaje de atractores: los valles son estados de ánimo estables"), padX, 13);
     }
 
     function updateLabels() {
       var tc = TC_PER_J * J;
       var beta = 1 / T;
       var betaJ = J / T;
-      var near = Math.abs(T - tc) < 0.06 ? "  (the critical edge)" : "";
-      tWrap.label.textContent = "temperature  T = " + T.toFixed(2) +
-        "   (β = " + beta.toFixed(2) + ", Tc(J) ≈ " + tc.toFixed(2) + ")" + near;
-      jWrap.label.textContent = "copying  J = " + J.toFixed(2) +
-        "   (J/T = " + betaJ.toFixed(2) + ")";
-      hWrap.label.textContent = "news  h = " + h.toFixed(2);
+      var near = Math.abs(T - tc) < 0.06 ? tr("  (the critical edge)", "  (el borde crítico)") : "";
+      tWrap.label.textContent = tr("temperature  T = ", "temperatura  T = ") + num(T, 2) +
+        "   (β = " + num(beta, 2) + ", Tc(J) ≈ " + num(tc, 2) + ")" + near;
+      jWrap.label.textContent = tr("copying  J = ", "imitación  J = ") + num(J, 2) +
+        "   (J/T = " + num(betaJ, 2) + ")";
+      hWrap.label.textContent = tr("news  h = ", "noticias  h = ") + num(h, 2);
     }
     updateLabels();
 
@@ -306,7 +317,7 @@
 
     playBtn.addEventListener("click", function () {
       running = !running;
-      playBtn.textContent = running ? "Pause" : "Run";
+      playBtn.textContent = running ? tr("Pause", "Pausar") : tr("Run", "Correr");
       sync();
     });
     resetBtn.addEventListener("click", function () {
@@ -333,7 +344,7 @@
     if (window.matchMedia &&
         window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
       running = false;
-      playBtn.textContent = "Run";
+      playBtn.textContent = tr("Run", "Correr");
     }
 
     // Burn in a few sweeps so the opening frame already shows domains, not

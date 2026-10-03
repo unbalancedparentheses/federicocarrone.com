@@ -3,6 +3,17 @@
 (function () {
   "use strict";
 
+  var ES = document.documentElement.lang === "es";
+  function tr(en, es) { return ES ? es : en; }
+  // Argentine number format in Spanish: "1.234,56"; English is untouched.
+  function num(x, d) {
+    var s = x.toFixed(d);
+    if (!ES) return s;
+    var p = s.split(".");
+    p[0] = p[0].replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+    return p.join(",");
+  }
+
   function poisson(lambda) {
     var L = Math.exp(-lambda), k = 0, p = 1;
     do { k++; p *= Math.random(); } while (p > L);
@@ -18,7 +29,7 @@
     canvas.height = 230;
     canvas.className = "hawkes-canvas";
     canvas.setAttribute("role", "img");
-    canvas.setAttribute("aria-label", "A timeline of events with a self-exciting intensity curve");
+    canvas.setAttribute("aria-label", tr("A timeline of events with a self-exciting intensity curve", "Una línea de tiempo de eventos con una curva de intensidad autoexcitada"));
     var ctx = canvas.getContext("2d");
 
     var controls = document.createElement("div");
@@ -41,7 +52,7 @@
     bar.className = "hawkes-bar";
     var spark = document.createElement("button");
     spark.type = "button";
-    spark.textContent = "New spark";
+    spark.textContent = tr("New spark", "Nueva chispa");
     var readout = document.createElement("span");
     readout.className = "hawkes-readout";
     bar.appendChild(spark);
@@ -85,9 +96,9 @@
     function render() {
       var n = parseFloat(slider.value);
       var avg = 1 / Math.max(0.001, 1 - n);
-      label.textContent = "branching ratio n = " + n.toFixed(2) +
-        "   average family size 1/(1-n) = " + avg.toFixed(1);
-      readout.textContent = "this spark produced " + family + " events";
+      label.textContent = tr("branching ratio n = ", "razón de ramificación n = ") + num(n, 2) +
+        tr("   average family size 1/(1-n) = ", "   tamaño medio de familia 1/(1-n) = ") + num(avg, 1);
+      readout.textContent = tr("this spark produced ", "esta chispa produjo ") + num(family, 0) + tr(" events", " eventos");
 
       ctx.clearRect(0, 0, canvas.width, canvas.height);
       ctx.fillStyle = "#f7f3ec";
@@ -128,7 +139,7 @@
 
       ctx.fillStyle = "rgba(51,51,51,.78)";
       ctx.font = "13px serif";
-      ctx.fillText("time", 498, 196);
+      ctx.fillText(tr("time", "tiempo"), 498, 196);
     }
 
     slider.addEventListener("input", render);

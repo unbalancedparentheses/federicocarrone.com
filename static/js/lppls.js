@@ -4,6 +4,17 @@
 (function () {
   "use strict";
 
+  var ES = document.documentElement.lang === "es";
+  function tr(en, es) { return ES ? es : en; }
+  // Argentine number format in Spanish: "1.234,56"; English is untouched.
+  function num(x, d) {
+    var s = x.toFixed(d);
+    if (!ES) return s;
+    var p = s.split(".");
+    p[0] = p[0].replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+    return p.join(",");
+  }
+
   function build(mount) {
     if (mount.dataset.mounted) return;
     mount.dataset.mounted = "1";
@@ -14,7 +25,7 @@
     canvas.className = "lppls-canvas";
     canvas.setAttribute("role", "img");
     canvas.setAttribute("aria-label",
-      "A faster-than-exponential bubble curve with a marked critical time");
+      tr("A faster-than-exponential bubble curve with a marked critical time", "Una curva de burbuja más rápida que exponencial con el tiempo crítico marcado"));
     var ctx = canvas.getContext("2d");
     var controls = document.createElement("div");
     controls.className = "lppls-controls";
@@ -52,10 +63,10 @@
       var m = parseFloat(feedback.input.value);
       var c = parseFloat(wobble.input.value);
       var tc = parseFloat(critical.input.value);
-      growth.label.textContent = "trend strength = " + g.toFixed(2);
-      feedback.label.textContent = "feedback exponent m = " + m.toFixed(2);
-      wobble.label.textContent = "log-periodic wobble = " + c.toFixed(2);
-      critical.label.textContent = "model critical time tc = " + tc.toFixed(2);
+      growth.label.textContent = tr("trend strength = ", "fuerza de la tendencia = ") + num(g, 2);
+      feedback.label.textContent = tr("feedback exponent m = ", "exponente de retroalimentación m = ") + num(m, 2);
+      wobble.label.textContent = tr("log-periodic wobble = ", "oscilación log-periódica = ") + num(c, 2);
+      critical.label.textContent = tr("model critical time tc = ", "tiempo crítico del modelo tc = ") + num(tc, 2);
 
       var pts = [];
       var minY = Infinity, maxY = -Infinity;
@@ -73,9 +84,9 @@
       var bLast = baseAt(pts[pts.length - 1].t);
       var bPrev = baseAt(pts[Math.max(0, pts.length - 8)].t);
       var accel = Math.max(0, (bLast - bPrev) / Math.max(0.001, bPrev));
-      readout.textContent = "time to model critical point = " +
-        Math.max(0, tc - pts[pts.length - 1].t).toFixed(2) +
-        "   local acceleration = " + (accel * 100).toFixed(1) + "%";
+      readout.textContent = tr("time to model critical point = ", "tiempo hasta el punto crítico del modelo = ") +
+        num(Math.max(0, tc - pts[pts.length - 1].t), 2) +
+        tr("   local acceleration = ", "   aceleración local = ") + num(accel * 100, 1) + "%";
 
       ctx.clearRect(0, 0, 560, 300);
       ctx.fillStyle = "#f7f3ec"; ctx.fillRect(0, 0, 560, 300);
@@ -97,9 +108,10 @@
       ctx.stroke();
       ctx.fillStyle = "rgba(51,51,51,.78)";
       ctx.font = "14px serif";
-      ctx.fillText("model hazard window", Math.max(ox + 4, Math.min(tx - 62, ox + w - 128)), oy - h + 18);
-      ctx.fillText("time", ox + w - 30, oy + 28);
-      ctx.save(); ctx.translate(20, 155); ctx.rotate(-Math.PI / 2); ctx.fillText("price", 0, 0); ctx.restore();
+      var hazard = tr("model hazard window", "ventana de riesgo del modelo");
+      ctx.fillText(hazard, Math.max(ox + 4, Math.min(tx - 62, ox + w - (ES ? ctx.measureText(hazard).width + 4 : 128))), oy - h + 18);
+      ctx.fillText(tr("time", "tiempo"), ox + w - 30, oy + 28);
+      ctx.save(); ctx.translate(20, 155); ctx.rotate(-Math.PI / 2); ctx.fillText(tr("price", "precio"), 0, 0); ctx.restore();
     }
 
     function requestRender() {

@@ -3,6 +3,17 @@
 (function () {
   "use strict";
 
+  var ES = document.documentElement.lang === "es";
+  function tr(en, es) { return ES ? es : en; }
+  // Argentine number format in Spanish: "1.234,56"; English is untouched.
+  function num(x, d) {
+    var s = x.toFixed(d);
+    if (!ES) return s;
+    var p = s.split(".");
+    p[0] = p[0].replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+    return p.join(",");
+  }
+
   function build(mount) {
     if (mount.dataset.mounted) return;
     mount.dataset.mounted = "1";
@@ -10,7 +21,7 @@
     canvas.width = 560; canvas.height = 300; canvas.className = "risk-feedback-canvas";
     canvas.setAttribute("role", "img");
     canvas.setAttribute("aria-label",
-      "A price, measured risk, and forced selling loop over time");
+      tr("A price, measured risk, and forced selling loop over time", "Un circuito de precio, riesgo medido y ventas forzadas a lo largo del tiempo"));
     var ctx = canvas.getContext("2d");
     var controls = document.createElement("div"); controls.className = "risk-feedback-controls";
     var readout = document.createElement("div");
@@ -33,9 +44,9 @@
       var lev = parseFloat(leverage.input.value);
       var mono = parseFloat(monoculture.input.value);
       var liq = parseFloat(liquidity.input.value);
-      leverage.label.textContent = "leverage / risk-limit pressure = " + lev.toFixed(2);
-      monoculture.label.textContent = "shared-rule monoculture = " + mono.toFixed(2);
-      liquidity.label.textContent = "market liquidity = " + liq.toFixed(2);
+      leverage.label.textContent = tr("leverage / risk-limit pressure = ", "apalancamiento / presión de los límites de riesgo = ") + num(lev, 2);
+      monoculture.label.textContent = tr("shared-rule monoculture = ", "monocultivo de una regla compartida = ") + num(mono, 2);
+      liquidity.label.textContent = tr("market liquidity = ", "liquidez del mercado = ") + num(liq, 2);
       var p = 1, risk = 0.1, selling = 0, out = [];
       for (var t = 0; t < 80; t++) {
         var shock = t === 10 ? 0.055 : 0;
@@ -58,9 +69,9 @@
         if (data[s].risk > maxRisk) maxRisk = data[s].risk;
         if (data[s].selling > maxSelling) maxSelling = data[s].selling;
       }
-      readout.textContent = "max drawdown = " + (Math.max(0, 1 - trough) * 100).toFixed(1) +
-        "%   max measured risk = " + maxRisk.toFixed(2) +
-        "   max forced selling = " + maxSelling.toFixed(2);
+      readout.textContent = tr("max drawdown = ", "caída máxima = ") + num(Math.max(0, 1 - trough) * 100, 1) +
+        tr("%   max measured risk = ", "%   riesgo medido máximo = ") + num(maxRisk, 2) +
+        tr("   max forced selling = ", "   ventas forzadas máximas = ") + num(maxSelling, 2);
       ctx.clearRect(0, 0, 560, 300); ctx.fillStyle = "#f7f3ec"; ctx.fillRect(0, 0, 560, 300);
       var ox = 54, oy = 246, w = 484, h = 196;
       ctx.strokeStyle = "rgba(112,101,89,.35)"; ctx.beginPath(); ctx.moveTo(ox, oy); ctx.lineTo(ox + w, oy); ctx.moveTo(ox, oy); ctx.lineTo(ox, oy - h); ctx.stroke();
@@ -83,13 +94,16 @@
       ctx.beginPath(); ctx.moveTo(shockX, oy); ctx.lineTo(shockX, oy - h); ctx.stroke();
       ctx.setLineDash([]);
       ctx.fillStyle = "rgba(51,51,51,.78)"; ctx.font = "14px serif";
-      ctx.fillStyle = "#2b6cb0"; ctx.fillText("price", ox, 22);
-      ctx.fillStyle = "#af2a2b"; ctx.fillText("risk", ox + 48, 22);
-      ctx.fillStyle = "#706559"; ctx.fillText("selling", ox + 84, 22);
+      var lgPrice = tr("price", "precio"), lgRisk = tr("risk", "riesgo");
+      var xRisk = ES ? ox + ctx.measureText(lgPrice).width + 12 : ox + 48;
+      var xSell = ES ? xRisk + ctx.measureText(lgRisk).width + 12 : ox + 84;
+      ctx.fillStyle = "#2b6cb0"; ctx.fillText(lgPrice, ox, 22);
+      ctx.fillStyle = "#af2a2b"; ctx.fillText(lgRisk, xRisk, 22);
+      ctx.fillStyle = "#706559"; ctx.fillText(tr("selling", "ventas"), xSell, 22);
       ctx.fillStyle = "rgba(51,51,51,.78)";
-      ctx.fillText("initial shock", shockX + 6, oy - h + 18);
-      ctx.fillText("time", ox + w - 30, oy + 28);
-      ctx.save(); ctx.translate(21, 160); ctx.rotate(-Math.PI / 2); ctx.fillText("normalized level", 0, 0); ctx.restore();
+      ctx.fillText(tr("initial shock", "shock inicial"), shockX + 6, oy - h + 18);
+      ctx.fillText(tr("time", "tiempo"), ox + w - 30, oy + 28);
+      ctx.save(); ctx.translate(21, 160); ctx.rotate(-Math.PI / 2); ctx.fillText(tr("normalized level", "nivel normalizado"), 0, 0); ctx.restore();
     }
     function requestRender() {
       dirty = true;

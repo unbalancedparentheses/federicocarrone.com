@@ -18,6 +18,9 @@ document.addEventListener('DOMContentLoaded', function() {
 
 // Timeline "Show all" button
 document.addEventListener('DOMContentLoaded', function() {
+  var ES = document.documentElement.lang === 'es';
+  function tr(en, es) { return ES ? es : en; }
+
   const showMoreBtn = document.querySelector('.timeline-show-more');
   if (showMoreBtn) {
     showMoreBtn.addEventListener('click', function() {
@@ -35,7 +38,7 @@ document.addEventListener('DOMContentLoaded', function() {
     newsletterForm.addEventListener('submit', function() {
       const button = this.querySelector('button');
       button.disabled = true;
-      button.textContent = 'Subscribing...';
+      button.textContent = tr('Subscribing...', 'Suscribiendo...');
     });
   }
 
@@ -58,7 +61,7 @@ document.addEventListener('DOMContentLoaded', function() {
     var backLink = document.createElement('a');
     backLink.href = '#' + backId;
     backLink.className = 'footnote-back';
-    backLink.setAttribute('aria-label', 'Back to text');
+    backLink.setAttribute('aria-label', tr('Back to text', 'Volver al texto'));
     backLink.textContent = '\u00A0\u21A9';
     var lastP = def.querySelector('p:last-of-type');
     if (lastP) {
@@ -73,15 +76,15 @@ document.addEventListener('DOMContentLoaded', function() {
     btn.addEventListener('click', function() {
       var url = this.getAttribute('data-url');
       navigator.clipboard.writeText(url).then(function() {
-        btn.textContent = 'Copied!';
+        btn.textContent = tr('Copied!', '¡Copiado!');
         btn.setAttribute('data-copied', '');
         setTimeout(function() {
-          btn.textContent = 'Copy link';
+          btn.textContent = tr('Copy link', 'Copiar enlace');
           btn.removeAttribute('data-copied');
         }, 2000);
       }).catch(function() {
-        btn.textContent = 'Failed';
-        setTimeout(function() { btn.textContent = 'Copy link'; }, 2000);
+        btn.textContent = tr('Failed', 'Falló');
+        setTimeout(function() { btn.textContent = tr('Copy link', 'Copiar enlace'); }, 2000);
       });
     });
   });

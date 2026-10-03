@@ -5,6 +5,17 @@
 (function () {
   "use strict";
 
+  var ES = document.documentElement.lang === "es";
+  function tr(en, es) { return ES ? es : en; }
+  // Argentine number format in Spanish: "1.234,56"; English is untouched.
+  function num(x, d) {
+    var s = x.toFixed(d);
+    if (!ES) return s;
+    var p = s.split(".");
+    p[0] = p[0].replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+    return p.join(",");
+  }
+
   function clamp(v, lo, hi) { return v < lo ? lo : v > hi ? hi : v; }
 
   function build(mount) {
@@ -23,14 +34,14 @@
     canvas.height = display;
     canvas.className = "sandpile-canvas";
     canvas.setAttribute("role", "img");
-    canvas.setAttribute("aria-label", "A sandpile grid with cells colored by grain height");
+    canvas.setAttribute("aria-label", tr("A sandpile grid with cells colored by grain height", "Una grilla de pila de arena con las celdas coloreadas según la altura de granos"));
 
     var hist = document.createElement("canvas");
     hist.width = histW;
     hist.height = histH;
     hist.className = "sandpile-hist";
     hist.setAttribute("role", "img");
-    hist.setAttribute("aria-label", "A log-log histogram of avalanche sizes");
+    hist.setAttribute("aria-label", tr("A log-log histogram of avalanche sizes", "Un histograma log-log de los tamaños de avalancha"));
 
     stage.appendChild(canvas);
     stage.appendChild(hist);
@@ -61,13 +72,13 @@
     bar.className = "sandpile-bar";
     var playBtn = document.createElement("button");
     playBtn.type = "button";
-    playBtn.textContent = "Pause";
+    playBtn.textContent = tr("Pause", "Pausar");
     var stepBtn = document.createElement("button");
     stepBtn.type = "button";
-    stepBtn.textContent = "Drop one";
+    stepBtn.textContent = tr("Drop one", "Tirá un grano");
     var resetBtn = document.createElement("button");
     resetBtn.type = "button";
-    resetBtn.textContent = "Reset";
+    resetBtn.textContent = tr("Reset", "Reiniciá");
     var readout = document.createElement("span");
     readout.className = "sandpile-readout";
     bar.appendChild(playBtn);
@@ -214,12 +225,13 @@
       hctx.fillStyle = "rgba(51, 51, 51, 0.78)";
       hctx.font = "12px serif";
       hctx.textAlign = "left";
-      hctx.fillText("avalanche sizes", padL, 15);
-      hctx.fillText("size", padL + plotW - 22, h - 9);
+      hctx.fillText(tr("avalanche sizes", "tamaños de avalancha"), padL, 15);
+      var sizeLabel = tr("size", "tamaño");
+      hctx.fillText(sizeLabel, padL + plotW - (ES ? hctx.measureText(sizeLabel).width : 22), h - 9);
       hctx.save();
       hctx.translate(11, padT + plotH / 2 + 22);
       hctx.rotate(-Math.PI / 2);
-      hctx.fillText("count", 0, 0);
+      hctx.fillText(tr("count", "cantidad"), 0, 0);
       hctx.restore();
     }
 
@@ -227,12 +239,12 @@
       renderPile();
       renderHistogram();
       var grainsPerFrame = parseInt(speed.value, 10) || 1;
-      var pace = grainsPerFrame <= 3 ? "slow" : grainsPerFrame <= 18 ? "steady" : "fast";
-      speedWrap.label.textContent = "drive speed = " + grainsPerFrame +
-        " grains/frame  (" + pace + ")";
-      readout.textContent = "drops = " + totalDrops +
-        " · last avalanche = " + lastAvalanche +
-        " · max = " + maxAvalanche;
+      var pace = grainsPerFrame <= 3 ? tr("slow", "lento") : grainsPerFrame <= 18 ? tr("steady", "parejo") : tr("fast", "rápido");
+      speedWrap.label.textContent = tr("drive speed = ", "velocidad de carga = ") + grainsPerFrame +
+        tr(" grains/frame  (", " granos/cuadro  (") + pace + ")";
+      readout.textContent = tr("drops = ", "granos tirados = ") + num(totalDrops, 0) +
+        tr(" · last avalanche = ", " · última avalancha = ") + num(lastAvalanche, 0) +
+        tr(" · max = ", " · máx. = ") + num(maxAvalanche, 0);
     }
 
     function loop() {
@@ -256,7 +268,7 @@
 
     playBtn.addEventListener("click", function () {
       running = !running;
-      playBtn.textContent = running ? "Pause" : "Run";
+      playBtn.textContent = running ? tr("Pause", "Pausar") : tr("Run", "Correr");
       sync();
     });
     stepBtn.addEventListener("click", function () {
@@ -280,7 +292,7 @@
     if (window.matchMedia &&
         window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
       running = false;
-      playBtn.textContent = "Run";
+      playBtn.textContent = tr("Run", "Correr");
     }
 
     reset();

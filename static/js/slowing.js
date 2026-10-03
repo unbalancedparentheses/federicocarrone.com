@@ -3,6 +3,17 @@
 (function () {
   "use strict";
 
+  var ES = document.documentElement.lang === "es";
+  function tr(en, es) { return ES ? es : en; }
+  // Argentine number format in Spanish: "1.234,56"; English is untouched.
+  function num(x, d) {
+    var s = x.toFixed(d);
+    if (!ES) return s;
+    var p = s.split(".");
+    p[0] = p[0].replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+    return p.join(",");
+  }
+
   function build(mount) {
     if (mount.dataset.mounted) return;
     mount.dataset.mounted = "1";
@@ -11,7 +22,7 @@
     canvas.height = 260;
     canvas.className = "slowing-canvas";
     canvas.setAttribute("role", "img");
-    canvas.setAttribute("aria-label", "A wandering time series with a flattening valley and variance and autocorrelation bars");
+    canvas.setAttribute("aria-label", tr("A wandering time series with a flattening valley and variance and autocorrelation bars", "Una serie temporal que deambula, con un valle que se aplana y barras de varianza y autocorrelación"));
     var ctx = canvas.getContext("2d");
     var controls = document.createElement("div");
     controls.className = "slowing-controls";
@@ -68,10 +79,10 @@
     function render() {
       var rho = parseFloat(slider.value);
       var st = stats(xs);
-      label.textContent = "valley flatness / recovery memory  ρ = " + rho.toFixed(2) +
-        "   variance = " + st.variance.toFixed(3);
-      readout.textContent = "autocorrelation = " + st.ac.toFixed(2) +
-        "   recovery speed = " + (1 - rho).toFixed(2);
+      label.textContent = tr("valley flatness / recovery memory  ρ = ", "planitud del valle / memoria de recuperación  ρ = ") + num(rho, 2) +
+        tr("   variance = ", "   varianza = ") + num(st.variance, 3);
+      readout.textContent = tr("autocorrelation = ", "autocorrelación = ") + num(st.ac, 2) +
+        tr("   recovery speed = ", "   velocidad de recuperación = ") + num(1 - rho, 2);
 
       ctx.clearRect(0, 0, 560, 260);
       ctx.fillStyle = "#f7f3ec";
@@ -120,8 +131,8 @@
         ctx.textAlign = "center";
         ctx.fillText(text, x + 30, 224);
       }
-      bar(365, st.variance, 0.08, "#2b6cb0", "variance");
-      bar(445, Math.max(0, st.ac), 1, "#af2a2b", "autocorr");
+      bar(365, st.variance, 0.08, "#2b6cb0", tr("variance", "varianza"));
+      bar(445, Math.max(0, st.ac), 1, "#af2a2b", tr("autocorr", "autocorr."));
       ctx.textAlign = "left";
     }
 

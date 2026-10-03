@@ -1,24 +1,27 @@
 document.addEventListener('DOMContentLoaded', function() {
+  var ES = document.documentElement.lang === 'es';
+  function tr(en, es) { return ES ? es : en; }
+
   document.querySelectorAll('pre').forEach(function(pre) {
     var button = document.createElement('button');
     button.className = 'copy-button';
-    button.textContent = 'Copy';
-    button.setAttribute('aria-label', 'Copy code to clipboard');
+    button.textContent = tr('Copy', 'Copiar');
+    button.setAttribute('aria-label', tr('Copy code to clipboard', 'Copiar el código al portapapeles'));
 
     function showSuccess() {
-      button.textContent = 'Copied!';
+      button.textContent = tr('Copied!', '¡Copiado!');
       button.classList.add('copied');
       setTimeout(function() {
-        button.textContent = 'Copy';
+        button.textContent = tr('Copy', 'Copiar');
         button.classList.remove('copied');
       }, 2000);
     }
 
     function showError() {
-      button.textContent = 'Failed';
+      button.textContent = tr('Failed', 'Falló');
       button.classList.add('error');
       setTimeout(function() {
-        button.textContent = 'Copy';
+        button.textContent = tr('Copy', 'Copiar');
         button.classList.remove('error');
       }, 2000);
     }

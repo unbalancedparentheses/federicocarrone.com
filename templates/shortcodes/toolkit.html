@@ -1,4 +1,4 @@
 <aside class="toolkit">
-  <p class="toolkit-label">{{ label | default(value="Toolkit") }}</p>
+  <p class="toolkit-label">{% if label %}{{ label }}{% elif lang == "es" %}Caja de herramientas{% else %}Toolkit{% endif %}</p>
   {{ body | markdown | safe }}
 </aside>
