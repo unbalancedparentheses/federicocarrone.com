@@ -1,0 +1,18 @@
++++
+title = "Juegos"
+template = "medium.html"
+description = "Recomendaciones de juegos de Federico Carrone"
+
+[extra]
+source_hash = "949d029426c7c750"
+data = "data/games.toml"
+rating_source = "Metacritic"
+group_headings = false
+single_heading = "Recomendados"
+backlog_url = "/es/games/backlog/"
+backlog_label = "Para jugar"
+backlog_blurb = "Todo lo que quiero jugar después está en su propia página."
+machine_translated = true
++++
+
+Juegos que recomiendo, y lo que quiero jugar después.

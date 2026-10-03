@@ -3,21 +3,27 @@
 {% extends "base.html" %}
 
 {% block title -%}
-  Music — federicocarrone.com
+  {% if lang == "es" %}{{ section.title }}{% else %}Music{% endif %} — federicocarrone.com
 {%- endblock title %}
 
 {% block long_title -%}
-  Music — federicocarrone.com
+  {% if lang == "es" %}{{ section.title }}{% else %}Music{% endif %} — federicocarrone.com
 {%- endblock long_title %}
 
 {% block body %}
 <article class="screens music">
   <header>
-    <h1>Music</h1>
+    <h1>{% if lang == "es" %}{{ section.title }}{% else %}Music{% endif %}</h1>
   </header>
 
   {% set rec = load_data(path = "data/music.toml") %}
   {% set backlog = load_data(path = "data/music-backlog.toml") %}
+
+  {% if section.extra.machine_translated %}
+    {%- set_global original_url = "" -%}
+    {%- for t in section.translations %}{% if t.lang == "en" %}{% set_global original_url = t.permalink %}{% endif %}{% endfor %}
+    <p class="mt-notice">Traducción automática del original en inglés, todavía sin revisar.{% if original_url %} <a href="{{ original_url | safe }}" hreflang="en" lang="en">Ver el original</a>.{% endif %}</p>
+  {% endif %}
 
   {% if section.content %}
     {{ section.content | safe }}
@@ -25,18 +31,18 @@
 
   {% if rec.sections %}
     <nav class="reading-nav">
-      <span class="reading-nav-label">On this page</span>
+      <span class="reading-nav-label">{% if lang == "es" %}En esta página{% else %}On this page{% endif %}</span>
       {% for group in rec.sections %}
-        <a href="#{{ group.title | slugify }}">{{ group.title }}</a>
+        <a href="#{{ group.title | slugify }}">{% if lang == "es" %}{% if group.title_es is defined %}{{ group.title_es }}{% else %}{{ group.title }}{% endif %}{% else %}{{ group.title }}{% endif %}</a>
       {% endfor %}
       {% if backlog.sections %}
-        <a href="#backlog">Want to Listen</a>
+        <a href="#backlog">{% if lang == "es" %}Para escuchar{% else %}Want to Listen{% endif %}</a>
       {% endif %}
     </nav>
 
     {% for group in rec.sections %}
       {%- set group_slug = group.title | slugify -%}
-      <h2 id="{{ group_slug }}">{{ group.title }}</h2>
+      <h2 id="{{ group_slug }}">{% if lang == "es" %}{% if group.title_es is defined %}{{ group.title_es }}{% else %}{{ group.title }}{% endif %}{% else %}{{ group.title }}{% endif %}</h2>
       <div class="screens-gallery">
         {% for item in group.items %}
           {%- set item_slug = item.title | slugify -%}
@@ -44,7 +50,8 @@
             item = item,
             rating_source = group.rating_source | default(value = "RYM"),
             id = "item-" ~ group_slug ~ "-" ~ item_slug,
-            aliases = []
+            aliases = [],
+            lang = lang
           ) }}
         {% endfor %}
       </div>
@@ -52,7 +59,7 @@
   {% endif %}
 
   {% if backlog.sections %}
-    <h2 id="backlog">Want to Listen</h2>
+    <h2 id="backlog">{% if lang == "es" %}Para escuchar{% else %}Want to Listen{% endif %}</h2>
     {% for group in backlog.sections %}
       {%- set group_slug = group.title | slugify -%}
       <div class="backlog-gallery">
@@ -62,7 +69,8 @@
             item = item,
             rating_source = group.rating_source | default(value = "RYM"),
             id = "item-" ~ group_slug ~ "-" ~ item_slug,
-            aliases = []
+            aliases = [],
+            lang = lang
           ) }}
         {% endfor %}
       </div>

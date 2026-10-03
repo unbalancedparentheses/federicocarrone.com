@@ -95,7 +95,7 @@ CommitLLM hace una apuesta distinta: auditoría interactiva, clave del verificad
 
 ## Trabajo pendiente
 
-Necesitamos más familias de modelos además de Qwen y Llama, un análisis más ajustado de la libertad adversarial después del corredor de atención, una procedencia de KV más fuerte y una [formalización en Lean](@/series/concrete/2026-03-12-proving-systems-code-in-lean/index.md) de las propiedades centrales del protocolo.
+Necesitamos más familias de modelos además de Qwen y Llama, un análisis más ajustado de la libertad adversarial después del corredor de atención, una procedencia de KV más fuerte y una [formalización en Lean](@/series/concrete/2026-03-12-proving-systems-code-in-lean/index.es.md) de las propiedades centrales del protocolo.
 
 La infraestructura de LLMs hizo una paz extraña con la imposibilidad de verificar. Un proveedor pone el nombre de un modelo en un dashboard y el cliente lo acepta porque no hay una alternativa práctica. No creo que ese equilibrio dure. Si la procedencia del modelo importa, la interfaz no debería ser un logo y una promesa. Debería ser un recibo y la posibilidad de auditarlo.
 

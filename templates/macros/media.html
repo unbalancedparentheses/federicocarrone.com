@@ -16,15 +16,25 @@
   The rating and alias markup is written out in both macros rather than
   factored into a third: `self::` does not resolve when these are called from
   inside another template's macro, which is exactly how medium.html uses them.
+
+  `lang` picks the Spanish fields (`description_es`, `label_es`, `alt_es`)
+  when they exist and falls back to the English ones. Anchor ids never depend
+  on the language: callers compute them from the English titles.
 #}
 
 {# A recommendation: poster, title, labelled rating, optional label and note. #}
-{% macro screens_item(item, rating_source, id, aliases) %}
+{% macro screens_item(item, rating_source, id, aliases, lang="en") %}
   <div class="screens-item" id="{{ id }}">
     {%- for alias in aliases %}
     <span id="{{ alias }}" aria-hidden="true"></span>
     {%- endfor %}
-    <a href="{{ item.url }}">{{ image::img(path = item.image, alt = item.alt, class = "", sizes = "(max-width: 600px) 45vw, 200px", widths = [200, 400], eager = false, style = "") }}</a>
+    {%- set alt = item.alt -%}
+    {%- if lang == "es" -%}
+      {%- if item.alt_es is defined -%}{%- set alt = item.alt_es -%}
+      {%- elif item.artist -%}{%- set alt = item.title ~ ", de " ~ item.artist -%}
+      {%- endif -%}
+    {%- endif %}
+    <a href="{{ item.url }}">{{ image::img(path = item.image, alt = alt, class = "", sizes = "(max-width: 600px) 45vw, 200px", widths = [200, 400], eager = false, style = "") }}</a>
     <a href="{{ item.url }}">{{ item.title }}{% if item.artist %} · {{ item.artist }}{% endif %}</a>
     {%- set mc = item.metacritic | default(value = "") -%}
     {%- if not mc and rating_source == "Metacritic" -%}{%- set mc = item.rating | default(value = "") -%}{%- endif -%}
@@ -39,18 +49,24 @@
       {%- endif %}
     </span>
     {%- endif %}
-    {% if item.label is defined %}<span class="screens-label">{{ item.label }}</span>{% endif %}
-    {% if item.description %}<p class="screens-description">{{ item.description }}</p>{% endif %}
+    {% if item.label is defined %}<span class="screens-label">{% if lang == "es" %}{% if item.label_es is defined %}{{ item.label_es }}{% else %}{{ item.label }}{% endif %}{% else %}{{ item.label }}{% endif %}</span>{% endif %}
+    {% if item.description %}<p class="screens-description">{% if lang == "es" %}{% if item.description_es is defined %}{{ item.description_es }}{% else %}{{ item.description }}{% endif %}{% else %}{{ item.description }}{% endif %}</p>{% endif %}
   </div>
 {% endmacro screens_item %}
 
 {# A queued item: same shape, plus the year, since nothing here is ranked yet. #}
-{% macro backlog_item(item, rating_source, id, aliases) %}
+{% macro backlog_item(item, rating_source, id, aliases, lang="en") %}
   <div class="backlog-item" id="{{ id }}">
     {%- for alias in aliases %}
     <span id="{{ alias }}" aria-hidden="true"></span>
     {%- endfor %}
-    <a href="{{ item.url }}">{{ image::img(path = item.image, alt = item.alt, class = "", sizes = "(max-width: 600px) 45vw, 200px", widths = [200, 400], eager = false, style = "") }}</a>
+    {%- set alt = item.alt -%}
+    {%- if lang == "es" -%}
+      {%- if item.alt_es is defined -%}{%- set alt = item.alt_es -%}
+      {%- elif item.artist -%}{%- set alt = item.title ~ ", de " ~ item.artist -%}
+      {%- endif -%}
+    {%- endif %}
+    <a href="{{ item.url }}">{{ image::img(path = item.image, alt = alt, class = "", sizes = "(max-width: 600px) 45vw, 200px", widths = [200, 400], eager = false, style = "") }}</a>
     <a href="{{ item.url }}">{{ item.title }}{% if item.artist %} · {{ item.artist }}{% endif %}</a>
     {%- set mc = item.metacritic | default(value = "") -%}
     {%- if not mc and rating_source == "Metacritic" -%}{%- set mc = item.rating | default(value = "") -%}{%- endif -%}
@@ -68,6 +84,6 @@
     {%- if item.year %}
     <span class="rating-year">{{ item.year }}</span>
     {%- endif %}
-    {% if item.description %}<p class="backlog-description">{{ item.description }}</p>{% endif %}
+    {% if item.description %}<p class="backlog-description">{% if lang == "es" %}{% if item.description_es is defined %}{{ item.description_es }}{% else %}{{ item.description }}{% endif %}{% else %}{{ item.description }}{% endif %}</p>{% endif %}
   </div>
 {% endmacro backlog_item %}

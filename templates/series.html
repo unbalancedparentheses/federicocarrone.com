@@ -15,17 +15,24 @@
     <header class="listing-head">
       <div>
         <h1>{{ section.title }}</h1>
+        {%- if lang == "es" %}
+        <p>Algunos argumentos necesitan más espacio del que da un
+        <a href="/es/articles/">ensayo</a>.
+        Estas series construyen una idea a lo largo de varios episodios, desde el marco
+        hasta la maquinaria y las consecuencias.</p>
+        {%- else %}
         <p>Some arguments need more room than a single
         <a href="{{ get_url(path = "@/articles/_index.md") }}">essay</a> gives them.
         These series build one idea across several episodes, from the frame to the
         machinery to the consequences.</p>
+        {%- endif %}
       </div>
     </header>
 
     <div class="home-section">
       <ul class="tile-grid tile-grid--large">
       {% for section_path in section.subsections | reverse %}
-        {{ series::tile(section = get_section(path = section_path)) }}
+        {{ series::tile(section = get_section(path = section_path), lang = lang) }}
       {% endfor %}
       </ul>
     </div>

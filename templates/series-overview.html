@@ -23,7 +23,7 @@
     "url": "{{ section.permalink | safe }}",
     "name": {{ section.title | json_encode | safe }},
     "description": {{ section.description | json_encode | safe }},
-    "inLanguage": "en",
+    "inLanguage": "{{ lang }}",
     "isPartOf": {
       "@id": "https://federicocarrone.com/#website"
     },
@@ -55,8 +55,10 @@
   }
   </script>
 
+  {%- set es = lang == "es" -%}
+  {%- if es %}{% set lp = "/es" %}{% else %}{% set lp = "" %}{% endif -%}
   <section typeof="CreativeWorkSeries" class="full-width content-grid">
-    {{ article::hero(item = section, eyebrow = "Series", eyebrow_url = "/series/", show_meta = false) }}
+    {{ article::hero(item = section, eyebrow = trans(key = "nav_series", lang = lang), eyebrow_url = lp ~ "/series/", show_meta = false, lang = lang) }}
 
     <div class="reading paper series-reading full-width">
       <div class="prose">
@@ -80,12 +82,26 @@
         {%- for page in listed_episodes -%}<span class="series-dot"></span>{%- endfor -%}
         {%- if not section.extra.complete -%}<span class="series-dot series-dot--open"></span>{%- endif -%}
       </span>
+      {%- if es %}
+      <span>{{ listed_episodes | length }} episodio{% if listed_episodes | length != 1 %}s{% endif %}</span>
+      <span>·</span>
+      <span>{{ series_reading_time }} min en total</span>
+      <span>·</span>
+      <span class="label">{% if section.extra.complete %}Completa{% else %}En curso{% endif %}</span>
+      {%- else %}
       <span>{{ listed_episodes | length }} episode{% if listed_episodes | length != 1 %}s{% endif %}</span>
       <span>·</span>
       <span>{{ series_reading_time }} min in total</span>
       <span>·</span>
       <span class="label">{% if section.extra.complete %}Complete{% else %}In progress{% endif %}</span>
+      {%- endif %}
     </div>
+
+    {%- if section.extra.machine_translated %}
+    {%- set original_url = "" %}
+    {%- for t in section.translations %}{% if t.lang == "en" %}{% set_global original_url = t.permalink %}{% endif %}{% endfor %}
+    <p class="mt-notice">Traducción automática del original en inglés, todavía sin revisar.{% if original_url %} <a href="{{ original_url | safe }}" hreflang="en" lang="en">Leer el original</a>.{% endif %}</p>
+    {%- endif %}
 
     {{ section.content | safe }}
 
@@ -93,19 +109,19 @@
     <div class="series-intro">
       {% if section.extra.core_problem %}
       <div class="series-intro-section">
-        <h3>The Problem</h3>
+        <h3>{% if es %}El problema{% else %}The Problem{% endif %}</h3>
         <p>{{ section.extra.core_problem }}</p>
       </div>
       {% endif %}
       {% if section.extra.existing_failures %}
       <div class="series-intro-section">
-        <h3>Why Existing Approaches Fail</h3>
+        <h3>{% if es %}Por qué fallan los enfoques existentes{% else %}Why Existing Approaches Fail{% endif %}</h3>
         <p>{{ section.extra.existing_failures }}</p>
       </div>
       {% endif %}
       {% if section.extra.our_approach %}
       <div class="series-intro-section">
-        <h3>Our Approach</h3>
+        <h3>{% if es %}Nuestro enfoque{% else %}Our Approach{% endif %}</h3>
         <p>{{ section.extra.our_approach }}</p>
       </div>
       {% endif %}
@@ -113,7 +129,7 @@
     {% endif %}
 
     {% if section.subsections | length > 0 %}
-    <h2>Reference</h2>
+    <h2>{% if es %}Referencia{% else %}Reference{% endif %}</h2>
 
     <div role="list">
     {% for sub_path in section.subsections %}
@@ -128,7 +144,7 @@
     </div>
     {% endif %}
 
-    <h2>Episodes</h2>
+    <h2>{% if es %}Episodios{% else %}Episodes{% endif %}</h2>
 
     <ol class="episode-list">
     {% for page in section.pages | reverse  %}
@@ -143,8 +159,8 @@
         <span></span>
         {% endif %}
         <div class="episode-body">
-          <h3><a href="{{ page.permalink | safe }}" property="url"><span class="visually-hidden">Episode {{ loop.index }}: </span><span property="name">{{ page.title | markdown(inline=true) | safe }}</span></a></h3>
-          <p class="episode-meta"><time datetime="{{ page.date }}" property="datePublished">{{ page.date | date(format = "%B %-d, %Y") }}</time>{% if page.reading_time %} · {{ page.reading_time }} min read{% endif %}</p>
+          <h3><a href="{{ page.permalink | safe }}" property="url"><span class="visually-hidden">{% if es %}Episodio{% else %}Episode{% endif %} {{ loop.index }}: </span><span property="name">{{ page.title | markdown(inline=true) | safe }}</span></a></h3>
+          <p class="episode-meta"><time datetime="{{ page.date }}" property="datePublished">{% if es %}{{ page.date | date(format = "%-d de %B de %Y", locale = "es_AR") }}{% else %}{{ page.date | date(format = "%B %-d, %Y") }}{% endif %}</time>{% if page.reading_time %} · {{ page.reading_time }} {{ trans(key = "min_read", lang = lang) }}{% endif %}</p>
           {% if page.description %}
           <div property="description">
           {{ page.description | markdown(inline = false) | safe }}
@@ -157,22 +173,22 @@
     </ol>
 
     {% if not section.extra.complete %}
-    <p class="series-status">This series is in progress. More episodes are coming.</p>
+    <p class="series-status">{% if es %}Esta serie está en curso. Vienen más episodios.{% else %}This series is in progress. More episodes are coming.{% endif %}</p>
     {% endif %}
 
       </div>
     </div>
 
     {# Cross-link other series #}
-    {% set all_series = get_section(path = "series/_index.md") %}
+    {% if es %}{% set all_series = get_section(path = "series/_index.es.md") %}{% else %}{% set all_series = get_section(path = "series/_index.md") %}{% endif %}
     {% if all_series.subsections | length > 1 %}
-    <nav aria-label="Other series" class="other-series">
-      <div class="section-head"><h2>Other series</h2><a href="/series/">All series</a></div>
+    <nav aria-label="{% if es %}Otras series{% else %}Other series{% endif %}" class="other-series">
+      <div class="section-head"><h2>{% if es %}Otras series{% else %}Other series{% endif %}</h2><a href="{{ lp }}/series/">{% if es %}Todas las series{% else %}All series{% endif %}</a></div>
       <ul class="tile-grid">
         {% for sub_path in all_series.subsections %}
           {% set other = get_section(path = sub_path) %}
           {% if other.title != section.title %}
-          {{ series::tile(section = other) }}
+          {{ series::tile(section = other, lang = lang) }}
           {% endif %}
         {% endfor %}
       </ul>

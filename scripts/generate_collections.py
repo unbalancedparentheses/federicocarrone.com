@@ -207,7 +207,7 @@ def get_flat_section(dirname: str) -> list:
         return []
     pages = []
     for f in sorted(section_dir.glob("*.md")):
-        if f.name.startswith("_"):
+        if f.name.startswith("_") or f.name.endswith(".es.md"):
             continue
         meta, body = parse_frontmatter(f.read_text())
         if meta.get("draft") or not meta.get("title"):

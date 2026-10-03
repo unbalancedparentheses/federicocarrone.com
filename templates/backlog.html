@@ -20,22 +20,28 @@
 
   <p class="backlog-back"><a href="{{ section.extra.back_url }}">&larr; {{ section.extra.back_label }}</a></p>
 
+  {% if section.extra.machine_translated %}
+    {%- set_global original_url = "" -%}
+    {%- for t in section.translations %}{% if t.lang == "en" %}{% set_global original_url = t.permalink %}{% endif %}{% endfor %}
+    <p class="mt-notice">Traducción automática del original en inglés, todavía sin revisar.{% if original_url %} <a href="{{ original_url | safe }}" hreflang="en" lang="en">Ver el original</a>.{% endif %}</p>
+  {% endif %}
+
   {% if section.content %}
     {{ section.content | safe }}
   {% endif %}
 
   {% if backlog.sections | length > 1 %}
   <nav class="reading-nav">
-    <span class="reading-nav-label">On this page</span>
+    <span class="reading-nav-label">{% if lang == "es" %}En esta página{% else %}On this page{% endif %}</span>
     {% for group in backlog.sections %}
-      <a href="#{{ group.title | slugify }}-backlog">{{ group.title }}</a>
+      <a href="#{{ group.title | slugify }}-backlog">{% if lang == "es" %}{% if group.title_es is defined %}{{ group.title_es }}{% else %}{{ group.title }}{% endif %}{% else %}{{ group.title }}{% endif %}</a>
     {% endfor %}
   </nav>
   {% endif %}
 
   {% for group in backlog.sections %}
     {%- set group_slug = group.title | slugify -%}
-    <h2 id="{{ group_slug }}-backlog">{{ group.title }}</h2>
+    <h2 id="{{ group_slug }}-backlog">{% if lang == "es" %}{% if group.title_es is defined %}{{ group.title_es }}{% else %}{{ group.title }}{% endif %}{% else %}{{ group.title }}{% endif %}</h2>
     <div class="backlog-gallery">
       {% for item in group.items %}
         {%- set item_slug = item.title | slugify -%}
@@ -43,7 +49,8 @@
           item = item,
           rating_source = group.rating_source | default(value = section.extra.rating_source | default(value = "IMDb")),
           id = "item-" ~ group_slug ~ "-" ~ item_slug,
-          aliases = []
+          aliases = [],
+          lang = lang
         ) }}
       {% endfor %}
     </div>

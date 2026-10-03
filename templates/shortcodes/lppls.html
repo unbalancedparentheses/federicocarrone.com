@@ -1,8 +1,8 @@
 <figure class="lppls-fig">
   <div class="lppls-sim">
-    <noscript>This interactive simulation needs JavaScript enabled.</noscript>
+    <noscript>{% if lang == "es" %}Esta simulación interactiva necesita JavaScript.{% else %}This interactive simulation needs JavaScript enabled.{% endif %}</noscript>
   </div>
-  <figcaption>Move the growth, feedback, wobble, and critical-time controls. The path bends upward faster than exponential growth, while the oscillations compress as the critical time approaches.</figcaption>
+  <figcaption>{% if lang == "es" %}Mové los controles de crecimiento, feedback, oscilación y tiempo crítico. La trayectoria se curva para arriba más rápido que un crecimiento exponencial, mientras las oscilaciones se comprimen a medida que se acerca el tiempo crítico.{% else %}Move the growth, feedback, wobble, and critical-time controls. The path bends upward faster than exponential growth, while the oscillations compress as the critical time approaches.{% endif %}</figcaption>
 </figure>
 <script defer src="{{ get_url(path='/js/lppls.js', cachebust=true) }}"></script>
 <style>
@@ -21,9 +21,9 @@
 {# Link to this simulation's standalone entry in Explore; suppressed on the
    Explore pages themselves, where it would point at the current section. #}
 {%- set current_path = page.path | default(value="") -%}
-{%- if not current_path is starting_with("/explore") -%}
+{%- if not current_path is starting_with("/explore") and not current_path is starting_with("/es/explore") -%}
 {%- set explore_map = load_data(path="data/explore-map.toml") -%}
 {%- for sim in explore_map.sim -%}
-{%- if sim.anchor == "lppls" %}<p class="explore-backlink"><a href="/explore/{{ sim.page }}/#{{ sim.anchor }}">Open this simulation in Explore &rarr;</a></p>{% endif -%}
+{%- if sim.anchor == "lppls" %}<p class="explore-backlink"><a href="{% if lang == "es" %}/es{% endif %}/explore/{{ sim.page }}/#{{ sim.anchor }}">{% if lang == "es" %}Abrí esta simulación en Explorar{% else %}Open this simulation in Explore{% endif %} &rarr;</a></p>{% endif -%}
 {%- endfor -%}
 {%- endif -%}

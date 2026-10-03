@@ -32,7 +32,7 @@
     "description": {{ item.description | json_encode | safe }},
     {%- endif %}
     "url": "{{ item.permalink | safe }}",
-    "inLanguage": "en",
+    "inLanguage": "{{ lang }}",
     "author": { "@id": "https://federicocarrone.com/about/#person" },
     "isPartOf": { "@id": "https://federicocarrone.com/#website" }
   }
@@ -41,7 +41,7 @@
   <article class="article" typeof="Article">
     <header class="page-hero full-width no-image">
       <div class="page-hero-body">
-        {%- if parent_path and parent_path != "_index.md" %}
+        {%- if parent_path and parent_path != "_index.md" and parent_path != "_index.es.md" %}
         {%- set parent = get_section(path = parent_path) %}
         <a class="eyebrow" href="{{ parent.permalink | safe }}">{{ parent.title }}</a>
         {%- endif %}
@@ -55,10 +55,15 @@
     <div class="reading paper">
       {% if item.toc and item.toc | length > 2 -%}
       <aside class="reading-rail">
-        {{ article::table_of_content(page = item) }}
+        {{ article::table_of_content(page = item, lang = lang) }}
       </aside>
       {%- endif %}
       <div class="prose">
+        {%- if item.extra.machine_translated %}
+        {%- set_global original_url = "" -%}
+        {%- for t in item.translations %}{% if t.lang == "en" %}{% set_global original_url = t.permalink %}{% endif %}{% endfor %}
+        <p class="mt-notice">Traducción automática del original en inglés, todavía sin revisar.{% if original_url %} <a href="{{ original_url | safe }}" hreflang="en" lang="en">Leer el original</a>.{% endif %}</p>
+        {%- endif %}
         {{ item.content | safe }}
       </div>
     </div>

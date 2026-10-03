@@ -1,7 +1,7 @@
 {% extends "base.html" %}
 
 {% block title -%}
-  {{ page.title }} | Explore | Federico Carrone
+  {{ page.title }} | {% if lang == "es" %}Explorar{% else %}Explore{% endif %} | Federico Carrone
 {%- endblock title %}
 
 {% block long_title -%}
@@ -14,7 +14,7 @@
 <article class="article explore-article">
   <header class="page-hero full-width no-image">
     <div class="page-hero-body">
-      <a class="eyebrow" href="/explore/">Explore</a>
+      <a class="eyebrow" href="{% if lang == "es" %}/es/explore/">Explorar{% else %}/explore/">Explore{% endif %}</a>
       <h1>{{ page.title }}</h1>
       {% if page.description %}<p class="page-hero-dek">{{ page.description }}</p>{% endif %}
     </div>
@@ -26,8 +26,8 @@
        scrolling past several canvases to find out. #}
     {% if page.extra.demos %}
     <aside class="reading-rail">
-      <nav class="toc" aria-label="Simulations on this page">
-        <h2>On this page</h2>
+      <nav class="toc" aria-label="{% if lang == "es" %}Simulaciones en esta página{% else %}Simulations on this page{% endif %}">
+        <h2>{% if lang == "es" %}En esta página{% else %}On this page{% endif %}</h2>
         <ul>
           {% for demo in page.extra.demos %}
           {% set parts = demo | split(pat="|") %}
@@ -39,6 +39,11 @@
     {% endif %}
 
     <div class="prose">
+      {%- if page.extra.machine_translated %}
+      {%- set_global original_url = "" -%}
+      {%- for t in page.translations %}{% if t.lang == "en" %}{% set_global original_url = t.permalink %}{% endif %}{% endfor %}
+      <p class="mt-notice">Traducción automática del original en inglés, todavía sin revisar.{% if original_url %} <a href="{{ original_url | safe }}" hreflang="en" lang="en">Leer el original</a>.{% endif %}</p>
+      {%- endif %}
       {{ page.content | safe }}
     </div>
   </div>

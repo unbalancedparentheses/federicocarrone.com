@@ -1,0 +1,17 @@
++++
+title = "Películas"
+template = "medium.html"
+description = "Recomendaciones de películas de Federico Carrone"
+
+[extra]
+source_hash = "afd62ad0a388354e"
+data = "data/movies.toml"
+rating_source = "IMDb"
+group_headings = true
+backlog_url = "/es/movies/backlog/"
+backlog_label = "Para ver"
+backlog_blurb = "Todo lo que quiero ver después está en su propia página."
+machine_translated = true
++++
+
+Películas que recomiendo, y lo que quiero ver después.

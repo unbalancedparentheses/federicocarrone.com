@@ -84,6 +84,12 @@ The site has a Spanish version under `/es/` (Zola's multilingual support). A pag
 
 Translated pages carry `machine_translated = true` in `[extra]`, which shows a "Traducción automática… todavía sin revisar" note linking to the original; remove the key once the author has reviewed the page. Drop `[taxonomies]` from Spanish pages (Spanish has no keyword pages). A cross-post whose official Spanish version lives elsewhere (e.g. on 421) gets `translation_url` in the English page's `[extra]` instead of a translation, so the ES/EN switch points there.
 
+**Every page has a Spanish version**: articles, series and their episodes, Library, talks, Explore, Data, search. A new English page needs its `.es.md` sibling in the same change. Templates branch on `lang` for interface text and link to `/es/...` in Spanish; macros take a `lang="en"` argument from their callers.
+
+**Library data is bilingual in place.** `data/*.toml` keeps one file per medium; every `description`, group-heading `title`, `category` and `label` has a `*_es` sibling on the next line (`description_es`, `title_es`, ...). Item titles are names of works and stay in the original. Templates show `x_es | default(value = x)` in Spanish but always compute anchor ids from the English field. `data/explore-map.toml` is generated: change its source, not the file.
+
+**The check.** `scripts/check_translations.py` runs in `make check` (so on every push). It fails on structural drift between a Spanish page and its original, em dashes, tú/vosotros forms, a missing `source_hash`, and any data field without its `*_es` sibling. It warns about every page without a Spanish version and every Spanish page whose original changed since translation (re-translate, then `make stamp-translations FILES=...`).
+
 ## Navbar Order
 
 Federico Carrone (brand, links home) — About — Articles — Series — Talks — Library — Explore — Data — Search

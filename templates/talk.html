@@ -23,7 +23,7 @@
   "embedUrl": "https://www.youtube-nocookie.com/embed/{{ page.extra.youtube_id }}",
   "contentUrl": "https://www.youtube.com/watch?v={{ page.extra.youtube_id }}",
   "url": "{{ page.permalink | safe }}",
-  "inLanguage": "en",
+  "inLanguage": "{{ lang }}",
   "isPartOf": {
     "@id": "https://federicocarrone.com/#website"
   },
@@ -44,11 +44,11 @@
 <article class="article talk">
   <header class="page-hero full-width no-image">
     <div class="page-hero-body">
-      <a class="eyebrow" href="/talks/">Talk</a>
+      <a class="eyebrow" href="{% if lang == "es" %}/es{% endif %}/talks/">{% if lang == "es" %}Charla{% else %}Talk{% endif %}</a>
       <h1>{{ page.title }}</h1>
       {% if page.description %}<p class="page-hero-dek">{{ page.description }}</p>{% endif %}
       <div class="page-hero-meta">
-        <time datetime="{{ page.date }}">{{ page.date | date(format = "%B %-d, %Y") }}</time>
+        <time datetime="{{ page.date }}">{% if lang == "es" %}{{ page.date | date(format = "%-d de %B de %Y", locale = "es_AR") }}{% else %}{{ page.date | date(format = "%B %-d, %Y") }}{% endif %}</time>
         {% if page.extra.event %}<span>{{ page.extra.event }}</span>{% endif %}
       </div>
     </div>
@@ -56,10 +56,15 @@
 
   <div class="reading paper">
     <div class="prose">
+      {%- if page.extra.machine_translated %}
+      {%- set_global original_url = "" -%}
+      {%- for t in page.translations %}{% if t.lang == "en" %}{% set_global original_url = t.permalink %}{% endif %}{% endfor %}
+      <p class="mt-notice">Traducción automática del original en inglés, todavía sin revisar.{% if original_url %} <a href="{{ original_url | safe }}" hreflang="en" lang="en">Ver el original</a>.{% endif %}</p>
+      {%- endif %}
       {{ page.content | safe }}
 
       <div class="end-matter">
-        <p><a href="/talks/">All talks</a></p>
+        <p>{% if lang == "es" %}<a href="/es/talks/">Todas las charlas</a>{% else %}<a href="/talks/">All talks</a>{% endif %}</p>
       </div>
     </div>
   </div>

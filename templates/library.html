@@ -2,20 +2,22 @@
 {% extends "base.html" %}
 
 {% block title -%}
-  Library — federicocarrone.com
+  {% if lang == "es" %}{{ section.title }}{% else %}Library{% endif %} — federicocarrone.com
 {%- endblock title %}
 
 {% block long_title -%}
-  Library — federicocarrone.com
+  {% if lang == "es" %}{{ section.title }}{% else %}Library{% endif %} — federicocarrone.com
 {%- endblock long_title %}
 
 {#
   One shelf per medium: a heading, how many picks it holds, the two buttons,
   and the first few covers. `square` switches to album-cover proportions.
   `backlog` is the second button's target; an empty string means the medium
-  has no separate backlog and the shelf keeps a single button.
+  has no separate backlog and the shelf keeps a single button. `lang` only
+  switches the fixed button and "more" labels; callers pass translated text
+  and /es/ hrefs for everything else.
 #}
-{% macro shelf(href, heading, blurb, data, square, backlog, backlog_label) %}
+{% macro shelf(href, heading, blurb, data, square, backlog, backlog_label, lang="en") %}
   {%- set collection = load_data(path = data) -%}
   {%- set_global total = 0 -%}
   {%- set_global covers = [] -%}
@@ -32,7 +34,7 @@
       <h2><a href="{{ href }}" style="color: inherit">{{ heading }}</a></h2>
       <p>{{ total }} {{ blurb }}</p>
       <div class="shelf-actions">
-        <a href="{{ href }}" class="shelf-button">Recommendations</a>
+        <a href="{{ href }}" class="shelf-button">{% if lang == "es" %}Recomendaciones{% else %}Recommendations{% endif %}</a>
         {%- if backlog %}
         <a href="{{ backlog }}" class="shelf-button">{{ backlog_label }}</a>
         {%- endif %}
@@ -40,11 +42,17 @@
     </div>
     <div class="shelf-covers{% if square %} is-square{% endif %}">
       {%- for item in covers %}
-      <a href="{{ href }}" title="{{ item.title }}">{{ image::img(path = item.image, alt = item.alt | default(value = item.title), class = "", sizes = "10rem", widths = [160, 320], eager = false, style = "") }}</a>
+      {%- set alt = item.alt | default(value = item.title) -%}
+      {%- if lang == "es" -%}
+        {%- if item.alt_es is defined -%}{%- set alt = item.alt_es -%}
+        {%- elif item.artist -%}{%- set alt = item.title ~ ", de " ~ item.artist -%}
+        {%- endif -%}
+      {%- endif %}
+      <a href="{{ href }}" title="{{ item.title }}">{{ image::img(path = item.image, alt = alt, class = "", sizes = "10rem", widths = [160, 320], eager = false, style = "") }}</a>
       {%- endfor %}
       {%- set shown = covers | length -%}
       {%- if total > shown %}
-      <a href="{{ href }}" class="shelf-more"><strong>+{{ total - shown }}</strong>more</a>
+      <a href="{{ href }}" class="shelf-more"><strong>+{{ total - shown }}</strong>{% if lang == "es" %}más{% else %}more{% endif %}</a>
       {%- endif %}
     </div>
   </section>
@@ -52,6 +60,24 @@
 
 {% block body %}
 <section class="library full-width content-grid">
+  {%- if lang == "es" %}
+  <header class="listing-head">
+    <h1>{{ section.title }}</h1>
+    <p>Lo que le pasaría a un amigo que me pregunta, y lo que sigue en cada lista. Los puntajes y las fuentes salen de los archivos de datos detrás de cada página.</p>
+  </header>
+
+  {{ self::shelf(href = "/es/anime/", heading = "Anime y animación", blurb = "recomendaciones, entre Canon y Vistos", data = "data/anime.toml", square = false, backlog = "/es/anime/backlog/", backlog_label = "Pendientes", lang = lang) }}
+  {{ self::shelf(href = "/es/movies/", heading = "Películas", blurb = "recomendaciones por género", data = "data/movies.toml", square = false, backlog = "/es/movies/backlog/", backlog_label = "Para ver", lang = lang) }}
+  {{ self::shelf(href = "/es/tv-series/", heading = "Series", blurb = "recomendaciones", data = "data/tv-series.toml", square = false, backlog = "/es/tv-series/backlog/", backlog_label = "Para ver", lang = lang) }}
+  {{ self::shelf(href = "/es/games/", heading = "Juegos", blurb = "recomendaciones, ordenadas por puntaje", data = "data/games.toml", square = false, backlog = "/es/games/backlog/", backlog_label = "Para jugar", lang = lang) }}
+  {{ self::shelf(href = "/es/reading/", heading = "Lecturas", blurb = "libros por tema", data = "data/reading.toml", square = false, backlog = "/es/reading/backlog/", backlog_label = "Para leer", lang = lang) }}
+  {{ self::shelf(href = "/es/music/", heading = "Música", blurb = "discos por género", data = "data/music.toml", square = true, backlog = "/es/music/#backlog", backlog_label = "Para escuchar", lang = lang) }}
+
+  <div class="shelf-links">
+    <a href="/es/listening/"><strong>YouTube y podcasts</strong><span>Charlas y podcasts a los que siempre vuelvo, por año.</span></a>
+    <a href="/es/sources/"><strong>Fuentes</strong><span>Blogs, newsletters y feeds que sigo.</span></a>
+  </div>
+  {%- else %}
   <header class="listing-head">
     <h1>Library</h1>
     <p>What I'd hand a friend who asked, and what is next in each queue. Ratings and sources come from the data files behind each page.</p>
@@ -68,5 +94,6 @@
     <a href="/listening/"><strong>YouTube &amp; Podcasts</strong><span>Talks and podcasts I keep returning to, by year.</span></a>
     <a href="/sources/"><strong>Sources</strong><span>Blogs, newsletters, and feeds I follow.</span></a>
   </div>
+  {%- endif %}
 </section>
 {% endblock body %}

@@ -12,10 +12,14 @@ Errors (exit 1):
   - an em dash
   - "tú" verb forms or "vosotros": the site's Spanish is Argentine (voseo)
   - no source_hash recorded (run with --stamp after translating)
+  - a Library data item with a `description` but no `description_es`
+    (likewise title_es on group headings, category_es, label_es)
 
 Warnings (exit 0):
   - the English page changed since it was translated (source_hash differs);
     re-translate, then run with --stamp
+  - any page or section (articles, series, Library, everything under
+    content/ except drafts) that has no Spanish version yet
 
 Usage:
   python3 scripts/check_translations.py            check everything
@@ -86,6 +90,44 @@ def stamp(paths):
         print(f"stamped {es.relative_to(ROOT)} ({h})")
 
 
+DATA = ROOT / "data"
+# Human-readable fields in data/*.toml and the Spanish sibling each one needs.
+# `title` only counts on group headings and at the top level: item titles are
+# names of works and stay in the original.
+DATA_FIELDS = ("description", "category", "label")
+
+
+def check_data():
+    errors = []
+    for path in sorted(DATA.glob("*.toml")):
+        rel = path.relative_to(ROOT)
+        try:
+            data = tomllib.loads(path.read_text(encoding="utf-8"))
+        except tomllib.TOMLDecodeError as exc:
+            errors.append(f"{rel}: does not parse: {exc}")
+            continue
+
+        def need(table, where, keys):
+            for key in keys:
+                if key in table and isinstance(table[key], str) and table[key].strip():
+                    es = table.get(key + "_es")
+                    if not es:
+                        errors.append(f"{rel}: {where} has {key} but no {key}_es")
+                    elif "—" in es:
+                        errors.append(f"{rel}: {where} {key}_es contains an em dash")
+                    elif TU_FORMS.search(es):
+                        errors.append(f"{rel}: {where} {key}_es is not Argentine Spanish (use voseo)")
+
+        need(data, "top level", ("title",) + DATA_FIELDS)
+        for i, group in enumerate(data.get("sections", [])):
+            need(group, f"section {group.get('title', i)!r}", ("title",) + DATA_FIELDS)
+            for item in group.get("items", []):
+                need(item, f"item {item.get('title', '?')!r}", DATA_FIELDS)
+        for item in data.get("sim", []):
+            need(item, f"sim {item.get('title', '?')!r}", DATA_FIELDS)
+    return errors
+
+
 def check():
     errors, warnings = [], []
     files = sorted(CONTENT.rglob("*.es.md"))
@@ -125,31 +167,36 @@ def check():
         if m:
             errors.append(f"{rel}: '{m.group(0)}' is not Argentine Spanish (use voseo)")
 
-        if es.name == "index.es.md":
-            recorded = es_x.get("source_hash")
-            if not recorded:
-                errors.append(f"{rel}: no source_hash; run scripts/check_translations.py --stamp {rel}")
-            elif recorded != body_hash(en):
-                warnings.append(f"{rel}: English original changed since translation; re-translate, then --stamp")
+        recorded = es_x.get("source_hash")
+        if not recorded:
+            errors.append(f"{rel}: no source_hash; run scripts/check_translations.py --stamp {rel}")
+        elif recorded != body_hash(en):
+            warnings.append(f"{rel}: English original changed since translation; re-translate, then --stamp")
 
     untranslated = [
-        p for p in sorted((CONTENT / "articles").glob("*/index.md"))
-        if not p.with_name("index.es.md").exists()
+        p for p in sorted(CONTENT.rglob("*.md"))
+        if not p.name.endswith(".es.md")
+        and "drafts" not in p.relative_to(CONTENT).parts
+        and not p.with_name(p.name.replace(".md", ".es.md")).exists()
         and "translation_url" not in p.read_text(encoding="utf-8")
     ]
+    for p in untranslated:
+        warnings.append(f"{p.relative_to(ROOT)}: no Spanish version")
+
+    errors += check_data()
 
     for w in warnings:
         print(f"warning: {w}")
     for e in errors:
         print(f"error: {e}")
-    print(f"{len(files)} Spanish files checked; {len(untranslated)} articles without a Spanish version")
+    print(f"{len(files)} Spanish files checked; {len(untranslated)} pages without a Spanish version")
     return 1 if errors else 0
 
 
 if __name__ == "__main__":
     args = sys.argv[1:]
     if args and args[0] == "--stamp":
-        targets = [pathlib.Path(a).resolve() for a in args[1:]] or sorted(CONTENT.rglob("index.es.md"))
+        targets = [pathlib.Path(a).resolve() for a in args[1:]] or sorted(CONTENT.rglob("*.es.md"))
         stamp(targets)
         sys.exit(0)
     sys.exit(check())

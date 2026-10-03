@@ -1,0 +1,14 @@
++++
+title = "Series pendientes"
+description = "Series que quiero ver después"
+template = "backlog.html"
+[extra]
+source_hash = "b23d10bd142af0e8"
+data_file = "data/tv-series-backlog.toml"
+rating_source = "IMDb"
+back_url = "/es/tv-series/"
+back_label = "Volver a las recomendaciones de series"
+machine_translated = true
++++
+
+Lo que quiero ver después, todavía sin orden.

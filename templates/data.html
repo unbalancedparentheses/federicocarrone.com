@@ -1,18 +1,23 @@
 {% extends "base.html" %}
 
 {% block title -%}
-  Data | Federico Carrone
+  {% if lang == "es" %}Datos{% else %}Data{% endif %} | Federico Carrone
 {%- endblock title %}
 
 {% block long_title -%}
-  Data
+  {% if lang == "es" %}Datos{% else %}Data{% endif %}
 {%- endblock long_title %}
 
 {% block body %}
 <section class="full-width content-grid">
   <header class="listing-head">
     <div>
-      <h1>Data</h1>
+      <h1>{% if lang == "es" %}Datos{% else %}Data{% endif %}</h1>
+      {%- if section.extra.machine_translated %}
+      {%- set_global original_url = "" -%}
+      {%- for t in section.translations %}{% if t.lang == "en" %}{% set_global original_url = t.permalink %}{% endif %}{% endfor %}
+      <p class="mt-notice">Traducción automática del original en inglés, todavía sin revisar.{% if original_url %} <a href="{{ original_url | safe }}" hreflang="en" lang="en">Ver el original</a>.{% endif %}</p>
+      {%- endif %}
       <div class="listing-intro">{{ section.content | safe }}</div>
     </div>
   </header>
@@ -22,7 +27,7 @@
     <div class="shelf-info">
       <h2><a href="{{ page.permalink | safe }}">{{ page.title }}</a></h2>
       {% if page.extra.snapshot %}<p>Snapshot <code>{{ page.extra.snapshot }}</code>, {{ page.extra.snapshot_date }}</p>{% endif %}
-      <div class="shelf-actions"><a class="shelf-button" href="{{ page.permalink | safe }}">Open dataset</a></div>
+      <div class="shelf-actions"><a class="shelf-button" href="{{ page.permalink | safe }}">{% if lang == "es" %}Abrir el dataset{% else %}Open dataset{% endif %}</a></div>
     </div>
     <div class="explore-shelf-body">
       {% if page.description %}<p class="explore-group-blurb">{{ page.description }}</p>{% endif %}

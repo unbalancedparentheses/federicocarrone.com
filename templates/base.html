@@ -257,17 +257,17 @@
   {%- set cp = current_path -%}
   {%- if lang == "es" %}{% set cp = current_path | replace(from = "/es/", to = "/") %}{% endif %}
   <a class="site-brand" href="{{ lp }}/">Federico Carrone</a>
-  <nav id="menu" aria-label="Main navigation">
-    <button id="menu-toggle" class="menu-toggle" aria-label="Toggle menu" aria-expanded="false">&#9776;</button>
+  <nav id="menu" aria-label="{% if lang == "es" %}Navegación principal{% else %}Main navigation{% endif %}">
+    <button id="menu-toggle" class="menu-toggle" aria-label="{% if lang == "es" %}Abrir menú{% else %}Toggle menu{% endif %}" aria-expanded="false">&#9776;</button>
     <ul>
       <li><a href="{{ lp }}/about/"{% if cp is starting_with("/about") %} aria-current="page"{% endif %}>{{ trans(key = "nav_about", lang = lang) }}</a></li>
       <li><a href="{{ lp }}/articles/"{% if cp is starting_with("/articles") %} aria-current="page"{% endif %}>{{ trans(key = "nav_articles", lang = lang) }}</a></li>
-      <li><a href="/series/"{% if cp is starting_with("/series") %} aria-current="page"{% endif %}>{{ trans(key = "nav_series", lang = lang) }}</a></li>
-      <li><a href="/talks/"{% if cp is starting_with("/talks") %} aria-current="page"{% endif %}>{{ trans(key = "nav_talks", lang = lang) }}</a></li>
-      <li><a href="/library/"{% if cp is starting_with("/library") or cp is starting_with("/anime") or cp is starting_with("/movies") or cp is starting_with("/tv-series") or cp is starting_with("/games") or cp is starting_with("/music") or cp is starting_with("/listening") or cp is starting_with("/reading") or cp is starting_with("/sources") %} aria-current="page"{% endif %}>{{ trans(key = "nav_library", lang = lang) }}</a></li>
-      <li><a href="/explore/"{% if cp is starting_with("/explore") %} aria-current="page"{% endif %}>{{ trans(key = "nav_explore", lang = lang) }}</a></li>
-      <li><a href="/data/"{% if cp is starting_with("/data") %} aria-current="page"{% endif %}>{{ trans(key = "nav_data", lang = lang) }}</a></li>
-      <li><a href="/search/"{% if cp is starting_with("/search") %} aria-current="page"{% endif %}>{{ trans(key = "nav_search", lang = lang) }}</a></li>
+      <li><a href="{{ lp }}/series/"{% if cp is starting_with("/series") %} aria-current="page"{% endif %}>{{ trans(key = "nav_series", lang = lang) }}</a></li>
+      <li><a href="{{ lp }}/talks/"{% if cp is starting_with("/talks") %} aria-current="page"{% endif %}>{{ trans(key = "nav_talks", lang = lang) }}</a></li>
+      <li><a href="{{ lp }}/library/"{% if cp is starting_with("/library") or cp is starting_with("/anime") or cp is starting_with("/movies") or cp is starting_with("/tv-series") or cp is starting_with("/games") or cp is starting_with("/music") or cp is starting_with("/listening") or cp is starting_with("/reading") or cp is starting_with("/sources") %} aria-current="page"{% endif %}>{{ trans(key = "nav_library", lang = lang) }}</a></li>
+      <li><a href="{{ lp }}/explore/"{% if cp is starting_with("/explore") %} aria-current="page"{% endif %}>{{ trans(key = "nav_explore", lang = lang) }}</a></li>
+      <li><a href="{{ lp }}/data/"{% if cp is starting_with("/data") %} aria-current="page"{% endif %}>{{ trans(key = "nav_data", lang = lang) }}</a></li>
+      <li><a href="{{ lp }}/search/"{% if cp is starting_with("/search") %} aria-current="page"{% endif %}>{{ trans(key = "nav_search", lang = lang) }}</a></li>
       {%- if alt_url %}
       <li class="lang-switch"><a href="{{ alt_url | safe }}" hreflang="{% if lang == "es" %}en{% else %}es{% endif %}" lang="{% if lang == "es" %}en{% else %}es{% endif %}" title="{{ trans(key = "switch_label", lang = lang) }}">{{ trans(key = "switch_short", lang = lang) }}</a></li>
       {%- endif %}
@@ -285,16 +285,16 @@
   <div class="footer">
     <div class="footer-brand">
       <a class="site-brand" href="{{ lp }}/">Federico Carrone</a>
-      <p>Buenos Aires. Writing on what compounds over time.</p>
+      <p>{% if lang == "es" %}Buenos Aires. Escribo sobre lo que se compone con el tiempo.{% else %}Buenos Aires. Writing on what compounds over time.{% endif %}</p>
     </div>
     <div>
       <h2>{{ trans(key = "footer_contact", lang = lang) }}</h2>
 
       <ul>
         <li><a href="mailto:mail@fcarrone.com" title="Email">mail@fcarrone.com</a></li>
-        <li><a href="https://x.com/federicocarrone" title="Say hi on X" rel="me">X</a></li>
-        <li><a href="https://github.com/unbalancedparentheses" title="Say hi on Github">Github</a></li>
-        <li><a href="https://www.linkedin.com/in/federicocarrone/" title="Connect on LinkedIn" rel="me">LinkedIn</a></li>
+        <li><a href="https://x.com/federicocarrone" title="{% if lang == "es" %}Saludame en X{% else %}Say hi on X{% endif %}" rel="me">X</a></li>
+        <li><a href="https://github.com/unbalancedparentheses" title="{% if lang == "es" %}Saludame en GitHub{% else %}Say hi on Github{% endif %}">Github</a></li>
+        <li><a href="https://www.linkedin.com/in/federicocarrone/" title="{% if lang == "es" %}Conectemos en LinkedIn{% else %}Connect on LinkedIn{% endif %}" rel="me">LinkedIn</a></li>
       </ul>
     </div>
     <div>
@@ -310,7 +310,7 @@
       <h2>{{ trans(key = "footer_browse", lang = lang) }}</h2>
 
       <ul>
-        <li><a href="/keywords/">Topics</a></li>
+        <li><a href="/keywords/"{% if lang == "es" %} hreflang="en"{% endif %}>{% if lang == "es" %}Temas{% else %}Topics{% endif %}</a></li>
         <li><a href="{{ get_url(path = "rss.xml", trailing_slash = false) }}">RSS</a></li>
         <li><a href="{{ get_url(path = "atom.xml", trailing_slash = false) }}">Atom</a></li>
       </ul>

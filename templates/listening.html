@@ -2,35 +2,42 @@
 {% extends "base.html" %}
 
 {% block title -%}
-  YouTube & Podcasts — federicocarrone.com
+  {% if lang == "es" %}{{ section.title }}{% else %}YouTube & Podcasts{% endif %} — federicocarrone.com
 {%- endblock title %}
 
 {% block long_title -%}
-  YouTube & Podcasts — federicocarrone.com
+  {% if lang == "es" %}{{ section.title }}{% else %}YouTube & Podcasts{% endif %} — federicocarrone.com
 {%- endblock long_title %}
 
 {% block body %}
 <article class="listening">
   <header>
-    <h1>YouTube & Podcasts</h1>
+    <h1>{% if lang == "es" %}{{ section.title }}{% else %}YouTube & Podcasts{% endif %}</h1>
   </header>
 
   {% set data = load_data(path = "data/listening.toml") %}
+
+  {% if section.extra.machine_translated %}
+    {%- set_global original_url = "" -%}
+    {%- for t in section.translations %}{% if t.lang == "en" %}{% set_global original_url = t.permalink %}{% endif %}{% endfor %}
+    <p class="mt-notice">Traducción automática del original en inglés, todavía sin revisar.{% if original_url %} <a href="{{ original_url | safe }}" hreflang="en" lang="en">Ver el original</a>.{% endif %}</p>
+  {% endif %}
 
   {% if section.content %}
     {{ section.content | safe }}
   {% endif %}
 
   {% for group in data.sections %}
-    <h2 id="{{ group.title | slugify }}">{{ group.title }}</h2>
+    <h2 id="{{ group.title | slugify }}">{% if lang == "es" %}{% if group.title_es is defined %}{{ group.title_es }}{% else %}{{ group.title }}{% endif %}{% else %}{{ group.title }}{% endif %}</h2>
     <div class="listening-gallery">
       {% for item in group.items %}
         <div class="listening-item" id="item-{{ group.title | slugify }}-{{ item.title | slugify }}">
-          <a href="{{ item.url }}">{{ image::img(path = item.image, alt = item.alt, class = "", sizes = "(max-width: 600px) 100vw, 300px", widths = [300, 600], eager = false, style = "") }}</a>
+          {%- set alt = item.alt -%}{%- if lang == "es" and item.alt_es is defined -%}{%- set alt = item.alt_es -%}{%- endif %}
+          <a href="{{ item.url }}">{{ image::img(path = item.image, alt = alt, class = "", sizes = "(max-width: 600px) 100vw, 300px", widths = [300, 600], eager = false, style = "") }}</a>
           <div class="content">
             <a class="title" href="{{ item.url }}">{{ item.title }}</a>
-            <span class="date">{{ item.date }}</span>
-            {% if item.description %}<p class="listening-description">{{ item.description }}</p>{% endif %}
+            <span class="date">{% if lang == "es" %}{{ item.date | replace(from = "Jan", to = "ene") | replace(from = "Feb", to = "feb") | replace(from = "Mar", to = "mar") | replace(from = "Apr", to = "abr") | replace(from = "May", to = "may") | replace(from = "Jun", to = "jun") | replace(from = "Jul", to = "jul") | replace(from = "Aug", to = "ago") | replace(from = "Sep", to = "sept") | replace(from = "Oct", to = "oct") | replace(from = "Nov", to = "nov") | replace(from = "Dec", to = "dic") }}{% else %}{{ item.date }}{% endif %}</span>
+            {% if item.description %}<p class="listening-description">{% if lang == "es" %}{% if item.description_es is defined %}{{ item.description_es }}{% else %}{{ item.description }}{% endif %}{% else %}{{ item.description }}{% endif %}</p>{% endif %}
           </div>
         </div>
       {% endfor %}

@@ -1,8 +1,8 @@
 <figure class="inelastic-fig">
   <div class="inelastic-sim">
-    <noscript>This interactive simulation needs JavaScript enabled.</noscript>
+    <noscript>{% if lang == "es" %}Esta simulación interactiva necesita JavaScript.{% else %}This interactive simulation needs JavaScript enabled.{% endif %}</noscript>
   </div>
-  <figcaption>Change the flow and the market's elasticity. The same flow barely moves a deep market and moves an inelastic market by a multiple. The gray line is the old deep-market intuition; the steep blue line is the inelastic estimate; the red gap is the extra move the multiplier adds.</figcaption>
+  <figcaption>{% if lang == "es" %}Cambiá el flujo y la elasticidad del mercado. El mismo flujo apenas mueve un mercado profundo y mueve un mercado inelástico varias veces más. La línea gris es la vieja intuición del mercado profundo; la línea azul empinada es la estimación inelástica; la brecha roja es el movimiento extra que suma el multiplicador.{% else %}Change the flow and the market's elasticity. The same flow barely moves a deep market and moves an inelastic market by a multiple. The gray line is the old deep-market intuition; the steep blue line is the inelastic estimate; the red gap is the extra move the multiplier adds.{% endif %}</figcaption>
 </figure>
 <script defer src="{{ get_url(path='/js/inelastic.js', cachebust=true) }}"></script>
 <style>
@@ -20,9 +20,9 @@
 {# Link to this simulation's standalone entry in Explore; suppressed on the
    Explore pages themselves, where it would point at the current section. #}
 {%- set current_path = page.path | default(value="") -%}
-{%- if not current_path is starting_with("/explore") -%}
+{%- if not current_path is starting_with("/explore") and not current_path is starting_with("/es/explore") -%}
 {%- set explore_map = load_data(path="data/explore-map.toml") -%}
 {%- for sim in explore_map.sim -%}
-{%- if sim.anchor == "inelastic" %}<p class="explore-backlink"><a href="/explore/{{ sim.page }}/#{{ sim.anchor }}">Open this simulation in Explore &rarr;</a></p>{% endif -%}
+{%- if sim.anchor == "inelastic" %}<p class="explore-backlink"><a href="{% if lang == "es" %}/es{% endif %}/explore/{{ sim.page }}/#{{ sim.anchor }}">{% if lang == "es" %}Abrí esta simulación en Explorar{% else %}Open this simulation in Explore{% endif %} &rarr;</a></p>{% endif -%}
 {%- endfor -%}
 {%- endif -%}

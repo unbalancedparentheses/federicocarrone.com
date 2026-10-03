@@ -51,14 +51,15 @@
 {# Collect articles and series episodes. Talks live on /talks. #}
 {% set_global all_items = [] -%}
 
-{% set articles_section = get_section(path = "articles/_index.md") -%}
+{%- if lang == "es" %}{% set lp = "/es" %}{% set ext = ".es.md" %}{% else %}{% set lp = "" %}{% set ext = ".md" %}{% endif -%}
+{% set articles_section = get_section(path = "articles/_index" ~ ext) -%}
 {% for page in articles_section.pages -%}
   {% if not page.extra.unlisted -%}
   {% set_global all_items = all_items | concat(with=[page]) -%}
   {% endif -%}
 {% endfor -%}
 
-{% set series_section = get_section(path = "series/_index.md") -%}
+{% set series_section = get_section(path = "series/_index" ~ ext) -%}
 {% for section_path in series_section.subsections -%}
   {% set subsection = get_section(path = section_path) -%}
   {% for page in subsection.pages -%}
@@ -69,13 +70,7 @@
 {% endfor -%}
 
 {% set sorted_items = all_items | sort(attribute = "date") | reverse -%}
-{#- Spanish shows only what has been translated: the articles. -#}
-{%- if lang == "es" -%}
-  {%- set es_articles = get_section(path = "articles/_index.es.md") -%}
-  {%- set latest_items = es_articles.pages -%}
-{%- else -%}
-  {%- set latest_items = sorted_items -%}
-{%- endif %}
+{%- set latest_items = sorted_items %}
 
 <section class="home-section" aria-labelledby="latest-heading">
   <div class="section-head"><h2 id="latest-heading">{% if lang == "es" %}Últimos{% else %}Latest{% endif %}</h2><a href="{% if lang == "es" %}/es/articles/{% else %}/articles/{% endif %}">{% if lang == "es" %}Todos los artículos{% else %}All articles{% endif %}</a></div>
@@ -85,7 +80,7 @@
     {% set item_label = trans(key = "essay", lang = lang) -%}
   {% else -%}
     {% set series_sec = get_section(path = page.ancestors | last) -%}
-    {% set item_label = "Series · " ~ series_sec.title -%}
+    {% set item_label = trans(key = "nav_series", lang = lang) ~ " · " ~ series_sec.title -%}
   {% endif -%}
   {%- set focal = page.extra.header_image_position | default(value = "center") %}
   <a class="lead-story" href="{{ page.permalink | safe }}">
@@ -127,27 +122,35 @@
   </ul>
 </section>
 
-{%- if lang != "es" %}
+{#- Each pick is [path, English note, Spanish note]; the title comes from the page in the current language. -#}
 <section class="home-section" aria-labelledby="start-heading">
-  <div class="section-head"><h2 id="start-heading">Start here</h2></div>
+  <div class="section-head"><h2 id="start-heading">{% if lang == "es" %}Para empezar{% else %}Start here{% endif %}</h2></div>
   <ol class="start-list">
-    <li><a href="/series/les-circuits-longs/notes-on-culture-infrastructure-time-and-ergodicity/">Notes on permanence, time, and ergodicity</a> <span class="picks-note">The philosophical foundation behind everything else.</span></li>
-    <li><a href="/series/ethereum/the-missing-institution-of-the-internet/">The missing institution of the Internet</a> <span class="picks-note">Why Ethereum matters as infrastructure, not speculation.</span></li>
-    <li><a href="/series/leptokurtic/the-tail-hedge-debate-spitznagel-is-right/">The Tail Hedge Debate</a> <span class="picks-note">The practical portfolio case for convexity.</span></li>
-    <li><a href="/series/leptokurtic/at-the-core-of-finance-lies-geometry-in-the-end-its-all-jensens-inequality/">At the Core of Finance Lies Geometry</a> <span class="picks-note">Compounding, Kelly, Jensen, and survival.</span></li>
-    <li><a href="/series/les-circuits-longs/the-death-of-the-inner-self/">The Death of the Inner Self</a> <span class="picks-note">On consciousness, identity, and what technology dissolves.</span></li>
-    <li><a href="/series/les-circuits-longs/friction-as-luxury/">Friction as Luxury</a> <span class="picks-note">Why scarcity and difficulty create value.</span></li>
-    <li><a href="/articles/health-guide/">Fede's Guide to a Healthier Life</a> <span class="picks-note">An ordered, evidence-based health guide for nerds.</span></li>
+  {%- for pick in [
+    "series/les-circuits-longs/2025-12-15-notes-on-culture-infrastructure-time-and-ergodicity/index", "The philosophical foundation behind everything else.", "La base filosófica de todo lo demás.",
+    "series/ethereum/2025-12-02-the-missing-institution-of-the-internet/index", "Why Ethereum matters as infrastructure, not speculation.", "Por qué Ethereum importa como infraestructura y no como especulación.",
+    "series/leptokurtic/2026-02-26-the-tail-hedge-debate-spitznagel-is-right/index", "The practical portfolio case for convexity.", "El argumento práctico de cartera a favor de la convexidad.",
+    "series/leptokurtic/2026-03-01-at-the-core-of-finance-lies-geometry-in-the-end-its-all-jensens-inequality/index", "Compounding, Kelly, Jensen, and survival.", "Interés compuesto, Kelly, Jensen y supervivencia.",
+    "series/les-circuits-longs/2025-12-23-the-death-of-the-inner-self/index", "On consciousness, identity, and what technology dissolves.", "Sobre la conciencia, la identidad y lo que la tecnología disuelve.",
+    "series/les-circuits-longs/2026-02-05-friction-as-luxury/index", "Why scarcity and difficulty create value.", "Por qué la escasez y la dificultad crean valor.",
+    "articles/2026-03-13-health-guide/index", "An ordered, evidence-based health guide for nerds.", "Una guía de salud ordenada y basada en evidencia, para nerds."
+  ] %}
+    {%- if loop.index0 % 3 == 0 %}
+    {%- set pick_page = get_page(path = pick ~ ext) %}
+    <li><a href="{{ pick_page.permalink | safe }}">{{ pick_page.title | markdown(inline = true) | striptags | safe }}</a>
+    {%- endif %}
+    {%- if loop.index0 % 3 == 1 and lang != "es" %} <span class="picks-note">{{ pick }}</span></li>{% endif %}
+    {%- if loop.index0 % 3 == 2 and lang == "es" %} <span class="picks-note">{{ pick }}</span></li>{% endif %}
+  {%- endfor %}
   </ol>
 </section>
-{%- endif %}
 
 <section class="home-section" aria-labelledby="explore-heading">
-  <div class="section-head"><h2 id="explore-heading">{% if lang == "es" %}Explorar{% else %}Explore{% endif %}</h2><a href="/explore/">{% if lang == "es" %}Todas las simulaciones{% else %}All simulations{% endif %}</a></div>
+  <div class="section-head"><h2 id="explore-heading">{% if lang == "es" %}Explorar{% else %}Explore{% endif %}</h2><a href="{{ lp }}/explore/">{% if lang == "es" %}Todas las simulaciones{% else %}All simulations{% endif %}</a></div>
   <ul class="explore-band">
-    <li><a href="/explore/feedback-and-cascades/#sandpile"><strong>{% if lang == "es" %}Tirá granos sobre una pila de arena{% else %}Drop grains on a sandpile{% endif %}</strong><span>{% if lang == "es" %}Mirá cómo un sistema se lleva solo al borde del colapso.{% else %}Watch a system tune itself to the edge of collapse.{% endif %}</span></a></li>
-    <li><a href="/explore/"><strong>{% if lang == "es" %}Cambiá los supuestos de un modelo{% else %}Adjust a model&rsquo;s assumptions{% endif %}</strong><span>{% if lang == "es" %}28 simulaciones hechas para los ensayos.{% else %}28 simulations built for the essays.{% endif %}</span></a></li>
-    <li><a href="/data/forex-centuries/"><strong>{% if lang == "es" %}Descargá los datos históricos{% else %}Download the historical data{% endif %}</strong><span>{% if lang == "es" %}Tipos de cambio, oro y precios de materias primas desde el año&nbsp;1.{% else %}Exchange rates, gold, and commodity prices back to the year&nbsp;1.{% endif %}</span></a></li>
+    <li><a href="{{ lp }}/explore/feedback-and-cascades/#sandpile"><strong>{% if lang == "es" %}Tirá granos sobre una pila de arena{% else %}Drop grains on a sandpile{% endif %}</strong><span>{% if lang == "es" %}Mirá cómo un sistema se lleva solo al borde del colapso.{% else %}Watch a system tune itself to the edge of collapse.{% endif %}</span></a></li>
+    <li><a href="{{ lp }}/explore/"><strong>{% if lang == "es" %}Cambiá los supuestos de un modelo{% else %}Adjust a model&rsquo;s assumptions{% endif %}</strong><span>{% if lang == "es" %}28 simulaciones hechas para los ensayos.{% else %}28 simulations built for the essays.{% endif %}</span></a></li>
+    <li><a href="{{ lp }}/data/forex-centuries/"><strong>{% if lang == "es" %}Descargá los datos históricos{% else %}Download the historical data{% endif %}</strong><span>{% if lang == "es" %}Tipos de cambio, oro y precios de materias primas desde el año&nbsp;1.{% else %}Exchange rates, gold, and commodity prices back to the year&nbsp;1.{% endif %}</span></a></li>
   </ul>
 </section>
 
@@ -157,7 +160,7 @@
 #}
 {% set_global series_order = [] -%}
 {% for page in sorted_items -%}
-  {% if not page.path is starting_with("/articles/") -%}
+  {% if not page.path is containing("/articles/") -%}
     {% set candidate = page.ancestors | last -%}
     {% if not series_order is containing(candidate) -%}
       {% set_global series_order = series_order | concat(with = [candidate]) -%}
@@ -166,17 +169,17 @@
 {% endfor -%}
 
 <section class="home-section" aria-labelledby="series-heading">
-  <div class="section-head"><h2 id="series-heading">Series</h2><a href="/series/">{% if lang == "es" %}Las {{ series_order | length }} series (en inglés){% else %}All {{ series_order | length }} series{% endif %}</a></div>
+  <div class="section-head"><h2 id="series-heading">{{ trans(key = "nav_series", lang = lang) }}</h2><a href="{{ lp }}/series/">{% if lang == "es" %}Las {{ series_order | length }} series{% else %}All {{ series_order | length }} series{% endif %}</a></div>
   <ul class="tile-grid">
   {% for section_path in series_order | slice(end = 4) %}
     {%- set s = get_section(path = section_path) -%}
-    {{ series::tile(section = s) }}
+    {{ series::tile(section = s, lang = lang) }}
   {% endfor %}
   </ul>
 </section>
 
 <section class="home-section" aria-labelledby="library-heading">
-  <div class="section-head"><h2 id="library-heading">{% if lang == "es" %}De la biblioteca{% else %}From the library{% endif %}</h2><a href="/library/">{% if lang == "es" %}Anime, películas, series, juegos, música, libros{% else %}Anime, movies, series, games, music, books{% endif %}</a></div>
+  <div class="section-head"><h2 id="library-heading">{% if lang == "es" %}De la biblioteca{% else %}From the library{% endif %}</h2><a href="{{ lp }}/library/">{% if lang == "es" %}Anime, películas, series, juegos, música, libros{% else %}Anime, movies, series, games, music, books{% endif %}</a></div>
   <ul class="poster-strip">
   {%- for medium in ["anime", "games", "movies", "tv-series"] -%}
     {%- set collection = load_data(path = "data/" ~ medium ~ ".toml") -%}
@@ -184,7 +187,7 @@
     {%- for group in collection.sections -%}
       {%- for item in group.items -%}
         {%- if taken < 2 and item.image %}
-    <li><a href="/{{ medium }}/" title="{{ item.title }}">{{ image::img(path = item.image, alt = item.title, class = "", sizes = "(max-width: 700px) 25vw, 12vw", widths = [160, 320], eager = false, style = "") }}</a></li>
+    <li><a href="{{ lp }}/{{ medium }}/" title="{{ item.title }}">{{ image::img(path = item.image, alt = item.title, class = "", sizes = "(max-width: 700px) 25vw, 12vw", widths = [160, 320], eager = false, style = "") }}</a></li>
           {%- set_global taken = taken + 1 -%}
         {%- endif -%}
       {%- endfor -%}

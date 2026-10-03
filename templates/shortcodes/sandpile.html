@@ -1,8 +1,8 @@
 <figure class="sandpile-fig">
   <div class="sandpile-sim" data-n="96" data-display="384">
-    <noscript>This interactive simulation needs JavaScript enabled.</noscript>
+    <noscript>{% if lang == "es" %}Esta simulación interactiva necesita JavaScript.{% else %}This interactive simulation needs JavaScript enabled.{% endif %}</noscript>
   </div>
-  <figcaption>Drop grains one at a time. The pile loads itself to the edge, then releases through avalanches of many sizes. Bright cells are the last avalanche; the plot records avalanche sizes on log-log axes.</figcaption>
+  <figcaption>{% if lang == "es" %}Tirá granos de a uno. La pila se carga sola hasta el borde y después se descarga en avalanchas de muchos tamaños. Las celdas brillantes son la última avalancha; el gráfico registra los tamaños de avalancha en ejes log-log.{% else %}Drop grains one at a time. The pile loads itself to the edge, then releases through avalanches of many sizes. Bright cells are the last avalanche; the plot records avalanche sizes on log-log axes.{% endif %}</figcaption>
 </figure>
 <script defer src="{{ get_url(path='/js/sandpile.js', cachebust=true) }}"></script>
 <style>
@@ -30,9 +30,9 @@
 {# Link to this simulation's standalone entry in Explore; suppressed on the
    Explore pages themselves, where it would point at the current section. #}
 {%- set current_path = page.path | default(value="") -%}
-{%- if not current_path is starting_with("/explore") -%}
+{%- if not current_path is starting_with("/explore") and not current_path is starting_with("/es/explore") -%}
 {%- set explore_map = load_data(path="data/explore-map.toml") -%}
 {%- for sim in explore_map.sim -%}
-{%- if sim.anchor == "sandpile" %}<p class="explore-backlink"><a href="/explore/{{ sim.page }}/#{{ sim.anchor }}">Open this simulation in Explore &rarr;</a></p>{% endif -%}
+{%- if sim.anchor == "sandpile" %}<p class="explore-backlink"><a href="{% if lang == "es" %}/es{% endif %}/explore/{{ sim.page }}/#{{ sim.anchor }}">{% if lang == "es" %}Abrí esta simulación en Explorar{% else %}Open this simulation in Explore{% endif %} &rarr;</a></p>{% endif -%}
 {%- endfor -%}
 {%- endif -%}

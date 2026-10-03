@@ -1,14 +1,30 @@
 {% extends "base.html" %}
 
-{% block title %}Page Not Found - federicocarrone.com{% endblock title %}
-{% block long_title %}Page Not Found{% endblock long_title %}
+{% block title %}{% if lang == "es" %}Página no encontrada{% else %}Page Not Found{% endif %} - federicocarrone.com{% endblock title %}
+{% block long_title %}{% if lang == "es" %}Página no encontrada{% else %}Page Not Found{% endif %}{% endblock long_title %}
 
 {% block body %}
 <article class="error-page">
   <header>
     <h1>404</h1>
-    <p class="error-subtitle">Page Not Found</p>
+    <p class="error-subtitle">{% if lang == "es" %}Página no encontrada{% else %}Page Not Found{% endif %}</p>
   </header>
+  {%- if lang == "es" %}
+
+  <p>La página que buscás no existe, se movió o la dirección está mal escrita.</p>
+
+  <p>Probá con alguna de estas:</p>
+
+  <ul>
+    <li><a href="/es/">Inicio</a>, para empezar de nuevo</li>
+    <li><a href="/es/articles/">Artículos</a>, todos los ensayos traducidos</li>
+    <li><a href="/series/">Series</a>, los textos en varias partes</li>
+    <li><a href="/reading/">Lecturas</a>, libros recomendados</li>
+    <li><a href="/es/about/">Sobre mí</a></li>
+  </ul>
+
+  <p>Si llegaste acá siguiendo un enlace, <a href="mailto:mail@fcarrone.com">avisame</a> así lo arreglo.</p>
+  {%- else %}
 
   <p>The page you're looking for doesn't exist, has been moved, or the URL might be incorrect.</p>
 
@@ -23,5 +39,8 @@
   </ul>
 
   <p>If you followed a link here, please <a href="mailto:mail@fcarrone.com">let me know</a> so I can fix it.</p>
+
+  <p lang="es">¿Buscabas el sitio en español? Andá al <a href="/es/" hreflang="es">inicio en español</a>.</p>
+  {%- endif %}
 </article>
 {% endblock body %}

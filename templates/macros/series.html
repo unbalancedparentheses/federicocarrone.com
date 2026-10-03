@@ -7,7 +7,7 @@
   per published episode, a hollow dot while it is still running, the episode
   count, and the total reading time.
 #}
-{% macro row(section) %}
+{% macro row(section, lang="en") %}
   {%- set_global row_episodes = [] -%}
   {%- for page in section.pages -%}
     {%- if not page.extra.unlisted -%}
@@ -36,11 +36,19 @@
           {%- for page in row_episodes -%}<span class="series-dot"></span>{%- endfor -%}
           {%- if not section.extra.complete -%}<span class="series-dot series-dot--open"></span>{%- endif -%}
         </span>
+        {%- if lang == "es" %}
+        <span>{{ row_episodes | length }} episodio{% if row_episodes | length != 1 %}s{% endif %}</span>
+        <span>·</span>
+        <span>{{ row_reading_time }} min</span>
+        <span>·</span>
+        <span class="label">{% if section.extra.complete %}Completa{% else %}En curso{% endif %}</span>
+        {%- else %}
         <span>{{ row_episodes | length }} episode{% if row_episodes | length != 1 %}s{% endif %}</span>
         <span>·</span>
         <span>{{ row_reading_time }} min</span>
         <span>·</span>
         <span class="label">{% if section.extra.complete %}Complete{% else %}In progress{% endif %}</span>
+        {%- endif %}
       </div>
       {% if section.description %}
       <p property="description">{{ section.description }}</p>
@@ -53,7 +61,7 @@
   Image tile for a series: its own `header_image` when the series has one,
   otherwise the newest episode's. Used on the homepage and the /series/ page.
 #}
-{% macro tile(section) %}
+{% macro tile(section, lang="en") %}
   {%- set_global tile_episodes = [] -%}
   {%- for page in section.pages -%}
     {%- if not page.extra.unlisted -%}
@@ -71,7 +79,11 @@
       {{ image::img(path = cover, alt = "", class = "", sizes = "(max-width: 700px) 100vw, 25vw", widths = [480, 800, 1200], eager = false, style = "object-position:" ~ focal) }}
       {%- endif %}
       <span class="tile-title" property="name">{{ section.title }}</span>
+      {% if lang == "es" -%}
+      <span class="tile-meta">{{ tile_episodes | length }} episodio{% if tile_episodes | length != 1 %}s{% endif %} · {% if section.extra.complete %}completa{% else %}en curso{% endif %}</span>
+      {%- else -%}
       <span class="tile-meta">{{ tile_episodes | length }} episode{% if tile_episodes | length != 1 %}s{% endif %} · {% if section.extra.complete %}complete{% else %}in progress{% endif %}</span>
+      {%- endif %}
     </a>
   </li>
 {% endmacro tile %}

@@ -1,27 +1,37 @@
 {% extends "base.html" %}
 
 {% block title -%}
-  Search
+  {% if lang == "es" %}Buscar{% else %}Search{% endif %}
 {%- endblock title %}
 
 {% block long_title -%}
-  Search federicocarrone.com
+  {% if lang == "es" %}Buscar en federicocarrone.com{% else %}Search federicocarrone.com{% endif %}
 {%- endblock long_title %}
 
 {% block body %}
   <section class="search-page">
+    {%- if lang == "es" %}
+    <h1>Buscar</h1>
+    <p>Buscá en artículos, series y charlas. Los resultados se actualizan mientras escribís. Por ahora el índice cubre solo el sitio en inglés, así que buscá en inglés: los resultados te llevan a las páginas originales.</p>
+    {%- else %}
     <h1>Search</h1>
     <p>Search across articles, series, and talks. Results update as you type.</p>
+    {%- endif %}
+    {%- if section.extra.machine_translated %}
+    {%- set_global original_url = "" -%}
+    {%- for t in section.translations %}{% if t.lang == "en" %}{% set_global original_url = t.permalink %}{% endif %}{% endfor %}
+    <p class="mt-notice">Traducción automática del original en inglés, todavía sin revisar.{% if original_url %} <a href="{{ original_url | safe }}" hreflang="en" lang="en">Ver el original</a>.{% endif %}</p>
+    {%- endif %}
 
     <form class="search-form" role="search" onsubmit="return false;">
-      <label class="visually-hidden" for="search-input">Search query</label>
+      <label class="visually-hidden" for="search-input">{% if lang == "es" %}Qué buscás{% else %}Search query{% endif %}</label>
       <input
         id="search-input"
         type="search"
         autocomplete="off"
         autocapitalize="off"
         spellcheck="false"
-        placeholder="Try: ethereum, concrete, lean, compounding…"
+        placeholder="{% if lang == "es" %}Probá: ethereum, concrete, lean, compounding…{% else %}Try: ethereum, concrete, lean, compounding…{% endif %}"
         autofocus
       />
     </form>
@@ -30,12 +40,21 @@
     <ol id="search-results" class="search-results" aria-live="polite"></ol>
 
     <noscript>
+      {%- if lang == "es" %}
+      <p>La búsqueda necesita JavaScript. Igual podés recorrer
+        <a href="/es/articles/">artículos</a>,
+        <a href="/series/">series</a>,
+        <a href="/es/talks/">charlas</a> o
+        <a href="/keywords/" hreflang="en">temas</a> (en inglés).
+      </p>
+      {%- else %}
       <p>Search requires JavaScript. You can still browse by
         <a href="/articles/">articles</a>,
         <a href="/series/">series</a>,
         <a href="/talks/">talks</a>, or
         <a href="/keywords/">topics</a>.
       </p>
+      {%- endif %}
     </noscript>
   </section>
 

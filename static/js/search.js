@@ -4,13 +4,30 @@
   const status = document.getElementById("search-status");
   if (!input || !results || !status) return;
 
+  // The Spanish site has no index of its own, so /es/search/ reads the English
+  // one; only the interface strings change with the page language.
+  const es = document.documentElement.lang === "es";
+  const t = es
+    ? {
+        loading: "Cargando el índice…",
+        failed: "No se pudo cargar el índice de búsqueda: ",
+        none: (q) => "No hay resultados para \u201C" + q + "\u201D.",
+        count: (n) => n + (n === 1 ? " resultado." : " resultados."),
+      }
+    : {
+        loading: "Loading index…",
+        failed: "Failed to load search index: ",
+        none: (q) => "No results for \u201C" + q + "\u201D.",
+        count: (n) => n + " result" + (n === 1 ? "" : "s") + ".",
+      };
+
   let docs = null;
   let loading = null;
 
   function loadIndex() {
     if (docs) return Promise.resolve(docs);
     if (loading) return loading;
-    status.textContent = "Loading index…";
+    status.textContent = t.loading;
     loading = fetch("/search_index.en.json")
       .then((r) => {
         if (!r.ok) throw new Error("HTTP " + r.status);
@@ -18,12 +35,12 @@
       })
       .then((data) => {
         const store = (data && data.documentStore && data.documentStore.docs) || {};
-        docs = Object.values(store).filter((d) => d && d.title && d.path && d.path !== "/search/");
+        docs = Object.values(store).filter((d) => d && d.title && d.path && d.path !== "/search/" && d.path !== "/es/search/");
         status.textContent = "";
         return docs;
       })
       .catch((err) => {
-        status.textContent = "Failed to load search index: " + err.message;
+        status.textContent = t.failed + err.message;
         loading = null;
         throw err;
       });
@@ -93,19 +110,19 @@
 
         if (!hits.length) {
           results.innerHTML = "";
-          status.textContent = "No results for \u201C" + query + "\u201D.";
+          status.textContent = t.none(query);
           return;
         }
-        status.textContent = hits.length + " result" + (hits.length === 1 ? "" : "s") + ".";
+        status.textContent = t.count(hits.length);
         results.innerHTML = hits
           .map(({ doc }) => {
-            const t = highlight(doc.title, terms);
+            const title = highlight(doc.title, terms);
             const sn = snippet(doc.body || doc.description || "", terms);
             return (
               '<li><a class="search-result" href="' +
               escapeHtml(doc.path) +
               '"><span class="search-result-title">' +
-              t +
+              title +
               "</span>" +
               (sn ? '<span class="search-result-snippet">' + sn + "</span>" : "") +
               "</a></li>"

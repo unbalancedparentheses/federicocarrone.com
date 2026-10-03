@@ -20,14 +20,20 @@
 
   <p class="backlog-back"><a href="{{ section.extra.back_url }}">&larr; {{ section.extra.back_label }}</a></p>
 
+  {% if section.extra.machine_translated %}
+    {%- set_global original_url = "" -%}
+    {%- for t in section.translations %}{% if t.lang == "en" %}{% set_global original_url = t.permalink %}{% endif %}{% endfor %}
+    <p class="mt-notice">Traducción automática del original en inglés, todavía sin revisar.{% if original_url %} <a href="{{ original_url | safe }}" hreflang="en" lang="en">Ver el original</a>.{% endif %}</p>
+  {% endif %}
+
   {% if section.content %}
     {{ section.content | safe }}
   {% endif %}
 
   <nav class="reading-nav">
-    <span class="reading-nav-label">On this page</span>
+    <span class="reading-nav-label">{% if lang == "es" %}En esta página{% else %}On this page{% endif %}</span>
     {% for group in backlog.sections %}
-      <a href="#{{ group.title | slugify }}">{{ group.title }}</a>
+      <a href="#{{ group.title | slugify }}">{% if lang == "es" %}{% if group.title_es is defined %}{{ group.title_es }}{% else %}{{ group.title }}{% endif %}{% else %}{{ group.title }}{% endif %}</a>
     {% endfor %}
   </nav>
 
@@ -38,7 +44,7 @@
     {% elif group.title == "Texture Backlog" %}
       <span id="eventually-backlog" aria-hidden="true"></span>
     {% endif %}
-    <h2 id="{{ group_slug }}">{{ group.title }}</h2>
+    <h2 id="{{ group_slug }}">{% if lang == "es" %}{% if group.title_es is defined %}{{ group.title_es }}{% else %}{{ group.title }}{% endif %}{% else %}{{ group.title }}{% endif %}</h2>
 
     {% if group.title == "Texture Backlog" %}
       {# Render with category subheadings #}
@@ -49,7 +55,7 @@
           {% if current_cat != "" %}
             </div>
           {% endif %}
-          <h3 class="backlog-category" id="{{ item.category | slugify }}">{{ item.category }}</h3>
+          <h3 class="backlog-category" id="{{ item.category | slugify }}">{% if lang == "es" %}{% if item.category_es is defined %}{{ item.category_es }}{% else %}{{ item.category }}{% endif %}{% else %}{{ item.category }}{% endif %}</h3>
           <div class="backlog-gallery">
           {% set_global current_cat = item.category %}
         {% endif %}
@@ -61,7 +67,8 @@
           item = item,
           rating_source = section.extra.rating_source | default(value = "IMDb"),
           id = "item-" ~ group_slug ~ "-" ~ item_slug,
-          aliases = aliases
+          aliases = aliases,
+          lang = lang
         ) }}
       {% endfor %}
       {% if current_cat != "" %}
@@ -80,7 +87,8 @@
             item = item,
             rating_source = section.extra.rating_source | default(value = "IMDb"),
             id = "item-" ~ group_slug ~ "-" ~ item_slug,
-            aliases = aliases
+            aliases = aliases,
+            lang = lang
           ) }}
         {% endfor %}
       </div>

@@ -1,8 +1,8 @@
 <figure class="ising-fig">
   <div class="ising-sim" data-n="220" data-display="440">
-    <noscript>This interactive simulation needs JavaScript enabled.</noscript>
+    <noscript>{% if lang == "es" %}Esta simulación interactiva necesita JavaScript.{% else %}This interactive simulation needs JavaScript enabled.{% endif %}</noscript>
   </div>
-  <figcaption>Adjust <strong>copying J</strong>, <strong>temperature T</strong>, and <strong>news h</strong>. High J/T makes one opinion take over; low J/T melts the grid into noise; near <strong>Tc(J)</strong> clusters of every size appear. The landscape below shows the attractors: valleys are stable moods, and the dot is the current net opinion.</figcaption>
+  <figcaption>{% if lang == "es" %}Ajustá <strong>imitación J</strong>, <strong>temperatura T</strong> y <strong>noticias h</strong>. Con J/T alto una opinión se queda con todo; con J/T bajo la grilla se derrite en ruido; cerca de <strong>Tc(J)</strong> aparecen clusters de todos los tamaños. El paisaje de abajo muestra los atractores: los valles son estados de ánimo estables y el punto es la opinión neta actual.{% else %}Adjust <strong>copying J</strong>, <strong>temperature T</strong>, and <strong>news h</strong>. High J/T makes one opinion take over; low J/T melts the grid into noise; near <strong>Tc(J)</strong> clusters of every size appear. The landscape below shows the attractors: valleys are stable moods, and the dot is the current net opinion.{% endif %}</figcaption>
 </figure>
 <script defer src="{{ get_url(path='/js/ising.js', cachebust=true) }}"></script>
 <style>
@@ -25,9 +25,9 @@
 {# Link to this simulation's standalone entry in Explore; suppressed on the
    Explore pages themselves, where it would point at the current section. #}
 {%- set current_path = page.path | default(value="") -%}
-{%- if not current_path is starting_with("/explore") -%}
+{%- if not current_path is starting_with("/explore") and not current_path is starting_with("/es/explore") -%}
 {%- set explore_map = load_data(path="data/explore-map.toml") -%}
 {%- for sim in explore_map.sim -%}
-{%- if sim.anchor == "ising" %}<p class="explore-backlink"><a href="/explore/{{ sim.page }}/#{{ sim.anchor }}">Open this simulation in Explore &rarr;</a></p>{% endif -%}
+{%- if sim.anchor == "ising" %}<p class="explore-backlink"><a href="{% if lang == "es" %}/es{% endif %}/explore/{{ sim.page }}/#{{ sim.anchor }}">{% if lang == "es" %}Abrí esta simulación en Explorar{% else %}Open this simulation in Explore{% endif %} &rarr;</a></p>{% endif -%}
 {%- endfor -%}
 {%- endif -%}

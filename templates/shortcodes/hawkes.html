@@ -1,8 +1,8 @@
 <figure class="hawkes-fig">
   <div class="hawkes-sim">
-    <noscript>This interactive simulation needs JavaScript enabled.</noscript>
+    <noscript>{% if lang == "es" %}Esta simulación interactiva necesita JavaScript.{% else %}This interactive simulation needs JavaScript enabled.{% endif %}</noscript>
   </div>
-  <figcaption>Move the branching ratio toward one. A single outside event starts a family of triggered events; near the critical edge, small sparks produce long clustered cascades. Ticks are events; the red curve is the self-exciting intensity, how likely the next event is.</figcaption>
+  <figcaption>{% if lang == "es" %}Llevá la razón de ramificación hacia uno. Un solo evento externo arranca una familia de eventos disparados; cerca del borde crítico, chispas chicas producen cascadas largas y agrupadas. Las marcas son eventos; la curva roja es la intensidad autoexcitada, o sea, qué tan probable es el próximo evento.{% else %}Move the branching ratio toward one. A single outside event starts a family of triggered events; near the critical edge, small sparks produce long clustered cascades. Ticks are events; the red curve is the self-exciting intensity, how likely the next event is.{% endif %}</figcaption>
 </figure>
 <script defer src="{{ get_url(path='/js/hawkes.js', cachebust=true) }}"></script>
 <style>
@@ -25,9 +25,9 @@
 {# Link to this simulation's standalone entry in Explore; suppressed on the
    Explore pages themselves, where it would point at the current section. #}
 {%- set current_path = page.path | default(value="") -%}
-{%- if not current_path is starting_with("/explore") -%}
+{%- if not current_path is starting_with("/explore") and not current_path is starting_with("/es/explore") -%}
 {%- set explore_map = load_data(path="data/explore-map.toml") -%}
 {%- for sim in explore_map.sim -%}
-{%- if sim.anchor == "hawkes" %}<p class="explore-backlink"><a href="/explore/{{ sim.page }}/#{{ sim.anchor }}">Open this simulation in Explore &rarr;</a></p>{% endif -%}
+{%- if sim.anchor == "hawkes" %}<p class="explore-backlink"><a href="{% if lang == "es" %}/es{% endif %}/explore/{{ sim.page }}/#{{ sim.anchor }}">{% if lang == "es" %}Abrí esta simulación en Explorar{% else %}Open this simulation in Explore{% endif %} &rarr;</a></p>{% endif -%}
 {%- endfor -%}
 {%- endif -%}

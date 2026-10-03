@@ -3,7 +3,7 @@
 {% extends "base.html" %}
 
 {% block title -%}
-  {{ page.title }} | Data | Federico Carrone
+  {{ page.title }} | {% if lang == "es" %}Datos{% else %}Data{% endif %} | Federico Carrone
 {%- endblock title %}
 
 {% block long_title -%}
@@ -16,7 +16,7 @@
 <article class="article explore-article">
   <header class="page-hero full-width no-image">
     <div class="page-hero-body">
-      <a class="eyebrow" href="/data/">Data</a>
+      <a class="eyebrow" href="{% if lang == "es" %}/es/data/">Datos{% else %}/data/">Data{% endif %}</a>
       <h1>{{ page.title }}</h1>
       {% if page.description %}<p class="page-hero-dek">{{ page.description }}</p>{% endif %}
     </div>
@@ -25,20 +25,25 @@
   <div class="reading paper">
     {% if page.toc and page.toc | length > 2 -%}
     <aside class="reading-rail">
-      {{ article::table_of_content(page = page) }}
+      {{ article::table_of_content(page = page, lang = lang) }}
     </aside>
     {%- endif %}
 
     <div class="prose">
+      {%- if page.extra.machine_translated %}
+      {%- set_global original_url = "" -%}
+      {%- for t in page.translations %}{% if t.lang == "en" %}{% set_global original_url = t.permalink %}{% endif %}{% endfor %}
+      <p class="mt-notice">Traducción automática del original en inglés, todavía sin revisar.{% if original_url %} <a href="{{ original_url | safe }}" hreflang="en" lang="en">Leer el original</a>.{% endif %}</p>
+      {%- endif %}
       {# Anything a citing reader must see before they cite: which snapshot this
          page describes, and whether the data is still being updated. Kept in
          frontmatter so it cannot drift into the prose and be missed on an edit. #}
       {% if page.extra.snapshot %}
       <dl class="dataset-facts">
         <div><dt>Snapshot</dt><dd><a href="{{ page.extra.snapshot_url }}"><code>{{ page.extra.snapshot }}</code></a></dd></div>
-        <div><dt>Committed</dt><dd>{{ page.extra.snapshot_date }}</dd></div>
-        <div><dt>Code license</dt><dd>{{ page.extra.code_license }}</dd></div>
-        <div><dt>Data terms</dt><dd>{{ page.extra.data_terms }}</dd></div>
+        <div><dt>{% if lang == "es" %}Commit{% else %}Committed{% endif %}</dt><dd>{{ page.extra.snapshot_date }}</dd></div>
+        <div><dt>{% if lang == "es" %}Licencia del código{% else %}Code license{% endif %}</dt><dd>{{ page.extra.code_license }}</dd></div>
+        <div><dt>{% if lang == "es" %}Términos de los datos{% else %}Data terms{% endif %}</dt><dd>{{ page.extra.data_terms }}</dd></div>
       </dl>
       {% endif %}
 

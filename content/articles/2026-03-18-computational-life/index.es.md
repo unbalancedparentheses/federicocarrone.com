@@ -226,7 +226,7 @@ La autorreplicación es solo el primer paso. En biología, la replicación fue l
 
 Las otras cosas sobre las que vengo escribiendo van en la dirección opuesta.
 
-En el [artículo sobre sistemas de tipos](@/articles/2026-01-01-type-systems/index.md), la idea central es que los humanos diseñan restricciones y el compilador las hace cumplir. Los tipos son estructura que les imponemos a los programas para prevenir errores. En la [serie sobre demostración de teoremas](@/series/theorem-proving/_index.md), vamos más lejos: los tipos se vuelven proposiciones lógicas, y el compilador verifica verdades matemáticas. Las dos son historias sobre humanos que construyen con cuidado estructura formal y máquinas que la chequean.
+En el [artículo sobre sistemas de tipos](@/articles/2026-01-01-type-systems/index.es.md), la idea central es que los humanos diseñan restricciones y el compilador las hace cumplir. Los tipos son estructura que les imponemos a los programas para prevenir errores. En la [serie sobre demostración de teoremas](@/series/theorem-proving/_index.es.md), vamos más lejos: los tipos se vuelven proposiciones lógicas, y el compilador verifica verdades matemáticas. Las dos son historias sobre humanos que construyen con cuidado estructura formal y máquinas que la chequean.
 
 Este paper es lo opuesto. Nadie diseñó los autorreplicadores. Nadie escribió un sistema de tipos ni un verificador de pruebas. La estructura emergió del ruido a través de reglas de interacción simples. Los programas de la sopa no tienen tipos, ni propiedades de correctitud, ni garantías formales. Solo se copian, mutan y compiten.
 

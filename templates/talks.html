@@ -2,19 +2,29 @@
 {% extends "base.html" %}
 
 {% block title -%}
-  Talks — federicocarrone.com
+  {% if lang == "es" %}Charlas{% else %}Talks{% endif %} — federicocarrone.com
 {%- endblock title %}
 
 {% block long_title -%}
-  Talks — federicocarrone.com
+  {% if lang == "es" %}Charlas{% else %}Talks{% endif %} — federicocarrone.com
 {%- endblock long_title %}
 
 {% block body %}
 <article class="talks">
   <header>
+    {%- if lang == "es" %}
+    <h1>Charlas</h1>
+    <p>Charlas y podcasts en los que participé.</p>
+    {%- else %}
     <h1>Talks</h1>
     <p>Talks and podcasts I've participated in.</p>
+    {%- endif %}
   </header>
+  {%- if section.extra.machine_translated %}
+  {%- set_global original_url = "" -%}
+  {%- for t in section.translations %}{% if t.lang == "en" %}{% set_global original_url = t.permalink %}{% endif %}{% endfor %}
+  <p class="mt-notice">Traducción automática del original en inglés, todavía sin revisar.{% if original_url %} <a href="{{ original_url | safe }}" hreflang="en" lang="en">Ver el original</a>.{% endif %}</p>
+  {%- endif %}
 
   <div class="talks-gallery">
   {% for page in section.pages %}
@@ -23,7 +33,7 @@
       <a href="https://youtube.com/watch?v={{ page.extra.youtube_id }}">{{ image::img(path = "/images/talks/" ~ page.extra.thumbnail, alt = page.title, class = "", sizes = "(max-width: 600px) 100vw, 300px", widths = [300, 600], eager = false, style = "") }}</a>
       <div class="content">
         <a class="title" href="https://youtube.com/watch?v={{ page.extra.youtube_id }}">{{ page.title }}</a>
-        <span class="date">{{ page.date | date(format = "%b %Y") }}{% if page.extra.event %} · {{ page.extra.event }}{% endif %}</span>
+        <span class="date">{% if lang == "es" %}{{ page.date | date(format = "%b %Y", locale = "es_AR") }}{% else %}{{ page.date | date(format = "%b %Y") }}{% endif %}{% if page.extra.event %} · {{ page.extra.event }}{% endif %}</span>
       </div>
     </div>
     {% endif -%}
