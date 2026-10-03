@@ -5054,15 +5054,35 @@ main > .search-page > h1 {
 /* ---- Spanish ------------------------------------------------------------ */
 
 /* The language switch sits at the end of the nav, set apart by a rule. */
-#menu .lang-switch a {
+/* EN | ES: the current language bold and inert, the other one a quiet link. */
+#menu .lang-switch {
+  display: flex;
+  align-items: center;
+  gap: 0.15rem;
   padding-inline-start: 1.1rem;
   border-inline-start: 1px solid rgba(237, 237, 234, 0.35);
-  font-weight: 600;
   letter-spacing: 0.06em;
 }
 
+#menu .lang-switch > * {
+  padding-inline: 0.35rem;
+}
+
+#menu .lang-switch .lang-current {
+  font-weight: 700;
+  color: var(--color-dark);
+}
+
+#menu .lang-switch a {
+  opacity: 0.55;
+
+  &:hover {
+    opacity: 1;
+  }
+}
+
 @media (max-width: 900px) {
-  #menu .lang-switch a {
+  #menu .lang-switch {
     padding-inline-start: 0;
     border-inline-start: 0;
   }

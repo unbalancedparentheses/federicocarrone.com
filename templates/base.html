@@ -268,9 +268,16 @@
       <li><a href="{{ lp }}/explore/"{% if cp is starting_with("/explore") %} aria-current="page"{% endif %}>{{ trans(key = "nav_explore", lang = lang) }}</a></li>
       <li><a href="{{ lp }}/data/"{% if cp is starting_with("/data") %} aria-current="page"{% endif %}>{{ trans(key = "nav_data", lang = lang) }}</a></li>
       <li><a href="{{ lp }}/search/"{% if cp is starting_with("/search") %} aria-current="page"{% endif %}>{{ trans(key = "nav_search", lang = lang) }}</a></li>
-      {%- if alt_url %}
-      <li class="lang-switch"><a href="{{ alt_url | safe }}" hreflang="{% if lang == "es" %}en{% else %}es{% endif %}" lang="{% if lang == "es" %}en{% else %}es{% endif %}" title="{{ trans(key = "switch_label", lang = lang) }}">{{ trans(key = "switch_short", lang = lang) }}</a></li>
-      {%- endif %}
+      {#- Both languages, the current one marked. Pages with no translation
+          (topics, 404) send the other language to its homepage. -#}
+      {%- if alt_url %}{% set switch_url = alt_url %}{% elif lang == "es" %}{% set switch_url = "/" %}{% else %}{% set switch_url = "/es/" %}{% endif %}
+      <li class="lang-switch" aria-label="{% if lang == "es" %}Idioma{% else %}Language{% endif %}">
+        {%- if lang == "es" %}
+        <a href="{{ switch_url | safe }}" hreflang="en" lang="en" title="Read in English">EN</a><span class="lang-current" aria-current="true" title="Español">ES</span>
+        {%- else %}
+        <span class="lang-current" aria-current="true" title="English">EN</span><a href="{{ switch_url | safe }}" hreflang="es" lang="es" title="Leer en español">ES</a>
+        {%- endif %}
+      </li>
     </ul>
   </nav>
 </header>
