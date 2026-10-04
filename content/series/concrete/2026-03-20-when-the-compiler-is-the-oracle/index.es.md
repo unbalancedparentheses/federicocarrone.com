@@ -2,12 +2,13 @@
 title = "Cuando el compilador es el oráculo"
 slug = "when-the-compiler-is-the-oracle"
 date = "2026-03-20"
+updated = "2026-10-04"
 description = "Corrí un loop al estilo autoresearch sobre un programa en Concrete. El compilador le dijo a un agente dónde se podían mejorar la autoridad, la asignación de memoria y la superficie de prueba, y le confirmó cuándo esas propiedades cambiaban. Sin profiler, sin ruido de benchmarks. Tu compilador puede responder preguntas en vez de decir pasa/no pasa."
 [taxonomies]
 keywords=["concrete", "programming-languages", "ai", "compilers", "optimization"]
 
 [extra]
-source_hash = "1409b741759687ec"
+source_hash = "a5571651ae277a8f"
 author = "Federico Carrone"
 pinned = false
 header_image = "/images/photos/tide-predicting-machine.webp"
@@ -20,7 +21,7 @@ machine_translated = true
 > Nota de la serie: esta es la puerta de entrada más práctica a la serie sobre Concrete.
 > Si primero querés el manifiesto más corto, leé [Por qué existe Concrete](@/series/concrete/2025-12-26-the-concrete-programming-language-systems-programming-for-formal-reasoning/index.es.md). Si querés la referencia del lenguaje que está detrás de este artículo, usá [la especificación de Concrete](@/series/concrete/spec/_index.es.md).
 
-Hace un tiempo que vengo construyendo [Concrete](https://github.com/lambdaclass/concrete). Esta semana pasó algo que no tenía planeado, y puede terminar importando más que las cosas que me propuse construir a propósito.
+Hace un tiempo que vengo construyendo [Concrete](https://github.com/unbalancedparentheses/concrete2). Esta semana pasó algo que no tenía planeado, y puede terminar importando más que las cosas que me propuse construir a propósito.
 
 Dejé que un agente de IA mejorara un programa en Concrete usando como feedback solamente los reportes del compilador. Sin profiler. Sin benchmarks. El agente leía lo que el compilador sabía del programa, probaba refactorizaciones, verificaba si las respuestas del compilador mejoraban, y se quedaba con el cambio o lo revertía. Funcionó mejor de lo que esperaba. El compilador había dejado el espacio de búsqueda lo suficientemente limpio como para que el agente no tuviera que andar a ciegas entre la niebla de los benchmarks.
 
@@ -39,7 +40,7 @@ Eso apunta a por qué Concrete es útil en primer lugar. Un lenguaje que hace ex
 
 Concrete es un lenguaje de sistemas. Compila a código nativo a través de LLVM, tiene layout de memoria explícito, ownership manual, FFI a C y no tiene garbage collector. Está en el mismo espacio que Rust y Zig. Pero hace una serie de apuestas de diseño que esos lenguajes no hacen, y esas apuestas son las que hicieron posible el experimento de esta semana.
 
-**La gramática es LL(1).** Todo el lenguaje se parsea con un token de lookahead. Sin construcciones ambiguas, sin parsing dependiente del contexto. Elegí esta restricción a propósito. Significa que cada programa tiene un solo parseo, que todas las herramientas ven la misma estructura y que la superficie sintáctica es chica. Te podés meter la gramática entera en la cabeza.
+**La gramática es LL(1).** Todo el lenguaje se parsea con un token de lookahead, y un script lo verifica mecánicamente. Sin construcciones ambiguas. Los pocos lugares que dependen de la posición, como `if` y `match` usados como valores, están documentados. Elegí esta restricción a propósito. Significa que cada programa tiene un solo parseo, que todas las herramientas ven la misma estructura y que la superficie sintáctica es chica. Te podés meter la gramática entera en la cabeza.
 
 **El ownership es lineal, no afín.** En Rust, el ownership es afín: los valores se pueden usar como mucho una vez, pero también te los podés olvidar y el compilador va a insertar una llamada a Drop por detrás. En Concrete, los valores con dueño tienen que consumirse una vez. Si te olvidás de limpiar un recurso, el programa no compila. La limpieza (cleanup) es explícita, con `destroy` y `defer`. Es más estricto que Rust y más molesto de escribir, pero significa que el compilador puede razonar por completo sobre los lifetimes de los recursos. No se ejecuta ningún código de limpieza invisible a tus espaldas.
 
@@ -55,13 +56,13 @@ fn allow_command(cmd: Command, policy: Policy) -> Decision { ... }
 
 `sha256` puede asignar memoria pero no puede tocar el sistema de archivos ni la red. El compilador lo hace cumplir desde el sistema de tipos. `serve` puede usar la red, asignar memoria y escribir en la consola, pero no puede leer archivos. `allow_command` no tiene ninguna anotación de capability. Es pura. Una función solo puede llamar a funciones cuyas capabilities sean un subconjunto de las suyas.
 
-El vocabulario concreto de capabilities incluye `File`, `Network`, `Clock`, `Env`, `Random`, `Process`, `Console`, `Alloc` y `Unsafe`, con `Std` y alias definidos por el usuario que se expanden a esos nombres concretos. Si una función no declara una, no puede alcanzar transitivamente ninguna función que la use. Esto lo hace cumplir el sistema de tipos, no una convención.
+El vocabulario concreto de capabilities incluye `File`, `Network`, `Time`, `Env`, `Random`, `Process`, `Console`, `Alloc` y `Unsafe`, con `Std` y alias definidos por el usuario que se expanden a esos nombres concretos. Si una función no declara una, no puede alcanzar transitivamente ninguna función que la use. Esto lo hace cumplir el sistema de tipos, no una convención.
 
 **La confianza se divide en tres.** Rust tiene una sola palabra clave para todo lo que el compilador no puede verificar: `unsafe`. En Concrete, eso se divide en tres mecanismos distintos:
 
 - **Capabilities** (`with(File, Network)`): efectos semánticos visibles para quien llama. "Esta función hace I/O." En la firma de la función.
 - **`trusted`**: contención de trucos a nivel de punteros detrás de una API segura. Permite aritmética de punteros, desreferencia cruda y asignación cruda. NO permite FFI, NO suprime capabilities, NO relaja la linealidad.
-- **`with(Unsafe)`**: autoridad para cruzar fronteras foráneas. FFI, transmute. Se exige incluso dentro de código `trusted`.
+- **`with(Unsafe)`**: autoridad para cruzar fronteras foráneas llamando a una `extern fn`. Se exige incluso dentro de código `trusted`. La única excepción es una `trusted extern fn`, un binding chico y auditado para funciones puras de C como `sqrt`, que se puede llamar sin esa capability.
 
 Cuando ves `trusted fn load_policy(path: &String) with(File, Alloc)`, sabés que: hace trabajo con punteros internamente, lee archivos y asigna memoria, y no puede tocar la red. En Rust verías `unsafe` y tendrías que leer el cuerpo para enterarte de cualquiera de esas cosas.
 
@@ -79,8 +80,8 @@ Todas estas decisiones de diseño producen la misma consecuencia estructural: el
 
 La mayoría de los compiladores tiran este conocimiento a la basura después de producir un binario. Concrete lo conserva y lo expone. La superficie exacta de reportes fue creciendo, pero los modos importantes incluyen:
 
-- `--report eligibility`: qué funciones son lo suficientemente puras como para probarlas, y qué compuertas de prueba no pasan
-- `--report proof-status`: qué afirmaciones están probadas, desactualizadas, faltantes, bloqueadas, no elegibles o trusted
+- `--report proof` y `--report eligibility`: qué funciones son lo suficientemente puras como para probarlas, y qué compuertas de prueba no pasan
+- `--report proof-status`: qué afirmaciones están probadas, desactualizadas, faltantes, bloqueadas, no elegibles, trusted o a la espera de una nueva verificación
 - `--report proof-bundle`: un paquete de evidencia en JSON con el estado de prueba, supuestos, entradas del registro y hechos de dependencias
 - `--report contracts`, `--report vcs` y `--report obligation-ledger`: contratos en el código fuente, condiciones de verificación generadas y estado de las obligaciones
 - `--report audit` y `--report traceability`: clases de evidencia, fronteras trusted y hechos que van del código fuente al backend
@@ -94,7 +95,7 @@ La mayoría de los compiladores tiran este conocimiento a la basura después de 
 
 Son hechos estructurados que salen del mismo análisis semántico que hace el type checking del código. Mismo código, mismo reporte, mismo resultado. Determinístico.
 
-El reporte de elegibilidad para prueba de nuestro parser de JSON se veía así:
+En marzo de 2026, el reporte de pruebas (`--report proof`) de nuestro parser de JSON se veía así:
 
 ```
 === Proof Eligibility Report ===
@@ -146,7 +147,7 @@ capability Alloc (13 functions):
 
 ## El experimento {#the-experiment}
 
-Le apunté un agente de IA al parser de JSON de Concrete. 719 líneas, descenso recursivo, maneja la especificación completa de JSON menos los floats y los escapes unicode. Código real que ya fue puesto a prueba. Las únicas herramientas del agente eran los reportes del compilador y la posibilidad de editar código y correr el programa.
+Le apunté un agente de IA al parser de JSON de Concrete. 719 líneas, descenso recursivo, maneja la especificación completa de JSON menos los floats y los escapes unicode. Código real que ya fue puesto a prueba. Desde entonces el parser quedó atrás del lenguaje y ya no compila con el compilador actual, así que todos los números que siguen son de marzo de 2026. Las únicas herramientas del agente eran los reportes del compilador y la posibilidad de editar código y correr el programa.
 
 Punto de partida: **14/27 funciones elegibles para prueba (51,9%)**.
 
@@ -272,11 +273,11 @@ import json_parser;
 
 Eso es un contrato: `json_parser` solo puede usar `Alloc`. Si el próximo release del mantenedor agrega una llamada de logging, aunque esté enterrada tres capas más abajo en una función auxiliar, tu build se rompe. La dependencia violó su presupuesto de autoridad. No necesitaste leer el changelog ni auditar el código fuente. El compilador verificó el conjunto transitivo de capabilities, que ya calcula, y encontró que excedía el presupuesto.
 
-Esta es la línea de la cadena de suministro (supply chain): hacer que la deriva de autoridad falle cerrada en vez de depender de un changelog o de una auditoría manual. En Rust o en Go, una dependencia puede agregar acceso a la red, lecturas del sistema de archivos o consultas a variables de entorno sin que te enteres, salvo que audites el código o lo agarres en una revisión. En Concrete, los hechos de capabilities subyacentes ya existen; la capa de presupuestos es la compuerta de política que convertiría un conjunto de autoridad ampliado en una falla en tiempo de compilación. Para un agente: reestructurar el código hasta que el conjunto de capabilities de un módulo entre en su presupuesto declarado.
+Esta es la línea de la cadena de suministro (supply chain): hacer que la deriva de autoridad falle cerrada en vez de depender de un changelog o de una auditoría manual. En Rust o en Go, una dependencia puede agregar acceso a la red, lecturas del sistema de archivos o consultas a variables de entorno sin que te enteres, salvo que audites el código o lo agarres en una revisión. En Concrete, los hechos de capabilities subyacentes ya existen; la capa de presupuestos es la compuerta de política que convertiría un conjunto de autoridad ampliado en una falla en tiempo de compilación. Para un agente: reestructurar el código hasta que el conjunto de capabilities de un módulo entre en su presupuesto declarado. Una primera parte ya existe: un paquete puede listar capabilities en `deny`, dentro de la sección `[policy]` de `Concrete.toml`, y el build falla si alguna de sus propias funciones declara una. Los presupuestos sobre dependencias siguen en la hoja de ruta, con una sintaxis distinta a la del boceto de arriba.
 
 **Presupuestos de asignación.** Hoy `with(Alloc)` es binario. La propuesta clasifica las funciones como NoAlloc, Bounded (asigna memoria pero con una cota demostrable) o Unbounded. El compilador recorre el grafo de llamadas para clasificar. En código crítico para la seguridad de dispositivos médicos, aviónica o control industrial, muchas veces necesitás probar que una función no puede asignar memoria sin límite. Hoy eso es una auditoría manual. Con presupuestos de asignación, lo clasifica el compilador. Para un agente: llevar funciones de Unbounded a Bounded y a NoAlloc, con el compilador confirmando cada paso.
 
-**Seguimiento del costo de ejecución.** Hacer las preguntas que de verdad le importan a un revisor: ¿esta función tiene loops?, ¿el loop está acotado?, ¿hay recursión?, ¿qué tan profunda puede ser la cadena de llamadas estática? Concrete hace que esas preguntas sean más tratables porque no hay dispatch dinámico, ni closures con captura oculta, ni asignaciones ocultas, y el CFG en SSA es limpio. Los callbacks explícitos siguen existiendo, pero la función, el contexto y las capabilities son todos visibles. Para funciones acotadas, se pueden calcular cantidades abstractas de instrucciones. Combinado con los presupuestos de asignación, "esta función corre en tiempo acotado con asignación acotada" pasa a ser el tipo de frase que le podés llevar a un certificador de seguridad. Para un agente: identificar loops no acotados y tratar de acotarlos, con el compilador verificando que la clasificación cambió.
+**Seguimiento del costo de ejecución.** Hacer las preguntas que de verdad le importan a un revisor: ¿esta función tiene loops?, ¿el loop está acotado?, ¿hay recursión?, ¿qué tan profunda puede ser la cadena de llamadas estática? Concrete hace que esas preguntas sean más tratables porque no hay dispatch dinámico, ni closures con captura oculta, ni asignaciones ocultas, y el CFG en SSA es limpio. Los callbacks explícitos siguen existiendo, pero la función, el contexto y las capabilities son todos visibles. Para funciones acotadas, se pueden calcular cantidades abstractas de instrucciones. Combinado con los presupuestos de asignación, "esta función corre en tiempo acotado con asignación acotada" pasa a ser el tipo de frase que le podés llevar a un certificador de seguridad. Para un agente: identificar loops no acotados y tratar de acotarlos, con el compilador verificando que la clasificación cambió. Parte de esto ya existe: `--report recursion`, `--report effects` (que clasifica los loops en acotados o no acotados), `--report stack-depth` y `--check predictable`. El conteo de instrucciones todavía no.
 
 **Diff semántico y deriva de confianza.** Hoy, hacer code review significa leer diffs del código fuente. Ves que alguien cambió 200 líneas en cuatro archivos. Tratás de descifrar si cambió algo importante del comportamiento del programa. Se te puede pasar que una función auxiliar ahora alcanza transitivamente la red, o que una función que antes era pura empezó a asignar memoria.
 
@@ -294,9 +295,9 @@ trust boundaries:
   + new trusted function: fast_copy
 ```
 
-La salida no es "las líneas que cambiaron" sino "las propiedades de confianza que cambiaron". Un revisor lee esto y sabe qué mirar con lupa. Una compuerta de CI lee esto y bloquea un PR que agrega autoridad `Network` a un módulo que antes no tenía ninguna, porque se violó una política semántica. Para un agente: marcar regresiones de confianza y tratar de arreglarlas antes de que lleguen a code review.
+La salida no es "las líneas que cambiaron" sino "las propiedades de confianza que cambiaron". Un revisor lee esto y sabe qué mirar con lupa. Una compuerta de CI lee esto y bloquea un PR que agrega autoridad `Network` a un módulo que antes no tenía ninguna, porque se violó una política semántica. Para un agente: marcar regresiones de confianza y tratar de arreglarlas antes de que lleguen a code review. Esto ya existe como `concrete diff`, que compara dos paquetes de hechos y agrupa los cambios en confianza debilitada, confianza fortalecida y otros cambios. Su salida se ve distinta del boceto de arriba.
 
-**Arquitectura de pruebas como complemento.** El compilador produce artefactos semánticos estables y reportes de evidencia (`Core`, `ProofCore`, estado de prueba, paquetes de pruebas). Las herramientas de prueba, incluyendo Lean, procedimientos de decisión del kernel y solvers externos opcionales, consumen esos hechos en vez de estar fusionadas con la compilación común. Que falle una prueba no significa automáticamente que falle la compilación, salvo que un perfil o una política digan que sí. Podés publicar código que compila e ir ampliando la cobertura de pruebas con el tiempo. `ProofCore` es el subconjunto puro: funciones sin capabilities, que no son trusted, sin llamadas extern. El experimento de autoresearch, extraer lógica pura para hacer crecer ProofCore, es el flujo de trabajo que esta arquitectura habilita.
+**Arquitectura de pruebas como complemento.** El compilador produce artefactos semánticos estables y reportes de evidencia (`Core`, `ProofCore`, estado de prueba, paquetes de pruebas). Las herramientas de prueba, incluyendo Lean, procedimientos de decisión del kernel y solvers externos opcionales, consumen esos hechos en vez de estar fusionadas con la compilación común. Que falle una prueba no significa automáticamente que falle la compilación, salvo que un perfil o una política digan que sí. Podés publicar código que compila e ir ampliando la cobertura de pruebas con el tiempo. `ProofCore` es el subconjunto probable: sin capabilities, que no sea trusted, que no sea `main`, sin recursión, sin loops no acotados, sin asignación de memoria, sin llamadas FFI y sin punto flotante. El experimento de autoresearch, extraer lógica pura para hacer crecer ProofCore, es el flujo de trabajo que esta arquitectura habilita.
 
 Cada una de estas cosas se diseñó para consumo humano. Cada una también produce una función de fitness contra la cual un agente puede optimizar. Si el compilador puede afirmar un hecho con la claridad suficiente para que un humano actúe en base a él, es lo suficientemente claro para que también actúe un agente.
 
@@ -312,10 +313,12 @@ Yo estaba pensando en un humano que revisa una herramienta de actualización de 
 
 ## La apuesta {#the-bet}
 
-El parser de JSON fue un solo programa. El intérprete de MAL de Concrete tiene 60 funciones, con 24 excluidas de ProofCore. El mismo loop debería funcionar ahí, y en cualquier programa sobre el que el compilador pueda reportar. La técnica se generaliza porque los reportes se generalizan.
+El parser de JSON fue un solo programa. En marzo de 2026, el intérprete de MAL de Concrete tenía 60 funciones, con 24 excluidas de ProofCore. Igual que el parser de JSON, ya no compila con el compilador actual. El mismo loop debería funcionar ahí una vez que se actualice, y en cualquier programa sobre el que el compilador pueda reportar. La técnica se generaliza porque los reportes se generalizan.
 
 La visión es un compilador que participe en el loop de desarrollo como algo más que un guardián de la puerta. La mayoría de los compiladores dicen pasa o no pasa. Con reportes estructurados, el compilador dice qué es cierto sobre tu programa. Con presupuestos de autoridad, dice qué prometiste que iba a ser cierto, y dónde la realidad se aparta. Con diff semántico, dice qué cambió en las propiedades de confianza de tu programa desde la última versión. Cada capa les da más con qué trabajar tanto a humanos como a agentes, y las capas se apoyan unas en otras.
 
 El compilador se convierte en un oráculo: una fuente de conocimiento estructurado sobre el comportamiento del programa. El agente se convierte en un optimizador que prueba miles de refactorizaciones y se queda con las que mueven esas respuestas en la dirección correcta. El programador fija los objetivos, elige qué propiedades importan y qué presupuestos hacer cumplir, y revisa los resultados. La recompensa es concreta, no una elegancia abstracta: auditorías más ajustadas, fronteras de seguridad más claras, menos adivinanza con la performance y un loop de desarrollo en el que humanos y máquinas se guían por el mismo mapa.
 
 Un lenguaje que el compilador puede explicar, y que las máquinas pueden mejorar, porque se diseñó para ser honesto sobre lo que hace el código.
+
+*Actualizado en octubre de 2026 para reflejar el compilador actual: el link al repositorio, `Time` en lugar de `Clock`, qué cubre `with(Unsafe)`, el flag `--report proof` detrás de la salida de ejemplo, la lista completa de estados de prueba, fechas en los números de JSON y MAL (ninguno de los dos ejemplos compila hoy) y qué líneas de investigación ya se implementaron en parte (políticas `deny` por paquete, reportes de loops y recursión, `concrete diff`, las compuertas actuales de ProofCore).*

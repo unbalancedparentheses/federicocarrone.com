@@ -2,6 +2,7 @@
 title = "Can I prove Concrete programs in Lean?"
 slug = "proving-systems-code-in-lean"
 date = "2026-03-12"
+updated = "2026-10-04"
 description = "The original roadmap for proving Concrete programs in Lean, updated now that part of that bridge exists: source contracts, proof obligations, Lean-checked evidence, stale detection, and an explicit trusted base."
 [taxonomies]
 keywords=["concrete", "lean", "formal verification", "systems programming", "proofs"]
@@ -17,7 +18,7 @@ header_image_alt = "Five steam locomotives stand in a row on an iron lattice rai
 > Series note: this is the proof-roadmap entry in the Concrete series.
 > For the language overview, start with [Why Concrete Exists](@/series/concrete/2025-12-26-the-concrete-programming-language-systems-programming-for-formal-reasoning/index.md) and [Concrete Spec](@/series/concrete/spec/_index.md). For the most practical compiler-report demo, read [When the Compiler Is the Oracle](@/series/concrete/2026-03-20-when-the-compiler-is-the-oracle/index.md).
 
-I wrote the first version of this essay when proving [Concrete](https://github.com/lambdaclass/concrete) programs in Lean was still mostly a plan. The question was simple and a little risky: can we take a function written in Concrete, connect it to something inside the compiler, and prove a real property about it in Lean?
+I wrote the first version of this essay when proving [Concrete](https://github.com/unbalancedparentheses/concrete2) programs in Lean was still mostly a plan. The question was simple and a little risky: can we take a function written in Concrete, connect it to something inside the compiler, and prove a real property about it in Lean?
 
 Part of that answer now exists. Not for the whole language, and not for the final binary, but for a real subset. Concrete can take a source contract, turn it into an obligation, attach a Lean-checked proof or a decision-procedure result, and tell you when that evidence no longer matches the code. The important part is not that every claim turns green. It is that the tool refuses to mix up "proved," "assumed," "trusted," and "not done yet."
 
@@ -42,7 +43,7 @@ inductive CExpr where
   | intLit (val : Int) (ty : Ty)
   | boolLit (val : Bool)
   | binOp (op : BinOp) (lhs rhs : CExpr) (ty : Ty)
-  | call (fn : String) (typeArgs : List Ty) (args : List CExpr) (ty : Ty)
+  | call (callee : Callee) (typeArgs : List Ty) (args : List CExpr) (ty : Ty)
   | match_ (scrutinee : CExpr) (arms : List CMatchArm) (ty : Ty)
   | borrow (inner : CExpr) (ty : Ty)
   | borrowMut (inner : CExpr) (ty : Ty)
@@ -52,12 +53,12 @@ inductive CExpr where
 
 This is native Lean data. Not a foreign object imported through FFI. Not a serialized AST that some other tool has to parse. The same types the compiler manipulates during elaboration, type checking, and lowering are the types I could write proofs about. There is no translation between two separate tools, though there are still internal boundaries (elaboration, the Core-to-math connection, lowering) where meaning could drift. Those boundaries live inside one codebase rather than across two ecosystems, and that matters.
 
-All surface sugar is gone by the time code reaches Core. Method calls become plain function calls. `?` becomes explicit match-and-return. `->` becomes dereference-then-field-access. Borrows, moves, and destroys are explicit operations.
+All surface sugar is gone by the time code reaches Core. Method calls become plain function calls, `if let` becomes a match, and borrows, moves, and destroys are explicit operations. (Concrete has since dropped postfix `?` and `->` from the language entirely.)
 
 The compiler pipeline has hard boundaries:
 
 ```
-Parse → Resolve → Check → Elaborate → CoreCheck → Mono → Lower → SSA → Emit
+Parse → Resolve → Check → Elab → CoreCanonicalize → CoreCheck → Mono → Lower → SSAVerify → SSACleanup → EmitSSA
 ```
 
 Core is the semantic authority. Everything before it is surface convenience; everything after it is lowering toward machine code. When I started thinking about where a proof boundary would go, Core was the obvious answer. It was already there.
@@ -67,6 +68,8 @@ Core is the semantic authority. Everything before it is surface convenience; eve
 Here is what I want to do. Take a Concrete function, say one that reverses a list:
 
 ```
+// Sketch: Concrete has no for-in loop or standard List type,
+// so a real version is a while loop over a match
 fn reverse<T>(xs: List<T>) -> List<T> {
     let mut acc: List<T> = List::Nil
     for x in xs {
@@ -151,3 +154,5 @@ There is another problem I have not mentioned yet: even after a proof representa
 ## What comes next
 
 The next step is no longer "one proof of one real function." That happened. The next step is scale and honesty: grow the provable subset, keep evidence classes separate, make proof authoring less painful, tighten the soundness connection between extracted proof terms and the compiler pipeline, and keep the trusted computing base visible enough that nobody mistakes a local proof for a universal guarantee.
+
+*Updated October 2026 to match the current compiler: repository link, the `call` constructor in Core IR, removed `?` and `->` syntax, the full pipeline, and a sketch label on the `reverse` example.*

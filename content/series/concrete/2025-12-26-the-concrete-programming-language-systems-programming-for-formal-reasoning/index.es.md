@@ -2,12 +2,13 @@
 title = "Por qué existe Concrete"
 slug = "the-concrete-programming-language-systems-programming-for-formal-reasoning"
 date = "2025-12-26"
+updated = "2026-10-04"
 description = "Concrete es un lenguaje de sistemas diseñado para que el compilador pueda razonar sobre lo que hace el código: autoridad, asignación de memoria, lifetimes de recursos y superficie de prueba."
 [taxonomies]
 keywords=["programming-languages", "formal-verification", "type systems", "lean", "concrete"]
 
 [extra]
-source_hash = "4dc3e6508a94ec01"
+source_hash = "cf4df4915758f0d9"
 author = "Federico Carrone"
 pinned = false
 header_image = "/images/photos/hoover-dam-tunnel-lining.webp"
@@ -129,7 +130,7 @@ Concrete ya no es solo un boceto. El compilador es una base de código real en L
 
 Lo que todavía no existe es igual de importante:
 
-- no hay un kernel verificado de punta a punta conectado al compilador implementado
+- no hay una prueba de que el checker o el pipeline de compilación sean correctos (sound), ni un camino verificado desde el IR núcleo del compilador hasta el binario
 - no hay un formatter, un package manager ni un LSP maduros
 - todavía no hay una historia de adopción amplia
 
@@ -152,3 +153,5 @@ Si querés el resto del argumento, leé la serie más o menos en este orden:
 Si querés los detalles del lenguaje en lugar de la versión ensayo, usá la [Especificación de Concrete](@/series/concrete/spec/_index.es.md).
 
 Esa es la apuesta detrás de Concrete: no un lenguaje de sistemas más expresivo, sino uno más legible. Un lenguaje que restringe al programador para que el compilador pueda decir más cosas que realmente sirvan.
+
+*Actualizado en octubre de 2026 para reflejar el compilador actual: la lista de lo que todavía no existe ahora nombra el checker y el pipeline sin probar en lugar de un kernel verificado.*

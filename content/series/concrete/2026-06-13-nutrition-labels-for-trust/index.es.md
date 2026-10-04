@@ -2,12 +2,13 @@
 title = "Etiquetas nutricionales para la confianza"
 slug = "nutrition-labels-for-trust"
 date = "2026-06-13"
+updated = "2026-10-04"
 description = "Vitalik Buterin quiere etiquetas nutricionales de confianza para el software. Concrete muestra cómo se ve la mitad de máquina y matemática cuando la produce el compilador en lugar de un proveedor que escribe prosa."
 [taxonomies]
 keywords=["concrete", "formal-verification", "trust", "capabilities", "trusted-computing-base", "agents", "programming-languages"]
 
 [extra]
-source_hash = "91b2ca56def4a1c0"
+source_hash = "cb8af3f781d3cd98"
 author = "Federico Carrone"
 pinned = false
 header_image = "/images/photos/seattle-scale-inspector.webp"
@@ -17,11 +18,11 @@ header_image_alt = "Un hombre con sombrero y sobretodo ajusta el brazo de una ba
 machine_translated = true
 +++
 
-El hombre de la pintura al principio de esta página está haciendo el trabajo de verificación más viejo que existe. Pesa cada moneda en una balanza, de a una, porque la cara estampada en una moneda es una afirmación y su peso es la evidencia, y un cambista que confundía las dos se fundía. No confía en la casa de moneda. Confía en la balanza.
+El hombre de la foto al principio de esta página está haciendo uno de los trabajos de verificación más viejos que existen. Es un inspector de pesas y medidas de Seattle, y en 1916 está probando la balanza de un comerciante contra un carro de pesas patrón, porque lo que marca el brazo es una afirmación y el peso conocido es la evidencia. No confía en el comerciante. Confía en las pesas.
 
-Quinientos años después, casi todo nuestro software nos pide que confiemos en el sello. Viene con un nombre, un logo, una frase tranquilizadora sobre seguridad, y ninguna balanza por ningún lado. La cuenta por confiar en el sello llega en forma de backdoors en la cadena de suministro (supply chain), dependencias que nadie auditó e insignias de "verificado" que resultaron significar una revisión de marketing, y suele llegar tarde y toda junta.
+Un siglo después, casi todo nuestro software nos pide que confiemos en el comerciante. Viene con un nombre, un logo, una frase tranquilizadora sobre seguridad, y ningún inspector por ningún lado. La cuenta por confiar en el comerciante llega en forma de backdoors en la cadena de suministro (supply chain), dependencias que nadie auditó e insignias de "verificado" que resultaron significar una revisión de marketing, y suele llegar tarde y toda junta.
 
-Vitalik Buterin puso la balanza que falta en una sola oración:
+Vitalik Buterin puso la inspección que falta en una sola oración:
 
 > En un mundo ideal, todo el software y el hardware tendrían "etiquetas nutricionales" con la lista completa de dependencias de confianza: en qué matemática y en el comportamiento honesto de qué actores (y en qué escala de tiempo) se apoya el sistema para dar su funcionalidad central y las garantías implícitas.
 >
@@ -82,18 +83,18 @@ tcb:
 
 La sintaxis de arriba es ilustrativa, pero las categorías son reales: autoridad, frontera trusted, obligación, clase de evidencia, prueba desactualizada (stale), base trusted. La etiqueta sale del programa y de los artefactos de prueba. Nadie la escribe después como un párrafo de compliance.
 
-**Capabilities.** Concrete registra los efectos como un vocabulario visible de capabilities: los permisos concretos `File`, `Network`, `Process`, `Console`, `Clock`, `Random`, `Env`, `Alloc` y `Unsafe`, más una macro `Std` que se expande al conjunto estándar y alias definidos por el usuario que se expanden en tiempo de parseo. Una función sin anotación es pura. Una función que hace asignación de memoria (allocation) en el heap tiene que decir `with(Alloc)`. Una función que toca la red tiene que decir `with(Network)`, y lo mismo todo lo que la llame de forma transitiva. La etiqueta no puede reportar de menos, porque un programa que usa un efecto que no declaró no compila.
+**Capabilities.** Concrete registra los efectos como un vocabulario visible de capabilities: los permisos concretos `File`, `Network`, `Process`, `Console`, `Time`, `Random`, `Env`, `Alloc` y `Unsafe`, más una macro `Std` que se expande al conjunto estándar y alias definidos por el usuario que se expanden en tiempo de parseo. Una función sin anotación es pura. Una función que hace asignación de memoria (allocation) en el heap tiene que decir `with(Alloc)`. Una función que toca la red tiene que decir `with(Network)`, y lo mismo todo lo que la llame de forma transitiva. La etiqueta no puede reportar de menos, porque un programa que usa un efecto que no declaró no compila.
 
 **Fronteras trusted.** Cada lugar donde el programa sale de lo que el checker puede garantizar está marcado y se puede ubicar: `trusted fn`, `trusted impl`, `trusted extern fn`, y las funciones o llamadas que llevan `with(Unsafe)`. Le podés pedir al compilador que las enumere, y te responde con una lista y rangos de código fuente (source spans) en lugar de encogerse de hombros. "Hace trucos con punteros internamente" y "puede llamar código externo arbitrario" son riesgos distintos, y tienen marcadores distintos.
 
-**Clases de evidencia.** Mi detalle favorito es que no hay una única tilde verde. Cada obligación dice cómo se justifica: `proved_by_lean` para un teorema verificado por el kernel, `proved_by_kernel_decision` para un procedimiento de decisión, `solver_trusted` para el resultado de un solver externo, `tested_by_oracle`, `assumed`, `trusted`, `stale`, `unproven`, y más. "Esto pasa el type checker", "esto está probado" y "acá estamos confiando en el autor" son afirmaciones distintas. Concrete las mantiene separadas. Es la distinción del cambista devuelta al software: la moneda que pesaste, la que no, y la que elegís aceptar de buena fe.
+**Clases de evidencia.** Mi detalle favorito es que no hay una única tilde verde. Cada obligación dice cómo se justifica: `proved_by_lean` para un teorema verificado por el kernel, `proved_by_kernel_decision` para un procedimiento de decisión, `solver_trusted` para el resultado de un solver externo, `tested_by_oracle`, `assumed`, `trusted`, `stale`, `unproven`, y más. "Esto pasa el type checker", "esto está probado" y "acá estamos confiando en el autor" son afirmaciones distintas. Concrete las mantiene separadas. Es la distinción del inspector devuelta al software: la balanza que probaste, la que no, y la que elegís aceptar de buena fe.
 
 Nada de eso es pseudocódigo, así que acá está la mitad de autoridad en Concrete real. Una llamada externa es una frontera con nombre y auditada; una función que toca la consola tiene que decirlo; y el requisito sube solo por el grafo de llamadas:
 
 ```rust
 trusted extern fn putchar(c: i32) -> i32;        // foreign boundary, audited
 
-fn print_int(n: i64) with(Console) { /* ... */ } // needs Console
+fn print_int(n: i64) with(Console) { print(n); } // needs Console
 fn greet() with(Console) { print_int(42); }      // inherits it from print_int
 fn main() with(Std) -> Int { greet(); return 0; }
 ```
@@ -113,7 +114,7 @@ Cómo se descarga es donde la versión de marketing normalmente empezaría a men
 Acá está la mitad de pruebas en código real, igual de chica. Una rotación de bits cuya precondición dice que el desplazamiento tiene que quedar dentro del rango:
 
 ```rust
-#[requires(0 <= n && n < 32)]
+#[requires(0 < n && n < 32)]
 fn rotr(x: u32, n: u32) -> u32 {
     return (x >> n) | (x << (32 - n));
 }
@@ -122,13 +123,13 @@ fn rotr(x: u32, n: u32) -> u32 {
 Ese `#[requires]` no es un comentario ni un assert en tiempo de ejecución. El compilador lo convierte en una obligación, la empuja a cada llamador, y después reporta, un punto de llamada a la vez, cómo cada llamada la descarga:
 
 ```text
-call rotr(x, 13)       requires 0 <= n && n < 32   ->  proved_at_callsite
-call rotr(x, n) [n=7]  requires 0 <= n && n < 32   ->  proved_by_kernel_decision (bv_decide)
-call rotr(x, 40)       requires 0 <= n && n < 32   ->  failed_at_callsite
-call rotr(x, k)        requires 0 <= n && n < 32   ->  unproven_at_callsite
+call rotr(x, 13)       requires 0 < n && n < 32   ->  proved_by_kernel_decision (constant_fold)
+call rotr(x, n) [n=7]  requires 0 < n && n < 32   ->  proved_by_kernel_decision (bv_decide)
+call rotr(x, 40)       requires 0 < n && n < 32   ->  counterexample (constant_fold)
+call rotr(x, k)        requires 0 < n && n < 32   ->  unproven_at_callsite
 ```
 
-Cuatro llamadas, cuatro veredictos honestos. Una constante dentro del rango se reduce a probada. Un valor fijado antes por un `let` se le pasa a un procedimiento de decisión y se cierra con evidencia verificada. Una constante fuera de rango se reporta como violación, y la política puede convertir eso en una falla dura. Un argumento que el compilador no puede precisar queda `unproven`, etiquetado exactamente así, nunca redondeado en silencio a que está todo bien. La última línea es la que más importa: la etiqueta prefiere decirte que no sabe antes que contarte una mentira reconfortante. Es el cambista que aparta una moneda porque la balanza no fue concluyente, en lugar de dejarla pasar.
+Cuatro llamadas, cuatro veredictos honestos. Una constante dentro del rango se reduce a probada. Un valor fijado antes por un `let` se le pasa a un procedimiento de decisión y se cierra con evidencia verificada. Una constante fuera de rango se reporta como contraejemplo (`counterexample`), y la política puede convertir eso en una falla dura. Un argumento que el compilador no puede precisar queda `unproven`, etiquetado exactamente así, nunca redondeado en silencio a que está todo bien. La última línea es la que más importa: la etiqueta prefiere decirte que no sabe antes que contarte una mentira reconfortante. Es el inspector que marca una balanza como no probada porque el control no fue concluyente, en lugar de dejarla pasar.
 
 Volvamos al ejemplo de la configuración. El hecho útil no es que el programa esté "verificado". Es que su autoridad `File` es visible, que se verifica que no tiene autoridad `Network` ni `Alloc`, que su frontera con el sistema operativo tiene nombre, que una obligación de límites la descarga `omega`, que una afirmación semántica de parseo está solo `assumed`, y que una prueba vieja quedó `stale`. Seis hechos, seis tipos distintos de confianza, ninguno colapsado en una tilde. Aprendés más de eso que de una insignia verde de "verificado", justamente porque te muestra dónde la insignia habría estado mintiendo.
 
@@ -136,11 +137,11 @@ La palabra "verificado" tiene que mantenerse disciplinada. Las capabilities y la
 
 ## La etiqueta se incluye a sí misma {#the-label-includes-itself}
 
-La mejor parte es que Concrete se aplica la misma sospecha a sí mismo. Imprime la trusted computing base: las capas en las que tenés que confiar para que cualquier prueba signifique algo. El checker y el compilador. El kernel de Lean. La maquinaria de vinculación de pruebas y de huellas. El backend LLVM. El runtime, el sistema operativo, el hardware. Y el código externo detrás de cada `extern fn`. La mayoría de los sistemas esconden esta lista. Concrete la imprime.
+La mejor parte es que Concrete se aplica la misma sospecha a sí mismo. Nombra la trusted computing base: las capas en las que tenés que confiar para que cualquier prueba signifique algo. El checker y el compilador. El kernel de Lean. La maquinaria de vinculación de pruebas y de huellas. El backend LLVM. El runtime, el sistema operativo, el hardware. Y el código externo detrás de cada `extern fn`. La mayoría de los sistemas esconden esta lista. Concrete la pone por escrito, y sus reportes marcan cada función trusted y cada resultado de un solver que la agranda.
 
-Ken Thompson dio la razón en su conferencia del Premio Turing de 1984. No podés confiar del todo en código que no escribiste vos mismo, y la podredumbre puede llegar hasta el compilador: un compilador puede llevar un backdoor que sobrevive incluso después de que su propio código fuente quede limpio, reconociendo cuándo se está compilando a sí mismo y reinsertando el truco en silencio. Eso no hace que la confianza sea imposible. Significa que "confiá en mí, el compilador está limpio" no es una respuesta. Tenés que nombrar a qué te compromete confiar en el compilador. Un compilador que imprime su propia base trusted y los axiomas en los que se apoyan sus pruebas es la pregunta de Thompson respondida en voz alta en lugar de esquivada.
+Ken Thompson dio la razón en su conferencia del Premio Turing de 1984. No podés confiar del todo en código que no escribiste vos mismo, y la podredumbre puede llegar hasta el compilador: un compilador puede llevar un backdoor que sobrevive incluso después de que su propio código fuente quede limpio, reconociendo cuándo se está compilando a sí mismo y reinsertando el truco en silencio. Eso no hace que la confianza sea imposible. Significa que "confiá en mí, el compilador está limpio" no es una respuesta. Tenés que nombrar a qué te compromete confiar en el compilador. Un compilador que nombra su propia base trusted y verifica los axiomas en los que se apoyan sus pruebas es la pregunta de Thompson respondida en voz alta en lugar de esquivada.
 
-Hasta imprime los axiomas. Un control de inventario de axiomas corre sobre cada teorema y hace fallar el build ante cualquier cosa no documentada. Los supuestos matemáticos en los que las pruebas tienen permitido apoyarse tienen nombre: `propext`, `Classical.choice`, `Quot.sound`, y el nivel marcado de confianza en código nativo para la verificación de certificados compilados. Esa es la respuesta literal al "en qué matemática te estás apoyando" de Vitalik, extraída automáticamente en lugar de declarada en un README.
+Hasta verifica los axiomas. Un control de inventario de axiomas corre sobre cada teorema y hace fallar la CI ante cualquier cosa no documentada. Los supuestos matemáticos en los que las pruebas tienen permitido apoyarse tienen nombre: `propext`, `Classical.choice`, `Quot.sound`, y el nivel marcado de confianza en código nativo para la verificación de certificados compilados. Esa es la respuesta literal al "en qué matemática te estás apoyando" de Vitalik, extraída automáticamente en lugar de declarada en un README.
 
 La etiqueta también se puede regenerar. Mismo código fuente, mismos reportes. `concrete diff` compara dos versiones y avisa cuando la confianza se debilita, cuando una prueba queda desactualizada, cuando la autoridad escala, cuando una frontera se erosiona. Una etiqueta que podés regenerar y comparar es evidencia. Una que no, es marketing.
 
@@ -201,3 +202,5 @@ Las capabilities, los contratos y las clases de evidencia existen hoy; los impor
 Las etiquetas de confianza del software no deberían ser prosa del proveedor. Deberían ser artefactos del compilador: deterministas, comparables con diff, y respaldados por evidencia verificada por máquina en todos los lugares donde se hacen las afirmaciones fuertes. Concrete muestra cómo se ve eso para capabilities, contratos, obligaciones de prueba, clases de evidencia, axiomas y fronteras trusted. Es el mismo argumento que [un compilador que produce hechos](@/series/concrete/2026-04-09-a-fact-producing-compiler/index.es.md) y [cuando el compilador es el oráculo](@/series/concrete/2026-03-20-when-the-compiler-is-the-oracle/index.es.md), apuntado a una conversación que está pasando en otro lado.
 
 El mundo de los lenguajes de sistemas y el mundo de la confianza cripto están dando vueltas alrededor del mismo objeto desde lados opuestos. Uno quiere que el software emita un manifiesto verificable de lo que depende. El otro quiere un lenguaje donde ese manifiesto salga de la compilación. Concrete no resuelve la mitad de los actores honestos, y no pretende hacerlo. Toma la mitad que se puede mecanizar y la mecaniza: la parte que el CI puede rechazar, que un revisor puede comparar con diff, y sobre la que un agente se puede parar sin pedir que le crean.
+
+*Actualizado en octubre de 2026 para reflejar el compilador actual: la capability `Clock` ahora se llama `Time`, los veredictos en los puntos de llamada usan las clases de evidencia canónicas, la precondición de `rotr` excluye el desplazamiento cero, el ejemplo de código compila tal como está, y la trusted computing base se describe como documentada, no impresa.*

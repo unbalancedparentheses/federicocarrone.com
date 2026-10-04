@@ -2,12 +2,13 @@
 title = "¿Puedo probar programas de Concrete en Lean?"
 slug = "proving-systems-code-in-lean"
 date = "2026-03-12"
+updated = "2026-10-04"
 description = "La hoja de ruta original para probar programas de Concrete en Lean, actualizada ahora que parte de ese puente existe: contratos en el código fuente, obligaciones de prueba, evidencia verificada por Lean, detección de pruebas desactualizadas y una base trusted explícita."
 [taxonomies]
 keywords=["concrete", "lean", "formal verification", "systems programming", "proofs"]
 
 [extra]
-source_hash = "5f71f7af244700ac"
+source_hash = "b6275c587b11eca1"
 author = "Federico Carrone"
 pinned = false
 header_image = "/images/photos/gotthard-bridge-load-test.webp"
@@ -20,7 +21,7 @@ machine_translated = true
 > Nota de la serie: esta es la entrega sobre la hoja de ruta de pruebas en la serie Concrete.
 > Para una visión general del lenguaje, empezá por [Por qué existe Concrete](@/series/concrete/2025-12-26-the-concrete-programming-language-systems-programming-for-formal-reasoning/index.es.md) y la [Especificación de Concrete](@/series/concrete/spec/_index.es.md). Para la demo más práctica de los reportes del compilador, leé [Cuando el compilador es el oráculo](@/series/concrete/2026-03-20-when-the-compiler-is-the-oracle/index.es.md).
 
-Escribí la primera versión de este ensayo cuando probar programas de [Concrete](https://github.com/lambdaclass/concrete) en Lean todavía era sobre todo un plan. La pregunta era simple y un poco arriesgada: ¿podemos tomar una función escrita en Concrete, conectarla con algo dentro del compilador y probar una propiedad real sobre ella en Lean?
+Escribí la primera versión de este ensayo cuando probar programas de [Concrete](https://github.com/unbalancedparentheses/concrete2) en Lean todavía era sobre todo un plan. La pregunta era simple y un poco arriesgada: ¿podemos tomar una función escrita en Concrete, conectarla con algo dentro del compilador y probar una propiedad real sobre ella en Lean?
 
 Parte de esa respuesta ya existe. No para todo el lenguaje, y no para el binario final, pero sí para un subconjunto real. Concrete puede tomar un contrato en el código fuente (source contract), convertirlo en una obligación, adjuntarle una prueba verificada por Lean o el resultado de un procedimiento de decisión, y avisarte cuando esa evidencia ya no coincide con el código. Lo importante no es que cada afirmación se ponga en verde. Es que la herramienta se niega a mezclar "probado", "asumido", "trusted" y "todavía no hecho".
 
@@ -45,7 +46,7 @@ inductive CExpr where
   | intLit (val : Int) (ty : Ty)
   | boolLit (val : Bool)
   | binOp (op : BinOp) (lhs rhs : CExpr) (ty : Ty)
-  | call (fn : String) (typeArgs : List Ty) (args : List CExpr) (ty : Ty)
+  | call (callee : Callee) (typeArgs : List Ty) (args : List CExpr) (ty : Ty)
   | match_ (scrutinee : CExpr) (arms : List CMatchArm) (ty : Ty)
   | borrow (inner : CExpr) (ty : Ty)
   | borrowMut (inner : CExpr) (ty : Ty)
@@ -55,12 +56,12 @@ inductive CExpr where
 
 Son datos nativos de Lean. No un objeto ajeno importado por FFI. No un AST serializado que otra herramienta tiene que parsear. Los mismos tipos que el compilador manipula durante la elaboración, el type checking y el lowering son los tipos sobre los que podría escribir pruebas. No hay traducción entre dos herramientas separadas, aunque sigue habiendo fronteras internas (la elaboración, la conexión de Core con la matemática, el lowering) donde el significado podría desviarse. Esas fronteras viven dentro de una sola base de código y no repartidas entre dos ecosistemas, y eso importa.
 
-Para cuando el código llega a Core, todo el azúcar sintáctico de superficie desapareció. Las llamadas a métodos se vuelven llamadas a funciones comunes. `?` se vuelve un match-and-return explícito. `->` se vuelve una desreferencia seguida de un acceso a campo. Los borrows, los moves y los destroys son operaciones explícitas.
+Para cuando el código llega a Core, todo el azúcar sintáctico de superficie desapareció. Las llamadas a métodos se vuelven llamadas a funciones comunes, `if let` se vuelve un match, y los borrows, los moves y los destroys son operaciones explícitas. (Desde entonces Concrete sacó del lenguaje el `?` y el `->` postfijos.)
 
 El pipeline del compilador tiene fronteras firmes:
 
 ```
-Parse → Resolve → Check → Elaborate → CoreCheck → Mono → Lower → SSA → Emit
+Parse → Resolve → Check → Elab → CoreCanonicalize → CoreCheck → Mono → Lower → SSAVerify → SSACleanup → EmitSSA
 ```
 
 Core es la autoridad semántica. Todo lo que está antes es comodidad de superficie; todo lo que está después es lowering hacia código de máquina. Cuando empecé a pensar dónde iría una frontera de prueba, Core era la respuesta obvia. Ya estaba ahí.
@@ -70,6 +71,8 @@ Core es la autoridad semántica. Todo lo que está antes es comodidad de superfi
 Esto es lo que quiero hacer. Tomar una función de Concrete, por ejemplo una que invierte una lista:
 
 ```
+// Sketch: Concrete has no for-in loop or standard List type,
+// so a real version is a while loop over a match
 fn reverse<T>(xs: List<T>) -> List<T> {
     let mut acc: List<T> = List::Nil
     for x in xs {
@@ -154,3 +157,5 @@ Hay otro problema que todavía no mencioné: incluso cuando una representación 
 ## Lo que viene {#what-comes-next}
 
 El próximo paso ya no es "una prueba de una función real". Eso ya pasó. El próximo paso es escala y honestidad: hacer crecer el subconjunto probable, mantener separadas las clases de evidencia, hacer que escribir pruebas sea menos doloroso, ajustar la conexión de solidez (soundness) entre los términos de prueba extraídos y el pipeline del compilador, y mantener la base de cómputo trusted lo suficientemente visible para que nadie confunda una prueba local con una garantía universal.
+
+*Actualizado en octubre de 2026 para reflejar el compilador actual: el link al repositorio, el constructor `call` del Core IR, la sintaxis `?` y `->` que se eliminó, el pipeline completo y una aclaración de que el ejemplo `reverse` es un boceto.*

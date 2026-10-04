@@ -2,6 +2,7 @@
 title = "Why Concrete Exists"
 slug = "the-concrete-programming-language-systems-programming-for-formal-reasoning"
 date = "2025-12-26"
+updated = "2026-10-04"
 description = "Concrete is a systems language designed so the compiler can reason about what code does: authority, allocation, resource lifetimes, and proof surface."
 [taxonomies]
 keywords=["programming-languages", "formal-verification", "type systems", "lean", "concrete"]
@@ -126,7 +127,7 @@ Concrete is no longer just a sketch. The compiler is a real Lean 4 codebase with
 
 What does not yet exist is just as important:
 
-- no fully verified end-to-end kernel connected to the implemented compiler
+- no proof that the checker or the compilation pipeline is sound, and no verified path from the compiler's core IR to the binary
 - no mature formatter, package manager, or LSP
 - no broad adoption story yet
 
@@ -149,3 +150,5 @@ If you want the rest of the argument, read the series in roughly this order:
 If you want the language details rather than the essay version, use [Concrete Spec](@/series/concrete/spec/_index.md).
 
 That is the bet behind Concrete: not a more expressive systems language, but a more legible one. A language that constrains the programmer so the compiler can say more that is actually useful.
+
+*Updated October 2026 to match the current compiler: the list of what does not exist yet now names the unproven checker and pipeline instead of a verified kernel.*

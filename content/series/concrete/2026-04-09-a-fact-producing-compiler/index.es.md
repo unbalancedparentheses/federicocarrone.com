@@ -2,12 +2,13 @@
 title = "Un compilador que produce hechos"
 slug = "a-fact-producing-compiler"
 date = "2026-04-09"
+updated = "2026-10-04"
 description = "Concrete ya sabe mucho sobre aquello de lo que depende un programa: autoridad, asignación de memoria, recursión, confianza, obligaciones de seguridad y evidencia de prueba. El próximo paso es hacer que esos hechos sean fáciles de usar para agentes, CI y revisores."
 [taxonomies]
 keywords=["concrete", "compilers", "ai", "llm", "formal-verification", "programming-languages"]
 
 [extra]
-source_hash = "cd04497598becc7d"
+source_hash = "5e6d2c03248a9369"
 author = "Federico Carrone"
 pinned = false
 header_image = "/images/photos/naca-manometer-board.webp"
@@ -60,7 +61,7 @@ Todo esto empezó como reportes legibles por humanos. Desde entonces, el proyect
 
 Pensá en un escenario de rutina. Un revisor abre un PR que sube la versión de una dependencia. La versión nueva lee variables de entorno tres capas adentro, en una función auxiliar. En Rust, nada cambia en las firmas de las funciones y el revisor tiene que hacer diff del código de la dependencia o rezar para que el changelog lo mencione. En Concrete, la función que llama a esa dependencia tiene que haber declarado autoridad de `Env` o el build se rompe.
 
-Quiero el mismo tipo de interfaz para todos los hechos del compilador, capabilities incluidas. Así es como podría verse. Un agente o una herramienta hace una pregunta, y el compilador devuelve una respuesta verificada:
+Quiero el mismo tipo de interfaz para todos los hechos del compilador, capabilities incluidas. Así es como podría verse. Un agente o una herramienta hace una pregunta, y el compilador devuelve una respuesta verificada (una primera versión de esto ya existe, más abajo te cuento):
 
 "¿Puede el núcleo del parser de paquetes tocar la red?"
 
@@ -97,10 +98,12 @@ Primero, deberíamos exponer los hechos alrededor de los cuales Concrete ya est�
 
 Después debería responder las preguntas que la gente hace en una revisión. ¿Esta dependencia agregó un camino hacia `File`, `Network` o `Env`? ¿Este módulo se volvió menos predecible? ¿Alguna prueba quedó desactualizada? ¿Se movió una frontera trusted? ¿Se amplió la autoridad entre el build de ayer y el de hoy?
 
-El artefacto de hechos va primero. Una CLI de consultas, MCP, chequeos de CI, herramientas de revisión y la integración con agentes deberían leer todos los mismos hechos verificados.
+El artefacto de hechos va primero. Ya existe una primera interfaz de consultas en JSON (`concrete file.con --query why-capability:FN:CAP`, `--query predictable:FN`); MCP, los chequeos de CI, las herramientas de revisión y la integración con agentes deberían leer los mismos hechos verificados.
 
 ## El compilador debería decir qué es verdad {#the-compiler-should-say-what-is-true}
 
 Un compilador debería decir qué es verdad sobre el programa, más allá de "pasó el type check". ¿Qué puede tocar esta función? ¿Es recursiva? ¿Sus loops son acotados? ¿Cruza FFI? ¿La prueba está vigente? ¿Qué camino explica la autoridad?
 
 Esos son hechos del programa. Concrete produce algunos, aplica otros, prueba otros y etiqueta el resto. La dirección no es solo mejores reportes. Es un artefacto del compilador sobre el cual otras herramientas pueden construir con seguridad.
+
+*Actualizado en octubre de 2026 para reflejar el compilador actual: la interfaz de consultas en JSON (`--query`) ya está disponible.*

@@ -2,6 +2,7 @@
 title = "The Rust Effects Debate and Concrete's Case for a Smaller Language"
 slug = "rusts-grand-vision-and-concretes-answer"
 date = "2026-03-09"
+updated = "2026-10-04"
 description = "Wuyts is right about effects and ownership. The Hacker News skeptics are right about complexity. Concrete accepts both and says no to refinement types."
 [taxonomies]
 keywords=["programming-languages", "formal-verification", "rust", "type systems", "lean"]
@@ -19,7 +20,7 @@ header_image_alt = "Two seated men hold wooden struts out from their shoulders t
 
 Yosh Wuyts recently wrote about his ["grand vision" for Rust](https://blog.yoshuawuyts.com/a-grand-vision-for-rust/), outlining three directions he thinks the language should pursue: effects, stronger substructural types, and refinement types. The [Hacker News thread](https://news.ycombinator.com/item?id=47256376) that followed split predictably: one camp saw a safer, more principled systems language taking shape while the other saw echoes of Scala, C++, and a language that becomes harder to read than the software it is meant to clarify.
 
-Both camps are seeing something real, and I think resolving the tension between them requires something other than adding more features to Rust. That is where [Concrete](https://github.com/lambdaclass/concrete) comes in.
+Both camps are seeing something real, and I think resolving the tension between them requires something other than adding more features to Rust. That is where [Concrete](https://github.com/unbalancedparentheses/concrete2) comes in.
 
 <!-- more -->
 
@@ -101,7 +102,7 @@ Refinement types are useful in the right context. They are also expensive, and I
 
 ## Smaller, Not Smarter
 
-If you read Wuyts's post and think "this is Rust becoming more academic," Concrete might look like it goes even further. It is written in Lean, it talks about kernels and soundness and linearity, and it uses formal language on purpose.
+If you read Wuyts's post and think "this is Rust becoming more academic," Concrete might look like it goes even further. It is written in Lean, it talks about proofs and soundness and linearity, and it uses formal language on purpose.
 
 But Concrete is going in the opposite direction: a smaller language with stricter rules. That difference matters. A language becomes hard to read when its theory gets deeper, when there are too many ways to write the same thing, when implicit behaviors pile up, and when too many styles are all technically valid.
 
@@ -110,8 +111,8 @@ Concrete gets stronger guarantees by taking away options instead of adding them:
 - one effect model
 - one ownership model
 - no invisible work
-- a small kernel
-- a grammar simple enough to parse with one token of lookahead
+- a small core IR that every feature lowers to
+- a grammar checked to be LL(1) in CI
 
 If Concrete fails, it will fail for other reasons. Turning into C++ through feature creep is the failure mode the language is built to avoid.
 
@@ -128,3 +129,5 @@ If Rust is asking how to become safer without becoming unreadable, my view is th
 ## Further watching
 
 - Rich Hickey, [*Simple Made Easy*](https://www.youtube.com/watch?v=SxdOUGdseq4) (Strange Loop). The canonical case that simple, meaning unentangled, beats easy, which is the whole argument for a smaller language said in another vocabulary.
+
+*Updated October 2026 to match the current compiler: the repository link, the small core IR in place of a planned kernel, and the LL(1) check.*

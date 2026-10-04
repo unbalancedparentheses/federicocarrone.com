@@ -2,6 +2,7 @@
 title = "A Fact-Producing Compiler"
 slug = "a-fact-producing-compiler"
 date = "2026-04-09"
+updated = "2026-10-04"
 description = "Concrete already knows a lot about what a program relies on: authority, allocation, recursion, trust, safety obligations, and proof evidence. The next step is making those facts easy for agents, CI, and reviewers to use."
 [taxonomies]
 keywords=["concrete", "compilers", "ai", "llm", "formal-verification", "programming-languages"]
@@ -57,7 +58,7 @@ All of this started as human-readable reports. Since then, the project has moved
 
 Consider a routine scenario. A reviewer opens a PR that bumps a dependency. The new version reads environment variables three layers deep in a helper. In Rust, nothing in the function signatures changes and the reviewer has to diff the dependency source or hope the changelog mentions it. In Concrete, the function that calls into that dependency must have declared `Env` authority or the build breaks.
 
-I want the same kind of interface for every compiler fact, capabilities included. Here is what that could look like. An agent or tool asks a question, and the compiler returns a checked answer:
+I want the same kind of interface for every compiler fact, capabilities included. Here is what that could look like. An agent or tool asks a question, and the compiler returns a checked answer (a first version of this now ships, see below):
 
 "Can the packet parser core touch the network?"
 
@@ -94,10 +95,12 @@ First, we should expose the facts Concrete is already built around: which functi
 
 Then it should answer the questions people ask in review. Did this dependency add a path to `File`, `Network`, or `Env`? Did this module become less predictable? Did a proof go stale? Did a trusted boundary move? Did authority widen between yesterday's build and today's?
 
-The fact artifact comes first. A query CLI, MCP, CI checks, review tools, and agent integration should all read the same checked facts.
+The fact artifact comes first. A first JSON query interface already exists (`concrete file.con --query why-capability:FN:CAP`, `--query predictable:FN`); MCP, CI checks, review tools, and agent integration should read the same checked facts.
 
 ## The compiler should say what is true
 
 A compiler should say what is true about the program, beyond "type check passed." What can this function touch? Is it recursive? Are its loops bounded? Does it cross FFI? Is the proof current? Which path explains the authority?
 
 Those are program facts. Concrete produces some, enforces some, proves some, and labels the rest. The direction is not just better reports. It is a compiler artifact that other tools can safely build on.
+
+*Updated October 2026 to match the current compiler: the JSON query interface (`--query`) now ships.*

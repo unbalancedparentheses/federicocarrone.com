@@ -4011,11 +4011,11 @@ Concrete is a systems language built so the compiler can say more than pass or f
 
 URL: https://federicocarrone.com/series/concrete/nutrition-labels-for-trust/
 
-The man in the painting at the top of this page is doing the oldest verification job there is. He is weighing each coin on a balance, one at a time, because the face stamped on a coin is a claim and its weight is the evidence, and a money changer who confused the two went broke. He does not trust the mint. He trusts the scale.
+The man in the photograph at the top of this page is doing one of the oldest verification jobs there is. He is a Seattle inspector of weights and measures, and in 1916 he is testing a merchant's scale against a cart of standard weights, because the reading on the beam is a claim and the known weight is the evidence. He does not trust the merchant. He trusts the weights.
 
-Five hundred years later, almost all of our software asks us to trust the stamp. It ships with a name, a logo, a reassuring sentence about security, and no scale anywhere. The bill for trusting the stamp comes due in supply-chain backdoors, dependencies nobody audited, and "verified" badges that turn out to have meant a marketing review, and it usually arrives late and all at once.
+A century later, almost all of our software asks us to trust the merchant. It ships with a name, a logo, a reassuring sentence about security, and no inspector anywhere. The bill for trusting the merchant comes due in supply-chain backdoors, dependencies nobody audited, and "verified" badges that turn out to have meant a marketing review, and it usually arrives late and all at once.
 
-Vitalik Buterin put the missing scale into one sentence:
+Vitalik Buterin put the missing inspection into one sentence:
 
 > In an ideal world all software and hardware would have "nutrition labels" that provide a full list of trust dependencies - what math and which actors' honest behavior (and on what time scale) the system is relying on to provide its core functionality and implied guarantees.
 >
@@ -4076,18 +4076,18 @@ tcb:
 
 The syntax above is illustrative, but the categories are real: authority, trusted boundary, obligation, evidence class, stale proof, trusted base. The label comes from the program and the proof artifacts. Nobody writes it afterward as a compliance paragraph.
 
-**Capabilities.** Concrete tracks effects as a visible capability vocabulary: the concrete permissions `File`, `Network`, `Process`, `Console`, `Clock`, `Random`, `Env`, `Alloc`, and `Unsafe`, plus a `Std` macro that expands to the standard set and user-defined aliases that expand at parse time. A function with no annotation is pure. A function that allocates on the heap must say `with(Alloc)`. A function that touches the network must say `with(Network)`, and so must everything that transitively calls it. The label cannot under-report, because a program that uses an effect it did not declare does not compile.
+**Capabilities.** Concrete tracks effects as a visible capability vocabulary: the concrete permissions `File`, `Network`, `Process`, `Console`, `Time`, `Random`, `Env`, `Alloc`, and `Unsafe`, plus a `Std` macro that expands to the standard set and user-defined aliases that expand at parse time. A function with no annotation is pure. A function that allocates on the heap must say `with(Alloc)`. A function that touches the network must say `with(Network)`, and so must everything that transitively calls it. The label cannot under-report, because a program that uses an effect it did not declare does not compile.
 
 **Trusted boundaries.** Every place the program steps outside what the checker can guarantee is marked and locatable: `trusted fn`, `trusted impl`, `trusted extern fn`, and functions or calls carrying `with(Unsafe)`. You can ask the compiler to enumerate them, and it answers with a list and source spans rather than a shrug. "Does pointer tricks internally" and "can call arbitrary foreign code" are different risks, and they get different markers.
 
-**Evidence classes.** My favorite detail is the absence of a single green checkmark. Every obligation says how it is justified: `proved_by_lean` for a kernel-checked theorem, `proved_by_kernel_decision` for a decision procedure, `solver_trusted` for an external solver result, `tested_by_oracle`, `assumed`, `trusted`, `stale`, `unproven`, and more. "This type-checks," "this is proven," and "we are trusting the author here" are different statements. Concrete keeps them separate. That is the money changer's distinction restored to software: the coin you weighed, the coin you did not, and the coin you are choosing to take on faith.
+**Evidence classes.** My favorite detail is the absence of a single green checkmark. Every obligation says how it is justified: `proved_by_lean` for a kernel-checked theorem, `proved_by_kernel_decision` for a decision procedure, `solver_trusted` for an external solver result, `tested_by_oracle`, `assumed`, `trusted`, `stale`, `unproven`, and more. "This type-checks," "this is proven," and "we are trusting the author here" are different statements. Concrete keeps them separate. That is the inspector's distinction restored to software: the scale you tested, the scale you did not, and the scale you are choosing to take on faith.
 
 None of that is pseudocode, so here is the authority half in real Concrete. A foreign call is a named, audited boundary; a function that touches the console has to say so; and the requirement climbs the call graph on its own:
 
 ```rust
 trusted extern fn putchar(c: i32) -> i32;        // foreign boundary, audited
 
-fn print_int(n: i64) with(Console) { /* ... */ } // needs Console
+fn print_int(n: i64) with(Console) { print(n); } // needs Console
 fn greet() with(Console) { print_int(42); }      // inherits it from print_int
 fn main() with(Std) -> Int { greet(); return 0; }
 ```
@@ -4107,7 +4107,7 @@ How it gets discharged is where the marketing version would usually start lying.
 Here is the proof half in real code, just as small. A bit rotation whose precondition says the shift must stay in range:
 
 ```rust
-#[requires(0 <= n && n < 32)]
+#[requires(0 < n && n < 32)]
 fn rotr(x: u32, n: u32) -> u32 {
     return (x >> n) | (x << (32 - n));
 }
@@ -4116,13 +4116,13 @@ fn rotr(x: u32, n: u32) -> u32 {
 That `#[requires]` is not a comment and not a runtime assert. The compiler turns it into an obligation, pushes it onto every caller, and then reports, one call site at a time, how each call discharges it:
 
 ```text
-call rotr(x, 13)       requires 0 <= n && n < 32   ->  proved_at_callsite
-call rotr(x, n) [n=7]  requires 0 <= n && n < 32   ->  proved_by_kernel_decision (bv_decide)
-call rotr(x, 40)       requires 0 <= n && n < 32   ->  failed_at_callsite
-call rotr(x, k)        requires 0 <= n && n < 32   ->  unproven_at_callsite
+call rotr(x, 13)       requires 0 < n && n < 32   ->  proved_by_kernel_decision (constant_fold)
+call rotr(x, n) [n=7]  requires 0 < n && n < 32   ->  proved_by_kernel_decision (bv_decide)
+call rotr(x, 40)       requires 0 < n && n < 32   ->  counterexample (constant_fold)
+call rotr(x, k)        requires 0 < n && n < 32   ->  unproven_at_callsite
 ```
 
-Four calls, four honest verdicts. A constant in range folds to proved. A value fixed earlier by a `let` is handed to a decision procedure and closed with checked evidence. A constant out of range is reported as a violation, and policy can make that a hard failure. An argument the compiler cannot pin down stays `unproven`, labeled exactly that, never quietly rounded up to fine. The last line is the one that matters most: the label would rather tell you it does not know than tell you a comforting lie. That is the money changer setting a coin aside because the scale was inconclusive, instead of waving it through.
+Four calls, four honest verdicts. A constant in range folds to proved. A value fixed earlier by a `let` is handed to a decision procedure and closed with checked evidence. A constant out of range is reported as a counterexample, and policy can make that a hard failure. An argument the compiler cannot pin down stays `unproven`, labeled exactly that, never quietly rounded up to fine. The last line is the one that matters most: the label would rather tell you it does not know than tell you a comforting lie. That is the inspector tagging a scale as untested because the check was inconclusive, instead of waving it through.
 
 Return to the config example. The useful fact is not that the program is "verified." It is that its `File` authority is visible, its absence of `Network` and `Alloc` authority is checked, its operating-system boundary is named, one bounds obligation is discharged by `omega`, one semantic parsing claim is only `assumed`, and one old proof has gone `stale`. Six facts, six different kinds of trust, none of them collapsed into a checkmark. You learn more from that than from a green "verified" badge, precisely because it shows you where the badge would have been lying.
 
@@ -4130,11 +4130,11 @@ The word "verified" has to stay disciplined. Capabilities and boundaries are enf
 
 ## The label includes itself
 
-The best part is that Concrete applies the same suspicion to itself. It prints the trusted computing base: the layers you must trust for any proof to mean anything. The checker and compiler. The Lean kernel. The proof-attachment and fingerprint machinery. The LLVM backend. The runtime, the operating system, the hardware. And the foreign code behind every `extern fn`. Most systems hide this list. Concrete prints it.
+The best part is that Concrete applies the same suspicion to itself. It names the trusted computing base: the layers you must trust for any proof to mean anything. The checker and compiler. The Lean kernel. The proof-attachment and fingerprint machinery. The LLVM backend. The runtime, the operating system, the hardware. And the foreign code behind every `extern fn`. Most systems hide this list. Concrete writes it down, and its reports mark every trusted function and every solver result that adds to it.
 
-Ken Thompson gave the reason in his 1984 Turing Award lecture. You cannot fully trust code you did not write yourself, and the rot can reach all the way down to the compiler: a compiler can carry a backdoor that survives even after its own source is scrubbed clean, by recognizing when it is compiling itself and quietly reinserting the trick. That does not make trust hopeless. It means "trust me, the compiler is clean" is not an answer. You have to name what trusting the compiler commits you to. A compiler that prints its own trusted base and the axioms its proofs stand on is Thompson's question answered out loud instead of waved away.
+Ken Thompson gave the reason in his 1984 Turing Award lecture. You cannot fully trust code you did not write yourself, and the rot can reach all the way down to the compiler: a compiler can carry a backdoor that survives even after its own source is scrubbed clean, by recognizing when it is compiling itself and quietly reinserting the trick. That does not make trust hopeless. It means "trust me, the compiler is clean" is not an answer. You have to name what trusting the compiler commits you to. A compiler that names its own trusted base and checks the axioms its proofs stand on is Thompson's question answered out loud instead of waved away.
 
-It even prints the axioms. An axiom-inventory gate runs over every theorem and fails the build on anything undocumented. The mathematical assumptions the proofs are allowed to lean on are named: `propext`, `Classical.choice`, `Quot.sound`, and the flagged native-code trust tier for compiled certificate checking. That is the literal answer to Vitalik's "what math are you relying on," extracted automatically rather than asserted in a README.
+It even checks the axioms. An axiom-inventory gate runs over every theorem and fails CI on anything undocumented. The mathematical assumptions the proofs are allowed to lean on are named: `propext`, `Classical.choice`, `Quot.sound`, and the flagged native-code trust tier for compiled certificate checking. That is the literal answer to Vitalik's "what math are you relying on," extracted automatically rather than asserted in a README.
 
 The label can also be regenerated. Same source, same reports. `concrete diff` compares two versions and flags when trust weakens, when a proof goes stale, when authority escalates, when a boundary erodes. A label you can regenerate and diff is evidence. A label you cannot is marketing.
 
@@ -4196,6 +4196,8 @@ Software trust labels should not be vendor prose. They should be compiler artifa
 
 The systems-language world and the crypto-trust world are circling the same object from opposite sides. One wants software to emit a verifiable manifest of what it depends on. The other wants a language where that manifest falls out of compilation. Concrete does not solve the honest-actor half, and it does not pretend to. It takes the half that can be mechanized and mechanizes it: the part CI can reject, a reviewer can diff, and an agent can stand on without asking to be believed.
 
+*Updated October 2026 to match the current compiler: the `Clock` capability is now `Time`, call-site verdicts use the canonical evidence classes, the `rotr` precondition excludes a zero shift, the code sample compiles as written, and the trusted computing base is described as documented rather than printed.*
+
 ---
 
 ### A Fact-Producing Compiler
@@ -4249,7 +4251,7 @@ All of this started as human-readable reports. Since then, the project has moved
 
 Consider a routine scenario. A reviewer opens a PR that bumps a dependency. The new version reads environment variables three layers deep in a helper. In Rust, nothing in the function signatures changes and the reviewer has to diff the dependency source or hope the changelog mentions it. In Concrete, the function that calls into that dependency must have declared `Env` authority or the build breaks.
 
-I want the same kind of interface for every compiler fact, capabilities included. Here is what that could look like. An agent or tool asks a question, and the compiler returns a checked answer:
+I want the same kind of interface for every compiler fact, capabilities included. Here is what that could look like. An agent or tool asks a question, and the compiler returns a checked answer (a first version of this now ships, see below):
 
 "Can the packet parser core touch the network?"
 
@@ -4286,13 +4288,15 @@ First, we should expose the facts Concrete is already built around: which functi
 
 Then it should answer the questions people ask in review. Did this dependency add a path to `File`, `Network`, or `Env`? Did this module become less predictable? Did a proof go stale? Did a trusted boundary move? Did authority widen between yesterday's build and today's?
 
-The fact artifact comes first. A query CLI, MCP, CI checks, review tools, and agent integration should all read the same checked facts.
+The fact artifact comes first. A first JSON query interface already exists (`concrete file.con --query why-capability:FN:CAP`, `--query predictable:FN`); MCP, CI checks, review tools, and agent integration should read the same checked facts.
 
 ## The compiler should say what is true
 
 A compiler should say what is true about the program, beyond "type check passed." What can this function touch? Is it recursive? Are its loops bounded? Does it cross FFI? Is the proof current? Which path explains the authority?
 
 Those are program facts. Concrete produces some, enforces some, proves some, and labels the rest. The direction is not just better reports. It is a compiler artifact that other tools can safely build on.
+
+*Updated October 2026 to match the current compiler: the JSON query interface (`--query`) now ships.*
 
 ---
 
@@ -4335,35 +4339,47 @@ In Concrete, every resource needs explicit cleanup. Owned values must be consume
 
 ```
 fn process(path: &String) with(File, Alloc) -> Result<Report, Error> {
-    let config = open("config.toml")?
-    defer destroy(config)
+    let config: Handle = match open(&"config.toml") {
+        Result::Ok { value } => value,
+        Result::Err { error } => { return Result::Err { error: error }; },
+    };
+    defer destroy(config);
 
-    let input = open(path)?
-    defer destroy(input)
+    let input: Handle = match open(path) {
+        Result::Ok { value } => value,
+        Result::Err { error } => { return Result::Err { error: error }; },
+    };
+    defer destroy(input);
 
-    let output = create("report.txt")?
-    defer destroy(output)
+    let mut output: Handle = match create(&"report.txt") {
+        Result::Ok { value } => value,
+        Result::Err { error } => { return Result::Err { error: error }; },
+    };
+    defer destroy(output);
 
-    let settings = parse_config(&config)
-    defer destroy(settings)
+    let settings: Settings = parse_config(&config);
+    defer destroy(settings);
 
-    let data = read_all(&input)
-    defer destroy(data)
+    let data: Data = read_all(&input);
+    defer destroy(data);
 
-    let report = analyze(&settings, &data)
-    write(&mut output, &report)?
+    let report: Report = analyze(&settings, &data);
+    match write(&mut output, &report) {
+        Result::Ok { value } => {},
+        Result::Err { error } => { return Result::Err { error: error }; },
+    }
 
-    Ok(report)
+    return Result::Ok { value: report };
 }
 ```
 
-Six `defer destroy` lines. The function's logic is the same, but half the lines are cleanup ceremony. Real Concrete code looks like this when you work with multiple resources. The ratio gets worse as functions get more complex.
+Five `defer destroy` lines, plus a match block for every call that can fail, since Concrete has no `?` operator. The function's logic is the same, but most of the lines are cleanup and error-handling ceremony. Real Concrete code looks like this when you work with multiple resources. The ratio gets worse as functions get more complex.
 
 It is tempting to say "well, at least you can see every cleanup site." That is true. It is the reason the alloc report works, the reason auditors can trace resource lifetimes without reading the implementation of every type, the reason the oracle experiment could identify unnecessary allocations mechanically. But when you are writing the code, you feel the weight.
 
 In Rust, you trust that Drop runs at scope exit and you move on. In Concrete, you think about destruction order, you type `defer destroy` for every owning binding, and you occasionally stare at a function wondering if there is a way to factor out the ceremony. There usually is not.
 
-The worst case is error paths. If a function opens resource A, then tries to open resource B and fails, the error propagation with `?` runs the deferred cleanup for A. That part works. But if you need conditional cleanup, different paths owning different subsets of resources, the linearity checker forces you to handle every case explicitly. Rust's Drop handles this invisibly. Concrete makes you write it out.
+The worst case is error paths. If a function opens resource A, then tries to open resource B and fails, the explicit `return Result::Err { ... }` in the error arm runs the deferred cleanup for A. That part works. But if you need conditional cleanup, different paths owning different subsets of resources, the linearity checker forces you to handle every case explicitly. Rust's Drop handles this invisibly. Concrete makes you write it out.
 
 I think the tradeoff is correct for the domains Concrete targets. But I no longer describe it as "more annoying to write" as if it were a minor inconvenience. It is a substantial ergonomic cost that you pay on every function that manages resources.
 
@@ -4378,12 +4394,15 @@ let active: Vec<_> = users.iter().filter(|u| u.is_active()).collect();
 In Concrete, there are no closures in the Rust or JavaScript sense. No lambdas with invisible captures. You write a named function and pass it:
 
 ```
-fn is_active(user: &User) -> Bool {
-    return user.active
+fn is_active(user: &User) -> bool {
+    return user.active;
 }
 
-let active: Vec<User> = filter<User>(&users, is_active) with(Alloc)
+// inside a function declared with(Alloc)
+let active: Vec<User> = filter::<User>(&users, is_active);
 ```
+
+`filter` here is a small helper you write yourself. The standard `Vec` has `map`, `fold`, and `for_each`, but no `filter`.
 
 This is fine for `is_active`. It is a meaningful predicate that deserves a name. But what about filtering by a threshold that changes?
 
@@ -4407,7 +4426,7 @@ The answer Concrete has settled on is not to sneak closures back in. It is bound
 
 If you try Concrete today, you will hit walls that have nothing to do with the language's design.
 
-There is no package manager. Dependencies are manual. The formatter exists now, but it is still young compared with `rustfmt` or `zig fmt`. There is no LSP, so your editor gives you little: no mature autocomplete, no inline semantic errors, no go-to-definition. The standard library has more than 30 modules, which sounds like a lot until you need something it does not cover and realize you are writing it from scratch or calling C through FFI.
+There is no package manager. A project can list local path dependencies in `Concrete.toml` and `concrete build` picks them up, but there is no registry, no version resolution, and no lockfile. The formatter exists now, but it is still young compared with `rustfmt` or `zig fmt`. There is no LSP, so your editor gives you little: no mature autocomplete, no inline semantic errors, no go-to-definition. The standard library has more than 30 modules, which sounds like a lot until you need something it does not cover and realize you are writing it from scratch or calling C through FFI.
 
 Rust has crates.io, cargo, rustfmt, rust-analyzer, and a library for nearly anything. Zig has a package manager and a growing ecosystem. Concrete has a compiler, a test runner, a formatter, and early audit/proof tooling.
 
@@ -4415,7 +4434,7 @@ This is a maturity problem, not a design one. The compiler works. The language i
 
 I am not going to pretend this does not matter. Tooling is not secondary to language design. An immature formatter still leaves style and editor integration feeling rough. A language without an LSP means slower feedback loops. A language without a package manager means dependency management is manual labor. These are not luxuries. They are the difference between a language you can advocate for and one you use alone.
 
-The plan is to build the rest of it. The LSP is the next major quality-of-life gap. A package manager is further out. But plans are not tools, and I would rather be honest about what exists today than let someone discover the gaps after committing.
+The plan is to build the rest of it. The roadmap puts packages before the editor and LSP work, and both after the public release bar. But plans are not tools, and I would rather be honest about what exists today than let someone discover the gaps after committing.
 
 ## The cost and the payoff come from the same source
 
@@ -4431,6 +4450,8 @@ These are not separate tradeoffs; they are the same one viewed from different an
 
 For firmware, security boundaries, cryptographic policy, safety-critical components, I still think the tradeoff is right. The previous articles in this series explain why. This one explains what it costs. Both are true at the same time.
 
+*Updated October 2026 to match the current compiler: the `process` example now propagates errors with explicit matches (postfix `?` was removed) and counts five `defer destroy` lines, the `filter` snippet uses current syntax, and the tooling section reflects path dependencies and the roadmap order for packages and the LSP.*
+
 ---
 
 ### When the Compiler Is the Oracle
@@ -4444,7 +4465,7 @@ URL: https://federicocarrone.com/series/concrete/when-the-compiler-is-the-oracle
 > Series note: this is the most practical entry point in the Concrete series.
 > If you want the shorter manifesto first, read [Why Concrete Exists](@/series/concrete/2025-12-26-the-concrete-programming-language-systems-programming-for-formal-reasoning/index.md). If you want the language reference behind this article, use [Concrete Spec](@/series/concrete/spec/_index.md).
 
-I have been building [Concrete](https://github.com/lambdaclass/concrete) for a while now. Something happened this week that I did not plan for, and it may end up mattering more than the things I set out to build on purpose.
+I have been building [Concrete](https://github.com/unbalancedparentheses/concrete2) for a while now. Something happened this week that I did not plan for, and it may end up mattering more than the things I set out to build on purpose.
 
 I let an AI agent improve a Concrete program using only the compiler's reports as feedback. No profiler. No benchmarks. The agent read what the compiler knew about the program, tried refactorings, checked if the compiler's answers improved, and kept or reverted. It worked better than I expected. The compiler had made the search space clean enough that the agent did not have to wander through benchmark fog.
 
@@ -4463,7 +4484,7 @@ That points at why Concrete is useful in the first place. A language that makes 
 
 Concrete is a systems language. It compiles to native code through LLVM, has explicit memory layout, manual ownership, FFI to C, and no garbage collector. It sits in the same space as Rust and Zig. But it makes a set of design bets that those languages do not make, and those bets are what made this week's experiment possible.
 
-**The grammar is LL(1).** The entire language parses with one token of lookahead. No ambiguous constructs, no context-dependent parsing. I chose this constraint on purpose. It means every program has one parse, every tool sees the same structure, and the syntactic surface is small. You can fit the grammar in your head.
+**The grammar is LL(1).** The entire language parses with one token of lookahead, and a script checks that mechanically. No ambiguous constructs. The few position-dependent spots, like `if` and `match` used as values, are documented. I chose this constraint on purpose. It means every program has one parse, every tool sees the same structure, and the syntactic surface is small. You can fit the grammar in your head.
 
 **Ownership is linear, not affine.** In Rust, ownership is affine: values can be used at most once, but you can also forget about them and the compiler will insert a Drop call behind the scenes. In Concrete, owned values must be consumed once. If you forget to clean up a resource, the program does not compile. Cleanup is explicit with `destroy` and `defer`. This is stricter than Rust and more annoying to write, but it means the compiler can reason about resource lifetimes in full. No invisible cleanup code executes behind your back.
 
@@ -4479,13 +4500,13 @@ fn allow_command(cmd: Command, policy: Policy) -> Decision { ... }
 
 `sha256` can allocate but cannot touch the filesystem or network. The compiler enforces this from the type system. `serve` can use the network, allocate, and write to the console, but cannot read files. `allow_command` has no capability annotation at all. It is pure. A function can only call functions whose capabilities are a subset of its own.
 
-The concrete capability vocabulary includes `File`, `Network`, `Clock`, `Env`, `Random`, `Process`, `Console`, `Alloc`, and `Unsafe`, with `Std` and user-defined aliases expanding into those concrete names. If a function does not declare one, it cannot transitively reach any function that uses it. The type system enforces this, not convention.
+The concrete capability vocabulary includes `File`, `Network`, `Time`, `Env`, `Random`, `Process`, `Console`, `Alloc`, and `Unsafe`, with `Std` and user-defined aliases expanding into those concrete names. If a function does not declare one, it cannot transitively reach any function that uses it. The type system enforces this, not convention.
 
 **Trust is split three ways.** Rust has one keyword for everything the compiler cannot check: `unsafe`. In Concrete, that splits into three distinct mechanisms:
 
 - **Capabilities** (`with(File, Network)`): semantic effects visible to callers. "This function does I/O." In the function signature.
 - **`trusted`**: containment of pointer-level tricks behind a safe API. Permits pointer arithmetic, raw dereference, raw assignment. Does NOT permit FFI, does NOT suppress capabilities, does NOT relax linearity.
-- **`with(Unsafe)`**: authority to cross foreign boundaries. FFI, transmute. Required even inside `trusted` code.
+- **`with(Unsafe)`**: authority to cross foreign boundaries by calling an `extern fn`. Required even inside `trusted` code. The one exception is a `trusted extern fn`, a narrow audited binding for pure C functions like `sqrt`, which callers can use without it.
 
 When you see `trusted fn load_policy(path: &String) with(File, Alloc)`, you know: it does pointer work internally, it reads files and allocates, it cannot touch the network. In Rust you would see `unsafe` and have to read the body to learn any of that.
 
@@ -4503,8 +4524,8 @@ All of these design choices produce the same structural consequence: the compile
 
 Most compilers throw this knowledge away after producing a binary. Concrete keeps it and exposes it. The exact report surface has grown, but the important modes include:
 
-- `--report eligibility`: which functions are pure enough to prove, and which proof gates they fail
-- `--report proof-status`: which claims are proved, stale, missing, blocked, ineligible, or trusted
+- `--report proof` and `--report eligibility`: which functions are pure enough to prove, and which proof gates they fail
+- `--report proof-status`: which claims are proved, stale, missing, blocked, ineligible, trusted, or waiting on a recheck
 - `--report proof-bundle`: a JSON evidence bundle with proof state, assumptions, registry entries, and dependency facts
 - `--report contracts`, `--report vcs`, and `--report obligation-ledger`: source contracts, generated verification conditions, and obligation status
 - `--report audit` and `--report traceability`: evidence classes, trusted boundaries, and source-to-backend facts
@@ -4518,7 +4539,7 @@ Most compilers throw this knowledge away after producing a binary. Concrete keep
 
 These are structured facts derived from the same semantic analysis that type-checks the code. Same code, same report, same result. Deterministic.
 
-The proof-eligibility report on our JSON parser looked like this:
+In March 2026, the proof report (`--report proof`) on our JSON parser looked like this:
 
 ```
 === Proof Eligibility Report ===
@@ -4570,7 +4591,7 @@ capability Alloc (13 functions):
 
 ## The experiment
 
-I pointed an AI agent at Concrete's JSON parser. 719 lines, recursive-descent, handles the full JSON spec minus floats and unicode escapes. Real code that has been pressure-tested. The agent's only tools were the compiler's reports and the ability to edit code and run the program.
+I pointed an AI agent at Concrete's JSON parser. 719 lines, recursive-descent, handles the full JSON spec minus floats and unicode escapes. Real code that has been pressure-tested. The parser has since fallen behind the language and no longer compiles with the current compiler, so every number below is from March 2026. The agent's only tools were the compiler's reports and the ability to edit code and run the program.
 
 Starting point: **14/27 functions proof-eligible (51.9%)**.
 
@@ -4696,11 +4717,11 @@ import json_parser;
 
 That is a contract: `json_parser` may only use `Alloc`. If the maintainer's next release adds a logging call, even buried three layers deep in a helper function, your build breaks. The dependency violated its authority budget. You did not need to read the changelog or audit the source. The compiler checked the transitive capability set, which it already computes, and found it exceeded the budget.
 
-This is the supply-chain direction: make authority drift fail closed instead of relying on a changelog or manual audit. In Rust or Go, a dependency can add network access, file system reads, or environment variable lookups without you knowing unless you audit the code or catch it in review. In Concrete, the underlying capability facts already exist; the budget layer is the policy gate that would turn a widened authority set into a compile-time failure. For an agent: restructure code until a module's capability set fits its declared budget.
+This is the supply-chain direction: make authority drift fail closed instead of relying on a changelog or manual audit. In Rust or Go, a dependency can add network access, file system reads, or environment variable lookups without you knowing unless you audit the code or catch it in review. In Concrete, the underlying capability facts already exist; the budget layer is the policy gate that would turn a widened authority set into a compile-time failure. For an agent: restructure code until a module's capability set fits its declared budget. A first piece exists now: a package can list capabilities under `deny` in the `[policy]` section of `Concrete.toml`, and the build fails if any of its own functions declares one. Budgets on dependencies are still on the roadmap, with a different syntax than the sketch above.
 
 **Allocation budgets.** `with(Alloc)` is currently binary. The proposal classifies functions as NoAlloc, Bounded (allocates but provably bounded), or Unbounded. The compiler walks the call graph to classify. In safety-critical code for medical devices, avionics, or industrial control, you often need to prove that a function cannot allocate unboundedly. Today that is a manual audit. With allocation budgets, the compiler classifies it. For an agent: push functions from Unbounded to Bounded to NoAlloc, with the compiler confirming each step.
 
-**Execution cost tracking.** Ask the questions a reviewer actually cares about: does this function loop, is the loop bounded, is there recursion, how deep can the static call chain go? Concrete makes those questions more tractable because there is no dynamic dispatch, no hidden-capture closures, no hidden allocation, and the SSA CFG is clean. Explicit callbacks still exist, but the function, context, and capabilities are all visible. For bounded functions, you can compute abstract instruction counts. Combined with allocation budgets, "this function runs in bounded time with bounded allocation" becomes the kind of sentence you can take to a safety certifier. For an agent: identify unbounded loops and try to make them bounded, with the compiler verifying the classification changed.
+**Execution cost tracking.** Ask the questions a reviewer actually cares about: does this function loop, is the loop bounded, is there recursion, how deep can the static call chain go? Concrete makes those questions more tractable because there is no dynamic dispatch, no hidden-capture closures, no hidden allocation, and the SSA CFG is clean. Explicit callbacks still exist, but the function, context, and capabilities are all visible. For bounded functions, you can compute abstract instruction counts. Combined with allocation budgets, "this function runs in bounded time with bounded allocation" becomes the kind of sentence you can take to a safety certifier. For an agent: identify unbounded loops and try to make them bounded, with the compiler verifying the classification changed. Part of this exists now: `--report recursion`, `--report effects` (which classifies loops as bounded or unbounded), `--report stack-depth`, and `--check predictable`. Instruction counts do not.
 
 **Semantic diff and trust drift.** Today, code review means reading source diffs. You see that someone changed 200 lines across four files. You try to figure out if anything important changed about the program's behavior. You might miss that a helper function now transitively reaches the network, or that a previously pure function started allocating.
 
@@ -4718,9 +4739,9 @@ trust boundaries:
   + new trusted function: fast_copy
 ```
 
-The output is not "the lines that changed" but "the trust properties that changed." A reviewer reads this and knows what to scrutinize. A CI gate reads this and blocks a PR that adds `Network` authority to a module that had none before, because a semantic policy was violated. For an agent: flag trust regressions and try to fix them before they reach code review.
+The output is not "the lines that changed" but "the trust properties that changed." A reviewer reads this and knows what to scrutinize. A CI gate reads this and blocks a PR that adds `Network` authority to a module that had none before, because a semantic policy was violated. For an agent: flag trust regressions and try to fix them before they reach code review. This exists now as `concrete diff`, which compares two fact bundles and groups the changes into trust weakened, trust strengthened, and other changes. Its output looks different from the sketch above.
 
-**Proof addon architecture.** The compiler produces stable semantic artifacts and evidence reports (`Core`, `ProofCore`, proof status, proof bundles). Proof tooling, including Lean, kernel decision procedures, and optional external solvers, consumes those facts instead of being fused into ordinary compilation. Proof failure is not automatically compile failure unless a profile or policy says it is. You can ship code that compiles and grow proof coverage over time. `ProofCore` is the pure subset: functions with no capabilities, not trusted, no extern calls. The autoresearch experiment, extracting pure logic to grow ProofCore, is the workflow this architecture enables.
+**Proof addon architecture.** The compiler produces stable semantic artifacts and evidence reports (`Core`, `ProofCore`, proof status, proof bundles). Proof tooling, including Lean, kernel decision procedures, and optional external solvers, consumes those facts instead of being fused into ordinary compilation. Proof failure is not automatically compile failure unless a profile or policy says it is. You can ship code that compiles and grow proof coverage over time. `ProofCore` is the provable subset: no capabilities, not trusted, not `main`, no recursion, no unbounded loops, no allocation, no FFI calls, no floating point. The autoresearch experiment, extracting pure logic to grow ProofCore, is the workflow this architecture enables.
 
 Each of these was designed for human consumption. Each also produces a fitness function an agent can optimize against. If the compiler can state a fact clearly enough for a human to act on, it is clear enough for an agent to act on too.
 
@@ -4736,13 +4757,15 @@ I was thinking about a human reviewing a firmware update tool and wanting to kno
 
 ## The bet
 
-The JSON parser was one program. Concrete's MAL interpreter has 60 functions with 24 excluded from ProofCore. The same loop should work there, and on every program the compiler can report on. The technique generalizes because the reports generalize.
+The JSON parser was one program. In March 2026, Concrete's MAL interpreter had 60 functions with 24 excluded from ProofCore. Like the JSON parser, it no longer compiles with the current compiler. The same loop should work there once it is updated, and on every program the compiler can report on. The technique generalizes because the reports generalize.
 
 The vision is a compiler that participates in the development loop as more than a gatekeeper. Most compilers say pass or fail. With structured reports, the compiler says what is true about your program. With authority budgets, it says what you promised would be true, and where reality diverges. With semantic diff, it says what changed about your program's trust properties since the last version. Each layer gives both humans and agents more to work with, and the layers build on each other.
 
 The compiler becomes an oracle: a source of structured knowledge about program behavior. The agent becomes an optimizer that tries thousands of refactorings and keeps the ones that move those answers in the right direction. The programmer sets the goals, picks which properties matter and what budgets to enforce, and reviews the results. The payoff is concrete, not abstract elegance: tighter audits, clearer security boundaries, less performance guesswork, and a development loop where both humans and machines steer from the same map.
 
 A language the compiler can explain, and that machines can improve, because it was designed to be honest about what code does.
+
+*Updated October 2026 to match the current compiler: repository link, `Time` instead of `Clock`, what `with(Unsafe)` covers, the `--report proof` flag behind the sample output, the full list of proof states, dates on the JSON and MAL numbers (both examples no longer compile), and which research directions have partly shipped (package `deny` policies, loop and recursion reports, `concrete diff`, the current ProofCore gates).*
 
 ---
 
@@ -4757,7 +4780,7 @@ URL: https://federicocarrone.com/series/concrete/proving-systems-code-in-lean/
 > Series note: this is the proof-roadmap entry in the Concrete series.
 > For the language overview, start with [Why Concrete Exists](@/series/concrete/2025-12-26-the-concrete-programming-language-systems-programming-for-formal-reasoning/index.md) and [Concrete Spec](@/series/concrete/spec/_index.md). For the most practical compiler-report demo, read [When the Compiler Is the Oracle](@/series/concrete/2026-03-20-when-the-compiler-is-the-oracle/index.md).
 
-I wrote the first version of this essay when proving [Concrete](https://github.com/lambdaclass/concrete) programs in Lean was still mostly a plan. The question was simple and a little risky: can we take a function written in Concrete, connect it to something inside the compiler, and prove a real property about it in Lean?
+I wrote the first version of this essay when proving [Concrete](https://github.com/unbalancedparentheses/concrete2) programs in Lean was still mostly a plan. The question was simple and a little risky: can we take a function written in Concrete, connect it to something inside the compiler, and prove a real property about it in Lean?
 
 Part of that answer now exists. Not for the whole language, and not for the final binary, but for a real subset. Concrete can take a source contract, turn it into an obligation, attach a Lean-checked proof or a decision-procedure result, and tell you when that evidence no longer matches the code. The important part is not that every claim turns green. It is that the tool refuses to mix up "proved," "assumed," "trusted," and "not done yet."
 
@@ -4782,7 +4805,7 @@ inductive CExpr where
   | intLit (val : Int) (ty : Ty)
   | boolLit (val : Bool)
   | binOp (op : BinOp) (lhs rhs : CExpr) (ty : Ty)
-  | call (fn : String) (typeArgs : List Ty) (args : List CExpr) (ty : Ty)
+  | call (callee : Callee) (typeArgs : List Ty) (args : List CExpr) (ty : Ty)
   | match_ (scrutinee : CExpr) (arms : List CMatchArm) (ty : Ty)
   | borrow (inner : CExpr) (ty : Ty)
   | borrowMut (inner : CExpr) (ty : Ty)
@@ -4792,12 +4815,12 @@ inductive CExpr where
 
 This is native Lean data. Not a foreign object imported through FFI. Not a serialized AST that some other tool has to parse. The same types the compiler manipulates during elaboration, type checking, and lowering are the types I could write proofs about. There is no translation between two separate tools, though there are still internal boundaries (elaboration, the Core-to-math connection, lowering) where meaning could drift. Those boundaries live inside one codebase rather than across two ecosystems, and that matters.
 
-All surface sugar is gone by the time code reaches Core. Method calls become plain function calls. `?` becomes explicit match-and-return. `->` becomes dereference-then-field-access. Borrows, moves, and destroys are explicit operations.
+All surface sugar is gone by the time code reaches Core. Method calls become plain function calls, `if let` becomes a match, and borrows, moves, and destroys are explicit operations. (Concrete has since dropped postfix `?` and `->` from the language entirely.)
 
 The compiler pipeline has hard boundaries:
 
 ```
-Parse → Resolve → Check → Elaborate → CoreCheck → Mono → Lower → SSA → Emit
+Parse → Resolve → Check → Elab → CoreCanonicalize → CoreCheck → Mono → Lower → SSAVerify → SSACleanup → EmitSSA
 ```
 
 Core is the semantic authority. Everything before it is surface convenience; everything after it is lowering toward machine code. When I started thinking about where a proof boundary would go, Core was the obvious answer. It was already there.
@@ -4807,6 +4830,8 @@ Core is the semantic authority. Everything before it is surface convenience; eve
 Here is what I want to do. Take a Concrete function, say one that reverses a list:
 
 ```
+// Sketch: Concrete has no for-in loop or standard List type,
+// so a real version is a while loop over a match
 fn reverse<T>(xs: List<T>) -> List<T> {
     let mut acc: List<T> = List::Nil
     for x in xs {
@@ -4892,6 +4917,8 @@ There is another problem I have not mentioned yet: even after a proof representa
 
 The next step is no longer "one proof of one real function." That happened. The next step is scale and honesty: grow the provable subset, keep evidence classes separate, make proof authoring less painful, tighten the soundness connection between extracted proof terms and the compiler pipeline, and keep the trusted computing base visible enough that nobody mistakes a local proof for a universal guarantee.
 
+*Updated October 2026 to match the current compiler: repository link, the `call` constructor in Core IR, removed `?` and `->` syntax, the full pipeline, and a sketch label on the `reverse` example.*
+
 ---
 
 ### Designing a Programming Language for the AI Era
@@ -4919,13 +4946,13 @@ Luque assumes that languages are passive consumers of AI support. But what if a 
 
 Established languages carry enormous amounts of tacit knowledge: idioms, conventions, workarounds, and unwritten rules that live only in the collective practice of millions of developers. Think about Python's `for/else` and the fact that most experienced developers avoid it entirely, or Go's error handling conventions that are nowhere in the language spec, or the subtle difference in Rust between when you should use `unwrap` and when you should propagate with `?`. An LLM needs a massive corpus precisely because it needs to soak up all of this unwritten knowledge through sheer exposure. As I wrote in [Legibility Kills What It Measures](@/series/les-circuits-longs/2026-03-03-legibility-kills-what-it-measures/index.md), Michael Polanyi called this the tacit dimension: "we know more than we can tell." The bigger a language's tacit dimension, the more training data you need before an AI can navigate it.
 
-A language that strips out enough tacit knowledge changes the loop. When more of what matters is already in the grammar, the types, and the capability annotations, the specification carries much more of the burden. [Concrete](https://github.com/lambdaclass/concrete) is designed around this principle.
+A language that strips out enough tacit knowledge changes the loop. When more of what matters is already in the grammar, the types, and the capability annotations, the specification carries much more of the burden. [Concrete](https://github.com/unbalancedparentheses/concrete2) is designed around this principle.
 
 ## What Concrete Does Differently
 
 Every design choice points in the same direction: minimize ambiguity, maximize what a tool can figure out just by reading the code.
 
-**LL(1) grammar.** The entire language parses with one token of lookahead. No ambiguous constructs, no context-dependent parsing rules. The syntactic surface is genuinely small.
+**LL(1) grammar.** The grammar is LL(1), checked in CI by three independent checkers. Almost every parse decision takes one token of lookahead, with no backtracking and no ambiguous constructs. The syntactic surface is genuinely small.
 
 **Explicit control flow.** What you read is what executes. No implicit destructors at scope exit, no exception unwinding through invisible paths, no operator overloading quietly changing what `+` does.
 
@@ -4963,6 +4990,8 @@ Luque suggests that new languages can survive by retreating to niches where AI m
 
 The AI adoption barrier is real. For most new languages, it makes adoption harder in a way they cannot easily fix. My view is that languages designed for machine generation and machine verification can compete on a different axis entirely. That is the case I am making for Concrete.
 
+*Updated October 2026 to match the current compiler: the repository link and a more precise description of the LL(1) grammar.*
+
 ---
 
 ### The Rust Effects Debate and Concrete's Case for a Smaller Language
@@ -4978,7 +5007,7 @@ URL: https://federicocarrone.com/series/concrete/rusts-grand-vision-and-concrete
 
 Yosh Wuyts recently wrote about his ["grand vision" for Rust](https://blog.yoshuawuyts.com/a-grand-vision-for-rust/), outlining three directions he thinks the language should pursue: effects, stronger substructural types, and refinement types. The [Hacker News thread](https://news.ycombinator.com/item?id=47256376) that followed split predictably: one camp saw a safer, more principled systems language taking shape while the other saw echoes of Scala, C++, and a language that becomes harder to read than the software it is meant to clarify.
 
-Both camps are seeing something real, and I think resolving the tension between them requires something other than adding more features to Rust. That is where [Concrete](https://github.com/lambdaclass/concrete) comes in.
+Both camps are seeing something real, and I think resolving the tension between them requires something other than adding more features to Rust. That is where [Concrete](https://github.com/unbalancedparentheses/concrete2) comes in.
 
 <!-- more -->
 
@@ -5060,7 +5089,7 @@ Refinement types are useful in the right context. They are also expensive, and I
 
 ## Smaller, Not Smarter
 
-If you read Wuyts's post and think "this is Rust becoming more academic," Concrete might look like it goes even further. It is written in Lean, it talks about kernels and soundness and linearity, and it uses formal language on purpose.
+If you read Wuyts's post and think "this is Rust becoming more academic," Concrete might look like it goes even further. It is written in Lean, it talks about proofs and soundness and linearity, and it uses formal language on purpose.
 
 But Concrete is going in the opposite direction: a smaller language with stricter rules. That difference matters. A language becomes hard to read when its theory gets deeper, when there are too many ways to write the same thing, when implicit behaviors pile up, and when too many styles are all technically valid.
 
@@ -5069,8 +5098,8 @@ Concrete gets stronger guarantees by taking away options instead of adding them:
 - one effect model
 - one ownership model
 - no invisible work
-- a small kernel
-- a grammar simple enough to parse with one token of lookahead
+- a small core IR that every feature lowers to
+- a grammar checked to be LL(1) in CI
 
 If Concrete fails, it will fail for other reasons. Turning into C++ through feature creep is the failure mode the language is built to avoid.
 
@@ -5087,6 +5116,8 @@ If Rust is asking how to become safer without becoming unreadable, my view is th
 ## Further watching
 
 - Rich Hickey, [*Simple Made Easy*](https://www.youtube.com/watch?v=SxdOUGdseq4) (Strange Loop). The canonical case that simple, meaning unentangled, beats easy, which is the whole argument for a smaller language said in another vocabulary.
+
+*Updated October 2026 to match the current compiler: the repository link, the small core IR in place of a planned kernel, and the LL(1) check.*
 
 ---
 
@@ -5210,7 +5241,7 @@ Concrete is no longer just a sketch. The compiler is a real Lean 4 codebase with
 
 What does not yet exist is just as important:
 
-- no fully verified end-to-end kernel connected to the implemented compiler
+- no proof that the checker or the compilation pipeline is sound, and no verified path from the compiler's core IR to the binary
 - no mature formatter, package manager, or LSP
 - no broad adoption story yet
 
@@ -5233,6 +5264,8 @@ If you want the rest of the argument, read the series in roughly this order:
 If you want the language details rather than the essay version, use [Concrete Spec](@/series/concrete/spec/_index.md).
 
 That is the bet behind Concrete: not a more expressive systems language, but a more legible one. A language that constrains the programmer so the compiler can say more that is actually useful.
+
+*Updated October 2026 to match the current compiler: the list of what does not exist yet now names the unproven checker and pipeline instead of a verified kernel.*
 
 ---
 

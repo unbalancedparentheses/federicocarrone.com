@@ -2,6 +2,7 @@
 title = "Designing a Programming Language for the AI Era"
 slug = "the-ai-training-data-trap-for-programming-languages-has-an-exit"
 date = "2026-03-11"
+updated = "2026-10-04"
 description = "Edgar Luque is right that AI creates a new barrier for programming languages. He is wrong that the barrier is universal. Languages designed for machine generation and machine verification invert the problem entirely."
 [taxonomies]
 keywords=["programming-languages", "ai", "llm", "concrete"]
@@ -31,13 +32,13 @@ Luque assumes that languages are passive consumers of AI support. But what if a 
 
 Established languages carry enormous amounts of tacit knowledge: idioms, conventions, workarounds, and unwritten rules that live only in the collective practice of millions of developers. Think about Python's `for/else` and the fact that most experienced developers avoid it entirely, or Go's error handling conventions that are nowhere in the language spec, or the subtle difference in Rust between when you should use `unwrap` and when you should propagate with `?`. An LLM needs a massive corpus precisely because it needs to soak up all of this unwritten knowledge through sheer exposure. As I wrote in [Legibility Kills What It Measures](@/series/les-circuits-longs/2026-03-03-legibility-kills-what-it-measures/index.md), Michael Polanyi called this the tacit dimension: "we know more than we can tell." The bigger a language's tacit dimension, the more training data you need before an AI can navigate it.
 
-A language that strips out enough tacit knowledge changes the loop. When more of what matters is already in the grammar, the types, and the capability annotations, the specification carries much more of the burden. [Concrete](https://github.com/lambdaclass/concrete) is designed around this principle.
+A language that strips out enough tacit knowledge changes the loop. When more of what matters is already in the grammar, the types, and the capability annotations, the specification carries much more of the burden. [Concrete](https://github.com/unbalancedparentheses/concrete2) is designed around this principle.
 
 ## What Concrete Does Differently
 
 Every design choice points in the same direction: minimize ambiguity, maximize what a tool can figure out just by reading the code.
 
-**LL(1) grammar.** The entire language parses with one token of lookahead. No ambiguous constructs, no context-dependent parsing rules. The syntactic surface is genuinely small.
+**LL(1) grammar.** The grammar is LL(1), checked in CI by three independent checkers. Almost every parse decision takes one token of lookahead, with no backtracking and no ambiguous constructs. The syntactic surface is genuinely small.
 
 **Explicit control flow.** What you read is what executes. No implicit destructors at scope exit, no exception unwinding through invisible paths, no operator overloading quietly changing what `+` does.
 
@@ -74,3 +75,5 @@ Concrete goes further. It is written in Lean 4, and the proof path is now real r
 Luque suggests that new languages can survive by retreating to niches where AI matters less. Concrete's position is the opposite: target a world where AI matters *more*, where most code is machine-generated, and build the language so it works with that reality instead of hiding from it.
 
 The AI adoption barrier is real. For most new languages, it makes adoption harder in a way they cannot easily fix. My view is that languages designed for machine generation and machine verification can compete on a different axis entirely. That is the case I am making for Concrete.
+
+*Updated October 2026 to match the current compiler: the repository link and a more precise description of the LL(1) grammar.*

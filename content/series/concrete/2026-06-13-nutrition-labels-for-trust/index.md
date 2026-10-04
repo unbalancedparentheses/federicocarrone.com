@@ -2,6 +2,7 @@
 title = "Nutrition Labels for Trust"
 slug = "nutrition-labels-for-trust"
 date = "2026-06-13"
+updated = "2026-10-04"
 description = "Vitalik Buterin wants trust nutrition labels for software. Concrete shows what the machine-and-math half looks like when the compiler produces it instead of a vendor writing prose."
 [taxonomies]
 keywords=["concrete", "formal-verification", "trust", "capabilities", "trusted-computing-base", "agents", "programming-languages"]
@@ -14,11 +15,11 @@ header_image_note = "Nobody trusted a merchant’s scale because the merchant sa
 header_image_alt = "A man in a hat and overcoat adjusts the beam of a scale inside a shed window while a wheeled cart stacked with rectangular test weights stands beside him"
 +++
 
-The man in the painting at the top of this page is doing the oldest verification job there is. He is weighing each coin on a balance, one at a time, because the face stamped on a coin is a claim and its weight is the evidence, and a money changer who confused the two went broke. He does not trust the mint. He trusts the scale.
+The man in the photograph at the top of this page is doing one of the oldest verification jobs there is. He is a Seattle inspector of weights and measures, and in 1916 he is testing a merchant's scale against a cart of standard weights, because the reading on the beam is a claim and the known weight is the evidence. He does not trust the merchant. He trusts the weights.
 
-Five hundred years later, almost all of our software asks us to trust the stamp. It ships with a name, a logo, a reassuring sentence about security, and no scale anywhere. The bill for trusting the stamp comes due in supply-chain backdoors, dependencies nobody audited, and "verified" badges that turn out to have meant a marketing review, and it usually arrives late and all at once.
+A century later, almost all of our software asks us to trust the merchant. It ships with a name, a logo, a reassuring sentence about security, and no inspector anywhere. The bill for trusting the merchant comes due in supply-chain backdoors, dependencies nobody audited, and "verified" badges that turn out to have meant a marketing review, and it usually arrives late and all at once.
 
-Vitalik Buterin put the missing scale into one sentence:
+Vitalik Buterin put the missing inspection into one sentence:
 
 > In an ideal world all software and hardware would have "nutrition labels" that provide a full list of trust dependencies - what math and which actors' honest behavior (and on what time scale) the system is relying on to provide its core functionality and implied guarantees.
 >
@@ -79,18 +80,18 @@ tcb:
 
 The syntax above is illustrative, but the categories are real: authority, trusted boundary, obligation, evidence class, stale proof, trusted base. The label comes from the program and the proof artifacts. Nobody writes it afterward as a compliance paragraph.
 
-**Capabilities.** Concrete tracks effects as a visible capability vocabulary: the concrete permissions `File`, `Network`, `Process`, `Console`, `Clock`, `Random`, `Env`, `Alloc`, and `Unsafe`, plus a `Std` macro that expands to the standard set and user-defined aliases that expand at parse time. A function with no annotation is pure. A function that allocates on the heap must say `with(Alloc)`. A function that touches the network must say `with(Network)`, and so must everything that transitively calls it. The label cannot under-report, because a program that uses an effect it did not declare does not compile.
+**Capabilities.** Concrete tracks effects as a visible capability vocabulary: the concrete permissions `File`, `Network`, `Process`, `Console`, `Time`, `Random`, `Env`, `Alloc`, and `Unsafe`, plus a `Std` macro that expands to the standard set and user-defined aliases that expand at parse time. A function with no annotation is pure. A function that allocates on the heap must say `with(Alloc)`. A function that touches the network must say `with(Network)`, and so must everything that transitively calls it. The label cannot under-report, because a program that uses an effect it did not declare does not compile.
 
 **Trusted boundaries.** Every place the program steps outside what the checker can guarantee is marked and locatable: `trusted fn`, `trusted impl`, `trusted extern fn`, and functions or calls carrying `with(Unsafe)`. You can ask the compiler to enumerate them, and it answers with a list and source spans rather than a shrug. "Does pointer tricks internally" and "can call arbitrary foreign code" are different risks, and they get different markers.
 
-**Evidence classes.** My favorite detail is the absence of a single green checkmark. Every obligation says how it is justified: `proved_by_lean` for a kernel-checked theorem, `proved_by_kernel_decision` for a decision procedure, `solver_trusted` for an external solver result, `tested_by_oracle`, `assumed`, `trusted`, `stale`, `unproven`, and more. "This type-checks," "this is proven," and "we are trusting the author here" are different statements. Concrete keeps them separate. That is the money changer's distinction restored to software: the coin you weighed, the coin you did not, and the coin you are choosing to take on faith.
+**Evidence classes.** My favorite detail is the absence of a single green checkmark. Every obligation says how it is justified: `proved_by_lean` for a kernel-checked theorem, `proved_by_kernel_decision` for a decision procedure, `solver_trusted` for an external solver result, `tested_by_oracle`, `assumed`, `trusted`, `stale`, `unproven`, and more. "This type-checks," "this is proven," and "we are trusting the author here" are different statements. Concrete keeps them separate. That is the inspector's distinction restored to software: the scale you tested, the scale you did not, and the scale you are choosing to take on faith.
 
 None of that is pseudocode, so here is the authority half in real Concrete. A foreign call is a named, audited boundary; a function that touches the console has to say so; and the requirement climbs the call graph on its own:
 
 ```rust
 trusted extern fn putchar(c: i32) -> i32;        // foreign boundary, audited
 
-fn print_int(n: i64) with(Console) { /* ... */ } // needs Console
+fn print_int(n: i64) with(Console) { print(n); } // needs Console
 fn greet() with(Console) { print_int(42); }      // inherits it from print_int
 fn main() with(Std) -> Int { greet(); return 0; }
 ```
@@ -110,7 +111,7 @@ How it gets discharged is where the marketing version would usually start lying.
 Here is the proof half in real code, just as small. A bit rotation whose precondition says the shift must stay in range:
 
 ```rust
-#[requires(0 <= n && n < 32)]
+#[requires(0 < n && n < 32)]
 fn rotr(x: u32, n: u32) -> u32 {
     return (x >> n) | (x << (32 - n));
 }
@@ -119,13 +120,13 @@ fn rotr(x: u32, n: u32) -> u32 {
 That `#[requires]` is not a comment and not a runtime assert. The compiler turns it into an obligation, pushes it onto every caller, and then reports, one call site at a time, how each call discharges it:
 
 ```text
-call rotr(x, 13)       requires 0 <= n && n < 32   ->  proved_at_callsite
-call rotr(x, n) [n=7]  requires 0 <= n && n < 32   ->  proved_by_kernel_decision (bv_decide)
-call rotr(x, 40)       requires 0 <= n && n < 32   ->  failed_at_callsite
-call rotr(x, k)        requires 0 <= n && n < 32   ->  unproven_at_callsite
+call rotr(x, 13)       requires 0 < n && n < 32   ->  proved_by_kernel_decision (constant_fold)
+call rotr(x, n) [n=7]  requires 0 < n && n < 32   ->  proved_by_kernel_decision (bv_decide)
+call rotr(x, 40)       requires 0 < n && n < 32   ->  counterexample (constant_fold)
+call rotr(x, k)        requires 0 < n && n < 32   ->  unproven_at_callsite
 ```
 
-Four calls, four honest verdicts. A constant in range folds to proved. A value fixed earlier by a `let` is handed to a decision procedure and closed with checked evidence. A constant out of range is reported as a violation, and policy can make that a hard failure. An argument the compiler cannot pin down stays `unproven`, labeled exactly that, never quietly rounded up to fine. The last line is the one that matters most: the label would rather tell you it does not know than tell you a comforting lie. That is the money changer setting a coin aside because the scale was inconclusive, instead of waving it through.
+Four calls, four honest verdicts. A constant in range folds to proved. A value fixed earlier by a `let` is handed to a decision procedure and closed with checked evidence. A constant out of range is reported as a counterexample, and policy can make that a hard failure. An argument the compiler cannot pin down stays `unproven`, labeled exactly that, never quietly rounded up to fine. The last line is the one that matters most: the label would rather tell you it does not know than tell you a comforting lie. That is the inspector tagging a scale as untested because the check was inconclusive, instead of waving it through.
 
 Return to the config example. The useful fact is not that the program is "verified." It is that its `File` authority is visible, its absence of `Network` and `Alloc` authority is checked, its operating-system boundary is named, one bounds obligation is discharged by `omega`, one semantic parsing claim is only `assumed`, and one old proof has gone `stale`. Six facts, six different kinds of trust, none of them collapsed into a checkmark. You learn more from that than from a green "verified" badge, precisely because it shows you where the badge would have been lying.
 
@@ -133,11 +134,11 @@ The word "verified" has to stay disciplined. Capabilities and boundaries are enf
 
 ## The label includes itself
 
-The best part is that Concrete applies the same suspicion to itself. It prints the trusted computing base: the layers you must trust for any proof to mean anything. The checker and compiler. The Lean kernel. The proof-attachment and fingerprint machinery. The LLVM backend. The runtime, the operating system, the hardware. And the foreign code behind every `extern fn`. Most systems hide this list. Concrete prints it.
+The best part is that Concrete applies the same suspicion to itself. It names the trusted computing base: the layers you must trust for any proof to mean anything. The checker and compiler. The Lean kernel. The proof-attachment and fingerprint machinery. The LLVM backend. The runtime, the operating system, the hardware. And the foreign code behind every `extern fn`. Most systems hide this list. Concrete writes it down, and its reports mark every trusted function and every solver result that adds to it.
 
-Ken Thompson gave the reason in his 1984 Turing Award lecture. You cannot fully trust code you did not write yourself, and the rot can reach all the way down to the compiler: a compiler can carry a backdoor that survives even after its own source is scrubbed clean, by recognizing when it is compiling itself and quietly reinserting the trick. That does not make trust hopeless. It means "trust me, the compiler is clean" is not an answer. You have to name what trusting the compiler commits you to. A compiler that prints its own trusted base and the axioms its proofs stand on is Thompson's question answered out loud instead of waved away.
+Ken Thompson gave the reason in his 1984 Turing Award lecture. You cannot fully trust code you did not write yourself, and the rot can reach all the way down to the compiler: a compiler can carry a backdoor that survives even after its own source is scrubbed clean, by recognizing when it is compiling itself and quietly reinserting the trick. That does not make trust hopeless. It means "trust me, the compiler is clean" is not an answer. You have to name what trusting the compiler commits you to. A compiler that names its own trusted base and checks the axioms its proofs stand on is Thompson's question answered out loud instead of waved away.
 
-It even prints the axioms. An axiom-inventory gate runs over every theorem and fails the build on anything undocumented. The mathematical assumptions the proofs are allowed to lean on are named: `propext`, `Classical.choice`, `Quot.sound`, and the flagged native-code trust tier for compiled certificate checking. That is the literal answer to Vitalik's "what math are you relying on," extracted automatically rather than asserted in a README.
+It even checks the axioms. An axiom-inventory gate runs over every theorem and fails CI on anything undocumented. The mathematical assumptions the proofs are allowed to lean on are named: `propext`, `Classical.choice`, `Quot.sound`, and the flagged native-code trust tier for compiled certificate checking. That is the literal answer to Vitalik's "what math are you relying on," extracted automatically rather than asserted in a README.
 
 The label can also be regenerated. Same source, same reports. `concrete diff` compares two versions and flags when trust weakens, when a proof goes stale, when authority escalates, when a boundary erodes. A label you can regenerate and diff is evidence. A label you cannot is marketing.
 
@@ -198,3 +199,5 @@ Capabilities, contracts, and evidence classes exist today; bounded imports and a
 Software trust labels should not be vendor prose. They should be compiler artifacts: deterministic, diffable, and backed by machine-checked evidence wherever the strong claims are made. Concrete shows what that looks like for capabilities, contracts, proof obligations, evidence classes, axioms, and trusted boundaries. This is the same argument as [a fact-producing compiler](@/series/concrete/2026-04-09-a-fact-producing-compiler/index.md) and [when the compiler is the oracle](@/series/concrete/2026-03-20-when-the-compiler-is-the-oracle/index.md), pointed at a live conversation elsewhere.
 
 The systems-language world and the crypto-trust world are circling the same object from opposite sides. One wants software to emit a verifiable manifest of what it depends on. The other wants a language where that manifest falls out of compilation. Concrete does not solve the honest-actor half, and it does not pretend to. It takes the half that can be mechanized and mechanizes it: the part CI can reject, a reviewer can diff, and an agent can stand on without asking to be believed.
+
+*Updated October 2026 to match the current compiler: the `Clock` capability is now `Time`, call-site verdicts use the canonical evidence classes, the `rotr` precondition excludes a zero shift, the code sample compiles as written, and the trusted computing base is described as documented rather than printed.*

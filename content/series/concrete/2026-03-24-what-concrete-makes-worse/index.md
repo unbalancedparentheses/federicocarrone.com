@@ -2,6 +2,7 @@
 title = "What Concrete Makes Worse"
 slug = "what-concrete-makes-worse"
 date = "2026-03-24"
+updated = "2026-10-04"
 draft = false
 description = "Concrete's constraints have real costs. Linear cleanup is verbose, hidden-capture closures are gone, and the ecosystem is still early. Here is what the language actually makes harder."
 [taxonomies]
@@ -46,35 +47,47 @@ In Concrete, every resource needs explicit cleanup. Owned values must be consume
 
 ```
 fn process(path: &String) with(File, Alloc) -> Result<Report, Error> {
-    let config = open("config.toml")?
-    defer destroy(config)
+    let config: Handle = match open(&"config.toml") {
+        Result::Ok { value } => value,
+        Result::Err { error } => { return Result::Err { error: error }; },
+    };
+    defer destroy(config);
 
-    let input = open(path)?
-    defer destroy(input)
+    let input: Handle = match open(path) {
+        Result::Ok { value } => value,
+        Result::Err { error } => { return Result::Err { error: error }; },
+    };
+    defer destroy(input);
 
-    let output = create("report.txt")?
-    defer destroy(output)
+    let mut output: Handle = match create(&"report.txt") {
+        Result::Ok { value } => value,
+        Result::Err { error } => { return Result::Err { error: error }; },
+    };
+    defer destroy(output);
 
-    let settings = parse_config(&config)
-    defer destroy(settings)
+    let settings: Settings = parse_config(&config);
+    defer destroy(settings);
 
-    let data = read_all(&input)
-    defer destroy(data)
+    let data: Data = read_all(&input);
+    defer destroy(data);
 
-    let report = analyze(&settings, &data)
-    write(&mut output, &report)?
+    let report: Report = analyze(&settings, &data);
+    match write(&mut output, &report) {
+        Result::Ok { value } => {},
+        Result::Err { error } => { return Result::Err { error: error }; },
+    }
 
-    Ok(report)
+    return Result::Ok { value: report };
 }
 ```
 
-Six `defer destroy` lines. The function's logic is the same, but half the lines are cleanup ceremony. Real Concrete code looks like this when you work with multiple resources. The ratio gets worse as functions get more complex.
+Five `defer destroy` lines, plus a match block for every call that can fail, since Concrete has no `?` operator. The function's logic is the same, but most of the lines are cleanup and error-handling ceremony. Real Concrete code looks like this when you work with multiple resources. The ratio gets worse as functions get more complex.
 
 It is tempting to say "well, at least you can see every cleanup site." That is true. It is the reason the alloc report works, the reason auditors can trace resource lifetimes without reading the implementation of every type, the reason the oracle experiment could identify unnecessary allocations mechanically. But when you are writing the code, you feel the weight.
 
 In Rust, you trust that Drop runs at scope exit and you move on. In Concrete, you think about destruction order, you type `defer destroy` for every owning binding, and you occasionally stare at a function wondering if there is a way to factor out the ceremony. There usually is not.
 
-The worst case is error paths. If a function opens resource A, then tries to open resource B and fails, the error propagation with `?` runs the deferred cleanup for A. That part works. But if you need conditional cleanup, different paths owning different subsets of resources, the linearity checker forces you to handle every case explicitly. Rust's Drop handles this invisibly. Concrete makes you write it out.
+The worst case is error paths. If a function opens resource A, then tries to open resource B and fails, the explicit `return Result::Err { ... }` in the error arm runs the deferred cleanup for A. That part works. But if you need conditional cleanup, different paths owning different subsets of resources, the linearity checker forces you to handle every case explicitly. Rust's Drop handles this invisibly. Concrete makes you write it out.
 
 I think the tradeoff is correct for the domains Concrete targets. But I no longer describe it as "more annoying to write" as if it were a minor inconvenience. It is a substantial ergonomic cost that you pay on every function that manages resources.
 
@@ -89,12 +102,15 @@ let active: Vec<_> = users.iter().filter(|u| u.is_active()).collect();
 In Concrete, there are no closures in the Rust or JavaScript sense. No lambdas with invisible captures. You write a named function and pass it:
 
 ```
-fn is_active(user: &User) -> Bool {
-    return user.active
+fn is_active(user: &User) -> bool {
+    return user.active;
 }
 
-let active: Vec<User> = filter<User>(&users, is_active) with(Alloc)
+// inside a function declared with(Alloc)
+let active: Vec<User> = filter::<User>(&users, is_active);
 ```
+
+`filter` here is a small helper you write yourself. The standard `Vec` has `map`, `fold`, and `for_each`, but no `filter`.
 
 This is fine for `is_active`. It is a meaningful predicate that deserves a name. But what about filtering by a threshold that changes?
 
@@ -118,7 +134,7 @@ The answer Concrete has settled on is not to sneak closures back in. It is bound
 
 If you try Concrete today, you will hit walls that have nothing to do with the language's design.
 
-There is no package manager. Dependencies are manual. The formatter exists now, but it is still young compared with `rustfmt` or `zig fmt`. There is no LSP, so your editor gives you little: no mature autocomplete, no inline semantic errors, no go-to-definition. The standard library has more than 30 modules, which sounds like a lot until you need something it does not cover and realize you are writing it from scratch or calling C through FFI.
+There is no package manager. A project can list local path dependencies in `Concrete.toml` and `concrete build` picks them up, but there is no registry, no version resolution, and no lockfile. The formatter exists now, but it is still young compared with `rustfmt` or `zig fmt`. There is no LSP, so your editor gives you little: no mature autocomplete, no inline semantic errors, no go-to-definition. The standard library has more than 30 modules, which sounds like a lot until you need something it does not cover and realize you are writing it from scratch or calling C through FFI.
 
 Rust has crates.io, cargo, rustfmt, rust-analyzer, and a library for nearly anything. Zig has a package manager and a growing ecosystem. Concrete has a compiler, a test runner, a formatter, and early audit/proof tooling.
 
@@ -126,7 +142,7 @@ This is a maturity problem, not a design one. The compiler works. The language i
 
 I am not going to pretend this does not matter. Tooling is not secondary to language design. An immature formatter still leaves style and editor integration feeling rough. A language without an LSP means slower feedback loops. A language without a package manager means dependency management is manual labor. These are not luxuries. They are the difference between a language you can advocate for and one you use alone.
 
-The plan is to build the rest of it. The LSP is the next major quality-of-life gap. A package manager is further out. But plans are not tools, and I would rather be honest about what exists today than let someone discover the gaps after committing.
+The plan is to build the rest of it. The roadmap puts packages before the editor and LSP work, and both after the public release bar. But plans are not tools, and I would rather be honest about what exists today than let someone discover the gaps after committing.
 
 ## The cost and the payoff come from the same source
 
@@ -141,3 +157,5 @@ The missing ecosystem is the cost of building a new language instead of extendin
 These are not separate tradeoffs; they are the same one viewed from different angles. You cannot have the reports without the verbosity. You cannot have the trackable call graph without making callback state explicit. You cannot have a language designed for machine reasoning without starting from scratch.
 
 For firmware, security boundaries, cryptographic policy, safety-critical components, I still think the tradeoff is right. The previous articles in this series explain why. This one explains what it costs. Both are true at the same time.
+
+*Updated October 2026 to match the current compiler: the `process` example now propagates errors with explicit matches (postfix `?` was removed) and counts five `defer destroy` lines, the `filter` snippet uses current syntax, and the tooling section reflects path dependencies and the roadmap order for packages and the LSP.*

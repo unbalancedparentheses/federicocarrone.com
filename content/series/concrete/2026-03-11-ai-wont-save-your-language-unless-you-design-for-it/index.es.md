@@ -2,12 +2,13 @@
 title = "Diseñar un lenguaje de programación para la era de la IA"
 slug = "the-ai-training-data-trap-for-programming-languages-has-an-exit"
 date = "2026-03-11"
+updated = "2026-10-04"
 description = "Edgar Luque tiene razón en que la IA crea una nueva barrera para los lenguajes de programación. Se equivoca en que la barrera sea universal. Los lenguajes diseñados para la generación y la verificación por máquinas invierten el problema por completo."
 [taxonomies]
 keywords=["programming-languages", "ai", "llm", "concrete"]
 
 [extra]
-source_hash = "1b6aa7c7118c2463"
+source_hash = "9a4e915d992f3fb6"
 author = "Federico Carrone"
 pinned = false
 header_image = "/images/photos/jacquard-loom-punchcards.webp"
@@ -34,13 +35,13 @@ Luque supone que los lenguajes son consumidores pasivos del soporte de IA. ¿Per
 
 Los lenguajes establecidos cargan cantidades enormes de conocimiento tácito: modismos, convenciones, rodeos y reglas no escritas que viven solo en la práctica colectiva de millones de desarrolladores. Pensá en el `for/else` de Python y en el hecho de que la mayoría de los desarrolladores con experiencia lo evitan por completo, o en las convenciones de manejo de errores de Go que no están en ningún lado de la especificación del lenguaje, o en la diferencia sutil en Rust entre cuándo conviene usar `unwrap` y cuándo conviene propagar con `?`. Un LLM necesita un corpus enorme justamente porque necesita absorber todo este conocimiento no escrito a pura exposición. Como escribí en [Legibility Kills What It Measures](@/series/les-circuits-longs/2026-03-03-legibility-kills-what-it-measures/index.es.md), Michael Polanyi llamó a esto la dimensión tácita: "sabemos más de lo que podemos decir". Cuanto más grande es la dimensión tácita de un lenguaje, más datos de entrenamiento necesitás antes de que una IA pueda moverse en él.
 
-Un lenguaje que elimina suficiente conocimiento tácito cambia el ciclo. Cuando más de lo que importa ya está en la gramática, en los tipos y en las anotaciones de capabilities (capacidades), la especificación carga con mucho más del peso. [Concrete](https://github.com/lambdaclass/concrete) está diseñado alrededor de este principio.
+Un lenguaje que elimina suficiente conocimiento tácito cambia el ciclo. Cuando más de lo que importa ya está en la gramática, en los tipos y en las anotaciones de capabilities (capacidades), la especificación carga con mucho más del peso. [Concrete](https://github.com/unbalancedparentheses/concrete2) está diseñado alrededor de este principio.
 
 ## Qué hace distinto Concrete {#what-concrete-does-differently}
 
 Cada decisión de diseño apunta en la misma dirección: minimizar la ambigüedad, maximizar lo que una herramienta puede deducir con solo leer el código.
 
-**Gramática LL(1).** Todo el lenguaje se parsea con un token de lookahead. Nada de construcciones ambiguas, nada de reglas de parseo que dependen del contexto. La superficie sintáctica es genuinamente chica.
+**Gramática LL(1).** La gramática es LL(1), y en el CI la verifican tres checkers independientes. Casi todas las decisiones de parseo usan un token de lookahead, sin backtracking y sin construcciones ambiguas. La superficie sintáctica es genuinamente chica.
 
 **Flujo de control explícito.** Lo que leés es lo que se ejecuta. Nada de destructores implícitos al salir del scope, nada de excepciones desenrollando la pila por caminos invisibles, nada de sobrecarga de operadores cambiando en silencio lo que hace `+`.
 
@@ -77,3 +78,5 @@ Concrete va más lejos. Está escrito en Lean 4, y el camino hacia las pruebas a
 Luque sugiere que los lenguajes nuevos pueden sobrevivir replegándose a nichos donde la IA importa menos. La posición de Concrete es la opuesta: apuntar a un mundo donde la IA importa *más*, donde la mayor parte del código lo generan máquinas, y construir el lenguaje para que funcione con esa realidad en lugar de esconderse de ella.
 
 La barrera de adopción de la IA es real. Para la mayoría de los lenguajes nuevos, hace la adopción más difícil de una forma que no pueden arreglar fácilmente. Mi opinión es que los lenguajes diseñados para la generación y la verificación por máquinas pueden competir en un eje completamente distinto. Ese es el argumento que hago a favor de Concrete.
+
+*Actualizado en octubre de 2026 para reflejar el compilador actual: el link al repositorio y una descripción más precisa de la gramática LL(1).*

@@ -2,12 +2,13 @@
 title = "El debate sobre efectos en Rust y el argumento de Concrete a favor de un lenguaje más chico"
 slug = "rusts-grand-vision-and-concretes-answer"
 date = "2026-03-09"
+updated = "2026-10-04"
 description = "Wuyts tiene razón sobre los efectos y el ownership. Los escépticos de Hacker News tienen razón sobre la complejidad. Concrete acepta las dos cosas y les dice que no a los tipos refinados."
 [taxonomies]
 keywords=["programming-languages", "formal-verification", "rust", "type systems", "lean"]
 
 [extra]
-source_hash = "917b491eb96a9293"
+source_hash = "0837dbb74993661d"
 author = "Federico Carrone"
 pinned = false
 header_image = "/images/photos/forth-bridge-human-cantilever.webp"
@@ -22,7 +23,7 @@ machine_translated = true
 
 Yosh Wuyts escribió hace poco sobre su ["gran visión" para Rust](https://blog.yoshuawuyts.com/a-grand-vision-for-rust/), donde plantea tres direcciones que cree que el lenguaje debería seguir: efectos, tipos subestructurales más fuertes y tipos refinados (refinement types). El [hilo de Hacker News](https://news.ycombinator.com/item?id=47256376) que vino después se dividió de manera previsible: un bando vio tomar forma un lenguaje de sistemas más seguro y con más principios, mientras el otro vio ecos de Scala, de C++ y de un lenguaje que se vuelve más difícil de leer que el software que pretende aclarar.
 
-Los dos bandos están viendo algo real, y creo que resolver la tensión entre ellos requiere algo distinto de agregarle más features a Rust. Ahí es donde entra [Concrete](https://github.com/lambdaclass/concrete).
+Los dos bandos están viendo algo real, y creo que resolver la tensión entre ellos requiere algo distinto de agregarle más features a Rust. Ahí es donde entra [Concrete](https://github.com/unbalancedparentheses/concrete2).
 
 <!-- more -->
 
@@ -104,7 +105,7 @@ Los tipos refinados son útiles en el contexto adecuado. También son caros, y n
 
 ## Más chico, no más inteligente {#smaller-not-smarter}
 
-Si leés el post de Wuyts y pensás "esto es Rust volviéndose más académico", puede parecer que Concrete va todavía más lejos. Está escrito en Lean, habla de kernels, de soundness y de linealidad, y usa lenguaje formal a propósito.
+Si leés el post de Wuyts y pensás "esto es Rust volviéndose más académico", puede parecer que Concrete va todavía más lejos. Está escrito en Lean, habla de pruebas, de soundness y de linealidad, y usa lenguaje formal a propósito.
 
 Pero Concrete va en la dirección opuesta: un lenguaje más chico con reglas más estrictas. Esa diferencia importa. Un lenguaje se vuelve difícil de leer cuando su teoría se hace más profunda, cuando hay demasiadas formas de escribir lo mismo, cuando se acumulan comportamientos implícitos y cuando demasiados estilos son todos técnicamente válidos.
 
@@ -113,8 +114,8 @@ Concrete consigue garantías más fuertes quitando opciones en lugar de agregarl
 - un solo modelo de efectos
 - un solo modelo de ownership
 - nada de trabajo invisible
-- un kernel chico
-- una gramática lo bastante simple como para parsearla con un token de lookahead
+- un IR núcleo chico al que baja cada feature
+- una gramática que el CI verifica que es LL(1)
 
 Si Concrete fracasa, va a fracasar por otras razones. Convertirse en C++ por acumulación de features es justamente el modo de falla que el lenguaje está construido para evitar.
 
@@ -131,3 +132,5 @@ Si Rust se está preguntando cómo volverse más seguro sin volverse ilegible, m
 ## Para seguir mirando {#further-watching}
 
 - Rich Hickey, [*Simple Made Easy*](https://www.youtube.com/watch?v=SxdOUGdseq4) (Strange Loop). El argumento canónico de que lo simple, en el sentido de no enredado, le gana a lo fácil, que es todo el argumento a favor de un lenguaje más chico dicho con otro vocabulario.
+
+*Actualizado en octubre de 2026 para reflejar el compilador actual: el link al repositorio, el IR núcleo chico en lugar de un kernel planeado y el chequeo LL(1).*

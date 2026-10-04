@@ -2,13 +2,14 @@
 title = "Lo que Concrete empeora"
 slug = "what-concrete-makes-worse"
 date = "2026-03-24"
+updated = "2026-10-04"
 draft = false
 description = "Las restricciones de Concrete tienen costos reales. La limpieza lineal es verbosa, las closures con capturas ocultas no existen y el ecosistema todavía está verde. Esto es lo que el lenguaje realmente hace más difícil."
 [taxonomies]
 keywords=["concrete", "programming-languages", "linear-types", "tradeoffs", "language-design"]
 
 [extra]
-source_hash = "6b5877a9c41a23ff"
+source_hash = "a21af898ae8e89ca"
 author = "Federico Carrone"
 pinned = false
 header_image = "/images/photos/hoover-dam-formwork-blocks.webp"
@@ -49,35 +50,47 @@ En Concrete, cada recurso necesita limpieza explícita. Los valores con dueño t
 
 ```
 fn process(path: &String) with(File, Alloc) -> Result<Report, Error> {
-    let config = open("config.toml")?
-    defer destroy(config)
+    let config: Handle = match open(&"config.toml") {
+        Result::Ok { value } => value,
+        Result::Err { error } => { return Result::Err { error: error }; },
+    };
+    defer destroy(config);
 
-    let input = open(path)?
-    defer destroy(input)
+    let input: Handle = match open(path) {
+        Result::Ok { value } => value,
+        Result::Err { error } => { return Result::Err { error: error }; },
+    };
+    defer destroy(input);
 
-    let output = create("report.txt")?
-    defer destroy(output)
+    let mut output: Handle = match create(&"report.txt") {
+        Result::Ok { value } => value,
+        Result::Err { error } => { return Result::Err { error: error }; },
+    };
+    defer destroy(output);
 
-    let settings = parse_config(&config)
-    defer destroy(settings)
+    let settings: Settings = parse_config(&config);
+    defer destroy(settings);
 
-    let data = read_all(&input)
-    defer destroy(data)
+    let data: Data = read_all(&input);
+    defer destroy(data);
 
-    let report = analyze(&settings, &data)
-    write(&mut output, &report)?
+    let report: Report = analyze(&settings, &data);
+    match write(&mut output, &report) {
+        Result::Ok { value } => {},
+        Result::Err { error } => { return Result::Err { error: error }; },
+    }
 
-    Ok(report)
+    return Result::Ok { value: report };
 }
 ```
 
-Seis líneas de `defer destroy`. La lógica de la función es la misma, pero la mitad de las líneas son ceremonia de limpieza. El código real de Concrete se ve así cuando trabajás con varios recursos. La proporción empeora a medida que las funciones se vuelven más complejas.
+Cinco líneas de `defer destroy`, más un bloque match por cada llamada que puede fallar, porque Concrete no tiene el operador `?`. La lógica de la función es la misma, pero la mayoría de las líneas son ceremonia de limpieza y de manejo de errores. El código real de Concrete se ve así cuando trabajás con varios recursos. La proporción empeora a medida que las funciones se vuelven más complejas.
 
 Es tentador decir "bueno, al menos podés ver cada punto de limpieza". Es cierto. Es la razón por la que funciona el reporte de asignaciones de memoria (allocation), la razón por la que los auditores pueden seguir los lifetimes de los recursos sin leer la implementación de cada tipo, la razón por la que el experimento del oráculo pudo identificar mecánicamente asignaciones innecesarias. Pero cuando estás escribiendo el código, sentís el peso.
 
 En Rust, confiás en que Drop corre al salir del scope y seguís adelante. En Concrete, pensás en el orden de destrucción, tipeás `defer destroy` para cada binding con dueño, y de vez en cuando te quedás mirando una función preguntándote si hay forma de factorizar la ceremonia. Normalmente no la hay.
 
-El peor caso son los caminos de error. Si una función abre el recurso A, después intenta abrir el recurso B y falla, la propagación del error con `?` ejecuta la limpieza diferida de A. Esa parte funciona. Pero si necesitás limpieza condicional, con distintos caminos que son dueños de distintos subconjuntos de recursos, el checker de linealidad te obliga a manejar cada caso explícitamente. El Drop de Rust maneja esto de forma invisible. Concrete te hace escribirlo.
+El peor caso son los caminos de error. Si una función abre el recurso A, después intenta abrir el recurso B y falla, el `return Result::Err { ... }` explícito en la rama de error ejecuta la limpieza diferida de A. Esa parte funciona. Pero si necesitás limpieza condicional, con distintos caminos que son dueños de distintos subconjuntos de recursos, el checker de linealidad te obliga a manejar cada caso explícitamente. El Drop de Rust maneja esto de forma invisible. Concrete te hace escribirlo.
 
 Creo que la concesión es la correcta para los dominios a los que apunta Concrete. Pero ya no lo describo como "más molesto de escribir" como si fuera una incomodidad menor. Es un costo ergonómico sustancial que pagás en cada función que maneja recursos.
 
@@ -92,12 +105,15 @@ let active: Vec<_> = users.iter().filter(|u| u.is_active()).collect();
 En Concrete no hay closures en el sentido de Rust o JavaScript. No hay lambdas con capturas invisibles. Escribís una función con nombre y la pasás:
 
 ```
-fn is_active(user: &User) -> Bool {
-    return user.active
+fn is_active(user: &User) -> bool {
+    return user.active;
 }
 
-let active: Vec<User> = filter<User>(&users, is_active) with(Alloc)
+// inside a function declared with(Alloc)
+let active: Vec<User> = filter::<User>(&users, is_active);
 ```
+
+`filter` acá es una función auxiliar chica que escribís vos. El `Vec` estándar tiene `map`, `fold` y `for_each`, pero no `filter`.
 
 Esto está bien para `is_active`. Es un predicado con significado que merece un nombre. ¿Pero qué pasa con filtrar por un umbral que cambia?
 
@@ -121,7 +137,7 @@ La respuesta que adoptó Concrete no es meter las closures de vuelta por la vent
 
 Si probás Concrete hoy, te vas a chocar con paredes que no tienen nada que ver con el diseño del lenguaje.
 
-No hay gestor de paquetes. Las dependencias son manuales. El formateador ya existe, pero todavía es joven comparado con `rustfmt` o `zig fmt`. No hay LSP, así que tu editor te da poco: nada de autocompletado maduro, nada de errores semánticos en línea, nada de go-to-definition. La biblioteca estándar tiene más de 30 módulos, lo que suena a mucho hasta que necesitás algo que no cubre y te das cuenta de que lo estás escribiendo desde cero o llamando a C por FFI.
+No hay gestor de paquetes. Un proyecto puede listar dependencias locales por path en `Concrete.toml` y `concrete build` las toma, pero no hay registro, ni resolución de versiones, ni lockfile. El formateador ya existe, pero todavía es joven comparado con `rustfmt` o `zig fmt`. No hay LSP, así que tu editor te da poco: nada de autocompletado maduro, nada de errores semánticos en línea, nada de go-to-definition. La biblioteca estándar tiene más de 30 módulos, lo que suena a mucho hasta que necesitás algo que no cubre y te das cuenta de que lo estás escribiendo desde cero o llamando a C por FFI.
 
 Rust tiene crates.io, cargo, rustfmt, rust-analyzer y una biblioteca para casi cualquier cosa. Zig tiene un gestor de paquetes y un ecosistema que crece. Concrete tiene un compilador, un runner de tests, un formateador y herramientas tempranas de auditoría y pruebas.
 
@@ -129,7 +145,7 @@ Este es un problema de madurez, no de diseño. El compilador funciona. El lengua
 
 No voy a hacer de cuenta que esto no importa. Las herramientas no son secundarias al diseño del lenguaje. Un formateador inmaduro igual deja el estilo y la integración con el editor sintiéndose ásperos. Un lenguaje sin LSP significa ciclos de feedback más lentos. Un lenguaje sin gestor de paquetes significa que manejar dependencias es trabajo manual. No son lujos. Son la diferencia entre un lenguaje que podés recomendar y uno que usás solo.
 
-El plan es construir el resto. El LSP es la próxima gran deuda de calidad de vida. Un gestor de paquetes está más lejos. Pero los planes no son herramientas, y prefiero ser honesto sobre lo que existe hoy antes que dejar que alguien descubra los huecos después de haberse comprometido.
+El plan es construir el resto. La hoja de ruta pone los paquetes antes que el editor y el LSP, y las dos cosas después del umbral de la versión pública. Pero los planes no son herramientas, y prefiero ser honesto sobre lo que existe hoy antes que dejar que alguien descubra los huecos después de haberse comprometido.
 
 ## El costo y la recompensa vienen de la misma fuente {#the-cost-and-the-payoff-come-from-the-same-source}
 
@@ -144,3 +160,5 @@ El ecosistema que falta es el costo de construir un lenguaje nuevo en lugar de e
 No son concesiones separadas; son la misma vista desde distintos ángulos. No podés tener los reportes sin la verbosidad. No podés tener el grafo de llamadas rastreable sin hacer explícito el estado de los callbacks. No podés tener un lenguaje diseñado para el razonamiento por máquinas sin arrancar de cero.
 
 Para firmware, fronteras de seguridad, políticas criptográficas y componentes críticos para la seguridad, sigo creyendo que la concesión es la correcta. Los artículos anteriores de esta serie explican por qué. Este explica cuánto cuesta. Las dos cosas son ciertas al mismo tiempo.
+
+*Actualizado en octubre de 2026 para reflejar el compilador actual: el ejemplo `process` ahora propaga los errores con match explícitos (se eliminó el `?` postfijo) y cuenta cinco líneas de `defer destroy`, el snippet de `filter` usa la sintaxis actual, y la sección de herramientas refleja las dependencias por path y el orden de la hoja de ruta para los paquetes y el LSP.*
