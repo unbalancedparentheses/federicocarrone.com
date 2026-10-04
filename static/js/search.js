@@ -4,9 +4,9 @@
   const status = document.getElementById("search-status");
   if (!input || !results || !status) return;
 
-  // The Spanish site has no index of its own, so /es/search/ reads the English
-  // one; only the interface strings change with the page language.
+  // Each language has its own index: /es/search/ searches the Spanish pages.
   const es = document.documentElement.lang === "es";
+  const indexUrl = es ? "/search_index.es.json" : "/search_index.en.json";
   const t = es
     ? {
         loading: "Cargando el índice…",
@@ -28,7 +28,7 @@
     if (docs) return Promise.resolve(docs);
     if (loading) return loading;
     status.textContent = t.loading;
-    loading = fetch("/search_index.en.json")
+    loading = fetch(indexUrl)
       .then((r) => {
         if (!r.ok) throw new Error("HTTP " + r.status);
         return r.json();
@@ -53,22 +53,47 @@
     );
   }
 
+  // Lowercase and drop accents without changing the string's length, so an
+  // index found in the folded text is the same index in the original:
+  // "pagina" finds "Página", "cafe" finds "café".
+  function fold(s) {
+    return s
+      .replace(/[^\u0000-\u007f]/g, (c) => {
+        const base = c.normalize("NFD")[0];
+        return base.length === 1 ? base : c;
+      })
+      .toLowerCase();
+  }
+
   function highlight(text, terms) {
-    let out = escapeHtml(text);
+    const folded = fold(text);
+    const marks = [];
     for (const term of terms) {
-      if (!term) continue;
-      const re = new RegExp("(" + term.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + ")", "gi");
-      out = out.replace(re, "<mark>$1</mark>");
+      const ft = fold(term);
+      if (!ft) continue;
+      let i = folded.indexOf(ft);
+      while (i !== -1) {
+        marks.push([i, i + ft.length]);
+        i = folded.indexOf(ft, i + ft.length);
+      }
     }
-    return out;
+    marks.sort((a, b) => a[0] - b[0]);
+    let out = "";
+    let pos = 0;
+    for (const [start, end] of marks) {
+      if (start < pos) continue;
+      out += escapeHtml(text.slice(pos, start)) + "<mark>" + escapeHtml(text.slice(start, end)) + "</mark>";
+      pos = end;
+    }
+    return out + escapeHtml(text.slice(pos));
   }
 
   function snippet(body, terms, radius = 90) {
     if (!body) return "";
-    const lower = body.toLowerCase();
+    const lower = fold(body);
     let pos = -1;
     for (const t of terms) {
-      const p = lower.indexOf(t.toLowerCase());
+      const p = lower.indexOf(fold(t));
       if (p !== -1 && (pos === -1 || p < pos)) pos = p;
     }
     if (pos === -1) return escapeHtml(body.slice(0, radius * 2)) + "…";
@@ -79,13 +104,13 @@
   }
 
   function score(doc, terms) {
-    const title = doc.title.toLowerCase();
-    const desc = (doc.description || "").toLowerCase();
-    const body = (doc.body || "").toLowerCase();
+    const title = fold(doc.title);
+    const desc = fold(doc.description || "");
+    const body = fold(doc.body || "");
     let s = 0;
     for (const t of terms) {
       if (!t) continue;
-      const tl = t.toLowerCase();
+      const tl = fold(t);
       if (title.includes(tl)) s += 10;
       if (desc.includes(tl)) s += 4;
       if (body.includes(tl)) s += 1;

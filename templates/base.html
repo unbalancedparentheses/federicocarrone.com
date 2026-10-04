@@ -43,8 +43,13 @@
   <link rel="icon" type="image/png" sizes="48x48" href="{{ get_url(path = "/favicon-48.png") }}" />
   <link rel="icon" type="image/x-icon" href="{{ get_url(path = "/favicon.ico") }}" />
   <link rel="apple-touch-icon" sizes="180x180" href="{{ get_url(path = "/apple-touch-icon.png") }}" />
+  {%- if lang == "es" %}
+  <link rel="alternate" type="application/rss+xml" title="RSS (español)" href="{{ get_url(path = "es/rss.xml", trailing_slash = false) }}" />
+  <link rel="alternate" type="application/atom+xml" title="Atom (español)" href="{{ get_url(path = "es/atom.xml", trailing_slash = false) }}" />
+  {%- else %}
   <link rel="alternate" type="application/rss+xml" title="RSS Feed (Full Site)" href="{{ get_url(path = "rss.xml", trailing_slash = false) }}" />
   <link rel="alternate" type="application/atom+xml" title="Atom Feed" href="{{ get_url(path = "atom.xml", trailing_slash = false) }}" />
+  {%- endif %}
   <link rel="alternate" type="text/plain" title="LLM Context" href="{{ get_url(path = "llms.txt", trailing_slash = false) }}" />
   <link rel="alternate" type="text/plain" title="LLM Full Context" href="{{ get_url(path = "llms-full.txt", trailing_slash = false) }}" />
 
@@ -336,8 +341,9 @@
 
       <ul>
         <li><a href="{{ lp }}/keywords/">{% if lang == "es" %}Temas{% else %}Topics{% endif %}</a></li>
-        <li><a href="{{ get_url(path = "rss.xml", trailing_slash = false) }}">RSS</a></li>
-        <li><a href="{{ get_url(path = "atom.xml", trailing_slash = false) }}">Atom</a></li>
+        {%- if lang == "es" %}{% set feed_dir = "es/" %}{% else %}{% set feed_dir = "" %}{% endif %}
+        <li><a href="{{ get_url(path = feed_dir ~ "rss.xml", trailing_slash = false) }}">RSS</a></li>
+        <li><a href="{{ get_url(path = feed_dir ~ "atom.xml", trailing_slash = false) }}">Atom</a></li>
       </ul>
     </div>
   </div>

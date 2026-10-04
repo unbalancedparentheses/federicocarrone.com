@@ -23,11 +23,26 @@
   </header>
 
   {# A topic with one piece and a topic with fifteen should not look identical. #}
+  {#- Sort by the displayed name, not the English keyword. Tera has no maps,
+      so each entry is "sortkey!name|slug|count"; slugify drops accents and
+      case, which gives Spanish alphabetical order, and "!" sorts below "-",
+      so "Biología" comes before "Biología computacional". -#}
+  {%- set_global entries = [] -%}
+  {%- for term in terms -%}
+    {%- set display_term = config.extra.keyword_display | get(key=term.name, default=term.name) -%}
+    {%- if lang == "es" %}{% set display_term = config.extra.keyword_display_es | get(key=term.name, default=display_term) %}{% endif -%}
+    {%- set sort_key = display_term | slugify -%}
+    {%- set term_slug = term.name | slugify -%}
+    {%- set term_count = term.pages | length -%}
+    {%- set entry = sort_key ~ "!" ~ display_term ~ "|" ~ term_slug ~ "|" ~ term_count -%}
+    {%- set_global entries = entries | concat(with = [entry]) -%}
+  {%- endfor %}
   <div class="keywords-list">
-    {% for term in terms -%}
-      {%- set display_term = config.extra.keyword_display | get(key=term.name, default=term.name) %}
-      {%- if lang == "es" %}{% set display_term = config.extra.keyword_display_es | get(key=term.name, default=display_term) %}{% endif %}
-      <a href="{{ lp }}/keywords/{{ term.name | slugify }}/" class="keyword-pill">{{ display_term }}<span class="keyword-count">{{ term.pages | length }}</span></a>
+    {%- set sorted_entries = entries | sort %}
+    {% for entry in sorted_entries -%}
+      {%- set parts = entry | split(pat = "|") %}
+      {%- set name = parts[0] | split(pat = "!") | last %}
+      <a href="{{ lp }}/keywords/{{ parts[1] }}/" class="keyword-pill">{{ name }}<span class="keyword-count">{{ parts[2] }}</span></a>
     {% endfor %}
   </div>
 {% endblock %}

@@ -103,11 +103,22 @@ footer_browse = "Browse"
 [languages.es]
 title = "Federico Carrone"
 description = "Federico Carrone. Construyo y escribo en la intersección entre tecnología y cultura."
-generate_feeds = false
-build_search_index = false
+generate_feeds = true
+feed_filenames = ["atom.xml", "rss.xml"]
+build_search_index = true
 taxonomies = [
   { name = "keywords", feed = false, render = true },
 ]
+
+# Spanish needs its own copy of [search]: without it the language falls back
+# to Zola's default fields and the indexer panics (zola 0.22.1).
+[languages.es.search]
+index_format = "elasticlunr_json"
+include_title = true
+include_description = true
+include_path = true
+include_content = true
+truncate_content_length = 400
 
 [languages.es.translations]
 nav_about = "Sobre mí"
