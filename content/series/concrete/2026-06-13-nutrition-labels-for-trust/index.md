@@ -86,13 +86,13 @@ The syntax above is illustrative, but the categories are real: authority, truste
 
 **Evidence classes.** My favorite detail is the absence of a single green checkmark. Every obligation says how it is justified: `proved_by_lean` for a kernel-checked theorem, `proved_by_kernel_decision` for a decision procedure, `solver_trusted` for an external solver result, `tested_by_oracle`, `assumed`, `trusted`, `stale`, `unproven`, and more. "This type-checks," "this is proven," and "we are trusting the author here" are different statements. Concrete keeps them separate. That is the inspector's distinction restored to software: the scale you tested, the scale you did not, and the scale you are choosing to take on faith.
 
-None of that is pseudocode, so here is the authority half in real Concrete. A foreign call is a named, audited boundary; a function that touches the console has to say so; and the requirement climbs the call graph on its own:
+None of that is pseudocode, so here is the authority half in real Concrete. A foreign call is a named, audited boundary that declares the effect it exercises; a function that touches the console has to say so; and the requirement climbs the call graph on its own:
 
 ```rust
-trusted extern fn putchar(c: i32) -> i32;        // foreign boundary, audited
+trusted extern fn putchar(c: i32) with(Console) -> i32; // foreign boundary, audited
 
-fn print_int(n: i64) with(Console) { print(n); } // needs Console
-fn greet() with(Console) { print_int(42); }      // inherits it from print_int
+fn show_int(n: i64) with(Console) { print(n); }  // needs Console
+fn greet() with(Console) { show_int(42); }       // inherits it from show_int
 fn main() with(Std) -> Int { greet(); return 0; }
 ```
 
@@ -117,13 +117,33 @@ fn rotr(x: u32, n: u32) -> u32 {
 }
 ```
 
-That `#[requires]` is not a comment and not a runtime assert. The compiler turns it into an obligation, pushes it onto every caller, and then reports, one call site at a time, how each call discharges it:
+That `#[requires]` is not a comment and not a runtime assert. The compiler turns it into an obligation, pushes it onto every caller, and then reports, one call site at a time, how each call discharges it. Here is `--report contracts` for four callers, one per case:
 
 ```text
-call rotr(x, 13)       requires 0 < n && n < 32   ->  proved_by_kernel_decision (constant_fold)
-call rotr(x, n) [n=7]  requires 0 < n && n < 32   ->  proved_by_kernel_decision (bv_decide)
-call rotr(x, 40)       requires 0 < n && n < 32   ->  counterexample (constant_fold)
-call rotr(x, k)        requires 0 < n && n < 32   ->  unproven_at_callsite
+=== Call-site obligations ===
+
+main.in_range
+  call rotr(x, 13)
+    requires 0 < 13 && 13 < 32
+    status:  proved_by_kernel_decision
+    engine:  constant_fold (precondition constant-folds true)
+
+main.fixed_by_let
+  call rotr(x, n)
+    requires 0 < n && n < 32
+    status:  proved_by_kernel_decision
+    engine:  bv_decide
+
+main.out_of_range
+  call rotr(x, 40)
+    requires 0 < 40 && 40 < 32
+    status:  counterexample
+    engine:  constant_fold (precondition constant-folds false at this call site)
+
+main.unknown
+  call rotr(x, k)
+    requires 0 < k && k < 32
+    status:  unproven_at_callsite (caller does not establish the precondition)
 ```
 
 Four calls, four honest verdicts. A constant in range folds to proved. A value fixed earlier by a `let` is handed to a decision procedure and closed with checked evidence. A constant out of range is reported as a counterexample, and policy can make that a hard failure. An argument the compiler cannot pin down stays `unproven`, labeled exactly that, never quietly rounded up to fine. The last line is the one that matters most: the label would rather tell you it does not know than tell you a comforting lie. That is the inspector tagging a scale as untested because the check was inconclusive, instead of waving it through.
@@ -177,6 +197,7 @@ Everything above labels a program you wrote. But the trust dependency that actua
 Concrete's design notes take the next step, and I want to be exact: this part is written down as a direction, not yet shipped. The principle is that an import should not silently grant power. It should say what it brings in and what it is forbidden to bring in. So an import carries a ceiling and a floor:
 
 ```rust
+// sketch: proposed syntax, not implemented yet
 import std.parse      requires(no File, no Network, no Unsafe)
 import hmac.compute   requires(proved_by_lean)
 import crypto.compare requires(constant_time, no secret_sink)
@@ -185,6 +206,7 @@ import crypto.compare requires(constant_time, no secret_sink)
 and a manifest sets a whole-project authority budget:
 
 ```toml
+# sketch: proposed manifest section, not implemented yet
 [authority]
 allowed = ["Alloc"]
 forbidden = ["File", "Network", "Process", "Unsafe"]

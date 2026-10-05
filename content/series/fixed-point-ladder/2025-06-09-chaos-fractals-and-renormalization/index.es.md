@@ -9,7 +9,7 @@ insert_anchor_links = "left"
 keywords = ["chaos", "fractals", "Feigenbaum", "renormalization", "Hutchinson operator", "Hénon map"]
 
 [extra]
-source_hash = "791c5931fd569971"
+source_hash = "12c9a45be76210ac"
 author = "Federico Carrone"
 pinned = false
 math = true
@@ -173,6 +173,8 @@ Estas razones deberían acercarse a:
 $$\delta\approx 4.669.$$
 
 ```python
+import numpy as np
+
 # Approximate known period-doubling parameters for the logistic map.
 rs = np.array([
     3.0000000000,
@@ -370,6 +372,7 @@ paths = np.array(paths)
 plt.plot(paths, alpha=0.35)
 plt.xlabel("iteration")
 plt.ylabel("x")
+plt.show()
 ```
 
 Lo que el lector debería ver: puntos que arrancan casi indistinguiblemente cerca se separan rápido. El estiramiento crea sensibilidad; el plegado mantiene los valores dentro del intervalo; la repetición crea estructura fina.

@@ -7,7 +7,7 @@ description = "La verificación formal no elimina el riesgo. Lo traslada a la sp
 keywords = ["formal verification", "lean", "ethereum", "programming languages"]
 
 [extra]
-source_hash = "b8d2c243b65b2bbe"
+source_hash = "06c7566ed04a914e"
 header_image = "/images/photos/difference-engine.webp"
 header_image_caption = "La Máquina Diferencial N.º 2 de Babbage, una construcción funcional del diseño que dibujó entre 1847 y 1849. Foto: Jitze Couperus, CC BY 2.0, vía Wikimedia Commons."
 header_image_note = "La máquina calcula exactamente lo que dice su diseño, hasta el último dígito. Si el diseño hace la pregunta correcta es algo que la máquina no te puede decir."
@@ -95,6 +95,11 @@ theorem sortBad_correct : IsSortingSpec sortBad := by
 `sortBad` descarta tu entrada y devuelve la lista vacía. La lista vacía está ordenada, así que la prueba pasa. Lo que falta es el requisito de que la salida sea una permutación de la entrada, y como nadie lo escribió, nada impide la trampa. A este tamaño el hueco es obvio. El problema es que el mismo tipo de hueco no se vuelve más visible a medida que el sistema crece. Acá está en una transferencia:
 
 ```lean4
+structure State where
+  alice    : Nat
+  bob      : Nat
+  deployer : Nat
+
 def TransferSpec (f : Nat → State → State) : Prop :=
   ∀ amt s, amt ≤ s.alice →
     (f amt s).bob = s.bob + amt ∧ (f amt s).alice = s.alice - amt
@@ -207,7 +212,7 @@ Lean tampoco miente sobre esto. Imprime un warning y registra `sorryAx`. Que el 
 #print axioms ids_are_unique
 -- [Hash, hash_collision_resistant]  ← necessary; must be reviewed by humans
 #print axioms fee_recoverable
--- [propext, mul_div_cancel]          ← rests on the false axiom; the kernel raised no objection
+-- [mul_div_cancel, propext]          ← rests on the false axiom; the kernel raised no objection
 #print axioms mul_div_cancel_is_false
 -- [propext]                          ← refuted using only Lean's standard logic; the axiom was just wrong
 #print axioms solvency_preserved
@@ -221,6 +226,10 @@ Lean tampoco miente sobre esto. Imprime un warning y registra `sorryAx`. Que el 
 Este es el caso más profundo, y el que más debería preocupar al programa, porque la prueba es real y la spec parece perfectamente razonable. Tomá un retiro, separado en sus dos efectos reales: pagarle al usuario, que en un sistema en vivo es la llamada externa que le pasa el control a un llamador posiblemente hostil, y actualizar el registro interno.
 
 ```lean4
+structure World where
+  recorded : Nat   -- what the contract says the user is owed
+  pocketed : Nat   -- what the user has actually been paid
+
 def pay   (amt : Nat) (w : World) : World := { w with pocketed := w.pocketed + amt }
 def debit (amt : Nat) (w : World) : World := { w with recorded := w.recorded - amt }
 

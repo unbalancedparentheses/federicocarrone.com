@@ -4,7 +4,7 @@ template = "page.html"
 description = "Panorama vivo del lenguaje y referencia de diseño de Concrete."
 [extra]
 updated = "2026-10-04"
-source_hash = "408526df170c3958"
+source_hash = "77819b979b1f94e0"
 author = "Federico Carrone"
 machine_translated = true
 +++
@@ -248,6 +248,7 @@ Las capabilities son permisos estáticos declarados en las funciones.
 Ejemplos:
 
 ```
+// signatures only
 fn read_file(path: String) with(File) -> String
 fn serve() with(Network, Alloc, Console) -> Int
 fn hash(data: &Bytes) -> Digest
@@ -420,11 +421,11 @@ FFI existe, pero es deliberadamente acotado. Las declaraciones `extern fn` requi
 #[repr(C)]
 struct Timespec { sec: i64, nsec: i64 }
 
-extern fn malloc(size: u64) -> *mut u8;
-extern fn clock_gettime(clock: i32, out: *mut Timespec) -> i32;
+extern fn malloc(size: u64) with(Alloc) -> *mut u8;
+extern fn clock_gettime(clock: i32, out: *mut Timespec) with(Time) -> i32;
 ```
 
-`#[repr(C)]` le da a un struct el layout de C. `#[repr(packed)]` y `#[repr(align(N))]` controlan el relleno (padding) y la alineación. Llamar a un `extern fn` común requiere `with(Unsafe)` en el que llama.
+`#[repr(C)]` le da a un struct el layout de C. `#[repr(packed)]` y `#[repr(align(N))]` controlan el relleno (padding) y la alineación. Todo `extern fn` declara los efectos que ejerce el código foráneo, con `with()` si no tiene ninguno, y el compilador rechaza uno que no los declare. Llamar a un `extern fn` común requiere `with(Unsafe)` en el que llama, salvo que el que llama sea `trusted`.
 
 ## Proyectos, tests y consultas {#projects-tests-and-queries}
 
@@ -434,7 +435,7 @@ Un proyecto es un manifiesto `Concrete.toml` y un directorio `src/`. `concrete b
 #[test]
 fn test_bucket() -> i32 {
     if bucket(3) != 0 { return 1; }
-    if bucket(42) != 1 { return 1; }
+    if bucket(20) != 1 { return 1; }
     return 0;
 }
 ```

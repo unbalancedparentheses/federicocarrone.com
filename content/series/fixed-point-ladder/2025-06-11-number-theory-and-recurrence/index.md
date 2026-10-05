@@ -183,6 +183,7 @@ plt.semilogy(qs, small_divisors(easy), label="easier approximation")
 plt.xlabel("q")
 plt.ylabel("|qω - p|")
 plt.legend()
+plt.show()
 ```
 
 What the reader should see: irrational numbers are not interchangeable. Some produce denominators that dip dangerously small; the golden ratio keeps its distance. In a moment, those small denominators are exactly where stability breaks.

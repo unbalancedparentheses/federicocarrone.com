@@ -246,6 +246,7 @@ Capabilities are static permissions declared on functions.
 Examples:
 
 ```
+// signatures only
 fn read_file(path: String) with(File) -> String
 fn serve() with(Network, Alloc, Console) -> Int
 fn hash(data: &Bytes) -> Digest
@@ -418,11 +419,11 @@ FFI exists, but it is deliberately narrow. `extern fn` declarations require FFI-
 #[repr(C)]
 struct Timespec { sec: i64, nsec: i64 }
 
-extern fn malloc(size: u64) -> *mut u8;
-extern fn clock_gettime(clock: i32, out: *mut Timespec) -> i32;
+extern fn malloc(size: u64) with(Alloc) -> *mut u8;
+extern fn clock_gettime(clock: i32, out: *mut Timespec) with(Time) -> i32;
 ```
 
-`#[repr(C)]` gives a struct C layout. `#[repr(packed)]` and `#[repr(align(N))]` control padding and alignment. Calling a plain `extern fn` requires `with(Unsafe)` in the caller.
+`#[repr(C)]` gives a struct C layout. `#[repr(packed)]` and `#[repr(align(N))]` control padding and alignment. Every `extern fn` declares the effects the foreign code exercises, with `with()` for none, and the compiler rejects one that leaves them out. Calling a plain `extern fn` requires `with(Unsafe)` in the caller, unless the caller is `trusted`.
 
 ## Projects, Tests, and Queries
 
@@ -432,7 +433,7 @@ A project is a `Concrete.toml` manifest and a `src/` directory. `concrete build`
 #[test]
 fn test_bucket() -> i32 {
     if bucket(3) != 0 { return 1; }
-    if bucket(42) != 1 { return 1; }
+    if bucket(20) != 1 { return 1; }
     return 0;
 }
 ```

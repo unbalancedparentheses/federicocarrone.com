@@ -8,7 +8,7 @@ description = "Vitalik Buterin quiere etiquetas nutricionales de confianza para 
 keywords=["concrete", "formal-verification", "trust", "capabilities", "trusted-computing-base", "agents", "programming-languages"]
 
 [extra]
-source_hash = "cb8af3f781d3cd98"
+source_hash = "cf27d579245fcc90"
 author = "Federico Carrone"
 pinned = false
 header_image = "/images/photos/seattle-scale-inspector.webp"
@@ -89,13 +89,13 @@ La sintaxis de arriba es ilustrativa, pero las categorías son reales: autoridad
 
 **Clases de evidencia.** Mi detalle favorito es que no hay una única tilde verde. Cada obligación dice cómo se justifica: `proved_by_lean` para un teorema verificado por el kernel, `proved_by_kernel_decision` para un procedimiento de decisión, `solver_trusted` para el resultado de un solver externo, `tested_by_oracle`, `assumed`, `trusted`, `stale`, `unproven`, y más. "Esto pasa el type checker", "esto está probado" y "acá estamos confiando en el autor" son afirmaciones distintas. Concrete las mantiene separadas. Es la distinción del inspector devuelta al software: la balanza que probaste, la que no, y la que elegís aceptar de buena fe.
 
-Nada de eso es pseudocódigo, así que acá está la mitad de autoridad en Concrete real. Una llamada externa es una frontera con nombre y auditada; una función que toca la consola tiene que decirlo; y el requisito sube solo por el grafo de llamadas:
+Nada de eso es pseudocódigo, así que acá está la mitad de autoridad en Concrete real. Una llamada externa es una frontera con nombre y auditada que declara el efecto que ejerce; una función que toca la consola tiene que decirlo; y el requisito sube solo por el grafo de llamadas:
 
 ```rust
-trusted extern fn putchar(c: i32) -> i32;        // foreign boundary, audited
+trusted extern fn putchar(c: i32) with(Console) -> i32; // foreign boundary, audited
 
-fn print_int(n: i64) with(Console) { print(n); } // needs Console
-fn greet() with(Console) { print_int(42); }      // inherits it from print_int
+fn show_int(n: i64) with(Console) { print(n); }  // needs Console
+fn greet() with(Console) { show_int(42); }       // inherits it from show_int
 fn main() with(Std) -> Int { greet(); return 0; }
 ```
 
@@ -120,13 +120,33 @@ fn rotr(x: u32, n: u32) -> u32 {
 }
 ```
 
-Ese `#[requires]` no es un comentario ni un assert en tiempo de ejecución. El compilador lo convierte en una obligación, la empuja a cada llamador, y después reporta, un punto de llamada a la vez, cómo cada llamada la descarga:
+Ese `#[requires]` no es un comentario ni un assert en tiempo de ejecución. El compilador lo convierte en una obligación, la empuja a cada llamador, y después reporta, un punto de llamada a la vez, cómo cada llamada la descarga. Este es `--report contracts` para cuatro llamadores, uno por caso:
 
 ```text
-call rotr(x, 13)       requires 0 < n && n < 32   ->  proved_by_kernel_decision (constant_fold)
-call rotr(x, n) [n=7]  requires 0 < n && n < 32   ->  proved_by_kernel_decision (bv_decide)
-call rotr(x, 40)       requires 0 < n && n < 32   ->  counterexample (constant_fold)
-call rotr(x, k)        requires 0 < n && n < 32   ->  unproven_at_callsite
+=== Call-site obligations ===
+
+main.in_range
+  call rotr(x, 13)
+    requires 0 < 13 && 13 < 32
+    status:  proved_by_kernel_decision
+    engine:  constant_fold (precondition constant-folds true)
+
+main.fixed_by_let
+  call rotr(x, n)
+    requires 0 < n && n < 32
+    status:  proved_by_kernel_decision
+    engine:  bv_decide
+
+main.out_of_range
+  call rotr(x, 40)
+    requires 0 < 40 && 40 < 32
+    status:  counterexample
+    engine:  constant_fold (precondition constant-folds false at this call site)
+
+main.unknown
+  call rotr(x, k)
+    requires 0 < k && k < 32
+    status:  unproven_at_callsite (caller does not establish the precondition)
 ```
 
 Cuatro llamadas, cuatro veredictos honestos. Una constante dentro del rango se reduce a probada. Un valor fijado antes por un `let` se le pasa a un procedimiento de decisión y se cierra con evidencia verificada. Una constante fuera de rango se reporta como contraejemplo (`counterexample`), y la política puede convertir eso en una falla dura. Un argumento que el compilador no puede precisar queda `unproven`, etiquetado exactamente así, nunca redondeado en silencio a que está todo bien. La última línea es la que más importa: la etiqueta prefiere decirte que no sabe antes que contarte una mentira reconfortante. Es el inspector que marca una balanza como no probada porque el control no fue concluyente, en lugar de dejarla pasar.
@@ -180,6 +200,7 @@ Todo lo de arriba etiqueta un programa que escribiste vos. Pero la dependencia d
 Las notas de diseño de Concrete dan el paso siguiente, y quiero ser exacto: esta parte está escrita como una dirección, todavía no está implementada. El principio es que un import no debería otorgar poder en silencio. Debería decir qué trae y qué tiene prohibido traer. Así que un import lleva un techo y un piso:
 
 ```rust
+// sketch: proposed syntax, not implemented yet
 import std.parse      requires(no File, no Network, no Unsafe)
 import hmac.compute   requires(proved_by_lean)
 import crypto.compare requires(constant_time, no secret_sink)
@@ -188,6 +209,7 @@ import crypto.compare requires(constant_time, no secret_sink)
 y un manifiesto fija un presupuesto de autoridad para todo el proyecto:
 
 ```toml
+# sketch: proposed manifest section, not implemented yet
 [authority]
 allowed = ["Alloc"]
 forbidden = ["File", "Network", "Process", "Unsafe"]

@@ -156,6 +156,7 @@ gaussian_tail = np.exp(-x**2 / 2_000)
 plt.loglog(x, power, label="power law")
 plt.loglog(x, gaussian_tail, label="Gaussian-like tail")
 plt.legend()
+plt.show()
 ```
 
 ### Simulation: Power-Law Sampling
@@ -180,6 +181,7 @@ pareto_mean = np.cumsum(pareto) / np.arange(1, n + 1)
 plt.plot(gaussian_mean, label="Gaussian running mean")
 plt.plot(pareto_mean, label="Pareto running mean")
 plt.legend()
+plt.show()
 ```
 
 What the reader should see: the Gaussian mean stabilizes. The Pareto mean keeps jumping when a new extreme appears. More data does not necessarily make a fat-tailed average feel calm.
@@ -449,6 +451,7 @@ plt.yscale("log")
 plt.xlabel("time")
 plt.ylabel("wealth")
 plt.legend()
+plt.show()
 ```
 
 What the reader should see: the ensemble mean can rise while the typical path stagnates or dies. In multiplicative systems, the average path and the lived path are different mathematical objects.

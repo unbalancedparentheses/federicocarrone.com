@@ -36,7 +36,7 @@ Concrete can go further because the compiler already knows more than syntax. Tre
 
 By authority I mean what code is allowed to do: allocate memory, read files, touch the network, call unsafe code, cross into foreign code. In Concrete, those permissions are part of the program the compiler checks. They are not comments and they are not recovered later by a scanner.
 
-Today the compiler exposes this as a human report. An authority report on our JSON parser shows where allocation comes from:
+Today the compiler exposes this as a human report. An authority report on our JSON parser, from March 2026, shows where allocation comes from:
 
 ```
 capability Alloc (13 functions):
@@ -58,16 +58,19 @@ All of this started as human-readable reports. Since then, the project has moved
 
 Consider a routine scenario. A reviewer opens a PR that bumps a dependency. The new version reads environment variables three layers deep in a helper. In Rust, nothing in the function signatures changes and the reviewer has to diff the dependency source or hope the changelog mentions it. In Concrete, the function that calls into that dependency must have declared `Env` authority or the build breaks.
 
-I want the same kind of interface for every compiler fact, capabilities included. Here is what that could look like. An agent or tool asks a question, and the compiler returns a checked answer (a first version of this now ships, see below):
+I want the same kind of interface for every compiler fact, capabilities included. A first version of that ships now: an agent or tool asks a question with `--query`, and the compiler returns a checked answer as JSON:
 
 "Can the packet parser core touch the network?"
 
 ```json
 {
-  "reachable": false,
-  "from": "main.decode_header",
-  "to_capability": "Network",
-  "evidence": "compiler-checked call graph and capability facts"
+  "schema_version": 1,
+  "kind": "query_answer",
+  "query": "why-capability:decode_header:Network",
+  "function": "decode_header",
+  "capability": "Network",
+  "answer": "not_required",
+  "trace": []
 }
 ```
 
@@ -75,11 +78,20 @@ I want the same kind of interface for every compiler fact, capabilities included
 
 ```json
 {
+  "schema_version": 1,
+  "kind": "query_answer",
+  "query": "predictable:main",
+  "function": "main",
+  "answer": "fail",
+  "gates_failed": 1,
   "violations": [
     {
-      "gate": "no_blocking",
-      "capability": "File",
-      "path": ["main.main", "std.fs.read_to_string"]
+      "gate": "may block (File)",
+      "hint": "Remove File from with(...) or move I/O to a non-predictable caller.",
+      "loc": {
+        "file": "main.con",
+        "line": 9
+      }
     }
   ]
 }

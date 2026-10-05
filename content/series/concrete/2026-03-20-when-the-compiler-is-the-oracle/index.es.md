@@ -8,7 +8,7 @@ description = "Corrí un loop al estilo autoresearch sobre un programa en Concre
 keywords=["concrete", "programming-languages", "ai", "compilers", "optimization"]
 
 [extra]
-source_hash = "a5571651ae277a8f"
+source_hash = "abbb609b58b6e2f2"
 author = "Federico Carrone"
 pinned = false
 header_image = "/images/photos/tide-predicting-machine.webp"
@@ -49,6 +49,7 @@ Concrete es un lenguaje de sistemas. Compila a código nativo a través de LLVM,
 En Concrete, cada función declara qué tiene permitido hacer:
 
 ```
+// bodies elided
 fn sha256(data: &Bytes) with(Alloc) -> String { ... }
 fn serve(port: u16) with(Network, Alloc, Console) -> Int { ... }
 fn allow_command(cmd: Command, policy: Policy) -> Decision { ... }
@@ -61,8 +62,8 @@ El vocabulario concreto de capabilities incluye `File`, `Network`, `Time`, `Env`
 **La confianza se divide en tres.** Rust tiene una sola palabra clave para todo lo que el compilador no puede verificar: `unsafe`. En Concrete, eso se divide en tres mecanismos distintos:
 
 - **Capabilities** (`with(File, Network)`): efectos semánticos visibles para quien llama. "Esta función hace I/O." En la firma de la función.
-- **`trusted`**: contención de trucos a nivel de punteros detrás de una API segura. Permite aritmética de punteros, desreferencia cruda y asignación cruda. NO permite FFI, NO suprime capabilities, NO relaja la linealidad.
-- **`with(Unsafe)`**: autoridad para cruzar fronteras foráneas llamando a una `extern fn`. Se exige incluso dentro de código `trusted`. La única excepción es una `trusted extern fn`, un binding chico y auditado para funciones puras de C como `sqrt`, que se puede llamar sin esa capability.
+- **`trusted`**: contención de trucos a nivel de punteros detrás de una API segura. Permite aritmética de punteros, desreferencia cruda, asignación cruda y llamar a una `extern fn` sin `Unsafe`, porque el código trusted responde por la seguridad de memoria. NO suprime capabilities, NO relaja la linealidad.
+- **`with(Unsafe)`**: autoridad para cruzar fronteras foráneas llamando a una `extern fn` desde código común. Una función `trusted` la absorbe, pero toda `extern fn` además declara los efectos que ejerce el código foráneo (`with(Console)`, o `with()` si no tiene ninguno), y esos efectos siguen obligando a cada llamador. Una `trusted extern fn` es un binding chico y auditado para funciones de C que son seguras con cualquier argumento, como `sqrt`, que se puede llamar sin `Unsafe`.
 
 Cuando ves `trusted fn load_policy(path: &String) with(File, Alloc)`, sabés que: hace trabajo con punteros internamente, lee archivos y asigna memoria, y no puede tocar la red. En Rust verías `unsafe` y tendrías que leer el cuerpo para enterarte de cualquiera de esas cosas.
 
@@ -267,6 +268,7 @@ El experimento usó tres reportes. Pero venimos desarrollando líneas de investi
 **Presupuestos de autoridad.** Hoy las capabilities son hechos reales por función. Los presupuestos de autoridad extienden esa idea a módulos y paquetes. Imaginate que dependés de una biblioteca para parsear JSON. Declarás:
 
 ```
+// sketch: proposed syntax, not implemented
 #[authority(Alloc)]
 import json_parser;
 ```

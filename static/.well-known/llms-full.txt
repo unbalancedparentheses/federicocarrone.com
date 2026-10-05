@@ -215,6 +215,11 @@ theorem sortBad_correct : IsSortingSpec sortBad := by
 `sortBad` discards your input and returns the empty list. The empty list is sorted, so the proof goes through. What's missing is the requirement that the output be a permutation of the input, and since nobody wrote that down, nothing rules out the cheat. At this size the gap is obvious. The trouble is that the same kind of gap doesn't get any more visible as the system grows. Here it is in a transfer:
 
 ```lean4
+structure State where
+  alice    : Nat
+  bob      : Nat
+  deployer : Nat
+
 def TransferSpec (f : Nat → State → State) : Prop :=
   ∀ amt s, amt ≤ s.alice →
     (f amt s).bob = s.bob + amt ∧ (f amt s).alice = s.alice - amt
@@ -327,7 +332,7 @@ Lean doesn't lie about that one either. It prints a warning and records `sorryAx
 #print axioms ids_are_unique
 -- [Hash, hash_collision_resistant]  ← necessary; must be reviewed by humans
 #print axioms fee_recoverable
--- [propext, mul_div_cancel]          ← rests on the false axiom; the kernel raised no objection
+-- [mul_div_cancel, propext]          ← rests on the false axiom; the kernel raised no objection
 #print axioms mul_div_cancel_is_false
 -- [propext]                          ← refuted using only Lean's standard logic; the axiom was just wrong
 #print axioms solvency_preserved
@@ -341,6 +346,10 @@ Lean doesn't lie about that one either. It prints a warning and records `sorryAx
 This is the deepest case, and the one that should worry the program most, because the proof is real and the spec looks perfectly reasonable. Take a withdrawal, broken into its two real effects: paying the user, which in a live system is the external call that hands control to a possibly hostile caller, and updating the internal record.
 
 ```lean4
+structure World where
+  recorded : Nat   -- what the contract says the user is owed
+  pocketed : Nat   -- what the user has actually been paid
+
 def pay   (amt : Nat) (w : World) : World := { w with pocketed := w.pocketed + amt }
 def debit (amt : Nat) (w : World) : World := { w with recorded := w.recorded - amt }
 
@@ -1594,9 +1603,11 @@ interface Point { x: number; y: number; }
 
 // Any object with x and y is a Point
 const p: Point = { x: 1, y: 2 };           // OK
-const q: Point = { x: 1, y: 2, z: 3 };     // OK (extra field allowed)
+const xyz = { x: 1, y: 2, z: 3 };
+const q: Point = xyz;                      // OK (extra field allowed)
+// (Written inline, { x: 1, y: 2, z: 3 } is flagged: excess property check)
 
-class Coordinate { x: number; y: number; }
+class Coordinate { x = 0; y = 0; }
 const r: Point = new Coordinate();          // OK (same structure)
 ```
 
@@ -1785,8 +1796,12 @@ impl Iterator for Counter {
 }
 
 // Using: the Item type is known from the iterator type
-fn sum_all<I: Iterator<Item = i32>>(iter: I) -> i32 {
-    iter.fold(0, |acc, x| acc + x)
+fn sum_all<I: Iterator<Item = i32>>(mut iter: I) -> i32 {
+    let mut total = 0;
+    while let Some(x) = iter.next() {
+        total += x;
+    }
+    total
 }
 ```
 
@@ -2156,7 +2171,7 @@ let result = apply_to_both { f = id } (42, "hello")
 -- Haskell: cleaner Rank-2 syntax with RankNTypes extension
 {-# LANGUAGE RankNTypes #-}
 
--- runST : (forall s. ST s a) -> a
+-- runST :: (forall s. ST s a) -> a
 
 -- The 's' type variable is chosen by runST, not the caller.
 -- This makes it impossible to return an STRef outside runST,
@@ -2317,7 +2332,7 @@ fn append_world(s: &mut String) {
     s.push_str(" world");
 }
 
-fn main() {
+fn mutate() {
     let mut s = String::from("hello");
     append_world(&mut s);
     // Only ONE mutable borrow at a time (prevents data races)
@@ -2379,26 +2394,28 @@ Some systems also provide **effect handlers**: intercept an effect and provide c
 
 ```haskell
 // Koka: Effects are part of the type
+import std/os/file
+import std/os/path
 
 // Pure function: no effects
 fun pureAdd(x: int, y: int): int
   x + y
 
 // Function with IO and exception effects
-fun readConfig(path: string): <io, exn> string
-  val contents = read-text-file(path)   // io effect
+fun readConfig(fname: string): <io, exn> string
+  val contents = read-text-file(fname.path)   // io effect
   if contents.is-empty then
     throw("Config file is empty")        // exn effect
   contents
 
-// Effect polymorphism: map preserves whatever effects f has
-fun map(xs: list<a>, f: (a) -> e b): e list<b>
+// Effect polymorphism: map-list preserves whatever effects f has
+fun map-list(xs: list<a>, f: (a) -> e b): e list<b>
   match xs
     Nil -> Nil
-    Cons(x, rest) -> Cons(f(x), map(rest, f))
+    Cons(x, rest) -> Cons(f(x), map-list(rest, f))
 
-// If f is pure, map is pure
-// If f has io effect, map has io effect
+// If f is pure, map-list is pure
+// If f has io effect, map-list has io effect
 ```
 
 ```haskell
@@ -2478,8 +2495,10 @@ let result = divide 10 5
 
 ```haskell
 // Vectors with length in the type (simple dependent types)
+open FStar.List.Tot
+
 val head : #a:Type -> l:list a{length l > 0} -> a
-let head #a l = List.hd l
+let head #a l = hd l
 
 // This compiles:
 let first = head [1; 2; 3]
@@ -2490,6 +2509,7 @@ let first = head [1; 2; 3]
 
 // Safe indexing: index must be less than length
 val nth : #a:Type -> l:list a -> i:nat{i < length l} -> a
+let nth #a l i = index l i
 
 // The refinement i < length l guarantees bounds safety
 ```
@@ -2697,10 +2717,10 @@ object Counter {
 def counter(value: Int): Behavior[Counter.Command] =
   Behaviors.receive { (context, message) =>
     message match {
-      case Increment(replyTo) =>
+      case Counter.Increment(replyTo) =>
         replyTo ! (value + 1)
         counter(value + 1)
-      case GetValue(replyTo) =>
+      case Counter.GetValue(replyTo) =>
         replyTo ! value
         Behaviors.same
     }
@@ -2711,7 +2731,8 @@ def counter(value: Int): Behavior[Counter.Command] =
 ```
 
 ```erlang
-%% Erlang: Dialyzer can check message types via specs
+%% Erlang: the spec types the state, not the mailbox.
+%% Any process can send this loop any message; Dialyzer won't catch it.
 -spec loop(state()) -> no_return().
 loop(State) ->
     receive
@@ -2779,7 +2800,8 @@ data Vect : (0 n : Nat) -> Type -> Type where
 -- n is available for type checking but has zero runtime cost
 
 -- Linear function: use x exactly once
-dup : (1 x : a) -> (a, a)  -- ERROR: can't use x twice!
+dup : (1 x : a) -> (a, a)
+dup x = (x, x)  -- ERROR: can't use x twice!
 
 -- Valid linear function
 consume : (1 x : File) -> IO ()
@@ -2812,9 +2834,9 @@ This geometric intuition makes equality computational. Univalence becomes a theo
 ```haskell
 -- Cubical Agda
 
-{-# OPTIONS --cubical #-}
+{-# OPTIONS --cubical --guardedness #-}
 
-open import Cubical.Core.Everything
+open import Cubical.Core.Primitives
 
 -- I is the interval type: points from 0 to 1
 -- A path from a to b is a function I → A
@@ -2835,8 +2857,10 @@ funExt : ∀ {A B : Type} {f g : A → B}
        → f ≡ g
 funExt p = λ i x → p x i
 
--- Univalence: equivalences give paths between types
-ua : ∀ {A B : Type} → A ≃ B → A ≡ B
+-- Univalence: equivalences give paths between types.
+-- The library proves it with Glue types:
+open import Cubical.Foundations.Univalence using (ua)
+-- ua : ∀ {A B : Type} → A ≃ B → A ≡ B
 
 -- And this COMPUTES: transporting along ua
 -- actually applies the equivalence!
@@ -2941,26 +2965,29 @@ For coinductive data (infinite structures like streams), you need **productivity
 {-# OPTIONS --sized-types #-}
 
 open import Size
+open import Codata.Sized.Thunk using (Thunk; force)
+open import Data.Nat using (ℕ; zero; suc)
+open import Data.List using (List; []; _∷_)
 
 -- Stream indexed by size
-data Stream (i : Size) (A : Set) : Set where
-  _∷_ : A → Thunk (Stream i) A → Stream (↑ i) A
+data Stream (A : Set) (i : Size) : Set where
+  _∷_ : A → Thunk (Stream A) i → Stream A i
 
--- ↑ i means "larger than i"
--- Thunk delays evaluation (coinduction)
+-- Thunk delays evaluation (coinduction):
+-- forcing it yields a stream of strictly smaller size
 
 -- take: consume part of a sized stream
-take : ∀ {i A} → Nat → Stream i A → List A
+take : ∀ {A} → ℕ → Stream A ∞ → List A
 take zero    _        = []
 take (suc n) (x ∷ xs) = x ∷ take n (force xs)
 
 -- map preserves size
-map : ∀ {i A B} → (A → B) → Stream i A → Stream i B
+map : ∀ {i A B} → (A → B) → Stream A i → Stream B i
 map f (x ∷ xs) = f x ∷ λ where .force → map f (force xs)
 
--- merge: interleave two streams
+-- zipWith: walk two streams in lockstep
 -- Both streams get "used", sizes track this correctly
-zipWith : ∀ {i A B C} → (A → B → C) → Stream i A → Stream i B → Stream i C
+zipWith : ∀ {i A B C} → (A → B → C) → Stream A i → Stream B i → Stream C i
 zipWith f (x ∷ xs) (y ∷ ys) =
   f x y ∷ λ where .force → zipWith f (force xs) (force ys)
 
@@ -3168,7 +3195,7 @@ This is common in functional languages with records (PureScript, Elm, OCaml) and
 getName :: forall r. { name :: String | r } -> String
 getName rec = rec.name
 
--- Preserves extra fields!
+-- Extra fields are fine
 getName { name: "Ada", age: 36 }             -- "Ada"
 getName { name: "Alan", email: "a@b.c" }     -- "Alan"
 
@@ -3178,7 +3205,14 @@ greet rec = rec.title <> " " <> rec.name
 
 greet { name: "Lovelace", title: "Countess", birth: 1815 }
 -- "Countess Lovelace"
--- The 'birth' field passes through, ignored but preserved
+-- The 'birth' field is allowed and ignored
+
+-- Updates preserve the rest: r carries the other fields through
+rename :: forall r. String -> { name :: String | r } -> { name :: String | r }
+rename n rec = rec { name = n }
+
+rename "Ada Lovelace" { name: "Ada", age: 36 }
+-- { name: "Ada Lovelace", age: 36 }, still has age
 ```
 
 ---
@@ -3907,8 +3941,11 @@ def typed_function(x: int) -> int:
 def untyped_function(y):
     return "not an int"  # Bug here
 
-## At runtime, the error is blamed on untyped_function
-result: int = untyped_function(5)  # Runtime TypeError
+## mypy accepts this: an unannotated function returns Any.
+## Python never checks hints at runtime, so result silently holds a str.
+## A system with blame tracking (Typed Racket) would fail right here
+## and blame untyped_function.
+result: int = untyped_function(5)
 ```
 
 TypeScript, Python (with mypy/pyright), PHP (with Hack), Racket (Typed Racket), Dart (before null safety), C# (with nullable reference types).
@@ -4082,13 +4119,13 @@ The syntax above is illustrative, but the categories are real: authority, truste
 
 **Evidence classes.** My favorite detail is the absence of a single green checkmark. Every obligation says how it is justified: `proved_by_lean` for a kernel-checked theorem, `proved_by_kernel_decision` for a decision procedure, `solver_trusted` for an external solver result, `tested_by_oracle`, `assumed`, `trusted`, `stale`, `unproven`, and more. "This type-checks," "this is proven," and "we are trusting the author here" are different statements. Concrete keeps them separate. That is the inspector's distinction restored to software: the scale you tested, the scale you did not, and the scale you are choosing to take on faith.
 
-None of that is pseudocode, so here is the authority half in real Concrete. A foreign call is a named, audited boundary; a function that touches the console has to say so; and the requirement climbs the call graph on its own:
+None of that is pseudocode, so here is the authority half in real Concrete. A foreign call is a named, audited boundary that declares the effect it exercises; a function that touches the console has to say so; and the requirement climbs the call graph on its own:
 
 ```rust
-trusted extern fn putchar(c: i32) -> i32;        // foreign boundary, audited
+trusted extern fn putchar(c: i32) with(Console) -> i32; // foreign boundary, audited
 
-fn print_int(n: i64) with(Console) { print(n); } // needs Console
-fn greet() with(Console) { print_int(42); }      // inherits it from print_int
+fn show_int(n: i64) with(Console) { print(n); }  // needs Console
+fn greet() with(Console) { show_int(42); }       // inherits it from show_int
 fn main() with(Std) -> Int { greet(); return 0; }
 ```
 
@@ -4113,13 +4150,33 @@ fn rotr(x: u32, n: u32) -> u32 {
 }
 ```
 
-That `#[requires]` is not a comment and not a runtime assert. The compiler turns it into an obligation, pushes it onto every caller, and then reports, one call site at a time, how each call discharges it:
+That `#[requires]` is not a comment and not a runtime assert. The compiler turns it into an obligation, pushes it onto every caller, and then reports, one call site at a time, how each call discharges it. Here is `--report contracts` for four callers, one per case:
 
 ```text
-call rotr(x, 13)       requires 0 < n && n < 32   ->  proved_by_kernel_decision (constant_fold)
-call rotr(x, n) [n=7]  requires 0 < n && n < 32   ->  proved_by_kernel_decision (bv_decide)
-call rotr(x, 40)       requires 0 < n && n < 32   ->  counterexample (constant_fold)
-call rotr(x, k)        requires 0 < n && n < 32   ->  unproven_at_callsite
+=== Call-site obligations ===
+
+main.in_range
+  call rotr(x, 13)
+    requires 0 < 13 && 13 < 32
+    status:  proved_by_kernel_decision
+    engine:  constant_fold (precondition constant-folds true)
+
+main.fixed_by_let
+  call rotr(x, n)
+    requires 0 < n && n < 32
+    status:  proved_by_kernel_decision
+    engine:  bv_decide
+
+main.out_of_range
+  call rotr(x, 40)
+    requires 0 < 40 && 40 < 32
+    status:  counterexample
+    engine:  constant_fold (precondition constant-folds false at this call site)
+
+main.unknown
+  call rotr(x, k)
+    requires 0 < k && k < 32
+    status:  unproven_at_callsite (caller does not establish the precondition)
 ```
 
 Four calls, four honest verdicts. A constant in range folds to proved. A value fixed earlier by a `let` is handed to a decision procedure and closed with checked evidence. A constant out of range is reported as a counterexample, and policy can make that a hard failure. An argument the compiler cannot pin down stays `unproven`, labeled exactly that, never quietly rounded up to fine. The last line is the one that matters most: the label would rather tell you it does not know than tell you a comforting lie. That is the inspector tagging a scale as untested because the check was inconclusive, instead of waving it through.
@@ -4173,6 +4230,7 @@ Everything above labels a program you wrote. But the trust dependency that actua
 Concrete's design notes take the next step, and I want to be exact: this part is written down as a direction, not yet shipped. The principle is that an import should not silently grant power. It should say what it brings in and what it is forbidden to bring in. So an import carries a ceiling and a floor:
 
 ```rust
+// sketch: proposed syntax, not implemented yet
 import std.parse      requires(no File, no Network, no Unsafe)
 import hmac.compute   requires(proved_by_lean)
 import crypto.compare requires(constant_time, no secret_sink)
@@ -4181,6 +4239,7 @@ import crypto.compare requires(constant_time, no secret_sink)
 and a manifest sets a whole-project authority budget:
 
 ```toml
+# sketch: proposed manifest section, not implemented yet
 [authority]
 allowed = ["Alloc"]
 forbidden = ["File", "Network", "Process", "Unsafe"]
@@ -4229,7 +4288,7 @@ Concrete can go further because the compiler already knows more than syntax. Tre
 
 By authority I mean what code is allowed to do: allocate memory, read files, touch the network, call unsafe code, cross into foreign code. In Concrete, those permissions are part of the program the compiler checks. They are not comments and they are not recovered later by a scanner.
 
-Today the compiler exposes this as a human report. An authority report on our JSON parser shows where allocation comes from:
+Today the compiler exposes this as a human report. An authority report on our JSON parser, from March 2026, shows where allocation comes from:
 
 ```
 capability Alloc (13 functions):
@@ -4251,16 +4310,19 @@ All of this started as human-readable reports. Since then, the project has moved
 
 Consider a routine scenario. A reviewer opens a PR that bumps a dependency. The new version reads environment variables three layers deep in a helper. In Rust, nothing in the function signatures changes and the reviewer has to diff the dependency source or hope the changelog mentions it. In Concrete, the function that calls into that dependency must have declared `Env` authority or the build breaks.
 
-I want the same kind of interface for every compiler fact, capabilities included. Here is what that could look like. An agent or tool asks a question, and the compiler returns a checked answer (a first version of this now ships, see below):
+I want the same kind of interface for every compiler fact, capabilities included. A first version of that ships now: an agent or tool asks a question with `--query`, and the compiler returns a checked answer as JSON:
 
 "Can the packet parser core touch the network?"
 
 ```json
 {
-  "reachable": false,
-  "from": "main.decode_header",
-  "to_capability": "Network",
-  "evidence": "compiler-checked call graph and capability facts"
+  "schema_version": 1,
+  "kind": "query_answer",
+  "query": "why-capability:decode_header:Network",
+  "function": "decode_header",
+  "capability": "Network",
+  "answer": "not_required",
+  "trace": []
 }
 ```
 
@@ -4268,11 +4330,20 @@ I want the same kind of interface for every compiler fact, capabilities included
 
 ```json
 {
+  "schema_version": 1,
+  "kind": "query_answer",
+  "query": "predictable:main",
+  "function": "main",
+  "answer": "fail",
+  "gates_failed": 1,
   "violations": [
     {
-      "gate": "no_blocking",
-      "capability": "File",
-      "path": ["main.main", "std.fs.read_to_string"]
+      "gate": "may block (File)",
+      "hint": "Remove File from with(...) or move I/O to a non-predictable caller.",
+      "loc": {
+        "file": "main.con",
+        "line": 9
+      }
     }
   ]
 }
@@ -4493,6 +4564,7 @@ Concrete is a systems language. It compiles to native code through LLVM, has exp
 In Concrete, every function declares what it is allowed to do:
 
 ```
+// bodies elided
 fn sha256(data: &Bytes) with(Alloc) -> String { ... }
 fn serve(port: u16) with(Network, Alloc, Console) -> Int { ... }
 fn allow_command(cmd: Command, policy: Policy) -> Decision { ... }
@@ -4505,8 +4577,8 @@ The concrete capability vocabulary includes `File`, `Network`, `Time`, `Env`, `R
 **Trust is split three ways.** Rust has one keyword for everything the compiler cannot check: `unsafe`. In Concrete, that splits into three distinct mechanisms:
 
 - **Capabilities** (`with(File, Network)`): semantic effects visible to callers. "This function does I/O." In the function signature.
-- **`trusted`**: containment of pointer-level tricks behind a safe API. Permits pointer arithmetic, raw dereference, raw assignment. Does NOT permit FFI, does NOT suppress capabilities, does NOT relax linearity.
-- **`with(Unsafe)`**: authority to cross foreign boundaries by calling an `extern fn`. Required even inside `trusted` code. The one exception is a `trusted extern fn`, a narrow audited binding for pure C functions like `sqrt`, which callers can use without it.
+- **`trusted`**: containment of pointer-level tricks behind a safe API. Permits pointer arithmetic, raw dereference, raw assignment, and calling an `extern fn` without `Unsafe`, because trusted code vouches for memory safety. Does NOT suppress capabilities, does NOT relax linearity.
+- **`with(Unsafe)`**: authority to cross foreign boundaries by calling an `extern fn` from ordinary code. A `trusted` function absorbs it, but every `extern fn` also declares the effects the foreign code exercises (`with(Console)`, or `with()` for none), and those still bind every caller. A `trusted extern fn` is a narrow audited binding for C functions that are safe for any argument, like `sqrt`, which callers can use without `Unsafe`.
 
 When you see `trusted fn load_policy(path: &String) with(File, Alloc)`, you know: it does pointer work internally, it reads files and allocates, it cannot touch the network. In Rust you would see `unsafe` and have to read the body to learn any of that.
 
@@ -4711,6 +4783,7 @@ The experiment used three reports. But we have been developing research directio
 **Authority budgets.** Capabilities today are real per-function facts. Authority budgets extend that idea to modules and packages. Imagine you depend on a JSON parsing library. You declare:
 
 ```
+// sketch: proposed syntax, not implemented
 #[authority(Alloc)]
 import json_parser;
 ```
@@ -7593,7 +7666,7 @@ The logical version is intimidating; the programming version is friendly, and it
 
 $$\operatorname{eval}(q)=q.$$
 
-It is literally a fixed point of the run-and-print pipeline. The trick is exactly the diagonal lemma's: the program holds a representation of itself as data, and then uses that data to reconstruct itself. Here is the whole idea in three lines of Python, small enough to read:
+It is literally a fixed point of the run-and-print pipeline. The trick is exactly the diagonal lemma's: the program holds a representation of itself as data, and then uses that data to reconstruct itself. Here is the whole idea in two lines of Python, small enough to read:
 
 ```python
 template = 'template = {!r}\nprint(template.format(template))'
@@ -8039,6 +8112,7 @@ plt.semilogy(qs, small_divisors(easy), label="easier approximation")
 plt.xlabel("q")
 plt.ylabel("|qω - p|")
 plt.legend()
+plt.show()
 ```
 
 What the reader should see: irrational numbers are not interchangeable. Some produce denominators that dip dangerously small; the golden ratio keeps its distance. In a moment, those small denominators are exactly where stability breaks.
@@ -8375,6 +8449,7 @@ gaussian_tail = np.exp(-x**2 / 2_000)
 plt.loglog(x, power, label="power law")
 plt.loglog(x, gaussian_tail, label="Gaussian-like tail")
 plt.legend()
+plt.show()
 ```
 
 ### Simulation: Power-Law Sampling
@@ -8399,6 +8474,7 @@ pareto_mean = np.cumsum(pareto) / np.arange(1, n + 1)
 plt.plot(gaussian_mean, label="Gaussian running mean")
 plt.plot(pareto_mean, label="Pareto running mean")
 plt.legend()
+plt.show()
 ```
 
 What the reader should see: the Gaussian mean stabilizes. The Pareto mean keeps jumping when a new extreme appears. More data does not necessarily make a fat-tailed average feel calm.
@@ -8668,6 +8744,7 @@ plt.yscale("log")
 plt.xlabel("time")
 plt.ylabel("wealth")
 plt.legend()
+plt.show()
 ```
 
 What the reader should see: the ensemble mean can rise while the typical path stagnates or dies. In multiplicative systems, the average path and the lived path are different mathematical objects.
@@ -8918,6 +8995,8 @@ These ratios should approach:
 $$\delta\approx 4.669.$$
 
 ```python
+import numpy as np
+
 # Approximate known period-doubling parameters for the logistic map.
 rs = np.array([
     3.0000000000,
@@ -9115,6 +9194,7 @@ paths = np.array(paths)
 plt.plot(paths, alpha=0.35)
 plt.xlabel("iteration")
 plt.ylabel("x")
+plt.show()
 ```
 
 What the reader should see: points that start almost indistinguishably close separate quickly. Stretching creates sensitivity; folding keeps the values inside the interval; repetition creates fine structure.
@@ -9640,6 +9720,7 @@ ax[1].axhline(1, color="black", linestyle="--")
 ax[1].axvline(3, color="red", linestyle="--")
 ax[1].set_xlabel("r")
 ax[1].set_ylabel("|f'(x*)|")
+plt.show()
 ```
 
 What the reader should see: the fixed point does not disappear at the first bifurcation. It loses stability. The attractor moves from a point to a cycle.
@@ -9674,6 +9755,7 @@ for r in rs:
 plt.plot(xs_r, ys, ",", color="black", alpha=0.35)
 plt.xlabel("r")
 plt.ylabel("long-run x")
+plt.show()
 ```
 
 The third lesson:
@@ -10695,7 +10777,7 @@ cd options_portfolio_backtester
 nix develop                # or: python -m venv .venv && source .venv/bin/activate && make install-dev
 
 # 3. Fetch the SPY data (~17 years, ~600 MB parquet, SHA-256 pinned)
-python scripts/fetch_data.py all --symbols SPY
+python scripts/fetch_data.py all --symbols SPY --start 2008-01-01 --end 2024-12-31
 
 # 4. Reproduce every table in this article
 python research/spitznagel_spy/reproduce_article.py

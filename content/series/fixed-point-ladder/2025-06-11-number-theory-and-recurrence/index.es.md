@@ -9,7 +9,7 @@ insert_anchor_links = "left"
 keywords = ["number theory", "KAM", "Diophantine approximation", "continued fractions", "resonance", "invariant tori"]
 
 [extra]
-source_hash = "870faf110d8c9245"
+source_hash = "e46f6eec68eda54a"
 author = "Federico Carrone"
 pinned = false
 math = true
@@ -186,6 +186,7 @@ plt.semilogy(qs, small_divisors(easy), label="easier approximation")
 plt.xlabel("q")
 plt.ylabel("|qω - p|")
 plt.legend()
+plt.show()
 ```
 
 Lo que tendrías que ver: los números irracionales no son intercambiables. Algunos producen denominadores que bajan peligrosamente; la razón áurea mantiene la distancia. En un momento, esos denominadores chicos van a ser exactamente donde se rompe la estabilidad.

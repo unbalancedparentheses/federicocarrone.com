@@ -437,6 +437,7 @@ ax[1].axhline(1, color="black", linestyle="--")
 ax[1].axvline(3, color="red", linestyle="--")
 ax[1].set_xlabel("r")
 ax[1].set_ylabel("|f'(x*)|")
+plt.show()
 ```
 
 What the reader should see: the fixed point does not disappear at the first bifurcation. It loses stability. The attractor moves from a point to a cycle.
@@ -471,6 +472,7 @@ for r in rs:
 plt.plot(xs_r, ys, ",", color="black", alpha=0.35)
 plt.xlabel("r")
 plt.ylabel("long-run x")
+plt.show()
 ```
 
 The third lesson:

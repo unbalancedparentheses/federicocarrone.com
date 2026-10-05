@@ -9,7 +9,7 @@ insert_anchor_links = "left"
 keywords = ["Gödel", "Turing", "self-reference", "Lawvere", "category theory", "recursive types", "Y combinator"]
 
 [extra]
-source_hash = "9bbf8bbcf8735c9b"
+source_hash = "f922836436c230f7"
 author = "Federico Carrone"
 pinned = false
 math = true
@@ -191,7 +191,7 @@ La versión lógica intimida; la versión de programación es amigable, y es el 
 
 $$\operatorname{eval}(q)=q.$$
 
-Es literalmente un punto fijo del proceso de correr e imprimir. El truco es exactamente el del lema diagonal: el programa guarda una representación de sí mismo como datos, y después usa esos datos para reconstruirse. Acá está toda la idea en tres líneas de Python, lo bastante cortas para leerlas:
+Es literalmente un punto fijo del proceso de correr e imprimir. El truco es exactamente el del lema diagonal: el programa guarda una representación de sí mismo como datos, y después usa esos datos para reconstruirse. Acá está toda la idea en dos líneas de Python, lo bastante cortas para leerlas:
 
 ```python
 template = 'template = {!r}\nprint(template.format(template))'

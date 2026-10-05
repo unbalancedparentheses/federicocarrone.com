@@ -565,7 +565,7 @@ cd options_portfolio_backtester
 nix develop                # or: python -m venv .venv && source .venv/bin/activate && make install-dev
 
 # 3. Fetch the SPY data (~17 years, ~600 MB parquet, SHA-256 pinned)
-python scripts/fetch_data.py all --symbols SPY
+python scripts/fetch_data.py all --symbols SPY --start 2008-01-01 --end 2024-12-31
 
 # 4. Reproduce every table in this article
 python research/spitznagel_spy/reproduce_article.py

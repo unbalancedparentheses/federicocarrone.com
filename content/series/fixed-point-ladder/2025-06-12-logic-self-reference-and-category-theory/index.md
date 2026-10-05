@@ -188,7 +188,7 @@ The logical version is intimidating; the programming version is friendly, and it
 
 $$\operatorname{eval}(q)=q.$$
 
-It is literally a fixed point of the run-and-print pipeline. The trick is exactly the diagonal lemma's: the program holds a representation of itself as data, and then uses that data to reconstruct itself. Here is the whole idea in three lines of Python, small enough to read:
+It is literally a fixed point of the run-and-print pipeline. The trick is exactly the diagonal lemma's: the program holds a representation of itself as data, and then uses that data to reconstruct itself. Here is the whole idea in two lines of Python, small enough to read:
 
 ```python
 template = 'template = {!r}\nprint(template.format(template))'

@@ -7,7 +7,7 @@ description = "Una guía práctica de sistemas de tipos, desde los generics de t
 keywords=["programming languages", "type systems", "rust", "functional programming"]
 
 [extra]
-source_hash = "fd3d632a9458e4c9"
+source_hash = "328866930f820717"
 header_image = "/images/photos/eniac-front-panels.webp"
 header_image_caption = "La ENIAC tal como estaba instalada en el Ballistic Research Laboratory, Aberdeen, Maryland. Foto del Ejército de los EE. UU., dominio público."
 header_image_note = "La ENIAC se programaba con cables y llaves, y nada verificaba que un cable significara lo que su autor quería. Los sistemas de tipos son el largo proyecto de hacer que la máquina lo verifique."
@@ -278,9 +278,11 @@ interface Point { x: number; y: number; }
 
 // Any object with x and y is a Point
 const p: Point = { x: 1, y: 2 };           // OK
-const q: Point = { x: 1, y: 2, z: 3 };     // OK (extra field allowed)
+const xyz = { x: 1, y: 2, z: 3 };
+const q: Point = xyz;                      // OK (extra field allowed)
+// (Written inline, { x: 1, y: 2, z: 3 } is flagged: excess property check)
 
-class Coordinate { x: number; y: number; }
+class Coordinate { x = 0; y = 0; }
 const r: Point = new Coordinate();          // OK (same structure)
 ```
 
@@ -469,8 +471,12 @@ impl Iterator for Counter {
 }
 
 // Using: the Item type is known from the iterator type
-fn sum_all<I: Iterator<Item = i32>>(iter: I) -> i32 {
-    iter.fold(0, |acc, x| acc + x)
+fn sum_all<I: Iterator<Item = i32>>(mut iter: I) -> i32 {
+    let mut total = 0;
+    while let Some(x) = iter.next() {
+        total += x;
+    }
+    total
 }
 ```
 
@@ -840,7 +846,7 @@ let result = apply_to_both { f = id } (42, "hello")
 -- Haskell: cleaner Rank-2 syntax with RankNTypes extension
 {-# LANGUAGE RankNTypes #-}
 
--- runST : (forall s. ST s a) -> a
+-- runST :: (forall s. ST s a) -> a
 
 -- The 's' type variable is chosen by runST, not the caller.
 -- This makes it impossible to return an STRef outside runST,
@@ -1001,7 +1007,7 @@ fn append_world(s: &mut String) {
     s.push_str(" world");
 }
 
-fn main() {
+fn mutate() {
     let mut s = String::from("hello");
     append_world(&mut s);
     // Only ONE mutable borrow at a time (prevents data races)
@@ -1063,26 +1069,28 @@ Algunos sistemas también proveen **effect handlers** (manejadores de efectos): 
 
 ```haskell
 // Koka: Effects are part of the type
+import std/os/file
+import std/os/path
 
 // Pure function: no effects
 fun pureAdd(x: int, y: int): int
   x + y
 
 // Function with IO and exception effects
-fun readConfig(path: string): <io, exn> string
-  val contents = read-text-file(path)   // io effect
+fun readConfig(fname: string): <io, exn> string
+  val contents = read-text-file(fname.path)   // io effect
   if contents.is-empty then
     throw("Config file is empty")        // exn effect
   contents
 
-// Effect polymorphism: map preserves whatever effects f has
-fun map(xs: list<a>, f: (a) -> e b): e list<b>
+// Effect polymorphism: map-list preserves whatever effects f has
+fun map-list(xs: list<a>, f: (a) -> e b): e list<b>
   match xs
     Nil -> Nil
-    Cons(x, rest) -> Cons(f(x), map(rest, f))
+    Cons(x, rest) -> Cons(f(x), map-list(rest, f))
 
-// If f is pure, map is pure
-// If f has io effect, map has io effect
+// If f is pure, map-list is pure
+// If f has io effect, map-list has io effect
 ```
 
 ```haskell
@@ -1162,8 +1170,10 @@ let result = divide 10 5
 
 ```haskell
 // Vectors with length in the type (simple dependent types)
+open FStar.List.Tot
+
 val head : #a:Type -> l:list a{length l > 0} -> a
-let head #a l = List.hd l
+let head #a l = hd l
 
 // This compiles:
 let first = head [1; 2; 3]
@@ -1174,6 +1184,7 @@ let first = head [1; 2; 3]
 
 // Safe indexing: index must be less than length
 val nth : #a:Type -> l:list a -> i:nat{i < length l} -> a
+let nth #a l i = index l i
 
 // The refinement i < length l guarantees bounds safety
 ```
@@ -1381,10 +1392,10 @@ object Counter {
 def counter(value: Int): Behavior[Counter.Command] =
   Behaviors.receive { (context, message) =>
     message match {
-      case Increment(replyTo) =>
+      case Counter.Increment(replyTo) =>
         replyTo ! (value + 1)
         counter(value + 1)
-      case GetValue(replyTo) =>
+      case Counter.GetValue(replyTo) =>
         replyTo ! value
         Behaviors.same
     }
@@ -1395,7 +1406,8 @@ def counter(value: Int): Behavior[Counter.Command] =
 ```
 
 ```erlang
-%% Erlang: Dialyzer can check message types via specs
+%% Erlang: the spec types the state, not the mailbox.
+%% Any process can send this loop any message; Dialyzer won't catch it.
 -spec loop(state()) -> no_return().
 loop(State) ->
     receive
@@ -1463,7 +1475,8 @@ data Vect : (0 n : Nat) -> Type -> Type where
 -- n is available for type checking but has zero runtime cost
 
 -- Linear function: use x exactly once
-dup : (1 x : a) -> (a, a)  -- ERROR: can't use x twice!
+dup : (1 x : a) -> (a, a)
+dup x = (x, x)  -- ERROR: can't use x twice!
 
 -- Valid linear function
 consume : (1 x : File) -> IO ()
@@ -1496,9 +1509,9 @@ Esta intuición geométrica hace que la igualdad sea computacional. La univalenc
 ```haskell
 -- Cubical Agda
 
-{-# OPTIONS --cubical #-}
+{-# OPTIONS --cubical --guardedness #-}
 
-open import Cubical.Core.Everything
+open import Cubical.Core.Primitives
 
 -- I is the interval type: points from 0 to 1
 -- A path from a to b is a function I → A
@@ -1519,8 +1532,10 @@ funExt : ∀ {A B : Type} {f g : A → B}
        → f ≡ g
 funExt p = λ i x → p x i
 
--- Univalence: equivalences give paths between types
-ua : ∀ {A B : Type} → A ≃ B → A ≡ B
+-- Univalence: equivalences give paths between types.
+-- The library proves it with Glue types:
+open import Cubical.Foundations.Univalence using (ua)
+-- ua : ∀ {A B : Type} → A ≃ B → A ≡ B
 
 -- And this COMPUTES: transporting along ua
 -- actually applies the equivalence!
@@ -1625,26 +1640,29 @@ Para datos coinductivos (estructuras infinitas como los streams), necesitás **c
 {-# OPTIONS --sized-types #-}
 
 open import Size
+open import Codata.Sized.Thunk using (Thunk; force)
+open import Data.Nat using (ℕ; zero; suc)
+open import Data.List using (List; []; _∷_)
 
 -- Stream indexed by size
-data Stream (i : Size) (A : Set) : Set where
-  _∷_ : A → Thunk (Stream i) A → Stream (↑ i) A
+data Stream (A : Set) (i : Size) : Set where
+  _∷_ : A → Thunk (Stream A) i → Stream A i
 
--- ↑ i means "larger than i"
--- Thunk delays evaluation (coinduction)
+-- Thunk delays evaluation (coinduction):
+-- forcing it yields a stream of strictly smaller size
 
 -- take: consume part of a sized stream
-take : ∀ {i A} → Nat → Stream i A → List A
+take : ∀ {A} → ℕ → Stream A ∞ → List A
 take zero    _        = []
 take (suc n) (x ∷ xs) = x ∷ take n (force xs)
 
 -- map preserves size
-map : ∀ {i A B} → (A → B) → Stream i A → Stream i B
+map : ∀ {i A B} → (A → B) → Stream A i → Stream B i
 map f (x ∷ xs) = f x ∷ λ where .force → map f (force xs)
 
--- merge: interleave two streams
+-- zipWith: walk two streams in lockstep
 -- Both streams get "used", sizes track this correctly
-zipWith : ∀ {i A B C} → (A → B → C) → Stream i A → Stream i B → Stream i C
+zipWith : ∀ {i A B C} → (A → B → C) → Stream A i → Stream B i → Stream C i
 zipWith f (x ∷ xs) (y ∷ ys) =
   f x y ∷ λ where .force → zipWith f (force xs) (force ys)
 
@@ -1852,7 +1870,7 @@ Esto es común en los lenguajes funcionales con records (PureScript, Elm, OCaml)
 getName :: forall r. { name :: String | r } -> String
 getName rec = rec.name
 
--- Preserves extra fields!
+-- Extra fields are fine
 getName { name: "Ada", age: 36 }             -- "Ada"
 getName { name: "Alan", email: "a@b.c" }     -- "Alan"
 
@@ -1862,7 +1880,14 @@ greet rec = rec.title <> " " <> rec.name
 
 greet { name: "Lovelace", title: "Countess", birth: 1815 }
 -- "Countess Lovelace"
--- The 'birth' field passes through, ignored but preserved
+-- The 'birth' field is allowed and ignored
+
+-- Updates preserve the rest: r carries the other fields through
+rename :: forall r. String -> { name :: String | r } -> { name :: String | r }
+rename n rec = rec { name = n }
+
+rename "Ada Lovelace" { name: "Ada", age: 36 }
+-- { name: "Ada Lovelace", age: 36 }, still has age
 ```
 
 ---
@@ -2591,8 +2616,11 @@ def typed_function(x: int) -> int:
 def untyped_function(y):
     return "not an int"  # Bug here
 
-## At runtime, the error is blamed on untyped_function
-result: int = untyped_function(5)  # Runtime TypeError
+## mypy accepts this: an unannotated function returns Any.
+## Python never checks hints at runtime, so result silently holds a str.
+## A system with blame tracking (Typed Racket) would fail right here
+## and blame untyped_function.
+result: int = untyped_function(5)
 ```
 
 TypeScript, Python (con mypy/pyright), PHP (con Hack), Racket (Typed Racket), Dart (antes de null safety), C# (con nullable reference types).

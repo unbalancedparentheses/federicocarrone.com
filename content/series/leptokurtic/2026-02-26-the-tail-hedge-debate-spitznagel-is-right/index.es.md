@@ -8,7 +8,7 @@ description = "Pusimos a prueba la estrategia de cobertura de colas de Spitznage
 keywords=["options", "tail hedging", "Spitznagel", "AQR", "volatility", "SPY", "backtesting"]
 
 [extra]
-source_hash = "83d85e10b8007eb4"
+source_hash = "3e6d346c8f6f1955"
 author = "Federico Carrone"
 pinned = false
 math = true
@@ -568,7 +568,7 @@ cd options_portfolio_backtester
 nix develop                # or: python -m venv .venv && source .venv/bin/activate && make install-dev
 
 # 3. Fetch the SPY data (~17 years, ~600 MB parquet, SHA-256 pinned)
-python scripts/fetch_data.py all --symbols SPY
+python scripts/fetch_data.py all --symbols SPY --start 2008-01-01 --end 2024-12-31
 
 # 4. Reproduce every table in this article
 python research/spitznagel_spy/reproduce_article.py

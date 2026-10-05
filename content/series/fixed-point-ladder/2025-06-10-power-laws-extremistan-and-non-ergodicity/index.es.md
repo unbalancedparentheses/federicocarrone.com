@@ -9,7 +9,7 @@ insert_anchor_links = "left"
 keywords = ["power laws", "fat tails", "Extremistan", "non-ergodicity", "Kelly", "central limit theorem"]
 
 [extra]
-source_hash = "c153785e4607d703"
+source_hash = "0131eee96cd5d9f9"
 author = "Federico Carrone"
 pinned = false
 math = true
@@ -159,6 +159,7 @@ gaussian_tail = np.exp(-x**2 / 2_000)
 plt.loglog(x, power, label="power law")
 plt.loglog(x, gaussian_tail, label="Gaussian-like tail")
 plt.legend()
+plt.show()
 ```
 
 ### Simulación: muestreo de una ley de potencia {#simulation-power-law-sampling}
@@ -183,6 +184,7 @@ pareto_mean = np.cumsum(pareto) / np.arange(1, n + 1)
 plt.plot(gaussian_mean, label="Gaussian running mean")
 plt.plot(pareto_mean, label="Pareto running mean")
 plt.legend()
+plt.show()
 ```
 
 Lo que tendrías que ver: la media gaussiana se estabiliza. La media de Pareto sigue saltando cada vez que aparece un extremo nuevo. Más datos no hacen necesariamente que un promedio de colas pesadas se calme.
@@ -452,6 +454,7 @@ plt.yscale("log")
 plt.xlabel("time")
 plt.ylabel("wealth")
 plt.legend()
+plt.show()
 ```
 
 Lo que tendrías que ver: la media de conjunto puede subir mientras el camino típico se estanca o muere. En los sistemas multiplicativos, el camino promedio y el camino vivido son objetos matemáticos distintos.

@@ -9,7 +9,7 @@ insert_anchor_links = "left"
 keywords = ["fixed points", "attractors", "dynamical systems", "Banach", "Newton method", "logistic map"]
 
 [extra]
-source_hash = "d7292e347d89ebcf"
+source_hash = "817da52358b5d156"
 author = "Federico Carrone"
 pinned = false
 math = true
@@ -440,6 +440,7 @@ ax[1].axhline(1, color="black", linestyle="--")
 ax[1].axvline(3, color="red", linestyle="--")
 ax[1].set_xlabel("r")
 ax[1].set_ylabel("|f'(x*)|")
+plt.show()
 ```
 
 Lo que el lector debería ver: el punto fijo no desaparece en la primera bifurcación. Pierde estabilidad. El atractor pasa de un punto a un ciclo.
@@ -474,6 +475,7 @@ for r in rs:
 plt.plot(xs_r, ys, ",", color="black", alpha=0.35)
 plt.xlabel("r")
 plt.ylabel("long-run x")
+plt.show()
 ```
 
 La tercera lección:

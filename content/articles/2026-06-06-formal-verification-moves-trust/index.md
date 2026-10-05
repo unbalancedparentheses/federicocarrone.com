@@ -92,6 +92,11 @@ theorem sortBad_correct : IsSortingSpec sortBad := by
 `sortBad` discards your input and returns the empty list. The empty list is sorted, so the proof goes through. What's missing is the requirement that the output be a permutation of the input, and since nobody wrote that down, nothing rules out the cheat. At this size the gap is obvious. The trouble is that the same kind of gap doesn't get any more visible as the system grows. Here it is in a transfer:
 
 ```lean4
+structure State where
+  alice    : Nat
+  bob      : Nat
+  deployer : Nat
+
 def TransferSpec (f : Nat → State → State) : Prop :=
   ∀ amt s, amt ≤ s.alice →
     (f amt s).bob = s.bob + amt ∧ (f amt s).alice = s.alice - amt
@@ -204,7 +209,7 @@ Lean doesn't lie about that one either. It prints a warning and records `sorryAx
 #print axioms ids_are_unique
 -- [Hash, hash_collision_resistant]  ← necessary; must be reviewed by humans
 #print axioms fee_recoverable
--- [propext, mul_div_cancel]          ← rests on the false axiom; the kernel raised no objection
+-- [mul_div_cancel, propext]          ← rests on the false axiom; the kernel raised no objection
 #print axioms mul_div_cancel_is_false
 -- [propext]                          ← refuted using only Lean's standard logic; the axiom was just wrong
 #print axioms solvency_preserved
@@ -218,6 +223,10 @@ Lean doesn't lie about that one either. It prints a warning and records `sorryAx
 This is the deepest case, and the one that should worry the program most, because the proof is real and the spec looks perfectly reasonable. Take a withdrawal, broken into its two real effects: paying the user, which in a live system is the external call that hands control to a possibly hostile caller, and updating the internal record.
 
 ```lean4
+structure World where
+  recorded : Nat   -- what the contract says the user is owed
+  pocketed : Nat   -- what the user has actually been paid
+
 def pay   (amt : Nat) (w : World) : World := { w with pocketed := w.pocketed + amt }
 def debit (amt : Nat) (w : World) : World := { w with recorded := w.recorded - amt }
 

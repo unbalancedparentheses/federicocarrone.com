@@ -8,7 +8,7 @@ description = "Concrete ya sabe mucho sobre aquello de lo que depende un program
 keywords=["concrete", "compilers", "ai", "llm", "formal-verification", "programming-languages"]
 
 [extra]
-source_hash = "5e6d2c03248a9369"
+source_hash = "ef06f35b19db33ea"
 author = "Federico Carrone"
 pinned = false
 header_image = "/images/photos/naca-manometer-board.webp"
@@ -39,7 +39,7 @@ Concrete puede ir más lejos porque el compilador ya sabe más que la sintaxis. 
 
 Por autoridad me refiero a lo que el código tiene permitido hacer: asignar memoria, leer archivos, tocar la red, llamar código unsafe, cruzar a código externo. En Concrete, esos permisos son parte del programa que el compilador verifica. No son comentarios y no los recupera después un escáner.
 
-Hoy el compilador expone esto como un reporte para humanos. Un reporte de autoridad sobre nuestro parser de JSON muestra de dónde viene la asignación de memoria (allocation):
+Hoy el compilador expone esto como un reporte para humanos. Un reporte de autoridad sobre nuestro parser de JSON, de marzo de 2026, muestra de dónde viene la asignación de memoria (allocation):
 
 ```
 capability Alloc (13 functions):
@@ -61,16 +61,19 @@ Todo esto empezó como reportes legibles por humanos. Desde entonces, el proyect
 
 Pensá en un escenario de rutina. Un revisor abre un PR que sube la versión de una dependencia. La versión nueva lee variables de entorno tres capas adentro, en una función auxiliar. En Rust, nada cambia en las firmas de las funciones y el revisor tiene que hacer diff del código de la dependencia o rezar para que el changelog lo mencione. En Concrete, la función que llama a esa dependencia tiene que haber declarado autoridad de `Env` o el build se rompe.
 
-Quiero el mismo tipo de interfaz para todos los hechos del compilador, capabilities incluidas. Así es como podría verse. Un agente o una herramienta hace una pregunta, y el compilador devuelve una respuesta verificada (una primera versión de esto ya existe, más abajo te cuento):
+Quiero el mismo tipo de interfaz para todos los hechos del compilador, capabilities incluidas. Una primera versión de eso ya existe: un agente o una herramienta hace una pregunta con `--query`, y el compilador devuelve una respuesta verificada en JSON:
 
 "¿Puede el núcleo del parser de paquetes tocar la red?"
 
 ```json
 {
-  "reachable": false,
-  "from": "main.decode_header",
-  "to_capability": "Network",
-  "evidence": "compiler-checked call graph and capability facts"
+  "schema_version": 1,
+  "kind": "query_answer",
+  "query": "why-capability:decode_header:Network",
+  "function": "decode_header",
+  "capability": "Network",
+  "answer": "not_required",
+  "trace": []
 }
 ```
 
@@ -78,11 +81,20 @@ Quiero el mismo tipo de interfaz para todos los hechos del compilador, capabilit
 
 ```json
 {
+  "schema_version": 1,
+  "kind": "query_answer",
+  "query": "predictable:main",
+  "function": "main",
+  "answer": "fail",
+  "gates_failed": 1,
   "violations": [
     {
-      "gate": "no_blocking",
-      "capability": "File",
-      "path": ["main.main", "std.fs.read_to_string"]
+      "gate": "may block (File)",
+      "hint": "Remove File from with(...) or move I/O to a non-predictable caller.",
+      "loc": {
+        "file": "main.con",
+        "line": 9
+      }
     }
   ]
 }

@@ -170,6 +170,8 @@ These ratios should approach:
 $$\delta\approx 4.669.$$
 
 ```python
+import numpy as np
+
 # Approximate known period-doubling parameters for the logistic map.
 rs = np.array([
     3.0000000000,
@@ -367,6 +369,7 @@ paths = np.array(paths)
 plt.plot(paths, alpha=0.35)
 plt.xlabel("iteration")
 plt.ylabel("x")
+plt.show()
 ```
 
 What the reader should see: points that start almost indistinguishably close separate quickly. Stretching creates sensitivity; folding keeps the values inside the interval; repetition creates fine structure.

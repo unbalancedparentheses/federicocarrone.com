@@ -46,6 +46,7 @@ Concrete is a systems language. It compiles to native code through LLVM, has exp
 In Concrete, every function declares what it is allowed to do:
 
 ```
+// bodies elided
 fn sha256(data: &Bytes) with(Alloc) -> String { ... }
 fn serve(port: u16) with(Network, Alloc, Console) -> Int { ... }
 fn allow_command(cmd: Command, policy: Policy) -> Decision { ... }
@@ -58,8 +59,8 @@ The concrete capability vocabulary includes `File`, `Network`, `Time`, `Env`, `R
 **Trust is split three ways.** Rust has one keyword for everything the compiler cannot check: `unsafe`. In Concrete, that splits into three distinct mechanisms:
 
 - **Capabilities** (`with(File, Network)`): semantic effects visible to callers. "This function does I/O." In the function signature.
-- **`trusted`**: containment of pointer-level tricks behind a safe API. Permits pointer arithmetic, raw dereference, raw assignment. Does NOT permit FFI, does NOT suppress capabilities, does NOT relax linearity.
-- **`with(Unsafe)`**: authority to cross foreign boundaries by calling an `extern fn`. Required even inside `trusted` code. The one exception is a `trusted extern fn`, a narrow audited binding for pure C functions like `sqrt`, which callers can use without it.
+- **`trusted`**: containment of pointer-level tricks behind a safe API. Permits pointer arithmetic, raw dereference, raw assignment, and calling an `extern fn` without `Unsafe`, because trusted code vouches for memory safety. Does NOT suppress capabilities, does NOT relax linearity.
+- **`with(Unsafe)`**: authority to cross foreign boundaries by calling an `extern fn` from ordinary code. A `trusted` function absorbs it, but every `extern fn` also declares the effects the foreign code exercises (`with(Console)`, or `with()` for none), and those still bind every caller. A `trusted extern fn` is a narrow audited binding for C functions that are safe for any argument, like `sqrt`, which callers can use without `Unsafe`.
 
 When you see `trusted fn load_policy(path: &String) with(File, Alloc)`, you know: it does pointer work internally, it reads files and allocates, it cannot touch the network. In Rust you would see `unsafe` and have to read the body to learn any of that.
 
@@ -264,6 +265,7 @@ The experiment used three reports. But we have been developing research directio
 **Authority budgets.** Capabilities today are real per-function facts. Authority budgets extend that idea to modules and packages. Imagine you depend on a JSON parsing library. You declare:
 
 ```
+// sketch: proposed syntax, not implemented
 #[authority(Alloc)]
 import json_parser;
 ```
