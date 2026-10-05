@@ -146,12 +146,28 @@
 </section>
 
 <section class="home-section" aria-labelledby="explore-heading">
-  <div class="section-head"><h2 id="explore-heading">{% if lang == "es" %}Explorar{% else %}Explore{% endif %}</h2><a href="{{ lp }}/explore/">{% if lang == "es" %}Todas las simulaciones{% else %}All simulations{% endif %}</a></div>
-  <ul class="explore-band">
-    <li><a href="{{ lp }}/explore/feedback-and-cascades/#sandpile"><strong>{% if lang == "es" %}Tirá granos sobre una pila de arena{% else %}Drop grains on a sandpile{% endif %}</strong><span>{% if lang == "es" %}Mirá cómo un sistema se lleva solo al borde del colapso.{% else %}Watch a system tune itself to the edge of collapse.{% endif %}</span></a></li>
-    <li><a href="{{ lp }}/explore/"><strong>{% if lang == "es" %}Cambiá los supuestos de un modelo{% else %}Adjust a model&rsquo;s assumptions{% endif %}</strong><span>{% if lang == "es" %}28 simulaciones hechas para los ensayos.{% else %}28 simulations built for the essays.{% endif %}</span></a></li>
-    <li><a href="{{ lp }}/data/forex-centuries/"><strong>{% if lang == "es" %}Descargá los datos históricos{% else %}Download the historical data{% endif %}</strong><span>{% if lang == "es" %}Tipos de cambio, oro y precios de materias primas desde el año&nbsp;1.{% else %}Exchange rates, gold, and commodity prices back to the year&nbsp;1.{% endif %}</span></a></li>
-  </ul>
+  <div class="section-head"><h2 id="explore-heading">{% if lang == "es" %}Explorar{% else %}Explore{% endif %}</h2><a href="{{ lp }}/explore/">{% if lang == "es" %}Ideas, simulaciones y datos{% else %}Ideas, simulations and data{% endif %}</a></div>
+  {#- A quiet copy of the Ideas constellation: the shape of the writing at a
+      glance. Only a few spread-out ideas are labelled; the rest stay dots. -#}
+  {%- set g = load_data(path = "data/ideas.json") %}
+  <div class="explore-home">
+    <a class="explore-home-map" href="{{ lp }}/explore/#ideas" aria-label="{% if lang == "es" %}Ver el mapa de ideas{% else %}See the map of ideas{% endif %}">
+      <svg viewBox="0 0 1000 720" aria-hidden="true">
+        {%- for l in g.links %}
+        <line x1="{{ l.x1 }}" y1="{{ l.y1 }}" x2="{{ l.x2 }}" y2="{{ l.y2 }}" />
+        {%- endfor %}
+        {%- for n in g.nodes %}
+        <circle class="ideas-node--{{ n.side }}" cx="{{ n.x }}" cy="{{ n.y }}" r="{{ 6 + n.n * 1.1 }}" />
+        {%- if n.id in ["proof", "fixed-points", "ergodicity", "crashes", "institutions", "self"] %}<text x="{{ n.x + 12 + n.n * 1.1 }}" y="{{ n.y + 7 }}">{% if lang == "es" %}{{ n.es }}{% else %}{{ n.en }}{% endif %}</text>{% endif %}
+        {%- endfor %}
+      </svg>
+    </a>
+    <ul class="explore-band explore-band--stacked">
+      <li><a href="{{ lp }}/explore/#ideas"><strong>{% if lang == "es" %}Seguí una idea por todo lo escrito{% else %}Follow an idea across the writing{% endif %}</strong><span>{% if lang == "es" %}{{ g.nodes | length }} ideas que vuelven, de la ergodicidad a la confianza.{% else %}{{ g.nodes | length }} ideas that keep coming back, from ergodicity to trust.{% endif %}</span></a></li>
+      <li><a href="{{ lp }}/explore/feedback-and-cascades/#sandpile"><strong>{% if lang == "es" %}Tirá granos sobre una pila de arena{% else %}Drop grains on a sandpile{% endif %}</strong><span>{% if lang == "es" %}Una de 28 simulaciones hechas para los ensayos.{% else %}One of 28 simulations built for the essays.{% endif %}</span></a></li>
+      <li><a href="{{ lp }}/data/forex-centuries/"><strong>{% if lang == "es" %}Descargá los datos históricos{% else %}Download the historical data{% endif %}</strong><span>{% if lang == "es" %}Tipos de cambio, oro y precios de materias primas desde el año&nbsp;1.{% else %}Exchange rates, gold, and commodity prices back to the year&nbsp;1.{% endif %}</span></a></li>
+    </ul>
+  </div>
 </section>
 
 {#

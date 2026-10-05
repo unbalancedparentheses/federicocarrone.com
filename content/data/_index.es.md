@@ -2,6 +2,8 @@
 title = "Datos"
 sort_by = "weight"
 template = "data.html"
+# The datasets are listed on Explore now; the pages themselves stay here.
+redirect_to = "es/explore/#data"
 page_template = "data-page.html"
 description = "Datasets abiertos armados para los ensayos, con cobertura, procedencia y un snapshot citable."
 

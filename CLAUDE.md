@@ -36,6 +36,7 @@ All `make` targets that need zola/lightningcss/python run through `nix develop` 
 - **YouTube & Podcasts**: `content/listening/_index.md` — YouTube podcasts and videos grouped by year (newest first within each year). When a new year starts, add a new `## YYYY` heading and `<div class="listening-gallery">` section above the previous year.
 - **Reading**: `content/reading/_index.md` — book recommendations grouped by theme plus book backlog
 - **Explore**: `content/explore/` — standalone entry points to the interactive simulations that live inside the essays. Three pages grouped by subject; each demo is an `<h2>` with a stable anchor, listed in the page's `[extra].demos` as `"anchor|Title"` pairs, which is what `templates/explore.html` and the on-page jump list read. Adding a simulation means adding the section *and* its `demos` entry. Each entry states a question, embeds the existing shortcode, gives a guided experiment, and states assumptions and limits — the demos are models that generate their own data, never fits to real market data, and the pages have to say so.
+- **Explore**: `/explore/` holds three things on one page: the **Ideas** constellation (the recurring ideas and how they connect, built by `scripts/generate_ideas.py` into `data/ideas.json`; `make generate-ideas` after writing, `make check` fails if it is stale), the simulations, and the open datasets (the `data/` section, whose index now redirects to `/explore/#data`). Ideas are defined as phrase lists in the script, each tagged Technology, Capital or Culture; a piece uses an idea when its text mentions it often enough. `/explore/#idea=<id>` opens the page with that idea selected, and every essay and episode ends with "Ideas in this piece" links to those anchors.
 - **About**: `content/about/_index.md`
 
 ## Thumbnails
@@ -94,7 +95,7 @@ Translated pages carry `machine_translated = true` in `[extra]`, which shows a "
 
 ## Navbar Order
 
-Federico Carrone (brand, links home) — About — Articles — Series — Talks — Library — Explore — Data — Search
+Federico Carrone (brand, links home) — About — Articles — Series — Talks — Library — Explore — Search
 
 Library groups: Anime & Animation, Movies, Series, Games, Music, YouTube & Podcasts, Reading, Sources
 

@@ -1,5 +1,15 @@
 {% extends "base.html" %}
 
+{#
+  Explore: three ways into the work on one page.
+    1. Ideas: the recurring ideas as a constellation (data/ideas.json, built by
+       scripts/generate_ideas.py); hover or click an idea to list its pieces.
+    2. Simulations: the interactive models from the essays. Each Explore page
+       declares its demos in [extra].demos as "anchor|Title" pairs, so this
+       index links straight to a simulation and never drifts from a heading.
+    3. Data: the open datasets (the data/ section).
+#}
+
 {% block title -%}
   {% if lang == "es" %}Explorar{% else %}Explore{% endif %} | Federico Carrone
 {%- endblock title %}
@@ -9,10 +19,14 @@
 {%- endblock long_title %}
 
 {% block body %}
-<section class="full-width content-grid">
+{%- set es = lang == "es" -%}
+{%- if es %}{% set ext = ".es.md" %}{% else %}{% set ext = ".md" %}{% endif -%}
+{%- set g = load_data(path = "data/ideas.json") -%}
+{%- set data_section = get_section(path = "data/_index" ~ ext) -%}
+<section class="full-width content-grid explore-page">
   <header class="listing-head">
     <div>
-      <h1>{% if lang == "es" %}Explorar{% else %}Explore{% endif %}</h1>
+      <h1>{% if es %}Explorar{% else %}Explore{% endif %}</h1>
       {%- if section.extra.machine_translated %}
       {%- set_global original_url = "" -%}
       {%- for t in section.translations %}{% if t.lang == "en" %}{% set_global original_url = t.permalink %}{% endif %}{% endfor %}
@@ -20,29 +34,113 @@
       {%- endif %}
       <div class="listing-intro">{{ section.content | safe }}</div>
     </div>
+    <nav class="explore-jump-parts" aria-label="{% if es %}En esta página{% else %}On this page{% endif %}">
+      <a href="#ideas">{% if es %}Ideas{% else %}Ideas{% endif %}</a>
+      <a href="#simulations">{% if es %}Simulaciones{% else %}Simulations{% endif %}</a>
+      <a href="#data">{% if es %}Datos{% else %}Data{% endif %}</a>
+    </nav>
   </header>
 
-  {# Each page declares its demos in [extra].demos as "anchor|Title" pairs, so
-     the index can link straight to a simulation rather than only to the page
-     holding it. Keeping the list in frontmatter rather than parsing the body
-     means the index never drifts from a heading someone renamed. #}
-  {% for page in section.pages %}
-  <section class="shelf explore-shelf">
-    <div class="shelf-info">
-      <h2><a href="{{ page.permalink | safe }}">{{ page.title }}</a></h2>
-      <p>{{ page.extra.demos | length }} {% if lang == "es" %}simulaciones{% else %}simulations{% endif %}</p>
-      <div class="shelf-actions"><a class="shelf-button" href="{{ page.permalink | safe }}">{% if lang == "es" %}Abrir{% else %}Open{% endif %}</a></div>
-    </div>
-    <div class="explore-shelf-body">
-      {% if page.description %}<p class="explore-group-blurb">{{ page.description }}</p>{% endif %}
-      <ul class="explore-list">
-        {% for demo in page.extra.demos %}
-        {% set parts = demo | split(pat="|") %}
-        <li><a href="{{ page.permalink | safe }}#{{ parts[0] }}">{{ parts[1] }}</a></li>
-        {% endfor %}
-      </ul>
+  {#- 1. Ideas -#}
+  <section class="explore-part ideas-page" id="ideas" aria-labelledby="ideas-heading">
+    <div class="ideas-layout">
+      <figure class="ideas-figure">
+        <svg class="ideas-svg" viewBox="0 0 1000 720" role="img" aria-labelledby="ideas-svg-title">
+          <title id="ideas-svg-title">{% if es %}Las ideas recurrentes y cómo se conectan{% else %}The recurring ideas and how they connect{% endif %}</title>
+          <g class="ideas-links">
+          {%- for l in g.links %}
+            <line x1="{{ l.x1 }}" y1="{{ l.y1 }}" x2="{{ l.x2 }}" y2="{{ l.y2 }}" data-a="{{ l.a }}" data-b="{{ l.b }}" style="stroke-width: {{ 0.6 + l.w * 0.45 }}" />
+          {%- endfor %}
+          </g>
+          {%- for n in g.nodes %}
+          {%- if es %}{% set label = n.es %}{% else %}{% set label = n.en %}{% endif %}
+          <g class="ideas-node ideas-node--{{ n.side }}" data-idea="{{ n.id }}" tabindex="0" role="button" aria-label="{{ label }}, {{ n.n }}">
+            <circle cx="{{ n.x }}" cy="{{ n.y }}" r="{{ 5 + n.n * 0.9 }}" />
+            <text x="{{ n.x + 9 + n.n * 0.9 }}" y="{{ n.y + 5 }}">{{ label }}</text>
+          </g>
+          {%- endfor %}
+        </svg>
+      </figure>
+
+      <div class="ideas-side">
+        <h2 class="explore-part-title" id="ideas-heading">Ideas</h2>
+        {%- if es %}
+        <p class="ideas-intro">Las mismas ideas vuelven en lugares distintos. Cada nodo es una idea; dos ideas quedan unidas cuando los mismos textos usan las dos. Elegí una para ver dónde aparece.</p>
+        {%- else %}
+        <p class="ideas-intro">The same ideas keep coming back in different places. Each node is an idea; two ideas are joined when the same pieces use both. Pick one to see where it appears.</p>
+        {%- endif %}
+        <ul class="ideas-key">
+          <li class="ideas-key--systems">{% if es %}Tecnología{% else %}Technology{% endif %}</li>
+          <li class="ideas-key--markets">Capital</li>
+          <li class="ideas-key--culture">{% if es %}Cultura{% else %}Culture{% endif %}</li>
+        </ul>
+
+        {%- for n in g.nodes %}
+        {%- if es %}{% set label = n.es %}{% else %}{% set label = n.en %}{% endif %}
+        <div class="ideas-panel" data-idea="{{ n.id }}" hidden>
+          <h3>{{ label }}</h3>
+          <p class="ideas-count">{{ n.n }} {% if es %}textos{% else %}pieces{% endif %}</p>
+          <ul>
+            {%- for u in n.pieces %}
+            {%- if es and u.has_es %}{% set p = get_page(path = u.path | replace(from = ".md", to = ".es.md")) %}{% else %}{% set p = get_page(path = u.path) %}{% endif %}
+            <li><a href="{{ p.permalink | safe }}">{{ p.title | markdown(inline = true) | striptags | safe }}</a></li>
+            {%- endfor %}
+          </ul>
+        </div>
+        {%- endfor %}
+      </div>
     </div>
   </section>
-  {% endfor %}
+
+  {#- 2. Simulations -#}
+  <section class="explore-part" id="simulations" aria-labelledby="simulations-heading">
+    <div class="explore-part-head">
+      <h2 class="explore-part-title" id="simulations-heading">{% if es %}Simulaciones{% else %}Simulations{% endif %}</h2>
+      {%- if es %}
+      <p>Los modelos interactivos de los ensayos, para tocar los supuestos y ver qué pasa. Son modelos, no mediciones: cada uno genera sus propios datos y ninguno lee un mercado.</p>
+      {%- else %}
+      <p>The interactive models from the essays, to change the assumptions and see what happens. They are models, not measurements: each one generates its own data and none of them reads a market.</p>
+      {%- endif %}
+    </div>
+    {% for page in section.pages %}
+    <section class="shelf explore-shelf">
+      <div class="shelf-info">
+        <h3><a href="{{ page.permalink | safe }}">{{ page.title }}</a></h3>
+        <p>{{ page.extra.demos | length }} {% if es %}simulaciones{% else %}simulations{% endif %}</p>
+        <div class="shelf-actions"><a class="shelf-button" href="{{ page.permalink | safe }}">{% if es %}Abrir{% else %}Open{% endif %}</a></div>
+      </div>
+      <div class="explore-shelf-body">
+        {% if page.description %}<p class="explore-group-blurb">{{ page.description }}</p>{% endif %}
+        <ul class="explore-list">
+          {% for demo in page.extra.demos %}
+          {% set parts = demo | split(pat="|") %}
+          <li><a href="{{ page.permalink | safe }}#{{ parts[0] }}">{{ parts[1] }}</a></li>
+          {% endfor %}
+        </ul>
+      </div>
+    </section>
+    {% endfor %}
+  </section>
+
+  {#- 3. Data -#}
+  <section class="explore-part" id="data" aria-labelledby="data-heading">
+    <div class="explore-part-head">
+      <h2 class="explore-part-title" id="data-heading">{% if es %}Datos{% else %}Data{% endif %}</h2>
+      <div>{{ data_section.content | safe }}</div>
+    </div>
+    {% for page in data_section.pages %}
+    <section class="shelf explore-shelf">
+      <div class="shelf-info">
+        <h3><a href="{{ page.permalink | safe }}">{{ page.title }}</a></h3>
+        {% if page.extra.snapshot %}<p>Snapshot <code>{{ page.extra.snapshot }}</code>, {{ page.extra.snapshot_date }}</p>{% endif %}
+        <div class="shelf-actions"><a class="shelf-button" href="{{ page.permalink | safe }}">{% if es %}Abrir el dataset{% else %}Open dataset{% endif %}</a></div>
+      </div>
+      <div class="explore-shelf-body">
+        {% if page.description %}<p class="explore-group-blurb">{{ page.description }}</p>{% endif %}
+      </div>
+    </section>
+    {% endfor %}
+  </section>
 </section>
+<script defer src="{{ get_url(path = '/js/ideas.js', cachebust = true) }}"></script>
 {% endblock body %}

@@ -3,11 +3,8 @@ title = "Explore"
 sort_by = "weight"
 template = "explore.html"
 page_template = "explore-page.html"
-description = "Twenty-eight interactive simulations from the Edge of Chaos and Fixed Point Ladder series: feedback and cascades, chaos and fixed points, tails and uncertainty."
+description = "Three ways into the writing: the ideas that connect it across technology, capital and culture, the 28 simulations built to test them, and the open data behind them."
 +++
 
-These are the simulations built for the essays, collected so they can be reached
-directly. Each one states the question it was built to answer, an experiment
-worth running, and what it assumes. They are models, not measurements: every one
-generates its own data from parameters you set, and none of them reads a market.
-Where that distinction matters most, the page says so.
+Three ways into the writing: the ideas that keep coming back and how they
+connect, the simulations built to test them, and the data behind them.

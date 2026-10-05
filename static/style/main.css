@@ -3679,7 +3679,7 @@ article.series-episode .previous-next-episodes > a {
   flex-direction: column;
   gap: 0.7rem;
 
-  h2 {
+  :is(h2, h3) {
     margin: 0;
     font-size: 2.1rem;
   }
@@ -4030,7 +4030,7 @@ footer .footer {
 }
 
 .explore-shelf {
-  .shelf-info h2 a {
+  .shelf-info :is(h2, h3) a {
     color: var(--color-dark);
   }
 
@@ -5099,3 +5099,237 @@ main > .search-page > h1 {
   line-height: 1.5;
   color: var(--color-light-darker);
 }
+
+/* ---------------------------------------------------------------------------
+   Ideas: the recurring ideas as a constellation. The three side colours are
+   categorical data marks, not links.
+   ------------------------------------------------------------------------ */
+.ideas-page {
+  --ideas-systems: #8fa7d9;
+  --ideas-markets: #e08f6a;
+  --ideas-culture: #a9c98a;
+}
+
+.ideas-layout {
+  grid-column: full-width;
+  padding-inline: var(--gutter);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(16rem, 24rem);
+  gap: var(--space-large) clamp(1.5rem, 4vw, 3.5rem);
+  align-items: start;
+  margin-block: calc(var(--space-large) * 2);
+}
+
+.ideas-figure {
+  margin: 0;
+  :not(figcaption, .ideas-svg) { max-height: none; margin-inline: 0; }
+}
+
+.ideas-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: calc(100svh - 8rem);
+  overflow: visible;
+}
+
+.ideas-links line {
+  stroke: var(--color-dark);
+  stroke-opacity: 0.12;
+  transition: stroke-opacity 0.2s;
+}
+
+.ideas-node {
+  cursor: pointer;
+  outline: none;
+
+  circle { stroke: var(--color-light); stroke-width: 2; transition: opacity 0.2s; }
+  text {
+    font-family: var(--font-ui);
+    font-size: 15px;
+    letter-spacing: 0.02em;
+    fill: var(--color-muted);
+    transition: opacity 0.2s;
+    pointer-events: none;
+  }
+}
+
+.ideas-node--systems circle { fill: var(--ideas-systems); }
+.ideas-node--markets circle { fill: var(--ideas-markets); }
+.ideas-node--culture circle { fill: var(--ideas-culture); }
+
+.ideas-svg.is-focused {
+  .ideas-node:not(.is-near) { opacity: 0.18; }
+  .ideas-links line { stroke-opacity: 0.04; }
+  .ideas-links line.is-on { stroke-opacity: 0.55; }
+  .ideas-node.is-current text { fill: var(--color-dark); font-weight: 600; }
+}
+
+.ideas-node:focus-visible circle,
+.ideas-node.is-current circle { stroke: var(--color-accent); stroke-width: 3; }
+
+.ideas-side {
+  font-family: var(--font-ui);
+  font-size: 0.9rem;
+
+  ul { list-style: none; margin: 0; padding: 0; }
+  li::before { content: none; }
+}
+
+/* Explore's three parts: Ideas, Simulations, Data. */
+.explore-part {
+  grid-column: full-width;
+  display: grid;
+  grid-template-columns: subgrid;
+  scroll-margin-top: 1rem;
+}
+.explore-part > * { grid-column: full-width; }
+
+.explore-part-title {
+  font-size: var(--size-h1);
+  line-height: 1;
+  margin: 0 0 var(--space);
+}
+
+.explore-part-head {
+  margin: calc(var(--space-large) * 2.5) var(--gutter) 0;
+  padding-bottom: var(--space-large);
+  border-bottom: 1px solid var(--color-dark-lighter);
+  max-width: 48rem;
+
+  p { font-family: var(--font-text); font-size: 1.05rem; line-height: 1.55; color: var(--color-muted); margin: 0; }
+}
+
+.explore-jump-parts {
+  display: flex;
+  gap: 1.4rem;
+  font-family: var(--font-ui);
+  font-size: 0.95rem;
+
+  a { color: var(--color-muted); text-decoration: none; }
+  a:hover { color: var(--color-dark); text-decoration: underline; text-underline-offset: 5px; }
+}
+
+.ideas-intro {
+  font-family: var(--font-text);
+  font-size: 1.02rem;
+  line-height: 1.55;
+  color: var(--color-muted);
+  margin-bottom: var(--space-large);
+}
+
+.ideas-key {
+  display: flex;
+  gap: 1.2rem;
+  margin-bottom: calc(var(--space-large) * 1.5) !important;
+  color: var(--color-light-darker);
+
+  li { display: flex; align-items: center; gap: 0.45rem; }
+  li::after { content: none; }
+}
+.ideas-key li::before {
+  content: "" !important;
+  position: static;
+  display: inline-block;
+  width: 0.7rem;
+  height: 0.7rem;
+  border-radius: 50%;
+}
+.ideas-key--systems::before { background: var(--ideas-systems); }
+.ideas-key--markets::before { background: var(--ideas-markets); }
+.ideas-key--culture::before { background: var(--ideas-culture); }
+
+.ideas-panel {
+  border-top: 1px solid var(--color-dark-lighter);
+  padding-top: var(--space);
+
+  h3 { font-family: var(--font-display); font-weight: 400; font-size: var(--size-h2); margin: 0 0 0.2rem; }
+  .ideas-count { color: var(--color-light-darker); margin-bottom: var(--space); }
+  li { padding: 0.3rem 0; }
+  a { color: var(--color-dark); text-decoration: none; }
+  a:hover { text-decoration: underline; text-underline-offset: 4px; }
+}
+
+@media (max-width: 900px) {
+  .ideas-layout { grid-template-columns: 1fr; }
+  .ideas-side { order: -1; }
+  .ideas-node text { font-size: 19px; }
+}
+
+/* Homepage Explore band: the constellation beside three ways in. */
+.explore-home {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(16rem, 1fr);
+  gap: 1.25rem;
+  align-items: stretch;
+
+  @media (max-width: 800px) { grid-template-columns: 1fr; }
+}
+
+.explore-home-map {
+  display: block;
+  padding: 1rem 1.25rem;
+  background: var(--color-lighter);
+  --ideas-systems: #8fa7d9;
+  --ideas-markets: #e08f6a;
+  --ideas-culture: #a9c98a;
+
+  svg { display: block; width: 100%; height: auto; max-height: none; }
+  line { stroke: var(--color-dark); stroke-opacity: 0.1; stroke-width: 1.2; }
+  circle { stroke: var(--color-lighter); stroke-width: 3; }
+  circle.ideas-node--systems { fill: var(--ideas-systems); }
+  circle.ideas-node--markets { fill: var(--ideas-markets); }
+  circle.ideas-node--culture { fill: var(--ideas-culture); }
+  text { font-family: var(--font-ui); font-size: 22px; fill: var(--color-muted); }
+
+  &:hover line { stroke-opacity: 0.22; }
+  &:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 2px; }
+}
+
+.explore-band--stacked {
+  grid-template-columns: 1fr;
+  a { justify-content: center; }
+}
+
+/* "Ideas in this piece", at the end of essays and episodes (paper ground). */
+.ideas-in {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin-block: var(--space-large);
+  font-family: var(--font-ui);
+  font-size: 0.85rem;
+}
+
+.ideas-in-label {
+  margin-right: 0.4rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-size: 0.75rem;
+  color: var(--color-light-darker);
+}
+
+.ideas-in-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.3rem 0.75rem;
+  border: 1px solid var(--color-dark-lighter);
+  border-radius: 999px;
+  color: var(--color-dark);
+  text-decoration: none;
+
+  &::before {
+    content: "";
+    width: 0.5rem;
+    height: 0.5rem;
+    border-radius: 50%;
+    background: var(--_dot);
+  }
+
+  &:hover { border-color: var(--color-dark); text-decoration: none; }
+}
+.ideas-in-chip--systems { --_dot: #6f8cc9; }
+.ideas-in-chip--markets { --_dot: #d27a52; }
+.ideas-in-chip--culture { --_dot: #86ad66; }

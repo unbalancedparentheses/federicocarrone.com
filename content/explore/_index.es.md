@@ -3,16 +3,13 @@ title = "Explorar"
 sort_by = "weight"
 template = "explore.html"
 page_template = "explore-page.html"
-description = "Veintiocho simulaciones interactivas de las series Edge of Chaos y Fixed Point Ladder: retroalimentación y cascadas, caos y puntos fijos, colas e incertidumbre."
+description = "Tres maneras de entrar a lo que escribo: las ideas que lo conectan entre tecnología, capital y cultura, las 28 simulaciones hechas para ponerlas a prueba y los datos abiertos que hay detrás."
 
 [extra]
-source_hash = "10a30f7030ebbb14"
+source_hash = "40c87cb5e370dec3"
 machine_translated = true
 +++
 
-Estas son las simulaciones que armé para los ensayos, juntas en un lugar para
-que se pueda llegar a ellas directamente. Cada una dice qué pregunta tenía que
-responder, propone un experimento que vale la pena hacer y aclara qué supone.
-Son modelos, no mediciones: todas generan sus propios datos a partir de los
-parámetros que vos elegís, y ninguna lee un mercado. Donde esa diferencia más
-importa, la página lo dice.
+Tres maneras de entrar a lo que escribo: las ideas que vuelven una y otra vez y
+cómo se conectan, las simulaciones hechas para ponerlas a prueba y los datos que
+hay detrás.

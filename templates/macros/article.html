@@ -297,3 +297,26 @@
     <span class="card-meta"><time datetime="{{ page.date }}">{% if lang == "es" %}{{ page.date | date(format = "%-d %b %Y", locale = "es_AR") }}{% else %}{{ page.date | date(format = "%b %-d, %Y") }}{% endif %}</time>{% if page.reading_time %} · {{ page.reading_time }} min{% endif %}</span>
   </a>
 {% endmacro card %}
+
+{#
+  "Ideas in this piece": the ideas from data/ideas.json that this page uses,
+  each linking to Explore with that idea selected.
+#}
+{% macro ideas_in(page, lang="en") %}
+  {%- set g = load_data(path = "data/ideas.json") -%}
+  {%- set mine = page.relative_path | replace(from = ".es.md", to = ".md") -%}
+  {%- set_global found = [] -%}
+  {%- for n in g.nodes -%}
+    {%- for u in n.pieces -%}
+      {%- if u.path == mine %}{% set_global found = found | concat(with = [n]) %}{% endif -%}
+    {%- endfor -%}
+  {%- endfor -%}
+  {%- if found | length > 0 %}
+  <nav class="ideas-in" aria-label="{% if lang == "es" %}Ideas en este texto{% else %}Ideas in this piece{% endif %}">
+    <span class="ideas-in-label">{% if lang == "es" %}Ideas en este texto{% else %}Ideas in this piece{% endif %}</span>
+    {%- for n in found %}
+    <a class="ideas-in-chip ideas-in-chip--{{ n.side }}" href="{% if lang == "es" %}/es{% endif %}/explore/#idea={{ n.id }}">{% if lang == "es" %}{{ n.es }}{% else %}{{ n.en }}{% endif %}</a>
+    {%- endfor %}
+  </nav>
+  {%- endif %}
+{% endmacro ideas_in %}

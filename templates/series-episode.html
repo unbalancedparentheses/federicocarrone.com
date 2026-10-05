@@ -111,6 +111,8 @@
           </ul>
           {% endif %}
 
+          {{ article::ideas_in(page = page, lang = lang) }}
+
           {% set share_url = page.permalink | urlencode_strict %}
           {% set share_text = page.title | urlencode_strict %}
           <nav class="share-bar" aria-label="Share this article">
