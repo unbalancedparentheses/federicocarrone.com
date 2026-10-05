@@ -6,6 +6,7 @@ description = "A practical guide to type systems, from everyday generics to depe
 [taxonomies]
 keywords=["programming languages", "type systems", "rust", "functional programming"]
 [extra]
+ideas_remove = ["crashes"]
 header_image = "/images/photos/eniac-front-panels.webp"
 header_image_caption = "ENIAC as installed at the Ballistic Research Laboratory, Aberdeen, Maryland. U.S. Army photo, public domain."
 header_image_note = "ENIAC was programmed with cables and switches, and nothing checked that a wire meant what its author intended. Type systems are the long project of making the machine check."

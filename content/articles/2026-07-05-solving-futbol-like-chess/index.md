@@ -6,6 +6,7 @@ description = "European futbol optimized what is measurable and converged on a m
 [taxonomies]
 keywords=["futbol", "optimization", "goodhart", "variance", "tactics", "systems"]
 [extra]
+ideas_add = ["legibility"]
 header_image = "/images/photos/muybridge-horse-in-motion.webp"
 header_image_caption = "<em>The Horse in Motion</em>, Eadweard Muybridge, 1878. Public domain, via Wikimedia Commons."
 header_image_note = "Muybridge’s cameras made the gallop measurable for the first time. Once something can be measured, people start optimizing it, which is the story this essay tells about European futbol."

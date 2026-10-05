@@ -7,7 +7,15 @@ Two ideas are linked when pieces use both; the more pieces, the stronger the
 link. Positions come from a small deterministic force layout, so the picture
 only changes when the writing does.
 
-Writes data/ideas.json for templates/ideas.html.
+Titles count five times and descriptions twice, since what a piece says about
+itself up front matters more than a passing line. When the automatic match is
+wrong, a piece can correct it in its frontmatter:
+
+  [extra]
+  ideas_add = ["ergodicity"]      # idea ids from IDEAS below
+  ideas_remove = ["crashes"]
+
+Writes data/ideas.json for templates/explore.html (and the homepage band).
 
 Usage:
   python3 scripts/generate_ideas.py          regenerate data/ideas.json
@@ -37,38 +45,42 @@ IDEAS = [
     ("criticality", "Criticality", "Criticidad", "markets", ["critical point", "criticality", "phase transition", "tipping point", "self-organized"]),
     ("feedback", "Feedback loops", "Retroalimentación", "markets", ["feedback loop", "feedback", "self-reinforcing", "self-exciting"]),
     ("reflexivity", "Reflexivity", "Reflexividad", "markets", ["reflexiv"]),
-    ("crashes", "Crashes", "Crashes", "markets", ["crash", "crashes"]),
+    ("crashes", "Crashes", "Crashes", "markets", ["market crash", "crash", "crashes", "drawdown"]),
     ("leverage", "Leverage", "Apalancamiento", "markets", ["leverage", "margin call", "forced selling"]),
     ("convexity", "Convexity", "Convexidad", "markets", ["convex", "convexity", "jensen", "kelly"]),
     ("compounding", "Compounding", "Interés compuesto", "markets", ["compound", "compounding", "geometric mean", "growth rate"]),
     ("risk-models", "Risk models", "Modelos de riesgo", "markets", ["value at risk", "var ", "risk model", "risk management"]),
+    ("companies", "Building companies", "Armar empresas", "markets", ["company", "companies", "founder", "startup", "entrepreneur", "lambdaclass"]),
     ("money", "Money", "Dinero", "markets", ["money", "currency", "inflation", "exchange rate", "stablecoin"]),
     ("fixed-points", "Fixed points", "Puntos fijos", "systems", ["fixed point", "fixed-point", "attractor"]),
     ("chaos", "Chaos", "Caos", "systems", ["chaos", "chaotic", "bifurcation", "logistic map"]),
     ("self-reference", "Self-reference", "Autorreferencia", "systems", ["self-reference", "self-referential", "gödel", "diagonal", "quine"]),
-    ("proof", "Proof", "Demostración", "systems", ["proof", "theorem", "lean "]),
-    ("verification", "Verification", "Verificación", "systems", ["verif", "formally verified", "formal method"]),
+    ("proof", "Proof", "Demostración", "systems", ["proof", "theorem", "lean ", "formally verified", "formal verification", "formal method"]),
     ("types", "Types", "Tipos", "systems", ["type system", "type checker", "types", "typed", "type theory"]),
-    ("capabilities", "Capabilities", "Capabilities", "systems", ["capabilit", "authority", "effects"]),
+    ("capabilities", "Capabilities", "Capabilities", "systems", ["capabilit", "effect system", "effect handler", "ambient authority"]),
     ("compilers", "Compilers", "Compiladores", "systems", ["compiler", "compile"]),
     ("cryptography", "Cryptography", "Criptografía", "systems", ["cryptograph", "zero-knowledge", "commitment", "hash"]),
     ("ethereum", "Ethereum", "Ethereum", "systems", ["ethereum", "blockchain", "rollup", "validator", "crypto"]),
-    ("ai", "AI", "IA", "systems", ["llm", "language model", "artificial intelligence", "ai ", "agents"]),
+    ("ai", "AI", "IA", "systems", ["llm", "language model", "artificial intelligence", "ai ", "ai agent", "chatgpt", "claude"]),
     ("computation", "Computation", "Computación", "systems", ["turing", "computation", "computable", "lambda calculus"]),
     ("trust", "Trust", "Confianza", "systems", ["trust", "trusted", "trustless"]),
     ("institutions", "Institutions", "Instituciones", "culture", ["institution", "governance", "rule of law"]),
-    ("coordination", "Coordination", "Coordinación", "culture", ["coordinat", "cooperation", "collective action"]),
+    ("coordination", "Coordination", "Coordinación", "culture", ["coordination", "cooperation", "collective action"]),
     ("legibility", "Legibility", "Legibilidad", "culture", ["legib", "goodhart", "seeing like a state"]),
     ("tacit-knowledge", "Tacit knowledge", "Conocimiento tácito", "culture", ["tacit", "craft", "judgment", "judgement"]),
     ("friction", "Friction", "Fricción", "culture", ["friction", "difficulty", "struggle"]),
-    ("time", "Long time", "El largo plazo", "culture", ["long run", "long term", "long-term", "decades", "centuries", "patience", "permanence"]),
-    ("self", "The self", "El yo", "culture", ["consciousness", "inner self", "identity", "selfhood", "the self"]),
-    ("culture", "Culture", "Cultura", "culture", ["culture", "cultural", "literature", "novel", "music"]),
-    ("meaning", "Meaning", "Sentido", "culture", ["meaning", "purpose", "nihilism", "telos"]),
-    ("life", "Life", "Vida", "culture", ["artificial life", "organism", "biolog", "evolution", "self-replicat", "living system"]),
+    ("time", "The long run", "El largo plazo", "culture", ["long run", "long term", "long-term", "patience", "permanence", "durable", "endure"]),
+    ("self", "The self", "El yo", "culture", ["consciousness", "inner self", "selfhood", "subjectiv", "interiority"]),
+    ("culture", "Culture", "Cultura", "culture", ["culture", "cultural", "literature", "art and"]),
+    ("meaning", "Meaning", "Sentido", "culture", ["nihilism", "telos", "meaningful", "a life worth", "sense of purpose"]),
+    ("life", "Living systems", "Sistemas vivos", "culture", ["artificial life", "organism", "biolog", "natural selection", "self-replicat", "living system", "abiogenesis"]),
 ]
 
 MIN_HITS = 4      # mentions needed for a piece to count as using an idea
+# Ideas whose phrases are everyday words need more mentions; rare, specific
+# ones need fewer.
+MIN_HITS_FOR = {"proof": 8, "crashes": 6, "chaos": 6, "money": 5, "trust": 5, "companies": 5,
+                "legibility": 3, "reflexivity": 3, "tacit-knowledge": 3}
 MIN_LINK = 3      # pieces two ideas must share to be drawn as linked
 W, H = 1000, 720  # layout box
 
@@ -82,7 +94,9 @@ def body(path):
     text = re.sub(r"\$\$.*?\$\$", " ", text, flags=re.S)   # display maths
     text = re.sub(r"\{[{%].*?[%}]\}", " ", text, flags=re.S)  # shortcodes
     text = re.sub(r"\]\([^)]*\)", "]", text)               # link targets
-    return fm, " " + text.lower() + " "
+    # What a piece says about itself up front counts more than a passing line.
+    head = (fm.get("title", "") + " ") * 5 + (fm.get("description", "") + " ") * 2
+    return fm, " " + (head + text).lower() + " "
 
 
 def pieces():
@@ -189,9 +203,17 @@ def build():
         if fm.get("draft") or fm.get("extra", {}).get("unlisted"):
             continue
         rel = str(path.relative_to(CONTENT))
+        # Manual corrections in [extra]: ideas_add / ideas_remove (idea ids).
+        extra = fm.get("extra", {})
+        manual = {i: 1000 for i in extra.get("ideas_add", [])}
+        manual.update({i: -100000 for i in extra.get("ideas_remove", [])})
+        unknown = set(manual) - {i[0] for i in IDEAS}
+        if unknown:
+            sys.exit(f"{rel}: unknown idea ids in ideas_add/ideas_remove: {sorted(unknown)}")
         for iid, _, _, _, phrases in IDEAS:
             hits = sum(len(re.findall(r"(?<![a-z])" + re.escape(p), text)) for p in phrases)
-            if hits >= MIN_HITS:
+            hits += manual.get(iid, 0)
+            if hits >= MIN_HITS_FOR.get(iid, MIN_HITS):
                 uses[iid].append({"path": rel, "has_es": path.with_name("index.es.md").exists(),
                                   "series": series, "hits": hits})
     nodes = []

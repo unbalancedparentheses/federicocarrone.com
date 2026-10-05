@@ -7,6 +7,7 @@ description = "We tested Spitznagel's tail hedging strategy and AQR's critique w
 [taxonomies]
 keywords=["options", "tail hedging", "Spitznagel", "AQR", "volatility", "SPY", "backtesting"]
 [extra]
+ideas_remove = ["meaning"]
 author = "Federico Carrone"
 pinned = false
 math = true

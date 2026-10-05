@@ -6,6 +6,7 @@ description = "Every previous coordination technology that dissolved a form of s
 [taxonomies]
 keywords=["consciousness", "coordination", "individuality", "technology", "acceleration"]
 [extra]
+ideas_add = ["self"]
 author = "Federico Carrone"
 pinned = true
 header_image = "/images/photos/pruitt-igoe-demolition.webp"

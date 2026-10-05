@@ -6,6 +6,7 @@ description = "On pain, building, capitalism, discipline, and realizing I had tr
 [taxonomies]
 keywords=["personal", "building", "love", "discipline", "capitalism"]
 [extra]
+ideas_add = ["meaning"]
 header_image = "/images/photos/adams-tetons-snake-river.webp"
 header_image_caption = "<em>The Tetons and the Snake River</em>, Grand Teton National Park, Wyoming, 1942. Photo: Ansel Adams, National Archives, public domain."
 header_image_note = "Adams brought years of technical discipline to this picture, and it is still a picture of a place he loved. The craft served the love."
