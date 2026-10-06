@@ -293,6 +293,12 @@ POSTERS = {
     "backlog/silo.jpg": "/c2OijvbFEXBW1onbzuvENr4CGQB.jpg",
     "backlog/a-knight-of-the-seven-kingdoms.jpg": "/k8yARbD9iYn2nRX2HvsopfKDN2r.jpg",
     "backlog/rome.jpg": "/xLy4fhXUPocgMyFNPFac3tY4jwY.jpg",
+    "backlog/pantheon.jpg": "https://media.themoviedb.org/t/p/w300_and_h450_bestv2/28xQt18ryWRcx9tBkK0MBsNNRw5.jpg",
+    "backlog/master-keaton.jpg": "https://media.themoviedb.org/t/p/w300_and_h450_bestv2/kO45TZbXD238gW6grBVa2kz2bBd.jpg",
+    "backlog/spice-and-wolf.jpg": "https://media.themoviedb.org/t/p/w300_and_h450_bestv2/fxzL2EWdiv19eZAoC8s7zuGCJG1.jpg",
+    "backlog/kingdom.jpg": "https://media.themoviedb.org/t/p/w300_and_h450_bestv2/dehuJJkKo50nYvCYppigrWejqLe.jpg",
+    "backlog/heroic-legend-of-arslan.jpg": "https://media.themoviedb.org/t/p/w300_and_h450_bestv2/p6F6pGoNNtIViDxHkU4wDeseiyJ.jpg",
+    "backlog/generation-kill.jpg": "https://media.themoviedb.org/t/p/w300_and_h450_bestv2/wiihoYOODwh82xVzPoiaztlg6c9.jpg",
     "backlog/deadwood.jpg": "https://media.themoviedb.org/t/p/w300_and_h450_bestv2/4Yp35DVbVOAWkfQUIQ7pbh3u0aN.jpg",
     "backlog/babylon-berlin.jpg": "https://image.tmdb.org/t/p/original/om7Ri353ddUsg0gDJsOZIQJBRwL.jpg",
 
