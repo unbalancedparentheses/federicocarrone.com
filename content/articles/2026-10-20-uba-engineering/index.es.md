@@ -6,14 +6,14 @@ description = "Una pequeña agrupación fundada por un puñado de estudiantes de
 [taxonomies]
 keywords = ["personal", "argentina", "education", "community", "building"]
 [extra]
-source_hash = "097a14d8b0247002"
+source_hash = "362db92330f1147e"
 author = "Federico Carrone"
 pinned = false
 math = false
-header_image = "/images/photos/uba-engineering-election.webp"
-header_image_caption = "Festejando la elección en la Facultad de Ingeniería de la Universidad de Buenos Aires, 20 de octubre de 2026."
-header_image_alt = "Cuatro personas posando abrazadas en un salón con paredes de madera, cortinas azules y alfombra roja, con otras personas conversando de fondo"
-header_image_position = "center 30%"
+header_image = "/images/photos/uba-engineering-council-session.webp"
+header_image_caption = "Sesión de elección en la Facultad de Ingeniería de la Universidad de Buenos Aires."
+header_image_alt = "Personas sentadas alrededor de la mesa del consejo y en filas de sillas en un salón con paredes de madera, cortinas azules y alfombra roja"
+header_image_position = "center 65%"
 machine_translated = true
 +++
 
@@ -23,7 +23,7 @@ Acabo de aterrizar en Buenos Aires. Ayer estaba en Cambridge en workshops de Eth
 
 Lo que empezó como una pequeña agrupación fundada por un puñado de estudiantes de ingeniería ganó la mayoría de los representantes elegidos por estudiantes, graduados y profesores en la Facultad de Ingeniería de la Universidad de Buenos Aires.
 
-Mi socio y amigo [Fran](https://x.com/fran_aligned) trabajó más de diez años para llegar a este momento. Mucha gente ayudó a que fuera posible, pero no estaríamos acá sin su cabeza estratégica, su persistencia y su capacidad de pensar con años de anticipación. Dedicó gran parte de su vida a mejorar la educación pública, mientras armaba en paralelo varios productos conmigo.
+Mi socio y amigo [Francisco Strambini](https://x.com/fran_aligned) trabajó más de diez años para llegar a este momento. Mucha gente ayudó a que fuera posible, pero no estaríamos acá sin su cabeza estratégica, su persistencia y su capacidad de pensar con años de anticipación. Dedicó gran parte de su vida a mejorar la educación pública, mientras armaba en paralelo varios productos conmigo.
 
 Para mí la conexión entre estos dos mundos es muy concreta: la mayor parte de nuestro trabajo en Ethereum es posible gracias a gente que estudió en la UBA. La universidad formó a los ingenieros e investigadores que hoy nos ayudan a construir infraestructura que se usa en todo el mundo.
 
@@ -36,6 +36,10 @@ Gracias a todos los que nos bancaron a mí y a mi equipo en el camino. Dieciocho
 Quiero que nuestras universidades públicas sean más ambiciosas, les den más oportunidades a los estudiantes y trabajen más cerca de las startups y del sector privado. Las universidades pueden aportar conocimiento, investigación y talento; las empresas pueden ayudar a convertir ese trabajo en productos y servicios que mejoren la vida de la gente.
 
 Esa es la educación pública que estamos tratando de construir. Gracias a todos por bancarnos a mí y a mi equipo en esta vida loca.
+
+![Cuatro personas posando abrazadas en un salón con paredes de madera, cortinas azules y alfombra roja.](/images/photos/uba-engineering-election.webp)
+
+*Festejando la elección en la Facultad de Ingeniería.*
 
 ![Una selfie de dos hombres sonrientes en un salón con paredes de madera y alfombra roja. Detrás, gente sentada alrededor de una mesa grande y en filas de sillas durante una sesión del consejo.](/images/photos/uba-engineering-council-selfie.webp)
 
