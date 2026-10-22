@@ -5,13 +5,13 @@
 {% block title -%}
   {%- set display_term = config.extra.keyword_display | get(key=term.name, default=term.name) -%}
   {%- if lang == "es" %}{% set display_term = config.extra.keyword_display_es | get(key=term.name, default=display_term) %}{% endif -%}
-  {{ display_term }} — {% if lang == "es" %}Temas{% else %}Topics{% endif %}
+  {% if lang == "es" %}Textos sobre{% else %}Essays on{% endif %} {{ display_term }} | Federico Carrone
 {%- endblock title %}
 
 {% block long_title -%}
   {%- set display_term = config.extra.keyword_display | get(key=term.name, default=term.name) -%}
   {%- if lang == "es" %}{% set display_term = config.extra.keyword_display_es | get(key=term.name, default=display_term) %}{% endif -%}
-  {{ display_term }} — {% if lang == "es" %}Temas{% else %}Topics{% endif %}
+  {% if lang == "es" %}Textos sobre{% else %}Essays on{% endif %} {{ display_term }} | Federico Carrone
 {%- endblock long_title %}
 
 {% block body %}

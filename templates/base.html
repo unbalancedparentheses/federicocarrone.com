@@ -47,7 +47,7 @@
   <link rel="alternate" type="application/rss+xml" title="RSS (español)" href="{{ get_url(path = "es/rss.xml", trailing_slash = false) }}" />
   <link rel="alternate" type="application/atom+xml" title="Atom (español)" href="{{ get_url(path = "es/atom.xml", trailing_slash = false) }}" />
   {%- else %}
-  <link rel="alternate" type="application/rss+xml" title="RSS Feed (Full Site)" href="{{ get_url(path = "rss.xml", trailing_slash = false) }}" />
+  <link rel="alternate" type="application/rss+xml" title="RSS Feed" href="{{ get_url(path = "rss.xml", trailing_slash = false) }}" />
   <link rel="alternate" type="application/atom+xml" title="Atom Feed" href="{{ get_url(path = "atom.xml", trailing_slash = false) }}" />
   {%- endif %}
   <link rel="alternate" type="text/plain" title="LLM Context" href="{{ get_url(path = "llms.txt", trailing_slash = false) }}" />
@@ -167,6 +167,10 @@
   <link rel="canonical" href="{{ page.permalink | safe }}" />
   {%- elif section.permalink %}
   <link rel="canonical" href="{{ section.permalink | safe }}" />
+  {%- elif term is defined %}
+  <link rel="canonical" href="{{ term.permalink | safe }}" />
+  {%- elif terms is defined %}
+  <link rel="canonical" href="{{ current_url | safe }}" />
   {%- else %}
   <link rel="canonical" href="https://federicocarrone.com/" />
   {%- endif %}

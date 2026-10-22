@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 {#-
-  Zola's default sitemap, minus two kinds of URL that tell search engines
-  not to index them: topic pages with a single piece (base.html marks them
-  noindex) and pages whose canonical points to another site.
+  Zola's default sitemap, minus the URLs search engines should not index:
+  topic pages with a single piece (base.html marks them noindex), pages
+  whose canonical points to another site, and the Data redirect.
 -#}
 {%- set_global skip = [] -%}
 {%- set kw = get_taxonomy(kind = "keywords") -%}
@@ -13,7 +13,11 @@
 {%- set articles = get_section(path = "articles/_index.md") -%}
 {%- for p in articles.pages -%}
   {%- if p.extra.canonical_url -%}{%- set_global skip = skip | concat(with = [p.permalink]) -%}{%- endif -%}
-{%- endfor %}
+{%- endfor -%}
+{#- The Data index only redirects to Explore. -#}
+{%- set data_en = get_section(path = "data/_index.md", metadata_only = true) -%}
+{%- set data_es = get_section(path = "data/_index.md", lang = "es", metadata_only = true) -%}
+{%- set_global skip = skip | concat(with = [data_en.permalink, data_es.permalink]) %}
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
     {%- for sitemap_entry in entries %}
     {%- if not skip is containing(sitemap_entry.permalink) %}

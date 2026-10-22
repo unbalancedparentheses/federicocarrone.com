@@ -255,7 +255,7 @@ def check_generate_collections():
             error("static/rss.xml: missing RSS root element")
         if "<channel>" not in rss_text:
             error("static/rss.xml: missing channel element")
-        for title in ["<title>Federico Carrone</title>", "<title>Reading</title>", "<title>Next 10 Years of Ethereum</title>"]:
+        for title in ["<title>Federico Carrone</title>", "<title>Next 10 Years of Ethereum</title>"]:
             if title not in rss_text:
                 error(f"static/rss.xml: missing expected content marker {title}")
 

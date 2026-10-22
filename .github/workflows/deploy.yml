@@ -54,6 +54,8 @@ jobs:
         uses: actions/upload-pages-artifact@v5
         with:
           path: ./public
+          # /.well-known/llms.txt lives in a dot-directory, which the action skips by default.
+          include-hidden-files: true
 
   deploy:
     environment:

@@ -445,7 +445,8 @@ def make_rss_item(title: str, link: str, description: str, guid: str = "", pub_d
     return "\n".join(parts)
 
 
-def generate_rss_xml(articles, series_list, talks, about, collections, updated_date: str):
+def generate_rss_xml(articles, series_list, talks, updated_date: str):
+    # The feed is the writing. Library recommendations live in collections.json and llms.txt.
     items = []
 
     for article in articles:
@@ -492,43 +493,6 @@ def generate_rss_xml(articles, series_list, talks, about, collections, updated_d
             ),
         })
 
-    items.append({
-        "sort_date": "",
-        "xml": make_rss_item(
-            about["title"],
-            about["url"],
-            about.get("description", ""),
-            guid=about["url"],
-        ),
-    })
-
-    for collection in collections:
-        items.append({
-            "sort_date": "",
-            "xml": make_rss_item(
-                collection["title"],
-                collection["url"],
-                collection.get("description", ""),
-                guid=collection["url"],
-            ),
-        })
-        for section in collection["sections"]:
-            for item in section.get("items", []):
-                item_link = collection_item_url(collection, section["title"], item["title"])
-                description = item.get("description", "")
-                if item.get("url"):
-                    description = f"{description} External URL: {item['url']}".strip()
-                items.append({
-                    "sort_date": item.get("date", ""),
-                    "xml": make_rss_item(
-                        f"{collection['title']}: {section['title']} - {item['title']}",
-                        item_link,
-                        description,
-                        guid=item_link,
-                        pub_date=item.get("date", ""),
-                    ),
-                })
-
     items.sort(key=lambda x: x["sort_date"], reverse=True)
 
     build_dt = datetime.combine(parse_content_date(updated_date).date(), datetime.min.time(), tzinfo=timezone.utc)
@@ -539,7 +503,7 @@ def generate_rss_xml(articles, series_list, talks, about, collections, updated_d
         '<channel>',
         '<title>Federico Carrone</title>',
         f'<link>{escape(BASE_URL)}/</link>',
-        '<description>Complete site feed for articles, series, talks, about, and curated lists.</description>',
+        '<description>Articles, series, and talks by Federico Carrone.</description>',
         '<language>en-us</language>',
         f'<lastBuildDate>{escape(format_datetime(build_dt))}</lastBuildDate>',
     ]
@@ -777,7 +741,7 @@ def main():
 
     llms_txt = generate_llms_index_txt(articles, series_list, talks, about, curated_collections, keywords, updated_date)
     llms_full = generate_llms_full_txt(articles, series_list, talks, about, curated_collections, updated_date)
-    rss_xml = generate_rss_xml(articles, series_list, talks, about, curated_collections, updated_date)
+    rss_xml = generate_rss_xml(articles, series_list, talks, updated_date)
     outputs = {
         STATIC / "collections.json": json.dumps(build_collections(updated_date), indent=2) + "\n",
         STATIC / "llms.txt": llms_txt,

@@ -68,7 +68,7 @@
       Keywords:&nbsp;
       {%- for keyword in page.taxonomies.keywords -%}
         {% set display_keyword = config.extra.keyword_display | get(key=keyword, default=keyword) %}
-        <a href="/keywords/{{ keyword | slugify }}">{{ display_keyword }}</a>
+        <a href="{% if page.lang == "es" %}/es{% endif %}/keywords/{{ keyword | slugify }}/">{{ display_keyword }}</a>
 
         {%- if not loop.last -%}, {% endif %}
       {%- endfor -%}
@@ -244,7 +244,7 @@
         <span property="keywords" content="{{ item.taxonomies.keywords | join(sep = ", ") }}">
           {%- for keyword in item.taxonomies.keywords -%}
             {%- set display_keyword = config.extra.keyword_display | get(key=keyword, default=keyword) -%}
-            <a href="/keywords/{{ keyword | slugify }}">{{ display_keyword }}</a>{% if not loop.last %} · {% endif %}
+            <a href="{% if lang == "es" %}/es{% endif %}/keywords/{{ keyword | slugify }}/">{{ display_keyword }}</a>{% if not loop.last %} · {% endif %}
           {%- endfor -%}
         </span>
         {%- endif %}
