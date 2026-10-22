@@ -90,6 +90,16 @@ Si la volatilidad es un costo, reducirla vale algo aunque no suba el retorno pro
 
 **Cortá las peores pérdidas.** Como el arrastre viene del tamaño de las oscilaciones, las pérdidas grandes hacen la mayor parte del daño. Pagar un costo chico y constante para sacártelas de encima puede subir la tasa compuesta aunque baje el promedio. Ese es el argumento a favor de la cobertura de colas, que probé con diecisiete años de datos de opciones en [el debate sobre la cobertura de colas](/es/series/leptokurtic/the-tail-hedge-debate-spitznagel-is-right/).
 
+## Qué dicen los datos
+
+La fórmula no es solo un modelo. Tomá las cuarenta monedas de [forex-centuries](/es/data/forex-centuries/), el dataset abierto de tipos de cambio que armé para [Leptokurtic](/es/series/leptokurtic/twenty-centuries-of-financial-data/), con datos anuales que llegan hasta 1791. Para cada una, medí la brecha entre el cambio anual promedio de su tipo de cambio contra el dólar y el cambio anual compuesto, y comparala con lo que predice $\sigma^2/2$.
+
+![Gráfico de dispersión en ejes logarítmicos de la brecha medida entre el cambio anual promedio y el compuesto contra la brecha que predice sigma al cuadrado sobre dos, para 40 monedas. Las monedas tranquilas como Singapur, los Países Bajos y Japón caen sobre la diagonal; las volátiles como México, Chile, Brasil y Argentina se salen, sobre todo por debajo.](/images/charts/one-path-currency-drag-es.png)
+
+*Cada punto es una moneda. Los puntos azules están a menos de 25% de la predicción, los rojos no.*
+
+Para las monedas tranquilas la coincidencia es casi exacta. Los Países Bajos muestran una brecha medida de 0,430% anual contra 0,429% predicho; Singapur, 0,082% contra 0,083%. Pasado un par de puntos por año, los puntos se salen de la línea. $\sigma^2/2$ es solo el término de segundo orden, y el siguiente, $+\mathbb{E}[R^3]/3$, se vuelve grande cuando los movimientos son grandes y asimétricos. Acá los movimientos grandes son devaluaciones, saltos en el precio del dólar, que tiran la brecha medida por debajo de la predicción. Para alguien que tiene pesos o reales, esos mismos saltos son pérdidas, y empujan el arrastre para el otro lado.
+
 ## Verificado en Lean
 
 La fórmula está demostrada, no solo derivada, en [lean-ergodicity](https://github.com/unbalancedparentheses/lean-ergodicity). Para cualquier distribución finita de retornos menores al 100%, la tasa de crecimiento compuesta es $\mu - \sigma^2/2 - \mu^2/2$ salvo un error que el teorema acota explícitamente. El $\mu^2/2$ extra es el precio de trabajar en tiempo discreto y desaparece en la versión en tiempo continuo.
@@ -104,7 +114,7 @@ theorem volatility_drag (s : Finset ι) (w R : ι → ℝ)
 
 ## Los límites
 
-La fórmula de $\sigma^2/2$ es una aproximación para retornos chicos y más o menos normales. Los retornos reales tienen colas pesadas, y los momentos superiores suman su propio arrastre: la asimetría negativa y una curtosis alta lo empeoran más de lo que sugiere $\sigma^2/2$. La cantidad exacta es siempre $\mathbb{E}[\ln(1+R)]$, y cuando una sola pérdida alcanza para fundirte, ninguna fórmula basada en la varianza lo captura. Del cero no se vuelve.
+La fórmula de $\sigma^2/2$ es una aproximación para retornos chicos y más o menos normales. Los retornos reales tienen colas pesadas, y los momentos superiores alejan el arrastre de $\sigma^2/2$ en las dos direcciones: las pérdidas grandes (asimetría negativa) lo empeoran, las ganancias grandes (asimetría positiva) lo achican, y una curtosis alta lo agranda. La cantidad exacta es siempre $\mathbb{E}[\ln(1+R)]$, y cuando una sola pérdida alcanza para fundirte, ninguna fórmula basada en la varianza lo captura. Del cero no se vuelve.
 
 ## Para seguir leyendo
 

@@ -88,6 +88,16 @@ If volatility is a cost, then reducing it is worth something even when it does n
 
 **Cut the worst losses.** Because the drag comes from the size of the swings, the large losses do most of the damage. Paying a small, steady cost to remove them can raise the compound rate even though it lowers the average. That is the case for tail hedging, which I tested with seventeen years of options data in [the tail hedge debate](/series/leptokurtic/the-tail-hedge-debate-spitznagel-is-right/).
 
+## What the data says
+
+The formula is not just a model. Take the forty currencies in [forex-centuries](/data/forex-centuries/), the open dataset of exchange rates I assembled for [Leptokurtic](/series/leptokurtic/twenty-centuries-of-financial-data/), with yearly data going back as far as 1791. For each one, measure the gap between the average yearly change in its exchange rate against the dollar and the compound yearly change, and compare it with what $\sigma^2/2$ predicts.
+
+![Scatter plot on log axes of the measured gap between average and compound yearly change against the gap predicted by sigma squared over two, for 40 currencies. Calm currencies such as Singapore, the Netherlands and Japan sit on the diagonal; volatile ones such as Mexico, Chile, Brazil and Argentina leave it, mostly below.](/images/charts/one-path-currency-drag.png)
+
+*Each point is one currency. Blue points are within 25% of the prediction, red points are not.*
+
+For calm currencies the match is almost exact. The Netherlands shows a measured gap of 0.430% a year against a predicted 0.429%; Singapore, 0.082% against 0.083%. Past a few percent a year the points leave the line. $\sigma^2/2$ is only the second-order term, and the next one, $+\mathbb{E}[R^3]/3$, gets large when the moves are big and lopsided. Here the big moves are devaluations, jumps in the price of a dollar, which pull the measured gap below the prediction. For someone holding the peso or the real, the same jumps are losses, and they push the drag the other way.
+
 ## Checked in Lean
 
 The formula is proved, not just derived, in [lean-ergodicity](https://github.com/unbalancedparentheses/lean-ergodicity). For any finite distribution of returns smaller than 100%, the compound growth rate equals $\mu - \sigma^2/2 - \mu^2/2$ up to an error the theorem bounds explicitly. The extra $\mu^2/2$ is the price of working in discrete time; it vanishes in the continuous-time version.
@@ -102,7 +112,7 @@ theorem volatility_drag (s : Finset ι) (w R : ι → ℝ)
 
 ## The limits
 
-The $\sigma^2/2$ formula is an approximation for small, roughly normal returns. Real returns have fat tails, and the higher moments add drag of their own: negative skew and large kurtosis make it worse than $\sigma^2/2$ suggests. The exact quantity is always $\mathbb{E}[\ln(1+R)]$, and when one loss is large enough to wipe you out, no formula based on variance captures it. Zero is a point you do not come back from.
+The $\sigma^2/2$ formula is an approximation for small, roughly normal returns. Real returns have fat tails, and the higher moments move the drag away from $\sigma^2/2$ in both directions: big losses (negative skew) make it worse, big gains (positive skew) make it smaller, and large kurtosis adds to it. The exact quantity is always $\mathbb{E}[\ln(1+R)]$, and when one loss is large enough to wipe you out, no formula based on variance captures it. Zero is a point you do not come back from.
 
 ## Further reading
 
