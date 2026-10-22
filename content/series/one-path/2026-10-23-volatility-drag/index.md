@@ -25,12 +25,12 @@ This is the short version of an argument I make at length in [Finance Is Geometr
 
 ## A year that averages zero and loses money
 
-Start with \$100. It goes up 50%, then down 50%.
+Start with 100 dollars. It goes up 50%, then down 50%.
 
-- After the gain: $\$100 \times 1.5 = \$150$
-- After the loss: $\$150 \times 0.5 = \$75$
+- After the gain: $\\$100 \times 1.5 = \\$150$
+- After the loss: $\\$150 \times 0.5 = \\$75$
 
-The average of the two returns is zero, and you lost a quarter of your money. The loss was applied to \$150, the gain to \$100, so the loss took away more than the gain added. Nothing exotic happened. This is what compounding does to anything that swings.
+The average of the two returns is zero, and you lost a quarter of your money. The loss was applied to 150 dollars, the gain to 100 dollars, so the loss took away more than the gain added. Nothing exotic happened. This is what compounding does to anything that swings.
 
 The same asymmetry shows up in the gain you need to recover from a loss:
 
@@ -56,7 +56,7 @@ $$G = \mathbb{E}[\ln(1+R)] \approx \mu - \frac{\sigma^2}{2}$$
 
 where $\sigma^2$ is the variance of returns. In continuous-time finance the same term appears exactly: under geometric Brownian motion, log wealth drifts at $\mu - \sigma^2/2$, not at $\mu$.
 
-Some numbers. A portfolio averaging 10% a year with 20% volatility compounds at roughly 8%. Two funds that both average 10% a year, one with 10% volatility and one with 30%, compound at roughly 9.5% and 5.5%. Over thirty years that is the difference between turning \$10,000 into about \$150,000 and into about \$50,000. The average return is the same, and the ending wealth differs by a factor of three.
+Some numbers. A portfolio averaging 10% a year with 20% volatility compounds at roughly 8%. Two funds that both average 10% a year, one with 10% volatility and one with 30%, compound at roughly 9.5% and 5.5%. Over thirty years that is the difference between turning 10,000 dollars into about 150,000 dollars and into about 50,000 dollars. The average return is the same, and the ending wealth differs by a factor of three.
 
 ## Why it happens
 

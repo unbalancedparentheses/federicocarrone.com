@@ -27,12 +27,12 @@ Esta es la versión corta de un argumento que desarrollo en detalle en [Las fina
 
 ## Un año que promedia cero y pierde plata
 
-Arrancá con \$100. Sube 50% y después baja 50%.
+Arrancá con 100 dólares. Sube 50% y después baja 50%.
 
-- Después de la suba: $\$100 \times 1{,}5 = \$150$
-- Después de la baja: $\$150 \times 0{,}5 = \$75$
+- Después de la suba: $\\$100 \times 1{,}5 = \\$150$
+- Después de la baja: $\\$150 \times 0{,}5 = \\$75$
 
-El promedio de los dos retornos es cero, y perdiste un cuarto de tu plata. La baja se aplicó sobre \$150 y la suba sobre \$100, así que la baja se llevó más de lo que la suba había puesto. No pasó nada raro. Es lo que la composición le hace a cualquier cosa que oscila.
+El promedio de los dos retornos es cero, y perdiste un cuarto de tu plata. La baja se aplicó sobre 150 dólares y la suba sobre 100 dólares, así que la baja se llevó más de lo que la suba había puesto. No pasó nada raro. Es lo que la composición le hace a cualquier cosa que oscila.
 
 La misma asimetría aparece en la ganancia que necesitás para recuperarte de una pérdida:
 
@@ -58,7 +58,7 @@ $$G = \mathbb{E}[\ln(1+R)] \approx \mu - \frac{\sigma^2}{2}$$
 
 donde $\sigma^2$ es la varianza de los retornos. En las finanzas en tiempo continuo el mismo término aparece de forma exacta: bajo un movimiento browniano geométrico, el logaritmo de la riqueza deriva a $\mu - \sigma^2/2$, no a $\mu$.
 
-Algunos números. Un portafolio que promedia 10% anual con 20% de volatilidad se compone a más o menos 8%. Dos fondos que promedian 10% anual, uno con 10% de volatilidad y otro con 30%, se componen a más o menos 9,5% y 5,5%. En treinta años es la diferencia entre convertir \$10.000 en unos \$150.000 o en unos \$50.000. El retorno promedio es el mismo, y la riqueza final difiere por un factor de tres.
+Algunos números. Un portafolio que promedia 10% anual con 20% de volatilidad se compone a más o menos 8%. Dos fondos que promedian 10% anual, uno con 10% de volatilidad y otro con 30%, se componen a más o menos 9,5% y 5,5%. En treinta años es la diferencia entre convertir 10.000 dólares en unos 150.000 dólares o en unos 50.000 dólares. El retorno promedio es el mismo, y la riqueza final difiere por un factor de tres.
 
 ## Por qué pasa
 

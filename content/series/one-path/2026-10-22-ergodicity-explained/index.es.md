@@ -31,13 +31,13 @@ Tomá una moneda. Si sale cara, tu riqueza se multiplica por 1,5. Si sale ceca, 
 
 La respuesta de manual dice que sí. El resultado esperado de una tirada es $0{,}5 \times 1{,}5 + 0{,}5 \times 0{,}6 = 1{,}05$, una ganancia del 5%. Dale la moneda a diez mil personas, que cada una tire una vez, y el grupo en su conjunto queda 5% más rico.
 
-Ahora jugala vos, cien veces seguidas, arrancando con \$100. Cara y ceca salen unas cincuenta veces cada una. Cincuenta ganancias del 50% y cincuenta pérdidas del 40% te dejan con
+Ahora jugala vos, cien veces seguidas, arrancando con 100 dólares. Cara y ceca salen unas cincuenta veces cada una. Cincuenta ganancias del 50% y cincuenta pérdidas del 40% te dejan con
 
-$$\$100 \times 1{,}5^{50} \times 0{,}6^{50} = \$100 \times 0{,}9^{50} \approx \$0{,}51$$
+$$\\$100 \times 1{,}5^{50} \times 0{,}6^{50} = \\$100 \times 0{,}9^{50} \approx \\$0{,}51$$
 
 Eso es cincuenta y un centavos. En cada ronda tu riqueza se achica por un factor de $\sqrt{1{,}5 \times 0{,}6} = \sqrt{0{,}9} \approx 0{,}95$, una pérdida de alrededor del 5% cada vez.
 
-Los dos números están bien. La riqueza esperada después de cien tiradas es de unos \$13.150, porque $1{,}05^{100} \approx 131$. El jugador mediano termina con unos cincuenta centavos, y solo alrededor del 14% de los jugadores termina por encima de donde empezó. El valor esperado lo sostienen trayectorias con unas 71 caras de cada 100, tan raras que entre diez mil jugadores lo más probable es que no veas ni una. El promedio es real como cuenta, y nadie lo vive.
+Los dos números están bien. La riqueza esperada después de cien tiradas es de unos 13.150 dólares, porque $1{,}05^{100} \approx 131$. El jugador mediano termina con unos cincuenta centavos, y solo alrededor del 14% de los jugadores termina por encima de donde empezó. El valor esperado lo sostienen trayectorias con unas 71 caras de cada 100, tan raras que entre diez mil jugadores lo más probable es que no veas ni una. El promedio es real como cuenta, y nadie lo vive.
 
 El primer número es el **promedio de ensamble**: entre personas, en un momento. El segundo es el **promedio temporal**: una persona, a lo largo de muchas rondas. Cuando coinciden, el proceso es ergódico y podés usar cualquiera de los dos. Acá apuntan en direcciones opuestas.
 
@@ -45,7 +45,7 @@ El primer número es el **promedio de ensamble**: entre personas, en un momento.
 
 La moneda multiplica. Una ganancia del 50% seguida de una pérdida del 40% no te deja 10% arriba, te deja en $1{,}5 \times 0{,}6 = 0{,}9$, 10% abajo. Las pérdidas golpean lo que construiste, y las ganancias tienen que reconstruir desde lo que quedó.
 
-Cambiá la moneda para que sume. Cara ganás \$50, ceca perdés \$40, sin importar cuánto tengas. Ahora el promedio entre personas y la trayectoria de una persona coinciden: los dos ganan unos \$5 por ronda. Las apuestas aditivas son ergódicas. El problema empieza cuando los resultados se componen, que es lo que pasa con los ahorros, los portafolios, las empresas y casi todo lo que crece.
+Cambiá la moneda para que sume. Cara ganás 50 dólares, ceca perdés 40 dólares, sin importar cuánto tengas. Ahora el promedio entre personas y la trayectoria de una persona coinciden: los dos ganan unos 5 dólares por ronda. Las apuestas aditivas son ergódicas. El problema empieza cuando los resultados se componen, que es lo que pasa con los ahorros, los portafolios, las empresas y casi todo lo que crece.
 
 Para un proceso multiplicativo, el número que gobierna a una persona a lo largo del tiempo es el promedio del logaritmo del factor de crecimiento:
 
@@ -75,7 +75,7 @@ Volvé a la moneda. En vez de apostar todo en cada ronda, apostá una fracción 
 
 $$g(f) = 0{,}5 \ln(1 + 0{,}5f) + 0{,}5 \ln(1 - 0{,}4f)$$
 
-que tiene su máximo en $f = 0{,}25$, con $g \approx +0{,}62\%$ por ronda. Apostar todo pierde alrededor del 5% por ronda para casi todos. Apostar un cuarto gana alrededor del 0,6% por ronda para casi todos, y después de cien rondas el jugador mediano tiene unos \$186 en vez de cincuenta centavos. La moneda no cambió en nada, solo cuánto de tu riqueza ponés en juego.
+que tiene su máximo en $f = 0{,}25$, con $g \approx +0{,}62\\%$ por ronda. Apostar todo pierde alrededor del 5% por ronda para casi todos. Apostar un cuarto gana alrededor del 0,6% por ronda para casi todos, y después de cien rondas el jugador mediano tiene unos 186 dólares en vez de cincuenta centavos. La moneda no cambió en nada, solo cuánto de tu riqueza ponés en juego.
 
 De ahí salen tres consecuencias prácticas.
 

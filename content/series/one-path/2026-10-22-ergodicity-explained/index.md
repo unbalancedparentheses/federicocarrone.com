@@ -29,13 +29,13 @@ Take a coin. Heads, your wealth is multiplied by 1.5. Tails, it is multiplied by
 
 The textbook answer says yes. The expected outcome of one toss is $0.5 \times 1.5 + 0.5 \times 0.6 = 1.05$, a 5% gain. Give the coin to ten thousand people, let each toss once, and the group as a whole is 5% richer.
 
-Now play it yourself, a hundred times in a row, starting with \$100. Heads and tails each come up about fifty times. Fifty gains of 50% and fifty losses of 40% leave you with
+Now play it yourself, a hundred times in a row, starting with 100 dollars. Heads and tails each come up about fifty times. Fifty gains of 50% and fifty losses of 40% leave you with
 
-$$\$100 \times 1.5^{50} \times 0.6^{50} = \$100 \times 0.9^{50} \approx \$0.51$$
+$$\\$100 \times 1.5^{50} \times 0.6^{50} = \\$100 \times 0.9^{50} \approx \\$0.51$$
 
 That is fifty-one cents. Per round, your wealth shrinks by a factor of $\sqrt{1.5 \times 0.6} = \sqrt{0.9} \approx 0.95$, a loss of about 5% each time.
 
-Both numbers are right. The expected wealth after a hundred tosses is about \$13,150, because $1.05^{100} \approx 131$. The median player ends with about fifty cents, and only about 14% of players finish above where they started. The expected value is carried by paths with around 71 heads out of 100, which are so rare that among ten thousand players you would most likely not see a single one. The average is real as arithmetic, and nobody lives it.
+Both numbers are right. The expected wealth after a hundred tosses is about 13,150 dollars, because $1.05^{100} \approx 131$. The median player ends with about fifty cents, and only about 14% of players finish above where they started. The expected value is carried by paths with around 71 heads out of 100, which are so rare that among ten thousand players you would most likely not see a single one. The average is real as arithmetic, and nobody lives it.
 
 The first number is the **ensemble average**: across people, at one moment. The second is the **time average**: one person, across many rounds. When the two agree, the process is ergodic and you can use either. Here they point in opposite directions.
 
@@ -43,7 +43,7 @@ The first number is the **ensemble average**: across people, at one moment. The 
 
 The coin multiplies. A 50% gain followed by a 40% loss does not leave you 10% up, it leaves you at $1.5 \times 0.6 = 0.9$, down 10%. Losses hit whatever you have built, and gains have to rebuild from what is left.
 
-Change the coin so it adds instead. Heads you win \$50, tails you lose \$40, no matter how much you have. Now the average across people and the path of one person agree: both gain about \$5 a round. Additive bets are ergodic. The trouble starts when outcomes compound, which is the case for savings, portfolios, companies, and most things that grow.
+Change the coin so it adds instead. Heads you win 50 dollars, tails you lose 40 dollars, no matter how much you have. Now the average across people and the path of one person agree: both gain about 5 dollars a round. Additive bets are ergodic. The trouble starts when outcomes compound, which is the case for savings, portfolios, companies, and most things that grow.
 
 For a multiplicative process, the number that governs one person through time is the average of the logarithm of the growth factor:
 
@@ -73,7 +73,7 @@ Go back to the coin. Instead of betting everything each round, bet a fraction $f
 
 $$g(f) = 0.5 \ln(1 + 0.5f) + 0.5 \ln(1 - 0.4f)$$
 
-which peaks at $f = 0.25$, with $g \approx +0.62\%$ per round. Betting everything loses about 5% a round for almost everyone. Betting a quarter makes about 0.6% a round for almost everyone, and after a hundred rounds the median player has about \$186 instead of fifty cents. Nothing about the coin changed, only how much of your wealth you put on it.
+which peaks at $f = 0.25$, with $g \approx +0.62\\%$ per round. Betting everything loses about 5% a round for almost everyone. Betting a quarter makes about 0.6% a round for almost everyone, and after a hundred rounds the median player has about 186 dollars instead of fifty cents. Nothing about the coin changed, only how much of your wealth you put on it.
 
 Three practical consequences follow.
 
