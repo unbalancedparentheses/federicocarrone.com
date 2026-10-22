@@ -10,11 +10,10 @@ insert_anchor_links = "left"
 description = "Una serie en siete partes sobre reglas repetidas, puntos fijos, atractores, caos, fractales, leyes de potencia, no ergodicidad, teoría de números, autorreferencia, la vida y los mercados."
 [extra]
 source_hash = "4398ec9d1d414c7d"
-header_image = "/images/photos/bentley-snowflakes.webp"
-header_image_caption = "Copos de nieve fotografiados por Wilson Bentley, Jericho, Vermont, 1902. NOAA Historic NWS Collection, dominio público."
-header_image_note = "Cada copo de nieve es una sola regla aplicada una y otra vez mientras cae, y no salen dos iguales."
-header_image_alt = "Una grilla de fotomicrografías de copos de nieve individuales de seis puntas sobre fondo negro"
-header_image_uncropped = true
+header_image = "/images/photos/romanesco-broccoli.webp"
+header_image_caption = "Una cabeza de brócoli romanesco. Foto: Ivar Leidus, CC BY-SA 4.0, vía Wikimedia Commons."
+header_image_note = "Cada florete es una copia más chica de la cabeza entera, y cada uno de sus floretes otra copia más chica. La planta es una sola regla de crecimiento aplicada a su propio resultado, que es la escalera que sube esta serie."
+header_image_alt = "Una cabeza de brócoli romanesco verde lima hecha de conos en espiral, cada uno formado por conos en espiral más chicos"
 complete = true
 math = true
 machine_translated = true

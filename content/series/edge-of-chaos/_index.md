@@ -9,11 +9,10 @@ insert_anchor_links = "left"
 description = "Complex systems made of many copying, interacting parts can sit near a critical edge, the narrow band between order and chaos. There, small shocks cascade, large events need no large cause, and the calm itself can be a warning. This series builds that idea step by step from simple models, then turns it on markets, flows, and risk management."
 [extra]
 meta_description = "Self-organized criticality, cascades and crashes, built from simple models and applied to markets: why large events need no large cause."
-header_image = "/images/photos/haeckel-diatomea.webp"
-header_image_caption = "Diatomea, plate 4 of Ernst Haeckel’s <em>Kunstformen der Natur</em>, 1904. Public domain, via Wikimedia Commons."
-header_image_note = "Haeckel drew thousands of forms that come out of a few simple rules of growth. This series is about systems of many simple parts that organise themselves."
-header_image_alt = "A plate of intricate circular and elongated diatom shells arranged symmetrically"
-header_image_uncropped = true
+header_image = "/images/photos/kilauea-lava-fountain-1983.webp"
+header_image_caption = "A lava fountain about ten metres high in the first months of the Puʻu ʻŌʻō eruption of Kīlauea, Hawaii, 1983. Photo: J. D. Griggs, U.S. Geological Survey, public domain, via Wikimedia Commons."
+header_image_note = "A volcano loads slowly and releases in eruptions of every size, and nothing outside has to change for the next one to come. That is the behaviour of a system sitting at its critical edge."
+header_image_alt = "An arch of glowing red lava spraying from the ground across a field of dark cooled lava under a pale sky"
 complete = false
 +++
 

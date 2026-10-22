@@ -11,10 +11,10 @@ description = "Una demostración es un programa y un teorema es un tipo. Esta se
 meta_description = "Una prueba es un programa y un teorema es un tipo. La serie va de Curry-Howard a un prover en Python, un mini-Lean en Julia y pruebas en Lean 4."
 source_hash = "0c88700a922a3ad0"
 complete = true
-header_image = "/images/photos/colossus-bletchley.webp"
-header_image_caption = "Una computadora para descifrar códigos Colossus Mark 2 en Bletchley Park, operada por dos integrantes del Women’s Royal Naval Service, 1944 o 1945. Foto: fotógrafo desconocido, The National Archives (Reino Unido), dominio público, vía Wikimedia Commons."
-header_image_note = "Colossus ponía a prueba hipótesis lógicas sobre la configuración de los cifrados alemanes de forma mecánica y a gran velocidad. Es un caso temprano de la idea detrás de esta serie: un razonamiento escrito con la precisión suficiente para que una máquina lo verifique."
-header_image_alt = "Dos mujeres operando una gran máquina electrónica de tiempos de guerra, con racks de válvulas, paneles de llaves y una cinta de papel que corre sobre poleas"
+header_image = "/images/photos/bombe-rebuild-bletchley.webp"
+header_image_caption = "La Bombe de Turing y Welchman reconstruida en Bletchley Park, Inglaterra. Foto: Mike Peel, CC BY-SA 4.0, vía Wikimedia Commons."
+header_image_note = "La Bombe recorría configuraciones de Enigma y descartaba cada una que contradijera un fragmento de texto supuesto. Es un caso temprano de la idea detrás de esta serie: un razonamiento escrito con la precisión suficiente para que una máquina lo verifique."
+header_image_alt = "La parte trasera abierta de una gran máquina electromecánica: filas de tambores de rotores metálicos a la izquierda y bastidores de relés con cableado rojo a la derecha"
 machine_translated = true
 +++
 

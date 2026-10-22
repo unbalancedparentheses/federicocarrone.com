@@ -10,11 +10,10 @@ description = "Los sistemas complejos hechos de muchas partes que se copian e in
 [extra]
 meta_description = "Criticidad autoorganizada, cascadas y crashes, armados desde modelos simples y aplicados a mercados: por qué un gran evento no necesita una gran causa."
 source_hash = "ce683b72c195b99a"
-header_image = "/images/photos/haeckel-diatomea.webp"
-header_image_caption = "Diatomea, lámina 4 de <em>Kunstformen der Natur</em> de Ernst Haeckel, 1904. Dominio público, vía Wikimedia Commons."
-header_image_note = "Haeckel dibujó miles de formas que salen de unas pocas reglas simples de crecimiento. Esta serie trata sobre sistemas de muchas partes simples que se organizan solos."
-header_image_alt = "Una lámina de intrincados caparazones de diatomeas, circulares y alargados, dispuestos de forma simétrica"
-header_image_uncropped = true
+header_image = "/images/photos/kilauea-lava-fountain-1983.webp"
+header_image_caption = "Una fuente de lava de unos diez metros de alto en los primeros meses de la erupción del Puʻu ʻŌʻō del Kīlauea, Hawái, 1983. Foto: J. D. Griggs, Servicio Geológico de los Estados Unidos, dominio público, vía Wikimedia Commons."
+header_image_note = "Un volcán se carga despacio y se descarga en erupciones de todos los tamaños, y no hace falta que cambie nada afuera para que llegue la próxima. Ese es el comportamiento de un sistema parado en su borde crítico."
+header_image_alt = "Un arco de lava roja incandescente que brota del suelo sobre un campo de lava oscura ya enfriada, bajo un cielo pálido"
 complete = false
 machine_translated = true
 +++

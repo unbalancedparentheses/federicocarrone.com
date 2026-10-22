@@ -14,10 +14,11 @@ complete = false
 core_problem = "Los lenguajes de sistemas pueden garantizar seguridad y aun así ocultar demasiado de lo que el código realmente hace. La asignación de memoria (allocation), la autoridad, la limpieza (cleanup) y las fronteras de confianza (trust boundaries) suelen quedar desparramadas entre detalles de implementación, convenciones y herramientas."
 existing_failures = "Los lenguajes mainstream suelen resolver esto agregando más maquinaria o apoyándose en las normas del ecosistema. Eso ayuda en algunas dimensiones y perjudica en otras: más comportamiento oculto, más interacción entre features y menos estructura legible para el compilador."
 our_approach = "Concrete toma el camino opuesto: un lenguaje más chico con capabilities explícitas, ownership lineal, limpieza visible y un compilador diseñado para exponer hechos semánticos de forma lo bastante directa como para servir a la auditoría, a la prueba y a la mejora automatizada."
-header_image = "/images/photos/hoover-dam-concrete-pour.webp"
-header_image_caption = "Colado de hormigón en un bloque de la sección central de la represa Hoover, Black Canyon, Nevada-Arizona, julio de 1933. Foto: fotógrafo desconocido del U.S. Bureau of Reclamation, dominio público, vía Wikimedia Commons (National Archives 293921)."
-header_image_note = "La represa Hoover se coló de a un bloque acotado por vez, cada encofrado dimensionado para que los ingenieros pudieran saber cómo iba a fraguar y a soportar carga cada sección. Concrete, el lenguaje, encara el código de la misma manera: unidades chicas y explícitas cuyo comportamiento el compilador puede enunciar."
-header_image_alt = "Obreros con casco esparcen hormigón fresco dentro de un encofrado de madera mientras un balde de ocho yardas cúbicas cuelga de un cablecarril arriba, con la pared de roca del cañón detrás"
+header_image = "/images/photos/pantheon-oculus.webp"
+header_image_caption = "La cúpula con casetones y el óculo del Panteón de Roma, terminado hacia el año 125. Foto: T. Le Berre, CC BY-SA 4.0, vía Wikimedia Commons."
+header_image_note = "Los constructores romanos trabajaron dentro de los límites del hormigón sin armar: afinaron la cúpula a medida que sube y la alivianaron con casetones. Diecinueve siglos después sigue siendo la cúpula de hormigón sin armar más grande, porque sus restricciones se diseñaron desde el principio."
+header_image_alt = "Vista hacia arriba de una cúpula de hormigón gris con casetones y una abertura circular de cielo brillante en el centro"
+header_image_position = "center 40%"
 machine_translated = true
 +++
 

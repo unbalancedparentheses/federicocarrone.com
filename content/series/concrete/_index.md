@@ -13,10 +13,11 @@ complete = false
 core_problem = "Systems languages can enforce safety while still hiding too much of what code actually does. Allocation, authority, cleanup, and trust boundaries often remain scattered across implementation details, conventions, and tooling."
 existing_failures = "Mainstream languages usually solve this by adding more machinery or by relying on ecosystem norms. That helps in some dimensions and hurts in others: more hidden behavior, more feature interaction, and less compiler-legible structure."
 our_approach = "Concrete takes the opposite path: a smaller language with explicit capabilities, linear ownership, visible cleanup, and a compiler designed to expose semantic facts directly enough for auditing, proof, and automated improvement."
-header_image = "/images/photos/hoover-dam-concrete-pour.webp"
-header_image_caption = "Placing concrete in a block at the mid-section of Hoover Dam, Black Canyon, Nevada-Arizona, July 1933. Photo: unknown U.S. Bureau of Reclamation photographer, public domain, via Wikimedia Commons (National Archives 293921)."
-header_image_note = "Hoover Dam was poured one bounded block at a time, each form sized so the engineers could know how every section would cure and carry load. Concrete the language takes the same approach to code: small, explicit units whose behavior the compiler can state."
-header_image_alt = "Workers in hard hats spread wet concrete inside a timber form while an eight-cubic-yard bucket hangs from a cableway above, with the canyon rock wall behind them"
+header_image = "/images/photos/pantheon-oculus.webp"
+header_image_caption = "The coffered dome and oculus of the Pantheon, Rome, completed around 125 AD. Photo: T. Le Berre, CC BY-SA 4.0, via Wikimedia Commons."
+header_image_note = "Roman builders worked within the limits of unreinforced concrete, thinning the dome as it rises and lightening it with coffers. Nineteen centuries later it is still the largest unreinforced concrete dome, because its constraints were designed in."
+header_image_alt = "Looking straight up into a grey coffered concrete dome with a bright circular opening of sky at its centre"
+header_image_position = "center 40%"
 +++
 
 Mainstream systems languages have grown enormous, but the compiler still mostly says one of two things: it compiles, or it does not. Allocation paths, authority, cleanup, lifetimes, trust boundaries: most of what the program actually does sits just outside what the compiler is allowed to tell you.
