@@ -187,7 +187,7 @@
       <ul class="tile-grid">
         {% for sub_path in all_series.subsections %}
           {% set other = get_section(path = sub_path) %}
-          {% if other.title != section.title %}
+          {% if other.title != section.title and other.pages | length > 0 %}
           {{ series::tile(section = other, lang = lang) }}
           {% endif %}
         {% endfor %}

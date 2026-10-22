@@ -160,6 +160,9 @@ def get_series():
                     "body": ep_body,
                     "keywords": ep_meta.get("taxonomies", {}).get("keywords", []),
                 })
+        # A series whose episodes are all still drafts is not published yet.
+        if not episodes:
+            continue
         episodes.sort(key=lambda x: x["date"], reverse=True)
         series_list.append({
             "title": meta["title"],

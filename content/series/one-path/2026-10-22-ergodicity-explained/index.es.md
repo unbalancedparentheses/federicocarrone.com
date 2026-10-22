@@ -7,7 +7,7 @@ draft = true
 [taxonomies]
 keywords = ["ergodicity", "ergodicity economics", "Kelly criterion", "fat tails"]
 [extra]
-source_hash = "86622b16ab6ebf32"
+source_hash = "aebf98ac0fef1981"
 machine_translated = true
 meta_description = "La ergodicidad explicada con una moneda: el jugador promedio se hace rico y casi todos se funden. Promedios temporales, de ensamble y qué hacer."
 author = "Federico Carrone"
@@ -82,9 +82,24 @@ De ahí salen tres consecuencias prácticas.
 
 **La ruina es distinta de una pérdida.** El cero es una barrera absorbente: una vez que lo tocás, no podés volver a componer. Un promedio que incluye trayectorias en las que te fundiste está promediando resultados desde los que nunca vas a poder seguir. La versión de Taleb es que nunca cruces un río que tiene en promedio un metro veinte de profundidad.
 
-**La varianza es un costo.** En una sola trayectoria, la volatilidad baja la tasa de crecimiento aunque el retorno promedio se mantenga igual. Para retornos chicos, el arrastre es más o menos la mitad de la varianza por período. Escribí [un texto corto aparte sobre el arrastre de la volatilidad](/es/articles/volatility-drag/).
+**La varianza es un costo.** En una sola trayectoria, la volatilidad baja la tasa de crecimiento aunque el retorno promedio se mantenga igual. Para retornos chicos, el arrastre es más o menos la mitad de la varianza por período. Escribí [un texto corto aparte sobre el arrastre de la volatilidad](/es/series/one-path/volatility-drag/).
 
 **Pagar por protección puede subir el crecimiento.** Un seguro tiene valor esperado negativo entre los asegurados y aun así puede subir el crecimiento promedio en el tiempo de quien lo compra, si corta las pérdidas que más dañan la composición. Ese es el argumento detrás de la cobertura de colas, que probé con diecisiete años de datos de opciones en [el debate sobre la cobertura de colas](/es/series/leptokurtic/the-tail-hedge-debate-spitznagel-is-right/).
+
+## Verificado en Lean
+
+La afirmación central está demostrada en [lean-ergodicity](https://github.com/unbalancedparentheses/lean-ergodicity), a partir de la ley fuerte de los grandes números. Si cada ronda multiplica la riqueza por un factor independiente $G$ y $\mathbb{E}[\ln G] < 0$, la riqueza tiende a cero en casi todas las trayectorias. Las hipótesis no dicen nada sobre $\mathbb{E}[G]$, que puede ser tan grande como quieras.
+
+```lean
+theorem ae_wealth_tendsto_zero (G : ℕ → Ω → ℝ) (hpos : ∀ i ω, 0 < G i ω)
+    (hint : Integrable (fun ω => log (G 0 ω)) μ)
+    (hindep : Pairwise (fun i j => IndepFun (G i) (G j) μ))
+    (hident : ∀ i, IdentDistrib (G i) (G 0) μ μ)
+    (hneg : μ[fun ω => log (G 0 ω)] < 0) :
+    ∀ᵐ ω ∂μ, Tendsto (fun n : ℕ => ∏ i ∈ range n, G i ω) atTop (𝓝 0)
+```
+
+El mismo repositorio demuestra los números de la moneda, la fracción de Kelly de un cuarto y que los dos promedios difieren para toda apuesta que no sea segura.
 
 ## Los límites
 

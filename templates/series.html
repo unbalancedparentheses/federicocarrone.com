@@ -31,8 +31,10 @@
 
     <div class="home-section">
       <ul class="tile-grid tile-grid--large">
+      {#- A series with no published episodes yet stays off the grid. -#}
       {% for section_path in section.subsections | reverse %}
-        {{ series::tile(section = get_section(path = section_path), lang = lang) }}
+        {% set s = get_section(path = section_path) %}
+        {% if s.pages | length > 0 %}{{ series::tile(section = s, lang = lang) }}{% endif %}
       {% endfor %}
       </ul>
     </div>

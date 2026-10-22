@@ -80,9 +80,24 @@ Three practical consequences follow.
 
 **Ruin is different from a loss.** Zero is an absorbing barrier: once you hit it, you cannot compound back. An average that includes paths where you went broke is averaging over outcomes you will never get to continue from. Taleb's version is that you should never cross a river that is on average four feet deep.
 
-**Variance is a cost.** On a single path, volatility lowers the growth rate even when the average return stays the same. For small returns the drag is about half the variance per period. I wrote [a separate short piece on volatility drag](/articles/volatility-drag/).
+**Variance is a cost.** On a single path, volatility lowers the growth rate even when the average return stays the same. For small returns the drag is about half the variance per period. I wrote [a separate short piece on volatility drag](/series/one-path/volatility-drag/).
 
 **Paying for protection can raise growth.** Insurance has negative expected value across policyholders and can still raise the time-average growth of the one who buys it, if it cuts off the losses that do the most damage to compounding. This is the argument behind tail hedging, which I tested on seventeen years of options data in [the tail hedge debate](/series/leptokurtic/the-tail-hedge-debate-spitznagel-is-right/).
+
+## Checked in Lean
+
+The central claim is proved in [lean-ergodicity](https://github.com/unbalancedparentheses/lean-ergodicity), from the strong law of large numbers. If each round multiplies wealth by an independent factor $G$ and $\mathbb{E}[\ln G] < 0$, then wealth goes to zero along almost every path. Nothing in the hypotheses says anything about $\mathbb{E}[G]$, which can be as large as you like.
+
+```lean
+theorem ae_wealth_tendsto_zero (G : ℕ → Ω → ℝ) (hpos : ∀ i ω, 0 < G i ω)
+    (hint : Integrable (fun ω => log (G 0 ω)) μ)
+    (hindep : Pairwise (fun i j => IndepFun (G i) (G j) μ))
+    (hident : ∀ i, IdentDistrib (G i) (G 0) μ μ)
+    (hneg : μ[fun ω => log (G 0 ω)] < 0) :
+    ∀ᵐ ω ∂μ, Tendsto (fun n : ℕ => ∏ i ∈ range n, G i ω) atTop (𝓝 0)
+```
+
+The same repository proves the coin's numbers, Kelly's fraction of one quarter, and that the two averages differ for every bet that is not a sure thing.
 
 ## The limits
 

@@ -1073,6 +1073,119 @@
     draw();
   }
 
+  // Shared by the volatility drag and Kelly simulations: a seeded uniform and normal.
+  function seeded(seed) {
+    var st = seed;
+    function u() { st = (st * 1103515245 + 12345) & 0x7fffffff; return (st + 1) / 0x80000001; }
+    function n() { return Math.sqrt(-2 * Math.log(u())) * Math.cos(2 * Math.PI * u()); }
+    return { u: u, n: n };
+  }
+
+  function pct(x, d) { return num(100 * x, d) + "%"; }
+
+  function buildVolatilityDrag(mount) {
+    var c = canvas(tr("Wealth paths with the same average return and different volatility: the median path compounds below the average", "Trayectorias de riqueza con el mismo retorno promedio y distinta volatilidad: la trayectoria mediana se compone por debajo del promedio"), 400);
+    mount.appendChild(c);
+    var ct = controls(mount);
+    var mrow = row(ct, "mu", 0, 0.2, 0.01, 0.1, draw);
+    var srow = row(ct, "sigma", 0, 0.6, 0.01, 0.3, draw);
+    var bar = buttonBar(ct);
+    var seed = 11;
+    button(bar, tr("New paths", "Nuevas trayectorias"), function () { seed += 13; draw(); });
+    var ctx = context(c);
+    var years = 30, nPaths = 400, shown = 40;
+    function draw() {
+      var mu = parseFloat(mrow.input.value), sigma = parseFloat(srow.input.value);
+      mrow.label.textContent = tr("average annual return = ", "retorno anual promedio = ") + pct(mu, 0);
+      srow.label.textContent = tr("volatility = ", "volatilidad = ") + pct(sigma, 0);
+      var rng = seeded(seed), paths = [];
+      for (var i = 0; i < nPaths; i++) {
+        var w = [0];
+        for (var t = 1; t <= years; t++) {
+          var r = Math.max(-0.95, mu + sigma * rng.n());
+          w.push(w[t - 1] + Math.log(1 + r));
+        }
+        paths.push(w);
+      }
+      var median = [];
+      for (var t2 = 0; t2 <= years; t2++) {
+        var col = paths.map(function (p) { return p[t2]; }).sort(function (a, b) { return a - b; });
+        median.push(col[Math.floor(col.length / 2)]);
+      }
+      var avg = [];
+      for (var t3 = 0; t3 <= years; t3++) avg.push(t3 * Math.log(1 + mu));
+      var lo = Math.log(0.05), hi = Math.log(Math.pow(1.2, years) * 1.5);
+      var ox = 70, oy = 330, w2 = 560, h = 250;
+      clear(ctx, c);
+      axes(ctx, ox, oy - h, w2, h, tr("years", "años"), tr("wealth (log scale)", "riqueza (escala log)"));
+      function xy(t, v) { return [ox + t / years * w2, oy - (Math.max(lo, Math.min(hi, v)) - lo) / (hi - lo) * h]; }
+      [0.1, 1, 10, 100].forEach(function (m) {
+        var p0 = xy(0, Math.log(m));
+        ctx.fillStyle = muted; ctx.font = "13px Georgia, serif";
+        ctx.fillText("×" + num(m, m < 1 ? 1 : 0), ox - 50, p0[1] + 4);
+        ctx.setLineDash([2, 6]); line(ctx, [p0, xy(years, Math.log(m))], "rgba(52,49,46,.18)", 1); ctx.setLineDash([]);
+      });
+      for (var k = 0; k < shown; k++) line(ctx, paths[k].map(function (v, t) { return xy(t, v); }), "rgba(63,111,125,.16)", 1);
+      line(ctx, avg.map(function (v, t) { return xy(t, v); }), red, 3);
+      line(ctx, median.map(function (v, t) { return xy(t, v); }), blue, 3);
+      var g = median[years] / years;
+      label(ctx, tr("average return compounded: ", "retorno promedio compuesto: ") + pct(mu, 1) + tr(" a year", " anual"), 82, 40, red);
+      label(ctx, tr("median investor: ", "inversor mediano: ") + pct(Math.exp(g) - 1, 1) + tr(" a year", " anual"), 82, 64, blue);
+      label(ctx, tr("rule of thumb μ − σ²/2: ", "regla μ − σ²/2: ") + pct(mu - sigma * sigma / 2, 1), 82, 88, ink);
+    }
+    draw();
+  }
+
+  function buildKellyGrowth(mount) {
+    var c = canvas(tr("Growth rate per round against the fraction of wealth bet on a coin that multiplies by 1.5 or 0.6, with sample wealth paths", "Tasa de crecimiento por ronda según la fracción de la riqueza apostada en una moneda que multiplica por 1,5 o 0,6, con trayectorias de riqueza de ejemplo"), 440);
+    mount.appendChild(c);
+    var ct = controls(mount);
+    var frow = row(ct, "f", 0, 1, 0.01, 0.25, draw);
+    var bar = buttonBar(ct);
+    var seed = 5;
+    button(bar, tr("New paths", "Nuevas trayectorias"), function () { seed += 17; draw(); });
+    var ctx = context(c);
+    function g(f) { return 0.5 * Math.log(1 + 0.5 * f) + 0.5 * Math.log(1 - 0.4 * f); }
+    function draw() {
+      var f = parseFloat(frow.input.value);
+      frow.label.textContent = tr("fraction of wealth bet each round = ", "fracción de la riqueza apostada por ronda = ") + pct(f, 0);
+      clear(ctx, c);
+      // Top: growth rate against the fraction bet.
+      var ox = 70, oy = 170, w = 560, h = 130, gmin = -0.06, gmax = 0.012;
+      function cy(v) { return oy - (v - gmin) / (gmax - gmin) * h; }
+      axes(ctx, ox, oy - h, w, h, tr("fraction bet", "fracción apostada"), "");
+      ctx.setLineDash([5, 5]); line(ctx, [[ox, cy(0)], [ox + w, cy(0)]], muted, 1.1); ctx.setLineDash([]);
+      var pts = [];
+      for (var i = 0; i <= 100; i++) pts.push([ox + i / 100 * w, cy(g(i / 100))]);
+      line(ctx, pts, ink, 2.5);
+      var gx = g(f), mx = ox + f * w, my = cy(gx);
+      ctx.fillStyle = gx >= 0 ? green : red;
+      ctx.beginPath(); ctx.arc(mx, my, 6, 0, 2 * Math.PI); ctx.fill();
+      ctx.fillStyle = muted; ctx.font = "13px Georgia, serif";
+      ctx.fillText(tr("best: 25%", "óptimo: 25%"), ox + 0.25 * w - 30, cy(g(0.25)) - 10);
+      ctx.fillText(tr("breakeven: 50%", "empate: 50%"), ox + 0.5 * w - 44, cy(0) + 18);
+      label(ctx, tr("growth per round: ", "crecimiento por ronda: ") + pct(Math.exp(gx) - 1, 2), 82, 32, gx >= 0 ? green : red);
+      // Bottom: twenty players, 100 rounds each, at the chosen fraction.
+      var by = 410, bh = 170, rounds = 100, lo = Math.log(0.01), hi = Math.log(100);
+      axes(ctx, ox, by - bh, w, bh, tr("rounds", "rondas"), tr("wealth (log)", "riqueza (log)"));
+      function py(v) { return by - (Math.max(lo, Math.min(hi, v)) - lo) / (hi - lo) * bh; }
+      ctx.setLineDash([5, 5]); line(ctx, [[ox, py(0)], [ox + w, py(0)]], muted, 1.1); ctx.setLineDash([]);
+      var rng = seeded(seed), ends = [];
+      for (var p = 0; p < 20; p++) {
+        var v = 0, path = [[ox, py(0)]];
+        for (var t = 1; t <= rounds; t++) {
+          v += Math.log(rng.u() < 0.5 ? 1 + 0.5 * f : 1 - 0.4 * f);
+          path.push([ox + t / rounds * w, py(v)]);
+        }
+        ends.push(v);
+        line(ctx, path, v >= 0 ? "rgba(103,127,82,.45)" : "rgba(185,70,66,.45)", 1.3);
+      }
+      var ahead = ends.filter(function (e) { return e > 0; }).length;
+      label(ctx, ahead + tr(" of 20 players ahead after 100 rounds", " de 20 jugadores arriba después de 100 rondas"), 82, by - bh - 10, ink);
+    }
+    draw();
+  }
+
   var builders = {
     contraction: buildContraction,
     stability: buildStability,
@@ -1093,7 +1206,9 @@
     "waddington-landscape": buildWaddingtonLandscape,
     "market-reflexivity": buildMarketReflexivity,
     "leverage-cascade": buildLeverageCascade,
-    "volatility-clustering": buildVolatilityClustering
+    "volatility-clustering": buildVolatilityClustering,
+    "volatility-drag": buildVolatilityDrag,
+    "kelly-growth": buildKellyGrowth
   };
 
   function initOne(mount) {

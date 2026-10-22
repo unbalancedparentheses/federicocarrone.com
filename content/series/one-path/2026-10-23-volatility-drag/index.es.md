@@ -1,13 +1,13 @@
 +++
 title = "El arrastre de la volatilidad: por qué tu retorno promedio exagera tu riqueza"
 slug = "volatility-drag"
-date = "2026-10-22"
+date = "2026-10-23"
 description = "El arrastre de la volatilidad es la brecha entre el retorno promedio de una inversión y la tasa a la que realmente se compone: más o menos la mitad de la varianza. De dónde sale y qué hacer."
 draft = true
 [taxonomies]
 keywords = ["volatility", "Jensen's inequality", "Kelly criterion", "ergodicity", "logarithms"]
 [extra]
-source_hash = "b406586817225bb8"
+source_hash = "254f00bf30881d3d"
 machine_translated = true
 meta_description = "El arrastre de la volatilidad explicado: por qué un año de +50% y −50% pierde plata, por qué el crecimiento es más o menos μ − σ²/2 y qué hacer."
 author = "Federico Carrone"
@@ -75,11 +75,11 @@ Esa es la desigualdad de Jensen: para una función cóncava, el promedio de la f
 
 El promedio aritmético no está mal. Es el número correcto para un período, o para el resultado promedio entre muchos inversores que tienen el activo una sola vez. Es el número equivocado para un inversor que lo tiene durante muchos períodos, que es lo que hacemos casi todos. Ese inversor vive la tasa compuesta.
 
-La brecha entre esos dos promedios es lo que hace que la riqueza no sea ergódica, algo que explico con una sola moneda en [La ergodicidad, explicada](/es/articles/ergodicity-explained/).
+La brecha entre esos dos promedios es lo que hace que la riqueza no sea ergódica, algo que explico con una sola moneda en [La ergodicidad, explicada](/es/series/one-path/ergodicity-explained/).
 
-![Simulación ilustrativa de trayectorias de riqueza que muestra la expectativa aritmética por encima de las trayectorias geométrica y mediana](/images/articles/jensen-wealth-paths.svg)
+{{ fixed_point_sim(name="volatility-drag", caption="Cuatrocientos inversores con el mismo retorno promedio. Subí la volatilidad y mirá cómo el inversor mediano cae por debajo del promedio compuesto, cerca de lo que predice μ − σ²/2.") }}
 
-*La línea roja es la expectativa aritmética, la azul la geométrica, la dorada una trayectoria típica. Arrancan juntas y se separan, con el inversor típico por debajo del promedio.*
+Poné el retorno promedio en 10% y mové la volatilidad. Con 0% todas las trayectorias son la línea roja. Con 20% el inversor mediano se compone cerca del 8%, y con 40% cerca del 2%, con el mismo retorno promedio todo el tiempo.
 
 ## Qué hacer
 
@@ -91,6 +91,18 @@ Si la volatilidad es un costo, reducirla vale algo aunque no suba el retorno pro
 
 **Cortá las peores pérdidas.** Como el arrastre viene del tamaño de las oscilaciones, las pérdidas grandes hacen la mayor parte del daño. Pagar un costo chico y constante para sacártelas de encima puede subir la tasa compuesta aunque baje el promedio. Ese es el argumento a favor de la cobertura de colas, que probé con diecisiete años de datos de opciones en [el debate sobre la cobertura de colas](/es/series/leptokurtic/the-tail-hedge-debate-spitznagel-is-right/).
 
+## Verificado en Lean
+
+La fórmula está demostrada, no solo derivada, en [lean-ergodicity](https://github.com/unbalancedparentheses/lean-ergodicity). Para cualquier distribución finita de retornos menores al 100%, la tasa de crecimiento compuesta es $\mu - \sigma^2/2 - \mu^2/2$ salvo un error que el teorema acota explícitamente. El $\mu^2/2$ extra es el precio de trabajar en tiempo discreto y desaparece en la versión en tiempo continuo.
+
+```lean
+theorem volatility_drag (s : Finset ι) (w R : ι → ℝ)
+    (hw : ∀ i ∈ s, 0 ≤ w i) (hsum : ∑ i ∈ s, w i = 1) (hR : ∀ i ∈ s, |R i| < 1) :
+    |∑ i ∈ s, w i * log (1 + R i) -
+        (mean s w R - variance s w R / 2 - mean s w R ^ 2 / 2)| ≤
+      ∑ i ∈ s, w i * (|R i| ^ 3 / (1 - |R i|))
+```
+
 ## Los límites
 
 La fórmula de $\sigma^2/2$ es una aproximación para retornos chicos y más o menos normales. Los retornos reales tienen colas pesadas, y los momentos superiores suman su propio arrastre: la asimetría negativa y una curtosis alta lo empeoran más de lo que sugiere $\sigma^2/2$. La cantidad exacta es siempre $\mathbb{E}[\ln(1+R)]$, y cuando una sola pérdida alcanza para fundirte, ninguna fórmula basada en la varianza lo captura. Del cero no se vuelve.
@@ -98,5 +110,5 @@ La fórmula de $\sigma^2/2$ es una aproximación para retornos chicos y más o m
 ## Para seguir leyendo
 
 - [Las finanzas son geometría, y todo vuelve a la desigualdad de Jensen](/es/series/leptokurtic/at-the-core-of-finance-lies-geometry-in-the-end-its-all-jensens-inequality/): la versión larga, con el desarrollo de Taylor, el lema de Itô, Kelly y las colas pesadas.
-- [La ergodicidad, explicada](/es/articles/ergodicity-explained/): la misma brecha vista como promedios temporales contra promedios de ensamble.
+- [La ergodicidad, explicada](/es/series/one-path/ergodicity-explained/): la misma brecha vista como promedios temporales contra promedios de ensamble.
 - [La serie Leptokurtic](/es/series/leptokurtic/): dos mil años de datos financieros, detección de crashes y cobertura de colas con opciones reales.

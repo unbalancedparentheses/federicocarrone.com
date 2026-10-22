@@ -1,7 +1,7 @@
 +++
 title = "Volatility Drag: Why Your Average Return Overstates Your Wealth"
 slug = "volatility-drag"
-date = "2026-10-22"
+date = "2026-10-23"
 description = "Volatility drag is the gap between an investment's average return and the rate it actually compounds at: roughly half the variance. Where it comes from and what to do about it."
 draft = true
 [taxonomies]
@@ -73,11 +73,11 @@ That is Jensen's inequality: for a concave function, the average of the function
 
 The arithmetic average is not wrong. It is the right number for one period, or for the average result across many investors who each hold the asset once. It is the wrong number for one investor holding it through many periods, which is what most of us do. That investor lives the compound rate.
 
-The gap between those two averages is what makes wealth non-ergodic, which I explain with a single coin in [Ergodicity, Explained](/articles/ergodicity-explained/).
+The gap between those two averages is what makes wealth non-ergodic, which I explain with a single coin in [Ergodicity, Explained](/series/one-path/ergodicity-explained/).
 
-![Illustrative wealth-path simulation showing arithmetic expectation above geometric and median paths](/images/articles/jensen-wealth-paths.svg)
+{{ fixed_point_sim(name="volatility-drag", caption="Four hundred investors with the same average return. Raise the volatility and watch the median investor fall below the average compounded, close to what μ − σ²/2 predicts.") }}
 
-*The red line is the arithmetic expectation, the blue line the geometric one, the gold line a typical path. They start together and drift apart, with the typical investor below the average.*
+Set the average return to 10% and move the volatility. At 0% every path is the red line. At 20% the median investor compounds near 8%, and at 40% near 2%, with the same average return throughout.
 
 ## What to do about it
 
@@ -89,6 +89,18 @@ If volatility is a cost, then reducing it is worth something even when it does n
 
 **Cut the worst losses.** Because the drag comes from the size of the swings, the large losses do most of the damage. Paying a small, steady cost to remove them can raise the compound rate even though it lowers the average. That is the case for tail hedging, which I tested with seventeen years of options data in [the tail hedge debate](/series/leptokurtic/the-tail-hedge-debate-spitznagel-is-right/).
 
+## Checked in Lean
+
+The formula is proved, not just derived, in [lean-ergodicity](https://github.com/unbalancedparentheses/lean-ergodicity). For any finite distribution of returns smaller than 100%, the compound growth rate equals $\mu - \sigma^2/2 - \mu^2/2$ up to an error the theorem bounds explicitly. The extra $\mu^2/2$ is the price of working in discrete time; it vanishes in the continuous-time version.
+
+```lean
+theorem volatility_drag (s : Finset ι) (w R : ι → ℝ)
+    (hw : ∀ i ∈ s, 0 ≤ w i) (hsum : ∑ i ∈ s, w i = 1) (hR : ∀ i ∈ s, |R i| < 1) :
+    |∑ i ∈ s, w i * log (1 + R i) -
+        (mean s w R - variance s w R / 2 - mean s w R ^ 2 / 2)| ≤
+      ∑ i ∈ s, w i * (|R i| ^ 3 / (1 - |R i|))
+```
+
 ## The limits
 
 The $\sigma^2/2$ formula is an approximation for small, roughly normal returns. Real returns have fat tails, and the higher moments add drag of their own: negative skew and large kurtosis make it worse than $\sigma^2/2$ suggests. The exact quantity is always $\mathbb{E}[\ln(1+R)]$, and when one loss is large enough to wipe you out, no formula based on variance captures it. Zero is a point you do not come back from.
@@ -96,5 +108,5 @@ The $\sigma^2/2$ formula is an approximation for small, roughly normal returns. 
 ## Further reading
 
 - [Finance Is Geometry, and It All Comes Back to Jensen's Inequality](/series/leptokurtic/at-the-core-of-finance-lies-geometry-in-the-end-its-all-jensens-inequality/): the long version, with the Taylor expansion, Itô's lemma, Kelly and fat tails.
-- [Ergodicity, Explained](/articles/ergodicity-explained/): the same gap seen as time averages against ensemble averages.
+- [Ergodicity, Explained](/series/one-path/ergodicity-explained/): the same gap seen as time averages against ensemble averages.
 - [The Leptokurtic series](/series/leptokurtic/): two thousand years of financial data, crash detection, and tail hedging on real options.
