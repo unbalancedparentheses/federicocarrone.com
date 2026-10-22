@@ -11,11 +11,11 @@ description = "Vivís una sola trayectoria en el tiempo, no el promedio de todas
 source_hash = "ee2d24cda88ef408"
 machine_translated = true
 complete = false
-header_image = "/images/photos/wilson-cloud-chamber-1912.webp"
-header_image_caption = "Trazas de electrones arrancados por rayos X en la cámara de niebla de C. T. R. Wilson, publicadas en los Proceedings of the Royal Society, 1912. Dominio público, vía Wikimedia Commons."
-header_image_note = "Cada traza es la trayectoria de una partícula, visible por las gotitas que fue dejando. La cámara nunca te muestra la partícula promedio, solo las trayectorias, y de eso se trata esta serie."
-header_image_alt = "Trazas blancas, sinuosas y punteadas sobre un fondo negro, algunas largas y finas, otras cortas y amontonadas"
-header_image_uncropped = true
+header_image = "/images/photos/perseverance-tracks-2022.webp"
+header_image_caption = "El rover Perseverance de la NASA mira hacia atrás sus propias huellas en el cráter Jezero, Marte, 17 de marzo de 2022. Foto: NASA/JPL-Caltech, dominio público."
+header_image_note = "El rover tiene una sola historia, las huellas que dejó atrás. Ningún promedio sobre las rutas que podría haber tomado te dice dónde está ahora, y de eso se trata esta serie."
+header_image_alt = "Dos huellas de ruedas sinuosas que vuelven sobre una llanura marciana marrón rojiza hacia unas colinas bajas, con la cubierta y el mástil del rover en primer plano"
+header_image_position = "center 55%"
 +++
 
 Casi todos los errores que veo en cómo la gente piensa la plata, el riesgo y las empresas vienen de una sola confusión. El resultado promedio entre muchas personas se trata como si fuera el resultado que una persona debería esperar. Cuando las cosas se suman, funciona. Cuando se componen, no, y casi todo lo que importa se compone.

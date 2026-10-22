@@ -9,11 +9,11 @@ insert_anchor_links = "left"
 description = "You live one path through time, not the average across all of them. Short essays on ergodicity, volatility drag and the Kelly criterion, with the mathematics proved in Lean."
 [extra]
 complete = false
-header_image = "/images/photos/wilson-cloud-chamber-1912.webp"
-header_image_caption = "Tracks of electrons knocked loose by X-rays in C. T. R. Wilson's cloud chamber, published in the Proceedings of the Royal Society, 1912. Public domain, via Wikimedia Commons."
-header_image_note = "Each streak is one particle's path, made visible by the droplets it left behind. The chamber never shows you the average particle, only the paths, which is the point of this series."
-header_image_alt = "White, wandering, beaded tracks scattered across a black background, some long and thin, some short and clumped"
-header_image_uncropped = true
+header_image = "/images/photos/perseverance-tracks-2022.webp"
+header_image_caption = "NASA's Perseverance rover looks back at its own wheel tracks in Jezero Crater, Mars, 17 March 2022. Photo: NASA/JPL-Caltech, public domain."
+header_image_note = "The rover has one history, the tracks behind it. No average over the routes it could have taken tells you where it is now, which is the point of this series."
+header_image_alt = "Two winding wheel tracks run back across a reddish-brown Martian plain toward low hills, with the rover's deck and mast in the foreground"
+header_image_position = "center 55%"
 +++
 
 Most of the mistakes I see in how people think about money, risk and companies come from one confusion. The average outcome across many people is treated as if it were the outcome one person should expect. When things add, that works. When things compound, it does not, and almost everything that matters compounds.
