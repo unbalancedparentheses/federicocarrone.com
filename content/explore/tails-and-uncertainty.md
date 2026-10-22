@@ -8,15 +8,17 @@ demos = [
   "power-law|Recognizing a fat tail",
   "sampling|When averaging stops working",
   "ergodicity|Time versus ensemble averages",
+  "volatility-drag|Volatility drag",
+  "kelly-growth|The Kelly criterion",
   "tail-estimator|Estimating the tail index",
   "slowing|Critical slowing down",
   "lppls|Faster-than-exponential shape",
 ]
 +++
 
-Six simulations about the limits of inference. The first three show what fat
-tails do to the ordinary tools — the average, the sample, the expectation. The
-last three are attempts to detect something before it happens, and each comes
+Eight simulations about the limits of inference. The first five show what fat
+tails and compounding do to the ordinary tools: the average, the sample, the
+expectation, the growth rate and the size of a bet. The last three are attempts to detect something before it happens, and each comes
 with a specific reason the detection is harder than it looks.
 
 Two warnings that apply to this page in particular. The tail estimator generates
@@ -72,6 +74,30 @@ barrier. The gap between time and ensemble averages is a property of
 multiplicative dynamics, not a universal fact about averages.
 
 [Essay: Power Laws, Extremistan, and Non-Ergodicity](/series/fixed-point-ladder/power-laws-extremistan-and-non-ergodicity/) · [Source](https://federicocarrone.com/js/fixed-point-sims.js)
+
+## Volatility drag {#volatility-drag}
+
+**Why does an investment that averages 10% a year compound at less?**
+
+{{ fixed_point_sim(name="volatility-drag", caption="Four hundred investors with the same average return. Raise the volatility and watch the median investor fall below the average compounded, close to what μ − σ²/2 predicts.") }}
+
+*Try this.* Leave the average return at 10% and move the volatility from 0% to 40%. At 0% every path is the red line. At 20% the median investor compounds near 8%, at 40% near 2%. The average return never changed.
+
+*Assumptions and limits.* Yearly returns are drawn from a normal distribution and floored at −95%, independently each year. Real returns have fat tails and skew, which move the drag away from σ²/2 in both directions; the essay checks the formula against forty real currencies.
+
+[Essay: Volatility Drag](/series/one-path/volatility-drag/) · [Source](https://federicocarrone.com/js/fixed-point-sims.js)
+
+## The Kelly criterion {#kelly-growth}
+
+**How much of your wealth should you bet when the odds are in your favour?**
+
+{{ fixed_point_sim(name="kelly-growth", caption="Growth per round against the fraction bet on the 1.5 / 0.6 coin. The curve peaks at 25%, crosses zero at exactly 50%, and is deeply negative at 100%.") }}
+
+*Try this.* Start at 25% and count the players ahead after a hundred rounds. Move to 50%: the growth rate is exactly zero, and the paths spread wide with nothing to show for it. At 100%, almost every player ends far below where they started, on a bet with positive expected value.
+
+*Assumptions and limits.* One known coin, fair tosses, independent rounds, and no other income. Kelly is optimal only when you know the odds; with an estimated edge, betting a fraction of Kelly is safer than betting more.
+
+[Essay: The Kelly Criterion](/series/one-path/kelly-criterion/) · [Source](https://federicocarrone.com/js/fixed-point-sims.js)
 
 ## Estimating the tail index {#tail-estimator}
 

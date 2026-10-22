@@ -9,7 +9,7 @@ insert_anchor_links = "left"
 keywords = ["power laws", "fat tails", "Extremistan", "non-ergodicity", "Kelly", "central limit theorem"]
 
 [extra]
-source_hash = "0131eee96cd5d9f9"
+source_hash = "93f0b363f88fec10"
 author = "Federico Carrone"
 pinned = false
 math = true
@@ -19,6 +19,8 @@ header_image_note = "Una sola explosión aérea en 1908 arrasó unos 2.000 kiló
 header_image_alt = "Una fotografía en blanco y negro de una ladera siberiana donde cientos de troncos pelados yacen derribados en la misma dirección, con algunos postes partidos todavía en pie y manchas de nieve"
 machine_translated = true
 +++
+
+*Para una introducción corta y con ejemplos a la ergodicidad, con una simulación, mirá [La ergodicidad, explicada](@/series/one-path/2026-10-22-ergodicity-explained/index.es.md).*
 
 El [ensayo anterior](@/series/fixed-point-ladder/2025-06-09-chaos-fractals-and-renormalization/index.es.md) terminó con fractales: objetos cuya estructura sobrevive a hacer zoom una y otra vez. Este ensayo convierte esa afirmación geométrica en una afirmación estadística.
 

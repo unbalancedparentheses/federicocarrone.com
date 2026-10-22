@@ -15,6 +15,8 @@ header_image_note = "Each chamber is the previous one scaled by the same factor,
 header_image_alt = "A sectioned nautilus shell on a stone surface, its pearly chambers winding inward in a tightening spiral to a small dark centre"
 +++
 
+*The short version of this essay is [One Path](@/series/one-path/_index.md), three short pieces on [ergodicity](@/series/one-path/2026-10-22-ergodicity-explained/index.md), [volatility drag](@/series/one-path/2026-10-22-volatility-drag/index.md) and [the Kelly criterion](@/series/one-path/2026-10-22-kelly-criterion/index.md), with simulations and the mathematics proved in Lean.*
+
 Never cross a river that is on average four feet deep. If the river is eight feet deep in the middle and dry on the sides, the average tells you nothing about whether you will drown. You will drown in the middle, or you won't. There is no averaging across parallel universes where you both survive and die.
 
 The same asymmetry shows up wherever outcomes compound. Lose 50% of your wealth and you need a 100% gain just to break even, because the loss hits a larger base than the recovery builds from. Going from \$100 to \$200 and from \$200 to \$400 are different dollar amounts but the same proportional move: one doubling. Wealth is about ratios and scaling, not absolute differences.

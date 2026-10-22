@@ -9,7 +9,7 @@ keywords=["options", "tail hedging", "Spitznagel", "AQR", "volatility", "SPY", "
 
 [extra]
 meta_description = "¿Funciona la cobertura de colas? 17 años de opciones de SPY: los puts de Spitznagel pagan en toda ventana con una caída del 25% y restan en el resto."
-source_hash = "3e6d346c8f6f1955"
+source_hash = "d17f0ee4c1906bc2"
 author = "Federico Carrone"
 pinned = false
 math = true
@@ -19,6 +19,8 @@ header_image_note = "Galveston pagó su malecón en los años en que no pasaba n
 header_image_alt = "Una fotografía en blanco y negro de un malecón de hormigón nuevo y curvo que se aleja de la cámara, con la cara hacia el mar inclinada y protegida con piedra partida, un trípode de agrimensor encima y vías de tren detrás"
 machine_translated = true
 +++
+
+*Si la geometría detrás de este debate es nueva para vos, empezá por [Una sola trayectoria](@/series/one-path/_index.es.md): textos cortos sobre [por qué el resultado promedio no es el tuyo](@/series/one-path/2026-10-22-ergodicity-explained/index.es.md), [el arrastre de la volatilidad](@/series/one-path/2026-10-22-volatility-drag/index.es.md) y [el criterio de Kelly](@/series/one-path/2026-10-22-kelly-criterion/index.es.md).*
 
 [Los mercados de acciones se derrumban](@/series/leptokurtic/2026-02-19-detecting-crashes-with-fat-tail-statistics/index.es.md). El índice de precios del S&P 500 cayó alrededor de 57% entre el 9 de octubre de 2007 y el 9 de marzo de 2009, y alrededor de 34% entre el 19 de febrero de 2020 y el 23 de marzo de 2020.[^sp500_2007_2009][^sp500_2020] Una **opción de venta** (put option) es un contrato que te paga cuando el mercado cae por debajo de cierto precio (el "strike", o precio de ejercicio). Si tenés acciones y también tenés puts, los puts pueden compensar parte de tus pérdidas durante un crash. La pregunta es si el costo de comprar puts vale la protección que dan.
 

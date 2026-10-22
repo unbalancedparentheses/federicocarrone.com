@@ -4,21 +4,24 @@ weight = 3
 description = "Qué se puede y qué no se puede saber a partir de los datos: reconocer colas de ley de potencia, cuándo promediar muestras deja de converger, promedios temporales contra promedios de ensamble y ergodicidad, el estimador de Hill del índice de cola, la desaceleración crítica y la forma de burbuja más rápida que exponencial de LPPLS."
 [extra]
 meta_description = "Simulaciones interactivas de colas pesadas y ergodicidad: leyes de potencia, promedios que no convergen, tiempo vs ensamble, el estimador de Hill, LPPLS."
-source_hash = "919022ca6a0380eb"
+source_hash = "15798f5129367054"
 machine_translated = true
 demos = [
   "power-law|Reconocer una cola pesada",
   "sampling|Cuando promediar deja de funcionar",
   "ergodicity|Promedios temporales contra promedios de ensamble",
+  "volatility-drag|El arrastre de la volatilidad",
+  "kelly-growth|El criterio de Kelly",
   "tail-estimator|Estimar el índice de cola",
   "slowing|Desaceleración crítica",
   "lppls|Una forma más rápida que exponencial",
 ]
 +++
 
-Seis simulaciones sobre los límites de la inferencia. Las tres primeras muestran
-qué les hacen las colas pesadas a las herramientas de siempre: el promedio, la
-muestra, la esperanza. Las tres últimas son intentos de detectar algo antes de
+Ocho simulaciones sobre los límites de la inferencia. Las cinco primeras muestran
+qué les hacen las colas pesadas y la composición a las herramientas de siempre:
+el promedio, la muestra, la esperanza, la tasa de crecimiento y el tamaño de una
+apuesta. Las tres últimas son intentos de detectar algo antes de
 que pase, y cada una viene con una razón concreta por la que detectarlo es más
 difícil de lo que parece.
 
@@ -77,6 +80,30 @@ ruina. La brecha entre promedios temporales y de ensamble es una propiedad de la
 dinámica multiplicativa, no un hecho universal sobre los promedios.
 
 [Ensayo: Leyes de potencia, Extremistán y no ergodicidad](/es/series/fixed-point-ladder/power-laws-extremistan-and-non-ergodicity/) · [Código](https://federicocarrone.com/js/fixed-point-sims.js)
+
+## El arrastre de la volatilidad {#volatility-drag}
+
+**¿Por qué una inversión que promedia 10% anual se compone a menos?**
+
+{{ fixed_point_sim(name="volatility-drag", caption="Cuatrocientos inversores con el mismo retorno promedio. Subí la volatilidad y mirá cómo el inversor mediano cae por debajo del promedio compuesto, cerca de lo que predice μ − σ²/2.") }}
+
+*Probá esto.* Dejá el retorno promedio en 10% y mové la volatilidad de 0% a 40%. Con 0% todas las trayectorias son la línea roja. Con 20% el inversor mediano se compone cerca del 8%, con 40% cerca del 2%. El retorno promedio no cambió nunca.
+
+*Supuestos y límites.* Los retornos anuales salen de una distribución normal con un piso de −95%, independientes cada año. Los retornos reales tienen colas pesadas y asimetría, que alejan el arrastre de σ²/2 en las dos direcciones; el ensayo contrasta la fórmula con cuarenta monedas reales.
+
+[Ensayo: El arrastre de la volatilidad](/es/series/one-path/volatility-drag/) · [Código](https://federicocarrone.com/js/fixed-point-sims.js)
+
+## El criterio de Kelly {#kelly-growth}
+
+**¿Qué parte de tu riqueza conviene apostar cuando las probabilidades están a tu favor?**
+
+{{ fixed_point_sim(name="kelly-growth", caption="Crecimiento por ronda según la fracción apostada en la moneda de 1,5 y 0,6. La curva tiene su máximo en 25%, cruza el cero exactamente en 50% y es muy negativa en 100%.") }}
+
+*Probá esto.* Empezá en 25% y contá los jugadores que quedan arriba después de cien rondas. Pasá a 50%: la tasa de crecimiento es exactamente cero, y las trayectorias se abren mucho sin nada que mostrar. Con 100%, casi todos los jugadores terminan muy por debajo de donde empezaron, en una apuesta con valor esperado positivo.
+
+*Supuestos y límites.* Una sola moneda conocida, tiradas justas, rondas independientes y ningún otro ingreso. Kelly es óptimo solo si conocés las probabilidades; con una ventaja estimada, apostar una fracción de Kelly es más seguro que apostar más.
+
+[Ensayo: El criterio de Kelly](/es/series/one-path/kelly-criterion/) · [Código](https://federicocarrone.com/js/fixed-point-sims.js)
 
 ## Estimar el índice de cola {#tail-estimator}
 

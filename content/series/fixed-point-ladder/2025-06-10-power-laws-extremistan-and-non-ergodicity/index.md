@@ -17,6 +17,8 @@ header_image_note = "A single airburst in 1908 levelled about 2,000 square kilom
 header_image_alt = "A black-and-white photograph of a Siberian hillside where hundreds of bare tree trunks lie flattened in the same direction, with a few snapped standing poles and patches of snow"
 +++
 
+*For a short, worked introduction to ergodicity with a simulation, see [Ergodicity, Explained](@/series/one-path/2026-10-22-ergodicity-explained/index.md).*
+
 The [previous essay](@/series/fixed-point-ladder/2025-06-09-chaos-fractals-and-renormalization/index.md) ended with fractals: objects whose structure survives repeated zooming. This essay turns that geometric statement into a statistical one.
 
 If an object has no characteristic length scale, then counting it often produces a power law. If a distribution has a power-law tail, then extremes stop being negligible. If extremes stop being negligible, then averages become unstable. If the process is multiplicative or has absorbing ruin states, then the average over many possible worlds can become irrelevant to the trajectory one person actually lives.

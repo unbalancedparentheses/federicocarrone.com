@@ -8,7 +8,7 @@ keywords=["Jensen's inequality", "Kelly criterion", "ergodicity economics", "tai
 
 [extra]
 meta_description = "Kelly, ergodicidad y riesgo de cola comparten una geometría: la riqueza compone y la desigualdad de Jensen mide cuánto te cuesta la volatilidad."
-source_hash = "e85ca4c24ee435b7"
+source_hash = "33efe2a79bd800c6"
 author = "Federico Carrone"
 pinned = false
 math = true
@@ -18,6 +18,8 @@ header_image_note = "Cada cámara es la anterior escalada por el mismo factor, a
 header_image_alt = "Una concha de nautilus seccionada sobre una superficie de piedra, con sus cámaras nacaradas enroscándose hacia adentro en una espiral cada vez más cerrada hasta un pequeño centro oscuro"
 machine_translated = true
 +++
+
+*La versión corta de este ensayo es [Una sola trayectoria](@/series/one-path/_index.es.md), tres textos cortos sobre [ergodicidad](@/series/one-path/2026-10-22-ergodicity-explained/index.es.md), [el arrastre de la volatilidad](@/series/one-path/2026-10-22-volatility-drag/index.es.md) y [el criterio de Kelly](@/series/one-path/2026-10-22-kelly-criterion/index.es.md), con simulaciones y la matemática demostrada en Lean.*
 
 Nunca cruces un río que tiene en promedio cuatro pies de profundidad. Si el río tiene ocho pies de profundidad en el medio y está seco en los costados, el promedio no te dice nada sobre si te vas a ahogar. Te vas a ahogar en el medio, o no. No existe un promedio entre universos paralelos en los que sobrevivís y morís a la vez.
 
