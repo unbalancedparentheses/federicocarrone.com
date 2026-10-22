@@ -7,6 +7,7 @@ description = "El ensayo anterior dijo que la cola es demasiado difícil de medi
 keywords=["Daníelsson", "endogenous risk", "VaR", "systemic risk", "risk models", "monoculture", "macroprudential regulation", "Taleb", "Minsky", "financial stability"]
 
 [extra]
+meta_description = "El riesgo endógeno de Jón Daníelsson: cuando todos usan el mismo modelo de riesgo, el modelo sincroniza a todos y crea el crash que debía medir."
 source_hash = "a869a2439937b3c2"
 author = "Federico Carrone"
 pinned = false

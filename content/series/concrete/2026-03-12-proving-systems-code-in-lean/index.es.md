@@ -8,6 +8,7 @@ description = "La hoja de ruta original para probar programas de Concrete en Lea
 keywords=["concrete", "lean", "formal verification", "systems programming", "proofs"]
 
 [extra]
+meta_description = "Cómo se prueban programas de Concrete en Lean: contratos en el código, obligaciones de prueba, evidencia chequeada por Lean y una base confiable explícita."
 source_hash = "b6275c587b11eca1"
 author = "Federico Carrone"
 pinned = false

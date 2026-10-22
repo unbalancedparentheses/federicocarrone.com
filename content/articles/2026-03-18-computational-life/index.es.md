@@ -8,6 +8,7 @@ description = "La Turing completitud es un pozo poco profundo en el que uno cae.
 keywords=["artificial life", "self-replication", "emergence", "turing completeness", "computational biology"]
 
 [extra]
+meta_description = "Programas autorreplicantes surgen solos de sopas de código aleatorio, sin diseño. La autorreplicación resulta ser un pozo muy poco profundo."
 source_hash = "58b3eb95da1793b5"
 header_image = "/images/photos/pillars-of-creation.webp"
 header_image_caption = "Los Pilares de la Creación en la Nebulosa del Águila, telescopio espacial Hubble, 2014. Imagen: NASA, ESA y el Hubble Heritage Team (STScI/AURA), dominio público."

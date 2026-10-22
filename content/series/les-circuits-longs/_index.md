@@ -8,6 +8,7 @@ weight = 4
 insert_anchor_links = "left"
 description = "Dissolution runs at computational speed. Construction runs at biological speed. Friction was the governor that kept them in sync. This series traces a single mechanism from several angles: what happens when optimization outpaces formation."
 [extra]
+meta_description = "Essays on what happens when optimization outpaces formation: dissolution runs at computational speed, construction at biological speed."
 complete = false
 header_image = "/images/photos/cologne-cathedral-crane-1858.webp"
 header_image_caption = "Cologne Cathedral during its completion, seen from the south, 28 August 1858. The medieval crane still stands on the unfinished south tower. Photo: unknown photographer (inscribed Olga Hompesch), Rijksmuseum, CC0, via Wikimedia Commons."

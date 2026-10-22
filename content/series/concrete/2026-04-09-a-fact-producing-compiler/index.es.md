@@ -8,6 +8,7 @@ description = "Concrete ya sabe mucho sobre aquello de lo que depende un program
 keywords=["concrete", "compilers", "ai", "llm", "formal-verification", "programming-languages"]
 
 [extra]
+meta_description = "Concrete sabe de qué depende un programa: autoridad, alocación, recursión, confianza y pruebas. Falta exponer esos hechos a agentes, CI y revisores."
 source_hash = "ef06f35b19db33ea"
 author = "Federico Carrone"
 pinned = false

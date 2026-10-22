@@ -7,6 +7,7 @@ description = "El ensayo anterior dejó un cabo suelto. Los mercados pueden esta
 keywords=["self-organized criticality", "sandpile model", "Per Bak", "power laws", "avalanches", "Bouchaud", "efficiency", "fat tails", "crashes"]
 
 [extra]
+meta_description = "La criticidad autoorganizada explicada con una pila de arena: algunos sistemas caminan solos hasta el borde, y de ahí vienen sus crashes."
 source_hash = "7e062ff4a1d115cb"
 author = "Federico Carrone"
 pinned = false

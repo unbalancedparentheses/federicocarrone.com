@@ -8,6 +8,7 @@ weight = 1
 insert_anchor_links = "left"
 description = "Concrete is a systems language built so the compiler can say more than pass or fail. Linear types, explicit capabilities, visible cleanup, source contracts, and Lean-checked proof evidence turn hidden program behavior into facts the compiler can expose."
 [extra]
+meta_description = "Concrete is a systems programming language whose compiler reports facts, not just pass or fail: linear types, capabilities, contracts, Lean proofs."
 complete = false
 core_problem = "Systems languages can enforce safety while still hiding too much of what code actually does. Allocation, authority, cleanup, and trust boundaries often remain scattered across implementation details, conventions, and tooling."
 existing_failures = "Mainstream languages usually solve this by adding more machinery or by relying on ecosystem norms. That helps in some dimensions and hurts in others: more hidden behavior, more feature interaction, and less compiler-legible structure."

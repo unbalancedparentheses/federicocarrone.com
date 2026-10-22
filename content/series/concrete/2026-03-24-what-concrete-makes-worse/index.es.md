@@ -9,6 +9,7 @@ description = "Las restricciones de Concrete tienen costos reales. La limpieza l
 keywords=["concrete", "programming-languages", "linear-types", "tradeoffs", "language-design"]
 
 [extra]
+meta_description = "Las restricciones de Concrete tienen costos reales: limpieza lineal verbosa, sin closures con captura oculta y un ecosistema todavía temprano."
 source_hash = "a21af898ae8e89ca"
 author = "Federico Carrone"
 pinned = false

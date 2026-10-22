@@ -7,6 +7,7 @@ description = "Armamos fatcrash, un toolkit en Rust+Python con 15 métodos de de
 keywords=["fat tails", "crash detection", "LPPLS", "extreme value theory", "DFA", "Hurst", "Taleb", "Sornette", "Bouchaud", "bitcoin", "finance", "rust", "revenue", "profit", "momentum", "volatility targeting"]
 
 [extra]
+meta_description = "fatcrash, un toolkit en Rust y Python que prueba 15 métodos de detección de crashes (LPPLS, EVT, Hill, Hurst, GSADF) sobre 96 caídas."
 source_hash = "c067c03ff79f536e"
 author = "Federico Carrone"
 pinned = false

@@ -7,6 +7,7 @@ description = "Concrete already knows a lot about what a program relies on: auth
 [taxonomies]
 keywords=["concrete", "compilers", "ai", "llm", "formal-verification", "programming-languages"]
 [extra]
+meta_description = "Concrete knows what a program relies on: authority, allocation, recursion, trust and proofs. The next step is exposing those facts to agents and CI."
 author = "Federico Carrone"
 pinned = false
 header_image = "/images/photos/naca-manometer-board.webp"

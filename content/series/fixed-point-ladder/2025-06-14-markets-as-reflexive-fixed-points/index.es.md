@@ -9,6 +9,7 @@ insert_anchor_links = "left"
 keywords = ["markets", "reflexivity", "criticality", "power laws", "ergodicity", "Soros", "Mantegna", "Stanley", "Kelly"]
 
 [extra]
+meta_description = "Las creencias sobre los precios ayudan a fijar los precios: la reflexividad es un problema de punto fijo, con colas pesadas, no ergodicidad e histéresis."
 source_hash = "91c7723314b9e88b"
 author = "Federico Carrone"
 pinned = false

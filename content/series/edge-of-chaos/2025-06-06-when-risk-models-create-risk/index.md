@@ -6,6 +6,7 @@ description = "The last essay said the tail is too hard to measure. Jón Daníel
 [taxonomies]
 keywords=["Daníelsson", "endogenous risk", "VaR", "systemic risk", "risk models", "monoculture", "macroprudential regulation", "Taleb", "Minsky", "financial stability"]
 [extra]
+meta_description = "Jón Daníelsson's endogenous risk: when everyone uses the same risk model, it synchronizes behavior and creates the crash it was meant to measure."
 author = "Federico Carrone"
 pinned = false
 math = false

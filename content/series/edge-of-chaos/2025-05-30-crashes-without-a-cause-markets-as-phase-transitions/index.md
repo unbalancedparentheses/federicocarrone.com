@@ -6,6 +6,7 @@ description = "Big market moves often show up with no news to explain them. A hu
 [taxonomies]
 keywords=["phase transitions", "Ising model", "herding", "discrete choice", "self-organized criticality", "Bouchaud", "crashes", "fat tails", "excess volatility"]
 [extra]
+meta_description = "Why markets crash with no news: a century-old model of magnets shows how herding lets a market hold two moods at once and flip on the smallest nudge."
 author = "Federico Carrone"
 pinned = false
 math = true

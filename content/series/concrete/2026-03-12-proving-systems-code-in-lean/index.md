@@ -7,6 +7,7 @@ description = "The original roadmap for proving Concrete programs in Lean, updat
 [taxonomies]
 keywords=["concrete", "lean", "formal verification", "systems programming", "proofs"]
 [extra]
+meta_description = "How Concrete programs get proved in Lean: source contracts, proof obligations, Lean-checked evidence, stale-proof detection and a trusted base."
 author = "Federico Carrone"
 pinned = false
 header_image = "/images/photos/gotthard-bridge-load-test.webp"

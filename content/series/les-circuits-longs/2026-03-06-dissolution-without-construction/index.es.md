@@ -7,6 +7,7 @@ description = "Cada tecnología de coordinación anterior que disolvió una form
 keywords=["consciousness", "coordination", "individuality", "technology", "acceleration"]
 
 [extra]
+meta_description = "Cada tecnología de coordinación que disolvió una forma de ser también cultivó la siguiente. Los sistemas algorítmicos de hoy solo disuelven."
 source_hash = "571462f22ee09b2f"
 author = "Federico Carrone"
 pinned = true

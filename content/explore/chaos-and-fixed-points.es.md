@@ -3,6 +3,7 @@ title = "Caos y puntos fijos"
 weight = 2
 description = "Qué hace la iteración: contracción hacia un punto fijo, diagramas de telaraña, pérdida de estabilidad, el mapa logístico, la constante de Feigenbaum, el mapa tienda, el conjunto de Cantor, el paisaje de Waddington, el mapa de Gauss y las fracciones continuas, los divisores pequeños, los tipos de datos recursivos, el argumento diagonal y el teorema del punto fijo de Lawvere."
 [extra]
+meta_description = "Simulaciones interactivas de iteración: puntos fijos, diagramas de telaraña, el mapa logístico, Feigenbaum, el conjunto de Cantor y el teorema de Lawvere."
 source_hash = "3a0e7824230e242a"
 machine_translated = true
 demos = [

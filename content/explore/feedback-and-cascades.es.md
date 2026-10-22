@@ -3,6 +3,7 @@ title = "Retroalimentación y cascadas"
 weight = 1
 description = "Sistemas en los que un evento hace más probable el siguiente: avalanchas en una pila de arena, la razón de ramificación, eventos autoexcitados de Hawkes, comportamiento de manada en una red de Ising, retroalimentación reflexiva, agrupamiento de volatilidad, modelos de riesgo que crean riesgo, cascadas de apalancamiento y mercados inelásticos."
 [extra]
+meta_description = "Simulaciones interactivas de retroalimentación: avalanchas en pilas de arena, procesos de Hawkes, efecto manada, clustering de volatilidad y cascadas."
 source_hash = "51d4ea9a70a4ea85"
 machine_translated = true
 demos = [

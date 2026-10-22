@@ -7,6 +7,7 @@ description = "Todos los métodos de esta serie se apoyan en un número: qué ta
 keywords=["Taleb", "fat tails", "preasymptotics", "errors on errors", "extreme value theory", "Embrechts", "law of large numbers", "robustness"]
 
 [extra]
+meta_description = "El contragolpe de Taleb: con colas pesadas no podés confiar en cuán cerca del borde está un sistema, porque los datos convergen demasiado lento."
 source_hash = "c471118e549cff2c"
 author = "Federico Carrone"
 pinned = false

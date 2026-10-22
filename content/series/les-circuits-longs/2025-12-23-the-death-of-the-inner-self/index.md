@@ -6,6 +6,7 @@ description = "Individuality is a coordination technology. It emerged under spec
 [taxonomies]
 keywords=["consciousness", "coordination", "individuality"]
 [extra]
+meta_description = "Individuality is a coordination technology. It emerged under specific historical conditions, and computation and capital are absorbing what it did."
 author = "Federico Carrone"
 pinned = true
 header_image = "/images/photos/boulevard-du-temple-1838.webp"

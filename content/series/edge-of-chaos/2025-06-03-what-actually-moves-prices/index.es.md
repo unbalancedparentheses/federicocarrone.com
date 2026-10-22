@@ -7,6 +7,7 @@ description = "La serie viene argumentando que los mercados se mueven a sí mism
 keywords=["inelastic markets", "Gabaix", "Koijen", "Bouchaud", "price impact", "flows", "latent liquidity", "market microstructure", "square-root law", "endogenous markets"]
 
 [extra]
+meta_description = "Un dólar que entra a la bolsa sube su valor unos cinco, según la hipótesis de mercados inelásticos de Gabaix y Koijen. Los precios son flujos visibles."
 source_hash = "349d9f23d0c5829b"
 author = "Federico Carrone"
 pinned = false

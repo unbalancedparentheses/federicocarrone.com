@@ -3,6 +3,7 @@ title = "forex-centuries"
 weight = 1
 description = "Tipos de cambio, metales preciosos, tasas de interés, precios de materias primas, inflación, PBI, salarios reales y deuda soberana, desde el año 1 hasta 2026, armados a partir de 26 fuentes en un solo build reproducible."
 [extra]
+meta_description = "Tipos de cambio, metales, tasas, commodities, inflación, PBI, salarios reales y deuda soberana, del año 1 a 2026, de 26 fuentes en un build reproducible."
 source_hash = "ea61ad2fcfeb582e"
 machine_translated = true
 snapshot = "f79a85b"

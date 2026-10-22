@@ -7,6 +7,7 @@ description = "Los logaritmos, Kelly, la ergodicidad y el riesgo de cola se encu
 keywords=["Jensen's inequality", "Kelly criterion", "ergodicity economics", "tail hedging", "logarithms", "Spitznagel", "Taleb", "Peters"]
 
 [extra]
+meta_description = "Kelly, ergodicidad y riesgo de cola comparten una geometría: la riqueza compone y la desigualdad de Jensen mide cuánto te cuesta la volatilidad."
 source_hash = "e85ca4c24ee435b7"
 author = "Federico Carrone"
 pinned = false

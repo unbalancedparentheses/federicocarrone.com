@@ -8,6 +8,7 @@ weight = 1
 insert_anchor_links = "left"
 description = "Una demostración es un programa y un teorema es un tipo. Esta serie construye esa idea desde Curry-Howard hasta un pequeño demostrador en Python, un mini-Lean en Julia y demostraciones reales en Lean 4."
 [extra]
+meta_description = "Una prueba es un programa y un teorema es un tipo. La serie va de Curry-Howard a un prover en Python, un mini-Lean en Julia y pruebas en Lean 4."
 source_hash = "0c88700a922a3ad0"
 complete = true
 header_image = "/images/photos/colossus-bletchley.webp"

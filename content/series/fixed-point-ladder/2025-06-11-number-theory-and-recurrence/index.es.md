@@ -9,6 +9,7 @@ insert_anchor_links = "left"
 keywords = ["number theory", "KAM", "Diophantine approximation", "continued fractions", "resonance", "invariant tori"]
 
 [extra]
+meta_description = "Cuando una regla se repite en el tiempo aparecen los enteros. Recurrencia, resonancia, fracciones continuas y KAM deciden qué movimientos son estables."
 source_hash = "e46f6eec68eda54a"
 author = "Federico Carrone"
 pinned = false

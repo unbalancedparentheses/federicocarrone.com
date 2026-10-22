@@ -7,6 +7,7 @@ description = "Edgar Luque is right that AI creates a new barrier for programmin
 [taxonomies]
 keywords=["programming-languages", "ai", "llm", "concrete"]
 [extra]
+meta_description = "AI raises a new barrier for new programming languages, but not for all of them. Languages designed for machine generation and verification flip it."
 author = "Federico Carrone"
 pinned = false
 header_image = "/images/photos/jacquard-loom-punchcards.webp"

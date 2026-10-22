@@ -8,6 +8,7 @@ weight = 3
 insert_anchor_links = "left"
 description = "Los retornos financieros tienen colas pesadas. Crashes que los modelos gaussianos llaman imposibles pasan con regularidad. Esta serie reúne veinte siglos de datos financieros, arma un conjunto de herramientas de detección de crashes con 17 métodos, pone a prueba la cobertura de colas con datos reales de opciones y después explica la lógica geométrica que une todo el panorama."
 [extra]
+meta_description = "Colas pesadas en los retornos financieros: veinte siglos de datos, un toolkit para detectar crashes, un backtest de cobertura de colas y su geometría."
 source_hash = "a6fe5b4e47700ad8"
 complete = false
 header_image = "/images/photos/galton-board-matemateca.webp"

@@ -6,6 +6,7 @@ description = "We built fatcrash, a Rust+Python toolkit with 15 crash detection 
 [taxonomies]
 keywords=["fat tails", "crash detection", "LPPLS", "extreme value theory", "DFA", "Hurst", "Taleb", "Sornette", "Bouchaud", "bitcoin", "finance", "rust", "revenue", "profit", "momentum", "volatility targeting"]
 [extra]
+meta_description = "fatcrash, a Rust and Python toolkit testing 15 crash-detection methods (LPPLS, EVT, Hill, Hurst, GSADF) on 96 drawdowns, with honest precision."
 ideas_remove = ["companies"]  # "companies" here means stocks
 author = "Federico Carrone"
 pinned = false

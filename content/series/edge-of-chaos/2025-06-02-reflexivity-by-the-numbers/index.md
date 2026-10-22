@@ -6,6 +6,7 @@ description = "Everyone agrees markets react to themselves. The question is how 
 [taxonomies]
 keywords=["reflexivity", "Hawkes process", "branching ratio", "endogeneity", "Soros", "Bouchaud", "Sornette", "flash crash", "volatility clustering"]
 [extra]
+meta_description = "Hawkes processes, built for earthquakes, measure how much market activity is the market reacting to itself. The answer is close to a runaway."
 author = "Federico Carrone"
 pinned = false
 math = true

@@ -6,6 +6,7 @@ description = "Every method in this series rests on one number: how close a syst
 [taxonomies]
 keywords=["Taleb", "fat tails", "preasymptotics", "errors on errors", "extreme value theory", "Embrechts", "law of large numbers", "robustness"]
 [extra]
+meta_description = "Taleb's counterpunch: with fat tails you cannot trust how close a system is to its edge, because the data converges too slowly. Where that leaves us."
 author = "Federico Carrone"
 pinned = false
 math = true

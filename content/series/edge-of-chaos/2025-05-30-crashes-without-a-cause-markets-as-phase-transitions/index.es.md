@@ -7,6 +7,7 @@ description = "Los grandes movimientos del mercado muchas veces aparecen sin nin
 keywords=["phase transitions", "Ising model", "herding", "discrete choice", "self-organized criticality", "Bouchaud", "crashes", "fat tails", "excess volatility"]
 
 [extra]
+meta_description = "Por qué los mercados se caen sin noticias: un modelo de imanes de hace cien años muestra cómo el efecto manada los da vuelta con el menor empujón."
 source_hash = "ef66c707f504e9e0"
 author = "Federico Carrone"
 pinned = false

@@ -6,6 +6,7 @@ description = "The last essay said big cascades are built in and the trigger tel
 [taxonomies]
 keywords=["Sornette", "log-periodic power law", "bubbles", "finite-time singularity", "dragon kings", "black swans", "crash prediction", "critical points"]
 [extra]
+meta_description = "Can you see a crash coming? Sornette's LPPLS model says bubbles grow faster than exponentially and leave a telltale wobble. The case, and its limits."
 author = "Federico Carrone"
 pinned = false
 math = true

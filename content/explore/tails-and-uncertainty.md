@@ -3,6 +3,7 @@ title = "Tails and Uncertainty"
 weight = 3
 description = "What you can and cannot know from data: recognizing power-law tails, when sample averaging stops converging, time versus ensemble averages and ergodicity, the Hill tail-index estimator, critical slowing down, and faster-than-exponential LPPLS bubble shape."
 [extra]
+meta_description = "Interactive simulations of fat tails and ergodicity: power laws, averages that never converge, time vs ensemble averages, the Hill estimator, LPPLS."
 demos = [
   "power-law|Recognizing a fat tail",
   "sampling|When averaging stops working",

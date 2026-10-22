@@ -7,6 +7,7 @@ description = "Todos coinciden en que los mercados reaccionan a sí mismos. La p
 keywords=["reflexivity", "Hawkes process", "branching ratio", "endogeneity", "Soros", "Bouchaud", "Sornette", "flash crash", "volatility clustering"]
 
 [extra]
+meta_description = "Los procesos de Hawkes, hechos para terremotos, miden cuánto del mercado es el mercado reaccionando a sí mismo. El número queda cerca del desborde."
 source_hash = "df0c6ce4e3a49d21"
 author = "Federico Carrone"
 pinned = false

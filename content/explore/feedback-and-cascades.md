@@ -3,6 +3,7 @@ title = "Feedback and Cascades"
 weight = 1
 description = "Systems where an event makes the next event more likely: sandpile avalanches, the branching ratio, self-exciting Hawkes events, herding on an Ising lattice, reflexive feedback, volatility clustering, risk models creating risk, leverage cascades, and inelastic markets."
 [extra]
+meta_description = "Interactive simulations of feedback: sandpile avalanches, Hawkes processes, herding on an Ising lattice, volatility clustering and leverage cascades."
 demos = [
   "sandpile|Sandpile avalanches",
   "branching-criticality|Branching ratio",

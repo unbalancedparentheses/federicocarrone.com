@@ -7,6 +7,7 @@ description = "Un sistema que se acerca a un punto de quiebre emite señales de 
 keywords=["critical slowing down", "early-warning signals", "tipping points", "Scheffer", "Minsky", "stability is destabilizing", "variance", "autocorrelation"]
 
 [extra]
+meta_description = "Desaceleración crítica: las señales de un punto de quiebre se esconden en la calma, no en la volatilidad. Aparecen en lagos, en el clima y en mercados."
 source_hash = "a47473a88f544f85"
 author = "Federico Carrone"
 pinned = false

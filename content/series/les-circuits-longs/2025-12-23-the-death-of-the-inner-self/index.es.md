@@ -7,6 +7,7 @@ description = "La individualidad es una tecnología de coordinación. Surgió en
 keywords=["consciousness", "coordination", "individuality"]
 
 [extra]
+meta_description = "La individualidad es una tecnología de coordinación. Surgió bajo condiciones históricas concretas, y la computación y el capital absorben lo que hacía."
 source_hash = "cbfdbd1acf30584d"
 author = "Federico Carrone"
 pinned = true

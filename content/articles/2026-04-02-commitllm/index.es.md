@@ -8,6 +8,7 @@ description = "Las APIs de LLM te piden que confíes en que el proveedor corrió
 keywords=["cryptography", "llm", "verification", "inference"]
 
 [extra]
+meta_description = "Las APIs de LLM te piden confiar en que corren el modelo que anuncian. CommitLLM agrega recibos criptográficos y auditorías sin el costo de un prover ZK."
 source_hash = "e32706778ebf66b1"
 header_image = "/images/photos/very-large-array.webp"
 header_image_caption = "El radiotelescopio Very Large Array en las Llanuras de San Agustín, Nuevo México, 2002. Imagen: Jesse Allen, NASA Earth Observatory, dominio público."

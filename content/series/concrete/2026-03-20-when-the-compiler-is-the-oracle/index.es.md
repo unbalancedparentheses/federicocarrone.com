@@ -8,6 +8,7 @@ description = "Corrí un loop al estilo autoresearch sobre un programa en Concre
 keywords=["concrete", "programming-languages", "ai", "compilers", "optimization"]
 
 [extra]
+meta_description = "Un loop de autoresearch donde el compilador de Concrete, no un profiler, le dice a un agente dónde mejorar autoridad, alocación y superficie de prueba."
 source_hash = "abbb609b58b6e2f2"
 author = "Federico Carrone"
 pinned = false

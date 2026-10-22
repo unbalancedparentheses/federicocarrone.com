@@ -3,6 +3,7 @@ title = "Colas e incertidumbre"
 weight = 3
 description = "Qué se puede y qué no se puede saber a partir de los datos: reconocer colas de ley de potencia, cuándo promediar muestras deja de converger, promedios temporales contra promedios de ensamble y ergodicidad, el estimador de Hill del índice de cola, la desaceleración crítica y la forma de burbuja más rápida que exponencial de LPPLS."
 [extra]
+meta_description = "Simulaciones interactivas de colas pesadas y ergodicidad: leyes de potencia, promedios que no convergen, tiempo vs ensamble, el estimador de Hill, LPPLS."
 source_hash = "919022ca6a0380eb"
 machine_translated = true
 demos = [

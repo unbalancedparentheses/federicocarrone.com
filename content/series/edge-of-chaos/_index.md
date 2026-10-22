@@ -8,6 +8,7 @@ weight = 5
 insert_anchor_links = "left"
 description = "Complex systems made of many copying, interacting parts can sit near a critical edge, the narrow band between order and chaos. There, small shocks cascade, large events need no large cause, and the calm itself can be a warning. This series builds that idea step by step from simple models, then turns it on markets, flows, and risk management."
 [extra]
+meta_description = "Self-organized criticality, cascades and crashes, built from simple models and applied to markets: why large events need no large cause."
 header_image = "/images/photos/haeckel-diatomea.webp"
 header_image_caption = "Diatomea, plate 4 of Ernst Haeckel’s <em>Kunstformen der Natur</em>, 1904. Public domain, via Wikimedia Commons."
 header_image_note = "Haeckel drew thousands of forms that come out of a few simple rules of growth. This series is about systems of many simple parts that organise themselves."

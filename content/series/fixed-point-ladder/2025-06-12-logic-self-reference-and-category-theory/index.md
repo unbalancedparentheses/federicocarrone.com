@@ -8,6 +8,7 @@ insert_anchor_links = "left"
 [taxonomies]
 keywords = ["Gödel", "Turing", "self-reference", "Lawvere", "category theory", "recursive types", "Y combinator"]
 [extra]
+meta_description = "How self-reference yields Gödel sentences, quines, the Y combinator, recursive types and Lawvere's fixed point theorem once arithmetic encodes syntax."
 author = "Federico Carrone"
 pinned = false
 math = true

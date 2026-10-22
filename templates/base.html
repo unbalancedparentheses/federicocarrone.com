@@ -59,12 +59,18 @@
   <link rel="dns-prefetch" href="https://api-gateway.umami.dev" />
 
   <meta name="author" content="Federico Carrone" />
-  {#- One description for the meta, Open Graph and Twitter tags. Topic pages
+  {#- One description for the meta, Open Graph and Twitter tags.
+      [extra].meta_description is a short version for search snippets, for
+      pages whose description is a long dek shown on the page. Topic pages
       describe themselves; a topic with a single piece is kept out of the
       index, since it is only a thinner copy of that piece. -#}
   {%- set meta_robots = "index, follow" -%}
-  {%- if page.description -%}
+  {%- if page.extra.meta_description -%}
+    {%- set meta_desc = page.extra.meta_description -%}
+  {%- elif page.description -%}
     {%- set meta_desc = page.description -%}
+  {%- elif section.extra.meta_description -%}
+    {%- set meta_desc = section.extra.meta_description -%}
   {%- elif section.description -%}
     {%- set meta_desc = section.description -%}
   {%- elif term is defined -%}

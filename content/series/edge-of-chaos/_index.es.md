@@ -8,6 +8,7 @@ weight = 5
 insert_anchor_links = "left"
 description = "Los sistemas complejos hechos de muchas partes que se copian e interactúan pueden ubicarse cerca de un borde crítico, la franja angosta entre el orden y el caos. Ahí los shocks chicos se propagan en cascada, los eventos grandes no necesitan una causa grande y la calma misma puede ser una advertencia. Esta serie construye esa idea paso a paso a partir de modelos simples y después la aplica a los mercados, los flujos y la gestión de riesgo."
 [extra]
+meta_description = "Criticidad autoorganizada, cascadas y crashes, armados desde modelos simples y aplicados a mercados: por qué un gran evento no necesita una gran causa."
 source_hash = "ce683b72c195b99a"
 header_image = "/images/photos/haeckel-diatomea.webp"
 header_image_caption = "Diatomea, lámina 4 de <em>Kunstformen der Natur</em> de Ernst Haeckel, 1904. Dominio público, vía Wikimedia Commons."

@@ -6,6 +6,7 @@ description = "The series has argued that markets move themselves, but there is 
 [taxonomies]
 keywords=["inelastic markets", "Gabaix", "Koijen", "Bouchaud", "price impact", "flows", "latent liquidity", "market microstructure", "square-root law", "endogenous markets"]
 [extra]
+meta_description = "One dollar into the stock market raises its value by about five, per Gabaix and Koijen's inelastic markets hypothesis. Prices are flows made visible."
 author = "Federico Carrone"
 pinned = false
 math = false

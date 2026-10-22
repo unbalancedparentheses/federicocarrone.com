@@ -7,6 +7,7 @@ description = "I ran an autoresearch-style loop on a Concrete program. The compi
 [taxonomies]
 keywords=["concrete", "programming-languages", "ai", "compilers", "optimization"]
 [extra]
+meta_description = "An autoresearch loop where the Concrete compiler, not a profiler, tells an AI agent where authority, allocation and proof surface can improve."
 author = "Federico Carrone"
 pinned = false
 header_image = "/images/photos/tide-predicting-machine.webp"

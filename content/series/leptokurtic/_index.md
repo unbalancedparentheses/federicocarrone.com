@@ -8,6 +8,7 @@ weight = 3
 insert_anchor_links = "left"
 description = "Financial returns have fat tails. Crashes that Gaussian models call impossible happen regularly. This series assembles twenty centuries of financial data, builds a crash-detection toolkit from 17 methods, tests tail hedging with real options data, and then explains the geometric logic tying the whole picture together."
 [extra]
+meta_description = "Fat tails in financial returns: twenty centuries of data, a crash-detection toolkit, a tail hedging backtest on real options, and the geometry behind it."
 complete = false
 header_image = "/images/photos/galton-board-matemateca.webp"
 header_image_caption = "Two Galton boards, before and after a run, in the Matemateca collection of the Institute of Mathematics and Statistics, University of São Paulo, 2017. Exhibit by Estes Objethos Atelier. Photo: Rodrigo Tetsuo Argenton, CC BY-SA 4.0, via Wikimedia Commons."

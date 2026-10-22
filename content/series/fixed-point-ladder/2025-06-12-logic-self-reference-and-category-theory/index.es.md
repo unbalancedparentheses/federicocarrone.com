@@ -9,6 +9,7 @@ insert_anchor_links = "left"
 keywords = ["Gödel", "Turing", "self-reference", "Lawvere", "category theory", "recursive types", "Y combinator"]
 
 [extra]
+meta_description = "Cómo la autorreferencia produce oraciones de Gödel, quines, el combinador Y, tipos recursivos y el teorema del punto fijo de Lawvere."
 source_hash = "f922836436c230f7"
 author = "Federico Carrone"
 pinned = false

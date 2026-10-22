@@ -6,6 +6,7 @@ description = "The last essay left a loose end. Markets can sit near a critical 
 [taxonomies]
 keywords=["self-organized criticality", "sandpile model", "Per Bak", "power laws", "avalanches", "Bouchaud", "efficiency", "fat tails", "crashes"]
 [extra]
+meta_description = "Self-organized criticality explained with a sandpile: some systems walk to the brink on their own, and that is where their crashes come from."
 author = "Federico Carrone"
 pinned = false
 math = true

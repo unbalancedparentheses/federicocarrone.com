@@ -7,6 +7,7 @@ description = "Turing completeness is a shallow pit you fall into. Self-replicat
 [taxonomies]
 keywords=["artificial life", "self-replication", "emergence", "turing completeness", "computational biology"]
 [extra]
+meta_description = "Self-replicating programs emerge on their own from soups of random code, no design needed. Self-replication turns out to be a very shallow pit."
 header_image = "/images/photos/pillars-of-creation.webp"
 header_image_caption = "The Pillars of Creation in the Eagle Nebula, Hubble Space Telescope, 2014. Image: NASA, ESA and the Hubble Heritage Team (STScI/AURA), public domain."
 header_image_note = "Stars condense out of cold gas and dust with nobody arranging them. The self-replicating programs in this essay condense out of random code the same way."

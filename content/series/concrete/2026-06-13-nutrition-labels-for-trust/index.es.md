@@ -8,6 +8,7 @@ description = "Vitalik Buterin quiere etiquetas nutricionales de confianza para 
 keywords=["concrete", "formal-verification", "trust", "capabilities", "trusted-computing-base", "agents", "programming-languages"]
 
 [extra]
+meta_description = "Vitalik Buterin quiere etiquetas nutricionales de confianza para el software. Concrete muestra la mitad de máquina y matemática, hecha por el compilador."
 source_hash = "cf27d579245fcc90"
 author = "Federico Carrone"
 pinned = false

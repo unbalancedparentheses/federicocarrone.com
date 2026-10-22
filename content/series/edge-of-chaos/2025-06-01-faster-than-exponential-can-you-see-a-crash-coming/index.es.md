@@ -7,6 +7,7 @@ description = "El ensayo anterior decía que las grandes cascadas vienen de aden
 keywords=["Sornette", "log-periodic power law", "bubbles", "finite-time singularity", "dragon kings", "black swans", "crash prediction", "critical points"]
 
 [extra]
+meta_description = "¿Se puede ver venir un crash? El modelo LPPLS de Sornette dice que las burbujas crecen más rápido que exponencial y dejan una señal. El caso y sus límites."
 source_hash = "ff7cba1cf107b147"
 author = "Federico Carrone"
 pinned = false

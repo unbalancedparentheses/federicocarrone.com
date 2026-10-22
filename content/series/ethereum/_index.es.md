@@ -8,6 +8,7 @@ weight = 2
 insert_anchor_links = "left"
 description = "Internet hizo circular la información libremente, pero nunca reconstruyó las instituciones que gobiernan la propiedad y el intercambio, así que la vida económica digital creció sin derechos ni mecanismos de cumplimiento duraderos. Ethereum ataca ese hueco poniendo funciones institucionales en software, garantizadas por incentivos económicos y verificación criptográfica."
 [extra]
+meta_description = "Internet movió información pero nunca reconstruyó la propiedad. Ethereum pone los derechos de propiedad y su cumplimiento en software, con criptografía."
 source_hash = "7760d95aa07838d2"
 header_image = "/images/photos/apollo-11-launch.webp"
 header_image_caption = "El Apollo 11 despega sobre un Saturn V, Centro Espacial Kennedy, 16 de julio de 1969. Foto: NASA, dominio público."

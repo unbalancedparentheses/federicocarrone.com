@@ -6,6 +6,7 @@ description = "A system heading for a tipping point gives off warning signs in u
 [taxonomies]
 keywords=["critical slowing down", "early-warning signals", "tipping points", "Scheffer", "Minsky", "stability is destabilizing", "variance", "autocorrelation"]
 [extra]
+meta_description = "Critical slowing down: the early warnings of a tipping point hide in the calm, not in volatility. Ecologists read them in lakes; markets show them too."
 author = "Federico Carrone"
 pinned = false
 math = true

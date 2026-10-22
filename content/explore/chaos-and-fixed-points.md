@@ -3,6 +3,7 @@ title = "Chaos and Fixed Points"
 weight = 2
 description = "What iteration does: contraction to a fixed point, cobweb diagrams, losing stability, the logistic map, Feigenbaum's constant, the tent map, the Cantor set, the Waddington landscape, the Gauss map and continued fractions, small divisors, recursive data types, the diagonal argument, and Lawvere's fixed-point theorem."
 [extra]
+meta_description = "Interactive simulations of iteration: fixed points, cobweb diagrams, the logistic map, Feigenbaum's constant, the Cantor set and Lawvere's theorem."
 demos = [
   "contraction|Contraction to a fixed point",
   "cobweb|Reading iteration off a graph",

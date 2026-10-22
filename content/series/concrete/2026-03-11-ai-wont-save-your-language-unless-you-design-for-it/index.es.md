@@ -8,6 +8,7 @@ description = "Edgar Luque tiene razón en que la IA crea una nueva barrera para
 keywords=["programming-languages", "ai", "llm", "concrete"]
 
 [extra]
+meta_description = "La IA levanta una barrera nueva para los lenguajes de programación, pero no para todos. Los diseñados para que las máquinas los verifiquen la dan vuelta."
 source_hash = "9a4e915d992f3fb6"
 author = "Federico Carrone"
 pinned = false
