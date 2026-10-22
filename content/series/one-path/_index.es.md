@@ -8,7 +8,7 @@ weight = 1
 insert_anchor_links = "left"
 description = "Vivís una sola trayectoria en el tiempo, no el promedio de todas. Textos cortos sobre ergodicidad, el arrastre de la volatilidad y el criterio de Kelly, con la matemática demostrada en Lean."
 [extra]
-source_hash = "07fd64cca08ff45a"
+source_hash = "d5a7d41760aa8e0c"
 machine_translated = true
 complete = false
 header_image = "/images/photos/perseverance-tracks-2022.webp"
@@ -25,6 +25,7 @@ Estos textos explican esa idea en piezas cortas, cada una con un ejemplo trabaja
 1. **La ergodicidad, explicada.** Por qué el jugador promedio de un juego de monedas se hace rico mientras casi todos los jugadores se funden.
 2. **El arrastre de la volatilidad.** Por qué tu retorno promedio exagera tu riqueza, y más o menos por cuánto, contrastado con cuarenta monedas.
 3. **El criterio de Kelly.** Cuánto apostar cuando tenés ventaja, y por qué apostar el doble de Kelly no gana nada.
+4. **El seguro.** Por qué un contrato que una de las partes pierde en promedio puede hacer crecer más rápido a las dos.
 
 La matemática detrás está demostrada en Lean 4, en [lean-ergodicity](https://github.com/unbalancedparentheses/lean-ergodicity): la desigualdad de Jensen para el logaritmo, el promedio temporal a lo largo de una trayectoria, el arrastre de la volatilidad con una cota de error explícita y el criterio de Kelly.
 

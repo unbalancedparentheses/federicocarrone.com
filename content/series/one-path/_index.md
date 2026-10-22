@@ -23,6 +23,7 @@ These essays explain that idea in short pieces, each with a worked example and a
 1. **Ergodicity, explained.** Why the average player of a coin game gets rich while almost every player goes broke.
 2. **Volatility drag.** Why your average return overstates your wealth, and by roughly how much, checked against forty currencies.
 3. **The Kelly criterion.** How much to bet when you have an edge, and why betting twice Kelly earns nothing.
+4. **Insurance.** Why a contract that one side loses on average can make both sides grow faster.
 
 The mathematics behind them is proved in Lean 4, in [lean-ergodicity](https://github.com/unbalancedparentheses/lean-ergodicity): Jensen's inequality for the logarithm, the time average along one trajectory, volatility drag with an explicit error bound, and the Kelly criterion.
 

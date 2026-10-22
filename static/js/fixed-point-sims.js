@@ -1186,6 +1186,50 @@
     draw();
   }
 
+  function buildInsurance(mount) {
+    var c = canvas(tr("Change in growth rate for a shipowner and an insurer as the insurance fee varies, with the band of fees where both gain", "Cambio en la tasa de crecimiento de un armador y de una aseguradora según la prima, con la franja de primas en la que ganan los dos"), 400);
+    mount.appendChild(c);
+    var ct = controls(mount);
+    var wrow = row(ct, "W", 1.2, 30, 0.1, 10, draw);
+    var ctx = context(c);
+    var Fmin = 0.4, Fmax = 0.7;
+    function owner(F) { return Math.log(2 - F) - 0.5 * Math.log(2); }
+    function insurer(F, W) { return 0.5 * Math.log(W - 1 + F) + 0.5 * Math.log(W + F) - Math.log(W); }
+    function draw() {
+      var W = parseFloat(wrow.input.value);
+      wrow.label.textContent = tr("insurer's wealth = ", "riqueza de la aseguradora = ") + num(W, 1) + tr(" (owner has 2, can lose 1)", " (el armador tiene 2 y puede perder 1)");
+      clear(ctx, c);
+      var ox = 70, oy = 330, w = 560, h = 260, ymin = -0.06, ymax = 0.06;
+      function px(F) { return ox + (F - Fmin) / (Fmax - Fmin) * w; }
+      function py(v) { return oy - (Math.max(ymin, Math.min(ymax, v)) - ymin) / (ymax - ymin) * h; }
+      var lo = (-(2 * W - 1) + Math.sqrt((2 * W - 1) * (2 * W - 1) + 4 * W)) / 2, hi = 2 - Math.SQRT2;
+      if (lo < hi) {
+        ctx.fillStyle = "rgba(103,127,82,.16)";
+        ctx.fillRect(px(lo), oy - h, px(hi) - px(lo), h);
+        ctx.fillStyle = green; ctx.font = "14px Georgia, serif";
+        ctx.fillText(tr("both grow faster", "los dos crecen más"), px(lo) + 4, oy - h + 18);
+      }
+      axes(ctx, ox, oy - h, w, h, tr("fee", "prima"), tr("change in growth", "cambio en crecimiento"));
+      ctx.setLineDash([5, 5]); line(ctx, [[ox, py(0)], [ox + w, py(0)]], muted, 1.1);
+      line(ctx, [[px(0.5), oy - h], [px(0.5), oy]], "rgba(52,49,46,.35)", 1); ctx.setLineDash([]);
+      ctx.fillStyle = muted; ctx.font = "13px Georgia, serif";
+      ctx.fillText(tr("expected loss 0.5", "pérdida esperada 0,5"), px(0.5) + 4, oy - 8);
+      [0.4, 0.5, 0.6, 0.7].forEach(function (F) { ctx.fillText(num(F, 1), px(F) - 8, oy + 18); });
+      var po = [], pi = [];
+      for (var i = 0; i <= 120; i++) {
+        var F = Fmin + (Fmax - Fmin) * i / 120;
+        po.push([px(F), py(owner(F))]);
+        pi.push([px(F), py(insurer(F, W))]);
+      }
+      line(ctx, po, blue, 3);
+      line(ctx, pi, red, 3);
+      label(ctx, tr("shipowner", "armador"), 82, 40, blue);
+      label(ctx, tr("insurer", "aseguradora"), 82, 62, red);
+      label(ctx, lo < hi ? tr("win-win fees: ", "primas donde ganan los dos: ") + num(lo, 3) + tr(" to ", " a ") + num(hi, 3) : tr("no fee helps both", "ninguna prima ayuda a los dos"), 330, 40, lo < hi ? green : ink);
+    }
+    draw();
+  }
+
   var builders = {
     contraction: buildContraction,
     stability: buildStability,
@@ -1208,7 +1252,8 @@
     "leverage-cascade": buildLeverageCascade,
     "volatility-clustering": buildVolatilityClustering,
     "volatility-drag": buildVolatilityDrag,
-    "kelly-growth": buildKellyGrowth
+    "kelly-growth": buildKellyGrowth,
+    insurance: buildInsurance
   };
 
   function initOne(mount) {

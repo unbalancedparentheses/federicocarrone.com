@@ -4,7 +4,7 @@ weight = 3
 description = "Qué se puede y qué no se puede saber a partir de los datos: reconocer colas de ley de potencia, cuándo promediar muestras deja de converger, promedios temporales contra promedios de ensamble y ergodicidad, el estimador de Hill del índice de cola, la desaceleración crítica y la forma de burbuja más rápida que exponencial de LPPLS."
 [extra]
 meta_description = "Simulaciones interactivas de colas pesadas y ergodicidad: leyes de potencia, promedios que no convergen, tiempo vs ensamble, el estimador de Hill, LPPLS."
-source_hash = "15798f5129367054"
+source_hash = "ffc8fbc4184ccffb"
 machine_translated = true
 demos = [
   "power-law|Reconocer una cola pesada",
@@ -12,16 +12,17 @@ demos = [
   "ergodicity|Promedios temporales contra promedios de ensamble",
   "volatility-drag|El arrastre de la volatilidad",
   "kelly-growth|El criterio de Kelly",
+  "insurance|El seguro como trato donde ganan los dos",
   "tail-estimator|Estimar el índice de cola",
   "slowing|Desaceleración crítica",
   "lppls|Una forma más rápida que exponencial",
 ]
 +++
 
-Ocho simulaciones sobre los límites de la inferencia. Las cinco primeras muestran
+Nueve simulaciones sobre los límites de la inferencia. Las seis primeras muestran
 qué les hacen las colas pesadas y la composición a las herramientas de siempre:
-el promedio, la muestra, la esperanza, la tasa de crecimiento y el tamaño de una
-apuesta. Las tres últimas son intentos de detectar algo antes de
+el promedio, la muestra, la esperanza, la tasa de crecimiento, el tamaño de una
+apuesta y el precio de un seguro. Las tres últimas son intentos de detectar algo antes de
 que pase, y cada una viene con una razón concreta por la que detectarlo es más
 difícil de lo que parece.
 
@@ -104,6 +105,18 @@ dinámica multiplicativa, no un hecho universal sobre los promedios.
 *Supuestos y límites.* Una sola moneda conocida, tiradas justas, rondas independientes y ningún otro ingreso. Kelly es óptimo solo si conocés las probabilidades; con una ventaja estimada, apostar una fracción de Kelly es más seguro que apostar más.
 
 [Ensayo: El criterio de Kelly](/es/series/one-path/kelly-criterion/) · [Código](https://federicocarrone.com/js/fixed-point-sims.js)
+
+## El seguro como trato donde ganan los dos {#insurance}
+
+**¿Un contrato que una de las partes pierde en promedio puede hacer más ricas a las dos?**
+
+{{ fixed_point_sim(name="insurance", caption="Cambio en la tasa de crecimiento del armador y de la aseguradora según la prima. La franja verde es el conjunto de primas que hacen crecer más rápido a los dos. Se ensancha cuando la aseguradora es más rica y se cierra cuando tiene menos de unas tres cuartas partes de lo que tiene el armador.") }}
+
+*Probá esto.* Empezá con la aseguradora en 10. Todas las primas de la franja verde están por encima de la pérdida esperada de 0,5, así que la aseguradora gana en promedio, y el armador igual crece más rápido. Subí la riqueza de la aseguradora y la franja se corre hacia 0,5. Bajala por debajo de alrededor de 1,5 y la franja desaparece.
+
+*Supuestos y límites.* Un armador con riqueza 2 que enfrenta una pérdida de 1 con probabilidad un medio, una aseguradora, una póliza, un período. Las aseguradoras reales juntan muchas pólizas independientes, lo que solo ensancha la franja.
+
+[Ensayo: Por qué el seguro hace más ricas a las dos partes](/es/series/one-path/insurance/) · [Código](https://federicocarrone.com/js/fixed-point-sims.js)
 
 ## Estimar el índice de cola {#tail-estimator}
 

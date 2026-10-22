@@ -10,15 +10,16 @@ demos = [
   "ergodicity|Time versus ensemble averages",
   "volatility-drag|Volatility drag",
   "kelly-growth|The Kelly criterion",
+  "insurance|Insurance as a win-win",
   "tail-estimator|Estimating the tail index",
   "slowing|Critical slowing down",
   "lppls|Faster-than-exponential shape",
 ]
 +++
 
-Eight simulations about the limits of inference. The first five show what fat
+Nine simulations about the limits of inference. The first six show what fat
 tails and compounding do to the ordinary tools: the average, the sample, the
-expectation, the growth rate and the size of a bet. The last three are attempts to detect something before it happens, and each comes
+expectation, the growth rate, the size of a bet and the price of insurance. The last three are attempts to detect something before it happens, and each comes
 with a specific reason the detection is harder than it looks.
 
 Two warnings that apply to this page in particular. The tail estimator generates
@@ -98,6 +99,18 @@ multiplicative dynamics, not a universal fact about averages.
 *Assumptions and limits.* One known coin, fair tosses, independent rounds, and no other income. Kelly is optimal only when you know the odds; with an estimated edge, betting a fraction of Kelly is safer than betting more.
 
 [Essay: The Kelly Criterion](/series/one-path/kelly-criterion/) · [Source](https://federicocarrone.com/js/fixed-point-sims.js)
+
+## Insurance as a win-win {#insurance}
+
+**Can a contract that one side loses on average make both sides richer?**
+
+{{ fixed_point_sim(name="insurance", caption="Change in growth rate for the owner and the insurer as the fee varies. The green band is the set of fees that make both grow faster. It widens as the insurer gets richer and closes when the insurer is poorer than about three quarters of the owner.") }}
+
+*Try this.* Start with the insurer at 10. Every fee in the green band is above the expected loss of 0.5, so the insurer profits on average, and the owner still grows faster. Raise the insurer's wealth and the band slides toward 0.5. Lower it below about 1.5 and the band disappears.
+
+*Assumptions and limits.* One owner with wealth 2 facing a loss of 1 with probability one half, one insurer, one policy, one period. Real insurers pool many independent policies, which only widens the band.
+
+[Essay: Why Insurance Makes Both Sides Richer](/series/one-path/insurance/) · [Source](https://federicocarrone.com/js/fixed-point-sims.js)
 
 ## Estimating the tail index {#tail-estimator}
 
