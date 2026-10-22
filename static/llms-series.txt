@@ -1,7 +1,7 @@
 # Federico Carrone: Series
 
 site: https://federicocarrone.com
-updated: 2026-10-23
+updated: 2026-10-22
 scope: series overviews and episode text
 
 ## Concrete
@@ -8008,9 +8008,197 @@ You live one path through time, not the average across all of them. Short essays
 
 URL: https://federicocarrone.com/series/one-path/
 
+### Ergodicity, Explained: Why the Average Outcome Is Not Your Outcome
+
+*Published: 2026-10-22*
+
+> A process is ergodic when the average over time equals the average across people. Wealth is not ergodic, and that changes how you should bet, invest and size risk.
+
+URL: https://federicocarrone.com/series/one-path/ergodicity-explained/
+
+A process is **ergodic** when the average over time, for one participant, equals the average across many participants at a single moment. Wealth is not ergodic. The average wealth of a group can grow while almost every person in it gets poorer. That is why the expected value of a bet is the wrong guide for decisions you repeat with the same money.
+
+<!-- more -->
+
+This is the short version of an idea that runs through most of what I write about finance. The long versions are linked at the end.
+
+## One coin, two answers
+
+Take a coin. Heads, your wealth is multiplied by 1.5. Tails, it is multiplied by 0.6. Is it a good bet?
+
+The textbook answer says yes. The expected outcome of one toss is $0.5 \times 1.5 + 0.5 \times 0.6 = 1.05$, a 5% gain. Give the coin to ten thousand people, let each toss once, and the group as a whole is 5% richer.
+
+Now play it yourself, a hundred times in a row, starting with 100 dollars. Heads and tails each come up about fifty times. Fifty gains of 50% and fifty losses of 40% leave you with
+
+$$\\$100 \times 1.5^{50} \times 0.6^{50} = \\$100 \times 0.9^{50} \approx \\$0.51$$
+
+That is fifty-one cents. Per round, your wealth shrinks by a factor of $\sqrt{1.5 \times 0.6} = \sqrt{0.9} \approx 0.95$, a loss of about 5% each time.
+
+Both numbers are right. The expected wealth after a hundred tosses is about 13,150 dollars, because $1.05^{100} \approx 131$. The median player ends with about fifty cents, and only about 14% of players finish above where they started. The expected value is carried by paths with around 71 heads out of 100, which are so rare that among ten thousand players you would most likely not see a single one. The average is real as arithmetic, and nobody lives it.
+
+The first number is the **ensemble average**: across people, at one moment. The second is the **time average**: one person, across many rounds. When the two agree, the process is ergodic and you can use either. Here they point in opposite directions.
+
+## Why they split
+
+The coin multiplies. A 50% gain followed by a 40% loss does not leave you 10% up, it leaves you at $1.5 \times 0.6 = 0.9$, down 10%. Losses hit whatever you have built, and gains have to rebuild from what is left.
+
+Change the coin so it adds instead. Heads you win 50 dollars, tails you lose 40 dollars, no matter how much you have. Now the average across people and the path of one person agree: both gain about 5 dollars a round. Additive bets are ergodic. The trouble starts when outcomes compound, which is the case for savings, portfolios, companies, and most things that grow.
+
+For a multiplicative process, the number that governs one person through time is the average of the logarithm of the growth factor:
+
+$$g = \mathbb{E}[\ln(\text{factor})] = 0.5 \ln 1.5 + 0.5 \ln 0.6 \approx -0.053$$
+
+The ensemble average is the logarithm of the average factor, $\ln 1.05 \approx +0.049$. Because the logarithm bends downward, the first is always below the second whenever outcomes vary. That gap is [Jensen's inequality](/series/leptokurtic/at-the-core-of-finance-lies-geometry-in-the-end-its-all-jensens-inequality/), and it is the whole reason the averages split.
+
+## Where the word comes from
+
+Ludwig Boltzmann needed a shortcut in the 1870s. To compute the properties of a gas, you would have to follow one molecule for a very long time. He assumed instead that a molecule, given enough time, visits every state the gas allows, so its history looks like a snapshot of many molecules at once. With that assumption, time averages and ensemble averages are interchangeable, and statistical mechanics becomes tractable. That is the ergodic hypothesis.
+
+Economics borrowed the shortcut without the assumption. Expected value, and much of expected utility theory, averages over possible worlds as if the investor could live all of them. In 2019 the physicist Ole Peters published "The ergodicity problem in economics" in *Nature Physics*, arguing that this is the central mistake: a person lives one path through time, and for wealth that path does not behave like the average across paths.
+
+## See it happen
+
+The simulation below runs 180 paths of a strategy that gains 0.9% in most periods and loses 58% about once every 80 periods. In expectation the average across paths grows about 0.2% per period, while the typical path shrinks about 0.16% per period. Press replay and watch the red and blue lines separate.
+
+{{ fixed_point_sim(name="ergodicity", caption="The ensemble mean can rise while the median lived path stagnates. Time averages and ensemble averages are different objects.") }}
+
+The rare crash is what does it. In the average across paths, a 58% loss is one bad event among many good ones, and the paths that missed it pull the average up. On your own path, it takes away more than half of everything the good periods built.
+
+## What to do with it
+
+If you only live the time average, maximize the time average. For bets you repeat with the same money, that means maximizing the expected logarithm of wealth, which is the **Kelly criterion**.
+
+Go back to the coin. Instead of betting everything each round, bet a fraction $f$ of your wealth. Heads multiplies your wealth by $1 + 0.5f$, tails by $1 - 0.4f$. The growth rate per round is
+
+$$g(f) = 0.5 \ln(1 + 0.5f) + 0.5 \ln(1 - 0.4f)$$
+
+which peaks at $f = 0.25$, with $g \approx +0.62\\%$ per round. Betting everything loses about 5% a round for almost everyone. Betting a quarter makes about 0.6% a round for almost everyone, and after a hundred rounds the median player has about 186 dollars instead of fifty cents. Nothing about the coin changed, only how much of your wealth you put on it.
+
+Three practical consequences follow.
+
+**Ruin is different from a loss.** Zero is an absorbing barrier: once you hit it, you cannot compound back. An average that includes paths where you went broke is averaging over outcomes you will never get to continue from. Taleb's version is that you should never cross a river that is on average four feet deep.
+
+**Variance is a cost.** On a single path, volatility lowers the growth rate even when the average return stays the same. For small returns the drag is about half the variance per period. I wrote [a separate short piece on volatility drag](/series/one-path/volatility-drag/).
+
+**Paying for protection can raise growth.** Insurance has negative expected value across policyholders and can still raise the time-average growth of the one who buys it, if it cuts off the losses that do the most damage to compounding. This is the argument behind tail hedging, which I tested on seventeen years of options data in [the tail hedge debate](/series/leptokurtic/the-tail-hedge-debate-spitznagel-is-right/).
+
+## Checked in Lean
+
+The central claim is proved in [lean-ergodicity](https://github.com/unbalancedparentheses/lean-ergodicity), from the strong law of large numbers. If each round multiplies wealth by an independent factor $G$ and $\mathbb{E}[\ln G] < 0$, then wealth goes to zero along almost every path. Nothing in the hypotheses says anything about $\mathbb{E}[G]$, which can be as large as you like.
+
+```lean
+theorem ae_wealth_tendsto_zero (G : ℕ → Ω → ℝ) (hpos : ∀ i ω, 0 < G i ω)
+    (hint : Integrable (fun ω => log (G 0 ω)) μ)
+    (hindep : Pairwise (fun i j => IndepFun (G i) (G j) μ))
+    (hident : ∀ i, IdentDistrib (G i) (G 0) μ μ)
+    (hneg : μ[fun ω => log (G 0 ω)] < 0) :
+    ∀ᵐ ω ∂μ, Tendsto (fun n : ℕ => ∏ i ∈ range n, G i ω) atTop (𝓝 0)
+```
+
+The same repository proves the coin's numbers, Kelly's fraction of one quarter, and that the two averages differ for every bet that is not a sure thing.
+
+## The limits
+
+Ergodicity economics is not settled. Paul Samuelson spent years arguing against treating Kelly as the one rational rule, and critics of Peters point out that maximizing log wealth is equivalent to a particular choice of utility function, so expected utility theory can already express it. That is a fair point. What the ergodicity framing adds is a reason to choose the logarithm that comes from the dynamics of compounding rather than from taste.
+
+The clean results also depend on clean assumptions: a known coin, repeated independent bets, and no other income. Real returns have fat tails, and estimating the tail is much harder than estimating the average, which is the subject of [the Leptokurtic series](/series/leptokurtic/).
+
+## Further reading
+
+- [Finance Is Geometry, and It All Comes Back to Jensen's Inequality](/series/leptokurtic/at-the-core-of-finance-lies-geometry-in-the-end-its-all-jensens-inequality/): the long version, from logarithms to Kelly to tail hedging.
+- [Power Laws, Extremistan, and Non-Ergodicity](/series/fixed-point-ladder/power-laws-extremistan-and-non-ergodicity/): what fat tails do to averages.
+- [Tails and Uncertainty](/explore/tails-and-uncertainty/): this simulation and five more about what data can and cannot tell you.
+- Ole Peters. (2019). "The ergodicity problem in economics." *Nature Physics* 15, 1216 to 1221.
+- John L. Kelly Jr. (1956). "A New Interpretation of Information Rate." *Bell System Technical Journal* 35(4).
+
+---
+
+### The Kelly Criterion: How Much to Bet When You Have an Edge
+
+*Published: 2026-10-22*
+
+> The Kelly criterion says how much of your wealth to put on a bet you expect to win: the fraction that maximizes the growth rate you live through over time. Why overbetting is worse than underbetting, and what it means for investors.
+
+URL: https://federicocarrone.com/series/one-path/kelly-criterion/
+
+The **Kelly criterion** tells you how much of your wealth to put on a bet you expect to win. It picks the fraction that maximizes the growth rate of your wealth over time, the rate you actually live through when you bet again and again with the same money. For a bet that pays $b$ times your stake with probability $p$ and loses the stake otherwise, the Kelly fraction is $f^* = p - (1-p)/b$.
+
+<!-- more -->
+
+This is the third piece in a series. The [first](/series/one-path/ergodicity-explained/) explains why the average outcome is not the one you live, and the [second](/series/one-path/volatility-drag/) why your average return overstates your wealth. Kelly is what you do about both.
+
+## Where it comes from
+
+In 1956 John Kelly, a physicist at Bell Labs, published "A New Interpretation of Information Rate." His setup was a gambler who receives horse race results over a noisy private wire before the bookmakers do. The question was how much the gambler should bet, given that the tips are only sometimes right. Bet nothing and the edge is wasted. Bet everything and one wrong tip wipes you out. Kelly showed that the bet which maximizes the long-run growth rate of wealth is the one that maximizes the expected logarithm of wealth, and that the growth rate it achieves equals the information rate of the wire.
+
+The logarithm is the same one from the earlier pieces. It turns compounding into addition, so maximizing the expected log is maximizing the average growth rate along one path through time.
+
+## The coin, again
+
+Go back to the coin from the first piece: heads multiplies whatever you bet by 1.5, tails by 0.6. Betting everything loses about 5% a round, even though each toss has a positive expected value. Now bet only a fraction $f$ of your wealth each round. Heads multiplies your wealth by $1 + 0.5f$, tails by $1 - 0.4f$, and the growth rate per round is
+
+$$g(f) = 0.5 \ln(1 + 0.5f) + 0.5 \ln(1 - 0.4f)$$
+
+Play with the fraction below. The top panel is $g(f)$, the bottom one shows twenty players making a hundred bets each at the fraction you choose.
+
+{{ fixed_point_sim(name="kelly-growth", caption="Growth per round against the fraction bet on the 1.5 / 0.6 coin. The curve peaks at 25%, crosses zero at exactly 50%, and is deeply negative at 100%.") }}
+
+Three numbers matter:
+
+- **At 25% the growth rate peaks**, at about 0.62% a round. That is the Kelly fraction.
+- **At 50% it is exactly zero.** Heads gives $1.25$, tails $0.8$, and $1.25 \times 0.8 = 1$. Betting twice the Kelly fraction earns nothing in the long run, with all the volatility of a much larger bet.
+- **At 100% it is about −5% a round**, the losing game from the first piece.
+
+The curve is close to symmetric around its peak, but its consequences are not. Betting half of Kelly keeps 75% of the growth with half the volatility. Betting twice Kelly keeps none of it.
+
+## Half Kelly
+
+That asymmetry is why almost everyone who uses Kelly in practice bets a fraction of it. The Kelly fraction is only optimal if you know the odds exactly, and you never do. If your estimate of the edge is too high by a factor of two, full Kelly puts you at the breakeven point of the curve. Half Kelly, under the same mistake, puts you at full Kelly.
+
+Drawdowns tell the same story. In the continuous-time version of the problem, Ed Thorp showed that betting a fraction $c$ of Kelly gives a probability of $x^{2/c - 1}$ that your wealth ever falls to a fraction $x$ of where it started. At full Kelly, the chance of ever being cut in half is one in two. At half Kelly it is one in eight. Full Kelly maximizes growth, and the ride is brutal.
+
+## For investors
+
+The same logic applies to how much of your money to keep in a risky asset. For returns that behave like geometric Brownian motion, the Kelly fraction is
+
+$$f^* = \frac{\mu - r}{\sigma^2}$$
+
+where $\mu - r$ is the expected return above the risk-free rate and $\sigma^2$ the variance. With an equity premium of 5% a year and volatility of 18%, full Kelly says to hold about 154% of your wealth in stocks, which means borrowing. Half Kelly says about 77%. If the true premium is 3% instead of 5%, full Kelly falls to about 93%, and the investor who borrowed to reach 154% is now betting well past it.
+
+Two things follow. Leverage is not free: past the Kelly fraction, more exposure lowers your long-run growth, and twice Kelly brings it to roughly the risk-free rate. And because the inputs are uncertain, the honest version of Kelly for investors is a range well below the formula, not the formula itself.
+
+## Checked in Lean
+
+The optimality is proved in [lean-ergodicity](https://github.com/unbalancedparentheses/lean-ergodicity) for any bet with two outcomes: a gain of $u$ per unit staked with probability $p$, a loss of $d$ per unit otherwise. No fraction that keeps your wealth positive grows faster than $(pu - (1-p)d)/(ud)$.
+
+```lean
+theorem kelly_optimal {p u d f : ℝ} (hp0 : 0 < p) (hp1 : p < 1) (hu : 0 < u) (hd : 0 < d)
+    (hf1 : 0 < 1 + u * f) (hf2 : 0 < 1 - d * f) :
+    growth p u d f ≤ growth p u d (kellyFraction p u d)
+```
+
+The same file proves that the optimal growth is strictly positive whenever the bet has an edge, that the coin's Kelly fraction is exactly one quarter, and that betting everything on it shrinks your wealth.
+
+## The limits
+
+Kelly maximizes the growth rate of wealth, which is what you care about if you will bet many times and want the most money in the long run. It is not the answer to every question. Paul Samuelson spent years arguing that a person with a fixed horizon and different preferences can rationally choose something else, and he was right that Kelly is a choice, not a law. In 1979 he made the point in an article written entirely in words of one syllable.
+
+The formula also assumes you know the odds, that bets are independent, and that the worst case is the one in your model. Real markets have fat tails, and the bet that ruins you is usually the one your model said could not happen. Kelly with a wrong model is overbetting with a formula attached.
+
+## Further reading
+
+- [Ergodicity, Explained](/series/one-path/ergodicity-explained/): why the coin loses when you bet everything.
+- [Volatility Drag](/series/one-path/volatility-drag/): why the variance term in Kelly's formula is a cost.
+- [Finance Is Geometry](/series/leptokurtic/at-the-core-of-finance-lies-geometry-in-the-end-its-all-jensens-inequality/): Kelly, Jensen and tail hedging in one long argument.
+- John L. Kelly Jr. (1956). "A New Interpretation of Information Rate." *Bell System Technical Journal* 35(4).
+- Edward O. Thorp (2006). "The Kelly Criterion in Blackjack, Sports Betting, and the Stock Market." In *Handbook of Asset and Liability Management*, Volume 1.
+- Paul A. Samuelson (1979). "Why We Should Not Make Mean Log of Wealth Big Though Years to Act Are Long." *Journal of Banking and Finance* 3(4).
+
+---
+
 ### Volatility Drag: Why Your Average Return Overstates Your Wealth
 
-*Published: 2026-10-23*
+*Published: 2026-10-22*
 
 > Volatility drag is the gap between an investment's average return and the rate it actually compounds at: roughly half the variance. Where it comes from and what to do about it.
 
@@ -8118,111 +8306,6 @@ The $\sigma^2/2$ formula is an approximation for small, roughly normal returns. 
 - [Finance Is Geometry, and It All Comes Back to Jensen's Inequality](/series/leptokurtic/at-the-core-of-finance-lies-geometry-in-the-end-its-all-jensens-inequality/): the long version, with the Taylor expansion, Itô's lemma, Kelly and fat tails.
 - [Ergodicity, Explained](/series/one-path/ergodicity-explained/): the same gap seen as time averages against ensemble averages.
 - [The Leptokurtic series](/series/leptokurtic/): two thousand years of financial data, crash detection, and tail hedging on real options.
-
----
-
-### Ergodicity, Explained: Why the Average Outcome Is Not Your Outcome
-
-*Published: 2026-10-22*
-
-> A process is ergodic when the average over time equals the average across people. Wealth is not ergodic, and that changes how you should bet, invest and size risk.
-
-URL: https://federicocarrone.com/series/one-path/ergodicity-explained/
-
-A process is **ergodic** when the average over time, for one participant, equals the average across many participants at a single moment. Wealth is not ergodic. The average wealth of a group can grow while almost every person in it gets poorer. That is why the expected value of a bet is the wrong guide for decisions you repeat with the same money.
-
-<!-- more -->
-
-This is the short version of an idea that runs through most of what I write about finance. The long versions are linked at the end.
-
-## One coin, two answers
-
-Take a coin. Heads, your wealth is multiplied by 1.5. Tails, it is multiplied by 0.6. Is it a good bet?
-
-The textbook answer says yes. The expected outcome of one toss is $0.5 \times 1.5 + 0.5 \times 0.6 = 1.05$, a 5% gain. Give the coin to ten thousand people, let each toss once, and the group as a whole is 5% richer.
-
-Now play it yourself, a hundred times in a row, starting with 100 dollars. Heads and tails each come up about fifty times. Fifty gains of 50% and fifty losses of 40% leave you with
-
-$$\\$100 \times 1.5^{50} \times 0.6^{50} = \\$100 \times 0.9^{50} \approx \\$0.51$$
-
-That is fifty-one cents. Per round, your wealth shrinks by a factor of $\sqrt{1.5 \times 0.6} = \sqrt{0.9} \approx 0.95$, a loss of about 5% each time.
-
-Both numbers are right. The expected wealth after a hundred tosses is about 13,150 dollars, because $1.05^{100} \approx 131$. The median player ends with about fifty cents, and only about 14% of players finish above where they started. The expected value is carried by paths with around 71 heads out of 100, which are so rare that among ten thousand players you would most likely not see a single one. The average is real as arithmetic, and nobody lives it.
-
-The first number is the **ensemble average**: across people, at one moment. The second is the **time average**: one person, across many rounds. When the two agree, the process is ergodic and you can use either. Here they point in opposite directions.
-
-## Why they split
-
-The coin multiplies. A 50% gain followed by a 40% loss does not leave you 10% up, it leaves you at $1.5 \times 0.6 = 0.9$, down 10%. Losses hit whatever you have built, and gains have to rebuild from what is left.
-
-Change the coin so it adds instead. Heads you win 50 dollars, tails you lose 40 dollars, no matter how much you have. Now the average across people and the path of one person agree: both gain about 5 dollars a round. Additive bets are ergodic. The trouble starts when outcomes compound, which is the case for savings, portfolios, companies, and most things that grow.
-
-For a multiplicative process, the number that governs one person through time is the average of the logarithm of the growth factor:
-
-$$g = \mathbb{E}[\ln(\text{factor})] = 0.5 \ln 1.5 + 0.5 \ln 0.6 \approx -0.053$$
-
-The ensemble average is the logarithm of the average factor, $\ln 1.05 \approx +0.049$. Because the logarithm bends downward, the first is always below the second whenever outcomes vary. That gap is [Jensen's inequality](/series/leptokurtic/at-the-core-of-finance-lies-geometry-in-the-end-its-all-jensens-inequality/), and it is the whole reason the averages split.
-
-## Where the word comes from
-
-Ludwig Boltzmann needed a shortcut in the 1870s. To compute the properties of a gas, you would have to follow one molecule for a very long time. He assumed instead that a molecule, given enough time, visits every state the gas allows, so its history looks like a snapshot of many molecules at once. With that assumption, time averages and ensemble averages are interchangeable, and statistical mechanics becomes tractable. That is the ergodic hypothesis.
-
-Economics borrowed the shortcut without the assumption. Expected value, and much of expected utility theory, averages over possible worlds as if the investor could live all of them. In 2019 the physicist Ole Peters published "The ergodicity problem in economics" in *Nature Physics*, arguing that this is the central mistake: a person lives one path through time, and for wealth that path does not behave like the average across paths.
-
-## See it happen
-
-The simulation below runs 180 paths of a strategy that gains 0.9% in most periods and loses 58% about once every 80 periods. In expectation the average across paths grows about 0.2% per period, while the typical path shrinks about 0.16% per period. Press replay and watch the red and blue lines separate.
-
-{{ fixed_point_sim(name="ergodicity", caption="The ensemble mean can rise while the median lived path stagnates. Time averages and ensemble averages are different objects.") }}
-
-The rare crash is what does it. In the average across paths, a 58% loss is one bad event among many good ones, and the paths that missed it pull the average up. On your own path, it takes away more than half of everything the good periods built.
-
-## What to do with it
-
-If you only live the time average, maximize the time average. For bets you repeat with the same money, that means maximizing the expected logarithm of wealth, which is the **Kelly criterion**.
-
-Go back to the coin. Instead of betting everything each round, bet a fraction $f$ of your wealth. Heads multiplies your wealth by $1 + 0.5f$, tails by $1 - 0.4f$. The growth rate per round is
-
-$$g(f) = 0.5 \ln(1 + 0.5f) + 0.5 \ln(1 - 0.4f)$$
-
-which peaks at $f = 0.25$, with $g \approx +0.62\\%$ per round. Betting everything loses about 5% a round for almost everyone. Betting a quarter makes about 0.6% a round for almost everyone, and after a hundred rounds the median player has about 186 dollars instead of fifty cents. Nothing about the coin changed, only how much of your wealth you put on it.
-
-Three practical consequences follow.
-
-**Ruin is different from a loss.** Zero is an absorbing barrier: once you hit it, you cannot compound back. An average that includes paths where you went broke is averaging over outcomes you will never get to continue from. Taleb's version is that you should never cross a river that is on average four feet deep.
-
-**Variance is a cost.** On a single path, volatility lowers the growth rate even when the average return stays the same. For small returns the drag is about half the variance per period. I wrote [a separate short piece on volatility drag](/series/one-path/volatility-drag/).
-
-**Paying for protection can raise growth.** Insurance has negative expected value across policyholders and can still raise the time-average growth of the one who buys it, if it cuts off the losses that do the most damage to compounding. This is the argument behind tail hedging, which I tested on seventeen years of options data in [the tail hedge debate](/series/leptokurtic/the-tail-hedge-debate-spitznagel-is-right/).
-
-## Checked in Lean
-
-The central claim is proved in [lean-ergodicity](https://github.com/unbalancedparentheses/lean-ergodicity), from the strong law of large numbers. If each round multiplies wealth by an independent factor $G$ and $\mathbb{E}[\ln G] < 0$, then wealth goes to zero along almost every path. Nothing in the hypotheses says anything about $\mathbb{E}[G]$, which can be as large as you like.
-
-```lean
-theorem ae_wealth_tendsto_zero (G : ℕ → Ω → ℝ) (hpos : ∀ i ω, 0 < G i ω)
-    (hint : Integrable (fun ω => log (G 0 ω)) μ)
-    (hindep : Pairwise (fun i j => IndepFun (G i) (G j) μ))
-    (hident : ∀ i, IdentDistrib (G i) (G 0) μ μ)
-    (hneg : μ[fun ω => log (G 0 ω)] < 0) :
-    ∀ᵐ ω ∂μ, Tendsto (fun n : ℕ => ∏ i ∈ range n, G i ω) atTop (𝓝 0)
-```
-
-The same repository proves the coin's numbers, Kelly's fraction of one quarter, and that the two averages differ for every bet that is not a sure thing.
-
-## The limits
-
-Ergodicity economics is not settled. Paul Samuelson spent years arguing against treating Kelly as the one rational rule, and critics of Peters point out that maximizing log wealth is equivalent to a particular choice of utility function, so expected utility theory can already express it. That is a fair point. What the ergodicity framing adds is a reason to choose the logarithm that comes from the dynamics of compounding rather than from taste.
-
-The clean results also depend on clean assumptions: a known coin, repeated independent bets, and no other income. Real returns have fat tails, and estimating the tail is much harder than estimating the average, which is the subject of [the Leptokurtic series](/series/leptokurtic/).
-
-## Further reading
-
-- [Finance Is Geometry, and It All Comes Back to Jensen's Inequality](/series/leptokurtic/at-the-core-of-finance-lies-geometry-in-the-end-its-all-jensens-inequality/): the long version, from logarithms to Kelly to tail hedging.
-- [Power Laws, Extremistan, and Non-Ergodicity](/series/fixed-point-ladder/power-laws-extremistan-and-non-ergodicity/): what fat tails do to averages.
-- [Tails and Uncertainty](/explore/tails-and-uncertainty/): this simulation and five more about what data can and cannot tell you.
-- Ole Peters. (2019). "The ergodicity problem in economics." *Nature Physics* 15, 1216 to 1221.
-- John L. Kelly Jr. (1956). "A New Interpretation of Information Rate." *Bell System Technical Journal* 35(4).
 
 ---
 

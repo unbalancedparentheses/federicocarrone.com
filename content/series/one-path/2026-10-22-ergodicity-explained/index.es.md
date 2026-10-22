@@ -2,11 +2,12 @@
 title = "La ergodicidad, explicada: por qué el resultado promedio no es tu resultado"
 slug = "ergodicity-explained"
 date = "2026-10-22"
+weight = 1
 description = "Un proceso es ergódico cuando el promedio en el tiempo es igual al promedio entre personas. La riqueza no es ergódica, y eso cambia cómo conviene apostar, invertir y medir el riesgo."
 [taxonomies]
 keywords = ["ergodicity", "ergodicity economics", "Kelly criterion", "fat tails"]
 [extra]
-source_hash = "aebf98ac0fef1981"
+source_hash = "4063796472dc4787"
 machine_translated = true
 meta_description = "La ergodicidad explicada con una moneda: el jugador promedio se hace rico y casi todos se funden. Promedios temporales, de ensamble y qué hacer."
 author = "Federico Carrone"

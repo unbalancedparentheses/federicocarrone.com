@@ -1,12 +1,13 @@
 +++
 title = "El arrastre de la volatilidad: por qué tu retorno promedio exagera tu riqueza"
 slug = "volatility-drag"
-date = "2026-10-23"
+date = "2026-10-22"
+weight = 2
 description = "El arrastre de la volatilidad es la brecha entre el retorno promedio de una inversión y la tasa a la que realmente se compone: más o menos la mitad de la varianza. De dónde sale y qué hacer."
 [taxonomies]
 keywords = ["volatility", "Jensen's inequality", "Kelly criterion", "ergodicity", "logarithms"]
 [extra]
-source_hash = "254f00bf30881d3d"
+source_hash = "5a303d6eb6fcf88b"
 machine_translated = true
 meta_description = "El arrastre de la volatilidad explicado: por qué un año de +50% y −50% pierde plata, por qué el crecimiento es más o menos μ − σ²/2 y qué hacer."
 author = "Federico Carrone"
