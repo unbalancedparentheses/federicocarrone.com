@@ -3,12 +3,9 @@ title = "One Path"
 sort_by = "date"
 template = "series-overview.html"
 page_template = "series-episode.html"
-generate_feeds = false
-in_search_index = false
+generate_feeds = true
 weight = 1
 insert_anchor_links = "left"
-# Unpublished until the episodes leave draft: then remove render and in_search_index, and set generate_feeds = true.
-render = false
 description = "You live one path through time, not the average across all of them. Short essays on ergodicity, volatility drag and the Kelly criterion, with the mathematics proved in Lean."
 [extra]
 complete = false

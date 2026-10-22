@@ -3,7 +3,6 @@ title = "Ergodicity, Explained: Why the Average Outcome Is Not Your Outcome"
 slug = "ergodicity-explained"
 date = "2026-10-22"
 description = "A process is ergodic when the average over time equals the average across people. Wealth is not ergodic, and that changes how you should bet, invest and size risk."
-draft = true
 [taxonomies]
 keywords = ["ergodicity", "ergodicity economics", "Kelly criterion", "fat tails"]
 [extra]

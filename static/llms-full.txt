@@ -1,7 +1,7 @@
 # Federico Carrone: Complete Content
 
 site: https://federicocarrone.com
-updated: 2026-10-20
+updated: 2026-10-23
 scope: full text export for articles, series episodes, talks, about, keywords, and curated recommendations
 
 > Full text export for articles, series episodes, talks, about, keywords, and curated recommendations. See llms.txt for navigation.
@@ -12062,6 +12062,218 @@ The NUMMI lesson reaches past any specific practice. The value was never in the 
 
 ---
 
+## Series: One Path
+
+You live one path through time, not the average across all of them. Short essays on ergodicity, volatility drag and the Kelly criterion, with the mathematics proved in Lean.
+
+### Volatility Drag: Why Your Average Return Overstates Your Wealth
+
+*Published: 2026-10-23*
+
+> Volatility drag is the gap between an investment's average return and the rate it actually compounds at: roughly half the variance. Where it comes from and what to do about it.
+
+URL: https://federicocarrone.com/series/one-path/volatility-drag/
+
+**Volatility drag** is the gap between the average return of an investment and the rate at which it actually compounds. For returns that are not too large, the compound growth rate is roughly the average return minus half the variance, $G \approx \mu - \sigma^2/2$. The more an investment swings, the more its average return overstates what you end up with.
+
+<!-- more -->
+
+This is the short version of an argument I make at length in [Finance Is Geometry](/series/leptokurtic/at-the-core-of-finance-lies-geometry-in-the-end-its-all-jensens-inequality/). If you only read one thing about it, read this.
+
+## A year that averages zero and loses money
+
+Start with \$100. It goes up 50%, then down 50%.
+
+- After the gain: $\$100 \times 1.5 = \$150$
+- After the loss: $\$150 \times 0.5 = \$75$
+
+The average of the two returns is zero, and you lost a quarter of your money. The loss was applied to \$150, the gain to \$100, so the loss took away more than the gain added. Nothing exotic happened. This is what compounding does to anything that swings.
+
+The same asymmetry shows up in the gain you need to recover from a loss:
+
+| Loss | Gain needed to break even |
+|---|---|
+| 10% | 11.1% |
+| 20% | 25% |
+| 50% | 100% |
+| 80% | 400% |
+| 89% | 809% |
+
+The last row is the Dow Jones Industrial Average from September 1929 to July 1932. In price terms it took until November 1954 to get back to its 1929 peak.
+
+![A convex curve of the percentage gain required to break even against the size of the loss, rising far above the symmetric gain-equals-loss reference line and curving sharply upward past a 50% loss](/images/articles/jensen-recovery.svg)
+
+*If recovery were symmetric it would track the dashed line. The deeper the loss, the further the required gain runs away from it.*
+
+## The formula
+
+The general rule is that a loss of $L$ needs a gain of $L/(1-L)$ to recover. For a whole sequence of returns, the number that matters is the average of $\ln(1+R)$, the log of each period's growth factor, because logs turn the multiplication of compounding into addition. Expanding that around the average return $\mu$ gives
+
+$$G = \mathbb{E}[\ln(1+R)] \approx \mu - \frac{\sigma^2}{2}$$
+
+where $\sigma^2$ is the variance of returns. In continuous-time finance the same term appears exactly: under geometric Brownian motion, log wealth drifts at $\mu - \sigma^2/2$, not at $\mu$.
+
+Some numbers. A portfolio averaging 10% a year with 20% volatility compounds at roughly 8%. Two funds that both average 10% a year, one with 10% volatility and one with 30%, compound at roughly 9.5% and 5.5%. Over thirty years that is the difference between turning \$10,000 into about \$150,000 and into about \$50,000. The average return is the same, and the ending wealth differs by a factor of three.
+
+## Why it happens
+
+The logarithm bends downward. Take the two outcomes from the example, a factor of 1.5 and a factor of 0.5, and mark them on the log curve. Averaging the factors first gives 1.0, and $\ln 1.0 = 0$. Taking logs first and then averaging gives $\frac{\ln 1.5 + \ln 0.5}{2} \approx -0.144$. The second is below the first because the straight line between two points of a downward-bending curve sits under the curve.
+
+![A concave logarithm curve with the points for a 50% loss and a 50% gain marked, the straight chord between them, and a vertical arrow showing the gap between the log of the average wealth factor and the average of the logs](/images/articles/jensen-concavity.svg)
+
+*Averaging first lands on the curve at zero. Taking logs first lands on the chord, below it, at about −0.14. That vertical gap is the cost of variance.*
+
+That is Jensen's inequality: for a concave function, the average of the function is at most the function of the average. Applied to wealth it says $\mathbb{E}[\ln(1+R)] \le \ln(1 + \mathbb{E}[R])$, with equality only when returns never vary. The $\sigma^2/2$ formula is the first term of the gap.
+
+## Which average is yours
+
+The arithmetic average is not wrong. It is the right number for one period, or for the average result across many investors who each hold the asset once. It is the wrong number for one investor holding it through many periods, which is what most of us do. That investor lives the compound rate.
+
+The gap between those two averages is what makes wealth non-ergodic, which I explain with a single coin in [Ergodicity, Explained](/series/one-path/ergodicity-explained/).
+
+{{ fixed_point_sim(name="volatility-drag", caption="Four hundred investors with the same average return. Raise the volatility and watch the median investor fall below the average compounded, close to what μ − σ²/2 predicts.") }}
+
+Set the average return to 10% and move the volatility. At 0% every path is the red line. At 20% the median investor compounds near 8%, and at 40% near 2%, with the same average return throughout.
+
+## What to do about it
+
+If volatility is a cost, then reducing it is worth something even when it does not raise the average return.
+
+**Diversify.** Combining assets that do not move together lowers $\sigma^2$ for a given $\mu$. The drag falls with the square of volatility, so halving volatility cuts the drag to a quarter.
+
+**Be careful with leverage.** Doubling your exposure doubles $\mu$ and quadruples $\sigma^2$. Past a point, more leverage lowers the growth rate, and the point where growth is highest is the Kelly fraction, which in this approximation is $\mu/\sigma^2$ with $\mu$ measured above the risk-free rate.
+
+**Cut the worst losses.** Because the drag comes from the size of the swings, the large losses do most of the damage. Paying a small, steady cost to remove them can raise the compound rate even though it lowers the average. That is the case for tail hedging, which I tested with seventeen years of options data in [the tail hedge debate](/series/leptokurtic/the-tail-hedge-debate-spitznagel-is-right/).
+
+## Checked in Lean
+
+The formula is proved, not just derived, in [lean-ergodicity](https://github.com/unbalancedparentheses/lean-ergodicity). For any finite distribution of returns smaller than 100%, the compound growth rate equals $\mu - \sigma^2/2 - \mu^2/2$ up to an error the theorem bounds explicitly. The extra $\mu^2/2$ is the price of working in discrete time; it vanishes in the continuous-time version.
+
+```lean
+theorem volatility_drag (s : Finset ι) (w R : ι → ℝ)
+    (hw : ∀ i ∈ s, 0 ≤ w i) (hsum : ∑ i ∈ s, w i = 1) (hR : ∀ i ∈ s, |R i| < 1) :
+    |∑ i ∈ s, w i * log (1 + R i) -
+        (mean s w R - variance s w R / 2 - mean s w R ^ 2 / 2)| ≤
+      ∑ i ∈ s, w i * (|R i| ^ 3 / (1 - |R i|))
+```
+
+## The limits
+
+The $\sigma^2/2$ formula is an approximation for small, roughly normal returns. Real returns have fat tails, and the higher moments add drag of their own: negative skew and large kurtosis make it worse than $\sigma^2/2$ suggests. The exact quantity is always $\mathbb{E}[\ln(1+R)]$, and when one loss is large enough to wipe you out, no formula based on variance captures it. Zero is a point you do not come back from.
+
+## Further reading
+
+- [Finance Is Geometry, and It All Comes Back to Jensen's Inequality](/series/leptokurtic/at-the-core-of-finance-lies-geometry-in-the-end-its-all-jensens-inequality/): the long version, with the Taylor expansion, Itô's lemma, Kelly and fat tails.
+- [Ergodicity, Explained](/series/one-path/ergodicity-explained/): the same gap seen as time averages against ensemble averages.
+- [The Leptokurtic series](/series/leptokurtic/): two thousand years of financial data, crash detection, and tail hedging on real options.
+
+---
+
+### Ergodicity, Explained: Why the Average Outcome Is Not Your Outcome
+
+*Published: 2026-10-22*
+
+> A process is ergodic when the average over time equals the average across people. Wealth is not ergodic, and that changes how you should bet, invest and size risk.
+
+URL: https://federicocarrone.com/series/one-path/ergodicity-explained/
+
+A process is **ergodic** when the average over time, for one participant, equals the average across many participants at a single moment. Wealth is not ergodic. The average wealth of a group can grow while almost every person in it gets poorer. That is why the expected value of a bet is the wrong guide for decisions you repeat with the same money.
+
+<!-- more -->
+
+This is the short version of an idea that runs through most of what I write about finance. The long versions are linked at the end.
+
+## One coin, two answers
+
+Take a coin. Heads, your wealth is multiplied by 1.5. Tails, it is multiplied by 0.6. Is it a good bet?
+
+The textbook answer says yes. The expected outcome of one toss is $0.5 \times 1.5 + 0.5 \times 0.6 = 1.05$, a 5% gain. Give the coin to ten thousand people, let each toss once, and the group as a whole is 5% richer.
+
+Now play it yourself, a hundred times in a row, starting with \$100. Heads and tails each come up about fifty times. Fifty gains of 50% and fifty losses of 40% leave you with
+
+$$\$100 \times 1.5^{50} \times 0.6^{50} = \$100 \times 0.9^{50} \approx \$0.51$$
+
+That is fifty-one cents. Per round, your wealth shrinks by a factor of $\sqrt{1.5 \times 0.6} = \sqrt{0.9} \approx 0.95$, a loss of about 5% each time.
+
+Both numbers are right. The expected wealth after a hundred tosses is about \$13,150, because $1.05^{100} \approx 131$. The median player ends with about fifty cents, and only about 14% of players finish above where they started. The expected value is carried by paths with around 71 heads out of 100, which are so rare that among ten thousand players you would most likely not see a single one. The average is real as arithmetic, and nobody lives it.
+
+The first number is the **ensemble average**: across people, at one moment. The second is the **time average**: one person, across many rounds. When the two agree, the process is ergodic and you can use either. Here they point in opposite directions.
+
+## Why they split
+
+The coin multiplies. A 50% gain followed by a 40% loss does not leave you 10% up, it leaves you at $1.5 \times 0.6 = 0.9$, down 10%. Losses hit whatever you have built, and gains have to rebuild from what is left.
+
+Change the coin so it adds instead. Heads you win \$50, tails you lose \$40, no matter how much you have. Now the average across people and the path of one person agree: both gain about \$5 a round. Additive bets are ergodic. The trouble starts when outcomes compound, which is the case for savings, portfolios, companies, and most things that grow.
+
+For a multiplicative process, the number that governs one person through time is the average of the logarithm of the growth factor:
+
+$$g = \mathbb{E}[\ln(\text{factor})] = 0.5 \ln 1.5 + 0.5 \ln 0.6 \approx -0.053$$
+
+The ensemble average is the logarithm of the average factor, $\ln 1.05 \approx +0.049$. Because the logarithm bends downward, the first is always below the second whenever outcomes vary. That gap is [Jensen's inequality](/series/leptokurtic/at-the-core-of-finance-lies-geometry-in-the-end-its-all-jensens-inequality/), and it is the whole reason the averages split.
+
+## Where the word comes from
+
+Ludwig Boltzmann needed a shortcut in the 1870s. To compute the properties of a gas, you would have to follow one molecule for a very long time. He assumed instead that a molecule, given enough time, visits every state the gas allows, so its history looks like a snapshot of many molecules at once. With that assumption, time averages and ensemble averages are interchangeable, and statistical mechanics becomes tractable. That is the ergodic hypothesis.
+
+Economics borrowed the shortcut without the assumption. Expected value, and much of expected utility theory, averages over possible worlds as if the investor could live all of them. In 2019 the physicist Ole Peters published "The ergodicity problem in economics" in *Nature Physics*, arguing that this is the central mistake: a person lives one path through time, and for wealth that path does not behave like the average across paths.
+
+## See it happen
+
+The simulation below runs 180 paths of a strategy that gains 0.9% in most periods and loses 58% about once every 80 periods. In expectation the average across paths grows about 0.2% per period, while the typical path shrinks about 0.16% per period. Press replay and watch the red and blue lines separate.
+
+{{ fixed_point_sim(name="ergodicity", caption="The ensemble mean can rise while the median lived path stagnates. Time averages and ensemble averages are different objects.") }}
+
+The rare crash is what does it. In the average across paths, a 58% loss is one bad event among many good ones, and the paths that missed it pull the average up. On your own path, it takes away more than half of everything the good periods built.
+
+## What to do with it
+
+If you only live the time average, maximize the time average. For bets you repeat with the same money, that means maximizing the expected logarithm of wealth, which is the **Kelly criterion**.
+
+Go back to the coin. Instead of betting everything each round, bet a fraction $f$ of your wealth. Heads multiplies your wealth by $1 + 0.5f$, tails by $1 - 0.4f$. The growth rate per round is
+
+$$g(f) = 0.5 \ln(1 + 0.5f) + 0.5 \ln(1 - 0.4f)$$
+
+which peaks at $f = 0.25$, with $g \approx +0.62\%$ per round. Betting everything loses about 5% a round for almost everyone. Betting a quarter makes about 0.6% a round for almost everyone, and after a hundred rounds the median player has about \$186 instead of fifty cents. Nothing about the coin changed, only how much of your wealth you put on it.
+
+Three practical consequences follow.
+
+**Ruin is different from a loss.** Zero is an absorbing barrier: once you hit it, you cannot compound back. An average that includes paths where you went broke is averaging over outcomes you will never get to continue from. Taleb's version is that you should never cross a river that is on average four feet deep.
+
+**Variance is a cost.** On a single path, volatility lowers the growth rate even when the average return stays the same. For small returns the drag is about half the variance per period. I wrote [a separate short piece on volatility drag](/series/one-path/volatility-drag/).
+
+**Paying for protection can raise growth.** Insurance has negative expected value across policyholders and can still raise the time-average growth of the one who buys it, if it cuts off the losses that do the most damage to compounding. This is the argument behind tail hedging, which I tested on seventeen years of options data in [the tail hedge debate](/series/leptokurtic/the-tail-hedge-debate-spitznagel-is-right/).
+
+## Checked in Lean
+
+The central claim is proved in [lean-ergodicity](https://github.com/unbalancedparentheses/lean-ergodicity), from the strong law of large numbers. If each round multiplies wealth by an independent factor $G$ and $\mathbb{E}[\ln G] < 0$, then wealth goes to zero along almost every path. Nothing in the hypotheses says anything about $\mathbb{E}[G]$, which can be as large as you like.
+
+```lean
+theorem ae_wealth_tendsto_zero (G : ℕ → Ω → ℝ) (hpos : ∀ i ω, 0 < G i ω)
+    (hint : Integrable (fun ω => log (G 0 ω)) μ)
+    (hindep : Pairwise (fun i j => IndepFun (G i) (G j) μ))
+    (hident : ∀ i, IdentDistrib (G i) (G 0) μ μ)
+    (hneg : μ[fun ω => log (G 0 ω)] < 0) :
+    ∀ᵐ ω ∂μ, Tendsto (fun n : ℕ => ∏ i ∈ range n, G i ω) atTop (𝓝 0)
+```
+
+The same repository proves the coin's numbers, Kelly's fraction of one quarter, and that the two averages differ for every bet that is not a sure thing.
+
+## The limits
+
+Ergodicity economics is not settled. Paul Samuelson spent years arguing against treating Kelly as the one rational rule, and critics of Peters point out that maximizing log wealth is equivalent to a particular choice of utility function, so expected utility theory can already express it. That is a fair point. What the ergodicity framing adds is a reason to choose the logarithm that comes from the dynamics of compounding rather than from taste.
+
+The clean results also depend on clean assumptions: a known coin, repeated independent bets, and no other income. Real returns have fat tails, and estimating the tail is much harder than estimating the average, which is the subject of [the Leptokurtic series](/series/leptokurtic/).
+
+## Further reading
+
+- [Finance Is Geometry, and It All Comes Back to Jensen's Inequality](/series/leptokurtic/at-the-core-of-finance-lies-geometry-in-the-end-its-all-jensens-inequality/): the long version, from logarithms to Kelly to tail hedging.
+- [Power Laws, Extremistan, and Non-Ergodicity](/series/fixed-point-ladder/power-laws-extremistan-and-non-ergodicity/): what fat tails do to averages.
+- [Tails and Uncertainty](/explore/tails-and-uncertainty/): this simulation and five more about what data can and cannot tell you.
+- Ole Peters. (2019). "The ergodicity problem in economics." *Nature Physics* 15, 1216 to 1221.
+- John L. Kelly Jr. (1956). "A New Interpretation of Information Rate." *Bell System Technical Journal* 35(4).
+
+---
+
 ## Series: Theorem Proving
 
 A proof is a program and a theorem is a type. This series builds that idea from Curry-Howard to a tiny Python prover, a mini-Lean in Julia, and real proofs in Lean 4.
@@ -13431,10 +13643,13 @@ URL: https://federicocarrone.com/about/
 ### ergodicity
 
 - [Markets as Reflexive Fixed Points](https://federicocarrone.com/series/fixed-point-ladder/markets-as-reflexive-fixed-points/): Series (When Rules Repeat: The Fixed Point Ladder)
+- [Volatility Drag: Why Your Average Return Overstates Your Wealth](https://federicocarrone.com/series/one-path/volatility-drag/): Series (One Path)
+- [Ergodicity, Explained: Why the Average Outcome Is Not Your Outcome](https://federicocarrone.com/series/one-path/ergodicity-explained/): Series (One Path)
 
 ### ergodicity economics
 
 - [Finance Is Geometry, and It All Comes Back to Jensen’s Inequality](https://federicocarrone.com/series/leptokurtic/at-the-core-of-finance-lies-geometry-in-the-end-its-all-jensens-inequality/): Series (Leptokurtic)
+- [Ergodicity, Explained: Why the Average Outcome Is Not Your Outcome](https://federicocarrone.com/series/one-path/ergodicity-explained/): Series (One Path)
 
 ### errors on errors
 
@@ -13472,6 +13687,7 @@ URL: https://federicocarrone.com/about/
 - [Power Laws, Extremistan, and Non-Ergodicity](https://federicocarrone.com/series/fixed-point-ladder/power-laws-extremistan-and-non-ergodicity/): Series (When Rules Repeat: The Fixed Point Ladder)
 - [Detecting Crashes with Fat-Tail Statistics](https://federicocarrone.com/series/leptokurtic/detecting-crashes-with-fat-tail-statistics/): Series (Leptokurtic)
 - [Twenty Centuries of Financial Data: What 240 Countries and 2,000 Years Reveal](https://federicocarrone.com/series/leptokurtic/twenty-centuries-of-financial-data/): Series (Leptokurtic)
+- [Ergodicity, Explained: Why the Average Outcome Is Not Your Outcome](https://federicocarrone.com/series/one-path/ergodicity-explained/): Series (One Path)
 
 ### Feigenbaum
 
@@ -13626,6 +13842,7 @@ URL: https://federicocarrone.com/about/
 ### Jensen's inequality
 
 - [Finance Is Geometry, and It All Comes Back to Jensen’s Inequality](https://federicocarrone.com/series/leptokurtic/at-the-core-of-finance-lies-geometry-in-the-end-its-all-jensens-inequality/): Series (Leptokurtic)
+- [Volatility Drag: Why Your Average Return Overstates Your Wealth](https://federicocarrone.com/series/one-path/volatility-drag/): Series (One Path)
 
 ### julia
 
@@ -13647,6 +13864,8 @@ URL: https://federicocarrone.com/about/
 ### Kelly criterion
 
 - [Finance Is Geometry, and It All Comes Back to Jensen’s Inequality](https://federicocarrone.com/series/leptokurtic/at-the-core-of-finance-lies-geometry-in-the-end-its-all-jensens-inequality/): Series (Leptokurtic)
+- [Volatility Drag: Why Your Average Return Overstates Your Wealth](https://federicocarrone.com/series/one-path/volatility-drag/): Series (One Path)
+- [Ergodicity, Explained: Why the Average Outcome Is Not Your Outcome](https://federicocarrone.com/series/one-path/ergodicity-explained/): Series (One Path)
 
 ### Koijen
 
@@ -13702,6 +13921,7 @@ URL: https://federicocarrone.com/about/
 ### logarithms
 
 - [Finance Is Geometry, and It All Comes Back to Jensen’s Inequality](https://federicocarrone.com/series/leptokurtic/at-the-core-of-finance-lies-geometry-in-the-end-its-all-jensens-inequality/): Series (Leptokurtic)
+- [Volatility Drag: Why Your Average Return Overstates Your Wealth](https://federicocarrone.com/series/one-path/volatility-drag/): Series (One Path)
 
 ### logic
 
@@ -14058,6 +14278,7 @@ URL: https://federicocarrone.com/about/
 
 - [The Tail Hedge Debate: Spitznagel Is Right, AQR Is Answering the Wrong Question](https://federicocarrone.com/series/leptokurtic/the-tail-hedge-debate-spitznagel-is-right/): Series (Leptokurtic)
 - [Twenty Centuries of Financial Data: What 240 Countries and 2,000 Years Reveal](https://federicocarrone.com/series/leptokurtic/twenty-centuries-of-financial-data/): Series (Leptokurtic)
+- [Volatility Drag: Why Your Average Return Overstates Your Wealth](https://federicocarrone.com/series/one-path/volatility-drag/): Series (One Path)
 
 ### volatility clustering
 

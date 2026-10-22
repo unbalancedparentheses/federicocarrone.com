@@ -3,12 +3,9 @@ title = "Una sola trayectoria"
 sort_by = "date"
 template = "series-overview.html"
 page_template = "series-episode.html"
-generate_feeds = false
-in_search_index = false
+generate_feeds = true
 weight = 1
 insert_anchor_links = "left"
-# Unpublished until the episodes leave draft: then remove render and in_search_index, and set generate_feeds = true.
-render = false
 description = "Vivís una sola trayectoria en el tiempo, no el promedio de todas. Textos cortos sobre ergodicidad, el arrastre de la volatilidad y el criterio de Kelly, con la matemática demostrada en Lean."
 [extra]
 source_hash = "ee2d24cda88ef408"

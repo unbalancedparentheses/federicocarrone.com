@@ -3,7 +3,6 @@ title = "La ergodicidad, explicada: por qué el resultado promedio no es tu resu
 slug = "ergodicity-explained"
 date = "2026-10-22"
 description = "Un proceso es ergódico cuando el promedio en el tiempo es igual al promedio entre personas. La riqueza no es ergódica, y eso cambia cómo conviene apostar, invertir y medir el riesgo."
-draft = true
 [taxonomies]
 keywords = ["ergodicity", "ergodicity economics", "Kelly criterion", "fat tails"]
 [extra]

@@ -3,7 +3,6 @@ title = "Volatility Drag: Why Your Average Return Overstates Your Wealth"
 slug = "volatility-drag"
 date = "2026-10-23"
 description = "Volatility drag is the gap between an investment's average return and the rate it actually compounds at: roughly half the variance. Where it comes from and what to do about it."
-draft = true
 [taxonomies]
 keywords = ["volatility", "Jensen's inequality", "Kelly criterion", "ergodicity", "logarithms"]
 [extra]
