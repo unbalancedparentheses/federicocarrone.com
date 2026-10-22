@@ -6,6 +6,7 @@ all: build-css build
 
 build: generate-collections
 	$(NIX_RUN) zola build
+	$(NIX_RUN) python3 scripts/add_image_dimensions.py
 
 build-css:
 	$(NIX_RUN) lightningcss static/style/*.css --minify --output-dir static/style/min/
