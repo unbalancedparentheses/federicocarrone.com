@@ -9,6 +9,7 @@ draft = false
 insert_anchor_links = "left"
 description = "A seven-part series on repeated rules, fixed points, attractors, chaos, fractals, power laws, non-ergodicity, number theory, self-reference, life, and markets."
 [extra]
+subtitle = "Repeated rules, from stability to chaos and self-reference"
 header_image = "/images/photos/romanesco-broccoli.webp"
 header_image_caption = "A head of Romanesco broccoli. Photo: Ivar Leidus, CC BY-SA 4.0, via Wikimedia Commons."
 header_image_note = "Each floret is a smaller copy of the whole head, and each of its florets a smaller copy again. The plant is one growth rule applied to its own output, which is the ladder this series climbs."

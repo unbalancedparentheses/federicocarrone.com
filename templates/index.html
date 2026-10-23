@@ -20,8 +20,8 @@
   Homepage, in priority order:
 
     1. who this is, over one full-bleed photograph
-    2. the latest piece, large, then the next three as cards
-    3. Start here, the canon for a first-time visitor, then Explore
+    2. four representative pieces for a first-time visitor
+    3. the latest pieces, then Explore and featured simulations
     4. series as image tiles, most recently active first
     5. a strip from the Library, which is half of what this site is
 #}
@@ -42,6 +42,11 @@
     {%- else %}
     <p class="page-hero-dek">I write about things that take a long time to play out: why some things compound and others blow up, what makes institutions and software last, and what we lose when everything speeds up. I also build them. More than a decade ago I founded <a href="https://lambdaclass.com">LambdaClass</a>, where we make <a href="https://github.com/lambdaclass/ethrex">Ethrex</a>, <a href="https://github.com/unbalancedparentheses/concrete2">Concrete</a>, and <a href="https://github.com/lambdaclass/lambdaworks">Lambdaworks</a>, and with our partners we built <a href="http://pamm.wtf/">pamm.wtf</a>: billions of dollars flow through these systems every month. Over the last two decades, with the teams I’ve worked with, I’ve helped build systems used by millions of people across different industries. On the culture side I’m building <a href="https://www.421.news/en/">421</a>, a magazine about culture and technology. I direct the academic committee of the <a href="https://ccsd.uba.ar/">Centro de Criptografía y Sistemas Distribuidos</a> at the University of Buenos Aires, and through <a href="https://ergodicgroup.com">Ergodic Group</a> I hold companies across distributed systems, AI, gaming, wine, and culture.</p>
     {%- endif %}
+    <nav class="home-entry-links" aria-label="{% if lang == "es" %}Por dónde empezar{% else %}Ways to explore{% endif %}">
+      <a href="{% if lang == "es" %}/es{% endif %}/about/">{% if lang == "es" %}Más sobre mí{% else %}More about me{% endif %}</a>
+      <a href="#latest-heading">{% if lang == "es" %}Lo último{% else %}Latest writing{% endif %}</a>
+      <a href="{% if lang == "es" %}/es{% endif %}/explore/#simulations">{% if lang == "es" %}Simulaciones{% else %}Simulations{% endif %}</a>
+    </nav>
   </div>
   <p class="home-credit">{% if lang == "es" %}Salida de la Tierra, Apollo 8, 24 de diciembre de 1968. Foto: William Anders, NASA, dominio público.{% else %}Earthrise, Apollo 8, 24 December 1968. Photo: William Anders, NASA, public domain.{% endif %}</p>
 </header>
@@ -69,6 +74,32 @@
 
 {% set sorted_items = all_items | sort(attribute = "date") | reverse -%}
 {%- set latest_items = sorted_items %}
+
+{#- Each pick is [path, English note, Spanish note]; the title comes from the page in the current language. -#}
+<section class="home-section" aria-labelledby="start-heading">
+  <div class="section-head"><h2 id="start-heading">{% if lang == "es" %}Para empezar{% else %}Start here{% endif %}</h2></div>
+  <ol class="start-list">
+  {%- for pick in [
+    "series/les-circuits-longs/2026-03-03-legibility-kills-what-it-measures/index", "What gets lost when we optimize only what we can measure.", "Qué se pierde cuando optimizamos solo lo que podemos medir.",
+    "series/leptokurtic/2026-03-01-at-the-core-of-finance-lies-geometry-in-the-end-its-all-jensens-inequality/index", "The geometry connecting compounding, Kelly, and survival.", "La geometría que conecta el crecimiento compuesto, Kelly y la supervivencia.",
+    "series/les-circuits-longs/2026-02-05-friction-as-luxury/index", "Why difficulty and waiting help give life meaning.", "Por qué la dificultad y la espera ayudan a darle sentido a la vida.",
+    "articles/2026-09-23-when-civilization-escapes-the-human/index", "What happens to purpose when civilization no longer needs us?", "¿Qué pasa con el propósito cuando la civilización ya no nos necesita?"
+  ] %}
+    {%- if loop.index0 % 3 == 0 %}
+    {%- set original = get_page(path = pick ~ ".md") %}
+    {%- if lang == "es" and original.extra.translation_url %}
+    <li><a href="{{ original.extra.translation_url | safe }}" hreflang="es">Cuando la civilización se escapa de lo humano</a><span class="pick-source"> · 421</span>
+    {%- else %}
+    {%- set pick_page = get_page(path = pick ~ ext) %}
+    <li><a href="{{ pick_page.permalink | safe }}">{{ pick_page.title | markdown(inline = true) | striptags | safe }}</a>
+    {%- endif %}
+    {%- endif %}
+    {%- if loop.index0 % 3 == 1 and lang != "es" %} <span class="picks-note">{{ pick }}</span></li>{% endif %}
+    {%- if loop.index0 % 3 == 2 and lang == "es" %} <span class="picks-note">{{ pick }}</span></li>{% endif %}
+  {%- endfor %}
+  </ol>
+</section>
+
 
 <section class="home-section" aria-labelledby="latest-heading">
   <div class="section-head"><h2 id="latest-heading">{% if lang == "es" %}Últimos{% else %}Latest{% endif %}</h2><a href="{% if lang == "es" %}/es/articles/{% else %}/articles/{% endif %}">{% if lang == "es" %}Todos los artículos{% else %}All articles{% endif %}</a></div>
@@ -120,30 +151,6 @@
   </ul>
 </section>
 
-{#- Each pick is [path, English note, Spanish note]; the title comes from the page in the current language. -#}
-<section class="home-section" aria-labelledby="start-heading">
-  <div class="section-head"><h2 id="start-heading">{% if lang == "es" %}Para empezar{% else %}Start here{% endif %}</h2></div>
-  <ol class="start-list">
-  {%- for pick in [
-    "series/les-circuits-longs/2025-12-15-notes-on-culture-infrastructure-time-and-ergodicity/index", "The philosophical foundation behind everything else.", "La base filosófica de todo lo demás.",
-    "series/ethereum/2025-12-02-the-missing-institution-of-the-internet/index", "Why Ethereum matters as infrastructure, not speculation.", "Por qué Ethereum importa como infraestructura y no como especulación.",
-    "series/one-path/2026-10-22-ergodicity-explained/index", "The idea behind the finance essays, short, with a simulation.", "La idea detrás de los ensayos de finanzas, corta y con una simulación.",
-    "series/leptokurtic/2026-02-26-the-tail-hedge-debate-spitznagel-is-right/index", "The practical portfolio case for convexity.", "El argumento práctico de cartera a favor de la convexidad.",
-    "series/leptokurtic/2026-03-01-at-the-core-of-finance-lies-geometry-in-the-end-its-all-jensens-inequality/index", "Compounding, Kelly, Jensen, and survival.", "Interés compuesto, Kelly, Jensen y supervivencia.",
-    "series/les-circuits-longs/2025-12-23-the-death-of-the-inner-self/index", "On consciousness, identity, and what technology dissolves.", "Sobre la conciencia, la identidad y lo que la tecnología disuelve.",
-    "series/les-circuits-longs/2026-02-05-friction-as-luxury/index", "Why scarcity and difficulty create value.", "Por qué la escasez y la dificultad crean valor.",
-    "articles/2026-03-13-health-guide/index", "An ordered, evidence-based health guide for nerds.", "Una guía de salud ordenada y basada en evidencia, para nerds."
-  ] %}
-    {%- if loop.index0 % 3 == 0 %}
-    {%- set pick_page = get_page(path = pick ~ ext) %}
-    <li><a href="{{ pick_page.permalink | safe }}">{{ pick_page.title | markdown(inline = true) | striptags | safe }}</a>
-    {%- endif %}
-    {%- if loop.index0 % 3 == 1 and lang != "es" %} <span class="picks-note">{{ pick }}</span></li>{% endif %}
-    {%- if loop.index0 % 3 == 2 and lang == "es" %} <span class="picks-note">{{ pick }}</span></li>{% endif %}
-  {%- endfor %}
-  </ol>
-</section>
-
 <section class="home-section" aria-labelledby="explore-heading">
   <div class="section-head"><h2 id="explore-heading">{% if lang == "es" %}Explorar{% else %}Explore{% endif %}</h2><a href="{{ lp }}/explore/">{% if lang == "es" %}Ideas, simulaciones y datos{% else %}Ideas, simulations and data{% endif %}</a></div>
   {#- A quiet copy of the Ideas constellation: the shape of the writing at a
@@ -163,10 +170,20 @@
     </a>
     <ul class="explore-band explore-band--stacked">
       <li><a href="{{ lp }}/explore/#ideas"><strong>{% if lang == "es" %}Seguí una idea por todo lo escrito{% else %}Follow an idea across the writing{% endif %}</strong><span>{% if lang == "es" %}{{ g.nodes | length }} ideas que vuelven, de la ergodicidad a la confianza.{% else %}{{ g.nodes | length }} ideas that keep coming back, from ergodicity to trust.{% endif %}</span></a></li>
-      <li><a href="{{ lp }}/explore/feedback-and-cascades/#sandpile"><strong>{% if lang == "es" %}Tirá granos sobre una pila de arena{% else %}Drop grains on a sandpile{% endif %}</strong><span>{% if lang == "es" %}Una de 28 simulaciones hechas para los ensayos.{% else %}One of 28 simulations built for the essays.{% endif %}</span></a></li>
+      <li><a href="{{ lp }}/explore/#foundations"><strong>{% if lang == "es" %}Aprendé los fundamentos{% else %}Learn the foundations{% endif %}</strong><span>{% if lang == "es" %}Tres recorridos por riesgo, demostraciones y caos.{% else %}Three reading paths through risk, proofs, and chaos.{% endif %}</span></a></li>
       <li><a href="{{ lp }}/data/forex-centuries/"><strong>{% if lang == "es" %}Descargá los datos históricos{% else %}Download the historical data{% endif %}</strong><span>{% if lang == "es" %}Tipos de cambio, oro y precios de materias primas desde el año&nbsp;1.{% else %}Exchange rates, gold, and commodity prices back to the year&nbsp;1.{% endif %}</span></a></li>
     </ul>
   </div>
+</section>
+
+<section class="home-section" aria-labelledby="home-simulations-heading">
+  <div class="section-head"><h2 id="home-simulations-heading">{% if lang == "es" %}Probá una idea{% else %}Try an idea{% endif %}</h2><a href="{{ lp }}/explore/#simulations">{% if lang == "es" %}Las 28 simulaciones{% else %}All 28 simulations{% endif %}</a></div>
+  <p class="discovery-intro">{% if lang == "es" %}Cambiá los supuestos y mirá qué pasa. Estos modelos generan sus propios datos; no son mediciones del mundo real.{% else %}Change the assumptions and see what happens. These models generate their own data; they are not real-world measurements.{% endif %}</p>
+  <ul class="explore-band">
+    <li><a href="{{ lp }}/explore/feedback-and-cascades/#sandpile"><strong>{% if lang == "es" %}¿Cuándo un grano provoca una avalancha?{% else %}When does one grain trigger an avalanche?{% endif %}</strong><span>{% if lang == "es" %}Agregá granos y observá cómo una pila llega al borde de la inestabilidad.{% else %}Add grains and watch a sandpile reach the edge of instability.{% endif %}</span></a></li>
+    <li><a href="{{ lp }}/explore/chaos-and-fixed-points/#logistic"><strong>{% if lang == "es" %}¿Cómo una regla simple produce caos?{% else %}How does a simple rule produce chaos?{% endif %}</strong><span>{% if lang == "es" %}Mové la tasa de crecimiento y seguí el paso del equilibrio a los ciclos y al caos.{% else %}Adjust the growth rate and follow equilibrium into cycles and chaos.{% endif %}</span></a></li>
+    <li><a href="{{ lp }}/explore/feedback-and-cascades/#risk-feedback"><strong>{% if lang == "es" %}¿Puede el control de riesgo crear riesgo?{% else %}Can managing risk create more risk?{% endif %}</strong><span>{% if lang == "es" %}Explorá qué pasa cuando los participantes reducen su exposición al mismo tiempo.{% else %}Explore what happens when participants reduce their exposure at the same time.{% endif %}</span></a></li>
+  </ul>
 </section>
 
 {#

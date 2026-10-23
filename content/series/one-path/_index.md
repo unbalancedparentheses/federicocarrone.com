@@ -8,6 +8,7 @@ weight = 1
 insert_anchor_links = "left"
 description = "You live one path through time, not the average across all of them. Short essays on ergodicity, volatility drag and the Kelly criterion, with the mathematics proved in Lean."
 [extra]
+subtitle = "Ergodicity, compounding, and survival"
 complete = false
 header_image = "/images/photos/perseverance-tracks-2022.webp"
 header_image_caption = "NASA's Perseverance rover looks back at its own wheel tracks in Jezero Crater, Mars, 17 March 2022. Photo: NASA/JPL-Caltech, public domain."

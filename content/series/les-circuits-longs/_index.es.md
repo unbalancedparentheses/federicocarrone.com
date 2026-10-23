@@ -8,6 +8,7 @@ weight = 4
 insert_anchor_links = "left"
 description = "La disolución corre a velocidad de cómputo. La construcción corre a velocidad biológica. La fricción era el regulador que las mantenía sincronizadas. Esta serie sigue un único mecanismo desde varios ángulos: qué pasa cuando la optimización va más rápido que la formación."
 [extra]
+subtitle = "Cultura, instituciones y tiempo"
 meta_description = "Ensayos sobre qué pasa cuando la optimización le gana a la formación: la disolución corre a velocidad computacional, la construcción a velocidad biológica."
 source_hash = "9056f52ae112146c"
 complete = false

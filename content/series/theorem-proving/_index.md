@@ -8,6 +8,7 @@ weight = 1
 insert_anchor_links = "left"
 description = "A proof is a program and a theorem is a type. This series builds that idea from Curry-Howard to a tiny Python prover, a mini-Lean in Julia, and real proofs in Lean 4."
 [extra]
+subtitle = "From types and programs to machine-checked proofs"
 complete = true
 header_image = "/images/photos/bombe-rebuild-bletchley.webp"
 header_image_caption = "The rebuilt Turing–Welchman Bombe at Bletchley Park, England. Photo: Mike Peel, CC BY-SA 4.0, via Wikimedia Commons."

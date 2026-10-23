@@ -3,13 +3,11 @@ title = "Explorar"
 sort_by = "weight"
 template = "explore.html"
 page_template = "explore-page.html"
-description = "Tres maneras de entrar a lo que escribo: las ideas que lo conectan entre tecnología, capital y cultura, las 28 simulaciones hechas para ponerlas a prueba y los datos abiertos que hay detrás."
+description = "Recorridos de lectura, ideas conectadas, simulaciones y datos abiertos sobre tecnología, capital y cultura."
 
 [extra]
-source_hash = "40c87cb5e370dec3"
+source_hash = "155b3982f6450d22"
 machine_translated = true
 +++
 
-Tres maneras de entrar a lo que escribo: las ideas que vuelven una y otra vez y
-cómo se conectan, las simulaciones hechas para ponerlas a prueba y los datos que
-hay detrás.
+Aprendé una idea paso a paso, seguí sus conexiones con otras, probá una simulación o explorá los datos que hay detrás.

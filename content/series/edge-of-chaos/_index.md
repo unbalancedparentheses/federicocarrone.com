@@ -8,6 +8,7 @@ weight = 5
 insert_anchor_links = "left"
 description = "Complex systems made of many copying, interacting parts can sit near a critical edge, the narrow band between order and chaos. There, small shocks cascade, large events need no large cause, and the calm itself can be a warning. This series builds that idea step by step from simple models, then turns it on markets, flows, and risk management."
 [extra]
+subtitle = "Feedback, market crashes, and the limits of prediction"
 meta_description = "Self-organized criticality, cascades and crashes, built from simple models and applied to markets: why large events need no large cause."
 header_image = "/images/photos/kilauea-lava-fountain-1983.webp"
 header_image_caption = "A lava fountain about ten metres high in the first months of the Puʻu ʻŌʻō eruption of Kīlauea, Hawaii, 1983. Photo: J. D. Griggs, U.S. Geological Survey, public domain, via Wikimedia Commons."

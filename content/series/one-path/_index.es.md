@@ -8,6 +8,7 @@ weight = 1
 insert_anchor_links = "left"
 description = "Vivís una sola trayectoria en el tiempo, no el promedio de todas. Textos cortos sobre ergodicidad, el arrastre de la volatilidad y el criterio de Kelly, con la matemática demostrada en Lean."
 [extra]
+subtitle = "Ergodicidad, crecimiento compuesto y supervivencia"
 source_hash = "d5a7d41760aa8e0c"
 machine_translated = true
 complete = false

@@ -1,7 +1,7 @@
 {% extends "base.html" %}
 
 {#
-  Explore: three ways into the work on one page.
+  Explore: four ways into the work on one page.
     1. Ideas: the recurring ideas as a constellation (data/ideas.json, built by
        scripts/generate_ideas.py); hover or click an idea to list its pieces.
     2. Simulations: the interactive models from the essays. Each Explore page
@@ -35,11 +35,37 @@
       <div class="listing-intro">{{ section.content | safe }}</div>
     </div>
     <nav class="explore-jump-parts" aria-label="{% if es %}En esta página{% else %}On this page{% endif %}">
+      <a href="#foundations">{% if es %}Fundamentos{% else %}Foundations{% endif %}</a>
       <a href="#ideas">{% if es %}Ideas{% else %}Ideas{% endif %}</a>
       <a href="#simulations">{% if es %}Simulaciones{% else %}Simulations{% endif %}</a>
       <a href="#data">{% if es %}Datos{% else %}Data{% endif %}</a>
     </nav>
   </header>
+
+  <section class="explore-part" id="foundations" aria-labelledby="foundations-heading">
+    <div class="explore-part-head">
+      <h2 class="explore-part-title" id="foundations-heading">{% if es %}Aprendé los fundamentos{% else %}Learn the foundations{% endif %}</h2>
+      <p>{% if es %}Elegí una pregunta y seguí los pasos en orden. Cada recorrido es una entrada breve a una serie más amplia.{% else %}Choose a question and follow the steps in order. Each path is a short introduction to a larger series.{% endif %}</p>
+    </div>
+    {% set learning = load_data(path = "data/learning-paths.toml") %}
+    <div class="learning-paths">
+      {% for path in learning.paths %}
+      <article class="learning-path" id="path-{{ path.id }}">
+        <h3>{% if es %}{{ path.title_es }}{% else %}{{ path.title }}{% endif %}</h3>
+        <p>{% if es %}{{ path.outcome_es }}{% else %}{{ path.outcome }}{% endif %}</p>
+        <p class="path-prerequisites"><strong>{% if es %}Antes de empezar:{% else %}Before you start:{% endif %}</strong> {% if es %}{{ path.prerequisites_es }}{% else %}{{ path.prerequisites }}{% endif %}</p>
+        <ol>
+          {% for step in path.steps %}
+          {% set entry = get_page(path = step ~ ext) %}
+          <li><a href="{{ entry.permalink | safe }}">{{ entry.title }}</a><span class="path-time">{{ entry.reading_time }} {% if es %}min de lectura{% else %}min read{% endif %}</span></li>
+          {% endfor %}
+        </ol>
+        {% set destination = get_section(path = path.series ~ ext) %}
+        <a class="path-continue" href="{{ destination.permalink | safe }}">{% if es %}Seguí con{% else %}Continue with{% endif %} {{ destination.title }} →</a>
+      </article>
+      {% endfor %}
+    </div>
+  </section>
 
   {#- 1. Ideas -#}
   <section class="explore-part ideas-page" id="ideas" aria-labelledby="ideas-heading">

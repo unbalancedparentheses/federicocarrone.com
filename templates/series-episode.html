@@ -55,7 +55,7 @@
 
   <article class="series-episode" typeof="Article">
     <span property="isPartOf" typeof="CreativeWorkSeries" hidden><span property="name">{{ series.title }}</span><link property="url" href="{{ series.permalink | safe }}" /></span>
-    {{ article::hero(item = page, eyebrow = trans(key = "nav_series", lang = lang) ~ " · " ~ series.title, eyebrow_url = series.path, show_meta = true, lang = lang) }}
+    {{ article::hero(item = page, eyebrow = trans(key = "nav_series", lang = lang) ~ " · " ~ series.title ~ " — " ~ series.extra.subtitle, eyebrow_url = series.path, show_meta = true, lang = lang) }}
 
     <div class="reading paper">
       {% if page.toc and page.toc | length > 2 -%}

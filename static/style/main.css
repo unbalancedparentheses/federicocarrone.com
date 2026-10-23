@@ -5322,3 +5322,65 @@ main > .search-page > h1 {
 .ideas-in-chip--systems { --_dot: #6f8cc9; }
 .ideas-in-chip--markets { --_dot: #d27a52; }
 .ideas-in-chip--culture { --_dot: #86ad66; }
+
+/* Clear entrances for new readers, with a shortcut for returning readers. */
+.home-entry-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.5rem;
+  margin-top: 1.5rem;
+  font-family: var(--font-ui);
+  font-size: 0.95rem;
+}
+.home-entry-links a {
+  color: #ededea;
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+.tile-subtitle {
+  font-family: var(--font-ui);
+  font-size: 0.95rem;
+  line-height: 1.4;
+  color: #ededea;
+  text-shadow: 0 1px 12px #0a0a0b;
+}
+.series-subtitle {
+  font-family: var(--font-ui);
+  font-size: 1.1rem;
+  line-height: 1.5;
+}
+.discovery-intro {
+  max-width: 48rem;
+  color: var(--color-muted);
+}
+.learning-paths {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 2rem;
+}
+.learning-path {
+  border-top: 1px solid var(--color-muted);
+  padding-top: 1.5rem;
+  scroll-margin-top: 6rem;
+}
+.learning-path h3 {
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+  font-weight: 400;
+}
+.learning-path p { margin-block: 1rem; }
+.path-prerequisites, .path-time {
+  font-family: var(--font-ui);
+  font-size: 0.85rem;
+  color: var(--color-muted);
+}
+.learning-path ol { padding-left: 1.3rem; }
+.learning-path li { margin-block: 1rem; padding-left: 0.3rem; }
+.path-time { display: block; margin-top: 0.25rem; }
+.path-continue { display: inline-block; margin-top: 0.5rem; }
+#latest-heading, #start-heading { scroll-margin-top: 6rem; }
+@media (max-width: 800px) {
+  .learning-paths { grid-template-columns: 1fr; }
+  .home-hero .page-hero-body { padding-bottom: 5rem; }
+  .home-credit { bottom: 1rem; max-width: 18rem; }
+}

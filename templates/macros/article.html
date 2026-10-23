@@ -231,6 +231,7 @@
         {%- endif %}
       {%- endif %}
       <h1 property="name">{{ item.title | markdown(inline = true) | safe }}</h1>
+      {%- if item.extra.subtitle %}<p class="series-subtitle">{{ item.extra.subtitle }}</p>{% endif %}
       {%- if item.description %}
       <p class="page-hero-dek">{{ item.description }}</p>
       {%- endif %}

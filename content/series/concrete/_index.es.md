@@ -8,6 +8,7 @@ weight = 1
 insert_anchor_links = "left"
 description = "Concrete es un lenguaje de sistemas hecho para que el compilador pueda decir algo más que compila o no compila. Tipos lineales, capabilities (capacidades) explícitas, limpieza visible, contratos en el código fuente y evidencia de prueba verificada en Lean convierten el comportamiento oculto de un programa en hechos que el compilador puede exponer."
 [extra]
+subtitle = "Programación de sistemas con garantías explícitas"
 meta_description = "Concrete es un lenguaje de sistemas cuyo compilador reporta hechos, no solo pasa o falla: tipos lineales, capabilities, contratos y pruebas en Lean."
 source_hash = "695fc6f5e9ad7e37"
 complete = false

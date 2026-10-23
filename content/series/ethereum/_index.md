@@ -8,6 +8,7 @@ weight = 2
 insert_anchor_links = "left"
 description = "The internet moved information freely but never rebuilt the institutions that govern ownership and exchange, so digital economic life grew without durable rights or enforcement. Ethereum addresses this gap by putting institutional functions into software, enforced through economic incentives and cryptographic verification."
 [extra]
+subtitle = "Institutions and ownership on the internet"
 meta_description = "The internet moved information but never rebuilt ownership. Ethereum puts property rights and enforcement into software, secured by cryptography."
 header_image = "/images/photos/apollo-11-launch.webp"
 header_image_caption = "Apollo 11 lifts off on a Saturn V, Kennedy Space Center, 16 July 1969. Photo: NASA, public domain."
