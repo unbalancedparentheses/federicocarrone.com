@@ -7,7 +7,7 @@ description = "Un proceso es ergódico cuando el promedio en el tiempo es igual 
 [taxonomies]
 keywords = ["ergodicity", "ergodicity economics", "Kelly criterion", "fat tails"]
 [extra]
-source_hash = "4063796472dc4787"
+source_hash = "317880342f7e63f3"
 machine_translated = true
 meta_description = "La ergodicidad explicada con una moneda: el jugador promedio se hace rico y casi todos se funden. Promedios temporales, de ensamble y qué hacer."
 author = "Federico Carrone"
@@ -99,7 +99,7 @@ theorem ae_wealth_tendsto_zero (G : ℕ → Ω → ℝ) (hpos : ∀ i ω, 0 < G 
     ∀ᵐ ω ∂μ, Tendsto (fun n : ℕ => ∏ i ∈ range n, G i ω) atTop (𝓝 0)
 ```
 
-El mismo repositorio demuestra los números de la moneda, la fracción de Kelly de un cuarto y que los dos promedios difieren para toda apuesta que no sea segura.
+El mismo repositorio lo aplica a la moneda misma, sobre un espacio de probabilidad de infinitas tiradas justas, y demuestra que con probabilidad uno un jugador que apuesta todo termina sin nada. También demuestra los otros números de la moneda, la fracción de Kelly de un cuarto y que los dos promedios difieren para toda apuesta que no sea segura.
 
 ## Los límites
 

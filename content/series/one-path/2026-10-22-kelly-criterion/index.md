@@ -74,7 +74,7 @@ theorem kelly_optimal {p u d f : ℝ} (hp0 : 0 < p) (hp1 : p < 1) (hu : 0 < u) (
     growth p u d f ≤ growth p u d (kellyFraction p u d)
 ```
 
-The same file proves that the optimal growth is strictly positive whenever the bet has an edge, that the coin's Kelly fraction is exactly one quarter, and that betting everything on it shrinks your wealth.
+The same file proves that the optimal growth is strictly positive whenever the bet has an edge, that the coin's Kelly fraction is exactly one quarter, and that betting everything on it shrinks your wealth. A second file proves the investor version: starting from the growth rate of geometric Brownian motion, the Kelly leverage $(\mu - r)/\sigma^2$ is optimal, twice Kelly earns exactly the risk-free rate, and half Kelly keeps exactly three quarters of the excess growth.
 
 ## The limits
 

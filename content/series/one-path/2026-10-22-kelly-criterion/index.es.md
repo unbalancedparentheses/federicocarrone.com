@@ -7,7 +7,7 @@ description = "El criterio de Kelly dice qué parte de tu riqueza poner en una a
 [taxonomies]
 keywords = ["Kelly criterion", "ergodicity", "volatility", "logarithms"]
 [extra]
-source_hash = "c4097e22070b5b7b"
+source_hash = "d447cfb6c224332a"
 machine_translated = true
 meta_description = "El criterio de Kelly explicado: el tamaño de apuesta que maximiza el crecimiento, por qué apostar el doble no gana nada y por qué conviene apostar la mitad."
 author = "Federico Carrone"
@@ -76,7 +76,7 @@ theorem kelly_optimal {p u d f : ℝ} (hp0 : 0 < p) (hp1 : p < 1) (hu : 0 < u) (
     growth p u d f ≤ growth p u d (kellyFraction p u d)
 ```
 
-El mismo archivo demuestra que el crecimiento óptimo es estrictamente positivo cuando la apuesta tiene ventaja, que la fracción de Kelly de la moneda es exactamente un cuarto, y que apostar todo en ella achica tu riqueza.
+El mismo archivo demuestra que el crecimiento óptimo es estrictamente positivo cuando la apuesta tiene ventaja, que la fracción de Kelly de la moneda es exactamente un cuarto, y que apostar todo en ella achica tu riqueza. Un segundo archivo demuestra la versión para inversores: a partir de la tasa de crecimiento del movimiento browniano geométrico, el apalancamiento de Kelly $(\mu - r)/\sigma^2$ es óptimo, el doble de Kelly gana exactamente la tasa libre de riesgo, y medio Kelly conserva exactamente tres cuartas partes del crecimiento por encima de ella.
 
 ## Los límites
 

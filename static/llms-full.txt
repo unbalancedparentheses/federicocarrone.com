@@ -12159,7 +12159,7 @@ theorem ae_wealth_tendsto_zero (G : ℕ → Ω → ℝ) (hpos : ∀ i ω, 0 < G 
     ∀ᵐ ω ∂μ, Tendsto (fun n : ℕ => ∏ i ∈ range n, G i ω) atTop (𝓝 0)
 ```
 
-The same repository proves the coin's numbers, Kelly's fraction of one quarter, and that the two averages differ for every bet that is not a sure thing.
+The same repository applies this to the coin itself, on a probability space of infinitely many fair flips, and proves that with probability one a player who bets everything ends with nothing. It also proves the coin's other numbers, Kelly's fraction of one quarter, and that the two averages differ for every bet that is not a sure thing.
 
 ## The limits
 
@@ -12314,7 +12314,7 @@ theorem kelly_optimal {p u d f : ℝ} (hp0 : 0 < p) (hp1 : p < 1) (hu : 0 < u) (
     growth p u d f ≤ growth p u d (kellyFraction p u d)
 ```
 
-The same file proves that the optimal growth is strictly positive whenever the bet has an edge, that the coin's Kelly fraction is exactly one quarter, and that betting everything on it shrinks your wealth.
+The same file proves that the optimal growth is strictly positive whenever the bet has an edge, that the coin's Kelly fraction is exactly one quarter, and that betting everything on it shrinks your wealth. A second file proves the investor version: starting from the growth rate of geometric Brownian motion, the Kelly leverage $(\mu - r)/\sigma^2$ is optimal, twice Kelly earns exactly the risk-free rate, and half Kelly keeps exactly three quarters of the excess growth.
 
 ## The limits
 

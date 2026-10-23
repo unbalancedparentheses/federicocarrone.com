@@ -97,7 +97,7 @@ theorem ae_wealth_tendsto_zero (G : ℕ → Ω → ℝ) (hpos : ∀ i ω, 0 < G 
     ∀ᵐ ω ∂μ, Tendsto (fun n : ℕ => ∏ i ∈ range n, G i ω) atTop (𝓝 0)
 ```
 
-The same repository proves the coin's numbers, Kelly's fraction of one quarter, and that the two averages differ for every bet that is not a sure thing.
+The same repository applies this to the coin itself, on a probability space of infinitely many fair flips, and proves that with probability one a player who bets everything ends with nothing. It also proves the coin's other numbers, Kelly's fraction of one quarter, and that the two averages differ for every bet that is not a sure thing.
 
 ## The limits
 
