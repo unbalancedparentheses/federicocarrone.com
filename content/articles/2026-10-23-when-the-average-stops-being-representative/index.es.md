@@ -7,7 +7,7 @@ description = "¿Qué sobrevive al promedio? Un modelo de volatilidad compartida
 [taxonomies]
 keywords = ["ergodicity", "fat tails", "finance"]
 [extra]
-source_hash = "cbf3f344dcd593fb"
+source_hash = "5717cbe2df4eb206"
 math = true
 machine_translated = true
 header_image = "/images/photos/aleutian-vortices-2002.webp"
@@ -25,7 +25,18 @@ Las colas pesadas, la no ergodicidad y la dependencia entre muchas dimensiones s
 
 <!-- more -->
 
-## Una distribución, una dinámica y algo para medir
+La distinción central es entre conocer el mundo que ocupás y promediar sobre todos los mundos que podrías haber ocupado. Vamos a usar un modelo para hacer exacta esa diferencia y después cambiar sus supuestos para separar tres preguntas:
+
+| Pregunta | Qué estudia |
+| --- | --- |
+| ¿Cuánta probabilidad hay en los resultados extremos? | Las colas de la distribución de un observable |
+| ¿Una historia larga recupera el promedio del ensamble? | La ergodicidad, junto con la integrabilidad del observable |
+| ¿Agregar componentes elimina la incertidumbre agregada? | El autopromediado de un observable específico |
+
+Un **ensamble** es una colección de realizaciones posibles del modelo. No tiene por qué ser una colección que puedas observar. En el modelo que sigue, cada realización tiene su propia volatilidad, así que la llamo un mundo. La extensión matemática del final presenta otro mecanismo, la multiplicación con reposición, que conecta tasas de crecimiento con exponentes de cola.
+
+
+## Una distribución, una dinámica y un observable
 
 Una distribución de probabilidad asigna peso a los estados posibles. La dinámica determina qué estados visita una trayectoria. Un observable especifica qué medimos en cada estado: riqueza, retornos al cuadrado, temperatura o si se cruzó un umbral.
 
@@ -33,13 +44,15 @@ Son elecciones separadas. Una cola pertenece a la distribución de un observable
 
 Para enunciar la ergodicidad con precisión, escribamos una trayectoria como una sucesión $X_0,X_1,X_2,\dots$ y dejemos que el desplazamiento (shift) la mueva un paso hacia adelante en el tiempo, convirtiendo $(X_0,X_1,\dots)$ en $(X_1,X_2,\dots)$. El proceso es estacionario cuando la sucesión desplazada tiene la misma distribución conjunta que la original. Un evento es invariante cuando desplazar la trayectoria no puede cambiar si ocurrió o no. "El promedio de largo plazo de $X_t^2$ existe y es menor que uno" es un evento invariante: descartar la primera observación, o el primer millón, no cambia un límite. El proceso es ergódico cuando todo evento invariante tiene probabilidad cero o uno.
 
+Acá $\mathbb E$ denota esperanza, y $\mathbb E[Y\mid S]$ es el promedio de $Y$ manteniendo fijo el valor de $S$. Un observable es integrable cuando $\mathbb E|f(X_0)|<\infty$. “Casi seguramente” significa con probabilidad uno bajo el modelo; permite trayectorias excepcionales de probabilidad cero.
+
 Para un proceso estacionario y un observable integrable $f$, el teorema ergódico general establece
 
 $$\frac1T\sum_{t=1}^{T}f(X_t)
 \longrightarrow \mathbb{E}[f(X_0)\mid\mathcal I]
 \qquad\text{casi seguramente}.$$
 
-Acá $\mathcal I$ es la colección de eventos invariantes, y $\mathbb{E}[f(X_0)\mid\mathcal I]$ es la mejor predicción de $f(X_0)$ que usa solo lo que la trayectoria lleva consigo para siempre. Recoge distinciones que la dinámica nunca borra. En un proceso ergódico esa información es trivial, porque todo evento invariante es seguro o imposible, y el límite es la esperanza habitual $\mathbb{E}[f(X_0)]$. En uno no ergódico, el límite puede depender del componente que ocupa tu trayectoria. Algunos observables pueden tener el mismo promedio en todos los componentes. Las [notas de Shalizi](https://www.stat.cmu.edu/~cshalizi/754/2006/notes/lecture-25.pdf) explican el teorema y sus supuestos.
+Acá $\mathcal I$ es la colección de eventos invariantes, y $\mathbb{E}[f(X_0)\mid\mathcal I]$ es el promedio condicional de $f(X_0)$ dado lo que la trayectoria lleva consigo para siempre. Recoge distinciones que la dinámica nunca borra. En un proceso ergódico esa información es trivial, porque todo evento invariante es seguro o imposible, y el límite es la esperanza habitual $\mathbb{E}[f(X_0)]$. En uno no ergódico, el límite puede depender del componente que ocupa tu trayectoria. Algunos observables pueden tener el mismo promedio en todos los componentes. Las [notas de Shalizi](https://www.stat.cmu.edu/~cshalizi/754/2006/notes/lecture-25.pdf) explican el teorema y sus supuestos.
 
 Tomar la esperanza del límite devuelve $\mathbb{E}[f(X_0)]$, porque el promedio de las esperanzas condicionales es la esperanza incondicional. Sobre muchas trayectorias independientes, los promedios temporales aciertan en promedio. El teorema trata de si aciertan para la única trayectoria que tenés.
 
@@ -51,9 +64,9 @@ Imaginemos muchos activos observados en muchas fechas. Sea
 
 $$X_{t,i}=S Z_{t,i},$$
 
-donde todos los $Z_{t,i}$ son gaussianos estándar independientes. La variable aleatoria positiva $S$ es independiente de ellos, se elige una sola vez y se comparte entre todas las fechas y todos los activos. Representa la volatilidad del mundo que nos tocó.
+El índice $t$ identifica fechas y el índice $i$, activos. Más adelante, $T$ contará fechas y $N$ contará activos. Todos los $Z_{t,i}$ son gaussianos estándar independientes, cada uno con media cero y varianza uno. La variable aleatoria positiva $S$ es independiente de ellos, se elige una sola vez y se comparte entre todas las fechas y todos los activos. Representa la volatilidad del mundo que nos tocó.
 
-Condicionado a $S$, todo es simple: observaciones gaussianas independientes con varianza $S^2$. Entre mundos posibles, la volatilidad cambia.
+Condicionado a $S$, todo es simple: observaciones gaussianas independientes con varianza $S^2$. Entre mundos posibles, la volatilidad cambia. El modelo congela esa escala para siempre a propósito. Sirve para aislar la persistencia y la exposición compartida; no afirma que la volatilidad real nunca cambie.
 
 Elegimos la distribución de $S$ mediante
 
@@ -85,7 +98,7 @@ La misma escala latente produce colas pesadas entre mundos, diferencias persiste
 
 ## De dónde sale la ley de potencia
 
-Escribamos $V=S^2$ para la varianza del mundo. Su densidad gamma inversa es
+Escribamos $V=S^2$ para la varianza del mundo. Acá $\Gamma(a)=\int_0^\infty u^{a-1}e^{-u}\,du$ es la función gamma, que extiende el factorial: $\Gamma(n)=(n-1)!$ para enteros positivos $n$. Abajo sirve para evaluar una integral. La densidad gamma inversa de $V$ es
 
 $$p(v)=\frac{(\nu/2)^{\nu/2}}{\Gamma(\nu/2)}\,v^{-\nu/2-1}e^{-\nu/(2v)},\qquad v>0.$$
 
@@ -173,7 +186,7 @@ Fijemos una fecha y sea
 
 $$Q_N=\frac1N\sum_{i=1}^{N}X_{t,i}^2$$
 
-el promedio transversal de los cuadrados, la estimación natural de la varianza del mercado en esa fecha. La ley de la varianza total parte su varianza en la varianza promedio dentro de un mundo más la varianza, entre mundos, de la media dentro de cada mundo:
+el promedio transversal de cuadrados. Como los retornos condicionales tienen media cero, estima $S^2$, su varianza común dentro de un mundo. No es la varianza del retorno de una cartera de pesos iguales; eso corresponde al cálculo del promedio con signo que sigue. La ley de la varianza total parte su varianza en la varianza promedio dentro de un mundo más la varianza, entre mundos, de la media dentro de cada mundo:
 
 $$\operatorname{Var}(Q_N)=\mathbb E[\operatorname{Var}(Q_N\mid S)]+\operatorname{Var}(\mathbb E[Q_N\mid S]).$$
 
@@ -187,7 +200,9 @@ Con $\nu=6$, los momentos de arriba dan $\mathbb{E}[S^4]=4.5$ y $\operatorname{V
 
 $$\operatorname{Var}(Q_N)=\frac{9}{N}+2.25.$$
 
-Mil activos dan un desvío estándar de alrededor de 1,503 en torno a una media de 1,5. Un millón da alrededor de 1,500. Si los cuadrados fueran independientes con la misma varianza marginal $\operatorname{Var}(X^2)=11.25$, la varianza sería $11.25/N$. Igualar las dos expresiones define un número efectivo de activos independientes, $N_{\text{eff}}=11.25/(9/N+2.25)$, que sube hacia cinco a medida que crece $N$. En general, el límite es $\operatorname{Var}(X^2)/\operatorname{Var}(S^2)=\nu-1$, la inversa de la correlación entre cuadrados. Para estimar la varianza del ensamble, un millón de activos así valen menos que cinco independientes.
+Mil activos dan un desvío estándar de alrededor de 1,503 en torno a una media de 1,5. Un millón da alrededor de 1,500. Si los cuadrados fueran independientes con la misma varianza marginal $\operatorname{Var}(X^2)=11.25$, la varianza sería $11.25/N$. Igualar las dos expresiones define un número efectivo de activos independientes, $N_{\text{eff}}=11.25/(9/N+2.25)$, que sube hacia cinco a medida que crece $N$. En general, el límite es $\operatorname{Var}(X^2)/\operatorname{Var}(S^2)=\nu-1$, la inversa de la correlación entre cuadrados. Para estimar el segundo momento del ensamble con este estadístico, un millón de esos activos vale menos que cinco independientes en esta comparación de varianzas. No es una equivalencia general entre la información de ambos conjuntos de datos.
+
+### Estimar este mundo o estimar el ensamble
 
 El mismo $Q_N$ es una estimación excelente de otra cosa. Su varianza condicional $2S^4/N$ tiende a cero, así que determina con precisión $S^2$, la varianza del mundo en el que estamos. Promediar entre fechas y activos a la vez reemplaza $N$ por $TN$ en el primer término y deja el segundo intacto. Para $2<\nu\le4$ esas varianzas son infinitas, pero la ley condicional de los grandes números igual da $Q_N\to S^2$ casi seguramente, así que la conclusión no depende del cálculo de varianzas.
 
@@ -196,6 +211,8 @@ El observable también importa acá. Para el promedio con signo $M_N=\frac1N\sum
 $$\operatorname{Var}(M_N)=\frac{\mathbb E[S^2]}{N}=\frac{\nu}{(\nu-2)N}\longrightarrow0.$$
 
 El promedio con signo se autopromedia y el promedio de cuadrados no. Un sistema puede autopromediarse para una medición y no hacerlo para otra.
+
+### Un error que se achica no tiene por qué volverse gaussiano
 
 La forma del error guarda una sorpresa más. Dado $S$, $M_N$ es gaussiano con varianza $S^2/N$, así que $\sqrt N M_N$ tiene la distribución de $SZ'$ para una gaussiana estándar $Z'$ independiente de $S$:
 
@@ -249,6 +266,8 @@ $$\mathbb E\!\left[e^{iuM_N}\right]=\left(e^{-|u|/N}\right)^{N}=e^{-|u|}.$$
 
 El promedio de un millón de observaciones tiene exactamente la distribución de una sola. El teorema ergódico para observables integrables no puede aportar una media finita que no existe. Sigue aplicándose a mediciones acotadas, como el indicador de que una observación es positiva, cuyo promedio converge a un medio.
 
+### La convergencia de distribuciones no controla todos los promedios
+
 Más generalmente, la convergencia de distribuciones por sí sola no garantiza la convergencia de esperanzas de observables no acotados. Sea $Y_n$ igual a $n$ con probabilidad $1/n$ y cero en otro caso, de modo que su ley es
 
 $$\mu_n=\left(1-\frac1n\right)\delta_0+\frac1n\delta_n.$$
@@ -259,9 +278,13 @@ $$\mathbb E[g(Y_n)]=\left(1-\frac1n\right)g(0)+\frac{g(n)}{n}\longrightarrow g(0
 
 porque $|g(n)/n|$ es como mucho $\sup|g|/n$. Eso es lo que significa que $\mu_n$ converja débilmente a una masa puntual en cero. Sin embargo, $\mathbb{E}[Y_n]=n\cdot\frac1n=1$ para todo $n$. La función $g(x)=x$ no es acotada, así que la convergencia débil no dice nada sobre ella. Una probabilidad que desaparece en una magnitud creciente sostiene toda la esperanza.
 
+### La condición adicional que controla los extremos
+
 La integrabilidad uniforme controla este escape hacia los extremos. Exige que la contribución de valores suficientemente grandes se vuelva pequeña de manera uniforme en la familia de variables considerada. Si escribimos $\mathbf 1(\cdot)$ para el indicador que vale uno cuando se cumple su condición y cero en otro caso, una familia $Y_\alpha$ es uniformemente integrable cuando
 
 $$\lim_{K\to\infty}\,\sup_\alpha\,\mathbb E\!\left[|Y_\alpha|\,\mathbf 1(|Y_\alpha|>K)\right]=0.$$
+
+Por ejemplo, el supremo exige controlar todos los horizontes a la vez, en lugar de elegir un umbral distinto para cada uno.
 
 El teorema de convergencia de Vitali dice que si $Y_n\to Y$ en probabilidad y los $Y_n$ son uniformemente integrables, entonces $Y$ es integrable y $\mathbb{E}[Y_n]\to\mathbb{E}[Y]$. Para variables no negativas hay una recíproca: si $Y_n\to Y$ en probabilidad y $\mathbb{E}[Y_n]\to\mathbb{E}[Y]<\infty$, la familia es uniformemente integrable. En el ejemplo, $\mathbb{E}[Y_n\mathbf 1(Y_n>K)]=1$ para todo $n>K$, así que el supremo vale uno sea cual sea $K$. Las variables convergen a cero en probabilidad, porque $\mathbb P(Y_n\ne0)=1/n$, mientras sus medias se quedan en uno.
 
@@ -303,9 +326,21 @@ Por alto que sea el umbral, en el límite toda la riqueza esperada queda por enc
 
 Las apuestas individuales están acotadas. Sus incrementos logarítmicos son independientes, estacionarios y ergódicos. La riqueza acumulada es un proceso no estacionario construido a partir de una historia creciente. Su discrepancia entre resultados típicos y esperados no demuestra que esos incrementos hayan perdido ergodicidad. La [desigualdad de Jensen](@/series/leptokurtic/2026-03-01-at-the-core-of-finance-lies-geometry-in-the-end-its-all-jensens-inequality/index.es.md) explica la brecha entre el crecimiento logarítmico esperado y el logaritmo del multiplicador esperado; la integrabilidad uniforme explica por qué no se pueden intercambiar los límites anteriores.
 
-## Un segundo puente: la multiplicación y el espectro de momentos
+## Las condiciones detrás de un promedio representativo
 
-Las escalas compartidas son un mecanismo, no una explicación universal. Las dinámicas multiplicativas aportan otra conexión precisa.
+La conexión general tiene dos partes. Primero, ¿la distribución empírica se acerca a una medida reproducible, a través del tiempo o de los componentes? Segundo, ¿esa convergencia es lo bastante fuerte para controlar el observable que nos importa?
+
+La información invariante persistente puede hacer que el primer límite dependa del mundo que ocupamos. Los factores compartidos pueden mantener vivo el azar agregado cuando crece la dimensión. Los extremos pueden hacer fallar el segundo paso, o volver poco orientativa una muestra finita, incluso cuando el proceso es ergódico.
+
+Las cuentas de arriba ubican cada falla en un lugar concreto. La no ergodicidad apareció como un evento invariante con probabilidad estrictamente entre cero y uno. La falla del autopromediado apareció como un término de varianza, $\operatorname{Var}(S^2)$, en el que no figura $N$. El escape hacia los extremos apareció como una contribución de la cola, $\mathbb{E}[W_T\mathbf 1(W_T>K)]$, que no se achica cuando crece $K$. Cada una se puede verificar por separado, y cada una puede estar presente sin las otras.
+
+No hay un teorema que diga que las colas pesadas, la no ergodicidad y las muchas dimensiones son el mismo fenómeno. Su lenguaje común útil es la relación entre una medida de probabilidad, la dinámica que la muestrea y los observables cuyos promedios queremos creer.
+
+Antes de tratar un conjunto de datos más grande como mayor certeza, quiero saber qué incertidumbre elimina. Más observaciones pueden estimar un régimen compartido con una precisión extraordinaria sin acercarnos a saber qué pasa fuera de él.
+
+## Extensión matemática: multiplicación y crecimiento de momentos
+
+El modelo de escala compartida estableció el argumento principal. Esta extensión plantea una pregunta más acotada: ¿cómo puede la multiplicación repetida generar una cola estacionaria de ley de potencia incluso cuando el proceso es ergódico? Su objeto central es una función que registra el crecimiento de distintos momentos. Aporta otra conexión concreta sin volver equivalentes los tres conceptos.
 
 Para multiplicadores positivos $A_t$ independientes e idénticamente distribuidos, escribamos $L=\ln A$ y definamos, donde sea finita,
 
@@ -331,7 +366,7 @@ Para la moneda, $\psi(q)=\ln\big((1.5^q+0.5^q)/2\big)$, así que $\psi(1)=0$ y $
 
 ## El exponente de Kesten, como heurística y como teorema
 
-Ahora agreguemos reposición:
+La sección anterior sigue un producto puro, que puede achicarse hacia cero. Un depósito positivo cambia la pregunta: ¿puede persistir una distribución estacionaria y qué tan pesada es su cola? Ahora agreguemos reposición:
 
 $$Y_{t+1}=A_tY_t+B_t.$$
 
@@ -341,11 +376,15 @@ $$Y_t=B_{t-1}+A_{t-1}B_{t-2}+A_{t-1}A_{t-2}B_{t-3}+\cdots$$
 
 Para pares independientes e idénticamente distribuidos con $A>0$, $\mathbb{E}|\ln A|<\infty$, $\mathbb{E}[\ln A]<0$ y $\mathbb{E}[\ln^+|B|]<\infty$, los productos se achican exponencialmente en casi toda historia mientras los términos $B$ crecen más despacio que cualquier exponencial, así que la serie converge. Su suma es la solución causal estacionaria. Es una función fija de una sucesión de entradas independientes e idénticamente distribuidas, desplazada junto con el tiempo, y hereda de esas entradas la ergodicidad. Las colas pesadas que siguen son colas de un proceso ergódico.
 
+### Qué momentos siguen siendo finitos
+
 En el caso más simple, los momentos se resuelven en pocos renglones. Tomemos $A_t>0$, una reposición constante $B_t=b>0$ y órdenes de momentos $q>0$. Todos los términos de la serie son positivos, así que $Y_t$ es por lo menos su término con $k$ factores, $b\,A_{t-1}\cdots A_{t-k}$, y por la factorización de antes
 
 $$\mathbb E[Y_t^q]\ge b^q\,e^{k\psi(q)}\qquad\text{para todo }k.$$
 
 Si $\psi(q)>0$, hacer crecer $k$ muestra que el momento de orden $q$ es infinito. Si $\psi(q)<0$, es finito. Para $0<q\le1$, la potencia $q$ de una suma de términos positivos es como mucho la suma de sus potencias $q$, así que $\mathbb{E}[Y_t^q]\le b^q\sum_k e^{k\psi(q)}$. Para $q>1$, la desigualdad de Minkowski da $\big(\mathbb{E}[Y_t^q]\big)^{1/q}\le b\sum_k e^{k\psi(q)/q}$. Las dos son series geométricas convergentes. Como $\psi$ es convexa, arranca en cero y ahí tiene pendiente negativa $\mathbb{E}[\ln A]$, es negativa entre cero y su raíz positiva $\kappa$, y positiva después. Esa raíz existe cuando la amplificación es posible, $\mathbb P(A>1)>0$, y $\mathbb{E}[A^q]$ es finita para todo $q$: entonces algún nivel $a>1$ cumple $\mathbb P(A>a)>0$, y $\mathbb{E}[A^q]\ge a^q\,\mathbb P(A>a)$ crece sin límite. Así que los momentos de $Y$ de orden menor que $\kappa$ son finitos y los de orden mayor son infinitos.
+
+### Recuperar el exponente no demuestra la cola
 
 El teorema dice más: la cola es asintótica a una ley de potencia con una constante positiva. Una heurística recupera el exponente, y vale la pena verla por lo que se saltea. Supongamos que $\mathbb P(Y>y)\approx c\,y^{-\kappa}$ para $y$ grande. En el estado estacionario, $Y$ tiene la misma distribución que $AY+B$, con $(A,B)$ independiente de $Y$. Para $y$ grande, ignoremos $B$ y condicionemos a $A$:
 
@@ -353,9 +392,7 @@ $$\mathbb P(AY>y)=\mathbb E\!\left[\mathbb P\!\left(Y>\frac yA\mid A\right)\righ
 
 Igualar esto con $c\,y^{-\kappa}$ obliga a que $\mathbb{E}[A^\kappa]=1$, es decir, $\psi(\kappa)=0$. El argumento supone la ley de potencia que debería producir, descarta $B$ y mete una aproximación asintótica dentro de una esperanza, que es justo el tipo de intercambio que la integrabilidad uniforme está para vigilar. Los valores raros y muy grandes de $A$ son donde la aproximación es menos confiable. El exponente sale bien, pero el argumento no es una demostración.
 
-El teorema, de Kesten y en esta forma de Goldie, vuelve cierta la conclusión bajo condiciones explícitas. Para pares $(A_t,B_t)$ independientes e idénticamente distribuidos, bajo las condiciones de Kesten–Goldie, que incluyen contracción en escala logarítmica esperada, una probabilidad positiva de amplificación $\mathbb{P}(A>1)>0$ y supuestos adecuados de momentos, regularidad y no degeneración, una solución estacionaria tiene un exponente positivo de cola de ley de potencia $\kappa>0$ que satisface
-
-$$\psi(\kappa)=0.$$
+El teorema de Kesten, en la forma escalar desarrollada por Goldie, aporta la justificación que falta.
 
 Para el caso positivo que usamos acá, un conjunto suficiente de supuestos es $A>0$, $B>0$, $\mathbb{E}|\ln A|<\infty$, $\mathbb{E}[\ln A]<0$ y una raíz $\kappa>0$ con $\mathbb{E}[A^\kappa]=1$, $\mathbb{E}[A^\kappa\ln^+A]<\infty$ y $\mathbb{E}[B^\kappa]<\infty$. Acá $\ln^+x=\max(\ln x,0)$. También exigimos que $\ln A$ no esté soportado en $h\mathbb Z$ para ningún $h>0$, y que $\mathbb P(Ac+B=c)<1$ para todo $c$ real, lo que excluye un punto fijo determinista. Entonces $\mathbb P(Y>y)\sim C y^{-\kappa}$ para algún $C>0$. La condición no aritmética importa: si $\ln A$ toma solo múltiplos enteros de un mismo paso, $y^\kappa\mathbb P(Y>y)$ puede conservar oscilaciones en vez de converger a una constante. El [tratamiento de Kevei del caso aritmético](https://arxiv.org/abs/1609.07339) explica esta distinción.
 
@@ -363,19 +400,9 @@ La moneda encaja. Agreguemos un depósito fijo en cada ronda, $Y_{t+1}=M_tY_t+b$
 
 Una función conecta así la contracción típica, el crecimiento de momentos y un exponente de cola estacionario. La solución causal estacionaria puede ser ergódica, y en el caso independiente de arriba lo es. Es una conexión entre multiplicación y colas pesadas, no una demostración de no ergodicidad. [Buraczewski y sus colegas](https://arxiv.org/abs/1307.6677) estudian estas recurrencias estacionarias y sus extremos.
 
+### Un ejemplo numérico
+
 Por ejemplo, si $\ln A$ es gaussiano con media $m<0$ y varianza $s^2>0$, entonces $\mathbb{E}[e^{qL}]=e^{qm+q^2s^2/2}$ y $\psi(q)=mq+s^2q^2/2$. Inclinar por $A^q$ corre la media de la gaussiana a $m+qs^2$ y deja su varianza en $s^2$, así que la curvatura es constante y la brecha $\psi(1)-\psi'(0)$ vale $s^2/2$, el conocido arrastre por volatilidad (volatility drag). Un multiplicador lognormal no vive en una red y tiene todos los momentos, así que con una reposición constante positiva se cumplen todas las condiciones y el exponente de cola es $\kappa=-2m/s^2$. Con $m=-0.03$ y $s=0.2$, $\kappa=1.5$, el mismo exponente del ejemplo de Pareto. Entonces $\psi(1)=-0.01<0$, así que la media es finita, y tomar esperanzas en la recursión estacionaria da $\mathbb{E}[Y]=b/(1-e^{-0.01})$, alrededor de $100.5\,b$. Pero $\psi(2)=0.02>0$, así que la varianza es infinita. Bajar la volatilidad a la mitad, $s=0.1$, sube $\kappa$ a seis. La contracción típica y la amplificación ocasional están codificadas en distintas partes de la misma curva: la pendiente en cero da la primera, la raíz positiva da la cola.
-
-## Las condiciones detrás de un promedio representativo
-
-La conexión general tiene dos partes. Primero, ¿la distribución empírica se acerca a una medida reproducible, a través del tiempo o de los componentes? Segundo, ¿esa convergencia es lo bastante fuerte para controlar el observable que nos importa?
-
-La información invariante persistente puede hacer que el primer límite dependa del mundo que ocupamos. Los factores compartidos pueden mantener vivo el azar agregado cuando crece la dimensión. Los extremos pueden hacer fallar el segundo paso, o volver poco orientativa una muestra finita, incluso cuando el proceso es ergódico.
-
-Las cuentas de arriba ubican cada falla en un lugar concreto. La no ergodicidad apareció como un evento invariante con probabilidad estrictamente entre cero y uno. La falla del autopromediado apareció como un término de varianza, $\operatorname{Var}(S^2)$, en el que no figura $N$. El escape hacia los extremos apareció como una contribución de la cola, $\mathbb{E}[W_T\mathbf 1(W_T>K)]$, que no se achica cuando crece $K$. Cada una se puede verificar por separado, y cada una puede estar presente sin las otras.
-
-No hay un teorema que diga que las colas pesadas, la no ergodicidad y las muchas dimensiones son el mismo fenómeno. Su lenguaje común útil es la relación entre una medida de probabilidad, la dinámica que la muestrea y los observables cuyos promedios queremos creer.
-
-Antes de tratar un conjunto de datos más grande como mayor certeza, quiero saber qué incertidumbre elimina. Más observaciones pueden estimar un régimen compartido con una precisión extraordinaria sin acercarnos a saber qué pasa fuera de él.
 
 ## Notas de cálculo
 

@@ -23,7 +23,18 @@ Fat tails, nonergodicity, and high-dimensional dependence meet at this question.
 
 <!-- more -->
 
-## A distribution, a dynamics, and something to measure
+The central distinction is between learning the world you occupy and averaging over all the worlds you could have occupied. We will use one model to make that distinction exact, then change its assumptions to separate three questions:
+
+| Question | What it concerns |
+| --- | --- |
+| How much probability lies in extreme outcomes? | The tails of an observable’s distribution |
+| Does one long history recover the ensemble average? | Ergodicity, together with integrability of the observable |
+| Does adding components remove aggregate uncertainty? | Self-averaging for a specified observable |
+
+An **ensemble** is a collection of possible realizations of the model. It need not be a collection you can actually observe. In the model below, each realization has its own volatility, so I call it a world. The final mathematical extension gives a second mechanism, multiplication with replenishment, that connects growth rates to tail exponents.
+
+
+## A distribution, dynamics, and an observable
 
 A probability distribution assigns weight to possible states. Dynamics determine which states a trajectory visits. An observable specifies what we measure in each state: wealth, squared returns, temperature, or whether a threshold was crossed.
 
@@ -31,13 +42,15 @@ These are separate choices. A tail belongs to the distribution of an observable.
 
 To state ergodicity precisely, write a trajectory as a sequence $X_0,X_1,X_2,\dots$ and let the shift move it one step forward in time, turning $(X_0,X_1,\dots)$ into $(X_1,X_2,\dots)$. The process is stationary when the shifted sequence has the same joint distribution as the original. An event is invariant when shifting the trajectory cannot change whether it occurred. "The long-run average of $X_t^2$ exists and is below one" is an invariant event: discarding the first observation, or the first million, does not change a limit. The process is ergodic when every invariant event has probability zero or one.
 
+Here $\mathbb E$ denotes expectation, and $\mathbb E[Y\mid S]$ means the average of $Y$ while holding the value of $S$ fixed. An observable is integrable when $\mathbb E|f(X_0)|<\infty$. “Almost surely” means with probability one under the model; it permits exceptional trajectories of probability zero.
+
 For a stationary process and an integrable observable $f$, the general ergodic theorem gives
 
 $$\frac1T\sum_{t=1}^{T}f(X_t)
 \longrightarrow \mathbb{E}[f(X_0)\mid\mathcal I]
 \qquad\text{almost surely}.$$
 
-Here $\mathcal I$ is the collection of invariant events, and $\mathbb{E}[f(X_0)\mid\mathcal I]$ is the best prediction of $f(X_0)$ that uses only what the trajectory carries forever. It captures distinctions the dynamics never erase. In an ergodic process this information is trivial, since every invariant event is certain or impossible, so the limit is the ordinary expectation $\mathbb{E}[f(X_0)]$. In a nonergodic process the limit can depend on the component your trajectory occupies. Some observables can still have the same average in every component. [Shalizi’s notes](https://www.stat.cmu.edu/~cshalizi/754/2006/notes/lecture-25.pdf) explain the theorem and its assumptions.
+Here $\mathcal I$ is the collection of invariant events, and $\mathbb{E}[f(X_0)\mid\mathcal I]$ is the conditional average of $f(X_0)$ given what the trajectory carries forever. It captures distinctions the dynamics never erase. In an ergodic process this information is trivial, since every invariant event is certain or impossible, so the limit is the ordinary expectation $\mathbb{E}[f(X_0)]$. In a nonergodic process the limit can depend on the component your trajectory occupies. Some observables can still have the same average in every component. [Shalizi’s notes](https://www.stat.cmu.edu/~cshalizi/754/2006/notes/lecture-25.pdf) explain the theorem and its assumptions.
 
 Taking expectations of the limit gives back $\mathbb{E}[f(X_0)]$, because the average of conditional expectations is the unconditional expectation. Across many independent trajectories, time averages are right on average. The theorem is about whether they are right for the one trajectory you have.
 
@@ -49,9 +62,9 @@ Imagine many assets observed over many dates. Let
 
 $$X_{t,i}=S Z_{t,i},$$
 
-where all the $Z_{t,i}$ are independent standard Gaussian variables. The positive random variable $S$ is independent of them, chosen once, and shared across every date and every asset. It represents the volatility of the world we happened to enter.
+The index $t$ labels dates and $i$ labels assets. Later, $T$ will count dates and $N$ will count assets. All the $Z_{t,i}$ are independent standard Gaussian variables, each with mean zero and variance one. The positive random variable $S$ is independent of them, chosen once, and shared across every date and every asset. It represents the volatility of the world we happened to enter.
 
-Conditional on $S$, everything is simple: independent Gaussian observations with variance $S^2$. Across possible worlds, volatility varies.
+Conditional on $S$, everything is simple: independent Gaussian observations with variance $S^2$. Across possible worlds, volatility varies. The model deliberately freezes that scale forever. It is a way to isolate persistence and shared exposure, not a claim that real volatility never changes.
 
 Choose the distribution of $S$ by writing
 
@@ -83,7 +96,7 @@ The same latent scale produces heavy tails across worlds, persistent differences
 
 ## Where the power law comes from
 
-Write $V=S^2$ for the variance of the world. Its inverse-gamma density is
+Write $V=S^2$ for the variance of the world. Here $\Gamma(a)=\int_0^\infty u^{a-1}e^{-u}\,du$ is the gamma function, which extends the factorial: $\Gamma(n)=(n-1)!$ for positive integers $n$. Its role below is to evaluate one integral. The inverse-gamma density of $V$ is
 
 $$p(v)=\frac{(\nu/2)^{\nu/2}}{\Gamma(\nu/2)}\,v^{-\nu/2-1}e^{-\nu/(2v)},\qquad v>0.$$
 
@@ -171,7 +184,7 @@ Fix a date and let
 
 $$Q_N=\frac1N\sum_{i=1}^{N}X_{t,i}^2$$
 
-be the cross-sectional average of squares, the natural estimate of the market’s variance on that date. The law of total variance splits its variance into the average variance within a world plus the variance, across worlds, of the within-world mean:
+be the cross-sectional average of squares. Since conditional returns have mean zero, it estimates $S^2$, their common within-world variance. It is not the variance of the equal-weight portfolio return; that is the signed-average calculation below. The law of total variance splits its variance into the average variance within a world plus the variance, across worlds, of the within-world mean:
 
 $$\operatorname{Var}(Q_N)=\mathbb E[\operatorname{Var}(Q_N\mid S)]+\operatorname{Var}(\mathbb E[Q_N\mid S]).$$
 
@@ -185,7 +198,9 @@ With $\nu=6$, the moments above give $\mathbb{E}[S^4]=4.5$ and $\operatorname{Va
 
 $$\operatorname{Var}(Q_N)=\frac{9}{N}+2.25.$$
 
-A thousand assets give a standard deviation of about 1.503 around a mean of 1.5. A million give about 1.500. If the squares were independent with the same marginal variance $\operatorname{Var}(X^2)=11.25$, the variance would be $11.25/N$. Equating the two defines an effective number of independent assets, $N_{\text{eff}}=11.25/(9/N+2.25)$, which rises toward five as $N$ grows. In general the limit is $\operatorname{Var}(X^2)/\operatorname{Var}(S^2)=\nu-1$, the reciprocal of the correlation of squares. For estimating the ensemble variance, a million such assets are worth fewer than five independent ones.
+A thousand assets give a standard deviation of about 1.503 around a mean of 1.5. A million give about 1.500. If the squares were independent with the same marginal variance $\operatorname{Var}(X^2)=11.25$, the variance would be $11.25/N$. Equating the two defines an effective number of independent assets, $N_{\text{eff}}=11.25/(9/N+2.25)$, which rises toward five as $N$ grows. In general the limit is $\operatorname{Var}(X^2)/\operatorname{Var}(S^2)=\nu-1$, the reciprocal of the correlation of squares. For estimating the ensemble second moment with this statistic, a million such assets are worth fewer than five independent ones in this variance comparison. This is not a general equivalence between the information in the two datasets.
+
+### Estimating this world versus the ensemble
 
 The same $Q_N$ is an excellent estimate of something else. Its conditional variance $2S^4/N$ goes to zero, so it pins down $S^2$, the variance of the world we are in. Averaging over both dates and assets replaces $N$ by $TN$ in the first term and leaves the second untouched. For $2<\nu\le4$ these variances are infinite, but the conditional law of large numbers still gives $Q_N\to S^2$ almost surely, so the conclusion does not rest on the variance calculation.
 
@@ -194,6 +209,8 @@ The observable matters here too. For the signed average $M_N=\frac1N\sum_{i=1}^{
 $$\operatorname{Var}(M_N)=\frac{\mathbb E[S^2]}{N}=\frac{\nu}{(\nu-2)N}\longrightarrow0.$$
 
 The signed average self-averages and the average of squares does not. A system can self-average for one measurement and fail to do so for another.
+
+### A shrinking error need not become Gaussian
 
 The shape of the error holds one more surprise. Given $S$, $M_N$ is Gaussian with variance $S^2/N$, so $\sqrt N M_N$ has the distribution of $SZ'$ for a standard Gaussian $Z'$ independent of $S$:
 
@@ -247,6 +264,8 @@ $$\mathbb E\!\left[e^{iuM_N}\right]=\left(e^{-|u|/N}\right)^{N}=e^{-|u|}.$$
 
 The average of a million observations has exactly the distribution of a single one. The ergodic theorem for integrable observables cannot supply a finite mean that does not exist. It still applies to bounded measurements, such as the indicator that an observation is positive, whose average converges to one half.
 
+### Convergence of distributions does not control every average
+
 More generally, convergence of distributions alone does not guarantee convergence of expectations of unbounded observables. Let $Y_n$ equal $n$ with probability $1/n$ and zero otherwise, so its law is
 
 $$\mu_n=\left(1-\frac1n\right)\delta_0+\frac1n\delta_n.$$
@@ -257,9 +276,13 @@ $$\mathbb E[g(Y_n)]=\left(1-\frac1n\right)g(0)+\frac{g(n)}{n}\longrightarrow g(0
 
 because $|g(n)/n|$ is at most $\sup|g|/n$. That is what it means for $\mu_n$ to converge weakly to a point mass at zero. Yet $\mathbb{E}[Y_n]=n\cdot\frac1n=1$ for every $n$. The function $g(x)=x$ is unbounded, so weak convergence says nothing about it. A vanishing probability at a growing magnitude carries the entire expectation.
 
+### The extra condition that controls extremes
+
 Uniform integrability controls this escape into extremes. It requires that the contribution from sufficiently large values becomes small uniformly across the family of variables under consideration. Writing $\mathbf 1(\cdot)$ for the indicator that equals one when its condition holds and zero otherwise, a family $Y_\alpha$ is uniformly integrable when
 
 $$\lim_{K\to\infty}\,\sup_\alpha\,\mathbb E\!\left[|Y_\alpha|\,\mathbf 1(|Y_\alpha|>K)\right]=0.$$
+
+For example, the supremum asks us to control every horizon at once, rather than choosing a separate cutoff for each one.
 
 Vitali’s convergence theorem says that if $Y_n\to Y$ in probability and the $Y_n$ are uniformly integrable, then $Y$ is integrable and $\mathbb{E}[Y_n]\to\mathbb{E}[Y]$. For nonnegative variables there is a converse: if $Y_n\to Y$ in probability and $\mathbb{E}[Y_n]\to\mathbb{E}[Y]<\infty$, the family is uniformly integrable. In the example, $\mathbb{E}[Y_n\mathbf 1(Y_n>K)]=1$ for every $n>K$, so the supremum equals one whatever $K$ is. The variables converge to zero in probability, since $\mathbb P(Y_n\ne0)=1/n$, while their means stay at one.
 
@@ -301,9 +324,21 @@ However high the threshold, in the limit all of expected wealth sits above it. I
 
 The individual bets are bounded. Their log increments are independent, stationary, and ergodic. Accumulated wealth is a nonstationary process built from an expanding history. Its discrepancy between typical and expected outcomes is not evidence that those increments lost ergodicity. [Jensen’s inequality](@/series/leptokurtic/2026-03-01-at-the-core-of-finance-lies-geometry-in-the-end-its-all-jensens-inequality/index.md) explains the gap between expected log growth and the log of the expected multiplier; uniform integrability explains why the limiting operations above cannot be exchanged.
 
-## A second bridge: multiplication and the spectrum of moments
+## The conditions behind a representative average
 
-Shared scales are one mechanism, not a universal explanation. Multiplicative dynamics give another precise connection.
+The broad connection has two parts. First, does the empirical distribution approach a reproducible measure, across time or across components? Second, is that convergence strong enough to control the observable we care about?
+
+Persistent invariant information can keep the first limit dependent on the world we occupy. Shared factors can keep aggregate randomness alive as dimension grows. Extremes can make the second step fail, or make a finite sample a poor guide, even when the process is ergodic.
+
+The calculations above put each failure in a specific place. Nonergodicity showed up as an invariant event with probability strictly between zero and one. Failed self-averaging showed up as a variance term, $\operatorname{Var}(S^2)$, with no $N$ in it. The escape into extremes showed up as a tail contribution, $\mathbb{E}[W_T\mathbf 1(W_T>K)]$, that does not shrink as $K$ grows. Each can be checked separately, and each can be present while the others are absent.
+
+There is no theorem saying that fat tails, nonergodicity, and many dimensions are the same phenomenon. Their useful common language is the relation between a probability measure, the dynamics that sample it, and the observables whose averages we want to trust.
+
+Before treating a larger dataset as greater certainty, I want to know which uncertainty it removes. More observations may estimate a shared regime with extraordinary precision while leaving us no closer to knowing what happens outside it.
+
+## Mathematical extension: multiplication and moment growth
+
+The shared-scale model established the main argument. This extension asks a narrower question: how can repeated multiplication generate a stationary power-law tail even when the process is ergodic? Its central object is a function that records the growth of different moments. It provides another concrete connection without making the three concepts equivalent.
 
 For independent, identically distributed positive multipliers $A_t$, write $L=\ln A$ and define, wherever finite,
 
@@ -329,7 +364,7 @@ For the coin, $\psi(q)=\ln\big((1.5^q+0.5^q)/2\big)$, so $\psi(1)=0$ and $\psi'(
 
 ## Kesten’s exponent, as heuristic and as theorem
 
-Now add replenishment:
+The previous section follows a pure product, which can shrink toward zero. A positive deposit changes the question: can a stationary distribution persist, and how heavy is its tail? Now add replenishment:
 
 $$Y_{t+1}=A_tY_t+B_t.$$
 
@@ -339,11 +374,15 @@ $$Y_t=B_{t-1}+A_{t-1}B_{t-2}+A_{t-1}A_{t-2}B_{t-3}+\cdots$$
 
 For independent, identically distributed pairs with $A>0$, $\mathbb{E}|\ln A|<\infty$, $\mathbb{E}[\ln A]<0$, and $\mathbb{E}[\ln^+|B|]<\infty$, the products shrink exponentially along almost every history while the $B$ terms grow more slowly than any exponential, so the series converges. Its sum is the stationary causal solution. It is a fixed function of an independent, identically distributed input sequence, shifted along with time, and it inherits ergodicity from those inputs. The heavy tails below are tails of an ergodic process.
 
+### Which moments remain finite
+
 In the simplest case the moments can be settled in a few lines. Take $A_t>0$, a constant $B_t=b>0$, and moment orders $q>0$. Every term of the series is positive, so $Y_t$ is at least its term with $k$ factors, $b\,A_{t-1}\cdots A_{t-k}$, and by the factorization above
 
 $$\mathbb E[Y_t^q]\ge b^q\,e^{k\psi(q)}\qquad\text{for every }k.$$
 
 If $\psi(q)>0$, letting $k$ grow shows that the $q$th moment is infinite. If $\psi(q)<0$, it is finite. For $0<q\le1$, the $q$th power of a sum of positive terms is at most the sum of their $q$th powers, so $\mathbb{E}[Y_t^q]\le b^q\sum_k e^{k\psi(q)}$. For $q>1$, Minkowski’s inequality gives $\big(\mathbb{E}[Y_t^q]\big)^{1/q}\le b\sum_k e^{k\psi(q)/q}$. Both are convergent geometric series. Because $\psi$ is convex, starts at zero, and has negative slope $\mathbb{E}[\ln A]$ there, it is negative between zero and its positive root $\kappa$ and positive beyond it. That root exists when amplification is possible, $\mathbb P(A>1)>0$, and $\mathbb{E}[A^q]$ is finite for all $q$: then some level $a>1$ has $\mathbb P(A>a)>0$, and $\mathbb{E}[A^q]\ge a^q\,\mathbb P(A>a)$ grows without bound. So the moments of $Y$ below order $\kappa$ are finite and those above it are infinite.
+
+### Recovering the exponent is not proving the tail
 
 The theorem says more: the tail is asymptotic to a power law with a positive constant. A heuristic recovers the exponent, and it is worth seeing because of what it skips. Suppose $\mathbb P(Y>y)\approx c\,y^{-\kappa}$ for large $y$. In stationarity $Y$ has the same distribution as $AY+B$, with $(A,B)$ independent of $Y$. For large $y$, ignore $B$ and condition on $A$:
 
@@ -351,9 +390,7 @@ $$\mathbb P(AY>y)=\mathbb E\!\left[\mathbb P\!\left(Y>\frac yA\mid A\right)\righ
 
 Matching this with $c\,y^{-\kappa}$ forces $\mathbb{E}[A^\kappa]=1$, that is, $\psi(\kappa)=0$. The argument assumes the power law it should produce, discards $B$, and moves an asymptotic approximation inside an expectation, which is the kind of exchange uniform integrability exists to police. The rare, very large values of $A$ are where the approximation is least trustworthy. The exponent comes out right, but the argument is not a proof.
 
-The theorem, due to Kesten and in this form to Goldie, makes the conclusion true under explicit conditions. For independent, identically distributed pairs $(A_t,B_t)$, under Kesten–Goldie conditions including contraction in expected log scale, a positive probability of amplification $\mathbb{P}(A>1)>0$, and suitable moment, regularity, and nondegeneracy assumptions, a stationary solution has a positive power-law tail exponent $\kappa>0$ satisfying
-
-$$\psi(\kappa)=0.$$
+Kesten’s theorem, in the scalar form developed by Goldie, supplies the missing justification.
 
 For the positive case used here, a sufficient set of assumptions is $A>0$, $B>0$, $\mathbb{E}|\ln A|<\infty$, $\mathbb{E}[\ln A]<0$, and a root $\kappa>0$ with $\mathbb{E}[A^\kappa]=1$, $\mathbb{E}[A^\kappa\ln^+A]<\infty$, and $\mathbb{E}[B^\kappa]<\infty$. Here $\ln^+x=\max(\ln x,0)$. We also require that $\ln A$ is not supported on $h\mathbb Z$ for any $h>0$, and that $\mathbb P(Ac+B=c)<1$ for every real $c$, excluding a deterministic fixed point. Then $\mathbb P(Y>y)\sim C y^{-\kappa}$ for some $C>0$. The nonarithmetic condition matters: if $\ln A$ takes only integer multiples of one step, $y^\kappa\mathbb P(Y>y)$ can retain oscillations rather than converge to a constant. [Kevei’s treatment of the arithmetic case](https://arxiv.org/abs/1609.07339) explains this distinction.
 
@@ -361,19 +398,9 @@ The coin fits. Add a fixed deposit each round, $Y_{t+1}=M_tY_t+b$. The multiplie
 
 One function then connects typical contraction, moment growth, and a stationary tail exponent. The stationary causal solution can be ergodic, and in the independent case above it is. This is a connection between multiplication and heavy tails, not a proof of nonergodicity. [Buraczewski and colleagues](https://arxiv.org/abs/1307.6677) examine these stationary recurrences and their extremes.
 
+### A numerical example
+
 For instance, if $\ln A$ is Gaussian with mean $m<0$ and variance $s^2>0$, then $\mathbb{E}[e^{qL}]=e^{qm+q^2s^2/2}$ and $\psi(q)=mq+s^2q^2/2$. Tilting by $A^q$ shifts the Gaussian’s mean to $m+qs^2$ and leaves its variance at $s^2$, so the curvature is constant and the gap $\psi(1)-\psi'(0)$ is $s^2/2$, the familiar volatility drag. A lognormal multiplier does not live on a lattice and has every moment, so with a positive constant replenishment all the conditions hold and the tail exponent is $\kappa=-2m/s^2$. With $m=-0.03$ and $s=0.2$, $\kappa=1.5$, the same exponent as the Pareto example. Then $\psi(1)=-0.01<0$, so the mean is finite, and taking expectations in the stationary recursion gives $\mathbb{E}[Y]=b/(1-e^{-0.01})$, about $100.5\,b$. But $\psi(2)=0.02>0$, so the variance is infinite. Halving the volatility to $s=0.1$ raises $\kappa$ to six. Typical contraction and occasional amplification are encoded by different parts of the same curve: the slope at zero gives the first, the positive root gives the tail.
-
-## The conditions behind a representative average
-
-The broad connection has two parts. First, does the empirical distribution approach a reproducible measure, across time or across components? Second, is that convergence strong enough to control the observable we care about?
-
-Persistent invariant information can keep the first limit dependent on the world we occupy. Shared factors can keep aggregate randomness alive as dimension grows. Extremes can make the second step fail, or make a finite sample a poor guide, even when the process is ergodic.
-
-The calculations above put each failure in a specific place. Nonergodicity showed up as an invariant event with probability strictly between zero and one. Failed self-averaging showed up as a variance term, $\operatorname{Var}(S^2)$, with no $N$ in it. The escape into extremes showed up as a tail contribution, $\mathbb{E}[W_T\mathbf 1(W_T>K)]$, that does not shrink as $K$ grows. Each can be checked separately, and each can be present while the others are absent.
-
-There is no theorem saying that fat tails, nonergodicity, and many dimensions are the same phenomenon. Their useful common language is the relation between a probability measure, the dynamics that sample it, and the observables whose averages we want to trust.
-
-Before treating a larger dataset as greater certainty, I want to know which uncertainty it removes. More observations may estimate a shared regime with extraordinary precision while leaving us no closer to knowing what happens outside it.
 
 ## Calculation notes
 
