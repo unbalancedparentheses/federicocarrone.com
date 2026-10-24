@@ -7,7 +7,7 @@ description = "¿Qué sobrevive al promedio? Un modelo de volatilidad compartida
 [taxonomies]
 keywords = ["ergodicity", "fat tails", "finance"]
 [extra]
-source_hash = "5717cbe2df4eb206"
+source_hash = "b1b5b67f3d199f42"
 math = true
 machine_translated = true
 header_image = "/images/photos/aleutian-vortices-2002.webp"
@@ -25,18 +25,47 @@ Las colas pesadas, la no ergodicidad y la dependencia entre muchas dimensiones s
 
 <!-- more -->
 
-La distinción central es entre conocer el mundo que ocupás y promediar sobre todos los mundos que podrías haber ocupado. Vamos a usar un modelo para hacer exacta esa diferencia y después cambiar sus supuestos para separar tres preguntas:
+## Qué puede eliminar un promedio y qué no
 
-| Pregunta | Qué estudia |
-| --- | --- |
-| ¿Cuánta probabilidad hay en los resultados extremos? | Las colas de la distribución de un observable |
-| ¿Una historia larga recupera el promedio del ensamble? | La ergodicidad, junto con la integrabilidad del observable |
-| ¿Agregar componentes elimina la incertidumbre agregada? | El autopromediado de un observable específico |
+Imaginá que observás muchos activos durante muchos años. Cada activo recibe sus propios shocks aleatorios, pero todos comparten un nivel de volatilidad subyacente. Para este experimento mental, ese nivel se elige una vez y nunca cambia. Otra realización del mismo modelo podría tener otro nivel. Voy a llamar mundo a cada realización, y **ensamble** al conjunto de mundos posibles.
 
-Un **ensamble** es una colección de realizaciones posibles del modelo. No tiene por qué ser una colección que puedas observar. En el modelo que sigue, cada realización tiene su propia volatilidad, así que la llamo un mundo. La extensión matemática del final presenta otro mecanismo, la multiplicación con reposición, que conecta tasas de crecimiento con exponentes de cola.
+En un mundo tranquilo, observás sobre todo movimientos chicos. En uno volátil, los movimientos grandes son habituales. Reunir más observaciones te permite estimar mejor la volatilidad de tu mundo. No te hace visitar los otros mundos.
 
+Esa diferencia es el argumento de este ensayo: **más datos pueden eliminar la incertidumbre dentro de un mundo mientras dejan intacta la incertidumbre entre mundos.** Conecta tres conceptos que corresponden a distintas formas de mirar el mismo sistema.
 
-## Una distribución, una dinámica y un observable
+**Mirá entre mundos posibles.** Supongamos que la mayoría tiene volatilidad moderada, pero unos pocos tienen una volatilidad enorme. Con una distribución adecuada de esas escalas, combinar sus observaciones produce colas de ley de potencia, aunque dentro de cada mundo fijo las observaciones sean gaussianas. Una observación extrema en los datos combinados puede ser una observación habitual de un mundo inusualmente volátil. Esa es la conexión con las colas pesadas.
+
+**Seguí un mundo a lo largo del tiempo.** Su varianza observada se acerca a su propio nivel permanente de volatilidad, que en general difiere de la varianza promedio entre mundos. Esperar mejora la estimación del mundo que ocupás; nunca promedia sobre los mundos en los que no entraste. Esa es la conexión con la no ergodicidad.
+
+**Agregá más activos dentro de ese mundo.** Sus shocks individuales empiezan a compensarse, pero la escala común permanece. Un millón de activos puede identificar la volatilidad compartida con mucha precisión sin eliminar el azar de esa volatilidad entre mundos. Es una falla del autopromediado para el promedio de retornos al cuadrado.
+
+La aclaración sobre los cuadrados importa. En este modelo, los retornos positivos y negativos sí se compensan: su promedio con signo se acerca a cero. Sus cuadrados miden el tamaño de los movimientos, y ese promedio conserva la volatilidad compartida. Que un promedio se vuelva representativo depende de qué medís.
+
+## Los mecanismos están conectados, pero se pueden separar
+
+El modelo les da un origen común a los tres fenómenos, pero un cambio pequeño puede eliminar uno y dejar los demás.
+
+Dejá que la volatilidad cambie de manera independiente cada día. Ahora una historia suficientemente larga muestrea distintos niveles de volatilidad, y su retorno cuadrático promedio recupera el valor del ensamble. La distribución de colas pesadas puede seguir siendo la misma. Las colas pesadas, por sí solas, no impiden que funcionen los promedios temporales.
+
+En cambio, dale a cada activo su propia volatilidad independiente y permanente. Agregar activos ahora muestrea distintos mundos, mientras seguir un activo durante más tiempo todavía te deja dentro de su mundo particular. Lo que importa es si las nuevas observaciones exploran la incertidumbre que querés entender.
+
+Por último, permití solo dos niveles posibles de volatilidad, ambos moderados, y mantené un nivel compartido fijo para siempre. Las diferencias persistentes entre mundos y la falla del autopromediado de los retornos al cuadrado permanecen. Las colas de ley de potencia desaparecen.
+
+Los tres ingredientes cumplen funciones distintas. La distribución de la volatilidad determina las colas. Su persistencia determina qué puede eliminar el promedio temporal. Que sea compartida entre activos determina qué puede eliminar agregar dimensiones. No hay una implicación general de una propiedad hacia las otras dos.
+
+## Los resultados raros crean un segundo obstáculo
+
+Incluso cuando un proceso explora bien su distribución, un promedio puede exigir más de lo que los datos ofrecen. Un proceso ergódico puede tener una media indefinida. También puede tener una media finita cuya estimación sea especialmente sensible a observaciones raras.
+
+El crecimiento compuesto ofrece otro ejemplo de esta sensibilidad. Empezá con cien dólares y repetí una apuesta justa que aumenta tu riqueza en la mitad o la reduce a la mitad. La riqueza esperada sigue siendo cien dólares. Tras cuarenta rondas, la mediana es de unos treinta y dos centavos. Historias ganadoras cada vez más raras sostienen la esperanza mientras casi toda historia termina acercándose a cero.
+
+Acá las apuestas individuales están acotadas y sus incrementos logarítmicos son ergódicos. El problema es que promediar antes de tomar un límite de largo plazo da un resultado distinto de tomar el límite primero. La demostración que sigue identifica la condición faltante: la integrabilidad uniforme, que controla cuánta esperanza puede escapar hacia resultados cada vez más extremos.
+
+Un promedio representativo necesita entonces dos tipos de justificación. Hay que establecer que las observaciones exploran las posibilidades relevantes, y que los extremos del observable están lo bastante controlados para la operación de promediar que queremos usar. Más tiempo y más componentes pueden ayudar con esas tareas, pero no reemplazan la necesidad de verificarlas.
+
+El resto del ensayo vuelve preciso ese argumento. Primero definimos el teorema que permite promediar; después construimos el modelo de volatilidad compartida y derivamos sus colas, sus promedios temporales persistentes y su incertidumbre agregada. Tras el ejemplo del crecimiento compuesto, una extensión matemática separada muestra cómo la multiplicación con reposición conecta tasas de crecimiento con un exponente de cola estacionario.
+
+## La matemática: a qué converge un promedio temporal
 
 Una distribución de probabilidad asigna peso a los estados posibles. La dinámica determina qué estados visita una trayectoria. Un observable especifica qué medimos en cada estado: riqueza, retornos al cuadrado, temperatura o si se cruzó un umbral.
 
@@ -60,9 +89,9 @@ Esto ya corrige sustancialmente la idea de que suficiente tiempo revela el prome
 
 ## Un modelo que conecta las tres cosas
 
-Imaginemos muchos activos observados en muchas fechas. Sea
+Ahora podemos escribir como modelo el mundo descrito al principio. Cada observación es un shock individual multiplicado por la misma escala permanente de volatilidad:
 
-$$X_{t,i}=S Z_{t,i},$$
+$$X_{t,i}=S Z_{t,i}.$$
 
 El índice $t$ identifica fechas y el índice $i$, activos. Más adelante, $T$ contará fechas y $N$ contará activos. Todos los $Z_{t,i}$ son gaussianos estándar independientes, cada uno con media cero y varianza uno. La variable aleatoria positiva $S$ es independiente de ellos, se elige una sola vez y se comparte entre todas las fechas y todos los activos. Representa la volatilidad del mundo que nos tocó.
 
@@ -97,6 +126,8 @@ Una sección transversal arbitrariamente grande estima con mucha precisión la v
 La misma escala latente produce colas pesadas entre mundos, diferencias persistentes entre historias y azar agregado que sobrevive al aumento del número de componentes. Estas conclusiones surgen de condicionar a $S$ y aplicar la ley habitual de los grandes números. Las secciones siguientes derivan cada una, porque las derivaciones muestran exactamente dónde entra cada supuesto.
 
 ## De dónde sale la ley de potencia
+
+Queremos establecer que mezclar mundos gaussianos puede producir una ley de potencia. Promediamos sus densidades condicionales sobre la distribución de la volatilidad y después examinamos cómo se comporta la densidad resultante lejos de cero.
 
 Escribamos $V=S^2$ para la varianza del mundo. Acá $\Gamma(a)=\int_0^\infty u^{a-1}e^{-u}\,du$ es la función gamma, que extiende el factorial: $\Gamma(n)=(n-1)!$ para enteros positivos $n$. Abajo sirve para evaluar una integral. La densidad gamma inversa de $V$ es
 
@@ -155,6 +186,8 @@ porque la información invariante revela la escala y nada sobre el shock $Z_0$. 
 
 ## La correlación cero puede ocultar un mundo compartido
 
+La volatilidad compartida no obliga a que los retornos con signo se muevan en la misma dirección. Hace que sus magnitudes tiendan a ser grandes juntas. Comparar la covarianza de los retornos con la de sus cuadrados distingue esas dos formas de dependencia.
+
 Para coordenadas distintas en la misma fecha, la independencia entre $S$, $Z_{t,i}$ y $Z_{t,j}$ permite factorizar la esperanza, y las dos medias son cero:
 
 $$\operatorname{Cov}(X_{t,i},X_{t,j})=\mathbb E[S^2]\,\mathbb E[Z_{t,i}]\,\mathbb E[Z_{t,j}]=0.$$
@@ -181,6 +214,8 @@ Para $2<\nu\leq4$, el cuarto momento es infinito, por lo que esa covarianza no e
 La distinción importa para una cartera o una red. Contar componentes y medir sus correlaciones lineales puede no revelar cuánto comparten sus magnitudes un entorno común. La distribución de Student multivariada y su cópula hacen explícita esa diferencia; véase [Demarta y McNeil](https://onlinelibrary.wiley.com/doi/10.1111/j.1751-5823.2005.tb00254.x).
 
 ## Cuánto promedia de verdad una sección transversal grande
+
+Ahora cuantificamos qué logra agregar activos. El cálculo separa la incertidumbre de los shocks individuales, que se achica con la cantidad de activos, de la incertidumbre sobre el mundo compartido, que sobrevive.
 
 Fijemos una fecha y sea
 
@@ -231,6 +266,8 @@ Si el único $S$ compartido y permanente toma solo los valores uno y dos, cada u
 Estos cambios aíslan los mecanismos. La persistencia importa para promediar en el tiempo. Compartir factores importa para promediar entre componentes. La distribución de la escala importa para las colas. Ninguna de las tres propiedades implica las otras dos.
 
 ## Lo que sobrevive es el componente que ocupás
+
+La escala compartida es un caso concreto de una estructura más general: una población estacionaria puede contener distintos componentes persistentes. El ensamble promedia entre ellos; una trayectoria puede permanecer dentro de uno.
 
 Bajo supuestos habituales, una medida de probabilidad estacionaria se puede descomponer en componentes ergódicos:
 

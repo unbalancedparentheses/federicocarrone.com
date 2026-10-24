@@ -23,18 +23,47 @@ Fat tails, nonergodicity, and high-dimensional dependence meet at this question.
 
 <!-- more -->
 
-The central distinction is between learning the world you occupy and averaging over all the worlds you could have occupied. We will use one model to make that distinction exact, then change its assumptions to separate three questions:
+## What averaging can and cannot remove
 
-| Question | What it concerns |
-| --- | --- |
-| How much probability lies in extreme outcomes? | The tails of an observable’s distribution |
-| Does one long history recover the ensemble average? | Ergodicity, together with integrability of the observable |
-| Does adding components remove aggregate uncertainty? | Self-averaging for a specified observable |
+Imagine observing many assets over many years. Each asset gets its own random shocks, but all of them share an underlying level of volatility. For this thought experiment, that level is chosen once and never changes. Another realization of the same model could have a different level. I will call each realization a world, and the collection of possible worlds the **ensemble**.
 
-An **ensemble** is a collection of possible realizations of the model. It need not be a collection you can actually observe. In the model below, each realization has its own volatility, so I call it a world. The final mathematical extension gives a second mechanism, multiplication with replenishment, that connects growth rates to tail exponents.
+In a quiet world, you mostly observe small moves. In a volatile world, large moves are common. Collecting more observations lets you estimate the volatility of your world more accurately. It does not make you visit the other worlds.
 
+That distinction is the argument of this essay: **more data can remove the uncertainty within a world while leaving the uncertainty between worlds intact.** It connects three concepts that concern different ways of looking at the same system.
 
-## A distribution, dynamics, and an observable
+**Look across possible worlds.** Suppose most have moderate volatility, but a few have enormous volatility. With a suitable distribution of those scales, combining their observations produces power-law tails, even though observations within each fixed world are Gaussian. An extreme observation in the combined data can be an ordinary observation from an unusually volatile world. This is the connection to fat tails.
+
+**Follow one world through time.** Its observed variance approaches its own permanent volatility level, which generally differs from the average variance across worlds. Waiting improves the estimate of the world you occupy; it never averages over the worlds you did not enter. This is the connection to nonergodicity.
+
+**Add more assets within that world.** Their individual shocks begin to cancel, but the common scale remains. A million assets can identify the shared volatility very precisely without removing the randomness of that volatility across worlds. This is a failure of self-averaging for the average of squared returns.
+
+The qualification about squared returns matters. Positive and negative returns still cancel in this model: their signed average approaches zero. Their squares measure the size of the moves, and that average retains the shared volatility. Whether an average becomes representative depends on what you measure.
+
+## The mechanisms are connected, but separable
+
+The model gives all three phenomena a common source, yet a small change can remove one while leaving the others.
+
+Let volatility change independently each day. Now a long enough history samples different volatility levels, so its average squared return recovers the ensemble value. The heavy-tailed distribution can remain unchanged. Fat tails do not, by themselves, prevent time averages from working.
+
+Instead, give every asset its own independent, permanent volatility. Adding assets now samples different worlds, while following one asset for longer still leaves you inside its particular world. What matters is whether the new observations explore the uncertainty you want to understand.
+
+Finally, allow only two possible volatility levels, both moderate, and keep one shared level fixed forever. Persistent differences between worlds and the failure of squared returns to self-average remain. Power-law tails disappear.
+
+The three ingredients do different jobs. The distribution of volatility determines the tails. Its persistence determines what time can average away. Its sharing across assets determines what adding dimensions can average away. There is no general implication from one property to the other two.
+
+## Rare outcomes create a second obstacle
+
+Even when a process explores its distribution properly, an average can demand more than the data can provide. An ergodic process can have an undefined mean. It can also have a finite mean whose estimation is unusually sensitive to rare observations.
+
+Compounding provides another example of this sensitivity. Start with a hundred dollars and repeatedly make a fair bet that either increases wealth by half or cuts it in half. Expected wealth stays at a hundred dollars. After forty rounds, median wealth is about thirty-two cents. Increasingly rare winning histories carry the expectation while almost every history eventually approaches zero.
+
+Here the individual bets are bounded and their log increments are ergodic. The problem is that taking an average before a long-time limit gives a different result from taking the limit first. The proof below identifies the missing condition: uniform integrability, which controls how much expectation can escape into increasingly extreme outcomes.
+
+So a representative average needs two kinds of justification. We must establish that the observations explore the relevant possibilities, and that the observable’s extremes are controlled well enough for the averaging operation we intend to use. More time and more components can help with these tasks, but neither is a substitute for checking them.
+
+The rest of the essay makes that argument precise. We first define the averaging theorem, then construct the shared-volatility model and derive its tails, persistent time averages, and aggregate uncertainty. After the compounding example, a separate mathematical extension shows how multiplication with replenishment connects growth rates to a stationary tail exponent.
+
+## The mathematics: what a time average converges to
 
 A probability distribution assigns weight to possible states. Dynamics determine which states a trajectory visits. An observable specifies what we measure in each state: wealth, squared returns, temperature, or whether a threshold was crossed.
 
@@ -58,9 +87,9 @@ This is already a substantial correction to the claim that enough time reveals t
 
 ## One model that connects all three
 
-Imagine many assets observed over many dates. Let
+We can now write the world described in the opening as a model. Each observation is an individual shock multiplied by the same permanent volatility scale:
 
-$$X_{t,i}=S Z_{t,i},$$
+$$X_{t,i}=S Z_{t,i}.$$
 
 The index $t$ labels dates and $i$ labels assets. Later, $T$ will count dates and $N$ will count assets. All the $Z_{t,i}$ are independent standard Gaussian variables, each with mean zero and variance one. The positive random variable $S$ is independent of them, chosen once, and shared across every date and every asset. It represents the volatility of the world we happened to enter.
 
@@ -95,6 +124,8 @@ An arbitrarily large cross section estimates its own world’s volatility very a
 The same latent scale produces heavy tails across worlds, persistent differences between histories, and aggregate randomness that survives an increasing number of components. These conclusions follow by conditioning on $S$ and applying the ordinary law of large numbers. The next sections derive each of them, because the derivations show exactly where each assumption enters.
 
 ## Where the power law comes from
+
+The claim to establish is that mixing Gaussian worlds can produce a power law. We average their conditional densities over the distribution of volatility, then examine how the resulting density behaves far from zero.
 
 Write $V=S^2$ for the variance of the world. Here $\Gamma(a)=\int_0^\infty u^{a-1}e^{-u}\,du$ is the gamma function, which extends the factorial: $\Gamma(n)=(n-1)!$ for positive integers $n$. Its role below is to evaluate one integral. The inverse-gamma density of $V$ is
 
@@ -153,6 +184,8 @@ because the invariant information reveals the scale and nothing about the shock 
 
 ## Zero correlation can hide a shared world
 
+Shared volatility does not force signed returns to move in the same direction. It makes their magnitudes tend to be large together. Comparing covariance of returns with covariance of their squares distinguishes these two kinds of dependence.
+
 For distinct coordinates at the same date, the independence of $S$, $Z_{t,i}$ and $Z_{t,j}$ lets the expectation factor, and both means are zero:
 
 $$\operatorname{Cov}(X_{t,i},X_{t,j})=\mathbb E[S^2]\,\mathbb E[Z_{t,i}]\,\mathbb E[Z_{t,j}]=0.$$
@@ -179,6 +212,8 @@ For $2<\nu\leq4$, the fourth moment is infinite, so that covariance is not a fin
 The distinction matters for a portfolio or a network. Counting components and measuring their linear correlations need not reveal how strongly their magnitudes share a common environment. The multivariate Student distribution and its associated copula make this distinction explicit; see [Demarta and McNeil](https://onlinelibrary.wiley.com/doi/10.1111/j.1751-5823.2005.tb00254.x).
 
 ## How much a large cross section actually averages
+
+We now quantify what adding assets accomplishes. The calculation separates uncertainty from individual shocks, which shrinks with the number of assets, from uncertainty about the shared world, which survives.
 
 Fix a date and let
 
@@ -229,6 +264,8 @@ If the single shared, permanent $S$ takes only the values one and two, each with
 These changes isolate the mechanisms. Persistence matters for time averages. Sharing matters for cross-sectional averages. The distribution of the scale matters for tails. None of the three properties implies the other two.
 
 ## What survives is the component you occupy
+
+The shared scale is a concrete instance of a more general structure: a stationary population can contain different persistent components. The ensemble averages across them; a trajectory can remain inside one.
 
 Under standard assumptions, a stationary probability measure can be decomposed into ergodic components:
 
