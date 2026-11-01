@@ -16,17 +16,11 @@ concurrency:
 
 jobs:
   build:
-    runs-on: ubuntu-latest
+    # Self-hosted on fede-256gb, which already has Nix with flakes enabled.
+    runs-on: [self-hosted, site]
     steps:
       - name: Checkout
         uses: actions/checkout@v6
-
-      - name: Install Nix
-        uses: cachix/install-nix-action@v31
-        with:
-          nix_path: nixpkgs=channel:nixos-unstable
-          extra_nix_config: |
-            experimental-features = nix-command flakes
 
       - name: Regenerate machine-readable exports
         run: |
@@ -61,7 +55,7 @@ jobs:
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, site]
     needs: build
     steps:
       - name: Deploy to GitHub Pages
