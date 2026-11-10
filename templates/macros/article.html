@@ -141,6 +141,34 @@
   {% endif %}
 {% endmacro %}
 
+{#
+  "Cite this": a plain reference and a BibTeX entry, built from the page's
+  own title, date and permalink. `series_title` is empty for standalone
+  essays. The key is carrone + year + the first word of the slug.
+#}
+{% macro cite(page, series_title="", lang="en") %}
+  {%- set title = page.title | striptags -%}
+  {%- set year = page.date | date(format = "%Y") -%}
+  {%- set slug_word = page.slug | split(pat = "-") | first -%}
+  {%- set key = "carrone" ~ year ~ slug_word -%}
+  {%- set url = page.permalink | trim_end_matches(pat = "/") -%}
+  <section class="cite" aria-label="{% if lang == "es" %}Cómo citar{% else %}How to cite{% endif %}">
+    <p class="cite-label eyebrow">{% if lang == "es" %}Citá este texto{% else %}Cite this{% endif %}</p>
+    <p class="cite-plain">Carrone, Federico. “{{ title }}”.{% if series_title %} {% if lang == "es" %}De la serie{% else %}From the series{% endif %} <em>{{ series_title }}</em>.{% endif %} federicocarrone.com ({% if lang == "es" %}{{ page.date | date(format = "%B de %Y", locale = "es_AR") }}{% else %}{{ page.date | date(format = "%B %Y") }}{% endif %}). {{ url }}.</p>
+<pre class="cite-bibtex"><code>@misc{ {{- key }},
+  title        = { {{- title | replace(from = "&", to = "\&") }}},
+  author       = {Carrone, Federico},
+  {%- if series_title %}
+  series       = { {{- series_title | replace(from = "&", to = "\&") }}},
+  {%- endif %}
+  howpublished = {federicocarrone.com},
+  year         = { {{- year }}},
+  month        = {{ page.date | date(format = "%b") | lower }},
+  url          = { {{- url }}}
+}</code></pre>
+  </section>
+{% endmacro cite %}
+
 {% macro colophon() %}
 <p class="ai-colophon">Written with an LLM in the loop, like everything here. The ideas and the mistakes are mine. <a href="/about/#how-i-write">More on how I write</a>.</p>
 {% endmacro %}

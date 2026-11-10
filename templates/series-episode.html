@@ -113,6 +113,8 @@
 
           {{ article::ideas_in(page = page, lang = lang) }}
 
+          {{ article::cite(page = page, series_title = series.title, lang = lang) }}
+
           {% set share_url = page.permalink | urlencode_strict %}
           {% set share_text = page.title | urlencode_strict %}
           <nav class="share-bar" aria-label="Share this article">

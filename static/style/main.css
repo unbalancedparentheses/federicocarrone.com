@@ -62,7 +62,7 @@ p, h1, h2, h3, h4, h5, h6 {
   --color-ornament: #8e8e88;       /* non-interactive marks, status badges */
 
   --font-display: Gloock, 'Iowan Old Style', Georgia, serif;
-  --font-text: Newsreader, 'Iowan Old Style', 'Palatino Linotype', Georgia, serif;
+  --font-text: Pagella, Palatino, 'Palatino Linotype', 'Book Antiqua', Georgia, serif;
   --font-ui: 'Hanken Grotesk', 'Helvetica Neue', Arial, sans-serif;
   --font-mono: ui-monospace, 'Cascadia Code', 'Source Code Pro', Menlo, Consolas, 'DejaVu Sans Mono', monospace;
 
@@ -2556,20 +2556,39 @@ a.river-label:focus {
   src: url(/fonts/hanken-grotesk-latin.woff2) format('woff2');
 }
 
+/* TeX Gyre Pagella, a Palatino clone (GUST Font License, see
+   static/fonts/pagella-GUST-FONT-LICENSE.txt), subset to Latin. Self-hosted
+   so Android and Linux readers get the same face as Mac and Windows. */
 @font-face {
-  font-family: 'Newsreader';
+  font-family: 'Pagella';
   font-style: normal;
-  font-weight: 400 600;
+  font-weight: 400;
   font-display: swap;
-  src: url(/fonts/newsreader-latin.woff2) format('woff2');
+  src: url(/fonts/pagella-regular-latin.woff2) format('woff2');
 }
 
 @font-face {
-  font-family: 'Newsreader';
+  font-family: 'Pagella';
   font-style: italic;
-  font-weight: 400 600;
+  font-weight: 400;
   font-display: swap;
-  src: url(/fonts/newsreader-italic-latin.woff2) format('woff2');
+  src: url(/fonts/pagella-italic-latin.woff2) format('woff2');
+}
+
+@font-face {
+  font-family: 'Pagella';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url(/fonts/pagella-bold-latin.woff2) format('woff2');
+}
+
+@font-face {
+  font-family: 'Pagella';
+  font-style: italic;
+  font-weight: 700;
+  font-display: swap;
+  src: url(/fonts/pagella-bolditalic-latin.woff2) format('woff2');
 }
 
 :root {
@@ -4144,16 +4163,6 @@ footer .footer {
 
 /* ---- Typography pass ---------------------------------------------------- */
 
-/* Light text on a dark ground reads thinner than the same weight on paper,
-   so the dark surfaces set Newsreader a hair heavier. */
-body {
-  font-weight: 420;
-}
-
-.paper {
-  font-weight: 400;
-}
-
 /* Gloock's word space is tight at display sizes. */
 h1, h2, h3, .card-title, .tile-title, .lead-story .card-title {
   word-spacing: 0.04em;
@@ -5515,8 +5524,8 @@ main > .search-page > h1 {
   }
 }
 
-/* ---- Reading surface: Palatino on white --------------------------------- */
-/* Modelled on nathan.rs: Palatino at 17px on white, regular-weight serif
+/* ---- Reading surface: Pagella on white ---------------------------------- */
+/* Modelled on nathan.rs: Pagella (a Palatino clone) at 17px on white, regular-weight serif
    headings, grey dotted links, a 40rem measure. These rules sit last and use
    html:root so they win over the earlier typography passes above. */
 
@@ -5526,7 +5535,9 @@ html:root .reading.paper {
   --color-light-darker: #656565;
   --color-rule: #ece9e4;
   --measure: 40rem;
-  --alt-serif: Palatino, "Palatino Linotype", "Book Antiqua", Georgia, serif;
+  --alt-serif: var(--font-text);
+  /* Inside the reading surface, display type is the reading face too. */
+  --font-display: var(--font-text);
 
   background: #fff;
   font-size: 17px;
@@ -5638,7 +5649,7 @@ html:root .reading.paper {
 
 /* Hero keeps its photo; only the title switches to his serif. */
 html:root .page-hero h1 {
-  font-family: Palatino, "Palatino Linotype", "Book Antiqua", Georgia, serif;
+  font-family: var(--font-text);
   font-weight: 400;
   letter-spacing: 0;
   word-spacing: 0;
@@ -5652,4 +5663,24 @@ html:root .reading.paper .prose ul {
 
   > li::before { content: none; }
   > li::marker { color: #656565; }
+}
+
+/* "Cite this" at the end of essays and episodes. */
+.cite {
+  margin-block: 2.5rem 0;
+
+  .cite-label { margin: 0 0 0.6rem; }
+
+  .cite-plain {
+    margin: 0 0 1rem;
+    font-size: 0.9em;
+    overflow-wrap: anywhere;
+  }
+
+  pre {
+    margin: 0;
+    font-size: 0.75rem;
+    white-space: pre;
+    overflow-x: auto;
+  }
 }
