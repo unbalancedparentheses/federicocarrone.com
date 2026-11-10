@@ -5,7 +5,7 @@ Source for [federicocarrone.com/uba/](https://federicocarrone.com/uba/), the pro
 The page is a single file, `static/uba/index.html`, that embeds three HTML documents: the landing page ('La carrera') in Spanish and in English, and the plan page ('Plan de estudios', the formal document in both languages) plus `static/uba/plan.pdf`. Both are generated from this folder. Do not edit them by hand.
 
 ```
-make uba        # rebuild static/uba/index.html and static/uba/plan.pdf
+make uba        # rebuild static/uba/index.html, static/uba/plan.pdf and data/licenciatura.json
 make uba-todo   # list Spanish text that has no English yet (writes uba/todo-refs.md)
 ```
 
@@ -19,7 +19,8 @@ make uba-todo   # list Spanish text that has no English yet (writes uba/todo-ref
   - `build.py` renders the plan page (sections, tables, course map) and the landing catalogue in both languages.
   - `landing_1` to `landing_6` apply the landing-page copy and layout, each a list of checked replacements.
   - `landing_7_merge.py` splits the roles of the two tabs: the plan tab keeps only the formal document, and the landing page takes the learning pathway, the course map (with its CSS and script) and the final-project modalities.
-  - `pdf.py` writes a Typst file for `plan.pdf`, set in Charter, which ships with macOS.
+  - `export.py` writes `data/licenciatura.json` for the site's own Zola pages: terms, totals, the 42 courses, plan sections 1 to 12 as plain HTML and the course-map layout, all in Spanish and English. `check_data.py` validates it.
+  - `pdf.py` writes a Typst file for `plan.pdf`, set in Charter, which ships with macOS. The PDF is written to `static/uba/plan.pdf` and copied to `static/licenciatura-sistemas-complejos/plan.pdf`.
 
 ## Updating the plan
 

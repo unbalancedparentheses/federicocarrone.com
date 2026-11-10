@@ -1,0 +1,82 @@
+{% import "macros/article.html" as article %}
+{% import "macros/image.html" as image %}
+
+{% extends "base.html" %}
+
+{#
+  Licenciatura en Sistemas Complejos: the degree explained, in the site's own
+  reading layout. The body is the section's markdown; the subject catalogue
+  and the course map come from data/licenciatura.json through the
+  `licenciatura_catalog()` and `licenciatura_map()` shortcodes.
+
+  [extra] keys: meta_description, seo_title, header_image (+ caption, note,
+  alt), pdf, announcement_url, facts ("label|value"), toc ("anchor|Label",
+  one per h2 in the body), and optionally eyebrow.
+#}
+
+{% block title -%}
+  {%- set doc_title = section.extra.seo_title | default(value = section.title) -%}
+  {%- if doc_title | length > 45 %}{{ doc_title }}{% else %}{{ doc_title }} | Federico Carrone{% endif -%}
+{%- endblock title %}
+
+{% block long_title -%}
+  {{ section.extra.seo_title | default(value = section.title) }}
+{%- endblock long_title %}
+
+{% block body_class %} has-hero{% endblock body_class %}
+
+{% block body %}
+{%- set es = lang == "es" -%}
+<article class="article licenciatura">
+  {{ article::hero(item = section, eyebrow = section.extra.eyebrow | default(value = ""), eyebrow_url = "", show_meta = false, lang = lang) }}
+
+  <div class="reading paper">
+    {%- if section.extra.toc %}
+    <aside class="reading-rail">
+      <nav class="toc" aria-label="{% if es %}En esta página{% else %}On this page{% endif %}">
+        <h2>{{ trans(key = "contents", lang = lang) }}</h2>
+        <ul>
+          {%- for entry in section.extra.toc %}
+          {%- set parts = entry | split(pat = "|") %}
+          <li><a href="#{{ parts[0] }}">{{ parts[1] }}</a></li>
+          {%- endfor %}
+        </ul>
+      </nav>
+    </aside>
+    {%- endif %}
+
+    <div class="prose">
+      {%- if section.extra.machine_translated %}
+      {%- set_global original_url = "" -%}
+      {%- for t in section.translations %}{% if t.lang == "en" %}{% set_global original_url = t.permalink %}{% endif %}{% endfor %}
+      <p class="mt-notice">Traducción automática del original en inglés, todavía sin revisar.{% if original_url %} <a href="{{ original_url | safe }}" hreflang="en" lang="en">Leer el original</a>.{% endif %}</p>
+      {%- endif %}
+
+      <aside class="lic-overview" aria-label="{% if es %}La carrera en breve{% else %}The degree at a glance{% endif %}">
+        {%- if section.extra.facts %}
+        <dl class="lic-facts">
+          {%- for fact in section.extra.facts %}
+          {%- set parts = fact | split(pat = "|") %}
+          <div>
+            <dt>{{ parts[0] }}</dt>
+            <dd>{{ parts[1] }}</dd>
+          </div>
+          {%- endfor %}
+        </dl>
+        {%- endif %}
+        <ul class="lic-links">
+          <li><a href="{{ section.path | safe }}plan/">{% if es %}Plan de estudios completo{% else %}Full plan of studies{% endif %}</a></li>
+          {%- if section.extra.pdf %}
+          <li><a href="{{ section.extra.pdf | safe }}" hreflang="es" type="application/pdf">{% if es %}Plan en PDF{% else %}Plan as PDF (Spanish){% endif %}</a></li>
+          {%- endif %}
+          {%- if section.extra.announcement_url %}
+          <li><a href="{{ section.extra.announcement_url | safe }}">{% if es %}El anuncio{% else %}The announcement{% endif %}</a></li>
+          {%- endif %}
+        </ul>
+      </aside>
+
+      {{ section.content | safe }}
+    </div>
+  </div>
+</article>
+{% endblock body %}

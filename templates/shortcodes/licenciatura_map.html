@@ -1,0 +1,81 @@
+{#- The course map of the Licenciatura en Sistemas Complejos: every subject
+    as a node in its recommended term, every prerequisite as an arrow, from
+    data/licenciatura.json (map: layout computed by uba/scripts). Driven by
+    static/js/course-map.js: pick a subject to light up its direct
+    prerequisites and what it unlocks. Usage: {{ licenciatura_map() }} -#}
+{%- set es = lang == "es" -%}
+{%- set lic = load_data(path = "data/licenciatura.json") -%}
+{%- set m = lic.map -%}
+{%- set_global n_intro = 0 -%}
+{%- set_global n_workshops = 0 -%}
+{%- for c in lic.courses -%}
+  {%- if c.term == 0 %}{% set_global n_intro = n_intro + 1 %}{% elif c.name_es is starting_with("Taller") %}{% set_global n_workshops = n_workshops + 1 %}{% endif -%}
+{%- endfor -%}
+{%- set n_total = lic.courses | length -%}
+{%- set n_subjects = n_total - n_intro - n_workshops -%}
+{%- if es -%}
+  {%- set labels = `{"title": "Mapa de materias y correlatividades", "expand": "Ampliar mapa", "close": "Cerrar vista ampliada", "req": "Correlativas directas", "next": "Habilita directamente", "none": "Ninguna"}` -%}
+  {%- set initial = n_total ~ " espacios: " ~ n_intro ~ " módulos introductorios, " ~ n_subjects ~ " asignaturas y " ~ n_workshops ~ " talleres. Para empezar el primer cuatrimestre hay que aprobar los " ~ n_intro ~ " módulos introductorios. Elegí una materia o tocá un recuadro." -%}
+{%- else -%}
+  {%- set labels = `{"title": "Map of subjects and prerequisites", "expand": "Expand map", "close": "Close expanded view", "req": "Direct prerequisites", "next": "Directly unlocks", "none": "None"}` -%}
+  {%- set initial = n_total ~ " courses: " ~ n_intro ~ " introductory modules, " ~ n_subjects ~ " subjects and " ~ n_workshops ~ " workshops. All " ~ n_intro ~ " introductory modules must be passed before the first term. Pick a subject or click a box." -%}
+{%- endif -%}
+<div class="course-map" data-width="{{ m.width }}" data-height="{{ m.height }}" data-labels="{{ labels }}" data-initial="{{ initial }}">
+  <div class="map-toolbar">
+    <label>{% if es %}Elegir materia{% else %}Choose a subject{% endif %}
+      <select class="map-select">
+        <option value="">{% if es %}Todas las materias{% else %}All subjects{% endif %}</option>
+        {%- for c in lic.courses %}
+        <option value="{{ c.id }}">{{ c.id }} · {% if es %}{{ c.name_es }}{% else %}{{ c.name_en }}{% endif %}</option>
+        {%- endfor %}
+      </select>
+    </label>
+    <div class="map-actions">
+      <button type="button" data-map-action="out" aria-label="{% if es %}Alejar{% else %}Zoom out{% endif %}">−</button>
+      <output class="map-zoom" aria-live="polite">70%</output>
+      <button type="button" data-map-action="in" aria-label="{% if es %}Acercar{% else %}Zoom in{% endif %}">+</button>
+      <button type="button" data-map-action="reset">{% if es %}Ver todas{% else %}Show all{% endif %}</button>
+      <button type="button" data-map-action="expand">{% if es %}Ampliar mapa{% else %}Expand map{% endif %}</button>
+    </div>
+  </div>
+  <div class="map-legend" aria-hidden="true">
+    <span class="selected">{% if es %}Seleccionada{% else %}Selected{% endif %}</span>
+    <span class="prereq">{% if es %}Correlativas directas{% else %}Direct prerequisites{% endif %}</span>
+    <span class="unlocks">{% if es %}Habilita directamente{% else %}Directly unlocks{% endif %}</span>
+  </div>
+  <div class="map-scroll" tabindex="0" role="region" aria-label="{% if es %}Mapa de materias y correlatividades{% else %}Map of subjects and prerequisites{% endif %}">
+    <div class="map-size">
+      <div class="map-canvas" style="width:{{ m.width }}px;height:{{ m.height }}px">
+        <svg class="map-lines" viewBox="0 0 {{ m.width }} {{ m.height }}" width="{{ m.width }}" height="{{ m.height }}" aria-hidden="true">
+          <defs>
+            <marker id="lic-map-arrow-{{ lang }}" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto-start-reverse"><path d="M0 0 L7 3.5 L0 7 Z" fill="context-stroke"/></marker>
+          </defs>
+          {%- for e in m.edges %}
+          <path class="map-edge" data-from="{{ e.from }}" data-to="{{ e.to }}" d="{{ e.d }}" marker-end="url(#lic-map-arrow-{{ lang }})"/>
+          {%- endfor %}
+        </svg>
+        {%- for col in m.columns %}
+        <div class="map-column" style="left:{{ col.left }}px">{% if es %}{{ col.label_es }}{% else %}{{ col.label_en }}{% endif %}{% if col.year > 0 %}<small>{% if es %}Año{% else %}Year{% endif %} {{ col.year }}</small>{% endif %}</div>
+        {%- endfor %}
+        {%- for n in m.nodes %}
+        {%- for c in lic.courses %}{% if c.id == n.id %}
+        <button type="button" class="map-node" data-course="{{ c.id }}" aria-pressed="false" style="left:{{ n.left }}px;top:{{ n.top }}px"><span class="map-id">{{ c.id }}</span><span class="map-name">{% if es %}{{ c.name_es }}{% else %}{{ c.name_en }}{% endif %}</span><span class="map-meta">{{ c.hours }} · {% if es %}{{ c.duration_es }}{% else %}{{ c.duration_en }}{% endif %}</span></button>
+        {%- endif %}{% endfor %}
+        {%- endfor %}
+      </div>
+    </div>
+  </div>
+  <div class="map-detail" aria-live="polite">{{ initial }}</div>
+  {#- Tera has no object literals, so the JSON the script reads is written out by hand. -#}
+  {%- set_global map_data = [] -%}
+  {%- for c in lic.courses -%}
+    {%- if es %}{% set cname = c.name_es %}{% else %}{% set cname = c.name_en %}{% endif -%}
+    {%- set cid = c.id | json_encode -%}
+    {%- set cname = cname | json_encode -%}
+    {%- set creq = c.requires | json_encode -%}
+    {%- set_global map_data = map_data | concat(with = '{"id":' ~ cid ~ ',"name":' ~ cname ~ ',"requires":' ~ creq ~ '}') -%}
+  {%- endfor %}
+  <script type="application/json" class="map-data">[{{ map_data | join(sep = ",") | safe }}]</script>
+  <noscript><p>{% if es %}El mapa interactivo necesita JavaScript. La lista de materias tiene las mismas correlativas.{% else %}The interactive map needs JavaScript. The subject list has the same prerequisites.{% endif %}</p></noscript>
+</div>
+<script defer src="{{ get_url(path = '/js/course-map.js', cachebust = true) }}"></script>

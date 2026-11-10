@@ -1,0 +1,77 @@
+{% extends "base.html" %}
+
+{#
+  The formal plan of studies of the Licenciatura en Sistemas Complejos,
+  rendered from data/licenciatura.json (plan.es / plan.en: twelve sections of
+  semantic HTML). The section body is a sentence or two shown under the
+  title. Tables are wrapped here in a scroll container so they scroll
+  sideways on a phone instead of widening the page; the data is untouched.
+#}
+
+{% block title -%}
+  {%- set parent = get_section(path = section.ancestors | last) -%}
+  {{ section.title }} | {{ parent.title }}
+{%- endblock title %}
+
+{% block long_title -%}
+  {%- set parent = get_section(path = section.ancestors | last) -%}
+  {{ section.title }}, {{ parent.title }}
+{%- endblock long_title %}
+
+{% block body_class %} has-hero{% endblock body_class %}
+
+{% block body %}
+{%- set es = lang == "es" -%}
+{%- set lic = load_data(path = "data/licenciatura.json") -%}
+{%- if es %}{% set plan = lic.plan.es %}{% else %}{% set plan = lic.plan.en %}{% endif -%}
+{%- set parent = get_section(path = section.ancestors | last) -%}
+<article class="article licenciatura-plan">
+  <header class="page-hero full-width no-image">
+    <div class="page-hero-body">
+      <a class="eyebrow" href="{{ parent.path | safe }}">{{ parent.title }}</a>
+      <h1>{{ section.title }}</h1>
+      {%- if section.content %}
+      <div class="page-hero-dek">{{ section.content | safe }}</div>
+      {%- endif %}
+    </div>
+  </header>
+
+  <div class="reading paper">
+    <aside class="reading-rail">
+      <nav class="toc" aria-label="{% if es %}Secciones del plan{% else %}Sections of the plan{% endif %}">
+        <h2>{{ trans(key = "contents", lang = lang) }}</h2>
+        <ul>
+          {%- for s in plan %}
+          <li><a href="#{{ s.id }}">{{ s.title }}</a></li>
+          {%- endfor %}
+        </ul>
+      </nav>
+    </aside>
+
+    <div class="prose lic-plan">
+      <ul class="lic-links">
+        <li><a href="{{ parent.path | safe }}">{% if es %}Volver a la carrera{% else %}Back to the degree{% endif %}</a></li>
+        {%- if section.extra.pdf %}
+        <li><a href="{{ section.extra.pdf | safe }}" hreflang="es" type="application/pdf">{% if es %}Plan en PDF{% else %}Plan as PDF (Spanish){% endif %}</a></li>
+        {%- endif %}
+        {%- if section.extra.announcement_url %}
+        <li><a href="{{ section.extra.announcement_url | safe }}">{% if es %}El anuncio{% else %}The announcement{% endif %}</a></li>
+        {%- endif %}
+      </ul>
+
+      {%- if not es %}
+      {%- set_global es_url = "" -%}
+      {%- for t in section.translations %}{% if t.lang == "es" %}{% set_global es_url = t.permalink %}{% endif %}{% endfor %}
+      <p class="mt-notice">This is a translation. The Spanish text is the official one{% if es_url %}: <a href="{{ es_url | safe }}" hreflang="es" lang="es">read it in Spanish</a>{% endif %}.</p>
+      {%- endif %}
+
+      {%- for s in plan %}
+      <section id="{{ s.id }}" class="lic-plan-section">
+        <h2>{{ s.title }}</h2>
+        {{ s.html | replace(from = "<table", to = '<div class="table-scroll" tabindex="0"><table') | replace(from = "</table>", to = "</table></div>") | safe }}
+      </section>
+      {%- endfor %}
+    </div>
+  </div>
+</article>
+{% endblock body %}

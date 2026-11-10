@@ -5776,3 +5776,476 @@ html:root .reading.paper .prose {
     &:hover { text-decoration-color: currentColor; }
   }
 }
+
+/* ---- Licenciatura en Sistemas Complejos ---------------------------------- */
+/* templates/licenciatura.html, licenciatura-plan.html and the
+   licenciatura_catalog / licenciatura_map shortcodes. Everything sits on the
+   reading surface and uses its tokens; the map's two highlight colours are
+   the only new ones, and each also differs in line style, so the map still
+   reads without colour. */
+
+.licenciatura, .licenciatura-plan {
+  :is(h2, h3, section, details)[id] { scroll-margin-top: 1.5rem; }
+}
+
+/* The degree at a glance, above the body. */
+.lic-overview {
+  margin-block: 0 2.5rem;
+  padding-block: 1.25rem;
+  border-block: 1px solid var(--color-rule);
+  font-family: var(--font-ui);
+}
+
+.lic-facts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr));
+  gap: 1rem 1.5rem;
+  margin: 0;
+
+  dt {
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--color-light-darker);
+  }
+
+  dd {
+    margin: 0.2rem 0 0;
+    font-size: 0.95rem;
+    line-height: 1.35;
+    color: var(--color-dark);
+    font-variant-numeric: lining-nums;
+  }
+}
+
+html:root .reading.paper .prose .lic-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.5rem;
+  margin: 1.25rem 0 0;
+  padding: 0;
+  list-style: none;
+  font-family: var(--font-ui);
+  font-size: 0.9rem;
+
+  li { margin: 0; }
+  li::before { content: none; }
+
+  a {
+    color: var(--color-dark);
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+    text-decoration-color: var(--color-ornament);
+
+    &:hover { text-decoration-color: currentColor; }
+  }
+}
+
+/* Subject catalogue: one <details> per subject, grouped by term. */
+.lic-catalog {
+  margin-block: 1.5rem 2.5rem;
+}
+
+html:root .reading.paper .prose .lic-term-title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.25rem 1rem;
+  margin: 2.25rem 0 0.25rem;
+  padding-block-end: 0.4rem;
+  border-bottom: 1px solid var(--color-dark);
+  font-size: 1.15rem;
+
+  .lic-term-hours {
+    font-family: var(--font-ui);
+    font-size: 0.8rem;
+    color: var(--color-light-darker);
+    font-variant-numeric: lining-nums tabular-nums;
+  }
+}
+
+.lic-term:first-child .lic-term-title { margin-block-start: 0; }
+
+.lic-course {
+  --_padding: 0.7rem;
+
+  padding: var(--_padding) 0;
+  border: 0;
+  border-bottom: 1px solid var(--color-rule);
+
+  summary {
+    display: grid;
+    grid-template-columns: 2.25rem minmax(0, 1fr);
+    column-gap: 0.5rem;
+    padding-inline-end: 2rem;
+    line-height: 1.35;
+
+    &::after {
+      right: 0.25rem;
+      font-family: var(--font-ui);
+      font-weight: 400;
+      color: var(--color-light-darker);
+    }
+
+    &:hover .lic-course-name { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+  }
+
+  .lic-course-id {
+    grid-row: span 2;
+    padding-block-start: 0.15rem;
+    font-family: var(--font-ui);
+    font-size: 0.8rem;
+    color: var(--color-light-darker);
+    font-variant-numeric: lining-nums tabular-nums;
+  }
+
+  .lic-course-name { color: var(--color-dark); }
+
+  .lic-course-meta {
+    font-family: var(--font-ui);
+    font-size: 0.8rem;
+    color: var(--color-light-darker);
+    font-variant-numeric: lining-nums;
+  }
+}
+
+.lic-course-body {
+  padding: 0.75rem 0 0.25rem 2.75rem;
+
+  @media (max-width: 40em) { padding-inline-start: 0; }
+}
+
+html:root .reading.paper .prose .lic-course-body {
+  .lic-course-facts {
+    display: grid;
+    gap: 0.4rem;
+    margin: 0 0 1rem;
+    font-family: var(--font-ui);
+    font-size: 0.85rem;
+    line-height: 1.45;
+
+    > div {
+      display: grid;
+      grid-template-columns: 10.5rem minmax(0, 1fr);
+      gap: 0.75rem;
+
+      @media (max-width: 40em) { grid-template-columns: 1fr; gap: 0; }
+    }
+
+    dt { color: var(--color-light-darker); }
+    dd { margin: 0; font-variant-numeric: lining-nums; }
+
+    ul {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+
+      li { margin: 0 0 0.2rem; }
+    }
+
+    a {
+      color: var(--color-dark);
+      text-decoration: underline;
+      text-decoration-thickness: 1px;
+      text-underline-offset: 3px;
+      text-decoration-color: var(--color-ornament);
+
+      &:hover { text-decoration-color: currentColor; }
+    }
+  }
+
+  .lic-course-label {
+    margin: 0 0 0.4rem;
+    font-family: var(--font-ui);
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--color-light-darker);
+  }
+
+  p { margin-block: 0 0.75em; font-size: 0.95em; }
+}
+
+/* Course map. The canvas is laid out in pixels by the data and scaled by
+   course-map.js; .map-scroll is the only thing that scrolls sideways. */
+.course-map {
+  --map-prereq: #17695a;
+  --map-unlocks: #9b4a0a;
+  --map-line: color-mix(in srgb, var(--color-dark) 22%, transparent);
+
+  margin-block: 1.5rem 2.5rem;
+  border: 1px solid var(--color-rule);
+  background: var(--color-lighter);
+  font-family: var(--font-ui);
+  font-variant-numeric: lining-nums tabular-nums;
+  color: var(--color-dark);
+
+  button {
+    cursor: pointer;
+    color: inherit;
+  }
+}
+
+/* On wide screens the map takes the empty right-hand column too. */
+@media (min-width: 75em) {
+  .reading .prose .course-map { margin-inline-end: -17rem; }
+}
+
+.map-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 0.75rem 1rem;
+  padding: 0.9rem 1rem;
+  border-bottom: 1px solid var(--color-rule);
+  font-size: 0.8rem;
+  color: var(--color-light-darker);
+
+  label { flex: 1 1 14rem; min-width: 0; }
+}
+
+.map-select {
+  display: block;
+  width: 100%;
+  margin-block-start: 0.35rem;
+  padding: 0.45rem 0.5rem;
+  border: 1px solid var(--map-line);
+  border-radius: 0;
+  background: var(--color-lighter);
+  color: var(--color-dark);
+  font-size: 0.9rem;
+}
+
+.map-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem;
+
+  button {
+    padding: 0.4rem 0.7rem;
+    border: 1px solid var(--map-line);
+    background: transparent;
+    font-size: 0.8rem;
+
+    &:hover { border-color: var(--color-dark); }
+  }
+}
+
+.map-zoom {
+  min-width: 2.75rem;
+  text-align: center;
+  font-size: 0.8rem;
+}
+
+.map-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1.25rem;
+  padding: 0.6rem 1rem;
+  font-size: 0.75rem;
+  color: var(--color-light-darker);
+
+  span::before {
+    content: '';
+    display: inline-block;
+    width: 1.4rem;
+    margin-inline-end: 0.45rem;
+    vertical-align: middle;
+    border-top: 3px solid var(--color-dark);
+  }
+
+  .prereq::before { border-top-color: var(--map-prereq); }
+  .unlocks::before { border-top: 3px dashed var(--map-unlocks); }
+}
+
+.map-scroll {
+  height: min(36rem, 70vh);
+  overflow: auto;
+  overscroll-behavior: contain;
+  border-block: 1px solid var(--color-rule);
+  background: color-mix(in srgb, var(--color-dark) 3%, var(--color-lighter));
+}
+
+.map-size { position: relative; }
+
+.map-canvas {
+  position: relative;
+  transform-origin: top left;
+}
+
+.map-lines {
+  position: absolute;
+  inset: 0;
+  max-height: none;
+  overflow: visible;
+}
+
+.map-edge {
+  fill: none;
+  stroke: var(--color-ornament);
+  stroke-width: 1.3;
+  opacity: 0.3;
+
+  &.dimmed { opacity: 0.06; }
+  &.prereq { stroke: var(--map-prereq); stroke-width: 3; opacity: 1; }
+  &.unlocks { stroke: var(--map-unlocks); stroke-width: 3; stroke-dasharray: 8 4; opacity: 1; }
+}
+
+.map-column {
+  position: absolute;
+  top: 12px;
+  width: 230px;
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1.3;
+
+  small {
+    display: block;
+    margin-block-start: 4px;
+    font-size: 12px;
+    font-weight: 400;
+    color: var(--color-light-darker);
+  }
+}
+
+.map-node {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  width: 230px;
+  height: 132px;
+  padding: 12px;
+  border: 1.5px solid var(--map-line);
+  background: var(--color-lighter);
+  text-align: left;
+  font-size: 13px;
+  line-height: 1.3;
+  transition: opacity 0.15s ease;
+
+  &:hover { border-color: var(--color-dark); }
+
+  .map-id { font-size: 11px; font-weight: 700; color: var(--color-light-darker); }
+  .map-name { flex: 1; font-family: var(--font-text); font-size: 15px; line-height: 1.25; }
+  .map-meta { font-size: 11px; color: var(--color-light-darker); }
+
+  &.dimmed { opacity: 0.25; }
+
+  &.selected {
+    border-color: var(--color-dark);
+    background: var(--color-dark);
+    color: var(--color-lighter);
+
+    .map-id, .map-meta { color: inherit; opacity: 0.8; }
+  }
+
+  &.prereq {
+    border: 2px solid var(--map-prereq);
+    background: color-mix(in srgb, var(--map-prereq) 9%, var(--color-lighter));
+  }
+
+  &.unlocks {
+    border: 2px dashed var(--map-unlocks);
+    background: color-mix(in srgb, var(--map-unlocks) 8%, var(--color-lighter));
+  }
+}
+
+.map-detail {
+  min-height: 5.5rem;
+  padding: 0.9rem 1rem;
+  font-size: 0.875rem;
+  line-height: 1.5;
+
+  strong { display: block; margin-block-end: 0.4rem; }
+
+  p { margin: 0.35rem 0 0; font-size: 0.85rem; }
+}
+
+html:root .reading.paper .prose .map-detail p { margin: 0.35rem 0 0; }
+
+.map-dialog {
+  width: 96vw;
+  max-width: 96vw;
+  height: 94vh;
+  max-height: 94vh;
+  padding: 0;
+  border: 1px solid var(--color-rule);
+  background: var(--color-lighter);
+
+  &::backdrop { background: rgb(0 0 0 / 0.7); }
+
+  .course-map {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    margin: 0;
+    border: 0;
+  }
+
+  .map-toolbar { flex-shrink: 0; }
+  .map-scroll { flex: 1; height: auto; min-height: 12rem; }
+  .map-detail { max-height: 23vh; overflow: auto; }
+}
+
+/* Plan of studies: the formal text, its tables on the paper ground. */
+html:root .reading.paper .prose.lic-plan {
+  > .lic-links { margin: 0 0 2.5rem; }
+
+  .lic-plan-section > h2:first-child { margin-block-start: 2.5rem; }
+  .lic-plan-section:first-of-type > h2:first-child { margin-block-start: 0; }
+
+  h4 { margin-block: 1.75em 0.6rem; }
+
+  .table-scroll {
+    max-width: 100%;
+    margin-block: 1rem 1.5rem;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  table {
+    display: table;
+    width: 100%;
+    min-width: 34rem;
+    background: none;
+    border-collapse: collapse;
+    font-family: var(--font-ui);
+    font-size: 0.8rem;
+    line-height: 1.4;
+  }
+
+  caption {
+    caption-side: top;
+    padding-block-end: 0.5rem;
+    text-align: left;
+    font-weight: 600;
+    color: var(--color-dark);
+  }
+
+  th, td {
+    padding: 0.4rem 0.6rem;
+    border: 0;
+    border-bottom: 1px solid var(--color-rule);
+    text-align: left;
+    vertical-align: top;
+  }
+
+  thead th {
+    border-bottom: 1px solid var(--color-dark);
+    font-weight: 600;
+    color: var(--color-light-darker);
+  }
+
+  tbody th { font-weight: 400; }
+
+  p.total {
+    font-family: var(--font-ui);
+    font-size: 0.85rem;
+    font-weight: 600;
+  }
+}

@@ -1,4 +1,4 @@
-"""Build static/uba/index.html and static/uba/plan.pdf from the files in uba/.
+"""Build data/licenciatura.json and the plan PDF from the files in uba/.
 
 Run through `make uba` (needs pandoc and typst; the Makefile provides them with nix).
 
@@ -9,14 +9,20 @@ Pipeline, all in a temporary work directory:
   3. build.py renders the plan page and both landing pages from uba/base/
      and uba/source/translations-en.json.
   4. landing_*.py apply the landing-page copy, in order.
-  5. The three pages are base64-encoded into the bundle in static/uba/index.html.
-  6. pdf.py writes a Typst file and typst compiles it to static/uba/plan.pdf.
+  5. export.py writes data/licenciatura.json (courses, plan sections 1 to 12, course map,
+     both languages) for the site's Zola pages; check_data.py validates it.
+  6. pdf.py writes a Typst file and typst compiles it to
+     static/licenciatura-sistemas-complejos/plan.pdf, also copied to static/uba/plan.pdf
+     so links to the old address keep working (/uba/ itself redirects to the new page).
+
+The old standalone page (a base64 bundle at static/uba/index.html) is gone; the site's
+templates render the degree from data/licenciatura.json. Steps 3 and 4 still build the old
+pages in the work directory because export.py reads the plan sections from them.
 
 If the docx changes and step 3 fails on a missing translation, run
 `make uba-todo` to list the new Spanish text next to the closest old English,
 add the English to translations-en.json in the same order as todo.json, and rerun.
 """
-import base64
 import datetime
 import json
 import re
@@ -65,18 +71,20 @@ def main():
         for step in sorted(SCRIPTS.glob("landing_*.py")):
             py(step.name, work)
 
-        index = ROOT / "static/uba/index.html"
-        s = index.read_text()
-        m = re.search(r"const bundle=(\{.*?\});", s, re.S)
-        enc = lambda name: base64.b64encode((work / name).read_bytes()).decode()
-        bundle = {"plan": enc("new-plan.html"), "docs": {"es": enc("new-doc-es.html"), "en": enc("new-doc-en.html")}}
-        index.write_text(s[:m.start(1)] + json.dumps(bundle, separators=(",", ":")) + s[m.end(1):])
-        print(f"wrote {index.relative_to(ROOT)}")
+        py("export.py", work)
+        data = ROOT / "data/licenciatura.json"
+        shutil.copy(work / "licenciatura.json", data)
+        subprocess.run([sys.executable, "-I", str(SCRIPTS / "check_data.py"), str(data)], check=True)
+        print(f"wrote {data.relative_to(ROOT)}")
 
         py("pdf.py", work)
-        pdf = ROOT / "static/uba/plan.pdf"
+        pdf = ROOT / "static/licenciatura-sistemas-complejos/plan.pdf"
+        pdf.parent.mkdir(exist_ok=True)
         subprocess.run(["typst", "compile", "--creation-timestamp", docx_timestamp(UBA / "source/plan-de-estudios.docx"), "--font-path", FONTS, str(work / "plan.typ"), str(pdf)], check=True)
         print(f"wrote {pdf.relative_to(ROOT)}")
+        copy = ROOT / "static/uba/plan.pdf"
+        shutil.copy(pdf, copy)
+        print(f"wrote {copy.relative_to(ROOT)}")
 
 
 if __name__ == "__main__":

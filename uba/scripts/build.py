@@ -117,13 +117,11 @@ def req_label(c, l):
     return ", ".join(c["requires"])
 
 
-def course_map(l):
-    old = old_section(l, "course-map")
-    head = old[:old.index('<div class="map-toolbar">')]
-    labels = re.search(r'data-labels="([^"]*)"', old)[1]
-    toolbar = old[old.index('<div class="map-toolbar">'):old.index('<select class="map-select">')]
-    after_select = old[old.index("</select>"):old.index('<div class="map-canvas"')]
-    columns = re.findall(r'<div class="map-column".*?</div>', old)
+MAP_W, MAP_H = 2520, 1060
+
+
+def map_layout():
+    """Node positions {id: (left, top)} and edges [(from, to, path d)] of the course map."""
     x = lambda t: 24 + 278 * t
     pos = {}
     for t in range(9):
@@ -134,13 +132,24 @@ def course_map(l):
     for k in order:
         for r in courses[k]["requires"]:
             edges.append((r, k))
-    paths = []
+    out = []
     for i, (a, b) in enumerate(edges):
         ax, ay = pos[a]
         bx, by = pos[b]
         lane = 65 + 2.5 * (i % 65)
-        d = f"M{ax + 230} {ay + 64} H{ax + 244} V{lane:.1f} H{bx - 14} V{by + 64} H{bx}"
-        paths.append(f'<path class="map-edge" data-from="{a}" data-to="{b}" d="{d}" marker-end="url(#map-arrow-{l})"/>')
+        out.append((a, b, f"M{ax + 230} {ay + 64} H{ax + 244} V{lane:.1f} H{bx - 14} V{by + 64} H{bx}"))
+    return pos, out
+
+
+def course_map(l):
+    old = old_section(l, "course-map")
+    head = old[:old.index('<div class="map-toolbar">')]
+    labels = re.search(r'data-labels="([^"]*)"', old)[1]
+    toolbar = old[old.index('<div class="map-toolbar">'):old.index('<select class="map-select">')]
+    after_select = old[old.index("</select>"):old.index('<div class="map-canvas"')]
+    columns = re.findall(r'<div class="map-column".*?</div>', old)
+    pos, edges = map_layout()
+    paths = [f'<path class="map-edge" data-from="{a}" data-to="{b}" d="{d}" marker-end="url(#map-arrow-{l})"/>' for a, b, d in edges]
     nodes = []
     for k in order:
         c = courses[k]
@@ -154,7 +163,7 @@ def course_map(l):
              "hours": courses[k]["hours"], "weekly": courses[k]["weekly"], "requires": courses[k]["requires"]} for k in order]
     initial = json.loads(html.unescape(labels))["initial"]
     svg_head = re.search(r'<svg viewBox.*?</defs>', old, re.S)[0]
-    canvas = (f'<div class="map-canvas" style="width:2520px;height:1060px">{svg_head}{"".join(paths)}</svg>'
+    canvas = (f'<div class="map-canvas" style="width:{MAP_W}px;height:{MAP_H}px">{svg_head}{"".join(paths)}</svg>'
               + "".join(columns) + "".join(nodes) + "</div>")
     tail = (f'</div></div><div class="map-detail" aria-live="polite">{esc(initial)}</div>'
             f'<script type="application/json" class="map-data">{json.dumps(data, ensure_ascii=False)}</script></div>')
@@ -332,4 +341,33 @@ for l in ("es", "en"):
         for a, b in EN_NAMES:
             s = s.replace(a, b)
     (D / f"new-doc-{l}.html").write_text(s)
-print("ok", {k: v for k, v in sorted(term_hours.items())})
+
+
+# ------------------------------------------- resolved data for export.py (data/licenciatura.json)
+def en_fix(x):
+    for a, b in EN_NAMES:
+        x = x.replace(a, b)
+    return fix_en_name(x)
+
+
+pos, edges = map_layout()
+columns = {}
+for l in ("es", "en"):
+    old = old_section(l, "course-map")
+    columns[l] = re.findall(r'<div class="map-column" style="left:(\d+)px">([^<]*)(?:<small>([^<]*)</small>)?</div>', old)
+    assert len(columns[l]) == 9, columns[l]
+resolved = {
+    "term_hours": {str(k): v for k, v in sorted(term_hours.items())},
+    "courses": [{"id": k, "term": courses[k]["term"], "name_es": courses[k]["name"], "name_en": en_fix(courses[k]["name_en"]),
+                 "duration_es": DUR["es"][courses[k]["duration"]], "duration_en": DUR["en"][courses[k]["duration"]],
+                 "weekly": courses[k]["weekly"], "hours": courses[k]["hours"], "requires": courses[k]["requires"],
+                 "contents_es": [es_html(p) for p in M["contents"][k]], "contents_en": [en_fix(esc(p)) for p in courses[k]["contents_en"]]}
+                for k in order],
+    "map": {"width": MAP_W, "height": MAP_H,
+            "columns": [{"left": int(a[0]), "label_es": a[1], "label_en": b[1], "small_es": a[2], "small_en": b[2]}
+                        for a, b in zip(columns["es"], columns["en"])],
+            "nodes": [{"id": k, "left": pos[k][0], "top": pos[k][1]} for k in order],
+            "edges": [{"from": a, "to": b, "d": d} for a, b, d in edges]},
+}
+(D / "resolved.json").write_text(json.dumps(resolved, ensure_ascii=False, indent=1))
+print("ok",{k: v for k, v in sorted(term_hours.items())})

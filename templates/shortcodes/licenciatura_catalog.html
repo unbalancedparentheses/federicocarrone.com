@@ -1,0 +1,80 @@
+{#- Every subject of the Licenciatura en Sistemas Complejos, grouped by term,
+    from data/licenciatura.json. Each subject is a <details id="materia-{id}">;
+    the ids are the same in both languages, so /#materia-12 and
+    /es/...#materia-12 point at the same subject. Usage: {{ licenciatura_catalog() }} -#}
+{%- set es = lang == "es" -%}
+{%- set lic = load_data(path = "data/licenciatura.json") -%}
+<div class="lic-catalog">
+{%- for t in lic.terms %}
+  <section class="lic-term" id="materias-{{ t.term }}" aria-labelledby="materias-{{ t.term }}-title">
+    <h3 id="materias-{{ t.term }}-title" class="lic-term-title">
+      <span>{% if es %}{{ t.title_es }}{% else %}{{ t.title_en }}{% endif %}</span>
+      <span class="lic-term-hours">{% if t.year > 0 %}{% if es %}Año {{ t.year }}{% else %}Year {{ t.year }}{% endif %} · {% endif %}{{ t.hours }} h</span>
+    </h3>
+    {%- for c in lic.courses %}{% if c.term == t.term %}
+    {%- if es %}{% set name = c.name_es %}{% set duration = c.duration_es %}{% set contents = c.contents_es %}{% else %}{% set name = c.name_en %}{% set duration = c.duration_en %}{% set contents = c.contents_en %}{% endif %}
+    <details class="lic-course" id="materia-{{ c.id }}">
+      <summary>
+        <span class="lic-course-id">{{ c.id }}</span>
+        <span class="lic-course-name">{{ name }}</span>
+        <span class="lic-course-meta">{{ duration }} · {{ c.hours }}</span>
+      </summary>
+      <div class="lic-course-body">
+        <dl class="lic-course-facts">
+          <div><dt>{% if es %}Carga horaria total{% else %}Total hours{% endif %}</dt><dd>{{ c.hours }}</dd></div>
+          {%- if c.weekly %}
+          <div><dt>{% if es %}Carga horaria semanal{% else %}Weekly hours{% endif %}</dt><dd>{{ c.weekly }} h</dd></div>
+          {%- endif %}
+          <div><dt>{% if es %}Correlativas{% else %}Prerequisites{% endif %}</dt><dd>
+            {%- if c.requires | length == 0 -%}
+              {% if es %}Sin correlativas{% else %}No prerequisites{% endif %}
+            {%- else -%}
+              {%- set_global intro_names = [] -%}
+              {%- set_global other_links = [] -%}
+              {%- for r in c.requires -%}
+                {%- for o in lic.courses -%}{%- if o.id == r -%}
+                  {%- if es %}{% set oname = o.name_es %}{% else %}{% set oname = o.name_en %}{% endif -%}
+                  {%- if r is starting_with("I-") -%}
+                    {%- set_global intro_names = intro_names | concat(with = oname) -%}
+                  {%- else -%}
+                    {%- set_global other_links = other_links | concat(with = '<a href="#materia-' ~ r ~ '">' ~ r ~ ' · ' ~ oname ~ '</a>') -%}
+                  {%- endif -%}
+                {%- endif -%}{%- endfor -%}
+              {%- endfor -%}
+              <ul>
+                {%- if intro_names | length > 0 %}
+                <li>{% if es %}{{ lic.terms[0].title_es }}{% else %}{{ lic.terms[0].title_en }}{% endif %}: {{ intro_names | join(sep = "; ") }}</li>
+                {%- endif %}
+                {%- for l in other_links %}
+                <li>{{ l | safe }}</li>
+                {%- endfor %}
+              </ul>
+            {%- endif -%}
+          </dd></div>
+        </dl>
+        {%- if contents | length > 0 %}
+        <h4 class="lic-course-label">{% if es %}Contenidos mínimos{% else %}Syllabus content{% endif %}</h4>
+        {%- for p in contents %}
+        <p>{{ p }}</p>
+        {%- endfor %}
+        {%- endif %}
+      </div>
+    </details>
+    {%- endif %}{% endfor %}
+  </section>
+{%- endfor %}
+</div>
+<script>
+{#- A link to #materia-N (from another subject or from outside the page)
+    opens that subject; a closed <details> would otherwise hide what the
+    reader came for. -#}
+(() => {
+  const open = () => {
+    const id = decodeURIComponent(location.hash.slice(1));
+    const el = id && document.getElementById(id);
+    if (el && el.matches('details.lic-course')) { el.open = true; el.scrollIntoView(); }
+  };
+  addEventListener('hashchange', open);
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', open); else open();
+})();
+</script>
