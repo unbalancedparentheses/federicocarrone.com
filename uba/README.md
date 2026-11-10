@@ -2,7 +2,7 @@
 
 Source for [federicocarrone.com/uba/](https://federicocarrone.com/uba/), the proposal for the Licenciatura en Sistemas Complejos at the UBA.
 
-The page is a single file, `static/uba/index.html`, that embeds three HTML documents (the landing page in Spanish and English, and the plan page with the full plan de estudios in both languages) plus `static/uba/plan.pdf`. Both are generated from this folder. Do not edit them by hand.
+The page is a single file, `static/uba/index.html`, that embeds three HTML documents: the landing page ('La carrera') in Spanish and in English, and the plan page ('Plan de estudios', the formal document in both languages) plus `static/uba/plan.pdf`. Both are generated from this folder. Do not edit them by hand.
 
 ```
 make uba        # rebuild static/uba/index.html and static/uba/plan.pdf
@@ -17,7 +17,8 @@ make uba-todo   # list Spanish text that has no English yet (writes uba/todo-ref
 - `scripts/`: the pipeline, run in order by `scripts/run.py`:
   - `parse.py` reads the docx into sections, courses, prerequisites and contents.
   - `build.py` renders the plan page (sections, tables, course map) and the landing catalogue in both languages.
-  - `landing_1` to `landing_5` apply the landing-page copy, each a list of checked replacements.
+  - `landing_1` to `landing_6` apply the landing-page copy and layout, each a list of checked replacements.
+  - `landing_7_merge.py` splits the roles of the two tabs: the plan tab keeps only the formal document, and the landing page takes the learning pathway, the course map (with its CSS and script) and the final-project modalities.
   - `pdf.py` writes a Typst file for `plan.pdf`, set in Charter, which ships with macOS.
 
 ## Updating the plan
