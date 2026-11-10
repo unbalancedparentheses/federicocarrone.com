@@ -38,15 +38,12 @@ toc = [
 
 It studies systems where many parts affect one another, such as power grids, markets, hospitals, cities or artificial intelligence systems, and joins mathematics, science and computing with economics, law, institutions and ethics.
 
-It is a proposal for the Faculty of Economic Sciences and the Faculty of Engineering of the University of Buenos Aires. We put it together with teachers and researchers from different parts of the UBA and with people who build technology companies. I am the degree's director, and this is my page about it. The official reference is the [Faculty of Economic Sciences announcement](https://economicas.uba.ar/lanzamiento-de-la-licenciatura-en-sistemas-complejos/) (in Spanish).
+It is a degree of the Faculty of Economic Sciences of the University of Buenos Aires. We put it together with teachers and researchers from different parts of the UBA and with people who build technology companies. I am the degree's director, and this is my page about it. The official reference is the [Faculty of Economic Sciences announcement](https://economicas.uba.ar/lanzamiento-de-la-licenciatura-en-sistemas-complejos/) (in Spanish).
 
 ![Facade of the UBA Faculty of Economic Sciences, a white columned building with a sculpted pediment, under a blue sky](/images/photos/fce-avenida-cordoba.webp)
 
 *Faculty of Economic Sciences, Avenida Córdoba, Buenos Aires, 2012. Photo: OneEuropeanHeart, CC BY 3.0, via Wikimedia Commons.*
 
-![Front of the UBA Faculty of Engineering on Avenida Paseo Colón, a row of tall columns above a flight of steps, with "Facultad de Ingeniería" carved on the frieze](/images/photos/fiuba-paseo-colon.webp)
-
-*Faculty of Engineering, Avenida Paseo Colón, Buenos Aires, 2007. Photo: Claudio Elias, public domain, via Wikimedia Commons.*
 
 ## What a complex system is {#que-estudia}
 

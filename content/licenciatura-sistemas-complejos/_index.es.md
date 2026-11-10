@@ -6,7 +6,7 @@ aliases = ["/uba/"]
 sort_by = "weight"
 
 [extra]
-source_hash = "669497cda0a03d81"
+source_hash = "9ee12fd1c986d863"
 seo_title = "Licenciatura en Sistemas Complejos (UBA)"
 meta_description = "Una carrera de grado de la UBA que une matemática, ciencias y computación con economía, derecho, instituciones y ética. Plan, materias y preguntas."
 header_image = "/images/photos/clementina-berdichevsky.webp"
@@ -40,15 +40,12 @@ toc = [
 
 Estudia sistemas donde muchas partes se afectan entre sí, como redes eléctricas, mercados, hospitales, ciudades o sistemas de inteligencia artificial, y une matemática, ciencias y computación con economía, derecho, instituciones y ética.
 
-Es una propuesta para la Facultad de Ciencias Económicas y la Facultad de Ingeniería de la Universidad de Buenos Aires. La armamos con docentes e investigadores de distintas áreas de la UBA y con gente que construye empresas de tecnología. Soy el director de la carrera, y esta es mi página sobre ella. La referencia oficial es el [anuncio de la Facultad de Ciencias Económicas](https://economicas.uba.ar/lanzamiento-de-la-licenciatura-en-sistemas-complejos/).
+Es una carrera de la Facultad de Ciencias Económicas de la Universidad de Buenos Aires. La armamos con docentes e investigadores de distintas áreas de la UBA y con gente que construye empresas de tecnología. Soy el director de la carrera, y esta es mi página sobre ella. La referencia oficial es el [anuncio de la Facultad de Ciencias Económicas](https://economicas.uba.ar/lanzamiento-de-la-licenciatura-en-sistemas-complejos/).
 
 ![Fachada de la Facultad de Ciencias Económicas de la UBA, un edificio blanco de columnas con un frontón esculpido, bajo un cielo azul](/images/photos/fce-avenida-cordoba.webp)
 
 *Facultad de Ciencias Económicas, Avenida Córdoba, Buenos Aires, 2012. Foto: OneEuropeanHeart, CC BY 3.0, vía Wikimedia Commons.*
 
-![Frente de la Facultad de Ingeniería de la UBA sobre la avenida Paseo Colón, una hilera de columnas altas sobre una escalinata, con la inscripción "Facultad de Ingeniería" en el friso](/images/photos/fiuba-paseo-colon.webp)
-
-*Facultad de Ingeniería, Avenida Paseo Colón, Buenos Aires, 2007. Foto: Claudio Elias, dominio público, vía Wikimedia Commons.*
 
 ## Qué es un sistema complejo {#que-estudia}
 
