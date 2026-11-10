@@ -14,7 +14,7 @@
 
   var W = 680, H = 380;
   var SCALE = 3840 / W;
-  var bg = "#f7f3ec", ink = "#34312e", muted = "rgba(52,49,46,.58)";
+  var ink = "#34312e", muted = "rgba(52,49,46,.58)";
   var red = "#b94642", blue = "#3f6f7d", tan = "#d8ccb9", green = "#677f52";
 
   function canvas(label, h) {
@@ -39,9 +39,8 @@
   function clear(ctx, c) {
     var w = parseFloat(c.dataset.logicalWidth) || W;
     var h = parseFloat(c.dataset.logicalHeight) || H;
+    // Transparent: the figure sits on the paper, not in a box.
     ctx.clearRect(0, 0, w, h);
-    ctx.fillStyle = bg;
-    ctx.fillRect(0, 0, w, h);
   }
 
   function axes(ctx, x, y, w, h, xl, yl) {
@@ -425,26 +424,100 @@
     draw();
   }
 
+  // Looping explanatory figure: no controls, plays while on screen, pauses
+  // off screen, and shows the finished state still for readers who ask for
+  // reduced motion. `step(t)` advances by one frame and returns false when
+  // the loop should hold and restart; `reset()` starts it over; `finish()`
+  // jumps to the end state. Each must draw.
+  function autoLoop(c, step, reset, finish, holdMs) {
+    var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduce) { finish(); return; }
+    var visible = false, raf = 0, holdUntil = 0;
+    function frame(now) {
+      raf = 0;
+      if (!visible) return;
+      if (holdUntil) {
+        if (now < holdUntil) { raf = requestAnimationFrame(frame); return; }
+        holdUntil = 0; reset();
+      } else if (step() === false) {
+        holdUntil = now + (holdMs || 2500);
+      }
+      raf = requestAnimationFrame(frame);
+    }
+    reset();
+    if (!("IntersectionObserver" in window)) { visible = true; raf = requestAnimationFrame(frame); return; }
+    new IntersectionObserver(function (entries) {
+      visible = entries[0].isIntersecting;
+      if (visible && !raf) raf = requestAnimationFrame(frame);
+    }, { threshold: 0.25 }).observe(c);
+  }
+
+  function erfc(z) {
+    var t = 1 / (1 + 0.5 * Math.abs(z));
+    var r = t * Math.exp(-z * z - 1.26551223 + t * (1.00002368 + t * (0.37409196 + t * (0.09678418 +
+      t * (-0.18628806 + t * (0.27886807 + t * (-1.13520398 + t * (1.48851587 +
+      t * (-0.82215223 + t * 0.17087277)))))))));
+    return z >= 0 ? r : 2 - r;
+  }
+
+  // Samples pile up and their survival curve P(X > x) is drawn on log-log
+  // axes: the Pareto points fall on a straight line, the Gaussian-like ones
+  // hold flat and then drop off a cliff.
   function buildPowerLaw(mount) {
-    var c = canvas(tr("Power law and Gaussian-like tail on log-log axes", "Ley de potencia y cola de tipo gaussiano en ejes log-log"), 350);
+    var c = canvas(tr("Samples accumulating on log-log axes: Pareto draws fall on a straight line, Gaussian-like draws bend down and vanish",
+      "Muestras que se acumulan en ejes log-log: las de Pareto caen sobre una recta, las de tipo gaussiano se doblan y desaparecen"), 330);
     mount.appendChild(c);
     var ctx = context(c);
-    clear(ctx, c);
-    var ox = 64, oy = 292, w = 560, h = 230;
-    axes(ctx, ox, oy - h, w, h, "log x", tr("log frequency", "log frecuencia"));
-    var p1 = [], p2 = [];
-    for (var i = 0; i <= 220; i++) {
-      var u = i / 220;
-      var x = Math.pow(10, u * 3);
-      var power = Math.pow(x, -1.45);
-      var gauss = Math.exp(-x * x / 60000);
-      p1.push([ox + u * w, oy - (Math.log10(power) + 4.4) / 4.4 * h]);
-      p2.push([ox + u * w, oy - (Math.log10(gauss) + 7.2) / 7.2 * h]);
+    var ox = 70, oy = 282, w = 560, h = 240, decades = 3, floor = 4.2;
+    var alpha = 1.45, sigma = 40, perFrame = 45, total = 24000;
+    var bins = [];
+    for (var i = 0; i <= 26; i++) bins.push(Math.pow(10, i / 26 * decades));
+    var seed = 7, pareto, gauss, n;
+    function rand() { seed = (seed * 1664525 + 1013904223) >>> 0; return (seed + 0.5) / 4294967296; }
+    function normal() { return Math.sqrt(-2 * Math.log(rand())) * Math.cos(2 * Math.PI * rand()); }
+    function px(x) { return ox + Math.log10(x) / decades * w; }
+    function py(p) { return oy - (Math.log10(p) + floor) / floor * h; }
+    function add(k) {
+      for (var j = 0; j < k && n < total; j++, n++) {
+        var a = Math.pow(rand(), -1 / alpha), b = 1 + Math.abs(normal()) * sigma;
+        for (var q = 0; q < bins.length; q++) {
+          if (a > bins[q]) pareto[q]++;
+          if (b > bins[q]) gauss[q]++;
+        }
+      }
     }
-    line(ctx, p1, red, 3);
-    line(ctx, p2, blue, 3);
-    label(ctx, tr("power law: straight on log-log axes", "ley de potencia: recta en ejes log-log"), 78, 42, red);
-    label(ctx, tr("thin tail: bends down", "cola liviana: baja en curva"), 420, 122, blue);
+    function dots(counts, color) {
+      ctx.fillStyle = color;
+      for (var q = 0; q < bins.length; q++) {
+        if (!counts[q]) continue;
+        var p = counts[q] / n;
+        if (Math.log10(p) < -floor) continue;
+        ctx.beginPath(); ctx.arc(px(bins[q]), py(p), 3.4, 0, 2 * Math.PI); ctx.fill();
+      }
+    }
+    function draw() {
+      clear(ctx, c);
+      axes(ctx, ox, oy - h, w, h, "log x", tr("log P(X > x)", "log P(X > x)"));
+      var p1 = [], p2 = [];
+      for (var k = 0; k <= 200; k++) {
+        var x = Math.pow(10, k / 200 * decades);
+        p1.push([px(x), py(Math.pow(x, -alpha))]);
+        var g = erfc((x - 1) / (sigma * Math.SQRT2));
+        if (Math.log10(g) >= -floor) p2.push([px(x), py(g)]);
+      }
+      ctx.globalAlpha = 0.28; line(ctx, p1, red, 2); line(ctx, p2, blue, 2); ctx.globalAlpha = 1;
+      dots(pareto, red); dots(gauss, blue);
+      ctx.fillStyle = red; ctx.fillRect(420, 34, 14, 3);
+      label(ctx, tr("power law: straight line", "ley de potencia: recta"), 442, 41, red);
+      ctx.fillStyle = blue; ctx.fillRect(420, 60, 14, 3);
+      label(ctx, tr("thin tail: drops off", "cola liviana: se desploma"), 442, 67, blue);
+      ctx.fillStyle = muted; ctx.font = "13px Georgia, serif";
+      ctx.fillText(tr("samples: ", "muestras: ") + num(n, 0), ox + 8, oy + 28);
+    }
+    function reset() { seed = 7; n = 0; pareto = bins.map(function () { return 0; }); gauss = pareto.slice(); draw(); }
+    function step() { add(perFrame); draw(); return n < total; }
+    function finish() { reset(); add(total); draw(); }
+    autoLoop(c, step, reset, finish, 3000);
   }
 
   function buildSampling(mount) {

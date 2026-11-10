@@ -37,6 +37,7 @@ All `make` targets that need zola/lightningcss/python run through `nix develop` 
 - **Reading**: `content/reading/_index.md` — book recommendations grouped by theme plus book backlog
 - **Explore**: `content/explore/` — standalone entry points to the interactive simulations that live inside the essays. Three pages grouped by subject; each demo is an `<h2>` with a stable anchor, listed in the page's `[extra].demos` as `"anchor|Title"` pairs, which is what `templates/explore.html` and the on-page jump list read. Adding a simulation means adding the section *and* its `demos` entry. Each entry states a question, embeds the existing shortcode, gives a guided experiment, and states assumptions and limits — the demos are models that generate their own data, never fits to real market data, and the pages have to say so.
 - **Explore**: `/explore/` holds three things on one page: the **Ideas** constellation (the recurring ideas and how they connect, built by `scripts/generate_ideas.py` into `data/ideas.json`; `make generate-ideas` after writing, `make check` fails if it is stale), the simulations, and the open datasets (the `data/` section, whose index now redirects to `/explore/#data`). Ideas are defined as phrase lists in the script, each tagged Technology, Capital or Culture; a piece uses an idea when its text mentions it often enough. `/explore/#idea=<id>` opens the page with that idea selected, and every essay and episode ends with "Ideas in this piece" links to those anchors.
+- **Quotes**: `content/quotes/_index.md` — favourite quotes, data in `data/quotes.toml` (`id` is the anchor, `text_es` the translation, newest first), rendered by `templates/quotes.html`. Linked from the Library page next to Sources.
 - **About**: `content/about/_index.md`
 
 ## Thumbnails
@@ -97,7 +98,7 @@ Translated pages carry `machine_translated = true` in `[extra]`, which shows a "
 
 Federico Carrone (brand, links home) — About — Articles — Series — Talks — Library — Explore — Search
 
-Library groups: Anime & Animation, Movies, Series, Games, Music, YouTube & Podcasts, Reading, Sources
+Library groups: Anime & Animation, Movies, Series, Games, Music, YouTube & Podcasts, Reading, Sources, Quotes
 
 ## Design System
 
@@ -105,11 +106,13 @@ All styling lives in `static/style/main.css` as plain CSS with nesting. There is
 
 **Two grounds, one set of tokens.** `:root` defines the dark palette; `.paper` redefines the same tokens (`--color-light`, `--color-dark`, `--color-accent`, ...) for the light reading surface. Components only ever use tokens, so they work on either ground. Article and episode bodies sit in `.reading.paper`; everything else is dark. There is no theme toggle.
 
-**Type.** Three self-hosted faces in `static/fonts/` (SIL OFL): Gloock for display (`--font-display`, headings, card titles), Newsreader for reading (`--font-text`, body), Hanken Grotesk for interface text (`--font-ui`, labels, meta, nav). Uppercase labels use `.eyebrow`.
+**Type.** Three self-hosted faces in `static/fonts/` (SIL OFL): Gloock for display (`--font-display`, headings, card titles), Newsreader for reading (`--font-text`, body), Hanken Grotesk for interface text (`--font-ui`, labels, meta, nav). Uppercase labels use `.eyebrow`. The reading surface of articles and episodes (and the hero title) is the exception: it is set in system Palatino at 17px on white, after nathan.rs, by the "Reading surface" block at the end of `main.css`, which uses `html:root` selectors so it overrides the earlier passes.
 
 **Links are ink, not blue.** Links in running text take the colour of the surrounding text with a thin underline that darkens on hover; names set in the display face (project and company names, card titles) carry no underline until hovered. `--color-accent` survives only as the keyboard focus ring. Decorative rules use `--color-rule`; non-interactive marks use `--color-ornament`.
 
-**No justification.** Prose is set ragged right with light hyphenation (scoped to `.prose`, above 600px); justification opened word gaps at this size and measure. Prose uses old-style figures; tables, code and meta use lining tabular figures. Section headings (h2) are Gloock; h3 and below use Newsreader and Hanken Grotesk, since the display cut looks cramped small.
+**No justification, no hyphenation.** Prose is set ragged right with normal wrapping; justification opened word gaps and hyphenation broke too many words. Headings inside articles are Palatino at regular weight; Gloock stays for page titles, cards and listings elsewhere.
+
+**CSS is served minified.** Pages load `static/style/min/main.css`. After editing `main.css`, run `make build-css`, and restart `zola serve`, which computes the cachebust hash only at startup.
 
 **Shared pieces.** `.page-hero` (full-bleed hero, used by articles, episodes, series, and the homepage) plus `.hero-caption` (the caption strip), `.section-head`, `.card-grid` / `.card`, `.tile-grid` / `.tile` (series), `.listing-head` and `.year-group` (listings), `.shelf` (Library). Pages with a hero set `{% block body_class %} has-hero{% endblock %}` so the header overlays the photo.
 

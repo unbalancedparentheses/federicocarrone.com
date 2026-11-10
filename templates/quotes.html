@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+
+{% block title -%}
+  {{ section.title }} — federicocarrone.com
+{%- endblock title %}
+
+{% block long_title -%}
+  {{ section.title }} — federicocarrone.com
+{%- endblock long_title %}
+
+{#- Quotes live in data/quotes.toml. Anchor ids come from each entry's `id`,
+    never from the text, so deep links survive edits to a translation. -#}
+{% block body %}
+{%- set data = load_data(path = "data/quotes.toml") %}
+<section class="quotes full-width content-grid">
+  <header class="listing-head">
+    <div>
+      <h1>{{ section.title }}</h1>
+      {%- if lang == "es" %}
+      <p>Frases a las que vuelvo. Las traducciones son mías; el original está debajo de cada una.</p>
+      {%- else %}
+      <p>Lines I keep coming back to.</p>
+      {%- endif %}
+    </div>
+  </header>
+
+  <ol class="quote-list">
+  {%- for q in data.quotes %}
+    <li id="{{ q.id }}">
+      <figure>
+        <blockquote>
+          <p>{% if lang == "es" %}{{ q.text_es }}{% else %}{{ q.text }}{% endif %}</p>
+        </blockquote>
+        <figcaption>{{ q.author }}{% if q.source %}, <cite>{{ q.source }}</cite>{% endif %}</figcaption>
+        {%- if lang == "es" %}
+        <p class="quote-original" lang="en">{{ q.text }}</p>
+        {%- endif %}
+      </figure>
+    </li>
+  {%- endfor %}
+  </ol>
+</section>
+{% endblock body %}

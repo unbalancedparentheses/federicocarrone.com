@@ -41,5 +41,44 @@
       </ul>
     </div>
     {% endfor %}
+
+    {#- Every essay and episode by title, grouped like a book's contents. The
+        year is printed only where it changes, so the column reads as a
+        timeline. Series run in reading order, as on their overview pages. -#}
+    {%- if lang == "es" %}{% set series_root = get_section(path = "series/_index.es.md") %}{% else %}{% set series_root = get_section(path = "series/_index.md") %}{% endif %}
+    <section class="title-index" id="index" aria-labelledby="index-heading">
+      <h2 id="index-heading">{% if lang == "es" %}Índice{% else %}Index{% endif %}</h2>
+      <div class="title-index-groups">
+        <section class="title-index-group">
+          <h3 class="eyebrow">{% if lang == "es" %}Ensayos{% else %}Essays{% endif %}</h3>
+          <ul>
+          {%- set_global prev_year = "" %}
+          {%- for page in listed %}
+            {%- set y = page.year | as_str %}
+            <li><span class="title-index-year">{% if y != prev_year %}{{ y }}{% endif %}</span><a href="{{ page.permalink | safe }}">{{ page.title | markdown(inline = true) | safe }}</a></li>
+            {%- set_global prev_year = y %}
+          {%- endfor %}
+          </ul>
+        </section>
+        {%- for section_path in series_root.subsections | reverse %}
+        {%- set s = get_section(path = section_path) %}
+        {%- if s.pages | length > 0 %}
+        <section class="title-index-group">
+          <h3 class="eyebrow"><a href="{{ s.permalink | safe }}">{{ s.title }}</a></h3>
+          <ul>
+          {%- set_global prev_year = "" %}
+          {%- for page in s.pages | reverse %}
+            {%- if not page.extra.unlisted %}
+            {%- set y = page.year | as_str %}
+            <li><span class="title-index-year">{% if y != prev_year %}{{ y }}{% endif %}</span><a href="{{ page.permalink | safe }}">{{ page.title | markdown(inline = true) | safe }}</a></li>
+            {%- set_global prev_year = y %}
+            {%- endif %}
+          {%- endfor %}
+          </ul>
+        </section>
+        {%- endif %}
+        {%- endfor %}
+      </div>
+    </section>
   </section>
 {% endblock body %}

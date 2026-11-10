@@ -89,3 +89,40 @@ document.addEventListener('DOMContentLoaded', function() {
     });
   });
 });
+
+// Reading rail: mark the contents entry for the section being read.
+// The current section is the last heading whose top has passed a third of
+// the way down the viewport.
+document.addEventListener('DOMContentLoaded', function() {
+  var links = Array.prototype.slice.call(
+    document.querySelectorAll('.reading-rail .toc a[href*="#"]'));
+  if (links.length === 0) return;
+
+  var entries = links.map(function(link) {
+    var id = decodeURIComponent(link.getAttribute('href').split('#')[1] || '');
+    return { link: link, heading: document.getElementById(id) };
+  }).filter(function(e) { return e.heading; });
+  if (entries.length === 0) return;
+
+  var current = null;
+  var ticking = false;
+
+  function update() {
+    ticking = false;
+    var line = window.innerHeight / 3;
+    var next = null;
+    for (var i = 0; i < entries.length; i++) {
+      if (entries[i].heading.getBoundingClientRect().top <= line) next = entries[i];
+    }
+    if (next === current) return;
+    if (current) current.link.removeAttribute('aria-current');
+    if (next) next.link.setAttribute('aria-current', 'location');
+    current = next;
+  }
+
+  window.addEventListener('scroll', function() {
+    if (!ticking) { ticking = true; requestAnimationFrame(update); }
+  }, { passive: true });
+  window.addEventListener('resize', update, { passive: true });
+  update();
+});

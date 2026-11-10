@@ -258,16 +258,8 @@ p {
  * paragraph worst of all), and a browser has no paragraph-level line breaking
  * to close them. Light hyphenation keeps the rag even instead.
  */
-@media (min-width: 601px) {
-  .prose > p,
-  .prose > :is(ul, ol) li > p,
-  .prose > blockquote p,
-  .prose > details p,
-  .footnote-definition p {
-    hyphens: auto;
-    hyphenate-limit-chars: 7 3 3;
-  }
-}
+/* Hyphenation was tried here and dropped: at this measure the rag is even
+   enough without it, and broken words cost more than they save. */
 
 ul {
   position: relative;
@@ -2269,7 +2261,7 @@ a.river-label:focus {
 .fixed-point-sim-fig { margin: 2rem 0 3rem; text-align: center; }
 .fixed-point-sim-fig :not(figcaption) { max-height: none; }
 .fixed-point-sim { display: flex; flex-direction: column; gap: .7rem; max-width: 680px; width: 100%; margin: 0 auto; }
-.fixed-point-sim canvas { width: 100%; height: auto; border-radius: 6px; border: 1px solid rgba(128,128,128,.35); background: #fff; }
+.fixed-point-sim canvas { width: 100%; height: auto; }
 .fixed-point-sim .fps-controls { display: flex; flex-direction: column; gap: .6rem; font-size: .85rem; }
 .fixed-point-sim .fps-row { display: flex; flex-direction: column; gap: .15rem; text-align: left; }
 .fixed-point-sim .fps-row input[type=range] { width: 100%; }
@@ -2991,8 +2983,8 @@ footer {
     minmax(0, var(--measure))
     minmax(var(--gutter), 1fr);
   padding-block: 4.5rem 5rem;
-  font-size: 1.3125rem;
-  line-height: 1.62;
+  font-size: 1.1875rem;
+  line-height: 1.58;
 
   > * {
     grid-column: 2;
@@ -3061,10 +3053,17 @@ footer {
 
   a {
     color: var(--color-light-darker);
+    transition: color 0.15s ease;
 
     &:hover, &:focus {
       color: var(--color-dark);
       text-decoration: none;
+    }
+
+    /* Set by ui.js: the section currently being read. */
+    &[aria-current="location"] {
+      color: var(--color-dark);
+      font-weight: 600;
     }
   }
 }
@@ -3091,13 +3090,13 @@ footer {
   }
 
   h2 {
-    margin-block: 3rem 1rem;
-    font-size: 1.6em;
+    margin-block: 3.25rem 0.9rem;
+    font-size: 1.4em;
   }
 
   h3 {
     margin-block: 2.25rem 0.75rem;
-    font-size: 1.25em;
+    font-size: 1.15em;
   }
 
   h4 {
@@ -3853,7 +3852,7 @@ body:not(.has-hero) main {
 
 @media (max-width: 600px) {
   .reading {
-    font-size: 1.1875rem;
+    font-size: 1.0625rem;
     padding-block-start: 2.5rem;
   }
 
@@ -5383,4 +5382,274 @@ main > .search-page > h1 {
   .learning-paths { grid-template-columns: 1fr; }
   .home-hero .page-hero-body { padding-bottom: 5rem; }
   .home-credit { bottom: 1rem; max-width: 18rem; }
+}
+
+/* ---- Title index (/articles/) ------------------------------------------- */
+/* Every essay and episode by title in two columns, grouped by series. The
+   year column prints only where the year changes. */
+
+.title-index {
+  grid-column: full-width;
+  padding: 5rem var(--gutter) 2rem;
+
+  > h2 {
+    margin: 0 0 2.5rem;
+    font-size: 2.75rem;
+    line-height: 1;
+    color: #5e5e62;
+  }
+}
+
+.title-index-groups {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 3rem clamp(2rem, 5vw, 4.5rem);
+  align-items: start;
+
+  @media (max-width: 800px) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.title-index-group {
+  min-width: 0;
+
+  h3 {
+    margin: 0 0 0.5rem;
+    padding-bottom: 0.4rem;
+    border-bottom: 1px solid var(--color-rule);
+
+    a {
+      color: inherit;
+      text-decoration: none;
+
+      &:hover, &:focus { color: var(--color-dark); }
+    }
+  }
+
+  ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  li {
+    display: grid;
+    grid-template-columns: 3rem minmax(0, 1fr);
+    gap: 0.75rem;
+    align-items: baseline;
+    margin: 0;
+    padding-block: 0.3rem;
+
+    &::before { content: none; }
+  }
+
+  li > a {
+    color: var(--color-dark);
+    text-wrap: pretty;
+  }
+}
+
+.title-index-year {
+  font-family: var(--font-ui);
+  font-size: 0.78rem;
+  font-variant-numeric: lining-nums tabular-nums;
+  color: var(--color-light-darker);
+}
+
+/* ---- Quotes (/quotes/) -------------------------------------------------- */
+
+.quote-list {
+  grid-column: full-width;
+  list-style: none;
+  margin: 0;
+  padding: 2rem var(--gutter) 4rem;
+  max-width: calc(46rem + 2 * var(--gutter));
+
+  > li {
+    margin: 0;
+    padding-block: 3rem;
+    border-top: 1px solid var(--color-rule);
+
+    &::before { content: none; }
+    &:first-child { border-top: 0; padding-top: 1rem; }
+  }
+
+  figure { margin: 0; }
+
+  blockquote {
+    margin: 0;
+    padding: 0;
+    border: 0;
+
+    p {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: clamp(1.5rem, 1.1rem + 1.4vw, 2.1rem);
+      line-height: 1.3;
+      color: var(--color-dark);
+      text-wrap: pretty;
+      hanging-punctuation: first;
+    }
+
+    p::before { content: "\201C"; }
+    p::after { content: "\201D"; }
+  }
+
+  figcaption {
+    margin-top: 1.25rem;
+    font-family: var(--font-ui);
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--color-light-darker);
+  }
+
+  .quote-original {
+    margin: 0.75rem 0 0;
+    font-family: var(--font-text);
+    font-style: italic;
+    font-size: 0.95rem;
+    color: var(--color-light-darker);
+  }
+}
+
+/* ---- Reading surface: Palatino on white --------------------------------- */
+/* Modelled on nathan.rs: Palatino at 17px on white, regular-weight serif
+   headings, grey dotted links, a 40rem measure. These rules sit last and use
+   html:root so they win over the earlier typography passes above. */
+
+html:root .reading.paper {
+  --color-light: #ffffff;
+  --color-dark: #2c2724;
+  --color-light-darker: #656565;
+  --color-rule: #ece9e4;
+  --measure: 40rem;
+  --alt-serif: Palatino, "Palatino Linotype", "Book Antiqua", Georgia, serif;
+
+  background: #fff;
+  font-size: 17px;
+  line-height: 1.6;
+  font-weight: 400;
+
+  .prose {
+    font-family: var(--alt-serif);
+    font-variant-numeric: normal;
+
+    > p:first-of-type {
+      font-size: 1em;
+      line-height: 1.6;
+    }
+
+    p { margin-block: 1em; }
+
+    :is(h2, h3, h4) {
+      font-family: var(--alt-serif);
+      font-weight: 400;
+      letter-spacing: 0;
+      word-spacing: 0;
+      line-height: 1.1;
+    }
+
+    h2 { font-size: 1.6rem; margin-block: 2.2em 1rem; }
+    h3 { font-size: 1.25rem; margin-block: 2em 1rem; text-transform: none; }
+    h4 { font-size: 1.125rem; }
+
+    a[href] {
+      color: #656565;
+      text-decoration: underline dotted;
+      text-decoration-thickness: 1px;
+      text-underline-offset: 3px;
+
+      &:hover { text-decoration-style: solid; }
+    }
+
+    :not(pre) > code {
+      padding: 0.125em 0.25em;
+      background: #f9f9f9;
+      border: 1px solid #ece9e4;
+      border-radius: 0.25rem;
+      font-size: 0.875rem;
+    }
+
+    pre {
+      background: #f9f9f9;
+      border: 1px solid #ece9e4;
+      border-radius: 0.25rem;
+      font-size: 0.75rem;
+    }
+
+    figcaption {
+      font-family: var(--alt-serif);
+      font-size: 0.75rem;
+      color: #656565;
+      text-align: center;
+    }
+
+    blockquote {
+      border-left: 0.25rem solid #ece9e4;
+      color: inherit;
+      font-size: 1em;
+    }
+  }
+
+  .reading-rail .toc {
+    font-family: var(--alt-serif);
+
+    h2 { display: none; }
+    a { color: #656565; }
+    a[aria-current="location"] { color: #2c2724; font-weight: 700; }
+  }
+}
+
+/* Boxes, lists and wrapping in the same register. */
+html:root .reading.paper {
+  .prose {
+    > p, li { text-wrap: wrap; }
+
+    :is(ol, ul) {
+      padding-inline-start: 1.6rem;
+
+      > li { margin-block: 0.3em; }
+    }
+
+    .toolkit {
+      margin-block: 1.5rem;
+      padding: 0.25rem 0 0.25rem 1rem;
+      background: none;
+      border: 0;
+      border-left: 0.25rem solid #ece9e4;
+      border-radius: 0;
+      font-family: var(--alt-serif);
+      font-size: 1em;
+
+      .toolkit-label {
+        font-family: var(--alt-serif);
+        font-size: 0.75rem;
+        font-weight: 400;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: #656565;
+      }
+    }
+  }
+}
+
+/* Hero keeps its photo; only the title switches to his serif. */
+html:root .page-hero h1 {
+  font-family: Palatino, "Palatino Linotype", "Book Antiqua", Georgia, serif;
+  font-weight: 400;
+  letter-spacing: 0;
+  word-spacing: 0;
+}
+
+/* His bullets sit inside the column: native discs, no hanging marker. */
+html:root .reading.paper .prose ul {
+  list-style: disc;
+  margin-inline-start: 0;
+  padding-inline-start: 1.6rem;
+
+  > li::before { content: none; }
+  > li::marker { color: #656565; }
 }
