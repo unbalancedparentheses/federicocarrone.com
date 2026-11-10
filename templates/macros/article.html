@@ -154,7 +154,9 @@
   {%- set url = page.permalink | trim_end_matches(pat = "/") -%}
   <section class="cite" aria-label="{% if lang == "es" %}Cómo citar{% else %}How to cite{% endif %}">
     <p class="cite-label eyebrow">{% if lang == "es" %}Citá este texto{% else %}Cite this{% endif %}</p>
-    <p class="cite-plain">Carrone, Federico. “{{ title }}”.{% if series_title %} {% if lang == "es" %}De la serie{% else %}From the series{% endif %} <em>{{ series_title }}</em>.{% endif %} federicocarrone.com ({% if lang == "es" %}{{ page.date | date(format = "%B de %Y", locale = "es_AR") }}{% else %}{{ page.date | date(format = "%B %Y") }}{% endif %}). {{ url }}.</p>
+    {#- The period goes inside the quotes, unless the title already ends in ? or !. -#}
+    {%- set t = title | trim -%}
+    <p class="cite-plain">Carrone, Federico. “{{ t }}{% if not t is ending_with("?") and not t is ending_with("!") %}.{% endif %}”{% if series_title %} {% if lang == "es" %}De la serie{% else %}From the series{% endif %} <em>{{ series_title }}</em>.{% endif %} federicocarrone.com ({% if lang == "es" %}{{ page.date | date(format = "%B de %Y", locale = "es_AR") }}{% else %}{{ page.date | date(format = "%B %Y") }}{% endif %}). {{ url }}.</p>
 <pre class="cite-bibtex"><code>@misc{ {{- key }},
   title        = { {{- title | replace(from = "&", to = "\&") }}},
   author       = {Carrone, Federico},

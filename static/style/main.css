@@ -5584,12 +5584,8 @@ html:root .reading.paper {
       font-size: 0.875rem;
     }
 
-    pre {
-      background: #f9f9f9;
-      border: 1px solid #ece9e4;
-      border-radius: 0.25rem;
-      font-size: 0.75rem;
-    }
+    /* Code blocks stay dark: the syntax theme (github-dark) is built for a
+       dark ground. */
 
     figcaption {
       font-family: var(--alt-serif);
@@ -5619,7 +5615,7 @@ html:root .reading.paper {
   .prose {
     > p, li { text-wrap: wrap; }
 
-    :is(ol, ul) {
+    :is(ol, ul):not([class]) {
       padding-inline-start: 1.6rem;
 
       > li { margin-block: 0.3em; }
@@ -5656,7 +5652,9 @@ html:root .page-hero h1 {
 }
 
 /* His bullets sit inside the column: native discs, no hanging marker. */
-html:root .reading.paper .prose ul {
+/* Only plain lists from the essay text: classed lists (tags, ideas, share)
+   keep their own layout. */
+html:root .reading.paper .prose ul:not([class]) {
   list-style: disc;
   margin-inline-start: 0;
   padding-inline-start: 1.6rem;
@@ -5673,7 +5671,8 @@ html:root .reading.paper .prose ul {
 
   .cite-plain {
     margin: 0 0 1rem;
-    font-size: 0.9em;
+    font-family: var(--font-text);
+    font-size: 0.95em;
     overflow-wrap: anywhere;
   }
 
@@ -5683,4 +5682,44 @@ html:root .reading.paper .prose ul {
     white-space: pre;
     overflow-x: auto;
   }
+
+}
+
+/* The BibTeX entry is plain text, not code to highlight: a light block in the
+   reading colours. Specific enough to beat the dark code-block rules. */
+html:root .reading.paper .prose .cite pre {
+  padding: 1rem 1.25rem;
+  background: #f9f9f9;
+  border: 1px solid #ece9e4;
+  border-radius: 0.25rem;
+  color: #2c2724;
+
+  code {
+    padding: 0;
+    background: none;
+    border: 0;
+    color: inherit;
+    font-size: 0.75rem;
+  }
+}
+
+/* Simulation readouts ("drops = 3426 · max = 33254") change every frame.
+   Sitting at the end of the button row, a wider value wrapped them onto the
+   next line and back, so the buttons jumped. They get their own line, in the
+   interface face with fixed-width digits. Two classes to beat the shortcodes'
+   own inline styles. */
+.reading :is(.sandpile-bar, .ising-bar, .hawkes-bar, .tail-estimator-bar) > :is(.sandpile-readout, .ising-readout, .hawkes-readout, .tail-estimator-readout) {
+  flex-basis: 100%;
+  margin-left: 0;
+  text-align: center;
+}
+
+.reading :is(.sandpile-readout, .ising-readout, .hawkes-readout, .tail-estimator-readout, .lppls-readout, .slowing-readout, .risk-feedback-readout, .fps-readout) {
+  font-family: var(--font-ui);
+  font-size: 0.85rem;
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+.reading :is(.sandpile-bar, .ising-bar, .hawkes-bar, .tail-estimator-bar) {
+  justify-content: center;
 }
