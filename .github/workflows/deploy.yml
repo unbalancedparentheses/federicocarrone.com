@@ -61,3 +61,6 @@ jobs:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v5
+        with:
+          # Pages has been slow to finish syncing; the default 10 minutes was not enough.
+          timeout: 1800000
