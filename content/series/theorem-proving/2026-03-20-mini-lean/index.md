@@ -7,6 +7,7 @@ description = "Guillermo Angeris builds a working theorem prover in 61 lines of 
 [taxonomies]
 keywords=["theorem proving", "julia", "lean", "curry-howard", "type systems", "formal verification"]
 [extra]
+meta_description = "Guillermo Angeris builds a working theorem prover in 61 lines of Julia, with a tiny trusted kernel and six axioms. The compiler does the rest."
 author = "Federico Carrone"
 pinned = false
 header_image = "/images/photos/pascaline-1642.webp"

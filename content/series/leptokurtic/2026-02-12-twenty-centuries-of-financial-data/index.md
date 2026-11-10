@@ -6,6 +6,7 @@ description = "We assembled forex-centuries, an open dataset of exchange rates, 
 [taxonomies]
 keywords=["forex", "exchange rates", "fat tails", "gold", "silver", "interest rates", "commodity prices", "sovereign debt", "volatility", "medieval finance", "currency crisis", "open data"]
 [extra]
+seo_title = "2,000 Years of Financial Data from 240 Countries"
 meta_description = "An open dataset of exchange rates, gold, rates and debt for 240 countries from 1 CE to 2026. Fat tails are universal; every currency loses to gold."
 author = "Federico Carrone"
 pinned = false

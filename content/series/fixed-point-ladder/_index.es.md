@@ -9,6 +9,7 @@ draft = false
 insert_anchor_links = "left"
 description = "Una serie en siete partes sobre reglas repetidas, puntos fijos, atractores, caos, fractales, leyes de potencia, no ergodicidad, teoría de números, autorreferencia, la vida y los mercados."
 [extra]
+meta_description = "Siete partes sobre reglas que se repiten: puntos fijos, atractores, caos, fractales, leyes de potencia, ergodicidad, autorreferencia, la vida y los mercados."
 subtitle = "Reglas repetidas, de la estabilidad al caos y la autorreferencia"
 source_hash = "4398ec9d1d414c7d"
 header_image = "/images/photos/romanesco-broccoli.webp"

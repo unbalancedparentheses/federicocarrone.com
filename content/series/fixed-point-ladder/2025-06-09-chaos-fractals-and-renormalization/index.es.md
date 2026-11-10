@@ -9,6 +9,7 @@ insert_anchor_links = "left"
 keywords = ["chaos", "fractals", "Feigenbaum", "renormalization", "Hutchinson operator", "Hénon map"]
 
 [extra]
+meta_description = "Cómo la duplicación de período genera caos, de dónde sale la universalidad de Feigenbaum y por qué los fractales son puntos fijos de mapas de contracción."
 source_hash = "12c9a45be76210ac"
 author = "Federico Carrone"
 pinned = false

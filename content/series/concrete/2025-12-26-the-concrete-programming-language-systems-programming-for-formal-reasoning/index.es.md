@@ -8,6 +8,7 @@ description = "Concrete es un lenguaje de sistemas diseñado para que el compila
 keywords=["programming-languages", "formal-verification", "type systems", "lean", "concrete"]
 
 [extra]
+meta_description = "Concrete es un lenguaje de sistemas pensado para que el compilador razone sobre el código: autoridad, memoria, lifetimes de recursos y superficie de prueba."
 source_hash = "cf4df4915758f0d9"
 author = "Federico Carrone"
 pinned = false

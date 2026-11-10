@@ -12,7 +12,7 @@
 
 {% block long_title -%}
   {% set series = get_section(path = page.ancestors | last) -%}
-  {{ page.extra.seo_title | default(value=page.title) }} — {% if lang == "es" %}de la serie{% else %}from the series{% endif %} {{ series.title }}
+  {{ page.extra.seo_title | default(value=page.title) }}, {% if lang == "es" %}de la serie{% else %}from the series{% endif %} {{ series.title }}
 {%- endblock long_title %}
 
 {% block body_class %} has-hero{% endblock body_class %}

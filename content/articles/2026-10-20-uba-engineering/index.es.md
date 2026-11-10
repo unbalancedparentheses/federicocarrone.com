@@ -6,6 +6,7 @@ description = "Una pequeña agrupación fundada por un puñado de estudiantes de
 [taxonomies]
 keywords = ["personal", "argentina", "education", "community", "building"]
 [extra]
+meta_description = "Una agrupación fundada por un puñado de estudiantes ahora tiene la mayoría de los representantes electos en la Facultad de Ingeniería de la UBA."
 source_hash = "362db92330f1147e"
 author = "Federico Carrone"
 pinned = false

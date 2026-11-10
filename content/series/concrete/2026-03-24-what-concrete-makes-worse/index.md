@@ -8,6 +8,7 @@ description = "Concrete's constraints have real costs. Linear cleanup is verbose
 [taxonomies]
 keywords=["concrete", "programming-languages", "linear-types", "tradeoffs", "language-design"]
 [extra]
+meta_description = "Concrete's constraints have real costs. Linear cleanup is verbose, hidden-capture closures are gone, and the ecosystem is still early."
 author = "Federico Carrone"
 pinned = false
 header_image = "/images/photos/hoover-dam-formwork-blocks.webp"

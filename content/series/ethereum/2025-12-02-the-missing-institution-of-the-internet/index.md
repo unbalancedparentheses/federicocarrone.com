@@ -6,6 +6,7 @@ description = "The internet made information cheap to move, but it left ownershi
 [taxonomies]
 keywords=["ethereum", "economy", "crypto"] 
 [extra]
+meta_description = "The internet made information cheap to move but left ownership to platforms and jurisdictions. Ethereum is one attempt to build that missing layer."
 authors = ["Federico Carrone", "Roberto Catalan"]
 pinned = true
 header_image = "/images/photos/land-office-line-1893.webp"

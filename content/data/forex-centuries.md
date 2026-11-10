@@ -3,6 +3,7 @@ title = "forex-centuries"
 weight = 1
 description = "Exchange rates, precious metals, interest rates, commodity prices, inflation, GDP, real wages and sovereign debt, from 1 CE to 2026, assembled from 26 sources into one reproducible build."
 [extra]
+meta_description = "Exchange rates, metals, interest rates, prices, inflation, GDP, wages and sovereign debt from 1 CE to 2026, from 26 sources in one reproducible build."
 snapshot = "f79a85b"
 snapshot_url = "https://github.com/unbalancedparentheses/forex-centuries/tree/f79a85bf6ae0dbad8d79ea56902caef43c7bd947"
 snapshot_date = "26 February 2026"

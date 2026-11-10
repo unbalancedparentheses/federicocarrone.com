@@ -8,6 +8,7 @@ weight = 1
 insert_anchor_links = "left"
 description = "You live one path through time, not the average across all of them. Short essays on ergodicity, volatility drag and the Kelly criterion, with the mathematics proved in Lean."
 [extra]
+meta_description = "You live one path through time, not the average of all of them. Short essays on ergodicity, volatility drag and Kelly, with the math proved in Lean."
 subtitle = "Ergodicity, compounding, and survival"
 complete = false
 header_image = "/images/photos/perseverance-tracks-2022.webp"

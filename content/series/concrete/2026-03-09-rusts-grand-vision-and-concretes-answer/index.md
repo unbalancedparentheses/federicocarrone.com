@@ -7,6 +7,7 @@ description = "Wuyts is right about effects and ownership. The Hacker News skept
 [taxonomies]
 keywords=["programming-languages", "formal-verification", "rust", "type systems", "lean"]
 [extra]
+seo_title = "The Rust Effects Debate and the Case for Concrete"
 author = "Federico Carrone"
 pinned = false
 header_image = "/images/photos/forth-bridge-human-cantilever.webp"

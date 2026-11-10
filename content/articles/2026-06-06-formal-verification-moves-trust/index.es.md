@@ -7,6 +7,7 @@ description = "La verificación formal no elimina el riesgo. Lo traslada a la sp
 keywords = ["formal verification", "lean", "ethereum", "programming languages"]
 
 [extra]
+meta_description = "La verificación formal no elimina el riesgo, lo traslada a la spec, al modelo y a la trusted base. Cinco pruebas en Lean 4 que compilan y esconden bugs."
 source_hash = "06c7566ed04a914e"
 header_image = "/images/photos/difference-engine.webp"
 header_image_caption = "La Máquina Diferencial N.º 2 de Babbage, una construcción funcional del diseño que dibujó entre 1847 y 1849. Foto: Jitze Couperus, CC BY 2.0, vía Wikimedia Commons."

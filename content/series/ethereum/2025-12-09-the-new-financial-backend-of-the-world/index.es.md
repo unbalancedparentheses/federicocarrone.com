@@ -7,6 +7,7 @@ description = "Ethereum está surgiendo como un backend financiero neutral, que 
 keywords=["ethereum", "economy", "crypto"] 
 
 [extra]
+meta_description = "Ethereum se está volviendo un backend financiero neutral que abarata los servicios financieros globales al codificar propiedad y obligaciones."
 source_hash = "42733429b0e29c01"
 authors = ["Federico Carrone", "Roberto Catalan"]
 pinned = false

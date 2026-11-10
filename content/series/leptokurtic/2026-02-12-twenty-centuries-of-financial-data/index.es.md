@@ -7,6 +7,7 @@ description = "Armamos forex-centuries, un dataset abierto de tipos de cambio, o
 keywords=["forex", "exchange rates", "fat tails", "gold", "silver", "interest rates", "commodity prices", "sovereign debt", "volatility", "medieval finance", "currency crisis", "open data"]
 
 [extra]
+seo_title = "Dos mil años de datos financieros de 240 países"
 meta_description = "Dataset abierto de tipos de cambio, oro, tasas y deuda de 240 países, del año 1 a 2026. Las colas pesadas son universales y el oro le gana a toda moneda."
 source_hash = "087ae348c38041b0"
 author = "Federico Carrone"

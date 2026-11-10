@@ -6,6 +6,8 @@ description = "A small organization founded by a handful of engineering students
 [taxonomies]
 keywords = ["personal", "argentina", "education", "community", "building"]
 [extra]
+seo_title = "We Won the Elections at UBA's Faculty of Engineering"
+meta_description = "A group founded by a handful of engineering students now holds most elected seats at the University of Buenos Aires Faculty of Engineering."
 author = "Federico Carrone"
 pinned = false
 math = false

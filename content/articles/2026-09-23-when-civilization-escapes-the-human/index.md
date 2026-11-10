@@ -6,6 +6,7 @@ description = "Most analyses of how AI will impact society focus on the economy.
 [taxonomies]
 keywords = ["ai", "civilization", "institutions", "coordination", "work", "philosophy"]
 [extra]
+meta_description = "Most analyses of AI's impact on society focus on the economy. Why we should also focus on purpose and agency."
 # Its Spanish version is 421's own; the language switch points there.
 translation_url = "https://www.421.news/es/civilizacion-humano/"
 # First published in 421; search engines should rank that version.

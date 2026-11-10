@@ -8,6 +8,7 @@ description = "La correspondencia de Curry-Howard dice que los tipos y las propo
 keywords=["curry-howard", "type theory", "theorem proving", "logic", "formal verification"]
 
 [extra]
+meta_description = "La correspondencia de Curry-Howard dice que tipos y proposiciones lógicas son lo mismo. Entender por qué cambia cómo pensás programación y matemática."
 source_hash = "d58bffc39025266f"
 author = "Federico Carrone"
 pinned = false

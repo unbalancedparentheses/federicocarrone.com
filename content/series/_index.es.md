@@ -7,6 +7,7 @@ description = "Series en varias partes sobre clientes de ejecución de Ethereum,
 insert_anchor_links = "left"
 
 [extra]
+meta_description = "Series en varias partes sobre Ethereum, el lenguaje Concrete, mercados leptocúrticos y más, de Federico Carrone."
 source_hash = "01ba4719c80b6fe9"
 machine_translated = true
 +++

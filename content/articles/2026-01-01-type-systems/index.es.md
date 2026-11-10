@@ -7,6 +7,8 @@ description = "Una guía práctica de sistemas de tipos, desde los generics de t
 keywords=["programming languages", "type systems", "rust", "functional programming"]
 
 [extra]
+seo_title = "Guía de sistemas de tipos: de generics a tipos dependientes"
+meta_description = "Guía práctica de sistemas de tipos, de los generics cotidianos a los tipos dependientes que prueban corrección, con ejemplos en Rust, Scala e Idris."
 source_hash = "328866930f820717"
 header_image = "/images/photos/eniac-front-panels.webp"
 header_image_caption = "La ENIAC tal como estaba instalada en el Ballistic Research Laboratory, Aberdeen, Maryland. Foto del Ejército de los EE. UU., dominio público."

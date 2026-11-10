@@ -7,6 +7,7 @@ description = "LLM APIs ask you to trust that the provider ran the model and set
 [taxonomies]
 keywords=["cryptography", "llm", "verification", "inference"]
 [extra]
+meta_description = "LLM APIs ask you to trust they ran the model they advertise. CommitLLM adds cryptographic receipts and audits without zero-knowledge prover costs."
 header_image = "/images/photos/very-large-array.webp"
 header_image_caption = "The Very Large Array radio telescope on the Plains of San Agustin, New Mexico, 2002. Image: Jesse Allen, NASA Earth Observatory, public domain."
 header_image_note = "Twenty-seven dishes each record the same signal, and the array only trusts what they agree on. CommitLLM asks for the same kind of cross-checkable record from an LLM provider."

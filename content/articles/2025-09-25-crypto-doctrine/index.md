@@ -6,6 +6,7 @@ description = "Crypto found product-market fit where trust is weakest: inflation
 [taxonomies]
 keywords=["crypto", "ethereum", "coordination", "culture"]
 [extra]
+meta_description = "Crypto found product-market fit where trust is weakest: inflationary or censored economies, and online communities that need programmable markets."
 author = "Federico Carrone"
 pinned = false
 header_image = "/images/photos/berlin-bank-inflation-1923.webp"

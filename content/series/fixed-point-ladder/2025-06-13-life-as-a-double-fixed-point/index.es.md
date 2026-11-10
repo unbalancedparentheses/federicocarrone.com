@@ -9,6 +9,7 @@ insert_anchor_links = "left"
 keywords = ["biology", "criticality", "homeostasis", "Waddington", "Kauffman", "DNA", "self-reproduction", "attractors"]
 
 [extra]
+meta_description = "Los sistemas vivos son atractores robustos y máquinas que se autorreproducen, cuya descripción codificada participa en su propia continuación."
 source_hash = "8f4f01c6aac71c64"
 author = "Federico Carrone"
 pinned = false

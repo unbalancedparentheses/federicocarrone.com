@@ -6,6 +6,7 @@ description = "Every previous coordination technology that dissolved a form of s
 [taxonomies]
 keywords=["consciousness", "coordination", "individuality", "technology", "acceleration"]
 [extra]
+meta_description = "Every earlier coordination technology that dissolved a form of selfhood also grew the next one. Algorithmic systems only dissolve, and too fast."
 ideas_add = ["self"]
 author = "Federico Carrone"
 pinned = true

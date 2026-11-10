@@ -7,6 +7,7 @@
       by hreflang. -#}
   {%- if lang == "es" %}{% set lp = "/es" %}{% else %}{% set lp = "" %}{% endif -%}
   {%- set_global alt_url = page.extra.translation_url | default(value = "") -%}
+  {%- set_global topic_pair = false -%}
   {%- set trs = page.translations | default(value = section.translations | default(value = [])) -%}
   {%- for t in trs %}{% if t.lang != lang %}{% set_global alt_url = t.permalink %}{% endif %}{% endfor -%}
   {#- Topic pages share their slugs across languages. -#}
@@ -15,6 +16,7 @@
     {%- set other_term = "" -%}
     {%- if term is defined %}{% set other_term = get_taxonomy_term(kind = "keywords", term = term.name, lang = other, required = false) %}{% endif -%}
     {%- if terms is defined or other_term -%}
+      {%- set_global topic_pair = true -%}
       {%- if lang == "es" %}{% set_global alt_url = current_path | replace(from = "/es/", to = "/") %}{% else %}{% set_global alt_url = "/es" ~ current_path %}{% endif -%}
     {%- else -%}
       {%- if lang == "es" %}{% set_global alt_url = "/keywords/" %}{% else %}{% set_global alt_url = "/es/keywords/" %}{% endif -%}
@@ -87,6 +89,12 @@
       {%- set meta_desc = term_count ~ " " ~ term_noun ~ " by Federico Carrone on " ~ term_name ~ "." -%}
     {%- endif -%}
     {%- if term_count < 2 %}{% set meta_robots = "noindex, follow" %}{% endif -%}
+  {%- elif terms is defined -%}
+    {%- if lang == "es" -%}
+      {%- set meta_desc = "Todos los temas sobre los que escribe Federico Carrone, de criptografía y lenguajes de programación a mercados, instituciones y cultura." -%}
+    {%- else -%}
+      {%- set meta_desc = "Every topic Federico Carrone writes about, from cryptography and programming languages to markets, institutions and culture." -%}
+    {%- endif -%}
   {%- else -%}
     {%- if lang == "es" -%}
       {%- set meta_desc = "Federico Carrone. Construyo y escribo en la intersección entre tecnología y cultura: infraestructura de Ethereum, criptografía, lenguajes de programación y 421, una revista sobre cultura y tecnología." -%}
@@ -94,7 +102,7 @@
       {%- set meta_desc = "Federico Carrone. Building and writing at the intersection of technology and culture: Ethereum infrastructure, cryptography, programming languages, and 421, a magazine about culture and technology." -%}
     {%- endif -%}
   {%- endif %}
-  <meta name="robots" content="{{ meta_robots }}" />
+  <meta name="robots" content="{% block robots %}{{ meta_robots }}{% endblock robots %}" />
   <meta name="description" content="{{ meta_desc }}" />
   <meta property="og:title" content="{%- block long_title -%}federicocarrone.com{%- endblock long_title -%}" />
   <meta property="og:description" content="{{ meta_desc }}" />
@@ -168,6 +176,16 @@
   <link rel="alternate" hreflang="x-default" href="{{ t.permalink | safe }}" />
   {%- endif %}
   {%- endfor %}
+  {%- endif %}
+  {#- Topic pages (and the topic index) have no Zola translations, but share
+      slugs across languages; announce the pair to search engines too. -#}
+  {%- if topic_pair %}
+  {%- set here = config.base_url ~ current_path %}
+  {%- set there = config.base_url ~ alt_url %}
+  {%- if lang == "es" %}{% set en_url = there %}{% set es_url = here %}{% else %}{% set en_url = here %}{% set es_url = there %}{% endif %}
+  <link rel="alternate" hreflang="en" href="{{ en_url | safe }}" />
+  <link rel="alternate" hreflang="es" href="{{ es_url | safe }}" />
+  <link rel="alternate" hreflang="x-default" href="{{ en_url | safe }}" />
   {%- endif %}
   {%- if page.extra.canonical_url %}
   <link rel="canonical" href="{{ page.extra.canonical_url | safe }}" />

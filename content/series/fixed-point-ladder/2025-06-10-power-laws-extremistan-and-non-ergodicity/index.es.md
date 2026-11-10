@@ -9,6 +9,7 @@ insert_anchor_links = "left"
 keywords = ["power laws", "fat tails", "Extremistan", "non-ergodicity", "Kelly", "central limit theorem"]
 
 [extra]
+meta_description = "La invariancia de escala da leyes de potencia, las leyes de potencia llevan la importancia a los extremos y los extremos rompen los promedios en el tiempo."
 source_hash = "93f0b363f88fec10"
 author = "Federico Carrone"
 pinned = false

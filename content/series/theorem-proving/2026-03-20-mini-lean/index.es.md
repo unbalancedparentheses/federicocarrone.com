@@ -8,6 +8,7 @@ description = "Guillermo Angeris arma un demostrador de teoremas que funciona en
 keywords=["theorem proving", "julia", "lean", "curry-howard", "type systems", "formal verification"]
 
 [extra]
+meta_description = "Guillermo Angeris arma un demostrador de teoremas en 61 líneas de Julia, con un kernel de confianza chiquito y seis axiomas. El compilador hace el resto."
 source_hash = "e4a95a6aa9bf456a"
 author = "Federico Carrone"
 pinned = false

@@ -7,6 +7,7 @@ description = "We tested Spitznagel's tail hedging strategy and AQR's critique w
 [taxonomies]
 keywords=["options", "tail hedging", "Spitznagel", "AQR", "volatility", "SPY", "backtesting"]
 [extra]
+seo_title = "The Tail Hedge Debate: Why Spitznagel Is Right"
 meta_description = "Does tail hedging work? 17 years of SPY options: Spitznagel's puts win in every window with a 25% crash and lag otherwise. AQR tested another trade."
 ideas_remove = ["meaning"]
 author = "Federico Carrone"

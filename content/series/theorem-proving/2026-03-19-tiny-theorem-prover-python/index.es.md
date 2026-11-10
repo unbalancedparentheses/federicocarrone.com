@@ -8,6 +8,7 @@ description = "Un pequeño demostrador de teoremas es apenas un lenguaje de tér
 keywords=["theorem proving", "python", "type theory", "formal verification", "logic", "curry-howard"]
 
 [extra]
+meta_description = "Un demostrador de teoremas chico es un lenguaje de términos, un checker y un kernel de confianza. Armamos uno en Python puro para ver la arquitectura."
 source_hash = "95110237fdeff626"
 author = "Federico Carrone"
 pinned = false

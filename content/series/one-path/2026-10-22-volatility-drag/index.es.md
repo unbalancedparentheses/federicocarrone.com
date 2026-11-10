@@ -7,6 +7,7 @@ description = "El arrastre de la volatilidad es la brecha entre el retorno prome
 [taxonomies]
 keywords = ["volatility", "Jensen's inequality", "Kelly criterion", "ergodicity", "logarithms"]
 [extra]
+seo_title = "Arrastre de volatilidad: por qué el promedio exagera tu riqueza"
 source_hash = "5a303d6eb6fcf88b"
 machine_translated = true
 meta_description = "El arrastre de la volatilidad explicado: por qué un año de +50% y −50% pierde plata, por qué el crecimiento es más o menos μ − σ²/2 y qué hacer."

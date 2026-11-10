@@ -8,6 +8,7 @@ insert_anchor_links = "left"
 [taxonomies]
 keywords = ["biology", "criticality", "homeostasis", "Waddington", "Kauffman", "DNA", "self-reproduction", "attractors"]
 [extra]
+meta_description = "Living systems are robust attractors and self-reproducing machines, whose encoded description takes part in their own continuation."
 author = "Federico Carrone"
 pinned = false
 math = true

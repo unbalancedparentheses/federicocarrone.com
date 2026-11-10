@@ -7,6 +7,7 @@ description = "A process is ergodic when the average over time equals the averag
 [taxonomies]
 keywords = ["ergodicity", "ergodicity economics", "Kelly criterion", "fat tails"]
 [extra]
+seo_title = "Ergodicity, Explained: The Average Is Not Your Outcome"
 meta_description = "Ergodicity explained with one coin: the average player gets rich while almost every player goes broke. Time averages, ensemble averages, and what to do."
 author = "Federico Carrone"
 pinned = false

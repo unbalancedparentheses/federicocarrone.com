@@ -8,6 +8,7 @@ insert_anchor_links = "left"
 [taxonomies]
 keywords = ["markets", "reflexivity", "criticality", "power laws", "ergodicity", "Soros", "Mantegna", "Stanley", "Kelly"]
 [extra]
+meta_description = "Beliefs about prices help set prices. That makes market reflexivity a fixed-point problem, with fat tails, non-ergodicity and hysteresis."
 author = "Federico Carrone"
 pinned = false
 math = true

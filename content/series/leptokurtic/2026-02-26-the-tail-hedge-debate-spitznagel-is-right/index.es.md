@@ -8,6 +8,7 @@ description = "Pusimos a prueba la estrategia de cobertura de colas de Spitznage
 keywords=["options", "tail hedging", "Spitznagel", "AQR", "volatility", "SPY", "backtesting"]
 
 [extra]
+seo_title = "El debate sobre la cobertura de colas: Spitznagel tiene razón"
 meta_description = "¿Funciona la cobertura de colas? 17 años de opciones de SPY: los puts de Spitznagel pagan en toda ventana con una caída del 25% y restan en el resto."
 source_hash = "d17f0ee4c1906bc2"
 author = "Federico Carrone"

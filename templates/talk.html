@@ -1,11 +1,13 @@
 {% extends "base.html" %}
 
 {% block title -%}
-  {{ page.title }} — federicocarrone.com
+  {%- set doc_title = page.extra.seo_title | default(value=page.title) -%}
+  {#- Search results cut titles near 60 characters; long ones drop the suffix. -#}
+  {%- if doc_title | length > 45 %}{{ doc_title }}{% else %}{{ doc_title }} | Federico Carrone{% endif -%}
 {%- endblock title %}
 
 {% block long_title -%}
-  {{ page.title }} — federicocarrone.com
+  {{ page.title }} | Federico Carrone
 {%- endblock long_title %}
 
 {% block body_class %} has-hero{% endblock body_class %}

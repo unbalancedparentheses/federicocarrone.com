@@ -8,6 +8,7 @@ insert_anchor_links = "left"
 [taxonomies]
 keywords = ["number theory", "KAM", "Diophantine approximation", "continued fractions", "resonance", "invariant tori"]
 [extra]
+meta_description = "Once a rule repeats in time, integers appear. Recurrence, resonance, continued fractions and KAM theory decide which motions stay stable."
 author = "Federico Carrone"
 pinned = false
 math = true

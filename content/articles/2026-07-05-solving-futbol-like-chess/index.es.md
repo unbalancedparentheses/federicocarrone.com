@@ -7,6 +7,7 @@ description = "El fútbol europeo optimizó lo medible y convergió en un monocu
 keywords=["futbol", "optimization", "goodhart", "variance", "tactics", "systems"]
 
 [extra]
+meta_description = "El fútbol europeo optimizó lo medible y terminó en un monocultivo. Sobre la varianza, el uno contra uno, los bloques bajos y optimizar indicadores."
 source_hash = "9dec386d5fd99ecc"
 header_image = "/images/photos/muybridge-horse-in-motion.webp"
 header_image_caption = "<em>The Horse in Motion</em>, Eadweard Muybridge, 1878. Dominio público, vía Wikimedia Commons."

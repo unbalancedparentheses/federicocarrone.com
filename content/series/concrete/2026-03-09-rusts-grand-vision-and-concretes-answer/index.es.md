@@ -8,6 +8,8 @@ description = "Wuyts tiene razón sobre los efectos y el ownership. Los escépti
 keywords=["programming-languages", "formal-verification", "rust", "type systems", "lean"]
 
 [extra]
+seo_title = "El debate de efectos en Rust y el caso de Concrete"
+meta_description = "Wuyts acierta sobre efectos y ownership, y los escépticos sobre la complejidad. Concrete acepta las dos cosas y rechaza los tipos refinados."
 source_hash = "0837dbb74993661d"
 author = "Federico Carrone"
 pinned = false

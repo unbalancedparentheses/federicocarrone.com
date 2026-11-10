@@ -6,6 +6,7 @@ description = "Ethereum is emerging as a neutral financial backend, lowering the
 [taxonomies]
 keywords=["ethereum", "economy", "crypto"] 
 [extra]
+meta_description = "Ethereum is becoming a neutral financial backend, cutting the cost of global financial services by encoding ownership and obligations in shared code."
 authors = ["Federico Carrone", "Roberto Catalan"]
 pinned = false
 header_image = "/images/photos/yap-rai-stones.webp"

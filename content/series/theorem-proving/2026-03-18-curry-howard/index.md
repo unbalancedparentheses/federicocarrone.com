@@ -7,6 +7,7 @@ description = "The Curry-Howard correspondence says that types and logical propo
 [taxonomies]
 keywords=["curry-howard", "type theory", "theorem proving", "logic", "formal verification"]
 [extra]
+meta_description = "The Curry-Howard correspondence says types and logical propositions are the same thing, and seeing why changes how you think about programming and math."
 author = "Federico Carrone"
 pinned = false
 header_image = "/images/photos/rosetta-stone.webp"

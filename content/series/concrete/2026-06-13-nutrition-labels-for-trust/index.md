@@ -7,6 +7,7 @@ description = "Vitalik Buterin wants trust nutrition labels for software. Concre
 [taxonomies]
 keywords=["concrete", "formal-verification", "trust", "capabilities", "trusted-computing-base", "agents", "programming-languages"]
 [extra]
+meta_description = "Vitalik Buterin wants trust nutrition labels for software. Concrete shows what the machine-checked half looks like when the compiler writes it."
 author = "Federico Carrone"
 pinned = false
 header_image = "/images/photos/seattle-scale-inspector.webp"

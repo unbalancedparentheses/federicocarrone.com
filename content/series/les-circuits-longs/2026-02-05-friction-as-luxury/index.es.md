@@ -7,6 +7,7 @@ description = "La escasez que más importa en un mundo post AGI no va a ser el c
 keywords = ["ai", "philosophy", "culture"]
 
 [extra]
+seo_title = "La fricción como lujo: lo que perdemos con la IA"
 source_hash = "6f70eaf1abe07df7"
 author = "Federico Carrone"
 pinned = false

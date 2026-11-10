@@ -7,6 +7,7 @@ description = "Cripto encontró product-market fit donde la confianza es más d�
 keywords=["crypto", "ethereum", "coordination", "culture"]
 
 [extra]
+meta_description = "Cripto encontró product-market fit donde la confianza es más débil: economías con inflación o censura y comunidades online que piden mercados programables."
 source_hash = "d00bf678332ce847"
 author = "Federico Carrone"
 pinned = false

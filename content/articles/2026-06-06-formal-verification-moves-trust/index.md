@@ -6,6 +6,7 @@ description = "Formal verification doesn't eliminate risk. It relocates it into 
 [taxonomies]
 keywords = ["formal verification", "lean", "ethereum", "programming languages"]
 [extra]
+meta_description = "Formal verification doesn't eliminate risk, it moves it into the spec, the model and the trusted base. Five Lean 4 proofs that compile and still hide bugs."
 header_image = "/images/photos/difference-engine.webp"
 header_image_caption = "Babbage’s Difference Engine No. 2, a working build of the design he drew between 1847 and 1849. Photo: Jitze Couperus, CC BY 2.0, via Wikimedia Commons."
 header_image_note = "The engine computes exactly what its design says, to the last digit. Whether the design asks the right question is something the machine cannot tell you."

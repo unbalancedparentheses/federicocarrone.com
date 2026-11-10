@@ -7,6 +7,7 @@ description = "Un proceso es ergódico cuando el promedio en el tiempo es igual 
 [taxonomies]
 keywords = ["ergodicity", "ergodicity economics", "Kelly criterion", "fat tails"]
 [extra]
+seo_title = "La ergodicidad, explicada: el promedio no es tu resultado"
 source_hash = "317880342f7e63f3"
 machine_translated = true
 meta_description = "La ergodicidad explicada con una moneda: el jugador promedio se hace rico y casi todos se funden. Promedios temporales, de ensamble y qué hacer."

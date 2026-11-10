@@ -6,6 +6,7 @@ description = "Logarithms, Kelly, ergodicity, and tail risk meet at the same geo
 [taxonomies]
 keywords=["Jensen's inequality", "Kelly criterion", "ergodicity economics", "tail hedging", "logarithms", "Spitznagel", "Taleb", "Peters"]
 [extra]
+meta_description = "Kelly, ergodicity and tail risk share one geometry. Wealth compounds multiplicatively, the logarithm is concave, and Jensen's inequality prices the swings."
 author = "Federico Carrone"
 pinned = false
 math = true

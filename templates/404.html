@@ -1,6 +1,8 @@
 {% extends "base.html" %}
 
-{% block title %}{% if lang == "es" %}Página no encontrada{% else %}Page Not Found{% endif %} - federicocarrone.com{% endblock title %}
+{% block robots %}noindex, follow{% endblock robots %}
+
+{% block title %}{% if lang == "es" %}Página no encontrada{% else %}Page Not Found{% endif %} | Federico Carrone{% endblock title %}
 {% block long_title %}{% if lang == "es" %}Página no encontrada{% else %}Page Not Found{% endif %}{% endblock long_title %}
 
 {% block body %}

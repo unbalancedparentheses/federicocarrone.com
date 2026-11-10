@@ -7,6 +7,7 @@ description = "Internet abarató el movimiento de la información, pero dejó la
 keywords=["ethereum", "economy", "crypto"] 
 
 [extra]
+meta_description = "Internet abarató mover información, pero dejó la propiedad en manos de plataformas y jurisdicciones. Ethereum es un intento de construir esa capa."
 source_hash = "1bb665d2ad9cecbc"
 authors = ["Federico Carrone", "Roberto Catalan"]
 pinned = true
