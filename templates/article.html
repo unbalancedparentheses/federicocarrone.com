@@ -68,6 +68,8 @@
         {{ page.content | safe }}
 
         <div class="end-matter">
+          {{ article::cite(page = page, series_title = "", lang = lang) }}
+
           {%- if lang == "es" %}
           <p class="ai-colophon">Escrito con un LLM, como todo lo de este sitio. Las ideas y los errores son míos. <a href="/about/#how-i-write">Cómo escribo</a> (en inglés).</p>
           {%- else %}
@@ -86,7 +88,6 @@
 
           {{ article::ideas_in(page = page, lang = lang) }}
 
-          {{ article::cite(page = page, series_title = "", lang = lang) }}
 
           {% set share_url = page.permalink | urlencode_strict %}
           {% set share_text = page.title | urlencode_strict %}

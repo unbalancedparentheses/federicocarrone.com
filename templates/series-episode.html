@@ -95,6 +95,8 @@
 
           <p class="series-backlink">{% if lang == "es" %}De la serie{% else %}From the series{% endif %} <a href="{{ series.path | safe }}">{{ series.title }}</a>.</p>
 
+          {{ article::cite(page = page, series_title = series.title, lang = lang) }}
+
           {%- if lang == "es" %}
           <p class="ai-colophon">Escrito con un LLM, como todo lo de este sitio. Las ideas y los errores son míos. <a href="/es/about/#how-i-write">Cómo escribo</a>.</p>
           {%- else %}
@@ -113,7 +115,6 @@
 
           {{ article::ideas_in(page = page, lang = lang) }}
 
-          {{ article::cite(page = page, series_title = series.title, lang = lang) }}
 
           {% set share_url = page.permalink | urlencode_strict %}
           {% set share_text = page.title | urlencode_strict %}

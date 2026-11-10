@@ -5567,7 +5567,9 @@ html:root .reading.paper {
     h3 { font-size: 1.25rem; margin-block: 2em 1rem; text-transform: none; }
     h4 { font-size: 1.125rem; }
 
-    a[href] {
+    /* Running-text links only: classed links (card titles, buttons, tags)
+       keep their own look. */
+    a[href]:not([class]) {
       color: #656565;
       text-decoration: underline dotted;
       text-decoration-thickness: 1px;
@@ -5665,7 +5667,7 @@ html:root .reading.paper .prose ul:not([class]) {
 
 /* "Cite this" at the end of essays and episodes. */
 .cite {
-  margin-block: 2.5rem 0;
+  margin-block: 0;
 
   .cite-label { margin: 0 0 0.6rem; }
 
@@ -5722,4 +5724,54 @@ html:root .reading.paper .prose .cite pre {
 
 .reading :is(.sandpile-bar, .ising-bar, .hawkes-bar, .tail-estimator-bar) {
   justify-content: center;
+}
+
+/* The homepage hero fills the first screen, so "Start here" begins below
+   the fold instead of showing its titles cut in half at the bottom edge. */
+.home-hero {
+  min-height: max(34rem, 100svh);
+}
+
+/* Series overview: the Problem / Approach blocks keep their small uppercase
+   labels, and card titles read as titles, not grey links. */
+html:root .reading.paper .prose {
+  .series-intro-section {
+    background: #f9f9f9;
+    border-left-color: #ece9e4;
+
+    h3 {
+      margin: 0 0 0.5rem;
+      font-family: var(--font-ui);
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #656565;
+    }
+  }
+
+  .article-poster > a {
+    color: var(--color-dark);
+    text-decoration: none;
+
+    &:hover { text-decoration: underline; text-underline-offset: 3px; }
+  }
+}
+
+/* Explore learning paths: inside the page margins, links in ink like the
+   rest of the site. */
+.learning-paths {
+  margin-inline: var(--gutter);
+}
+
+.learning-path {
+  ol a, .path-continue {
+    color: var(--color-dark);
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+    text-decoration-color: var(--color-ornament);
+
+    &:hover { text-decoration-color: currentColor; }
+  }
 }
