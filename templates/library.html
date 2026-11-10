@@ -59,6 +59,10 @@
 {% endmacro shelf %}
 
 {% block body %}
+{#- The music page only renders its in-page backlog when it has albums, so the
+    button is offered only then; otherwise it would point at a missing anchor. -#}
+{%- set music_backlog_data = load_data(path = "data/music-backlog.toml") -%}
+{%- if music_backlog_data.sections %}{% set music_backlog = "/music/#backlog" %}{% set music_backlog_es = "/es/music/#backlog" %}{% else %}{% set music_backlog = "" %}{% set music_backlog_es = "" %}{% endif %}
 <section class="library full-width content-grid">
   {%- if lang == "es" %}
   <header class="listing-head">
@@ -71,7 +75,7 @@
   {{ self::shelf(href = "/es/tv-series/", heading = "Series", blurb = "recomendaciones", data = "data/tv-series.toml", square = false, backlog = "/es/tv-series/backlog/", backlog_label = "Para ver", lang = lang) }}
   {{ self::shelf(href = "/es/games/", heading = "Juegos", blurb = "recomendaciones, ordenadas por puntaje", data = "data/games.toml", square = false, backlog = "/es/games/backlog/", backlog_label = "Para jugar", lang = lang) }}
   {{ self::shelf(href = "/es/reading/", heading = "Lecturas", blurb = "libros por tema", data = "data/reading.toml", square = false, backlog = "/es/reading/backlog/", backlog_label = "Para leer", lang = lang) }}
-  {{ self::shelf(href = "/es/music/", heading = "Música", blurb = "discos por género", data = "data/music.toml", square = true, backlog = "/es/music/#backlog", backlog_label = "Para escuchar", lang = lang) }}
+  {{ self::shelf(href = "/es/music/", heading = "Música", blurb = "discos por género", data = "data/music.toml", square = true, backlog = music_backlog_es, backlog_label = "Para escuchar", lang = lang) }}
 
   <div class="shelf-links">
     <a href="/es/listening/"><strong>YouTube y podcasts</strong><span>Charlas y podcasts a los que siempre vuelvo, por año.</span></a>
@@ -89,7 +93,7 @@
   {{ self::shelf(href = "/tv-series/", heading = "Series", blurb = "picks", data = "data/tv-series.toml", square = false, backlog = "/tv-series/backlog/", backlog_label = "Want to Watch") }}
   {{ self::shelf(href = "/games/", heading = "Games", blurb = "picks, sorted by rating", data = "data/games.toml", square = false, backlog = "/games/backlog/", backlog_label = "Want to Play") }}
   {{ self::shelf(href = "/reading/", heading = "Reading", blurb = "books by theme", data = "data/reading.toml", square = false, backlog = "/reading/backlog/", backlog_label = "Want to Read") }}
-  {{ self::shelf(href = "/music/", heading = "Music", blurb = "albums by genre", data = "data/music.toml", square = true, backlog = "/music/#backlog", backlog_label = "Want to Listen") }}
+  {{ self::shelf(href = "/music/", heading = "Music", blurb = "albums by genre", data = "data/music.toml", square = true, backlog = music_backlog, backlog_label = "Want to Listen") }}
 
   <div class="shelf-links">
     <a href="/listening/"><strong>YouTube &amp; Podcasts</strong><span>Talks and podcasts I keep returning to, by year.</span></a>
