@@ -1,4 +1,4 @@
-.PHONY: check-translations stamp-translations all build build-css watch check test test-scripts test-site machine-readable check-python check-js check-site check-generated check-links check-ai generate-explore-map generate-ideas add-video fetch-posters fetch-backlog-posters fetch-backlog-logos optimize-images lighthouse figures
+.PHONY: uba uba-todo check-translations stamp-translations all build build-css watch check test test-scripts test-site machine-readable check-python check-js check-site check-generated check-links check-ai generate-explore-map generate-ideas add-video fetch-posters fetch-backlog-posters fetch-backlog-logos optimize-images lighthouse figures
 
 NIX_RUN = nix develop --extra-experimental-features 'nix-command flakes' --command
 
@@ -37,7 +37,15 @@ generate-ideas:
 	$(NIX_RUN) python3 scripts/generate_ideas.py
 
 check-python:
-	$(NIX_RUN) python3 -m py_compile scripts/*.py
+	$(NIX_RUN) python3 -m py_compile scripts/*.py uba/scripts/*.py
+
+UBA_RUN = nix shell --extra-experimental-features 'nix-command flakes' nixpkgs\#pandoc nixpkgs\#typst nixpkgs\#python3 --command
+
+uba:
+	$(UBA_RUN) python3 uba/scripts/run.py
+
+uba-todo:
+	$(UBA_RUN) python3 uba/scripts/run.py --todo
 
 check-js:
 	$(NIX_RUN) sh -c 'for f in static/js/*.js; do node --check "$$f"; done'

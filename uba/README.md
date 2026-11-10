@@ -1,0 +1,30 @@
+# /uba/
+
+Source for [federicocarrone.com/uba/](https://federicocarrone.com/uba/), the proposal for the Licenciatura en Sistemas Complejos at the UBA.
+
+The page is a single file, `static/uba/index.html`, that embeds three HTML documents (the landing page in Spanish and English, and the plan page with the full plan de estudios in both languages) plus `static/uba/plan.pdf`. Both are generated from this folder. Do not edit them by hand.
+
+```
+make uba        # rebuild static/uba/index.html and static/uba/plan.pdf
+make uba-todo   # list Spanish text that has no English yet (writes uba/todo-refs.md)
+```
+
+## Contents
+
+- `source/plan-de-estudios.docx`: the official plan de estudios. It is the source of truth for the plan text, subjects, hours, prerequisites and contents.
+- `source/translations-en.json`: English for every Spanish passage of the plan that the original English page did not already cover, in the order `parse.py` lists them.
+- `base/`: the landing and plan pages as they were before the November 2026 plan, used as templates for markup, styles and interface text, and as the source of the English that still applies.
+- `scripts/`: the pipeline, run in order by `scripts/run.py`:
+  - `parse.py` reads the docx into sections, courses, prerequisites and contents.
+  - `build.py` renders the plan page (sections, tables, course map) and the landing catalogue in both languages.
+  - `landing_1` to `landing_5` apply the landing-page copy, each a list of checked replacements.
+  - `pdf.py` writes a Typst file for `plan.pdf`, set in Charter, which ships with macOS.
+
+## Updating the plan
+
+1. Replace `source/plan-de-estudios.docx` with the new version and run `make uba`.
+2. If it stops on a missing translation, run `make uba-todo`, translate each new passage in `uba/todo-refs.md` (it shows the closest old English for reference), add them to `translations-en.json` in that order, and run `make uba` again.
+3. If a landing-page replacement no longer matches, the page text it targets changed; update the pair in the relevant `landing_*.py`.
+4. Check the result with `make build` and a browser, then commit `uba/` and `static/uba/` together.
+
+Rules for the copy are the site's: Rioplatense Spanish with voseo, no em dashes, and nothing the plan does not support.
