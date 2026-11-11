@@ -10,8 +10,7 @@
   `licenciatura_catalog()` and `licenciatura_map()` shortcodes.
 
   [extra] keys: meta_description, seo_title, header_image (+ caption, note,
-  alt), pdf, announcement_url, event + event_link + event_until
-  (a dated notice shown until event_until, at build time), facts ("label|value"), toc ("anchor|Label",
+  alt), pdf, announcement_url, facts ("label|value"), toc ("anchor|Label",
   one per h2 in the body), and optionally eyebrow.
 #}
 
@@ -51,10 +50,6 @@
       {%- set_global original_url = "" -%}
       {%- for t in section.translations %}{% if t.lang == "en" %}{% set_global original_url = t.permalink %}{% endif %}{% endfor %}
       <p class="mt-notice">Traducción automática del original en inglés, todavía sin revisar.{% if original_url %} <a href="{{ original_url | safe }}" hreflang="en" lang="en">Leer el original</a>.{% endif %}</p>
-      {%- endif %}
-
-      {%- if section.extra.event and now(utc = true) | date(format = "%Y%m%d") | int <= section.extra.event_until | replace(from = "-", to = "") | int %}
-      <p class="lic-event">{{ section.extra.event }}{% if section.extra.announcement_url %} <a href="{{ section.extra.announcement_url | safe }}">{{ section.extra.event_link }}</a>.{% endif %}</p>
       {%- endif %}
 
       <aside class="lic-overview" aria-label="{% if es %}La carrera en breve{% else %}The degree at a glance{% endif %}">

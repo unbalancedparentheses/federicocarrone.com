@@ -14,9 +14,6 @@ header_image_alt = "A woman seated at the console of a 1960s computer, with dial
 header_image_uncropped = true
 announcement_url = "https://economicas.uba.ar/lanzamiento-de-la-licenciatura-en-sistemas-complejos/"
 pdf = "/licenciatura-sistemas-complejos/plan.pdf"
-event = "Public presentation: Wednesday, November 11, at 7 p.m., in the second-floor auditorium of the Faculty of Economic Sciences."
-event_link = "Register on the announcement page (in Spanish)"
-event_until = "2026-11-11"
 facts = [
   "Duration|4 years · 8 terms",
   "Teaching mode|In person",

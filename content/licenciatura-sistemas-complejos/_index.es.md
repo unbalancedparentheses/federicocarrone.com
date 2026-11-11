@@ -16,9 +16,6 @@ header_image_alt = "Una mujer sentada frente a la consola de una computadora de 
 header_image_uncropped = true
 announcement_url = "https://economicas.uba.ar/lanzamiento-de-la-licenciatura-en-sistemas-complejos/"
 pdf = "/licenciatura-sistemas-complejos/plan.pdf"
-event = "Presentación pública: miércoles 11 de noviembre a las 19 h, en el salón de actos del segundo piso de la Facultad de Ciencias Económicas."
-event_link = "Inscribite en el anuncio"
-event_until = "2026-11-11"
 facts = [
   "Duración|4 años · 8 cuatrimestres",
   "Modalidad|Presencial",
