@@ -19,7 +19,7 @@ facts = [
   "Teaching mode|In person",
   "Contact hours|2,272 hours",
   "Practical learning|8 integrative workshops",
-  "Status|Launched November 2026",
+  "Status|To be voted on by the Superior Council",
 ]
 toc = [
   "que-estudia|What a complex system is",

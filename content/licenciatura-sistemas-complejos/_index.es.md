@@ -21,7 +21,7 @@ facts = [
   "Modalidad|Presencial",
   "Carga horaria|2.272 horas reloj",
   "Formación práctica|8 talleres integradores",
-  "Estado|Lanzada en noviembre de 2026",
+  "Estado|Por votarse en el Consejo Superior",
 ]
 toc = [
   "que-estudia|Qué es un sistema complejo",
