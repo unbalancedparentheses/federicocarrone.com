@@ -6,7 +6,7 @@ aliases = ["/uba/", "/lsc/"]
 sort_by = "weight"
 
 [extra]
-source_hash = "c8075aa6816158e4"
+source_hash = "977c2a050587d564"
 seo_title = "Licenciatura en Sistemas Complejos (UBA)"
 meta_description = "Una carrera de grado de la UBA que une matemática, ciencias y computación con economía, derecho, instituciones y ética. Plan, materias y preguntas."
 header_image = "/images/photos/clementina-berdichevsky.webp"
@@ -40,7 +40,7 @@ toc = [
 
 Estudia sistemas donde muchas partes se afectan entre sí, como redes eléctricas, mercados, hospitales, ciudades o sistemas de inteligencia artificial, y une matemática, ciencias y computación con economía, derecho, instituciones y ética.
 
-Diseñé esta carrera para la Universidad de Buenos Aires, junto con docentes e investigadores de distintas áreas de la UBA y con empresarios y especialistas en educación, y soy su director. Decidimos crearla en la Facultad de Ciencias Económicas, y estamos charlando con la Facultad de Ingeniería para que también sea parte. Ahora el plan de estudios se está por votar en el Consejo Superior de la UBA. Esta es mi página sobre la carrera; la referencia oficial es el [anuncio de la Facultad de Ciencias Económicas](https://economicas.uba.ar/lanzamiento-de-la-licenciatura-en-sistemas-complejos/).
+Diseñé esta carrera para la Universidad de Buenos Aires, junto con docentes e investigadores de distintas áreas de la UBA y con empresarios y especialistas en educación. Decidimos crearla en la Facultad de Ciencias Económicas, y estamos charlando con la Facultad de Ingeniería para que también sea parte. Ahora el plan de estudios se está por votar en el Consejo Superior de la UBA, y si se aprueba voy a ser su director. Esta es mi página sobre la carrera; la referencia oficial es el [anuncio de la Facultad de Ciencias Económicas](https://economicas.uba.ar/lanzamiento-de-la-licenciatura-en-sistemas-complejos/).
 
 
 ## Qué es un sistema complejo {#que-estudia}

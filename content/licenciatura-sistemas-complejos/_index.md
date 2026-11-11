@@ -38,7 +38,7 @@ toc = [
 
 It studies systems where many parts affect one another, such as power grids, markets, hospitals, cities or artificial intelligence systems, and joins mathematics, science and computing with economics, law, institutions and ethics.
 
-I designed this degree for the University of Buenos Aires, together with teachers and researchers from different parts of the UBA and with business leaders and education specialists, and I am its director. We decided to create it in the Faculty of Economic Sciences, and we are in talks with the Faculty of Engineering so that it becomes part of the degree too. The curriculum is now about to be voted on by the UBA's Superior Council. This is my page about the degree; the official reference is the [Faculty of Economic Sciences announcement](https://economicas.uba.ar/lanzamiento-de-la-licenciatura-en-sistemas-complejos/) (in Spanish).
+I designed this degree for the University of Buenos Aires, together with teachers and researchers from different parts of the UBA and with business leaders and education specialists. We decided to create it in the Faculty of Economic Sciences, and we are in talks with the Faculty of Engineering so that it becomes part of the degree too. The curriculum is now about to be voted on by the UBA's Superior Council, and if it is approved I will be its director. This is my page about the degree; the official reference is the [Faculty of Economic Sciences announcement](https://economicas.uba.ar/lanzamiento-de-la-licenciatura-en-sistemas-complejos/) (in Spanish).
 
 
 ## What a complex system is {#que-estudia}
