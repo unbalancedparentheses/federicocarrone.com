@@ -2,11 +2,11 @@
 title = "Licenciatura en Sistemas Complejos"
 description = "Una carrera para aprender a pensar y a decidir en un mundo donde implementar es cada vez más fácil."
 template = "licenciatura.html"
-aliases = ["/uba/"]
+aliases = ["/uba/", "/lsc/"]
 sort_by = "weight"
 
 [extra]
-source_hash = "9ee12fd1c986d863"
+source_hash = "81ce56a1b7067c6b"
 seo_title = "Licenciatura en Sistemas Complejos (UBA)"
 meta_description = "Una carrera de grado de la UBA que une matemática, ciencias y computación con economía, derecho, instituciones y ética. Plan, materias y preguntas."
 header_image = "/images/photos/clementina-berdichevsky.webp"
@@ -16,6 +16,9 @@ header_image_alt = "Una mujer sentada frente a la consola de una computadora de 
 header_image_uncropped = true
 announcement_url = "https://economicas.uba.ar/lanzamiento-de-la-licenciatura-en-sistemas-complejos/"
 pdf = "/licenciatura-sistemas-complejos/plan.pdf"
+event = "Presentación pública: miércoles 11 de noviembre a las 19 h, en el salón de actos del segundo piso de la Facultad de Ciencias Económicas."
+event_link = "Inscribite en el anuncio"
+event_until = "2026-11-11"
 facts = [
   "Duración|4 años · 8 cuatrimestres",
   "Modalidad|Presencial",
@@ -41,10 +44,6 @@ toc = [
 Estudia sistemas donde muchas partes se afectan entre sí, como redes eléctricas, mercados, hospitales, ciudades o sistemas de inteligencia artificial, y une matemática, ciencias y computación con economía, derecho, instituciones y ética.
 
 Es una carrera de la Facultad de Ciencias Económicas de la Universidad de Buenos Aires. La armamos con docentes e investigadores de distintas áreas de la UBA y con gente que construye empresas de tecnología. Soy el director de la carrera, y esta es mi página sobre ella. La referencia oficial es el [anuncio de la Facultad de Ciencias Económicas](https://economicas.uba.ar/lanzamiento-de-la-licenciatura-en-sistemas-complejos/).
-
-![Fachada de la Facultad de Ciencias Económicas de la UBA, un edificio blanco de columnas con un frontón esculpido, bajo un cielo azul](/images/photos/fce-avenida-cordoba.webp)
-
-*Facultad de Ciencias Económicas, Avenida Córdoba, Buenos Aires, 2012. Foto: OneEuropeanHeart, CC BY 3.0, vía Wikimedia Commons.*
 
 
 ## Qué es un sistema complejo {#que-estudia}
@@ -204,6 +203,10 @@ Esta carrera es para vos si querés combinar formación científica, desarrollo 
 La formación es exigente. Incluye un curso introductorio intensivo y trabajo individual y colaborativo. No hace falta llegar con todas las respuestas.
 
 Para entrar necesitás el secundario completo. Excepcionalmente, las personas mayores de 25 años que no lo tengan pueden ingresar aprobando las evaluaciones que fije la normativa. Para recibirte tenés que aprobar el curso introductorio, las 39 materias y talleres y el Proyecto Integrador Final, y acreditar un nivel avanzado de inglés.
+
+![Fachada de la Facultad de Ciencias Económicas de la UBA, un edificio blanco de columnas con un frontón esculpido, bajo un cielo azul](/images/photos/fce-avenida-cordoba.webp)
+
+*Facultad de Ciencias Económicas, Avenida Córdoba, Buenos Aires, 2012. Foto: OneEuropeanHeart, CC BY 3.0, vía Wikimedia Commons.*
 
 ## Preguntas frecuentes {#preguntas}
 

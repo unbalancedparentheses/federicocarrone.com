@@ -97,7 +97,7 @@ Translated pages carry `machine_translated = true` in `[extra]`, which shows a "
 
 ## Navbar Order
 
-Federico Carrone (brand, links home) — About — Articles — Series — Talks — Library — Explore — Search
+Federico Carrone (brand, links home) — About — Articles — Series — Talks — Library — Explore — Complex Systems (the degree) — Search
 
 Library groups: Anime & Animation, Movies, Series, Games, Music, YouTube & Podcasts, Reading, Sources, Quotes
 

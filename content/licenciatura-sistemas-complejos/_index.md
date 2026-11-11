@@ -14,6 +14,9 @@ header_image_alt = "A woman seated at the console of a 1960s computer, with dial
 header_image_uncropped = true
 announcement_url = "https://economicas.uba.ar/lanzamiento-de-la-licenciatura-en-sistemas-complejos/"
 pdf = "/licenciatura-sistemas-complejos/plan.pdf"
+event = "Public presentation: Wednesday, November 11, at 7 p.m., in the second-floor auditorium of the Faculty of Economic Sciences."
+event_link = "Register on the announcement page (in Spanish)"
+event_until = "2026-11-11"
 facts = [
   "Duration|4 years · 8 terms",
   "Teaching mode|In person",
@@ -39,10 +42,6 @@ toc = [
 It studies systems where many parts affect one another, such as power grids, markets, hospitals, cities or artificial intelligence systems, and joins mathematics, science and computing with economics, law, institutions and ethics.
 
 It is a degree of the Faculty of Economic Sciences of the University of Buenos Aires. We put it together with teachers and researchers from different parts of the UBA and with people who build technology companies. I am the degree's director, and this is my page about it. The official reference is the [Faculty of Economic Sciences announcement](https://economicas.uba.ar/lanzamiento-de-la-licenciatura-en-sistemas-complejos/) (in Spanish).
-
-![Facade of the UBA Faculty of Economic Sciences, a white columned building with a sculpted pediment, under a blue sky](/images/photos/fce-avenida-cordoba.webp)
-
-*Faculty of Economic Sciences, Avenida Córdoba, Buenos Aires, 2012. Photo: OneEuropeanHeart, CC BY 3.0, via Wikimedia Commons.*
 
 
 ## What a complex system is {#que-estudia}
@@ -202,6 +201,10 @@ This degree is for you if you want to combine scientific training, technological
 The program is demanding. It includes an intensive introductory course and both individual and collaborative work. You do not need to arrive with all the answers.
 
 To enter you need to have finished secondary school. Exceptionally, people over 25 who have not can enter by passing the assessments set by the regulations. To graduate you must pass the introductory course, the 39 courses and workshops and the Final Integrative Project, and demonstrate an advanced level of English.
+
+![Facade of the UBA Faculty of Economic Sciences, a white columned building with a sculpted pediment, under a blue sky](/images/photos/fce-avenida-cordoba.webp)
+
+*Faculty of Economic Sciences, Avenida Córdoba, Buenos Aires, 2012. Photo: OneEuropeanHeart, CC BY 3.0, via Wikimedia Commons.*
 
 ## FAQ {#preguntas}
 
