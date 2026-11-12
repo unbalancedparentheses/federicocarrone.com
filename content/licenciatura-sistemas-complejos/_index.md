@@ -22,10 +22,9 @@ facts = [
   "Status|To be voted on by the Superior Council",
 ]
 toc = [
-  "que-estudia|What a complex system is",
   "por-que-ahora|Why now",
-  "distingue|What sets it apart",
-  "ejemplo|A complex system in action",
+  "distingue|What the degree is like",
+  "ejemplo|A concrete example",
   "recorrido|Pathway",
   "materias|All courses",
   "como-se-aprende|How you learn",
@@ -36,55 +35,43 @@ toc = [
 ]
 +++
 
+Until recently, writing a program, building a financial model, summarizing the case law on a subject or analyzing a database took a specialist weeks. Today a language model produces a first version of each of those in minutes, and often a fairly good one.
+
+Think of a hospital that wants to cut waiting times in its emergency room. With artificial intelligence you can have, within a few days, a model of demand, a scheduling system, a cost analysis and a draft of the new rules. What AI does not settle is what the hospital is trying to achieve, that the scheduling system clashes with the doctors' shifts, that cutting costs pushes toward discharging patients too early, or who answers for it if it goes wrong. That falls to someone who understands enough of each specialty to integrate them and steer them toward the result that matters. That is what this degree is for.
+
 I designed this degree for the University of Buenos Aires, together with teachers and researchers from different parts of the UBA and with business leaders and education specialists. We decided to create it in the Faculty of Economic Sciences, and we are in talks with the Faculty of Engineering so that it becomes part of the degree too. The curriculum is now about to be voted on by the UBA's Superior Council, and if it is approved I will be its director. This is my page about the degree; the official reference is the [Faculty of Economic Sciences announcement](https://economicas.uba.ar/lanzamiento-de-la-licenciatura-en-sistemas-complejos/) (in Spanish).
-
-
-## What a complex system is {#que-estudia}
-
-A complex system is made of many parts that affect one another, so that what the whole does cannot be explained by looking at each part on its own. Think of a traffic jam. Nobody decides it, each driver reacts to the cars ahead, and one car braking on a highway ends up delaying thousands of people kilometers behind. The same happens with a power grid that fails in a cascade, with a bank run, or with an app that changes what millions of people read.
-
-These systems look very different, but they behave in similar ways. They form networks, adapt, amplify small changes and produce effects nobody planned. Physics, biology, computing and economics each studied those dynamics on their own. Here you learn them together, with the mathematics and computing they require, so you can later move from one field to another without starting over.
-
-The degree prepares you to work on them in three moves.
-
-- **Understand.** Model the system with mathematics, physics, biology, data and simulation, and know what each model leaves out.
-- **Decide.** Choose what to do with incomplete information, compare alternatives and anticipate how people and institutions respond.
-- **Build.** Design, test and operate technologies, products, organizations and institutions that work inside those systems.
-
-### More than the mathematics of complexity
-
-The study of networks, emergence and agent-based models, the tradition often associated with the Santa Fe Institute, has its own 64-hour course, Complex Systems, and builds on the physics, biology, dynamical systems and probability in the curriculum. It is one part. Of the 2,128 hours of coursework, 640 are in decision and game theory, economics, finance, law, institutions, history, geopolitics, negotiation, product design, culture and ethics, and another 480 are the eight workshops, where all of that is combined with technical work. That is where you learn how people decide, how rules are designed, how something real is built and operated, and who answers for the consequences.
-
-Nor is it computer science, economics or engineering with a few courses added. Each discipline contributes tools, and the degree's own work is to combine them on a concrete problem and carry it through to a decision and something that gets built.
-
-### Why it has this name
-
-Almost all of these systems have people, rules and incentives inside them. A traffic-light system that ignores how drivers react, or a financial regulation that ignores how banks respond, fails even when the mathematics is right. That is why the curriculum puts law, finance, game theory, negotiation and ethics next to differential equations and machine learning. The name refers to that shared subject, and it explains why such different disciplines belong in one curriculum.
-
-The name also draws on several traditions. Herbert Simon studied how complex systems are organized, how decisions are made within them and how human-made systems are designed. Rolando García, a former dean of Exact and Natural Sciences at the UBA, developed a way of researching them with teams from different disciplines. Edgar Morin asked how to connect what specialization separates without losing sight of the parts or the whole. The Santa Fe Institute advanced the study of complex adaptive systems and agent-based models. The degree brings these traditions together so that you can understand such a system, decide what to do in it and build something that works.
 
 ## Why now {#por-que-ahora}
 
-Language models write code, summarize papers and put together an analysis in minutes. A prototype or first analysis that used to take a team weeks can now be put together by one person in a few days. When implementation gets cheap, the hard part becomes choosing which problem is worth solving, defining the objective well, checking what the machine returns and taking responsibility for the consequences.
+When AI makes each specialist's work cheap, what is valuable moves one layer up: choosing which problem is worth solving, combining what different disciplines contribute and steering all of it toward a concrete effect in the world. We need people who can work with an engineer, an economist, a lawyer and a doctor, understand enough of each field to see where they clash, decide, and take responsibility for the consequences.
 
-Defining the objective is harder than it looks. A system that optimizes a metric will meet it even if, along the way, it destroys what the metric was meant to measure. A hospital that rewards shorter stays can end up discharging patients too early. With more powerful tools, that mistake happens faster and at a larger scale. That is why the degree teaches you to frame problems, measure what matters and anticipate effects nobody intended.
+Defining the objective is harder than it looks. A system that optimizes a metric will meet it even if, along the way, it destroys what the metric was meant to measure. That is the risk in the hospital at the start: reward shorter stays and patients get discharged too early. With more powerful tools, that mistake happens faster and at a larger scale. That is why the degree teaches you to frame problems, measure what matters and anticipate effects nobody intended.
 
 Artificial intelligence also makes systems more complex. More and more decisions are made by programs that interact with each other, such as algorithms that set prices, grant credit or choose what each person sees. In simulations, and in some real markets too, pricing algorithms have learned to sustain high prices without communicating with each other or being told to. Understanding that collective behavior and designing the rules that shape it is what this degree is about.
 
-And when implementation costs less, a small team can create a product, a company, an organization or a new institution. The workshops prepare you for that. The proposal is to work with artificial intelligence from the first year, verifying what it produces, and three courses, *Machine Learning and Model Engineering*, *Deep Learning and AI Systems* and *AI, Judgment and Responsibility*, study how these systems work and when it makes sense to delegate a decision to them.
+And when implementation costs less, a small team can create a product, a company, an organization or a new institution. The workshops prepare you for that.
 
-## What sets it apart {#distingue}
+That is why the degree is called Complex Systems. A power grid, a health system or a market has many parts that affect one another, with technology, people, rules and money mixed together, and no single specialty can solve it. The degree prepares you to work on that integration: understand the system, decide what to do and build something that works.
 
-The degree combines scientific foundations for understanding, tools for deciding and workshops for building and testing what you learn.
+## What the degree is like {#distingue}
 
-- **A demanding scientific foundation.** Mathematics, natural sciences and computing to work with models and evidence.
-- **Economics, institutions and humanities.** To understand incentives, coordination, history, values and consequences.
-- **Eight integrative workshops.** What you learn is applied in increasingly complex projects, from framing a problem to defending the result in public.
-- **AI and your own judgment.** Besides carrying out tasks, you learn to frame problems, verify results and defend decisions.
-- **Different ways to create.** Research, technology, companies and new institutions.
-- **Credit toward the CBC.** The proposal provides that passing the three introductory modules counts for six courses of the Ciclo Básico Común, the university's common first-year cycle. It works one way only, so having passed those CBC courses does not replace the introductory course.
+If you have never done a degree, a curriculum is hard to read. This is what you will actually do.
 
-## A complex system in action {#ejemplo}
+**You start with an intensive introductory course.** Three 48-hour modules before the first term: Mathematical Modeling, Scientific and Computational Thinking, and Economics, Institutions and Government. From the start you see the three perspectives the degree combines. Passing them is required to continue, and the proposal provides that they also count for six courses of the Ciclo Básico Común, the university's common first-year cycle (not the other way around: having passed those CBC courses does not replace the introductory course).
+
+**Then come four years, eight terms.** Each term you take three or four courses and one workshop. Courses are classes like in any degree, where you learn a discipline with its concepts and methods. Some last the whole term and others half of it.
+
+**The foundation is mathematics, science and programming.** The first two years include linear algebra, calculus, probability, differential equations, physics, biology and programming. It is demanding, and it is what later lets you understand a model instead of trusting it blindly.
+
+**Alongside, economics, law and institutions.** History, decision theory, political economy, law, product design, game theory, negotiation, finance, geopolitics, culture and ethics take up almost a third of the coursework. They help you understand how people and organizations decide, and why a good technical solution can fail.
+
+**The workshops are the core.** There is one per term, eight in all. In each one you spend the whole term on a problem and use what you are learning in your courses to tackle it: you frame it, build something, test it, see where it fails and defend it. They start simple and grow, and the last three are your final project.
+
+**You work with AI from the first year.** You use it as a tool, keep a record of how you used it and verify what it produces. Three courses study how these systems work and when it makes sense to delegate a decision to them.
+
+**You finish with a project of your own.** It can be research, a technological system or a new company or organization, and you defend it in public before a panel.
+
+## A concrete example {#ejemplo}
 
 A possible project, to show how the disciplines come together. It is not work done by students.
 
@@ -217,7 +204,7 @@ The teaching combines moments where you show your own understanding with AI-assi
 
 ### Why is it called Complex Systems?
 
-Because it studies systems made of many parts that affect one another, such as a power grid, a market or a city, where what happens to the whole cannot be explained by looking at each part. These systems behave in similar ways, and the degree teaches you to understand them, decide within them and build what works. I explain it in detail in [What a complex system is](#que-estudia), and the full rationale is in the curriculum.
+Because the problems it works on, such as a power grid, a health system, a market or a city, have many parts that affect one another, and what happens to the whole cannot be explained by looking at each part. Almost all of them have people, rules and incentives inside, which is why the curriculum puts law, finance, game theory and ethics next to differential equations and machine learning. It is not only the mathematics of complexity often associated with the Santa Fe Institute: that is one 64-hour course, Complex Systems, in a curriculum of 2,128 hours. The name also draws on Herbert Simon, who studied how decisions are made and systems are designed within such systems, on Rolando García, a former dean of Exact and Natural Sciences at the UBA who proposed researching them with teams from different disciplines, and on Edgar Morin, who asked how to connect what specialization separates. The full rationale is in the curriculum.
 
 ### What work will it prepare me for?
 

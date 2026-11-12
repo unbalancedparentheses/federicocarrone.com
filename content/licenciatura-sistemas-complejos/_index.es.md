@@ -6,7 +6,7 @@ aliases = ["/uba/", "/lsc/"]
 sort_by = "weight"
 
 [extra]
-source_hash = "a06c5f3ef5b869d1"
+source_hash = "70377fd1e96b5386"
 seo_title = "Licenciatura en Sistemas Complejos (UBA)"
 meta_description = "Una carrera de grado de la UBA que une matemática, ciencias y computación con economía, derecho, instituciones y ética. Plan, materias y preguntas."
 header_image = "/images/photos/clementina-berdichevsky.webp"
@@ -24,10 +24,9 @@ facts = [
   "Estado|Por votarse en el Consejo Superior",
 ]
 toc = [
-  "que-estudia|Qué es un sistema complejo",
   "por-que-ahora|Por qué ahora",
-  "distingue|Qué la distingue",
-  "ejemplo|Un sistema complejo en acción",
+  "distingue|Cómo es la carrera",
+  "ejemplo|Un ejemplo concreto",
   "recorrido|Recorrido",
   "materias|Todas las materias",
   "como-se-aprende|Cómo se aprende",
@@ -38,55 +37,43 @@ toc = [
 ]
 +++
 
+Hasta hace poco, escribir un programa, armar un modelo financiero, resumir la jurisprudencia sobre un tema o analizar una base de datos le llevaba semanas a un especialista. Hoy un modelo de lenguaje hace una primera versión de cada una de esas cosas en minutos, y muchas veces bastante bien.
+
+Pensá en un hospital que quiere bajar la espera en la guardia. Con inteligencia artificial se puede tener en pocos días un modelo de la demanda, un sistema de turnos, un análisis de costos y un borrador de la nueva norma. Lo que la IA no resuelve es qué se quiere lograr, que el sistema de turnos choca con los horarios de los médicos, que bajar costos empuja a dar altas antes de tiempo, ni quién se hace cargo si sale mal. Eso le toca a alguien que entienda lo suficiente de cada especialidad para integrarlas y llevarlas hacia el resultado que importa. Para eso es esta carrera.
+
 Diseñé esta carrera para la Universidad de Buenos Aires, junto con docentes e investigadores de distintas áreas de la UBA y con empresarios y especialistas en educación. Decidimos crearla en la Facultad de Ciencias Económicas, y estamos charlando con la Facultad de Ingeniería para que también sea parte. Ahora el plan de estudios se está por votar en el Consejo Superior de la UBA, y si se aprueba voy a ser su director. Esta es mi página sobre la carrera; la referencia oficial es el [anuncio de la Facultad de Ciencias Económicas](https://economicas.uba.ar/lanzamiento-de-la-licenciatura-en-sistemas-complejos/).
-
-
-## Qué es un sistema complejo {#que-estudia}
-
-Un sistema complejo está formado por muchas partes que se afectan entre sí, de modo que lo que hace el conjunto no se puede explicar mirando cada parte por separado. Pensá en un embotellamiento. Nadie lo decide, cada conductor reacciona a los de adelante, y una frenada en la Panamericana termina demorando a miles de personas kilómetros atrás. Lo mismo pasa con una red eléctrica que se apaga en cadena, con una corrida bancaria o con una aplicación que cambia lo que leen millones de personas.
-
-Estos sistemas parecen muy distintos, pero se comportan de maneras parecidas. Forman redes, se adaptan, amplifican cambios chicos y producen efectos que nadie planeó. La física, la biología, la computación y la economía estudiaron esas dinámicas cada una por su cuenta. Acá las aprendés juntas, con la matemática y la computación que hacen falta, y por eso después podés pasar de un campo a otro sin empezar de cero.
-
-La carrera forma para trabajar sobre ellos en tres movimientos.
-
-- **Comprender.** Modelizar el sistema con matemática, física, biología, datos y simulación, y saber qué deja afuera cada modelo.
-- **Decidir.** Elegir qué hacer con información incompleta, comparar alternativas y anticipar cómo responden las personas y las instituciones.
-- **Construir.** Diseñar, probar y operar tecnologías, productos, organizaciones e instituciones que funcionen dentro de esos sistemas.
-
-### Más que la matemática de la complejidad
-
-El estudio de redes, emergencia y modelos basados en agentes, la tradición que suele asociarse al Santa Fe Institute, tiene una materia propia de 64 horas, Sistemas Complejos, y se apoya en la física, la biología, los sistemas dinámicos y la probabilidad del plan. Es una parte. De las 2.128 horas de cursada, 640 son de teoría de la decisión y de juegos, economía, finanzas, derecho, instituciones, historia, geopolítica, negociación, diseño de producto, cultura y ética, y otras 480 son los ocho talleres, donde todo eso se combina con el trabajo técnico. Ahí se aprende cómo deciden las personas, cómo se diseñan reglas, cómo se construye y se opera algo real y quién responde por las consecuencias.
-
-Tampoco es computación, economía o ingeniería con algunas materias agregadas. Cada disciplina aporta herramientas, y el trabajo propio de la carrera es combinarlas frente a un problema concreto hasta llegar a una decisión y a algo construido.
-
-### Por qué se llama así
-
-Casi todos estos sistemas tienen personas, reglas e incentivos adentro. Un sistema de semáforos que ignora cómo reaccionan los conductores, o una regulación financiera que ignora cómo responden los bancos, falla aunque la matemática esté bien. Por eso el plan pone, al lado de ecuaciones diferenciales y aprendizaje automático, materias de derecho, finanzas, teoría de juegos, negociación y ética. El nombre describe ese objeto común, y eso explica por qué disciplinas tan distintas conviven en un mismo plan.
-
-El nombre retoma además varias tradiciones. Herbert Simon estudió cómo se organizan los sistemas complejos, cómo se decide dentro de ellos y cómo se diseñan los que hacen las personas. Rolando García, que fue decano de Ciencias Exactas en la UBA, desarrolló una forma de investigarlos con equipos de distintas disciplinas. Edgar Morin planteó cómo relacionar lo que la especialización separa sin perder de vista las partes ni el conjunto. El Santa Fe Institute impulsó el estudio de los sistemas adaptativos complejos y de los modelos basados en agentes. La carrera reúne esas tradiciones para que puedas entender un sistema así, decidir qué hacer en él y construir algo que funcione.
 
 ## Por qué ahora {#por-que-ahora}
 
-Los modelos de lenguaje escriben código, resumen papers y arman un análisis en minutos. Un prototipo o un primer análisis que antes le llevaba semanas a un equipo hoy puede armarlo una persona en pocos días. Cuando implementar se abarata, lo difícil pasa a ser elegir qué problema vale la pena, definir bien el objetivo, comprobar lo que devuelve la máquina y hacerse cargo de las consecuencias.
+Cuando la IA abarata el trabajo de cada especialista, lo valioso se corre una capa más arriba: elegir qué problema vale la pena, combinar lo que aportan distintas disciplinas y dirigir todo eso hacia un efecto concreto en el mundo. Hacen falta personas que puedan trabajar con un ingeniero, una economista, un abogado y una médica, entender lo suficiente de cada campo para ver dónde chocan, decidir y hacerse cargo de las consecuencias.
 
-Definir el objetivo es más difícil de lo que parece. Un sistema que optimiza una métrica la cumple aunque en el camino destruya lo que esa métrica intentaba medir. Un hospital que premia internaciones más cortas puede terminar dando altas antes de tiempo. Con herramientas más potentes, ese error se comete más rápido y a mayor escala. Por eso la carrera enseña a formular problemas, a medir lo que importa y a anticipar efectos que nadie buscó.
+Definir el objetivo es más difícil de lo que parece. Un sistema que optimiza una métrica la cumple aunque en el camino destruya lo que esa métrica intentaba medir. Es el riesgo del hospital del principio: si se premian las internaciones más cortas, se termina dando altas antes de tiempo. Con herramientas más potentes, ese error se comete más rápido y a mayor escala. Por eso la carrera enseña a formular problemas, a medir lo que importa y a anticipar efectos que nadie buscó.
 
 La inteligencia artificial también vuelve más complejos los sistemas. Cada vez más decisiones las toman programas que interactúan entre sí, como algoritmos que fijan precios, que otorgan créditos o que eligen qué ve cada persona. En simulaciones, y también en algunos mercados reales, algoritmos de precios aprendieron a sostener precios altos sin comunicarse entre sí ni recibir la instrucción de hacerlo. Entender ese comportamiento colectivo y diseñar las reglas que lo ordenan es el objeto de esta carrera.
 
-Y cuando implementar cuesta menos, un equipo chico puede crear un producto, una empresa, una organización o una institución nueva. Los talleres preparan para eso. La propuesta prevé trabajar con inteligencia artificial desde el primer año, verificando lo que produce, y tres materias, *Machine Learning e Ingeniería de Modelos*, *Deep Learning y Sistemas de IA* e *IA, Juicio y Responsabilidad*, estudian cómo funcionan estos sistemas y cuándo conviene delegarles una decisión.
+Y cuando implementar cuesta menos, un equipo chico puede crear un producto, una empresa, una organización o una institución nueva. Los talleres preparan para eso.
 
-## Qué la distingue {#distingue}
+Por eso la carrera se llama Sistemas Complejos. Una red eléctrica, un sistema de salud o un mercado tienen muchas partes que se afectan entre sí, con tecnología, personas, reglas y dinero mezclados, y ninguna especialidad sola los resuelve. La carrera forma para trabajar en esa integración: entender el sistema, decidir qué hacer y construir algo que funcione.
 
-La carrera combina una base científica para comprender, herramientas para decidir y talleres para construir y poner a prueba lo aprendido.
+## Cómo es la carrera {#distingue}
 
-- **Una base científica exigente.** Matemática, ciencias naturales y computación para trabajar con modelos y evidencia.
-- **Economía, instituciones y humanidades.** Para entender incentivos, coordinación, historia, valores y consecuencias.
-- **Ocho talleres integradores.** Lo aprendido se aplica en proyectos de complejidad creciente, desde la formulación hasta la defensa pública.
-- **IA y criterio propio.** Además de ejecutar tareas, aprendés a formular problemas, verificar resultados y defender decisiones.
-- **Distintas formas de crear.** Investigación, tecnología, empresas y nuevas instituciones.
-- **Equivalencias con el CBC.** La propuesta prevé que aprobar los tres módulos del curso introductorio dé por aprobadas seis materias del Ciclo Básico Común. Funciona en un solo sentido, así que haber aprobado esas materias del CBC no reemplaza el curso introductorio.
+Si nunca cursaste una carrera, un plan de estudios es difícil de leer. Esto es lo que vas a hacer, en concreto.
 
-## Un sistema complejo en acción {#ejemplo}
+**Empezás con un curso introductorio intensivo.** Son tres módulos de 48 horas cada uno, antes del primer cuatrimestre: Modelización Matemática, Pensamiento Científico y Computacional, y Economía, Instituciones y Gobierno. Desde el principio ves las tres miradas que la carrera combina. Aprobarlos es requisito para seguir, y la propuesta prevé que además den por aprobadas seis materias del Ciclo Básico Común (no al revés: haber aprobado esas materias del CBC no reemplaza el curso introductorio).
+
+**Después son cuatro años, ocho cuatrimestres.** Cada cuatrimestre cursás entre tres y cuatro materias y un taller. Las materias son clases como las de cualquier carrera, donde aprendés una disciplina con sus conceptos y métodos. Algunas duran el cuatrimestre entero y otras la mitad.
+
+**La base es matemática, ciencia y programación.** Los primeros dos años tienen álgebra lineal, cálculo, probabilidad, ecuaciones diferenciales, física, biología y programación. Es exigente, y es lo que después te permite entender un modelo en vez de creerle a ciegas.
+
+**Al lado, economía, derecho e instituciones.** Historia, teoría de la decisión, economía política, derecho, diseño de producto, teoría de juegos, negociación, finanzas, geopolítica, cultura y ética ocupan casi un tercio de la cursada. Sirven para entender cómo deciden las personas y las organizaciones, y por qué una buena solución técnica puede fracasar.
+
+**Los talleres son el centro.** Hay uno por cuatrimestre, ocho en total. En cada uno trabajás durante todo el cuatrimestre sobre un problema y usás lo que estás aprendiendo en las materias para encararlo: lo formulás, construís algo, lo probás, ves dónde falla y lo defendés. Empiezan simples y van creciendo, y los tres últimos son tu proyecto final.
+
+**Trabajás con IA desde el primer año.** La usás como herramienta, dejás registrado cómo la usaste y verificás lo que produce. Tres materias estudian cómo funcionan estos sistemas y cuándo conviene delegarles una decisión.
+
+**Terminás con un proyecto propio.** Puede ser una investigación, un sistema tecnológico o una empresa u organización nueva, y lo defendés en público ante un jurado.
+
+## Un ejemplo concreto {#ejemplo}
 
 Un ejemplo de proyecto posible, para mostrar cómo se combinan las disciplinas. No es un trabajo hecho por estudiantes.
 
@@ -219,7 +206,7 @@ La propuesta de enseñanza combina instancias de comprensión autónoma con acti
 
 ### ¿Por qué se llama Sistemas Complejos?
 
-Porque estudia sistemas formados por muchas partes que se afectan entre sí, como una red eléctrica, un mercado o una ciudad, donde lo que pasa en el conjunto no se explica mirando cada parte. Esos sistemas se comportan de maneras parecidas, y la carrera enseña a entenderlos, a decidir dentro de ellos y a construir lo que funcione. Lo explico en detalle en [Qué es un sistema complejo](#que-estudia), y la fundamentación completa está en el plan de estudios.
+Porque los problemas en los que trabaja, como una red eléctrica, un sistema de salud, un mercado o una ciudad, tienen muchas partes que se afectan entre sí, y lo que pasa en el conjunto no se explica mirando cada parte. Casi todos tienen personas, reglas e incentivos adentro, y por eso el plan pone derecho, finanzas, teoría de juegos y ética al lado de ecuaciones diferenciales y aprendizaje automático. No es solo la matemática de la complejidad que suele asociarse al Santa Fe Institute: eso es una materia de 64 horas, Sistemas Complejos, dentro de un plan de 2.128. El nombre retoma también a Herbert Simon, que estudió cómo se decide y cómo se diseña dentro de estos sistemas, a Rolando García, que fue decano de Ciencias Exactas en la UBA y propuso investigarlos con equipos de distintas disciplinas, y a Edgar Morin, que planteó cómo relacionar lo que la especialización separa. La fundamentación completa está en el plan de estudios.
 
 ### ¿De qué voy a poder trabajar?
 
