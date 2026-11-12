@@ -6,7 +6,7 @@ aliases = ["/uba/", "/lsc/"]
 sort_by = "weight"
 
 [extra]
-source_hash = "379caa0c7f6e1e6f"
+source_hash = "aaca1aeef2d1b980"
 seo_title = "Licenciatura en Sistemas Complejos (UBA)"
 meta_description = "Una carrera de grado de la UBA que une matemática, ciencias y computación con economía, derecho, instituciones y ética. Plan, materias y preguntas."
 header_image = "/images/photos/clementina-berdichevsky.webp"
@@ -52,8 +52,6 @@ Definir el objetivo es más difícil de lo que parece. Un sistema que optimiza u
 La inteligencia artificial también vuelve más complejos los sistemas. Cada vez más decisiones las toman programas que interactúan entre sí, como algoritmos que fijan precios, que otorgan créditos o que eligen qué ve cada persona. En simulaciones, y también en algunos mercados reales, algoritmos de precios aprendieron a sostener precios altos sin comunicarse entre sí ni recibir la instrucción de hacerlo. Entender ese comportamiento colectivo y diseñar las reglas que lo ordenan es el objeto de esta carrera.
 
 Y cuando implementar cuesta menos, un equipo chico puede crear un producto, una empresa, una organización o una institución nueva. Los talleres preparan para eso.
-
-Por eso la carrera se llama Sistemas Complejos. Una red eléctrica, un sistema de salud o un mercado tienen muchas partes que se afectan entre sí, con tecnología, personas, reglas y dinero mezclados, y ninguna especialidad sola los resuelve. La carrera forma para trabajar en esa integración: entender el sistema, decidir qué hacer y construir algo que funcione.
 
 ## Cómo es la carrera {#distingue}
 
@@ -206,7 +204,7 @@ La propuesta de enseñanza combina instancias de comprensión autónoma con acti
 
 ### ¿Por qué se llama Sistemas Complejos?
 
-Porque los problemas en los que trabaja, como una red eléctrica, un sistema de salud, un mercado o una ciudad, tienen muchas partes que se afectan entre sí, y lo que pasa en el conjunto no se explica mirando cada parte. Casi todos tienen personas, reglas e incentivos adentro, y por eso el plan pone derecho, finanzas, teoría de juegos y ética al lado de ecuaciones diferenciales y aprendizaje automático. No es solo la matemática de la complejidad que suele asociarse al Santa Fe Institute: eso es una materia de 64 horas, Sistemas Complejos, dentro de un plan de 2.128. El nombre retoma también a Herbert Simon, que estudió cómo se decide y cómo se diseña dentro de estos sistemas, a Rolando García, que fue decano de Ciencias Exactas en la UBA y propuso investigarlos con equipos de distintas disciplinas, y a Edgar Morin, que planteó cómo relacionar lo que la especialización separa. La fundamentación completa está en el plan de estudios.
+Porque los problemas en los que trabaja, como una red eléctrica, un sistema de salud, un mercado o una ciudad, tienen muchas partes que se afectan entre sí, y lo que pasa en el conjunto no se explica mirando cada parte. Tienen tecnología, personas, reglas y dinero mezclados, y ninguna especialidad sola los resuelve, así que la carrera forma para trabajar en esa integración: entender el sistema, decidir qué hacer y construir algo que funcione. Por eso el plan pone derecho, finanzas, teoría de juegos y ética al lado de ecuaciones diferenciales y aprendizaje automático. No es solo la matemática de la complejidad que suele asociarse al Santa Fe Institute: eso es una materia de 64 horas, Sistemas Complejos, dentro de un plan de 2.128. El nombre retoma también a Herbert Simon, que estudió cómo se decide y cómo se diseña dentro de estos sistemas, a Rolando García, que fue decano de Ciencias Exactas en la UBA y propuso investigarlos con equipos de distintas disciplinas, y a Edgar Morin, que planteó cómo relacionar lo que la especialización separa. La fundamentación completa está en el plan de estudios.
 
 ### ¿De qué voy a poder trabajar?
 

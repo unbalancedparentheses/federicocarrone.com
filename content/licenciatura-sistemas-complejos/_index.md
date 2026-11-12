@@ -51,8 +51,6 @@ Artificial intelligence also makes systems more complex. More and more decisions
 
 And when implementation costs less, a small team can create a product, a company, an organization or a new institution. The workshops prepare you for that.
 
-That is why the degree is called Complex Systems. A power grid, a health system or a market has many parts that affect one another, with technology, people, rules and money mixed together, and no single specialty can solve it. The degree prepares you to work on that integration: understand the system, decide what to do and build something that works.
-
 ## What the degree is like {#distingue}
 
 If you have never done a degree, a curriculum is hard to read. This is what you will actually do.
@@ -204,7 +202,7 @@ The teaching combines moments where you show your own understanding with AI-assi
 
 ### Why is it called Complex Systems?
 
-Because the problems it works on, such as a power grid, a health system, a market or a city, have many parts that affect one another, and what happens to the whole cannot be explained by looking at each part. Almost all of them have people, rules and incentives inside, which is why the curriculum puts law, finance, game theory and ethics next to differential equations and machine learning. It is not only the mathematics of complexity often associated with the Santa Fe Institute: that is one 64-hour course, Complex Systems, in a curriculum of 2,128 hours. The name also draws on Herbert Simon, who studied how decisions are made and systems are designed within such systems, on Rolando García, a former dean of Exact and Natural Sciences at the UBA who proposed researching them with teams from different disciplines, and on Edgar Morin, who asked how to connect what specialization separates. The full rationale is in the curriculum.
+Because the problems it works on, such as a power grid, a health system, a market or a city, have many parts that affect one another, and what happens to the whole cannot be explained by looking at each part. They mix technology, people, rules and money, and no single specialty can solve them, so the degree prepares you to work on that integration: understand the system, decide what to do and build something that works. That is why the curriculum puts law, finance, game theory and ethics next to differential equations and machine learning. It is not only the mathematics of complexity often associated with the Santa Fe Institute: that is one 64-hour course, Complex Systems, in a curriculum of 2,128 hours. The name also draws on Herbert Simon, who studied how decisions are made and systems are designed within such systems, on Rolando García, a former dean of Exact and Natural Sciences at the UBA who proposed researching them with teams from different disciplines, and on Edgar Morin, who asked how to connect what specialization separates. The full rationale is in the curriculum.
 
 ### What work will it prepare me for?
 
