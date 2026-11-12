@@ -6,7 +6,7 @@ aliases = ["/uba/", "/lsc/"]
 sort_by = "weight"
 
 [extra]
-source_hash = "70377fd1e96b5386"
+source_hash = "379caa0c7f6e1e6f"
 seo_title = "Licenciatura en Sistemas Complejos (UBA)"
 meta_description = "Una carrera de grado de la UBA que une matemática, ciencias y computación con economía, derecho, instituciones y ética. Plan, materias y preguntas."
 header_image = "/images/photos/clementina-berdichevsky.webp"
@@ -39,7 +39,7 @@ toc = [
 
 Hasta hace poco, escribir un programa, armar un modelo financiero, resumir la jurisprudencia sobre un tema o analizar una base de datos le llevaba semanas a un especialista. Hoy un modelo de lenguaje hace una primera versión de cada una de esas cosas en minutos, y muchas veces bastante bien.
 
-Pensá en un hospital que quiere bajar la espera en la guardia. Con inteligencia artificial se puede tener en pocos días un modelo de la demanda, un sistema de turnos, un análisis de costos y un borrador de la nueva norma. Lo que la IA no resuelve es qué se quiere lograr, que el sistema de turnos choca con los horarios de los médicos, que bajar costos empuja a dar altas antes de tiempo, ni quién se hace cargo si sale mal. Eso le toca a alguien que entienda lo suficiente de cada especialidad para integrarlas y llevarlas hacia el resultado que importa. Para eso es esta carrera.
+Pensá en armar una empresa. Con inteligencia artificial, una persona puede tener en pocos días el código de un producto, un análisis del mercado, un modelo financiero y un borrador de los contratos. Lo que la IA no resuelve es qué problema vale la pena atacar, si alguien va a pagar por la solución, cómo va a reaccionar la competencia, qué permite la regulación, cómo se arma un equipo y quién se hace cargo si sale mal. Eso le toca a alguien que entienda lo suficiente de cada especialidad para integrarlas y llevarlas hacia el resultado que importa. Para eso es esta carrera.
 
 Diseñé esta carrera para la Universidad de Buenos Aires, junto con docentes e investigadores de distintas áreas de la UBA y con empresarios y especialistas en educación. Decidimos crearla en la Facultad de Ciencias Económicas, y estamos charlando con la Facultad de Ingeniería para que también sea parte. Ahora el plan de estudios se está por votar en el Consejo Superior de la UBA, y si se aprueba voy a ser su director. Esta es mi página sobre la carrera; la referencia oficial es el [anuncio de la Facultad de Ciencias Económicas](https://economicas.uba.ar/lanzamiento-de-la-licenciatura-en-sistemas-complejos/).
 
@@ -47,7 +47,7 @@ Diseñé esta carrera para la Universidad de Buenos Aires, junto con docentes e 
 
 Cuando la IA abarata el trabajo de cada especialista, lo valioso se corre una capa más arriba: elegir qué problema vale la pena, combinar lo que aportan distintas disciplinas y dirigir todo eso hacia un efecto concreto en el mundo. Hacen falta personas que puedan trabajar con un ingeniero, una economista, un abogado y una médica, entender lo suficiente de cada campo para ver dónde chocan, decidir y hacerse cargo de las consecuencias.
 
-Definir el objetivo es más difícil de lo que parece. Un sistema que optimiza una métrica la cumple aunque en el camino destruya lo que esa métrica intentaba medir. Es el riesgo del hospital del principio: si se premian las internaciones más cortas, se termina dando altas antes de tiempo. Con herramientas más potentes, ese error se comete más rápido y a mayor escala. Por eso la carrera enseña a formular problemas, a medir lo que importa y a anticipar efectos que nadie buscó.
+Definir el objetivo es más difícil de lo que parece. Un sistema que optimiza una métrica la cumple aunque en el camino destruya lo que esa métrica intentaba medir. Una empresa que solo mide cuántos usuarios suma puede llenarse de gente que nunca va a pagar. Con herramientas más potentes, ese error se comete más rápido y a mayor escala. Por eso la carrera enseña a formular problemas, a medir lo que importa y a anticipar efectos que nadie buscó.
 
 La inteligencia artificial también vuelve más complejos los sistemas. Cada vez más decisiones las toman programas que interactúan entre sí, como algoritmos que fijan precios, que otorgan créditos o que eligen qué ve cada persona. En simulaciones, y también en algunos mercados reales, algoritmos de precios aprendieron a sostener precios altos sin comunicarse entre sí ni recibir la instrucción de hacerlo. Entender ese comportamiento colectivo y diseñar las reglas que lo ordenan es el objeto de esta carrera.
 
