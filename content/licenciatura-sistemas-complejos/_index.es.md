@@ -6,7 +6,7 @@ aliases = ["/uba/", "/lsc/"]
 sort_by = "weight"
 
 [extra]
-source_hash = "aaca1aeef2d1b980"
+source_hash = "b4a049745f1fae98"
 seo_title = "Licenciatura en Sistemas Complejos (UBA)"
 meta_description = "Una carrera de grado de la UBA que une matemática, ciencias y computación con economía, derecho, instituciones y ética. Plan, materias y preguntas."
 header_image = "/images/photos/clementina-berdichevsky.webp"
@@ -41,7 +41,7 @@ Hasta hace poco, escribir un programa, armar un modelo financiero, resumir la ju
 
 Pensá en armar una empresa. Con inteligencia artificial, una persona puede tener en pocos días el código de un producto, un análisis del mercado, un modelo financiero y un borrador de los contratos. Lo que la IA no resuelve es qué problema vale la pena atacar, si alguien va a pagar por la solución, cómo va a reaccionar la competencia, qué permite la regulación, cómo se arma un equipo y quién se hace cargo si sale mal. Eso le toca a alguien que entienda lo suficiente de cada especialidad para integrarlas y llevarlas hacia el resultado que importa. Para eso es esta carrera.
 
-Diseñé esta carrera para la Universidad de Buenos Aires, junto con docentes e investigadores de distintas áreas de la UBA y con empresarios y especialistas en educación. Decidimos crearla en la Facultad de Ciencias Económicas, y estamos charlando con la Facultad de Ingeniería para que también sea parte. Ahora el plan de estudios se está por votar en el Consejo Superior de la UBA, y si se aprueba voy a ser su director. Esta es mi página sobre la carrera; la referencia oficial es el [anuncio de la Facultad de Ciencias Económicas](https://economicas.uba.ar/lanzamiento-de-la-licenciatura-en-sistemas-complejos/).
+Diseñé esta carrera para la Universidad de Buenos Aires, junto con docentes e investigadores de distintas áreas de la UBA y con empresarios y especialistas en educación. La carrera es de la Facultad de Ciencias Económicas y de la Facultad de Ingeniería. Ahora el plan de estudios se está por votar en el Consejo Superior de la UBA, y si se aprueba voy a ser su director. Esta es mi página sobre la carrera; la referencia oficial es el [anuncio de la Facultad de Ciencias Económicas](https://economicas.uba.ar/lanzamiento-de-la-licenciatura-en-sistemas-complejos/).
 
 ## Por qué ahora {#por-que-ahora}
 
