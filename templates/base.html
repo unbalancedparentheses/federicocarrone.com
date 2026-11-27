@@ -124,7 +124,11 @@
   {%- set components = page.components | default(value = []) -%}
   {%- if lang == "es" and components | length > 1 %}{% set first_component = components | nth(n = 1) %}{% else %}{% set first_component = components | first %}{% endif -%}
   <meta property="og:type" content="{% if first_component == "series" or first_component == "articles" -%}article{% else %}website{% endif %}" />
-  {%- if page.permalink %}
+  {#- A cross-post's canonical lives on the original site; og:url follows it
+      so shares and search engines count the same URL. -#}
+  {%- if page.extra.canonical_url %}
+  <meta property="og:url" content="{{ page.extra.canonical_url | safe }}" />
+  {%- elif page.permalink %}
   <meta property="og:url" content="{{ page.permalink | safe }}" />
   {%- elif section.permalink %}
   <meta property="og:url" content="{{ section.permalink | safe }}" />
@@ -297,10 +301,11 @@
     "description": {{ page.description | json_encode | safe }}{% endif %}{% if page.taxonomies.keywords %},
     "keywords": "{{ page.taxonomies.keywords | join(sep=", ") }}"{% endif %}{% if page.word_count %},
     "wordCount": {{ page.word_count }}{% endif %}{% if page.reading_time %},
-    "timeRequired": "PT{{ page.reading_time }}M"{% endif %},
+    "timeRequired": "PT{{ page.reading_time }}M"{% endif %}{% if page.extra.canonical_url %},
+    "isBasedOn": "{{ page.extra.canonical_url | safe }}"{% endif %},
     "mainEntityOfPage": {
       "@type": "WebPage",
-      "@id": "{{ page.permalink | safe }}"
+      "@id": "{% if page.extra.canonical_url %}{{ page.extra.canonical_url | safe }}{% else %}{{ page.permalink | safe }}{% endif %}"
     }
   }
   </script>
