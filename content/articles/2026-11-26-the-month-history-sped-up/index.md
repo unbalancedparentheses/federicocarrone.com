@@ -11,10 +11,10 @@ meta_description = "Machine proofs, frontier models on a laptop and fragile infr
 translation_url = "https://www.421.news/es/noviembre-de-2026-el-mes-en-que-se-acelero-la-historia/"
 # First published in 421; search engines should rank that version.
 canonical_url = "https://www.421.news/en/november-of-2026-the-month-in-which-the-history-sped-up/"
-header_image = "/images/photos/ford-river-rouge-aerial-1927.webp"
-header_image_caption = "Aerial view of the Ford River Rouge plant in Dearborn, Michigan, around 1927. Photo: Detroit Publishing Co., Library of Congress, public domain."
-header_image_note = "Iron ore and coal came in by boat at one end and finished cars left at the other. It was the closest thing to a Factorio base the twentieth century built."
-header_image_alt = "Black and white aerial photograph of a vast industrial complex along a river, with smokestacks, rail yards, docked ships and large factory buildings"
+header_image = "/images/photos/container-port-aerial.webp"
+header_image_caption = "Aerial view of a container terminal on a river estuary, with ships at the quay and wind turbines behind. Image as published in 421."
+header_image_note = "Cranes, ships, rail and trucks moving goods with almost nobody in sight. A factory of logistics that runs whether or not anyone is watching."
+header_image_alt = "Aerial photograph of a long container terminal along a wide river, with large ships docked under yellow and red cranes, stacked containers, rail yards and wind turbines in the flat land behind"
 author = "Federico Carrone"
 pinned = false
 +++

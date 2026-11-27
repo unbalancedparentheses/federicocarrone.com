@@ -12,11 +12,10 @@ meta_description = "With AI agents, UBA can comb through decades of its own rese
 translation_url = "https://www.421.news/es/una-propuesta-para-la-uba-vaca-muerta-esta-entre-ciudad-universitaria-y-plaza-houssay/"
 # First published in 421; search engines should rank that version.
 canonical_url = "https://www.421.news/en/a-proposal-for-the-uba-vaca-muerta-is-between-ciudad-universitaria-and-plaza-houssay/"
-header_image = "/images/photos/lucas-gusher-spindletop-1901.webp"
-header_image_caption = "The Lucas gusher at Spindletop Hill, south of Beaumont, Texas, 10 January 1901. Photo: John Trost, public domain, via Wikimedia Commons."
-header_image_note = "The oil had been under that hill for millions of years. It became worth something on the day someone drilled into it."
-header_image_alt = "Black and white photograph of a tall column of oil shooting up far above a wooden derrick, with a few people standing on the ground below"
-header_image_uncropped = true
+header_image = "/images/photos/uba-facultad-de-medicina.webp"
+header_image_caption = "The Facultad de Medicina of the University of Buenos Aires on Plaza Houssay, at dusk. Photo: Moderna Buenos Aires, CPAU."
+header_image_note = "One end of the line in the title. Between this building and Ciudad Universitaria sit decades of research nobody has gone through looking for what it could become."
+header_image_alt = "A tall stepped Art Deco building with a lit central tower at dusk, seen across a park with lawns and palm trees"
 author = "Federico Carrone"
 pinned = false
 +++
