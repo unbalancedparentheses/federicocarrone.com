@@ -511,3 +511,5 @@ The great challenge of the 21st century will be building a civilization capable 
 All this in just over a week.  
 Long live Factorio.  
 Happy hacking.
+
+*Originally published in [421](https://www.421.news/en/november-of-2026-the-month-in-which-the-history-sped-up/). Leer en español: [421](https://www.421.news/es/noviembre-de-2026-el-mes-en-que-se-acelero-la-historia/) · [Infobae](https://www.infobae.com/opinion/2026/11/26/noviembre-de-2026-el-mes-en-que-se-acelero-la-historia/).*

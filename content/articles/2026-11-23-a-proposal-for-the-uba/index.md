@@ -143,3 +143,5 @@ The oil is in the backyard. Time to get to work.
 - [Thinking Machines: Inkling 2 Mini](https://thinkingmachines.ai/news/inkling-2-mini/)
 - [Alibaba: Qwen](https://www.alibabacloud.com/blog/alibaba-unveils-qwen3-8-27b-and-releases-weights-of-qwen3-8-flagship-model_603463)
 - Ollama, MLX and Exo
+
+*Originally published in [421](https://www.421.news/en/a-proposal-for-the-uba-vaca-muerta-is-between-ciudad-universitaria-and-plaza-houssay/). Leer en español: [421](https://www.421.news/es/una-propuesta-para-la-uba-vaca-muerta-esta-entre-ciudad-universitaria-y-plaza-houssay/) · [Infobae](https://www.infobae.com/sociedad/2026/11/25/una-propuesta-para-la-uba-vaca-muerta-esta-entre-ciudad-universitaria-y-plaza-houssay/).*
