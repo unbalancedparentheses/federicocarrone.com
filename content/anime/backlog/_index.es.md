@@ -3,6 +3,7 @@ title = "Anime y animación pendientes"
 description = "Anime y animación que quiero ver después"
 template = "anime-backlog.html"
 [extra]
+meta_description = "El anime y la animación que Federico Carrone quiere ver próximamente, de estrenos como Cyberpunk: Edgerunners 2 a clásicos que siguen pendientes."
 source_hash = "8d6758126e95f9cd"
 data_file = "data/anime-backlog.toml"
 rating_source = "IMDb"

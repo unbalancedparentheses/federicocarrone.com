@@ -3,6 +3,7 @@ title = "Libros pendientes"
 description = "Libros que quiero leer después"
 template = "backlog.html"
 [extra]
+meta_description = "Libros que Federico Carrone quiere leer próximamente, como Seeing Like a State, Gödel, Escher, Bach, The Revolt of the Public y Nonlinear Dynamics and Chaos."
 source_hash = "48674b69f80b1743"
 data_file = "data/book-backlog.toml"
 rating_source = "Goodreads"

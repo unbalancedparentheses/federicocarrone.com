@@ -4,6 +4,7 @@ template = "medium.html"
 description = "Movie recommendations from Federico Carrone"
 
 [extra]
+meta_description = "Movies Federico Carrone recommends, grouped by genre, from The Godfather, There Will Be Blood and Taxi Driver to City of God and Oldboy."
 data = "data/movies.toml"
 rating_source = "IMDb"
 group_headings = true

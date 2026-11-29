@@ -608,6 +608,10 @@ def generate_llms_index_txt(articles, series_list, talks, about, collections, ke
         lines,
         "Federico Carrone writes about distributed systems, cryptography, formal verification, programming language design, institutional design, and what compounds over time. He writes mostly for himself: fast, messy drafts with bad grammar that an LLM, mostly Claude, organizes and improves. The ideas, positions, and mistakes are his own.",
     )
+    append_text_block(
+        lines,
+        "Every article, series episode and talk is also published as Markdown: add index.md to its URL, as in https://federicocarrone.com/articles/commitllm/index.md.",
+    )
     lines.append(generate_llms_txt(articles, series_list, talks, about, collections))
     lines.append("")
     lines.append("## Keywords")

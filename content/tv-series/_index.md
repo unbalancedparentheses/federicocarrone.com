@@ -4,6 +4,8 @@ template = "medium.html"
 description = "TV series recommendations from Federico Carrone"
 
 [extra]
+seo_title = "TV Series"
+meta_description = "TV series Federico Carrone recommends, from The Wire, The Sopranos and Succession to Band of Brothers and Boardwalk Empire."
 data = "data/tv-series.toml"
 rating_source = "IMDb"
 group_headings = false

@@ -4,6 +4,7 @@ template = "anime.html"
 description = "Recomendaciones de anime y animación de Federico Carrone"
 
 [extra]
+meta_description = "Anime y animación que recomienda Federico Carrone, de Cowboy Bebop, Berserk y Ghost in the Shell a Monster y Legend of the Galactic Heroes."
 source_hash = "659b338381a664df"
 machine_translated = true
 +++

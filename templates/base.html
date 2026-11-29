@@ -54,6 +54,10 @@
   {%- endif %}
   <link rel="alternate" type="text/plain" title="LLM Context" href="{{ get_url(path = "llms.txt", trailing_slash = false) }}" />
   <link rel="alternate" type="text/plain" title="LLM Full Context" href="{{ get_url(path = "llms-full.txt", trailing_slash = false) }}" />
+  {%- if page.relative_path %}
+  {#- scripts/export_markdown.py writes this copy after the build. #}
+  <link rel="alternate" type="text/markdown" title="Markdown" href="{{ page.permalink | safe }}index.md" />
+  {%- endif %}
 
   <link rel="preconnect" href="https://cloud.umami.is" crossorigin />
   <link rel="dns-prefetch" href="https://cloud.umami.is" />
@@ -82,11 +86,33 @@
     {%- if lang == "es" -%}
       {%- set term_noun = "texto" -%}
       {%- if term_count != 1 %}{% set term_noun = "textos" %}{% endif -%}
-      {%- set meta_desc = term_count ~ " " ~ term_noun ~ " de Federico Carrone sobre " ~ term_name ~ "." -%}
+      {%- set meta_desc = term_count ~ " " ~ term_noun ~ " de Federico Carrone sobre " ~ term_name -%}
+      {%- set term_joiner = ", entre ellos " -%}
+      {%- set term_and = " y " -%}
     {%- else -%}
       {%- set term_noun = "piece" -%}
       {%- if term_count != 1 %}{% set term_noun = "pieces" %}{% endif -%}
-      {%- set meta_desc = term_count ~ " " ~ term_noun ~ " by Federico Carrone on " ~ term_name ~ "." -%}
+      {%- set meta_desc = term_count ~ " " ~ term_noun ~ " by Federico Carrone on " ~ term_name -%}
+      {%- set term_joiner = ", including " -%}
+      {%- set term_and = " and " -%}
+    {%- endif -%}
+    {#- Name the latest pieces so the snippet says what the topic covers;
+        keep it to one title when two would run past the snippet length. -#}
+    {%- set_global term_titles = [] -%}
+    {%- for p in term.pages | slice(end = 2) -%}
+      {%- set term_title = p.title | markdown(inline = true) | striptags | trim -%}
+      {%- set term_title = "“" ~ term_title ~ "”" -%}
+      {%- set_global term_titles = term_titles | concat(with = term_title) -%}
+    {%- endfor -%}
+    {%- set term_list = term_titles | join(sep = term_and) -%}
+    {%- set term_both = meta_desc ~ term_joiner ~ term_list ~ "." -%}
+    {%- if term_both | length <= 160 -%}
+      {%- set meta_desc = term_both -%}
+    {%- elif term_titles -%}
+      {%- set term_first = term_titles | first -%}
+      {%- set meta_desc = meta_desc ~ term_joiner ~ term_first ~ "." -%}
+    {%- else -%}
+      {%- set meta_desc = meta_desc ~ "." -%}
     {%- endif -%}
     {%- if term_count < 2 %}{% set meta_robots = "noindex, follow" %}{% endif -%}
   {%- elif terms is defined -%}

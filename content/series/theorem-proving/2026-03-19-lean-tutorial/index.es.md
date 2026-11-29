@@ -8,6 +8,7 @@ description = "Los mismos tres teoremas del demostrador en Python, ahora en Lean
 keywords=["lean", "theorem proving", "formal verification", "tactics", "induction", "lean 4"]
 
 [extra]
+meta_description = "Los mismos tres teoremas del demostrador en Python, ahora escritos y verificados en Lean 4, como primera introducción práctica a tácticas y asistentes de prueba."
 source_hash = "39acbe35aaccedcb"
 author = "Federico Carrone"
 pinned = false

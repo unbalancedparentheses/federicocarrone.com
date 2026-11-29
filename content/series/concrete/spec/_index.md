@@ -3,6 +3,7 @@ title = "Concrete Spec"
 template = "page.html"
 description = "Living language overview and design reference for Concrete."
 [extra]
+meta_description = "The living specification of Concrete, a systems programming language built for formal reasoning, covering the language today and the design choices behind it."
 updated = "2026-10-04"
 author = "Federico Carrone"
 +++

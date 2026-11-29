@@ -3,6 +3,7 @@ title = "Games Backlog"
 description = "Games I want to play next"
 template = "backlog.html"
 [extra]
+meta_description = "Games Federico Carrone plans to play next, including Old World, Crusader Kings III, Alpha Centauri, The Witcher 3, Elden Ring and Baldur's Gate 3."
 data_file = "data/games-backlog.toml"
 rating_source = "Metacritic"
 back_url = "/games"

@@ -4,6 +4,7 @@ template = "medium.html"
 description = "Recomendaciones de juegos de Federico Carrone"
 
 [extra]
+meta_description = "Juegos que recomienda Federico Carrone, sobre todo de estrategia, como Civilization VI, Total War: Warhammer III, Age of Empires II y Red Alert 2."
 source_hash = "949d029426c7c750"
 data = "data/games.toml"
 rating_source = "Metacritic"

@@ -4,6 +4,7 @@ template = "medium.html"
 description = "Recomendaciones de películas de Federico Carrone"
 
 [extra]
+meta_description = "Películas que recomienda Federico Carrone, agrupadas por género, de El padrino, Petróleo sangriento y Taxi Driver a Ciudad de Dios y Oldboy."
 source_hash = "afd62ad0a388354e"
 data = "data/movies.toml"
 rating_source = "IMDb"

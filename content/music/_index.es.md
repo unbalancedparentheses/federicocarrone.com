@@ -4,6 +4,7 @@ template = "music.html"
 description = "Recomendaciones de discos de Federico Carrone"
 
 [extra]
+meta_description = "Discos que recomienda Federico Carrone de jazz, hip hop, electrónica, rock y R&B, de Kendrick Lamar y Kanye West a Radiohead y Pink Floyd."
 source_hash = "efba10969ce7d5d5"
 machine_translated = true
 +++

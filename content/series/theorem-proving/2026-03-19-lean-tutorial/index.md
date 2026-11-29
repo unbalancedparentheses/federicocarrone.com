@@ -7,6 +7,7 @@ description = "The same three theorems from the Python prover, now in Lean 4."
 [taxonomies]
 keywords=["lean", "theorem proving", "formal verification", "tactics", "induction", "lean 4"]
 [extra]
+meta_description = "The same three theorems from the Python prover, now written and checked in Lean 4, as a first hands-on introduction to tactics and proof assistants."
 author = "Federico Carrone"
 pinned = false
 header_image = "/images/photos/leibniz-stepped-reckoner.webp"

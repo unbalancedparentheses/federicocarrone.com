@@ -3,6 +3,7 @@ title = "The Edge of Chaos: Toolkit"
 template = "page.html"
 description = "Every dial, formula, and warning light from the series, on one page."
 [extra]
+meta_description = "Every dial, formula and warning light from The Edge of Chaos on one page, from measures of criticality to early-warning signals and cascade risk."
 author = "Federico Carrone"
 math = true
 +++

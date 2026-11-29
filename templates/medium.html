@@ -21,11 +21,11 @@
 {% extends "base.html" %}
 
 {% block title -%}
-  {{ section.title }} | Federico Carrone
+  {{ section.extra.seo_title | default(value = section.title) }} | Federico Carrone
 {%- endblock title %}
 
 {% block long_title -%}
-  {{ section.title }} | Federico Carrone
+  {{ section.extra.seo_title | default(value = section.title) }} | Federico Carrone
 {%- endblock long_title %}
 
 {% macro gallery(group, rating_source, lang="en") %}

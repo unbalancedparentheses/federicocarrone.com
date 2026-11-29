@@ -5,7 +5,15 @@
 {% extends "base.html" %}
 
 {% block title -%}
-  {%- set doc_title = section.extra.seo_title | default(value=section.title) -%}
+  {#- A series name alone ("Ethereum", "Concrete") says little in search
+      results and reads the same in both languages, so the subtitle joins it
+      when the pair still fits. -#}
+  {%- set doc_title = section.title -%}
+  {%- if section.extra.subtitle %}
+    {%- set titled = section.title ~ ": " ~ section.extra.subtitle -%}
+    {%- if titled | length <= 60 %}{% set doc_title = titled %}{% endif -%}
+  {%- endif -%}
+  {%- if section.extra.seo_title %}{% set doc_title = section.extra.seo_title %}{% endif -%}
   {#- Search results cut titles near 60 characters; long ones drop the suffix. -#}
   {%- if doc_title | length > 45 %}{{ doc_title }}{% else %}{{ doc_title }} | Federico Carrone{% endif -%}
 {%- endblock title %}

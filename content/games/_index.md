@@ -4,6 +4,7 @@ template = "medium.html"
 description = "Game recommendations from Federico Carrone"
 
 [extra]
+meta_description = "Games Federico Carrone recommends, mostly strategy, like Civilization VI, Total War: Warhammer III, Age of Empires II and Red Alert 2."
 data = "data/games.toml"
 rating_source = "Metacritic"
 group_headings = false
