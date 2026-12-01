@@ -10,9 +10,18 @@
 {%- for t in kw.items | concat(with = kw_es.items) -%}
   {%- if t.pages | length < 2 -%}{%- set_global skip = skip | concat(with = [t.permalink]) -%}{%- endif -%}
 {%- endfor -%}
-{%- set articles = get_section(path = "articles/_index.md") -%}
-{%- for p in articles.pages -%}
-  {%- if p.extra.canonical_url -%}{%- set_global skip = skip | concat(with = [p.permalink]) -%}{%- endif -%}
+{%- set articles_en = get_section(path = "articles/_index.md") -%}
+{%- set articles_es = get_section(path = "articles/_index.es.md") -%}
+{%- for p in articles_en.pages | concat(with = articles_es.pages) -%}
+  {%- if p.extra.canonical_url or p.extra.unlisted -%}{%- set_global skip = skip | concat(with = [p.permalink]) -%}{%- endif -%}
+{%- endfor -%}
+{%- set series_en = get_section(path = "series/_index.md") -%}
+{%- set series_es = get_section(path = "series/_index.es.md") -%}
+{%- for sp in series_en.subsections | concat(with = series_es.subsections) -%}
+  {%- set sub = get_section(path = sp) -%}
+  {%- for p in sub.pages -%}
+    {%- if p.extra.canonical_url or p.extra.unlisted -%}{%- set_global skip = skip | concat(with = [p.permalink]) -%}{%- endif -%}
+  {%- endfor -%}
 {%- endfor -%}
 {#- The Data index only redirects to Explore. -#}
 {%- set data_en = get_section(path = "data/_index.md", metadata_only = true) -%}

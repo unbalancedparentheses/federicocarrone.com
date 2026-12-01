@@ -2,7 +2,8 @@ document.addEventListener('DOMContentLoaded', function() {
   var progressBar = document.getElementById('reading-progress');
   if (!progressBar) return;
 
-  var article = document.querySelector('article');
+  // Only track actual reading pages, not card grids or listing previews.
+  var article = document.querySelector('main > article.article, main > article.series-episode');
   if (!article) return;
 
   var ticking = false;
@@ -41,21 +42,40 @@ document.addEventListener('DOMContentLoaded', function() {
   window.addEventListener('resize', updateProgress, { passive: true });
   updateProgress();
 
-  // Save and restore scroll position for articles
+  // Save and restore scroll position for articles (skip when navigating to a #hash anchor).
   var path = window.location.pathname;
   var key = 'scroll:' + path;
-  var saved = sessionStorage.getItem(key);
-  if (saved) {
-    window.scrollTo(0, parseInt(saved, 10));
-  }
-  var saveTicking = false;
-  window.addEventListener('scroll', function() {
-    if (!saveTicking) {
-      requestAnimationFrame(function() {
-        sessionStorage.setItem(key, window.scrollY);
-        saveTicking = false;
-      });
-      saveTicking = true;
+
+  function readSaved() {
+    try {
+      return sessionStorage.getItem(key);
+    } catch (e) {
+      return null;
     }
+  }
+
+  function writeSaved() {
+    try {
+      sessionStorage.setItem(key, String(Math.round(window.scrollY)));
+    } catch (e) {
+      // Ignore storage quota or private-mode restrictions.
+    }
+  }
+
+  if (!window.location.hash) {
+    var saved = readSaved();
+    if (saved) {
+      var y = parseInt(saved, 10);
+      if (!isNaN(y) && y > 0) {
+        window.scrollTo(0, y);
+      }
+    }
+  }
+
+  var saveTimer = null;
+  window.addEventListener('scroll', function() {
+    if (saveTimer) clearTimeout(saveTimer);
+    saveTimer = setTimeout(writeSaved, 200);
   }, { passive: true });
+  window.addEventListener('pagehide', writeSaved);
 });

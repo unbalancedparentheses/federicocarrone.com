@@ -1,9 +1,11 @@
 #!/usr/bin/env python3
 """Validate site content integrity: frontmatter, images, data files, and generated outputs."""
 
+import json
 import os
 import re
 import sys
+import xml.etree.ElementTree as ET
 from pathlib import Path
 
 try:
@@ -251,10 +253,14 @@ def check_generate_collections():
 
     if rss_xml.exists():
         rss_text = rss_xml.read_text(encoding="utf-8")
-        if "<rss version=\"2.0\">" not in rss_text:
-            error("static/rss.xml: missing RSS root element")
-        if "<channel>" not in rss_text:
-            error("static/rss.xml: missing channel element")
+        try:
+            root = ET.fromstring(rss_text)
+            if root.tag != "rss" or root.attrib.get("version") != "2.0":
+                error("static/rss.xml: missing RSS 2.0 root element")
+            if root.find("channel") is None:
+                error("static/rss.xml: missing channel element")
+        except ET.ParseError as e:
+            error(f"static/rss.xml: invalid XML: {e}")
         for title in ["<title>Federico Carrone</title>", "<title>Next 10 Years of Ethereum</title>"]:
             if title not in rss_text:
                 error(f"static/rss.xml: missing expected content marker {title}")
@@ -305,6 +311,93 @@ def check_generate_collections():
                 error(f"{label}: references stale embedded backlog route {route}")
 
 
+def check_unique_header_images():
+    """Ensure every article, series overview, and series episode has a unique header_image."""
+    seen = {}
+    candidates = []
+    articles_dir = CONTENT / "articles"
+    if articles_dir.is_dir():
+        candidates.extend(sorted(articles_dir.glob("*/index.md")))
+    series_dir = CONTENT / "series"
+    if series_dir.is_dir():
+        for d in sorted(series_dir.iterdir()):
+            if d.is_dir() and not d.name.startswith("_"):
+                if (d / "_index.md").exists():
+                    candidates.append(d / "_index.md")
+                candidates.extend(sorted(d.glob("*/index.md")))
+
+    for path in candidates:
+        meta = check_frontmatter(path)
+        if not meta or meta.get("draft"):
+            continue
+        img = meta.get("extra", {}).get("header_image")
+        if img:
+            seen.setdefault(img, []).append(str(path.relative_to(ROOT)))
+
+    for img, paths in sorted(seen.items()):
+        if len(paths) > 1:
+            error(f"Duplicate header_image {img} used by: {', '.join(paths)}")
+
+
+def check_built_site(public_dir: Path):
+    """Validate built HTML, JSON-LD, srcset, BibTeX keys, search indexes, and RSS feeds."""
+    if not public_dir.is_dir():
+        error(f"{public_dir}: directory not found (run make build first)")
+        return
+
+    bibtex_keys = {"en": {}, "es": {}}
+    for html in sorted(public_dir.rglob("*.html")):
+        rel = html.relative_to(public_dir)
+        text = html.read_text(encoding="utf-8", errors="ignore")
+
+        if 'srcset=""' in text:
+            error(f"public/{rel}: contains invalid empty srcset=\"\"")
+
+        for idx, m in enumerate(re.finditer(r'<script type="application/ld\+json">(.*?)</script>', text, re.S), 1):
+            try:
+                json.loads(m.group(1))
+            except json.JSONDecodeError as e:
+                error(f"public/{rel}: invalid JSON-LD block #{idx}: {e}")
+
+        bm = re.search(r"@misc\{([^,]+),", text)
+        if bm:
+            lang = "es" if rel.parts and rel.parts[0] == "es" else "en"
+            bibtex_keys[lang].setdefault(bm.group(1), []).append(str(rel))
+
+    for lang, keys in bibtex_keys.items():
+        for k, pages in sorted(keys.items()):
+            if len(pages) > 1:
+                error(f"Duplicate BibTeX key ({lang}) '{k}': {', '.join(pages)}")
+
+    for lang in ("en", "es"):
+        idx_path = public_dir / f"search-index.{lang}.json"
+        if not idx_path.is_file():
+            error(f"public/{idx_path.name}: missing")
+        else:
+            try:
+                docs = json.loads(idx_path.read_text(encoding="utf-8"))
+                if not isinstance(docs, list) or len(docs) == 0:
+                    error(f"public/{idx_path.name}: expected non-empty JSON array")
+            except json.JSONDecodeError as e:
+                error(f"public/{idx_path.name}: invalid JSON: {e}")
+
+    content_tag = "{http://purl.org/rss/1.0/modules/content/}encoded"
+    for rel_rss in ("rss.xml", "es/rss.xml"):
+        rss_path = public_dir / rel_rss
+        if not rss_path.is_file():
+            error(f"public/{rel_rss}: missing")
+            continue
+        try:
+            root = ET.fromstring(rss_path.read_text(encoding="utf-8"))
+            items = root.findall("./channel/item")
+            if not items:
+                error(f"public/{rel_rss}: no <item> entries found")
+            elif not any(it.find(content_tag) is not None for it in items):
+                error(f"public/{rel_rss}: missing full-text <content:encoded> elements")
+        except ET.ParseError as e:
+            error(f"public/{rel_rss}: invalid XML: {e}")
+
+
 def check_no_orphan_images():
     """Warn about painting images not referenced by any content."""
     paintings_dir = STATIC / "images" / "paintings"
@@ -328,13 +421,19 @@ def main():
     print("Running site validation...")
     print()
 
-    check_articles()
-    check_series()
-    check_talks()
-    check_toml_data()
-    check_data_images()
-    check_generate_collections()
-    check_no_orphan_images()
+    if "--public" in sys.argv:
+        idx = sys.argv.index("--public")
+        pub = Path(sys.argv[idx + 1]) if idx + 1 < len(sys.argv) and not sys.argv[idx + 1].startswith("-") else ROOT / "public"
+        check_built_site(pub)
+    else:
+        check_articles()
+        check_series()
+        check_talks()
+        check_unique_header_images()
+        check_toml_data()
+        check_data_images()
+        check_generate_collections()
+        check_no_orphan_images()
 
     if warnings:
         print(f"Warnings ({len(warnings)}):")

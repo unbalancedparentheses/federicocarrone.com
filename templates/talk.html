@@ -18,8 +18,8 @@
 {
   "@context": "https://schema.org",
   "@type": "VideoObject",
-  "name": "{{ page.title }}",
-  "description": "{{ page.description | default(value=page.title) }}",
+  "name": {{ page.title | json_encode | safe }},
+  "description": {{ page.description | default(value=page.title) | json_encode | safe }},
   "uploadDate": "{{ page.date | date(format='%Y-%m-%d') }}",
   "thumbnailUrl": "https://img.youtube.com/vi/{{ page.extra.youtube_id }}/maxresdefault.jpg",
   "embedUrl": "https://www.youtube-nocookie.com/embed/{{ page.extra.youtube_id }}",
@@ -37,7 +37,7 @@
   }{% if page.extra.event %},
   "recordedAt": {
     "@type": "Event",
-    "name": "{{ page.extra.event }}"
+    "name": {{ page.extra.event | json_encode | safe }}
   }{% endif %}
 }
 </script>

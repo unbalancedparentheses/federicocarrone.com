@@ -1,41 +1,61 @@
-.PHONY: uba uba-todo check-translations stamp-translations all build build-css watch check test test-scripts test-site machine-readable check-python check-js check-site check-generated check-links check-ai generate-explore-map generate-ideas add-video fetch-posters fetch-backlog-posters fetch-backlog-logos optimize-images lighthouse figures
+.PHONY: uba uba-todo check-translations stamp-translations all build build-css watch check test test-scripts test-site test-built machine-readable check-python check-js check-site check-generated check-links check-ai generate-collections generate-explore-map generate-ideas generate-related generate-search-index new-article new-episode add-video fetch-posters fetch-backlog-posters fetch-backlog-logos optimize-images lighthouse figures
 
 NIX_RUN = nix develop --extra-experimental-features 'nix-command flakes' --command
 
 all: build-css build
 
-build: generate-collections
+build: generate-collections generate-search-index
 	$(NIX_RUN) zola build
 	$(NIX_RUN) python3 scripts/add_image_dimensions.py
 	$(NIX_RUN) python3 scripts/export_markdown.py
+	$(NIX_RUN) python3 scripts/enrich_rss.py
+	$(NIX_RUN) python3 scripts/prune_processed_images.py
 
 build-css:
 	$(NIX_RUN) lightningcss static/style/*.css --minify --output-dir static/style/min/
 
-watch: build-css generate-collections
+watch: build-css generate-collections generate-search-index
 	$(NIX_RUN) zola serve
 
 check: check-python check-js check-site check-generated check-translations
 
 test: check-python check-js check-site test-site
 
-test-scripts: check-python
-
 machine-readable: test-site
 
-test-site: generate-collections
+test-scripts: check-python
+
+test-site:
 	$(NIX_RUN) python3 scripts/test_site.py
+
+test-built:
+	$(NIX_RUN) python3 scripts/test_site.py --public
 
 check-generated:
 	$(NIX_RUN) python3 scripts/generate_collections.py --check
 	$(NIX_RUN) python3 scripts/generate_explore_map.py --check
 	$(NIX_RUN) python3 scripts/generate_ideas.py --check
+	$(NIX_RUN) python3 scripts/generate_related.py --check
 
 generate-explore-map:
 	$(NIX_RUN) python3 scripts/generate_explore_map.py
 
 generate-ideas:
 	$(NIX_RUN) python3 scripts/generate_ideas.py
+
+generate-related:
+	$(NIX_RUN) python3 scripts/generate_related.py
+
+generate-search-index:
+	$(NIX_RUN) python3 scripts/generate_search_index.py
+
+new-article:
+	@test -n "$(SLUG)" && test -n "$(TITLE)" || { echo 'Usage: make new-article SLUG=my-slug TITLE="My Title"'; exit 1; }
+	$(NIX_RUN) python3 scripts/new_post.py article "$(SLUG)" "$(TITLE)"
+
+new-episode:
+	@test -n "$(SERIES)" && test -n "$(SLUG)" && test -n "$(TITLE)" || { echo 'Usage: make new-episode SERIES=leptokurtic SLUG=my-slug TITLE="My Title"'; exit 1; }
+	$(NIX_RUN) python3 scripts/new_post.py episode "$(SERIES)" "$(SLUG)" "$(TITLE)"
 
 check-python:
 	$(NIX_RUN) python3 -m py_compile scripts/*.py uba/scripts/*.py

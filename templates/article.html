@@ -17,6 +17,7 @@
 {% block body_class %} has-hero{% endblock body_class %}
 
 {% block body %}
+  {%- if lang == "es" %}{% set lp = "/es" %}{% else %}{% set lp = "" %}{% endif -%}
 
   <script type="application/ld+json">
   {
@@ -26,19 +27,19 @@
       {
         "@type": "ListItem",
         "position": 1,
-        "name": "Home",
-        "item": "https://federicocarrone.com/"
+        "name": "{% if lang == "es" %}Inicio{% else %}Home{% endif %}",
+        "item": "https://federicocarrone.com{{ lp }}/"
       },
       {
         "@type": "ListItem",
         "position": 2,
-        "name": "Articles",
-        "item": "https://federicocarrone.com/articles/"
+        "name": {{ trans(key = "nav_articles", lang = lang) | json_encode | safe }},
+        "item": "https://federicocarrone.com{{ lp }}/articles/"
       },
       {
         "@type": "ListItem",
         "position": 3,
-        "name": "{{ page.title }}"
+        "name": {{ page.title | json_encode | safe }}
       }
     ]
   }
@@ -70,11 +71,7 @@
         <div class="end-matter">
           {{ article::cite(page = page, series_title = "", lang = lang) }}
 
-          {%- if lang == "es" %}
-          <p class="ai-colophon">Escrito con un LLM, como todo lo de este sitio. Las ideas y los errores son míos. <a href="/about/#how-i-write">Cómo escribo</a> (en inglés).</p>
-          {%- else %}
-          {{ article::colophon() }}
-          {%- endif %}
+          {{ article::colophon(lang = lang) }}
 
           {% if page.taxonomies.keywords %}
           <ul class="tag-list" aria-label="{% if lang == "es" %}Temas{% else %}Keywords{% endif %}">
@@ -91,23 +88,19 @@
 
           {% set share_url = page.permalink | urlencode_strict %}
           {% set share_text = page.title | urlencode_strict %}
-          <nav class="share-bar" aria-label="Share this article">
+          <nav class="share-bar" aria-label="{% if lang == "es" %}Compartir este artículo{% else %}Share this article{% endif %}">
             <span class="share-label">{{ trans(key = "share", lang = lang) }}</span>
-            <a href="https://x.com/intent/tweet?url={{ share_url }}&text={{ share_text }}" target="_blank" rel="noopener noreferrer" title="Share on X">X</a>
-            <a href="https://www.linkedin.com/sharing/share-offsite/?url={{ share_url }}" target="_blank" rel="noopener noreferrer" title="Share on LinkedIn">LinkedIn</a>
-            <a href="mailto:?subject={{ share_text }}&body={{ share_url }}" title="Share via email">Email</a>
+            <a href="https://x.com/intent/tweet?url={{ share_url }}&text={{ share_text }}" target="_blank" rel="noopener noreferrer" title="{% if lang == "es" %}Compartir en X{% else %}Share on X{% endif %}">X</a>
+            <a href="https://www.linkedin.com/sharing/share-offsite/?url={{ share_url }}" target="_blank" rel="noopener noreferrer" title="{% if lang == "es" %}Compartir en LinkedIn{% else %}Share on LinkedIn{% endif %}">LinkedIn</a>
+            <a href="mailto:?subject={{ share_text }}&body={{ share_url }}" title="{% if lang == "es" %}Compartir por mail{% else %}Share via email{% endif %}">Email</a>
             <button class="share-copy" data-url="{{ page.permalink }}" title="{{ trans(key = "copy_link", lang = lang) }}">{{ trans(key = "copy_link", lang = lang) }}</button>
           </nav>
 
-          {%- if lang != "es" %}
-          {{ newsletter::form() }}
-          {%- endif %}
+          {{ newsletter::form(lang = lang) }}
         </div>
       </div>
     </div>
 
-    {%- if lang != "es" %}
-    {{ article::related_articles(page = page) }}
-    {%- endif %}
+    {{ article::related_articles(page = page, lang = lang) }}
   </article>
 {% endblock body %}

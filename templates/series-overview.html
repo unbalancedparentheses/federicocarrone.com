@@ -108,7 +108,7 @@
     </div>
 
     {%- if section.extra.machine_translated %}
-    {%- set original_url = "" %}
+    {%- set_global original_url = "" -%}
     {%- for t in section.translations %}{% if t.lang == "en" %}{% set_global original_url = t.permalink %}{% endif %}{% endfor %}
     <p class="mt-notice">Traducción automática del original en inglés, todavía sin revisar.{% if original_url %} <a href="{{ original_url | safe }}" hreflang="en" lang="en">Leer el original</a>.{% endif %}</p>
     {%- endif %}
@@ -157,8 +157,7 @@
     <h2>{% if es %}Episodios{% else %}Episodes{% endif %}</h2>
 
     <ol class="episode-list">
-    {% for page in section.pages | reverse  %}
-      {% if not page.extra.unlisted -%}
+    {% for page in listed_episodes | reverse %}
       <li class="episode-row" property="hasPart" typeof="Article">
         <span class="episode-num" aria-hidden="true">{{ loop.index }}</span>
         {% if page.extra.header_image %}
@@ -178,7 +177,6 @@
           {% endif %}
         </div>
       </li>
-      {% endif -%}
     {% endfor %}
     </ol>
 

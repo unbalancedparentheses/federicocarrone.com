@@ -64,17 +64,3 @@
   </section>
 {%- endfor %}
 </div>
-<script>
-{#- A link to #materia-N (from another subject or from outside the page)
-    opens that subject; a closed <details> would otherwise hide what the
-    reader came for. -#}
-(() => {
-  const open = () => {
-    const id = decodeURIComponent(location.hash.slice(1));
-    const el = id && document.getElementById(id);
-    if (el && el.matches('details.lic-course')) { el.open = true; el.scrollIntoView(); }
-  };
-  addEventListener('hashchange', open);
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', open); else open();
-})();
-</script>

@@ -15,18 +15,7 @@
       l.classList.toggle("is-on", on);
       if (on) { near.add(l.dataset.a); near.add(l.dataset.b); }
     });
-    // #idea=ergodicity opens the page with that idea pinned, so ideas can be linked.
-  function fromHash() {
-    const m = location.hash.match(/^#idea=([\w-]+)$/);
-    if (m && svg.querySelector('.ideas-node[data-idea="' + m[1] + '"]')) {
-      pinned = m[1];
-      show(pinned);
-      const part = document.getElementById("ideas");
-      if (part) part.scrollIntoView();
-    }
-  }
-
-  svg.querySelectorAll(".ideas-node").forEach((n) => {
+    svg.querySelectorAll(".ideas-node").forEach((n) => {
       n.classList.toggle("is-near", near.has(n.dataset.idea));
       n.classList.toggle("is-current", n.dataset.idea === id);
     });
@@ -49,6 +38,7 @@
     n.addEventListener("mouseenter", () => { if (!pinned) show(id); });
     n.addEventListener("mouseleave", () => { if (!pinned) show(null); });
     n.addEventListener("focus", () => { if (!pinned) show(id); });
+    n.addEventListener("blur", () => { if (!pinned) show(null); });
     n.addEventListener("click", () => {
       pinned = pinned === id ? null : id;
       show(pinned || id);

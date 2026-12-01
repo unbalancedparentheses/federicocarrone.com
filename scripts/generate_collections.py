@@ -439,6 +439,7 @@ def make_rss_item(title: str, link: str, description: str, guid: str = "", pub_d
     parts.append(f"<title>{escape(title)}</title>")
     parts.append(f"<link>{escape(link)}</link>")
     parts.append(f"<guid>{escape(guid or link)}</guid>")
+    parts.append("<author>mail@fcarrone.com (Federico Carrone)</author>")
     rss_date = format_rss_date(pub_date)
     if rss_date:
         parts.append(f"<pubDate>{escape(rss_date)}</pubDate>")
@@ -502,12 +503,13 @@ def generate_rss_xml(articles, series_list, talks, updated_date: str):
 
     lines = [
         '<?xml version="1.0" encoding="UTF-8"?>',
-        '<rss version="2.0">',
+        '<rss xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/" version="2.0">',
         '<channel>',
         '<title>Federico Carrone</title>',
         f'<link>{escape(BASE_URL)}/</link>',
         '<description>Articles, series, and talks by Federico Carrone.</description>',
         '<language>en-us</language>',
+        f'<atom:link href="{escape(BASE_URL)}/rss.xml" rel="self" type="application/rss+xml"/>',
         f'<lastBuildDate>{escape(format_datetime(build_dt))}</lastBuildDate>',
     ]
     lines.extend(item["xml"] for item in items)

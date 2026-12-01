@@ -1,10 +1,12 @@
-{% macro form(cta="Enjoyed this? Subscribe to get new essays by email.") %}
+{% macro form(cta="", lang="en") %}
+{%- set es = lang == "es" -%}
+{%- if cta %}{% set prompt = cta %}{% elif es %}{% set prompt = "¿Te gustó? Suscribite para recibir nuevos ensayos por mail." %}{% else %}{% set prompt = "Enjoyed this? Subscribe to get new essays by email." %}{% endif -%}
 <aside class="newsletter">
-  <p class="newsletter-cta">{{ cta }}</p>
+  <p class="newsletter-cta">{{ prompt }}</p>
   <form action="https://buttondown.com/api/emails/embed-subscribe/federicocarrone" method="post" class="newsletter-form">
     <input type="hidden" name="tag" value="federicocarrone.com" />
-    <input type="email" name="email" placeholder="your@email.com" required aria-label="Email address" autocomplete="email" />
-    <button type="submit">Subscribe</button>
+    <input type="email" name="email" placeholder="{% if es %}tu@email.com{% else %}your@email.com{% endif %}" required aria-label="{% if es %}Dirección de email{% else %}Email address{% endif %}" autocomplete="email" />
+    <button type="submit">{% if es %}Suscribirme{% else %}Subscribe{% endif %}</button>
   </form>
 </aside>
 {% endmacro %}

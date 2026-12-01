@@ -3,9 +3,9 @@
     scripts/generate_collections.py into static/). Zola's built-in template
     links the channel to the English homepage and adds a trailing slash to
     the feed URL. -#}
-<rss xmlns:atom="http://www.w3.org/2005/Atom" version="2.0">
+<rss xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/" version="2.0">
     <channel>
-      <title>{{ config.title }}</title>
+      <title>{{ config.title | default(value = "Federico Carrone") }}</title>
       <link>{{ config.base_url | safe }}{% if lang != config.default_language %}/{{ lang }}{% endif %}/</link>
       <description>{{ config.description }}</description>
       <generator>Zola</generator>
@@ -20,6 +20,7 @@
           <link>{{ page.permalink | escape_xml | safe }}</link>
           <guid>{{ page.permalink | escape_xml | safe }}</guid>
           <description xml:base="{{ page.permalink | escape_xml | safe }}">{% if page.summary %}{{ page.summary }}{% elif page.description %}{{ page.description }}{% else %}{{ page.content }}{% endif %}</description>
+          <content:encoded><![CDATA[{{ page.content | replace(from = "]]>", to = "]]]]><![CDATA[>") | safe }}]]></content:encoded>
       </item>
       {%- endfor %}
     </channel>

@@ -21,12 +21,10 @@
   why a separator *before* each entry is safe and needs no accumulator: a
   trailing comma is impossible.
 
-  Variants keep the source format (`op = "auto"`) rather than forcing WebP.
-  Forcing it fails the whole build on a grayscale JPEG, which Zola's encoder
-  cannot write to WebP, and one such file already exists in static/images. The
-  photographs are WebP already and their variants stay WebP (a JPEG variant of
-  a 2400px hero is roughly 70% heavier); posters stay JPEG and win on pixel
-  count alone. To force WebP everywhere, every JPEG source has to be RGB first.
+  Variants use WebP for WebP and JPEG sources (all JPEGs in static/images are
+  RGB); PNG, GIF and ICO keep their source format (`auto`). When a source image
+  is narrower than every requested width, `srcset` and `sizes` are omitted so
+  we never emit an invalid empty `srcset=""`.
 #}
 {% macro img(path, alt, class, sizes, widths, eager, style, quality=78) %}
 {%- if path is ending_with(".svg") -%}
@@ -36,18 +34,26 @@
   {%- if class %} class="{{ class }}"{% endif %}
   alt="{{ alt }}"
   {%- if style %} style="{{ style }}"{% endif %}
-  {%- if eager %} fetchpriority="high"{% else %} loading="lazy"{% endif %} decoding="async" />
+  {%- if eager %} fetchpriority="high"{% else %} loading="lazy" decoding="async"{% endif %} />
 {%- else -%}
 {%- set meta = get_image_metadata(path = "static" ~ path) -%}
-{#- WebP sources stay WebP; everything else keeps its own format (see above). -#}
-{%- if path is ending_with(".webp") -%}{%- set fmt = "webp" -%}{%- else -%}{%- set fmt = "auto" -%}{%- endif -%}
+{%- if path is ending_with(".webp") or path is ending_with(".jpg") or path is ending_with(".jpeg") -%}{%- set fmt = "webp" -%}{%- else -%}{%- set fmt = "auto" -%}{%- endif -%}
+{%- set_global srcset_parts = [] -%}
+{%- for w in widths -%}
+  {%- if w <= meta.width -%}
+    {%- set variant = resize_image(path = "static" ~ path, width = w, op = "fit_width", format = fmt, quality = quality) -%}
+    {%- set_global srcset_parts = srcset_parts | concat(with = [variant.url ~ " " ~ w ~ "w"]) -%}
+  {%- endif -%}
+{%- endfor -%}
 <img src="{{ path }}"
   {%- if class %} class="{{ class }}"{% endif %}
-  srcset="{% for w in widths %}{% if w <= meta.width %}{% if not loop.first %}, {% endif %}{% set variant = resize_image(path = "static" ~ path, width = w, op = "fit_width", format = fmt, quality = quality) %}{{ variant.url | safe }} {{ w }}w{% endif %}{% endfor %}"
+  {%- if srcset_parts | length > 0 %}
+  srcset="{{ srcset_parts | join(sep = ", ") | safe }}"
   sizes="{{ sizes }}"
+  {%- endif %}
   width="{{ meta.width }}" height="{{ meta.height }}"
   alt="{{ alt }}"
   {%- if style %} style="{{ style }}"{% endif %}
-  {%- if eager %} fetchpriority="high"{% else %} loading="lazy"{% endif %} decoding="async" />
+  {%- if eager %} fetchpriority="high"{% else %} loading="lazy" decoding="async"{% endif %} />
 {%- endif -%}
 {% endmacro img %}

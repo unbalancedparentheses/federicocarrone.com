@@ -55,20 +55,21 @@
   </article>
 {% endmacro river_item %}
 
-{% macro metadata(page, full) %}
+{% macro metadata(page, full, lang="en") %}
   <div class="metadata">
-    <time title="Published date" datetime="{{ page.date }}" property="datePublished">
-      {{- page.date | date(format = "%B %d, %Y") -}}
+    <time title="{% if lang == "es" %}Fecha de publicación{% else %}Published date{% endif %}" datetime="{{ page.date }}" property="datePublished">
+      {%- if lang == "es" %}{{ page.date | date(format = "%-d de %B de %Y", locale = "es_AR") }}{% else %}{{ page.date | date(format = "%B %d, %Y") }}{% endif -%}
     </time>
-    <span class="reading-time" title="Reading time" property="timeRequired" content="PT{{ page.reading_time }}M">
-      {{- page.reading_time ~ " min read" -}}
+    <span class="reading-time" title="{% if lang == "es" %}Tiempo de lectura{% else %}Reading time{% endif %}" property="timeRequired" content="PT{{ page.reading_time }}M">
+      {{- page.reading_time ~ " " ~ trans(key = "min_read", lang = lang) -}}
     </span>
     {% if page.taxonomies.keywords %}
-    <span title="Keywords" property="keywords" content="{{ page.taxonomies.keywords | join(sep = ", ") }}">
-      Keywords:&nbsp;
+    <span title="{% if lang == "es" %}Temas{% else %}Keywords{% endif %}" property="keywords" content="{{ page.taxonomies.keywords | join(sep = ", ") }}">
+      {% if lang == "es" %}Temas{% else %}Keywords{% endif %}:&nbsp;
       {%- for keyword in page.taxonomies.keywords -%}
         {% set display_keyword = config.extra.keyword_display | get(key=keyword, default=keyword) %}
-        <a href="{% if page.lang == "es" %}/es{% endif %}/keywords/{{ keyword | slugify }}/">{{ display_keyword }}</a>
+        {%- if lang == "es" %}{% set display_keyword = config.extra.keyword_display_es | get(key=keyword, default=display_keyword) %}{% endif %}
+        <a href="{% if lang == "es" %}/es{% endif %}/keywords/{{ keyword | slugify }}/">{{ display_keyword }}</a>
 
         {%- if not loop.last -%}, {% endif %}
       {%- endfor -%}
@@ -82,53 +83,26 @@
   </div>
 {% endmacro %}
 
-{% macro related_articles(page) %}
-  {% if page.taxonomies.keywords %}
-  {% set_global related = [] %}
-  {% set articles_section = get_section(path = "articles/_index.md") %}
-  {% for other in articles_section.pages %}
-    {% if other.permalink != page.permalink and other.taxonomies.keywords %}
-      {% set_global shared = 0 %}
-      {% for kw in page.taxonomies.keywords %}
-        {% if other.taxonomies.keywords is containing(kw) %}
-          {% set_global shared = shared + 1 %}
-        {% endif %}
-      {% endfor %}
-      {% if shared > 0 and related | length < 3 %}
-        {% set_global related = related | concat(with=[other]) %}
-      {% endif %}
-    {% endif %}
-  {% endfor %}
-  {% set series_section = get_section(path = "series/_index.md") %}
-  {% for section_path in series_section.subsections %}
-    {% set subsection = get_section(path = section_path) %}
-    {% for other in subsection.pages %}
-      {% if other.permalink != page.permalink and other.taxonomies.keywords %}
-        {% set_global shared = 0 %}
-        {% for kw in page.taxonomies.keywords %}
-          {% if other.taxonomies.keywords is containing(kw) %}
-            {% set_global shared = shared + 1 %}
-          {% endif %}
-        {% endfor %}
-        {% if shared > 0 and related | length < 3 %}
-          {% set_global related = related | concat(with=[other]) %}
-        {% endif %}
-      {% endif %}
-    {% endfor %}
-  {% endfor %}
-  {% if related | length > 0 %}
-  <nav class="read-next" aria-label="Read next">
-    <div class="section-head"><h2>Read next</h2></div>
+{% macro related_articles(page, lang="en") %}
+  {%- set rel_data = load_data(path = "data/related.json") -%}
+  {%- set key = page.relative_path | replace(from = ".es.md", to = ".md") -%}
+  {%- set lang_map = rel_data | get(key = lang, default = rel_data.en) -%}
+  {%- set rel_paths = lang_map | get(key = key, default = []) -%}
+  {% if rel_paths | length > 0 %}
+  <nav class="read-next" aria-label="{% if lang == "es" %}Seguí leyendo{% else %}Read next{% endif %}">
+    <div class="section-head"><h2>{% if lang == "es" %}Seguí leyendo{% else %}Read next{% endif %}</h2></div>
     <ul class="card-grid">
-      {% for rel in related %}
+      {% for rel_path in rel_paths %}
+      {%- set rel = get_page(path = rel_path) -%}
+      {%- set focal = rel.extra.header_image_position | default(value = "center") -%}
       <li>
         <a class="card" href="{{ rel.permalink | safe }}">
           {%- if rel.extra.header_image %}
-          {{ image::img(path = rel.extra.header_image, alt = rel.extra.header_image_alt | default(value = ""), class = "card-image", sizes = "(max-width: 700px) 100vw, 30vw", widths = [480, 800, 1200], eager = false, style = "") }}
+          {{ image::img(path = rel.extra.header_image, alt = rel.extra.header_image_alt | default(value = ""), class = "card-image", sizes = "(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 30vw", widths = [480, 800, 1200], eager = false, style = "object-position:" ~ focal) }}
           {%- else %}
           <span class="card-image card-image--empty" aria-hidden="true"></span>
           {%- endif %}
-          <span class="card-title">{{ rel.title }}</span>
+          <span class="card-title">{{ rel.title | markdown(inline = true) | striptags | safe }}</span>
           {%- if rel.description %}
           <span class="card-dek">{{ rel.description }}</span>
           {%- endif %}
@@ -138,30 +112,56 @@
     </ul>
   </nav>
   {% endif %}
-  {% endif %}
 {% endmacro %}
 
 {#
   "Cite this": a plain reference and a BibTeX entry, built from the page's
-  own title, date and permalink. `series_title` is empty for standalone
-  essays. The key is carrone + year + the first word of the slug.
+  own title, date, authors and permalink. `series_title` is empty for standalone
+  essays. The BibTeX key uses carrone + year + up to two non-stopword slug words
+  so keys stay readable and collision-free across the archive.
 #}
 {% macro cite(page, series_title="", lang="en") %}
   {%- set title = page.title | striptags -%}
   {%- set year = page.date | date(format = "%Y") -%}
-  {%- set slug_word = page.slug | split(pat = "-") | first -%}
-  {%- set key = "carrone" ~ year ~ slug_word -%}
+  {%- set stop_words = ["the","a","an","of","in","on","to","for","and","or","when","how","why","what","is","at","from","with","by","its","are"] -%}
+  {%- set slug_words = page.slug | split(pat = "-") -%}
+  {%- set_global sig_words = [] -%}
+  {%- for w in slug_words -%}
+    {%- if w and not stop_words is containing(w) and sig_words | length < 2 -%}
+      {%- set_global sig_words = sig_words | concat(with = [w]) -%}
+    {%- endif -%}
+  {%- endfor -%}
+  {%- if sig_words | length == 0 -%}{%- set_global sig_words = slug_words | slice(end = 2) -%}{%- endif -%}
+  {%- set key_suffix = sig_words | join(sep = "") -%}
+  {%- set key = "carrone" ~ year ~ key_suffix -%}
   {%- set url = page.permalink | trim_end_matches(pat = "/") -%}
+  {%- set author_list = page.extra.authors | default(value = page.authors | default(value = ["Federico Carrone"])) -%}
+  {%- if author_list | length == 0 -%}{%- set author_list = ["Federico Carrone"] -%}{%- endif -%}
+  {%- set_global bib_authors = [] -%}
+  {%- for a in author_list -%}
+    {%- if a == "Federico Carrone" -%}
+      {%- set_global bib_authors = bib_authors | concat(with = ["Carrone, Federico"]) -%}
+    {%- else -%}
+      {%- set_global bib_authors = bib_authors | concat(with = [a]) -%}
+    {%- endif -%}
+  {%- endfor -%}
+  {%- if author_list | length == 1 -%}
+    {%- set plain_author = "Carrone, Federico" -%}
+  {%- else -%}
+    {%- set plain_author = author_list | join(sep = ", ") -%}
+  {%- endif -%}
+  {%- set bib_title = title | replace(from = "&", to = "\&") | replace(from = "%", to = "\%") | replace(from = "#", to = "\#") | replace(from = "_", to = "\_") -%}
+  {%- set bib_series = series_title | replace(from = "&", to = "\&") | replace(from = "%", to = "\%") | replace(from = "#", to = "\#") | replace(from = "_", to = "\_") -%}
   <section class="cite" aria-label="{% if lang == "es" %}Cómo citar{% else %}How to cite{% endif %}">
     <p class="cite-label eyebrow">{% if lang == "es" %}Citá este texto{% else %}Cite this{% endif %}</p>
     {#- The period goes inside the quotes, unless the title already ends in ? or !. -#}
     {%- set t = title | trim -%}
-    <p class="cite-plain">Carrone, Federico. “{{ t }}{% if not t is ending_with("?") and not t is ending_with("!") %}.{% endif %}”{% if series_title %} {% if lang == "es" %}De la serie{% else %}From the series{% endif %} <em>{{ series_title }}</em>.{% endif %} federicocarrone.com ({% if lang == "es" %}{{ page.date | date(format = "%B de %Y", locale = "es_AR") }}{% else %}{{ page.date | date(format = "%B %Y") }}{% endif %}). {{ url }}.</p>
+    <p class="cite-plain">{{ plain_author }}. “{{ t }}{% if not t is ending_with("?") and not t is ending_with("!") %}.{% endif %}”{% if series_title %} {% if lang == "es" %}De la serie{% else %}From the series{% endif %} <em>{{ series_title }}</em>.{% endif %} federicocarrone.com ({% if lang == "es" %}{{ page.date | date(format = "%B de %Y", locale = "es_AR") }}{% else %}{{ page.date | date(format = "%B %Y") }}{% endif %}). {{ url }}.</p>
 <pre class="cite-bibtex"><code>@misc{ {{- key }},
-  title        = { {{- title | replace(from = "&", to = "\&") }}},
-  author       = {Carrone, Federico},
+  title        = { {{- bib_title }}},
+  author       = { {{- bib_authors | join(sep = " and ") }}},
   {%- if series_title %}
-  series       = { {{- series_title | replace(from = "&", to = "\&") }}},
+  series       = { {{- bib_series }}},
   {%- endif %}
   howpublished = {federicocarrone.com},
   year         = { {{- year }}},
@@ -171,8 +171,12 @@
   </section>
 {% endmacro cite %}
 
-{% macro colophon() %}
+{% macro colophon(lang="en") %}
+{%- if lang == "es" %}
+<p class="ai-colophon">Escrito con un LLM, como todo lo de este sitio. Las ideas y los errores son míos. <a href="/es/about/#how-i-write">Cómo escribo</a>.</p>
+{%- else %}
 <p class="ai-colophon">Written with an LLM in the loop, like everything here. The ideas and the mistakes are mine. <a href="/about/#how-i-write">More on how I write</a>.</p>
+{%- endif %}
 {% endmacro %}
 
 {#
@@ -187,7 +191,7 @@
 #}
 {% macro table_of_content(page, lang="en") %}
   {% if page.toc and page.toc | length > 2 %}
-  <nav class="toc" aria-label="Table of contents">
+  <nav class="toc" aria-label="{{ trans(key = "contents", lang = lang) }}">
     <h2>{{ trans(key = "contents", lang = lang) }}</h2>
     <ul>
     {%- for h2 in page.toc %}
@@ -275,6 +279,7 @@
         <span property="keywords" content="{{ item.taxonomies.keywords | join(sep = ", ") }}">
           {%- for keyword in item.taxonomies.keywords -%}
             {%- set display_keyword = config.extra.keyword_display | get(key=keyword, default=keyword) -%}
+            {%- if lang == "es" %}{% set display_keyword = config.extra.keyword_display_es | get(key=keyword, default=display_keyword) %}{% endif -%}
             <a href="{% if lang == "es" %}/es{% endif %}/keywords/{{ keyword | slugify }}/">{{ display_keyword }}</a>{% if not loop.last %} · {% endif %}
           {%- endfor -%}
         </span>

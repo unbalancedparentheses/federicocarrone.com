@@ -20,24 +20,29 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v6
 
-      - name: Regenerate machine-readable exports
+      - name: Restore processed image cache
         run: |
-          make generate-collections
+          mkdir -p static/processed_images "${HOME}/.cache/federicocarrone-processed-images"
+          cp -a "${HOME}/.cache/federicocarrone-processed-images/." static/processed_images/ 2>/dev/null || true
 
-      - name: Run checks and tests
+      - name: Run checks and source validation
         run: |
           make check
           make test-site
-
-      - name: Validate machine-readable exports
-        run: |
-          make machine-readable
 
       - name: Build CSS
         run: make build-css
 
       - name: Build site
         run: make build
+
+      - name: Save processed image cache
+        run: |
+          rm -rf "${HOME}/.cache/federicocarrone-processed-images"
+          cp -a static/processed_images "${HOME}/.cache/federicocarrone-processed-images"
+
+      - name: Validate built output
+        run: make test-built
 
       # Publish by pushing the built site to the gh-pages branch, which Pages
       # serves directly. This avoids Actions artifacts, whose account-wide

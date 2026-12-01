@@ -26,7 +26,7 @@
 
   <meta
   http-equiv="content-security-policy"
-  content="default-src 'self'; img-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self' https://cloud.umami.is 'unsafe-inline'; child-src 'self' https://www.youtube-nocookie.com; connect-src 'self' https://api-gateway.umami.dev; form-action 'self' https://buttondown.com"
+  content="default-src 'self'; img-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self' https://cloud.umami.is; child-src 'self' https://www.youtube-nocookie.com; connect-src 'self' https://api-gateway.umami.dev; form-action 'self' https://buttondown.com"
   >
 
   <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -140,7 +140,7 @@
   {%- if page.updated %}
   <meta property="article:modified_time" content="{{ page.updated | date(format="%Y-%m-%dT%H:%M:%SZ") }}" />
   {%- endif %}
-  <meta property="article:author" content="https://federicocarrone.com/about/" />
+  <meta property="article:author" content="https://federicocarrone.com{{ lp }}/about/" />
   {%- if page.taxonomies.keywords %}
   {%- for keyword in page.taxonomies.keywords %}
   <meta property="article:tag" content="{{ keyword }}" />
@@ -239,9 +239,8 @@
   {%- if page.extra.math or section.extra.math %}
   <link rel="stylesheet" href="{{ get_url(path = "/vendor/katex/katex.min.css") }}" />
   <script defer src="{{ get_url(path = "/vendor/katex/katex.min.js") }}"></script>
-  <script defer src="{{ get_url(path = "/vendor/katex/auto-render.min.js") }}"
-    onload="renderMathInElement(document.body, {delimiters: [{left: '$$', right: '$$', display: true}, {left: '$', right: '$', display: false}], throwOnError: false});">
-  </script>
+  <script defer src="{{ get_url(path = "/vendor/katex/auto-render.min.js") }}"></script>
+  <script defer src="{{ get_url(path = "/js/katex-init.js", cachebust = true) }}"></script>
   {%- endif %}
 
   <script type="application/ld+json">
@@ -249,7 +248,7 @@
     "@context": "https://schema.org",
     "@type": "WebSite",
     "@id": "https://federicocarrone.com/#website",
-    "url": "https://federicocarrone.com/",
+    "url": "https://federicocarrone.com{{ lp }}/",
     "name": "Federico Carrone",
     "alternateName": "federicocarrone.com",
     "publisher": {
@@ -258,12 +257,12 @@
       "name": "Federico Carrone",
       "url": "https://federicocarrone.com/about/"
     },
-    "inLanguage": "en",
+    "inLanguage": "{{ lang }}",
     "potentialAction": {
       "@type": "SearchAction",
       "target": {
         "@type": "EntryPoint",
-        "urlTemplate": "https://federicocarrone.com/search/?q={search_term_string}"
+        "urlTemplate": "https://federicocarrone.com{{ lp }}/search/?q={search_term_string}"
       },
       "query-input": "required name=search_term_string"
     }
@@ -339,6 +338,7 @@
 </head>
 <body class="content-grid{% block body_class %}{% endblock body_class %}">
 
+<a class="skip-link" href="#main">{% if lang == "es" %}Ir al contenido{% else %}Skip to content{% endif %}</a>
 <div id="reading-progress" class="full-width" aria-hidden="true"></div>
 
 {%- set current_path = current_path | default(value="/") -%}
@@ -371,7 +371,7 @@
   </nav>
 </header>
 
-<main class="full-width content-grid" vocab="https://schema.org">
+<main id="main" class="full-width content-grid" vocab="https://schema.org">
 {% block body %}
   Block `body` is undefined
 {% endblock body %}
@@ -384,7 +384,7 @@
       <p>{% if lang == "es" %}Buenos Aires. Escribo sobre lo que se compone con el tiempo.{% else %}Buenos Aires. Writing on what compounds over time.{% endif %}</p>
       {#- Essays and episodes end with their own colophon saying the same. -#}
       {%- if first_component != "articles" and first_component != "series" %}
-      <p class="footer-llm">{% if lang == "es" %}Escrito con un LLM, sobre todo Claude. Las ideas y los errores son míos. <a href="/about/#how-i-write" hreflang="en">Cómo funciona</a> (en inglés).{% else %}Written with an LLM, mostly Claude. The ideas and the mistakes are mine. <a href="/about/#how-i-write">How that works</a>.{% endif %}</p>
+      <p class="footer-llm">{% if lang == "es" %}Escrito con un LLM, sobre todo Claude. Las ideas y los errores son míos. <a href="/es/about/#how-i-write">Cómo funciona</a>.{% else %}Written with an LLM, mostly Claude. The ideas and the mistakes are mine. <a href="/about/#how-i-write">How that works</a>.{% endif %}</p>
       {%- endif %}
     </div>
     <div>
@@ -393,7 +393,7 @@
       <ul>
         <li><a href="mailto:mail@fcarrone.com" title="Email">mail@fcarrone.com</a></li>
         <li><a href="https://x.com/federicocarrone" title="{% if lang == "es" %}Saludame en X{% else %}Say hi on X{% endif %}" rel="me">X</a></li>
-        <li><a href="https://github.com/unbalancedparentheses" title="{% if lang == "es" %}Saludame en GitHub{% else %}Say hi on Github{% endif %}">Github</a></li>
+        <li><a href="https://github.com/unbalancedparentheses" title="{% if lang == "es" %}Saludame en GitHub{% else %}Say hi on GitHub{% endif %}">GitHub</a></li>
         <li><a href="https://www.linkedin.com/in/federicocarrone/" title="{% if lang == "es" %}Conectemos en LinkedIn{% else %}Connect on LinkedIn{% endif %}" rel="me">LinkedIn</a></li>
       </ul>
     </div>

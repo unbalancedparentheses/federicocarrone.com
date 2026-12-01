@@ -23,7 +23,8 @@
       <div>
         <h1>{{ section.title }}</h1>
         {%- if lang == "es" %}
-        <p>{{ listed | length }} ensayos traducidos al español. Las series y el resto del sitio están, por ahora, <a href="/articles/" hreflang="en">en inglés</a>.</p>
+        <p>{{ listed | length }} ensayos, cada uno completo en una sola página. Los argumentos más largos viven en las
+        <a href="/es/series/">series</a>.</p>
         {%- else %}
         <p>{{ listed | length }} essays, each complete in a single page. Longer arguments live in
         <a href="{{ get_url(path = "@/series/_index.md") }}">series</a>.</p>

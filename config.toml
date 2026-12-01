@@ -3,7 +3,10 @@ compile_sass = false
 
 output_dir = "public"
 
-build_search_index = true
+# Full-text search indexes are built by scripts/generate_search_index.py
+# instead of Zola's elasticlunr_json (which was ~1 MB of unused inverted index
+# while truncating content to 400 characters).
+build_search_index = false
 
 taxonomies = [
   { name = "keywords", feed = true, render = true },
@@ -12,14 +15,6 @@ taxonomies = [
 generate_feeds = true
 feed_filenames = ["atom.xml"]
 generate_sitemap = true
-
-[search]
-index_format = "elasticlunr_json"
-include_title = true
-include_description = true
-include_path = true
-include_content = true
-truncate_content_length = 400
 
 [markdown]
 smart_punctuation = true
@@ -106,20 +101,10 @@ title = "Federico Carrone"
 description = "Federico Carrone. Construyo y escribo en la intersección entre tecnología y cultura."
 generate_feeds = true
 feed_filenames = ["atom.xml", "rss.xml"]
-build_search_index = true
+build_search_index = false
 taxonomies = [
   { name = "keywords", feed = false, render = true },
 ]
-
-# Spanish needs its own copy of [search]: without it the language falls back
-# to Zola's default fields and the indexer panics (zola 0.22.1).
-[languages.es.search]
-index_format = "elasticlunr_json"
-include_title = true
-include_description = true
-include_path = true
-include_content = true
-truncate_content_length = 400
 
 [languages.es.translations]
 nav_about = "Sobre mí"

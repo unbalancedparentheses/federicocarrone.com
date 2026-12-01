@@ -1082,6 +1082,26 @@ article {
 .text-align-end { text-align: end }
 
 /* Visually hidden but accessible to screen readers */
+.skip-link {
+  position: fixed;
+  top: -100%;
+  left: 1rem;
+  z-index: 10000;
+  padding: 0.6rem 1rem;
+  font-family: var(--font-ui);
+  font-size: 0.9rem;
+  font-weight: 600;
+  background: var(--color-dark);
+  color: var(--color-light);
+  text-decoration: none;
+  border-radius: 3px;
+}
+
+.skip-link:focus {
+  top: 1rem;
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
 .visually-hidden {
   position: absolute;
   width: 1px;
@@ -1479,29 +1499,6 @@ article {
   .episode-row {
     grid-template-columns: 1.5rem 64px minmax(0, 1fr);
     gap: var(--space-small);
-  }
-}
-
-/* Print styles */
-@media print {
-  #menu, footer, .toc {
-    display: none;
-  }
-
-  body {
-    font-size: 12pt;
-    background: white;
-    color: black;
-  }
-
-  a {
-    color: black;
-    text-decoration: underline;
-  }
-
-  pre {
-    white-space: pre-wrap;
-    border: 1px solid #ccc;
   }
 }
 
@@ -2031,145 +2028,6 @@ article {
   border-bottom: 1px solid var(--color-rule);
 }
 
-/* Hero section (latest item) */
-.hero {
-  margin-block-end: var(--space-very-large);
-}
-
-/**
- * Smaller than the page h1 on purpose. At 2.2em the latest article's title was
- * larger than the site owner's name directly above it, so the two competed for
- * first read.
- */
-
-/* Editorial river (items 2+) */
-
-.river {
-  display: flex;
-  flex-direction: column;
-}
-
-.river-item {
-  display: grid;
-  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-  gap: var(--space-large);
-  align-items: start;
-  padding-block: var(--space-large);
-  border-bottom: 1px solid var(--color-dark-lighter);
-}
-
-.river-item:last-child {
-  border-bottom: none;
-}
-
-.river-image-link {
-  display: block;
-  overflow: hidden;
-}
-
-.river-image {
-  width: 100%;
-  aspect-ratio: 3/2;
-  object-fit: cover;
-  display: block;
-  transition: transform 0.4s ease;
-}
-
-.river-image-link:hover .river-image {
-  transform: scale(1.02);
-}
-
-.river-body {
-  padding-block-start: var(--space-very-small);
-}
-
-.river-label {
-  font-size: 0.75em;
-  text-transform: uppercase;
-  letter-spacing: 0.12em;
-  color: var(--color-ornament);
-  font-weight: 600;
-}
-
-a.river-label {
-  color: var(--color-accent);
-  text-decoration: none;
-}
-
-a.river-label:hover,
-a.river-label:focus {
-  text-decoration: underline;
-}
-
-.river-title {
-  font-size: 1.5em;
-  margin-block: var(--space-very-small) var(--space-small);
-  line-height: 1.2;
-  font-weight: 600;
-}
-
-.river-title a {
-  color: inherit;
-}
-
-.river-title a:hover {
-  color: var(--color-accent);
-  text-decoration: none;
-}
-
-.river-description {
-  font-size: 1em;
-  color: var(--color-dark);
-  line-height: 1.5;
-  margin: 0 0 var(--space-small);
-}
-
-.river-meta {
-  font-size: 0.8em;
-  color: var(--color-light-darker);
-  margin: 0;
-}
-
-/* Ghost theme: hero + river */
-
-/* Mobile: hero + river + picks */
-@media (max-width: 700px) {
-  
-
-  .river-item {
-    grid-template-columns: 1fr;
-    gap: var(--space);
-    padding-block: var(--space);
-  }
-
-  .river-title {
-    font-size: 1.25em;
-  }
-}
-
-/**
- * Article header image (painting or photograph).
- *
- * Every header is cropped to one editorial ratio so the shape of an article
- * is the same whatever the source image happens to be, and so the opening
- * paragraph is always reachable without scrolling. Uncropped images let a
- * portrait painting push the prose a full screen down.
- *
- * Per-article overrides, all set in [extra] frontmatter:
- *   header_image_position  = "center 20%"  moves the crop's focal point
- *   header_image_ratio     = "4 / 3"       opts a specific image out of 16:9
- *   header_image_uncropped = true          shows the whole picture, uncropped
- */
-
-/**
- * Some compositions cannot be cropped at all. A vertical Dürer engraving loses
- * the knight's head, the hourglass and the skull at any landscape ratio, and
- * Holbein's Ambassadors loses the anamorphic skull that is the whole point of
- * the painting. These render whole and centred inside the same height budget:
- * a smaller picture, but the picture. Sizing by height rather than width is
- * what keeps the opening paragraph above the fold.
- */
-
 /* Article entry point */
 .entry-point {
   margin-block: var(--space-large);
@@ -2330,15 +2188,20 @@ a.river-label:focus {
 
 /* Print */
 @media print {
+  .site-header,
+  .skip-link,
   #menu,
+  #reading-progress,
   footer,
   .reading-progress,
   .share-bar,
   .newsletter,
+  .read-next,
   .related-articles,
   .previous-next-episodes,
   .breadcrumbs,
   .toc,
+  .copy-button,
   .talk-nav,
   .theme-toggle,
   .edit-link {
@@ -2370,6 +2233,11 @@ a.river-label:focus {
 
   h1, h2, h3 {
     break-after: avoid;
+  }
+
+  pre {
+    white-space: pre-wrap;
+    border: 1px solid #ccc;
   }
 
   pre, blockquote, figure {
@@ -2442,6 +2310,16 @@ a.river-label:focus {
       border-left-color: var(--color-accent);
       background: color-mix(in srgb, var(--color-accent) 5%, transparent);
     }
+  }
+
+  .search-result-meta {
+    display: block;
+    font-family: var(--font-ui);
+    font-size: 0.75rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--color-light-darker);
+    margin-block-end: 0.2rem;
   }
 
   .search-result-title {
