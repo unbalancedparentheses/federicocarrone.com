@@ -357,7 +357,20 @@
 
   function init() {
     var nodes = document.querySelectorAll(".ising-sim");
-    for (var i = 0; i < nodes.length; i++) build(nodes[i]);
+    // Build each simulation only as it nears the viewport: building every
+    // one on load blocked the main thread (750ms on an Explore page).
+    if (!("IntersectionObserver" in window)) {
+      for (var i = 0; i < nodes.length; i++) build(nodes[i]);
+      return;
+    }
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        io.unobserve(e.target);
+        build(e.target);
+      });
+    }, { rootMargin: "800px 0px" });
+    for (var j = 0; j < nodes.length; j++) io.observe(nodes[j]);
   }
 
   if (document.readyState === "loading") {

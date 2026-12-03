@@ -3497,8 +3497,13 @@ article.series-episode .previous-next-episodes > a {
     object-fit: cover;
   }
 
+  /* Bare declarations next to a nested rule inside @media are wrapped in
+     `& {}`: lightningcss drops the separating semicolon otherwise, and the
+     browser then discards the whole block. */
   @media (max-width: 700px) {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    & {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
 
     > li:nth-child(n + 5) {
       display: none;
@@ -4751,8 +4756,11 @@ main > .search-page > h1 {
   }
 
   @media (max-width: 800px) {
-    min-height: 0;
-    padding-block-start: 0;
+    /* Wrapped in `& {}` for the same lightningcss reason as the poster strip. */
+    & {
+      min-height: 0;
+      padding-block-start: 0;
+    }
 
     > img, > picture {
       position: relative;
@@ -6125,5 +6133,39 @@ html:root .reading.paper .prose.lic-plan {
     font-family: var(--font-ui);
     font-size: 0.85rem;
     font-weight: 600;
+  }
+}
+
+/* Home hero on phones: the photo is square and `cover` fills a tall screen
+   with it, which put the Earth behind the middle of the bio. Stack it
+   instead, as About does: the whole picture first, fading into the black,
+   then the bio on plain ground. */
+@media (max-width: 700px) {
+  .home-hero {
+    min-height: 0;
+    padding-block-start: 0;
+    justify-content: flex-start;
+  }
+
+  .home-hero > img {
+    position: relative;
+    inset: auto;
+    width: calc(100% + 2 * var(--gutter));
+    max-width: none;
+    height: auto;
+    aspect-ratio: 1;
+    margin-inline: calc(-1 * var(--gutter));
+    object-position: center;
+    -webkit-mask-image: linear-gradient(to bottom, #000 75%, transparent 100%);
+    mask-image: linear-gradient(to bottom, #000 75%, transparent 100%);
+  }
+
+  .home-hero::after {
+    display: none;
+  }
+
+  .home-hero .page-hero-body {
+    position: relative;
+    margin-block-start: -3rem;
   }
 }
