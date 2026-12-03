@@ -246,12 +246,28 @@
   {%- endif -%}
   <header class="page-hero full-width{% if item.extra.header_image_uncropped %} is-uncropped{% endif %}{% if not item.extra.header_image %} no-image{% endif %}"{% if crop %} style="{{ crop }}"{% endif %}>
     {%- if item.extra.header_image %}
+    {#- An uncropped (portrait) hero is never full width: main.css caps it at
+        min(44vw, 36rem) and 72vh tall on desktop, and 60vh tall on phones.
+        Telling the browser "100vw" made phones fetch a variant about three
+        times too wide, so derive the real box from the aspect ratio. -#}
+    {%- if item.extra.header_image_uncropped -%}
+      {%- set hm = get_image_metadata(path = "static" ~ item.extra.header_image) -%}
+      {%- set vh_phone = 60 * hm.width / hm.height -%}
+      {%- set vh_phone = vh_phone | round(precision = 1) -%}
+      {%- set vh_desk = 72 * hm.width / hm.height -%}
+      {%- set vh_desk = vh_desk | round(precision = 1) -%}
+      {%- set hero_sizes = "(max-width: 700px) min(100vw, " ~ vh_phone ~ "vh), min(44vw, 36rem, " ~ vh_desk ~ "vh)" -%}
+      {%- set hero_widths = [480, 800, 1200, 1600] -%}
+    {%- else -%}
+      {%- set hero_sizes = "100vw" -%}
+      {%- set hero_widths = [640, 1024, 1600, 2400] -%}
+    {%- endif %}
     {{ image::img(
       path = item.extra.header_image,
       alt = item.extra.header_image_alt | default(value = ""),
       class = "",
-      sizes = "100vw",
-      widths = [640, 1024, 1600, 2400],
+      sizes = hero_sizes,
+      widths = hero_widths,
       eager = true,
       style = ""
     ) }}

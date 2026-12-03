@@ -28,13 +28,13 @@
         "@type": "ListItem",
         "position": 1,
         "name": "{% if lang == "es" %}Inicio{% else %}Home{% endif %}",
-        "item": "https://federicocarrone.com{{ lp }}/"
+        "item": "https://federicocarrone.com{{ lp | safe }}/"
       },
       {
         "@type": "ListItem",
         "position": 2,
         "name": {{ trans(key = "nav_articles", lang = lang) | json_encode | safe }},
-        "item": "https://federicocarrone.com{{ lp }}/articles/"
+        "item": "https://federicocarrone.com{{ lp | safe }}/articles/"
       },
       {
         "@type": "ListItem",

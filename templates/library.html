@@ -17,7 +17,7 @@
   switches the fixed button and "more" labels; callers pass translated text
   and /es/ hrefs for everything else.
 #}
-{% macro shelf(href, heading, blurb, data, square, backlog, backlog_label, lang="en") %}
+{% macro shelf(href, heading, blurb, data, square, backlog, backlog_label, lang="en", first=false) %}
   {%- set collection = load_data(path = data) -%}
   {%- set_global total = 0 -%}
   {%- set_global covers = [] -%}
@@ -48,7 +48,7 @@
         {%- elif item.artist -%}{%- set alt = item.title ~ ", de " ~ item.artist -%}
         {%- endif -%}
       {%- endif %}
-      <a href="{{ href }}" title="{{ item.title }}">{{ image::img(path = item.image, alt = alt, class = "", sizes = "10rem", widths = [160, 320], eager = false, style = "") }}</a>
+      <a href="{{ href }}" title="{{ item.title }}">{{ image::img(path = item.image, alt = alt, class = "", sizes = "10rem", widths = [160, 320], eager = first and loop.first, style = "") }}</a>
       {%- endfor %}
       {%- set shown = covers | length -%}
       {%- if total > shown %}
@@ -70,7 +70,7 @@
     <p>Lo que le pasaría a un amigo que me pregunta, y lo que sigue en cada lista. Los puntajes y las fuentes salen de los archivos de datos detrás de cada página.</p>
   </header>
 
-  {{ self::shelf(href = "/es/anime/", heading = "Anime y animación", blurb = "recomendaciones, entre Canon y Vistos", data = "data/anime.toml", square = false, backlog = "/es/anime/backlog/", backlog_label = "Pendientes", lang = lang) }}
+  {{ self::shelf(href = "/es/anime/", heading = "Anime y animación", blurb = "recomendaciones, entre Canon y Vistos", data = "data/anime.toml", square = false, backlog = "/es/anime/backlog/", backlog_label = "Pendientes", lang = lang, first = true) }}
   {{ self::shelf(href = "/es/movies/", heading = "Películas", blurb = "recomendaciones por género", data = "data/movies.toml", square = false, backlog = "/es/movies/backlog/", backlog_label = "Para ver", lang = lang) }}
   {{ self::shelf(href = "/es/tv-series/", heading = "Series", blurb = "recomendaciones", data = "data/tv-series.toml", square = false, backlog = "/es/tv-series/backlog/", backlog_label = "Para ver", lang = lang) }}
   {{ self::shelf(href = "/es/games/", heading = "Juegos", blurb = "recomendaciones, ordenadas por puntaje", data = "data/games.toml", square = false, backlog = "/es/games/backlog/", backlog_label = "Para jugar", lang = lang) }}
@@ -88,7 +88,7 @@
     <p>What I'd hand a friend who asked, and what is next in each queue. Ratings and sources come from the data files behind each page.</p>
   </header>
 
-  {{ self::shelf(href = "/anime/", heading = "Anime & Animation", blurb = "picks, Canon and Watched", data = "data/anime.toml", square = false, backlog = "/anime/backlog/", backlog_label = "Backlog") }}
+  {{ self::shelf(href = "/anime/", heading = "Anime & Animation", blurb = "picks, Canon and Watched", data = "data/anime.toml", square = false, backlog = "/anime/backlog/", backlog_label = "Backlog", first = true) }}
   {{ self::shelf(href = "/movies/", heading = "Movies", blurb = "picks by genre", data = "data/movies.toml", square = false, backlog = "/movies/backlog/", backlog_label = "Want to Watch") }}
   {{ self::shelf(href = "/tv-series/", heading = "Series", blurb = "picks", data = "data/tv-series.toml", square = false, backlog = "/tv-series/backlog/", backlog_label = "Want to Watch") }}
   {{ self::shelf(href = "/games/", heading = "Games", blurb = "picks, sorted by rating", data = "data/games.toml", square = false, backlog = "/games/backlog/", backlog_label = "Want to Play") }}

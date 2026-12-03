@@ -8,6 +8,7 @@
   {%- if lang == "es" %}{% set lp = "/es" %}{% else %}{% set lp = "" %}{% endif -%}
   {%- set_global alt_url = page.extra.translation_url | default(value = "") -%}
   {%- set_global topic_pair = false -%}
+  {%- set_global topic_hreflang = false -%}
   {%- set trs = page.translations | default(value = section.translations | default(value = [])) -%}
   {%- for t in trs %}{% if t.lang != lang %}{% set_global alt_url = t.permalink %}{% endif %}{% endfor -%}
   {#- Topic pages share their slugs across languages. -#}
@@ -17,6 +18,12 @@
     {%- if term is defined %}{% set other_term = get_taxonomy_term(kind = "keywords", term = term.name, lang = other, required = false) %}{% endif -%}
     {%- if terms is defined or other_term -%}
       {%- set_global topic_pair = true -%}
+      {#- hreflang only between two indexable pages: a topic with fewer than
+          two pieces is noindex (see meta_robots below), and search engines
+          drop alternates that point at noindex pages. -#}
+      {%- if terms is defined or (term.pages | length >= 2 and other_term.pages | length >= 2) -%}
+        {%- set_global topic_hreflang = true -%}
+      {%- endif -%}
       {%- if lang == "es" %}{% set_global alt_url = current_path | replace(from = "/es/", to = "/") %}{% else %}{% set_global alt_url = "/es" ~ current_path %}{% endif -%}
     {%- else -%}
       {%- if lang == "es" %}{% set_global alt_url = "/keywords/" %}{% else %}{% set_global alt_url = "/es/keywords/" %}{% endif -%}
@@ -140,7 +147,7 @@
   {%- if page.updated %}
   <meta property="article:modified_time" content="{{ page.updated | date(format="%Y-%m-%dT%H:%M:%SZ") }}" />
   {%- endif %}
-  <meta property="article:author" content="https://federicocarrone.com{{ lp }}/about/" />
+  <meta property="article:author" content="https://federicocarrone.com{{ lp | safe }}/about/" />
   {%- if page.taxonomies.keywords %}
   {%- for keyword in page.taxonomies.keywords %}
   <meta property="article:tag" content="{{ keyword }}" />
@@ -209,7 +216,7 @@
   {%- endif %}
   {#- Topic pages (and the topic index) have no Zola translations, but share
       slugs across languages; announce the pair to search engines too. -#}
-  {%- if topic_pair %}
+  {%- if topic_hreflang %}
   {%- set here = config.base_url ~ current_path %}
   {%- set there = config.base_url ~ alt_url %}
   {%- if lang == "es" %}{% set en_url = there %}{% set es_url = here %}{% else %}{% set en_url = here %}{% set es_url = there %}{% endif %}
@@ -248,7 +255,7 @@
     "@context": "https://schema.org",
     "@type": "WebSite",
     "@id": "https://federicocarrone.com/#website",
-    "url": "https://federicocarrone.com{{ lp }}/",
+    "url": "https://federicocarrone.com{{ lp | safe }}/",
     "name": "Federico Carrone",
     "alternateName": "federicocarrone.com",
     "publisher": {
@@ -262,7 +269,7 @@
       "@type": "SearchAction",
       "target": {
         "@type": "EntryPoint",
-        "urlTemplate": "https://federicocarrone.com{{ lp }}/search/?q={search_term_string}"
+        "urlTemplate": "https://federicocarrone.com{{ lp | safe }}/search/?q={search_term_string}"
       },
       "query-input": "required name=search_term_string"
     }
@@ -285,8 +292,7 @@
         "https://x.com/federicocarrone",
         "https://github.com/unbalancedparentheses",
         "https://www.linkedin.com/in/federicocarrone/",
-        "https://lambdaclass.com",
-        "https://ergodicgroup.com"
+        "https://ergodicgroup.com/team/"
       ]
     }
     {%- for name in page.extra.authors | default(value = page.authors | default(value = [])) %}{% if name != "Federico Carrone" %}, {
