@@ -23,7 +23,7 @@ A process is **ergodic** when the average over time, for one participant, equals
 
 <!-- more -->
 
-This is the short version of an idea that runs through most of what I write about finance. The long versions are linked at the end.
+This is the short version of an idea that runs through most of what I write about finance. The word comes from statistical physics, where it describes molecules in a gas. Here it is only about money. The long versions are linked at the end.
 
 ## One coin, two answers
 

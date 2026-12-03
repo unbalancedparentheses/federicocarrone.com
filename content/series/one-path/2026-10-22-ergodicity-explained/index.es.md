@@ -8,7 +8,7 @@ description = "Un proceso es ergódico cuando el promedio en el tiempo es igual 
 keywords = ["ergodicity", "ergodicity economics", "Kelly criterion", "fat tails"]
 [extra]
 seo_title = "La ergodicidad, explicada: el promedio no es tu resultado"
-source_hash = "317880342f7e63f3"
+source_hash = "430bd3545e3ae3e9"
 machine_translated = true
 meta_description = "La ergodicidad explicada con una moneda: el jugador promedio se hace rico y casi todos se funden. Promedios temporales, de ensamble y qué hacer."
 author = "Federico Carrone"
@@ -25,7 +25,7 @@ Un proceso es **ergódico** cuando el promedio a lo largo del tiempo, para un pa
 
 <!-- more -->
 
-Esta es la versión corta de una idea que atraviesa casi todo lo que escribo sobre finanzas. Las versiones largas están linkeadas al final.
+Esta es la versión corta de una idea que atraviesa casi todo lo que escribo sobre finanzas. La palabra viene de la física estadística, donde describe moléculas en un gas. Acá se trata solo de plata. Las versiones largas están linkeadas al final.
 
 ## Una moneda, dos respuestas
 

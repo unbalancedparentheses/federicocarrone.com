@@ -7,7 +7,7 @@ description = "El criterio de Kelly dice qué parte de tu riqueza poner en una a
 [taxonomies]
 keywords = ["Kelly criterion", "ergodicity", "volatility", "logarithms"]
 [extra]
-source_hash = "d447cfb6c224332a"
+source_hash = "e99b1ec69ee5bea3"
 machine_translated = true
 meta_description = "El criterio de Kelly explicado: el tamaño de apuesta que maximiza el crecimiento, por qué apostar el doble no gana nada y por qué conviene apostar la mitad."
 author = "Federico Carrone"
@@ -55,6 +55,18 @@ La curva es casi simétrica alrededor del máximo, pero sus consecuencias no. Ap
 Por esa asimetría casi todos los que usan Kelly en la práctica apuestan una fracción de él. La fracción de Kelly solo es óptima si conocés las probabilidades exactas, y nunca las conocés. Si tu estimación de la ventaja es el doble de la real, el Kelly completo te deja en el punto de empate de la curva. Medio Kelly, con el mismo error, te deja en Kelly completo.
 
 Las caídas cuentan la misma historia. En la versión en tiempo continuo del problema, Ed Thorp mostró que apostar una fracción $c$ de Kelly da una probabilidad de $x^{2/c - 1}$ de que tu riqueza caiga alguna vez a una fracción $x$ de donde empezó. Con Kelly completo, la probabilidad de quedarte alguna vez con la mitad es una en dos. Con medio Kelly, una en ocho. El Kelly completo maximiza el crecimiento, y el viaje es brutal.
+
+Como referencia, este es el Kelly completo para algunas apuestas simples, como fracción de tu riqueza. Medio Kelly es la mitad de cada número.
+
+| Probabilidad de ganar | Paga la mitad de lo apostado | Paga lo mismo que apostaste | Paga el doble de lo apostado |
+|---|---|---|---|
+| 40% | no apostar | no apostar | 10% |
+| 51% | no apostar | 2% | 26,5% |
+| 55% | no apostar | 10% | 32,5% |
+| 60% | no apostar | 20% | 40% |
+| 70% | 10% | 40% | 55% |
+
+Una moneda que ganás el 51% de las veces, pagando lo mismo que apostaste, vale la pena, pero solo con el 2% de lo que tenés. Una apuesta que paga la mitad de lo apostado necesita más de dos chances en tres de ganar antes de valer algo.
 
 ## Para inversores
 
