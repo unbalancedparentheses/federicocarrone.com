@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="en">
+    <title> - compilers</title>
+    <link rel="self" type="application/atom+xml" href="https://federicocarrone.com/keywords/compilers/atom.xml"/>
+    <link rel="alternate" type="text/html" href="https://federicocarrone.com"/>
+    <generator uri="https://www.getzola.org/">Zola</generator>
+    <updated>2026-10-04T00:00:00+00:00</updated>
+    <id>https://federicocarrone.com/keywords/compilers/atom.xml</id>
+    <entry xml:lang="en">
+        <title>A Fact-Producing Compiler</title>
+        <published>2026-04-09T00:00:00+00:00</published>
+        <updated>2026-10-04T00:00:00+00:00</updated>
+        
+        <author>
+          <name>
+            
+              Unknown
+            
+          </name>
+        </author>
+        
+        <link rel="alternate" type="text/html" href="https://federicocarrone.com/series/concrete/a-fact-producing-compiler/"/>
+        <id>https://federicocarrone.com/series/concrete/a-fact-producing-compiler/</id>
+        
+        <summary type="html">&lt;blockquote&gt;
+&lt;p&gt;Series note: this article is part of the Concrete series and responds to Dmitri Sotnikov’s &lt;a rel=&quot;noopener external&quot; target=&quot;_blank&quot; href=&quot;https:&#x2F;&#x2F;yogthos.net&#x2F;posts&#x2F;2026-04-08-neurosymbolic-mcp.html&quot;&gt;Giving LLMs a Formal Reasoning Engine for Code Analysis&lt;&#x2F;a&gt;.
+Related: &lt;a href=&quot;https:&#x2F;&#x2F;federicocarrone.com&#x2F;series&#x2F;concrete&#x2F;when-the-compiler-is-the-oracle&#x2F;&quot;&gt;When the Compiler Is the Oracle&lt;&#x2F;a&gt; and &lt;a href=&quot;https:&#x2F;&#x2F;federicocarrone.com&#x2F;series&#x2F;concrete&#x2F;the-concrete-programming-language-systems-programming-for-formal-reasoning&#x2F;&quot;&gt;Why Concrete Exists&lt;&#x2F;a&gt;.&lt;&#x2F;p&gt;
+&lt;&#x2F;blockquote&gt;
+&lt;p&gt;When an AI agent explores a codebase, it usually greps for names, reads a few matches, searches for callers, reads those, and tries to piece together a mental model of the program from text fragments. This works about as well as you would expect. The agent is asking structural questions about a program, things like “can user input reach this SQL query?” or “what changes if I touch this function?”, but the only tool it has is text search.&lt;&#x2F;p&gt;
+&lt;p&gt;Yesterday I read Dmitri Sotnikov’s &lt;a rel=&quot;noopener external&quot; target=&quot;_blank&quot; href=&quot;https:&#x2F;&#x2F;yogthos.net&#x2F;posts&#x2F;2026-04-08-neurosymbolic-mcp.html&quot;&gt;article&lt;&#x2F;a&gt; about giving LLMs a symbolic reasoning engine for code analysis. His tool, &lt;a rel=&quot;noopener external&quot; target=&quot;_blank&quot; href=&quot;https:&#x2F;&#x2F;github.com&#x2F;yogthos&#x2F;chiasmus&quot;&gt;Chiasmus&lt;&#x2F;a&gt;, parses source code with tree-sitter (a syntax parser), turns definitions and calls into logic facts, and lets an LLM run graph queries instead of grepping through files. That is a much better interface: the agent asks a structural question and gets a structural answer.&lt;&#x2F;p&gt;
+&lt;p&gt;Reading the post gave me a better phrase for part of what we are building with Concrete: a &lt;strong&gt;fact-producing compiler&lt;&#x2F;strong&gt;.&lt;&#x2F;p&gt;
+&lt;p&gt;Concrete is the systems programming language we are building for programs that need auditability. It compiles code into an executable and into checked statements about what that executable can do.&lt;&#x2F;p&gt;</summary>
+        
+    </entry>
+    <entry xml:lang="en">
+        <title>When the Compiler Is the Oracle</title>
+        <published>2026-03-20T00:00:00+00:00</published>
+        <updated>2026-10-04T00:00:00+00:00</updated>
+        
+        <author>
+          <name>
+            
+              Unknown
+            
+          </name>
+        </author>
+        
+        <link rel="alternate" type="text/html" href="https://federicocarrone.com/series/concrete/when-the-compiler-is-the-oracle/"/>
+        <id>https://federicocarrone.com/series/concrete/when-the-compiler-is-the-oracle/</id>
+        
+        <summary type="html">&lt;blockquote&gt;
+&lt;p&gt;Series note: this is the most practical entry point in the Concrete series.
+If you want the shorter manifesto first, read &lt;a href=&quot;https:&#x2F;&#x2F;federicocarrone.com&#x2F;series&#x2F;concrete&#x2F;the-concrete-programming-language-systems-programming-for-formal-reasoning&#x2F;&quot;&gt;Why Concrete Exists&lt;&#x2F;a&gt;. If you want the language reference behind this article, use &lt;a href=&quot;https:&#x2F;&#x2F;federicocarrone.com&#x2F;series&#x2F;concrete&#x2F;spec&#x2F;&quot;&gt;Concrete Spec&lt;&#x2F;a&gt;.&lt;&#x2F;p&gt;
+&lt;&#x2F;blockquote&gt;
+&lt;p&gt;I have been building &lt;a rel=&quot;noopener external&quot; target=&quot;_blank&quot; href=&quot;https:&#x2F;&#x2F;github.com&#x2F;unbalancedparentheses&#x2F;concrete2&quot;&gt;Concrete&lt;&#x2F;a&gt; for a while now. Something happened this week that I did not plan for, and it may end up mattering more than the things I set out to build on purpose.&lt;&#x2F;p&gt;
+&lt;p&gt;I let an AI agent improve a Concrete program using only the compiler’s reports as feedback. No profiler. No benchmarks. The agent read what the compiler knew about the program, tried refactorings, checked if the compiler’s answers improved, and kept or reverted. It worked better than I expected. The compiler had made the search space clean enough that the agent did not have to wander through benchmark fog.&lt;&#x2F;p&gt;
+&lt;p&gt;That points at why Concrete is useful in the first place. A language that makes authority, allocation, trust boundaries, and proof surface explicit is easier to audit, easier to optimize, and easier to automate against. You do not have to reconstruct the truth from profiler traces, stale docs, and reviewer intuition. The compiler can tell you what is true about the program, and that changes how you build systems software. To explain why, I need to start with what Concrete is and what makes it different.&lt;&#x2F;p&gt;</summary>
+        
+    </entry>
+</feed>

@@ -1,0 +1,491 @@
+<!doctype html>
+<html lang="en">
+<head><meta http-equiv="content-type" content="text/html; charset=utf-8" />
+
+  <meta
+  http-equiv="content-security-policy"
+  content="default-src 'self'; img-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self' https://cloud.umami.is; child-src 'self' https://www.youtube-nocookie.com; connect-src 'self' https://api-gateway.umami.dev; form-action 'self' https://buttondown.com"
+  >
+
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="color-scheme" content="dark light" />
+  <meta name="theme-color" content="#0a0a0b" />
+
+  <title>The Kelly Criterion: How Much to Bet When You Have an Edge</title>
+
+  <link rel="preload" href="/fonts/gloock-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/fonts/pagella-regular-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="https://federicocarrone.com/style/min/main.css?h=0b1fb4744e9375336f1a" />
+  
+  <link rel="stylesheet" href="https://federicocarrone.com/giallo.css" />
+
+  <link rel="icon" type="image/svg+xml" href="https://federicocarrone.com/favicon.svg" />
+  <link rel="icon" type="image/png" sizes="48x48" href="https://federicocarrone.com/favicon-48.png" />
+  <link rel="icon" type="image/x-icon" href="https://federicocarrone.com/favicon.ico" />
+  <link rel="apple-touch-icon" sizes="180x180" href="https://federicocarrone.com/apple-touch-icon.png" />
+  <link rel="alternate" type="application/rss+xml" title="RSS Feed" href="https://federicocarrone.com/rss.xml" />
+  <link rel="alternate" type="application/atom+xml" title="Atom Feed" href="https://federicocarrone.com/atom.xml" />
+  <link rel="alternate" type="text/plain" title="LLM Context" href="https://federicocarrone.com/llms.txt" />
+  <link rel="alternate" type="text/plain" title="LLM Full Context" href="https://federicocarrone.com/llms-full.txt" />
+  <link rel="alternate" type="text/markdown" title="Markdown" href="https://federicocarrone.com/series/one-path/kelly-criterion/index.md" />
+
+  <link rel="preconnect" href="https://cloud.umami.is" crossorigin />
+  <link rel="dns-prefetch" href="https://cloud.umami.is" />
+  <link rel="preconnect" href="https://api-gateway.umami.dev" crossorigin />
+  <link rel="dns-prefetch" href="https://api-gateway.umami.dev" />
+
+  <meta name="author" content="Federico Carrone" />
+  <meta name="robots" content="index, follow" />
+  <meta name="description" content="The Kelly criterion explained: the bet size that maximizes long-run growth, why betting twice Kelly earns nothing, and why most people should bet half." />
+  <meta property="og:title" content="The Kelly Criterion: How Much to Bet When You Have an Edge, from the series One Path" />
+  <meta property="og:description" content="The Kelly criterion explained: the bet size that maximizes long-run growth, why betting twice Kelly earns nothing, and why most people should bet half." />
+  <meta property="og:site_name" content="Federico Carrone" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="article:published_time" content="2026-10-22T00:00:00Z" />
+  <meta property="article:author" content="https://federicocarrone.com/about/" />
+  <meta property="article:tag" content="Kelly criterion" />
+  <meta property="article:tag" content="ergodicity" />
+  <meta property="article:tag" content="volatility" />
+  <meta property="article:tag" content="logarithms" /><meta property="og:type" content="article" />
+  <meta property="og:url" content="https://federicocarrone.com/series/one-path/kelly-criterion/" />
+  <meta property="og:image" content="https://federicocarrone.com/processed_images/las-vegas-money-wheel.1c91f095bcf93a3f.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="A large illuminated casino money wheel lined with dollar bills under a neon Wheel of Fortune sign, above a betting table with dollar notes under glass" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="The Kelly Criterion: How Much to Bet When You Have an Edge" />
+  <meta name="twitter:description" content="The Kelly criterion explained: the bet size that maximizes long-run growth, why betting twice Kelly earns nothing, and why most people should bet half." />
+  <meta name="twitter:image" content="https://federicocarrone.com/processed_images/las-vegas-money-wheel.1c91f095bcf93a3f.jpg" />
+  <meta name="twitter:site" content="@federicocarrone" />
+  <meta name="twitter:creator" content="@federicocarrone" />
+  <link rel="alternate" hreflang="es" href="https://federicocarrone.com/es/series/one-path/kelly-criterion/" />
+  <link rel="alternate" hreflang="en" href="https://federicocarrone.com/series/one-path/kelly-criterion/" />
+  <link rel="alternate" hreflang="x-default" href="https://federicocarrone.com/series/one-path/kelly-criterion/" />
+  <link rel="canonical" href="https://federicocarrone.com/series/one-path/kelly-criterion/" />
+
+  <script defer src="https://cloud.umami.is/script.js" data-website-id="062ee306-b2e8-479b-80fd-1afeefa0bb29"></script>
+  <script defer src="https://federicocarrone.com/js/code-copy.js?h=92f422011ed543a4a331"></script>
+  <script defer src="https://federicocarrone.com/js/reading-progress.js?h=8ec4e2a70c0de7366ab0"></script>
+  <script defer src="https://federicocarrone.com/js/ui.js?h=b32485c832f619c91c18"></script>
+  <link rel="stylesheet" href="https://federicocarrone.com/vendor/katex/katex.min.css" />
+  <script defer src="https://federicocarrone.com/vendor/katex/katex.min.js"></script>
+  <script defer src="https://federicocarrone.com/vendor/katex/auto-render.min.js"></script>
+  <script defer src="https://federicocarrone.com/js/katex-init.js?h=44c2f3024d1731718ea5"></script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "@id": "https://federicocarrone.com/#website",
+    "url": "https://federicocarrone.com/",
+    "name": "Federico Carrone",
+    "alternateName": "federicocarrone.com",
+    "publisher": {
+      "@type": "Person",
+      "@id": "https://federicocarrone.com/about/#person",
+      "name": "Federico Carrone",
+      "url": "https://federicocarrone.com/about/"
+    },
+    "inLanguage": "en",
+    "potentialAction": {
+      "@type": "SearchAction",
+      "target": {
+        "@type": "EntryPoint",
+        "urlTemplate": "https://federicocarrone.com/search/?q={search_term_string}"
+      },
+      "query-input": "required name=search_term_string"
+    }
+  }
+  </script>
+
+  
+  
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": "The Kelly Criterion: How Much to Bet When You Have an Edge",
+    "author": [{
+      "@type": "Person",
+      "@id": "https://federicocarrone.com/about/#person",
+      "name": "Federico Carrone",
+      "url": "https://federicocarrone.com/about/",
+      "sameAs": [
+        "https://x.com/federicocarrone",
+        "https://github.com/unbalancedparentheses",
+        "https://www.linkedin.com/in/federicocarrone/",
+        "https://ergodicgroup.com/team/"
+      ]
+    }],
+    "publisher": {
+      "@type": "Person",
+      "@id": "https://federicocarrone.com/about/#person",
+      "name": "Federico Carrone",
+      "url": "https://federicocarrone.com"
+    },
+    "url": "https://federicocarrone.com/series/one-path/kelly-criterion/",
+    "isPartOf": [
+      {
+        "@id": "https://federicocarrone.com/#website"
+      },
+      {
+        "@type": "CreativeWorkSeries",
+        "name": "One Path",
+        "url": "https://federicocarrone.com/series/one-path/"
+      }
+    ],
+    "inLanguage": "en",
+    "datePublished": "2026-10-22",
+    "image": "https://federicocarrone.com/processed_images/las-vegas-money-wheel.1c91f095bcf93a3f.jpg",
+    "description": "The Kelly criterion says how much of your wealth to put on a bet you expect to win: the fraction that maximizes the growth rate you live through over time. Why overbetting is worse than underbetting, and what it means for investors.",
+    "keywords": "Kelly criterion, ergodicity, volatility, logarithms",
+    "wordCount": 1330,
+    "timeRequired": "PT7M",
+    "mainEntityOfPage": {
+      "@type": "WebPage",
+      "@id": "https://federicocarrone.com/series/one-path/kelly-criterion/"
+    }
+  }
+  </script>
+  
+</head>
+<body class="content-grid has-hero">
+
+<a class="skip-link" href="#main">Skip to content</a>
+<div id="reading-progress" class="full-width" aria-hidden="true"></div><header class="site-header full-width">
+  <a class="site-brand" href="/">Federico Carrone</a>
+  <nav id="menu" aria-label="Main navigation">
+    <button id="menu-toggle" class="menu-toggle" aria-label="Toggle menu" aria-expanded="false">&#9776;</button>
+    <ul>
+      <li><a href="/about/">About</a></li>
+      <li><a href="/articles/">Articles</a></li>
+      <li><a href="/series/" aria-current="page">Series</a></li>
+      <li><a href="/talks/">Talks</a></li>
+      <li><a href="/library/">Library</a></li>
+      <li><a href="/explore/">Explore</a></li>
+      <li><a href="/licenciatura-sistemas-complejos/">Complex Systems</a></li>
+      <li><a href="/search/">Search</a></li>
+      <li class="lang-switch" aria-label="Language">
+        <span class="lang-current" aria-current="true" title="English">EN</span><a href="https://federicocarrone.com/es/series/one-path/kelly-criterion/" hreflang="es" lang="es" title="Leer en español">ES</a>
+      </li>
+    </ul>
+  </nav>
+</header>
+
+<main id="main" class="full-width content-grid" vocab="https://schema.org">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Home",
+        "item": "https://federicocarrone.com/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Series",
+        "item": "https://federicocarrone.com/series/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "One Path",
+        "item": "https://federicocarrone.com/series/one-path/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 4,
+        "name": "The Kelly Criterion: How Much to Bet When You Have an Edge"
+      }
+    ]
+  }
+  </script>
+
+  <article class="series-episode" typeof="Article">
+    <span property="isPartOf" typeof="CreativeWorkSeries" hidden><span property="name">One Path</span><link property="url" href="https://federicocarrone.com/series/one-path/" /></span>
+    <header class="page-hero full-width is-uncropped">
+    <img src="&#x2F;images&#x2F;photos&#x2F;las-vegas-money-wheel.webp"
+  srcset="https://federicocarrone.com/processed_images/las-vegas-money-wheel.4758f5222db1bdc8.webp 480w, https://federicocarrone.com/processed_images/las-vegas-money-wheel.ff94c23b39709952.webp 800w, https://federicocarrone.com/processed_images/las-vegas-money-wheel.0884b611e08ef6ef.webp 1200w, https://federicocarrone.com/processed_images/las-vegas-money-wheel.a68079a6dcc0d3df.webp 1600w"
+  sizes="(max-width: 700px) min(100vw, 47.4vh), min(44vw, 36rem, 56.8vh)"
+  width="1800" height="2280"
+  alt="A large illuminated casino money wheel lined with dollar bills under a neon Wheel of Fortune sign, above a betting table with dollar notes under glass" fetchpriority="high" />
+    <div class="page-hero-body">
+      <a class="eyebrow" href="/series/one-path/">Series · One Path — Ergodicity, compounding, and survival</a>
+      <h1 property="name">The Kelly Criterion: How Much to Bet When You Have an Edge</h1>
+      <p class="page-hero-dek">The Kelly criterion says how much of your wealth to put on a bet you expect to win: the fraction that maximizes the growth rate you live through over time. Why overbetting is worse than underbetting, and what it means for investors.</p>
+      <div class="page-hero-meta">
+        <time datetime="2026-10-22" property="datePublished">October 22, 2026</time>
+        <span property="timeRequired" content="PT7M">7 min read</span>
+        <span property="keywords" content="Kelly criterion, ergodicity, volatility, logarithms"><a href="/keywords/kelly-criterion/">Kelly criterion</a> · <a href="/keywords/ergodicity/">ergodicity</a> · <a href="/keywords/volatility/">volatility</a> · <a href="/keywords/logarithms/">logarithms</a></span>
+      </div>
+    </div>
+  </header>
+  <p class="hero-caption full-width">
+    <span class="eyebrow">On the image</span>
+    <span class="hero-caption-note">Every bet on this wheel has a house edge, so the Kelly answer is to bet nothing. The formula only tells you how much to bet once the odds are on your side, which is why Thorp took it to blackjack, where card counting could tilt them.</span>
+    <span>Cleopatra's Wheel of Fortune, a money wheel at Caesars Palace, Las Vegas, photographed between 1980 and 2006. Photo: Carol M. Highsmith, Library of Congress, public domain.</span>
+  </p>
+
+
+    <div class="reading paper">
+      <aside class="reading-rail">
+        
+  
+  <nav class="toc" aria-label="Table of contents">
+    <h2>Table of contents</h2>
+    <ul>
+      <li>
+        <a href="https://federicocarrone.com/series/one-path/kelly-criterion/#where-it-comes-from">Where it comes from</a>
+      </li>
+      <li>
+        <a href="https://federicocarrone.com/series/one-path/kelly-criterion/#the-coin-again">The coin, again</a>
+      </li>
+      <li>
+        <a href="https://federicocarrone.com/series/one-path/kelly-criterion/#half-kelly">Half Kelly</a>
+      </li>
+      <li>
+        <a href="https://federicocarrone.com/series/one-path/kelly-criterion/#for-investors">For investors</a>
+      </li>
+      <li>
+        <a href="https://federicocarrone.com/series/one-path/kelly-criterion/#checked-in-lean">Checked in Lean</a>
+      </li>
+      <li>
+        <a href="https://federicocarrone.com/series/one-path/kelly-criterion/#the-limits">The limits</a>
+      </li>
+      <li>
+        <a href="https://federicocarrone.com/series/one-path/kelly-criterion/#further-reading">Further reading</a>
+      </li>
+    </ul>
+  </nav>
+  
+
+      </aside>
+
+      <div class="prose">
+        
+
+        <p>The <strong>Kelly criterion</strong> tells you how much of your wealth to put on a bet you expect to win. It picks the fraction that maximizes the growth rate of your wealth over time, the rate you actually live through when you bet again and again with the same money. For a bet that pays $b$ times your stake with probability $p$ and loses the stake otherwise, the Kelly fraction is $f^* = p - (1-p)/b$.</p>
+<span id="continue-reading"></span>
+<p>This is the third piece in a series. The <a href="/series/one-path/ergodicity-explained/">first</a> explains why the average outcome is not the one you live, and the <a href="/series/one-path/volatility-drag/">second</a> why your average return overstates your wealth. Kelly is what you do about both.</p>
+<h2 id="where-it-comes-from"><a class="zola-anchor" href="#where-it-comes-from" aria-label="Anchor link for: where-it-comes-from">#</a>Where it comes from</h2>
+<p>In 1956 John Kelly, a physicist at Bell Labs, published “A New Interpretation of Information Rate.” His setup was a gambler who receives horse race results over a noisy private wire before the bookmakers do. The question was how much the gambler should bet, given that the tips are only sometimes right. Bet nothing and the edge is wasted. Bet everything and one wrong tip wipes you out. Kelly showed that the bet which maximizes the long-run growth rate of wealth is the one that maximizes the expected logarithm of wealth, and that the growth rate it achieves equals the information rate of the wire.</p>
+<p>The logarithm is the same one from the earlier pieces. It turns compounding into addition, so maximizing the expected log is maximizing the average growth rate along one path through time.</p>
+<h2 id="the-coin-again"><a class="zola-anchor" href="#the-coin-again" aria-label="Anchor link for: the-coin-again">#</a>The coin, again</h2>
+<p>Go back to the coin from the first piece: heads multiplies whatever you bet by 1.5, tails by 0.6. Betting everything loses about 5% a round, even though each toss has a positive expected value. Now bet only a fraction $f$ of your wealth each round. Heads multiplies your wealth by $1 + 0.5f$, tails by $1 - 0.4f$, and the growth rate per round is</p>
+<p>$$g(f) = 0.5 \ln(1 + 0.5f) + 0.5 \ln(1 - 0.4f)$$</p>
+<p>Play with the fraction below. The top panel is $g(f)$, the bottom one shows twenty players making a hundred bets each at the fraction you choose.</p>
+<figure class="fixed-point-sim-fig">
+  <div class="fixed-point-sim" data-sim="kelly-growth">
+    <noscript>This interactive simulation needs JavaScript enabled.</noscript>
+  </div>
+  
+  <figcaption>Growth per round against the fraction bet on the 1.5 &#x2F; 0.6 coin. The curve peaks at 25%, crosses zero at exactly 50%, and is deeply negative at 100%.</figcaption>
+  
+</figure>
+<script defer src="https://federicocarrone.com/js/fixed-point-sims.js?h=1f2b59e5e6552282dc04"></script>
+<p class="explore-backlink"><a href="/explore/tails-and-uncertainty/#kelly-growth">Open this simulation in Explore &rarr;</a></p>
+<p>Three numbers matter:</p>
+<ul>
+<li><strong>At 25% the growth rate peaks</strong>, at about 0.62% a round. That is the Kelly fraction.</li>
+<li><strong>At 50% it is exactly zero.</strong> Heads gives $1.25$, tails $0.8$, and $1.25 \times 0.8 = 1$. Betting twice the Kelly fraction earns nothing in the long run, with all the volatility of a much larger bet.</li>
+<li><strong>At 100% it is about −5% a round</strong>, the losing game from the first piece.</li>
+</ul>
+<p>The curve is close to symmetric around its peak, but its consequences are not. Betting half of Kelly keeps 75% of the growth with half the volatility. Betting twice Kelly keeps none of it.</p>
+<h2 id="half-kelly"><a class="zola-anchor" href="#half-kelly" aria-label="Anchor link for: half-kelly">#</a>Half Kelly</h2>
+<p>That asymmetry is why almost everyone who uses Kelly in practice bets a fraction of it. The Kelly fraction is only optimal if you know the odds exactly, and you never do. If your estimate of the edge is too high by a factor of two, full Kelly puts you at the breakeven point of the curve. Half Kelly, under the same mistake, puts you at full Kelly.</p>
+<p>Drawdowns tell the same story. In the continuous-time version of the problem, Ed Thorp showed that betting a fraction $c$ of Kelly gives a probability of $x^{2/c - 1}$ that your wealth ever falls to a fraction $x$ of where it started. At full Kelly, the chance of ever being cut in half is one in two. At half Kelly it is one in eight. Full Kelly maximizes growth, and the ride is brutal.</p>
+<p>For reference, here is full Kelly for a few simple bets, as a fraction of your wealth. Half Kelly is half of each number.</p>
+<table><thead><tr><th>Chance of winning</th><th>Pays half your stake</th><th>Pays even money</th><th>Pays twice your stake</th></tr></thead><tbody>
+<tr><td>40%</td><td>no bet</td><td>no bet</td><td>10%</td></tr>
+<tr><td>51%</td><td>no bet</td><td>2%</td><td>26.5%</td></tr>
+<tr><td>55%</td><td>no bet</td><td>10%</td><td>32.5%</td></tr>
+<tr><td>60%</td><td>no bet</td><td>20%</td><td>40%</td></tr>
+<tr><td>70%</td><td>10%</td><td>40%</td><td>55%</td></tr>
+</tbody></table>
+<p>A coin you win 51% of the time at even money is worth betting, but only 2% of what you have. A bet that pays half your stake needs a better than two in three chance of winning before it is worth anything at all.</p>
+<h2 id="for-investors"><a class="zola-anchor" href="#for-investors" aria-label="Anchor link for: for-investors">#</a>For investors</h2>
+<p>The same logic applies to how much of your money to keep in a risky asset. For returns that behave like geometric Brownian motion, the Kelly fraction is</p>
+<p>$$f^* = \frac{\mu - r}{\sigma^2}$$</p>
+<p>where $\mu - r$ is the expected return above the risk-free rate and $\sigma^2$ the variance. With an equity premium of 5% a year and volatility of 18%, full Kelly says to hold about 154% of your wealth in stocks, which means borrowing. Half Kelly says about 77%. If the true premium is 3% instead of 5%, full Kelly falls to about 93%, and the investor who borrowed to reach 154% is now betting well past it.</p>
+<p>Two things follow. Leverage is not free: past the Kelly fraction, more exposure lowers your long-run growth, and twice Kelly brings it to roughly the risk-free rate. And because the inputs are uncertain, the honest version of Kelly for investors is a range well below the formula, not the formula itself.</p>
+<h2 id="checked-in-lean"><a class="zola-anchor" href="#checked-in-lean" aria-label="Anchor link for: checked-in-lean">#</a>Checked in Lean</h2>
+<p>The optimality is proved in <a rel="noopener external" target="_blank" href="https://github.com/unbalancedparentheses/lean-ergodicity">lean-ergodicity</a> for any bet with two outcomes: a gain of $u$ per unit staked with probability $p$, a loss of $d$ per unit otherwise. No fraction that keeps your wealth positive grows faster than $(pu - (1-p)d)/(ud)$.</p>
+<pre class="giallo z-code"><code data-lang="lean"><span class="giallo-l"><span class="z-keyword">theorem</span><span class="z-entity z-name"> kelly_optimal</span><span> {p u d f : ℝ} (hp0 : </span><span class="z-constant">0</span><span> &lt; p) (hp1 : p &lt; </span><span class="z-constant">1</span><span>) (hu : </span><span class="z-constant">0</span><span> &lt; u) (hd : </span><span class="z-constant">0</span><span> &lt; d)</span></span>
+<span class="giallo-l"><span>    (hf1 : </span><span class="z-constant">0</span><span> &lt; </span><span class="z-constant">1</span><span> + u * f) (hf2 : </span><span class="z-constant">0</span><span> &lt; </span><span class="z-constant">1</span><span> - d * f) :</span></span>
+<span class="giallo-l"><span>    growth p u d f ≤ growth p u d (kellyFraction p u d)</span></span></code></pre>
+<p>The same file proves that the optimal growth is strictly positive whenever the bet has an edge, that the coin’s Kelly fraction is exactly one quarter, and that betting everything on it shrinks your wealth. A second file proves the investor version: starting from the growth rate of geometric Brownian motion, the Kelly leverage $(\mu - r)/\sigma^2$ is optimal, twice Kelly earns exactly the risk-free rate, and half Kelly keeps exactly three quarters of the excess growth.</p>
+<h2 id="the-limits"><a class="zola-anchor" href="#the-limits" aria-label="Anchor link for: the-limits">#</a>The limits</h2>
+<p>Kelly maximizes the growth rate of wealth, which is what you care about if you will bet many times and want the most money in the long run. It is not the answer to every question. Paul Samuelson spent years arguing that a person with a fixed horizon and different preferences can rationally choose something else, and he was right that Kelly is a choice, not a law. In 1979 he made the point in an article written entirely in words of one syllable.</p>
+<p>The formula also assumes you know the odds, that bets are independent, and that the worst case is the one in your model. Real markets have fat tails, and the bet that ruins you is usually the one your model said could not happen. Kelly with a wrong model is overbetting with a formula attached.</p>
+<h2 id="further-reading"><a class="zola-anchor" href="#further-reading" aria-label="Anchor link for: further-reading">#</a>Further reading</h2>
+<ul>
+<li><a href="/series/one-path/ergodicity-explained/">Ergodicity, Explained</a>: why the coin loses when you bet everything.</li>
+<li><a href="/series/one-path/volatility-drag/">Volatility Drag</a>: why the variance term in Kelly’s formula is a cost.</li>
+<li><a href="/series/leptokurtic/at-the-core-of-finance-lies-geometry-in-the-end-its-all-jensens-inequality/">Finance Is Geometry</a>: Kelly, Jensen and tail hedging in one long argument.</li>
+<li>John L. Kelly Jr. (1956). “A New Interpretation of Information Rate.” <em>Bell System Technical Journal</em> 35(4).</li>
+<li>Edward O. Thorp (2006). “The Kelly Criterion in Blackjack, Sports Betting, and the Stock Market.” In <em>Handbook of Asset and Liability Management</em>, Volume 1.</li>
+<li>Paul A. Samuelson (1979). “Why We Should Not Make Mean Log of Wealth Big Though Years to Act Are Long.” <em>Journal of Banking and Finance</em> 3(4).</li>
+</ul>
+
+
+        <div class="end-matter">
+          <nav class="previous-next-episodes" aria-label="Series navigation"><a href="https:&#x2F;&#x2F;federicocarrone.com&#x2F;series&#x2F;one-path&#x2F;insurance&#x2F;" class="button text-align-start" rel="prev">
+                <span class="episode-nav-label">Previous episode</span>
+                <span class="episode-nav-title">Why Insurance Makes Both Sides Richer</span>
+              </a><a href="https:&#x2F;&#x2F;federicocarrone.com&#x2F;series&#x2F;one-path&#x2F;volatility-drag&#x2F;" class="button text-align-end" rel="next">
+                <span class="episode-nav-label">Next episode</span>
+                <span class="episode-nav-title">Volatility Drag: Why Your Average Return Overstates Your Wealth</span>
+              </a></nav>
+
+          <p class="series-backlink">From the series <a href="/series/one-path/">One Path</a>.</p>
+
+          <section class="cite" aria-label="How to cite">
+    <p class="cite-label eyebrow">Cite this</p><p class="cite-plain">Carrone, Federico. “The Kelly Criterion: How Much to Bet When You Have an Edge.” From the series <em>One Path</em>. federicocarrone.com (October 2026). https:&#x2F;&#x2F;federicocarrone.com&#x2F;series&#x2F;one-path&#x2F;kelly-criterion.</p>
+<pre class="cite-bibtex"><code>@misc{carrone2026kellycriterion,
+  title        = {The Kelly Criterion: How Much to Bet When You Have an Edge},
+  author       = {Carrone, Federico},
+  series       = {One Path},
+  howpublished = {federicocarrone.com},
+  year         = {2026},
+  month        = oct,
+  url          = {https:&#x2F;&#x2F;federicocarrone.com&#x2F;series&#x2F;one-path&#x2F;kelly-criterion}
+}</code></pre>
+  </section>
+
+
+          
+<p class="ai-colophon">Written with an LLM in the loop, like everything here. The ideas and the mistakes are mine. <a href="/about/#how-i-write">More on how I write</a>.</p>
+
+
+          
+          <ul class="tag-list" aria-label="Keywords">
+            <li><a href="/keywords/kelly-criterion/">Kelly criterion</a></li>
+            <li><a href="/keywords/ergodicity/">ergodicity</a></li>
+            <li><a href="/keywords/volatility/">volatility</a></li>
+            <li><a href="/keywords/logarithms/">logarithms</a></li>
+          </ul>
+          
+
+          
+  <nav class="ideas-in" aria-label="Ideas in this piece">
+    <span class="ideas-in-label">Ideas in this piece</span>
+    <a class="ideas-in-chip ideas-in-chip--markets" href="/explore/#idea=convexity">Convexity</a>
+    <a class="ideas-in-chip ideas-in-chip--markets" href="/explore/#idea=compounding">Compounding</a>
+    <a class="ideas-in-chip ideas-in-chip--markets" href="/explore/#idea=money">Money</a>
+  </nav>
+
+
+
+          
+          
+          <nav class="share-bar" aria-label="Share this article">
+            <span class="share-label">Share</span>
+            <a href="https://x.com/intent/tweet?url=https%3A%2F%2Ffedericocarrone%2Ecom%2Fseries%2Fone%2Dpath%2Fkelly%2Dcriterion%2F&text=The%20Kelly%20Criterion%3A%20How%20Much%20to%20Bet%20When%20You%20Have%20an%20Edge" target="_blank" rel="noopener noreferrer" title="Share on X">X</a>
+            <a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Ffedericocarrone%2Ecom%2Fseries%2Fone%2Dpath%2Fkelly%2Dcriterion%2F" target="_blank" rel="noopener noreferrer" title="Share on LinkedIn">LinkedIn</a>
+            <a href="mailto:?subject=The%20Kelly%20Criterion%3A%20How%20Much%20to%20Bet%20When%20You%20Have%20an%20Edge&body=https%3A%2F%2Ffedericocarrone%2Ecom%2Fseries%2Fone%2Dpath%2Fkelly%2Dcriterion%2F" title="Share via email">Email</a>
+            <button class="share-copy" data-url="https:&#x2F;&#x2F;federicocarrone.com&#x2F;series&#x2F;one-path&#x2F;kelly-criterion&#x2F;" title="Copy link">Copy link</button>
+          </nav>
+
+          <aside class="newsletter">
+  <p class="newsletter-cta">Enjoyed this? Subscribe to get new essays by email.</p>
+  <form action="https://buttondown.com/api/emails/embed-subscribe/federicocarrone" method="post" class="newsletter-form">
+    <input type="hidden" name="tag" value="federicocarrone.com" />
+    <input type="email" name="email" placeholder="your@email.com" required aria-label="Email address" autocomplete="email" />
+    <button type="submit">Subscribe</button>
+  </form>
+</aside>
+
+        </div>
+      </div>
+    </div>
+
+    
+  <nav class="read-next" aria-label="Read next">
+    <div class="section-head"><h2>Read next</h2></div>
+    <ul class="card-grid">
+      <li>
+        <a class="card" href="https://federicocarrone.com/series/leptokurtic/at-the-core-of-finance-lies-geometry-in-the-end-its-all-jensens-inequality/">
+          <img src="&#x2F;images&#x2F;photos&#x2F;nautilus-cutaway.webp" class="card-image"
+  srcset="https://federicocarrone.com/processed_images/nautilus-cutaway.8b4abb15a914861d.webp 480w, https://federicocarrone.com/processed_images/nautilus-cutaway.b40b22cf0d3dc4a7.webp 800w, https://federicocarrone.com/processed_images/nautilus-cutaway.e82ad15788e7070b.webp 1200w"
+  sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 30vw"
+  width="2240" height="1693"
+  alt="A sectioned nautilus shell on a stone surface, its pearly chambers winding inward in a tightening spiral to a small dark centre" style="object-position:center" loading="lazy" decoding="async" />
+          <span class="card-title">Finance Is Geometry, and It All Comes Back to Jensen’s Inequality</span>
+          <span class="card-dek">Logarithms, Kelly, ergodicity, and tail risk meet at the same geometry: wealth compounds multiplicatively, the logarithm is concave, and Jensen&#x27;s inequality measures the cost of variability.</span>
+        </a>
+      </li>
+      <li>
+        <a class="card" href="https://federicocarrone.com/series/one-path/volatility-drag/">
+          <img src="&#x2F;images&#x2F;photos&#x2F;nyse-crowd-1929.webp" class="card-image"
+  srcset="https://federicocarrone.com/processed_images/nyse-crowd-1929.d5891a35238d924b.webp 480w"
+  sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 30vw"
+  width="718" height="1024"
+  alt="View from above of a dense crowd of men in hats filling a narrow street between tall stone buildings, with cars stuck among them" style="object-position:center" loading="lazy" decoding="async" />
+          <span class="card-title">Volatility Drag: Why Your Average Return Overstates Your Wealth</span>
+          <span class="card-dek">Volatility drag is the gap between an investment&#x27;s average return and the rate it actually compounds at: roughly half the variance. Where it comes from and what to do about it.</span>
+        </a>
+      </li>
+      <li>
+        <a class="card" href="https://federicocarrone.com/series/leptokurtic/the-tail-hedge-debate-spitznagel-is-right/">
+          <img src="&#x2F;images&#x2F;photos&#x2F;galveston-seawall-1905.webp" class="card-image"
+  srcset="https://federicocarrone.com/processed_images/galveston-seawall-1905.5eaf33f7253fc449.webp 480w, https://federicocarrone.com/processed_images/galveston-seawall-1905.88ceaf6662894f25.webp 800w, https://federicocarrone.com/processed_images/galveston-seawall-1905.13be20892f0e8307.webp 1200w"
+  sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 30vw"
+  width="2400" height="1921"
+  alt="A black-and-white photograph of a new curved concrete seawall running away from the camera, its seaward face sloping and banked with broken rock, a surveyor’s tripod on top and railway tracks behind it" style="object-position:center" loading="lazy" decoding="async" />
+          <span class="card-title">The Tail Hedge Debate: Spitznagel Is Right, AQR Is Answering the Wrong Question</span>
+          <span class="card-dek">We tested Spitznagel&#x27;s tail hedging strategy and AQR&#x27;s critique with 17 years of real SPY options data. In the allocation-reducing framing AQR uses, selling SPY to fund puts, deep OTM puts lose at every budget. In the externally funded overlay Spitznagel actually proposes (100% SPY + put budget on top), the strategy shows a positive raw gap versus plain SPY only when the OTM band is set by strike (not delta), held for longer than the article first published, and tested across rolling windows that include a crash. The edge is regime-conditional: it pays in 6 of 13 rolling 5-year windows (every window that contains a ≥25% SPY drawdown) and drags by 2-3pp&#x2F;yr in windows that don&#x27;t.</span>
+        </a>
+      </li>
+      
+    </ul>
+  </nav>
+  
+
+  </article>
+
+</main>
+
+<footer class="full-width content-grid">
+  <div class="footer">
+    <div class="footer-brand">
+      <a class="site-brand" href="/">Federico Carrone</a>
+      <p>Buenos Aires. Writing on what compounds over time.</p>
+    </div>
+    <div>
+      <h2>Contact me</h2>
+
+      <ul>
+        <li><a href="mailto:mail@fcarrone.com" title="Email">mail@fcarrone.com</a></li>
+        <li><a href="https://x.com/federicocarrone" title="Say hi on X" rel="me">X</a></li>
+        <li><a href="https://github.com/unbalancedparentheses" title="Say hi on GitHub">GitHub</a></li>
+        <li><a href="https://www.linkedin.com/in/federicocarrone/" title="Connect on LinkedIn" rel="me">LinkedIn</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>Companies</h2>
+
+      <ul>
+        <li><a href="https://ergodicgroup.com">ergodicgroup.com</a></li>
+        <li><a href="https://lambdaclass.com/">lambdaclass.com</a></li>
+      </ul>
+    </div>
+
+    <div>
+      <h2>Browse</h2>
+
+      <ul>
+        <li><a href="/keywords/">Topics</a></li>
+        <li><a href="https://federicocarrone.com/rss.xml">RSS</a></li>
+        <li><a href="https://federicocarrone.com/atom.xml">Atom</a></li>
+      </ul>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

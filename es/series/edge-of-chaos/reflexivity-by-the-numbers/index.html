@@ -1,0 +1,524 @@
+<!doctype html>
+<html lang="es">
+<head><meta http-equiv="content-type" content="text/html; charset=utf-8" />
+
+  <meta
+  http-equiv="content-security-policy"
+  content="default-src 'self'; img-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self' https://cloud.umami.is; child-src 'self' https://www.youtube-nocookie.com; connect-src 'self' https://api-gateway.umami.dev; form-action 'self' https://buttondown.com"
+  >
+
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="color-scheme" content="dark light" />
+  <meta name="theme-color" content="#0a0a0b" />
+
+  <title>La reflexividad en números | Federico Carrone</title>
+
+  <link rel="preload" href="/fonts/gloock-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/fonts/pagella-regular-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="https://federicocarrone.com/style/min/main.css?h=0b1fb4744e9375336f1a" />
+  
+  <link rel="stylesheet" href="https://federicocarrone.com/giallo.css" />
+
+  <link rel="icon" type="image/svg+xml" href="https://federicocarrone.com/favicon.svg" />
+  <link rel="icon" type="image/png" sizes="48x48" href="https://federicocarrone.com/favicon-48.png" />
+  <link rel="icon" type="image/x-icon" href="https://federicocarrone.com/favicon.ico" />
+  <link rel="apple-touch-icon" sizes="180x180" href="https://federicocarrone.com/apple-touch-icon.png" />
+  <link rel="alternate" type="application/rss+xml" title="RSS (español)" href="https://federicocarrone.com/es/rss.xml" />
+  <link rel="alternate" type="application/atom+xml" title="Atom (español)" href="https://federicocarrone.com/es/atom.xml" />
+  <link rel="alternate" type="text/plain" title="LLM Context" href="https://federicocarrone.com/llms.txt" />
+  <link rel="alternate" type="text/plain" title="LLM Full Context" href="https://federicocarrone.com/llms-full.txt" />
+  <link rel="alternate" type="text/markdown" title="Markdown" href="https://federicocarrone.com/es/series/edge-of-chaos/reflexivity-by-the-numbers/index.md" />
+
+  <link rel="preconnect" href="https://cloud.umami.is" crossorigin />
+  <link rel="dns-prefetch" href="https://cloud.umami.is" />
+  <link rel="preconnect" href="https://api-gateway.umami.dev" crossorigin />
+  <link rel="dns-prefetch" href="https://api-gateway.umami.dev" />
+
+  <meta name="author" content="Federico Carrone" />
+  <meta name="robots" content="index, follow" />
+  <meta name="description" content="Los procesos de Hawkes, hechos para terremotos, miden cuánto del mercado es el mercado reaccionando a sí mismo. El número queda cerca del desborde." />
+  <meta property="og:title" content="La reflexividad en números, de la serie Al borde del caos" />
+  <meta property="og:description" content="Los procesos de Hawkes, hechos para terremotos, miden cuánto del mercado es el mercado reaccionando a sí mismo. El número queda cerca del desborde." />
+  <meta property="og:site_name" content="Federico Carrone" />
+  <meta property="og:locale" content="es_AR" />
+  <meta property="article:published_time" content="2025-06-02T00:00:00Z" />
+  <meta property="article:author" content="https://federicocarrone.com/es/about/" />
+  <meta property="article:tag" content="reflexivity" />
+  <meta property="article:tag" content="Hawkes process" />
+  <meta property="article:tag" content="branching ratio" />
+  <meta property="article:tag" content="endogeneity" />
+  <meta property="article:tag" content="Soros" />
+  <meta property="article:tag" content="Bouchaud" />
+  <meta property="article:tag" content="Sornette" />
+  <meta property="article:tag" content="flash crash" />
+  <meta property="article:tag" content="volatility clustering" /><meta property="og:type" content="article" />
+  <meta property="og:url" content="https://federicocarrone.com/es/series/edge-of-chaos/reflexivity-by-the-numbers/" />
+  <meta property="og:image" content="https://federicocarrone.com/processed_images/seismogram-drum.d9412b8ae110b49d.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Primer plano de un tambor de papel blanco envuelto en finos trazos de tinta paralelos, cruzados por una banda de marcas densas y dentadas, con un fino estilete de metal apoyado sobre el papel" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="La reflexividad en números" />
+  <meta name="twitter:description" content="Los procesos de Hawkes, hechos para terremotos, miden cuánto del mercado es el mercado reaccionando a sí mismo. El número queda cerca del desborde." />
+  <meta name="twitter:image" content="https://federicocarrone.com/processed_images/seismogram-drum.d9412b8ae110b49d.jpg" />
+  <meta name="twitter:site" content="@federicocarrone" />
+  <meta name="twitter:creator" content="@federicocarrone" />
+  <link rel="alternate" hreflang="es" href="https://federicocarrone.com/es/series/edge-of-chaos/reflexivity-by-the-numbers/" />
+  <link rel="alternate" hreflang="en" href="https://federicocarrone.com/series/edge-of-chaos/reflexivity-by-the-numbers/" />
+  <link rel="alternate" hreflang="x-default" href="https://federicocarrone.com/series/edge-of-chaos/reflexivity-by-the-numbers/" />
+  <link rel="canonical" href="https://federicocarrone.com/es/series/edge-of-chaos/reflexivity-by-the-numbers/" />
+
+  <script defer src="https://cloud.umami.is/script.js" data-website-id="062ee306-b2e8-479b-80fd-1afeefa0bb29"></script>
+  <script defer src="https://federicocarrone.com/js/code-copy.js?h=92f422011ed543a4a331"></script>
+  <script defer src="https://federicocarrone.com/js/reading-progress.js?h=8ec4e2a70c0de7366ab0"></script>
+  <script defer src="https://federicocarrone.com/js/ui.js?h=b32485c832f619c91c18"></script>
+  <link rel="stylesheet" href="https://federicocarrone.com/vendor/katex/katex.min.css" />
+  <script defer src="https://federicocarrone.com/vendor/katex/katex.min.js"></script>
+  <script defer src="https://federicocarrone.com/vendor/katex/auto-render.min.js"></script>
+  <script defer src="https://federicocarrone.com/js/katex-init.js?h=44c2f3024d1731718ea5"></script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "@id": "https://federicocarrone.com/#website",
+    "url": "https://federicocarrone.com/es/",
+    "name": "Federico Carrone",
+    "alternateName": "federicocarrone.com",
+    "publisher": {
+      "@type": "Person",
+      "@id": "https://federicocarrone.com/about/#person",
+      "name": "Federico Carrone",
+      "url": "https://federicocarrone.com/about/"
+    },
+    "inLanguage": "es",
+    "potentialAction": {
+      "@type": "SearchAction",
+      "target": {
+        "@type": "EntryPoint",
+        "urlTemplate": "https://federicocarrone.com/es/search/?q={search_term_string}"
+      },
+      "query-input": "required name=search_term_string"
+    }
+  }
+  </script>
+
+  
+  
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": "La reflexividad en números",
+    "author": [{
+      "@type": "Person",
+      "@id": "https://federicocarrone.com/about/#person",
+      "name": "Federico Carrone",
+      "url": "https://federicocarrone.com/about/",
+      "sameAs": [
+        "https://x.com/federicocarrone",
+        "https://github.com/unbalancedparentheses",
+        "https://www.linkedin.com/in/federicocarrone/",
+        "https://ergodicgroup.com/team/"
+      ]
+    }],
+    "publisher": {
+      "@type": "Person",
+      "@id": "https://federicocarrone.com/about/#person",
+      "name": "Federico Carrone",
+      "url": "https://federicocarrone.com"
+    },
+    "url": "https://federicocarrone.com/es/series/edge-of-chaos/reflexivity-by-the-numbers/",
+    "isPartOf": [
+      {
+        "@id": "https://federicocarrone.com/#website"
+      },
+      {
+        "@type": "CreativeWorkSeries",
+        "name": "Al borde del caos",
+        "url": "https://federicocarrone.com/es/series/edge-of-chaos/"
+      }
+    ],
+    "inLanguage": "es",
+    "datePublished": "2025-06-02",
+    "image": "https://federicocarrone.com/processed_images/seismogram-drum.d9412b8ae110b49d.jpg",
+    "description": "Todos coinciden en que los mercados reaccionan a sí mismos. La pregunta es cuánto. Una herramienta estadística pensada para terremotos convierte esa idea vaga en un único número: la fracción de la actividad del mercado que es el mercado reaccionando a sus propios movimientos y no a noticias de afuera. El número resulta estar cerca del nivel en el que una reacción en cadena se desbocaría.",
+    "keywords": "reflexivity, Hawkes process, branching ratio, endogeneity, Soros, Bouchaud, Sornette, flash crash, volatility clustering",
+    "wordCount": 2045,
+    "timeRequired": "PT11M",
+    "mainEntityOfPage": {
+      "@type": "WebPage",
+      "@id": "https://federicocarrone.com/es/series/edge-of-chaos/reflexivity-by-the-numbers/"
+    }
+  }
+  </script>
+  
+</head>
+<body class="content-grid has-hero">
+
+<a class="skip-link" href="#main">Ir al contenido</a>
+<div id="reading-progress" class="full-width" aria-hidden="true"></div><header class="site-header full-width">
+  <a class="site-brand" href="&#x2F;es/">Federico Carrone</a>
+  <nav id="menu" aria-label="Navegación principal">
+    <button id="menu-toggle" class="menu-toggle" aria-label="Abrir menú" aria-expanded="false">&#9776;</button>
+    <ul>
+      <li><a href="&#x2F;es/about/">Sobre mí</a></li>
+      <li><a href="&#x2F;es/articles/">Artículos</a></li>
+      <li><a href="&#x2F;es/series/" aria-current="page">Series</a></li>
+      <li><a href="&#x2F;es/talks/">Charlas</a></li>
+      <li><a href="&#x2F;es/library/">Biblioteca</a></li>
+      <li><a href="&#x2F;es/explore/">Explorar</a></li>
+      <li><a href="&#x2F;es/licenciatura-sistemas-complejos/">Licenciatura</a></li>
+      <li><a href="&#x2F;es/search/">Buscar</a></li>
+      <li class="lang-switch" aria-label="Idioma">
+        <a href="https://federicocarrone.com/series/edge-of-chaos/reflexivity-by-the-numbers/" hreflang="en" lang="en" title="Read in English">EN</a><span class="lang-current" aria-current="true" title="Español">ES</span>
+      </li>
+    </ul>
+  </nav>
+</header>
+
+<main id="main" class="full-width content-grid" vocab="https://schema.org">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Inicio",
+        "item": "https://federicocarrone.com/es/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Series",
+        "item": "https://federicocarrone.com/es/series/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "Al borde del caos",
+        "item": "https://federicocarrone.com/es/series/edge-of-chaos/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 4,
+        "name": "La reflexividad en números"
+      }
+    ]
+  }
+  </script>
+
+  <article class="series-episode" typeof="Article">
+    <span property="isPartOf" typeof="CreativeWorkSeries" hidden><span property="name">Al borde del caos</span><link property="url" href="https://federicocarrone.com/es/series/edge-of-chaos/" /></span>
+    <header class="page-hero full-width">
+    <img src="&#x2F;images&#x2F;photos&#x2F;seismogram-drum.webp"
+  srcset="https://federicocarrone.com/processed_images/seismogram-drum.2c0ec205c3f8f21d.webp 640w, https://federicocarrone.com/processed_images/seismogram-drum.811b9fa41c9640c8.webp 1024w, https://federicocarrone.com/processed_images/seismogram-drum.4248b306f6357ae7.webp 1600w, https://federicocarrone.com/processed_images/seismogram-drum.a3766e9d52954cb5.webp 2400w"
+  sizes="100vw"
+  width="2400" height="1600"
+  alt="Primer plano de un tambor de papel blanco envuelto en finos trazos de tinta paralelos, cruzados por una banda de marcas densas y dentadas, con un fino estilete de metal apoyado sobre el papel" fetchpriority="high" />
+    <div class="page-hero-body">
+      <a class="eyebrow" href="/es/series/edge-of-chaos/">Series · Al borde del caos — Retroalimentación, crisis de mercado y límites de la predicción</a>
+      <h1 property="name">La reflexividad en números</h1>
+      <p class="page-hero-dek">Todos coinciden en que los mercados reaccionan a sí mismos. La pregunta es cuánto. Una herramienta estadística pensada para terremotos convierte esa idea vaga en un único número: la fracción de la actividad del mercado que es el mercado reaccionando a sus propios movimientos y no a noticias de afuera. El número resulta estar cerca del nivel en el que una reacción en cadena se desbocaría.</p>
+      <div class="page-hero-meta">
+        <time datetime="2025-06-02" property="datePublished">2 de junio de 2025</time>
+        <span property="timeRequired" content="PT11M">11 min de lectura</span>
+        <span property="keywords" content="reflexivity, Hawkes process, branching ratio, endogeneity, Soros, Bouchaud, Sornette, flash crash, volatility clustering"><a href="/es/keywords/reflexivity/">Reflexividad</a> · <a href="/es/keywords/hawkes-process/">Proceso de Hawkes</a> · <a href="/es/keywords/branching-ratio/">Razón de ramificación</a> · <a href="/es/keywords/endogeneity/">Endogeneidad</a> · <a href="/es/keywords/soros/">Soros</a> · <a href="/es/keywords/bouchaud/">Bouchaud</a> · <a href="/es/keywords/sornette/">Sornette</a> · <a href="/es/keywords/flash-crash/">Flash crash</a> · <a href="/es/keywords/volatility-clustering/">Agrupamiento de volatilidad</a></span>
+      </div>
+    </div>
+  </header>
+  <p class="hero-caption full-width">
+    <span class="eyebrow">Sobre la imagen</span>
+    <span class="hero-caption-note">La estadística que este ensayo aplica a los mercados se inventó para registros como este, donde cada terremoto sube las chances de réplicas. Si leés una serie de precios de la misma manera, podés contar cuánto de la actividad es el mercado sacudiéndose en respuesta a sus propios movimientos anteriores.</span>
+    <span>Un sismograma sobre el tambor de registro de un sismómetro histórico, Instituto de Geofísica de la Academia de Ciencias de la República Checa, Praga, 2018. Foto: Petr Brož, CC BY-SA 4.0, vía Wikimedia Commons.</span>
+  </p>
+
+
+    <div class="reading paper">
+      <aside class="reading-rail">
+        
+  
+  <nav class="toc" aria-label="Contenido">
+    <h2>Contenido</h2>
+    <ul>
+      <li>
+        <a href="https://federicocarrone.com/es/series/edge-of-chaos/reflexivity-by-the-numbers/#i-aftershocks">I. Réplicas</a>
+      </li>
+      <li>
+        <a href="https://federicocarrone.com/es/series/edge-of-chaos/reflexivity-by-the-numbers/#ii-the-one-number">II. El único número</a>
+      </li>
+      <li>
+        <a href="https://federicocarrone.com/es/series/edge-of-chaos/reflexivity-by-the-numbers/#iii-what-the-dial-reads">III. Qué marca la perilla</a>
+      </li>
+      <li>
+        <a href="https://federicocarrone.com/es/series/edge-of-chaos/reflexivity-by-the-numbers/#iv-why-this-matters">IV. Por qué importa esto</a>
+      </li>
+      <li>
+        <a href="https://federicocarrone.com/es/series/edge-of-chaos/reflexivity-by-the-numbers/#v-the-catch">V. La trampa</a>
+      </li>
+      <li>
+        <a href="https://federicocarrone.com/es/series/edge-of-chaos/reflexivity-by-the-numbers/#further-reading">Lecturas recomendadas</a>
+      </li>
+    </ul>
+  </nav>
+  
+
+      </aside>
+
+      <div class="prose">
+        <p class="mt-notice">Traducción automática del original en inglés, todavía sin revisar. <a href="https://federicocarrone.com/series/edge-of-chaos/reflexivity-by-the-numbers/" hreflang="en" lang="en">Leer el original</a>.</p>
+        
+
+        <p>Ya van tres ensayos y la misma idea sigue apareciendo con distintas palabras: los mercados reaccionan a sí mismos. Los precios se mueven porque los precios se movieron, y los grandes movimientos llegan sin una causa externa. George Soros armó toda una filosofía de inversión sobre esto y le puso nombre: reflexividad. Los mercados, decía, actúan sobre su propio reflejo, y ese reflejo vuelve a meterse en el mundo.</p>
+<p>Es una buena historia, y el problema de una buena historia es que lo explica todo y no predice nada hasta que alguien la convierte en un número. Este ensayo trata de ese número: cuánto de lo que hace un mercado es el mercado contestándose a sí mismo, y cuánto es respuesta a noticias reales de afuera. Eso se puede medir de verdad, y la herramienta viene de un lugar inesperado, el estudio de los terremotos.</p>
+<span id="continue-reading"></span><h2 id="i-aftershocks"><a class="zola-anchor" href="#i-aftershocks" aria-label="Anchor link for: i-aftershocks">#</a>I. Réplicas</h2>
+<p>Después de un gran terremoto vienen las réplicas. El primer sismo cambia la tensión en la roca de alrededor, lo que hace más probables otros sismos, que a su vez vuelven a cambiar la tensión. Un evento engendra otros. Los sismólogos necesitaban una forma de describir eventos que disparan su propia descendencia, y en 1971 un estadístico llamado Alan Hawkes escribió la matemática.</p>
+<p>La idea es lo bastante simple como para decirla en una oración. Normalmente los eventos llegan a una tasa de fondo estable. En un proceso de Hawkes, cada evento que ocurre sube temporalmente la probabilidad del siguiente, y ese empujón se desvanece con el tiempo. Cada llegada es una pequeña chispa que hace por un rato más probables otras chispas. Los sismos tienen réplicas. Los mails disparan respuestas que disparan más mails. Y las operaciones, resulta, disparan operaciones.</p>
+<p>Compará cómo se ve eso con eventos que de verdad no se hablan entre sí.</p>
+<p><img width="3629" height="1774" src="/images/charts/refl-1-hawkes-vs-poisson.png" alt="Dos paneles apilados sobre el mismo período de tiempo. El de arriba muestra eventos independientes como marcas repartidas de manera pareja. El de abajo muestra eventos autoexcitados amontonados en grupos apretados, con una línea roja que se dispara después de cada evento y decae entre uno y otro." /></p>
+<p><em>Arriba, eventos independientes: repartidos de forma pareja, sin memoria. Abajo, eventos autoexcitados: cada uno sube la probabilidad del siguiente, así que llegan en ráfagas. La línea roja es esa probabilidad que sube y baja. Los mercados se parecen al panel de abajo, no al de arriba.</em></p>
+<p>El panel de abajo es como se ve la actividad real de un mercado, y en las mesas de operaciones tiene un nombre conocido: agrupamiento de la volatilidad (volatility clustering). La calma trae calma y la turbulencia trae turbulencia, no porque las noticias lleguen en grupos sino porque cada movimiento provoca el siguiente. Ese agrupamiento es la huella visible de un mercado que se excita a sí mismo.</p>
+<p>Corré vos mismo la versión ramificada. Primero llega una chispa de afuera; cada evento que dispara puede disparar otros. Llevá la razón de ramificación (branching ratio) hacia uno y mirá cómo se estiran las familias.</p>
+<figure class="hawkes-fig">
+  <div class="hawkes-sim">
+    <noscript>Esta simulación interactiva necesita JavaScript.</noscript>
+  </div>
+  <figcaption>Llevá la razón de ramificación hacia uno. Un solo evento externo arranca una familia de eventos disparados; cerca del borde crítico, chispas chicas producen cascadas largas y agrupadas. Las marcas son eventos; la curva roja es la intensidad autoexcitada, o sea, qué tan probable es el próximo evento.</figcaption>
+</figure>
+<script defer src="https://federicocarrone.com/js/hawkes.js?h=0b1185f3512ae3daeb32"></script>
+<style>
+.hawkes-fig { margin: 2rem 0 3rem; text-align: center; }
+.hawkes-fig :not(figcaption) { max-height: none; }
+.hawkes-sim { display: flex; flex-direction: column; gap: .75rem; max-width: 560px; width: 100%; margin: 0 auto; }
+.hawkes-canvas { width: 100%; height: auto; border-radius: 6px; border: 1px solid rgba(128,128,128,.35); background: #fff; }
+.hawkes-controls { display: flex; flex-direction: column; gap: .65rem; font-size: .85rem; width: 100%; }
+.hawkes-row { display: flex; flex-direction: column; gap: .15rem; text-align: left; }
+.hawkes-row input[type=range] { width: 100%; }
+.hawkes-label, .hawkes-readout { opacity: .85; font-variant-numeric: tabular-nums; }
+.hawkes-bar { display: flex; align-items: center; gap: .5rem; flex-wrap: wrap; }
+.hawkes-bar button { font: inherit; font-size: .85rem; padding: .25rem .6rem; border: 1px solid rgba(128,128,128,.5); border-radius: 5px; background: transparent; color: inherit; cursor: pointer; }
+.hawkes-bar button:hover { border-color: currentColor; }
+.hawkes-readout { margin-left: auto; }
+.hawkes-fig figcaption { font-size: .85rem; opacity: .8; margin-top: 1rem; max-width: 620px; margin-left: auto; margin-right: auto; }
+@media (max-width: 640px) { .hawkes-readout { margin-left: 0; flex-basis: 100%; text-align: left; } }
+</style>
+
+<p class="explore-backlink"><a href="/es/explore/feedback-and-cascades/#hawkes">Abrí esta simulación en Explorar &rarr;</a></p><h2 id="ii-the-one-number"><a class="zola-anchor" href="#ii-the-one-number" aria-label="Anchor link for: ii-the-one-number">#</a>II. El único número</h2>
+<p>Los procesos de Hawkes traen un único número que mide exactamente lo que Soros señalaba a grandes rasgos. Se llama razón de ramificación, se escribe $n$, y responde una sola pregunta: en promedio, ¿cuántos eventos más dispara directamente cada evento?</p>
+<p>Si $n$ es chico, una chispa se apaga. Un evento dispara una fracción de evento, que dispara una fracción más chica, y la cadena muere casi enseguida. Si $n$ está cerca de uno, una chispa casi se sostiene sola: cada evento dispara a su vez casi un evento completo, la cadena se alarga, y el sistema queda colgado al borde de desbocarse. Con $n$ igual a uno, un solo evento desata una cadena que, en promedio, no termina nunca.</p>
+<p><em>Adiviná primero: con $n = 0.9$, ¿cuántos eventos termina causando una chispa de afuera, contando toda la familia de descendientes?</em></p>
+<p>Hay una fórmula limpia para el tamaño de la cadena que desata un disparador, contando todos sus descendientes: el tamaño promedio de la familia es $1/(1-n)$. Cuanto más se acerca $n$ a uno, más violentamente explota eso.</p>
+<p><img width="3804" height="1494" src="/images/charts/refl-2-branching.png" alt="Dos paneles. A la izquierda, una curva del tamaño promedio de la familia contra la razón de ramificación, que sube suave y después se dispara hacia el infinito cuando la razón se acerca a uno, con una franja que marca dónde se miden los mercados. A la derecha, una sola barra dividida en una porción chica que viene de noticias de afuera y una porción grande desatada por otras operaciones." /></p>
+<p><em>A la izquierda, la cadena total de un disparador, 1/(1-n), explotando a medida que n se acerca a uno. A la derecha, lo que implican las mediciones: con una razón de ramificación de alrededor de nueve décimos, la mayor parte de lo que hace un mercado es el mercado reaccionando a sí mismo.</em></p>
+<p>Así que la idea vaga se convirtió en una perilla. Girá $n$ de cero a uno y llevás un mercado de “responde sobre todo al mundo de afuera” a “habla sobre todo consigo mismo, a una chispa de desbocarse”.</p>
+<h2 id="iii-what-the-dial-reads"><a class="zola-anchor" href="#iii-what-the-dial-reads" aria-label="Anchor link for: iii-what-the-dial-reads">#</a>III. Qué marca la perilla</h2>
+<p>Dos grupos la midieron, los dos ajustando procesos de Hawkes a datos de futuros de alta frecuencia, y la respuesta es la parte interesante.</p>
+<p>Vladimir Filimonov y Didier Sornette, trabajando con futuros E-mini S&amp;P 500, encontraron una razón de ramificación alta y en aumento con el tiempo, con la proporción de actividad impulsada por noticias genuinas de afuera cayendo de aproximadamente un tercio a fines de los noventa a bastante menos que eso a fines de los 2000. Su lectura: los mercados se volvieron cada vez más reflexivos a medida que se automatizaba la operatoria, y la endogeneidad creciente es una señal de alerta, un sistema que se va corriendo hacia el punto de desborde.</p>
+<p>Stephen Hardiman, Nicolas Bercot y Jean-Philippe Bouchaud volvieron a analizar el mismo tipo de datos y discutieron la tendencia, aunque coincidieron en el nivel. Su estimación puso la razón de ramificación todavía más cerca de uno, alrededor de 0,9 y por encima, y más o menos estable entre 1998 y 2011 en vez de en aumento. Su lectura: los mercados no se están corriendo hacia la criticidad, estuvieron todo el tiempo sentados justo al lado.</p>
+<p>Fijate que los dos grupos discrepan sobre la tendencia y coinciden en lo principal. Esté subiendo o estable, el número es alto. Algo así como nueve de cada diez de los eventos que mueven un mercado son el mercado respondiendo a su propia actividad, no a noticias del mundo. Lo de afuera, la información real sobre empresas y economías que los precios supuestamente siguen, explica una porción chica. El resto es el eco.</p>
+<h2 id="iv-why-this-matters"><a class="zola-anchor" href="#iv-why-this-matters" aria-label="Anchor link for: iv-why-this-matters">#</a>IV. Por qué importa esto</h2>
+<p>Esta es la medición que está debajo de todo lo que afirmaron los ensayos anteriores. Cuando el primer ensayo dijo que los mercados están cerca de un punto crítico, esta es la evidencia: una razón de ramificación pegada a uno es como se ve la autoexcitación casi crítica en los datos de operaciones. Cuando el segundo dijo que los mercados son pilas de arena que se autoorganizan hasta el borde, esta es la pendiente, medida. Cuando el tercero describió las burbujas como retroalimentación desbocada, esta es la retroalimentación, cuantificada.</p>
+<p>También explica los eventos de mercado más raros de todos, los flash crashes, donde los precios se desploman y se recuperan en minutos sin ninguna noticia que valga la pena mencionar. El 6 de mayo de 2010 es el caso más limpio. Según el informe conjunto de la SEC y la CFTC, un solo fondo empezó a vender 75.000 contratos de futuros E-mini S&amp;P 500, unos 4.100 millones de dólares, a través de un algoritmo instruido para acompañar el 9 por ciento del volumen operado y para ignorar el precio y el tiempo. En un mercado preparado para amplificar, cada ejecución disparó la siguiente, el Dow cayó unos 998 puntos, cerca del 9 por ciento, en minutos, y después recuperó la mayor parte en la media hora siguiente. No llegó ninguna noticia que justificara nada de eso. Es una avalancha en un mercado cargado hasta el borde, el cuadro de Hawkes desarrollándose en tiempo real: un programa de venta común y corriente cuyos descendientes se desbocaron.</p>
+<h2 id="v-the-catch"><a class="zola-anchor" href="#v-the-catch" aria-label="Anchor link for: v-the-catch">#</a>V. La trampa</h2>
+<p>Tené cuidado con cuánto te apoyás en el número exacto, porque el desacuerdo entre los dos grupos no es ruido. Viene de decisiones de modelado: cómo suponés que el disparo se desvanece con el tiempo, qué ventana ajustás, cómo tratás las escalas de tiempo más rápidas. Cambiá eso y la razón de ramificación se mueve, y por eso un grupo cuidadoso lee una tendencia en aumento y otro lee una línea plana a partir del mismo tipo de datos.</p>
+<p>Eso debería volverte desconfiado de una manera específica. La razón de ramificación nos dice que el mercado está cerca de un punto crítico, y “cerca de un punto crítico” es justamente donde toda estimación se vuelve inestable y necesita muchísimos datos. La herramienta dice que el sistema está cerca del borde, y estar cerca del borde es lo que hace inestable la propia lectura de la herramienta. Medimos que el mercado es reflexivo, y la medición hereda la fragilidad de lo que midió.</p>
+<p>Esa tensión va derecho al resto de la serie. El próximo ensayo pregunta con cuánta fuerza los flujos mueven los precios una vez que arranca la reacción en cadena. Después preguntamos qué te pueden decir los períodos tranquilos antes de una cascada, y al final apretamos con la pregunta más difícil de todas: si el número que más querés, qué tan cerca está el mercado de su borde, es el número en el que menos podés confiar, ¿qué queda por hacer?</p>
+<aside class="toolkit">
+  <p class="toolkit-label">Caja de herramientas</p>
+  <p>Lo que este ensayo agregó al tablero de instrumentos de la serie.</p>
+<ul>
+<li><strong>$n$</strong>: la razón de ramificación, la cantidad promedio de eventos adicionales que dispara directamente cada evento. La reflexividad de Soros convertida en una perilla.</li>
+<li><strong>Tamaño de la familia</strong>: una chispa de afuera causa $1/(1-n)$ eventos en total, contando todos los descendientes. Con $n = 0.9$ son diez; con $n = 1$ la cadena en promedio no termina nunca, que es la criticidad escrita en forma de eventos.</li>
+<li><strong>La división</strong>: más o menos una fracción $1 - n$ de la actividad del mercado responde al mundo de afuera. Con el $n$ medido cerca de $0.9$, unos nueve de cada diez eventos son el mercado contestándose a sí mismo.</li>
+<li><strong>La salvedad</strong>: la lectura exacta depende de decisiones de ajuste, cómo se desvanece el disparo, qué ventana, qué escalas de tiempo. Por eso grupos cuidadosos discrepan sobre la tendencia aunque coinciden en que el nivel es alto.</li>
+</ul>
+<p>Lo que sigue: la primera distancia medida al borde, y la advertencia de que la medición hereda la fragilidad de lo que mide.</p>
+
+</aside>
+<h2 id="further-reading"><a class="zola-anchor" href="#further-reading" aria-label="Anchor link for: further-reading">#</a>Lecturas recomendadas</h2>
+<p>De dónde viene la idea:</p>
+<ul>
+<li>Soros, G. (2013). <a rel="noopener external" target="_blank" href="https://doi.org/10.1080/1350178X.2013.859415"><em>Fallibility, Reflexivity, and the Human Uncertainty Principle</em></a>. Journal of Economic Methodology, 20(4).</li>
+</ul>
+<p>El modelo autoexcitado y su uso en mercados:</p>
+<ul>
+<li>Hawkes, A. G. (1971). <a rel="noopener external" target="_blank" href="https://doi.org/10.1093/biomet/58.1.83"><em>Spectra of Some Self-Exciting and Mutually Exciting Point Processes</em></a>. Biometrika, 58(1).</li>
+<li>Bacry, E., Mastromatteo, I., and Muzy, J.-F. (2015). <a rel="noopener external" target="_blank" href="https://arxiv.org/abs/1502.04592"><em>Hawkes Processes in Finance</em></a>. Market Microstructure and Liquidity, 1(1).</li>
+</ul>
+<p>Cómo medir qué tan reflexivos son los mercados:</p>
+<ul>
+<li>Filimonov, V., and Sornette, D. (2012). <a rel="noopener external" target="_blank" href="https://arxiv.org/abs/1201.3572"><em>Quantifying Reflexivity in Financial Markets: Toward a Prediction of Flash Crashes</em></a>. Physical Review E, 85.</li>
+<li>Hardiman, S. J., Bercot, N., and Bouchaud, J.-P. (2013). <a rel="noopener external" target="_blank" href="https://arxiv.org/abs/1302.1405"><em>Critical Reflexivity in Financial Markets: a Hawkes Process Analysis</em></a>. European Physical Journal B, 86.</li>
+</ul>
+<p>El Flash Crash de 2010:</p>
+<ul>
+<li>U.S. SEC and CFTC (2010). <a rel="noopener external" target="_blank" href="https://www.sec.gov/files/marketevents-report.pdf"><em>Findings Regarding the Market Events of May 6, 2010</em></a>.</li>
+<li>Kirilenko, A., Kyle, A. S., Samadi, M., and Tuzun, T. (2017). <a rel="noopener external" target="_blank" href="https://doi.org/10.1111/jofi.12498"><em>The Flash Crash: High-Frequency Trading in an Electronic Market</em></a>. Journal of Finance, 72(3). La anatomía académica de la cascada.</li>
+</ul>
+
+
+        <div class="end-matter">
+          <nav class="previous-next-episodes" aria-label="Navegación de la serie"><a href="https:&#x2F;&#x2F;federicocarrone.com&#x2F;es&#x2F;series&#x2F;edge-of-chaos&#x2F;faster-than-exponential-can-you-see-a-crash-coming&#x2F;" class="button text-align-start" rel="prev">
+                <span class="episode-nav-label">Episodio anterior</span>
+                <span class="episode-nav-title">Más rápido que exponencial: ¿se puede ver venir un crash?</span>
+              </a><a href="https:&#x2F;&#x2F;federicocarrone.com&#x2F;es&#x2F;series&#x2F;edge-of-chaos&#x2F;what-actually-moves-prices&#x2F;" class="button text-align-end" rel="next">
+                <span class="episode-nav-label">Episodio siguiente</span>
+                <span class="episode-nav-title">Qué mueve realmente los precios</span>
+              </a></nav>
+
+          <p class="series-backlink">De la serie <a href="/es/series/edge-of-chaos/">Al borde del caos</a>.</p>
+
+          <section class="cite" aria-label="Cómo citar">
+    <p class="cite-label eyebrow">Citá este texto</p><p class="cite-plain">Carrone, Federico. “La reflexividad en números.” De la serie <em>Al borde del caos</em>. federicocarrone.com (junio de 2025). https:&#x2F;&#x2F;federicocarrone.com&#x2F;es&#x2F;series&#x2F;edge-of-chaos&#x2F;reflexivity-by-the-numbers.</p>
+<pre class="cite-bibtex"><code>@misc{carrone2025reflexivitynumbers,
+  title        = {La reflexividad en números},
+  author       = {Carrone, Federico},
+  series       = {Al borde del caos},
+  howpublished = {federicocarrone.com},
+  year         = {2025},
+  month        = jun,
+  url          = {https:&#x2F;&#x2F;federicocarrone.com&#x2F;es&#x2F;series&#x2F;edge-of-chaos&#x2F;reflexivity-by-the-numbers}
+}</code></pre>
+  </section>
+
+
+          
+<p class="ai-colophon">Escrito con un LLM, como todo lo de este sitio. Las ideas y los errores son míos. <a href="/es/about/#how-i-write">Cómo escribo</a>.</p>
+
+
+          
+          <ul class="tag-list" aria-label="Temas">
+            <li><a href="/es/keywords/reflexivity/">Reflexividad</a></li>
+            <li><a href="/es/keywords/hawkes-process/">Proceso de Hawkes</a></li>
+            <li><a href="/es/keywords/branching-ratio/">Razón de ramificación</a></li>
+            <li><a href="/es/keywords/endogeneity/">Endogeneidad</a></li>
+            <li><a href="/es/keywords/soros/">Soros</a></li>
+            <li><a href="/es/keywords/bouchaud/">Bouchaud</a></li>
+            <li><a href="/es/keywords/sornette/">Sornette</a></li>
+            <li><a href="/es/keywords/flash-crash/">Flash crash</a></li>
+            <li><a href="/es/keywords/volatility-clustering/">Agrupamiento de volatilidad</a></li>
+          </ul>
+          
+
+          
+  <nav class="ideas-in" aria-label="Ideas en este texto">
+    <span class="ideas-in-label">Ideas en este texto</span>
+    <a class="ideas-in-chip ideas-in-chip--markets" href="/es/explore/#idea=criticality">Criticidad</a>
+    <a class="ideas-in-chip ideas-in-chip--markets" href="/es/explore/#idea=feedback">Retroalimentación</a>
+    <a class="ideas-in-chip ideas-in-chip--markets" href="/es/explore/#idea=reflexivity">Reflexividad</a>
+    <a class="ideas-in-chip ideas-in-chip--markets" href="/es/explore/#idea=crashes">Crashes</a>
+  </nav>
+
+
+
+          
+          
+          <nav class="share-bar" aria-label="Compartir este artículo">
+            <span class="share-label">Compartir</span>
+            <a href="https://x.com/intent/tweet?url=https%3A%2F%2Ffedericocarrone%2Ecom%2Fes%2Fseries%2Fedge%2Dof%2Dchaos%2Freflexivity%2Dby%2Dthe%2Dnumbers%2F&text=La%20reflexividad%20en%20n%C3%BAmeros" target="_blank" rel="noopener noreferrer" title="Compartir en X">X</a>
+            <a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Ffedericocarrone%2Ecom%2Fes%2Fseries%2Fedge%2Dof%2Dchaos%2Freflexivity%2Dby%2Dthe%2Dnumbers%2F" target="_blank" rel="noopener noreferrer" title="Compartir en LinkedIn">LinkedIn</a>
+            <a href="mailto:?subject=La%20reflexividad%20en%20n%C3%BAmeros&body=https%3A%2F%2Ffedericocarrone%2Ecom%2Fes%2Fseries%2Fedge%2Dof%2Dchaos%2Freflexivity%2Dby%2Dthe%2Dnumbers%2F" title="Compartir por mail">Email</a>
+            <button class="share-copy" data-url="https:&#x2F;&#x2F;federicocarrone.com&#x2F;es&#x2F;series&#x2F;edge-of-chaos&#x2F;reflexivity-by-the-numbers&#x2F;" title="Copiar enlace">Copiar enlace</button>
+          </nav>
+
+          <aside class="newsletter">
+  <p class="newsletter-cta">¿Te gustó? Suscribite para recibir nuevos ensayos por mail.</p>
+  <form action="https://buttondown.com/api/emails/embed-subscribe/federicocarrone" method="post" class="newsletter-form">
+    <input type="hidden" name="tag" value="federicocarrone.com" />
+    <input type="email" name="email" placeholder="tu@email.com" required aria-label="Dirección de email" autocomplete="email" />
+    <button type="submit">Suscribirme</button>
+  </form>
+</aside>
+
+        </div>
+      </div>
+    </div>
+
+    
+  <nav class="read-next" aria-label="Seguí leyendo">
+    <div class="section-head"><h2>Seguí leyendo</h2></div>
+    <ul class="card-grid">
+      <li>
+        <a class="card" href="https://federicocarrone.com/es/series/fixed-point-ladder/markets-as-reflexive-fixed-points/">
+          <img src="&#x2F;images&#x2F;photos&#x2F;american-union-bank-run-1931.webp" class="card-image"
+  srcset="https://federicocarrone.com/processed_images/american-union-bank-run-1931.ae312424faa8f867.webp 480w, https://federicocarrone.com/processed_images/american-union-bank-run-1931.49226e7772dadf9c.webp 800w, https://federicocarrone.com/processed_images/american-union-bank-run-1931.7ed7e8e36d5dec9c.webp 1200w"
+  sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 30vw"
+  width="2400" height="1873"
+  alt="Una fotografía en blanco y negro de una multitud apretada, con sombreros y trajes, sobre la vereda frente a un banco de esquina con un cartel grande que dice American Union Bank, y un camión de reparto en primer plano" style="object-position:center" loading="lazy" decoding="async" />
+          <span class="card-title">Los mercados como puntos fijos reflexivos</span>
+          <span class="card-dek">Los mercados son más que agregadores ruidosos de información: las creencias sobre los precios ayudan a determinar los precios, y eso convierte a la reflexividad en un problema de punto fijo con colas pesadas, no ergodicidad e histéresis.</span>
+        </a>
+      </li>
+      <li>
+        <a class="card" href="https://federicocarrone.com/es/series/leptokurtic/detecting-crashes-with-fat-tail-statistics/">
+          <img src="&#x2F;images&#x2F;photos&#x2F;photoelastic-stress-fringes.webp" class="card-image"
+  srcset="https://federicocarrone.com/processed_images/photoelastic-stress-fringes.d332940616d10341.webp 480w, https://federicocarrone.com/processed_images/photoelastic-stress-fringes.9757b7a70c848a4d.webp 800w, https://federicocarrone.com/processed_images/photoelastic-stress-fringes.ac706f5b5cb160b8.webp 1200w"
+  sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 30vw"
+  width="2400" height="1437"
+  alt="Bandas concéntricas de colores del arcoíris, rojas, violetas, azules y amarillas, que se amontonan alrededor de los dos extremos de una fina línea blanca horizontal sobre un fondo verde azulado y oliva, con un patrón de anillos oscuros en el centro" style="object-position:center" loading="lazy" decoding="async" />
+          <span class="card-title">Detectar crashes con estadística de colas pesadas</span>
+          <span class="card-dek">Armamos fatcrash, un toolkit en Rust+Python con 15 métodos de detección de crashes: LPPLS, DFA, EVT, Hill, Kappa, Hurst, GSADF, momentum&#x2F;reversión, velocidad de precios y más. Lo probamos sobre 96 drawdowns en BTC, SPY, oro, 23 pares de divisas y crisis de acciones, con métricas honestas de precisión&#x2F;recall&#x2F;F1. Además: qué métodos se trasladan a datos de facturación y ganancias.</span>
+        </a>
+      </li>
+      <li>
+        <a class="card" href="https://federicocarrone.com/es/series/edge-of-chaos/faster-than-exponential-can-you-see-a-crash-coming/">
+          <img src="&#x2F;images&#x2F;photos&#x2F;tacoma-narrows-oscillation.webp" class="card-image"
+  srcset="https://federicocarrone.com/processed_images/tacoma-narrows-oscillation.d78565f3f23f5053.webp 480w, https://federicocarrone.com/processed_images/tacoma-narrows-oscillation.539af5d57aec8a89.webp 800w, https://federicocarrone.com/processed_images/tacoma-narrows-oscillation.33502b0b2e7183a8.webp 1200w"
+  sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 30vw"
+  width="2400" height="1719"
+  alt="Un fotograma granulado en blanco y negro que mira a lo largo de la calzada de un puente colgante cuyo tablero está torcido bruscamente hacia un costado, con un auto abandonado inclinado sobre la pendiente y los cables de suspensión en diagonal" style="object-position:center" loading="lazy" decoding="async" />
+          <span class="card-title">Más rápido que exponencial: ¿se puede ver venir un crash?</span>
+          <span class="card-dek">El ensayo anterior decía que las grandes cascadas vienen de adentro y que el disparador no te dice nada. Didier Sornette no está de acuerdo, al menos sobre las más grandes. Sostiene que una burbuja crece más rápido que exponencialmente hacia una singularidad en tiempo finito, deja un temblor revelador en la subida, y que eso hace que algunos crashes sean en parte previsibles. Este es el caso optimista, y sus límites.</span>
+        </a>
+      </li>
+      
+    </ul>
+  </nav>
+  
+
+  </article>
+
+</main>
+
+<footer class="full-width content-grid">
+  <div class="footer">
+    <div class="footer-brand">
+      <a class="site-brand" href="&#x2F;es/">Federico Carrone</a>
+      <p>Buenos Aires. Escribo sobre lo que se compone con el tiempo.</p>
+    </div>
+    <div>
+      <h2>Contacto</h2>
+
+      <ul>
+        <li><a href="mailto:mail@fcarrone.com" title="Email">mail@fcarrone.com</a></li>
+        <li><a href="https://x.com/federicocarrone" title="Saludame en X" rel="me">X</a></li>
+        <li><a href="https://github.com/unbalancedparentheses" title="Saludame en GitHub">GitHub</a></li>
+        <li><a href="https://www.linkedin.com/in/federicocarrone/" title="Conectemos en LinkedIn" rel="me">LinkedIn</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>Empresas</h2>
+
+      <ul>
+        <li><a href="https://ergodicgroup.com">ergodicgroup.com</a></li>
+        <li><a href="https://lambdaclass.com/">lambdaclass.com</a></li>
+      </ul>
+    </div>
+
+    <div>
+      <h2>Explorar</h2>
+
+      <ul>
+        <li><a href="&#x2F;es/keywords/">Temas</a></li>
+        <li><a href="https://federicocarrone.com/es/rss.xml">RSS</a></li>
+        <li><a href="https://federicocarrone.com/es/atom.xml">Atom</a></li>
+      </ul>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

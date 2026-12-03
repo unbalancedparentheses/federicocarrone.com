@@ -1,0 +1,789 @@
+<!doctype html>
+<html lang="es">
+<head><meta http-equiv="content-type" content="text/html; charset=utf-8" />
+
+  <meta
+  http-equiv="content-security-policy"
+  content="default-src 'self'; img-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self' https://cloud.umami.is; child-src 'self' https://www.youtube-nocookie.com; connect-src 'self' https://api-gateway.umami.dev; form-action 'self' https://buttondown.com"
+  >
+
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="color-scheme" content="dark light" />
+  <meta name="theme-color" content="#0a0a0b" />
+
+  <title>Lógica, autorreferencia y teoría de categorías</title>
+
+  <link rel="preload" href="/fonts/gloock-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/fonts/pagella-regular-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="https://federicocarrone.com/style/min/main.css?h=0b1fb4744e9375336f1a" />
+  
+  <link rel="stylesheet" href="https://federicocarrone.com/giallo.css" />
+
+  <link rel="icon" type="image/svg+xml" href="https://federicocarrone.com/favicon.svg" />
+  <link rel="icon" type="image/png" sizes="48x48" href="https://federicocarrone.com/favicon-48.png" />
+  <link rel="icon" type="image/x-icon" href="https://federicocarrone.com/favicon.ico" />
+  <link rel="apple-touch-icon" sizes="180x180" href="https://federicocarrone.com/apple-touch-icon.png" />
+  <link rel="alternate" type="application/rss+xml" title="RSS (español)" href="https://federicocarrone.com/es/rss.xml" />
+  <link rel="alternate" type="application/atom+xml" title="Atom (español)" href="https://federicocarrone.com/es/atom.xml" />
+  <link rel="alternate" type="text/plain" title="LLM Context" href="https://federicocarrone.com/llms.txt" />
+  <link rel="alternate" type="text/plain" title="LLM Full Context" href="https://federicocarrone.com/llms-full.txt" />
+  <link rel="alternate" type="text/markdown" title="Markdown" href="https://federicocarrone.com/es/series/fixed-point-ladder/logic-self-reference-and-category-theory/index.md" />
+
+  <link rel="preconnect" href="https://cloud.umami.is" crossorigin />
+  <link rel="dns-prefetch" href="https://cloud.umami.is" />
+  <link rel="preconnect" href="https://api-gateway.umami.dev" crossorigin />
+  <link rel="dns-prefetch" href="https://api-gateway.umami.dev" />
+
+  <meta name="author" content="Federico Carrone" />
+  <meta name="robots" content="index, follow" />
+  <meta name="description" content="Cómo la autorreferencia produce oraciones de Gödel, quines, el combinador Y, tipos recursivos y el teorema del punto fijo de Lawvere." />
+  <meta property="og:title" content="Lógica, autorreferencia y teoría de categorías, de la serie Cuando las reglas se repiten: la escalera del punto fijo" />
+  <meta property="og:description" content="Cómo la autorreferencia produce oraciones de Gödel, quines, el combinador Y, tipos recursivos y el teorema del punto fijo de Lawvere." />
+  <meta property="og:site_name" content="Federico Carrone" />
+  <meta property="og:locale" content="es_AR" />
+  <meta property="article:published_time" content="2025-06-12T00:00:00Z" />
+  <meta property="article:author" content="https://federicocarrone.com/es/about/" />
+  <meta property="article:tag" content="Gödel" />
+  <meta property="article:tag" content="Turing" />
+  <meta property="article:tag" content="self-reference" />
+  <meta property="article:tag" content="Lawvere" />
+  <meta property="article:tag" content="category theory" />
+  <meta property="article:tag" content="recursive types" />
+  <meta property="article:tag" content="Y combinator" /><meta property="og:type" content="article" />
+  <meta property="og:url" content="https://federicocarrone.com/es/series/fixed-point-ladder/logic-self-reference-and-category-theory/" />
+  <meta property="og:image" content="https://federicocarrone.com/processed_images/voyager-golden-record-cover.e80da980404c3ab0.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Un disco dorado redondo grabado con diagramas de líneas: un disco y una púa vistos desde arriba y de costado, marcas de tiempo en código binario, una forma de onda, un rectángulo que contiene un círculo, un estallido de líneas y dos pequeños círculos unidos" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Lógica, autorreferencia y teoría de categorías" />
+  <meta name="twitter:description" content="Cómo la autorreferencia produce oraciones de Gödel, quines, el combinador Y, tipos recursivos y el teorema del punto fijo de Lawvere." />
+  <meta name="twitter:image" content="https://federicocarrone.com/processed_images/voyager-golden-record-cover.e80da980404c3ab0.jpg" />
+  <meta name="twitter:site" content="@federicocarrone" />
+  <meta name="twitter:creator" content="@federicocarrone" />
+  <link rel="alternate" hreflang="es" href="https://federicocarrone.com/es/series/fixed-point-ladder/logic-self-reference-and-category-theory/" />
+  <link rel="alternate" hreflang="en" href="https://federicocarrone.com/series/fixed-point-ladder/logic-self-reference-and-category-theory/" />
+  <link rel="alternate" hreflang="x-default" href="https://federicocarrone.com/series/fixed-point-ladder/logic-self-reference-and-category-theory/" />
+  <link rel="canonical" href="https://federicocarrone.com/es/series/fixed-point-ladder/logic-self-reference-and-category-theory/" />
+
+  <script defer src="https://cloud.umami.is/script.js" data-website-id="062ee306-b2e8-479b-80fd-1afeefa0bb29"></script>
+  <script defer src="https://federicocarrone.com/js/code-copy.js?h=92f422011ed543a4a331"></script>
+  <script defer src="https://federicocarrone.com/js/reading-progress.js?h=8ec4e2a70c0de7366ab0"></script>
+  <script defer src="https://federicocarrone.com/js/ui.js?h=b32485c832f619c91c18"></script>
+  <link rel="stylesheet" href="https://federicocarrone.com/vendor/katex/katex.min.css" />
+  <script defer src="https://federicocarrone.com/vendor/katex/katex.min.js"></script>
+  <script defer src="https://federicocarrone.com/vendor/katex/auto-render.min.js"></script>
+  <script defer src="https://federicocarrone.com/js/katex-init.js?h=44c2f3024d1731718ea5"></script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "@id": "https://federicocarrone.com/#website",
+    "url": "https://federicocarrone.com/es/",
+    "name": "Federico Carrone",
+    "alternateName": "federicocarrone.com",
+    "publisher": {
+      "@type": "Person",
+      "@id": "https://federicocarrone.com/about/#person",
+      "name": "Federico Carrone",
+      "url": "https://federicocarrone.com/about/"
+    },
+    "inLanguage": "es",
+    "potentialAction": {
+      "@type": "SearchAction",
+      "target": {
+        "@type": "EntryPoint",
+        "urlTemplate": "https://federicocarrone.com/es/search/?q={search_term_string}"
+      },
+      "query-input": "required name=search_term_string"
+    }
+  }
+  </script>
+
+  
+  
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": "Lógica, autorreferencia y teoría de categorías",
+    "author": [{
+      "@type": "Person",
+      "@id": "https://federicocarrone.com/about/#person",
+      "name": "Federico Carrone",
+      "url": "https://federicocarrone.com/about/",
+      "sameAs": [
+        "https://x.com/federicocarrone",
+        "https://github.com/unbalancedparentheses",
+        "https://www.linkedin.com/in/federicocarrone/",
+        "https://ergodicgroup.com/team/"
+      ]
+    }],
+    "publisher": {
+      "@type": "Person",
+      "@id": "https://federicocarrone.com/about/#person",
+      "name": "Federico Carrone",
+      "url": "https://federicocarrone.com"
+    },
+    "url": "https://federicocarrone.com/es/series/fixed-point-ladder/logic-self-reference-and-category-theory/",
+    "isPartOf": [
+      {
+        "@id": "https://federicocarrone.com/#website"
+      },
+      {
+        "@type": "CreativeWorkSeries",
+        "name": "Cuando las reglas se repiten: la escalera del punto fijo",
+        "url": "https://federicocarrone.com/es/series/fixed-point-ladder/"
+      }
+    ],
+    "inLanguage": "es",
+    "datePublished": "2025-06-12",
+    "image": "https://federicocarrone.com/processed_images/voyager-golden-record-cover.e80da980404c3ab0.jpg",
+    "description": "Una vez que la aritmética puede codificar sintaxis, un sistema puede actuar sobre descripciones de sí mismo. Ese segundo motor produce oraciones de Gödel, quines, el combinador Y, tipos recursivos y el teorema del punto fijo de Lawvere.",
+    "keywords": "Gödel, Turing, self-reference, Lawvere, category theory, recursive types, Y combinator",
+    "wordCount": 6731,
+    "timeRequired": "PT34M",
+    "mainEntityOfPage": {
+      "@type": "WebPage",
+      "@id": "https://federicocarrone.com/es/series/fixed-point-ladder/logic-self-reference-and-category-theory/"
+    }
+  }
+  </script>
+  
+</head>
+<body class="content-grid has-hero">
+
+<a class="skip-link" href="#main">Ir al contenido</a>
+<div id="reading-progress" class="full-width" aria-hidden="true"></div><header class="site-header full-width">
+  <a class="site-brand" href="&#x2F;es/">Federico Carrone</a>
+  <nav id="menu" aria-label="Navegación principal">
+    <button id="menu-toggle" class="menu-toggle" aria-label="Abrir menú" aria-expanded="false">&#9776;</button>
+    <ul>
+      <li><a href="&#x2F;es/about/">Sobre mí</a></li>
+      <li><a href="&#x2F;es/articles/">Artículos</a></li>
+      <li><a href="&#x2F;es/series/" aria-current="page">Series</a></li>
+      <li><a href="&#x2F;es/talks/">Charlas</a></li>
+      <li><a href="&#x2F;es/library/">Biblioteca</a></li>
+      <li><a href="&#x2F;es/explore/">Explorar</a></li>
+      <li><a href="&#x2F;es/licenciatura-sistemas-complejos/">Licenciatura</a></li>
+      <li><a href="&#x2F;es/search/">Buscar</a></li>
+      <li class="lang-switch" aria-label="Idioma">
+        <a href="https://federicocarrone.com/series/fixed-point-ladder/logic-self-reference-and-category-theory/" hreflang="en" lang="en" title="Read in English">EN</a><span class="lang-current" aria-current="true" title="Español">ES</span>
+      </li>
+    </ul>
+  </nav>
+</header>
+
+<main id="main" class="full-width content-grid" vocab="https://schema.org">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Inicio",
+        "item": "https://federicocarrone.com/es/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Series",
+        "item": "https://federicocarrone.com/es/series/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "Cuando las reglas se repiten: la escalera del punto fijo",
+        "item": "https://federicocarrone.com/es/series/fixed-point-ladder/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 4,
+        "name": "Lógica, autorreferencia y teoría de categorías"
+      }
+    ]
+  }
+  </script>
+
+  <article class="series-episode" typeof="Article">
+    <span property="isPartOf" typeof="CreativeWorkSeries" hidden><span property="name">Cuando las reglas se repiten: la escalera del punto fijo</span><link property="url" href="https://federicocarrone.com/es/series/fixed-point-ladder/" /></span>
+    <header class="page-hero full-width is-uncropped">
+    <img src="&#x2F;images&#x2F;photos&#x2F;voyager-golden-record-cover.webp"
+  srcset="https://federicocarrone.com/processed_images/voyager-golden-record-cover.9324778fc3f313e4.webp 480w, https://federicocarrone.com/processed_images/voyager-golden-record-cover.48560198daf1bb98.webp 800w, https://federicocarrone.com/processed_images/voyager-golden-record-cover.81881f82fa03823c.webp 1200w, https://federicocarrone.com/processed_images/voyager-golden-record-cover.595123a675a343a5.webp 1600w"
+  sizes="(max-width: 700px) min(100vw, 60.0vh), min(44vw, 36rem, 72.0vh)"
+  width="2215" height="2215"
+  alt="Un disco dorado redondo grabado con diagramas de líneas: un disco y una púa vistos desde arriba y de costado, marcas de tiempo en código binario, una forma de onda, un rectángulo que contiene un círculo, un estallido de líneas y dos pequeños círculos unidos" fetchpriority="high" />
+    <div class="page-hero-body">
+      <a class="eyebrow" href="/es/series/fixed-point-ladder/">Series · Cuando las reglas se repiten: la escalera del punto fijo — Reglas repetidas, de la estabilidad al caos y la autorreferencia</a>
+      <h1 property="name">Lógica, autorreferencia y teoría de categorías</h1>
+      <p class="page-hero-dek">Una vez que la aritmética puede codificar sintaxis, un sistema puede actuar sobre descripciones de sí mismo. Ese segundo motor produce oraciones de Gödel, quines, el combinador Y, tipos recursivos y el teorema del punto fijo de Lawvere.</p>
+      <div class="page-hero-meta">
+        <time datetime="2025-06-12" property="datePublished">12 de junio de 2025</time>
+        <span property="timeRequired" content="PT34M">34 min de lectura</span>
+        <span property="keywords" content="Gödel, Turing, self-reference, Lawvere, category theory, recursive types, Y combinator"><a href="/es/keywords/godel/">Gödel</a> · <a href="/es/keywords/turing/">Turing</a> · <a href="/es/keywords/self-reference/">Autorreferencia</a> · <a href="/es/keywords/lawvere/">Lawvere</a> · <a href="/es/keywords/category-theory/">Teoría de categorías</a> · <a href="/es/keywords/recursive-types/">Tipos recursivos</a> · <a href="/es/keywords/y-combinator/">Combinador Y</a></span>
+      </div>
+    </div>
+  </header>
+  <p class="hero-caption full-width">
+    <span class="eyebrow">Sobre la imagen</span>
+    <span class="hero-caption-note">Los diagramas grabados le explican a quien encuentre el disco cómo reproducirlo, escritos en una unidad de tiempo (la transición del hidrógeno) que la propia tapa define. Es un mensaje que lleva consigo las instrucciones para leerse a sí mismo.</span>
+    <span>La tapa del Disco de Oro de las Voyager, <em>The Sounds of Earth</em>, lanzado en 1977. Foto: NASA/JPL, dominio público, vía Wikimedia Commons.</span>
+  </p>
+
+
+    <div class="reading paper">
+      <aside class="reading-rail">
+        
+  
+  <nav class="toc" aria-label="Contenido">
+    <h2>Contenido</h2>
+    <ul>
+      <li>
+        <a href="https://federicocarrone.com/es/series/fixed-point-ladder/logic-self-reference-and-category-theory/#the-minimum-vocabulary">El vocabulario mínimo</a>
+      </li>
+      <li>
+        <a href="https://federicocarrone.com/es/series/fixed-point-ladder/logic-self-reference-and-category-theory/#two-engines-recalled">Los dos motores, otra vez</a>
+      </li>
+      <li>
+        <a href="https://federicocarrone.com/es/series/fixed-point-ladder/logic-self-reference-and-category-theory/#why-logic-suddenly-appears">Por qué aparece de pronto la lógica</a>
+        <ul>
+            <li>
+              <a href="https://federicocarrone.com/es/series/fixed-point-ladder/logic-self-reference-and-category-theory/#encoding-syntax-as-numbers">Codificar la sintaxis como números</a>
+            </li>
+            <li>
+              <a href="https://federicocarrone.com/es/series/fixed-point-ladder/logic-self-reference-and-category-theory/#the-diagonal-in-its-rawest-form">La diagonal, en su forma más cruda</a>
+            </li>
+            <li>
+              <a href="https://federicocarrone.com/es/series/fixed-point-ladder/logic-self-reference-and-category-theory/#godel-s-sentence-as-a-fixed-point">La oración de Gödel como punto fijo</a>
+            </li>
+            <li>
+              <a href="https://federicocarrone.com/es/series/fixed-point-ladder/logic-self-reference-and-category-theory/#from-logic-to-running-code-quines-and-the-y-combinator">De la lógica al código que corre: quines y el combinador Y</a>
+            </li>
+            <li>
+              <a href="https://federicocarrone.com/es/series/fixed-point-ladder/logic-self-reference-and-category-theory/#simulation-diagonal-fixed-point-toy">Simulación: juguete del punto fijo diagonal</a>
+            </li>
+            <li>
+              <a href="https://federicocarrone.com/es/series/fixed-point-ladder/logic-self-reference-and-category-theory/#the-same-move-five-times">La misma jugada, cinco veces</a>
+            </li>
+        </ul>
+      </li>
+      <li>
+        <a href="https://federicocarrone.com/es/series/fixed-point-ladder/logic-self-reference-and-category-theory/#why-category-theory-appears">Por qué aparece la teoría de categorías</a>
+        <ul>
+            <li>
+              <a href="https://federicocarrone.com/es/series/fixed-point-ladder/logic-self-reference-and-category-theory/#just-enough-category-theory">La teoría de categorías justa y necesaria</a>
+            </li>
+            <li>
+              <a href="https://federicocarrone.com/es/series/fixed-point-ladder/logic-self-reference-and-category-theory/#functors-and-the-fixed-points-that-are-data-structures">Los funtores y los puntos fijos que son estructuras de datos</a>
+            </li>
+            <li>
+              <a href="https://federicocarrone.com/es/series/fixed-point-ladder/logic-self-reference-and-category-theory/#simulation-recursive-type-unfolding">Simulación: despliegue de un tipo recursivo</a>
+            </li>
+            <li>
+              <a href="https://federicocarrone.com/es/series/fixed-point-ladder/logic-self-reference-and-category-theory/#coalgebras-the-same-idea-run-forever">Coálgebras: la misma idea, corriendo para siempre</a>
+            </li>
+            <li>
+              <a href="https://federicocarrone.com/es/series/fixed-point-ladder/logic-self-reference-and-category-theory/#lawvere-s-theorem-the-bare-diagonal">El teorema de Lawvere: la diagonal desnuda</a>
+            </li>
+            <li>
+              <a href="https://federicocarrone.com/es/series/fixed-point-ladder/logic-self-reference-and-category-theory/#simulation-lawvere-diagram">Simulación: diagrama de Lawvere</a>
+            </li>
+        </ul>
+      </li>
+      <li>
+        <a href="https://federicocarrone.com/es/series/fixed-point-ladder/logic-self-reference-and-category-theory/#the-theoretical-arc-is-complete">El arco teórico está completo</a>
+      </li>
+      <li>
+        <a href="https://federicocarrone.com/es/series/fixed-point-ladder/logic-self-reference-and-category-theory/#further-reading">Lecturas recomendadas</a>
+      </li>
+    </ul>
+  </nav>
+  
+
+      </aside>
+
+      <div class="prose">
+        <p class="mt-notice">Traducción automática del original en inglés, todavía sin revisar. <a href="https://federicocarrone.com/series/fixed-point-ladder/logic-self-reference-and-category-theory/" hreflang="en" lang="en">Leer el original</a>.</p>
+        
+
+        <p>El <a href="https://federicocarrone.com/es/series/fixed-point-ladder/number-theory-and-recurrence/">ensayo anterior</a> siguió el primer motor, la iteración, hasta el final. Una regla aplicada una y otra vez produce puntos fijos, atractores, medidas invariantes, leyes de escala y, al final, los toros invariantes de la teoría KAM, sostenidos o desgarrados por la aritmética de una sola frecuencia. En todo ese recorrido, la aritmética se quedó <em>afuera</em> del sistema. Los enteros contaban retornos. Las fracciones continuas medían la resonancia. Los números eran una regla que poníamos al lado del movimiento para medirlo.</p>
+<p>Este ensayo gira la bisagra. Usa la aritmética de la segunda manera: no como una regla puesta al lado del sistema, sino como un <em>lenguaje con el que el sistema habla de sí mismo.</em></p>
+<p>Ese giro es todo el tema. Los mismos enteros que cuentan retornos alrededor de un reloj pueden contar símbolos dentro de una fórmula, porque una fórmula es apenas una cadena finita de símbolos, y una cadena finita se puede empaquetar en un solo número. Una vez que eso es posible, un sistema puede codificar descripciones de sus propios enunciados, reglas y programas, y después actuar sobre esas descripciones. A eso lo llamamos <strong>clausura representacional</strong> (representational closure), y es el umbral del segundo motor: la <strong>autorreferencia</strong> (self-reference).</p>
+<p>La recompensa es una nueva familia de puntos fijos. No atractores ni toros, sino oraciones de Gödel, programas indecidibles, quines, el combinador Y y tipos recursivos. La <em>pregunta</em> del punto fijo sobrevive intacta al cambio de motor, “¿qué transformación actúa acá, y qué deja invariante?”, aunque la maquinaria que la responde sea completamente nueva. Al final, un único teorema categórico debido a Lawvere va a mostrar que Gödel, Turing, Cantor y Russell son un mismo argumento con cuatro disfraces.</p>
+<p>Este es el punto donde la palabra “punto fijo” cambia de nivel. Antes, un punto fijo era un estado que una regla no movía:</p>
+<p>$$
+f(x^\star)=x^\star.
+$$</p>
+<p>Acá, un punto fijo es un objeto representado que sobrevive a pasar por una regla que opera sobre su propia representación:</p>
+<p>$$
+\text{object}\simeq\text{transformation}(\text{description of that object}).
+$$</p>
+<p>Por eso la frase reaparece sin ser redundante. El Motor A encontraba puntos fijos repitiendo una regla sobre estados. El Motor B encuentra puntos fijos, o demuestra que son imposibles, dejando que las descripciones actúen sobre sí mismas.</p>
+<h2 id="the-minimum-vocabulary"><a class="zola-anchor" href="#the-minimum-vocabulary" aria-label="Anchor link for: the-minimum-vocabulary">#</a>El vocabulario mínimo</h2>
+<p>Un <strong>sistema formal</strong> es un lenguaje regido por reglas para hacer demostraciones. Tiene símbolos, fórmulas, axiomas y reglas de inferencia que convierten fórmulas en otras fórmulas. La aritmética, la teoría del $0$, el sucesor, la suma y la multiplicación, es el sistema formal que nos va a importar, porque es lo bastante fuerte como para volverse sobre sí misma.</p>
+<p><strong>Codificar</strong> significa representar un tipo de objeto como otro. La codificación en el centro de este ensayo es la <strong>numeración de Gödel</strong> (Gödel numbering): asignarle un número a cada fórmula y a cada demostración, de modo que los enunciados <em>sobre</em> fórmulas se vuelvan enunciados <em>sobre</em> números. Una vez que la sintaxis está codificada como aritmética, la aritmética puede hablar de sintaxis.</p>
+<p>La <strong>diagonalización</strong> (diagonalization) es la jugada de la autorreferencia, y aparece tantas veces que merece un nombre. Tomás una construcción pensada para recorrer una colección de objetos y le das un objeto armado a partir de ella misma. A veces eso produce un punto fijo útil. A veces produce una contradicción, y la contradicción se convierte en un teorema de imposibilidad. Cantor, Gödel, Turing y Russell son todos esta misma jugada.</p>
+<p>La <strong>clausura representacional</strong> es la condición umbral: el momento en que un sistema puede representar lo suficiente de sus propias expresiones, reglas o mapas como para que la autoaplicación se vuelva posible. Por debajo del umbral, la autorreferencia es un simple juego de palabras informal. Por encima, es matemática.</p>
+<p>Una <strong>categoría</strong>, que aparece cerca del final, es la contabilidad de objetos, flechas entre ellos y una manera de componer flechas. Es el lenguaje en el que todos los teoremas de autorreferencia resultan ser el mismo teorema.</p>
+<h2 id="two-engines-recalled"><a class="zola-anchor" href="#two-engines-recalled" aria-label="Anchor link for: two-engines-recalled">#</a>Los dos motores, otra vez</h2>
+<p>Un repaso rápido de la arquitectura, porque este ensayo abre la segunda mitad de la serie.</p>
+<p>La afirmación nunca fue que todo es el mismo objeto. Es que <strong>dos mecanismos obligan una y otra vez a que aparezcan objetos invariantes.</strong></p>
+<p>El primero es la <strong>iteración</strong>: tomás una regla $x\mapsto f(x)$ y la aplicás repetidamente. Eso solo produjo los primeros cuatro ensayos. El sistema no se representa a sí mismo; simplemente se lo hace girar.</p>
+<p>El segundo es la <strong>autorreferencia</strong>: un sistema lo bastante rico como para representar sus propias expresiones, mapas o demostraciones, y después aplicarles transformaciones a esas representaciones. Este es el motor del ensayo actual.</p>
+<p>Los dos motores siguen la misma disciplina:</p>
+<ol>
+<li>elegir un <strong>espacio</strong>,</li>
+<li>elegir una <strong>transformación</strong>,</li>
+<li>aplicarla repetidamente, o dejar que actúe sobre sus propias representaciones,</li>
+<li>preguntar qué queda <strong>invariante</strong>,</li>
+<li>estudiar si ese invariante es estable, inestable, universal, patológico o expresivo.</li>
+</ol>
+<p>Un punto fijo es el invariante más simple, $T(x)=x$. Pero la invariancia también puede significar que un conjunto se mapea dentro de sí mismo, que una distribución conserva su forma al reescalarla, que un toro sobrevive a una perturbación, que una oración habla de su propio código o que un tipo se despliega en una capa más otra copia de sí mismo.</p>
+<p>Los dos motores están relacionados pero no son intercambiables, y la diferencia es justamente la representación:</p>
+<table><thead><tr><th>Motor</th><th>Acto básico</th><th>Umbral</th><th>Objetos fijos</th></tr></thead><tbody>
+<tr><td>Iteración</td><td>aplicar una regla otra vez</td><td>dinámica repetida no lineal</td><td>atractores, conjuntos invariantes, medidas invariantes, leyes de escala</td></tr>
+<tr><td>Autorreferencia</td><td>aplicar una regla representada a sí misma</td><td>suficiente representación interna</td><td>oraciones de Gödel, quines, programas recursivos, tipos recursivos</td></tr>
+</tbody></table>
+<p>Hay un teorema que está en lo más hondo de la columna de la autorreferencia, y enunciarlo de entrada le da al resto del ensayo un objetivo. Es de Lawvere, y dicho informalmente afirma:</p>
+<blockquote>
+<p>una vez que un sistema puede representar sus propios mapas con suficiente riqueza, los puntos fijos son inevitables.</p>
+</blockquote>
+<p>La contrarrecíproca es igual de importante, y de ahí salen los teoremas de imposibilidad:</p>
+<blockquote>
+<p>si alguna transformación no tiene punto fijo, entonces ningún sistema de representación puede ser tan completo.</p>
+</blockquote>
+<p>Esa sola oración, leída hacia adelante y hacia atrás, es el esqueleto detrás de Cantor, Gödel, Turing y Tarski, cuyo teorema dice que un sistema lo bastante fuerte para la aritmética no puede definir su propia verdad. La negación booleana, “intercambiar verdadero y falso”, no tiene punto fijo. “Hacé lo contrario de lo que diga el decisor” no tiene punto fijo. “Esta oración no es demostrable” es la misma obstrucción escrita en el lenguaje de la demostración. La autorreferencia es <em>generativa</em> cuando el punto fijo relevante existe, y se convierte en un <em>teorema de límite</em> cuando el punto fijo no puede existir. Vamos a ganarnos esa oración como corresponde antes del final.</p>
+<p>Una advertencia honesta sobre la frontera entre los motores. Algunos sistemas iterados pueden volverse lo bastante poderosos como para computar, y en ese momento cruzan hacia la representación. La Regla 110, un autómata celular unidimensional con una actualización local trivialmente simple, es lo bastante rica como para simular cualquier cómputo. Así que la línea entre “meramente iterado” y “autorreferencial” no es un muro; la iteración puede trepar hasta la representación. Pero la distinción igual se justifica: el caos no es automáticamente autorreferencia, y la autorreferencia no es automáticamente caos. Mantenerlas separadas es lo que permitió que los primeros cuatro ensayos quedaran limpios.</p>
+<h2 id="why-logic-suddenly-appears"><a class="zola-anchor" href="#why-logic-suddenly-appears" aria-label="Anchor link for: why-logic-suddenly-appears">#</a>Por qué aparece de pronto la lógica</h2>
+<p>El descubrimiento de Gödel, reducido a una oración, es que <strong>cada vez que un sistema formal puede hablar de sus propios enunciados, aparece la autorreferencia, y la autorreferencia fuerza puntos fijos.</strong> Llegar ahí requiere ver cómo un sistema habla de sí mismo, que es el truco de la codificación.</p>
+<h3 id="encoding-syntax-as-numbers"><a class="zola-anchor" href="#encoding-syntax-as-numbers" aria-label="Anchor link for: encoding-syntax-as-numbers">#</a>Codificar la sintaxis como números</h3>
+<p>Recordá qué contiene un sistema formal: símbolos, fórmulas (cadenas de símbolos) y demostraciones (listas de fórmulas). La jugada de Gödel fue darse cuenta de que la aritmética, que obviamente habla de números, puede hacerse hablar también de todo <em>eso</em>, dándole un número a cada cosa.</p>
+<p>Hay dos niveles en juego, y ponerles nombre evita confusiones:</p>
+<ol>
+<li>el <strong>lenguaje objeto</strong>, donde viven los enunciados aritméticos comunes (“$2+2=4$”),</li>
+<li>el <strong>metalenguaje</strong>, donde hablamos de fórmulas, demostraciones y demostrabilidad (“tal cadena es una demostración válida”).</li>
+</ol>
+<p>Gödel mostró que una aritmética lo bastante fuerte puede internalizar parte de su propio metalenguaje: puede representar enunciados sobre fórmulas como enunciados sobre números. Esa representación es la <strong>numeración de Gödel</strong>.</p>
+<p>La idea es mucho menos misteriosa si primero la hacés de forma burda. Asignale un número a cada símbolo:</p>
+<table><thead><tr><th>Símbolo</th><th>Código</th></tr></thead><tbody>
+<tr><td>$0$</td><td>1</td></tr>
+<tr><td>$S$</td><td>2</td></tr>
+<tr><td>$+$</td><td>3</td></tr>
+<tr><td>$=$</td><td>4</td></tr>
+<tr><td>$($</td><td>5</td></tr>
+<tr><td>$)$</td><td>6</td></tr>
+</tbody></table>
+<p>Una fórmula es una cadena finita de símbolos, y por lo tanto una lista finita de estos números. Una demostración es una lista finita de fórmulas, y por lo tanto una lista finita de listas de números. El único truco que falta es empaquetar una lista finita de números en un solo número, y hay maneras estándar de hacerlo. Gödel usó la factorización en primos. La lista</p>
+<p>$$a_1,a_2,\ldots,a_n$$</p>
+<p>se convierte en</p>
+<p>$$2^{a_1}3^{a_2}5^{a_3}\cdots p_n^{a_n}.$$</p>
+<p>Como todo entero se factoriza en primos de exactamente una manera, la lista original siempre se puede recuperar a partir del producto: leés el exponente de $2$, después el de $3$, después el de $5$, y así. La codificación es reversible, que es la única propiedad que importa. Cualquier cadena de sintaxis se puede guardar dentro de un solo entero, y volver a sacarla.</p>
+<p>Ahora la consecuencia. Una vez que las fórmulas y las demostraciones <em>son</em> números, las propiedades de la sintaxis se vuelven propiedades de números. “Esta cadena es una fórmula bien formada” se vuelve una propiedad aritmética de un entero. “Esta lista de fórmulas es una demostración válida de aquella fórmula” se vuelve una relación aritmética entre dos enteros. Concretamente, escribí</p>
+<p>$$\operatorname{Proof}(p,g)$$</p>
+<p>para decir “el número $p$ codifica una demostración de la fórmula cuyo código es $g$”. Parece un enunciado sobre demostraciones, pero después de la codificación es una relación aritmética común, verificable con aritmética. Y entonces la propia demostrabilidad (provability) se vuelve aritmética:</p>
+<p>$$\operatorname{Provable}(g)\equiv \exists p,\operatorname{Proof}(p,g),$$</p>
+<p>que se lee “existe algún número $p$ que codifica una demostración de $g$”. Este es el giro crucial. La demostrabilidad suena a una noción que vive en el metalenguaje, afuera del sistema. Después de la numeración de Gödel, el sistema puede expresarla internamente. La aritmética puede hablar de lo que la aritmética puede demostrar.</p>
+<h3 id="the-diagonal-in-its-rawest-form"><a class="zola-anchor" href="#the-diagonal-in-its-rawest-form" aria-label="Anchor link for: the-diagonal-in-its-rawest-form">#</a>La diagonal, en su forma más cruda</h3>
+<p>Antes de la oración de Gödel, mirá la jugada que tiene debajo sin nada de lógica encima. Supongamos que alguien afirma haber listado todas las propiedades de sí/no de los números naturales, una propiedad por fila:</p>
+<table><thead><tr><th></th><th>0</th><th>1</th><th>2</th><th>3</th><th>…</th></tr></thead><tbody>
+<tr><td>$P_0$</td><td>1</td><td>0</td><td>1</td><td>1</td><td>…</td></tr>
+<tr><td>$P_1$</td><td>0</td><td>0</td><td>1</td><td>0</td><td>…</td></tr>
+<tr><td>$P_2$</td><td>1</td><td>1</td><td>1</td><td>0</td><td>…</td></tr>
+<tr><td>$P_3$</td><td>0</td><td>1</td><td>0</td><td>0</td><td>…</td></tr>
+</tbody></table>
+<p>Ahora armá una propiedad nueva $D$ recorriendo la diagonal y dando vuelta cada entrada:</p>
+<p>$$D(n)=1-P_n(n).$$</p>
+<p>Por construcción, $D$ difiere de $P_0$ en la entrada $0$, de $P_1$ en la entrada $1$, de $P_2$ en la entrada $2$, y así a lo largo de toda la lista. Entonces $D$ difiere de cada fila en al menos un lugar, lo que significa que $D$ nunca estuvo en la lista. La pretensión de haber listado <em>todas</em> las propiedades falla. Ese es el argumento diagonal de Cantor, y es la semilla de todo lo que hay en este ensayo: tomás el objeto indexado por $n$, preguntás qué dice sobre $n$, y después transformás esa respuesta. La diagonalización es el lugar donde la representación (indexar objetos por $n$) se encuentra con la autoaplicación (preguntarle al objeto $n$ sobre $n$).</p>
+<h3 id="godel-s-sentence-as-a-fixed-point"><a class="zola-anchor" href="#godel-s-sentence-as-a-fixed-point" aria-label="Anchor link for: godel-s-sentence-as-a-fixed-point">#</a>La oración de Gödel como punto fijo</h3>
+<p>La construcción de Gödel es una versión más rica de esa inversión. El motor técnico es el <strong>lema diagonal</strong> (diagonal lemma), que dice, a grandes rasgos, que para cualquier propiedad de códigos $\varphi(x)$ que puedas escribir, hay una oración $G$ que afirma esa propiedad <em>de su propio código</em>:</p>
+<p>$$G \leftrightarrow \varphi(\ulcorner G\urcorner).$$</p>
+<p>Los corchetes de esquina $\ulcorner G\urcorner$ significan “el número de código de la oración $G$”. Así que el lema diagonal es una fábrica de puntos fijos: le das cualquier propiedad de códigos, y te devuelve una oración que es verdadera exactamente cuando esa propiedad se cumple de sí misma. La oración $G$ es un punto fijo de la operación “tomar un código, armar un enunciado sobre ese código”.</p>
+<p><img src="/images/articles/fixed-point-diagonalization.svg" alt="Un diagrama que muestra cómo una oración se codifica como número, entra en una plantilla de fórmula y se convierte en un punto fijo autorreferencial" /></p>
+<p>Ahora alimentá la fábrica con la única propiedad que hace estallar todo. Sea</p>
+<p>$$\varphi(x)=\text{``the sentence coded by }x\text{ is not provable.‘’}$$</p>
+<p>es decir, “la oración codificada por $x$ no es demostrable”. El lema diagonal te devuelve una oración $G$ con</p>
+<p>$$G \leftrightarrow \text{``}G\text{ is not provable.‘’}$$</p>
+<p>Esa es la oración de Gödel: un enunciado que afirma, en efecto, <em>no soy demostrable en este sistema.</em> Si el sistema pudiera demostrarla, el sistema demostraría una falsedad; si el sistema es correcto, o sea, si solo demuestra enunciados verdaderos, no puede demostrar $G$, así que $G$ es verdadera pero indemostrable. El sistema es incompleto, no por un hueco que mejores axiomas podrían llenar, sino porque su propia capacidad de autorreferencia fabricó una oración verdadera que no puede alcanzar.</p>
+<p>El mismo esqueleto diagonal aparece en todo el tema cambiando la propiedad $\varphi$:</p>
+<ul>
+<li>Gödel le da “no demostrable” y obtiene una verdad indemostrable.</li>
+<li>Turing le da “el programa que se detiene acá no se detiene” y obtiene la indecidibilidad del problema de la parada (halting problem).</li>
+<li>Un quine le da la operación de imprimirse a sí mismo y obtiene un programa que muestra su propio código fuente.</li>
+</ul>
+<p>La entrada de Turing condensa una construcción que vale la pena ver una vez. Supongamos que un programa $H$ pudiera decidir la parada: dado cualquier programa $p$ y una entrada $x$, responde si $p$ termina deteniéndose cuando se ejecuta con $x$. Armá un programa contrera $D$ que, al recibir el código de un programa $p$, le pregunta a $H$ qué hace $p$ cuando se le da su propio código, y después hace lo contrario: $D$ entra en un loop infinito donde $H$ predice que se detiene, y se detiene donde $H$ predice un loop. Ahora corré $D$ sobre su propio código. Si $H$ dice que se detiene, entra en loop; si $H$ dice que entra en loop, se detiene. De cualquier forma $H$ se equivoca, así que no puede existir tal $H$. El problema de la parada es indecidible, y la demostración es la inversión de Cantor con “se detiene sobre sí mismo” en lugar de “está en la lista”.</p>
+<h3 id="from-logic-to-running-code-quines-and-the-y-combinator"><a class="zola-anchor" href="#from-logic-to-running-code-quines-and-the-y-combinator" aria-label="Anchor link for: from-logic-to-running-code-quines-and-the-y-combinator">#</a>De la lógica al código que corre: quines y el combinador Y</h3>
+<p>La versión lógica intimida; la versión de programación es amigable, y es el <em>mismo</em> punto fijo. Un <strong>quine</strong> es un programa $q$ que imprime su propio código fuente. Escribiendo $\operatorname{eval}$ para “correr el programa”, un quine cumple</p>
+<p>$$\operatorname{eval}(q)=q.$$</p>
+<p>Es literalmente un punto fijo del proceso de correr e imprimir. El truco es exactamente el del lema diagonal: el programa guarda una representación de sí mismo como datos, y después usa esos datos para reconstruirse. Acá está toda la idea en dos líneas de Python, lo bastante cortas para leerlas:</p>
+<pre class="giallo z-code"><code data-lang="python"><span class="giallo-l"><span>template</span><span class="z-keyword"> =</span><span class="z-punctuation z-definition z-string z-string"> &#39;template = </span><span class="z-constant">{</span><span class="z-storage z-type">!r</span><span class="z-constant">}\n</span><span class="z-string z-punctuation z-definition z-string">print(template.format(template))&#39;</span></span>
+<span class="giallo-l"><span class="z-support">print</span><span>(template.format(template))</span></span></code></pre>
+<p>El string <code>template</code> es una descripción del programa. La última línea inserta esa descripción dentro de sí misma e imprime el resultado, que es el propio código fuente del programa. No pasa nada místico. El programa puede referirse a sí mismo porque puede guardar una representación de sí mismo y volver a pasar esa representación por su propia regla. Esa es la clausura representacional hecha lo bastante chica como para ejecutarla.</p>
+<p>El <strong>teorema de recursión</strong> de Kleene es el enunciado general detrás de los quines: para cualquier transformación computable que quieras aplicarles a los programas, hay un programa que obtiene su propia descripción y la pasa por esa transformación. Siempre se puede hacer que los programas conozcan su propio código.</p>
+<h3 id="simulation-diagonal-fixed-point-toy"><a class="zola-anchor" href="#simulation-diagonal-fixed-point-toy" aria-label="Anchor link for: simulation-diagonal-fixed-point-toy">#</a>Simulación: juguete del punto fijo diagonal</h3>
+<figure class="fixed-point-sim-fig">
+  <div class="fixed-point-sim" data-sim="diagonal">
+    <noscript>Esta simulación interactiva necesita JavaScript.</noscript>
+  </div>
+  
+  <figcaption>Un punto fijo autorreferencial aparece cuando una representación vuelve a entrar en la regla que la interpreta.</figcaption>
+  
+</figure>
+<script defer src="https://federicocarrone.com/js/fixed-point-sims.js?h=1f2b59e5e6552282dc04"></script>
+<p class="explore-backlink"><a href="/es/explore/chaos-and-fixed-points/#diagonal">Abrí esta simulación en Explorar &rarr;</a></p>
+<p>El punto fijo más famoso de toda la programación es el <strong>combinador Y</strong> (Y combinator), que vive en el cálculo lambda, el lenguaje mínimo de las funciones. Cumple</p>
+<p>$$Yf=f(Yf).$$</p>
+<p>Mirá eso un segundo: $Yf$ no cambia cuando le aplicás $f$ una vez más. Es una ecuación de punto fijo genuina, pero para <em>funciones</em> en lugar de números. Su propósito es hacer posible la recursión sin nombrar nunca una función. Normalmente una definición recursiva dice “definí esta función en términos de sí misma”, lo que parece requerir que la función ya tenga un nombre al cual referirse. El combinador Y disuelve esa circularidad aparente en un punto fijo explícito: arma la autorreferencia a partir de pura aplicación de funciones. Es el hermano computacional del lema diagonal y, como vamos a ver, el hermano en teoría de tipos de los tipos recursivos.</p>
+<h3 id="the-same-move-five-times"><a class="zola-anchor" href="#the-same-move-five-times" aria-label="Anchor link for: the-same-move-five-times">#</a>La misma jugada, cinco veces</h3>
+<p>Así que la diagonalización reaparece una y otra vez porque es una sola idea estructural, no cinco coincidencias:</p>
+<ol>
+<li>Cantor diagonaliza contra listas de números reales.</li>
+<li>Gödel diagonaliza contra la demostrabilidad.</li>
+<li>Turing diagonaliza contra los decisores de parada.</li>
+<li>Los quines diagonalizan contra la separación entre código fuente y salida.</li>
+<li>Lawvere, enseguida, abstrae la diagonal misma.</li>
+</ol>
+<p>La forma común es siempre la misma: un sistema lo bastante rico como para codificar sus propios elementos, y una transformación que se puede volver sobre esa codificación.</p>
+<p>Acá está el diccionario entre este ensayo y el motor de iteración de los anteriores. En dinámica, aplicás repetidamente una función a un estado, $x\mapsto f(x)$. En lógica, codificás un enunciado como número y armás un enunciado nuevo sobre ese número, $n\mapsto\varphi(\ulcorner n\urcorner)$. El paso diagonal vuelve a meter el código del enunciado construido en la construcción, que es autoaplicación, el análogo lógico de la iteración.</p>
+<table><thead><tr><th>Dinámica</th><th>Lógica</th></tr></thead><tbody>
+<tr><td>estado $x$</td><td>oración/código $g$</td></tr>
+<tr><td>regla $f$</td><td>plantilla de fórmula $\varphi(x)$</td></tr>
+<tr><td>iterar $f(x)$</td><td>sustituir un código en una fórmula</td></tr>
+<tr><td>punto fijo $f(x^\star)=x^\star$</td><td>oración autorreferencial $G\leftrightarrow\varphi(\ulcorner G\urcorner)$</td></tr>
+<tr><td>estabilidad o inestabilidad</td><td>consistencia, incompletitud, indecidibilidad</td></tr>
+</tbody></table>
+<p>Dominio distinto, misma estructura. Un sistema tiene suficiente poder expresivo interno como para volver una regla sobre sus propios objetos, y una vez que lo hace, aparecen puntos fijos. En dinámica son atractores y ciclos. En lógica son oraciones autorreferenciales. En computación son programas que se refieren a su propio código fuente.</p>
+<p>La décima lección:</p>
+<p><strong>La autorreferencia genera puntos fijos en la lógica igual que la iteración genera puntos fijos en la dinámica.</strong></p>
+<p>El puente de la teoría de números a la lógica es la codificación. La teoría de números te da objetos aritméticos; Gödel muestra que esos objetos pueden codificar sintaxis; una vez que la sintaxis está codificada, los enunciados pueden apuntarse a sí mismos a través de sus propios códigos. Antes de Gödel, la aritmética parece una materia sobre números. Después de Gödel, la aritmética también es un medio en el que un sistema formal representa su propia gramática, un espejo en el que puede ver sus propias oraciones.</p>
+<h2 id="why-category-theory-appears"><a class="zola-anchor" href="#why-category-theory-appears" aria-label="Anchor link for: why-category-theory-appears">#</a>Por qué aparece la teoría de categorías</h2>
+<p>Una vez que viste caer puntos fijos de las contracciones de Banach, las oraciones de Gödel, las máquinas de Turing, los fractales, la renormalización, los lenguajes de programación y los tipos recursivos, se forma una pregunta natural:</p>
+<p><strong>¿Cuál es el marco más general en el que los puntos fijos tienen que existir?</strong></p>
+<p>Para eso sirve acá la teoría de categorías (category theory). No es abstracción por deporte; es la búsqueda de los supuestos más chicos que todavía fuerzan un punto fijo.</p>
+<p>No te hace falta un curso de teoría de categorías para lo que sigue. El único hábito que hay que tomar prestado es este: cuando los objetos se vuelven demasiado distintos, compará las flechas. Un mapa dinámico, un programa, una traducción de demostraciones y un constructor de tipos no son el mismo tipo de cosa, pero cada uno es una transformación que se puede componer con otra transformación.</p>
+<h3 id="just-enough-category-theory"><a class="zola-anchor" href="#just-enough-category-theory" aria-label="Anchor link for: just-enough-category-theory">#</a>La teoría de categorías justa y necesaria</h3>
+<p>Una <strong>categoría</strong> es una estructura deliberadamente austera:</p>
+<ol>
+<li>objetos,</li>
+<li>flechas entre objetos,</li>
+<li>una manera de componer flechas.</li>
+</ol>
+<p>Eso es todo. En la categoría de conjuntos, los objetos son conjuntos y las flechas son funciones. En una categoría de tipos, los objetos son tipos y las flechas son programas. En una categoría de espacios, los objetos son espacios y las flechas son mapas que preservan la estructura. El truco de la teoría de categorías es estudiar una materia por sus flechas en lugar de por aquello de lo que están hechos sus objetos: no “qué hay adentro de este objeto” sino “qué se mapea hacia él, hacia qué se mapea él, y cómo se componen esos mapas”.</p>
+<p>Ese punto de vista encaja acá porque cada ensayo de esta serie trató sobre una transformación que actúa sobre un espacio:</p>
+<table><thead><tr><th>Objeto del ensayo</th><th>Transformación</th></tr></thead><tbody>
+<tr><td>estado</td><td>mapa dinámico</td></tr>
+<tr><td>conjunto</td><td>operador de Hutchinson</td></tr>
+<tr><td>distribución</td><td>renormalización / coarse-graining</td></tr>
+<tr><td>vector de frecuencias</td><td>ecuación de conjugación perturbativa</td></tr>
+<tr><td>código de oración</td><td>plantilla de fórmula</td></tr>
+<tr><td>programa</td><td>evaluación</td></tr>
+<tr><td>tipo</td><td>funtor</td></tr>
+</tbody></table>
+<p>La teoría de categorías se queda con la transformación y olvida deliberadamente el material. Olvidar suena a pérdida, pero es lo que deja ver el esqueleto: si dejás de preguntar de qué están hechos los objetos y te quedás solo con cómo se componen los mapas, las partes de los argumentos de punto fijo que en realidad eran iguales se vuelven visiblemente iguales.</p>
+<p>La única operación que una categoría exige es la <strong>composición</strong>. Si</p>
+<p>$$A\xrightarrow{f}B\xrightarrow{g}C,$$</p>
+<p>entonces hay una flecha compuesta</p>
+<p>$$A\xrightarrow{g\circ f}C.$$</p>
+<p>Eso ya alcanza para modelar pipelines, dinámica, ejecución de programas, traducción de demostraciones y cambios de coordenadas, porque cada una de esas cosas es “hacé una cosa, después hacé la siguiente”.</p>
+<h3 id="functors-and-the-fixed-points-that-are-data-structures"><a class="zola-anchor" href="#functors-and-the-fixed-points-that-are-data-structures" aria-label="Anchor link for: functors-and-the-fixed-points-that-are-data-structures">#</a>Los funtores y los puntos fijos que son estructuras de datos</h3>
+<p>Un <strong>funtor</strong> (functor) es un mapa entre categorías que preserva esta estructura. Para un programador, el modelo mental más limpio es un constructor de tipos que además sabe mapear funciones. Tomá</p>
+<p>$$F(X)=1+A\times X.$$</p>
+<p>Leé el lado derecho como una elección: <em>o bien</em> el único caso vacío (el $1$), <em>o bien</em> un par formado por un $A$ y un $X$ (el $A\times X$). Si $A$ es el tipo de los elementos, entonces $X$ es el lugar reservado para “el resto de la lista”. Esa es exactamente la forma de una lista: una lista está vacía, o es un elemento de tipo $A$ seguido de otra lista. El funtor $F$ captura “una capa de lista”.</p>
+<p>Un <strong>álgebra</strong> para un funtor $F$ es un objeto $X$ junto con una manera de colapsar una capa $F(X)$ de vuelta en $X$:</p>
+<p>$$F(X)\to X.$$</p>
+<p>Para listas, eso significa: dado “vacío” o “un elemento más una lista”, producir una lista. Un tipo de datos inductivo es el álgebra <em>inicial</em> de ese tipo, donde inicial significa que toda otra álgebra recibe exactamente un mapa que respeta la estructura desde ella; es la manera que tiene la categoría de decir “la más chica, sin nada extra agregado”. El álgebra inicial (initial algebra) es un punto fijo del funtor. El tipo de las listas finitas, escrito $\mu F$, cumple</p>
+<p>$$\mu F \cong 1 + A\times \mu F,$$</p>
+<p>que es la ecuación “una lista está vacía, o es un elemento de $A$ emparejado con otra lista”, ahora leída como una ecuación de punto fijo para <em>tipos</em>. El símbolo $\cong$ significa que los dos lados son el mismo tipo salvo un cambio de etiquetas.</p>
+<p><img src="/images/articles/fixed-point-recursive-types.svg" alt="Un diagrama que muestra el tipo lista como el punto fijo del funtor F(X)=1+A por X" /></p>
+<h3 id="simulation-recursive-type-unfolding"><a class="zola-anchor" href="#simulation-recursive-type-unfolding" aria-label="Anchor link for: simulation-recursive-type-unfolding">#</a>Simulación: despliegue de un tipo recursivo</h3>
+<figure class="fixed-point-sim-fig">
+  <div class="fixed-point-sim" data-sim="recursive">
+    <noscript>Esta simulación interactiva necesita JavaScript.</noscript>
+  </div>
+  
+  <figcaption>Una lista finita se arma desplegando repetidamente List(A) = 1 + A x List(A) hasta que el caso vacío corta la recursión.</figcaption>
+  
+</figure>
+<script defer src="https://federicocarrone.com/js/fixed-point-sims.js?h=1f2b59e5e6552282dc04"></script>
+<p class="explore-backlink"><a href="/es/explore/chaos-and-fixed-points/#recursive">Abrí esta simulación en Explorar &rarr;</a></p>
+<p>La notación $\mu F$ significa “el <em>menor</em> punto fijo de $F$”, y “menor” está haciendo un trabajo real. Es la historia del punto fijo en la teoría del orden del <a href="https://federicocarrone.com/es/series/fixed-point-ladder/fixed-points-and-attractors/">primer ensayo</a>, que vuelve en forma de tipos. Knaster y Tarski demostraron que los mapas monótonos sobre retículos completos tienen un menor y un mayor punto fijo; Kleene mostró que, bajo los supuestos de continuidad adecuados, el menor se puede <em>construir</em> empezando desde abajo e iterando hacia arriba. Un tipo recursivo se construye de la misma manera: empezás sin valores, aplicás el patrón del constructor, lo aplicás otra vez, y te quedás con la menor solución estable.</p>
+<p>Para las listas, la construcción hacia arriba es concreta y vale la pena verla:</p>
+<div class="display-math">$$\begin{aligned}
+X_0 &amp;= \varnothing, \\
+X_1 &amp;= 1+A\times X_0, \\
+X_2 &amp;= 1+A\times X_1, \\
+X_3 &amp;= 1+A\times X_2.
+\end{aligned}$$</div>
+<p>$X_0$ no contiene ninguna lista. $X_1$ contiene solo la lista vacía. $X_2$ agrega las listas de un elemento. $X_3$ agrega las listas de longitud a lo sumo dos. Iterando para siempre, la unión de todas las etapas es el menor punto fijo: exactamente las listas finitas, y nada infinito. Por eso importa “menor”. La misma ecuación $X\cong 1+A\times X$ también tiene soluciones más grandes si permitís objetos infinitos o circulares; el tipo lista inductivo elige deliberadamente la más chica, lo que mantiene finita cada lista. Es el “iterar hacia arriba desde el fondo” de Kleene en otra categoría, y es la misma imagen de convergencia desde abajo que la de una contracción asentándose en su punto fijo en el primer ensayo.</p>
+<p>El patrón ya es lo bastante familiar como para ponerlo en una tabla:</p>
+<table><thead><tr><th>Antes</th><th>Versión en categorías / tipos</th></tr></thead><tbody>
+<tr><td>número $x$</td><td>tipo $X$</td></tr>
+<tr><td>función $f(x)$</td><td>funtor $F(X)$</td></tr>
+<tr><td>punto fijo $x^\star=f(x^\star)$</td><td>tipo recursivo $\mu F\cong F(\mu F)$</td></tr>
+<tr><td>la iteración construye convergencia</td><td>los constructores construyen datos finitos</td></tr>
+</tbody></table>
+<h3 id="coalgebras-the-same-idea-run-forever"><a class="zola-anchor" href="#coalgebras-the-same-idea-run-forever" aria-label="Anchor link for: coalgebras-the-same-idea-run-forever">#</a>Coálgebras: la misma idea, corriendo para siempre</h3>
+<p>Hay una historia dual para el comportamiento <em>infinito</em>. Una <strong>coálgebra</strong> (coalgebra) tiene la flecha dada vuelta:</p>
+<p>$$X\to F(X).$$</p>
+<p>En lugar de colapsar una capa en un objeto, <em>despliega</em> un objeto en una capa observable más un estado siguiente. Los streams son el ejemplo limpio. Un stream infinito de valores,</p>
+<p>$$a_0,a_1,a_2,\ldots,$$</p>
+<p>se describe con el funtor $F(X)=A\times X$ (“un valor de cabeza, más el resto”), y un stream es un valor de la coálgebra <em>terminal</em>, donde terminal significa que toda otra coálgebra se mapea en ella de manera única, la manera que tiene la categoría de decir “la más grande”,</p>
+<p>$$\nu F \cong A\times \nu F,$$</p>
+<p>que se lee “un stream es un elemento de cabeza de tipo $A$ junto con otro stream”. A diferencia de una lista, no hay caso vacío que lo detenga. Se despliega para siempre.</p>
+<p>La distinción práctica es simple. Un álgebra construye datos finitos consumiendo una capa a la vez. Una coálgebra observa un sistema en marcha exponiendo una capa y un estado siguiente. Las listas son algebraicas; los streams, los autómatas y las máquinas de estados son coalgebraicos.</p>
+<p>Entonces la división álgebra/coálgebra refleja una distinción que la serie ya rondó antes: la construcción inductiva arma objetos finitos a partir de casos base, mientras que la observación coinductiva describe procesos en marcha observados a lo largo del tiempo. Las dos son puntos fijos de funtores, $\mu F$ y $\nu F$, el menor y el mayor. Y la forma coalgebraica, $\text{state}\to\text{observation plus next state}$ (estado hacia observación más estado siguiente), es exactamente un sistema dinámico: autómatas, sistemas de transición, procesos infinitos y lazos de retroalimentación encajan todos en ella. La teoría de categorías resulta ser el lenguaje en el que los datos recursivos y la dinámica en marcha son dos lecturas de una misma idea de punto fijo, y por eso puede ubicarse en la costura entre la lógica de este ensayo y los sistemas vivos y de mercado de los dos siguientes.</p>
+<h3 id="lawvere-s-theorem-the-bare-diagonal"><a class="zola-anchor" href="#lawvere-s-theorem-the-bare-diagonal" aria-label="Anchor link for: lawvere-s-theorem-the-bare-diagonal">#</a>El teorema de Lawvere: la diagonal desnuda</h3>
+<p>Ahora podemos enunciar el resultado al que apuntaba todo el ensayo. El <strong>teorema del punto fijo de Lawvere</strong> (Lawvere’s fixed-point theorem) abstrae el argumento diagonal en pura teoría de categorías: bajo condiciones adecuadas, si una categoría contiene suficiente autodescripción, los puntos fijos se siguen. Por eso una sola familia de teoremas toca a la vez a Gödel, Turing, Cantor, Russell y la recursión en programas.</p>
+<p>El esqueleto que aísla tiene cuatro pasos:</p>
+<ol>
+<li>los objetos pueden representar mapas,</li>
+<li>los mapas representados se pueden evaluar,</li>
+<li>la evaluación se puede diagonalizar,</li>
+<li>la diagonalización fuerza un punto fijo.</li>
+</ol>
+<p>En un lenguaje menos comprimido: si un sistema puede nombrar cada operación sobre sí mismo, entonces a una de esas operaciones nombradas se le puede dar su propio nombre. Esa autoaplicación es la jugada diagonal. El teorema de Lawvere dice que, bajo los supuestos estructurales correctos, esta jugada fuerza un punto fijo.</p>
+<p>Una formulación informal: <em>si toda función $A\to B$ puede representarse con algún elemento de $A$, entonces todo mapa $B\to B$ tiene un punto fijo.</em> Dejame ganármelo con ropa de teoría de conjuntos, despacio, porque la demostración es solo el argumento diagonal sin la decoración.</p>
+<p>Supongamos que hay un mapa sobreyectivo</p>
+<p>$$\phi:A\to B^A,$$</p>
+<p>donde $B^A$ significa “las funciones de $A$ en $B$”. Sobreyectivo significa que cada una de esas funciones aparece como $\phi(a)$ para algún $a$; esta es la hipótesis de “suficiente autodescripción”, que $A$ es lo bastante rico como para nombrar todas las funciones $A\to B$. Ahora tomá <em>cualquier</em> mapa $\alpha:B\to B$ y definí una función nueva</p>
+<p>$$g(a)=\alpha(\phi(a)(a)).$$</p>
+<p>Leé $\phi(a)(a)$ así: tomá la función nombrada por $a$, y dale el propio $a$, la jugada diagonal. Después aplicá $\alpha$. Como $g$ es una función $A\to B$, y $\phi$ nombra todas esas funciones, tenemos $g=\phi(a_0)$ para algún $a_0$ en particular. Evaluá todo en ese $a_0$:</p>
+<p>$$\phi(a_0)(a_0)=g(a_0)=\alpha(\phi(a_0)(a_0)).$$</p>
+<p>Entonces el valor $b=\phi(a_0)(a_0)$ cumple $b=\alpha(b)$. Es un punto fijo de $\alpha$. No supusimos que $\alpha$ tuviera uno; la riqueza de $\phi$ lo fabricó.</p>
+<p>Ahora corré la implicación <em>hacia atrás</em>, y los teoremas de imposibilidad salen gratis. Tomá $B={0,1}$ y sea $\alpha$ la negación booleana, que, como es sabido, no tiene punto fijo (intercambiás $0$ y $1$ y nada se queda quieto). El teorema de Lawvere entonces prohíbe la hipótesis: <em>no</em> puede haber una sobreyección $A\to{0,1}^A$. Ese es el teorema de Cantor, que ningún conjunto se mapea sobreyectivamente en su propio conjunto potencia. Gödel, Turing y Russell son la misma jugada con un $B$ más rico y un $\alpha$ distinto sin punto fijo: negar la demostrabilidad, invertir el decisor de parada, negar la pertenencia. La versión de Russell merece una oración, ya que el ensayo todavía no la construyó: formá el conjunto de todos los conjuntos que no se contienen a sí mismos, y preguntá si se contiene a sí mismo. Cada respuesta fuerza la otra. Esa es la diagonal con la pertenencia como propiedad invertida, y es la razón por la que hubo que reconstruir la teoría ingenua de conjuntos. Un solo teorema, leído hacia adelante para los puntos fijos positivos y hacia atrás para los resultados de imposibilidad.</p>
+<h3 id="simulation-lawvere-diagram"><a class="zola-anchor" href="#simulation-lawvere-diagram" aria-label="Anchor link for: simulation-lawvere-diagram">#</a>Simulación: diagrama de Lawvere</h3>
+<figure class="fixed-point-sim-fig">
+  <div class="fixed-point-sim" data-sim="lawvere">
+    <noscript>Esta simulación interactiva necesita JavaScript.</noscript>
+  </div>
+  
+  <figcaption>Repasá el esqueleto categórico: la representación da la evaluación, la evaluación da la diagonal, y la diagonal o bien fuerza un punto fijo o bien demuestra que la autorrepresentación completa era imposible.</figcaption>
+  
+</figure>
+<script defer src="https://federicocarrone.com/js/fixed-point-sims.js?h=1f2b59e5e6552282dc04"></script>
+<p class="explore-backlink"><a href="/es/explore/chaos-and-fixed-points/#lawvere">Abrí esta simulación en Explorar &rarr;</a></p>
+<p>El paralelo con Gödel es exacto una vez que los alineás:</p>
+<table><thead><tr><th>Demostración de Lawvere</th><th>Demostración de Gödel</th></tr></thead><tbody>
+<tr><td>el elemento $a$ representa una función</td><td>el número $g$ representa una fórmula</td></tr>
+<tr><td>evaluar $\phi(a)(a)$</td><td>sustituir el código de una fórmula en sí misma</td></tr>
+<tr><td>aplicar $\alpha:B\to B$</td><td>negar la demostrabilidad o transformar una propiedad</td></tr>
+<tr><td>la sobreyectividad/representación da un punto fijo</td><td>el lema diagonal da $G\leftrightarrow\varphi(\ulcorner G\urcorner)$</td></tr>
+</tbody></table>
+<p>Gödel no usó teoría de categorías a escondidas; históricamente no podría haberlo hecho. Lo que agrega la teoría de categorías llega después y desde otra dirección: aísla la <em>forma</em> de su argumento y muestra que nunca se trató realmente de fórmulas, máquinas o conjuntos. Se trataba de una configuración estructural: objetos que representan flechas, flechas que se componen, y una diagonal que vuelve a meter la representación en la evaluación.</p>
+<p>La undécima lección:</p>
+<p><strong>La teoría de categorías es el lenguaje general de las estructuras de punto fijo que se repiten.</strong></p>
+<p>El puente de la lógica a la teoría de categorías es olvidar el sustrato. Gödel habla de fórmulas, Turing de máquinas, los lenguajes de programación de tipos recursivos, la dinámica de mapas iterados, la renormalización de operadores, la probabilidad de distribuciones invariantes de escala. La teoría de categorías pregunta qué queda una vez que borrás el material local y te quedás solo con las flechas. Eso es abstracción como <em>compresión</em>, no como decoración: si la misma forma de demostración aparece en lógica, computación y teoría de conjuntos, entonces quizás la demostración nunca se trató de ninguno de sus contenidos particulares. Según el contexto, el punto fijo que fuerza aparece como una oración de Gödel, un programa indecidible, una definición recursiva, una paradoja, un álgebra inicial o una coálgebra terminal. Lo común es el esqueleto.</p>
+<h2 id="the-theoretical-arc-is-complete"><a class="zola-anchor" href="#the-theoretical-arc-is-complete" aria-label="Anchor link for: the-theoretical-arc-is-complete">#</a>El arco teórico está completo</h2>
+<p>Ya vimos los puntos fijos como límites de la iteración, los atractores de la dinámica, los conjuntos invariantes del caos, las leyes de escala de las distribuciones, las restricciones de pequeños divisores de la aritmética y los puntos fijos diagonales de la lógica y la computación. Los dos motores quedaron expuestos: la iteración, que hace girar una regla hasta que algo invariante sobrevive, y la autorreferencia, que deja que un sistema actúe sobre su propia descripción hasta que un punto fijo se vuelve inevitable.</p>
+<p>Este es el lugar para decir exactamente por qué los dos motores riman, y exactamente por qué no son lo mismo. Un atractor de Hutchinson contiene copias a escala de sí mismo porque una regla contractiva sobre conjuntos compactos cumple $K=\mathcal{H}(K)$. Una oración de Gödel contiene una afirmación sobre su propio código porque la aritmética puede codificar sintaxis y volver a meter ese código en una plantilla de fórmula. Los dos producen una regresión infinita a partir de una ecuación de punto fijo: copias dentro de copias del lado geométrico, descripciones de descripciones del lado lógico. Pero los teoremas son distintos. El atractor de Hutchinson no se refiere a sí mismo; el sistema de funciones iteradas no describe nada. La oración de Gödel no estira, ni pliega, ni contrae un espacio métrico. La escalera los conecta porque los dos son fenómenos de punto fijo, no porque en secreto sean el mismo objeto.</p>
+<p>Queda una transición por hacer con cuidado, y es el paso del pizarrón al mundo.</p>
+<p>La autorreferencia formal ocurre cuando un sistema contiene una descripción de una de sus propias expresiones y puede volver a meter esa descripción en sus reglas. Los sistemas vivos y los mercados no son sistemas formales, pero tienen los mismos tres ingredientes estructurales: una descripción interna, un intérprete para ella y retroalimentación del intérprete hacia el estado futuro del sistema.</p>
+<table><thead><tr><th>Sistema</th><th>Descripción interna</th><th>Intérprete</th><th>Retroalimentación</th></tr></thead><tbody>
+<tr><td>Lógica</td><td>código de Gödel de una oración</td><td>reglas de demostración</td><td>enunciados de demostrabilidad</td></tr>
+<tr><td>Programa</td><td>código fuente</td><td>evaluador/compilador</td><td>ejecución y recursión</td></tr>
+<tr><td>Célula</td><td>genoma</td><td>maquinaria celular</td><td>desarrollo y reproducción</td></tr>
+<tr><td>Mercado</td><td>modelo, precio, estrategia</td><td>traders y capital</td><td>órdenes que cambian precios</td></tr>
+</tbody></table>
+<p>Esta tabla es el puente de la autorreferencia formal al mundo vivido. Una célula no es un teorema, y un mercado no es un término lambda. Pero cada uno contiene descripciones que participan en la misma dinámica que describen. Por eso los <a href="https://federicocarrone.com/es/series/fixed-point-ladder/life-as-a-double-fixed-point/">últimos dos ensayos</a> no son apéndices abrochados a un repaso de matemática. Son donde los dos motores corren juntos a la vista:</p>
+<p>El Motor A aporta la estructura de atractores. Los cuerpos se mantienen dentro de estados viables; los mercados se mueven entre regímenes.</p>
+<p>El Motor B aporta el lazo representacional. Los genomas ayudan a construir los organismos que llevan genomas; los modelos de mercado ayudan a crear los precios que actualizan los modelos de mercado.</p>
+<p>Los dos ensayos finales aplican este esqueleto a los dos sistemas autorreferenciales dentro de los cuales realmente vivimos: la biología y los mercados.</p>
+<aside class="toolkit">
+  <p class="toolkit-label">Puntos clave</p>
+  <ul>
+<li><strong>Espacio:</strong> sintaxis codificada como números, y categorías de tipos o de mapas representables.</li>
+<li><strong>Transformación:</strong> autoaplicación diagonal, un funtor $F$, o la diagonal abstracta de Lawvere.</li>
+<li><strong>Objeto invariante:</strong> una oración o un programa autorreferencial, un tipo recursivo $\mu F$ o $\nu F$, un punto fijo forzado.</li>
+<li><strong>Modo de falla:</strong> incompletitud, indecidibilidad, paradoja, no terminación.</li>
+</ul>
+
+</aside>
+<h2 id="further-reading"><a class="zola-anchor" href="#further-reading" aria-label="Anchor link for: further-reading">#</a>Lecturas recomendadas</h2>
+<p>Sobre lógica, computación y autorreferencia:</p>
+<ol>
+<li>Kurt Gödel, <a rel="noopener external" target="_blank" href="https://doi.org/10.1007/BF01700692"><em>On formally undecidable propositions of Principia Mathematica and related systems</em></a> (1931). El paper de la incompletitud, donde la autorreferencia se convierte por primera vez en un teorema.</li>
+<li>Alan Turing, <a rel="noopener external" target="_blank" href="https://doi.org/10.1112/plms/s2-42.1.230"><em>On computable numbers, with an application to the Entscheidungsproblem</em></a> (1936). El problema de la parada y la idea moderna de computación.</li>
+<li>Alfred Tarski, <a rel="noopener external" target="_blank" href="https://en.wikipedia.org/wiki/Tarski%27s_undefinability_theorem"><em>The concept of truth in formalized languages</em></a> (1936). Indefinibilidad: un sistema lo bastante fuerte para la aritmética no puede definir su propia verdad.</li>
+<li>Douglas Hofstadter, <a rel="noopener external" target="_blank" href="https://en.wikipedia.org/wiki/G%C3%B6del,_Escher,_Bach"><em>Gödel, Escher, Bach</em></a>. No es la fuente más formal, pero sigue siendo una de las mejores maneras de sentir por qué importa la autorreferencia.</li>
+<li>Raymond Smullyan, <a rel="noopener external" target="_blank" href="https://en.wikipedia.org/wiki/Raymond_Smullyan"><em>Gödel’s Incompleteness Theorems</em></a>. Un camino lógico más amable hacia la diagonalización.</li>
+<li>Haskell Curry y Robert Feys, <a rel="noopener external" target="_blank" href="https://en.wikipedia.org/wiki/Combinatory_logic"><em>Combinatory Logic</em></a>. Una fuente clásica sobre los combinadores de punto fijo.</li>
+<li>Henk Barendregt, <a rel="noopener external" target="_blank" href="https://en.wikipedia.org/wiki/Lambda_calculus"><em>The Lambda Calculus</em></a>. La referencia estándar sobre el cálculo lambda y el combinador Y.</li>
+</ol>
+<p>Sobre teoría de categorías y la forma general de los puntos fijos:</p>
+<ol>
+<li>F. William Lawvere, <a rel="noopener external" target="_blank" href="http://www.tac.mta.ca/tac/reprints/articles/15/tr15abs.html"><em>Diagonal arguments and cartesian closed categories</em></a> (1969). La abstracción categórica de la diagonalización que unifica a Gödel, Turing y Cantor.</li>
+<li>Joachim Lambek, <a rel="noopener external" target="_blank" href="https://doi.org/10.1007/BF01110627"><em>A fixpoint theorem for complete categories</em></a> (1968). El origen de la visión algebraica de los tipos recursivos.</li>
+<li>Steve Awodey, <a rel="noopener external" target="_blank" href="https://global.oup.com/academic/product/category-theory-9780199237180"><em>Category Theory</em></a>. Una introducción moderna y limpia.</li>
+<li>Benjamin Pierce, <a rel="noopener external" target="_blank" href="https://en.wikipedia.org/wiki/Benjamin_C._Pierce"><em>Basic Category Theory for Computer Scientists</em></a>. Corto, práctico y bueno para programadores.</li>
+<li>Bart Jacobs, <a rel="noopener external" target="_blank" href="https://doi.org/10.1017/CBO9781316823187"><em>Introduction to Coalgebra</em></a>. Un camino desde las coálgebras hasta los sistemas basados en estados y el comportamiento infinito.</li>
+<li>Alfred Tarski, <a rel="noopener external" target="_blank" href="https://doi.org/10.2140/pjm.1955.5.285"><em>A lattice-theoretical fixpoint theorem and its applications</em></a> (1955). El teorema de punto fijo de la teoría del orden detrás de muchas construcciones de menor y mayor punto fijo.</li>
+<li>Stephen Kleene, <a rel="noopener external" target="_blank" href="https://en.wikipedia.org/wiki/Stephen_Cole_Kleene"><em>Introduction to Metamathematics</em></a>. Una fuente clásica sobre computabilidad y menores puntos fijos iterativos.</li>
+<li>L. E. J. Brouwer, <a rel="noopener external" target="_blank" href="https://doi.org/10.1007/BF01456931"><em>Uber Abbildung von Mannigfaltigkeiten</em></a> (1911), y Shizuo Kakutani, <a rel="noopener external" target="_blank" href="https://doi.org/10.1215/S0012-7094-41-00838-4"><em>A generalization of Brouwer’s fixed point theorem</em></a> (1941). Los teoremas de punto fijo topológico y de valores en conjuntos detrás de los argumentos de equilibrio.</li>
+</ol>
+
+
+        <div class="end-matter">
+          <nav class="previous-next-episodes" aria-label="Navegación de la serie"><a href="https:&#x2F;&#x2F;federicocarrone.com&#x2F;es&#x2F;series&#x2F;fixed-point-ladder&#x2F;number-theory-and-recurrence&#x2F;" class="button text-align-start" rel="prev">
+                <span class="episode-nav-label">Episodio anterior</span>
+                <span class="episode-nav-title">Teoría de números y la aritmética de la recurrencia</span>
+              </a><a href="https:&#x2F;&#x2F;federicocarrone.com&#x2F;es&#x2F;series&#x2F;fixed-point-ladder&#x2F;life-as-a-double-fixed-point&#x2F;" class="button text-align-end" rel="next">
+                <span class="episode-nav-label">Episodio siguiente</span>
+                <span class="episode-nav-title">La vida como doble punto fijo</span>
+              </a></nav>
+
+          <p class="series-backlink">De la serie <a href="/es/series/fixed-point-ladder/">Cuando las reglas se repiten: la escalera del punto fijo</a>.</p>
+
+          <section class="cite" aria-label="Cómo citar">
+    <p class="cite-label eyebrow">Citá este texto</p><p class="cite-plain">Carrone, Federico. “Lógica, autorreferencia y teoría de categorías.” De la serie <em>Cuando las reglas se repiten: la escalera del punto fijo</em>. federicocarrone.com (junio de 2025). https:&#x2F;&#x2F;federicocarrone.com&#x2F;es&#x2F;series&#x2F;fixed-point-ladder&#x2F;logic-self-reference-and-category-theory.</p>
+<pre class="cite-bibtex"><code>@misc{carrone2025logicself,
+  title        = {Lógica, autorreferencia y teoría de categorías},
+  author       = {Carrone, Federico},
+  series       = {Cuando las reglas se repiten: la escalera del punto fijo},
+  howpublished = {federicocarrone.com},
+  year         = {2025},
+  month        = jun,
+  url          = {https:&#x2F;&#x2F;federicocarrone.com&#x2F;es&#x2F;series&#x2F;fixed-point-ladder&#x2F;logic-self-reference-and-category-theory}
+}</code></pre>
+  </section>
+
+
+          
+<p class="ai-colophon">Escrito con un LLM, como todo lo de este sitio. Las ideas y los errores son míos. <a href="/es/about/#how-i-write">Cómo escribo</a>.</p>
+
+
+          
+          <ul class="tag-list" aria-label="Temas">
+            <li><a href="/es/keywords/godel/">Gödel</a></li>
+            <li><a href="/es/keywords/turing/">Turing</a></li>
+            <li><a href="/es/keywords/self-reference/">Autorreferencia</a></li>
+            <li><a href="/es/keywords/lawvere/">Lawvere</a></li>
+            <li><a href="/es/keywords/category-theory/">Teoría de categorías</a></li>
+            <li><a href="/es/keywords/recursive-types/">Tipos recursivos</a></li>
+            <li><a href="/es/keywords/y-combinator/">Combinador Y</a></li>
+          </ul>
+          
+
+          
+  <nav class="ideas-in" aria-label="Ideas en este texto">
+    <span class="ideas-in-label">Ideas en este texto</span>
+    <a class="ideas-in-chip ideas-in-chip--markets" href="/es/explore/#idea=feedback">Retroalimentación</a>
+    <a class="ideas-in-chip ideas-in-chip--systems" href="/es/explore/#idea=fixed-points">Puntos fijos</a>
+    <a class="ideas-in-chip ideas-in-chip--systems" href="/es/explore/#idea=self-reference">Autorreferencia</a>
+    <a class="ideas-in-chip ideas-in-chip--systems" href="/es/explore/#idea=proof">Demostración</a>
+    <a class="ideas-in-chip ideas-in-chip--systems" href="/es/explore/#idea=types">Tipos</a>
+    <a class="ideas-in-chip ideas-in-chip--systems" href="/es/explore/#idea=computation">Computación</a>
+  </nav>
+
+
+
+          
+          
+          <nav class="share-bar" aria-label="Compartir este artículo">
+            <span class="share-label">Compartir</span>
+            <a href="https://x.com/intent/tweet?url=https%3A%2F%2Ffedericocarrone%2Ecom%2Fes%2Fseries%2Ffixed%2Dpoint%2Dladder%2Flogic%2Dself%2Dreference%2Dand%2Dcategory%2Dtheory%2F&text=L%C3%B3gica%2C%20autorreferencia%20y%20teor%C3%ADa%20de%20categor%C3%ADas" target="_blank" rel="noopener noreferrer" title="Compartir en X">X</a>
+            <a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Ffedericocarrone%2Ecom%2Fes%2Fseries%2Ffixed%2Dpoint%2Dladder%2Flogic%2Dself%2Dreference%2Dand%2Dcategory%2Dtheory%2F" target="_blank" rel="noopener noreferrer" title="Compartir en LinkedIn">LinkedIn</a>
+            <a href="mailto:?subject=L%C3%B3gica%2C%20autorreferencia%20y%20teor%C3%ADa%20de%20categor%C3%ADas&body=https%3A%2F%2Ffedericocarrone%2Ecom%2Fes%2Fseries%2Ffixed%2Dpoint%2Dladder%2Flogic%2Dself%2Dreference%2Dand%2Dcategory%2Dtheory%2F" title="Compartir por mail">Email</a>
+            <button class="share-copy" data-url="https:&#x2F;&#x2F;federicocarrone.com&#x2F;es&#x2F;series&#x2F;fixed-point-ladder&#x2F;logic-self-reference-and-category-theory&#x2F;" title="Copiar enlace">Copiar enlace</button>
+          </nav>
+
+          <aside class="newsletter">
+  <p class="newsletter-cta">¿Te gustó? Suscribite para recibir nuevos ensayos por mail.</p>
+  <form action="https://buttondown.com/api/emails/embed-subscribe/federicocarrone" method="post" class="newsletter-form">
+    <input type="hidden" name="tag" value="federicocarrone.com" />
+    <input type="email" name="email" placeholder="tu@email.com" required aria-label="Dirección de email" autocomplete="email" />
+    <button type="submit">Suscribirme</button>
+  </form>
+</aside>
+
+        </div>
+      </div>
+    </div>
+
+    
+  <nav class="read-next" aria-label="Seguí leyendo">
+    <div class="section-head"><h2>Seguí leyendo</h2></div>
+    <ul class="card-grid">
+      <li>
+        <a class="card" href="https://federicocarrone.com/es/articles/computational-life/">
+          <img src="&#x2F;images&#x2F;photos&#x2F;pillars-of-creation.webp" class="card-image"
+  srcset="https://federicocarrone.com/processed_images/pillars-of-creation.cee4126e96c910cf.webp 480w, https://federicocarrone.com/processed_images/pillars-of-creation.ba9abd875c900142.webp 800w, https://federicocarrone.com/processed_images/pillars-of-creation.d94a1b63ab17dba7.webp 1200w"
+  sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 30vw"
+  width="2400" height="2504"
+  alt="Enormes columnas de gas y polvo oscuros iluminadas desde arriba contra una nebulosa azul verdosa brillante" style="object-position:center 35%" loading="lazy" decoding="async" />
+          <span class="card-title">Programas autorreplicantes que emergen del ruido aleatorio</span>
+          <span class="card-dek">La Turing completitud es un pozo poco profundo en el que uno cae. La autorreplicación es uno todavía menos profundo. Un paper reciente muestra que los programas autorreplicantes emergen espontáneamente de sopas de código aleatorio, sin que nadie los diseñe.</span>
+        </a>
+      </li>
+      <li>
+        <a class="card" href="https://federicocarrone.com/es/series/theorem-proving/propositions-are-types-proofs-are-programs/">
+          <img src="&#x2F;images&#x2F;photos&#x2F;rosetta-stone.webp" class="card-image"
+  srcset="https://federicocarrone.com/processed_images/rosetta-stone.4c3118d2cdf0bcf6.webp 480w, https://federicocarrone.com/processed_images/rosetta-stone.75e8bd87354d5904.webp 800w, https://federicocarrone.com/processed_images/rosetta-stone.a925add641e2581e.webp 1200w"
+  sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 30vw"
+  width="1800" height="2106"
+  alt="Una losa de granodiorita gris oscura con el borde superior roto, con la cara cubierta por tres franjas de inscripciones en escritura jeroglífica, demótica y griega" style="object-position:center" loading="lazy" decoding="async" />
+          <span class="card-title">Las proposiciones son tipos, las demostraciones son programas</span>
+          <span class="card-dek">La correspondencia de Curry-Howard dice que los tipos y las proposiciones lógicas son lo mismo. Entender por qué cambia cómo pensás tanto la programación como la matemática.</span>
+        </a>
+      </li>
+      <li>
+        <a class="card" href="https://federicocarrone.com/es/articles/type-systems/">
+          <img src="&#x2F;images&#x2F;photos&#x2F;eniac-front-panels.webp" class="card-image"
+  srcset="https://federicocarrone.com/processed_images/eniac-front-panels.663da342e2465336.webp 480w, https://federicocarrone.com/processed_images/eniac-front-panels.fe817a9bf458f261.webp 800w, https://federicocarrone.com/processed_images/eniac-front-panels.54f87e8efa4b8932.webp 1200w"
+  sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 30vw"
+  width="2400" height="1924"
+  alt="Una larga fila de paneles de la ENIAC cubiertos de diales, llaves y cables de conexión" style="object-position:center" loading="lazy" decoding="async" />
+          <span class="card-title">La guía de Fede sobre sistemas de tipos: de generics a tipos dependientes</span>
+          <span class="card-dek">Una guía práctica de sistemas de tipos, desde los generics de todos los días hasta los tipos dependientes que prueban corrección, con ejemplos en Rust, Scala e Idris</span>
+        </a>
+      </li>
+      
+    </ul>
+  </nav>
+  
+
+  </article>
+
+</main>
+
+<footer class="full-width content-grid">
+  <div class="footer">
+    <div class="footer-brand">
+      <a class="site-brand" href="&#x2F;es/">Federico Carrone</a>
+      <p>Buenos Aires. Escribo sobre lo que se compone con el tiempo.</p>
+    </div>
+    <div>
+      <h2>Contacto</h2>
+
+      <ul>
+        <li><a href="mailto:mail@fcarrone.com" title="Email">mail@fcarrone.com</a></li>
+        <li><a href="https://x.com/federicocarrone" title="Saludame en X" rel="me">X</a></li>
+        <li><a href="https://github.com/unbalancedparentheses" title="Saludame en GitHub">GitHub</a></li>
+        <li><a href="https://www.linkedin.com/in/federicocarrone/" title="Conectemos en LinkedIn" rel="me">LinkedIn</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>Empresas</h2>
+
+      <ul>
+        <li><a href="https://ergodicgroup.com">ergodicgroup.com</a></li>
+        <li><a href="https://lambdaclass.com/">lambdaclass.com</a></li>
+      </ul>
+    </div>
+
+    <div>
+      <h2>Explorar</h2>
+
+      <ul>
+        <li><a href="&#x2F;es/keywords/">Temas</a></li>
+        <li><a href="https://federicocarrone.com/es/rss.xml">RSS</a></li>
+        <li><a href="https://federicocarrone.com/es/atom.xml">Atom</a></li>
+      </ul>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

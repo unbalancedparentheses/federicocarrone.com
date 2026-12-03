@@ -1,0 +1,467 @@
+<!doctype html>
+<html lang="es">
+<head><meta http-equiv="content-type" content="text/html; charset=utf-8" />
+
+  <meta
+  http-equiv="content-security-policy"
+  content="default-src 'self'; img-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self' https://cloud.umami.is; child-src 'self' https://www.youtube-nocookie.com; connect-src 'self' https://api-gateway.umami.dev; form-action 'self' https://buttondown.com"
+  >
+
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="color-scheme" content="dark light" />
+  <meta name="theme-color" content="#0a0a0b" />
+
+  <title>Caos y puntos fijos | Explorar | Federico Carrone</title>
+
+  <link rel="preload" href="/fonts/gloock-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/fonts/pagella-regular-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="https://federicocarrone.com/style/min/main.css?h=0b1fb4744e9375336f1a" />
+  
+  <link rel="stylesheet" href="https://federicocarrone.com/giallo.css" />
+
+  <link rel="icon" type="image/svg+xml" href="https://federicocarrone.com/favicon.svg" />
+  <link rel="icon" type="image/png" sizes="48x48" href="https://federicocarrone.com/favicon-48.png" />
+  <link rel="icon" type="image/x-icon" href="https://federicocarrone.com/favicon.ico" />
+  <link rel="apple-touch-icon" sizes="180x180" href="https://federicocarrone.com/apple-touch-icon.png" />
+  <link rel="alternate" type="application/rss+xml" title="RSS (español)" href="https://federicocarrone.com/es/rss.xml" />
+  <link rel="alternate" type="application/atom+xml" title="Atom (español)" href="https://federicocarrone.com/es/atom.xml" />
+  <link rel="alternate" type="text/plain" title="LLM Context" href="https://federicocarrone.com/llms.txt" />
+  <link rel="alternate" type="text/plain" title="LLM Full Context" href="https://federicocarrone.com/llms-full.txt" />
+  <link rel="alternate" type="text/markdown" title="Markdown" href="https://federicocarrone.com/es/explore/chaos-and-fixed-points/index.md" />
+
+  <link rel="preconnect" href="https://cloud.umami.is" crossorigin />
+  <link rel="dns-prefetch" href="https://cloud.umami.is" />
+  <link rel="preconnect" href="https://api-gateway.umami.dev" crossorigin />
+  <link rel="dns-prefetch" href="https://api-gateway.umami.dev" />
+
+  <meta name="author" content="Federico Carrone" />
+  <meta name="robots" content="index, follow" />
+  <meta name="description" content="Simulaciones interactivas de iteración: puntos fijos, diagramas de telaraña, el mapa logístico, Feigenbaum, el conjunto de Cantor y el teorema de Lawvere." />
+  <meta property="og:title" content="Caos y puntos fijos" />
+  <meta property="og:description" content="Simulaciones interactivas de iteración: puntos fijos, diagramas de telaraña, el mapa logístico, Feigenbaum, el conjunto de Cantor y el teorema de Lawvere." />
+  <meta property="og:site_name" content="Federico Carrone" />
+  <meta property="og:locale" content="es_AR" />
+  <meta property="article:author" content="https://federicocarrone.com/es/about/" /><meta property="og:type" content="website" />
+  <meta property="og:url" content="https://federicocarrone.com/es/explore/chaos-and-fixed-points/" />
+  <meta property="og:image" content="https://federicocarrone.com/images/twitter-card.png" />
+  <meta property="og:image:alt" content="Federico Carrone" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Caos y puntos fijos" />
+  <meta name="twitter:description" content="Simulaciones interactivas de iteración: puntos fijos, diagramas de telaraña, el mapa logístico, Feigenbaum, el conjunto de Cantor y el teorema de Lawvere." />
+  <meta name="twitter:image" content="https://federicocarrone.com/images/twitter-card.png" />
+  <meta name="twitter:site" content="@federicocarrone" />
+  <meta name="twitter:creator" content="@federicocarrone" />
+  <link rel="alternate" hreflang="es" href="https://federicocarrone.com/es/explore/chaos-and-fixed-points/" />
+  <link rel="alternate" hreflang="en" href="https://federicocarrone.com/explore/chaos-and-fixed-points/" />
+  <link rel="alternate" hreflang="x-default" href="https://federicocarrone.com/explore/chaos-and-fixed-points/" />
+  <link rel="canonical" href="https://federicocarrone.com/es/explore/chaos-and-fixed-points/" />
+
+  <script defer src="https://cloud.umami.is/script.js" data-website-id="062ee306-b2e8-479b-80fd-1afeefa0bb29"></script>
+  <script defer src="https://federicocarrone.com/js/code-copy.js?h=92f422011ed543a4a331"></script>
+  <script defer src="https://federicocarrone.com/js/reading-progress.js?h=8ec4e2a70c0de7366ab0"></script>
+  <script defer src="https://federicocarrone.com/js/ui.js?h=b32485c832f619c91c18"></script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "@id": "https://federicocarrone.com/#website",
+    "url": "https://federicocarrone.com/es/",
+    "name": "Federico Carrone",
+    "alternateName": "federicocarrone.com",
+    "publisher": {
+      "@type": "Person",
+      "@id": "https://federicocarrone.com/about/#person",
+      "name": "Federico Carrone",
+      "url": "https://federicocarrone.com/about/"
+    },
+    "inLanguage": "es",
+    "potentialAction": {
+      "@type": "SearchAction",
+      "target": {
+        "@type": "EntryPoint",
+        "urlTemplate": "https://federicocarrone.com/es/search/?q={search_term_string}"
+      },
+      "query-input": "required name=search_term_string"
+    }
+  }
+  </script>
+
+  
+  
+</head>
+<body class="content-grid has-hero">
+
+<a class="skip-link" href="#main">Ir al contenido</a>
+<div id="reading-progress" class="full-width" aria-hidden="true"></div><header class="site-header full-width">
+  <a class="site-brand" href="&#x2F;es/">Federico Carrone</a>
+  <nav id="menu" aria-label="Navegación principal">
+    <button id="menu-toggle" class="menu-toggle" aria-label="Abrir menú" aria-expanded="false">&#9776;</button>
+    <ul>
+      <li><a href="&#x2F;es/about/">Sobre mí</a></li>
+      <li><a href="&#x2F;es/articles/">Artículos</a></li>
+      <li><a href="&#x2F;es/series/">Series</a></li>
+      <li><a href="&#x2F;es/talks/">Charlas</a></li>
+      <li><a href="&#x2F;es/library/">Biblioteca</a></li>
+      <li><a href="&#x2F;es/explore/" aria-current="page">Explorar</a></li>
+      <li><a href="&#x2F;es/licenciatura-sistemas-complejos/">Licenciatura</a></li>
+      <li><a href="&#x2F;es/search/">Buscar</a></li>
+      <li class="lang-switch" aria-label="Idioma">
+        <a href="https://federicocarrone.com/explore/chaos-and-fixed-points/" hreflang="en" lang="en" title="Read in English">EN</a><span class="lang-current" aria-current="true" title="Español">ES</span>
+      </li>
+    </ul>
+  </nav>
+</header>
+
+<main id="main" class="full-width content-grid" vocab="https://schema.org">
+
+<article class="article explore-article">
+  <header class="page-hero full-width no-image">
+    <div class="page-hero-body">
+      <a class="eyebrow" href="/es/explore/">Explorar</a>
+      <h1>Caos y puntos fijos</h1>
+      <p class="page-hero-dek">Qué hace la iteración: contracción hacia un punto fijo, diagramas de telaraña, pérdida de estabilidad, el mapa logístico, la constante de Feigenbaum, el mapa tienda, el conjunto de Cantor, el paisaje de Waddington, el mapa de Gauss y las fracciones continuas, los divisores pequeños, los tipos de datos recursivos, el argumento diagonal y el teorema del punto fijo de Lawvere.</p>
+    </div>
+  </header>
+
+  <div class="reading paper">
+    
+    
+    <aside class="reading-rail">
+      <nav class="toc" aria-label="Simulaciones en esta página">
+        <h2>En esta página</h2>
+        <ul>
+          
+          
+          <li><a href="#contraction">Contracción hacia un punto fijo</a></li>
+          
+          
+          <li><a href="#cobweb">Leer la iteración en un gráfico</a></li>
+          
+          
+          <li><a href="#stability">Perder la estabilidad</a></li>
+          
+          
+          <li><a href="#logistic">El mapa logístico</a></li>
+          
+          
+          <li><a href="#feigenbaum">La constante de Feigenbaum</a></li>
+          
+          
+          <li><a href="#tent">Estirar y plegar</a></li>
+          
+          
+          <li><a href="#cantor">El conjunto de Cantor</a></li>
+          
+          
+          <li><a href="#waddington-landscape">Una cuenca se vuelve dos</a></li>
+          
+          
+          <li><a href="#gauss-map">Las fracciones continuas como dinámica</a></li>
+          
+          
+          <li><a href="#small-divisors">Divisores pequeños</a></li>
+          
+          
+          <li><a href="#recursive">Los tipos de datos como puntos fijos</a></li>
+          
+          
+          <li><a href="#diagonal">El argumento diagonal</a></li>
+          
+          
+          <li><a href="#lawvere">El teorema del punto fijo de Lawvere</a></li>
+          
+        </ul>
+      </nav>
+    </aside>
+    
+
+    <div class="prose">
+      <p class="mt-notice">Traducción automática del original en inglés, todavía sin revisar. <a href="https://federicocarrone.com/explore/chaos-and-fixed-points/" hreflang="en" lang="en">Leer el original</a>.</p>
+      <p>Trece simulaciones sobre qué pasa cuando aplicás la misma regla una y otra vez.
+Las primeras convergen. Después la convergencia falla de manera ordenada, y esa
+falla ordenada resulta tener una estructura universal. Las últimas cuatro son la
+misma idea en lógica y teoría de tipos, donde un punto fijo de la autoaplicación
+es el eje sobre el que giran Gödel, Turing y Cantor. Todo acá es determinista:
+no hay azar en ninguna parte de esta página.</p>
+<h2 id="contraction">Contracción hacia un punto fijo</h2>
+<p><strong>¿Qué hace que un proceso repetido se estabilice?</strong></p>
+<figure class="fixed-point-sim-fig">
+  <div class="fixed-point-sim" data-sim="contraction">
+    <noscript>Esta simulación interactiva necesita JavaScript.</noscript>
+  </div>
+  
+  <figcaption>Varios valores iniciales colapsan hacia el mismo punto fijo. La distancia a x* = 1 se reduce a la mitad en cada paso.</figcaption>
+  
+</figure>
+<script defer src="https://federicocarrone.com/js/fixed-point-sims.js?h=1f2b59e5e6552282dc04"></script>
+<p><em>Probá esto.</em> Arrancá las corridas desde lugares muy distintos. Llegan al mismo
+punto, y la distancia cae en el mismo factor en cada paso, sin importar dónde
+empezaste.</p>
+<p><em>Supuestos y límites.</em> Esto es el teorema del punto fijo de Banach con un mapa
+particular, y funciona porque ese mapa es una contracción. La mayoría de las
+iteraciones no lo son, y nada de lo que hay acá te dice si una en particular lo
+es.</p>
+<p><a href="/es/series/fixed-point-ladder/fixed-points-and-attractors/">Ensayo: Puntos fijos y atractores</a> · <a rel="noopener external" target="_blank" href="https://federicocarrone.com/js/fixed-point-sims.js">Código</a></p>
+<h2 id="cobweb">Leer la iteración en un gráfico</h2>
+<p><strong>¿Cómo ves el futuro de una iteración sin calcularlo?</strong></p>
+<figure class="fixed-point-sim-fig">
+  <div class="fixed-point-sim" data-sim="cobweb">
+    <noscript>Esta simulación interactiva necesita JavaScript.</noscript>
+  </div>
+  
+  <figcaption>Un diagrama de telaraña dibuja la iteración directamente: te movés en vertical hasta y = f(x), en horizontal hasta y = x, y repetís.</figcaption>
+  
+</figure>
+<script defer src="https://federicocarrone.com/js/fixed-point-sims.js?h=1f2b59e5e6552282dc04"></script>
+<p><em>Probá esto.</em> Seguí un paso por vez y mirá cómo se forma la escalera. Donde la
+curva cruza la diagonal con poca pendiente, el camino entra en espiral; donde la
+cruza con mucha pendiente, sale en espiral. La pendiente en el cruce es toda la
+historia.</p>
+<p><em>Supuestos y límites.</em> Solo funciona para mapas deterministas de una dimensión.
+Los sistemas de más dimensiones no tienen un dibujo equivalente, y eso es parte
+de por qué cuesta más razonar sobre ellos.</p>
+<p><a href="/es/series/fixed-point-ladder/fixed-points-and-attractors/">Ensayo: Puntos fijos y atractores</a> · <a rel="noopener external" target="_blank" href="https://federicocarrone.com/js/fixed-point-sims.js">Código</a></p>
+<h2 id="stability">Perder la estabilidad</h2>
+<p><strong>¿Puede un punto fijo seguir existiendo después de que deja de importar?</strong></p>
+<figure class="fixed-point-sim-fig">
+  <div class="fixed-point-sim" data-sim="stability">
+    <noscript>Esta simulación interactiva necesita JavaScript.</noscript>
+  </div>
+  
+  <figcaption>Mové r. El punto fijo sigue existiendo después de r = 3, pero |f&#x27;(x*)| cruza 1 y el punto deja de atraer a los estados cercanos.</figcaption>
+  
+</figure>
+<script defer src="https://federicocarrone.com/js/fixed-point-sims.js?h=1f2b59e5e6552282dc04"></script>
+<p><em>Probá esto.</em> Pasá r por 3 despacio. El punto fijo no desaparece, sigue siendo
+una solución, pero los estados cercanos dejan de ir hacia él, y eso lo vuelve
+inobservable en la práctica.</p>
+<p><em>Supuestos y límites.</em> El test de la derivada es local. Te dice qué les pasa a
+los estados que ya están cerca del punto fijo y nada sobre el comportamiento que
+arranca lejos.</p>
+<p><a href="/es/series/fixed-point-ladder/fixed-points-and-attractors/">Ensayo: Puntos fijos y atractores</a> · <a rel="noopener external" target="_blank" href="https://federicocarrone.com/js/fixed-point-sims.js">Código</a></p>
+<h2 id="logistic">El mapa logístico</h2>
+<p><strong>¿Cómo una regla sin nada de azar produce algo que parece aleatorio?</strong></p>
+<figure class="fixed-point-sim-fig">
+  <div class="fixed-point-sim" data-sim="logistic">
+    <noscript>Esta simulación interactiva necesita JavaScript.</noscript>
+  </div>
+  
+  <figcaption>Los estados de largo plazo del mapa logístico se dividen de una rama en dos, cuatro, ocho, y después en una nube caótica con ventanas periódicas.</figcaption>
+  
+</figure>
+<script defer src="https://federicocarrone.com/js/fixed-point-sims.js?h=1f2b59e5e6552282dc04"></script>
+<p><em>Probá esto.</em> Subí r de a poco y contá las ramas: una, dos, cuatro, ocho, y
+después una nube. Después buscá adentro de la nube las ventanas periódicas,
+donde el orden vuelve sin aviso.</p>
+<p><em>Supuestos y límites.</em> Es completamente determinista. La irregularidad es
+sensibilidad a las condiciones iniciales, no ruido: el mismo punto de partida da
+siempre el mismo camino. Esa diferencia importa, porque los datos reales tienen
+las dos cosas.</p>
+<p><a href="/es/series/fixed-point-ladder/chaos-fractals-and-renormalization/">Ensayo: Caos, fractales y renormalización</a> · <a rel="noopener external" target="_blank" href="https://federicocarrone.com/js/fixed-point-sims.js">Código</a></p>
+<h2 id="feigenbaum">La constante de Feigenbaum</h2>
+<p><strong>¿El camino hacia el caos es el mismo en sistemas que no tienen nada que ver entre sí?</strong></p>
+<figure class="fixed-point-sim-fig">
+  <div class="fixed-point-sim" data-sim="feigenbaum">
+    <noscript>Esta simulación interactiva necesita JavaScript.</noscript>
+  </div>
+  
+  <figcaption>Los intervalos sucesivos de duplicación de período se achican hacia la constante universal de Feigenbaum, delta ≈ 4,669.</figcaption>
+  
+</figure>
+<script defer src="https://federicocarrone.com/js/fixed-point-sims.js?h=1f2b59e5e6552282dc04"></script>
+<p><em>Probá esto.</em> Medí la distancia entre duplicaciones sucesivas y sacá los
+cocientes. Se acercan a 4,669, un número que aparece en canillas que gotean y
+en fluidos con convección tanto como en este mapa.</p>
+<p><em>Supuestos y límites.</em> La universalidad vale para una clase: mapas unimodales
+con un máximo cuadrático. Es un teorema real sobre una clase real, no la
+afirmación de que todo sistema que se acerca al caos hace esto.</p>
+<p><a href="/es/series/fixed-point-ladder/chaos-fractals-and-renormalization/">Ensayo: Caos, fractales y renormalización</a> · <a rel="noopener external" target="_blank" href="https://federicocarrone.com/js/fixed-point-sims.js">Código</a></p>
+<h2 id="tent">Estirar y plegar</h2>
+<p><strong>¿Qué es el caos, geométricamente?</strong></p>
+<figure class="fixed-point-sim-fig">
+  <div class="fixed-point-sim" data-sim="tent">
+    <noscript>Esta simulación interactiva necesita JavaScript.</noscript>
+  </div>
+  
+  <figcaption>El mapa tienda separa puntos cercanos y los vuelve a plegar dentro del intervalo. Esa es la geometría básica del caos acotado.</figcaption>
+  
+</figure>
+<script defer src="https://federicocarrone.com/js/fixed-point-sims.js?h=1f2b59e5e6552282dc04"></script>
+<p><em>Probá esto.</em> Arrancá dos puntos separados por un pelo y avanzá. Estirar los
+separa; plegar los mantiene dentro del intervalo. Divergir sin escaparse es todo
+el mecanismo.</p>
+<p><em>Supuestos y límites.</em> Es lineal a trozos e idealizado, y eso es lo que hace
+visible el mecanismo. Los sistemas suaves hacen lo mismo de forma menos legible.</p>
+<p><a href="/es/series/fixed-point-ladder/chaos-fractals-and-renormalization/">Ensayo: Caos, fractales y renormalización</a> · <a rel="noopener external" target="_blank" href="https://federicocarrone.com/js/fixed-point-sims.js">Código</a></p>
+<h2 id="cantor">El conjunto de Cantor</h2>
+<p><strong>¿Cómo se ve, de verdad, una estructura en todas las escalas?</strong></p>
+<figure class="fixed-point-sim-fig">
+  <div class="fixed-point-sim" data-sim="cantor">
+    <noscript>Esta simulación interactiva necesita JavaScript.</noscript>
+  </div>
+  
+  <figcaption>Mové la cantidad de etapas. El conjunto de Cantor se arma repitiendo la misma regla de quitar, y deja dos copias a escala en cada etapa.</figcaption>
+  
+</figure>
+<script defer src="https://federicocarrone.com/js/fixed-point-sims.js?h=1f2b59e5e6552282dc04"></script>
+<p><em>Probá esto.</em> Avanzá las etapas de a una. Cada etapa son dos copias achicadas de
+la anterior: el conjunto es un punto fijo de su propia regla de construcción.</p>
+<p><em>Supuestos y límites.</em> El conjunto de Cantor real es el límite de infinitas
+etapas. La pantalla muestra una aproximación finita, y los píxeles ponen un piso
+a qué tan lejos se puede dibujar la autosimilitud.</p>
+<p><a href="/es/series/fixed-point-ladder/chaos-fractals-and-renormalization/">Ensayo: Caos, fractales y renormalización</a> · <a rel="noopener external" target="_blank" href="https://federicocarrone.com/js/fixed-point-sims.js">Código</a></p>
+<h2 id="waddington-landscape">Una cuenca se vuelve dos</h2>
+<p><strong>¿Cómo un sistema con un solo estado estable termina con dos?</strong></p>
+<figure class="fixed-point-sim-fig">
+  <div class="fixed-point-sim" data-sim="waddington-landscape">
+    <noscript>Esta simulación interactiva necesita JavaScript.</noscript>
+  </div>
+  
+  <figcaption>Mové el parámetro de desarrollo. Una cuenca se vuelve dos, que es la imagen matemática más simple de un estado progenitor que se divide en destinos comprometidos.</figcaption>
+  
+</figure>
+<script defer src="https://federicocarrone.com/js/fixed-point-sims.js?h=1f2b59e5e6552282dc04"></script>
+<p><em>Probá esto.</em> Pasá el parámetro por la división. Antes hay un solo lugar donde
+terminar y la elección no existe. Después, el estado viejo es una cresta y el
+resultado depende de para qué lado cae un empujoncito.</p>
+<p><em>Supuestos y límites.</em> El paisaje de Waddington era una metáfora; esto lo vuelve
+concreto como una bifurcación de horquilla en una variable. La diferenciación
+real involucra muchos genes que interactúan y no es unidimensional.</p>
+<p><a href="/es/series/fixed-point-ladder/life-as-a-double-fixed-point/">Ensayo: La vida como doble punto fijo</a> · <a rel="noopener external" target="_blank" href="https://federicocarrone.com/js/fixed-point-sims.js">Código</a></p>
+<h2 id="gauss-map">Las fracciones continuas como dinámica</h2>
+<p><strong>¿Qué tiene que ver aproximar un número con el caos?</strong></p>
+<figure class="fixed-point-sim-fig">
+  <div class="fixed-point-sim" data-sim="gauss-map">
+    <noscript>Esta simulación interactiva necesita JavaScript.</noscript>
+  </div>
+  
+  <figcaption>Mové el número inicial y repetí la órbita. El mapa de Gauss G(x) = {1&#x2F;x} genera los dígitos de la fracción continua, y muestra que la aproximación racional la maneja un sistema dinámico caótico.</figcaption>
+  
+</figure>
+<script defer src="https://federicocarrone.com/js/fixed-point-sims.js?h=1f2b59e5e6552282dc04"></script>
+<p><em>Probá esto.</em> Cambiá apenas el número inicial y compará las secuencias de
+dígitos. Divergen, y ese es el punto: la aritmética de la aproximación es una
+órbita caótica.</p>
+<p><em>Supuestos y límites.</em> Punto flotante. Después de suficientes pasos, la órbita
+calculada se fue por completo de la verdadera: una demostración honesta de
+sensibilidad, y una razón para no leer los últimos dígitos como exactos.</p>
+<p><a href="/es/series/fixed-point-ladder/number-theory-and-recurrence/">Ensayo: Teoría de números y la aritmética de la recurrencia</a> · <a rel="noopener external" target="_blank" href="https://federicocarrone.com/js/fixed-point-sims.js">Código</a></p>
+<h2 id="small-divisors">Divisores pequeños</h2>
+<p><strong>¿Qué números son los más difíciles de aproximar con fracciones, y por qué importa?</strong></p>
+<figure class="fixed-point-sim-fig">
+  <div class="fixed-point-sim" data-sim="small-divisors">
+    <noscript>Esta simulación interactiva necesita JavaScript.</noscript>
+  </div>
+  
+  <figcaption>Los valores chicos de |qω - p| son casi resonancias. La razón áurea evita denominadores excepcionalmente chicos mejor que muchos otros irracionales.</figcaption>
+  
+</figure>
+<script defer src="https://federicocarrone.com/js/fixed-point-sims.js?h=1f2b59e5e6552282dc04"></script>
+<p><em>Probá esto.</em> Compará la razón áurea con un número que tenga un coeficiente
+grande en su fracción continua. Las casi resonancias que toca el segundo son los
+divisores pequeños que arruinan las series de perturbaciones.</p>
+<p><em>Supuestos y límites.</em> Es una ilustración de la aproximación diofántica sobre
+un rango finito de denominadores, no la prueba de ningún resultado sobre ella.</p>
+<p><a href="/es/series/fixed-point-ladder/number-theory-and-recurrence/">Ensayo: Teoría de números y la aritmética de la recurrencia</a> · <a rel="noopener external" target="_blank" href="https://federicocarrone.com/js/fixed-point-sims.js">Código</a></p>
+<h2 id="recursive">Los tipos de datos como puntos fijos</h2>
+<p><strong>¿En qué sentido una lista es la solución de una ecuación?</strong></p>
+<figure class="fixed-point-sim-fig">
+  <div class="fixed-point-sim" data-sim="recursive">
+    <noscript>Esta simulación interactiva necesita JavaScript.</noscript>
+  </div>
+  
+  <figcaption>Una lista finita se arma desplegando una y otra vez List(A) = 1 + A x List(A) hasta que el caso vacío corta la recursión.</figcaption>
+  
+</figure>
+<script defer src="https://federicocarrone.com/js/fixed-point-sims.js?h=1f2b59e5e6552282dc04"></script>
+<p><em>Probá esto.</em> Desplegá paso a paso. Cada despliegue mete la definición dentro de
+sí misma; el caso vacío es lo que hace que el proceso termine en vez de seguir
+para siempre.</p>
+<p><em>Supuestos y límites.</em> Es un esquema de un álgebra inicial. Ignora la evaluación
+estricta, la evaluación perezosa y la pregunta de qué ecuaciones de este tipo
+tienen solución, y un type system real tiene que responder todo eso.</p>
+<p><a href="/es/series/fixed-point-ladder/logic-self-reference-and-category-theory/">Ensayo: Lógica, autorreferencia y teoría de categorías</a> · <a rel="noopener external" target="_blank" href="https://federicocarrone.com/js/fixed-point-sims.js">Código</a></p>
+<h2 id="diagonal">El argumento diagonal</h2>
+<p><strong>¿De dónde sale la autorreferencia?</strong></p>
+<figure class="fixed-point-sim-fig">
+  <div class="fixed-point-sim" data-sim="diagonal">
+    <noscript>Esta simulación interactiva necesita JavaScript.</noscript>
+  </div>
+  
+  <figcaption>Un punto fijo autorreferencial aparece cuando una representación se le vuelve a dar a la regla que la interpreta.</figcaption>
+  
+</figure>
+<script defer src="https://federicocarrone.com/js/fixed-point-sims.js?h=1f2b59e5e6552282dc04"></script>
+<p><em>Probá esto.</em> Seguí la construcción: una representación entra en la regla que
+interpreta representaciones, y el resultado se refiere a sí mismo. No se mete
+nada de contrabando: la autorreferencia la produce la retroalimentación.</p>
+<p><em>Supuestos y límites.</em> Es el esqueleto del argumento, no una prueba formal. La
+versión de Gödel necesita aritmetización, que es la parte difícil y acá no se
+muestra.</p>
+<p><a href="/es/series/fixed-point-ladder/logic-self-reference-and-category-theory/">Ensayo: Lógica, autorreferencia y teoría de categorías</a> · <a rel="noopener external" target="_blank" href="https://federicocarrone.com/js/fixed-point-sims.js">Código</a></p>
+<h2 id="lawvere">El teorema del punto fijo de Lawvere</h2>
+<p><strong>¿Hay un solo teorema debajo de Gödel, Turing y Cantor?</strong></p>
+<figure class="fixed-point-sim-fig">
+  <div class="fixed-point-sim" data-sim="lawvere">
+    <noscript>Esta simulación interactiva necesita JavaScript.</noscript>
+  </div>
+  
+  <figcaption>Repetí el esqueleto categórico: la representación da la evaluación, la evaluación da la diagonal, y la diagonal o fuerza un punto fijo o prueba que la autorrepresentación completa era imposible.</figcaption>
+  
+</figure>
+<script defer src="https://federicocarrone.com/js/fixed-point-sims.js?h=1f2b59e5e6552282dc04"></script>
+<p><em>Probá esto.</em> Repetí la cadena y fijate dónde se bifurca. O todo endomapa tiene
+un punto fijo, o la representación que supusiste no puede existir. Los famosos
+resultados de imposibilidad son la segunda rama.</p>
+<p><em>Supuestos y límites.</em> Supone una categoría cartesiana cerrada. Pasar del
+enunciado abstracto a cualquier teorema de incompletitud concreto lleva un
+trabajo real que esta repetición se saltea.</p>
+<p><a href="/es/series/fixed-point-ladder/logic-self-reference-and-category-theory/">Ensayo: Lógica, autorreferencia y teoría de categorías</a> · <a rel="noopener external" target="_blank" href="https://federicocarrone.com/js/fixed-point-sims.js">Código</a></p>
+
+    </div>
+  </div>
+</article>
+
+</main>
+
+<footer class="full-width content-grid">
+  <div class="footer">
+    <div class="footer-brand">
+      <a class="site-brand" href="&#x2F;es/">Federico Carrone</a>
+      <p>Buenos Aires. Escribo sobre lo que se compone con el tiempo.</p>
+      <p class="footer-llm">Escrito con un LLM, sobre todo Claude. Las ideas y los errores son míos. <a href="/es/about/#how-i-write">Cómo funciona</a>.</p>
+    </div>
+    <div>
+      <h2>Contacto</h2>
+
+      <ul>
+        <li><a href="mailto:mail@fcarrone.com" title="Email">mail@fcarrone.com</a></li>
+        <li><a href="https://x.com/federicocarrone" title="Saludame en X" rel="me">X</a></li>
+        <li><a href="https://github.com/unbalancedparentheses" title="Saludame en GitHub">GitHub</a></li>
+        <li><a href="https://www.linkedin.com/in/federicocarrone/" title="Conectemos en LinkedIn" rel="me">LinkedIn</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>Empresas</h2>
+
+      <ul>
+        <li><a href="https://ergodicgroup.com">ergodicgroup.com</a></li>
+        <li><a href="https://lambdaclass.com/">lambdaclass.com</a></li>
+      </ul>
+    </div>
+
+    <div>
+      <h2>Explorar</h2>
+
+      <ul>
+        <li><a href="&#x2F;es/keywords/">Temas</a></li>
+        <li><a href="https://federicocarrone.com/es/rss.xml">RSS</a></li>
+        <li><a href="https://federicocarrone.com/es/atom.xml">Atom</a></li>
+      </ul>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

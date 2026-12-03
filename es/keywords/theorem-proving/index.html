@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="es">
+<head><meta http-equiv="content-type" content="text/html; charset=utf-8" />
+
+  <meta
+  http-equiv="content-security-policy"
+  content="default-src 'self'; img-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self' https://cloud.umami.is; child-src 'self' https://www.youtube-nocookie.com; connect-src 'self' https://api-gateway.umami.dev; form-action 'self' https://buttondown.com"
+  >
+
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="color-scheme" content="dark light" />
+  <meta name="theme-color" content="#0a0a0b" />
+
+  <title>Textos sobre Demostración de teoremas | Federico Carrone</title>
+
+  <link rel="preload" href="/fonts/gloock-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/fonts/pagella-regular-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="https://federicocarrone.com/style/min/main.css?h=0b1fb4744e9375336f1a" />
+  
+  <link rel="stylesheet" href="https://federicocarrone.com/giallo.css" />
+
+  <link rel="icon" type="image/svg+xml" href="https://federicocarrone.com/favicon.svg" />
+  <link rel="icon" type="image/png" sizes="48x48" href="https://federicocarrone.com/favicon-48.png" />
+  <link rel="icon" type="image/x-icon" href="https://federicocarrone.com/favicon.ico" />
+  <link rel="apple-touch-icon" sizes="180x180" href="https://federicocarrone.com/apple-touch-icon.png" />
+  <link rel="alternate" type="application/rss+xml" title="RSS (español)" href="https://federicocarrone.com/es/rss.xml" />
+  <link rel="alternate" type="application/atom+xml" title="Atom (español)" href="https://federicocarrone.com/es/atom.xml" />
+  <link rel="alternate" type="text/plain" title="LLM Context" href="https://federicocarrone.com/llms.txt" />
+  <link rel="alternate" type="text/plain" title="LLM Full Context" href="https://federicocarrone.com/llms-full.txt" />
+
+  <link rel="preconnect" href="https://cloud.umami.is" crossorigin />
+  <link rel="dns-prefetch" href="https://cloud.umami.is" />
+  <link rel="preconnect" href="https://api-gateway.umami.dev" crossorigin />
+  <link rel="dns-prefetch" href="https://api-gateway.umami.dev" />
+
+  <meta name="author" content="Federico Carrone" />
+  <meta name="robots" content="index, follow" />
+  <meta name="description" content="4 textos de Federico Carrone sobre Demostración de teoremas, entre ellos “Tus primeras demostraciones en Lean”." />
+  <meta property="og:title" content="Textos sobre Demostración de teoremas | Federico Carrone" />
+  <meta property="og:description" content="4 textos de Federico Carrone sobre Demostración de teoremas, entre ellos “Tus primeras demostraciones en Lean”." />
+  <meta property="og:site_name" content="Federico Carrone" />
+  <meta property="og:locale" content="es_AR" />
+  <meta property="article:author" content="https://federicocarrone.com/es/about/" /><meta property="og:type" content="website" />
+  <meta property="og:url" content="https://federicocarrone.com" />
+  <meta property="og:image" content="https://federicocarrone.com/images/twitter-card.png" />
+  <meta property="og:image:alt" content="Federico Carrone" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Federico Carrone" />
+  <meta name="twitter:description" content="4 textos de Federico Carrone sobre Demostración de teoremas, entre ellos “Tus primeras demostraciones en Lean”." />
+  <meta name="twitter:image" content="https://federicocarrone.com/images/twitter-card.png" />
+  <meta name="twitter:site" content="@federicocarrone" />
+  <meta name="twitter:creator" content="@federicocarrone" />
+  <link rel="alternate" hreflang="en" href="https://federicocarrone.com/keywords/theorem-proving/" />
+  <link rel="alternate" hreflang="es" href="https://federicocarrone.com/es/keywords/theorem-proving/" />
+  <link rel="alternate" hreflang="x-default" href="https://federicocarrone.com/keywords/theorem-proving/" />
+  <link rel="canonical" href="https://federicocarrone.com/es/keywords/theorem-proving/" />
+
+  <script defer src="https://cloud.umami.is/script.js" data-website-id="062ee306-b2e8-479b-80fd-1afeefa0bb29"></script>
+  <script defer src="https://federicocarrone.com/js/code-copy.js?h=92f422011ed543a4a331"></script>
+  <script defer src="https://federicocarrone.com/js/reading-progress.js?h=8ec4e2a70c0de7366ab0"></script>
+  <script defer src="https://federicocarrone.com/js/ui.js?h=b32485c832f619c91c18"></script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "@id": "https://federicocarrone.com/#website",
+    "url": "https://federicocarrone.com/es/",
+    "name": "Federico Carrone",
+    "alternateName": "federicocarrone.com",
+    "publisher": {
+      "@type": "Person",
+      "@id": "https://federicocarrone.com/about/#person",
+      "name": "Federico Carrone",
+      "url": "https://federicocarrone.com/about/"
+    },
+    "inLanguage": "es",
+    "potentialAction": {
+      "@type": "SearchAction",
+      "target": {
+        "@type": "EntryPoint",
+        "urlTemplate": "https://federicocarrone.com/es/search/?q={search_term_string}"
+      },
+      "query-input": "required name=search_term_string"
+    }
+  }
+  </script>
+
+  
+  
+</head>
+<body class="content-grid">
+
+<a class="skip-link" href="#main">Ir al contenido</a>
+<div id="reading-progress" class="full-width" aria-hidden="true"></div><header class="site-header full-width">
+  <a class="site-brand" href="&#x2F;es/">Federico Carrone</a>
+  <nav id="menu" aria-label="Navegación principal">
+    <button id="menu-toggle" class="menu-toggle" aria-label="Abrir menú" aria-expanded="false">&#9776;</button>
+    <ul>
+      <li><a href="&#x2F;es/about/">Sobre mí</a></li>
+      <li><a href="&#x2F;es/articles/">Artículos</a></li>
+      <li><a href="&#x2F;es/series/">Series</a></li>
+      <li><a href="&#x2F;es/talks/">Charlas</a></li>
+      <li><a href="&#x2F;es/library/">Biblioteca</a></li>
+      <li><a href="&#x2F;es/explore/">Explorar</a></li>
+      <li><a href="&#x2F;es/licenciatura-sistemas-complejos/">Licenciatura</a></li>
+      <li><a href="&#x2F;es/search/">Buscar</a></li>
+      <li class="lang-switch" aria-label="Idioma">
+        <a href="/keywords/theorem-proving/" hreflang="en" lang="en" title="Read in English">EN</a><span class="lang-current" aria-current="true" title="Español">ES</span>
+      </li>
+    </ul>
+  </nav>
+</header>
+
+<main id="main" class="full-width content-grid" vocab="https://schema.org">
+<section class="full-width content-grid">
+    <header class="listing-head">
+      <div>
+        <a class="eyebrow" href="&#x2F;es/keywords/">Tema</a>
+        <h1>Demostración de teoremas</h1>
+        <p>4 textos sobre este tema. <a href="/es/keywords/">Todos los temas</a></p>
+      </div>
+    </header>
+
+    
+    <div class="year-group year-group--flat">
+      <ul class="card-grid">
+      <li><a class="card" href="https://federicocarrone.com/es/series/theorem-proving/writing-your-first-proofs-in-lean/">
+    <img src="&#x2F;images&#x2F;photos&#x2F;leibniz-stepped-reckoner.webp" class="card-image"
+  srcset="https://federicocarrone.com/processed_images/leibniz-stepped-reckoner.427201c4c5fe1b88.webp 480w, https://federicocarrone.com/processed_images/leibniz-stepped-reckoner.fdaba056734855d3.webp 800w, https://federicocarrone.com/processed_images/leibniz-stepped-reckoner.ede6fa3bdd74ec5b.webp 1200w"
+  sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 30vw"
+  width="2400" height="1492"
+  alt="Un mecanismo de cálculo de bronce ornamentado, con una fila de tambores escalonados y una manivela, dentro de una caja de madera abierta" style="object-position:center" loading="lazy" decoding="async" />
+    <span class="eyebrow">Demostración de teoremas</span>
+    <span class="card-title">Tus primeras demostraciones en Lean</span>
+    <span class="card-dek">Los mismos tres teoremas del demostrador en Python, ahora en Lean 4.</span>
+    <span class="card-meta"><time datetime="2026-03-20">20 mar 2026</time> · 8 min</span>
+  </a>
+</li>
+      <li><a class="card" href="https://federicocarrone.com/es/series/theorem-proving/programming-a-mini-lean-in-julias-type-system/">
+    <img src="&#x2F;images&#x2F;photos&#x2F;pascaline-1642.webp" class="card-image"
+  srcset="https://federicocarrone.com/processed_images/pascaline-1642.6d779dd85a1499a8.webp 480w, https://federicocarrone.com/processed_images/pascaline-1642.dc6ad713ff465721.webp 800w, https://federicocarrone.com/processed_images/pascaline-1642.7f184cbf9bd0e426.webp 1200w"
+  sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 30vw"
+  width="2042" height="1119"
+  alt="Una caja de bronce con una fila de seis diales de rayos en el frente y pequeñas ventanas de resultado a lo largo del borde superior" style="object-position:center" loading="lazy" decoding="async" />
+    <span class="eyebrow">Demostración de teoremas</span>
+    <span class="card-title">Programar un mini-Lean en el sistema de tipos de Julia</span>
+    <span class="card-dek">Guillermo Angeris arma un demostrador de teoremas que funciona en 61 líneas de Julia. Un kernel de confianza chiquito, seis axiomas, y el compilador hace el resto. Esta es la construcción.</span>
+    <span class="card-meta"><time datetime="2026-03-19T12:00:00">19 mar 2026</time> · 20 min</span>
+  </a>
+</li>
+      <li><a class="card" href="https://federicocarrone.com/es/series/theorem-proving/building-a-tiny-theorem-prover-in-python/">
+    <img src="&#x2F;images&#x2F;photos&#x2F;kilogram-bell-jar.webp" class="card-image"
+  srcset="https://federicocarrone.com/processed_images/kilogram-bell-jar.661d4e8d520f7afb.webp 480w, https://federicocarrone.com/processed_images/kilogram-bell-jar.9e875b43aa1bc095.webp 800w, https://federicocarrone.com/processed_images/kilogram-bell-jar.abd6a5f365d2d622.webp 1200w"
+  sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 30vw"
+  width="2400" height="1905"
+  alt="Un cilindro de metal pulido bajo dos campanas de vidrio, una dentro de la otra, sobre una base redonda, iluminado contra un fondo negro" style="object-position:center" loading="lazy" decoding="async" />
+    <span class="eyebrow">Demostración de teoremas</span>
+    <span class="card-title">Construyendo un pequeño demostrador de teoremas en Python</span>
+    <span class="card-dek">Un pequeño demostrador de teoremas es apenas un lenguaje de términos, un checker y un kernel chico de confianza. Construimos uno en Python puro para dejar la arquitectura a la vista.</span>
+    <span class="card-meta"><time datetime="2026-03-19">19 mar 2026</time> · 8 min</span>
+  </a>
+</li>
+      <li><a class="card" href="https://federicocarrone.com/es/series/theorem-proving/propositions-are-types-proofs-are-programs/">
+    <img src="&#x2F;images&#x2F;photos&#x2F;rosetta-stone.webp" class="card-image"
+  srcset="https://federicocarrone.com/processed_images/rosetta-stone.4c3118d2cdf0bcf6.webp 480w, https://federicocarrone.com/processed_images/rosetta-stone.75e8bd87354d5904.webp 800w, https://federicocarrone.com/processed_images/rosetta-stone.a925add641e2581e.webp 1200w"
+  sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 30vw"
+  width="1800" height="2106"
+  alt="Una losa de granodiorita gris oscura con el borde superior roto, con la cara cubierta por tres franjas de inscripciones en escritura jeroglífica, demótica y griega" style="object-position:center" loading="lazy" decoding="async" />
+    <span class="eyebrow">Demostración de teoremas</span>
+    <span class="card-title">Las proposiciones son tipos, las demostraciones son programas</span>
+    <span class="card-dek">La correspondencia de Curry-Howard dice que los tipos y las proposiciones lógicas son lo mismo. Entender por qué cambia cómo pensás tanto la programación como la matemática.</span>
+    <span class="card-meta"><time datetime="2026-03-18">18 mar 2026</time> · 13 min</span>
+  </a>
+</li>
+      
+      </ul>
+    </div>
+  </section>
+
+</main>
+
+<footer class="full-width content-grid">
+  <div class="footer">
+    <div class="footer-brand">
+      <a class="site-brand" href="&#x2F;es/">Federico Carrone</a>
+      <p>Buenos Aires. Escribo sobre lo que se compone con el tiempo.</p>
+      <p class="footer-llm">Escrito con un LLM, sobre todo Claude. Las ideas y los errores son míos. <a href="/es/about/#how-i-write">Cómo funciona</a>.</p>
+    </div>
+    <div>
+      <h2>Contacto</h2>
+
+      <ul>
+        <li><a href="mailto:mail@fcarrone.com" title="Email">mail@fcarrone.com</a></li>
+        <li><a href="https://x.com/federicocarrone" title="Saludame en X" rel="me">X</a></li>
+        <li><a href="https://github.com/unbalancedparentheses" title="Saludame en GitHub">GitHub</a></li>
+        <li><a href="https://www.linkedin.com/in/federicocarrone/" title="Conectemos en LinkedIn" rel="me">LinkedIn</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>Empresas</h2>
+
+      <ul>
+        <li><a href="https://ergodicgroup.com">ergodicgroup.com</a></li>
+        <li><a href="https://lambdaclass.com/">lambdaclass.com</a></li>
+      </ul>
+    </div>
+
+    <div>
+      <h2>Explorar</h2>
+
+      <ul>
+        <li><a href="&#x2F;es/keywords/">Temas</a></li>
+        <li><a href="https://federicocarrone.com/es/rss.xml">RSS</a></li>
+        <li><a href="https://federicocarrone.com/es/atom.xml">Atom</a></li>
+      </ul>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

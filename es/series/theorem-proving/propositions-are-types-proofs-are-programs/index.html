@@ -1,0 +1,560 @@
+<!doctype html>
+<html lang="es">
+<head><meta http-equiv="content-type" content="text/html; charset=utf-8" />
+
+  <meta
+  http-equiv="content-security-policy"
+  content="default-src 'self'; img-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self' https://cloud.umami.is; child-src 'self' https://www.youtube-nocookie.com; connect-src 'self' https://api-gateway.umami.dev; form-action 'self' https://buttondown.com"
+  >
+
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="color-scheme" content="dark light" />
+  <meta name="theme-color" content="#0a0a0b" />
+
+  <title>Las proposiciones son tipos, las demostraciones son programas</title>
+
+  <link rel="preload" href="/fonts/gloock-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/fonts/pagella-regular-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="https://federicocarrone.com/style/min/main.css?h=0b1fb4744e9375336f1a" />
+  
+  <link rel="stylesheet" href="https://federicocarrone.com/giallo.css" />
+
+  <link rel="icon" type="image/svg+xml" href="https://federicocarrone.com/favicon.svg" />
+  <link rel="icon" type="image/png" sizes="48x48" href="https://federicocarrone.com/favicon-48.png" />
+  <link rel="icon" type="image/x-icon" href="https://federicocarrone.com/favicon.ico" />
+  <link rel="apple-touch-icon" sizes="180x180" href="https://federicocarrone.com/apple-touch-icon.png" />
+  <link rel="alternate" type="application/rss+xml" title="RSS (español)" href="https://federicocarrone.com/es/rss.xml" />
+  <link rel="alternate" type="application/atom+xml" title="Atom (español)" href="https://federicocarrone.com/es/atom.xml" />
+  <link rel="alternate" type="text/plain" title="LLM Context" href="https://federicocarrone.com/llms.txt" />
+  <link rel="alternate" type="text/plain" title="LLM Full Context" href="https://federicocarrone.com/llms-full.txt" />
+  <link rel="alternate" type="text/markdown" title="Markdown" href="https://federicocarrone.com/es/series/theorem-proving/propositions-are-types-proofs-are-programs/index.md" />
+
+  <link rel="preconnect" href="https://cloud.umami.is" crossorigin />
+  <link rel="dns-prefetch" href="https://cloud.umami.is" />
+  <link rel="preconnect" href="https://api-gateway.umami.dev" crossorigin />
+  <link rel="dns-prefetch" href="https://api-gateway.umami.dev" />
+
+  <meta name="author" content="Federico Carrone" />
+  <meta name="robots" content="index, follow" />
+  <meta name="description" content="La correspondencia de Curry-Howard dice que tipos y proposiciones lógicas son lo mismo. Entender por qué cambia cómo pensás programación y matemática." />
+  <meta property="og:title" content="Las proposiciones son tipos, las demostraciones son programas, de la serie Demostración de teoremas" />
+  <meta property="og:description" content="La correspondencia de Curry-Howard dice que tipos y proposiciones lógicas son lo mismo. Entender por qué cambia cómo pensás programación y matemática." />
+  <meta property="og:site_name" content="Federico Carrone" />
+  <meta property="og:locale" content="es_AR" />
+  <meta property="article:published_time" content="2026-03-18T00:00:00Z" />
+  <meta property="article:author" content="https://federicocarrone.com/es/about/" />
+  <meta property="article:tag" content="curry-howard" />
+  <meta property="article:tag" content="type theory" />
+  <meta property="article:tag" content="theorem proving" />
+  <meta property="article:tag" content="logic" />
+  <meta property="article:tag" content="formal verification" /><meta property="og:type" content="article" />
+  <meta property="og:url" content="https://federicocarrone.com/es/series/theorem-proving/propositions-are-types-proofs-are-programs/" />
+  <meta property="og:image" content="https://federicocarrone.com/processed_images/rosetta-stone.322d144bb552b3b1.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Una losa de granodiorita gris oscura con el borde superior roto, con la cara cubierta por tres franjas de inscripciones en escritura jeroglífica, demótica y griega" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Las proposiciones son tipos, las demostraciones son programas" />
+  <meta name="twitter:description" content="La correspondencia de Curry-Howard dice que tipos y proposiciones lógicas son lo mismo. Entender por qué cambia cómo pensás programación y matemática." />
+  <meta name="twitter:image" content="https://federicocarrone.com/processed_images/rosetta-stone.322d144bb552b3b1.jpg" />
+  <meta name="twitter:site" content="@federicocarrone" />
+  <meta name="twitter:creator" content="@federicocarrone" />
+  <link rel="alternate" hreflang="en" href="https://federicocarrone.com/series/theorem-proving/propositions-are-types-proofs-are-programs/" />
+  <link rel="alternate" hreflang="x-default" href="https://federicocarrone.com/series/theorem-proving/propositions-are-types-proofs-are-programs/" />
+  <link rel="alternate" hreflang="es" href="https://federicocarrone.com/es/series/theorem-proving/propositions-are-types-proofs-are-programs/" />
+  <link rel="canonical" href="https://federicocarrone.com/es/series/theorem-proving/propositions-are-types-proofs-are-programs/" />
+
+  <script defer src="https://cloud.umami.is/script.js" data-website-id="062ee306-b2e8-479b-80fd-1afeefa0bb29"></script>
+  <script defer src="https://federicocarrone.com/js/code-copy.js?h=92f422011ed543a4a331"></script>
+  <script defer src="https://federicocarrone.com/js/reading-progress.js?h=8ec4e2a70c0de7366ab0"></script>
+  <script defer src="https://federicocarrone.com/js/ui.js?h=b32485c832f619c91c18"></script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "@id": "https://federicocarrone.com/#website",
+    "url": "https://federicocarrone.com/es/",
+    "name": "Federico Carrone",
+    "alternateName": "federicocarrone.com",
+    "publisher": {
+      "@type": "Person",
+      "@id": "https://federicocarrone.com/about/#person",
+      "name": "Federico Carrone",
+      "url": "https://federicocarrone.com/about/"
+    },
+    "inLanguage": "es",
+    "potentialAction": {
+      "@type": "SearchAction",
+      "target": {
+        "@type": "EntryPoint",
+        "urlTemplate": "https://federicocarrone.com/es/search/?q={search_term_string}"
+      },
+      "query-input": "required name=search_term_string"
+    }
+  }
+  </script>
+
+  
+  
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": "Las proposiciones son tipos, las demostraciones son programas",
+    "author": [{
+      "@type": "Person",
+      "@id": "https://federicocarrone.com/about/#person",
+      "name": "Federico Carrone",
+      "url": "https://federicocarrone.com/about/",
+      "sameAs": [
+        "https://x.com/federicocarrone",
+        "https://github.com/unbalancedparentheses",
+        "https://www.linkedin.com/in/federicocarrone/",
+        "https://ergodicgroup.com/team/"
+      ]
+    }],
+    "publisher": {
+      "@type": "Person",
+      "@id": "https://federicocarrone.com/about/#person",
+      "name": "Federico Carrone",
+      "url": "https://federicocarrone.com"
+    },
+    "url": "https://federicocarrone.com/es/series/theorem-proving/propositions-are-types-proofs-are-programs/",
+    "isPartOf": [
+      {
+        "@id": "https://federicocarrone.com/#website"
+      },
+      {
+        "@type": "CreativeWorkSeries",
+        "name": "Demostración de teoremas",
+        "url": "https://federicocarrone.com/es/series/theorem-proving/"
+      }
+    ],
+    "inLanguage": "es",
+    "datePublished": "2026-03-18",
+    "image": "https://federicocarrone.com/processed_images/rosetta-stone.322d144bb552b3b1.jpg",
+    "description": "La correspondencia de Curry-Howard dice que los tipos y las proposiciones lógicas son lo mismo. Entender por qué cambia cómo pensás tanto la programación como la matemática.",
+    "keywords": "curry-howard, type theory, theorem proving, logic, formal verification",
+    "wordCount": 2566,
+    "timeRequired": "PT13M",
+    "mainEntityOfPage": {
+      "@type": "WebPage",
+      "@id": "https://federicocarrone.com/es/series/theorem-proving/propositions-are-types-proofs-are-programs/"
+    }
+  }
+  </script>
+  
+</head>
+<body class="content-grid has-hero">
+
+<a class="skip-link" href="#main">Ir al contenido</a>
+<div id="reading-progress" class="full-width" aria-hidden="true"></div><header class="site-header full-width">
+  <a class="site-brand" href="&#x2F;es/">Federico Carrone</a>
+  <nav id="menu" aria-label="Navegación principal">
+    <button id="menu-toggle" class="menu-toggle" aria-label="Abrir menú" aria-expanded="false">&#9776;</button>
+    <ul>
+      <li><a href="&#x2F;es/about/">Sobre mí</a></li>
+      <li><a href="&#x2F;es/articles/">Artículos</a></li>
+      <li><a href="&#x2F;es/series/" aria-current="page">Series</a></li>
+      <li><a href="&#x2F;es/talks/">Charlas</a></li>
+      <li><a href="&#x2F;es/library/">Biblioteca</a></li>
+      <li><a href="&#x2F;es/explore/">Explorar</a></li>
+      <li><a href="&#x2F;es/licenciatura-sistemas-complejos/">Licenciatura</a></li>
+      <li><a href="&#x2F;es/search/">Buscar</a></li>
+      <li class="lang-switch" aria-label="Idioma">
+        <a href="https://federicocarrone.com/series/theorem-proving/propositions-are-types-proofs-are-programs/" hreflang="en" lang="en" title="Read in English">EN</a><span class="lang-current" aria-current="true" title="Español">ES</span>
+      </li>
+    </ul>
+  </nav>
+</header>
+
+<main id="main" class="full-width content-grid" vocab="https://schema.org">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Inicio",
+        "item": "https://federicocarrone.com/es/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Series",
+        "item": "https://federicocarrone.com/es/series/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "Demostración de teoremas",
+        "item": "https://federicocarrone.com/es/series/theorem-proving/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 4,
+        "name": "Las proposiciones son tipos, las demostraciones son programas"
+      }
+    ]
+  }
+  </script>
+
+  <article class="series-episode" typeof="Article">
+    <span property="isPartOf" typeof="CreativeWorkSeries" hidden><span property="name">Demostración de teoremas</span><link property="url" href="https://federicocarrone.com/es/series/theorem-proving/" /></span>
+    <header class="page-hero full-width is-uncropped">
+    <img src="&#x2F;images&#x2F;photos&#x2F;rosetta-stone.webp"
+  srcset="https://federicocarrone.com/processed_images/rosetta-stone.4c3118d2cdf0bcf6.webp 480w, https://federicocarrone.com/processed_images/rosetta-stone.75e8bd87354d5904.webp 800w, https://federicocarrone.com/processed_images/rosetta-stone.a925add641e2581e.webp 1200w, https://federicocarrone.com/processed_images/rosetta-stone.90d16cb4385fafb1.webp 1600w"
+  sizes="(max-width: 700px) min(100vw, 51.3vh), min(44vw, 36rem, 61.5vh)"
+  width="1800" height="2106"
+  alt="Una losa de granodiorita gris oscura con el borde superior roto, con la cara cubierta por tres franjas de inscripciones en escritura jeroglífica, demótica y griega" fetchpriority="high" />
+    <div class="page-hero-body">
+      <a class="eyebrow" href="/es/series/theorem-proving/">Series · Demostración de teoremas — De tipos y programas a pruebas verificadas por máquinas</a>
+      <h1 property="name">Las proposiciones son tipos, las demostraciones son programas</h1>
+      <p class="page-hero-dek">La correspondencia de Curry-Howard dice que los tipos y las proposiciones lógicas son lo mismo. Entender por qué cambia cómo pensás tanto la programación como la matemática.</p>
+      <div class="page-hero-meta">
+        <time datetime="2026-03-18" property="datePublished">18 de marzo de 2026</time>
+        <span property="timeRequired" content="PT13M">13 min de lectura</span>
+        <span property="keywords" content="curry-howard, type theory, theorem proving, logic, formal verification"><a href="/es/keywords/curry-howard/">Curry-Howard</a> · <a href="/es/keywords/type-theory/">Teoría de tipos</a> · <a href="/es/keywords/theorem-proving/">Demostración de teoremas</a> · <a href="/es/keywords/logic/">Lógica</a> · <a href="/es/keywords/formal-verification/">Verificación formal</a></span>
+      </div>
+    </div>
+  </header>
+  <p class="hero-caption full-width">
+    <span class="eyebrow">Sobre la imagen</span>
+    <span class="hero-caption-note">El mismo decreto está tallado en tres escrituras, y leer una les permitió a los estudiosos leer otra. Curry-Howard es una correspondencia del mismo tipo: la lógica y la programación resultan ser dos escrituras para un mismo texto.</span>
+    <span>La piedra de Rosetta, 196 a. C., Museo Británico, Londres. Foto: Hans Hillewaert, CC BY-SA 4.0, vía Wikimedia Commons.</span>
+  </p>
+
+
+    <div class="reading paper">
+      <aside class="reading-rail">
+        
+  
+  <nav class="toc" aria-label="Contenido">
+    <h2>Contenido</h2>
+    <ul>
+      <li>
+        <a href="https://federicocarrone.com/es/series/theorem-proving/propositions-are-types-proofs-are-programs/#what-is-mathematics">¿Qué es la matemática?</a>
+      </li>
+      <li>
+        <a href="https://federicocarrone.com/es/series/theorem-proving/propositions-are-types-proofs-are-programs/#what-is-a-type-really">¿Qué es un tipo, en serio?</a>
+      </li>
+      <li>
+        <a href="https://federicocarrone.com/es/series/theorem-proving/propositions-are-types-proofs-are-programs/#two-formal-worlds">Dos mundos formales</a>
+      </li>
+      <li>
+        <a href="https://federicocarrone.com/es/series/theorem-proving/propositions-are-types-proofs-are-programs/#the-correspondence">La correspondencia</a>
+        <ul>
+            <li>
+              <a href="https://federicocarrone.com/es/series/theorem-proving/propositions-are-types-proofs-are-programs/#statements-are-types">Los enunciados son tipos</a>
+            </li>
+            <li>
+              <a href="https://federicocarrone.com/es/series/theorem-proving/propositions-are-types-proofs-are-programs/#proofs-are-values">Las demostraciones son valores</a>
+            </li>
+            <li>
+              <a href="https://federicocarrone.com/es/series/theorem-proving/propositions-are-types-proofs-are-programs/#functions-are-implications">Las funciones son implicaciones</a>
+            </li>
+            <li>
+              <a href="https://federicocarrone.com/es/series/theorem-proving/propositions-are-types-proofs-are-programs/#pairs-are-conjunctions">Los pares son conjunciones</a>
+            </li>
+            <li>
+              <a href="https://federicocarrone.com/es/series/theorem-proving/propositions-are-types-proofs-are-programs/#sum-types-are-disjunctions">Los tipos suma son disyunciones</a>
+            </li>
+            <li>
+              <a href="https://federicocarrone.com/es/series/theorem-proving/propositions-are-types-proofs-are-programs/#generic-functions-are-universal-statements">Las funciones genéricas son enunciados universales</a>
+            </li>
+            <li>
+              <a href="https://federicocarrone.com/es/series/theorem-proving/propositions-are-types-proofs-are-programs/#false-is-an-empty-type">Falso es un tipo vacío</a>
+            </li>
+        </ul>
+      </li>
+      <li>
+        <a href="https://federicocarrone.com/es/series/theorem-proving/propositions-are-types-proofs-are-programs/#why-this-matters">Por qué importa</a>
+        <ul>
+            <li>
+              <a href="https://federicocarrone.com/es/series/theorem-proving/propositions-are-types-proofs-are-programs/#compilers-are-already-proving-theorems">Los compiladores ya están demostrando teoremas</a>
+            </li>
+            <li>
+              <a href="https://federicocarrone.com/es/series/theorem-proving/propositions-are-types-proofs-are-programs/#proof-assistants-are-programming-languages">Los asistentes de demostración son lenguajes de programación</a>
+            </li>
+            <li>
+              <a href="https://federicocarrone.com/es/series/theorem-proving/propositions-are-types-proofs-are-programs/#the-boundary-between-programming-and-mathematics-is-artificial">La frontera entre programación y matemática es artificial</a>
+            </li>
+        </ul>
+      </li>
+      <li>
+        <a href="https://federicocarrone.com/es/series/theorem-proving/propositions-are-types-proofs-are-programs/#scope-and-limits">Alcance y límites</a>
+      </li>
+      <li>
+        <a href="https://federicocarrone.com/es/series/theorem-proving/propositions-are-types-proofs-are-programs/#where-to-go-from-here">Cómo seguir</a>
+      </li>
+      <li>
+        <a href="https://federicocarrone.com/es/series/theorem-proving/propositions-are-types-proofs-are-programs/#further-reading">Lecturas recomendadas</a>
+      </li>
+    </ul>
+  </nav>
+  
+
+      </aside>
+
+      <div class="prose">
+        <p class="mt-notice">Traducción automática del original en inglés, todavía sin revisar. <a href="https://federicocarrone.com/series/theorem-proving/propositions-are-types-proofs-are-programs/" hreflang="en" lang="en">Leer el original</a>.</p>
+        
+
+        <p>En la década de 1930, Haskell Curry notó algo raro. Estaba trabajando en lógica combinatoria, un sistema para manipular funciones abstractas, y se dio cuenta de que las reglas que gobernaban sus combinadores se veían idénticas a las reglas de un sistema lógico llamado lógica proposicional intuicionista. Era como si hubiera encontrado dos mapas distintos del mismo territorio.</p>
+<p>Tres décadas después, William Howard encontró lo mismo en un contexto más rico. Mostró que el cálculo lambda simplemente tipado, la base de la programación funcional, se corresponde exactamente con la deducción natural, un sistema estándar de demostración lógica. Cada tipo corresponde a una proposición. Cada programa corresponde a una demostración. Cada función corresponde a una implicación.</p>
+<p>Esta es la <strong>correspondencia de Curry-Howard</strong>: una identidad estructural entre demostraciones y programas.</p>
+<span id="continue-reading"></span><h2 id="what-is-mathematics"><a class="zola-anchor" href="#what-is-mathematics" aria-label="Anchor link for: what-is-mathematics">#</a>¿Qué es la matemática?</h2>
+<p>Desde afuera, la matemática parece cálculo: multiplicá estos números, despejá x, calculá una integral. Pero el cálculo es a la matemática lo que tipear es a la programación: una habilidad básica, no la cosa en sí.</p>
+<p>La matemática es el estudio de lo que tiene que ser verdadero dado un conjunto de supuestos iniciales. Elegís tus axiomas, los enunciados que aceptás sin demostración (como “cero es un número natural” o “todo número natural tiene un sucesor”). Después aplicás reglas de inferencia para derivar enunciados nuevos. Si seguís las reglas al pie de la letra, tus conclusiones están garantizadas como verdaderas dentro de ese sistema. No probablemente verdaderas. No verdaderas según un experimento. Lógica y necesariamente verdaderas.</p>
+<p>Una <strong>demostración</strong> es lo que hace que esto funcione. Una demostración es una cadena de pasos, cada uno justificado por una regla, que arranca en los axiomas y termina en lo que querés mostrar. Pensalo como un juego de mesa. No discutís si una jugada de ajedrez es legal. O la pieza puede ir ahí o no puede. Una demostración es un registro completo de jugadas legales desde la posición inicial hasta la afirmación final.</p>
+<p>Esto tiene una consecuencia notable: las demostraciones son mecánicas. No necesitás intuición ni genio para <em>verificar</em> una demostración. Solo tenés que comprobar que cada paso sale de las reglas. Una máquina podría hacerlo. De hecho, eso es exactamente lo que hacen los demostradores de teoremas interactivos (interactive theorem provers). Sistemas como Lean, Coq y Agda te dejan escribir demostraciones matemáticas como código. Si el código compila, la demostración es válida. Si no compila, te equivocaste, y el sistema te dice dónde.</p>
+<p>Estas herramientas no son juguetes. La biblioteca matemática de Lean contiene un cuerpo muy grande de matemática verificada formalmente. Coq se usó para construir CompCert, un compilador de C verificado que se usa en la industria aeroespacial. El microkernel seL4, verificado en Isabelle/HOL, corre en helicópteros militares. HACL*, una biblioteca criptográfica verificada, viene incluida en Firefox y en Linux.</p>
+<ul>
+<li>Las <strong>proposiciones</strong> son enunciados que son verdaderos o falsos: “1 + 1 = 2”, “todo número par mayor que 2 es la suma de dos primos”</li>
+<li>Las <strong>demostraciones</strong> son derivaciones paso a paso de que una proposición es verdadera</li>
+<li>Los <strong>axiomas</strong> son las proposiciones iniciales que aceptás sin demostración</li>
+<li>Las <strong>reglas de inferencia</strong> te dicen cómo derivar verdades nuevas a partir de las que ya tenés (por ejemplo: si sabés A y sabés “A implica B”, podés concluir B)</li>
+<li>Una demostración es válida cuando cada paso sale de las reglas, y verificar eso es mecánico.</li>
+</ul>
+<p>La matemática es un juego de seguir reglas lo bastante preciso como para que una máquina lo verifique.</p>
+<h2 id="what-is-a-type-really"><a class="zola-anchor" href="#what-is-a-type-really" aria-label="Anchor link for: what-is-a-type-really">#</a>¿Qué es un tipo, en serio?</h2>
+<p>La mayoría de los programadores conoce los tipos primero como etiquetas: <code>int</code>, <code>string</code>, <code>bool</code>, <code>List&lt;User&gt;</code>. Eso es útil, pero esconde la parte interesante. Un tipo es una afirmación sobre qué valores están permitidos y qué operaciones tienen sentido sobre ellos.</p>
+<p>Cuando escribís <code>x: int</code>, estás haciendo una afirmación: “x siempre va a ser un entero”. El compilador te hace cumplirla. Un tipo es una <strong>restricción que el compilador verifica antes de que tu código corra.</strong></p>
+<p>Los tipos simples expresan restricciones simples: <code>int</code> significa “esto es un entero”. Los tipos más complejos expresan restricciones más complejas:</p>
+<ul>
+<li><code>List&lt;String&gt;</code> significa “una lista donde cada elemento es un string”</li>
+<li><code>(String) -&gt; Int</code> significa “una función que toma un string y devuelve un entero”</li>
+<li>En Rust, <code>&amp;'a str</code> significa “una referencia a un string que está garantizado que es válida durante el lifetime <code>'a</code>”</li>
+</ul>
+<p>El compilador verifica todo esto <em>antes</em> de que el programa corra. Si las restricciones no se cumplen, el código no compila.</p>
+<p>Cada vez que el compilador acepta tu código, <em>demostró</em> algo. Cuando Rust acepta un programa, demostró que no hay punteros colgantes (dangling pointers), ni data races, ni bugs de use-after-free. Son teoremas reales sobre el comportamiento de tu programa, verificados en tiempo de compilación. El compilador de Rust es un demostrador de teoremas especializado que no se llama a sí mismo así.</p>
+<p>Pero no todo sistema de tipos puede expresar cualquier afirmación. Los tipos de Rust pueden hablar de ownership de memoria y de lifetimes, pero no pueden enunciar “todo número par mayor que 2 es la suma de dos primos”. Los tipos de TypeScript pueden hablar de la forma de los objetos, pero no de la corrección de un ordenamiento. Estos lenguajes exponen <em>fragmentos</em> de una idea más profunda: los tipos son afirmaciones verificadas por una máquina. Los asistentes de demostración (proof assistants) como Lean llevan esa idea hasta el final, así que las afirmaciones pueden hablar de la matemática misma, no solo de strings, listas o lifetimes.</p>
+<p>Detrás de esto hay un modelo formal de cómputo, igual que la lógica está detrás de la demostración matemática. El que más importa acá es el cálculo lambda: variables, funciones y aplicación de funciones. Cuando escribís código común, ya estás trabajando en descendientes de esa tradición. Curry-Howard importa porque conecta ese mundo de programas tipados con el mundo de las demostraciones formales.</p>
+<h2 id="two-formal-worlds"><a class="zola-anchor" href="#two-formal-worlds" aria-label="Anchor link for: two-formal-worlds">#</a>Dos mundos formales</h2>
+<p>Entonces tenemos dos mundos formales:</p>
+<table><thead><tr><th></th><th>Matemática</th><th>Cómputo</th></tr></thead><tbody>
+<tr><td><strong>Objetos</strong></td><td>Proposiciones</td><td>Tipos</td></tr>
+<tr><td><strong>Evidencia</strong></td><td>Demostraciones</td><td>Programas (valores)</td></tr>
+<tr><td><strong>Reglas</strong></td><td>Reglas de inferencia</td><td>Reglas de tipado</td></tr>
+<tr><td><strong>Verificación</strong></td><td>Verificación de demostraciones</td><td>Chequeo de tipos</td></tr>
+<tr><td><strong>Fundamento</strong></td><td>Lógica formal</td><td>Cálculo lambda</td></tr>
+</tbody></table>
+<p>Los dos son juegos de seguir reglas. Los dos tienen fundamentos precisos de la década de 1930. Los dos se pueden verificar mecánicamente.</p>
+<p>Curry-Howard dice que son el mismo juego.</p>
+<h2 id="the-correspondence"><a class="zola-anchor" href="#the-correspondence" aria-label="Anchor link for: the-correspondence">#</a>La correspondencia</h2>
+<p>La tabla de arriba es la vista general. Curry-Howard hace que cada fila sea precisa y mecánica:</p>
+<table><thead><tr><th>Lógica</th><th>Programación</th></tr></thead><tbody>
+<tr><td>Un enunciado que puede ser verdadero o falso</td><td>Un tipo</td></tr>
+<tr><td>Una demostración de que un enunciado es verdadero</td><td>Un valor de ese tipo</td></tr>
+<tr><td>“Si A entonces B”</td><td>Una función del tipo A al tipo B</td></tr>
+<tr><td>“A y B”</td><td>Un par (A, B)</td></tr>
+<tr><td>“A o B”</td><td>Una unión etiquetada / tipo suma</td></tr>
+<tr><td>“Para todo x, P(x) es verdadero”</td><td>Una función genérica que anda para cualquier x</td></tr>
+<tr><td>“Falso” (una contradicción)</td><td>Un tipo sin valores</td></tr>
+</tbody></table>
+<p>Esto va más allá de compartir notación. Las reglas que hacen válidas a las demostraciones y las reglas que hacen que los programas pasen el chequeo de tipos son las mismas reglas, descubiertas de forma independiente en dos campos distintos.</p>
+<h3 id="statements-are-types"><a class="zola-anchor" href="#statements-are-types" aria-label="Anchor link for: statements-are-types">#</a>Los enunciados son tipos</h3>
+<p>El enunciado matemático “1 + 1 = 2” corresponde a un tipo específico. Si podés crear un valor de ese tipo siguiendo las reglas, el enunciado es verdadero. Si ningún valor así puede existir, el enunciado es falso.</p>
+<p>En un asistente de demostración como Lean, escribirías el tipo directamente como <code>1 + 1 = 2</code>. En el demostrador chiquito que vamos a construir en el <a href="https://federicocarrone.com/es/series/theorem-proving/building-a-tiny-theorem-prover-in-python/">próximo artículo</a>, se va a ver más explícito y más mecánico. La notación cambia. La idea es la misma: la proposición <em>es</em> el tipo.</p>
+<h3 id="proofs-are-values"><a class="zola-anchor" href="#proofs-are-values" aria-label="Anchor link for: proofs-are-values">#</a>Las demostraciones son valores</h3>
+<p>En programación, demostrás que un tipo “existe” construyendo un valor de ese tipo. <code>42</code> demuestra que el tipo <code>Int</code> está habitado. <code>[1, 2, 3]</code> demuestra que <code>List&lt;Int&gt;</code> está habitado. Del mismo modo, si podés construir un valor de un tipo-proposición usando solo reglas legítimas, demostraste la proposición.</p>
+<p>Por eso la correspondencia es exacta y no aproximada. Una demostración no es un relato sobre por qué algo es verdadero. Es un objeto concreto, un término que el type checker puede inspeccionar, descomponer y verificar mecánicamente.</p>
+<h3 id="functions-are-implications"><a class="zola-anchor" href="#functions-are-implications" aria-label="Anchor link for: functions-are-implications">#</a>Las funciones son implicaciones</h3>
+<p>Una función del tipo A al tipo B dice: “dame evidencia de A y te produzco evidencia de B”. Eso es exactamente lo que significa “si A entonces B” en lógica. El cuerpo de la función es la derivación.</p>
+<p>Si tenés una función <code>f: A -&gt; B</code> y tenés un valor <code>a: A</code>, entonces <code>f(a)</code> te da un valor de tipo <code>B</code>. En lógica: si sabés “A implica B” y sabés “A”, entonces sabés “B”. Eso es <em>modus ponens</em>, una de las reglas de inferencia más viejas, y es literalmente aplicación de funciones.</p>
+<h3 id="pairs-are-conjunctions"><a class="zola-anchor" href="#pairs-are-conjunctions" aria-label="Anchor link for: pairs-are-conjunctions">#</a>Los pares son conjunciones</h3>
+<p>Un par <code>(a, b)</code> donde <code>a: A</code> y <code>b: B</code> es evidencia de que valen tanto A como B. Para construirlo, necesitás evidencia de cada uno. Para usarlo, podés proyectar cualquiera de los dos componentes. Esto coincide exactamente con cómo funciona la conjunción (el “y” lógico): para demostrar “A y B”, demostrá los dos; dado “A y B”, podés concluir cualquiera de los dos.</p>
+<h3 id="sum-types-are-disjunctions"><a class="zola-anchor" href="#sum-types-are-disjunctions" aria-label="Anchor link for: sum-types-are-disjunctions">#</a>Los tipos suma son disyunciones</h3>
+<p>Una unión etiquetada (como el <code>enum</code> de Rust o el <code>Either</code> de Haskell) que contiene o un valor de tipo A o un valor de tipo B es evidencia de que vale al menos uno de A o B. Para construirla, necesitás evidencia de uno. Para usarla, tenés que manejar los dos casos. Esto es el “o” lógico: para demostrar “A o B”, demostrá uno de los dos; dado “A o B”, razoná por casos.</p>
+<h3 id="generic-functions-are-universal-statements"><a class="zola-anchor" href="#generic-functions-are-universal-statements" aria-label="Anchor link for: generic-functions-are-universal-statements">#</a>Las funciones genéricas son enunciados universales</h3>
+<p>“Para todo n, P(n) es verdadero” simplemente significa: escribí una función que tome <em>cualquier</em> <code>n</code> y devuelva un valor de tipo <code>P(n)</code>. Si la función compila para todas las entradas, demostraste el enunciado universal. No hace falta ninguna maquinaria especial para cuantificadores. Es simplemente programación genérica, lo mismo que hacés cuando escribís una función que anda sobre cualquier lista sin importar el tipo de sus elementos.</p>
+<h3 id="false-is-an-empty-type"><a class="zola-anchor" href="#false-is-an-empty-type" aria-label="Anchor link for: false-is-an-empty-type">#</a>Falso es un tipo vacío</h3>
+<p>Una proposición que nunca se puede demostrar corresponde a un tipo sin valores. Podés escribir el tipo (podés <em>enunciar</em> la proposición), pero nunca podés construir un valor de ese tipo (nunca podés <em>demostrarla</em>). “No P” entonces significa “una función de P al tipo vacío”: si suponer P te deja producir un valor de un tipo deshabitado, algo salió mal, y P tiene que ser falsa. Esto es demostración por contradicción codificada como una función.</p>
+<h2 id="why-this-matters"><a class="zola-anchor" href="#why-this-matters" aria-label="Anchor link for: why-this-matters">#</a>Por qué importa</h2>
+<h3 id="compilers-are-already-proving-theorems"><a class="zola-anchor" href="#compilers-are-already-proving-theorems" aria-label="Anchor link for: compilers-are-already-proving-theorems">#</a>Los compiladores ya están demostrando teoremas</h3>
+<p>Esto significa que el chequeo de tipos, lo que los compiladores ya hacen cuando rechazan <code>"hello" + 3</code>, es una forma de verificación de demostraciones. Cuando Rust acepta tu código, demostró seguridad de memoria. Cuando Haskell chequea los tipos de código con GADTs, demostró que tus invariantes se cumplen. Cuando un smart contract verificado pasa su type checker, propiedades como “esta función nunca transfiere más tokens que el saldo” quedan establecidas en tiempo de compilación.</p>
+<p>El mecanismo es el mismo en todos estos sistemas. La diferencia es el alcance. Rust demuestra un conjunto fijo de propiedades de memoria. Lean demuestra lo que le pidas.</p>
+<h3 id="proof-assistants-are-programming-languages"><a class="zola-anchor" href="#proof-assistants-are-programming-languages" aria-label="Anchor link for: proof-assistants-are-programming-languages">#</a>Los asistentes de demostración son lenguajes de programación</h3>
+<p>Lean, Coq y Agda no están separados del mundo de la programación. Son lenguajes de programación donde el sistema de tipos es lo bastante expresivo como para enunciar proposiciones matemáticas arbitrarias. “Demostrá este teorema” significa “construí un valor de este tipo”. Las herramientas, las tácticas (tactics) y la automatización apuntan a hacer más fácil esa construcción, pero en el fondo es la misma actividad que escribir un programa que pasa el chequeo de tipos.</p>
+<h3 id="the-boundary-between-programming-and-mathematics-is-artificial"><a class="zola-anchor" href="#the-boundary-between-programming-and-mathematics-is-artificial" aria-label="Anchor link for: the-boundary-between-programming-and-mathematics-is-artificial">#</a>La frontera entre programación y matemática es artificial</h3>
+<p>La distinción entre programar y demostrar es artificial. Una función de ordenamiento que devuelve un valor de tipo “una lista ordenada más una demostración de que es una permutación de la entrada” está haciendo las dos cosas a la vez: calcular y demostrar. Los lenguajes con tipos dependientes como Lean, Agda e Idris te dejan escribir programas que llevan consigo sus demostraciones de corrección.</p>
+<h2 id="scope-and-limits"><a class="zola-anchor" href="#scope-and-limits" aria-label="Anchor link for: scope-and-limits">#</a>Alcance y límites</h2>
+<p>La correspondencia es exacta en los sistemas formales adecuados (el cálculo lambda simplemente tipado corresponde a la lógica proposicional intuicionista, System F corresponde a la lógica de segundo orden, y así). Pero los lenguajes de programación reales son desprolijos. La mayoría tiene características que rompen la correspondencia:</p>
+<ul>
+<li><strong>Recursión general.</strong> Si un lenguaje te deja escribir loops infinitos, podés “demostrar” cualquier cosa: una función que no termina de tipo <code>A -&gt; B</code> técnicamente tiene el tipo correcto pero no produce ninguna evidencia. Los asistentes de demostración exigen terminación para que la lógica siga siendo consistente (sound).</li>
+<li><strong>Excepciones y efectos.</strong> Tirar una excepción desde adentro de una función de tipo <code>A -&gt; B</code> significa que nunca llegás a producir un <code>B</code>. Los efectos secundarios debilitan de manera parecida la interpretación lógica.</li>
+<li><strong>Vías de escape inseguras.</strong> El <code>unsafe</code> de Rust, el <code>unsafePerformIO</code> de Haskell y el <code>any</code> de TypeScript rompen la correspondencia porque te dejan saltear el type checker.</li>
+</ul>
+<p>Por eso los asistentes de demostración son estrictos: nada de recursión general sin demostraciones de terminación, nada de efectos sin control, nada de vías de escape. Las restricciones que hacen que sea más difícil programar en ellos son exactamente las restricciones que mantienen consistente la lógica.</p>
+<p>Los lenguajes de programación de todos los días exponen fragmentos de Curry-Howard. Los asistentes de demostración son lo que obtenés cuando la llevás hasta el final.</p>
+<h2 id="where-to-go-from-here"><a class="zola-anchor" href="#where-to-go-from-here" aria-label="Anchor link for: where-to-go-from-here">#</a>Cómo seguir</h2>
+<p>El <a href="https://federicocarrone.com/es/series/theorem-proving/building-a-tiny-theorem-prover-in-python/">próximo artículo</a> construye desde cero un demostrador de teoremas chiquito en Python. Vas a ver la arquitectura exacta: términos, tipos, un verificador y una frontera de confianza que podés señalar con un dedo. Después, el <a href="https://federicocarrone.com/es/series/theorem-proving/programming-a-mini-lean-in-julias-type-system/">artículo de Julia</a> muestra las mismas ideas metidas dentro del sistema de tipos de un lenguaje anfitrión, donde el propio compilador se vuelve el verificador de demostraciones.</p>
+<h2 id="further-reading"><a class="zola-anchor" href="#further-reading" aria-label="Anchor link for: further-reading">#</a>Lecturas recomendadas</h2>
+<ul>
+<li><a href="https://federicocarrone.com/es/articles/type-systems/">La guía de Fede sobre sistemas de tipos</a>. Si querés más contexto sobre cómo funcionan en la práctica los sistemas de tipos, de los generics a los tipos dependientes, antes de meterte con las demostraciones.</li>
+<li>“Propositions as Types”, de Philip Wadler. El mejor panorama de la correspondencia, su historia y por qué sigue apareciendo. Disponible gratis en internet, y también como <a rel="noopener external" target="_blank" href="https://www.youtube.com/watch?v=IOiZatlZtGU">charla de conferencia</a> (Strange Loop).</li>
+<li>“Types and Programming Languages”, de Benjamin Pierce. El libro de texto estándar. Los capítulos 9 a 11 cubren el cálculo lambda simplemente tipado; el capítulo 30 cubre la correspondencia.</li>
+<li>“The Little Typer”, de Friedman y Christiansen. Una introducción amable y socrática a los tipos dependientes, donde Curry-Howard se vuelve el principio central de diseño.</li>
+<li>“Software Foundations” (gratis en internet). Una introducción interactiva, basada en demostraciones, usando Coq.</li>
+</ul>
+
+
+        <div class="end-matter">
+          <nav class="previous-next-episodes" aria-label="Navegación de la serie"><a href="https:&#x2F;&#x2F;federicocarrone.com&#x2F;es&#x2F;series&#x2F;theorem-proving&#x2F;building-a-tiny-theorem-prover-in-python&#x2F;" class="button text-align-end" rel="next">
+                <span class="episode-nav-label">Episodio siguiente</span>
+                <span class="episode-nav-title">Construyendo un pequeño demostrador de teoremas en Python</span>
+              </a></nav>
+
+          <p class="series-backlink">De la serie <a href="/es/series/theorem-proving/">Demostración de teoremas</a>.</p>
+
+          <section class="cite" aria-label="Cómo citar">
+    <p class="cite-label eyebrow">Citá este texto</p><p class="cite-plain">Carrone, Federico. “Las proposiciones son tipos, las demostraciones son programas.” De la serie <em>Demostración de teoremas</em>. federicocarrone.com (marzo de 2026). https:&#x2F;&#x2F;federicocarrone.com&#x2F;es&#x2F;series&#x2F;theorem-proving&#x2F;propositions-are-types-proofs-are-programs.</p>
+<pre class="cite-bibtex"><code>@misc{carrone2026propositionstypes,
+  title        = {Las proposiciones son tipos, las demostraciones son programas},
+  author       = {Carrone, Federico},
+  series       = {Demostración de teoremas},
+  howpublished = {federicocarrone.com},
+  year         = {2026},
+  month        = mar,
+  url          = {https:&#x2F;&#x2F;federicocarrone.com&#x2F;es&#x2F;series&#x2F;theorem-proving&#x2F;propositions-are-types-proofs-are-programs}
+}</code></pre>
+  </section>
+
+
+          
+<p class="ai-colophon">Escrito con un LLM, como todo lo de este sitio. Las ideas y los errores son míos. <a href="/es/about/#how-i-write">Cómo escribo</a>.</p>
+
+
+          
+          <ul class="tag-list" aria-label="Temas">
+            <li><a href="/es/keywords/curry-howard/">Curry-Howard</a></li>
+            <li><a href="/es/keywords/type-theory/">Teoría de tipos</a></li>
+            <li><a href="/es/keywords/theorem-proving/">Demostración de teoremas</a></li>
+            <li><a href="/es/keywords/logic/">Lógica</a></li>
+            <li><a href="/es/keywords/formal-verification/">Verificación formal</a></li>
+          </ul>
+          
+
+          
+  <nav class="ideas-in" aria-label="Ideas en este texto">
+    <span class="ideas-in-label">Ideas en este texto</span>
+    <a class="ideas-in-chip ideas-in-chip--systems" href="/es/explore/#idea=proof">Demostración</a>
+    <a class="ideas-in-chip ideas-in-chip--systems" href="/es/explore/#idea=types">Tipos</a>
+    <a class="ideas-in-chip ideas-in-chip--systems" href="/es/explore/#idea=compilers">Compiladores</a>
+    <a class="ideas-in-chip ideas-in-chip--systems" href="/es/explore/#idea=computation">Computación</a>
+  </nav>
+
+
+
+          
+          
+          <nav class="share-bar" aria-label="Compartir este artículo">
+            <span class="share-label">Compartir</span>
+            <a href="https://x.com/intent/tweet?url=https%3A%2F%2Ffedericocarrone%2Ecom%2Fes%2Fseries%2Ftheorem%2Dproving%2Fpropositions%2Dare%2Dtypes%2Dproofs%2Dare%2Dprograms%2F&text=Las%20proposiciones%20son%20tipos%2C%20las%20demostraciones%20son%20programas" target="_blank" rel="noopener noreferrer" title="Compartir en X">X</a>
+            <a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Ffedericocarrone%2Ecom%2Fes%2Fseries%2Ftheorem%2Dproving%2Fpropositions%2Dare%2Dtypes%2Dproofs%2Dare%2Dprograms%2F" target="_blank" rel="noopener noreferrer" title="Compartir en LinkedIn">LinkedIn</a>
+            <a href="mailto:?subject=Las%20proposiciones%20son%20tipos%2C%20las%20demostraciones%20son%20programas&body=https%3A%2F%2Ffedericocarrone%2Ecom%2Fes%2Fseries%2Ftheorem%2Dproving%2Fpropositions%2Dare%2Dtypes%2Dproofs%2Dare%2Dprograms%2F" title="Compartir por mail">Email</a>
+            <button class="share-copy" data-url="https:&#x2F;&#x2F;federicocarrone.com&#x2F;es&#x2F;series&#x2F;theorem-proving&#x2F;propositions-are-types-proofs-are-programs&#x2F;" title="Copiar enlace">Copiar enlace</button>
+          </nav>
+
+          <aside class="newsletter">
+  <p class="newsletter-cta">¿Te gustó? Suscribite para recibir nuevos ensayos por mail.</p>
+  <form action="https://buttondown.com/api/emails/embed-subscribe/federicocarrone" method="post" class="newsletter-form">
+    <input type="hidden" name="tag" value="federicocarrone.com" />
+    <input type="email" name="email" placeholder="tu@email.com" required aria-label="Dirección de email" autocomplete="email" />
+    <button type="submit">Suscribirme</button>
+  </form>
+</aside>
+
+        </div>
+      </div>
+    </div>
+
+    
+  <nav class="read-next" aria-label="Seguí leyendo">
+    <div class="section-head"><h2>Seguí leyendo</h2></div>
+    <ul class="card-grid">
+      <li>
+        <a class="card" href="https://federicocarrone.com/es/series/theorem-proving/building-a-tiny-theorem-prover-in-python/">
+          <img src="&#x2F;images&#x2F;photos&#x2F;kilogram-bell-jar.webp" class="card-image"
+  srcset="https://federicocarrone.com/processed_images/kilogram-bell-jar.661d4e8d520f7afb.webp 480w, https://federicocarrone.com/processed_images/kilogram-bell-jar.9e875b43aa1bc095.webp 800w, https://federicocarrone.com/processed_images/kilogram-bell-jar.abd6a5f365d2d622.webp 1200w"
+  sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 30vw"
+  width="2400" height="1905"
+  alt="Un cilindro de metal pulido bajo dos campanas de vidrio, una dentro de la otra, sobre una base redonda, iluminado contra un fondo negro" style="object-position:center" loading="lazy" decoding="async" />
+          <span class="card-title">Construyendo un pequeño demostrador de teoremas en Python</span>
+          <span class="card-dek">Un pequeño demostrador de teoremas es apenas un lenguaje de términos, un checker y un kernel chico de confianza. Construimos uno en Python puro para dejar la arquitectura a la vista.</span>
+        </a>
+      </li>
+      <li>
+        <a class="card" href="https://federicocarrone.com/es/articles/type-systems/">
+          <img src="&#x2F;images&#x2F;photos&#x2F;eniac-front-panels.webp" class="card-image"
+  srcset="https://federicocarrone.com/processed_images/eniac-front-panels.663da342e2465336.webp 480w, https://federicocarrone.com/processed_images/eniac-front-panels.fe817a9bf458f261.webp 800w, https://federicocarrone.com/processed_images/eniac-front-panels.54f87e8efa4b8932.webp 1200w"
+  sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 30vw"
+  width="2400" height="1924"
+  alt="Una larga fila de paneles de la ENIAC cubiertos de diales, llaves y cables de conexión" style="object-position:center" loading="lazy" decoding="async" />
+          <span class="card-title">La guía de Fede sobre sistemas de tipos: de generics a tipos dependientes</span>
+          <span class="card-dek">Una guía práctica de sistemas de tipos, desde los generics de todos los días hasta los tipos dependientes que prueban corrección, con ejemplos en Rust, Scala e Idris</span>
+        </a>
+      </li>
+      <li>
+        <a class="card" href="https://federicocarrone.com/es/series/concrete/proving-systems-code-in-lean/">
+          <img src="&#x2F;images&#x2F;photos&#x2F;gotthard-bridge-load-test.webp" class="card-image"
+  srcset="https://federicocarrone.com/processed_images/gotthard-bridge-load-test.e68c676c093f245d.webp 480w, https://federicocarrone.com/processed_images/gotthard-bridge-load-test.2c721aeec530db80.webp 800w, https://federicocarrone.com/processed_images/gotthard-bridge-load-test.0b77ed53c6cadf4c.webp 1200w"
+  sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 30vw"
+  width="2400" height="1350"
+  alt="Cinco locomotoras de vapor en fila sobre un puente ferroviario de celosía de hierro apoyado en altas pilas de piedra sobre una garganta alpina con neblina" style="object-position:center" loading="lazy" decoding="async" />
+          <span class="card-title">¿Puedo probar programas de Concrete en Lean?</span>
+          <span class="card-dek">La hoja de ruta original para probar programas de Concrete en Lean, actualizada ahora que parte de ese puente existe: contratos en el código fuente, obligaciones de prueba, evidencia verificada por Lean, detección de pruebas desactualizadas y una base trusted explícita.</span>
+        </a>
+      </li>
+      
+    </ul>
+  </nav>
+  
+
+  </article>
+
+</main>
+
+<footer class="full-width content-grid">
+  <div class="footer">
+    <div class="footer-brand">
+      <a class="site-brand" href="&#x2F;es/">Federico Carrone</a>
+      <p>Buenos Aires. Escribo sobre lo que se compone con el tiempo.</p>
+    </div>
+    <div>
+      <h2>Contacto</h2>
+
+      <ul>
+        <li><a href="mailto:mail@fcarrone.com" title="Email">mail@fcarrone.com</a></li>
+        <li><a href="https://x.com/federicocarrone" title="Saludame en X" rel="me">X</a></li>
+        <li><a href="https://github.com/unbalancedparentheses" title="Saludame en GitHub">GitHub</a></li>
+        <li><a href="https://www.linkedin.com/in/federicocarrone/" title="Conectemos en LinkedIn" rel="me">LinkedIn</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>Empresas</h2>
+
+      <ul>
+        <li><a href="https://ergodicgroup.com">ergodicgroup.com</a></li>
+        <li><a href="https://lambdaclass.com/">lambdaclass.com</a></li>
+      </ul>
+    </div>
+
+    <div>
+      <h2>Explorar</h2>
+
+      <ul>
+        <li><a href="&#x2F;es/keywords/">Temas</a></li>
+        <li><a href="https://federicocarrone.com/es/rss.xml">RSS</a></li>
+        <li><a href="https://federicocarrone.com/es/atom.xml">Atom</a></li>
+      </ul>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

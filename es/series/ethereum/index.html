@@ -1,0 +1,439 @@
+<!doctype html>
+<html lang="es">
+<head><meta http-equiv="content-type" content="text/html; charset=utf-8" />
+
+  <meta
+  http-equiv="content-security-policy"
+  content="default-src 'self'; img-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self' https://cloud.umami.is; child-src 'self' https://www.youtube-nocookie.com; connect-src 'self' https://api-gateway.umami.dev; form-action 'self' https://buttondown.com"
+  >
+
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="color-scheme" content="dark light" />
+  <meta name="theme-color" content="#0a0a0b" />
+
+  <title>Ethereum: Instituciones y propiedad en internet</title>
+
+  <link rel="preload" href="/fonts/gloock-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/fonts/pagella-regular-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="https://federicocarrone.com/style/min/main.css?h=0b1fb4744e9375336f1a" />
+  
+  <link rel="stylesheet" href="https://federicocarrone.com/giallo.css" />
+
+  <link rel="icon" type="image/svg+xml" href="https://federicocarrone.com/favicon.svg" />
+  <link rel="icon" type="image/png" sizes="48x48" href="https://federicocarrone.com/favicon-48.png" />
+  <link rel="icon" type="image/x-icon" href="https://federicocarrone.com/favicon.ico" />
+  <link rel="apple-touch-icon" sizes="180x180" href="https://federicocarrone.com/apple-touch-icon.png" />
+  <link rel="alternate" type="application/rss+xml" title="RSS (español)" href="https://federicocarrone.com/es/rss.xml" />
+  <link rel="alternate" type="application/atom+xml" title="Atom (español)" href="https://federicocarrone.com/es/atom.xml" />
+  <link rel="alternate" type="text/plain" title="LLM Context" href="https://federicocarrone.com/llms.txt" />
+  <link rel="alternate" type="text/plain" title="LLM Full Context" href="https://federicocarrone.com/llms-full.txt" />
+
+  <link rel="preconnect" href="https://cloud.umami.is" crossorigin />
+  <link rel="dns-prefetch" href="https://cloud.umami.is" />
+  <link rel="preconnect" href="https://api-gateway.umami.dev" crossorigin />
+  <link rel="dns-prefetch" href="https://api-gateway.umami.dev" />
+
+  <meta name="author" content="Federico Carrone" />
+  <meta name="robots" content="index, follow" />
+  <meta name="description" content="Internet movió información pero nunca reconstruyó la propiedad. Ethereum pone los derechos de propiedad y su cumplimiento en software, con criptografía." />
+  <meta property="og:title" content="Ethereum" />
+  <meta property="og:description" content="Internet movió información pero nunca reconstruyó la propiedad. Ethereum pone los derechos de propiedad y su cumplimiento en software, con criptografía." />
+  <meta property="og:site_name" content="Federico Carrone" />
+  <meta property="og:locale" content="es_AR" />
+  <meta property="article:author" content="https://federicocarrone.com/es/about/" /><meta property="og:type" content="website" />
+  <meta property="og:url" content="https://federicocarrone.com/es/series/ethereum/" />
+  <meta property="og:image" content="https://federicocarrone.com/processed_images/apollo-11-launch.44a85197fd4f173e.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="El cohete Saturn V subiendo junto a la torre de lanzamiento sobre una columna de fuego y humo" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Ethereum" />
+  <meta name="twitter:description" content="Internet movió información pero nunca reconstruyó la propiedad. Ethereum pone los derechos de propiedad y su cumplimiento en software, con criptografía." />
+  <meta name="twitter:image" content="https://federicocarrone.com/processed_images/apollo-11-launch.44a85197fd4f173e.jpg" />
+  <meta name="twitter:site" content="@federicocarrone" />
+  <meta name="twitter:creator" content="@federicocarrone" />
+  <link rel="alternate" hreflang="en" href="https://federicocarrone.com/series/ethereum/" />
+  <link rel="alternate" hreflang="x-default" href="https://federicocarrone.com/series/ethereum/" />
+  <link rel="alternate" hreflang="es" href="https://federicocarrone.com/es/series/ethereum/" />
+  <link rel="canonical" href="https://federicocarrone.com/es/series/ethereum/" />
+
+  <script defer src="https://cloud.umami.is/script.js" data-website-id="062ee306-b2e8-479b-80fd-1afeefa0bb29"></script>
+  <script defer src="https://federicocarrone.com/js/code-copy.js?h=92f422011ed543a4a331"></script>
+  <script defer src="https://federicocarrone.com/js/reading-progress.js?h=8ec4e2a70c0de7366ab0"></script>
+  <script defer src="https://federicocarrone.com/js/ui.js?h=b32485c832f619c91c18"></script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "@id": "https://federicocarrone.com/#website",
+    "url": "https://federicocarrone.com/es/",
+    "name": "Federico Carrone",
+    "alternateName": "federicocarrone.com",
+    "publisher": {
+      "@type": "Person",
+      "@id": "https://federicocarrone.com/about/#person",
+      "name": "Federico Carrone",
+      "url": "https://federicocarrone.com/about/"
+    },
+    "inLanguage": "es",
+    "potentialAction": {
+      "@type": "SearchAction",
+      "target": {
+        "@type": "EntryPoint",
+        "urlTemplate": "https://federicocarrone.com/es/search/?q={search_term_string}"
+      },
+      "query-input": "required name=search_term_string"
+    }
+  }
+  </script>
+
+  
+  
+</head>
+<body class="content-grid has-hero">
+
+<a class="skip-link" href="#main">Ir al contenido</a>
+<div id="reading-progress" class="full-width" aria-hidden="true"></div><header class="site-header full-width">
+  <a class="site-brand" href="&#x2F;es/">Federico Carrone</a>
+  <nav id="menu" aria-label="Navegación principal">
+    <button id="menu-toggle" class="menu-toggle" aria-label="Abrir menú" aria-expanded="false">&#9776;</button>
+    <ul>
+      <li><a href="&#x2F;es/about/">Sobre mí</a></li>
+      <li><a href="&#x2F;es/articles/">Artículos</a></li>
+      <li><a href="&#x2F;es/series/" aria-current="page">Series</a></li>
+      <li><a href="&#x2F;es/talks/">Charlas</a></li>
+      <li><a href="&#x2F;es/library/">Biblioteca</a></li>
+      <li><a href="&#x2F;es/explore/">Explorar</a></li>
+      <li><a href="&#x2F;es/licenciatura-sistemas-complejos/">Licenciatura</a></li>
+      <li><a href="&#x2F;es/search/">Buscar</a></li>
+      <li class="lang-switch" aria-label="Idioma">
+        <a href="https://federicocarrone.com/series/ethereum/" hreflang="en" lang="en" title="Read in English">EN</a><span class="lang-current" aria-current="true" title="Español">ES</span>
+      </li>
+    </ul>
+  </nav>
+</header>
+
+<main id="main" class="full-width content-grid" vocab="https://schema.org">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "CreativeWorkSeries",
+    "@id": "https://federicocarrone.com/es/series/ethereum/#series",
+    "url": "https://federicocarrone.com/es/series/ethereum/",
+    "name": "Ethereum",
+    "description": "Internet hizo circular la información libremente, pero nunca reconstruyó las instituciones que gobiernan la propiedad y el intercambio, así que la vida económica digital creció sin derechos ni mecanismos de cumplimiento duraderos. Ethereum ataca ese hueco poniendo funciones institucionales en software, garantizadas por incentivos económicos y verificación criptográfica.",
+    "inLanguage": "es",
+    "isPartOf": {
+      "@id": "https://federicocarrone.com/#website"
+    },
+    "author": {
+      "@id": "https://federicocarrone.com/about/#person"
+    },
+    "creator": {
+      "@id": "https://federicocarrone.com/about/#person"
+    },
+    "publisher": {
+      "@id": "https://federicocarrone.com/about/#person"
+    },
+    "hasPart": [
+      {
+        "@type": "BlogPosting",
+        "url": "https://federicocarrone.com/es/series/ethereum/the-new-financial-backend-of-the-world/",
+        "headline": "El nuevo backend financiero del mundo",
+        "datePublished": "2025-12-09",
+        "description": "Ethereum está surgiendo como un backend financiero neutral, que baja el costo de los servicios financieros globales al codificar la propiedad y las obligaciones en infraestructura compartida."
+      },
+      {
+        "@type": "BlogPosting",
+        "url": "https://federicocarrone.com/es/series/ethereum/the-missing-institution-of-the-internet/",
+        "headline": "La institución que le falta a internet",
+        "datePublished": "2025-12-02",
+        "description": "Internet abarató el movimiento de la información, pero dejó la propiedad en manos de plataformas y jurisdicciones. Ethereum es un intento de arreglar esa capa faltante."
+      }
+    ]
+  }
+  </script><section typeof="CreativeWorkSeries" class="full-width content-grid">
+    <header class="page-hero full-width is-uncropped">
+    <img src="&#x2F;images&#x2F;photos&#x2F;apollo-11-launch.webp"
+  srcset="https://federicocarrone.com/processed_images/apollo-11-launch.ca880d3007dd83e8.webp 480w, https://federicocarrone.com/processed_images/apollo-11-launch.77f7e012e0ae5a46.webp 800w, https://federicocarrone.com/processed_images/apollo-11-launch.92d6a6a8609a7ac3.webp 1200w, https://federicocarrone.com/processed_images/apollo-11-launch.7305bed7600676ba.webp 1600w"
+  sizes="(max-width: 700px) min(100vw, 48.0vh), min(44vw, 36rem, 57.6vh)"
+  width="2400" height="3000"
+  alt="El cohete Saturn V subiendo junto a la torre de lanzamiento sobre una columna de fuego y humo" fetchpriority="high" />
+    <div class="page-hero-body">
+      <a class="eyebrow" href="/es/series/">Series</a>
+      <h1 property="name">Ethereum</h1><p class="series-subtitle">Instituciones y propiedad en internet</p>
+      <p class="page-hero-dek">Internet hizo circular la información libremente, pero nunca reconstruyó las instituciones que gobiernan la propiedad y el intercambio, así que la vida económica digital creció sin derechos ni mecanismos de cumplimiento duraderos. Ethereum ataca ese hueco poniendo funciones institucionales en software, garantizadas por incentivos económicos y verificación criptográfica.</p>
+    </div>
+  </header>
+  <p class="hero-caption full-width">
+    <span class="eyebrow">Sobre la imagen</span>
+    <span class="hero-caption-note">El Saturn V era infraestructura construida por una institución para un trabajo que ninguna empresa sola podía hacer. La serie sostiene que Ethereum es ese tipo de proyecto para la economía de internet.</span>
+    <span>El Apollo 11 despega sobre un Saturn V, Centro Espacial Kennedy, 16 de julio de 1969. Foto: NASA, dominio público.</span>
+  </p>
+
+
+    <div class="reading paper series-reading full-width">
+      <div class="prose">
+    <div class="series-summary series-shape">
+      <span class="series-dots" aria-hidden="true"><span class="series-dot"></span><span class="series-dot"></span><span class="series-dot series-dot--open"></span></span>
+      <span>2 episodios</span>
+      <span>·</span>
+      <span>15 min en total</span>
+      <span>·</span>
+      <span class="label">En curso</span>
+    </div>
+    <p class="mt-notice">Traducción automática del original en inglés, todavía sin revisar. <a href="https://federicocarrone.com/series/ethereum/" hreflang="en" lang="en">Leer el original</a>.</p>
+
+    <p>Si creciste en un lugar donde las instituciones funcionan, es difícil sentir este tema en el cuerpo. Internet mueve información. Los bancos, los tribunales y los registros se ocupan de la propiedad. La división parece obvia y las costuras quedan invisibles.</p>
+<p>Si crecés en un lugar donde no funcionan, las costuras son todo. Los ahorros desaparecen de un día para el otro. Los registros de propiedad se reescriben. Los contratos que firmaste de buena fe se reinterpretan bajo otro gobierno. Lo que mantiene unido al mundo financiero es papeleo, jurisdicción y confianza en instituciones que no siempre están ahí para merecerla.</p>
+<p>Ethereum es el primer intento creíble de poner esa capa de abajo en software. No rieles de pago más rápidos, no un banco digital: maquinaria institucional. Un título de propiedad que no depende de que un registro siga siendo honesto. Un esquema de custodia que no depende de que un banco siga siendo solvente. Un contrato que se ejecuta solo sin que nadie tenga que interpretarlo. Una moneda cuya oferta total cualquiera puede auditar, en tiempo real. Una liquidación entre dos partes sin nadie en el medio que responda por ninguna de las dos.</p>
+<p>Esto no son productos. Son los lugares de una economía que antes llenaban las instituciones, reescritos como programas.</p>
+<p>Por ahora, dos ensayos arman el marco:</p>
+<ol>
+<li><strong>La institución que le falta a internet.</strong> La información escaló. La propiedad no. Por qué existe ese hueco y qué lo está empezando a llenar.</li>
+<li><strong>El nuevo backend financiero del mundo.</strong> Qué cambia para las finanzas globales cuando los registros, los derechos y las obligaciones viven en infraestructura compartida y no en los libros de un solo país.</li>
+</ol>
+<p>La serie sigue en curso. Los próximos episodios se van a meter con clientes de ejecución (execution clients), pruebas de conocimiento cero (zero-knowledge proofs), el diseño de validadores y los rollups nativos, pero todos vuelven a la misma pregunta: ¿qué hace falta para construir maquinaria de coordinación que no dependa de que un solo país siga creyendo en sí mismo mañana?</p>
+
+
+    
+
+    
+
+    <h2>Episodios</h2>
+
+    <ol class="episode-list">
+    
+      <li class="episode-row" property="hasPart" typeof="Article">
+        <span class="episode-num" aria-hidden="true">1</span>
+        
+        <a href="https://federicocarrone.com/es/series/ethereum/the-missing-institution-of-the-internet/">
+          <img src="&#x2F;images&#x2F;photos&#x2F;land-office-line-1893.webp" class="episode-thumb"
+  srcset="https://federicocarrone.com/processed_images/land-office-line-1893.48c47097ae6b6f8c.webp 240w, https://federicocarrone.com/processed_images/land-office-line-1893.39be5134e0881a4b.webp 480w"
+  sizes="(max-width: 600px) 96px, 208px"
+  width="2400" height="1478"
+  alt="La institución que le falta a internet" loading="lazy" decoding="async" />
+        </a>
+        
+        <div class="episode-body">
+          <h3><a href="https://federicocarrone.com/es/series/ethereum/the-missing-institution-of-the-internet/" property="url"><span class="visually-hidden">Episodio 1: </span><span property="name">La institución que le falta a internet</span></a></h3>
+          <p class="episode-meta"><time datetime="2025-12-02" property="datePublished">2 de diciembre de 2025</time> · 9 min de lectura</p>
+          
+          <div property="description">
+          <p>Internet abarató el movimiento de la información, pero dejó la propiedad en manos de plataformas y jurisdicciones. Ethereum es un intento de arreglar esa capa faltante.</p>
+
+          </div>
+          
+        </div>
+      </li>
+    
+      <li class="episode-row" property="hasPart" typeof="Article">
+        <span class="episode-num" aria-hidden="true">2</span>
+        
+        <a href="https://federicocarrone.com/es/series/ethereum/the-new-financial-backend-of-the-world/">
+          <img src="&#x2F;images&#x2F;photos&#x2F;yap-rai-stones.webp" class="episode-thumb"
+  srcset="https://federicocarrone.com/processed_images/yap-rai-stones.c40fc0f76a506d49.webp 240w, https://federicocarrone.com/processed_images/yap-rai-stones.4371b702907aafb1.webp 480w"
+  sizes="(max-width: 600px) 96px, 208px"
+  width="2400" height="1600"
+  alt="El nuevo backend financiero del mundo" loading="lazy" decoding="async" />
+        </a>
+        
+        <div class="episode-body">
+          <h3><a href="https://federicocarrone.com/es/series/ethereum/the-new-financial-backend-of-the-world/" property="url"><span class="visually-hidden">Episodio 2: </span><span property="name">El nuevo backend financiero del mundo</span></a></h3>
+          <p class="episode-meta"><time datetime="2025-12-09" property="datePublished">9 de diciembre de 2025</time> · 6 min de lectura</p>
+          
+          <div property="description">
+          <p>Ethereum está surgiendo como un backend financiero neutral, que baja el costo de los servicios financieros globales al codificar la propiedad y las obligaciones en infraestructura compartida.</p>
+
+          </div>
+          
+        </div>
+      </li>
+    
+    </ol>
+
+    
+    <p class="series-status">Esta serie está en curso. Vienen más episodios.</p>
+    
+
+      </div>
+    </div>
+
+    
+    
+    
+    <nav aria-label="Otras series" class="other-series">
+      <div class="section-head"><h2>Otras series</h2><a href="&#x2F;es/series/">Todas las series</a></div>
+      <ul class="tile-grid">
+        
+          
+          
+          <li property="itemListElement" typeof="CreativeWorkSeries">
+    <a class="tile" href="https://federicocarrone.com/es/series/one-path/" property="url">
+      <img src="&#x2F;images&#x2F;photos&#x2F;perseverance-tracks-2022.webp"
+  srcset="https://federicocarrone.com/processed_images/perseverance-tracks-2022.f786dd2542d5fe16.webp 480w, https://federicocarrone.com/processed_images/perseverance-tracks-2022.2ddd1c82eb118a5e.webp 800w, https://federicocarrone.com/processed_images/perseverance-tracks-2022.ac6246ba66ffab45.webp 1200w"
+  sizes="(max-width: 700px) 100vw, 25vw"
+  width="2400" height="900"
+  alt="" style="object-position:center 55%" loading="lazy" decoding="async" />
+      <span class="tile-title" property="name">Una sola trayectoria</span>
+      <span class="tile-subtitle">Ergodicidad, crecimiento compuesto y supervivencia</span>
+      <span class="tile-meta">4 episodios · en curso</span>
+    </a>
+  </li>
+
+          
+        
+          
+          
+          <li property="itemListElement" typeof="CreativeWorkSeries">
+    <a class="tile" href="https://federicocarrone.com/es/series/concrete/" property="url">
+      <img src="&#x2F;images&#x2F;photos&#x2F;pantheon-oculus.webp"
+  srcset="https://federicocarrone.com/processed_images/pantheon-oculus.518db4567f58bf51.webp 480w, https://federicocarrone.com/processed_images/pantheon-oculus.92ada76714f70ec0.webp 800w, https://federicocarrone.com/processed_images/pantheon-oculus.76dfa39fa6f8fbcd.webp 1200w"
+  sizes="(max-width: 700px) 100vw, 25vw"
+  width="2400" height="1351"
+  alt="" style="object-position:center 40%" loading="lazy" decoding="async" />
+      <span class="tile-title" property="name">Concrete</span>
+      <span class="tile-subtitle">Programación de sistemas con garantías explícitas</span>
+      <span class="tile-meta">8 episodios · en curso</span>
+    </a>
+  </li>
+
+          
+        
+          
+          
+          <li property="itemListElement" typeof="CreativeWorkSeries">
+    <a class="tile" href="https://federicocarrone.com/es/series/theorem-proving/" property="url">
+      <img src="&#x2F;images&#x2F;photos&#x2F;bombe-rebuild-bletchley.webp"
+  srcset="https://federicocarrone.com/processed_images/bombe-rebuild-bletchley.709d7590bb83820d.webp 480w, https://federicocarrone.com/processed_images/bombe-rebuild-bletchley.f91eff46a32b640b.webp 800w, https://federicocarrone.com/processed_images/bombe-rebuild-bletchley.59849c485b975864.webp 1200w"
+  sizes="(max-width: 700px) 100vw, 25vw"
+  width="2560" height="1920"
+  alt="" style="object-position:center" loading="lazy" decoding="async" />
+      <span class="tile-title" property="name">Demostración de teoremas</span>
+      <span class="tile-subtitle">De tipos y programas a pruebas verificadas por máquinas</span>
+      <span class="tile-meta">4 episodios · completa</span>
+    </a>
+  </li>
+
+          
+        
+          
+          
+        
+          
+          
+          <li property="itemListElement" typeof="CreativeWorkSeries">
+    <a class="tile" href="https://federicocarrone.com/es/series/leptokurtic/" property="url">
+      <img src="&#x2F;images&#x2F;photos&#x2F;galton-board-matemateca.webp"
+  srcset="https://federicocarrone.com/processed_images/galton-board-matemateca.30a3cc85916570c4.webp 480w, https://federicocarrone.com/processed_images/galton-board-matemateca.2b5f20453ed24f44.webp 800w, https://federicocarrone.com/processed_images/galton-board-matemateca.96f102121bd45c52.webp 1200w"
+  sizes="(max-width: 700px) 100vw, 25vw"
+  width="2400" height="1996"
+  alt="" style="object-position:center" loading="lazy" decoding="async" />
+      <span class="tile-title" property="name">Leptocúrtico</span>
+      <span class="tile-subtitle">Colas pesadas, convexidad y riesgo financiero</span>
+      <span class="tile-meta">4 episodios · en curso</span>
+    </a>
+  </li>
+
+          
+        
+          
+          
+          <li property="itemListElement" typeof="CreativeWorkSeries">
+    <a class="tile" href="https://federicocarrone.com/es/series/les-circuits-longs/" property="url">
+      <img src="&#x2F;images&#x2F;photos&#x2F;cologne-cathedral-crane-1858.webp"
+  srcset="https://federicocarrone.com/processed_images/cologne-cathedral-crane-1858.a74646f6eb86b6c7.webp 480w, https://federicocarrone.com/processed_images/cologne-cathedral-crane-1858.1baf0ec9a93f1414.webp 800w, https://federicocarrone.com/processed_images/cologne-cathedral-crane-1858.2040da9101c205a4.webp 1200w"
+  sizes="(max-width: 700px) 100vw, 25vw"
+  width="2400" height="1362"
+  alt="" style="object-position:center" loading="lazy" decoding="async" />
+      <span class="tile-title" property="name">Les Circuits Longs</span>
+      <span class="tile-subtitle">Cultura, instituciones y tiempo</span>
+      <span class="tile-meta">5 episodios · en curso</span>
+    </a>
+  </li>
+
+          
+        
+          
+          
+          <li property="itemListElement" typeof="CreativeWorkSeries">
+    <a class="tile" href="https://federicocarrone.com/es/series/edge-of-chaos/" property="url">
+      <img src="&#x2F;images&#x2F;photos&#x2F;kilauea-lava-fountain-1983.webp"
+  srcset="https://federicocarrone.com/processed_images/kilauea-lava-fountain-1983.374749c3d2434496.webp 480w, https://federicocarrone.com/processed_images/kilauea-lava-fountain-1983.511a0deb863cd56e.webp 800w, https://federicocarrone.com/processed_images/kilauea-lava-fountain-1983.60ad5bc2ae87fb0c.webp 1200w"
+  sizes="(max-width: 700px) 100vw, 25vw"
+  width="2400" height="1600"
+  alt="" style="object-position:center" loading="lazy" decoding="async" />
+      <span class="tile-title" property="name">Al borde del caos</span>
+      <span class="tile-subtitle">Retroalimentación, crisis de mercado y límites de la predicción</span>
+      <span class="tile-meta">8 episodios · en curso</span>
+    </a>
+  </li>
+
+          
+        
+          
+          
+          <li property="itemListElement" typeof="CreativeWorkSeries">
+    <a class="tile" href="https://federicocarrone.com/es/series/fixed-point-ladder/" property="url">
+      <img src="&#x2F;images&#x2F;photos&#x2F;romanesco-broccoli.webp"
+  srcset="https://federicocarrone.com/processed_images/romanesco-broccoli.f3439a008e60b450.webp 480w, https://federicocarrone.com/processed_images/romanesco-broccoli.7205684ce4a8a538.webp 800w, https://federicocarrone.com/processed_images/romanesco-broccoli.fea1dab88e6858e5.webp 1200w"
+  sizes="(max-width: 700px) 100vw, 25vw"
+  width="2400" height="1920"
+  alt="" style="object-position:center" loading="lazy" decoding="async" />
+      <span class="tile-title" property="name">Cuando las reglas se repiten: la escalera del punto fijo</span>
+      <span class="tile-subtitle">Reglas repetidas, de la estabilidad al caos y la autorreferencia</span>
+      <span class="tile-meta">7 episodios · completa</span>
+    </a>
+  </li>
+
+          
+        
+      </ul>
+    </nav>
+    
+  </section>
+
+</main>
+
+<footer class="full-width content-grid">
+  <div class="footer">
+    <div class="footer-brand">
+      <a class="site-brand" href="&#x2F;es/">Federico Carrone</a>
+      <p>Buenos Aires. Escribo sobre lo que se compone con el tiempo.</p>
+      <p class="footer-llm">Escrito con un LLM, sobre todo Claude. Las ideas y los errores son míos. <a href="/es/about/#how-i-write">Cómo funciona</a>.</p>
+    </div>
+    <div>
+      <h2>Contacto</h2>
+
+      <ul>
+        <li><a href="mailto:mail@fcarrone.com" title="Email">mail@fcarrone.com</a></li>
+        <li><a href="https://x.com/federicocarrone" title="Saludame en X" rel="me">X</a></li>
+        <li><a href="https://github.com/unbalancedparentheses" title="Saludame en GitHub">GitHub</a></li>
+        <li><a href="https://www.linkedin.com/in/federicocarrone/" title="Conectemos en LinkedIn" rel="me">LinkedIn</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>Empresas</h2>
+
+      <ul>
+        <li><a href="https://ergodicgroup.com">ergodicgroup.com</a></li>
+        <li><a href="https://lambdaclass.com/">lambdaclass.com</a></li>
+      </ul>
+    </div>
+
+    <div>
+      <h2>Explorar</h2>
+
+      <ul>
+        <li><a href="&#x2F;es/keywords/">Temas</a></li>
+        <li><a href="https://federicocarrone.com/es/rss.xml">RSS</a></li>
+        <li><a href="https://federicocarrone.com/es/atom.xml">Atom</a></li>
+      </ul>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

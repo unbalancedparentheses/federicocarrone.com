@@ -1,0 +1,497 @@
+<!doctype html>
+<html lang="en">
+<head><meta http-equiv="content-type" content="text/html; charset=utf-8" />
+
+  <meta
+  http-equiv="content-security-policy"
+  content="default-src 'self'; img-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self' https://cloud.umami.is; child-src 'self' https://www.youtube-nocookie.com; connect-src 'self' https://api-gateway.umami.dev; form-action 'self' https://buttondown.com"
+  >
+
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="color-scheme" content="dark light" />
+  <meta name="theme-color" content="#0a0a0b" />
+
+  <title>Leptokurtic: Fat tails, convexity, and financial risk</title>
+
+  <link rel="preload" href="/fonts/gloock-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/fonts/pagella-regular-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="https://federicocarrone.com/style/min/main.css?h=0b1fb4744e9375336f1a" />
+  
+  <link rel="stylesheet" href="https://federicocarrone.com/giallo.css" />
+
+  <link rel="icon" type="image/svg+xml" href="https://federicocarrone.com/favicon.svg" />
+  <link rel="icon" type="image/png" sizes="48x48" href="https://federicocarrone.com/favicon-48.png" />
+  <link rel="icon" type="image/x-icon" href="https://federicocarrone.com/favicon.ico" />
+  <link rel="apple-touch-icon" sizes="180x180" href="https://federicocarrone.com/apple-touch-icon.png" />
+  <link rel="alternate" type="application/rss+xml" title="RSS Feed" href="https://federicocarrone.com/rss.xml" />
+  <link rel="alternate" type="application/atom+xml" title="Atom Feed" href="https://federicocarrone.com/atom.xml" />
+  <link rel="alternate" type="text/plain" title="LLM Context" href="https://federicocarrone.com/llms.txt" />
+  <link rel="alternate" type="text/plain" title="LLM Full Context" href="https://federicocarrone.com/llms-full.txt" />
+
+  <link rel="preconnect" href="https://cloud.umami.is" crossorigin />
+  <link rel="dns-prefetch" href="https://cloud.umami.is" />
+  <link rel="preconnect" href="https://api-gateway.umami.dev" crossorigin />
+  <link rel="dns-prefetch" href="https://api-gateway.umami.dev" />
+
+  <meta name="author" content="Federico Carrone" />
+  <meta name="robots" content="index, follow" />
+  <meta name="description" content="Fat tails in financial returns: twenty centuries of data, a crash-detection toolkit, a tail hedging backtest on real options, and the geometry behind it." />
+  <meta property="og:title" content="Leptokurtic" />
+  <meta property="og:description" content="Fat tails in financial returns: twenty centuries of data, a crash-detection toolkit, a tail hedging backtest on real options, and the geometry behind it." />
+  <meta property="og:site_name" content="Federico Carrone" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="article:author" content="https://federicocarrone.com/about/" /><meta property="og:type" content="website" />
+  <meta property="og:url" content="https://federicocarrone.com/series/leptokurtic/" />
+  <meta property="og:image" content="https://federicocarrone.com/processed_images/galton-board-matemateca.944a9712d35c85d4.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Two wooden-framed Galton boards against a black background: on the left the metal beads rest in the reservoir, on the right they have fallen through rows of pins into narrow columns that rise to a bell-shaped peak in the middle" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Leptokurtic" />
+  <meta name="twitter:description" content="Fat tails in financial returns: twenty centuries of data, a crash-detection toolkit, a tail hedging backtest on real options, and the geometry behind it." />
+  <meta name="twitter:image" content="https://federicocarrone.com/processed_images/galton-board-matemateca.944a9712d35c85d4.jpg" />
+  <meta name="twitter:site" content="@federicocarrone" />
+  <meta name="twitter:creator" content="@federicocarrone" />
+  <link rel="alternate" hreflang="en" href="https://federicocarrone.com/series/leptokurtic/" />
+  <link rel="alternate" hreflang="x-default" href="https://federicocarrone.com/series/leptokurtic/" />
+  <link rel="alternate" hreflang="es" href="https://federicocarrone.com/es/series/leptokurtic/" />
+  <link rel="canonical" href="https://federicocarrone.com/series/leptokurtic/" />
+
+  <script defer src="https://cloud.umami.is/script.js" data-website-id="062ee306-b2e8-479b-80fd-1afeefa0bb29"></script>
+  <script defer src="https://federicocarrone.com/js/code-copy.js?h=92f422011ed543a4a331"></script>
+  <script defer src="https://federicocarrone.com/js/reading-progress.js?h=8ec4e2a70c0de7366ab0"></script>
+  <script defer src="https://federicocarrone.com/js/ui.js?h=b32485c832f619c91c18"></script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "@id": "https://federicocarrone.com/#website",
+    "url": "https://federicocarrone.com/",
+    "name": "Federico Carrone",
+    "alternateName": "federicocarrone.com",
+    "publisher": {
+      "@type": "Person",
+      "@id": "https://federicocarrone.com/about/#person",
+      "name": "Federico Carrone",
+      "url": "https://federicocarrone.com/about/"
+    },
+    "inLanguage": "en",
+    "potentialAction": {
+      "@type": "SearchAction",
+      "target": {
+        "@type": "EntryPoint",
+        "urlTemplate": "https://federicocarrone.com/search/?q={search_term_string}"
+      },
+      "query-input": "required name=search_term_string"
+    }
+  }
+  </script>
+
+  
+  
+</head>
+<body class="content-grid has-hero">
+
+<a class="skip-link" href="#main">Skip to content</a>
+<div id="reading-progress" class="full-width" aria-hidden="true"></div><header class="site-header full-width">
+  <a class="site-brand" href="/">Federico Carrone</a>
+  <nav id="menu" aria-label="Main navigation">
+    <button id="menu-toggle" class="menu-toggle" aria-label="Toggle menu" aria-expanded="false">&#9776;</button>
+    <ul>
+      <li><a href="/about/">About</a></li>
+      <li><a href="/articles/">Articles</a></li>
+      <li><a href="/series/" aria-current="page">Series</a></li>
+      <li><a href="/talks/">Talks</a></li>
+      <li><a href="/library/">Library</a></li>
+      <li><a href="/explore/">Explore</a></li>
+      <li><a href="/licenciatura-sistemas-complejos/">Complex Systems</a></li>
+      <li><a href="/search/">Search</a></li>
+      <li class="lang-switch" aria-label="Language">
+        <span class="lang-current" aria-current="true" title="English">EN</span><a href="https://federicocarrone.com/es/series/leptokurtic/" hreflang="es" lang="es" title="Leer en español">ES</a>
+      </li>
+    </ul>
+  </nav>
+</header>
+
+<main id="main" class="full-width content-grid" vocab="https://schema.org">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "CreativeWorkSeries",
+    "@id": "https://federicocarrone.com/series/leptokurtic/#series",
+    "url": "https://federicocarrone.com/series/leptokurtic/",
+    "name": "Leptokurtic",
+    "description": "Financial returns have fat tails. Crashes that Gaussian models call impossible happen regularly. This series assembles twenty centuries of financial data, builds a crash-detection toolkit from 17 methods, tests tail hedging with real options data, and then explains the geometric logic tying the whole picture together.",
+    "inLanguage": "en",
+    "isPartOf": {
+      "@id": "https://federicocarrone.com/#website"
+    },
+    "author": {
+      "@id": "https://federicocarrone.com/about/#person"
+    },
+    "creator": {
+      "@id": "https://federicocarrone.com/about/#person"
+    },
+    "publisher": {
+      "@id": "https://federicocarrone.com/about/#person"
+    },
+    "hasPart": [
+      {
+        "@type": "BlogPosting",
+        "url": "https://federicocarrone.com/series/leptokurtic/at-the-core-of-finance-lies-geometry-in-the-end-its-all-jensens-inequality/",
+        "headline": "Finance Is Geometry, and It All Comes Back to Jensen’s Inequality",
+        "datePublished": "2026-03-01",
+        "description": "Logarithms, Kelly, ergodicity, and tail risk meet at the same geometry: wealth compounds multiplicatively, the logarithm is concave, and Jensen's inequality measures the cost of variability."
+      },
+      {
+        "@type": "BlogPosting",
+        "url": "https://federicocarrone.com/series/leptokurtic/the-tail-hedge-debate-spitznagel-is-right/",
+        "headline": "The Tail Hedge Debate: Spitznagel Is Right, AQR Is Answering the Wrong Question",
+        "datePublished": "2026-02-26",
+        "description": "We tested Spitznagel's tail hedging strategy and AQR's critique with 17 years of real SPY options data. In the allocation-reducing framing AQR uses, selling SPY to fund puts, deep OTM puts lose at every budget. In the externally funded overlay Spitznagel actually proposes (100% SPY + put budget on top), the strategy shows a positive raw gap versus plain SPY only when the OTM band is set by strike (not delta), held for longer than the article first published, and tested across rolling windows that include a crash. The edge is regime-conditional: it pays in 6 of 13 rolling 5-year windows (every window that contains a ≥25% SPY drawdown) and drags by 2-3pp/yr in windows that don't."
+      },
+      {
+        "@type": "BlogPosting",
+        "url": "https://federicocarrone.com/series/leptokurtic/detecting-crashes-with-fat-tail-statistics/",
+        "headline": "Detecting Crashes with Fat-Tail Statistics",
+        "datePublished": "2026-02-19",
+        "description": "We built fatcrash, a Rust+Python toolkit with 15 crash detection methods: LPPLS, DFA, EVT, Hill, Kappa, Hurst, GSADF, momentum/reversal, price velocity, and more. Tested on 96 drawdowns across BTC, SPY, Gold, 23 forex pairs, and equity crises with honest precision/recall/F1 metrics. Plus: which methods transfer to revenue and profit data."
+      },
+      {
+        "@type": "BlogPosting",
+        "url": "https://federicocarrone.com/series/leptokurtic/twenty-centuries-of-financial-data/",
+        "headline": "Twenty Centuries of Financial Data: What 240 Countries and 2,000 Years Reveal",
+        "datePublished": "2026-02-12",
+        "description": "We assembled forex-centuries, an open dataset of exchange rates, gold, silver, interest rates, commodity prices, GDP, sovereign debt, and more, across 27 sources spanning 1 CE to 2026 and covering 240 countries. Fat tails are universal. Pegged currencies are the most dangerous. Every currency loses against gold."
+      }
+    ]
+  }
+  </script><section typeof="CreativeWorkSeries" class="full-width content-grid">
+    <header class="page-hero full-width is-uncropped">
+    <img src="&#x2F;images&#x2F;photos&#x2F;galton-board-matemateca.webp"
+  srcset="https://federicocarrone.com/processed_images/galton-board-matemateca.30a3cc85916570c4.webp 480w, https://federicocarrone.com/processed_images/galton-board-matemateca.2b5f20453ed24f44.webp 800w, https://federicocarrone.com/processed_images/galton-board-matemateca.96f102121bd45c52.webp 1200w, https://federicocarrone.com/processed_images/galton-board-matemateca.f4bc11634134626e.webp 1600w"
+  sizes="(max-width: 700px) min(100vw, 72.1vh), min(44vw, 36rem, 86.6vh)"
+  width="2400" height="1996"
+  alt="Two wooden-framed Galton boards against a black background: on the left the metal beads rest in the reservoir, on the right they have fallen through rows of pins into narrow columns that rise to a bell-shaped peak in the middle" fetchpriority="high" />
+    <div class="page-hero-body">
+      <a class="eyebrow" href="/series/">Series</a>
+      <h1 property="name">Leptokurtic</h1><p class="series-subtitle">Fat tails, convexity, and financial risk</p>
+      <p class="page-hero-dek">Financial returns have fat tails. Crashes that Gaussian models call impossible happen regularly. This series assembles twenty centuries of financial data, builds a crash-detection toolkit from 17 methods, tests tail hedging with real options data, and then explains the geometric logic tying the whole picture together.</p>
+    </div>
+  </header>
+  <p class="hero-caption full-width">
+    <span class="eyebrow">On the image</span>
+    <span class="hero-caption-note">Each bead bounces left or right at every pin, each bounce independent of the last, and the sum of those small coin flips piles up into a bell curve. That independence is the assumption finance borrowed and the one markets break: when shocks cluster and feed on each other, the tails grow far fatter than the board allows.</span>
+    <span>Two Galton boards, before and after a run, in the Matemateca collection of the Institute of Mathematics and Statistics, University of São Paulo, 2017. Exhibit by Estes Objethos Atelier. Photo: Rodrigo Tetsuo Argenton, CC BY-SA 4.0, via Wikimedia Commons.</span>
+  </p>
+
+
+    <div class="reading paper series-reading full-width">
+      <div class="prose">
+    <div class="series-summary series-shape">
+      <span class="series-dots" aria-hidden="true"><span class="series-dot"></span><span class="series-dot"></span><span class="series-dot"></span><span class="series-dot"></span><span class="series-dot series-dot--open"></span></span>
+      <span>4 episodes</span>
+      <span>·</span>
+      <span>163 min in total</span>
+      <span>·</span>
+      <span class="label">In progress</span>
+    </div>
+
+    <p>Black Monday should not have happened. Under the Gaussian model finance was built on, a twenty-something-sigma day is closer to never than to once-per-universe. It happened anyway. So did 2008, the 2010 flash crash, March 2020, and a long catalogue of others the textbook curve insists do not exist.</p>
+<p>The textbook is wrong. Returns are leptokurtic (fat-tailed), and the rare events the normal distribution wants to round to zero are where most long-run wealth is actually made or destroyed. The series builds the empirical case first, then closes with the geometry that ties it together.</p>
+<ol>
+<li><strong>Twenty centuries of data.</strong> Forex, gold, silver, debt, and GDP from 240 countries, assembled back to 1 CE. Fat tails are universal. Pegged currencies are the worst place to be. Every currency eventually loses to gold.</li>
+<li><strong>Detecting crashes.</strong> A Rust and Python toolkit running fifteen methods (LPPLS, DFA, Hill, GSADF, momentum, others) against 96 historical drawdowns, scored with honest precision and recall. The methods that survive transfer to revenue and profit data, which is where this turns practical.</li>
+<li><strong>The tail-hedge debate.</strong> Spitznagel and AQR are arguing past each other. With seventeen years of real SPY options data, deep out-of-the-money puts beat the index. An externally funded overlay wins by the widest margin. Macro signals are useless for timing.</li>
+<li><strong>Jensen’s inequality.</strong> Logarithms, Kelly, ergodicity, and tail risk are all the same piece of geometry. Wealth compounds multiplicatively. The log is concave. Variability has a cost you can write down.</li>
+</ol>
+<p>Mandelbrot, Taleb, Spitznagel, and Bouchaud are circling the same observation from different sides. The point of the series is to put receipts under it: fat tails are not a footnote on finance, they are most of what finance actually is.</p>
+
+
+    
+
+    
+
+    <h2>Episodes</h2>
+
+    <ol class="episode-list">
+    
+      <li class="episode-row" property="hasPart" typeof="Article">
+        <span class="episode-num" aria-hidden="true">1</span>
+        
+        <a href="https://federicocarrone.com/series/leptokurtic/twenty-centuries-of-financial-data/">
+          <img src="&#x2F;images&#x2F;photos&#x2F;silver-coin-hoard.webp" class="episode-thumb"
+  srcset="https://federicocarrone.com/processed_images/silver-coin-hoard.221fc9fdd9dba879.webp 240w, https://federicocarrone.com/processed_images/silver-coin-hoard.5b8ab4138296e67a.webp 480w"
+  sizes="(max-width: 600px) 96px, 208px"
+  width="2400" height="1800"
+  alt="Twenty Centuries of Financial Data: What 240 Countries and 2,000 Years Reveal" loading="lazy" decoding="async" />
+        </a>
+        
+        <div class="episode-body">
+          <h3><a href="https://federicocarrone.com/series/leptokurtic/twenty-centuries-of-financial-data/" property="url"><span class="visually-hidden">Episode 1: </span><span property="name">Twenty Centuries of Financial Data: What 240 Countries and 2,000 Years Reveal</span></a></h3>
+          <p class="episode-meta"><time datetime="2026-02-12" property="datePublished">February 12, 2026</time> · 24 min read</p>
+          
+          <div property="description">
+          <p>We assembled forex-centuries, an open dataset of exchange rates, gold, silver, interest rates, commodity prices, GDP, sovereign debt, and more, across 27 sources spanning 1 CE to 2026 and covering 240 countries. Fat tails are universal. Pegged currencies are the most dangerous. Every currency loses against gold.</p>
+
+          </div>
+          
+        </div>
+      </li>
+    
+      <li class="episode-row" property="hasPart" typeof="Article">
+        <span class="episode-num" aria-hidden="true">2</span>
+        
+        <a href="https://federicocarrone.com/series/leptokurtic/detecting-crashes-with-fat-tail-statistics/">
+          <img src="&#x2F;images&#x2F;photos&#x2F;photoelastic-stress-fringes.webp" class="episode-thumb"
+  srcset="https://federicocarrone.com/processed_images/photoelastic-stress-fringes.e9de17cbf8c8268a.webp 240w, https://federicocarrone.com/processed_images/photoelastic-stress-fringes.d332940616d10341.webp 480w"
+  sizes="(max-width: 600px) 96px, 208px"
+  width="2400" height="1437"
+  alt="Detecting Crashes with Fat-Tail Statistics" loading="lazy" decoding="async" />
+        </a>
+        
+        <div class="episode-body">
+          <h3><a href="https://federicocarrone.com/series/leptokurtic/detecting-crashes-with-fat-tail-statistics/" property="url"><span class="visually-hidden">Episode 2: </span><span property="name">Detecting Crashes with Fat-Tail Statistics</span></a></h3>
+          <p class="episode-meta"><time datetime="2026-02-19" property="datePublished">February 19, 2026</time> · 39 min read</p>
+          
+          <div property="description">
+          <p>We built fatcrash, a Rust+Python toolkit with 15 crash detection methods: LPPLS, DFA, EVT, Hill, Kappa, Hurst, GSADF, momentum/reversal, price velocity, and more. Tested on 96 drawdowns across BTC, SPY, Gold, 23 forex pairs, and equity crises with honest precision/recall/F1 metrics. Plus: which methods transfer to revenue and profit data.</p>
+
+          </div>
+          
+        </div>
+      </li>
+    
+      <li class="episode-row" property="hasPart" typeof="Article">
+        <span class="episode-num" aria-hidden="true">3</span>
+        
+        <a href="https://federicocarrone.com/series/leptokurtic/the-tail-hedge-debate-spitznagel-is-right/">
+          <img src="&#x2F;images&#x2F;photos&#x2F;galveston-seawall-1905.webp" class="episode-thumb"
+  srcset="https://federicocarrone.com/processed_images/galveston-seawall-1905.46556c4eeefaaa25.webp 240w, https://federicocarrone.com/processed_images/galveston-seawall-1905.5eaf33f7253fc449.webp 480w"
+  sizes="(max-width: 600px) 96px, 208px"
+  width="2400" height="1921"
+  alt="The Tail Hedge Debate: Spitznagel Is Right, AQR Is Answering the Wrong Question" loading="lazy" decoding="async" />
+        </a>
+        
+        <div class="episode-body">
+          <h3><a href="https://federicocarrone.com/series/leptokurtic/the-tail-hedge-debate-spitznagel-is-right/" property="url"><span class="visually-hidden">Episode 3: </span><span property="name">The Tail Hedge Debate: Spitznagel Is Right, AQR Is Answering the Wrong Question</span></a></h3>
+          <p class="episode-meta"><time datetime="2026-02-26" property="datePublished">February 26, 2026</time> · 63 min read</p>
+          
+          <div property="description">
+          <p>We tested Spitznagel’s tail hedging strategy and AQR’s critique with 17 years of real SPY options data. In the allocation-reducing framing AQR uses, selling SPY to fund puts, deep OTM puts lose at every budget. In the externally funded overlay Spitznagel actually proposes (100% SPY + put budget on top), the strategy shows a positive raw gap versus plain SPY only when the OTM band is set by strike (not delta), held for longer than the article first published, and tested across rolling windows that include a crash. The edge is regime-conditional: it pays in 6 of 13 rolling 5-year windows (every window that contains a ≥25% SPY drawdown) and drags by 2-3pp/yr in windows that don’t.</p>
+
+          </div>
+          
+        </div>
+      </li>
+    
+      <li class="episode-row" property="hasPart" typeof="Article">
+        <span class="episode-num" aria-hidden="true">4</span>
+        
+        <a href="https://federicocarrone.com/series/leptokurtic/at-the-core-of-finance-lies-geometry-in-the-end-its-all-jensens-inequality/">
+          <img src="&#x2F;images&#x2F;photos&#x2F;nautilus-cutaway.webp" class="episode-thumb"
+  srcset="https://federicocarrone.com/processed_images/nautilus-cutaway.b8669461bb57c317.webp 240w, https://federicocarrone.com/processed_images/nautilus-cutaway.8b4abb15a914861d.webp 480w"
+  sizes="(max-width: 600px) 96px, 208px"
+  width="2240" height="1693"
+  alt="Finance Is Geometry, and It All Comes Back to Jensen’s Inequality" loading="lazy" decoding="async" />
+        </a>
+        
+        <div class="episode-body">
+          <h3><a href="https://federicocarrone.com/series/leptokurtic/at-the-core-of-finance-lies-geometry-in-the-end-its-all-jensens-inequality/" property="url"><span class="visually-hidden">Episode 4: </span><span property="name">Finance Is Geometry, and It All Comes Back to Jensen’s Inequality</span></a></h3>
+          <p class="episode-meta"><time datetime="2026-03-01" property="datePublished">March 1, 2026</time> · 37 min read</p>
+          
+          <div property="description">
+          <p>Logarithms, Kelly, ergodicity, and tail risk meet at the same geometry: wealth compounds multiplicatively, the logarithm is concave, and Jensen’s inequality measures the cost of variability.</p>
+
+          </div>
+          
+        </div>
+      </li>
+    
+    </ol>
+
+    
+    <p class="series-status">This series is in progress. More episodes are coming.</p>
+    
+
+      </div>
+    </div>
+
+    
+    
+    
+    <nav aria-label="Other series" class="other-series">
+      <div class="section-head"><h2>Other series</h2><a href="/series/">All series</a></div>
+      <ul class="tile-grid">
+        
+          
+          
+          <li property="itemListElement" typeof="CreativeWorkSeries">
+    <a class="tile" href="https://federicocarrone.com/series/concrete/" property="url">
+      <img src="&#x2F;images&#x2F;photos&#x2F;pantheon-oculus.webp"
+  srcset="https://federicocarrone.com/processed_images/pantheon-oculus.518db4567f58bf51.webp 480w, https://federicocarrone.com/processed_images/pantheon-oculus.92ada76714f70ec0.webp 800w, https://federicocarrone.com/processed_images/pantheon-oculus.76dfa39fa6f8fbcd.webp 1200w"
+  sizes="(max-width: 700px) 100vw, 25vw"
+  width="2400" height="1351"
+  alt="" style="object-position:center 40%" loading="lazy" decoding="async" />
+      <span class="tile-title" property="name">Concrete</span>
+      <span class="tile-subtitle">Systems programming with explicit guarantees</span>
+      <span class="tile-meta">8 episodes · in progress</span>
+    </a>
+  </li>
+
+          
+        
+          
+          
+          <li property="itemListElement" typeof="CreativeWorkSeries">
+    <a class="tile" href="https://federicocarrone.com/series/theorem-proving/" property="url">
+      <img src="&#x2F;images&#x2F;photos&#x2F;bombe-rebuild-bletchley.webp"
+  srcset="https://federicocarrone.com/processed_images/bombe-rebuild-bletchley.709d7590bb83820d.webp 480w, https://federicocarrone.com/processed_images/bombe-rebuild-bletchley.f91eff46a32b640b.webp 800w, https://federicocarrone.com/processed_images/bombe-rebuild-bletchley.59849c485b975864.webp 1200w"
+  sizes="(max-width: 700px) 100vw, 25vw"
+  width="2560" height="1920"
+  alt="" style="object-position:center" loading="lazy" decoding="async" />
+      <span class="tile-title" property="name">Theorem Proving</span>
+      <span class="tile-subtitle">From types and programs to machine-checked proofs</span>
+      <span class="tile-meta">4 episodes · complete</span>
+    </a>
+  </li>
+
+          
+        
+          
+          
+          <li property="itemListElement" typeof="CreativeWorkSeries">
+    <a class="tile" href="https://federicocarrone.com/series/one-path/" property="url">
+      <img src="&#x2F;images&#x2F;photos&#x2F;perseverance-tracks-2022.webp"
+  srcset="https://federicocarrone.com/processed_images/perseverance-tracks-2022.f786dd2542d5fe16.webp 480w, https://federicocarrone.com/processed_images/perseverance-tracks-2022.2ddd1c82eb118a5e.webp 800w, https://federicocarrone.com/processed_images/perseverance-tracks-2022.ac6246ba66ffab45.webp 1200w"
+  sizes="(max-width: 700px) 100vw, 25vw"
+  width="2400" height="900"
+  alt="" style="object-position:center 55%" loading="lazy" decoding="async" />
+      <span class="tile-title" property="name">One Path</span>
+      <span class="tile-subtitle">Ergodicity, compounding, and survival</span>
+      <span class="tile-meta">4 episodes · in progress</span>
+    </a>
+  </li>
+
+          
+        
+          
+          
+          <li property="itemListElement" typeof="CreativeWorkSeries">
+    <a class="tile" href="https://federicocarrone.com/series/ethereum/" property="url">
+      <img src="&#x2F;images&#x2F;photos&#x2F;apollo-11-launch.webp"
+  srcset="https://federicocarrone.com/processed_images/apollo-11-launch.ca880d3007dd83e8.webp 480w, https://federicocarrone.com/processed_images/apollo-11-launch.77f7e012e0ae5a46.webp 800w, https://federicocarrone.com/processed_images/apollo-11-launch.92d6a6a8609a7ac3.webp 1200w"
+  sizes="(max-width: 700px) 100vw, 25vw"
+  width="2400" height="3000"
+  alt="" style="object-position:center" loading="lazy" decoding="async" />
+      <span class="tile-title" property="name">Ethereum</span>
+      <span class="tile-subtitle">Institutions and ownership on the internet</span>
+      <span class="tile-meta">2 episodes · in progress</span>
+    </a>
+  </li>
+
+          
+        
+          
+          
+        
+          
+          
+          <li property="itemListElement" typeof="CreativeWorkSeries">
+    <a class="tile" href="https://federicocarrone.com/series/les-circuits-longs/" property="url">
+      <img src="&#x2F;images&#x2F;photos&#x2F;cologne-cathedral-crane-1858.webp"
+  srcset="https://federicocarrone.com/processed_images/cologne-cathedral-crane-1858.a74646f6eb86b6c7.webp 480w, https://federicocarrone.com/processed_images/cologne-cathedral-crane-1858.1baf0ec9a93f1414.webp 800w, https://federicocarrone.com/processed_images/cologne-cathedral-crane-1858.2040da9101c205a4.webp 1200w"
+  sizes="(max-width: 700px) 100vw, 25vw"
+  width="2400" height="1362"
+  alt="" style="object-position:center" loading="lazy" decoding="async" />
+      <span class="tile-title" property="name">Les Circuits Longs</span>
+      <span class="tile-subtitle">Culture, institutions, and time</span>
+      <span class="tile-meta">5 episodes · in progress</span>
+    </a>
+  </li>
+
+          
+        
+          
+          
+          <li property="itemListElement" typeof="CreativeWorkSeries">
+    <a class="tile" href="https://federicocarrone.com/series/edge-of-chaos/" property="url">
+      <img src="&#x2F;images&#x2F;photos&#x2F;kilauea-lava-fountain-1983.webp"
+  srcset="https://federicocarrone.com/processed_images/kilauea-lava-fountain-1983.374749c3d2434496.webp 480w, https://federicocarrone.com/processed_images/kilauea-lava-fountain-1983.511a0deb863cd56e.webp 800w, https://federicocarrone.com/processed_images/kilauea-lava-fountain-1983.60ad5bc2ae87fb0c.webp 1200w"
+  sizes="(max-width: 700px) 100vw, 25vw"
+  width="2400" height="1600"
+  alt="" style="object-position:center" loading="lazy" decoding="async" />
+      <span class="tile-title" property="name">The Edge of Chaos</span>
+      <span class="tile-subtitle">Feedback, market crashes, and the limits of prediction</span>
+      <span class="tile-meta">8 episodes · in progress</span>
+    </a>
+  </li>
+
+          
+        
+          
+          
+          <li property="itemListElement" typeof="CreativeWorkSeries">
+    <a class="tile" href="https://federicocarrone.com/series/fixed-point-ladder/" property="url">
+      <img src="&#x2F;images&#x2F;photos&#x2F;romanesco-broccoli.webp"
+  srcset="https://federicocarrone.com/processed_images/romanesco-broccoli.f3439a008e60b450.webp 480w, https://federicocarrone.com/processed_images/romanesco-broccoli.7205684ce4a8a538.webp 800w, https://federicocarrone.com/processed_images/romanesco-broccoli.fea1dab88e6858e5.webp 1200w"
+  sizes="(max-width: 700px) 100vw, 25vw"
+  width="2400" height="1920"
+  alt="" style="object-position:center" loading="lazy" decoding="async" />
+      <span class="tile-title" property="name">When Rules Repeat: The Fixed Point Ladder</span>
+      <span class="tile-subtitle">Repeated rules, from stability to chaos and self-reference</span>
+      <span class="tile-meta">7 episodes · complete</span>
+    </a>
+  </li>
+
+          
+        
+      </ul>
+    </nav>
+    
+  </section>
+
+</main>
+
+<footer class="full-width content-grid">
+  <div class="footer">
+    <div class="footer-brand">
+      <a class="site-brand" href="/">Federico Carrone</a>
+      <p>Buenos Aires. Writing on what compounds over time.</p>
+      <p class="footer-llm">Written with an LLM, mostly Claude. The ideas and the mistakes are mine. <a href="/about/#how-i-write">How that works</a>.</p>
+    </div>
+    <div>
+      <h2>Contact me</h2>
+
+      <ul>
+        <li><a href="mailto:mail@fcarrone.com" title="Email">mail@fcarrone.com</a></li>
+        <li><a href="https://x.com/federicocarrone" title="Say hi on X" rel="me">X</a></li>
+        <li><a href="https://github.com/unbalancedparentheses" title="Say hi on GitHub">GitHub</a></li>
+        <li><a href="https://www.linkedin.com/in/federicocarrone/" title="Connect on LinkedIn" rel="me">LinkedIn</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>Companies</h2>
+
+      <ul>
+        <li><a href="https://ergodicgroup.com">ergodicgroup.com</a></li>
+        <li><a href="https://lambdaclass.com/">lambdaclass.com</a></li>
+      </ul>
+    </div>
+
+    <div>
+      <h2>Browse</h2>
+
+      <ul>
+        <li><a href="/keywords/">Topics</a></li>
+        <li><a href="https://federicocarrone.com/rss.xml">RSS</a></li>
+        <li><a href="https://federicocarrone.com/atom.xml">Atom</a></li>
+      </ul>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

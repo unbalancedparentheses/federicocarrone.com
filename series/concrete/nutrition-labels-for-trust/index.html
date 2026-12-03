@@ -1,0 +1,573 @@
+<!doctype html>
+<html lang="en">
+<head><meta http-equiv="content-type" content="text/html; charset=utf-8" />
+
+  <meta
+  http-equiv="content-security-policy"
+  content="default-src 'self'; img-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self' https://cloud.umami.is; child-src 'self' https://www.youtube-nocookie.com; connect-src 'self' https://api-gateway.umami.dev; form-action 'self' https://buttondown.com"
+  >
+
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="color-scheme" content="dark light" />
+  <meta name="theme-color" content="#0a0a0b" />
+
+  <title>Nutrition Labels for Trust | Federico Carrone</title>
+
+  <link rel="preload" href="/fonts/gloock-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/fonts/pagella-regular-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="https://federicocarrone.com/style/min/main.css?h=0b1fb4744e9375336f1a" />
+  
+  <link rel="stylesheet" href="https://federicocarrone.com/giallo.css" />
+
+  <link rel="icon" type="image/svg+xml" href="https://federicocarrone.com/favicon.svg" />
+  <link rel="icon" type="image/png" sizes="48x48" href="https://federicocarrone.com/favicon-48.png" />
+  <link rel="icon" type="image/x-icon" href="https://federicocarrone.com/favicon.ico" />
+  <link rel="apple-touch-icon" sizes="180x180" href="https://federicocarrone.com/apple-touch-icon.png" />
+  <link rel="alternate" type="application/rss+xml" title="RSS Feed" href="https://federicocarrone.com/rss.xml" />
+  <link rel="alternate" type="application/atom+xml" title="Atom Feed" href="https://federicocarrone.com/atom.xml" />
+  <link rel="alternate" type="text/plain" title="LLM Context" href="https://federicocarrone.com/llms.txt" />
+  <link rel="alternate" type="text/plain" title="LLM Full Context" href="https://federicocarrone.com/llms-full.txt" />
+  <link rel="alternate" type="text/markdown" title="Markdown" href="https://federicocarrone.com/series/concrete/nutrition-labels-for-trust/index.md" />
+
+  <link rel="preconnect" href="https://cloud.umami.is" crossorigin />
+  <link rel="dns-prefetch" href="https://cloud.umami.is" />
+  <link rel="preconnect" href="https://api-gateway.umami.dev" crossorigin />
+  <link rel="dns-prefetch" href="https://api-gateway.umami.dev" />
+
+  <meta name="author" content="Federico Carrone" />
+  <meta name="robots" content="index, follow" />
+  <meta name="description" content="Vitalik Buterin wants trust nutrition labels for software. Concrete shows what the machine-checked half looks like when the compiler writes it." />
+  <meta property="og:title" content="Nutrition Labels for Trust, from the series Concrete" />
+  <meta property="og:description" content="Vitalik Buterin wants trust nutrition labels for software. Concrete shows what the machine-checked half looks like when the compiler writes it." />
+  <meta property="og:site_name" content="Federico Carrone" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="article:published_time" content="2026-06-13T00:00:00Z" />
+  <meta property="article:modified_time" content="2026-10-04T00:00:00Z" />
+  <meta property="article:author" content="https://federicocarrone.com/about/" />
+  <meta property="article:tag" content="concrete" />
+  <meta property="article:tag" content="formal-verification" />
+  <meta property="article:tag" content="trust" />
+  <meta property="article:tag" content="capabilities" />
+  <meta property="article:tag" content="trusted-computing-base" />
+  <meta property="article:tag" content="agents" />
+  <meta property="article:tag" content="programming-languages" /><meta property="og:type" content="article" />
+  <meta property="og:url" content="https://federicocarrone.com/series/concrete/nutrition-labels-for-trust/" />
+  <meta property="og:image" content="https://federicocarrone.com/processed_images/seattle-scale-inspector.2c656c21c3fe2744.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="A man in a hat and overcoat adjusts the beam of a scale inside a shed window while a wheeled cart stacked with rectangular test weights stands beside him" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Nutrition Labels for Trust" />
+  <meta name="twitter:description" content="Vitalik Buterin wants trust nutrition labels for software. Concrete shows what the machine-checked half looks like when the compiler writes it." />
+  <meta name="twitter:image" content="https://federicocarrone.com/processed_images/seattle-scale-inspector.2c656c21c3fe2744.jpg" />
+  <meta name="twitter:site" content="@federicocarrone" />
+  <meta name="twitter:creator" content="@federicocarrone" />
+  <link rel="alternate" hreflang="es" href="https://federicocarrone.com/es/series/concrete/nutrition-labels-for-trust/" />
+  <link rel="alternate" hreflang="en" href="https://federicocarrone.com/series/concrete/nutrition-labels-for-trust/" />
+  <link rel="alternate" hreflang="x-default" href="https://federicocarrone.com/series/concrete/nutrition-labels-for-trust/" />
+  <link rel="canonical" href="https://federicocarrone.com/series/concrete/nutrition-labels-for-trust/" />
+
+  <script defer src="https://cloud.umami.is/script.js" data-website-id="062ee306-b2e8-479b-80fd-1afeefa0bb29"></script>
+  <script defer src="https://federicocarrone.com/js/code-copy.js?h=92f422011ed543a4a331"></script>
+  <script defer src="https://federicocarrone.com/js/reading-progress.js?h=8ec4e2a70c0de7366ab0"></script>
+  <script defer src="https://federicocarrone.com/js/ui.js?h=b32485c832f619c91c18"></script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "@id": "https://federicocarrone.com/#website",
+    "url": "https://federicocarrone.com/",
+    "name": "Federico Carrone",
+    "alternateName": "federicocarrone.com",
+    "publisher": {
+      "@type": "Person",
+      "@id": "https://federicocarrone.com/about/#person",
+      "name": "Federico Carrone",
+      "url": "https://federicocarrone.com/about/"
+    },
+    "inLanguage": "en",
+    "potentialAction": {
+      "@type": "SearchAction",
+      "target": {
+        "@type": "EntryPoint",
+        "urlTemplate": "https://federicocarrone.com/search/?q={search_term_string}"
+      },
+      "query-input": "required name=search_term_string"
+    }
+  }
+  </script>
+
+  
+  
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": "Nutrition Labels for Trust",
+    "author": [{
+      "@type": "Person",
+      "@id": "https://federicocarrone.com/about/#person",
+      "name": "Federico Carrone",
+      "url": "https://federicocarrone.com/about/",
+      "sameAs": [
+        "https://x.com/federicocarrone",
+        "https://github.com/unbalancedparentheses",
+        "https://www.linkedin.com/in/federicocarrone/",
+        "https://ergodicgroup.com/team/"
+      ]
+    }],
+    "publisher": {
+      "@type": "Person",
+      "@id": "https://federicocarrone.com/about/#person",
+      "name": "Federico Carrone",
+      "url": "https://federicocarrone.com"
+    },
+    "url": "https://federicocarrone.com/series/concrete/nutrition-labels-for-trust/",
+    "isPartOf": [
+      {
+        "@id": "https://federicocarrone.com/#website"
+      },
+      {
+        "@type": "CreativeWorkSeries",
+        "name": "Concrete",
+        "url": "https://federicocarrone.com/series/concrete/"
+      }
+    ],
+    "inLanguage": "en",
+    "datePublished": "2026-06-13",
+    "dateModified": "2026-10-04",
+    "image": "https://federicocarrone.com/processed_images/seattle-scale-inspector.2c656c21c3fe2744.jpg",
+    "description": "Vitalik Buterin wants trust nutrition labels for software. Concrete shows what the machine-and-math half looks like when the compiler produces it instead of a vendor writing prose.",
+    "keywords": "concrete, formal-verification, trust, capabilities, trusted-computing-base, agents, programming-languages",
+    "wordCount": 3216,
+    "timeRequired": "PT17M",
+    "mainEntityOfPage": {
+      "@type": "WebPage",
+      "@id": "https://federicocarrone.com/series/concrete/nutrition-labels-for-trust/"
+    }
+  }
+  </script>
+  
+</head>
+<body class="content-grid has-hero">
+
+<a class="skip-link" href="#main">Skip to content</a>
+<div id="reading-progress" class="full-width" aria-hidden="true"></div><header class="site-header full-width">
+  <a class="site-brand" href="/">Federico Carrone</a>
+  <nav id="menu" aria-label="Main navigation">
+    <button id="menu-toggle" class="menu-toggle" aria-label="Toggle menu" aria-expanded="false">&#9776;</button>
+    <ul>
+      <li><a href="/about/">About</a></li>
+      <li><a href="/articles/">Articles</a></li>
+      <li><a href="/series/" aria-current="page">Series</a></li>
+      <li><a href="/talks/">Talks</a></li>
+      <li><a href="/library/">Library</a></li>
+      <li><a href="/explore/">Explore</a></li>
+      <li><a href="/licenciatura-sistemas-complejos/">Complex Systems</a></li>
+      <li><a href="/search/">Search</a></li>
+      <li class="lang-switch" aria-label="Language">
+        <span class="lang-current" aria-current="true" title="English">EN</span><a href="https://federicocarrone.com/es/series/concrete/nutrition-labels-for-trust/" hreflang="es" lang="es" title="Leer en español">ES</a>
+      </li>
+    </ul>
+  </nav>
+</header>
+
+<main id="main" class="full-width content-grid" vocab="https://schema.org">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Home",
+        "item": "https://federicocarrone.com/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Series",
+        "item": "https://federicocarrone.com/series/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "Concrete",
+        "item": "https://federicocarrone.com/series/concrete/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 4,
+        "name": "Nutrition Labels for Trust"
+      }
+    ]
+  }
+  </script>
+
+  <article class="series-episode" typeof="Article">
+    <span property="isPartOf" typeof="CreativeWorkSeries" hidden><span property="name">Concrete</span><link property="url" href="https://federicocarrone.com/series/concrete/" /></span>
+    <header class="page-hero full-width">
+    <img src="&#x2F;images&#x2F;photos&#x2F;seattle-scale-inspector.webp"
+  srcset="https://federicocarrone.com/processed_images/seattle-scale-inspector.0ab643cbcb420a25.webp 640w, https://federicocarrone.com/processed_images/seattle-scale-inspector.959d24df6bb4c54c.webp 1024w, https://federicocarrone.com/processed_images/seattle-scale-inspector.556a7fa32001e9c2.webp 1600w, https://federicocarrone.com/processed_images/seattle-scale-inspector.e5f4c5d6f0657ccb.webp 2400w"
+  sizes="100vw"
+  width="2400" height="1452"
+  alt="A man in a hat and overcoat adjusts the beam of a scale inside a shed window while a wheeled cart stacked with rectangular test weights stands beside him" fetchpriority="high" />
+    <div class="page-hero-body">
+      <a class="eyebrow" href="/series/concrete/">Series · Concrete — Systems programming with explicit guarantees</a>
+      <h1 property="name">Nutrition Labels for Trust</h1>
+      <p class="page-hero-dek">Vitalik Buterin wants trust nutrition labels for software. Concrete shows what the machine-and-math half looks like when the compiler produces it instead of a vendor writing prose.</p>
+      <div class="page-hero-meta">
+        <time datetime="2026-06-13" property="datePublished">June 13, 2026</time>
+        <span property="timeRequired" content="PT17M">17 min read</span>
+        <span property="keywords" content="concrete, formal-verification, trust, capabilities, trusted-computing-base, agents, programming-languages"><a href="/keywords/concrete/">Concrete</a> · <a href="/keywords/formal-verification/">Formal Verification</a> · <a href="/keywords/trust/">trust</a> · <a href="/keywords/capabilities/">capabilities</a> · <a href="/keywords/trusted-computing-base/">trusted-computing-base</a> · <a href="/keywords/agents/">agents</a> · <a href="/keywords/programming-languages/">Programming Languages</a></span>
+      </div>
+    </div>
+  </header>
+  <p class="hero-caption full-width">
+    <span class="eyebrow">On the image</span>
+    <span class="hero-caption-note">Nobody trusted a merchant’s scale because the merchant said it was accurate; an inspector checked it against known weights. A trust label for software needs the same kind of check: claims the compiler produces and verifies.</span>
+    <span>A Department of Weights and Measures inspector testing a heavy scale with standard weights, Seattle, November 1916. Photo: Seattle Municipal Archives, CC BY 2.0, via Wikimedia Commons.</span>
+  </p>
+
+
+    <div class="reading paper">
+      <aside class="reading-rail">
+        
+  
+  <nav class="toc" aria-label="Table of contents">
+    <h2>Table of contents</h2>
+    <ul>
+      <li>
+        <a href="https://federicocarrone.com/series/concrete/nutrition-labels-for-trust/#two-different-kinds-of-trust">Two Different Kinds Of Trust</a>
+      </li>
+      <li>
+        <a href="https://federicocarrone.com/series/concrete/nutrition-labels-for-trust/#a-label-generated-by-the-compiler">A label generated by the compiler</a>
+      </li>
+      <li>
+        <a href="https://federicocarrone.com/series/concrete/nutrition-labels-for-trust/#the-label-carries-proofs-not-just-declarations">The label carries proofs, not just declarations</a>
+      </li>
+      <li>
+        <a href="https://federicocarrone.com/series/concrete/nutrition-labels-for-trust/#the-label-includes-itself">The label includes itself</a>
+      </li>
+      <li>
+        <a href="https://federicocarrone.com/series/concrete/nutrition-labels-for-trust/#what-it-does-not-cover">What it does not cover</a>
+      </li>
+      <li>
+        <a href="https://federicocarrone.com/series/concrete/nutrition-labels-for-trust/#who-reads-the-label">Who reads the label</a>
+      </li>
+      <li>
+        <a href="https://federicocarrone.com/series/concrete/nutrition-labels-for-trust/#trust-should-come-from-the-artifact-not-the-agent">Trust should come from the artifact, not the agent</a>
+      </li>
+      <li>
+        <a href="https://federicocarrone.com/series/concrete/nutrition-labels-for-trust/#the-ingredients-not-just-the-dish">The ingredients, not just the dish</a>
+      </li>
+      <li>
+        <a href="https://federicocarrone.com/series/concrete/nutrition-labels-for-trust/#labels-should-be-compiler-artifacts">Labels should be compiler artifacts</a>
+      </li>
+    </ul>
+  </nav>
+  
+
+      </aside>
+
+      <div class="prose">
+        
+
+        <p>The man in the photograph at the top of this page is doing one of the oldest verification jobs there is. He is a Seattle inspector of weights and measures, and in 1916 he is testing a merchant’s scale against a cart of standard weights, because the reading on the beam is a claim and the known weight is the evidence. He does not trust the merchant. He trusts the weights.</p>
+<p>A century later, almost all of our software asks us to trust the merchant. It ships with a name, a logo, a reassuring sentence about security, and no inspector anywhere. The bill for trusting the merchant comes due in supply-chain backdoors, dependencies nobody audited, and “verified” badges that turn out to have meant a marketing review, and it usually arrives late and all at once.</p>
+<p>Vitalik Buterin put the missing inspection into one sentence:</p>
+<blockquote>
+<p>In an ideal world all software and hardware would have “nutrition labels” that provide a full list of trust dependencies - what math and which actors’ honest behavior (and on what time scale) the system is relying on to provide its core functionality and implied guarantees.</p>
+<p><a rel="noopener external" target="_blank" href="https://x.com/VitalikButerin/status/2059622765364207619">Vitalik Buterin (@VitalikButerin)</a></p>
+</blockquote>
+<p>binji replied with the obvious objection, and then with something more interesting:</p>
+<blockquote>
+<p>even if this was available, it could still prove to create a cognitive load that is ignored by many, so they’d still opt into systems that preselect for them. you see this in nutrition labels and dieting etc, where most people prefer the convenience of being given a basket of “things to eat” from a verified source (doctors, dieticians…influencers).</p>
+<p>but here’s where the agentic world gets interesting, as ai becomes the new ui, the necessity of privacy preserving agents personalized to a users preferences that can handle the cognitive load to supplement their decisions while proving verified logic on how they come to that conclusion will be key.</p>
+<p>feels like a strong intersection opportunity at large here and is a mixture of verification, privacy, agent-assisted decision making, and overall web hygiene</p>
+<p><a rel="noopener external" target="_blank" href="https://x.com/binji_x/status/2059625420828344645">binji (@binji_x)</a></p>
+</blockquote>
+<p>That exchange splits the problem cleanly. Vitalik is asking for the artifact: what does this system depend on? binji is asking who is supposed to read it without turning every user into a security engineer. <a href="https://federicocarrone.com/series/concrete/the-concrete-programming-language-systems-programming-for-formal-reasoning/">Concrete</a>, the programming language I have been writing about, sits between those two questions. It does not solve the whole thing. It builds the part that should never have been prose.</p>
+<aside class="toolkit">
+  <p class="toolkit-label">Key takeaways</p>
+  <ul>
+<li>A trust nutrition label should be a compiler artifact, not vendor prose. Concrete already produces the math-and-code half of one as a byproduct of compiling.</li>
+<li>The label has real fields: the capabilities a program uses, every trusted and unsafe boundary, and a per-obligation evidence class (proved, assumed, or trusted) down to a named trusted computing base and the axioms the proofs rest on.</li>
+<li>It is verifiable, not asserted. The reports are deterministic and <code>concrete diff</code> fails closed when trust weakens between versions.</li>
+<li>It deliberately stops at one half. It says nothing about which actors you trust or for how long, and the verification is partial: the backend and final binary stay trusted. The output is “here is what is proven, by what, and what is not.”</li>
+<li>For agents, that means trust should come from the kernel-checked artifact, not the agent’s say-so.</li>
+</ul>
+
+</aside>
+<h2 id="two-different-kinds-of-trust"><a class="zola-anchor" href="#two-different-kinds-of-trust" aria-label="Anchor link for: two-different-kinds-of-trust">#</a>Two Different Kinds Of Trust</h2>
+<p>Vitalik’s label is really asking for two lists. One list is technical: which proofs, components, foreign calls, permissions, and machines does this system rely on? The other is social: which people or institutions must behave honestly, and for how long?</p>
+<p>Those are not the same problem. Concrete works on the first list. It says nothing deep about incentives, collusion, governance, or whether some actor stays honest for six months. But the technical list is already enough work, and it is the part a compiler can actually produce.</p>
+<h2 id="a-label-generated-by-the-compiler"><a class="zola-anchor" href="#a-label-generated-by-the-compiler" aria-label="Anchor link for: a-label-generated-by-the-compiler">#</a>A label generated by the compiler</h2>
+<p>Concrete is built around a simple habit: when the program makes a claim, the compiler should keep the receipt. A contract, a capability, a trusted boundary, a runtime-safety check: each one becomes something the tool can report on. Compilation should leave behind more than a binary. It should leave behind a record of what the program used and what evidence backs each claim.</p>
+<p>That ledger has real fields, not slogans. A small slice of it might look like this:</p>
+<pre class="giallo z-code"><code data-lang="plain"><span class="giallo-l"><span>function: parse_config</span></span>
+<span class="giallo-l"><span>capabilities: File</span></span>
+<span class="giallo-l"><span>trusted_boundaries:</span></span>
+<span class="giallo-l"><span>  - trusted extern fn os_read</span></span>
+<span class="giallo-l"><span>obligations:</span></span>
+<span class="giallo-l"><span>  O1 array_bounds buffer[i]</span></span>
+<span class="giallo-l"><span>     evidence: proved_by_kernel_decision</span></span>
+<span class="giallo-l"><span>     engine: omega</span></span>
+<span class="giallo-l"><span>  O2 ensures result_is_valid_config</span></span>
+<span class="giallo-l"><span>     evidence: assumed</span></span>
+<span class="giallo-l"><span>  O3 proof link Config.Proofs.parse_config_shape</span></span>
+<span class="giallo-l"><span>     evidence: stale</span></span>
+<span class="giallo-l"><span>     reason: body fingerprint changed</span></span>
+<span class="giallo-l"><span>tcb:</span></span>
+<span class="giallo-l"><span>  - Concrete checker</span></span>
+<span class="giallo-l"><span>  - Lean kernel</span></span>
+<span class="giallo-l"><span>  - proof attachment and fingerprint machinery</span></span>
+<span class="giallo-l"><span>  - LLVM/backend/runtime/OS/hardware</span></span></code></pre>
+<p>The syntax above is illustrative, but the categories are real: authority, trusted boundary, obligation, evidence class, stale proof, trusted base. The label comes from the program and the proof artifacts. Nobody writes it afterward as a compliance paragraph.</p>
+<p><strong>Capabilities.</strong> Concrete tracks effects as a visible capability vocabulary: the concrete permissions <code>File</code>, <code>Network</code>, <code>Process</code>, <code>Console</code>, <code>Time</code>, <code>Random</code>, <code>Env</code>, <code>Alloc</code>, and <code>Unsafe</code>, plus a <code>Std</code> macro that expands to the standard set and user-defined aliases that expand at parse time. A function with no annotation is pure. A function that allocates on the heap must say <code>with(Alloc)</code>. A function that touches the network must say <code>with(Network)</code>, and so must everything that transitively calls it. The label cannot under-report, because a program that uses an effect it did not declare does not compile.</p>
+<p><strong>Trusted boundaries.</strong> Every place the program steps outside what the checker can guarantee is marked and locatable: <code>trusted fn</code>, <code>trusted impl</code>, <code>trusted extern fn</code>, and functions or calls carrying <code>with(Unsafe)</code>. You can ask the compiler to enumerate them, and it answers with a list and source spans rather than a shrug. “Does pointer tricks internally” and “can call arbitrary foreign code” are different risks, and they get different markers.</p>
+<p><strong>Evidence classes.</strong> My favorite detail is the absence of a single green checkmark. Every obligation says how it is justified: <code>proved_by_lean</code> for a kernel-checked theorem, <code>proved_by_kernel_decision</code> for a decision procedure, <code>solver_trusted</code> for an external solver result, <code>tested_by_oracle</code>, <code>assumed</code>, <code>trusted</code>, <code>stale</code>, <code>unproven</code>, and more. “This type-checks,” “this is proven,” and “we are trusting the author here” are different statements. Concrete keeps them separate. That is the inspector’s distinction restored to software: the scale you tested, the scale you did not, and the scale you are choosing to take on faith.</p>
+<p>None of that is pseudocode, so here is the authority half in real Concrete. A foreign call is a named, audited boundary that declares the effect it exercises; a function that touches the console has to say so; and the requirement climbs the call graph on its own:</p>
+<pre class="giallo z-code"><code data-lang="rust"><span class="giallo-l"><span class="z-variable z-other">trusted</span><span class="z-storage z-type z-keyword"> extern fn</span><span class="z-entity z-name"> putchar</span><span class="z-variable z-other">(c</span><span class="z-keyword">:</span><span class="z-entity z-name"> i32</span><span>)</span><span class="z-entity z-name"> with</span><span>(</span><span class="z-entity z-name">Console</span><span>)</span><span class="z-keyword"> -&gt;</span><span class="z-entity z-name"> i32</span><span>;</span><span class="z-punctuation z-definition z-comment z-comment"> // foreign boundary, audited</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-keyword">fn</span><span class="z-entity z-name"> show_int</span><span class="z-variable z-other">(n</span><span class="z-keyword">:</span><span class="z-entity z-name"> i64</span><span>)</span><span class="z-entity z-name"> with</span><span>(</span><span class="z-entity z-name">Console</span><span>) {</span><span class="z-entity z-name"> print</span><span class="z-variable z-other">(n); }</span><span class="z-punctuation z-definition z-comment z-comment">  // needs Console</span></span>
+<span class="giallo-l"><span class="z-keyword">fn</span><span class="z-entity z-name"> greet</span><span>()</span><span class="z-entity z-name"> with</span><span>(</span><span class="z-entity z-name">Console</span><span>) {</span><span class="z-entity z-name"> show_int</span><span>(</span><span class="z-constant">42</span><span>); }</span><span class="z-punctuation z-definition z-comment z-comment">       // inherits it from show_int</span></span>
+<span class="giallo-l"><span class="z-keyword">fn</span><span class="z-entity z-name"> main</span><span>()</span><span class="z-entity z-name"> with</span><span>(</span><span class="z-entity z-name">Std</span><span>)</span><span class="z-keyword"> -&gt;</span><span class="z-entity z-name"> Int</span><span> {</span><span class="z-entity z-name"> greet</span><span>();</span><span class="z-keyword"> return</span><span class="z-constant"> 0</span><span>; }</span></span></code></pre>
+<p>Delete <code>with(Console)</code> from <code>greet</code> and the program stops compiling, because <code>greet</code> calls something that needs it. Authority is not a comment that can drift out of date. It is part of the type, rechecked on every edit.</p>
+<h2 id="the-label-carries-proofs-not-just-declarations"><a class="zola-anchor" href="#the-label-carries-proofs-not-just-declarations" aria-label="Anchor link for: the-label-carries-proofs-not-just-declarations">#</a>The label carries proofs, not just declarations</h2>
+<p>A permissions screen says an app can use the network. A software bill of materials says a binary contains some library at some version. Concrete’s label can say something a list of dependencies cannot: that a specific property of a specific function has been mechanically proven, and by what.</p>
+<p>The mechanism is ordinary design by contract, pointed at verification. A function carries <code>#[requires]</code> and <code>#[ensures]</code> clauses and loop invariants. Each becomes a proof obligation with a stable identifier. A precondition is assumed at the function’s entry and surfaced at every caller, so it cannot be quietly dropped; depending on the active policy, the caller either discharges it or carries an explicit unproven obligation.</p>
+<p>How it gets discharged is where the marketing version would usually start lying. Concrete is kernel-first. The decision procedures <code>omega</code>, for linear integer arithmetic, and <code>bv_decide</code>, for bitvectors, produce certificates that are checked inside the toolchain, so using them adds no external solver to the trusted base. But the caveats stay visible. <code>bv_decide</code> relies on a compiled LRAT checker, which brings a named tier of native-code trust; it is not pure kernel reduction, and the axiom inventory says so. Concrete can also hand a condition to an external SMT solver. When it does, the result is labeled <code>solver_trusted</code>, and that solver binary becomes part of the trusted base for that obligation. Trust has not vanished. The label tells you which kind of trust you just used.</p>
+<p><code>concrete prove</code> is the workflow that makes this usable. It generates a Lean proof workspace for a function, links registered theorems back to their obligations, and supports replay so a proof stays bound to the exact source it was written against. A fingerprint, now a truncated SHA-256 over the function’s structure, detects when the code drifts out from under its proof, and the evidence class flips to <code>stale</code>. The label cannot keep claiming “proven” about a function that has since changed.</p>
+<p>Here is the proof half in real code, just as small. A bit rotation whose precondition says the shift must stay in range:</p>
+<pre class="giallo z-code"><code data-lang="rust"><span class="giallo-l"><span>#[requires(0</span><span class="z-keyword"> &lt;</span><span> n </span><span class="z-keyword">&amp;&amp;</span><span> n</span><span class="z-keyword"> &lt;</span><span> 32)]</span></span>
+<span class="giallo-l"><span class="z-keyword">fn</span><span class="z-entity z-name"> rotr</span><span class="z-variable z-other">(x</span><span class="z-keyword">:</span><span class="z-entity z-name"> u32</span><span class="z-variable z-other">, n</span><span class="z-keyword">:</span><span class="z-entity z-name"> u32</span><span>)</span><span class="z-keyword"> -&gt;</span><span class="z-entity z-name"> u32</span><span> {</span></span>
+<span class="giallo-l"><span class="z-keyword">    return</span><span class="z-variable z-other"> (x</span><span class="z-keyword"> &gt;&gt;</span><span class="z-variable z-other"> n)</span><span class="z-keyword"> |</span><span class="z-variable z-other"> (x</span><span class="z-keyword"> &lt;&lt;</span><span> (</span><span class="z-constant">32</span><span class="z-keyword"> -</span><span class="z-variable z-other"> n));</span></span>
+<span class="giallo-l"><span>}</span></span></code></pre>
+<p>That <code>#[requires]</code> is not a comment and not a runtime assert. The compiler turns it into an obligation, pushes it onto every caller, and then reports, one call site at a time, how each call discharges it. Here is <code>--report contracts</code> for four callers, one per case:</p>
+<pre class="giallo z-code"><code data-lang="plain"><span class="giallo-l"><span>=== Call-site obligations ===</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span>main.in_range</span></span>
+<span class="giallo-l"><span>  call rotr(x, 13)</span></span>
+<span class="giallo-l"><span>    requires 0 &lt; 13 &amp;&amp; 13 &lt; 32</span></span>
+<span class="giallo-l"><span>    status:  proved_by_kernel_decision</span></span>
+<span class="giallo-l"><span>    engine:  constant_fold (precondition constant-folds true)</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span>main.fixed_by_let</span></span>
+<span class="giallo-l"><span>  call rotr(x, n)</span></span>
+<span class="giallo-l"><span>    requires 0 &lt; n &amp;&amp; n &lt; 32</span></span>
+<span class="giallo-l"><span>    status:  proved_by_kernel_decision</span></span>
+<span class="giallo-l"><span>    engine:  bv_decide</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span>main.out_of_range</span></span>
+<span class="giallo-l"><span>  call rotr(x, 40)</span></span>
+<span class="giallo-l"><span>    requires 0 &lt; 40 &amp;&amp; 40 &lt; 32</span></span>
+<span class="giallo-l"><span>    status:  counterexample</span></span>
+<span class="giallo-l"><span>    engine:  constant_fold (precondition constant-folds false at this call site)</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span>main.unknown</span></span>
+<span class="giallo-l"><span>  call rotr(x, k)</span></span>
+<span class="giallo-l"><span>    requires 0 &lt; k &amp;&amp; k &lt; 32</span></span>
+<span class="giallo-l"><span>    status:  unproven_at_callsite (caller does not establish the precondition)</span></span></code></pre>
+<p>Four calls, four honest verdicts. A constant in range folds to proved. A value fixed earlier by a <code>let</code> is handed to a decision procedure and closed with checked evidence. A constant out of range is reported as a counterexample, and policy can make that a hard failure. An argument the compiler cannot pin down stays <code>unproven</code>, labeled exactly that, never quietly rounded up to fine. The last line is the one that matters most: the label would rather tell you it does not know than tell you a comforting lie. That is the inspector tagging a scale as untested because the check was inconclusive, instead of waving it through.</p>
+<p>Return to the config example. The useful fact is not that the program is “verified.” It is that its <code>File</code> authority is visible, its absence of <code>Network</code> and <code>Alloc</code> authority is checked, its operating-system boundary is named, one bounds obligation is discharged by <code>omega</code>, one semantic parsing claim is only <code>assumed</code>, and one old proof has gone <code>stale</code>. Six facts, six different kinds of trust, none of them collapsed into a checkmark. You learn more from that than from a green “verified” badge, precisely because it shows you where the badge would have been lying.</p>
+<p>The word “verified” has to stay disciplined. Capabilities and boundaries are enforced or reported by the type system. That is useful, but it is not the same thing as a proof. A contract that reaches <code>proved_by_lean</code> or <code>proved_by_kernel_decision</code> has a machine-checked argument behind it. The label keeps those cases apart so the enforced does not pretend to be proven.</p>
+<h2 id="the-label-includes-itself"><a class="zola-anchor" href="#the-label-includes-itself" aria-label="Anchor link for: the-label-includes-itself">#</a>The label includes itself</h2>
+<p>The best part is that Concrete applies the same suspicion to itself. It names the trusted computing base: the layers you must trust for any proof to mean anything. The checker and compiler. The Lean kernel. The proof-attachment and fingerprint machinery. The LLVM backend. The runtime, the operating system, the hardware. And the foreign code behind every <code>extern fn</code>. Most systems hide this list. Concrete writes it down, and its reports mark every trusted function and every solver result that adds to it.</p>
+<p>Ken Thompson gave the reason in his 1984 Turing Award lecture. You cannot fully trust code you did not write yourself, and the rot can reach all the way down to the compiler: a compiler can carry a backdoor that survives even after its own source is scrubbed clean, by recognizing when it is compiling itself and quietly reinserting the trick. That does not make trust hopeless. It means “trust me, the compiler is clean” is not an answer. You have to name what trusting the compiler commits you to. A compiler that names its own trusted base and checks the axioms its proofs stand on is Thompson’s question answered out loud instead of waved away.</p>
+<p>It even checks the axioms. An axiom-inventory gate runs over every theorem and fails CI on anything undocumented. The mathematical assumptions the proofs are allowed to lean on are named: <code>propext</code>, <code>Classical.choice</code>, <code>Quot.sound</code>, and the flagged native-code trust tier for compiled certificate checking. That is the literal answer to Vitalik’s “what math are you relying on,” extracted automatically rather than asserted in a README.</p>
+<p>The label can also be regenerated. Same source, same reports. <code>concrete diff</code> compares two versions and flags when trust weakens, when a proof goes stale, when authority escalates, when a boundary erodes. A label you can regenerate and diff is evidence. A label you cannot is marketing.</p>
+<h2 id="what-it-does-not-cover"><a class="zola-anchor" href="#what-it-does-not-cover" aria-label="Anchor link for: what-it-does-not-cover">#</a>What it does not cover</h2>
+<p>Here is the part I would rather say myself than have you catch me on.</p>
+<p>Concrete does not model the second half of Vitalik’s label at all. There is no notion of actors, incentives, collusion, honesty-until-some-time, or social trust anywhere in it. Its accounting is static, about which layers and which math to trust, not dynamic, about which humans behave well and for how long. The actor-and-time-scale half is a real and separate problem, and it belongs to mechanism design and economics, not to a systems language.</p>
+<p>The verification is also partial, and the label says so. Proofs attach at the contract and proof-model level, over an intermediate representation and an idealized integer model. The chain from there through the backend down to the final binary is trusted, not verified, and binary correctness sits openly among Concrete’s explicit non-claims. Many obligations are still <code>missing</code> or end in a hand-written Lean proof rather than automatic discharge.</p>
+<p>So the claim is not “Concrete proves your program correct end to end.” It is smaller and more useful: Concrete proves selected claims over its proof model, then tells you which properties are proven, by what, which trusted base they rely on, and which properties are not proven at all. That is worth more than a green badge.</p>
+<h2 id="who-reads-the-label"><a class="zola-anchor" href="#who-reads-the-label" aria-label="Anchor link for: who-reads-the-label">#</a>Who reads the label</h2>
+<p>binji’s objection is correct and survives even a perfect label. Labels create cognitive load, most people ignore them, and they fall back on a basket curated by someone they trust. This happens with food labels and diets, and it would happen with trust labels too. A manifest nobody reads is decoration.</p>
+<p>But his answer points at the kind of artifact Concrete produces. He wants agents that carry the cognitive load while showing verified logic for their conclusions. For that to work, the agent needs structured facts it did not invent.</p>
+<p>Concrete’s label is machine-consumable. It has identifiers, source spans, dependencies, and evidence classes. An agent can read it directly. The cognitive load binji worries about is a problem for a human staring at a wall of facts, not for software filtering those facts against a user’s policy.</p>
+<p>And Concrete’s strongest conclusions arrive with proofs the kernel already checked, or with explicitly weaker labels when they do not. binji wants the agent to prove the logic behind its recommendation. With Concrete, the load-bearing proof evidence was checked independently of any agent. The agent does not have to be trusted to produce that evidence. It only has to point at evidence that already exists and that it cannot forge without changing the artifact.</p>
+<h2 id="trust-should-come-from-the-artifact-not-the-agent"><a class="zola-anchor" href="#trust-should-come-from-the-artifact-not-the-agent" aria-label="Anchor link for: trust-should-come-from-the-artifact-not-the-agent">#</a>Trust should come from the artifact, not the agent</h2>
+<p>This changes the role of the agent. The usual story makes the agent the thing you must trust: align it, audit it, believe it. Concrete pushes some trust downward into the artifact. The agent’s job is then smaller. It reads facts it cannot easily fake and applies the user’s policy to them.</p>
+<p>The split is simple. Concrete produces the verified input. The agent applies the user’s preferences. The Lean kernel anchors the strongest evidence. The remaining trusted layers are named instead of hidden. The agent is still not magic, but at least it is reading facts grounded outside itself.</p>
+<p>One more line so I do not oversell it. Concrete answers the input problem: trustworthy facts about an artifact. It does not answer the alignment problem: whether the agent faithfully serves the user. It can make the agent’s inputs harder to fake. It does not make the agent good.</p>
+<h2 id="the-ingredients-not-just-the-dish"><a class="zola-anchor" href="#the-ingredients-not-just-the-dish" aria-label="Anchor link for: the-ingredients-not-just-the-dish">#</a>The ingredients, not just the dish</h2>
+<p>Everything above labels a program you wrote. But the trust dependency that actually bites is the one you did not write: the parser that quietly starts logging to disk, the hash helper that adds a network call “for telemetry,” the dependency whose proof silently downgrades between versions. Vitalik’s phrase is “a full list of trust dependencies,” and in practice your dependencies are your imports. binji’s basket of ingredients is the import list.</p>
+<p>Concrete’s design notes take the next step, and I want to be exact: this part is written down as a direction, not yet shipped. The principle is that an import should not silently grant power. It should say what it brings in and what it is forbidden to bring in. So an import carries a ceiling and a floor:</p>
+<pre class="giallo z-code"><code data-lang="rust"><span class="giallo-l"><span class="z-punctuation z-definition z-comment z-comment">// sketch: proposed syntax, not implemented yet</span></span>
+<span class="giallo-l"><span class="z-variable z-other">import std</span><span class="z-keyword">.</span><span>parse      </span><span class="z-entity z-name">requires</span><span class="z-variable z-other">(no</span><span class="z-entity z-name"> File</span><span class="z-variable z-other">, no</span><span class="z-entity z-name"> Network</span><span class="z-variable z-other">, no</span><span class="z-entity z-name"> Unsafe</span><span>)</span></span>
+<span class="giallo-l"><span class="z-variable z-other">import hmac</span><span class="z-keyword">.</span><span>compute   </span><span class="z-entity z-name">requires</span><span class="z-variable z-other">(proved_by_lean)</span></span>
+<span class="giallo-l"><span class="z-variable z-other">import crypto</span><span class="z-keyword">.</span><span>compare </span><span class="z-entity z-name">requires</span><span class="z-variable z-other">(constant_time, no secret_sink)</span></span></code></pre>
+<p>and a manifest sets a whole-project authority budget:</p>
+<pre class="giallo z-code"><code data-lang="toml"><span class="giallo-l"><span class="z-punctuation z-definition z-comment z-comment"># sketch: proposed manifest section, not implemented yet</span></span>
+<span class="giallo-l"><span>[</span><span class="z-entity z-name">authority</span><span>]</span></span>
+<span class="giallo-l"><span class="z-variable z-other">allowed = [</span><span class="z-punctuation z-definition z-string z-string">&quot;Alloc&quot;</span><span>]</span></span>
+<span class="giallo-l"><span class="z-variable z-other">forbidden = [</span><span class="z-punctuation z-definition z-string z-string">&quot;File&quot;</span><span>,</span><span class="z-punctuation z-definition z-string z-string"> &quot;Network&quot;</span><span>,</span><span class="z-punctuation z-definition z-string z-string"> &quot;Process&quot;</span><span>,</span><span class="z-punctuation z-definition z-string z-string"> &quot;Unsafe&quot;</span><span>]</span></span></code></pre>
+<p>Now drift fails closed. If the parser grows <code>File</code> authority, or the hash helper’s evidence downgrades from <code>proved_by_lean</code> to <code>assumed</code>, the build stops and demands an explicit change to the constraint. That is the supply-chain backdoor from the top of this post, caught at compile time instead of explained in a postmortem.</p>
+<p>Capabilities, contracts, and evidence classes exist today; bounded imports and authority budgets are a design on paper, not a feature you can run. But the direction is the whole point, because it is where the label stops describing one program and starts describing the entire dependency tree, which is the only level at which “a full list of trust dependencies” is actually true.</p>
+<h2 id="labels-should-be-compiler-artifacts"><a class="zola-anchor" href="#labels-should-be-compiler-artifacts" aria-label="Anchor link for: labels-should-be-compiler-artifacts">#</a>Labels should be compiler artifacts</h2>
+<p>Software trust labels should not be vendor prose. They should be compiler artifacts: deterministic, diffable, and backed by machine-checked evidence wherever the strong claims are made. Concrete shows what that looks like for capabilities, contracts, proof obligations, evidence classes, axioms, and trusted boundaries. This is the same argument as <a href="https://federicocarrone.com/series/concrete/a-fact-producing-compiler/">a fact-producing compiler</a> and <a href="https://federicocarrone.com/series/concrete/when-the-compiler-is-the-oracle/">when the compiler is the oracle</a>, pointed at a live conversation elsewhere.</p>
+<p>The systems-language world and the crypto-trust world are circling the same object from opposite sides. One wants software to emit a verifiable manifest of what it depends on. The other wants a language where that manifest falls out of compilation. Concrete does not solve the honest-actor half, and it does not pretend to. It takes the half that can be mechanized and mechanizes it: the part CI can reject, a reviewer can diff, and an agent can stand on without asking to be believed.</p>
+<p><em>Updated October 2026 to match the current compiler: the <code>Clock</code> capability is now <code>Time</code>, call-site verdicts use the canonical evidence classes, the <code>rotr</code> precondition excludes a zero shift, the code sample compiles as written, and the trusted computing base is described as documented rather than printed.</em></p>
+
+
+        <div class="end-matter">
+          <nav class="previous-next-episodes" aria-label="Series navigation"><a href="https:&#x2F;&#x2F;federicocarrone.com&#x2F;series&#x2F;concrete&#x2F;a-fact-producing-compiler&#x2F;" class="button text-align-start" rel="prev">
+                <span class="episode-nav-label">Previous episode</span>
+                <span class="episode-nav-title">A Fact-Producing Compiler</span>
+              </a></nav>
+
+          <p class="series-backlink">From the series <a href="/series/concrete/">Concrete</a>.</p>
+
+          <section class="cite" aria-label="How to cite">
+    <p class="cite-label eyebrow">Cite this</p><p class="cite-plain">Carrone, Federico. “Nutrition Labels for Trust.” From the series <em>Concrete</em>. federicocarrone.com (June 2026). https:&#x2F;&#x2F;federicocarrone.com&#x2F;series&#x2F;concrete&#x2F;nutrition-labels-for-trust.</p>
+<pre class="cite-bibtex"><code>@misc{carrone2026nutritionlabels,
+  title        = {Nutrition Labels for Trust},
+  author       = {Carrone, Federico},
+  series       = {Concrete},
+  howpublished = {federicocarrone.com},
+  year         = {2026},
+  month        = jun,
+  url          = {https:&#x2F;&#x2F;federicocarrone.com&#x2F;series&#x2F;concrete&#x2F;nutrition-labels-for-trust}
+}</code></pre>
+  </section>
+
+
+          
+<p class="ai-colophon">Written with an LLM in the loop, like everything here. The ideas and the mistakes are mine. <a href="/about/#how-i-write">More on how I write</a>.</p>
+
+
+          
+          <ul class="tag-list" aria-label="Keywords">
+            <li><a href="/keywords/concrete/">Concrete</a></li>
+            <li><a href="/keywords/formal-verification/">Formal Verification</a></li>
+            <li><a href="/keywords/trust/">trust</a></li>
+            <li><a href="/keywords/capabilities/">capabilities</a></li>
+            <li><a href="/keywords/trusted-computing-base/">trusted-computing-base</a></li>
+            <li><a href="/keywords/agents/">agents</a></li>
+            <li><a href="/keywords/programming-languages/">Programming Languages</a></li>
+          </ul>
+          
+
+          
+  <nav class="ideas-in" aria-label="Ideas in this piece">
+    <span class="ideas-in-label">Ideas in this piece</span>
+    <a class="ideas-in-chip ideas-in-chip--systems" href="/explore/#idea=proof">Proof</a>
+    <a class="ideas-in-chip ideas-in-chip--systems" href="/explore/#idea=capabilities">Capabilities</a>
+    <a class="ideas-in-chip ideas-in-chip--systems" href="/explore/#idea=compilers">Compilers</a>
+    <a class="ideas-in-chip ideas-in-chip--systems" href="/explore/#idea=trust">Trust</a>
+  </nav>
+
+
+
+          
+          
+          <nav class="share-bar" aria-label="Share this article">
+            <span class="share-label">Share</span>
+            <a href="https://x.com/intent/tweet?url=https%3A%2F%2Ffedericocarrone%2Ecom%2Fseries%2Fconcrete%2Fnutrition%2Dlabels%2Dfor%2Dtrust%2F&text=Nutrition%20Labels%20for%20Trust" target="_blank" rel="noopener noreferrer" title="Share on X">X</a>
+            <a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Ffedericocarrone%2Ecom%2Fseries%2Fconcrete%2Fnutrition%2Dlabels%2Dfor%2Dtrust%2F" target="_blank" rel="noopener noreferrer" title="Share on LinkedIn">LinkedIn</a>
+            <a href="mailto:?subject=Nutrition%20Labels%20for%20Trust&body=https%3A%2F%2Ffedericocarrone%2Ecom%2Fseries%2Fconcrete%2Fnutrition%2Dlabels%2Dfor%2Dtrust%2F" title="Share via email">Email</a>
+            <button class="share-copy" data-url="https:&#x2F;&#x2F;federicocarrone.com&#x2F;series&#x2F;concrete&#x2F;nutrition-labels-for-trust&#x2F;" title="Copy link">Copy link</button>
+          </nav>
+
+          <aside class="newsletter">
+  <p class="newsletter-cta">Enjoyed this? Subscribe to get new essays by email.</p>
+  <form action="https://buttondown.com/api/emails/embed-subscribe/federicocarrone" method="post" class="newsletter-form">
+    <input type="hidden" name="tag" value="federicocarrone.com" />
+    <input type="email" name="email" placeholder="your@email.com" required aria-label="Email address" autocomplete="email" />
+    <button type="submit">Subscribe</button>
+  </form>
+</aside>
+
+        </div>
+      </div>
+    </div>
+
+    
+  <nav class="read-next" aria-label="Read next">
+    <div class="section-head"><h2>Read next</h2></div>
+    <ul class="card-grid">
+      <li>
+        <a class="card" href="https://federicocarrone.com/series/concrete/the-concrete-programming-language-systems-programming-for-formal-reasoning/">
+          <img src="&#x2F;images&#x2F;photos&#x2F;hoover-dam-tunnel-lining.webp" class="card-image"
+  srcset="https://federicocarrone.com/processed_images/hoover-dam-tunnel-lining.4982f2f39a76ba87.webp 480w, https://federicocarrone.com/processed_images/hoover-dam-tunnel-lining.2eebbf89123fbfc4.webp 800w, https://federicocarrone.com/processed_images/hoover-dam-tunnel-lining.b0e88a17b2cb634e.webp 1200w"
+  sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 30vw"
+  width="2400" height="1696"
+  alt="Inside a huge circular tunnel, a lit steel formwork carriage stands between a rough blasted rock wall and a smooth curved concrete lining, with workers and a truck on the wet floor" style="object-position:center" loading="lazy" decoding="async" />
+          <span class="card-title">Why Concrete Exists</span>
+          <span class="card-dek">Concrete is a systems language designed so the compiler can reason about what code does: authority, allocation, resource lifetimes, and proof surface.</span>
+        </a>
+      </li>
+      <li>
+        <a class="card" href="https://federicocarrone.com/articles/type-systems/">
+          <img src="&#x2F;images&#x2F;photos&#x2F;eniac-front-panels.webp" class="card-image"
+  srcset="https://federicocarrone.com/processed_images/eniac-front-panels.663da342e2465336.webp 480w, https://federicocarrone.com/processed_images/eniac-front-panels.fe817a9bf458f261.webp 800w, https://federicocarrone.com/processed_images/eniac-front-panels.54f87e8efa4b8932.webp 1200w"
+  sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 30vw"
+  width="2400" height="1924"
+  alt="A long row of ENIAC panels covered in dials, switches and patch cables" style="object-position:center" loading="lazy" decoding="async" />
+          <span class="card-title">Fede’s Guide to Type Systems: From Generics to Dependent Types</span>
+          <span class="card-dek">A practical guide to type systems, from everyday generics to dependent types that prove correctness, with examples in Rust, Scala, and Idris</span>
+        </a>
+      </li>
+      <li>
+        <a class="card" href="https://federicocarrone.com/articles/formal-verification-moves-trust/">
+          <img src="&#x2F;images&#x2F;photos&#x2F;difference-engine.webp" class="card-image"
+  srcset="https://federicocarrone.com/processed_images/difference-engine.4b2a06aa0e699d8b.webp 480w, https://federicocarrone.com/processed_images/difference-engine.8a58e1aaa44df9db.webp 800w, https://federicocarrone.com/processed_images/difference-engine.acac159c7496da1c.webp 1200w"
+  sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 30vw"
+  width="2400" height="1983"
+  alt="Brass columns of numbered gear wheels on a working Babbage Difference Engine" style="object-position:center" loading="lazy" decoding="async" />
+          <span class="card-title">A Proof Is Only as Good as Its Spec</span>
+          <span class="card-dek">Formal verification doesn&#x27;t eliminate risk. It relocates it into the spec, the model, and the trusted base. Five runnable Lean 4 proofs that compile cleanly and still sit on real bugs.</span>
+        </a>
+      </li>
+      
+    </ul>
+  </nav>
+  
+
+  </article>
+
+</main>
+
+<footer class="full-width content-grid">
+  <div class="footer">
+    <div class="footer-brand">
+      <a class="site-brand" href="/">Federico Carrone</a>
+      <p>Buenos Aires. Writing on what compounds over time.</p>
+    </div>
+    <div>
+      <h2>Contact me</h2>
+
+      <ul>
+        <li><a href="mailto:mail@fcarrone.com" title="Email">mail@fcarrone.com</a></li>
+        <li><a href="https://x.com/federicocarrone" title="Say hi on X" rel="me">X</a></li>
+        <li><a href="https://github.com/unbalancedparentheses" title="Say hi on GitHub">GitHub</a></li>
+        <li><a href="https://www.linkedin.com/in/federicocarrone/" title="Connect on LinkedIn" rel="me">LinkedIn</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>Companies</h2>
+
+      <ul>
+        <li><a href="https://ergodicgroup.com">ergodicgroup.com</a></li>
+        <li><a href="https://lambdaclass.com/">lambdaclass.com</a></li>
+      </ul>
+    </div>
+
+    <div>
+      <h2>Browse</h2>
+
+      <ul>
+        <li><a href="/keywords/">Topics</a></li>
+        <li><a href="https://federicocarrone.com/rss.xml">RSS</a></li>
+        <li><a href="https://federicocarrone.com/atom.xml">Atom</a></li>
+      </ul>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

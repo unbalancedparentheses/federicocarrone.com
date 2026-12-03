@@ -1,0 +1,651 @@
+<!doctype html>
+<html lang="es">
+<head><meta http-equiv="content-type" content="text/html; charset=utf-8" />
+
+  <meta
+  http-equiv="content-security-policy"
+  content="default-src 'self'; img-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self' https://cloud.umami.is; child-src 'self' https://www.youtube-nocookie.com; connect-src 'self' https://api-gateway.umami.dev; form-action 'self' https://buttondown.com"
+  >
+
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="color-scheme" content="dark light" />
+  <meta name="theme-color" content="#0a0a0b" />
+
+  <title>Cuando el compilador es el oráculo | Federico Carrone</title>
+
+  <link rel="preload" href="/fonts/gloock-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/fonts/pagella-regular-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="https://federicocarrone.com/style/min/main.css?h=0b1fb4744e9375336f1a" />
+  
+  <link rel="stylesheet" href="https://federicocarrone.com/giallo.css" />
+
+  <link rel="icon" type="image/svg+xml" href="https://federicocarrone.com/favicon.svg" />
+  <link rel="icon" type="image/png" sizes="48x48" href="https://federicocarrone.com/favicon-48.png" />
+  <link rel="icon" type="image/x-icon" href="https://federicocarrone.com/favicon.ico" />
+  <link rel="apple-touch-icon" sizes="180x180" href="https://federicocarrone.com/apple-touch-icon.png" />
+  <link rel="alternate" type="application/rss+xml" title="RSS (español)" href="https://federicocarrone.com/es/rss.xml" />
+  <link rel="alternate" type="application/atom+xml" title="Atom (español)" href="https://federicocarrone.com/es/atom.xml" />
+  <link rel="alternate" type="text/plain" title="LLM Context" href="https://federicocarrone.com/llms.txt" />
+  <link rel="alternate" type="text/plain" title="LLM Full Context" href="https://federicocarrone.com/llms-full.txt" />
+  <link rel="alternate" type="text/markdown" title="Markdown" href="https://federicocarrone.com/es/series/concrete/when-the-compiler-is-the-oracle/index.md" />
+
+  <link rel="preconnect" href="https://cloud.umami.is" crossorigin />
+  <link rel="dns-prefetch" href="https://cloud.umami.is" />
+  <link rel="preconnect" href="https://api-gateway.umami.dev" crossorigin />
+  <link rel="dns-prefetch" href="https://api-gateway.umami.dev" />
+
+  <meta name="author" content="Federico Carrone" />
+  <meta name="robots" content="index, follow" />
+  <meta name="description" content="Un loop de autoresearch donde el compilador de Concrete, no un profiler, le dice a un agente dónde mejorar autoridad, alocación y superficie de prueba." />
+  <meta property="og:title" content="Cuando el compilador es el oráculo, de la serie Concrete" />
+  <meta property="og:description" content="Un loop de autoresearch donde el compilador de Concrete, no un profiler, le dice a un agente dónde mejorar autoridad, alocación y superficie de prueba." />
+  <meta property="og:site_name" content="Federico Carrone" />
+  <meta property="og:locale" content="es_AR" />
+  <meta property="article:published_time" content="2026-03-20T00:00:00Z" />
+  <meta property="article:modified_time" content="2026-10-04T00:00:00Z" />
+  <meta property="article:author" content="https://federicocarrone.com/es/about/" />
+  <meta property="article:tag" content="concrete" />
+  <meta property="article:tag" content="programming-languages" />
+  <meta property="article:tag" content="ai" />
+  <meta property="article:tag" content="compilers" />
+  <meta property="article:tag" content="optimization" /><meta property="og:type" content="article" />
+  <meta property="og:url" content="https://federicocarrone.com/es/series/concrete/when-the-compiler-is-the-oracle/" />
+  <meta property="og:image" content="https://federicocarrone.com/processed_images/tide-predicting-machine.c159dcd9c301127b.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Filas de poleas, engranajes y marcos deslizantes de bronce en el costado color cobre de una gran computadora analógica mecánica, con una cadena que corre sobre las ruedas" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Cuando el compilador es el oráculo" />
+  <meta name="twitter:description" content="Un loop de autoresearch donde el compilador de Concrete, no un profiler, le dice a un agente dónde mejorar autoridad, alocación y superficie de prueba." />
+  <meta name="twitter:image" content="https://federicocarrone.com/processed_images/tide-predicting-machine.c159dcd9c301127b.jpg" />
+  <meta name="twitter:site" content="@federicocarrone" />
+  <meta name="twitter:creator" content="@federicocarrone" />
+  <link rel="alternate" hreflang="es" href="https://federicocarrone.com/es/series/concrete/when-the-compiler-is-the-oracle/" />
+  <link rel="alternate" hreflang="en" href="https://federicocarrone.com/series/concrete/when-the-compiler-is-the-oracle/" />
+  <link rel="alternate" hreflang="x-default" href="https://federicocarrone.com/series/concrete/when-the-compiler-is-the-oracle/" />
+  <link rel="canonical" href="https://federicocarrone.com/es/series/concrete/when-the-compiler-is-the-oracle/" />
+
+  <script defer src="https://cloud.umami.is/script.js" data-website-id="062ee306-b2e8-479b-80fd-1afeefa0bb29"></script>
+  <script defer src="https://federicocarrone.com/js/code-copy.js?h=92f422011ed543a4a331"></script>
+  <script defer src="https://federicocarrone.com/js/reading-progress.js?h=8ec4e2a70c0de7366ab0"></script>
+  <script defer src="https://federicocarrone.com/js/ui.js?h=b32485c832f619c91c18"></script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "@id": "https://federicocarrone.com/#website",
+    "url": "https://federicocarrone.com/es/",
+    "name": "Federico Carrone",
+    "alternateName": "federicocarrone.com",
+    "publisher": {
+      "@type": "Person",
+      "@id": "https://federicocarrone.com/about/#person",
+      "name": "Federico Carrone",
+      "url": "https://federicocarrone.com/about/"
+    },
+    "inLanguage": "es",
+    "potentialAction": {
+      "@type": "SearchAction",
+      "target": {
+        "@type": "EntryPoint",
+        "urlTemplate": "https://federicocarrone.com/es/search/?q={search_term_string}"
+      },
+      "query-input": "required name=search_term_string"
+    }
+  }
+  </script>
+
+  
+  
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": "Cuando el compilador es el oráculo",
+    "author": [{
+      "@type": "Person",
+      "@id": "https://federicocarrone.com/about/#person",
+      "name": "Federico Carrone",
+      "url": "https://federicocarrone.com/about/",
+      "sameAs": [
+        "https://x.com/federicocarrone",
+        "https://github.com/unbalancedparentheses",
+        "https://www.linkedin.com/in/federicocarrone/",
+        "https://ergodicgroup.com/team/"
+      ]
+    }],
+    "publisher": {
+      "@type": "Person",
+      "@id": "https://federicocarrone.com/about/#person",
+      "name": "Federico Carrone",
+      "url": "https://federicocarrone.com"
+    },
+    "url": "https://federicocarrone.com/es/series/concrete/when-the-compiler-is-the-oracle/",
+    "isPartOf": [
+      {
+        "@id": "https://federicocarrone.com/#website"
+      },
+      {
+        "@type": "CreativeWorkSeries",
+        "name": "Concrete",
+        "url": "https://federicocarrone.com/es/series/concrete/"
+      }
+    ],
+    "inLanguage": "es",
+    "datePublished": "2026-03-20",
+    "dateModified": "2026-10-04",
+    "image": "https://federicocarrone.com/processed_images/tide-predicting-machine.c159dcd9c301127b.jpg",
+    "description": "Corrí un loop al estilo autoresearch sobre un programa en Concrete. El compilador le dijo a un agente dónde se podían mejorar la autoridad, la asignación de memoria y la superficie de prueba, y le confirmó cuándo esas propiedades cambiaban. Sin profiler, sin ruido de benchmarks. Tu compilador puede responder preguntas en vez de decir pasa/no pasa.",
+    "keywords": "concrete, programming-languages, ai, compilers, optimization",
+    "wordCount": 4781,
+    "timeRequired": "PT24M",
+    "mainEntityOfPage": {
+      "@type": "WebPage",
+      "@id": "https://federicocarrone.com/es/series/concrete/when-the-compiler-is-the-oracle/"
+    }
+  }
+  </script>
+  
+</head>
+<body class="content-grid has-hero">
+
+<a class="skip-link" href="#main">Ir al contenido</a>
+<div id="reading-progress" class="full-width" aria-hidden="true"></div><header class="site-header full-width">
+  <a class="site-brand" href="&#x2F;es/">Federico Carrone</a>
+  <nav id="menu" aria-label="Navegación principal">
+    <button id="menu-toggle" class="menu-toggle" aria-label="Abrir menú" aria-expanded="false">&#9776;</button>
+    <ul>
+      <li><a href="&#x2F;es/about/">Sobre mí</a></li>
+      <li><a href="&#x2F;es/articles/">Artículos</a></li>
+      <li><a href="&#x2F;es/series/" aria-current="page">Series</a></li>
+      <li><a href="&#x2F;es/talks/">Charlas</a></li>
+      <li><a href="&#x2F;es/library/">Biblioteca</a></li>
+      <li><a href="&#x2F;es/explore/">Explorar</a></li>
+      <li><a href="&#x2F;es/licenciatura-sistemas-complejos/">Licenciatura</a></li>
+      <li><a href="&#x2F;es/search/">Buscar</a></li>
+      <li class="lang-switch" aria-label="Idioma">
+        <a href="https://federicocarrone.com/series/concrete/when-the-compiler-is-the-oracle/" hreflang="en" lang="en" title="Read in English">EN</a><span class="lang-current" aria-current="true" title="Español">ES</span>
+      </li>
+    </ul>
+  </nav>
+</header>
+
+<main id="main" class="full-width content-grid" vocab="https://schema.org">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Inicio",
+        "item": "https://federicocarrone.com/es/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Series",
+        "item": "https://federicocarrone.com/es/series/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "Concrete",
+        "item": "https://federicocarrone.com/es/series/concrete/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 4,
+        "name": "Cuando el compilador es el oráculo"
+      }
+    ]
+  }
+  </script>
+
+  <article class="series-episode" typeof="Article">
+    <span property="isPartOf" typeof="CreativeWorkSeries" hidden><span property="name">Concrete</span><link property="url" href="https://federicocarrone.com/es/series/concrete/" /></span>
+    <header class="page-hero full-width">
+    <img src="&#x2F;images&#x2F;photos&#x2F;tide-predicting-machine.webp"
+  srcset="https://federicocarrone.com/processed_images/tide-predicting-machine.7fa9b54937f75696.webp 640w, https://federicocarrone.com/processed_images/tide-predicting-machine.d5477ba36696a289.webp 1024w, https://federicocarrone.com/processed_images/tide-predicting-machine.3dfdb3f30ae729a2.webp 1600w"
+  sizes="100vw"
+  width="2048" height="1428"
+  alt="Filas de poleas, engranajes y marcos deslizantes de bronce en el costado color cobre de una gran computadora analógica mecánica, con una cadena que corre sobre las ruedas" fetchpriority="high" />
+    <div class="page-hero-body">
+      <a class="eyebrow" href="/es/series/concrete/">Series · Concrete — Programación de sistemas con garantías explícitas</a>
+      <h1 property="name">Cuando el compilador es el oráculo</h1>
+      <p class="page-hero-dek">Corrí un loop al estilo autoresearch sobre un programa en Concrete. El compilador le dijo a un agente dónde se podían mejorar la autoridad, la asignación de memoria y la superficie de prueba, y le confirmó cuándo esas propiedades cambiaban. Sin profiler, sin ruido de benchmarks. Tu compilador puede responder preguntas en vez de decir pasa&#x2F;no pasa.</p>
+      <div class="page-hero-meta">
+        <time datetime="2026-03-20" property="datePublished">20 de marzo de 2026</time>
+        <span property="timeRequired" content="PT24M">24 min de lectura</span>
+        <span property="keywords" content="concrete, programming-languages, ai, compilers, optimization"><a href="/es/keywords/concrete/">Concrete</a> · <a href="/es/keywords/programming-languages/">Lenguajes de programación</a> · <a href="/es/keywords/ai/">IA</a> · <a href="/es/keywords/compilers/">Compiladores</a> · <a href="/es/keywords/optimization/">Optimización</a></span>
+      </div>
+    </div>
+  </header>
+  <p class="hero-caption full-width">
+    <span class="eyebrow">Sobre la imagen</span>
+    <span class="hero-caption-note">Esta máquina de bronce respondía una pregunta con exactitud: girabas la manivela y te daba la altura y la hora de cada marea de un año. Un compilador puede ser un oráculo de la misma manera, una máquina determinística a la que un agente le puede consultar y obtener siempre la misma respuesta.</span>
+    <span>Tide Predicting Machine No. 2, “Old Brass Brains”, construida por el U.S. Coast and Geodetic Survey y usada para predecir mareas desde la década de 1910 hasta 1965, hoy conservada por la NOAA en Silver Spring, Maryland. Foto: Steven Fine, 2016, CC0, vía Wikimedia Commons.</span>
+  </p>
+
+
+    <div class="reading paper">
+      <aside class="reading-rail">
+        
+  
+  <nav class="toc" aria-label="Contenido">
+    <h2>Contenido</h2>
+    <ul>
+      <li>
+        <a href="https://federicocarrone.com/es/series/concrete/when-the-compiler-is-the-oracle/#what-concrete-is">Qué es Concrete</a>
+      </li>
+      <li>
+        <a href="https://federicocarrone.com/es/series/concrete/when-the-compiler-is-the-oracle/#the-compiler-as-an-oracle">El compilador como oráculo</a>
+      </li>
+      <li>
+        <a href="https://federicocarrone.com/es/series/concrete/when-the-compiler-is-the-oracle/#the-experiment">El experimento</a>
+        <ul>
+            <li>
+              <a href="https://federicocarrone.com/es/series/concrete/when-the-compiler-is-the-oracle/#round-1-extracting-pure-logic">Ronda 1: extraer lógica pura</a>
+            </li>
+            <li>
+              <a href="https://federicocarrone.com/es/series/concrete/when-the-compiler-is-the-oracle/#round-2-eliminating-unnecessary-allocation">Ronda 2: eliminar asignaciones innecesarias</a>
+            </li>
+        </ul>
+      </li>
+      <li>
+        <a href="https://federicocarrone.com/es/series/concrete/when-the-compiler-is-the-oracle/#doing-less-is-doing-more">Hacer menos es hacer más</a>
+      </li>
+      <li>
+        <a href="https://federicocarrone.com/es/series/concrete/when-the-compiler-is-the-oracle/#why-this-does-not-work-in-other-languages">Por qué esto no funciona en otros lenguajes</a>
+      </li>
+      <li>
+        <a href="https://federicocarrone.com/es/series/concrete/when-the-compiler-is-the-oracle/#the-feedback-signal-problem">El problema de la señal de feedback</a>
+      </li>
+      <li>
+        <a href="https://federicocarrone.com/es/series/concrete/when-the-compiler-is-the-oracle/#the-research-directions-and-why-they-all-become-fitness-functions">Las líneas de investigación, y por qué todas se convierten en funciones de fitness</a>
+      </li>
+      <li>
+        <a href="https://federicocarrone.com/es/series/concrete/when-the-compiler-is-the-oracle/#auditability-and-optimizability-are-the-same-thing">La auditabilidad y la optimizabilidad son lo mismo</a>
+      </li>
+      <li>
+        <a href="https://federicocarrone.com/es/series/concrete/when-the-compiler-is-the-oracle/#the-bet">La apuesta</a>
+      </li>
+    </ul>
+  </nav>
+  
+
+      </aside>
+
+      <div class="prose">
+        <p class="mt-notice">Traducción automática del original en inglés, todavía sin revisar. <a href="https://federicocarrone.com/series/concrete/when-the-compiler-is-the-oracle/" hreflang="en" lang="en">Leer el original</a>.</p>
+        
+
+        <blockquote>
+<p>Nota de la serie: esta es la puerta de entrada más práctica a la serie sobre Concrete.
+Si primero querés el manifiesto más corto, leé <a href="https://federicocarrone.com/es/series/concrete/the-concrete-programming-language-systems-programming-for-formal-reasoning/">Por qué existe Concrete</a>. Si querés la referencia del lenguaje que está detrás de este artículo, usá <a href="https://federicocarrone.com/es/series/concrete/spec/">la especificación de Concrete</a>.</p>
+</blockquote>
+<p>Hace un tiempo que vengo construyendo <a rel="noopener external" target="_blank" href="https://github.com/unbalancedparentheses/concrete2">Concrete</a>. Esta semana pasó algo que no tenía planeado, y puede terminar importando más que las cosas que me propuse construir a propósito.</p>
+<p>Dejé que un agente de IA mejorara un programa en Concrete usando como feedback solamente los reportes del compilador. Sin profiler. Sin benchmarks. El agente leía lo que el compilador sabía del programa, probaba refactorizaciones, verificaba si las respuestas del compilador mejoraban, y se quedaba con el cambio o lo revertía. Funcionó mejor de lo que esperaba. El compilador había dejado el espacio de búsqueda lo suficientemente limpio como para que el agente no tuviera que andar a ciegas entre la niebla de los benchmarks.</p>
+<p>Eso apunta a por qué Concrete es útil en primer lugar. Un lenguaje que hace explícitas la autoridad, la asignación de memoria (allocation), las fronteras de confianza (trust boundaries) y la superficie de prueba es más fácil de auditar, más fácil de optimizar y más fácil de automatizar. No tenés que reconstruir la verdad a partir de trazas de profiler, documentación desactualizada e intuición de los revisores. El compilador te puede decir qué es cierto sobre el programa, y eso cambia cómo construís software de sistemas. Para explicar por qué, tengo que empezar por qué es Concrete y qué lo hace distinto.</p>
+<span id="continue-reading"></span><aside class="toolkit">
+  <p class="toolkit-label">Ideas clave</p>
+  <ul>
+<li>Un agente de IA mejoró un programa en Concrete usando como feedback solamente los reportes del compilador: sin profiler, sin benchmarks. Leyó lo que el compilador sabía, probó refactorizaciones, se quedó con las que mejoraban los reportes y revirtió el resto.</li>
+<li>Funcionó porque Concrete hace explícitas la autoridad, la asignación de memoria, las fronteras de confianza y la superficie de prueba, así que el compilador puede afirmar qué es cierto sobre un programa en vez de dejar que se reconstruya a partir de trazas de profiler, documentación desactualizada e intuición de los revisores.</li>
+<li>Ese es el punto general: un lenguaje cuyo compilador emite hechos semánticos reales es más fácil de auditar, de optimizar y de automatizar.</li>
+<li>Al agente le fue mejor de lo esperado porque el espacio de búsqueda estaba limpio: el compilador sacó del medio la niebla de benchmarks entre la que, si no, habría tenido que andar a ciegas.</li>
+</ul>
+
+</aside>
+<h2 id="what-concrete-is"><a class="zola-anchor" href="#what-concrete-is" aria-label="Anchor link for: what-concrete-is">#</a>Qué es Concrete</h2>
+<p>Concrete es un lenguaje de sistemas. Compila a código nativo a través de LLVM, tiene layout de memoria explícito, ownership manual, FFI a C y no tiene garbage collector. Está en el mismo espacio que Rust y Zig. Pero hace una serie de apuestas de diseño que esos lenguajes no hacen, y esas apuestas son las que hicieron posible el experimento de esta semana.</p>
+<p><strong>La gramática es LL(1).</strong> Todo el lenguaje se parsea con un token de lookahead, y un script lo verifica mecánicamente. Sin construcciones ambiguas. Los pocos lugares que dependen de la posición, como <code>if</code> y <code>match</code> usados como valores, están documentados. Elegí esta restricción a propósito. Significa que cada programa tiene un solo parseo, que todas las herramientas ven la misma estructura y que la superficie sintáctica es chica. Te podés meter la gramática entera en la cabeza.</p>
+<p><strong>El ownership es lineal, no afín.</strong> En Rust, el ownership es afín: los valores se pueden usar como mucho una vez, pero también te los podés olvidar y el compilador va a insertar una llamada a Drop por detrás. En Concrete, los valores con dueño tienen que consumirse una vez. Si te olvidás de limpiar un recurso, el programa no compila. La limpieza (cleanup) es explícita, con <code>destroy</code> y <code>defer</code>. Es más estricto que Rust y más molesto de escribir, pero significa que el compilador puede razonar por completo sobre los lifetimes de los recursos. No se ejecuta ningún código de limpieza invisible a tus espaldas.</p>
+<p><strong>Las capabilities (capacidades) reemplazan el modelo de autoridad ambiente.</strong> Esta es la grande. En la mayoría de los lenguajes de sistemas, una función puede hacer cualquier cosa que el proceso tenga permitido hacer. Una función sin anotaciones especiales puede abrir archivos, abrir conexiones de red, asignar memoria sin límite y llamar a C. Te enterás de lo que hace una función leyendo su implementación, o confiando en su documentación.</p>
+<p>En Concrete, cada función declara qué tiene permitido hacer:</p>
+<pre class="giallo z-code"><code data-lang="plain"><span class="giallo-l"><span>// bodies elided</span></span>
+<span class="giallo-l"><span>fn sha256(data: &amp;Bytes) with(Alloc) -&gt; String { ... }</span></span>
+<span class="giallo-l"><span>fn serve(port: u16) with(Network, Alloc, Console) -&gt; Int { ... }</span></span>
+<span class="giallo-l"><span>fn allow_command(cmd: Command, policy: Policy) -&gt; Decision { ... }</span></span></code></pre>
+<p><code>sha256</code> puede asignar memoria pero no puede tocar el sistema de archivos ni la red. El compilador lo hace cumplir desde el sistema de tipos. <code>serve</code> puede usar la red, asignar memoria y escribir en la consola, pero no puede leer archivos. <code>allow_command</code> no tiene ninguna anotación de capability. Es pura. Una función solo puede llamar a funciones cuyas capabilities sean un subconjunto de las suyas.</p>
+<p>El vocabulario concreto de capabilities incluye <code>File</code>, <code>Network</code>, <code>Time</code>, <code>Env</code>, <code>Random</code>, <code>Process</code>, <code>Console</code>, <code>Alloc</code> y <code>Unsafe</code>, con <code>Std</code> y alias definidos por el usuario que se expanden a esos nombres concretos. Si una función no declara una, no puede alcanzar transitivamente ninguna función que la use. Esto lo hace cumplir el sistema de tipos, no una convención.</p>
+<p><strong>La confianza se divide en tres.</strong> Rust tiene una sola palabra clave para todo lo que el compilador no puede verificar: <code>unsafe</code>. En Concrete, eso se divide en tres mecanismos distintos:</p>
+<ul>
+<li><strong>Capabilities</strong> (<code>with(File, Network)</code>): efectos semánticos visibles para quien llama. “Esta función hace I/O.” En la firma de la función.</li>
+<li><strong><code>trusted</code></strong>: contención de trucos a nivel de punteros detrás de una API segura. Permite aritmética de punteros, desreferencia cruda, asignación cruda y llamar a una <code>extern fn</code> sin <code>Unsafe</code>, porque el código trusted responde por la seguridad de memoria. NO suprime capabilities, NO relaja la linealidad.</li>
+<li><strong><code>with(Unsafe)</code></strong>: autoridad para cruzar fronteras foráneas llamando a una <code>extern fn</code> desde código común. Una función <code>trusted</code> la absorbe, pero toda <code>extern fn</code> además declara los efectos que ejerce el código foráneo (<code>with(Console)</code>, o <code>with()</code> si no tiene ninguno), y esos efectos siguen obligando a cada llamador. Una <code>trusted extern fn</code> es un binding chico y auditado para funciones de C que son seguras con cualquier argumento, como <code>sqrt</code>, que se puede llamar sin <code>Unsafe</code>.</li>
+</ul>
+<p>Cuando ves <code>trusted fn load_policy(path: &amp;String) with(File, Alloc)</code>, sabés que: hace trabajo con punteros internamente, lee archivos y asigna memoria, y no puede tocar la red. En Rust verías <code>unsafe</code> y tendrías que leer el cuerpo para enterarte de cualquiera de esas cosas.</p>
+<p><strong>El compilador está escrito en Lean 4.</strong> Elegí Lean porque es un buen lenguaje, y eso creó una oportunidad estructural: cada programa en Concrete se convierte en datos de Lean durante la compilación. Esos datos pueden alimentar herramientas de prueba sin pasar por un parser y un modelo separados. Lo que esperaba que pasara empezó a pasar: podés escribir contratos en el código fuente (source contracts), convertirlos en obligaciones de prueba, adjuntar evidencia verificada por Lean y ver cuándo esa evidencia queda desactualizada (stale). Esto todavía no es verificación de punta a punta del binario. Es un puente que funciona entre código de sistemas común y afirmaciones verificadas por máquina sobre ese código.</p>
+<p><strong>Nada de comportamiento oculto.</strong> Nada de destructores implícitos al salir de un scope. Nada de unwinding de excepciones. Nada de sobrecarga de operadores. Nada de closures con captura oculta. Nada de trait objects. Nada de coerciones Deref. Nada de sistema de macros. El código que leés es el código que se ejecuta. Esto hace que el lenguaje sea menos cómodo que Rust en muchos sentidos, y creo que es la concesión (trade-off) correcta para el dominio al que apunta Concrete: firmware, fronteras de seguridad, políticas criptográficas y componentes críticos para la seguridad.</p>
+<p>Rust es excelente para hacer cumplir propiedades de seguridad. Concrete es mejor para convertir al compilador en un tablero de instrumentos en vez de una luz de “check engine”.</p>
+<p>Esa es la afirmación práctica detrás del lenguaje. Si estás construyendo firmware, infraestructura sensible en seguridad, software criptográfico o cualquier otra cosa donde el comportamiento oculto sale caro, Concrete te da un compilador que puede responder directamente preguntas de más alto nivel: qué funciones pueden asignar memoria, qué módulos ganaron autoridad, qué código es lo suficientemente puro como para probarlo, qué fronteras de confianza se movieron. En la mayoría de los lenguajes, esas respuestas las armás juntando pedazos de code review, profiling, documentación y herramientas de análisis estático que coinciden solo en parte. En Concrete, salen de la semántica misma del lenguaje.</p>
+<h2 id="the-compiler-as-an-oracle"><a class="zola-anchor" href="#the-compiler-as-an-oracle" aria-label="Anchor link for: the-compiler-as-an-oracle">#</a>El compilador como oráculo</h2>
+<p>Todas estas decisiones de diseño producen la misma consecuencia estructural: el compilador sabe muchísimo sobre lo que hace cada función de tu programa, y lo sabe por el sistema de tipos, no por heurísticas.</p>
+<p>La mayoría de los compiladores tiran este conocimiento a la basura después de producir un binario. Concrete lo conserva y lo expone. La superficie exacta de reportes fue creciendo, pero los modos importantes incluyen:</p>
+<ul>
+<li><code>--report proof</code> y <code>--report eligibility</code>: qué funciones son lo suficientemente puras como para probarlas, y qué compuertas de prueba no pasan</li>
+<li><code>--report proof-status</code>: qué afirmaciones están probadas, desactualizadas, faltantes, bloqueadas, no elegibles, trusted o a la espera de una nueva verificación</li>
+<li><code>--report proof-bundle</code>: un paquete de evidencia en JSON con el estado de prueba, supuestos, entradas del registro y hechos de dependencias</li>
+<li><code>--report contracts</code>, <code>--report vcs</code> y <code>--report obligation-ledger</code>: contratos en el código fuente, condiciones de verificación generadas y estado de las obligaciones</li>
+<li><code>--report audit</code> y <code>--report traceability</code>: clases de evidencia, fronteras trusted y hechos que van del código fuente al backend</li>
+<li><code>--report authority</code>: para cada capability, qué funciones la requieren y a través de qué cadena de llamadas transitiva</li>
+<li><code>--report alloc</code>: dónde ocurren la asignación, la limpieza y los defer</li>
+<li><code>--report unsafe</code>: fronteras de confianza, funciones extern, cruces unsafe</li>
+<li><code>--report caps</code>: conjuntos de capabilities por función</li>
+<li><code>--report layout</code>: tamaños de structs, alineación, offsets de campos</li>
+<li><code>--report interface</code>: superficie de la API pública</li>
+<li><code>--report mono</code>: código genérico monomorfizado</li>
+</ul>
+<p>Son hechos estructurados que salen del mismo análisis semántico que hace el type checking del código. Mismo código, mismo reporte, mismo resultado. Determinístico.</p>
+<p>En marzo de 2026, el reporte de pruebas (<code>--report proof</code>) de nuestro parser de JSON se veía así:</p>
+<pre class="giallo z-code"><code data-lang="plain"><span class="giallo-l"><span>=== Proof Eligibility Report ===</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span>module Types:</span></span>
+<span class="giallo-l"><span>  ✓ mk_null</span></span>
+<span class="giallo-l"><span>  ✓ mk_bool</span></span>
+<span class="giallo-l"><span>  ✓ mk_number</span></span>
+<span class="giallo-l"><span>  ✓ mk_string</span></span>
+<span class="giallo-l"><span>  ✓ mk_array</span></span>
+<span class="giallo-l"><span>  ✓ mk_object</span></span>
+<span class="giallo-l"><span>  ✓ mk_error</span></span>
+<span class="giallo-l"><span>  ✓ is_error</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span>module StringPool:</span></span>
+<span class="giallo-l"><span>  ✗ store  (requires capabilities: Alloc)</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span>module Lex:</span></span>
+<span class="giallo-l"><span>  ✓ is_ws</span></span>
+<span class="giallo-l"><span>  ✓ is_digit</span></span>
+<span class="giallo-l"><span>  ✓ skip_ws</span></span>
+<span class="giallo-l"><span>  ✓ match_keyword</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span>module Parser:</span></span>
+<span class="giallo-l"><span>  ✓ err</span></span>
+<span class="giallo-l"><span>  ✗ parse_string  (requires capabilities: Alloc)</span></span>
+<span class="giallo-l"><span>  ✓ parse_number</span></span>
+<span class="giallo-l"><span>  ✗ parse_value  (requires capabilities: Alloc)</span></span>
+<span class="giallo-l"><span>  ✗ parse_array  (requires capabilities: Alloc)</span></span>
+<span class="giallo-l"><span>  ✗ parse_object  (requires capabilities: Alloc)</span></span>
+<span class="giallo-l"><span>  ✗ parse_kv  (requires capabilities: Alloc)</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span>Totals: 27 functions, 14 eligible for ProofCore, 13 excluded</span></span></code></pre>
+<p>Cada función recibe un veredicto y una razón. El reporte de autoridad muestra las cadenas de llamadas transitivas:</p>
+<pre class="giallo z-code"><code data-lang="plain"><span class="giallo-l"><span>capability Alloc (13 functions):</span></span>
+<span class="giallo-l"><span>  pub store  &lt;- store -&gt; vec_push</span></span>
+<span class="giallo-l"><span>      parse_string  &lt;- parse_string -&gt; store</span></span>
+<span class="giallo-l"><span>  pub parse_value  &lt;- parse_value -&gt; parse_string</span></span>
+<span class="giallo-l"><span>      parse_array  &lt;- parse_array -&gt; vec_push</span></span>
+<span class="giallo-l"><span>      parse_object  &lt;- parse_object -&gt; vec_push</span></span>
+<span class="giallo-l"><span>      parse_kv  &lt;- parse_kv -&gt; parse_string</span></span></code></pre>
+<p><code>parse_value</code> necesita Alloc porque llama a <code>parse_string</code>, que llama a <code>store</code>, que llama a <code>vec_push</code>. El compilador te dice el camino completo. Un revisor humano lee esto y sabe qué dependencia cortar. Un agente lee esto y tiene un objetivo.</p>
+<h2 id="the-experiment"><a class="zola-anchor" href="#the-experiment" aria-label="Anchor link for: the-experiment">#</a>El experimento</h2>
+<p>Le apunté un agente de IA al parser de JSON de Concrete. 719 líneas, descenso recursivo, maneja la especificación completa de JSON menos los floats y los escapes unicode. Código real que ya fue puesto a prueba. Desde entonces el parser quedó atrás del lenguaje y ya no compila con el compilador actual, así que todos los números que siguen son de marzo de 2026. Las únicas herramientas del agente eran los reportes del compilador y la posibilidad de editar código y correr el programa.</p>
+<p>Punto de partida: <strong>14/27 funciones elegibles para prueba (51,9%)</strong>.</p>
+<p>La pregunta: ¿puede el agente, guiado solamente por reportes estructurados del compilador, mejorar este programa paso a paso?</p>
+<h3 id="round-1-extracting-pure-logic"><a class="zola-anchor" href="#round-1-extracting-pure-logic" aria-label="Anchor link for: round-1-extracting-pure-logic">#</a>Ronda 1: extraer lógica pura</h3>
+<p>El agente leyó el reporte de pruebas y notó que varias funciones excluidas tenían lógica de decisión pura enterrada adentro.</p>
+<p><code>parse_string</code> maneja secuencias de escape. El mapeo de <code>\n</code> al código de carácter 10, de <code>\"</code> a 34, de <code>\\</code> a 92, y así, es lógica de decisión pura. No asigna memoria. No hace I/O. Pero estaba inlineada dentro de una función que asigna memoria, así que el compilador no podía verla como un objetivo de prueba separado.</p>
+<p>El agente la extrajo a su propia función:</p>
+<pre class="giallo z-code"><code data-lang="plain"><span class="giallo-l"><span>pub fn map_escape(esc: i32) -&gt; i32 {</span></span>
+<span class="giallo-l"><span>    if esc == 34 { return 34; }   // \&quot;</span></span>
+<span class="giallo-l"><span>    if esc == 92 { return 92; }   // \\</span></span>
+<span class="giallo-l"><span>    if esc == 47 { return 47; }   // \/</span></span>
+<span class="giallo-l"><span>    if esc == 110 { return 10; }  // \n</span></span>
+<span class="giallo-l"><span>    if esc == 116 { return 9; }   // \t</span></span>
+<span class="giallo-l"><span>    if esc == 114 { return 13; }  // \r</span></span>
+<span class="giallo-l"><span>    if esc == 98 { return 8; }    // \b</span></span>
+<span class="giallo-l"><span>    if esc == 102 { return 12; }  // \f</span></span>
+<span class="giallo-l"><span>    return 0 - 1;</span></span>
+<span class="giallo-l"><span>}</span></span></code></pre>
+<p>El mismo patrón para la clasificación de caracteres en <code>parse_value</code> (“¿este carácter es el comienzo de un string, un número, un array o un objeto?”), la comparación de valores en el harness de tests y la validación de contenido sobrante al final en <code>parse_json</code>.</p>
+<p>El loop después de cada extracción era simple:</p>
+<ol>
+<li>Correr los reportes de elegibilidad y de estado de prueba. ¿Subió la cantidad de funciones elegibles para prueba?</li>
+<li>Correr el programa. ¿Sigue pasando?</li>
+<li>¿Sí a las dos? Quedarse con el cambio.</li>
+</ol>
+<p>Después de esta ronda: <strong>19/32 elegibles para prueba (59,4%)</strong>. Cinco funciones puras nuevas, todas extraídas de código con efectos sin cambiar el comportamiento.</p>
+<p>El agente no necesitó entender qué hace el parser de JSON. No necesitó saber qué es JSON. Leyó un reporte estructurado, identificó funciones excluidas por una razón específica, encontró lógica pura mezclada con lógica con efectos dentro de esas funciones y las separó. El reporte era la guía. El compilador confirmó el resultado.</p>
+<h3 id="round-2-eliminating-unnecessary-allocation"><a class="zola-anchor" href="#round-2-eliminating-unnecessary-allocation" aria-label="Anchor link for: round-2-eliminating-unnecessary-allocation">#</a>Ronda 2: eliminar asignaciones innecesarias</h3>
+<p>Después el agente miró <code>--report alloc</code>.</p>
+<p><code>parse_value</code> es el núcleo recursivo del parser. Cada valor JSON pasa por ahí. Y cada llamada estaba asignando en el heap tres strings para chequear palabras clave:</p>
+<pre class="giallo z-code"><code data-lang="plain"><span class="giallo-l"><span>let kw_true: String = &quot;true&quot;;</span></span>
+<span class="giallo-l"><span>defer drop_string(kw_true);</span></span>
+<span class="giallo-l"><span>if match_keyword(s, p, &amp;kw_true) {</span></span>
+<span class="giallo-l"><span>    return ParseResult { val: mk_bool(1), pos: p + 4 };</span></span>
+<span class="giallo-l"><span>}</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span>let kw_false: String = &quot;false&quot;;</span></span>
+<span class="giallo-l"><span>defer drop_string(kw_false);</span></span>
+<span class="giallo-l"><span>// ...same for &quot;null&quot;</span></span></code></pre>
+<p>Tres pares malloc/free por llamada a <code>parse_value</code>, para comparar un puñado de caracteres. En JSON anidado, <code>parse_value</code> es recursiva. Un objeto como <code>{"a": {"b": {"c": true}}}</code> la llama cuatro veces, y produce doce asignaciones en el heap innecesarias para un solo documento chico. En un archivo JSON grande con miles de valores, son miles de ciclos malloc/free desperdiciados.</p>
+<p>El arreglo era obvio una vez que el reporte lo señaló: matchear palabras clave comparando caracteres directamente, sin necesidad de asignar en el heap:</p>
+<pre class="giallo z-code"><code data-lang="plain"><span class="giallo-l"><span>pub fn match_true(s: &amp;String, pos: i32) -&gt; bool {</span></span>
+<span class="giallo-l"><span>    let slen: i32 = string_length(s) as i32;</span></span>
+<span class="giallo-l"><span>    if pos + 4 &gt; slen { return false; }</span></span>
+<span class="giallo-l"><span>    return string_char_at(s, pos as Int) as i32 == 116       // t</span></span>
+<span class="giallo-l"><span>        &amp;&amp; string_char_at(s, (pos + 1) as Int) as i32 == 114 // r</span></span>
+<span class="giallo-l"><span>        &amp;&amp; string_char_at(s, (pos + 2) as Int) as i32 == 117 // u</span></span>
+<span class="giallo-l"><span>        &amp;&amp; string_char_at(s, (pos + 3) as Int) as i32 == 101;// e</span></span>
+<span class="giallo-l"><span>}</span></span></code></pre>
+<p>Después de este cambio, <code>parse_value</code> desapareció del reporte de asignaciones.</p>
+<p>Resultado final: <strong>22/35 elegibles para prueba (62,9%)</strong>, y <code>parse_value</code> ya no asigna memoria para chequear palabras clave.</p>
+<p>Ese fue el momento en que esto dejó de parecer un truco de salón.</p>
+<h2 id="doing-less-is-doing-more"><a class="zola-anchor" href="#doing-less-is-doing-more" aria-label="Anchor link for: doing-less-is-doing-more">#</a>Hacer menos es hacer más</h2>
+<p>Las dos mejoras salieron de la misma refactorización. Extraer lógica pura y eliminar asignaciones innecesarias fueron el mismo movimiento.</p>
+<p>Los matchers de palabras clave sin asignación de memoria también son funciones puras. Aparecen en los dos reportes: desaparecen del reporte de asignaciones y se suman al reporte de pruebas. Mejor arquitectura y mejor performance, confirmadas por dos reportes distintos del compilador, a partir de un solo cambio estructural.</p>
+<p>En la mayoría de los codebases, la optimización de performance y la calidad del código parecen preocupaciones separadas. Optimizás velocidad en una pasada, refactorizás para que quede claro en otra, y a veces chocan. La versión más rápida es más difícil de leer, la versión más limpia es más lenta. El compilador hizo visible algo que siempre fue cierto pero difícil de ver: la versión más simple de una función, la que hace solo lo que necesita hacer, sin asignaciones incidentales y sin mezclar responsabilidades, es al mismo tiempo la más rápida, la más auditable y la más fácil de probar.</p>
+<p>Esto se desprende de cómo funcionan los reportes de Concrete. Una función que hace menos necesita menos capabilities. Menos capabilities significa más probabilidad de ser pura. Pura significa elegible para prueba. Sin asignaciones incidentales significa más rápida. Son la misma propiedad, la simplicidad, medida desde ángulos distintos. Los reportes la hacen visible.</p>
+<p>Un agente que optimiza cualquiera de estos ejes tiende a mejorar los otros. Esa es una propiedad útil para un loop automatizado. El espacio de búsqueda no es adversarial. No estás cambiando elegibilidad para prueba por performance ni auditabilidad por velocidad. Empujás en una dirección y obtenés mejoras en todos los frentes.</p>
+<h2 id="why-this-does-not-work-in-other-languages"><a class="zola-anchor" href="#why-this-does-not-work-in-other-languages" aria-label="Anchor link for: why-this-does-not-work-in-other-languages">#</a>Por qué esto no funciona en otros lenguajes</h2>
+<p>En Rust, encontrar asignaciones innecesarias significa hacer profiling. Corrés benchmarks, levantás un profiler de heap, te quedás mirando flamegraphs, tratás de descifrar qué asignaciones son incidentales y cuáles esenciales, refactorizás, volvés a hacer profiling y rezás para que los números hayan mejorado. El compilador no te dice nada sobre los patrones de asignación. Dice pasa o no pasa.</p>
+<p>Un agente de IA que hiciera esto en Rust tendría que generar código de benchmarks, correr benchmarks (ruidosos, dependen de la carga del sistema), parsear la salida del profiler (específica de cada herramienta, muchas veces visual), adivinar qué asignaciones son innecesarias, refactorizar, volver a correr los benchmarks y rezar para que el ruido no tape la señal.</p>
+<p>En Concrete, el agente leyó <code>--report alloc</code>, vio tres puntos de limpieza en <code>parse_value</code>, leyó <code>--report authority</code> para entender la cadena de llamadas, reemplazó las asignaciones con comparaciones directas de caracteres y confirmó con <code>--report alloc</code> que <code>parse_value</code> había desaparecido del reporte. Sin profiler. Sin ruido de benchmarks. Señal determinística.</p>
+<p>El compilador de Rust no modela estas propiedades de la misma manera. Rust no trata la asignación de memoria como una propiedad semántica de primera clase. No tiene sistema de capabilities. No distingue entre “esta función asigna memoria porque lo necesita” y “esta función asigna memoria por un patrón de conveniencia”. La información no está ahí para que el compilador la reporte.</p>
+<p>Esta es una cuestión de diseño del lenguaje. No se le puede agregar esto a un lenguaje existente a posteriori. El seguimiento tiene que estar en el sistema de tipos y en las firmas de las funciones. Si <code>with(Alloc)</code> no está en el lenguaje, el compilador no puede calcular la cadena de autoridad transitiva para la asignación de memoria. Si las capabilities no están en las firmas de las funciones, el compilador no puede determinar qué funciones son puras. Los reportes existen porque el lenguaje se diseñó para hacerlos posibles.</p>
+<h2 id="the-feedback-signal-problem"><a class="zola-anchor" href="#the-feedback-signal-problem" aria-label="Anchor link for: the-feedback-signal-problem">#</a>El problema de la señal de feedback</h2>
+<p>Andrej Karpathy viene hablando de “autoresearch”: loops automatizados en los que un agente prueba cambios y usa alguna señal para decidir si se queda con ellos. El cuello de botella siempre es la función de fitness (fitness function).</p>
+<p>Los números de los benchmarks son ruidosos. Una mejora del 2% puede ser error de medición. Una regresión del 5% puede ser carga del sistema. Las suites de tests son binarias: pasa o no pasa, sin gradiente. Las herramientas de análisis estático producen warnings que pueden importar o no. Ninguna de estas cosas le da a un agente una señal limpia contra la cual optimizar. La mayor parte del tiempo estás navegando según el clima.</p>
+<p>Los reportes del compilador son determinísticos. “¿Está <code>parse_value</code> en el reporte de asignaciones?” tiene una sola respuesta. “¿Cuántas funciones son elegibles para prueba?” es un número que no cambia entre corridas. “La cadena de autoridad transitiva para esta capability” es un hecho estructurado que el agente puede parsear y sobre el que puede razonar. Son propiedades exactas de la estructura semántica del programa.</p>
+<p>Esto convierte la optimización de programas en un problema de búsqueda con una función de fitness confiable. Eso es lo que lo vuelve tratable para agentes automatizados.</p>
+<h2 id="the-research-directions-and-why-they-all-become-fitness-functions"><a class="zola-anchor" href="#the-research-directions-and-why-they-all-become-fitness-functions" aria-label="Anchor link for: the-research-directions-and-why-they-all-become-fitness-functions">#</a>Las líneas de investigación, y por qué todas se convierten en funciones de fitness</h2>
+<p>El experimento usó tres reportes. Pero venimos desarrollando líneas de investigación para Concrete que agregan ejes nuevos cada una:</p>
+<p><strong>Presupuestos de autoridad.</strong> Hoy las capabilities son hechos reales por función. Los presupuestos de autoridad extienden esa idea a módulos y paquetes. Imaginate que dependés de una biblioteca para parsear JSON. Declarás:</p>
+<pre class="giallo z-code"><code data-lang="plain"><span class="giallo-l"><span>// sketch: proposed syntax, not implemented</span></span>
+<span class="giallo-l"><span>#[authority(Alloc)]</span></span>
+<span class="giallo-l"><span>import json_parser;</span></span></code></pre>
+<p>Eso es un contrato: <code>json_parser</code> solo puede usar <code>Alloc</code>. Si el próximo release del mantenedor agrega una llamada de logging, aunque esté enterrada tres capas más abajo en una función auxiliar, tu build se rompe. La dependencia violó su presupuesto de autoridad. No necesitaste leer el changelog ni auditar el código fuente. El compilador verificó el conjunto transitivo de capabilities, que ya calcula, y encontró que excedía el presupuesto.</p>
+<p>Esta es la línea de la cadena de suministro (supply chain): hacer que la deriva de autoridad falle cerrada en vez de depender de un changelog o de una auditoría manual. En Rust o en Go, una dependencia puede agregar acceso a la red, lecturas del sistema de archivos o consultas a variables de entorno sin que te enteres, salvo que audites el código o lo agarres en una revisión. En Concrete, los hechos de capabilities subyacentes ya existen; la capa de presupuestos es la compuerta de política que convertiría un conjunto de autoridad ampliado en una falla en tiempo de compilación. Para un agente: reestructurar el código hasta que el conjunto de capabilities de un módulo entre en su presupuesto declarado. Una primera parte ya existe: un paquete puede listar capabilities en <code>deny</code>, dentro de la sección <code>[policy]</code> de <code>Concrete.toml</code>, y el build falla si alguna de sus propias funciones declara una. Los presupuestos sobre dependencias siguen en la hoja de ruta, con una sintaxis distinta a la del boceto de arriba.</p>
+<p><strong>Presupuestos de asignación.</strong> Hoy <code>with(Alloc)</code> es binario. La propuesta clasifica las funciones como NoAlloc, Bounded (asigna memoria pero con una cota demostrable) o Unbounded. El compilador recorre el grafo de llamadas para clasificar. En código crítico para la seguridad de dispositivos médicos, aviónica o control industrial, muchas veces necesitás probar que una función no puede asignar memoria sin límite. Hoy eso es una auditoría manual. Con presupuestos de asignación, lo clasifica el compilador. Para un agente: llevar funciones de Unbounded a Bounded y a NoAlloc, con el compilador confirmando cada paso.</p>
+<p><strong>Seguimiento del costo de ejecución.</strong> Hacer las preguntas que de verdad le importan a un revisor: ¿esta función tiene loops?, ¿el loop está acotado?, ¿hay recursión?, ¿qué tan profunda puede ser la cadena de llamadas estática? Concrete hace que esas preguntas sean más tratables porque no hay dispatch dinámico, ni closures con captura oculta, ni asignaciones ocultas, y el CFG en SSA es limpio. Los callbacks explícitos siguen existiendo, pero la función, el contexto y las capabilities son todos visibles. Para funciones acotadas, se pueden calcular cantidades abstractas de instrucciones. Combinado con los presupuestos de asignación, “esta función corre en tiempo acotado con asignación acotada” pasa a ser el tipo de frase que le podés llevar a un certificador de seguridad. Para un agente: identificar loops no acotados y tratar de acotarlos, con el compilador verificando que la clasificación cambió. Parte de esto ya existe: <code>--report recursion</code>, <code>--report effects</code> (que clasifica los loops en acotados o no acotados), <code>--report stack-depth</code> y <code>--check predictable</code>. El conteo de instrucciones todavía no.</p>
+<p><strong>Diff semántico y deriva de confianza.</strong> Hoy, hacer code review significa leer diffs del código fuente. Ves que alguien cambió 200 líneas en cuatro archivos. Tratás de descifrar si cambió algo importante del comportamiento del programa. Se te puede pasar que una función auxiliar ahora alcanza transitivamente la red, o que una función que antes era pura empezó a asignar memoria.</p>
+<p>El diff semántico reemplaza esto con una comparación estructurada de los reportes del compilador entre dos versiones. La salida se vería más o menos así:</p>
+<pre class="giallo z-code"><code data-lang="plain"><span class="giallo-l"><span>authority changes:</span></span>
+<span class="giallo-l"><span>  + process_request now requires Network (via log_to_server)</span></span>
+<span class="giallo-l"><span>  - validate_input no longer requires File</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span>proof surface:</span></span>
+<span class="giallo-l"><span>  - parse_header dropped from ProofCore (now requires Alloc)</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span>trust boundaries:</span></span>
+<span class="giallo-l"><span>  + new trusted function: fast_copy</span></span></code></pre>
+<p>La salida no es “las líneas que cambiaron” sino “las propiedades de confianza que cambiaron”. Un revisor lee esto y sabe qué mirar con lupa. Una compuerta de CI lee esto y bloquea un PR que agrega autoridad <code>Network</code> a un módulo que antes no tenía ninguna, porque se violó una política semántica. Para un agente: marcar regresiones de confianza y tratar de arreglarlas antes de que lleguen a code review. Esto ya existe como <code>concrete diff</code>, que compara dos paquetes de hechos y agrupa los cambios en confianza debilitada, confianza fortalecida y otros cambios. Su salida se ve distinta del boceto de arriba.</p>
+<p><strong>Arquitectura de pruebas como complemento.</strong> El compilador produce artefactos semánticos estables y reportes de evidencia (<code>Core</code>, <code>ProofCore</code>, estado de prueba, paquetes de pruebas). Las herramientas de prueba, incluyendo Lean, procedimientos de decisión del kernel y solvers externos opcionales, consumen esos hechos en vez de estar fusionadas con la compilación común. Que falle una prueba no significa automáticamente que falle la compilación, salvo que un perfil o una política digan que sí. Podés publicar código que compila e ir ampliando la cobertura de pruebas con el tiempo. <code>ProofCore</code> es el subconjunto probable: sin capabilities, que no sea trusted, que no sea <code>main</code>, sin recursión, sin loops no acotados, sin asignación de memoria, sin llamadas FFI y sin punto flotante. El experimento de autoresearch, extraer lógica pura para hacer crecer ProofCore, es el flujo de trabajo que esta arquitectura habilita.</p>
+<p>Cada una de estas cosas se diseñó para consumo humano. Cada una también produce una función de fitness contra la cual un agente puede optimizar. Si el compilador puede afirmar un hecho con la claridad suficiente para que un humano actúe en base a él, es lo suficientemente claro para que también actúe un agente.</p>
+<h2 id="auditability-and-optimizability-are-the-same-thing"><a class="zola-anchor" href="#auditability-and-optimizability-are-the-same-thing" aria-label="Anchor link for: auditability-and-optimizability-are-the-same-thing">#</a>La auditabilidad y la optimizabilidad son lo mismo</h2>
+<p>Diseñé el sistema de reportes para auditores humanos que necesitan entender qué hace un programa sin leer cada línea. Quería que un revisor de seguridad pudiera preguntar “¿qué autoridad tiene este módulo?” y obtener una respuesta del compilador, no de documentación que podría estar desactualizada. Construí los reportes para auditoría. No esperaba que se convirtieran en una interfaz para optimizar.</p>
+<p>La auditabilidad y la optimización por máquinas son la misma propiedad vista desde dos ángulos. Las propiedades que hacen auditable a un programa (capabilities explícitas, fronteras de confianza visibles, asignación de memoria rastreable) son las mismas propiedades que le dan a un agente una función de fitness confiable. Hacer que el lenguaje sea honesto sobre lo que hace el código, en beneficio de los revisores humanos, lo volvió optimizable por máquinas como efecto secundario.</p>
+<p>Un programa auditable es uno en el que el compilador puede afirmar hechos sobre su comportamiento sin ejecutar el código. Un programa optimizable es uno en el que el compilador puede confirmar que un cambio mejoró alguna propiedad sin correr benchmarks. Son casi el mismo requisito. Si el compilador puede decir “esta función necesita Network por esta cadena de llamadas”, un humano lo puede auditar y un agente puede tratar de eliminarlo.</p>
+<p>Yo estaba pensando en un humano que revisa una herramienta de actualización de firmware y quiere saber “¿esta función puede acceder a la red?”. Que la misma respuesta le sirva a un optimizador automatizado dice algo sobre lo que deberían hacer los compiladores.</p>
+<h2 id="the-bet"><a class="zola-anchor" href="#the-bet" aria-label="Anchor link for: the-bet">#</a>La apuesta</h2>
+<p>El parser de JSON fue un solo programa. En marzo de 2026, el intérprete de MAL de Concrete tenía 60 funciones, con 24 excluidas de ProofCore. Igual que el parser de JSON, ya no compila con el compilador actual. El mismo loop debería funcionar ahí una vez que se actualice, y en cualquier programa sobre el que el compilador pueda reportar. La técnica se generaliza porque los reportes se generalizan.</p>
+<p>La visión es un compilador que participe en el loop de desarrollo como algo más que un guardián de la puerta. La mayoría de los compiladores dicen pasa o no pasa. Con reportes estructurados, el compilador dice qué es cierto sobre tu programa. Con presupuestos de autoridad, dice qué prometiste que iba a ser cierto, y dónde la realidad se aparta. Con diff semántico, dice qué cambió en las propiedades de confianza de tu programa desde la última versión. Cada capa les da más con qué trabajar tanto a humanos como a agentes, y las capas se apoyan unas en otras.</p>
+<p>El compilador se convierte en un oráculo: una fuente de conocimiento estructurado sobre el comportamiento del programa. El agente se convierte en un optimizador que prueba miles de refactorizaciones y se queda con las que mueven esas respuestas en la dirección correcta. El programador fija los objetivos, elige qué propiedades importan y qué presupuestos hacer cumplir, y revisa los resultados. La recompensa es concreta, no una elegancia abstracta: auditorías más ajustadas, fronteras de seguridad más claras, menos adivinanza con la performance y un loop de desarrollo en el que humanos y máquinas se guían por el mismo mapa.</p>
+<p>Un lenguaje que el compilador puede explicar, y que las máquinas pueden mejorar, porque se diseñó para ser honesto sobre lo que hace el código.</p>
+<p><em>Actualizado en octubre de 2026 para reflejar el compilador actual: el link al repositorio, <code>Time</code> en lugar de <code>Clock</code>, qué cubre <code>with(Unsafe)</code>, el flag <code>--report proof</code> detrás de la salida de ejemplo, la lista completa de estados de prueba, fechas en los números de JSON y MAL (ninguno de los dos ejemplos compila hoy) y qué líneas de investigación ya se implementaron en parte (políticas <code>deny</code> por paquete, reportes de loops y recursión, <code>concrete diff</code>, las compuertas actuales de ProofCore).</em></p>
+
+
+        <div class="end-matter">
+          <nav class="previous-next-episodes" aria-label="Navegación de la serie"><a href="https:&#x2F;&#x2F;federicocarrone.com&#x2F;es&#x2F;series&#x2F;concrete&#x2F;proving-systems-code-in-lean&#x2F;" class="button text-align-start" rel="prev">
+                <span class="episode-nav-label">Episodio anterior</span>
+                <span class="episode-nav-title">¿Puedo probar programas de Concrete en Lean?</span>
+              </a><a href="https:&#x2F;&#x2F;federicocarrone.com&#x2F;es&#x2F;series&#x2F;concrete&#x2F;what-concrete-makes-worse&#x2F;" class="button text-align-end" rel="next">
+                <span class="episode-nav-label">Episodio siguiente</span>
+                <span class="episode-nav-title">Lo que Concrete empeora</span>
+              </a></nav>
+
+          <p class="series-backlink">De la serie <a href="/es/series/concrete/">Concrete</a>.</p>
+
+          <section class="cite" aria-label="Cómo citar">
+    <p class="cite-label eyebrow">Citá este texto</p><p class="cite-plain">Carrone, Federico. “Cuando el compilador es el oráculo.” De la serie <em>Concrete</em>. federicocarrone.com (marzo de 2026). https:&#x2F;&#x2F;federicocarrone.com&#x2F;es&#x2F;series&#x2F;concrete&#x2F;when-the-compiler-is-the-oracle.</p>
+<pre class="cite-bibtex"><code>@misc{carrone2026compileroracle,
+  title        = {Cuando el compilador es el oráculo},
+  author       = {Carrone, Federico},
+  series       = {Concrete},
+  howpublished = {federicocarrone.com},
+  year         = {2026},
+  month        = mar,
+  url          = {https:&#x2F;&#x2F;federicocarrone.com&#x2F;es&#x2F;series&#x2F;concrete&#x2F;when-the-compiler-is-the-oracle}
+}</code></pre>
+  </section>
+
+
+          
+<p class="ai-colophon">Escrito con un LLM, como todo lo de este sitio. Las ideas y los errores son míos. <a href="/es/about/#how-i-write">Cómo escribo</a>.</p>
+
+
+          
+          <ul class="tag-list" aria-label="Temas">
+            <li><a href="/es/keywords/concrete/">Concrete</a></li>
+            <li><a href="/es/keywords/programming-languages/">Lenguajes de programación</a></li>
+            <li><a href="/es/keywords/ai/">IA</a></li>
+            <li><a href="/es/keywords/compilers/">Compiladores</a></li>
+            <li><a href="/es/keywords/optimization/">Optimización</a></li>
+          </ul>
+          
+
+          
+  <nav class="ideas-in" aria-label="Ideas en este texto">
+    <span class="ideas-in-label">Ideas en este texto</span>
+    <a class="ideas-in-chip ideas-in-chip--systems" href="/es/explore/#idea=proof">Demostración</a>
+    <a class="ideas-in-chip ideas-in-chip--systems" href="/es/explore/#idea=types">Tipos</a>
+    <a class="ideas-in-chip ideas-in-chip--systems" href="/es/explore/#idea=capabilities">Capabilities</a>
+    <a class="ideas-in-chip ideas-in-chip--systems" href="/es/explore/#idea=compilers">Compiladores</a>
+    <a class="ideas-in-chip ideas-in-chip--systems" href="/es/explore/#idea=ai">IA</a>
+    <a class="ideas-in-chip ideas-in-chip--systems" href="/es/explore/#idea=trust">Confianza</a>
+  </nav>
+
+
+
+          
+          
+          <nav class="share-bar" aria-label="Compartir este artículo">
+            <span class="share-label">Compartir</span>
+            <a href="https://x.com/intent/tweet?url=https%3A%2F%2Ffedericocarrone%2Ecom%2Fes%2Fseries%2Fconcrete%2Fwhen%2Dthe%2Dcompiler%2Dis%2Dthe%2Doracle%2F&text=Cuando%20el%20compilador%20es%20el%20or%C3%A1culo" target="_blank" rel="noopener noreferrer" title="Compartir en X">X</a>
+            <a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Ffedericocarrone%2Ecom%2Fes%2Fseries%2Fconcrete%2Fwhen%2Dthe%2Dcompiler%2Dis%2Dthe%2Doracle%2F" target="_blank" rel="noopener noreferrer" title="Compartir en LinkedIn">LinkedIn</a>
+            <a href="mailto:?subject=Cuando%20el%20compilador%20es%20el%20or%C3%A1culo&body=https%3A%2F%2Ffedericocarrone%2Ecom%2Fes%2Fseries%2Fconcrete%2Fwhen%2Dthe%2Dcompiler%2Dis%2Dthe%2Doracle%2F" title="Compartir por mail">Email</a>
+            <button class="share-copy" data-url="https:&#x2F;&#x2F;federicocarrone.com&#x2F;es&#x2F;series&#x2F;concrete&#x2F;when-the-compiler-is-the-oracle&#x2F;" title="Copiar enlace">Copiar enlace</button>
+          </nav>
+
+          <aside class="newsletter">
+  <p class="newsletter-cta">¿Te gustó? Suscribite para recibir nuevos ensayos por mail.</p>
+  <form action="https://buttondown.com/api/emails/embed-subscribe/federicocarrone" method="post" class="newsletter-form">
+    <input type="hidden" name="tag" value="federicocarrone.com" />
+    <input type="email" name="email" placeholder="tu@email.com" required aria-label="Dirección de email" autocomplete="email" />
+    <button type="submit">Suscribirme</button>
+  </form>
+</aside>
+
+        </div>
+      </div>
+    </div>
+
+    
+  <nav class="read-next" aria-label="Seguí leyendo">
+    <div class="section-head"><h2>Seguí leyendo</h2></div>
+    <ul class="card-grid">
+      <li>
+        <a class="card" href="https://federicocarrone.com/es/series/concrete/a-fact-producing-compiler/">
+          <img src="&#x2F;images&#x2F;photos&#x2F;naca-manometer-board.webp" class="card-image"
+  srcset="https://federicocarrone.com/processed_images/naca-manometer-board.cdef070972645233.webp 480w, https://federicocarrone.com/processed_images/naca-manometer-board.fe665f71eff3dd44.webp 800w, https://federicocarrone.com/processed_images/naca-manometer-board.a54d24b2828731c5.webp 1200w"
+  sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 30vw"
+  width="2400" height="1620"
+  alt="Dos mujeres sentadas frente a una pared de tubos manométricos de vidrio verticales rotulados con el número de ensayo y de corrida; una señala una columna con un lápiz mientras la otra anota lecturas en un portapapeles" style="object-position:center" loading="lazy" decoding="async" />
+          <span class="card-title">Un compilador que produce hechos</span>
+          <span class="card-dek">Concrete ya sabe mucho sobre aquello de lo que depende un programa: autoridad, asignación de memoria, recursión, confianza, obligaciones de seguridad y evidencia de prueba. El próximo paso es hacer que esos hechos sean fáciles de usar para agentes, CI y revisores.</span>
+        </a>
+      </li>
+      <li>
+        <a class="card" href="https://federicocarrone.com/es/articles/type-systems/">
+          <img src="&#x2F;images&#x2F;photos&#x2F;eniac-front-panels.webp" class="card-image"
+  srcset="https://federicocarrone.com/processed_images/eniac-front-panels.663da342e2465336.webp 480w, https://federicocarrone.com/processed_images/eniac-front-panels.fe817a9bf458f261.webp 800w, https://federicocarrone.com/processed_images/eniac-front-panels.54f87e8efa4b8932.webp 1200w"
+  sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 30vw"
+  width="2400" height="1924"
+  alt="Una larga fila de paneles de la ENIAC cubiertos de diales, llaves y cables de conexión" style="object-position:center" loading="lazy" decoding="async" />
+          <span class="card-title">La guía de Fede sobre sistemas de tipos: de generics a tipos dependientes</span>
+          <span class="card-dek">Una guía práctica de sistemas de tipos, desde los generics de todos los días hasta los tipos dependientes que prueban corrección, con ejemplos en Rust, Scala e Idris</span>
+        </a>
+      </li>
+      <li>
+        <a class="card" href="https://federicocarrone.com/es/series/theorem-proving/programming-a-mini-lean-in-julias-type-system/">
+          <img src="&#x2F;images&#x2F;photos&#x2F;pascaline-1642.webp" class="card-image"
+  srcset="https://federicocarrone.com/processed_images/pascaline-1642.6d779dd85a1499a8.webp 480w, https://federicocarrone.com/processed_images/pascaline-1642.dc6ad713ff465721.webp 800w, https://federicocarrone.com/processed_images/pascaline-1642.7f184cbf9bd0e426.webp 1200w"
+  sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 30vw"
+  width="2042" height="1119"
+  alt="Una caja de bronce con una fila de seis diales de rayos en el frente y pequeñas ventanas de resultado a lo largo del borde superior" style="object-position:center" loading="lazy" decoding="async" />
+          <span class="card-title">Programar un mini-Lean en el sistema de tipos de Julia</span>
+          <span class="card-dek">Guillermo Angeris arma un demostrador de teoremas que funciona en 61 líneas de Julia. Un kernel de confianza chiquito, seis axiomas, y el compilador hace el resto. Esta es la construcción.</span>
+        </a>
+      </li>
+      
+    </ul>
+  </nav>
+  
+
+  </article>
+
+</main>
+
+<footer class="full-width content-grid">
+  <div class="footer">
+    <div class="footer-brand">
+      <a class="site-brand" href="&#x2F;es/">Federico Carrone</a>
+      <p>Buenos Aires. Escribo sobre lo que se compone con el tiempo.</p>
+    </div>
+    <div>
+      <h2>Contacto</h2>
+
+      <ul>
+        <li><a href="mailto:mail@fcarrone.com" title="Email">mail@fcarrone.com</a></li>
+        <li><a href="https://x.com/federicocarrone" title="Saludame en X" rel="me">X</a></li>
+        <li><a href="https://github.com/unbalancedparentheses" title="Saludame en GitHub">GitHub</a></li>
+        <li><a href="https://www.linkedin.com/in/federicocarrone/" title="Conectemos en LinkedIn" rel="me">LinkedIn</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>Empresas</h2>
+
+      <ul>
+        <li><a href="https://ergodicgroup.com">ergodicgroup.com</a></li>
+        <li><a href="https://lambdaclass.com/">lambdaclass.com</a></li>
+      </ul>
+    </div>
+
+    <div>
+      <h2>Explorar</h2>
+
+      <ul>
+        <li><a href="&#x2F;es/keywords/">Temas</a></li>
+        <li><a href="https://federicocarrone.com/es/rss.xml">RSS</a></li>
+        <li><a href="https://federicocarrone.com/es/atom.xml">Atom</a></li>
+      </ul>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,722 @@
+<!doctype html>
+<html lang="en">
+<head><meta http-equiv="content-type" content="text/html; charset=utf-8" />
+
+  <meta
+  http-equiv="content-security-policy"
+  content="default-src 'self'; img-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self' https://cloud.umami.is; child-src 'self' https://www.youtube-nocookie.com; connect-src 'self' https://api-gateway.umami.dev; form-action 'self' https://buttondown.com"
+  >
+
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="color-scheme" content="dark light" />
+  <meta name="theme-color" content="#0a0a0b" />
+
+  <title>2,000 Years of Financial Data from 240 Countries</title>
+
+  <link rel="preload" href="/fonts/gloock-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/fonts/pagella-regular-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="https://federicocarrone.com/style/min/main.css?h=0b1fb4744e9375336f1a" />
+  
+  <link rel="stylesheet" href="https://federicocarrone.com/giallo.css" />
+
+  <link rel="icon" type="image/svg+xml" href="https://federicocarrone.com/favicon.svg" />
+  <link rel="icon" type="image/png" sizes="48x48" href="https://federicocarrone.com/favicon-48.png" />
+  <link rel="icon" type="image/x-icon" href="https://federicocarrone.com/favicon.ico" />
+  <link rel="apple-touch-icon" sizes="180x180" href="https://federicocarrone.com/apple-touch-icon.png" />
+  <link rel="alternate" type="application/rss+xml" title="RSS Feed" href="https://federicocarrone.com/rss.xml" />
+  <link rel="alternate" type="application/atom+xml" title="Atom Feed" href="https://federicocarrone.com/atom.xml" />
+  <link rel="alternate" type="text/plain" title="LLM Context" href="https://federicocarrone.com/llms.txt" />
+  <link rel="alternate" type="text/plain" title="LLM Full Context" href="https://federicocarrone.com/llms-full.txt" />
+  <link rel="alternate" type="text/markdown" title="Markdown" href="https://federicocarrone.com/series/leptokurtic/twenty-centuries-of-financial-data/index.md" />
+
+  <link rel="preconnect" href="https://cloud.umami.is" crossorigin />
+  <link rel="dns-prefetch" href="https://cloud.umami.is" />
+  <link rel="preconnect" href="https://api-gateway.umami.dev" crossorigin />
+  <link rel="dns-prefetch" href="https://api-gateway.umami.dev" />
+
+  <meta name="author" content="Federico Carrone" />
+  <meta name="robots" content="index, follow" />
+  <meta name="description" content="An open dataset of exchange rates, gold, rates and debt for 240 countries from 1 CE to 2026. Fat tails are universal; every currency loses to gold." />
+  <meta property="og:title" content="2,000 Years of Financial Data from 240 Countries, from the series Leptokurtic" />
+  <meta property="og:description" content="An open dataset of exchange rates, gold, rates and debt for 240 countries from 1 CE to 2026. Fat tails are universal; every currency loses to gold." />
+  <meta property="og:site_name" content="Federico Carrone" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="article:published_time" content="2026-02-12T00:00:00Z" />
+  <meta property="article:author" content="https://federicocarrone.com/about/" />
+  <meta property="article:tag" content="forex" />
+  <meta property="article:tag" content="exchange rates" />
+  <meta property="article:tag" content="fat tails" />
+  <meta property="article:tag" content="gold" />
+  <meta property="article:tag" content="silver" />
+  <meta property="article:tag" content="interest rates" />
+  <meta property="article:tag" content="commodity prices" />
+  <meta property="article:tag" content="sovereign debt" />
+  <meta property="article:tag" content="volatility" />
+  <meta property="article:tag" content="medieval finance" />
+  <meta property="article:tag" content="currency crisis" />
+  <meta property="article:tag" content="open data" /><meta property="og:type" content="article" />
+  <meta property="og:url" content="https://federicocarrone.com/series/leptokurtic/twenty-centuries-of-financial-data/" />
+  <meta property="og:image" content="https://federicocarrone.com/processed_images/silver-coin-hoard.50d8c85d4e6be09d.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="A heap of worn silver coins stamped with shields and crosses, overlapping in a dense layer that fills the whole frame" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="2,000 Years of Financial Data from 240 Countries" />
+  <meta name="twitter:description" content="An open dataset of exchange rates, gold, rates and debt for 240 countries from 1 CE to 2026. Fat tails are universal; every currency loses to gold." />
+  <meta name="twitter:image" content="https://federicocarrone.com/processed_images/silver-coin-hoard.50d8c85d4e6be09d.jpg" />
+  <meta name="twitter:site" content="@federicocarrone" />
+  <meta name="twitter:creator" content="@federicocarrone" />
+  <link rel="alternate" hreflang="en" href="https://federicocarrone.com/series/leptokurtic/twenty-centuries-of-financial-data/" />
+  <link rel="alternate" hreflang="x-default" href="https://federicocarrone.com/series/leptokurtic/twenty-centuries-of-financial-data/" />
+  <link rel="alternate" hreflang="es" href="https://federicocarrone.com/es/series/leptokurtic/twenty-centuries-of-financial-data/" />
+  <link rel="canonical" href="https://federicocarrone.com/series/leptokurtic/twenty-centuries-of-financial-data/" />
+
+  <script defer src="https://cloud.umami.is/script.js" data-website-id="062ee306-b2e8-479b-80fd-1afeefa0bb29"></script>
+  <script defer src="https://federicocarrone.com/js/code-copy.js?h=92f422011ed543a4a331"></script>
+  <script defer src="https://federicocarrone.com/js/reading-progress.js?h=8ec4e2a70c0de7366ab0"></script>
+  <script defer src="https://federicocarrone.com/js/ui.js?h=b32485c832f619c91c18"></script>
+  <link rel="stylesheet" href="https://federicocarrone.com/vendor/katex/katex.min.css" />
+  <script defer src="https://federicocarrone.com/vendor/katex/katex.min.js"></script>
+  <script defer src="https://federicocarrone.com/vendor/katex/auto-render.min.js"></script>
+  <script defer src="https://federicocarrone.com/js/katex-init.js?h=44c2f3024d1731718ea5"></script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "@id": "https://federicocarrone.com/#website",
+    "url": "https://federicocarrone.com/",
+    "name": "Federico Carrone",
+    "alternateName": "federicocarrone.com",
+    "publisher": {
+      "@type": "Person",
+      "@id": "https://federicocarrone.com/about/#person",
+      "name": "Federico Carrone",
+      "url": "https://federicocarrone.com/about/"
+    },
+    "inLanguage": "en",
+    "potentialAction": {
+      "@type": "SearchAction",
+      "target": {
+        "@type": "EntryPoint",
+        "urlTemplate": "https://federicocarrone.com/search/?q={search_term_string}"
+      },
+      "query-input": "required name=search_term_string"
+    }
+  }
+  </script>
+
+  
+  
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": "Twenty Centuries of Financial Data: What 240 Countries and 2,000 Years Reveal",
+    "author": [{
+      "@type": "Person",
+      "@id": "https://federicocarrone.com/about/#person",
+      "name": "Federico Carrone",
+      "url": "https://federicocarrone.com/about/",
+      "sameAs": [
+        "https://x.com/federicocarrone",
+        "https://github.com/unbalancedparentheses",
+        "https://www.linkedin.com/in/federicocarrone/",
+        "https://ergodicgroup.com/team/"
+      ]
+    }],
+    "publisher": {
+      "@type": "Person",
+      "@id": "https://federicocarrone.com/about/#person",
+      "name": "Federico Carrone",
+      "url": "https://federicocarrone.com"
+    },
+    "url": "https://federicocarrone.com/series/leptokurtic/twenty-centuries-of-financial-data/",
+    "isPartOf": [
+      {
+        "@id": "https://federicocarrone.com/#website"
+      },
+      {
+        "@type": "CreativeWorkSeries",
+        "name": "Leptokurtic",
+        "url": "https://federicocarrone.com/series/leptokurtic/"
+      }
+    ],
+    "inLanguage": "en",
+    "datePublished": "2026-02-12",
+    "image": "https://federicocarrone.com/processed_images/silver-coin-hoard.50d8c85d4e6be09d.jpg",
+    "description": "We assembled forex-centuries, an open dataset of exchange rates, gold, silver, interest rates, commodity prices, GDP, sovereign debt, and more, across 27 sources spanning 1 CE to 2026 and covering 240 countries. Fat tails are universal. Pegged currencies are the most dangerous. Every currency loses against gold.",
+    "keywords": "forex, exchange rates, fat tails, gold, silver, interest rates, commodity prices, sovereign debt, volatility, medieval finance, currency crisis, open data",
+    "wordCount": 4743,
+    "timeRequired": "PT24M",
+    "mainEntityOfPage": {
+      "@type": "WebPage",
+      "@id": "https://federicocarrone.com/series/leptokurtic/twenty-centuries-of-financial-data/"
+    }
+  }
+  </script>
+  
+</head>
+<body class="content-grid has-hero">
+
+<a class="skip-link" href="#main">Skip to content</a>
+<div id="reading-progress" class="full-width" aria-hidden="true"></div><header class="site-header full-width">
+  <a class="site-brand" href="/">Federico Carrone</a>
+  <nav id="menu" aria-label="Main navigation">
+    <button id="menu-toggle" class="menu-toggle" aria-label="Toggle menu" aria-expanded="false">&#9776;</button>
+    <ul>
+      <li><a href="/about/">About</a></li>
+      <li><a href="/articles/">Articles</a></li>
+      <li><a href="/series/" aria-current="page">Series</a></li>
+      <li><a href="/talks/">Talks</a></li>
+      <li><a href="/library/">Library</a></li>
+      <li><a href="/explore/">Explore</a></li>
+      <li><a href="/licenciatura-sistemas-complejos/">Complex Systems</a></li>
+      <li><a href="/search/">Search</a></li>
+      <li class="lang-switch" aria-label="Language">
+        <span class="lang-current" aria-current="true" title="English">EN</span><a href="https://federicocarrone.com/es/series/leptokurtic/twenty-centuries-of-financial-data/" hreflang="es" lang="es" title="Leer en español">ES</a>
+      </li>
+    </ul>
+  </nav>
+</header>
+
+<main id="main" class="full-width content-grid" vocab="https://schema.org">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Home",
+        "item": "https://federicocarrone.com/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Series",
+        "item": "https://federicocarrone.com/series/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "Leptokurtic",
+        "item": "https://federicocarrone.com/series/leptokurtic/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 4,
+        "name": "Twenty Centuries of Financial Data: What 240 Countries and 2,000 Years Reveal"
+      }
+    ]
+  }
+  </script>
+
+  <article class="series-episode" typeof="Article">
+    <span property="isPartOf" typeof="CreativeWorkSeries" hidden><span property="name">Leptokurtic</span><link property="url" href="https://federicocarrone.com/series/leptokurtic/" /></span>
+    <header class="page-hero full-width">
+    <img src="&#x2F;images&#x2F;photos&#x2F;silver-coin-hoard.webp"
+  srcset="https://federicocarrone.com/processed_images/silver-coin-hoard.664898cef03f964b.webp 640w, https://federicocarrone.com/processed_images/silver-coin-hoard.46550f116bfc2e00.webp 1024w, https://federicocarrone.com/processed_images/silver-coin-hoard.a6a37d5f33e6343d.webp 1600w, https://federicocarrone.com/processed_images/silver-coin-hoard.01443f6317d5baed.webp 2400w"
+  sizes="100vw"
+  width="2400" height="1800"
+  alt="A heap of worn silver coins stamped with shields and crosses, overlapping in a dense layer that fills the whole frame" fetchpriority="high" />
+    <div class="page-hero-body">
+      <a class="eyebrow" href="/series/leptokurtic/">Series · Leptokurtic — Fat tails, convexity, and financial risk</a>
+      <h1 property="name">Twenty Centuries of Financial Data: What 240 Countries and 2,000 Years Reveal</h1>
+      <p class="page-hero-dek">We assembled forex-centuries, an open dataset of exchange rates, gold, silver, interest rates, commodity prices, GDP, sovereign debt, and more, across 27 sources spanning 1 CE to 2026 and covering 240 countries. Fat tails are universal. Pegged currencies are the most dangerous. Every currency loses against gold.</p>
+      <div class="page-hero-meta">
+        <time datetime="2026-02-12" property="datePublished">February 12, 2026</time>
+        <span property="timeRequired" content="PT24M">24 min read</span>
+        <span property="keywords" content="forex, exchange rates, fat tails, gold, silver, interest rates, commodity prices, sovereign debt, volatility, medieval finance, currency crisis, open data"><a href="/keywords/forex/">forex</a> · <a href="/keywords/exchange-rates/">exchange rates</a> · <a href="/keywords/fat-tails/">fat tails</a> · <a href="/keywords/gold/">gold</a> · <a href="/keywords/silver/">silver</a> · <a href="/keywords/interest-rates/">interest rates</a> · <a href="/keywords/commodity-prices/">commodity prices</a> · <a href="/keywords/sovereign-debt/">sovereign debt</a> · <a href="/keywords/volatility/">volatility</a> · <a href="/keywords/medieval-finance/">medieval finance</a> · <a href="/keywords/currency-crisis/">currency crisis</a> · <a href="/keywords/open-data/">open data</a></span>
+      </div>
+    </div>
+  </header>
+  <p class="hero-caption full-width">
+    <span class="eyebrow">On the image</span>
+    <span class="hero-caption-note">Someone buried these coins because they trusted silver more than the times. A hoard is a record of prices, debasement and fear left in the ground, the same kind of evidence the essay assembles across twenty centuries.</span>
+    <span>A hoard of English silver coins of Elizabeth I, James I and Charles I, buried in the seventeenth century, at the British Museum, London, 2007. Photo: Hans Hillewaert, CC BY-SA 3.0, via Wikimedia Commons.</span>
+  </p>
+
+
+    <div class="reading paper">
+      <aside class="reading-rail">
+        
+  
+  <nav class="toc" aria-label="Table of contents">
+    <h2>Table of contents</h2>
+    <ul>
+      <li>
+        <a href="https://federicocarrone.com/series/leptokurtic/twenty-centuries-of-financial-data/#the-dataset">The dataset</a>
+        <ul>
+            <li>
+              <a href="https://federicocarrone.com/series/leptokurtic/twenty-centuries-of-financial-data/#exchange-rates">Exchange rates</a>
+            </li>
+            <li>
+              <a href="https://federicocarrone.com/series/leptokurtic/twenty-centuries-of-financial-data/#precious-metals">Precious metals</a>
+            </li>
+            <li>
+              <a href="https://federicocarrone.com/series/leptokurtic/twenty-centuries-of-financial-data/#interest-rates">Interest rates</a>
+            </li>
+            <li>
+              <a href="https://federicocarrone.com/series/leptokurtic/twenty-centuries-of-financial-data/#commodity-prices">Commodity prices</a>
+            </li>
+            <li>
+              <a href="https://federicocarrone.com/series/leptokurtic/twenty-centuries-of-financial-data/#gdp-inflation-wages-and-debt">GDP, inflation, wages, and debt</a>
+            </li>
+            <li>
+              <a href="https://federicocarrone.com/series/leptokurtic/twenty-centuries-of-financial-data/#regime-classifications-and-crises">Regime classifications and crises</a>
+            </li>
+        </ul>
+      </li>
+      <li>
+        <a href="https://federicocarrone.com/series/leptokurtic/twenty-centuries-of-financial-data/#what-fat-tails-mean">What fat tails mean</a>
+        <ul>
+            <li>
+              <a href="https://federicocarrone.com/series/leptokurtic/twenty-centuries-of-financial-data/#log-returns">Log returns</a>
+            </li>
+            <li>
+              <a href="https://federicocarrone.com/series/leptokurtic/twenty-centuries-of-financial-data/#excess-kurtosis">Excess kurtosis</a>
+            </li>
+            <li>
+              <a href="https://federicocarrone.com/series/leptokurtic/twenty-centuries-of-financial-data/#tail-index-and-power-laws">Tail index and power laws</a>
+            </li>
+            <li>
+              <a href="https://federicocarrone.com/series/leptokurtic/twenty-centuries-of-financial-data/#annualized-volatility">Annualized volatility</a>
+            </li>
+            <li>
+              <a href="https://federicocarrone.com/series/leptokurtic/twenty-centuries-of-financial-data/#3-sigma-tail-ratio">3-sigma tail ratio</a>
+            </li>
+        </ul>
+      </li>
+      <li>
+        <a href="https://federicocarrone.com/series/leptokurtic/twenty-centuries-of-financial-data/#daily-data-1971-2025">Daily data (1971-2025)</a>
+      </li>
+      <li>
+        <a href="https://federicocarrone.com/series/leptokurtic/twenty-centuries-of-financial-data/#yearly-data-1791-2025">Yearly data (1791-2025)</a>
+        <ul>
+            <li>
+              <a href="https://federicocarrone.com/series/leptokurtic/twenty-centuries-of-financial-data/#five-centuries-of-tail-estimates-1500-2013">Five centuries of tail estimates (1500-2013)</a>
+            </li>
+        </ul>
+      </li>
+      <li>
+        <a href="https://federicocarrone.com/series/leptokurtic/twenty-centuries-of-financial-data/#the-peg-paradox">The peg paradox</a>
+      </li>
+      <li>
+        <a href="https://federicocarrone.com/series/leptokurtic/twenty-centuries-of-financial-data/#every-currency-loses-against-gold">Every currency loses against gold</a>
+      </li>
+      <li>
+        <a href="https://federicocarrone.com/series/leptokurtic/twenty-centuries-of-financial-data/#cross-currency-correlations">Cross-currency correlations</a>
+      </li>
+      <li>
+        <a href="https://federicocarrone.com/series/leptokurtic/twenty-centuries-of-financial-data/#medieval-exchange-data">Medieval exchange data</a>
+      </li>
+      <li>
+        <a href="https://federicocarrone.com/series/leptokurtic/twenty-centuries-of-financial-data/#why-this-data-matters">Why this data matters</a>
+      </li>
+      <li>
+        <a href="https://federicocarrone.com/series/leptokurtic/twenty-centuries-of-financial-data/#code-and-data">Code and data</a>
+      </li>
+      <li>
+        <a href="https://federicocarrone.com/series/leptokurtic/twenty-centuries-of-financial-data/#references">References</a>
+      </li>
+    </ul>
+  </nav>
+  
+
+      </aside>
+
+      <div class="prose">
+        
+
+        <p>In 1252, Florence minted the gold florin. Within decades it became the dominant trade currency of medieval Europe. Merchants in Bruges, Venice, and Constantinople quoted prices against it. By the 1400s, the florin’s dominance had faded, replaced by the Venetian ducat. Then the Spanish real. Then the Dutch guilder. Then sterling. Then the dollar. Each transition involved devaluations, defaults, and crises that ruined anyone holding the wrong currency at the wrong time.</p>
+<p>We have data on all of this. Not estimates. Actual recorded exchange rates, starting from 1106. And not just exchange rates: gold and silver prices from 1257, interest rates from 1311, commodity prices from 1260, GDP per capita from the year 1 CE, sovereign debt ratios from 1800, and crisis indices covering two centuries of banking panics, currency collapses, and sovereign defaults.</p>
+<p>I assembled <a rel="noopener external" target="_blank" href="https://github.com/unbalancedparentheses/forex-centuries">forex-centuries</a>, the most comprehensive open-source collection of long-run financial and economic data available. 27 sources, 1,100+ files, ~240 countries, spanning twenty centuries. Exchange rates, precious metals, interest rates, commodity prices, inflation, GDP, real wages, sovereign debt, regime classifications, and real effective exchange rates, all in one repository with an automated build pipeline and reproducible analysis. A weekly CI job is scheduled to refresh the automated sources; it is currently failing, so the committed data is what the last successful update left. No other free repository combines this breadth of asset classes across this depth of history. The only comparable product is <a rel="noopener external" target="_blank" href="https://globalfinancialdata.com/">Global Financial Data</a> (commercial, institutional pricing). The goal: provide the raw material for studying how currencies and financial systems behave over centuries, not decades.</p>
+<span id="continue-reading"></span><aside class="toolkit">
+  <p class="toolkit-label">Key takeaways</p>
+  <ul>
+<li>forex-centuries assembles the most comprehensive open-source long-run financial dataset available: 27 sources, 1,100+ files, about 240 countries, twenty centuries, with exchange rates from 1106 and GDP per capita from the year 1.</li>
+<li>Reserve-currency dominance is always temporary. The baton passed from the florin to the ducat, the real, the guilder, sterling, and the dollar, and every handoff was paid for with devaluations, defaults, and crises.</li>
+<li>Long-run currency returns are wildly fat-tailed, with excess kurtosis in the thousands and many currencies in the infinite-variance regime ($\alpha &lt; 2$), so Gaussian volatility and VaR are the wrong instruments.</li>
+<li>Every currency loses against gold over the long run, and fixed pegs hide risk until they break: calm readings, then a cliff.</li>
+<li>The whole dataset is open source and reproducible, with an automated build pipeline. The weekly refresh job is scheduled but currently failing.</li>
+</ul>
+
+</aside>
+<h2 id="the-dataset"><a class="zola-anchor" href="#the-dataset" aria-label="Anchor link for: the-dataset">#</a>The dataset</h2>
+<h3 id="exchange-rates"><a class="zola-anchor" href="#exchange-rates" aria-label="Anchor link for: exchange-rates">#</a>Exchange rates</h3>
+<table><thead><tr><th>Source</th><th>Period</th><th>Description</th></tr></thead><tbody>
+<tr><td><a rel="noopener external" target="_blank" href="https://memdb.libraries.rutgers.edu/spufford-currency">MEMDB Spufford</a></td><td>1106-1500</td><td>13,197 medieval exchange quotations across 521 places</td></tr>
+<tr><td><a rel="noopener external" target="_blank" href="https://memdb.libraries.rutgers.edu/metz-currency">MEMDB Metz</a></td><td>1350-1800</td><td>50,559 records from the Lower Rhine region</td></tr>
+<tr><td><a rel="noopener external" target="_blank" href="https://clio-infra.eu/">Clio Infra</a></td><td>1500-2016</td><td>Exchange rates vs GBP and USD, inflation, bonds, debt, GDP, real wages</td></tr>
+<tr><td><a rel="noopener external" target="_blank" href="https://centerforfinancialstability.org/hfs.php">CFS Historical Financial Statistics</a></td><td>~1500-1950</td><td>Official and market exchange rates, interest rates, money supply, central bank balance sheets</td></tr>
+<tr><td><a rel="noopener external" target="_blank" href="https://www.measuringworth.com/datasets/exchangeglobal/">MeasuringWorth</a></td><td>1791-2025</td><td>41 currencies vs USD, gold (5 series), interest rates, CPI</td></tr>
+<tr><td><a rel="noopener external" target="_blank" href="https://www.bankofengland.co.uk/statistics/research-datasets">Bank of England</a></td><td>1791-2016</td><td>UK millennium dataset (90+ sheets)</td></tr>
+<tr><td><a rel="noopener external" target="_blank" href="https://www.macrohistory.net/database/">JST Macrohistory</a></td><td>1870-2017</td><td>18 advanced economies, 59 macro variables</td></tr>
+<tr><td><a rel="noopener external" target="_blank" href="https://www.riksbank.se/en-gb/statistics/interest-rates-and-exchange-rates/">Sveriges Riksbank</a></td><td>1900-2026</td><td>53 SEK bilateral series, 295,000 observations</td></tr>
+<tr><td><a rel="noopener external" target="_blank" href="https://www.rug.nl/ggdc/productivity/pwt/">Penn World Table</a></td><td>1950-2023</td><td>185 countries, exchange rates and PPP</td></tr>
+<tr><td><a rel="noopener external" target="_blank" href="https://data.imf.org/ifs">IMF IFS</a></td><td>1955-2025</td><td>173 currencies, monthly, 158,000 observations</td></tr>
+<tr><td><a rel="noopener external" target="_blank" href="https://data.bis.org/topics/EER">BIS</a></td><td>1957-2026</td><td>Bilateral and effective rates, ~190 economies, 2.66 million rows</td></tr>
+<tr><td><a rel="noopener external" target="_blank" href="https://data.worldbank.org/indicator/PA.NUS.FCRF">World Bank FX</a></td><td>1960-present</td><td>Official rates, all member countries</td></tr>
+<tr><td><a rel="noopener external" target="_blank" href="https://www.bruegel.org/publications/datasets/real-effective-exchange-rates-for-178-countries-a-new-database">Bruegel/Darvas REER</a></td><td>1960s-2026</td><td>Real effective exchange rates, 178 countries, monthly</td></tr>
+<tr><td><a rel="noopener external" target="_blank" href="https://www.globalmacrodata.com/">Global Macro Database</a></td><td>1960-2024</td><td>243 countries, USD FX and REER</td></tr>
+<tr><td><a rel="noopener external" target="_blank" href="https://fred.stlouisfed.org/categories/94">FRED Daily</a></td><td>1971-2025</td><td>23 daily currency pairs and 2 USD indices</td></tr>
+</tbody></table>
+<h3 id="precious-metals"><a class="zola-anchor" href="#precious-metals" aria-label="Anchor link for: precious-metals">#</a>Precious metals</h3>
+<table><thead><tr><th>Source</th><th>Period</th><th>Description</th></tr></thead><tbody>
+<tr><td><a rel="noopener external" target="_blank" href="https://www.measuringworth.com/datasets/gold/">MeasuringWorth</a></td><td>1257-2025</td><td>Gold prices (5 series: British official, London, US, New York, gold/silver ratio)</td></tr>
+<tr><td><a rel="noopener external" target="_blank" href="https://freegoldapi.com/">FreeGoldAPI</a></td><td>1258-2025</td><td>768-year gold, silver prices, and gold/silver ratio</td></tr>
+<tr><td><a rel="noopener external" target="_blank" href="https://www.lbma.org.uk/prices-and-data/precious-metal-prices">LBMA</a></td><td>1968-2025</td><td>Daily gold and silver in USD, GBP, EUR</td></tr>
+<tr><td><a rel="noopener external" target="_blank" href="https://github.com/datasets/gold-prices">DataHub Gold</a></td><td>1833-2025</td><td>Monthly gold prices USD</td></tr>
+</tbody></table>
+<h3 id="interest-rates"><a class="zola-anchor" href="#interest-rates" aria-label="Anchor link for: interest-rates">#</a>Interest rates</h3>
+<table><thead><tr><th>Source</th><th>Period</th><th>Description</th></tr></thead><tbody>
+<tr><td><a rel="noopener external" target="_blank" href="https://www.bankofengland.co.uk/working-paper/2020/eight-centuries-of-global-real-interest-rates-r-g-and-the-suprasecular-decline-1311-2018">Schmelzing (BoE)</a></td><td>1311-2018</td><td>Real interest rates for 8 countries (Italy, UK, Netherlands, Germany, France, Spain, Japan, US)</td></tr>
+<tr><td><a rel="noopener external" target="_blank" href="https://www.measuringworth.com/datasets/">MeasuringWorth</a></td><td>1729-2025</td><td>UK and US nominal short and long term rates</td></tr>
+</tbody></table>
+<h3 id="commodity-prices"><a class="zola-anchor" href="#commodity-prices" aria-label="Anchor link for: commodity-prices">#</a>Commodity prices</h3>
+<table><thead><tr><th>Source</th><th>Period</th><th>Description</th></tr></thead><tbody>
+<tr><td><a rel="noopener external" target="_blank" href="https://doi.org/10.34894/IPVXMW">Allen-Unger GCPD</a></td><td>1260-1914</td><td>973 commodity price series (wheat, rye, silver, coal, spices) across European and Asian cities</td></tr>
+<tr><td><a rel="noopener external" target="_blank" href="https://www.worldbank.org/en/research/commodity-markets">World Bank Pink Sheet</a></td><td>1960-present</td><td>~70 commodity prices (oil, metals, agriculture), monthly and annual</td></tr>
+</tbody></table>
+<h3 id="gdp-inflation-wages-and-debt"><a class="zola-anchor" href="#gdp-inflation-wages-and-debt" aria-label="Anchor link for: gdp-inflation-wages-and-debt">#</a>GDP, inflation, wages, and debt</h3>
+<table><thead><tr><th>Source</th><th>Period</th><th>Description</th></tr></thead><tbody>
+<tr><td><a rel="noopener external" target="_blank" href="https://www.rug.nl/ggdc/historicaldevelopment/maddison/">Maddison Project</a></td><td>1 CE-2022</td><td>GDP per capita, 178 countries</td></tr>
+<tr><td><a rel="noopener external" target="_blank" href="https://www.riksbank.se/en-gb/statistics/historical-monetary-statistics-of-sweden/">Riksbank Historical Monetary Statistics</a></td><td>1277-2020</td><td>Swedish FX, CPI, wages, GDP, money supply, stocks, bonds (3 volumes, 13 files)</td></tr>
+<tr><td><a rel="noopener external" target="_blank" href="https://data.imf.org/">IMF HPDD</a></td><td>1800-2015</td><td>Sovereign debt-to-GDP, 191 countries</td></tr>
+<tr><td><a rel="noopener external" target="_blank" href="https://carmenreinhart.com/data/">Reinhart-Rogoff</a></td><td>1800-2016</td><td>Debt/GDP, inflation, crisis indices, gold standard dates, regime classifications</td></tr>
+</tbody></table>
+<h3 id="regime-classifications-and-crises"><a class="zola-anchor" href="#regime-classifications-and-crises" aria-label="Anchor link for: regime-classifications-and-crises">#</a>Regime classifications and crises</h3>
+<table><thead><tr><th>Source</th><th>Period</th><th>Description</th></tr></thead><tbody>
+<tr><td><a rel="noopener external" target="_blank" href="https://www.ilzetzki.com/irr-data">IRR Regimes</a></td><td>1946-2016</td><td>De facto exchange rate regime classifications, ~190 countries</td></tr>
+<tr><td><a rel="noopener external" target="_blank" href="https://carmenreinhart.com/data/">Reinhart-Rogoff</a></td><td>1800-2016</td><td>Banking, currency, and debt crisis indices; capital control indicators</td></tr>
+</tbody></table>
+<p>The longest individual exchange rate series is the United States at 526 years (1500-2025, inclusive). The United Kingdom has 237 years of continuous data (1789-2025, inclusive). The medieval data covers exchange quotations across Florence, Bruges, Venice, London, and hundreds of other cities across Europe, Byzantium, and North Africa. For GDP per capita, the Maddison Project traces 178 countries back to 1 CE. For interest rates, Schmelzing’s dataset provides 707 years of real rates across eight countries. For commodity prices, the Allen-Unger database contains 973 individual series spanning the period when Europe transitioned from medieval to modern market economies.</p>
+<p>All derived exchange rate data uses a consistent quoting convention: foreign currency per 1 USD. The build pipeline normalizes, deduplicates, and cross-validates across sources. Where sources overlap, <a rel="noopener external" target="_blank" href="https://www.measuringworth.com/datasets/exchangeglobal/">MeasuringWorth</a> takes priority (carefully curated for continuity), then <a rel="noopener external" target="_blank" href="https://clio-infra.eu/">Clio Infra</a>, then the <a rel="noopener external" target="_blank" href="https://www.globalmacrodata.com/">Global Macro Database</a>.</p>
+<h2 id="what-fat-tails-mean"><a class="zola-anchor" href="#what-fat-tails-mean" aria-label="Anchor link for: what-fat-tails-mean">#</a>What fat tails mean</h2>
+<p>Before diving into the results, a brief primer on the key concepts. If you have read the companion article on <a href="https://federicocarrone.com/series/leptokurtic/detecting-crashes-with-fat-tail-statistics/">crash detection</a>, you can skip this section.</p>
+<h3 id="log-returns"><a class="zola-anchor" href="#log-returns" aria-label="Anchor link for: log-returns">#</a>Log returns</h3>
+<p>Throughout this article, all return calculations use <strong>log returns</strong> (also called continuously compounded returns). If $P_t$ is the exchange rate at time $t$ and $P_{t-1}$ is the rate at the previous period, the log return is:</p>
+<p>$$r_t = \ln\left(\frac{P_t}{P_{t-1}}\right)$$</p>
+<p>Log returns are the standard choice for financial analysis because they are additive over time (you can sum daily log returns to get the yearly return) and symmetric (a +10% followed by a -10% move doesn’t leave you back where you started in simple percentage terms, but log returns account for this correctly).</p>
+<h3 id="excess-kurtosis"><a class="zola-anchor" href="#excess-kurtosis" aria-label="Anchor link for: excess-kurtosis">#</a>Excess kurtosis</h3>
+<p><strong>Kurtosis</strong> measures how much of a distribution’s weight sits in the tails versus near the center. A normal (Gaussian) distribution has a kurtosis of 3. <strong>Excess kurtosis</strong> subtracts that baseline:</p>
+<p>$$\text{Excess kurtosis} = \frac{\mathbb{E}\left[(X - \mu)^4\right]}{\left(\mathbb{E}\left[(X - \mu)^2\right]\right)^2} - 3$$</p>
+<p>where $\mu$ is the mean and $\mathbb{E}$ denotes the expected value. If excess kurtosis is 0, the distribution has Gaussian-like tails. If it is positive, the tails are heavier: extreme events happen more often than a bell curve predicts. An excess kurtosis of 5 means the extreme observations are far more frequent than normal. An excess kurtosis of 4,110, as we will see for Sri Lanka, means the distribution looks nothing like a Gaussian.</p>
+<h3 id="tail-index-and-power-laws"><a class="zola-anchor" href="#tail-index-and-power-laws" aria-label="Anchor link for: tail-index-and-power-laws">#</a>Tail index and power laws</h3>
+<p>Many financial distributions follow a <strong>power law</strong> in the tails. The probability of seeing a value larger than $x$ falls as:</p>
+<p>$$P(X &gt; x) \sim x^{-\alpha}$$</p>
+<p>The exponent $\alpha$ is the <strong>tail index</strong>. It tells you how heavy the tail is:</p>
+<ul>
+<li>$\alpha &lt; 2$: <strong>Infinite variance.</strong> The distribution is so fat-tailed that the variance does not converge no matter how many observations you collect. Computing a standard deviation is meaningless because the number you get depends on your sample size.</li>
+<li>$\alpha$ between 2 and 4: <strong>Finite variance but infinite kurtosis.</strong> Fat tails, but the standard deviation at least converges. This is where many financial assets live.</li>
+<li>$\alpha &gt; 4$: <strong>Moderate tails.</strong> Still fatter than Gaussian, but standard tools become somewhat reasonable.</li>
+</ul>
+<p>We estimate $\alpha$ using the <strong>Hill estimator</strong>. Sort the $n$ observations in descending order, take the $k$ largest, and compute:</p>
+<p>$$\hat{\alpha} = k \left( \sum_{i=1}^{k} \ln \frac{X_{(i)}}{X_{(k)}} \right)^{-1}$$</p>
+<p>where $X_{(1)} \geq X_{(2)} \geq \ldots$ are the order statistics. The choice of $k$ matters: too small and the estimate is noisy; too large and you include observations from the body of the distribution. A Hill plot ($\alpha$ versus $k$) helps find the stable region.</p>
+<h3 id="annualized-volatility"><a class="zola-anchor" href="#annualized-volatility" aria-label="Anchor link for: annualized-volatility">#</a>Annualized volatility</h3>
+<p><strong>Annualized volatility</strong> is the standard deviation of returns scaled to one year. If $\sigma_d$ is the standard deviation of daily log returns, the annualized figure is:</p>
+<p>$$\sigma_{\text{ann}} = \sigma_d \times \sqrt{252}$$</p>
+<p>where 252 is the approximate number of trading days per year. This gives a single number summarizing “how much does this currency move in a typical year.” EUR/USD at 10% annualized volatility means a one-standard-deviation annual move is about 10 cents on the dollar. Venezuela at 380% means the currency can lose most of its value in a single year.</p>
+<h3 id="3-sigma-tail-ratio"><a class="zola-anchor" href="#3-sigma-tail-ratio" aria-label="Anchor link for: 3-sigma-tail-ratio">#</a>3-sigma tail ratio</h3>
+<p>The <strong>3-sigma tail ratio</strong> compares how often extreme events actually occur versus how often a Gaussian would predict. Under a normal distribution, returns beyond 3 standard deviations from the mean should happen about 0.27% of the time. If the actual frequency is 1.08%, the tail ratio is 4x. A ratio above 1 means fatter tails than normal; a ratio below 1 means thinner tails (which can happen in pegged currencies that suppress small moves but concentrate risk in huge jumps).</p>
+<h2 id="daily-data-1971-2025"><a class="zola-anchor" href="#daily-data-1971-2025" aria-label="Anchor link for: daily-data-1971-2025">#</a>Daily data (1971-2025)</h2>
+<p>The central finding from running <a rel="noopener external" target="_blank" href="https://github.com/unbalancedparentheses/fatcrash">fatcrash</a> on this data: <strong>fat tails are universal across all currencies, all time scales, and all centuries.</strong></p>
+<p>Every one of the 23 <a rel="noopener external" target="_blank" href="https://fred.stlouisfed.org/categories/94">FRED</a> daily currency pairs has heavier tails than a Gaussian distribution. For most floating pairs, three-sigma events happen about 3 to 6 times more often than a normal distribution predicts. Pegged and tightly managed pairs are a special case: they can show tail ratios below 1 even with extreme kurtosis because daily returns are compressed near zero. Even EUR/USD, the most liquid pair in the world, has excess kurtosis of 2.5 and 4x too many tail events.</p>
+<p>The most extreme daily tails:</p>
+<table><thead><tr><th>Currency</th><th style="text-align: center">Ann. Vol</th><th style="text-align: center">Excess Kurtosis</th><th style="text-align: center">3-sigma Tail Ratio</th></tr></thead><tbody>
+<tr><td>LKR/USD</td><td style="text-align: center">11.7%</td><td style="text-align: center">4,110</td><td style="text-align: center">2.98x</td></tr>
+<tr><td>CNY/USD</td><td style="text-align: center">8.2%</td><td style="text-align: center">3,846</td><td style="text-align: center">0.53x</td></tr>
+<tr><td>VEF/USD</td><td style="text-align: center">380.7%</td><td style="text-align: center">2,560</td><td style="text-align: center">0.28x</td></tr>
+<tr><td>THB/USD</td><td style="text-align: center">8.7%</td><td style="text-align: center">279</td><td style="text-align: center">5.32x</td></tr>
+<tr><td>HKD/USD</td><td style="text-align: center">3.2%</td><td style="text-align: center">261</td><td style="text-align: center">5.09x</td></tr>
+<tr><td>KRW/USD</td><td style="text-align: center">10.8%</td><td style="text-align: center">140</td><td style="text-align: center">4.37x</td></tr>
+</tbody></table>
+<p>Sri Lanka (LKR) has an excess kurtosis of 4,110. For context, a Gaussian distribution has excess kurtosis of 0. The Student’s t-distribution with 3 degrees of freedom, often used as a “fat-tailed alternative” in finance, has excess kurtosis of infinity (undefined). LKR’s distribution is empirically closer to the Student’s t than to the Gaussian.</p>
+<p>Note the paradox in the tail ratio column: CNY and VEF have enormous kurtosis but tail ratios <em>below</em> 1. This happens because these currencies are pegged or managed. Their daily returns are almost always exactly zero (the peg holds), so the standard deviation is very small. The rare days when the peg breaks produce moves that are extreme in absolute terms but may not exceed 3 of those tiny standard deviations as often as you would expect, because the distribution is a spike at zero with a few catastrophic outliers rather than a smooth bell curve. The kurtosis captures this shape; the simple tail ratio can miss it.</p>
+<h2 id="yearly-data-1791-2025"><a class="zola-anchor" href="#yearly-data-1791-2025" aria-label="Anchor link for: yearly-data-1791-2025">#</a>Yearly data (1791-2025)</h2>
+<p>On yearly timescales, the tails are even more extreme. Using <a rel="noopener external" target="_blank" href="https://www.measuringworth.com/datasets/exchangeglobal/">MeasuringWorth</a> data:</p>
+<table><thead><tr><th>Country</th><th style="text-align: center">Years</th><th style="text-align: center">Excess Kurtosis</th><th style="text-align: center">Worst Year</th></tr></thead><tbody>
+<tr><td>Mexico</td><td style="text-align: center">234</td><td style="text-align: center">83.7</td><td style="text-align: center">-86%</td></tr>
+<tr><td>Austria</td><td style="text-align: center">234</td><td style="text-align: center">49.9</td><td style="text-align: center">-100%</td></tr>
+<tr><td>Israel</td><td style="text-align: center">234</td><td style="text-align: center">46.7</td><td style="text-align: center">-100%</td></tr>
+<tr><td>Germany</td><td style="text-align: center">234</td><td style="text-align: center">37.8</td><td style="text-align: center">-100%</td></tr>
+<tr><td>Peru</td><td style="text-align: center">234</td><td style="text-align: center">36.2</td><td style="text-align: center">-100%</td></tr>
+<tr><td>Argentina</td><td style="text-align: center">234</td><td style="text-align: center">19.9</td><td style="text-align: center">-100%</td></tr>
+<tr><td>Brazil</td><td style="text-align: center">234</td><td style="text-align: center">13.3</td><td style="text-align: center">-100%</td></tr>
+<tr><td>United Kingdom</td><td style="text-align: center">234</td><td style="text-align: center">5.2</td><td style="text-align: center">-33%</td></tr>
+</tbody></table>
+<p>Germany’s kurtosis of 37.8 reflects a single year: 1923, when the mark lost effectively all its value. But this is exactly the point. A model that treats 1923 as an outlier to be excluded is a model that doesn’t understand what kind of distribution it is dealing with. In a fat-tailed distribution, the extreme observation <em>is</em> the distribution. Remove it and you are estimating the wrong thing. As <a rel="noopener external" target="_blank" href="https://arxiv.org/abs/2001.10488">Taleb (2020)</a> emphasizes, the sample mean and sample variance of a power-law distribution are dominated by the largest observation. That single observation contains more information about the tail than all the other observations combined.</p>
+<h3 id="five-centuries-of-tail-estimates-1500-2013"><a class="zola-anchor" href="#five-centuries-of-tail-estimates-1500-2013" aria-label="Anchor link for: five-centuries-of-tail-estimates-1500-2013">#</a>Five centuries of tail estimates (1500-2013)</h3>
+<p>Using fatcrash’s Hill estimator on the <a rel="noopener external" target="_blank" href="https://clio-infra.eu/">Clio Infra</a> data (1500-2013, 138 countries with 50+ years of data):</p>
+<table><thead><tr><th>Tail regime</th><th style="text-align: center">Countries</th><th style="text-align: center">Percentage</th></tr></thead><tbody>
+<tr><td>$\alpha &lt; 2$ (Hill estimate in the infinite-variance regime)</td><td style="text-align: center">98</td><td style="text-align: center"><strong>71%</strong></td></tr>
+<tr><td>$\alpha$ 2-4 (fat tails, finite variance)</td><td style="text-align: center">37</td><td style="text-align: center">27%</td></tr>
+<tr><td>$\alpha &gt; 4$ (moderate tails)</td><td style="text-align: center">3</td><td style="text-align: center">2%</td></tr>
+</tbody></table>
+<p>71% of countries land in the Hill-estimated $\alpha &lt; 2$ regime. The median tail index $\alpha$ across all 138 countries is 1.57. For these currencies, variance-based summaries are unstable and can move dramatically as you add observations. In practice, the reported standard deviation depends heavily on sample length and on whether the largest devaluations are present in the window.</p>
+<p>This goes far beyond a marginal statistical issue: the foundational assumptions behind Modern Portfolio Theory, CAPM, Black-Scholes-style modeling, and variance-based VaR become highly fragile when the tail is this heavy. For a majority of the currencies in this sample, finite-variance approximations are at best unstable and at worst badly misleading.</p>
+<h2 id="the-peg-paradox"><a class="zola-anchor" href="#the-peg-paradox" aria-label="Anchor link for: the-peg-paradox">#</a>The peg paradox</h2>
+<p>The most counterintuitive finding: currencies with the lowest daily volatility have some of the highest excess kurtosis.</p>
+<p>HKD/USD has 3.2% annualized volatility (barely moves) but excess kurtosis of 261. CNY/USD has 8.2% volatility but excess kurtosis of 3,846. Freely floating currencies like GBP/USD, with 10.1% volatility, have excess kurtosis of 5.4.</p>
+<p>A <strong>peg</strong> compresses daily volatility to near zero. The central bank intervenes to keep the rate fixed, absorbing shocks with reserves instead of letting the price adjust. But when the peg breaks — when the central bank runs out of reserves or loses the political will to defend it — the move is catastrophic. The distribution is a spike at zero with rare but enormous outliers. This is exactly the kind of distribution that <strong>Value at Risk</strong> (VaR) models fail on. VaR estimates the loss you won’t exceed with some high probability (say 99%) on a given day. It says risk is low (because daily moves are tiny). The true risk is high (because the peg can snap at any time, and when it does, the loss is 10 to 50 standard deviations).</p>
+<p>The regime data from <a rel="noopener external" target="_blank" href="https://www.nber.org/papers/w23134">Ilzetzki, Reinhart, and Rogoff (2019)</a>, covering 1946-2016, confirms this pattern:</p>
+<table><thead><tr><th>Regime</th><th style="text-align: center">N Countries</th><th style="text-align: center">Volatility</th><th style="text-align: center">Excess Kurtosis</th></tr></thead><tbody>
+<tr><td>Free float</td><td style="text-align: center">9</td><td style="text-align: center">10.8%</td><td style="text-align: center">0.8</td></tr>
+<tr><td>Managed float</td><td style="text-align: center">33</td><td style="text-align: center">56.7%</td><td style="text-align: center">129.3</td></tr>
+<tr><td>Crawling peg</td><td style="text-align: center">31</td><td style="text-align: center">53.6%</td><td style="text-align: center">139.7</td></tr>
+<tr><td>Peg</td><td style="text-align: center">37</td><td style="text-align: center">59.5%</td><td style="text-align: center">132.9</td></tr>
+<tr><td>Freely falling</td><td style="text-align: center">12</td><td style="text-align: center">225.1%</td><td style="text-align: center">16.0</td></tr>
+</tbody></table>
+<p>Free-floating currencies have low kurtosis (0.8) because the market absorbs shocks continuously through small daily moves. Pegged and managed currencies suppress daily volatility but accumulate stress that releases in catastrophic jumps, producing kurtosis 160 times higher than free floats.</p>
+<p>This is <a rel="noopener external" target="_blank" href="https://arxiv.org/abs/2001.10488">Taleb’s</a> fragility argument in data. Suppressing volatility does not reduce risk. It concentrates risk into rare, large events. The peg creates an illusion of stability that makes the eventual break more damaging, both financially and psychologically, because nobody is positioned for it. Small, frequent adjustments are antifragile: each one releases pressure and provides information. Rigid pegs are fragile: they hide information until the system snaps.</p>
+<p>The “freely falling” category is instructive too. These are currencies in hyperinflation or free-fall collapse. They have the highest volatility (225%) but moderate kurtosis (16.0). When a currency is already collapsing every day, there is no pent-up pressure left. The tails are fat but not as extreme as a peg because the large moves are continuous rather than sudden.</p>
+<h2 id="every-currency-loses-against-gold"><a class="zola-anchor" href="#every-currency-loses-against-gold" aria-label="Anchor link for: every-currency-loses-against-gold">#</a>Every currency loses against gold</h2>
+<p>Using gold price data from <a rel="noopener external" target="_blank" href="https://datahub.io/core/gold-prices">DataHub</a> and <a rel="noopener external" target="_blank" href="https://www.measuringworth.com/datasets/gold/">MeasuringWorth</a> cross-referenced with exchange rates, we computed the cumulative gold purchasing power retained by major currencies.</p>
+<p>The British pound has data going back to 1257. For roughly 600 years (1257 to the early 1900s), the pound maintained its gold purchasing power relatively well, fluctuating within a band. The <strong>gold standard</strong> enforced discipline: because the pound was defined as a fixed weight of gold, debasement required a deliberate political act (reducing the gold content of coins, or suspending convertibility). Then the 20th century happened: two world wars, the end of the gold standard, and continuous inflation. The pound has lost the vast majority of its gold purchasing power since 1900.</p>
+<p>Every other currency follows the same arc, just faster. The dollar has lost most of its gold value since 1789. The yen, rupee, and most Latin American currencies show steeper declines. No currency in the dataset has gained gold purchasing power over its full history.</p>
+<p>This should be read as an empirical observation, not an argument for or against the gold standard. Over multi-century timescales, fiat currencies consistently debase against a fixed-supply asset. The rate of debasement varies enormously, but the long-run direction is consistent. <a rel="noopener external" target="_blank" href="https://press.princeton.edu/books/paperback/9780691152646/this-time-is-different">Reinhart and Rogoff (2009)</a> document this pattern systematically across eight centuries: governments debase currencies to finance wars, bail out banks, and cover deficits. The mechanism changes (coin clipping in the medieval period, money printing in the modern era), yet the long-run outcome is the same.</p>
+<p>The dataset includes monthly gold inflation data for 174 currencies from 1940 to 2025 and yearly data for 243 countries from 1257 to 2025.</p>
+<h2 id="cross-currency-correlations"><a class="zola-anchor" href="#cross-currency-correlations" aria-label="Anchor link for: cross-currency-correlations">#</a>Cross-currency correlations</h2>
+<p>The daily correlation matrix reveals clear geographic and economic clusters:</p>
+<ul>
+<li><strong>European cluster</strong>: GBP, CHF, NOK, SEK, DKK, EUR move together, reflecting economic integration and policy coordination.</li>
+<li><strong>Asian managed currencies</strong>: SGD, MYR, THB form a tight cluster. These currencies are managed with reference to trade-weighted baskets that include each other.</li>
+<li><strong>Asian pegged</strong>: CNY, HKD, LKR are nearly uncorrelated with everything else. Their pegs decouple them from market forces most of the time.</li>
+<li><strong>Commodity/Antipodean</strong>: CAD, AUD, NZD cluster together, driven by commodity export exposure.</li>
+<li><strong>Latin America</strong>: BRL and MXN show some correlation but are more idiosyncratic, driven by country-specific crises.</li>
+<li><strong>Venezuela</strong>: VEF is essentially uncorrelated with all other currencies. Hyperinflation creates noise that overwhelms any trade or policy signal.</li>
+</ul>
+<p>For portfolio construction, the implication is that holding multiple European currencies does not diversify FX risk much. Holding a European and an Asian currency does. But the “low correlation” of pegged currencies is misleading. In a global crisis, correlations spike as all pegs come under simultaneous pressure. The correlations that matter most are the ones you observe in the worst 1% of days, not the average.</p>
+<h2 id="medieval-exchange-data"><a class="zola-anchor" href="#medieval-exchange-data" aria-label="Anchor link for: medieval-exchange-data">#</a>Medieval exchange data</h2>
+<p>The oldest records in the dataset come from the <a rel="noopener external" target="_blank" href="https://memdb.libraries.rutgers.edu/">Medieval and Early Modern Data Bank</a> (MEMDB). <a rel="noopener external" target="_blank" href="https://memdb.libraries.rutgers.edu/about-spufford-currency">Spufford’s</a> collection contains 13,197 exchange quotations from 521 places across Europe, Byzantium, and North Africa, from 1106 to 1500. <a rel="noopener external" target="_blank" href="https://memdb.libraries.rutgers.edu/metz-currency">Metz’s</a> collection adds 50,559 records from the Lower Rhine region, from 1350 to 1800, documenting trades in Reichstaler, ducats, marks, and dozens of other coin types.</p>
+<p>This data matters for a specific reason. Modern exchange rate theory is built on a sample that starts, at earliest, in 1971 (the end of Bretton Woods). Occasionally researchers go back to 1945 or 1900. That gives us, at best, 125 years of data in a world where currency systems have existed for nearly a millennium. The <a rel="noopener external" target="_blank" href="https://doi.org/10.34894/IPVXMW">Allen-Unger Global Commodity Prices Database</a> extends this even further: 973 commodity price series from 1260 to 1914, documenting the prices of wheat, rye, silver, coal, spices, and dozens of other goods across European and Asian cities. Combined with the medieval exchange rates, we can study how commodity prices and exchange rates interacted during the very period when modern financial markets were emerging.</p>
+<p>The medieval data shows that the basic patterns we observe today — fat tails, sudden devaluations, contagion across trading partners — are not artifacts of modern fiat money or floating exchange rates. The Florentine banking crises of the 1340s, when the Bardi and Peruzzi banks collapsed after England defaulted on war debts, caused exchange rate disruptions across Europe that look structurally similar to modern currency crises despite the very different institutions involved. This tail behavior predates the post-1971 monetary regime; it appears to be a feature of exchange rates as such.</p>
+<p><a rel="noopener external" target="_blank" href="https://eh.net/book_reviews/handbook-of-world-exchange-rates-1590-1914/">Denzel (2010)</a> documents this pattern further in his <em>Handbook of World Exchange Rates, 1590-1914</em>, showing that the early modern period had its own currency crises, debasements, and contagion episodes. The mechanisms of medieval and early modern exchange rate volatility (coin debasement, sovereign default, banking panic) differ from modern ones (central bank policy, capital flows, speculative attacks), but the statistical signature is the same: power-law tails and clustered extremes.</p>
+<h2 id="why-this-data-matters"><a class="zola-anchor" href="#why-this-data-matters" aria-label="Anchor link for: why-this-data-matters">#</a>Why this data matters</h2>
+<p>Most financial research operates on 20 to 50 years of data. This is a problem for studying events that happen once every 30 to 80 years. If you have 40 years of data and the event you care about has a 2% annual probability, you might see it once, or not at all. Your sample is too short to estimate the tail.</p>
+<p>With 2,000 years of data across 240 countries and 27 sources, we have a much larger sample of extreme events. The <a rel="noopener external" target="_blank" href="https://clio-infra.eu/">Clio Infra</a> data alone contains dozens of hyperinflations, currency collapses, and regime transitions. <a rel="noopener external" target="_blank" href="https://carmenreinhart.com/data/">Reinhart and Rogoff’s</a> crisis indices catalogue two centuries of banking panics, sovereign defaults, and currency crashes. <a rel="noopener external" target="_blank" href="https://www.bankofengland.co.uk/working-paper/2020/eight-centuries-of-global-real-interest-rates-r-g-and-the-suprasecular-decline-1311-2018">Schmelzing’s</a> interest rate data shows that the secular decline in rates is a 700-year trend, not a 40-year anomaly. Combined with the <a rel="noopener external" target="_blank" href="https://fred.stlouisfed.org/categories/94">FRED</a> daily data, we can study the same phenomenon at both high frequency (daily) and long duration (centuries).</p>
+<p>Three things become clear with this much data:</p>
+<ol>
+<li>
+<p><strong>Standard risk models underestimate tail risk by orders of magnitude.</strong> When 71% of countries have infinite-variance exchange rate distributions ($\alpha &lt; 2$), any model that assumes finite variance (CAPM, Black-Scholes, mean-variance optimization) is systematically wrong. It does not give conservative estimates. It gives estimates of the wrong quantity. You cannot approximate a distribution with $\alpha = 1.5$ using a Gaussian any more than you can approximate a Cauchy distribution with a Gaussian. The moments do not exist.</p>
+</li>
+<li>
+<p><strong>Stability is not safety.</strong> Pegged currencies look stable until they are not. Managed currencies look stable until they are not. Low volatility regimes have the highest kurtosis. The absence of small crises is often the precondition for a large one. This pattern — suppressed volatility leading to explosive tail events — appears in every subset of the data: daily, yearly, medieval, modern, developed, developing.</p>
+</li>
+<li>
+<p><strong>Currency debasement is the norm, not the exception.</strong> Over multi-century timescales, every currency in the dataset loses purchasing power against gold. The rate varies enormously (some countries lose 99% in a decade, others take centuries), but the direction is uniform. Any financial plan that assumes a stable currency over a 30-year horizon is making an assumption that contradicts 2,000 years of data.</p>
+</li>
+</ol>
+<h2 id="code-and-data"><a class="zola-anchor" href="#code-and-data" aria-label="Anchor link for: code-and-data">#</a>Code and data</h2>
+<p>The full dataset and build pipeline are open source:</p>
+<p><a rel="noopener external" target="_blank" href="https://github.com/unbalancedparentheses/forex-centuries">github.com/unbalancedparentheses/forex-centuries</a></p>
+<p>The repository includes:</p>
+<ul>
+<li>Raw data from all 27 sources (1,100+ files), 23 of which are fetched by a weekly CI pipeline that is scheduled but currently failing</li>
+<li>A 12-step ETL pipeline that normalizes, deduplicates, and cross-validates</li>
+<li>Derived datasets:
+<ul>
+<li>Unified yearly panel (24,656 rows, 243 countries), normalized daily rates (271,228 rows), log returns, rolling volatility</li>
+<li>Regime classifications, gold inflation for 174 currencies, correlation matrices</li>
+<li>Momentum analysis: 3/6/12 month momentum and reversals for 23 FRED currencies</li>
+<li>Sigma event frequencies: observed 2-5$\sigma$ events vs Gaussian expected counts per currency</li>
+<li>JST asset class returns: real returns on equities, housing, bonds, and bills across 18 countries (1870-2017)</li>
+<li>20-year rolling stock-bond correlations from JST data</li>
+</ul>
+</li>
+<li>9 charts: fat-tail histograms, QQ-plots, peg paradox scatter, tail ratio bars, rolling volatility, correlation heatmap, gold erosion, regime timeline</li>
+<li>52 data validation checks with outlier detection and cross-source consistency</li>
+<li>17 unit tests with synthetic data</li>
+<li>Quickstart scripts (pure Python and pandas versions)</li>
+<li>A Jupyter exploration notebook</li>
+</ul>
+<p>The companion crash detection toolkit: <a rel="noopener external" target="_blank" href="https://github.com/unbalancedparentheses/fatcrash">github.com/unbalancedparentheses/fatcrash</a></p>
+<h2 id="references"><a class="zola-anchor" href="#references" aria-label="Anchor link for: references">#</a>References</h2>
+<ul>
+<li>Spufford, P. (1986). <a rel="noopener external" target="_blank" href="https://books.google.com/books/about/Handbook_of_Medieval_Exchange.html?id=IvgoAAAAYAAJ"><em>Handbook of Medieval Exchange</em></a>. Royal Historical Society.</li>
+<li>Metz, R. (1990). <a rel="noopener external" target="_blank" href="https://memdb.libraries.rutgers.edu/metz-currency"><em>Geld, Wahrung und Preisentwicklung</em></a>. (Rhine region, 1350-1800).</li>
+<li>Denzel, M. (2010). <a rel="noopener external" target="_blank" href="https://eh.net/book_reviews/handbook-of-world-exchange-rates-1590-1914/"><em>Handbook of World Exchange Rates, 1590-1914</em></a>. Ashgate.</li>
+<li>Reinhart, C. and Rogoff, K. (2009). <a rel="noopener external" target="_blank" href="https://press.princeton.edu/books/paperback/9780691152646/this-time-is-different"><em>This Time Is Different: Eight Centuries of Financial Folly</em></a>. Princeton University Press.</li>
+<li>Ilzetzki, E., Reinhart, C. and Rogoff, K. (2019). <a rel="noopener external" target="_blank" href="https://www.nber.org/papers/w23134"><em>Exchange Arrangements Entering the 21st Century: Which Anchor Will Hold?</em></a> Quarterly Journal of Economics, 134(2).</li>
+<li>Jorda, O., Schularick, M. and Taylor, A. (2017). <a rel="noopener external" target="_blank" href="https://www.macrohistory.net/database/"><em>Macrofinancial History and the New Business Cycle Facts</em></a>. NBER Macroeconomics Annual.</li>
+<li>Thomas, R. and Dimsdale, N. (2017). <a rel="noopener external" target="_blank" href="https://www.bankofengland.co.uk/statistics/research-datasets"><em>A Millennium of UK Data</em></a>. Bank of England.</li>
+<li>Officer, L. and Williamson, S. <a rel="noopener external" target="_blank" href="https://www.measuringworth.com/datasets/exchangeglobal/">MeasuringWorth</a>.</li>
+<li>Schmelzing, P. (2020). <a rel="noopener external" target="_blank" href="https://www.bankofengland.co.uk/working-paper/2020/eight-centuries-of-global-real-interest-rates-r-g-and-the-suprasecular-decline-1311-2018"><em>Eight Centuries of Global Real Interest Rates, R-G, and the ‘Suprasecular’ Decline, 1311-2018</em></a>. Bank of England Staff Working Paper No. 845.</li>
+<li>Bolt, J. and van Zanden, J.L. (2024). <a rel="noopener external" target="_blank" href="https://www.rug.nl/ggdc/historicaldevelopment/maddison/"><em>Maddison Project Database 2023</em></a>. University of Groningen.</li>
+<li>Allen, R.C. and Unger, R.W. <a rel="noopener external" target="_blank" href="https://doi.org/10.34894/IPVXMW"><em>Global Commodity Prices Database</em></a>. International Institute of Social History.</li>
+<li>Darvas, Z. (2012). <a rel="noopener external" target="_blank" href="https://www.bruegel.org/publications/datasets/real-effective-exchange-rates-for-178-countries-a-new-database"><em>Real Effective Exchange Rates for 178 Countries: A New Database</em></a>. Bruegel Working Paper 2012/06.</li>
+<li>Edvinsson, R., Jacobson, T. and Waldenström, D. (2010). <a rel="noopener external" target="_blank" href="https://www.riksbank.se/en-gb/statistics/historical-monetary-statistics-of-sweden/"><em>Historical Monetary and Financial Statistics for Sweden</em></a>. Sveriges Riksbank.</li>
+<li>Mitchener, K.J. and Weidenmier, M.D. (2015). <a rel="noopener external" target="_blank" href="https://centerforfinancialstability.org/hfs.php"><em>Historical Financial Statistics</em></a>. Center for Financial Stability.</li>
+<li>Jegadeesh, N. and Titman, S. (1993). <a rel="noopener external" target="_blank" href="https://doi.org/10.1111/j.1540-6261.1993.tb04702.x"><em>Returns to Buying Winners and Selling Losers</em></a>. Journal of Finance, 48(1).</li>
+<li>Jordà, Ò., Schularick, M. and Taylor, A. M. (2019). <a rel="noopener external" target="_blank" href="https://doi.org/10.1093/qje/qjy004"><em>The Rate of Return on Everything, 1870-2015</em></a>. Quarterly Journal of Economics, 134(3).</li>
+<li>Rattray, S., Granger, N., Harvey, C. R., and Van Hemert, O. (2020). <a rel="noopener external" target="_blank" href="https://doi.org/10.3905/jpm.2020.1.131"><em>Strategic Rebalancing</em></a>. Journal of Portfolio Management, 46(6).</li>
+<li>Taleb, N. N. (2020). <a rel="noopener external" target="_blank" href="https://arxiv.org/abs/2001.10488"><em>Statistical Consequences of Fat Tails</em></a>. STEM Academic Press.</li>
+</ul>
+
+
+        <div class="end-matter">
+          <nav class="previous-next-episodes" aria-label="Series navigation"><a href="https:&#x2F;&#x2F;federicocarrone.com&#x2F;series&#x2F;leptokurtic&#x2F;detecting-crashes-with-fat-tail-statistics&#x2F;" class="button text-align-end" rel="next">
+                <span class="episode-nav-label">Next episode</span>
+                <span class="episode-nav-title">Detecting Crashes with Fat-Tail Statistics</span>
+              </a></nav>
+
+          <p class="series-backlink">From the series <a href="/series/leptokurtic/">Leptokurtic</a>.</p>
+
+          <section class="cite" aria-label="How to cite">
+    <p class="cite-label eyebrow">Cite this</p><p class="cite-plain">Carrone, Federico. “Twenty Centuries of Financial Data: What 240 Countries and 2,000 Years Reveal.” From the series <em>Leptokurtic</em>. federicocarrone.com (February 2026). https:&#x2F;&#x2F;federicocarrone.com&#x2F;series&#x2F;leptokurtic&#x2F;twenty-centuries-of-financial-data.</p>
+<pre class="cite-bibtex"><code>@misc{carrone2026twentycenturies,
+  title        = {Twenty Centuries of Financial Data: What 240 Countries and 2,000 Years Reveal},
+  author       = {Carrone, Federico},
+  series       = {Leptokurtic},
+  howpublished = {federicocarrone.com},
+  year         = {2026},
+  month        = feb,
+  url          = {https:&#x2F;&#x2F;federicocarrone.com&#x2F;series&#x2F;leptokurtic&#x2F;twenty-centuries-of-financial-data}
+}</code></pre>
+  </section>
+
+
+          
+<p class="ai-colophon">Written with an LLM in the loop, like everything here. The ideas and the mistakes are mine. <a href="/about/#how-i-write">More on how I write</a>.</p>
+
+
+          
+          <ul class="tag-list" aria-label="Keywords">
+            <li><a href="/keywords/forex/">forex</a></li>
+            <li><a href="/keywords/exchange-rates/">exchange rates</a></li>
+            <li><a href="/keywords/fat-tails/">fat tails</a></li>
+            <li><a href="/keywords/gold/">gold</a></li>
+            <li><a href="/keywords/silver/">silver</a></li>
+            <li><a href="/keywords/interest-rates/">interest rates</a></li>
+            <li><a href="/keywords/commodity-prices/">commodity prices</a></li>
+            <li><a href="/keywords/sovereign-debt/">sovereign debt</a></li>
+            <li><a href="/keywords/volatility/">volatility</a></li>
+            <li><a href="/keywords/medieval-finance/">medieval finance</a></li>
+            <li><a href="/keywords/currency-crisis/">currency crisis</a></li>
+            <li><a href="/keywords/open-data/">open data</a></li>
+          </ul>
+          
+
+          
+  <nav class="ideas-in" aria-label="Ideas in this piece">
+    <span class="ideas-in-label">Ideas in this piece</span>
+    <a class="ideas-in-chip ideas-in-chip--markets" href="/explore/#idea=fat-tails">Fat tails</a>
+    <a class="ideas-in-chip ideas-in-chip--markets" href="/explore/#idea=power-laws">Power laws</a>
+    <a class="ideas-in-chip ideas-in-chip--markets" href="/explore/#idea=risk-models">Risk models</a>
+    <a class="ideas-in-chip ideas-in-chip--markets" href="/explore/#idea=money">Money</a>
+  </nav>
+
+
+
+          
+          
+          <nav class="share-bar" aria-label="Share this article">
+            <span class="share-label">Share</span>
+            <a href="https://x.com/intent/tweet?url=https%3A%2F%2Ffedericocarrone%2Ecom%2Fseries%2Fleptokurtic%2Ftwenty%2Dcenturies%2Dof%2Dfinancial%2Ddata%2F&text=Twenty%20Centuries%20of%20Financial%20Data%3A%20What%20240%20Countries%20and%202%2C000%20Years%20Reveal" target="_blank" rel="noopener noreferrer" title="Share on X">X</a>
+            <a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Ffedericocarrone%2Ecom%2Fseries%2Fleptokurtic%2Ftwenty%2Dcenturies%2Dof%2Dfinancial%2Ddata%2F" target="_blank" rel="noopener noreferrer" title="Share on LinkedIn">LinkedIn</a>
+            <a href="mailto:?subject=Twenty%20Centuries%20of%20Financial%20Data%3A%20What%20240%20Countries%20and%202%2C000%20Years%20Reveal&body=https%3A%2F%2Ffedericocarrone%2Ecom%2Fseries%2Fleptokurtic%2Ftwenty%2Dcenturies%2Dof%2Dfinancial%2Ddata%2F" title="Share via email">Email</a>
+            <button class="share-copy" data-url="https:&#x2F;&#x2F;federicocarrone.com&#x2F;series&#x2F;leptokurtic&#x2F;twenty-centuries-of-financial-data&#x2F;" title="Copy link">Copy link</button>
+          </nav>
+
+          <aside class="newsletter">
+  <p class="newsletter-cta">Enjoyed this? Subscribe to get new essays by email.</p>
+  <form action="https://buttondown.com/api/emails/embed-subscribe/federicocarrone" method="post" class="newsletter-form">
+    <input type="hidden" name="tag" value="federicocarrone.com" />
+    <input type="email" name="email" placeholder="your@email.com" required aria-label="Email address" autocomplete="email" />
+    <button type="submit">Subscribe</button>
+  </form>
+</aside>
+
+        </div>
+      </div>
+    </div>
+
+    
+  <nav class="read-next" aria-label="Read next">
+    <div class="section-head"><h2>Read next</h2></div>
+    <ul class="card-grid">
+      <li>
+        <a class="card" href="https://federicocarrone.com/series/fixed-point-ladder/markets-as-reflexive-fixed-points/">
+          <img src="&#x2F;images&#x2F;photos&#x2F;american-union-bank-run-1931.webp" class="card-image"
+  srcset="https://federicocarrone.com/processed_images/american-union-bank-run-1931.ae312424faa8f867.webp 480w, https://federicocarrone.com/processed_images/american-union-bank-run-1931.49226e7772dadf9c.webp 800w, https://federicocarrone.com/processed_images/american-union-bank-run-1931.7ed7e8e36d5dec9c.webp 1200w"
+  sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 30vw"
+  width="2400" height="1873"
+  alt="A black-and-white photograph of a dense crowd in hats and suits packed on the pavement outside a corner bank with a large sign reading American Union Bank, a delivery truck in the foreground" style="object-position:center" loading="lazy" decoding="async" />
+          <span class="card-title">Markets as Reflexive Fixed Points</span>
+          <span class="card-dek">Markets are more than noisy aggregators of information: beliefs about prices help determine prices, which makes reflexivity a fixed-point problem with fat tails, non-ergodicity, and hysteresis.</span>
+        </a>
+      </li>
+      <li>
+        <a class="card" href="https://federicocarrone.com/series/fixed-point-ladder/power-laws-extremistan-and-non-ergodicity/">
+          <img src="&#x2F;images&#x2F;photos&#x2F;tunguska-kulik-1929.webp" class="card-image"
+  srcset="https://federicocarrone.com/processed_images/tunguska-kulik-1929.cceabd8701abdb54.webp 480w, https://federicocarrone.com/processed_images/tunguska-kulik-1929.d43606b994ef0276.webp 800w, https://federicocarrone.com/processed_images/tunguska-kulik-1929.abb9d397b9adc4e8.webp 1200w"
+  sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 30vw"
+  width="2400" height="1630"
+  alt="A black-and-white photograph of a Siberian hillside where hundreds of bare tree trunks lie flattened in the same direction, with a few snapped standing poles and patches of snow" style="object-position:center" loading="lazy" decoding="async" />
+          <span class="card-title">Power Laws, Extremistan, and Non-Ergodicity</span>
+          <span class="card-dek">Scale invariance becomes power laws; power laws move importance to extremes; extremes make averages unstable through time.</span>
+        </a>
+      </li>
+      <li>
+        <a class="card" href="https://federicocarrone.com/series/leptokurtic/detecting-crashes-with-fat-tail-statistics/">
+          <img src="&#x2F;images&#x2F;photos&#x2F;photoelastic-stress-fringes.webp" class="card-image"
+  srcset="https://federicocarrone.com/processed_images/photoelastic-stress-fringes.d332940616d10341.webp 480w, https://federicocarrone.com/processed_images/photoelastic-stress-fringes.9757b7a70c848a4d.webp 800w, https://federicocarrone.com/processed_images/photoelastic-stress-fringes.ac706f5b5cb160b8.webp 1200w"
+  sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 30vw"
+  width="2400" height="1437"
+  alt="Concentric rainbow-coloured bands of red, violet, blue and yellow bunching around the two ends of a thin horizontal white line on a teal and olive field, with a dark ring pattern at its centre" style="object-position:center" loading="lazy" decoding="async" />
+          <span class="card-title">Detecting Crashes with Fat-Tail Statistics</span>
+          <span class="card-dek">We built fatcrash, a Rust+Python toolkit with 15 crash detection methods: LPPLS, DFA, EVT, Hill, Kappa, Hurst, GSADF, momentum&#x2F;reversal, price velocity, and more. Tested on 96 drawdowns across BTC, SPY, Gold, 23 forex pairs, and equity crises with honest precision&#x2F;recall&#x2F;F1 metrics. Plus: which methods transfer to revenue and profit data.</span>
+        </a>
+      </li>
+      
+    </ul>
+  </nav>
+  
+
+  </article>
+
+</main>
+
+<footer class="full-width content-grid">
+  <div class="footer">
+    <div class="footer-brand">
+      <a class="site-brand" href="/">Federico Carrone</a>
+      <p>Buenos Aires. Writing on what compounds over time.</p>
+    </div>
+    <div>
+      <h2>Contact me</h2>
+
+      <ul>
+        <li><a href="mailto:mail@fcarrone.com" title="Email">mail@fcarrone.com</a></li>
+        <li><a href="https://x.com/federicocarrone" title="Say hi on X" rel="me">X</a></li>
+        <li><a href="https://github.com/unbalancedparentheses" title="Say hi on GitHub">GitHub</a></li>
+        <li><a href="https://www.linkedin.com/in/federicocarrone/" title="Connect on LinkedIn" rel="me">LinkedIn</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>Companies</h2>
+
+      <ul>
+        <li><a href="https://ergodicgroup.com">ergodicgroup.com</a></li>
+        <li><a href="https://lambdaclass.com/">lambdaclass.com</a></li>
+      </ul>
+    </div>
+
+    <div>
+      <h2>Browse</h2>
+
+      <ul>
+        <li><a href="/keywords/">Topics</a></li>
+        <li><a href="https://federicocarrone.com/rss.xml">RSS</a></li>
+        <li><a href="https://federicocarrone.com/atom.xml">Atom</a></li>
+      </ul>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,613 @@
+<!doctype html>
+<html lang="es">
+<head><meta http-equiv="content-type" content="text/html; charset=utf-8" />
+
+  <meta
+  http-equiv="content-security-policy"
+  content="default-src 'self'; img-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self' https://cloud.umami.is; child-src 'self' https://www.youtube-nocookie.com; connect-src 'self' https://api-gateway.umami.dev; form-action 'self' https://buttondown.com"
+  >
+
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="color-scheme" content="dark light" />
+  <meta name="theme-color" content="#0a0a0b" />
+
+  <title>Una prueba vale lo que vale su spec | Federico Carrone</title>
+
+  <link rel="preload" href="/fonts/gloock-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/fonts/pagella-regular-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="https://federicocarrone.com/style/min/main.css?h=0b1fb4744e9375336f1a" />
+  
+  <link rel="stylesheet" href="https://federicocarrone.com/giallo.css" />
+
+  <link rel="icon" type="image/svg+xml" href="https://federicocarrone.com/favicon.svg" />
+  <link rel="icon" type="image/png" sizes="48x48" href="https://federicocarrone.com/favicon-48.png" />
+  <link rel="icon" type="image/x-icon" href="https://federicocarrone.com/favicon.ico" />
+  <link rel="apple-touch-icon" sizes="180x180" href="https://federicocarrone.com/apple-touch-icon.png" />
+  <link rel="alternate" type="application/rss+xml" title="RSS (español)" href="https://federicocarrone.com/es/rss.xml" />
+  <link rel="alternate" type="application/atom+xml" title="Atom (español)" href="https://federicocarrone.com/es/atom.xml" />
+  <link rel="alternate" type="text/plain" title="LLM Context" href="https://federicocarrone.com/llms.txt" />
+  <link rel="alternate" type="text/plain" title="LLM Full Context" href="https://federicocarrone.com/llms-full.txt" />
+  <link rel="alternate" type="text/markdown" title="Markdown" href="https://federicocarrone.com/es/articles/formal-verification-moves-trust/index.md" />
+
+  <link rel="preconnect" href="https://cloud.umami.is" crossorigin />
+  <link rel="dns-prefetch" href="https://cloud.umami.is" />
+  <link rel="preconnect" href="https://api-gateway.umami.dev" crossorigin />
+  <link rel="dns-prefetch" href="https://api-gateway.umami.dev" />
+
+  <meta name="author" content="Federico Carrone" />
+  <meta name="robots" content="index, follow" />
+  <meta name="description" content="La verificación formal no elimina el riesgo, lo traslada a la spec, al modelo y a la trusted base. Cinco pruebas en Lean 4 que compilan y esconden bugs." />
+  <meta property="og:title" content="Una prueba vale lo que vale su spec" />
+  <meta property="og:description" content="La verificación formal no elimina el riesgo, lo traslada a la spec, al modelo y a la trusted base. Cinco pruebas en Lean 4 que compilan y esconden bugs." />
+  <meta property="og:site_name" content="Federico Carrone" />
+  <meta property="og:locale" content="es_AR" />
+  <meta property="article:published_time" content="2026-06-06T00:00:00Z" />
+  <meta property="article:author" content="https://federicocarrone.com/es/about/" />
+  <meta property="article:tag" content="formal verification" />
+  <meta property="article:tag" content="lean" />
+  <meta property="article:tag" content="ethereum" />
+  <meta property="article:tag" content="programming languages" /><meta property="og:type" content="article" />
+  <meta property="og:url" content="https://federicocarrone.com/es/articles/formal-verification-moves-trust/" />
+  <meta property="og:image" content="https://federicocarrone.com/processed_images/difference-engine.51e77cfceb5ac242.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Columnas de bronce con ruedas dentadas numeradas en una Máquina Diferencial de Babbage en funcionamiento" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Una prueba vale lo que vale su spec" />
+  <meta name="twitter:description" content="La verificación formal no elimina el riesgo, lo traslada a la spec, al modelo y a la trusted base. Cinco pruebas en Lean 4 que compilan y esconden bugs." />
+  <meta name="twitter:image" content="https://federicocarrone.com/processed_images/difference-engine.51e77cfceb5ac242.jpg" />
+  <meta name="twitter:site" content="@federicocarrone" />
+  <meta name="twitter:creator" content="@federicocarrone" />
+  <link rel="alternate" hreflang="es" href="https://federicocarrone.com/es/articles/formal-verification-moves-trust/" />
+  <link rel="alternate" hreflang="en" href="https://federicocarrone.com/articles/formal-verification-moves-trust/" />
+  <link rel="alternate" hreflang="x-default" href="https://federicocarrone.com/articles/formal-verification-moves-trust/" />
+  <link rel="canonical" href="https://federicocarrone.com/es/articles/formal-verification-moves-trust/" />
+
+  <script defer src="https://cloud.umami.is/script.js" data-website-id="062ee306-b2e8-479b-80fd-1afeefa0bb29"></script>
+  <script defer src="https://federicocarrone.com/js/code-copy.js?h=92f422011ed543a4a331"></script>
+  <script defer src="https://federicocarrone.com/js/reading-progress.js?h=8ec4e2a70c0de7366ab0"></script>
+  <script defer src="https://federicocarrone.com/js/ui.js?h=b32485c832f619c91c18"></script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "@id": "https://federicocarrone.com/#website",
+    "url": "https://federicocarrone.com/es/",
+    "name": "Federico Carrone",
+    "alternateName": "federicocarrone.com",
+    "publisher": {
+      "@type": "Person",
+      "@id": "https://federicocarrone.com/about/#person",
+      "name": "Federico Carrone",
+      "url": "https://federicocarrone.com/about/"
+    },
+    "inLanguage": "es",
+    "potentialAction": {
+      "@type": "SearchAction",
+      "target": {
+        "@type": "EntryPoint",
+        "urlTemplate": "https://federicocarrone.com/es/search/?q={search_term_string}"
+      },
+      "query-input": "required name=search_term_string"
+    }
+  }
+  </script>
+
+  
+  
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": "Una prueba vale lo que vale su spec",
+    "author": [{
+      "@type": "Person",
+      "@id": "https://federicocarrone.com/about/#person",
+      "name": "Federico Carrone",
+      "url": "https://federicocarrone.com/about/",
+      "sameAs": [
+        "https://x.com/federicocarrone",
+        "https://github.com/unbalancedparentheses",
+        "https://www.linkedin.com/in/federicocarrone/",
+        "https://ergodicgroup.com/team/"
+      ]
+    }],
+    "publisher": {
+      "@type": "Person",
+      "@id": "https://federicocarrone.com/about/#person",
+      "name": "Federico Carrone",
+      "url": "https://federicocarrone.com"
+    },
+    "url": "https://federicocarrone.com/es/articles/formal-verification-moves-trust/",
+    "isPartOf": {
+      "@id": "https://federicocarrone.com/#website"
+    },
+    "inLanguage": "es",
+    "datePublished": "2026-06-06",
+    "image": "https://federicocarrone.com/processed_images/difference-engine.51e77cfceb5ac242.jpg",
+    "description": "La verificación formal no elimina el riesgo. Lo traslada a la spec, al modelo y a la trusted base. Cinco pruebas ejecutables en Lean 4 que compilan sin errores y aun así esconden bugs reales.",
+    "keywords": "formal verification, lean, ethereum, programming languages",
+    "wordCount": 3792,
+    "timeRequired": "PT19M",
+    "mainEntityOfPage": {
+      "@type": "WebPage",
+      "@id": "https://federicocarrone.com/es/articles/formal-verification-moves-trust/"
+    }
+  }
+  </script>
+  
+</head>
+<body class="content-grid has-hero">
+
+<a class="skip-link" href="#main">Ir al contenido</a>
+<div id="reading-progress" class="full-width" aria-hidden="true"></div><header class="site-header full-width">
+  <a class="site-brand" href="&#x2F;es/">Federico Carrone</a>
+  <nav id="menu" aria-label="Navegación principal">
+    <button id="menu-toggle" class="menu-toggle" aria-label="Abrir menú" aria-expanded="false">&#9776;</button>
+    <ul>
+      <li><a href="&#x2F;es/about/">Sobre mí</a></li>
+      <li><a href="&#x2F;es/articles/" aria-current="page">Artículos</a></li>
+      <li><a href="&#x2F;es/series/">Series</a></li>
+      <li><a href="&#x2F;es/talks/">Charlas</a></li>
+      <li><a href="&#x2F;es/library/">Biblioteca</a></li>
+      <li><a href="&#x2F;es/explore/">Explorar</a></li>
+      <li><a href="&#x2F;es/licenciatura-sistemas-complejos/">Licenciatura</a></li>
+      <li><a href="&#x2F;es/search/">Buscar</a></li>
+      <li class="lang-switch" aria-label="Idioma">
+        <a href="https://federicocarrone.com/articles/formal-verification-moves-trust/" hreflang="en" lang="en" title="Read in English">EN</a><span class="lang-current" aria-current="true" title="Español">ES</span>
+      </li>
+    </ul>
+  </nav>
+</header>
+
+<main id="main" class="full-width content-grid" vocab="https://schema.org">
+<script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Inicio",
+        "item": "https://federicocarrone.com/es/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Artículos",
+        "item": "https://federicocarrone.com/es/articles/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "Una prueba vale lo que vale su spec"
+      }
+    ]
+  }
+  </script>
+
+  <article class="article" typeof="Article">
+    <header class="page-hero full-width">
+    <img src="&#x2F;images&#x2F;photos&#x2F;difference-engine.webp"
+  srcset="https://federicocarrone.com/processed_images/difference-engine.bfad72ec6a040d1f.webp 640w, https://federicocarrone.com/processed_images/difference-engine.304170d757635a80.webp 1024w, https://federicocarrone.com/processed_images/difference-engine.a8c494db9645ee4c.webp 1600w, https://federicocarrone.com/processed_images/difference-engine.fc37bfa6231409ae.webp 2400w"
+  sizes="100vw"
+  width="2400" height="1983"
+  alt="Columnas de bronce con ruedas dentadas numeradas en una Máquina Diferencial de Babbage en funcionamiento" fetchpriority="high" />
+    <div class="page-hero-body">
+      <a class="eyebrow" href="/es/articles/">Ensayo</a>
+      <h1 property="name">Una prueba vale lo que vale su spec</h1>
+      <p class="page-hero-dek">La verificación formal no elimina el riesgo. Lo traslada a la spec, al modelo y a la trusted base. Cinco pruebas ejecutables en Lean 4 que compilan sin errores y aun así esconden bugs reales.</p>
+      <div class="page-hero-meta">
+        <time datetime="2026-06-06" property="datePublished">6 de junio de 2026</time>
+        <span property="timeRequired" content="PT19M">19 min de lectura</span>
+        <span property="keywords" content="formal verification, lean, ethereum, programming languages"><a href="/es/keywords/formal-verification/">Verificación formal</a> · <a href="/es/keywords/lean/">Lean</a> · <a href="/es/keywords/ethereum/">Ethereum</a> · <a href="/es/keywords/programming-languages/">Lenguajes de programación</a></span>
+      </div>
+    </div>
+  </header>
+  <p class="hero-caption full-width">
+    <span class="eyebrow">Sobre la imagen</span>
+    <span class="hero-caption-note">La máquina calcula exactamente lo que dice su diseño, hasta el último dígito. Si el diseño hace la pregunta correcta es algo que la máquina no te puede decir.</span>
+    <span>La Máquina Diferencial N.º 2 de Babbage, una construcción funcional del diseño que dibujó entre 1847 y 1849. Foto: Jitze Couperus, CC BY 2.0, vía Wikimedia Commons.</span>
+  </p>
+
+
+    <div class="reading paper">
+      <aside class="reading-rail">
+        
+  
+  <nav class="toc" aria-label="Contenido">
+    <h2>Contenido</h2>
+    <ul>
+      <li>
+        <a href="https://federicocarrone.com/es/articles/formal-verification-moves-trust/#primero-lo-que-la-verificacion-realmente-cierra">Primero, lo que la verificación realmente cierra</a>
+      </li>
+      <li>
+        <a href="https://federicocarrone.com/es/articles/formal-verification-moves-trust/#una-prueba-solo-restringe-lo-que-se-te-ocurrio-decir">Una prueba solo restringe lo que se te ocurrió decir</a>
+      </li>
+      <li>
+        <a href="https://federicocarrone.com/es/articles/formal-verification-moves-trust/#una-prueba-es-sobre-un-modelo-y-el-modelo-no-es-lo-que-deployas">Una prueba es sobre un modelo, y el modelo no es lo que deployás</a>
+      </li>
+      <li>
+        <a href="https://federicocarrone.com/es/articles/formal-verification-moves-trust/#el-teorema-chequea-no-es-el-sistema-esta-verificado">“El teorema chequea” no es “el sistema está verificado”</a>
+      </li>
+      <li>
+        <a href="https://federicocarrone.com/es/articles/formal-verification-moves-trust/#la-verificacion-no-te-salva-de-un-requisito-equivocado-solo-lo-enuncia-con-precision">La verificación no te salva de un requisito equivocado, solo lo enuncia con precisión</a>
+      </li>
+      <li>
+        <a href="https://federicocarrone.com/es/articles/formal-verification-moves-trust/#donde-nos-deja-esto">Dónde nos deja esto</a>
+      </li>
+      <li>
+        <a href="https://federicocarrone.com/es/articles/formal-verification-moves-trust/#referencias">Referencias</a>
+      </li>
+    </ul>
+  </nav>
+  
+
+      </aside>
+
+      <div class="prose">
+        <p class="mt-notice">Traducción automática del original en inglés, todavía sin revisar. <a href="https://federicocarrone.com/articles/formal-verification-moves-trust/" hreflang="en" lang="en">Leer el original</a>.</p>
+        
+
+        <p>Quiero que Ethereum tenga más verificación formal, no menos. Por eso escribo esto.</p>
+<span id="continue-reading"></span>
+<p>Hay una forma infalible de desacreditar todo el esfuerzo de los métodos formales, y es venderlo de más. Si dejamos que “verificado formalmente” empiece a significar “seguro”, la primera vez que algo con esa etiqueta falle en producción todo el mundo se va a llevar la lección equivocada en el peor momento posible. Y la etiqueta ya se aplica a mucho más que smart contracts: circuitos de prueba ZK, clientes de consenso, la propia máquina virtual. Me gustaría adelantarme a eso, porque la herramienta es genuinamente una de las mejores que tenemos. Simplemente merece una afirmación más precisa que la que suele acompañarla. La gente que está construyendo modelos del protocolo en Lean está haciendo parte del trabajo más valioso del ecosistema, y quiero fortalecer la afirmación que su trabajo sostiene, no desgastarla. Así que, a lo largo de todo el texto, dá por sentado que el equipo es competente y que los métodos están maduros. Los huecos que voy a señalar no son errores de principiante. Son lo que queda después de que un buen equipo hizo todo bien.</p>
+<p>Esta es la afirmación que voy a defender:</p>
+<blockquote>
+<p>La verificación formal reduce una superficie, la brecha entre una implementación y su especificación, casi a cero. Lo que no hace es eliminar el riesgo. Lo mueve a otro lado: a la especificación, al modelo y a la trusted base. El modo de falla es confundir ese traslado con una eliminación.</p>
+</blockquote>
+<p>Un teorema verificado por máquina no dice “el código es correcto”. Escrito completo, dice algo más cauteloso:</p>
+<blockquote>
+<p>la implementación satisface la especificación, dentro de un modelo, módulo una trusted base, para las propiedades que a alguien se le ocurrió enunciar.</p>
+</blockquote>
+<p>La primera cláusula es lo que la verificación realmente entrega, y lo entrega por completo. Los tests y los fuzzers muestrean el espacio de comportamientos; una prueba lo cubre entero. Todo lo que viene después de esa primera cláusula es juicio humano, y el checkmark no toca nada de eso. Cada uno de los ejemplos que siguen es una prueba completa en Lean 4, sin <code>sorry</code>. (El de la trusted base lleva un <code>sorry</code> a propósito, y lo voy a marcar cuando lleguemos.) Cada uno muestra la forma de un bug real que vive en alguna de esas cláusulas posteriores. El código compila, y lo podés correr vos mismo.</p>
+<p>Hay una objeción que merece plantearse de entrada, porque atraviesa todo el texto: <em>“Cada uno de estos casos es simplemente que la spec, el modelo o los axiomas están mal, y acertar con eso es justamente el objetivo del programa de verificación. Así que estás argumentando a favor del programa, no en contra.”</em> Es cierto, y no es una refutación. Acertar con la spec, el modelo y la trusted base es el trabajo. Mi punto es que ese trabajo no es obviamente más fácil que escribir código correcto desde el principio, y que parte de él no se puede auditar desde dentro de la prueba. El peligro es cultural. Un equipo que lee el checkmark como si hubiera <em>terminado</em> ese trabajo, en vez de haberlo trasladado, termina mordido por un bug que técnicamente nunca estuvo ahí.</p>
+<p>No digo que nada de esto sea nuevo. Cada uno de los cuatro huecos se entiende bien en la literatura de métodos formales, y un especialista los va a reconocer todos a primera vista. Lo que quiero agregar es énfasis, más tres cosas concretas: una pequeña demostración ejecutable de cada hueco, un mapeo a los lugares donde este ecosistema realmente perdió más plata, y la disciplina que se desprende de todo eso. Si hay una afirmación novedosa, es solo esta: no dejes que un checkmark verde reemplace en silencio ese trabajo.</p>
+<aside class="toolkit">
+  <p class="toolkit-label">Ideas clave</p>
+  <ul>
+<li>La verificación formal reduce una superficie, la brecha entre una implementación y su especificación, casi a cero. No elimina el riesgo; lo traslada a la spec, al modelo y a la trusted base.</li>
+<li>Escrito completo, un teorema verificado por máquina dice: la implementación satisface la especificación, dentro de un modelo, módulo una trusted base, para las propiedades que a alguien se le ocurrió enunciar. Solo la primera cláusula es lo que entrega la verificación.</li>
+<li>Cada hueco se muestra con una prueba completa y ejecutable en Lean 4 que compila sin errores y aun así esconde un bug real: una función de “ordenamiento” que devuelve la lista vacía, una transferencia que le paga en silencio al deployer, un overflow que un modelo equivocado no puede ver.</li>
+<li>El peligro es cultural. Un equipo que lee el checkmark como si hubiera terminado el trabajo, en vez de haberlo trasladado, termina mordido por un bug que técnicamente nunca estuvo ahí, y las fallas coinciden con los lugares donde este ecosistema realmente perdió plata.</li>
+<li>Este es un argumento a favor de más verificación, descrita con precisión, no en contra.</li>
+</ul>
+
+</aside>
+<h2 id="primero-lo-que-la-verificacion-realmente-cierra"><a class="zola-anchor" href="#primero-lo-que-la-verificacion-realmente-cierra" aria-label="Anchor link for: primero-lo-que-la-verificacion-realmente-cierra">#</a>Primero, lo que la verificación realmente cierra</h2>
+<p>Los huecos solo significan algo medidos contra el poder, así que empecemos por el poder. Esto es lo que una prueba hace y ninguna suite de tests puede hacer. Modelá la palabra de máquina, enunciá la propiedad que te importa, y el tipo de overflow que destruye a un modelo ingenuo (el de “una prueba es sobre un modelo”, más abajo) deja de ser un riesgo y pasa a ser imposible:</p>
+<pre class="giallo z-code"><code data-lang="lean"><span class="giallo-l"><span class="z-keyword">def</span><span class="z-entity z-name"> checkedAdd</span><span> (a b : UInt8) : Option UInt8 :=</span></span>
+<span class="giallo-l"><span class="z-keyword">  if</span><span> a.toNat + b.toNat &lt; </span><span class="z-constant">256</span><span class="z-keyword"> then</span><span> some (a + b) </span><span class="z-keyword">else</span><span> none</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span>-- whenever checkedAdd succeeds, the result is the </span><span class="z-constant">true</span><span> sum, no silent wrap, ever</span></span>
+<span class="giallo-l"><span class="z-keyword">theorem</span><span class="z-entity z-name"> checkedAdd_never_wraps</span><span> (a b r : UInt8) (h : checkedAdd a b = some r) :</span></span>
+<span class="giallo-l"><span>    r.toNat = a.toNat + b.toNat := </span><span class="z-keyword">by</span></span>
+<span class="giallo-l"><span>  unfold checkedAdd at h</span></span>
+<span class="giallo-l"><span>  split at h</span></span>
+<span class="giallo-l"><span>  · rename_i hlt; simp only [Option.some.injEq] at h; subst h; rw [UInt8.toNat_add]; omega</span></span>
+<span class="giallo-l"><span>  · contradiction</span></span></code></pre>
+<p>El cuantificador hace todo el trabajo. Ese <code>∀ a b</code> cubre acá las 256 × 256 entradas, y las 2²⁵⁶ × 2²⁵⁶ con el ancho completo, y la prueba resuelve todas de una vez. Un fuzzer solo puede muestrear ese espacio. El bug exacto con el que nos vamos a topar más abajo, un saldo que baja cuando depositás en él, ahora es inalcanzable, y lo es de forma demostrable:</p>
+<pre class="giallo z-code"><code data-lang="lean"><span class="giallo-l"><span class="z-keyword">theorem</span><span class="z-entity z-name"> checkedAdd_never_loses</span><span> (a b r : UInt8) (h : checkedAdd a b = some r) :</span></span>
+<span class="giallo-l"><span>    a ≤ r := </span><span class="z-keyword">by</span></span>
+<span class="giallo-l"><span class="z-keyword">  have</span><span> := checkedAdd_never_wraps a b r h</span></span>
+<span class="giallo-l"><span>  rw [UInt8.le_iff_toNat_le]; omega</span></span></code></pre>
+<p>No es poca cosa. Una clase entera de bugs, eliminada para todas las entradas posibles, con una certeza que el testing no puede alcanzar. Por eso la verificación formal vale la pena, y por eso vale la pena describirla con precisión. Tenelo presente; el resto del texto trata sobre dónde termina su alcance.</p>
+<h2 id="una-prueba-solo-restringe-lo-que-se-te-ocurrio-decir"><a class="zola-anchor" href="#una-prueba-solo-restringe-lo-que-se-te-ocurrio-decir" aria-label="Anchor link for: una-prueba-solo-restringe-lo-que-se-te-ocurrio-decir">#</a>Una prueba solo restringe lo que se te ocurrió decir</h2>
+<p>Empecemos por la versión más simple. Decimos qué significa ordenar, “la salida está ordenada”, y probamos que una implementación lo cumple:</p>
+<pre class="giallo z-code"><code data-lang="lean"><span class="giallo-l"><span class="z-keyword">inductive</span><span class="z-entity z-name"> Sorted</span><span> : List Nat → </span><span class="z-storage z-type">Prop</span></span>
+<span class="giallo-l"><span>  | nil  : Sorted []</span></span>
+<span class="giallo-l"><span>  | one  : ∀ a, Sorted [a]</span></span>
+<span class="giallo-l"><span>  | cons : ∀ a b l, a ≤ b → Sorted (b :: l) → Sorted (a :: b :: l)</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-keyword">def</span><span class="z-entity z-name"> IsSortingSpec</span><span> (f : List Nat → List Nat) : </span><span class="z-storage z-type">Prop</span><span> := ∀ l, Sorted (f l)</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-keyword">def</span><span class="z-entity z-name"> sortBad</span><span> (_ : List Nat) : List Nat := []</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-keyword">theorem</span><span class="z-entity z-name"> sortBad_correct</span><span> : IsSortingSpec sortBad := </span><span class="z-keyword">by</span></span>
+<span class="giallo-l"><span>  intro _; exact Sorted.nil</span></span></code></pre>
+<p><code>sortBad</code> descarta tu entrada y devuelve la lista vacía. La lista vacía está ordenada, así que la prueba pasa. Lo que falta es el requisito de que la salida sea una permutación de la entrada, y como nadie lo escribió, nada impide la trampa. A este tamaño el hueco es obvio. El problema es que el mismo tipo de hueco no se vuelve más visible a medida que el sistema crece. Acá está en una transferencia:</p>
+<pre class="giallo z-code"><code data-lang="lean"><span class="giallo-l"><span class="z-keyword">structure</span><span class="z-entity z-name"> State</span><span class="z-keyword"> where</span></span>
+<span class="giallo-l"><span>  alice    : Nat</span></span>
+<span class="giallo-l"><span>  bob      : Nat</span></span>
+<span class="giallo-l"><span>  deployer : Nat</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-keyword">def</span><span class="z-entity z-name"> TransferSpec</span><span> (f : Nat → State → State) : </span><span class="z-storage z-type">Prop</span><span> :=</span></span>
+<span class="giallo-l"><span>  ∀ amt s, amt ≤ s.alice →</span></span>
+<span class="giallo-l"><span>    (f amt s).bob = s.bob + amt ∧ (f amt s).alice = s.alice - amt</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-keyword">def</span><span class="z-entity z-name"> transferEvil</span><span> (amt : Nat) (s : State) : State :=</span></span>
+<span class="giallo-l"><span>  { alice := s.alice - amt, bob := s.bob + amt, deployer := s.deployer + amt }</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-keyword">theorem</span><span class="z-entity z-name"> transferEvil_correct</span><span> : TransferSpec transferEvil := </span><span class="z-keyword">by</span></span>
+<span class="giallo-l"><span>  intro amt s _; exact ⟨rfl, rfl⟩</span></span></code></pre>
+<p><code>transferEvil</code> le debita a Alice y le acredita a Bob exactamente como exige la spec. También le acredita en silencio al deployer en cada llamada. La spec fijó qué les pasa a Alice y a Bob y no dijo nada sobre nadie más, así que el robo le resulta invisible.</p>
+<p>Para ser justos, la propiedad más fuerte atrapa la trampa enseguida:</p>
+<pre class="giallo z-code"><code data-lang="lean"><span class="giallo-l"><span class="z-keyword">def</span><span class="z-entity z-name"> CompleteTransferSpec</span><span> (f : Nat → State → State) : </span><span class="z-storage z-type">Prop</span><span> :=</span></span>
+<span class="giallo-l"><span>  ∀ amt s, amt ≤ s.alice →</span></span>
+<span class="giallo-l"><span>    (f amt s).bob = s.bob + amt ∧</span></span>
+<span class="giallo-l"><span>    (f amt s).alice = s.alice - amt ∧</span></span>
+<span class="giallo-l"><span>    (f amt s).deployer = s.deployer        -- the clause that was missing</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-keyword">theorem</span><span class="z-entity z-name"> transferEvil_not_complete</span><span> : ¬ CompleteTransferSpec transferEvil := </span><span class="z-keyword">by</span></span>
+<span class="giallo-l"><span>  intro h</span></span>
+<span class="giallo-l"><span class="z-keyword">  have</span><span> hd := (h </span><span class="z-constant">1</span><span> { alice := </span><span class="z-constant">1</span><span>, bob := </span><span class="z-constant">0</span><span>, deployer := </span><span class="z-constant">0</span><span> } (</span><span class="z-keyword">by</span><span> decide)).</span><span class="z-constant">2</span><span>.</span><span class="z-constant">2</span></span>
+<span class="giallo-l"><span>  exact Nat.succ_ne_zero </span><span class="z-constant">0</span><span> hd</span></span></code></pre>
+<p>“Entonces escribí la spec más fuerte.” Claro, y una buena metodología te empuja a hacerlo. Las condiciones de marco (frame conditions) convierten “lo que no cambia” en una obligación explícita; una spec de correctitud funcional completa intenta fijar el comportamiento por completo. Esa es la disciplina correcta, y los equipos serios la siguen. Pero mirá lo que pide, y lo que no te puede devolver. Una spec suele ser mucho más chica y clara que el código que gobierna, y esa es buena parte de la razón para escribirla. Su completitud es otra cuestión, y es justamente la que no podés saldar. Listar cada propiedad a la que podría apuntar un adversario, cada cuenta que tiene que quedar fija, cada invariante que tiene que sobrevivir a cada intercalado, es un trabajo sin fin. Ninguna prueba te da esa lista, y no hay ningún teorema que diga “ya nombraste todo lo que importa”. La verificación se queda callada sobre cada propiedad que no escribiste, y ahí es casi exactamente donde viven los bugs de seguridad.</p>
+<h2 id="una-prueba-es-sobre-un-modelo-y-el-modelo-no-es-lo-que-deployas"><a class="zola-anchor" href="#una-prueba-es-sobre-un-modelo-y-el-modelo-no-es-lo-que-deployas" aria-label="Anchor link for: una-prueba-es-sobre-un-modelo-y-el-modelo-no-es-lo-que-deployas">#</a>Una prueba es sobre un modelo, y el modelo no es lo que deployás</h2>
+<p>Este es el más filoso de los cuatro, porque una spec mejor no lo arregla. La propiedad está enunciada, la prueba es real, y aun así es un teorema verdadero sobre el universo equivocado.</p>
+<p>Tomá un invariante que nadie discutiría: depositar en tu cuenta nunca baja tu saldo. Sobre los números naturales es un teorema:</p>
+<pre class="giallo z-code"><code data-lang="lean"><span class="giallo-l"><span class="z-keyword">def</span><span class="z-entity z-name"> depositℕ</span><span> (balance amount : Nat) : Nat := balance + amount</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-keyword">theorem</span><span class="z-entity z-name"> deposit_never_loses_funds_ℕ</span><span> (balance amount : Nat) :</span></span>
+<span class="giallo-l"><span>    balance ≤ depositℕ balance amount :=</span></span>
+<span class="giallo-l"><span>  Nat.le_add_right balance amount</span></span></code></pre>
+<p>La máquina en la que deployás no tiene números naturales. Tiene palabras de ancho fijo, y esas dan la vuelta (wrap around). El mismo enunciado, palabra por palabra, ahora es falso, y podés probar que es falso:</p>
+<pre class="giallo z-code"><code data-lang="lean"><span class="giallo-l"><span class="z-keyword">def</span><span class="z-entity z-name"> depositWord</span><span> (balance amount : UInt8) : UInt8 := balance + amount</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-keyword">theorem</span><span class="z-entity z-name"> deposit_CAN_lose_funds_word</span><span> :</span></span>
+<span class="giallo-l"><span>    ¬ (∀ balance amount : UInt8, balance ≤ depositWord balance amount) := </span><span class="z-keyword">by</span></span>
+<span class="giallo-l"><span>  intro h</span></span>
+<span class="giallo-l"><span>  exact absurd (h </span><span class="z-constant">255 1</span><span>) (</span><span class="z-keyword">by</span><span> decide)         -- </span><span class="z-constant">255</span><span> + </span><span class="z-constant">1</span><span> wraps to </span><span class="z-constant">0</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-keyword">example</span><span> : depositWord </span><span class="z-constant">255 1</span><span> = </span><span class="z-constant">0</span><span> := </span><span class="z-keyword">by</span><span> decide</span></span></code></pre>
+<p>Una cuenta al máximo que recibe una unidad más termina sin nada. La prueba sobre ℕ “descartó” eso, en un universo donde de entrada no podía pasar. Esto no es académico. En 2018 el bug <code>batchOverflow</code> (CVE-2018-10299) vació el token ERC-20 de BeautyChain exactamente con esta aritmética: dos transferencias de 2²⁵⁵ sumaban 2²⁵⁶ y hacían que un saldo de 256 bits volviera a cero. Una prueba de conservación sobre ℕ habría aprobado el contrato vulnerable.</p>
+<p>Ahora la objeción obvia, y es justa: ningún equipo competente modela la aritmética de tokens sobre ℕ. Usan razonamiento sobre bitvectors que captura exactamente la palabra de máquina, y este bug en particular no sobrevive a eso. De acuerdo. Pero la lección no es “elegí un tipo entero mejor”. Es que el alcance de una prueba termina en el borde de su modelo, y ese borde no se ve desde dentro de la prueba. Acá <code>UInt8</code> es solo un sustituto. Poné un modelo de palabra de 256 bits impecable y lo único que hiciste fue mover el borde a otro lugar. El modelo sigue dejando algo afuera: el esquema de gas, la traducción de código fuente a bytecode, el scheduler, el hardware, los bytes que efectivamente se deployan. Un loop que probaste que termina igual se puede quedar sin gas y revertir, porque el costo nunca estuvo en el modelo. Dos clientes que refinan de forma demostrable la misma spec abstracta igual pueden partir la cadena, si la spec dejó abierta la codificación de bytes y cada uno la completó de manera distinta.</p>
+<p>Hay otro hueco que ningún tipo entero toca, y es concreto, no filosófico. Una prueba sobre una especificación no es una prueba sobre la implementación que la ejecuta. Podés verificar un protocolo en Lean y no haber dicho nada sobre los codebases de los clientes que lo ejecutan, porque no se extraen de la prueba. Los buenos equipos lo saben y trabajan en eso, ya sea verificando los clientes directamente o usando la spec formal como oráculo de differential testing contra ellos. Nadie ignora el hueco. El punto es que cerrarlo es un segundo esfuerzo más o menos tan grande como el primero, y la prueba sobre la spec no lo hace por vos. El modelo con precisión de bits cierra el hueco aritmético y deja este completamente abierto.</p>
+<p>Esta no es una historia sobre gente descuidada. Es la forma de los mayores éxitos del campo. seL4 y CompCert están verificados hasta supuestos que declaran abiertamente, sobre el compilador, el modelo de hardware y lo que simplemente queda fuera de alcance, y el riesgo que queda está en esos bordes y no en el núcleo verificado. La documentación de seL4 es refrescantemente directa al respecto: el resultado de no filtración vale solo para los canales de información que representa el modelo de hardware, así que los canales laterales de timing fuera de ese modelo quedan fuera de alcance, punto. CompCert es la versión alentadora de la misma historia. Años de fuzzing no encontraron bugs en su optimizador verificado, solo en el código no verificado que lo rodea. En los dos casos la prueba hizo su trabajo, y el borde era donde había que poner la atención. El paso de “el modelo sobre el que probé cosas” a “el sistema que realmente corre” es en sí mismo un supuesto. Lo podés achicar y escribir explícitamente, y la buena práctica lo hace, pero no lo podés convertir en un teorema desde dentro de la prueba, porque la máquina real no es un objeto matemático sobre el que la prueba pueda cuantificar.</p>
+<h2 id="el-teorema-chequea-no-es-el-sistema-esta-verificado"><a class="zola-anchor" href="#el-teorema-chequea-no-es-el-sistema-esta-verificado" aria-label="Anchor link for: el-teorema-chequea-no-es-el-sistema-esta-verificado">#</a>“El teorema chequea” no es “el sistema está verificado”</h2>
+<p>Una prueba es tan sólida como el kernel, los axiomas en juego y cualquier atajo que hayas tomado. Este es el hecho que sostiene esta sección: el kernel chequea tu prueba, pero no tiene forma de chequear si tus axiomas son verdaderos. Esa parte queda en manos de personas. Y un axioma necesario y uno ruinoso se ven idénticos: misma palabra clave, mismo checkmark verde.</p>
+<p>No podés verificar nada que use criptografía sin asumir propiedades que no podés probar. Eso es normal y correcto:</p>
+<pre class="giallo z-code"><code data-lang="lean"><span class="giallo-l"><span class="z-keyword">axiom</span><span class="z-entity z-name"> Hash</span><span> : Nat → Nat</span></span>
+<span class="giallo-l"><span class="z-keyword">axiom</span><span class="z-entity z-name"> hash_collision_resistant</span><span> : ∀ a b, Hash a = Hash b → a = b</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-keyword">theorem</span><span class="z-entity z-name"> ids_are_unique</span><span> (a b : Nat) (h : Hash a = Hash b) : a = b :=</span></span>
+<span class="giallo-l"><span>  hash_collision_resistant a b h</span></span></code></pre>
+<p>Ahora un axioma falso, salvo que no parece falso. Sobre los enteros o los reales, <code>a * b / b = a</code> es simplemente verdadero, y cualquiera que haya aprendido álgebra ahí lo va a dejar pasar asintiendo. Sobre una palabra de ancho fijo es falso, porque la multiplicación hace overflow:</p>
+<pre class="giallo z-code"><code data-lang="lean"><span class="giallo-l"><span class="z-keyword">axiom</span><span class="z-entity z-name"> mul_div_cancel</span><span> : ∀ (a b : UInt8), b ≠ </span><span class="z-constant">0</span><span> → a * b / b = a</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-keyword">theorem</span><span class="z-entity z-name"> fee_recoverable</span><span> (price qty : UInt8) (h : qty ≠ </span><span class="z-constant">0</span><span>) :</span></span>
+<span class="giallo-l"><span>    price * qty / qty = price :=</span></span>
+<span class="giallo-l"><span>  mul_div_cancel price qty h</span></span></code></pre>
+<p>Lean acepta el axioma, y el plausible teorema “la comisión siempre es recuperable” apoyado sobre él. También va a probar que el axioma es falso, usando nada más que su propia lógica estándar, sin ayuda del supuesto trucho:</p>
+<pre class="giallo z-code"><code data-lang="lean"><span class="giallo-l"><span class="z-keyword">theorem</span><span class="z-entity z-name"> mul_div_cancel_is_false</span><span> : ¬ ∀ (a b : UInt8), b ≠ </span><span class="z-constant">0</span><span> → a * b / b = a := </span><span class="z-keyword">by</span></span>
+<span class="giallo-l"><span>  intro h</span></span>
+<span class="giallo-l"><span>  exact absurd (h </span><span class="z-constant">200 2</span><span> (</span><span class="z-keyword">by</span><span> decide)) (</span><span class="z-keyword">by</span><span> decide)   -- </span><span class="z-constant">200</span><span>*</span><span class="z-constant">2</span><span> = </span><span class="z-constant">144</span><span> (mod </span><span class="z-constant">256</span><span>); </span><span class="z-constant">144</span><span>/</span><span class="z-constant">2</span><span> = </span><span class="z-constant">72</span><span> ≠ </span><span class="z-constant">200</span></span></code></pre>
+<p>O sea que el kernel aceptó el axioma y una refutación de ese mismo axioma, uno al lado del otro, sin una sola queja. Chequeó las pruebas. Nunca se formó una opinión sobre si el axioma era verdadero. Y ese es el peligro realista, no algún <code>0 = 7</code> flagrante que una revisión atraparía en la primera pasada. Es un axioma que importa en silencio la intuición del sistema numérico equivocado, o que describe el entorno, un modelo de memoria, un supuesto de costo o de timing, y le pifia <em>por poco</em>. Desde dentro de la prueba es indistinguible de uno que es exactamente correcto, y se vuelve más fácil de pasar por alto a medida que la spec crece. Un tercer agujero es todavía más silencioso: una prueba que quedó sin terminar y se shippeó en verde.</p>
+<pre class="giallo z-code"><code data-lang="lean"><span class="giallo-l"><span class="z-keyword">theorem</span><span class="z-entity z-name"> solvency_preserved</span></span>
+<span class="giallo-l"><span>    (assets liabilities : Nat) (h : liabilities ≤ assets) :</span></span>
+<span class="giallo-l"><span>    liabilities ≤ assets + </span><span class="z-constant">1</span><span> := </span><span class="z-keyword">by</span></span>
+<span class="giallo-l"><span class="z-invalid z-illegal">  sorry</span></span></code></pre>
+<p>Lean tampoco miente sobre esto. Imprime un warning y registra <code>sorryAx</code>. Que el warning haga fallar tu build es una decisión de política de CI, no un hecho sobre la prueba. “El pipeline está en verde” puede querer decir, en silencio, “la prueba chequea, y CI se configuró para no rechazar justo lo que habría atrapado esto”. El único chequeo que distingue los tres casos es preguntar sobre qué se apoya realmente cada teorema:</p>
+<pre class="giallo z-code"><code data-lang="lean"><span class="giallo-l"><span class="z-keyword">#print</span><span> axioms ids_are_unique</span></span>
+<span class="giallo-l"><span>-- [Hash, hash_collision_resistant]  ← necessary; must be reviewed </span><span class="z-keyword">by</span><span> humans</span></span>
+<span class="giallo-l"><span class="z-keyword">#print</span><span> axioms fee_recoverable</span></span>
+<span class="giallo-l"><span>-- [mul_div_cancel, propext]          ← rests on the </span><span class="z-constant">false</span><span class="z-keyword"> axiom</span><span>; the kernel raised no objection</span></span>
+<span class="giallo-l"><span class="z-keyword">#print</span><span> axioms mul_div_cancel_is_false</span></span>
+<span class="giallo-l"><span>-- [propext]                          ← refuted </span><span class="z-keyword">using</span><span> only Lean&#39;s standard logic; the </span><span class="z-keyword">axiom</span><span class="z-entity z-name"> was just wrong</span></span>
+<span class="giallo-l"><span>#</span><span class="z-entity z-name">print axioms solvency_preserved</span></span>
+<span class="giallo-l"><span>-- [sorryAx]                          ← unproven; a warning CI may </span><span class="z-keyword">have</span><span> ignored</span></span></code></pre>
+<p>“Eso es mala praxis, no una limitación de la verificación formal.” Para el axioma falso, seguro. Pero el axioma necesario no es mala praxis. Es inevitable, y carga tanto peso y es tan indemostrable como el otro. Todo sistema verificado se apoya en una trusted base: el kernel, el elaborador, cualquier uso de <code>native_decide</code> (que reemplaza el kernel por el compilador), y un conjunto de supuestos honestos sobre criptografía y hardware que podrían estar sutilmente mal. No podés eliminar la trusted base. Solo podés auditarla. Así que el enunciado honesto es operativo. Un proyecto verificado es exactamente tan fuerte como su política de axiomas, su política de CI y su auditoría de dependencias, y el checkmark no garantiza ninguna de esas cosas.</p>
+<h2 id="la-verificacion-no-te-salva-de-un-requisito-equivocado-solo-lo-enuncia-con-precision"><a class="zola-anchor" href="#la-verificacion-no-te-salva-de-un-requisito-equivocado-solo-lo-enuncia-con-precision" aria-label="Anchor link for: la-verificacion-no-te-salva-de-un-requisito-equivocado-solo-lo-enuncia-con-precision">#</a>La verificación no te salva de un requisito equivocado, solo lo enuncia con precisión</h2>
+<p>Este es el caso más profundo, y el que más debería preocupar al programa, porque la prueba es real y la spec parece perfectamente razonable. Tomá un retiro, separado en sus dos efectos reales: pagarle al usuario, que en un sistema en vivo es la llamada externa que le pasa el control a un llamador posiblemente hostil, y actualizar el registro interno.</p>
+<pre class="giallo z-code"><code data-lang="lean"><span class="giallo-l"><span class="z-keyword">structure</span><span class="z-entity z-name"> World</span><span class="z-keyword"> where</span></span>
+<span class="giallo-l"><span>  recorded : Nat   -- what the contract says the user is owed</span></span>
+<span class="giallo-l"><span>  pocketed : Nat   -- what the user has actually been paid</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-keyword">def</span><span class="z-entity z-name"> pay</span><span>   (amt : Nat) (w : World) : World := { w </span><span class="z-keyword">with</span><span> pocketed := w.pocketed + amt }</span></span>
+<span class="giallo-l"><span class="z-keyword">def</span><span class="z-entity z-name"> debit</span><span> (amt : Nat) (w : World) : World := { w </span><span class="z-keyword">with</span><span> recorded := w.recorded - amt }</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-keyword">def</span><span class="z-entity z-name"> WithdrawSpec</span><span> (before after : World) : </span><span class="z-storage z-type">Prop</span><span> :=</span></span>
+<span class="giallo-l"><span>  after.pocketed = before.pocketed + before.recorded ∧ after.recorded = </span><span class="z-constant">0</span></span></code></pre>
+<p>La spec dice: después de retirar el saldo completo, el usuario se embolsó ese saldo y no se le debe nada. Bastante razonable. Ahora dos implementaciones, una que paga antes de debitar y otra que debita antes de pagar:</p>
+<pre class="giallo z-code"><code data-lang="lean"><span class="giallo-l"><span class="z-keyword">def</span><span class="z-entity z-name"> withdrawUnsafe</span><span> (w : World) : World := </span><span class="z-keyword">let</span><span> amt := w.recorded; debit amt (pay amt w)</span></span>
+<span class="giallo-l"><span class="z-keyword">def</span><span class="z-entity z-name"> withdrawSafe</span><span>   (w : World) : World := </span><span class="z-keyword">let</span><span> amt := w.recorded; pay amt (debit amt w)</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-keyword">theorem</span><span class="z-entity z-name"> unsafe_meets_spec</span><span> (w : World) : WithdrawSpec w (withdrawUnsafe w) := </span><span class="z-keyword">by</span></span>
+<span class="giallo-l"><span>  refine ⟨?_, ?_⟩ &lt;;&gt; simp [withdrawUnsafe, pay, debit]</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-keyword">theorem</span><span class="z-entity z-name"> safe_meets_spec</span><span> (w : World) : WithdrawSpec w (withdrawSafe w) := </span><span class="z-keyword">by</span></span>
+<span class="giallo-l"><span>  refine ⟨?_, ?_⟩ &lt;;&gt; simp [withdrawSafe, pay, debit]</span></span></code></pre>
+<p>Las dos satisfacen la spec. El verificador está igual de contento con cualquiera, y “verificado” no te dice nada sobre cuál preferirías deployar. Pero corrélas bajo reentrancy, donde el atacante vuelve a entrar durante <code>pay</code>, antes de que se actualice el registro, y se separan. La propiedad que las distingue es la que nadie escribió:</p>
+<pre class="giallo z-code"><code data-lang="lean"><span class="giallo-l"><span>-- The attacker re-enters during `pay`, before the record is updated.</span></span>
+<span class="giallo-l"><span class="z-keyword">def</span><span class="z-entity z-name"> unsafeUnderReentrancy</span><span> (w : World) : World :=          -- trace: pay; pay; debit; debit</span></span>
+<span class="giallo-l"><span class="z-keyword">  let</span><span> amt := w.recorded                                  -- both calls see the same balance</span></span>
+<span class="giallo-l"><span>  debit amt (debit amt (pay amt (pay amt w)))</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-keyword">def</span><span class="z-entity z-name"> safeUnderReentrancy</span><span> (w : World) : World :=            -- debit first ⇒ re-entry sees </span><span class="z-constant">0</span></span>
+<span class="giallo-l"><span class="z-keyword">  let</span><span> amt := w.recorded</span></span>
+<span class="giallo-l"><span class="z-keyword">  let</span><span> w1  := debit amt w</span></span>
+<span class="giallo-l"><span>  pay amt (pay w1.recorded (debit w1.recorded w1))</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-keyword">def</span><span class="z-entity z-name"> NoOverWithdrawal</span><span> (run : World → World) : </span><span class="z-storage z-type">Prop</span><span> :=</span></span>
+<span class="giallo-l"><span>  ∀ w, (run w).pocketed ≤ w.pocketed + w.recorded</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-keyword">theorem</span><span class="z-entity z-name"> safe_reentrancy_no_overwithdrawal</span><span> : NoOverWithdrawal safeUnderReentrancy := </span><span class="z-keyword">by</span></span>
+<span class="giallo-l"><span>  intro w; simp [safeUnderReentrancy, pay, debit]</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-keyword">theorem</span><span class="z-entity z-name"> unsafe_reentrancy_overwithdraws</span><span> : ¬ NoOverWithdrawal unsafeUnderReentrancy := </span><span class="z-keyword">by</span></span>
+<span class="giallo-l"><span>  intro h</span></span>
+<span class="giallo-l"><span>  exact absurd (h { recorded := </span><span class="z-constant">100</span><span>, pocketed := </span><span class="z-constant">0</span><span> }) (</span><span class="z-keyword">by</span><span> decide)   -- pockets </span><span class="z-constant">200</span><span>, not </span><span class="z-constant">100</span></span></code></pre>
+<p>El orden seguro, de forma demostrable, nunca paga de más. El inseguro, de forma demostrable, sí: arrancalo con un saldo registrado de 100 y paga 200. Los dos tienen una prueba limpia de la misma spec. Toda la distancia entre “está bien” y “lo vaciaron” estaba en un único supuesto no enunciado, que la llamada externa no puede volver a entrar antes de la actualización del estado, que todos tenían en la cabeza y nadie puso en la spec. Esto es The DAO (junio de 2016) en miniatura, donde una llamada reentrante sacó alrededor de 3,6 millones de ETH volviendo a entrar durante el pago, antes de que se anotara el saldo. La prueba no era falsa. El requisito estaba incompleto, y la verificación lo reprodujo fielmente, con agujero y todo.</p>
+<p>“Un equipo capaz no se quedaría en una relación de estado final. Una propiedad sobre trazas, una spec con tipos de efectos o un adversario explícito al que se le permite volver a entrar atraparían esto.” Concedido, y ese es el instinto correcto; las herramientas existen. Pero cada una de ellas necesita que decidas, de antemano, modelar la llamada externa como un punto de reentrada que controla un atacante. Esa decisión es exactamente el conocimiento que le faltaba a todo el ecosistema en 2016. La propiedad tenía que conocerse antes de poder escribirse, y cuanto más rico es el formalismo, más de estas decisiones te pide acertar. No podés probar que tu conjunto de propiedades está completo. Te enterás de que no lo estaba, normalmente después del exploit. La verificación convierte “¿este código es correcto?” en “¿enunciamos todas las propiedades que importan?”, y la segunda pregunta no viene con checkmark.</p>
+<h2 id="donde-nos-deja-esto"><a class="zola-anchor" href="#donde-nos-deja-esto" aria-label="Anchor link for: donde-nos-deja-esto">#</a>Dónde nos deja esto</h2>
+<p>No estoy argumentando en contra de la verificación formal. Estoy argumentando en contra de una forma de describir lo que te da.</p>
+<p>Hace algo real y poco común. Elimina la clase de bugs “el código no hace lo que dice la spec”, por completo, para cada entrada que el modelo permite. Esa clase es grande y peligrosa, y limpiarla vale muchísimo esfuerzo. seL4 y CompCert son hitos precisamente porque la limpiaron en sistemas reales.</p>
+<p>Lo que hace es limpiar esa única superficie y concentrar el resto del riesgo en tres lugares a los que el checkmark no llega:</p>
+<ul>
+<li>la especificación, que puede estar incompleta o fielmente equivocada;</li>
+<li>el modelo, donde podés tener un teorema verdadero sobre el universo equivocado, con una brecha de refinamiento respecto de la máquina real que no se ve desde dentro de la prueba;</li>
+<li>la trusted base, los axiomas que el kernel nunca juzga y la política de CI que nunca define.</li>
+</ul>
+<p>Las pérdidas que este ecosistema realmente sufrió coinciden con esos tres, no con la brecha entre implementación y spec que una prueba cierra. The DAO fue un requisito que nadie había terminado. Los vaciamientos por overflow se le habrían escapado a una prueba hecha sobre el modelo aritmético equivocado, y los habría atrapado una hecha sobre el modelo correcto, que es todo el punto sobre la elección del modelo. Las divisiones de consenso viven en el borde entre una spec y los clientes independientes que la implementan. Un checkmark verde da la sensación de haber respondido todo esto. No lo hizo, y en el caso del overflow solo responde si justo elegiste el modelo que se lo permite.</p>
+<p>Así que el eslogan no debería ser “verificado formalmente, por lo tanto seguro”. Más cerca de la verdad:</p>
+<blockquote>
+<p>La verificación convierte una búsqueda abierta de bugs en una lista precisa y acotada de cosas que todavía tenés que hacer bien: la spec, el modelo, la trusted base. Esa lista es donde ahora vive el trabajo real, y merece más escrutinio una vez que el checkmark está en verde, no menos.</p>
+</blockquote>
+<p>En la práctica, eso significa tratar los huecos como parte del trabajo de verificación, no como notas al pie:</p>
+<ul>
+<li>Acompañá cada spec funcional con sus propiedades de completitud: conservación, “nada más cambia”, totalidad, permutación. Seguí preguntándote qué deja sin restringir la spec.</li>
+<li>Verificá sobre el tipo que realmente deployás, y meté los costos en el modelo. Si no podés, escribí el refinamiento a la máquina real como un supuesto explícito, y tratá ese supuesto como superficie de ataque.</li>
+<li>No dejes que una prueba sobre la spec reemplace una garantía sobre la implementación. Verificá también el cliente, o hacele differential testing contra la spec ejecutable. La distancia entre “el protocolo es correcto” y “este nodo es correcto” es trabajo real.</li>
+<li>Corré <code>#print axioms</code> en CI sobre cada teorema que shippeás, y hacé que el conjunto de axiomas y la política de <code>sorry</code> sean cosas que una persona apruebe.</li>
+<li>Escribí los supuestos no enunciados (atomicidad, no reentrancy, orden) y probá las propiedades que dependen de ellos, en vez de quedarte en la spec de estado final.</li>
+</ul>
+<p>Hacé eso, y la verificación cumple lo que promete. Tratá el checkmark como la línea de llegada y cambiaste una auditoría real por la sensación de una. La herramienta es excelente. La línea de llegada simplemente está más lejos de lo que sugiere el checkmark, y decirlo con claridad es, creo, la mejor forma de ayudar a un esfuerzo que merece funcionar.</p>
+<hr />
+<p><em>Los cinco ejemplos, la demostración positiva de arriba más los cuatro huecos, están como código fuente completo de Lean 4 que compila en <a rel="noopener external" target="_blank" href="https://github.com/unbalancedparentheses/verified-still-broken">github.com/unbalancedparentheses/verified-still-broken</a>, y chequean con <code>nix run</code>. El único warning es el <code>sorry</code> intencional del ejemplo de la trusted base, cuya presencia es justamente el punto.</em></p>
+<h2 id="referencias"><a class="zola-anchor" href="#referencias" aria-label="Anchor link for: referencias">#</a>Referencias</h2>
+<ul>
+<li><strong>The DAO (junio de 2016), reentrancy, ~3,6M ETH.</strong> Gemini Cryptopedia, <a rel="noopener external" target="_blank" href="https://www.gemini.com/cryptopedia/the-dao-hack-makerdao"><em>The DAO Hack</em></a>; Chainlink, <a rel="noopener external" target="_blank" href="https://blog.chain.link/reentrancy-attacks-and-the-dao-hack/"><em>Reentrancy Attacks and The DAO Hack</em></a>.</li>
+<li><strong><code>batchOverflow</code> / BeautyChain (BEC), abril de 2018.</strong> NVD, <a rel="noopener external" target="_blank" href="https://nvd.nist.gov/vuln/detail/CVE-2018-10299">CVE-2018-10299</a>.</li>
+<li><strong>seL4, lo que asumen las pruebas (incl. canales laterales fuera del alcance del modelo).</strong> <a rel="noopener external" target="_blank" href="https://sel4.systems/Verification/assumptions.html"><em>What the Proofs Assume</em></a>.</li>
+<li><strong>CompCert, la trusted computing base.</strong> Monniaux &amp; Boulmé, <a rel="noopener external" target="_blank" href="https://arxiv.org/pdf/2201.10280"><em>The Trusted Computing Base of the CompCert Verified Compiler</em></a>; resultado de fuzzing: Yang et al., <em>Finding and Understanding Bugs in C Compilers</em> (PLDI 2011).</li>
+</ul>
+
+
+        <div class="end-matter">
+          <section class="cite" aria-label="Cómo citar">
+    <p class="cite-label eyebrow">Citá este texto</p><p class="cite-plain">Carrone, Federico. “Una prueba vale lo que vale su spec.” federicocarrone.com (junio de 2026). https:&#x2F;&#x2F;federicocarrone.com&#x2F;es&#x2F;articles&#x2F;formal-verification-moves-trust.</p>
+<pre class="cite-bibtex"><code>@misc{carrone2026formalverification,
+  title        = {Una prueba vale lo que vale su spec},
+  author       = {Carrone, Federico},
+  howpublished = {federicocarrone.com},
+  year         = {2026},
+  month        = jun,
+  url          = {https:&#x2F;&#x2F;federicocarrone.com&#x2F;es&#x2F;articles&#x2F;formal-verification-moves-trust}
+}</code></pre>
+  </section>
+
+
+          
+<p class="ai-colophon">Escrito con un LLM, como todo lo de este sitio. Las ideas y los errores son míos. <a href="/es/about/#how-i-write">Cómo escribo</a>.</p>
+
+
+          
+          <ul class="tag-list" aria-label="Temas">
+            <li><a href="/es/keywords/formal-verification/">Verificación formal</a></li>
+            <li><a href="/es/keywords/lean/">Lean</a></li>
+            <li><a href="/es/keywords/ethereum/">Ethereum</a></li>
+            <li><a href="/es/keywords/programming-languages/">Lenguajes de programación</a></li>
+          </ul>
+          
+
+          
+  <nav class="ideas-in" aria-label="Ideas en este texto">
+    <span class="ideas-in-label">Ideas en este texto</span>
+    <a class="ideas-in-chip ideas-in-chip--systems" href="/es/explore/#idea=proof">Demostración</a>
+    <a class="ideas-in-chip ideas-in-chip--systems" href="/es/explore/#idea=compilers">Compiladores</a>
+    <a class="ideas-in-chip ideas-in-chip--systems" href="/es/explore/#idea=ethereum">Ethereum</a>
+    <a class="ideas-in-chip ideas-in-chip--systems" href="/es/explore/#idea=trust">Confianza</a>
+  </nav>
+
+
+
+          
+          
+          <nav class="share-bar" aria-label="Compartir este artículo">
+            <span class="share-label">Compartir</span>
+            <a href="https://x.com/intent/tweet?url=https%3A%2F%2Ffedericocarrone%2Ecom%2Fes%2Farticles%2Fformal%2Dverification%2Dmoves%2Dtrust%2F&text=Una%20prueba%20vale%20lo%20que%20vale%20su%20spec" target="_blank" rel="noopener noreferrer" title="Compartir en X">X</a>
+            <a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Ffedericocarrone%2Ecom%2Fes%2Farticles%2Fformal%2Dverification%2Dmoves%2Dtrust%2F" target="_blank" rel="noopener noreferrer" title="Compartir en LinkedIn">LinkedIn</a>
+            <a href="mailto:?subject=Una%20prueba%20vale%20lo%20que%20vale%20su%20spec&body=https%3A%2F%2Ffedericocarrone%2Ecom%2Fes%2Farticles%2Fformal%2Dverification%2Dmoves%2Dtrust%2F" title="Compartir por mail">Email</a>
+            <button class="share-copy" data-url="https:&#x2F;&#x2F;federicocarrone.com&#x2F;es&#x2F;articles&#x2F;formal-verification-moves-trust&#x2F;" title="Copiar enlace">Copiar enlace</button>
+          </nav>
+
+          <aside class="newsletter">
+  <p class="newsletter-cta">¿Te gustó? Suscribite para recibir nuevos ensayos por mail.</p>
+  <form action="https://buttondown.com/api/emails/embed-subscribe/federicocarrone" method="post" class="newsletter-form">
+    <input type="hidden" name="tag" value="federicocarrone.com" />
+    <input type="email" name="email" placeholder="tu@email.com" required aria-label="Dirección de email" autocomplete="email" />
+    <button type="submit">Suscribirme</button>
+  </form>
+</aside>
+
+        </div>
+      </div>
+    </div>
+
+    
+  <nav class="read-next" aria-label="Seguí leyendo">
+    <div class="section-head"><h2>Seguí leyendo</h2></div>
+    <ul class="card-grid">
+      <li>
+        <a class="card" href="https://federicocarrone.com/es/series/concrete/proving-systems-code-in-lean/">
+          <img src="&#x2F;images&#x2F;photos&#x2F;gotthard-bridge-load-test.webp" class="card-image"
+  srcset="https://federicocarrone.com/processed_images/gotthard-bridge-load-test.e68c676c093f245d.webp 480w, https://federicocarrone.com/processed_images/gotthard-bridge-load-test.2c721aeec530db80.webp 800w, https://federicocarrone.com/processed_images/gotthard-bridge-load-test.0b77ed53c6cadf4c.webp 1200w"
+  sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 30vw"
+  width="2400" height="1350"
+  alt="Cinco locomotoras de vapor en fila sobre un puente ferroviario de celosía de hierro apoyado en altas pilas de piedra sobre una garganta alpina con neblina" style="object-position:center" loading="lazy" decoding="async" />
+          <span class="card-title">¿Puedo probar programas de Concrete en Lean?</span>
+          <span class="card-dek">La hoja de ruta original para probar programas de Concrete en Lean, actualizada ahora que parte de ese puente existe: contratos en el código fuente, obligaciones de prueba, evidencia verificada por Lean, detección de pruebas desactualizadas y una base trusted explícita.</span>
+        </a>
+      </li>
+      <li>
+        <a class="card" href="https://federicocarrone.com/es/series/theorem-proving/programming-a-mini-lean-in-julias-type-system/">
+          <img src="&#x2F;images&#x2F;photos&#x2F;pascaline-1642.webp" class="card-image"
+  srcset="https://federicocarrone.com/processed_images/pascaline-1642.6d779dd85a1499a8.webp 480w, https://federicocarrone.com/processed_images/pascaline-1642.dc6ad713ff465721.webp 800w, https://federicocarrone.com/processed_images/pascaline-1642.7f184cbf9bd0e426.webp 1200w"
+  sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 30vw"
+  width="2042" height="1119"
+  alt="Una caja de bronce con una fila de seis diales de rayos en el frente y pequeñas ventanas de resultado a lo largo del borde superior" style="object-position:center" loading="lazy" decoding="async" />
+          <span class="card-title">Programar un mini-Lean en el sistema de tipos de Julia</span>
+          <span class="card-dek">Guillermo Angeris arma un demostrador de teoremas que funciona en 61 líneas de Julia. Un kernel de confianza chiquito, seis axiomas, y el compilador hace el resto. Esta es la construcción.</span>
+        </a>
+      </li>
+      <li>
+        <a class="card" href="https://federicocarrone.com/es/articles/crypto-doctrine/">
+          <img src="&#x2F;images&#x2F;photos&#x2F;berlin-bank-inflation-1923.webp" class="card-image"
+  srcset="https://federicocarrone.com/processed_images/berlin-bank-inflation-1923.601f970149ca72f3.webp 480w, https://federicocarrone.com/processed_images/berlin-bank-inflation-1923.4addb26e268093b4.webp 800w, https://federicocarrone.com/processed_images/berlin-bank-inflation-1923.1480e090daeebe12.webp 1200w"
+  sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 30vw"
+  width="2400" height="1722"
+  alt="Un hombre de traje estira el brazo hacia una pared de fajos de billetes apilados del piso al techo, en una bóveda de banco iluminada por una sola lámpara colgante" style="object-position:center" loading="lazy" decoding="async" />
+          <span class="card-title">Doctrina cripto</span>
+          <span class="card-dek">Cripto encontró product-market fit donde la confianza es más débil: economías con inflación o censura, y comunidades nativas de internet que necesitan coordinación y mercados programables.</span>
+        </a>
+      </li>
+      
+    </ul>
+  </nav>
+  
+
+  </article>
+
+</main>
+
+<footer class="full-width content-grid">
+  <div class="footer">
+    <div class="footer-brand">
+      <a class="site-brand" href="&#x2F;es/">Federico Carrone</a>
+      <p>Buenos Aires. Escribo sobre lo que se compone con el tiempo.</p>
+    </div>
+    <div>
+      <h2>Contacto</h2>
+
+      <ul>
+        <li><a href="mailto:mail@fcarrone.com" title="Email">mail@fcarrone.com</a></li>
+        <li><a href="https://x.com/federicocarrone" title="Saludame en X" rel="me">X</a></li>
+        <li><a href="https://github.com/unbalancedparentheses" title="Saludame en GitHub">GitHub</a></li>
+        <li><a href="https://www.linkedin.com/in/federicocarrone/" title="Conectemos en LinkedIn" rel="me">LinkedIn</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>Empresas</h2>
+
+      <ul>
+        <li><a href="https://ergodicgroup.com">ergodicgroup.com</a></li>
+        <li><a href="https://lambdaclass.com/">lambdaclass.com</a></li>
+      </ul>
+    </div>
+
+    <div>
+      <h2>Explorar</h2>
+
+      <ul>
+        <li><a href="&#x2F;es/keywords/">Temas</a></li>
+        <li><a href="https://federicocarrone.com/es/rss.xml">RSS</a></li>
+        <li><a href="https://federicocarrone.com/es/atom.xml">Atom</a></li>
+      </ul>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

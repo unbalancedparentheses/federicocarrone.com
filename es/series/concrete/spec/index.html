@@ -1,0 +1,605 @@
+<!doctype html>
+<html lang="es">
+<head><meta http-equiv="content-type" content="text/html; charset=utf-8" />
+
+  <meta
+  http-equiv="content-security-policy"
+  content="default-src 'self'; img-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self' https://cloud.umami.is; child-src 'self' https://www.youtube-nocookie.com; connect-src 'self' https://api-gateway.umami.dev; form-action 'self' https://buttondown.com"
+  >
+
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="color-scheme" content="dark light" />
+  <meta name="theme-color" content="#0a0a0b" />
+
+  <title>Especificación de Concrete | Federico Carrone</title>
+
+  <link rel="preload" href="/fonts/gloock-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/fonts/pagella-regular-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="https://federicocarrone.com/style/min/main.css?h=0b1fb4744e9375336f1a" />
+  
+  <link rel="stylesheet" href="https://federicocarrone.com/giallo.css" />
+
+  <link rel="icon" type="image/svg+xml" href="https://federicocarrone.com/favicon.svg" />
+  <link rel="icon" type="image/png" sizes="48x48" href="https://federicocarrone.com/favicon-48.png" />
+  <link rel="icon" type="image/x-icon" href="https://federicocarrone.com/favicon.ico" />
+  <link rel="apple-touch-icon" sizes="180x180" href="https://federicocarrone.com/apple-touch-icon.png" />
+  <link rel="alternate" type="application/rss+xml" title="RSS (español)" href="https://federicocarrone.com/es/rss.xml" />
+  <link rel="alternate" type="application/atom+xml" title="Atom (español)" href="https://federicocarrone.com/es/atom.xml" />
+  <link rel="alternate" type="text/plain" title="LLM Context" href="https://federicocarrone.com/llms.txt" />
+  <link rel="alternate" type="text/plain" title="LLM Full Context" href="https://federicocarrone.com/llms-full.txt" />
+
+  <link rel="preconnect" href="https://cloud.umami.is" crossorigin />
+  <link rel="dns-prefetch" href="https://cloud.umami.is" />
+  <link rel="preconnect" href="https://api-gateway.umami.dev" crossorigin />
+  <link rel="dns-prefetch" href="https://api-gateway.umami.dev" />
+
+  <meta name="author" content="Federico Carrone" />
+  <meta name="robots" content="index, follow" />
+  <meta name="description" content="La especificación viva de Concrete, un lenguaje de programación de sistemas pensado para el razonamiento formal, con el lenguaje actual y sus decisiones de diseño." />
+  <meta property="og:title" content="Especificación de Concrete" />
+  <meta property="og:description" content="La especificación viva de Concrete, un lenguaje de programación de sistemas pensado para el razonamiento formal, con el lenguaje actual y sus decisiones de diseño." />
+  <meta property="og:site_name" content="Federico Carrone" />
+  <meta property="og:locale" content="es_AR" />
+  <meta property="article:author" content="https://federicocarrone.com/es/about/" /><meta property="og:type" content="website" />
+  <meta property="og:url" content="https://federicocarrone.com/es/series/concrete/spec/" />
+  <meta property="og:image" content="https://federicocarrone.com/images/twitter-card.png" />
+  <meta property="og:image:alt" content="Federico Carrone" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Especificación de Concrete" />
+  <meta name="twitter:description" content="La especificación viva de Concrete, un lenguaje de programación de sistemas pensado para el razonamiento formal, con el lenguaje actual y sus decisiones de diseño." />
+  <meta name="twitter:image" content="https://federicocarrone.com/images/twitter-card.png" />
+  <meta name="twitter:site" content="@federicocarrone" />
+  <meta name="twitter:creator" content="@federicocarrone" />
+  <link rel="alternate" hreflang="es" href="https://federicocarrone.com/es/series/concrete/spec/" />
+  <link rel="alternate" hreflang="en" href="https://federicocarrone.com/series/concrete/spec/" />
+  <link rel="alternate" hreflang="x-default" href="https://federicocarrone.com/series/concrete/spec/" />
+  <link rel="canonical" href="https://federicocarrone.com/es/series/concrete/spec/" />
+
+  <script defer src="https://cloud.umami.is/script.js" data-website-id="062ee306-b2e8-479b-80fd-1afeefa0bb29"></script>
+  <script defer src="https://federicocarrone.com/js/code-copy.js?h=92f422011ed543a4a331"></script>
+  <script defer src="https://federicocarrone.com/js/reading-progress.js?h=8ec4e2a70c0de7366ab0"></script>
+  <script defer src="https://federicocarrone.com/js/ui.js?h=b32485c832f619c91c18"></script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "@id": "https://federicocarrone.com/#website",
+    "url": "https://federicocarrone.com/es/",
+    "name": "Federico Carrone",
+    "alternateName": "federicocarrone.com",
+    "publisher": {
+      "@type": "Person",
+      "@id": "https://federicocarrone.com/about/#person",
+      "name": "Federico Carrone",
+      "url": "https://federicocarrone.com/about/"
+    },
+    "inLanguage": "es",
+    "potentialAction": {
+      "@type": "SearchAction",
+      "target": {
+        "@type": "EntryPoint",
+        "urlTemplate": "https://federicocarrone.com/es/search/?q={search_term_string}"
+      },
+      "query-input": "required name=search_term_string"
+    }
+  }
+  </script>
+
+  
+  
+</head>
+<body class="content-grid has-hero">
+
+<a class="skip-link" href="#main">Ir al contenido</a>
+<div id="reading-progress" class="full-width" aria-hidden="true"></div><header class="site-header full-width">
+  <a class="site-brand" href="&#x2F;es/">Federico Carrone</a>
+  <nav id="menu" aria-label="Navegación principal">
+    <button id="menu-toggle" class="menu-toggle" aria-label="Abrir menú" aria-expanded="false">&#9776;</button>
+    <ul>
+      <li><a href="&#x2F;es/about/">Sobre mí</a></li>
+      <li><a href="&#x2F;es/articles/">Artículos</a></li>
+      <li><a href="&#x2F;es/series/" aria-current="page">Series</a></li>
+      <li><a href="&#x2F;es/talks/">Charlas</a></li>
+      <li><a href="&#x2F;es/library/">Biblioteca</a></li>
+      <li><a href="&#x2F;es/explore/">Explorar</a></li>
+      <li><a href="&#x2F;es/licenciatura-sistemas-complejos/">Licenciatura</a></li>
+      <li><a href="&#x2F;es/search/">Buscar</a></li>
+      <li class="lang-switch" aria-label="Idioma">
+        <a href="https://federicocarrone.com/series/concrete/spec/" hreflang="en" lang="en" title="Read in English">EN</a><span class="lang-current" aria-current="true" title="Español">ES</span>
+      </li>
+    </ul>
+  </nav>
+</header>
+
+<main id="main" class="full-width content-grid" vocab="https://schema.org">
+<script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "Especificación de Concrete",
+    "description": "Panorama vivo del lenguaje y referencia de diseño de Concrete.",
+    "url": "https://federicocarrone.com/es/series/concrete/spec/",
+    "inLanguage": "es",
+    "author": { "@id": "https://federicocarrone.com/about/#person" },
+    "isPartOf": { "@id": "https://federicocarrone.com/#website" }
+  }
+  </script>
+
+  <article class="article" typeof="Article">
+    <header class="page-hero full-width no-image">
+      <div class="page-hero-body">
+        <a class="eyebrow" href="https://federicocarrone.com/es/series/concrete/">Concrete</a>
+        <h1 property="name">Especificación de Concrete</h1>
+        <p class="page-hero-dek">Panorama vivo del lenguaje y referencia de diseño de Concrete.</p>
+      </div>
+    </header>
+
+    <div class="reading paper">
+      <aside class="reading-rail">
+        
+  
+  <nav class="toc" aria-label="Contenido">
+    <h2>Contenido</h2>
+    <ul>
+      <li>
+        <a href="https://federicocarrone.com/es/series/concrete/spec/#status">Estado</a>
+      </li>
+      <li>
+        <a href="https://federicocarrone.com/es/series/concrete/spec/#design-principles">Principios de diseño</a>
+      </li>
+      <li>
+        <a href="https://federicocarrone.com/es/series/concrete/spec/#compilation-pipeline">Pipeline de compilación</a>
+      </li>
+      <li>
+        <a href="https://federicocarrone.com/es/series/concrete/spec/#types">Tipos</a>
+      </li>
+      <li>
+        <a href="https://federicocarrone.com/es/series/concrete/spec/#control-flow-and-patterns">Flujo de control y patrones</a>
+      </li>
+      <li>
+        <a href="https://federicocarrone.com/es/series/concrete/spec/#linearity">Linealidad</a>
+      </li>
+      <li>
+        <a href="https://federicocarrone.com/es/series/concrete/spec/#borrowing">Borrowing</a>
+      </li>
+      <li>
+        <a href="https://federicocarrone.com/es/series/concrete/spec/#capabilities">Capabilities</a>
+      </li>
+      <li>
+        <a href="https://federicocarrone.com/es/series/concrete/spec/#allocation">Asignación de memoria</a>
+      </li>
+      <li>
+        <a href="https://federicocarrone.com/es/series/concrete/spec/#arithmetic">Aritmética</a>
+      </li>
+      <li>
+        <a href="https://federicocarrone.com/es/series/concrete/spec/#trust-model">Modelo de confianza</a>
+      </li>
+      <li>
+        <a href="https://federicocarrone.com/es/series/concrete/spec/#errors">Errores</a>
+      </li>
+      <li>
+        <a href="https://federicocarrone.com/es/series/concrete/spec/#contracts-and-proofs">Contratos y pruebas</a>
+      </li>
+      <li>
+        <a href="https://federicocarrone.com/es/series/concrete/spec/#traits-modules-and-ffi">Traits, módulos y FFI</a>
+      </li>
+      <li>
+        <a href="https://federicocarrone.com/es/series/concrete/spec/#projects-tests-and-queries">Proyectos, tests y consultas</a>
+      </li>
+      <li>
+        <a href="https://federicocarrone.com/es/series/concrete/spec/#anti-features">Anti-features</a>
+      </li>
+      <li>
+        <a href="https://federicocarrone.com/es/series/concrete/spec/#what-you-can-say-about-programs">Lo que podés decir sobre los programas</a>
+      </li>
+      <li>
+        <a href="https://federicocarrone.com/es/series/concrete/spec/#open-questions">Preguntas abiertas</a>
+      </li>
+    </ul>
+  </nav>
+  
+
+      </aside>
+      <div class="prose">
+        <p class="mt-notice">Traducción automática del original en inglés, todavía sin revisar. <a href="https://federicocarrone.com/series/concrete/spec/" hreflang="en" lang="en">Leer el original</a>.</p>
+        <p>Esta página es el panorama vivo del lenguaje y la referencia de diseño de Concrete.</p>
+<p>Revisada por última vez contra <a rel="noopener external" target="_blank" href="https://github.com/unbalancedparentheses/concrete2">el compilador</a> en octubre de 2026.</p>
+<p>Existe para un trabajo distinto al de los ensayos de la serie. La serie argumenta a favor del diseño. Esta página registra en un solo lugar la forma del lenguaje, sus restricciones y el estado actual de la implementación.</p>
+<p>Si querés la introducción editorial más corta, leé <a href="https://federicocarrone.com/es/series/concrete/the-concrete-programming-language-systems-programming-for-formal-reasoning/">Por qué existe Concrete</a>.</p>
+<h2 id="status">Estado</h2>
+<p>Concrete es real, pero está incompleto.</p>
+<p>Hoy el proyecto tiene:</p>
+<ul>
+<li>un pipeline de compilación completo en Lean 4, desde el parseo hasta SSA y la generación de código nativo</li>
+<li>parseo LL(1) estricto</li>
+<li>diagnósticos estructurados en todos los pases semánticos</li>
+<li>seguimiento de capabilities (capacidades) y reportes de auditoría</li>
+<li>fronteras explícitas entre IR, incluyendo Core y SSA</li>
+<li>contratos en el código fuente (source contracts) (<code>#[requires]</code>, <code>#[ensures]</code>, invariantes de ciclo) compilados a obligaciones de prueba con ids estables</li>
+<li>un flujo de trabajo <code>concrete prove</code> que genera workspaces de pruebas en Lean y vincula los teoremas registrados con sus obligaciones</li>
+<li>reportes de estado de pruebas, bundles de pruebas, VC, trazabilidad, auditoría y diff que mantienen separadas las clases de evidencia</li>
+<li>un test runner integrado, un intérprete, un formateador y herramientas de apoyo como diff de snapshots y un reductor de casos de prueba</li>
+<li>una biblioteca estándar de bajo nivel que sigue creciendo</li>
+</ul>
+<p>Lo que todavía no tiene:</p>
+<ul>
+<li>un kernel completamente formalizado y conectado de punta a punta con la implementación</li>
+<li>elaboración y generación de código verificadas</li>
+<li>un gestor de paquetes y un servidor LSP</li>
+</ul>
+<h2 id="design-principles">Principios de diseño</h2>
+<p>Concrete se organiza alrededor de unas pocas restricciones duras:</p>
+<ol>
+<li>Puro por defecto.</li>
+<li>Capabilities explícitas para los efectos.</li>
+<li>Ownership lineal por defecto.</li>
+<li>Nada de flujo de control oculto ni limpieza (cleanup) oculta.</li>
+<li>Una gramática lo bastante chica como para parsearse con un solo token de lookahead.</li>
+<li>Un lenguaje lo bastante chico como para que los reportes y las pruebas sigan siendo manejables.</li>
+</ol>
+<h2 id="compilation-pipeline">Pipeline de compilación</h2>
+<p>El pipeline actual del compilador es:</p>
+<pre class="giallo z-code"><code data-lang="plain"><span class="giallo-l"><span>Source</span></span>
+<span class="giallo-l"><span>  -&gt; Parse</span></span>
+<span class="giallo-l"><span>  -&gt; Resolve</span></span>
+<span class="giallo-l"><span>  -&gt; Desugar</span></span>
+<span class="giallo-l"><span>  -&gt; Check</span></span>
+<span class="giallo-l"><span>  -&gt; Elab</span></span>
+<span class="giallo-l"><span>  -&gt; CoreCanonicalize</span></span>
+<span class="giallo-l"><span>  -&gt; CoreCheck</span></span>
+<span class="giallo-l"><span>  -&gt; Mono</span></span>
+<span class="giallo-l"><span>  -&gt; Lower</span></span>
+<span class="giallo-l"><span>  -&gt; SSAVerify</span></span>
+<span class="giallo-l"><span>  -&gt; SSACleanup</span></span>
+<span class="giallo-l"><span>  -&gt; EmitSSA</span></span>
+<span class="giallo-l"><span>  -&gt; clang / linker</span></span></code></pre>
+<p><code>EmitSSA</code> produce LLVM IR, que clang compila y enlaza en un binario nativo. También hay un intérprete integrado como camino de ejecución alternativo, útil para correr programas sin un toolchain nativo y para contrastar el backend.</p>
+<p>El punto arquitectónico es que Concrete tiene una frontera semántica real en Core IR y una frontera de backend real en SSA. El Core IR que pasa <code>CoreCheck</code> es un artefacto validado: los pases posteriores pueden asumir que sus invariantes se cumplen, y las herramientas de prueba se enganchan ahí. Eso hace que sea más fácil razonar sobre el compilador.</p>
+<h2 id="types">Tipos</h2>
+<p>Concrete incluye:</p>
+<ul>
+<li>escalares primitivos: <code>Bool</code>, <code>Int</code> y <code>Uint</code> (de 64 bits, que también se escriben <code>i64</code>/<code>u64</code>), enteros con tamaño <code>i8</code>/<code>i16</code>/<code>i32</code> y <code>u8</code>/<code>u16</code>/<code>u32</code>, <code>Float32</code> y <code>Float64</code>, <code>Char</code> y <code>String</code>. Una función sin tipo de retorno devuelve unit.</li>
+<li>registros con <code>struct</code></li>
+<li>tipos de datos algebraicos con <code>enum</code>, con campos con nombre en las variantes</li>
+<li>tipos genéricos y traits con bounds</li>
+<li>punteros crudos <code>*const T</code> y <code>*mut T</code> para trabajo de bajo nivel y FFI</li>
+<li>referencias con <code>&amp;T</code> y <code>&amp;mut T</code></li>
+<li>arrays de tamaño fijo <code>[T; N]</code>, que se arman con <code>[a, b, c]</code> o <code>[x; N]</code></li>
+<li>tipos de puntero a función como <code>fn(Int) with(Console) -&gt; Int</code>, que llevan sus capabilities</li>
+</ul>
+<p>La forma es convencional a propósito:</p>
+<pre class="giallo z-code"><code data-lang="plain"><span class="giallo-l"><span>struct Copy Player { points: Int }</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span>enum MyResult {</span></span>
+<span class="giallo-l"><span>    Ok { value: Int },</span></span>
+<span class="giallo-l"><span>    Err { error: Int },</span></span>
+<span class="giallo-l"><span>}</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span>trait Scorer {</span></span>
+<span class="giallo-l"><span>    fn score(&amp;self) -&gt; Int;</span></span>
+<span class="giallo-l"><span>}</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span>impl Scorer for Player {</span></span>
+<span class="giallo-l"><span>    fn score(&amp;self) -&gt; Int { return self.points * 2; }</span></span>
+<span class="giallo-l"><span>}</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span>fn evaluate&lt;T: Scorer&gt;(entity: &amp;T) -&gt; Int {</span></span>
+<span class="giallo-l"><span>    return entity.score();</span></span>
+<span class="giallo-l"><span>}</span></span></code></pre>
+<p><code>Copy</code> aparece en la declaración del tipo, así que si un tipo es lineal o se puede copiar libremente se ve en el lugar donde se define. Los valores de un enum se desarman con <code>match</code>, que tiene que ser exhaustivo:</p>
+<pre class="giallo z-code"><code data-lang="plain"><span class="giallo-l"><span>match r {</span></span>
+<span class="giallo-l"><span>    MyResult::Ok { value } =&gt; { return value; },</span></span>
+<span class="giallo-l"><span>    MyResult::Err { error } =&gt; { return error; },</span></span>
+<span class="giallo-l"><span>}</span></span></code></pre>
+<p>Algunas declaraciones le ponen nombre a las cosas sin agregar maquinaria. <code>newtype</code> crea un tipo distinto con la misma representación, <code>type</code> es un alias común y <code>const</code> le pone nombre a un valor de tiempo de compilación. Las conversiones entre tipos numéricos siempre se escriben con <code>as</code>; nada se convierte de forma implícita:</p>
+<pre class="giallo z-code"><code data-lang="plain"><span class="giallo-l"><span>newtype UserId = u64;</span></span>
+<span class="giallo-l"><span>type Block = [u8; 64];</span></span>
+<span class="giallo-l"><span>const MAX_USERS: Int = 1000;</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span>fn first_word(b: Block) -&gt; u32 {</span></span>
+<span class="giallo-l"><span>    return (b[0] as u32 &lt;&lt; 8) | b[1] as u32;</span></span>
+<span class="giallo-l"><span>}</span></span></code></pre>
+<p>La dirección de la biblioteca estándar es ordinaria a propósito, no mágica. El objetivo es achicar con el tiempo la superficie que el compilador conoce y dejar más del comportamiento visible para el usuario en código de biblioteca común.</p>
+<h2 id="control-flow-and-patterns">Flujo de control y patrones</h2>
+<p>El flujo de control es chico y se ve entero: <code>if</code>/<code>else</code>, <code>while</code>, <code>for</code>, <code>match</code>, <code>break</code>, <code>continue</code>, <code>return</code> y <code>defer</code>. <code>for</code> es el ciclo de tres partes al estilo C, los ciclos pueden llevar etiquetas, y <code>match</code> e <code>if</code> pueden producir valores.</p>
+<p>Los patrones cubren lo que hace falta para desarmar datos sin anidar: patrones OR, guards, rangos de enteros, <code>if let</code>, <code>while let</code> y <code>let</code> con desestructuración. Los literales de struct aceptan campos abreviados (field punning) y una actualización con <code>..base</code>:</p>
+<pre class="giallo z-code"><code data-lang="plain"><span class="giallo-l"><span>enum Shape {</span></span>
+<span class="giallo-l"><span>    Circle { r: Int },</span></span>
+<span class="giallo-l"><span>    Rect { w: Int, h: Int },</span></span>
+<span class="giallo-l"><span>}</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span>fn area(s: Shape) -&gt; Int {</span></span>
+<span class="giallo-l"><span>    let a: Int = match s {</span></span>
+<span class="giallo-l"><span>        Shape::Circle { r } =&gt; 3 * r * r,</span></span>
+<span class="giallo-l"><span>        Shape::Rect { w, h } if w == h =&gt; w * w,</span></span>
+<span class="giallo-l"><span>        Shape::Rect { w, h } =&gt; w * h,</span></span>
+<span class="giallo-l"><span>    };</span></span>
+<span class="giallo-l"><span>    return a;</span></span>
+<span class="giallo-l"><span>}</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span>fn bucket(n: Int) -&gt; Int {</span></span>
+<span class="giallo-l"><span>    let b: Int = match n {</span></span>
+<span class="giallo-l"><span>        0..=9 =&gt; 0,</span></span>
+<span class="giallo-l"><span>        10 | 20 | 30 =&gt; 1,</span></span>
+<span class="giallo-l"><span>        _ =&gt; 2,</span></span>
+<span class="giallo-l"><span>    };</span></span>
+<span class="giallo-l"><span>    return b;</span></span>
+<span class="giallo-l"><span>}</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span>fn or_zero(o: Option&lt;Int&gt;) -&gt; Int {</span></span>
+<span class="giallo-l"><span>    if let Option::Some { value } = o { return value; }</span></span>
+<span class="giallo-l"><span>    return 0;</span></span>
+<span class="giallo-l"><span>}</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span>fn first_negative(xs: [Int; 8]) -&gt; Int {</span></span>
+<span class="giallo-l"><span>    let mut found: Int = -1;</span></span>
+<span class="giallo-l"><span>    &#39;scan: for (let mut i: Int = 0; i &lt; 8; i = i + 1) {</span></span>
+<span class="giallo-l"><span>        if xs[i] &lt; 0 {</span></span>
+<span class="giallo-l"><span>            found = i;</span></span>
+<span class="giallo-l"><span>            break &#39;scan;</span></span>
+<span class="giallo-l"><span>        }</span></span>
+<span class="giallo-l"><span>    }</span></span>
+<span class="giallo-l"><span>    return found;</span></span>
+<span class="giallo-l"><span>}</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span>struct Copy Point { x: Int, y: Int }</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span>fn move_x(p: Point, x: Int) -&gt; Point {</span></span>
+<span class="giallo-l"><span>    return Point { x, ..p };</span></span>
+<span class="giallo-l"><span>}</span></span></code></pre>
+<p>Los patrones no se anidan y no hay tuplas. Las dos cosas son a propósito: un patrón plano es fácil de leer y fácil de convertir en términos de prueba.</p>
+<h2 id="linearity">Linealidad</h2>
+<p>Los valores con dueño son lineales por defecto. Un valor lineal tiene que consumirse exactamente una vez.</p>
+<p>Eso significa que:</p>
+<ul>
+<li>olvidarse de un valor es un error de compilación</li>
+<li>usar un valor después de moverlo es un error de compilación</li>
+<li>destruir un valor dos veces es un error de compilación</li>
+</ul>
+<p>La limpieza es explícita:</p>
+<pre class="giallo z-code"><code data-lang="plain"><span class="giallo-l"><span>let f: Handle = acquire();</span></span>
+<span class="giallo-l"><span>defer destroy(f);</span></span></code></pre>
+<p>Acá <code>Handle</code> implementa el trait <code>Destroy</code>, que es lo que hace que <code>destroy(f)</code> sea la forma de consumirlo.</p>
+<p>Esto es más estricto que el ownership afín de Rust. El objetivo es la visibilidad: el tiempo de vida de un recurso pasa a ser parte del programa en lugar de quedar escondido detrás del comportamiento implícito de Drop.</p>
+<p><code>Copy</code> es explícito y opcional (opt-in). Un tipo solo puede ser <code>Copy</code> si todos sus campos son <code>Copy</code> y no tiene obligaciones de destructor.</p>
+<h2 id="borrowing">Borrowing</h2>
+<p>El borrowing (préstamo) le permite al código usar un valor sin consumirlo, preservando el ownership lineal del recurso subyacente.</p>
+<p>En lugar de inferencia de lifetimes al estilo de Rust, Concrete usa bloques de borrow con alcance. Un bloque de borrow le pone nombre a la referencia y a la región en la que vive:</p>
+<pre class="giallo z-code"><code data-lang="plain"><span class="giallo-l"><span>borrow owner as r in Region {</span></span>
+<span class="giallo-l"><span>    // r: &amp;T is available here; owner is frozen</span></span>
+<span class="giallo-l"><span>}</span></span>
+<span class="giallo-l"><span>// owner is usable again; r no longer exists</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span>borrow mut owner as r in Region {</span></span>
+<span class="giallo-l"><span>    // r: &amp;mut T; exclusive access</span></span>
+<span class="giallo-l"><span>}</span></span></code></pre>
+<p>Mientras el bloque está activo, el dueño está congelado: no se puede leer, mover ni volver a prestar. Al salir del bloque, el dueño se descongela y la referencia deja de existir.</p>
+<p>Las reglas generales son:</p>
+<ul>
+<li>los borrows inmutables pueden coexistir</li>
+<li>los borrows mutables son exclusivos</li>
+<li>las referencias no pueden escapar de su región: el análisis de escape rechaza una referencia que vive más que su bloque</li>
+<li>las funciones que se pueden llamar de forma segura no pueden devolver referencias, ni directamente, ni anidadas dentro de agregados, ni a través de una instanciación genérica</li>
+</ul>
+<p>Concrete mantiene este modelo léxico y explícito a propósito. Evita por completo la maquinaria de lifetimes a nivel de firma, sin parámetros de lifetime y sin reglas de elisión, pero lo logra aceptando una superficie de lenguaje más chica.</p>
+<h2 id="capabilities">Capabilities</h2>
+<p>Las capabilities son permisos estáticos declarados en las funciones.</p>
+<p>Ejemplos:</p>
+<pre class="giallo z-code"><code data-lang="plain"><span class="giallo-l"><span>// signatures only</span></span>
+<span class="giallo-l"><span>fn read_file(path: String) with(File) -&gt; String</span></span>
+<span class="giallo-l"><span>fn serve() with(Network, Alloc, Console) -&gt; Int</span></span>
+<span class="giallo-l"><span>fn hash(data: &amp;Bytes) -&gt; Digest</span></span></code></pre>
+<p>Una función sin anotación de capabilities es pura. Una función que hace asignación de memoria (allocation) tiene que declarar <code>with(Alloc)</code>. Una función que toca archivos tiene que declarar <code>with(File)</code>.</p>
+<p>El conjunto concreto actual de capabilities es: <code>File</code>, <code>Network</code>, <code>Time</code>, <code>Env</code>, <code>Random</code>, <code>Process</code>, <code>Console</code>, <code>Alloc</code> y <code>Unsafe</code>. <code>Std</code> es una macro para las capabilities seguras estándar, y los alias de capabilities definidos por el usuario se expanden antes de que el resto del compilador los vea.</p>
+<p>Las capabilities se propagan de forma transitiva por el grafo de llamadas. Si <code>f</code> llama a <code>g</code>, y <code>g</code> requiere <code>File</code>, entonces <code>f</code> también tiene que requerir <code>File</code>.</p>
+<p>Esto convierte a las capabilities en un contrato público real en lugar de una convención de documentación.</p>
+<p>Podés ponerle nombre a un grupo de capabilities con <code>cap</code>, y una función genérica puede ser polimórfica sobre capabilities con <code>&lt;cap C&gt;</code>. Así es como el código de orden superior se mantiene honesto: el tipo del puntero a función dice qué necesita la función llamada, y el que llama lo hereda.</p>
+<pre class="giallo z-code"><code data-lang="plain"><span class="giallo-l"><span>cap Logging = Console + Alloc;</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span>fn log_line(n: Int) with(Logging) {</span></span>
+<span class="giallo-l"><span>    println(n);</span></span>
+<span class="giallo-l"><span>}</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span>fn apply&lt;cap C&gt;(f: fn(Int) with(C) -&gt; Int, x: Int) with(C) -&gt; Int {</span></span>
+<span class="giallo-l"><span>    return f(x);</span></span>
+<span class="giallo-l"><span>}</span></span></code></pre>
+<p><code>apply(double, 4)</code> con un <code>double</code> puro sigue siendo puro. <code>apply(shout, 4)</code> con un <code>shout</code> que necesita <code>Console</code> también necesita <code>Console</code>, y un llamador que no lo declara recibe un error de compilación.</p>
+<h2 id="allocation">Asignación de memoria</h2>
+<p>La asignación de memoria se trata como un efecto de primera clase.</p>
+<p>Si el código hace asignación en el heap, requiere <code>with(Alloc)</code>. Hoy eso es el malloc de libc; pasar un allocator de forma explícita está planificado.</p>
+<p>Eso te da dos propiedades que la mayoría de los lenguajes no exponen de forma limpia:</p>
+<ul>
+<li>la asignación se puede auditar semánticamente</li>
+<li>qué funciones pueden hacer asignación de memoria es parte de la estructura del programa</li>
+</ul>
+<p>La asignación en el stack no requiere <code>Alloc</code>.</p>
+<h2 id="arithmetic">Aritmética</h2>
+<p>La aritmética entera está chequeada. El overflow en <code>+</code>, <code>-</code> y <code>*</code>, la división o el resto por cero, un desplazamiento (shift) por el ancho en bits o más, y negar el valor mínimo terminan en un trap en tiempo de ejecución, en cualquier build. Indexar un array fuera de rango termina en un trap igual, y un índice que está fuera de rango como constante es un error de compilación.</p>
+<p>Si querés aritmética modular o saturada, lo decís con una operación con nombre. <code>#[overflow_checked]</code> pide otra cosa: no cambia lo que hace el código, hace que el compilador genere una obligación de no overflow para cada operación, así podés probar que el trap nunca se dispara.</p>
+<pre class="giallo z-code"><code data-lang="plain"><span class="giallo-l"><span>fn mix(a: u32, b: u32) -&gt; u32 {</span></span>
+<span class="giallo-l"><span>    return wrapping_add(a, b) ^ (a &gt;&gt; 3);</span></span>
+<span class="giallo-l"><span>}</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span>fn brighten(pixel: u8, boost: u8) -&gt; u8 {</span></span>
+<span class="giallo-l"><span>    return saturating_add(pixel, boost);</span></span>
+<span class="giallo-l"><span>}</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span>#[overflow_checked]</span></span>
+<span class="giallo-l"><span>fn add_capacity(len: i32, extra: i32) -&gt; i32 {</span></span>
+<span class="giallo-l"><span>    return len + extra;</span></span>
+<span class="giallo-l"><span>}</span></span></code></pre><h2 id="trust-model">Modelo de confianza</h2>
+<p>Concrete separa las fronteras de confianza (trust boundaries) de bajo nivel en lugar de colapsarlas en una sola palabra clave amplia.</p>
+<ul>
+<li>Las capabilities expresan efectos semánticamente visibles.</li>
+<li><code>trusted fn</code> y <code>trusted impl</code> marcan inseguridad interna a nivel de punteros detrás de una API segura.</li>
+<li><code>trusted extern fn</code> es una excepción acotada para bindings externos auditados.</li>
+<li><code>with(Unsafe)</code> marca fronteras externas o semánticamente peligrosas.</li>
+</ul>
+<p>Esta separación importa porque “hace trucos con punteros internamente” y “puede llamar código externo arbitrario” no son el mismo tipo de riesgo.</p>
+<h2 id="errors">Errores</h2>
+<p>Los errores son valores. Concrete usa <code>Result&lt;T, E&gt;</code>, y un error se propaga haciendo match y devolviendo vos mismo la rama <code>Err</code>. No hay <code>?</code>:</p>
+<pre class="giallo z-code"><code data-lang="plain"><span class="giallo-l"><span>fn read_config(path: &amp;String, mode: &amp;String) with(File, Alloc) -&gt; Result&lt;Config, FsError&gt; {</span></span>
+<span class="giallo-l"><span>    let f: File = match File::open(path, mode) {</span></span>
+<span class="giallo-l"><span>        Result::Ok { value } =&gt; value,</span></span>
+<span class="giallo-l"><span>        Result::Err { error } =&gt; { return Result::&lt;Config, FsError&gt;::Err { error: error }; },</span></span>
+<span class="giallo-l"><span>    };</span></span>
+<span class="giallo-l"><span>    defer close_file(f);</span></span>
+<span class="giallo-l"><span>    return parse(&amp;f);</span></span>
+<span class="giallo-l"><span>}</span></span></code></pre>
+<p><code>close_file</code> y <code>parse</code> son funciones comunes definidas en otro lado.</p>
+<p>No hay excepciones ni caminos de unwinding ocultos.</p>
+<p><code>defer</code> se ejecuta en cada salida del alcance, incluyendo los returns tempranos.</p>
+<p>El abort es aparte e inmediato. Queda fuera de la semántica normal de limpieza.</p>
+<h2 id="contracts-and-proofs">Contratos y pruebas</h2>
+<p>Las funciones pueden llevar contratos en el código fuente:</p>
+<pre class="giallo z-code"><code data-lang="plain"><span class="giallo-l"><span>#[requires(0 &lt; n &amp;&amp; n &lt; 32)]</span></span>
+<span class="giallo-l"><span>fn rotr(x: u32, n: u32) -&gt; u32 {</span></span>
+<span class="giallo-l"><span>    return (x &gt;&gt; n) | (x &lt;&lt; (32 - n));</span></span>
+<span class="giallo-l"><span>}</span></span></code></pre>
+<p>Un contrato es una afirmación, no una garantía. El compilador convierte cada afirmación en obligaciones de prueba con ids estables, y después les adjunta evidencia. Las precondiciones se asumen a la entrada de la función y se empujan a cada llamador; las postcondiciones se vuelven obligaciones de salida. Los ciclos llevan invariantes y variantes explícitos.</p>
+<p>La evidencia está escalonada en lugar de ser binaria. Una obligación puede estar:</p>
+<ul>
+<li>descargada por un teorema de Lean registrado, verificado por el kernel</li>
+<li>cerrada por un procedimiento de decisión propio de Lean como <code>omega</code> o <code>bv_decide</code>, sin ningún solver SMT externo en la base trusted para esa obligación; <code>bv_decide</code> igual lleva la confianza en código nativo documentada en el inventario de axiomas</li>
+<li>reducida a verdadera por constant folding en un punto de llamada</li>
+<li>asumida, planificada o todavía faltante</li>
+</ul>
+<p>El reporte de auditoría muestra la clase de evidencia de cada obligación. Nunca hay una única insignia verde.</p>
+<p>El vocabulario completo es más amplio que esa lista. Además de <code>proved_by_lean</code> y <code>proved_by_kernel_decision</code>, un reporte puede decir <code>solver_trusted</code> (la cerró un solver SMT externo, que ahora queda en la base trusted; se activa a propósito con <code>--smt</code>), <code>tested_by_oracle</code>, <code>runtime_checked</code>, <code>enforced</code>, <code>assumed</code>, <code>trusted</code>, <code>partial</code>, <code>stale</code>, <code>vacuous</code> (la afirmación vale solo porque su premisa es imposible), <code>counterexample</code> o <code>unproven</code>.</p>
+<p>Las postcondiciones llaman <code>result</code> al valor de retorno y pueden referirse a una <code>spec fn</code>, una especificación sin cuerpo y sin código generado. Dentro de una función, <code>assert(e);</code> crea una obligación, <code>assume(e);</code> es una trampa que marca a la función como asumida en la auditoría, y <code>ghost let</code> liga un valor que existe solo para las pruebas y se borra antes de la generación de código:</p>
+<pre class="giallo z-code"><code data-lang="plain"><span class="giallo-l"><span>spec fn rotr_spec(x: u32, n: u32) -&gt; u32;</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span>#[requires(0 &lt; n &amp;&amp; n &lt; 32)]</span></span>
+<span class="giallo-l"><span>#[ensures(result == rotr_spec(x, n))]</span></span>
+<span class="giallo-l"><span>fn rotr(x: u32, n: u32) -&gt; u32 {</span></span>
+<span class="giallo-l"><span>    return (x &gt;&gt; n) | (x &lt;&lt; (32 - n));</span></span>
+<span class="giallo-l"><span>}</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span>fn byte_at(a: [u8; 16], i: i32) -&gt; u8 {</span></span>
+<span class="giallo-l"><span>    assume(0 &lt;= i);</span></span>
+<span class="giallo-l"><span>    assert(i &lt; 16);</span></span>
+<span class="giallo-l"><span>    ghost let last: i32 = 15;</span></span>
+<span class="giallo-l"><span>    return a[i];</span></span>
+<span class="giallo-l"><span>}</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span>fn count_to_ten() -&gt; i32 {</span></span>
+<span class="giallo-l"><span>    let mut acc: i32 = 0;</span></span>
+<span class="giallo-l"><span>    #[invariant(0 &lt;= i &amp;&amp; i &lt;= 10)]</span></span>
+<span class="giallo-l"><span>    #[variant(10 - i)]</span></span>
+<span class="giallo-l"><span>    for (let mut i: i32 = 0; i &lt; 10; i = i + 1) {</span></span>
+<span class="giallo-l"><span>        acc = acc + 1;</span></span>
+<span class="giallo-l"><span>    }</span></span>
+<span class="giallo-l"><span>    return acc;</span></span>
+<span class="giallo-l"><span>}</span></span></code></pre>
+<p>Las pruebas también se vinculan en el código fuente. <code>#[proof_by(...)]</code> y <code>#[ensures_proof(...)]</code> nombran los teoremas de Lean, y <code>#[proof_fingerprint("...")]</code> registra el cuerpo contra el que se escribieron, así que si editás el cuerpo la prueba pasa a <code>stale</code>.</p>
+<p><code>concrete prove</code> genera un workspace de pruebas en Lean para una función, vincula los teoremas registrados con sus obligaciones, y soporta replay para que las pruebas queden atadas al código fuente contra el que se escribieron.</p>
+<p>Esta es la parte del lenguaje que conecta el argumento de los ensayos con código que corre: el compilador no solo acepta programas, emite los hechos sobre ellos a los que una prueba se puede enganchar.</p>
+<h2 id="traits-modules-and-ffi">Traits, módulos y FFI</h2>
+<p>Los traits son solo de dispatch estático. El lenguaje evita los trait objects y la mayor parte de la maquinaria implícita que suele hacer que los lenguajes de sistemas sean más difíciles de leer y de formalizar.</p>
+<p>Los módulos usan imports y visibilidad explícitos. Los imports nombran cada símbolo que traen; todo es privado salvo que esté marcado <code>pub</code>:</p>
+<pre class="giallo z-code"><code data-lang="plain"><span class="giallo-l"><span>import std.fs.{ File, FsError };</span></span></code></pre>
+<p>FFI existe, pero es deliberadamente acotado. Las declaraciones <code>extern fn</code> requieren tipos seguros para FFI (enteros, floats, <code>Bool</code>, <code>Char</code>, punteros crudos y structs con layout de C), y las fronteras externas se registran explícitamente a través del modelo de confianza:</p>
+<pre class="giallo z-code"><code data-lang="plain"><span class="giallo-l"><span>#[repr(C)]</span></span>
+<span class="giallo-l"><span>struct Timespec { sec: i64, nsec: i64 }</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span>extern fn malloc(size: u64) with(Alloc) -&gt; *mut u8;</span></span>
+<span class="giallo-l"><span>extern fn clock_gettime(clock: i32, out: *mut Timespec) with(Time) -&gt; i32;</span></span></code></pre>
+<p><code>#[repr(C)]</code> le da a un struct el layout de C. <code>#[repr(packed)]</code> y <code>#[repr(align(N))]</code> controlan el relleno (padding) y la alineación. Todo <code>extern fn</code> declara los efectos que ejerce el código foráneo, con <code>with()</code> si no tiene ninguno, y el compilador rechaza uno que no los declare. Llamar a un <code>extern fn</code> común requiere <code>with(Unsafe)</code> en el que llama, salvo que el que llama sea <code>trusted</code>.</p>
+<h2 id="projects-tests-and-queries">Proyectos, tests y consultas</h2>
+<p>Un proyecto es un manifiesto <code>Concrete.toml</code> y un directorio <code>src/</code>. <code>concrete build</code>, <code>concrete run</code> y <code>concrete test</code> trabajan sobre él, y <code>concrete fmt</code> formatea un archivo. Las funciones de test se marcan con <code>#[test]</code> y devuelven <code>0</code> si pasan:</p>
+<pre class="giallo z-code"><code data-lang="plain"><span class="giallo-l"><span>#[test]</span></span>
+<span class="giallo-l"><span>fn test_bucket() -&gt; i32 {</span></span>
+<span class="giallo-l"><span>    if bucket(3) != 0 { return 1; }</span></span>
+<span class="giallo-l"><span>    if bucket(20) != 1 { return 1; }</span></span>
+<span class="giallo-l"><span>    return 0;</span></span>
+<span class="giallo-l"><span>}</span></span></code></pre>
+<p>Cada hecho que conoce el compilador se puede leer como reporte (<code>--report caps</code>, <code>authority</code>, <code>effects</code>, <code>contracts</code>, <code>vcs</code>, <code>audit</code>, <code>proof-status</code> y más) o pedir como consulta en JSON:</p>
+<pre class="giallo z-code"><code data-lang="plain"><span class="giallo-l"><span>concrete main.con --query why-capability:greet:Console</span></span>
+<span class="giallo-l"><span>concrete main.con --query predictable:main</span></span></code></pre>
+<p>La primera responde con el camino de llamadas que explica por qué <code>greet</code> necesita <code>Console</code>. La segunda lista cada control del perfil predictable que <code>main</code> no pasa, con su ubicación en el código fuente.</p>
+<h2 id="anti-features">Anti-features</h2>
+<p>Concrete evita a propósito una serie de funcionalidades conocidas:</p>
+<ul>
+<li>garbage collection</li>
+<li>asignación de memoria oculta</li>
+<li>destrucción implícita</li>
+<li>excepciones</li>
+<li>closures (los punteros a función no llevan estado capturado)</li>
+<li>trait objects</li>
+<li>sobrecarga de operadores</li>
+<li>reflection y eval</li>
+<li>estado global implícito</li>
+<li>shadowing de variables (decidido; hoy el compilador solo rechaza tapar un valor lineal que sigue vivo)</li>
+<li>comportamiento indefinido en código seguro</li>
+</ul>
+<p>No son omisiones por descuido; son restricciones de diseño elegidas para mantener el lenguaje explícito, auditable y manejable de forma mecánica.</p>
+<h2 id="what-you-can-say-about-programs">Lo que podés decir sobre los programas</h2>
+<p>Si el checker de Concrete acepta una función, muchas veces podés decir más que “pasa el type checker”.</p>
+<p>Según la función, puede que puedas decir que:</p>
+<ul>
+<li>es pura</li>
+<li>no puede hacer asignación de memoria</li>
+<li>no puede llegar a la red</li>
+<li>sus fronteras de confianza son explícitas</li>
+<li>sus puntos de limpieza son visibles</li>
+<li>pertenece al fragmento elegible para pruebas</li>
+<li>sus obligaciones de contrato están descargadas, asumidas o todavía abiertas, con la clase de evidencia visible en el reporte de auditoría</li>
+</ul>
+<p>Ese es el punto principal del lenguaje.</p>
+<h2 id="open-questions">Preguntas abiertas</h2>
+<p>Varias áreas importantes todavía están sin terminar a propósito:</p>
+<ul>
+<li>modelo de concurrencia</li>
+<li>ampliar la conexión con las pruebas: los contratos, las obligaciones y <code>concrete prove</code> existen hoy. Las obligaciones de seguridad en tiempo de ejecución se cierran casi todas solas con procedimientos de decisión, pero las afirmaciones sobre valores todavía necesitan pruebas de Lean escritas a mano, y muchas todavía faltan</li>
+<li>frontera del kernel verificado a largo plazo</li>
+<li>un gestor de paquetes y soporte para editores más allá del resaltado de sintaxis</li>
+</ul>
+<p>Concrete no intenta esconder que está incompleto. El diseño y la implementación están pensados para converger con el tiempo.</p>
+
+      </div>
+    </div>
+  </article>
+
+</main>
+
+<footer class="full-width content-grid">
+  <div class="footer">
+    <div class="footer-brand">
+      <a class="site-brand" href="&#x2F;es/">Federico Carrone</a>
+      <p>Buenos Aires. Escribo sobre lo que se compone con el tiempo.</p>
+      <p class="footer-llm">Escrito con un LLM, sobre todo Claude. Las ideas y los errores son míos. <a href="/es/about/#how-i-write">Cómo funciona</a>.</p>
+    </div>
+    <div>
+      <h2>Contacto</h2>
+
+      <ul>
+        <li><a href="mailto:mail@fcarrone.com" title="Email">mail@fcarrone.com</a></li>
+        <li><a href="https://x.com/federicocarrone" title="Saludame en X" rel="me">X</a></li>
+        <li><a href="https://github.com/unbalancedparentheses" title="Saludame en GitHub">GitHub</a></li>
+        <li><a href="https://www.linkedin.com/in/federicocarrone/" title="Conectemos en LinkedIn" rel="me">LinkedIn</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>Empresas</h2>
+
+      <ul>
+        <li><a href="https://ergodicgroup.com">ergodicgroup.com</a></li>
+        <li><a href="https://lambdaclass.com/">lambdaclass.com</a></li>
+      </ul>
+    </div>
+
+    <div>
+      <h2>Explorar</h2>
+
+      <ul>
+        <li><a href="&#x2F;es/keywords/">Temas</a></li>
+        <li><a href="https://federicocarrone.com/es/rss.xml">RSS</a></li>
+        <li><a href="https://federicocarrone.com/es/atom.xml">Atom</a></li>
+      </ul>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

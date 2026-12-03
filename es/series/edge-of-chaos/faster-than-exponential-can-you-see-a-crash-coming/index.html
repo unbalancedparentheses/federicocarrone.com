@@ -1,0 +1,525 @@
+<!doctype html>
+<html lang="es">
+<head><meta http-equiv="content-type" content="text/html; charset=utf-8" />
+
+  <meta
+  http-equiv="content-security-policy"
+  content="default-src 'self'; img-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self' https://cloud.umami.is; child-src 'self' https://www.youtube-nocookie.com; connect-src 'self' https://api-gateway.umami.dev; form-action 'self' https://buttondown.com"
+  >
+
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="color-scheme" content="dark light" />
+  <meta name="theme-color" content="#0a0a0b" />
+
+  <title>Más rápido que exponencial: ¿se puede ver venir un crash?</title>
+
+  <link rel="preload" href="/fonts/gloock-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/fonts/pagella-regular-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="https://federicocarrone.com/style/min/main.css?h=0b1fb4744e9375336f1a" />
+  
+  <link rel="stylesheet" href="https://federicocarrone.com/giallo.css" />
+
+  <link rel="icon" type="image/svg+xml" href="https://federicocarrone.com/favicon.svg" />
+  <link rel="icon" type="image/png" sizes="48x48" href="https://federicocarrone.com/favicon-48.png" />
+  <link rel="icon" type="image/x-icon" href="https://federicocarrone.com/favicon.ico" />
+  <link rel="apple-touch-icon" sizes="180x180" href="https://federicocarrone.com/apple-touch-icon.png" />
+  <link rel="alternate" type="application/rss+xml" title="RSS (español)" href="https://federicocarrone.com/es/rss.xml" />
+  <link rel="alternate" type="application/atom+xml" title="Atom (español)" href="https://federicocarrone.com/es/atom.xml" />
+  <link rel="alternate" type="text/plain" title="LLM Context" href="https://federicocarrone.com/llms.txt" />
+  <link rel="alternate" type="text/plain" title="LLM Full Context" href="https://federicocarrone.com/llms-full.txt" />
+  <link rel="alternate" type="text/markdown" title="Markdown" href="https://federicocarrone.com/es/series/edge-of-chaos/faster-than-exponential-can-you-see-a-crash-coming/index.md" />
+
+  <link rel="preconnect" href="https://cloud.umami.is" crossorigin />
+  <link rel="dns-prefetch" href="https://cloud.umami.is" />
+  <link rel="preconnect" href="https://api-gateway.umami.dev" crossorigin />
+  <link rel="dns-prefetch" href="https://api-gateway.umami.dev" />
+
+  <meta name="author" content="Federico Carrone" />
+  <meta name="robots" content="index, follow" />
+  <meta name="description" content="¿Se puede ver venir un crash? El modelo LPPLS de Sornette dice que las burbujas crecen más rápido que exponencial y dejan una señal. El caso y sus límites." />
+  <meta property="og:title" content="Más rápido que exponencial: ¿se puede ver venir un crash?, de la serie Al borde del caos" />
+  <meta property="og:description" content="¿Se puede ver venir un crash? El modelo LPPLS de Sornette dice que las burbujas crecen más rápido que exponencial y dejan una señal. El caso y sus límites." />
+  <meta property="og:site_name" content="Federico Carrone" />
+  <meta property="og:locale" content="es_AR" />
+  <meta property="article:published_time" content="2025-06-01T00:00:00Z" />
+  <meta property="article:author" content="https://federicocarrone.com/es/about/" />
+  <meta property="article:tag" content="Sornette" />
+  <meta property="article:tag" content="log-periodic power law" />
+  <meta property="article:tag" content="bubbles" />
+  <meta property="article:tag" content="finite-time singularity" />
+  <meta property="article:tag" content="dragon kings" />
+  <meta property="article:tag" content="black swans" />
+  <meta property="article:tag" content="crash prediction" />
+  <meta property="article:tag" content="critical points" /><meta property="og:type" content="article" />
+  <meta property="og:url" content="https://federicocarrone.com/es/series/edge-of-chaos/faster-than-exponential-can-you-see-a-crash-coming/" />
+  <meta property="og:image" content="https://federicocarrone.com/processed_images/tacoma-narrows-oscillation.c3e2ccb260d1d980.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Un fotograma granulado en blanco y negro que mira a lo largo de la calzada de un puente colgante cuyo tablero está torcido bruscamente hacia un costado, con un auto abandonado inclinado sobre la pendiente y los cables de suspensión en diagonal" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Más rápido que exponencial: ¿se puede ver venir un crash?" />
+  <meta name="twitter:description" content="¿Se puede ver venir un crash? El modelo LPPLS de Sornette dice que las burbujas crecen más rápido que exponencial y dejan una señal. El caso y sus límites." />
+  <meta name="twitter:image" content="https://federicocarrone.com/processed_images/tacoma-narrows-oscillation.c3e2ccb260d1d980.jpg" />
+  <meta name="twitter:site" content="@federicocarrone" />
+  <meta name="twitter:creator" content="@federicocarrone" />
+  <link rel="alternate" hreflang="en" href="https://federicocarrone.com/series/edge-of-chaos/faster-than-exponential-can-you-see-a-crash-coming/" />
+  <link rel="alternate" hreflang="x-default" href="https://federicocarrone.com/series/edge-of-chaos/faster-than-exponential-can-you-see-a-crash-coming/" />
+  <link rel="alternate" hreflang="es" href="https://federicocarrone.com/es/series/edge-of-chaos/faster-than-exponential-can-you-see-a-crash-coming/" />
+  <link rel="canonical" href="https://federicocarrone.com/es/series/edge-of-chaos/faster-than-exponential-can-you-see-a-crash-coming/" />
+
+  <script defer src="https://cloud.umami.is/script.js" data-website-id="062ee306-b2e8-479b-80fd-1afeefa0bb29"></script>
+  <script defer src="https://federicocarrone.com/js/code-copy.js?h=92f422011ed543a4a331"></script>
+  <script defer src="https://federicocarrone.com/js/reading-progress.js?h=8ec4e2a70c0de7366ab0"></script>
+  <script defer src="https://federicocarrone.com/js/ui.js?h=b32485c832f619c91c18"></script>
+  <link rel="stylesheet" href="https://federicocarrone.com/vendor/katex/katex.min.css" />
+  <script defer src="https://federicocarrone.com/vendor/katex/katex.min.js"></script>
+  <script defer src="https://federicocarrone.com/vendor/katex/auto-render.min.js"></script>
+  <script defer src="https://federicocarrone.com/js/katex-init.js?h=44c2f3024d1731718ea5"></script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "@id": "https://federicocarrone.com/#website",
+    "url": "https://federicocarrone.com/es/",
+    "name": "Federico Carrone",
+    "alternateName": "federicocarrone.com",
+    "publisher": {
+      "@type": "Person",
+      "@id": "https://federicocarrone.com/about/#person",
+      "name": "Federico Carrone",
+      "url": "https://federicocarrone.com/about/"
+    },
+    "inLanguage": "es",
+    "potentialAction": {
+      "@type": "SearchAction",
+      "target": {
+        "@type": "EntryPoint",
+        "urlTemplate": "https://federicocarrone.com/es/search/?q={search_term_string}"
+      },
+      "query-input": "required name=search_term_string"
+    }
+  }
+  </script>
+
+  
+  
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": "Más rápido que exponencial: ¿se puede ver venir un crash?",
+    "author": [{
+      "@type": "Person",
+      "@id": "https://federicocarrone.com/about/#person",
+      "name": "Federico Carrone",
+      "url": "https://federicocarrone.com/about/",
+      "sameAs": [
+        "https://x.com/federicocarrone",
+        "https://github.com/unbalancedparentheses",
+        "https://www.linkedin.com/in/federicocarrone/",
+        "https://ergodicgroup.com/team/"
+      ]
+    }],
+    "publisher": {
+      "@type": "Person",
+      "@id": "https://federicocarrone.com/about/#person",
+      "name": "Federico Carrone",
+      "url": "https://federicocarrone.com"
+    },
+    "url": "https://federicocarrone.com/es/series/edge-of-chaos/faster-than-exponential-can-you-see-a-crash-coming/",
+    "isPartOf": [
+      {
+        "@id": "https://federicocarrone.com/#website"
+      },
+      {
+        "@type": "CreativeWorkSeries",
+        "name": "Al borde del caos",
+        "url": "https://federicocarrone.com/es/series/edge-of-chaos/"
+      }
+    ],
+    "inLanguage": "es",
+    "datePublished": "2025-06-01",
+    "image": "https://federicocarrone.com/processed_images/tacoma-narrows-oscillation.c3e2ccb260d1d980.jpg",
+    "description": "El ensayo anterior decía que las grandes cascadas vienen de adentro y que el disparador no te dice nada. Didier Sornette no está de acuerdo, al menos sobre las más grandes. Sostiene que una burbuja crece más rápido que exponencialmente hacia una singularidad en tiempo finito, deja un temblor revelador en la subida, y que eso hace que algunos crashes sean en parte previsibles. Este es el caso optimista, y sus límites.",
+    "keywords": "Sornette, log-periodic power law, bubbles, finite-time singularity, dragon kings, black swans, crash prediction, critical points",
+    "wordCount": 2378,
+    "timeRequired": "PT12M",
+    "mainEntityOfPage": {
+      "@type": "WebPage",
+      "@id": "https://federicocarrone.com/es/series/edge-of-chaos/faster-than-exponential-can-you-see-a-crash-coming/"
+    }
+  }
+  </script>
+  
+</head>
+<body class="content-grid has-hero">
+
+<a class="skip-link" href="#main">Ir al contenido</a>
+<div id="reading-progress" class="full-width" aria-hidden="true"></div><header class="site-header full-width">
+  <a class="site-brand" href="&#x2F;es/">Federico Carrone</a>
+  <nav id="menu" aria-label="Navegación principal">
+    <button id="menu-toggle" class="menu-toggle" aria-label="Abrir menú" aria-expanded="false">&#9776;</button>
+    <ul>
+      <li><a href="&#x2F;es/about/">Sobre mí</a></li>
+      <li><a href="&#x2F;es/articles/">Artículos</a></li>
+      <li><a href="&#x2F;es/series/" aria-current="page">Series</a></li>
+      <li><a href="&#x2F;es/talks/">Charlas</a></li>
+      <li><a href="&#x2F;es/library/">Biblioteca</a></li>
+      <li><a href="&#x2F;es/explore/">Explorar</a></li>
+      <li><a href="&#x2F;es/licenciatura-sistemas-complejos/">Licenciatura</a></li>
+      <li><a href="&#x2F;es/search/">Buscar</a></li>
+      <li class="lang-switch" aria-label="Idioma">
+        <a href="https://federicocarrone.com/series/edge-of-chaos/faster-than-exponential-can-you-see-a-crash-coming/" hreflang="en" lang="en" title="Read in English">EN</a><span class="lang-current" aria-current="true" title="Español">ES</span>
+      </li>
+    </ul>
+  </nav>
+</header>
+
+<main id="main" class="full-width content-grid" vocab="https://schema.org">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Inicio",
+        "item": "https://federicocarrone.com/es/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Series",
+        "item": "https://federicocarrone.com/es/series/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "Al borde del caos",
+        "item": "https://federicocarrone.com/es/series/edge-of-chaos/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 4,
+        "name": "Más rápido que exponencial: ¿se puede ver venir un crash?"
+      }
+    ]
+  }
+  </script>
+
+  <article class="series-episode" typeof="Article">
+    <span property="isPartOf" typeof="CreativeWorkSeries" hidden><span property="name">Al borde del caos</span><link property="url" href="https://federicocarrone.com/es/series/edge-of-chaos/" /></span>
+    <header class="page-hero full-width">
+    <img src="&#x2F;images&#x2F;photos&#x2F;tacoma-narrows-oscillation.webp"
+  srcset="https://federicocarrone.com/processed_images/tacoma-narrows-oscillation.90490e648f2df184.webp 640w, https://federicocarrone.com/processed_images/tacoma-narrows-oscillation.a6bd2ac4f3209ceb.webp 1024w, https://federicocarrone.com/processed_images/tacoma-narrows-oscillation.983ee2fb6bf883f6.webp 1600w, https://federicocarrone.com/processed_images/tacoma-narrows-oscillation.faac9f36a0b1534e.webp 2400w"
+  sizes="100vw"
+  width="2400" height="1719"
+  alt="Un fotograma granulado en blanco y negro que mira a lo largo de la calzada de un puente colgante cuyo tablero está torcido bruscamente hacia un costado, con un auto abandonado inclinado sobre la pendiente y los cables de suspensión en diagonal" fetchpriority="high" />
+    <div class="page-hero-body">
+      <a class="eyebrow" href="/es/series/edge-of-chaos/">Series · Al borde del caos — Retroalimentación, crisis de mercado y límites de la predicción</a>
+      <h1 property="name">Más rápido que exponencial: ¿se puede ver venir un crash?</h1>
+      <p class="page-hero-dek">El ensayo anterior decía que las grandes cascadas vienen de adentro y que el disparador no te dice nada. Didier Sornette no está de acuerdo, al menos sobre las más grandes. Sostiene que una burbuja crece más rápido que exponencialmente hacia una singularidad en tiempo finito, deja un temblor revelador en la subida, y que eso hace que algunos crashes sean en parte previsibles. Este es el caso optimista, y sus límites.</p>
+      <div class="page-hero-meta">
+        <time datetime="2025-06-01" property="datePublished">1 de junio de 2025</time>
+        <span property="timeRequired" content="PT12M">12 min de lectura</span>
+        <span property="keywords" content="Sornette, log-periodic power law, bubbles, finite-time singularity, dragon kings, black swans, crash prediction, critical points"><a href="/es/keywords/sornette/">Sornette</a> · <a href="/es/keywords/log-periodic-power-law/">Ley de potencias log-periódica</a> · <a href="/es/keywords/bubbles/">Burbujas</a> · <a href="/es/keywords/finite-time-singularity/">Singularidad en tiempo finito</a> · <a href="/es/keywords/dragon-kings/">Reyes dragón</a> · <a href="/es/keywords/black-swans/">Cisnes negros</a> · <a href="/es/keywords/crash-prediction/">Predicción de crashes</a> · <a href="/es/keywords/critical-points/">Puntos críticos</a></span>
+      </div>
+    </div>
+  </header>
+  <p class="hero-caption full-width">
+    <span class="eyebrow">Sobre la imagen</span>
+    <span class="hero-caption-note">Hacía meses que al puente le decían Galloping Gertie: su vaivén era visible, se había medido y filmado mucho antes de la falla. La oscilación creció hasta que el tablero se partió, la versión ingenieril de lo que sostiene Sornette: un sistema que corre hacia un punto de ruptura puede dejar una firma legible en el camino.</span>
+    <span>El puente de Tacoma Narrows retorciéndose la mañana de su colapso, Washington, 7 de noviembre de 1940. Fotograma de la película de F. B. Farquharson, University of Washington, reproducido en el Historic American Engineering Record (dominio público), vía Wikimedia Commons.</span>
+  </p>
+
+
+    <div class="reading paper">
+      <aside class="reading-rail">
+        
+  
+  <nav class="toc" aria-label="Contenido">
+    <h2>Contenido</h2>
+    <ul>
+      <li>
+        <a href="https://federicocarrone.com/es/series/edge-of-chaos/faster-than-exponential-can-you-see-a-crash-coming/#i-two-kinds-of-growth">I. Dos tipos de crecimiento</a>
+      </li>
+      <li>
+        <a href="https://federicocarrone.com/es/series/edge-of-chaos/faster-than-exponential-can-you-see-a-crash-coming/#ii-the-wobble-that-gives-it-away">II. El temblor que la delata</a>
+      </li>
+      <li>
+        <a href="https://federicocarrone.com/es/series/edge-of-chaos/faster-than-exponential-can-you-see-a-crash-coming/#iii-dragon-kings-and-black-swans">III. Reyes dragón y cisnes negros</a>
+      </li>
+      <li>
+        <a href="https://federicocarrone.com/es/series/edge-of-chaos/faster-than-exponential-can-you-see-a-crash-coming/#iv-how-much-to-believe">IV. Cuánto creerle</a>
+      </li>
+      <li>
+        <a href="https://federicocarrone.com/es/series/edge-of-chaos/faster-than-exponential-can-you-see-a-crash-coming/#v-what-it-is-good-for">V. Para qué sirve</a>
+      </li>
+      <li>
+        <a href="https://federicocarrone.com/es/series/edge-of-chaos/faster-than-exponential-can-you-see-a-crash-coming/#further-reading">Lecturas recomendadas</a>
+      </li>
+    </ul>
+  </nav>
+  
+
+      </aside>
+
+      <div class="prose">
+        <p class="mt-notice">Traducción automática del original en inglés, todavía sin revisar. <a href="https://federicocarrone.com/series/edge-of-chaos/faster-than-exponential-can-you-see-a-crash-coming/" hreflang="en" lang="en">Leer el original</a>.</p>
+        
+
+        <p>Si le creés a los dos últimos ensayos, predecir es casi siempre una pérdida de tiempo. Los crashes vienen de adentro, los movimientos más grandes no tienen una causa que merezca ese nombre, y buscar el grano que desató la avalancha es buscar algo que nunca fue especial. Si te tomás eso en serio, lo único sensato es defenderse: tener margen, bajar el apalancamiento, esperar la caída.</p>
+<p>Didier Sornette pasó toda una carrera sosteniendo que eso es rendirse demasiado pronto. No para todos los crashes, sino para un tipo en particular, el estallido final de una burbuja. Su tesis es que una burbuja tiene una forma, que esa forma se puede ver mientras todavía se está armando, y que la forma te dice algo, con todas las salvedades de siempre, sobre cuándo se va a romper. Este es el caso optimista de la serie, y merece que se lo escuche con justicia, incluidos los lugares donde se cae.</p>
+<span id="continue-reading"></span><h2 id="i-two-kinds-of-growth"><a class="zola-anchor" href="#i-two-kinds-of-growth" aria-label="Anchor link for: i-two-kinds-of-growth">#</a>I. Dos tipos de crecimiento</h2>
+<p>Empecemos por la diferencia entre rápido y peligroso.</p>
+<p>El crecimiento exponencial es lo que hace el interés compuesto. Un porcentaje fijo por período, así que la cosa se duplica con un calendario regular. Parece dramático, pero la tasa de crecimiento es constante. Una cuenta de ahorro, una empresa sana, una población con natalidad estable: todo exponencial, todo sostenible en el sentido de que nada en la tasa se está acelerando.</p>
+<p>Una burbuja es otra cosa. En una burbuja crece la propia tasa de crecimiento. Los precios suben, y la suba atrae compradores que empujan los precios más rápido, lo que atrae todavía más compradores. El precio sube, y la velocidad de la suba sube con él. Esto es crecimiento más rápido que exponencial, y tiene una propiedad rara: no va hacia el infinito en un futuro lejano, va hacia el infinito en un momento finito y concreto. Los matemáticos lo llaman singularidad en tiempo finito. En un mercado no puede pasar literalmente, así que lo que la singularidad marca en realidad es el momento en que la tendencia se tiene que romper.</p>
+<p><em>Antes de mirar: las dos curvas de abajo arrancan subiendo juntas. ¿Qué truco de gráfico alcanzaría para distinguir un interés compuesto sano de una burbuja?</em></p>
+<p><img width="3626" height="1459" src="/images/charts/fte-1-superexponential.png" alt="Dos paneles. A la izquierda, en escala común, una curva exponencial y una más rápida que exponencial arrancan juntas; la más rápida se dobla hacia arriba y se dispara hacia una pared vertical en un momento fijo. A la derecha, en escala logarítmica, la exponencial es una recta mientras que la más rápida que exponencial sigue curvándose hacia arriba." /></p>
+<p><em>El crecimiento exponencial tiene una tasa constante, así que en escala logarítmica es una recta. El crecimiento más rápido que exponencial se sigue curvando hacia arriba incluso en escala logarítmica, y choca contra una pared en un tiempo finito. Esa pared es el peligro.</em></p>
+<p>Esa forma se ve en cualquier burbuja real. El Nasdaq Composite más que se duplicó solo en 1999, siguió acelerando hasta un pico de 5.048,62 el 10 de marzo de 2000, y después devolvió el 78 por ciento de su valor en los dos años y medio siguientes.</p>
+<p><img width="3104" height="1774" src="/images/charts/realdata-2-nasdaq-dotcom.png" alt="Una línea que pasa por cuatro puntos fechados: el Nasdaq Composite a fines de 1998 y de 1999, su pico de marzo de 2000 y su piso de 2002, subiendo cada vez más empinada y después desplomándose." /></p>
+<p><em>La burbuja puntocom en el Nasdaq Composite, a partir de unos pocos cierres verificados. La subida se empina hacia el pico, la marca del crecimiento más rápido que exponencial, y la caída devuelve años de ganancias.</em></p>
+<p>El panel en escala logarítmica de la derecha es la prueba rápida. Un interés compuesto estable ahí es una recta. Una burbuja se sigue doblando hacia arriba, porque la tasa no para de subir, y esa curva hacia arriba es la huella de la retroalimentación positiva que no puede durar.</p>
+<h2 id="ii-the-wobble-that-gives-it-away"><a class="zola-anchor" href="#ii-the-wobble-that-gives-it-away" aria-label="Anchor link for: ii-the-wobble-that-gives-it-away">#</a>II. El temblor que la delata</h2>
+<p>Acá es donde Sornette va más allá que todos los demás. Sostiene que la subida hacia la singularidad no es suave. Trae oscilaciones, y las oscilaciones se aceleran a medida que se acerca el tiempo crítico, apretándose cada vez más hacia el final.</p>
+<p><img width="2894" height="1704" src="/images/charts/fte-2-logperiodic.png" alt="Una trayectoria de precio que sube cada vez más rápido mientras oscila, con vaivenes que se vuelven más rápidos y más apretados a medida que se acerca a una línea vertical punteada marcada como el momento predicho del crash, después de la cual cae." /></p>
+<p><em>La burbuja se acelera, y los temblores de la subida se vuelven más rápidos a medida que se acerca el final. El modelo de Sornette ajusta esta forma para estimar el momento del crash. Los temblores son la parte que supuestamente te deja leer el reloj.</em></p>
+<p>El nombre técnico es ley de potencias log-periódica (log-periodic power law), y la intuición detrás del temblor es que el comportamiento de manada tiene una especie de ritmo, un eco discreto que se comprime en el tiempo a medida que el sistema se tensa hacia su punto crítico. No hace falta la maquinaria. La tesis es simplemente que una burbuja en formación tiene a la vez una tendencia que se acelera y un temblor que se acelera, y que ajustar las dos cosas juntas fija el tiempo crítico mejor que la tendencia sola. Sornette armó todo un programa de investigación alrededor de esto, el Financial Crisis Observatory de la ETH de Zúrich, dedicado a ajustar estas formas a mercados en vivo y a registrar los pronósticos por adelantado.</p>
+<p>Mové la forma vos mismo. Más retroalimentación dobla la trayectoria con más fuerza; más temblor hace más visible el reloj; mover el tiempo crítico corre la pared. La idea es ver la geometría, no hacer de cuenta que la fecha se puede medir limpiamente a partir de datos reales.</p>
+<figure class="lppls-fig">
+  <div class="lppls-sim">
+    <noscript>Esta simulación interactiva necesita JavaScript.</noscript>
+  </div>
+  <figcaption>Mové los controles de crecimiento, feedback, oscilación y tiempo crítico. La trayectoria se curva para arriba más rápido que un crecimiento exponencial, mientras las oscilaciones se comprimen a medida que se acerca el tiempo crítico.</figcaption>
+</figure>
+<script defer src="https://federicocarrone.com/js/lppls.js?h=d1159fe691d17ac5484b"></script>
+<style>
+.lppls-fig { margin: 2rem 0 3rem; text-align: center; }
+.lppls-fig :not(figcaption) { max-height: none; }
+.lppls-sim { display: flex; flex-direction: column; gap: .75rem; max-width: 560px; width: 100%; margin: 0 auto; }
+.lppls-canvas { width: 100%; height: auto; border-radius: 6px; border: 1px solid rgba(128,128,128,.35); background: #fff; }
+.lppls-readout { font-size: .85rem; line-height: 1.35; opacity: .86; font-variant-numeric: tabular-nums; }
+.lppls-controls { display: flex; flex-direction: column; gap: .65rem; font-size: .85rem; }
+.lppls-row { display: flex; flex-direction: column; gap: .15rem; text-align: left; }
+.lppls-row input[type=range] { width: 100%; }
+.lppls-label { opacity: .85; font-variant-numeric: tabular-nums; }
+.lppls-fig figcaption { font-size: .85rem; opacity: .8; margin-top: 1rem; max-width: 620px; margin-left: auto; margin-right: auto; }
+</style>
+
+<p class="explore-backlink"><a href="/es/explore/tails-and-uncertainty/#lppls">Abrí esta simulación en Explorar &rarr;</a></p><h2 id="iii-dragon-kings-and-black-swans"><a class="zola-anchor" href="#iii-dragon-kings-and-black-swans" aria-label="Anchor link for: iii-dragon-kings-and-black-swans">#</a>III. Reyes dragón y cisnes negros</h2>
+<p>Esta es una pelea directa con Taleb, y Sornette la eligió a propósito.</p>
+<p>El cisne negro de Taleb es un evento tan lejos en la cola que en la práctica es impredecible. En el lenguaje de los ensayos anteriores, está sobre la recta de la ley de potencias: raro, grande, pero del mismo tipo que un evento chico, solo un resultado más extremo de la misma distribución. No tiene nada de especial salvo su tamaño, así que nada te permite verlo venir.</p>
+<p>La respuesta de Sornette es el rey dragón (dragon king). Su tesis es que los eventos más grandes de todos, en algunos sistemas, no están sobre la recta. Son una población aparte, generada por un mecanismo distinto, la retroalimentación desbocada de una burbuja que llega a su punto crítico. Y como tienen su propio mecanismo, dejan su propia firma, lo que significa que son en parte previsibles de una forma en que un cisne negro no lo es.</p>
+<p><img width="2754" height="1844" src="/images/charts/fte-3-dragon-king.png" alt="Un gráfico log-log del tamaño del evento contra la frecuencia con que ocurre. La mayoría de los puntos cae sobre una recta de ley de potencias y está rotulada como cisnes negros, simples resultados raros. Unos pocos puntos grandes quedan bien por encima de la recta extrapolada y están rotulados como reyes dragón, con su propio mecanismo." /></p>
+<p><em>Un cisne negro está sobre la recta: un resultado raro de la misma ley. Un rey dragón está por encima de la recta: demasiado grande y demasiado frecuente para pertenecer a esa ley, la marca de un mecanismo aparte. La apuesta de Sornette es que los reyes dragón, a diferencia de los cisnes negros, avisan.</em></p>
+<p>Así que el desacuerdo es nítido y limpio. Taleb dice que los eventos gigantes son imprevisibles y que hay que construir robustez. Sornette dice que una parte de los eventos gigantes se anuncia y que se puede actuar sobre ese aviso. No pueden tener los dos toda la razón, y la pelea sirve más que cualquiera de las dos posiciones por separado.</p>
+<h2 id="iv-how-much-to-believe"><a class="zola-anchor" href="#iv-how-much-to-believe" aria-label="Anchor link for: iv-how-much-to-believe">#</a>IV. Cuánto creerle</h2>
+<p>El cuadro me parece convincente y no operaría en base a él, y esas dos cosas no se contradicen.</p>
+<p>La lectura honesta es que Sornette está sobre terreno firme en cuanto al mecanismo y sobre terreno mucho más débil en cuanto al pronóstico. Que una burbuja sea retroalimentación más rápida que exponencial camino a una ruptura es convincente y está bien respaldado. Que se pueda leer la fecha de la ruptura en los temblores es mucho más dudoso. El tiempo crítico que devuelve el modelo no es una fecha sino una probabilidad amplia y difusa, y el propio Sornette plantea el crash como un evento aleatorio cuyas chances suben a medida que te acercás. Los ajustes quedan hermosos después del hecho. El historial en vivo y prerregistrado es más flaco y discutido, y sufre el problema de selección de siempre, donde los aciertos se recuerdan y los errores se explican. Una burbuja también se puede desinflar sin crash, bajando de a poco en vez de quebrarse, así que la singularidad es un peligro que se puede evitar, no un destino.</p>
+<p>El grupo de Sornette sí dejó esto registrado en vez de solo reclamar aciertos después. En 2009 hicieron lo que llamaron el Financial Bubble Experiment, publicando pronósticos sellados por adelantado y revelándolos recién más tarde para que no se pudieran editar en silencio. Uno marcó al Shanghai Composite como una burbuja más rápida que exponencial y dio una ventana de crash del 17 al 27 de julio de 2009. El índice se estancó hasta fines de julio y cayó cerca de un 20 por ciento durante la primera quincena de agosto, fuera de la ventana anunciada, aunque el índice sí cayó fuerte unas semanas después. También señalaron lecturas anticipadas parecidas sobre el pico del petróleo de 2008 y el pico inmobiliario de Estados Unidos a mediados de los 2000. Los aciertos son reales, los errores también, y distinguir unos de otros por adelantado es exactamente lo que el prerregistro estaba pensado para forzar.</p>
+<p>Nada de eso mata la idea. Solo pone la expectativa en su lugar. La firma es real. Que la firma sea operable es otra afirmación, mucho más difícil, y Sornette está sobre un terreno mucho más firme en la primera que en la segunda.</p>
+<h2 id="v-what-it-is-good-for"><a class="zola-anchor" href="#v-what-it-is-good-for" aria-label="Anchor link for: v-what-it-is-good-for">#</a>V. Para qué sirve</h2>
+<p>Bien usado, esto funciona como un detector de régimen y no como una herramienta para adivinar el momento del mercado, y eso igual vale muchísimo.</p>
+<p>Si un mercado sube más rápido que exponencialmente, con la tendencia doblándose hacia arriba incluso en escala logarítmica, estás en un régimen de retroalimentación positiva que, por su propia lógica interna, tiene que terminar, y probablemente de golpe. No podés decir cuándo. Sí podés decir que la distribución de lo que viene se volvió asimétrica, que el riesgo de crash está elevado, y que este es el momento de actuar como te dijeron los ensayos anteriores: recortar, cubrirte, quedarte con el seguro que compraste cuando era barato.</p>
+<p>La forma correcta de usar a Sornette es dejar que su diagnóstico te diga cuándo comportarte como Taleb. El próximo ensayo le pone un número a qué tan reflexivos son realmente los mercados. Después, la serie pregunta cómo los flujos mueven los precios, qué te puede decir la calma en sí, y por qué la única cantidad en la que acá necesitarías confiar, qué tan cerca está el mercado de su punto crítico, es justamente la que no podés.</p>
+<aside class="toolkit">
+  <p class="toolkit-label">Caja de herramientas</p>
+  <p>Lo que este ensayo agregó al tablero de instrumentos de la serie.</p>
+<ul>
+<li><strong>La prueba</strong>: un interés compuesto estable es una recta en escala logarítmica. Una burbuja se sigue doblando hacia arriba incluso ahí, porque la propia tasa de crecimiento está creciendo.</li>
+<li><strong>$t_c$</strong>: el tiempo crítico, la singularidad en tiempo finito hacia la que corre una tendencia más rápida que exponencial. La tendencia se tiene que romper en ese momento o antes. La singularidad es un peligro, no un destino; una burbuja también se puede desinflar sin crash.</li>
+<li><strong>El temblor</strong>: oscilaciones log-periódicas que se aceleran y se aprietan a medida que se acerca $t_c$. Ajustar juntos la tendencia y el temblor es el reloj de Sornette, y es la parte más dudosa de la historia.</li>
+<li><strong>Rey dragón vs cisne negro</strong>: un cisne negro está sobre la recta de la ley de potencias, un resultado raro sin aviso. Un rey dragón está por encima de la recta, producido por un mecanismo aparte (retroalimentación desbocada), y por eso es en parte previsible.</li>
+</ul>
+<p>Lo que sigue: un detector de régimen, no un reloj para operar. El diagnóstico de Sornette te dice cuándo comportarte como Taleb.</p>
+
+</aside>
+<h2 id="further-reading"><a class="zola-anchor" href="#further-reading" aria-label="Anchor link for: further-reading">#</a>Lecturas recomendadas</h2>
+<p>El modelo de la burbuja como punto crítico:</p>
+<ul>
+<li>Johansen, A., Ledoit, O., and Sornette, D. (2000). <a rel="noopener external" target="_blank" href="https://arxiv.org/abs/cond-mat/9810071"><em>Crashes as Critical Points</em></a>. International Journal of Theoretical and Applied Finance, 3(2).</li>
+<li>Sornette, D. (2003). <a rel="noopener external" target="_blank" href="https://press.princeton.edu/books/paperback/9780691175959/why-stock-markets-crash"><em>Why Stock Markets Crash: Critical Events in Complex Financial Systems</em></a>. Princeton University Press.</li>
+<li>Kindleberger, C. P., and Aliber, R. Z. (2015). <a rel="noopener external" target="_blank" href="https://link.springer.com/book/10.1057/9780230628045"><em>Manias, Panics, and Crashes: A History of Financial Crises</em></a>. Palgrave Macmillan. El complemento de historia financiera para el cuadro de la burbuja como punto crítico.</li>
+<li>Nasdaq OMX Group. <a rel="noopener external" target="_blank" href="https://fred.stlouisfed.org/series/NASDAQCOM"><em>NASDAQ Composite Index (NASDAQCOM)</em></a>. Obtenido vía FRED, Federal Reserve Bank of St. Louis.</li>
+</ul>
+<p>Reyes dragón contra cisnes negros:</p>
+<ul>
+<li>Sornette, D., and Ouillon, G. (2012). <a rel="noopener external" target="_blank" href="https://arxiv.org/abs/1205.1002"><em>Dragon-Kings: Mechanisms, Statistical Methods and Empirical Evidence</em></a>. The European Physical Journal Special Topics, 205.</li>
+</ul>
+<p>El pronóstico prerregistrado de Shanghái:</p>
+<ul>
+<li>Jiang, Z.-Q., Zhou, W.-X., Sornette, D., Woodard, R., Bastiaensen, K., and Cauwels, P. (2009). <a rel="noopener external" target="_blank" href="https://arxiv.org/abs/0907.1827"><em>The Chinese Equity Bubble: Ready to Burst</em></a>. arXiv:0907.1827.</li>
+<li>Sornette, D., Woodard, R., Fedorovsky, M., Reimann, S., Woodard, H., and Zhou, W.-X. (2009). <a rel="noopener external" target="_blank" href="https://arxiv.org/abs/0911.0454"><em>The Financial Bubble Experiment: Advanced Diagnostics and Forecasts of Bubble Terminations</em></a>. arXiv:0911.0454.</li>
+</ul>
+<p>En video:</p>
+<ul>
+<li>Didier Sornette, <a rel="noopener external" target="_blank" href="https://www.youtube.com/watch?v=C_eFjLZqXt8"><em>How we can predict the next financial crisis</em></a> (TED). El argumento de los reyes dragón y la periodicidad logarítmica en quince minutos.</li>
+</ul>
+
+
+        <div class="end-matter">
+          <nav class="previous-next-episodes" aria-label="Navegación de la serie"><a href="https:&#x2F;&#x2F;federicocarrone.com&#x2F;es&#x2F;series&#x2F;edge-of-chaos&#x2F;sandpiles-and-crashes-how-systems-tune-themselves-to-the-brink&#x2F;" class="button text-align-start" rel="prev">
+                <span class="episode-nav-label">Episodio anterior</span>
+                <span class="episode-nav-title">Pilas de arena y crashes: cómo los sistemas se afinan solos hasta el borde</span>
+              </a><a href="https:&#x2F;&#x2F;federicocarrone.com&#x2F;es&#x2F;series&#x2F;edge-of-chaos&#x2F;reflexivity-by-the-numbers&#x2F;" class="button text-align-end" rel="next">
+                <span class="episode-nav-label">Episodio siguiente</span>
+                <span class="episode-nav-title">La reflexividad en números</span>
+              </a></nav>
+
+          <p class="series-backlink">De la serie <a href="/es/series/edge-of-chaos/">Al borde del caos</a>.</p>
+
+          <section class="cite" aria-label="Cómo citar">
+    <p class="cite-label eyebrow">Citá este texto</p><p class="cite-plain">Carrone, Federico. “Más rápido que exponencial: ¿se puede ver venir un crash?” De la serie <em>Al borde del caos</em>. federicocarrone.com (junio de 2025). https:&#x2F;&#x2F;federicocarrone.com&#x2F;es&#x2F;series&#x2F;edge-of-chaos&#x2F;faster-than-exponential-can-you-see-a-crash-coming.</p>
+<pre class="cite-bibtex"><code>@misc{carrone2025fasterthan,
+  title        = {Más rápido que exponencial: ¿se puede ver venir un crash?},
+  author       = {Carrone, Federico},
+  series       = {Al borde del caos},
+  howpublished = {federicocarrone.com},
+  year         = {2025},
+  month        = jun,
+  url          = {https:&#x2F;&#x2F;federicocarrone.com&#x2F;es&#x2F;series&#x2F;edge-of-chaos&#x2F;faster-than-exponential-can-you-see-a-crash-coming}
+}</code></pre>
+  </section>
+
+
+          
+<p class="ai-colophon">Escrito con un LLM, como todo lo de este sitio. Las ideas y los errores son míos. <a href="/es/about/#how-i-write">Cómo escribo</a>.</p>
+
+
+          
+          <ul class="tag-list" aria-label="Temas">
+            <li><a href="/es/keywords/sornette/">Sornette</a></li>
+            <li><a href="/es/keywords/log-periodic-power-law/">Ley de potencias log-periódica</a></li>
+            <li><a href="/es/keywords/bubbles/">Burbujas</a></li>
+            <li><a href="/es/keywords/finite-time-singularity/">Singularidad en tiempo finito</a></li>
+            <li><a href="/es/keywords/dragon-kings/">Reyes dragón</a></li>
+            <li><a href="/es/keywords/black-swans/">Cisnes negros</a></li>
+            <li><a href="/es/keywords/crash-prediction/">Predicción de crashes</a></li>
+            <li><a href="/es/keywords/critical-points/">Puntos críticos</a></li>
+          </ul>
+          
+
+          
+  <nav class="ideas-in" aria-label="Ideas en este texto">
+    <span class="ideas-in-label">Ideas en este texto</span>
+    <a class="ideas-in-chip ideas-in-chip--markets" href="/es/explore/#idea=power-laws">Leyes de potencias</a>
+    <a class="ideas-in-chip ideas-in-chip--markets" href="/es/explore/#idea=criticality">Criticidad</a>
+    <a class="ideas-in-chip ideas-in-chip--markets" href="/es/explore/#idea=feedback">Retroalimentación</a>
+    <a class="ideas-in-chip ideas-in-chip--markets" href="/es/explore/#idea=crashes">Crashes</a>
+    <a class="ideas-in-chip ideas-in-chip--markets" href="/es/explore/#idea=compounding">Interés compuesto</a>
+  </nav>
+
+
+
+          
+          
+          <nav class="share-bar" aria-label="Compartir este artículo">
+            <span class="share-label">Compartir</span>
+            <a href="https://x.com/intent/tweet?url=https%3A%2F%2Ffedericocarrone%2Ecom%2Fes%2Fseries%2Fedge%2Dof%2Dchaos%2Ffaster%2Dthan%2Dexponential%2Dcan%2Dyou%2Dsee%2Da%2Dcrash%2Dcoming%2F&text=M%C3%A1s%20r%C3%A1pido%20que%20exponencial%3A%20%C2%BFse%20puede%20ver%20venir%20un%20crash%3F" target="_blank" rel="noopener noreferrer" title="Compartir en X">X</a>
+            <a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Ffedericocarrone%2Ecom%2Fes%2Fseries%2Fedge%2Dof%2Dchaos%2Ffaster%2Dthan%2Dexponential%2Dcan%2Dyou%2Dsee%2Da%2Dcrash%2Dcoming%2F" target="_blank" rel="noopener noreferrer" title="Compartir en LinkedIn">LinkedIn</a>
+            <a href="mailto:?subject=M%C3%A1s%20r%C3%A1pido%20que%20exponencial%3A%20%C2%BFse%20puede%20ver%20venir%20un%20crash%3F&body=https%3A%2F%2Ffedericocarrone%2Ecom%2Fes%2Fseries%2Fedge%2Dof%2Dchaos%2Ffaster%2Dthan%2Dexponential%2Dcan%2Dyou%2Dsee%2Da%2Dcrash%2Dcoming%2F" title="Compartir por mail">Email</a>
+            <button class="share-copy" data-url="https:&#x2F;&#x2F;federicocarrone.com&#x2F;es&#x2F;series&#x2F;edge-of-chaos&#x2F;faster-than-exponential-can-you-see-a-crash-coming&#x2F;" title="Copiar enlace">Copiar enlace</button>
+          </nav>
+
+          <aside class="newsletter">
+  <p class="newsletter-cta">¿Te gustó? Suscribite para recibir nuevos ensayos por mail.</p>
+  <form action="https://buttondown.com/api/emails/embed-subscribe/federicocarrone" method="post" class="newsletter-form">
+    <input type="hidden" name="tag" value="federicocarrone.com" />
+    <input type="email" name="email" placeholder="tu@email.com" required aria-label="Dirección de email" autocomplete="email" />
+    <button type="submit">Suscribirme</button>
+  </form>
+</aside>
+
+        </div>
+      </div>
+    </div>
+
+    
+  <nav class="read-next" aria-label="Seguí leyendo">
+    <div class="section-head"><h2>Seguí leyendo</h2></div>
+    <ul class="card-grid">
+      <li>
+        <a class="card" href="https://federicocarrone.com/es/series/leptokurtic/detecting-crashes-with-fat-tail-statistics/">
+          <img src="&#x2F;images&#x2F;photos&#x2F;photoelastic-stress-fringes.webp" class="card-image"
+  srcset="https://federicocarrone.com/processed_images/photoelastic-stress-fringes.d332940616d10341.webp 480w, https://federicocarrone.com/processed_images/photoelastic-stress-fringes.9757b7a70c848a4d.webp 800w, https://federicocarrone.com/processed_images/photoelastic-stress-fringes.ac706f5b5cb160b8.webp 1200w"
+  sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 30vw"
+  width="2400" height="1437"
+  alt="Bandas concéntricas de colores del arcoíris, rojas, violetas, azules y amarillas, que se amontonan alrededor de los dos extremos de una fina línea blanca horizontal sobre un fondo verde azulado y oliva, con un patrón de anillos oscuros en el centro" style="object-position:center" loading="lazy" decoding="async" />
+          <span class="card-title">Detectar crashes con estadística de colas pesadas</span>
+          <span class="card-dek">Armamos fatcrash, un toolkit en Rust+Python con 15 métodos de detección de crashes: LPPLS, DFA, EVT, Hill, Kappa, Hurst, GSADF, momentum&#x2F;reversión, velocidad de precios y más. Lo probamos sobre 96 drawdowns en BTC, SPY, oro, 23 pares de divisas y crisis de acciones, con métricas honestas de precisión&#x2F;recall&#x2F;F1. Además: qué métodos se trasladan a datos de facturación y ganancias.</span>
+        </a>
+      </li>
+      <li>
+        <a class="card" href="https://federicocarrone.com/es/series/fixed-point-ladder/markets-as-reflexive-fixed-points/">
+          <img src="&#x2F;images&#x2F;photos&#x2F;american-union-bank-run-1931.webp" class="card-image"
+  srcset="https://federicocarrone.com/processed_images/american-union-bank-run-1931.ae312424faa8f867.webp 480w, https://federicocarrone.com/processed_images/american-union-bank-run-1931.49226e7772dadf9c.webp 800w, https://federicocarrone.com/processed_images/american-union-bank-run-1931.7ed7e8e36d5dec9c.webp 1200w"
+  sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 30vw"
+  width="2400" height="1873"
+  alt="Una fotografía en blanco y negro de una multitud apretada, con sombreros y trajes, sobre la vereda frente a un banco de esquina con un cartel grande que dice American Union Bank, y un camión de reparto en primer plano" style="object-position:center" loading="lazy" decoding="async" />
+          <span class="card-title">Los mercados como puntos fijos reflexivos</span>
+          <span class="card-dek">Los mercados son más que agregadores ruidosos de información: las creencias sobre los precios ayudan a determinar los precios, y eso convierte a la reflexividad en un problema de punto fijo con colas pesadas, no ergodicidad e histéresis.</span>
+        </a>
+      </li>
+      <li>
+        <a class="card" href="https://federicocarrone.com/es/series/fixed-point-ladder/power-laws-extremistan-and-non-ergodicity/">
+          <img src="&#x2F;images&#x2F;photos&#x2F;tunguska-kulik-1929.webp" class="card-image"
+  srcset="https://federicocarrone.com/processed_images/tunguska-kulik-1929.cceabd8701abdb54.webp 480w, https://federicocarrone.com/processed_images/tunguska-kulik-1929.d43606b994ef0276.webp 800w, https://federicocarrone.com/processed_images/tunguska-kulik-1929.abb9d397b9adc4e8.webp 1200w"
+  sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 30vw"
+  width="2400" height="1630"
+  alt="Una fotografía en blanco y negro de una ladera siberiana donde cientos de troncos pelados yacen derribados en la misma dirección, con algunos postes partidos todavía en pie y manchas de nieve" style="object-position:center" loading="lazy" decoding="async" />
+          <span class="card-title">Leyes de potencia, Extremistán y no ergodicidad</span>
+          <span class="card-dek">La invariancia de escala se vuelve ley de potencia; las leyes de potencia mueven la importancia hacia los extremos; los extremos vuelven inestables los promedios a lo largo del tiempo.</span>
+        </a>
+      </li>
+      
+    </ul>
+  </nav>
+  
+
+  </article>
+
+</main>
+
+<footer class="full-width content-grid">
+  <div class="footer">
+    <div class="footer-brand">
+      <a class="site-brand" href="&#x2F;es/">Federico Carrone</a>
+      <p>Buenos Aires. Escribo sobre lo que se compone con el tiempo.</p>
+    </div>
+    <div>
+      <h2>Contacto</h2>
+
+      <ul>
+        <li><a href="mailto:mail@fcarrone.com" title="Email">mail@fcarrone.com</a></li>
+        <li><a href="https://x.com/federicocarrone" title="Saludame en X" rel="me">X</a></li>
+        <li><a href="https://github.com/unbalancedparentheses" title="Saludame en GitHub">GitHub</a></li>
+        <li><a href="https://www.linkedin.com/in/federicocarrone/" title="Conectemos en LinkedIn" rel="me">LinkedIn</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>Empresas</h2>
+
+      <ul>
+        <li><a href="https://ergodicgroup.com">ergodicgroup.com</a></li>
+        <li><a href="https://lambdaclass.com/">lambdaclass.com</a></li>
+      </ul>
+    </div>
+
+    <div>
+      <h2>Explorar</h2>
+
+      <ul>
+        <li><a href="&#x2F;es/keywords/">Temas</a></li>
+        <li><a href="https://federicocarrone.com/es/rss.xml">RSS</a></li>
+        <li><a href="https://federicocarrone.com/es/atom.xml">Atom</a></li>
+      </ul>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

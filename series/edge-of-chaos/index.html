@@ -1,0 +1,638 @@
+<!doctype html>
+<html lang="en">
+<head><meta http-equiv="content-type" content="text/html; charset=utf-8" />
+
+  <meta
+  http-equiv="content-security-policy"
+  content="default-src 'self'; img-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self' https://cloud.umami.is; child-src 'self' https://www.youtube-nocookie.com; connect-src 'self' https://api-gateway.umami.dev; form-action 'self' https://buttondown.com"
+  >
+
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="color-scheme" content="dark light" />
+  <meta name="theme-color" content="#0a0a0b" />
+
+  <title>The Edge of Chaos | Federico Carrone</title>
+
+  <link rel="preload" href="/fonts/gloock-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/fonts/pagella-regular-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="https://federicocarrone.com/style/min/main.css?h=0b1fb4744e9375336f1a" />
+  
+  <link rel="stylesheet" href="https://federicocarrone.com/giallo.css" />
+
+  <link rel="icon" type="image/svg+xml" href="https://federicocarrone.com/favicon.svg" />
+  <link rel="icon" type="image/png" sizes="48x48" href="https://federicocarrone.com/favicon-48.png" />
+  <link rel="icon" type="image/x-icon" href="https://federicocarrone.com/favicon.ico" />
+  <link rel="apple-touch-icon" sizes="180x180" href="https://federicocarrone.com/apple-touch-icon.png" />
+  <link rel="alternate" type="application/rss+xml" title="RSS Feed" href="https://federicocarrone.com/rss.xml" />
+  <link rel="alternate" type="application/atom+xml" title="Atom Feed" href="https://federicocarrone.com/atom.xml" />
+  <link rel="alternate" type="text/plain" title="LLM Context" href="https://federicocarrone.com/llms.txt" />
+  <link rel="alternate" type="text/plain" title="LLM Full Context" href="https://federicocarrone.com/llms-full.txt" />
+
+  <link rel="preconnect" href="https://cloud.umami.is" crossorigin />
+  <link rel="dns-prefetch" href="https://cloud.umami.is" />
+  <link rel="preconnect" href="https://api-gateway.umami.dev" crossorigin />
+  <link rel="dns-prefetch" href="https://api-gateway.umami.dev" />
+
+  <meta name="author" content="Federico Carrone" />
+  <meta name="robots" content="index, follow" />
+  <meta name="description" content="Self-organized criticality, cascades and crashes, built from simple models and applied to markets: why large events need no large cause." />
+  <meta property="og:title" content="The Edge of Chaos" />
+  <meta property="og:description" content="Self-organized criticality, cascades and crashes, built from simple models and applied to markets: why large events need no large cause." />
+  <meta property="og:site_name" content="Federico Carrone" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="article:author" content="https://federicocarrone.com/about/" /><meta property="og:type" content="website" />
+  <meta property="og:url" content="https://federicocarrone.com/series/edge-of-chaos/" />
+  <meta property="og:image" content="https://federicocarrone.com/processed_images/kilauea-lava-fountain-1983.3aca371b289885a0.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="An arch of glowing red lava spraying from the ground across a field of dark cooled lava under a pale sky" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="The Edge of Chaos" />
+  <meta name="twitter:description" content="Self-organized criticality, cascades and crashes, built from simple models and applied to markets: why large events need no large cause." />
+  <meta name="twitter:image" content="https://federicocarrone.com/processed_images/kilauea-lava-fountain-1983.3aca371b289885a0.jpg" />
+  <meta name="twitter:site" content="@federicocarrone" />
+  <meta name="twitter:creator" content="@federicocarrone" />
+  <link rel="alternate" hreflang="es" href="https://federicocarrone.com/es/series/edge-of-chaos/" />
+  <link rel="alternate" hreflang="en" href="https://federicocarrone.com/series/edge-of-chaos/" />
+  <link rel="alternate" hreflang="x-default" href="https://federicocarrone.com/series/edge-of-chaos/" />
+  <link rel="canonical" href="https://federicocarrone.com/series/edge-of-chaos/" />
+
+  <script defer src="https://cloud.umami.is/script.js" data-website-id="062ee306-b2e8-479b-80fd-1afeefa0bb29"></script>
+  <script defer src="https://federicocarrone.com/js/code-copy.js?h=92f422011ed543a4a331"></script>
+  <script defer src="https://federicocarrone.com/js/reading-progress.js?h=8ec4e2a70c0de7366ab0"></script>
+  <script defer src="https://federicocarrone.com/js/ui.js?h=b32485c832f619c91c18"></script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "@id": "https://federicocarrone.com/#website",
+    "url": "https://federicocarrone.com/",
+    "name": "Federico Carrone",
+    "alternateName": "federicocarrone.com",
+    "publisher": {
+      "@type": "Person",
+      "@id": "https://federicocarrone.com/about/#person",
+      "name": "Federico Carrone",
+      "url": "https://federicocarrone.com/about/"
+    },
+    "inLanguage": "en",
+    "potentialAction": {
+      "@type": "SearchAction",
+      "target": {
+        "@type": "EntryPoint",
+        "urlTemplate": "https://federicocarrone.com/search/?q={search_term_string}"
+      },
+      "query-input": "required name=search_term_string"
+    }
+  }
+  </script>
+
+  
+  
+</head>
+<body class="content-grid has-hero">
+
+<a class="skip-link" href="#main">Skip to content</a>
+<div id="reading-progress" class="full-width" aria-hidden="true"></div><header class="site-header full-width">
+  <a class="site-brand" href="/">Federico Carrone</a>
+  <nav id="menu" aria-label="Main navigation">
+    <button id="menu-toggle" class="menu-toggle" aria-label="Toggle menu" aria-expanded="false">&#9776;</button>
+    <ul>
+      <li><a href="/about/">About</a></li>
+      <li><a href="/articles/">Articles</a></li>
+      <li><a href="/series/" aria-current="page">Series</a></li>
+      <li><a href="/talks/">Talks</a></li>
+      <li><a href="/library/">Library</a></li>
+      <li><a href="/explore/">Explore</a></li>
+      <li><a href="/licenciatura-sistemas-complejos/">Complex Systems</a></li>
+      <li><a href="/search/">Search</a></li>
+      <li class="lang-switch" aria-label="Language">
+        <span class="lang-current" aria-current="true" title="English">EN</span><a href="https://federicocarrone.com/es/series/edge-of-chaos/" hreflang="es" lang="es" title="Leer en español">ES</a>
+      </li>
+    </ul>
+  </nav>
+</header>
+
+<main id="main" class="full-width content-grid" vocab="https://schema.org">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "CreativeWorkSeries",
+    "@id": "https://federicocarrone.com/series/edge-of-chaos/#series",
+    "url": "https://federicocarrone.com/series/edge-of-chaos/",
+    "name": "The Edge of Chaos",
+    "description": "Complex systems made of many copying, interacting parts can sit near a critical edge, the narrow band between order and chaos. There, small shocks cascade, large events need no large cause, and the calm itself can be a warning. This series builds that idea step by step from simple models, then turns it on markets, flows, and risk management.",
+    "inLanguage": "en",
+    "isPartOf": {
+      "@id": "https://federicocarrone.com/#website"
+    },
+    "author": {
+      "@id": "https://federicocarrone.com/about/#person"
+    },
+    "creator": {
+      "@id": "https://federicocarrone.com/about/#person"
+    },
+    "publisher": {
+      "@id": "https://federicocarrone.com/about/#person"
+    },
+    "hasPart": [
+      {
+        "@type": "BlogPosting",
+        "url": "https://federicocarrone.com/series/edge-of-chaos/when-risk-models-create-risk/",
+        "headline": "When Risk Models Create Risk",
+        "datePublished": "2025-06-06",
+        "description": "The last essay said the tail is too hard to measure. Jón Daníelsson goes one step further: in finance, the measurement itself changes the thing measured. When everyone uses the same risk model, the model becomes a synchronization device. The answer is a system designed to survive without everyone trusting the same number."
+      },
+      {
+        "@type": "BlogPosting",
+        "url": "https://federicocarrone.com/series/edge-of-chaos/the-limits-of-knowing/",
+        "headline": "The Limits of Knowing",
+        "datePublished": "2025-06-05",
+        "description": "Every method in this series rests on one number: how close a system sits to its edge. Nassim Taleb spent a career arguing that this is exactly the number you cannot trust. For fat-tailed systems the data needed to pin down the tail converges too slowly, and being honest about your uncertainty fattens the tail further. This is the counterpunch, and where it leaves us."
+      },
+      {
+        "@type": "BlogPosting",
+        "url": "https://federicocarrone.com/series/edge-of-chaos/why-the-calm-is-dangerous/",
+        "headline": "Why the Calm Is Dangerous",
+        "datePublished": "2025-06-04",
+        "description": "A system heading for a tipping point gives off warning signs in unexpected places. The danger rarely arrives as drama and rising volatility. It hides in the calm. Ecologists learned to read it in lakes and climate, and the same signature shows up before some market crises. This is the measurable cousin of everything in this series."
+      },
+      {
+        "@type": "BlogPosting",
+        "url": "https://federicocarrone.com/series/edge-of-chaos/what-actually-moves-prices/",
+        "headline": "What Actually Moves Prices",
+        "datePublished": "2025-06-03",
+        "description": "The series has argued that markets move themselves, but there is now a clean mainstream number for that claim. Gabaix and Koijen estimate that one dollar flowing into the stock market raises aggregate market value by about five dollars. Bouchaud ties the same result to microstructure and latent liquidity. Prices are news, flows, and market inelasticity made visible."
+      },
+      {
+        "@type": "BlogPosting",
+        "url": "https://federicocarrone.com/series/edge-of-chaos/reflexivity-by-the-numbers/",
+        "headline": "Reflexivity by the Numbers",
+        "datePublished": "2025-06-02",
+        "description": "Everyone agrees markets react to themselves. The question is how much. A statistical tool built for earthquakes turns that vague idea into a single number: the fraction of market activity that is the market reacting to its own moves rather than to outside news. The number turns out to be close to the level where a chain reaction would run away."
+      },
+      {
+        "@type": "BlogPosting",
+        "url": "https://federicocarrone.com/series/edge-of-chaos/faster-than-exponential-can-you-see-a-crash-coming/",
+        "headline": "Faster Than Exponential: Can You See a Crash Coming?",
+        "datePublished": "2025-06-01",
+        "description": "The last essay said big cascades are built in and the trigger tells you nothing. Didier Sornette disagrees, at least about the biggest ones. He argues a bubble grows faster than exponentially toward a finite-time singularity, leaves a telltale wobble on the way up, and that this makes some crashes partly foreseeable. This is the optimistic case, and its limits."
+      },
+      {
+        "@type": "BlogPosting",
+        "url": "https://federicocarrone.com/series/edge-of-chaos/sandpiles-and-crashes-how-systems-tune-themselves-to-the-brink/",
+        "headline": "Sandpiles and Crashes: How Systems Tune Themselves to the Brink",
+        "datePublished": "2025-05-31",
+        "description": "The last essay left a loose end. Markets can sit near a critical edge where small shocks cascade, but critical points are usually finely tuned, so who keeps a market balanced there? The answer, found in a pile of sand, is that nobody does. Some systems walk to the brink on their own, and that is where their crashes come from."
+      },
+      {
+        "@type": "BlogPosting",
+        "url": "https://federicocarrone.com/series/edge-of-chaos/crashes-without-a-cause-markets-as-phase-transitions/",
+        "headline": "Crashes Without a Cause: Markets as Phase Transitions",
+        "datePublished": "2025-05-30",
+        "description": "Big market moves often show up with no news to explain them. A hundred-year-old model of magnets shows why. When people copy each other strongly enough, a market can hold two moods at once, and the smallest nudge tips it from one to the other. We build the model from scratch, with pictures, then turn it on markets."
+      }
+    ]
+  }
+  </script><section typeof="CreativeWorkSeries" class="full-width content-grid">
+    <header class="page-hero full-width">
+    <img src="&#x2F;images&#x2F;photos&#x2F;kilauea-lava-fountain-1983.webp"
+  srcset="https://federicocarrone.com/processed_images/kilauea-lava-fountain-1983.4148713061b4e093.webp 640w, https://federicocarrone.com/processed_images/kilauea-lava-fountain-1983.17b73b8ceb0f9512.webp 1024w, https://federicocarrone.com/processed_images/kilauea-lava-fountain-1983.a25b0eca8c235b47.webp 1600w, https://federicocarrone.com/processed_images/kilauea-lava-fountain-1983.92e73310404b3872.webp 2400w"
+  sizes="100vw"
+  width="2400" height="1600"
+  alt="An arch of glowing red lava spraying from the ground across a field of dark cooled lava under a pale sky" fetchpriority="high" />
+    <div class="page-hero-body">
+      <a class="eyebrow" href="/series/">Series</a>
+      <h1 property="name">The Edge of Chaos</h1><p class="series-subtitle">Feedback, market crashes, and the limits of prediction</p>
+      <p class="page-hero-dek">Complex systems made of many copying, interacting parts can sit near a critical edge, the narrow band between order and chaos. There, small shocks cascade, large events need no large cause, and the calm itself can be a warning. This series builds that idea step by step from simple models, then turns it on markets, flows, and risk management.</p>
+    </div>
+  </header>
+  <p class="hero-caption full-width">
+    <span class="eyebrow">On the image</span>
+    <span class="hero-caption-note">A volcano loads slowly and releases in eruptions of every size, and nothing outside has to change for the next one to come. That is the behaviour of a system sitting at its critical edge.</span>
+    <span>A lava fountain about ten metres high in the first months of the Puʻu ʻŌʻō eruption of Kīlauea, Hawaii, 1983. Photo: J. D. Griggs, U.S. Geological Survey, public domain, via Wikimedia Commons.</span>
+  </p>
+
+
+    <div class="reading paper series-reading full-width">
+      <div class="prose">
+    <div class="series-summary series-shape">
+      <span class="series-dots" aria-hidden="true"><span class="series-dot"></span><span class="series-dot"></span><span class="series-dot"></span><span class="series-dot"></span><span class="series-dot"></span><span class="series-dot"></span><span class="series-dot"></span><span class="series-dot"></span><span class="series-dot series-dot--open"></span></span>
+      <span>8 episodes</span>
+      <span>·</span>
+      <span>103 min in total</span>
+      <span>·</span>
+      <span class="label">In progress</span>
+    </div>
+
+    <p>Some of the most important things markets do look impossible on paper. They crash on days with no news big enough to blame, they go quietest right before they break, and a handful of enormous moves carry most of the risk, dwarfing the ordinary ones. The bell curve says none of that should happen, so for a long time it got waved away as bad luck or news we must have missed.</p>
+<p>Bad luck is the wrong frame. This is what a system does when it is built from many parts that copy and lean on each other. Drive a system like that and it tends to settle in the narrow band between order and chaos, where a small shock can run away and the quiet is really just the system loading up for the next slide. This series builds that idea from the simplest models I could find, with a lot of pictures, and then turns it loose on markets.</p>
+<p>It runs in eight steps, one per essay:</p>
+<ol>
+<li><strong>Phase transitions.</strong> A crowd copying its neighbors can swing its whole mood with no trigger to match.</li>
+<li><strong>Self-organization.</strong> Nobody sets the dial; the system finds the edge on its own.</li>
+<li><strong>Bubble signatures.</strong> When feedback runs faster than exponential, some crashes show their hand on the way up.</li>
+<li><strong>Reflexivity.</strong> A trick borrowed from earthquake science measures how much a market is just reacting to itself.</li>
+<li><strong>Inelastic markets.</strong> Gabaix and Koijen’s flow multiplier shows how strongly prices move when money hits a thin aggregate demand curve.</li>
+<li><strong>Warning signs.</strong> Why the calm before a break is not safety, and what it quietly gives away.</li>
+<li><strong>The limits.</strong> Taleb’s objection, the honest check on all of it: the number you most need, how close the edge is, is the one fat tails hide best.</li>
+<li><strong>Endogenous risk.</strong> Daníelsson’s institutional warning: when everyone uses the same risk model, the model can become part of the cascade.</li>
+</ol>
+<p>Read it as a map, not a trading system. Bouchaud, Sornette, Bak, Scheffer, Gabaix, Minsky, Taleb, and Daníelsson are all circling the same territory from different sides, not always by the same mechanism, and the lesson they share is plain enough: measure what you can, and build for the cascades you will not see coming in time.</p>
+<p>Each essay ends with a toolkit box recording the dials and formulas it added, and the <a href="https://federicocarrone.com/series/edge-of-chaos/toolkit/">toolkit page</a> collects all of them in one place for rereading.</p>
+<p>The simulations built for this series are collected in <a href="/explore/">Explore</a>, each with the question it answers and what it assumes: the <a href="/explore/feedback-and-cascades/">feedback and cascade models</a> from the first five essays, and the <a href="/explore/tails-and-uncertainty/">detection models</a> from the last three.</p>
+
+
+    
+
+    
+    <h2>Reference</h2>
+
+    <div role="list">
+    
+      
+      <div role="listitem" class="article-poster">
+        <a href="https://federicocarrone.com/series/edge-of-chaos/toolkit/" class="h3">The Edge of Chaos: Toolkit</a>
+        
+        <p>Every dial, formula, and warning light from the series, on one page.</p>
+        
+      </div>
+    
+    </div>
+    
+
+    <h2>Episodes</h2>
+
+    <ol class="episode-list">
+    
+      <li class="episode-row" property="hasPart" typeof="Article">
+        <span class="episode-num" aria-hidden="true">1</span>
+        
+        <a href="https://federicocarrone.com/series/edge-of-chaos/crashes-without-a-cause-markets-as-phase-transitions/">
+          <img src="&#x2F;images&#x2F;photos&#x2F;magnetic-domains-steel.webp" class="episode-thumb"
+  srcset="https://federicocarrone.com/processed_images/magnetic-domains-steel.aed7373144cdf686.webp 240w, https://federicocarrone.com/processed_images/magnetic-domains-steel.8fc7b005ce3b4e03.webp 480w"
+  sizes="(max-width: 600px) 96px, 208px"
+  width="1945" height="1272"
+  alt="Crashes Without a Cause: Markets as Phase Transitions" loading="lazy" decoding="async" />
+        </a>
+        
+        <div class="episode-body">
+          <h3><a href="https://federicocarrone.com/series/edge-of-chaos/crashes-without-a-cause-markets-as-phase-transitions/" property="url"><span class="visually-hidden">Episode 1: </span><span property="name">Crashes Without a Cause: Markets as Phase Transitions</span></a></h3>
+          <p class="episode-meta"><time datetime="2025-05-30" property="datePublished">May 30, 2025</time> · 25 min read</p>
+          
+          <div property="description">
+          <p>Big market moves often show up with no news to explain them. A hundred-year-old model of magnets shows why. When people copy each other strongly enough, a market can hold two moods at once, and the smallest nudge tips it from one to the other. We build the model from scratch, with pictures, then turn it on markets.</p>
+
+          </div>
+          
+        </div>
+      </li>
+    
+      <li class="episode-row" property="hasPart" typeof="Article">
+        <span class="episode-num" aria-hidden="true">2</span>
+        
+        <a href="https://federicocarrone.com/series/edge-of-chaos/sandpiles-and-crashes-how-systems-tune-themselves-to-the-brink/">
+          <img src="&#x2F;images&#x2F;photos&#x2F;sand-dune-avalanche-slope.webp" class="episode-thumb"
+  srcset="https://federicocarrone.com/processed_images/sand-dune-avalanche-slope.210af049ba3add6c.webp 240w, https://federicocarrone.com/processed_images/sand-dune-avalanche-slope.8dfd4f6e13656db5.webp 480w"
+  sizes="(max-width: 600px) 96px, 208px"
+  width="2400" height="1800"
+  alt="Sandpiles and Crashes: How Systems Tune Themselves to the Brink" loading="lazy" decoding="async" />
+        </a>
+        
+        <div class="episode-body">
+          <h3><a href="https://federicocarrone.com/series/edge-of-chaos/sandpiles-and-crashes-how-systems-tune-themselves-to-the-brink/" property="url"><span class="visually-hidden">Episode 2: </span><span property="name">Sandpiles and Crashes: How Systems Tune Themselves to the Brink</span></a></h3>
+          <p class="episode-meta"><time datetime="2025-05-31" property="datePublished">May 31, 2025</time> · 14 min read</p>
+          
+          <div property="description">
+          <p>The last essay left a loose end. Markets can sit near a critical edge where small shocks cascade, but critical points are usually finely tuned, so who keeps a market balanced there? The answer, found in a pile of sand, is that nobody does. Some systems walk to the brink on their own, and that is where their crashes come from.</p>
+
+          </div>
+          
+        </div>
+      </li>
+    
+      <li class="episode-row" property="hasPart" typeof="Article">
+        <span class="episode-num" aria-hidden="true">3</span>
+        
+        <a href="https://federicocarrone.com/series/edge-of-chaos/faster-than-exponential-can-you-see-a-crash-coming/">
+          <img src="&#x2F;images&#x2F;photos&#x2F;tacoma-narrows-oscillation.webp" class="episode-thumb"
+  srcset="https://federicocarrone.com/processed_images/tacoma-narrows-oscillation.871ee243d8320b9b.webp 240w, https://federicocarrone.com/processed_images/tacoma-narrows-oscillation.d78565f3f23f5053.webp 480w"
+  sizes="(max-width: 600px) 96px, 208px"
+  width="2400" height="1719"
+  alt="Faster Than Exponential: Can You See a Crash Coming?" loading="lazy" decoding="async" />
+        </a>
+        
+        <div class="episode-body">
+          <h3><a href="https://federicocarrone.com/series/edge-of-chaos/faster-than-exponential-can-you-see-a-crash-coming/" property="url"><span class="visually-hidden">Episode 3: </span><span property="name">Faster Than Exponential: Can You See a Crash Coming?</span></a></h3>
+          <p class="episode-meta"><time datetime="2025-06-01" property="datePublished">June 1, 2025</time> · 11 min read</p>
+          
+          <div property="description">
+          <p>The last essay said big cascades are built in and the trigger tells you nothing. Didier Sornette disagrees, at least about the biggest ones. He argues a bubble grows faster than exponentially toward a finite-time singularity, leaves a telltale wobble on the way up, and that this makes some crashes partly foreseeable. This is the optimistic case, and its limits.</p>
+
+          </div>
+          
+        </div>
+      </li>
+    
+      <li class="episode-row" property="hasPart" typeof="Article">
+        <span class="episode-num" aria-hidden="true">4</span>
+        
+        <a href="https://federicocarrone.com/series/edge-of-chaos/reflexivity-by-the-numbers/">
+          <img src="&#x2F;images&#x2F;photos&#x2F;seismogram-drum.webp" class="episode-thumb"
+  srcset="https://federicocarrone.com/processed_images/seismogram-drum.0fbae1336f84e6e1.webp 240w, https://federicocarrone.com/processed_images/seismogram-drum.e1ac200f4aa9743e.webp 480w"
+  sizes="(max-width: 600px) 96px, 208px"
+  width="2400" height="1600"
+  alt="Reflexivity by the Numbers" loading="lazy" decoding="async" />
+        </a>
+        
+        <div class="episode-body">
+          <h3><a href="https://federicocarrone.com/series/edge-of-chaos/reflexivity-by-the-numbers/" property="url"><span class="visually-hidden">Episode 4: </span><span property="name">Reflexivity by the Numbers</span></a></h3>
+          <p class="episode-meta"><time datetime="2025-06-02" property="datePublished">June 2, 2025</time> · 10 min read</p>
+          
+          <div property="description">
+          <p>Everyone agrees markets react to themselves. The question is how much. A statistical tool built for earthquakes turns that vague idea into a single number: the fraction of market activity that is the market reacting to its own moves rather than to outside news. The number turns out to be close to the level where a chain reaction would run away.</p>
+
+          </div>
+          
+        </div>
+      </li>
+    
+      <li class="episode-row" property="hasPart" typeof="Article">
+        <span class="episode-num" aria-hidden="true">5</span>
+        
+        <a href="https://federicocarrone.com/series/edge-of-chaos/what-actually-moves-prices/">
+          <img src="&#x2F;images&#x2F;photos&#x2F;chicago-board-of-trade-1949.webp" class="episode-thumb"
+  srcset="https://federicocarrone.com/processed_images/chicago-board-of-trade-1949.0bb86c017ea017b2.webp 240w, https://federicocarrone.com/processed_images/chicago-board-of-trade-1949.fac6c35b9b5b6f40.webp 480w"
+  sizes="(max-width: 600px) 96px, 208px"
+  width="2400" height="1538"
+  alt="What Actually Moves Prices" loading="lazy" decoding="async" />
+        </a>
+        
+        <div class="episode-body">
+          <h3><a href="https://federicocarrone.com/series/edge-of-chaos/what-actually-moves-prices/" property="url"><span class="visually-hidden">Episode 5: </span><span property="name">What Actually Moves Prices</span></a></h3>
+          <p class="episode-meta"><time datetime="2025-06-03" property="datePublished">June 3, 2025</time> · 11 min read</p>
+          
+          <div property="description">
+          <p>The series has argued that markets move themselves, but there is now a clean mainstream number for that claim. Gabaix and Koijen estimate that one dollar flowing into the stock market raises aggregate market value by about five dollars. Bouchaud ties the same result to microstructure and latent liquidity. Prices are news, flows, and market inelasticity made visible.</p>
+
+          </div>
+          
+        </div>
+      </li>
+    
+      <li class="episode-row" property="hasPart" typeof="Article">
+        <span class="episode-num" aria-hidden="true">6</span>
+        
+        <a href="https://federicocarrone.com/series/edge-of-chaos/why-the-calm-is-dangerous/">
+          <img src="&#x2F;images&#x2F;photos&#x2F;mount-st-helens-day-before.webp" class="episode-thumb"
+  srcset="https://federicocarrone.com/processed_images/mount-st-helens-day-before.b4e5d75655991bc3.webp 240w, https://federicocarrone.com/processed_images/mount-st-helens-day-before.a65fa064fa8fd692.webp 480w"
+  sizes="(max-width: 600px) 96px, 208px"
+  width="2400" height="1622"
+  alt="Why the Calm Is Dangerous" loading="lazy" decoding="async" />
+        </a>
+        
+        <div class="episode-body">
+          <h3><a href="https://federicocarrone.com/series/edge-of-chaos/why-the-calm-is-dangerous/" property="url"><span class="visually-hidden">Episode 6: </span><span property="name">Why the Calm Is Dangerous</span></a></h3>
+          <p class="episode-meta"><time datetime="2025-06-04" property="datePublished">June 4, 2025</time> · 10 min read</p>
+          
+          <div property="description">
+          <p>A system heading for a tipping point gives off warning signs in unexpected places. The danger rarely arrives as drama and rising volatility. It hides in the calm. Ecologists learned to read it in lakes and climate, and the same signature shows up before some market crises. This is the measurable cousin of everything in this series.</p>
+
+          </div>
+          
+        </div>
+      </li>
+    
+      <li class="episode-row" property="hasPart" typeof="Article">
+        <span class="episode-num" aria-hidden="true">7</span>
+        
+        <a href="https://federicocarrone.com/series/edge-of-chaos/the-limits-of-knowing/">
+          <img src="&#x2F;images&#x2F;photos&#x2F;flood-marks-dessau.webp" class="episode-thumb"
+  srcset="https://federicocarrone.com/processed_images/flood-marks-dessau.5699b7de56381e21.webp 240w, https://federicocarrone.com/processed_images/flood-marks-dessau.a448a4a14e2bc491.webp 480w"
+  sizes="(max-width: 600px) 96px, 208px"
+  width="2400" height="1800"
+  alt="The Limits of Knowing" loading="lazy" decoding="async" />
+        </a>
+        
+        <div class="episode-body">
+          <h3><a href="https://federicocarrone.com/series/edge-of-chaos/the-limits-of-knowing/" property="url"><span class="visually-hidden">Episode 7: </span><span property="name">The Limits of Knowing</span></a></h3>
+          <p class="episode-meta"><time datetime="2025-06-05" property="datePublished">June 5, 2025</time> · 10 min read</p>
+          
+          <div property="description">
+          <p>Every method in this series rests on one number: how close a system sits to its edge. Nassim Taleb spent a career arguing that this is exactly the number you cannot trust. For fat-tailed systems the data needed to pin down the tail converges too slowly, and being honest about your uncertainty fattens the tail further. This is the counterpunch, and where it leaves us.</p>
+
+          </div>
+          
+        </div>
+      </li>
+    
+      <li class="episode-row" property="hasPart" typeof="Article">
+        <span class="episode-num" aria-hidden="true">8</span>
+        
+        <a href="https://federicocarrone.com/series/edge-of-chaos/when-risk-models-create-risk/">
+          <img src="&#x2F;images&#x2F;photos&#x2F;amsterdam-exchange-1987.webp" class="episode-thumb"
+  srcset="https://federicocarrone.com/processed_images/amsterdam-exchange-1987.f482b9f5a3efc6cb.webp 240w, https://federicocarrone.com/processed_images/amsterdam-exchange-1987.33daea860f066ee2.webp 480w"
+  sizes="(max-width: 600px) 96px, 208px"
+  width="2400" height="1601"
+  alt="When Risk Models Create Risk" loading="lazy" decoding="async" />
+        </a>
+        
+        <div class="episode-body">
+          <h3><a href="https://federicocarrone.com/series/edge-of-chaos/when-risk-models-create-risk/" property="url"><span class="visually-hidden">Episode 8: </span><span property="name">When Risk Models Create Risk</span></a></h3>
+          <p class="episode-meta"><time datetime="2025-06-06" property="datePublished">June 6, 2025</time> · 12 min read</p>
+          
+          <div property="description">
+          <p>The last essay said the tail is too hard to measure. Jón Daníelsson goes one step further: in finance, the measurement itself changes the thing measured. When everyone uses the same risk model, the model becomes a synchronization device. The answer is a system designed to survive without everyone trusting the same number.</p>
+
+          </div>
+          
+        </div>
+      </li>
+    
+    </ol>
+
+    
+    <p class="series-status">This series is in progress. More episodes are coming.</p>
+    
+
+      </div>
+    </div>
+
+    
+    
+    
+    <nav aria-label="Other series" class="other-series">
+      <div class="section-head"><h2>Other series</h2><a href="/series/">All series</a></div>
+      <ul class="tile-grid">
+        
+          
+          
+          <li property="itemListElement" typeof="CreativeWorkSeries">
+    <a class="tile" href="https://federicocarrone.com/series/concrete/" property="url">
+      <img src="&#x2F;images&#x2F;photos&#x2F;pantheon-oculus.webp"
+  srcset="https://federicocarrone.com/processed_images/pantheon-oculus.518db4567f58bf51.webp 480w, https://federicocarrone.com/processed_images/pantheon-oculus.92ada76714f70ec0.webp 800w, https://federicocarrone.com/processed_images/pantheon-oculus.76dfa39fa6f8fbcd.webp 1200w"
+  sizes="(max-width: 700px) 100vw, 25vw"
+  width="2400" height="1351"
+  alt="" style="object-position:center 40%" loading="lazy" decoding="async" />
+      <span class="tile-title" property="name">Concrete</span>
+      <span class="tile-subtitle">Systems programming with explicit guarantees</span>
+      <span class="tile-meta">8 episodes · in progress</span>
+    </a>
+  </li>
+
+          
+        
+          
+          
+          <li property="itemListElement" typeof="CreativeWorkSeries">
+    <a class="tile" href="https://federicocarrone.com/series/theorem-proving/" property="url">
+      <img src="&#x2F;images&#x2F;photos&#x2F;bombe-rebuild-bletchley.webp"
+  srcset="https://federicocarrone.com/processed_images/bombe-rebuild-bletchley.709d7590bb83820d.webp 480w, https://federicocarrone.com/processed_images/bombe-rebuild-bletchley.f91eff46a32b640b.webp 800w, https://federicocarrone.com/processed_images/bombe-rebuild-bletchley.59849c485b975864.webp 1200w"
+  sizes="(max-width: 700px) 100vw, 25vw"
+  width="2560" height="1920"
+  alt="" style="object-position:center" loading="lazy" decoding="async" />
+      <span class="tile-title" property="name">Theorem Proving</span>
+      <span class="tile-subtitle">From types and programs to machine-checked proofs</span>
+      <span class="tile-meta">4 episodes · complete</span>
+    </a>
+  </li>
+
+          
+        
+          
+          
+          <li property="itemListElement" typeof="CreativeWorkSeries">
+    <a class="tile" href="https://federicocarrone.com/series/one-path/" property="url">
+      <img src="&#x2F;images&#x2F;photos&#x2F;perseverance-tracks-2022.webp"
+  srcset="https://federicocarrone.com/processed_images/perseverance-tracks-2022.f786dd2542d5fe16.webp 480w, https://federicocarrone.com/processed_images/perseverance-tracks-2022.2ddd1c82eb118a5e.webp 800w, https://federicocarrone.com/processed_images/perseverance-tracks-2022.ac6246ba66ffab45.webp 1200w"
+  sizes="(max-width: 700px) 100vw, 25vw"
+  width="2400" height="900"
+  alt="" style="object-position:center 55%" loading="lazy" decoding="async" />
+      <span class="tile-title" property="name">One Path</span>
+      <span class="tile-subtitle">Ergodicity, compounding, and survival</span>
+      <span class="tile-meta">4 episodes · in progress</span>
+    </a>
+  </li>
+
+          
+        
+          
+          
+          <li property="itemListElement" typeof="CreativeWorkSeries">
+    <a class="tile" href="https://federicocarrone.com/series/ethereum/" property="url">
+      <img src="&#x2F;images&#x2F;photos&#x2F;apollo-11-launch.webp"
+  srcset="https://federicocarrone.com/processed_images/apollo-11-launch.ca880d3007dd83e8.webp 480w, https://federicocarrone.com/processed_images/apollo-11-launch.77f7e012e0ae5a46.webp 800w, https://federicocarrone.com/processed_images/apollo-11-launch.92d6a6a8609a7ac3.webp 1200w"
+  sizes="(max-width: 700px) 100vw, 25vw"
+  width="2400" height="3000"
+  alt="" style="object-position:center" loading="lazy" decoding="async" />
+      <span class="tile-title" property="name">Ethereum</span>
+      <span class="tile-subtitle">Institutions and ownership on the internet</span>
+      <span class="tile-meta">2 episodes · in progress</span>
+    </a>
+  </li>
+
+          
+        
+          
+          
+          <li property="itemListElement" typeof="CreativeWorkSeries">
+    <a class="tile" href="https://federicocarrone.com/series/leptokurtic/" property="url">
+      <img src="&#x2F;images&#x2F;photos&#x2F;galton-board-matemateca.webp"
+  srcset="https://federicocarrone.com/processed_images/galton-board-matemateca.30a3cc85916570c4.webp 480w, https://federicocarrone.com/processed_images/galton-board-matemateca.2b5f20453ed24f44.webp 800w, https://federicocarrone.com/processed_images/galton-board-matemateca.96f102121bd45c52.webp 1200w"
+  sizes="(max-width: 700px) 100vw, 25vw"
+  width="2400" height="1996"
+  alt="" style="object-position:center" loading="lazy" decoding="async" />
+      <span class="tile-title" property="name">Leptokurtic</span>
+      <span class="tile-subtitle">Fat tails, convexity, and financial risk</span>
+      <span class="tile-meta">4 episodes · in progress</span>
+    </a>
+  </li>
+
+          
+        
+          
+          
+          <li property="itemListElement" typeof="CreativeWorkSeries">
+    <a class="tile" href="https://federicocarrone.com/series/les-circuits-longs/" property="url">
+      <img src="&#x2F;images&#x2F;photos&#x2F;cologne-cathedral-crane-1858.webp"
+  srcset="https://federicocarrone.com/processed_images/cologne-cathedral-crane-1858.a74646f6eb86b6c7.webp 480w, https://federicocarrone.com/processed_images/cologne-cathedral-crane-1858.1baf0ec9a93f1414.webp 800w, https://federicocarrone.com/processed_images/cologne-cathedral-crane-1858.2040da9101c205a4.webp 1200w"
+  sizes="(max-width: 700px) 100vw, 25vw"
+  width="2400" height="1362"
+  alt="" style="object-position:center" loading="lazy" decoding="async" />
+      <span class="tile-title" property="name">Les Circuits Longs</span>
+      <span class="tile-subtitle">Culture, institutions, and time</span>
+      <span class="tile-meta">5 episodes · in progress</span>
+    </a>
+  </li>
+
+          
+        
+          
+          
+        
+          
+          
+          <li property="itemListElement" typeof="CreativeWorkSeries">
+    <a class="tile" href="https://federicocarrone.com/series/fixed-point-ladder/" property="url">
+      <img src="&#x2F;images&#x2F;photos&#x2F;romanesco-broccoli.webp"
+  srcset="https://federicocarrone.com/processed_images/romanesco-broccoli.f3439a008e60b450.webp 480w, https://federicocarrone.com/processed_images/romanesco-broccoli.7205684ce4a8a538.webp 800w, https://federicocarrone.com/processed_images/romanesco-broccoli.fea1dab88e6858e5.webp 1200w"
+  sizes="(max-width: 700px) 100vw, 25vw"
+  width="2400" height="1920"
+  alt="" style="object-position:center" loading="lazy" decoding="async" />
+      <span class="tile-title" property="name">When Rules Repeat: The Fixed Point Ladder</span>
+      <span class="tile-subtitle">Repeated rules, from stability to chaos and self-reference</span>
+      <span class="tile-meta">7 episodes · complete</span>
+    </a>
+  </li>
+
+          
+        
+      </ul>
+    </nav>
+    
+  </section>
+
+</main>
+
+<footer class="full-width content-grid">
+  <div class="footer">
+    <div class="footer-brand">
+      <a class="site-brand" href="/">Federico Carrone</a>
+      <p>Buenos Aires. Writing on what compounds over time.</p>
+      <p class="footer-llm">Written with an LLM, mostly Claude. The ideas and the mistakes are mine. <a href="/about/#how-i-write">How that works</a>.</p>
+    </div>
+    <div>
+      <h2>Contact me</h2>
+
+      <ul>
+        <li><a href="mailto:mail@fcarrone.com" title="Email">mail@fcarrone.com</a></li>
+        <li><a href="https://x.com/federicocarrone" title="Say hi on X" rel="me">X</a></li>
+        <li><a href="https://github.com/unbalancedparentheses" title="Say hi on GitHub">GitHub</a></li>
+        <li><a href="https://www.linkedin.com/in/federicocarrone/" title="Connect on LinkedIn" rel="me">LinkedIn</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>Companies</h2>
+
+      <ul>
+        <li><a href="https://ergodicgroup.com">ergodicgroup.com</a></li>
+        <li><a href="https://lambdaclass.com/">lambdaclass.com</a></li>
+      </ul>
+    </div>
+
+    <div>
+      <h2>Browse</h2>
+
+      <ul>
+        <li><a href="/keywords/">Topics</a></li>
+        <li><a href="https://federicocarrone.com/rss.xml">RSS</a></li>
+        <li><a href="https://federicocarrone.com/atom.xml">Atom</a></li>
+      </ul>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

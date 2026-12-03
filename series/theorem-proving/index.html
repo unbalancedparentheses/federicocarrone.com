@@ -1,0 +1,496 @@
+<!doctype html>
+<html lang="en">
+<head><meta http-equiv="content-type" content="text/html; charset=utf-8" />
+
+  <meta
+  http-equiv="content-security-policy"
+  content="default-src 'self'; img-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self' https://cloud.umami.is; child-src 'self' https://www.youtube-nocookie.com; connect-src 'self' https://api-gateway.umami.dev; form-action 'self' https://buttondown.com"
+  >
+
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="color-scheme" content="dark light" />
+  <meta name="theme-color" content="#0a0a0b" />
+
+  <title>Theorem Proving | Federico Carrone</title>
+
+  <link rel="preload" href="/fonts/gloock-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/fonts/pagella-regular-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="https://federicocarrone.com/style/min/main.css?h=0b1fb4744e9375336f1a" />
+  
+  <link rel="stylesheet" href="https://federicocarrone.com/giallo.css" />
+
+  <link rel="icon" type="image/svg+xml" href="https://federicocarrone.com/favicon.svg" />
+  <link rel="icon" type="image/png" sizes="48x48" href="https://federicocarrone.com/favicon-48.png" />
+  <link rel="icon" type="image/x-icon" href="https://federicocarrone.com/favicon.ico" />
+  <link rel="apple-touch-icon" sizes="180x180" href="https://federicocarrone.com/apple-touch-icon.png" />
+  <link rel="alternate" type="application/rss+xml" title="RSS Feed" href="https://federicocarrone.com/rss.xml" />
+  <link rel="alternate" type="application/atom+xml" title="Atom Feed" href="https://federicocarrone.com/atom.xml" />
+  <link rel="alternate" type="text/plain" title="LLM Context" href="https://federicocarrone.com/llms.txt" />
+  <link rel="alternate" type="text/plain" title="LLM Full Context" href="https://federicocarrone.com/llms-full.txt" />
+
+  <link rel="preconnect" href="https://cloud.umami.is" crossorigin />
+  <link rel="dns-prefetch" href="https://cloud.umami.is" />
+  <link rel="preconnect" href="https://api-gateway.umami.dev" crossorigin />
+  <link rel="dns-prefetch" href="https://api-gateway.umami.dev" />
+
+  <meta name="author" content="Federico Carrone" />
+  <meta name="robots" content="index, follow" />
+  <meta name="description" content="A proof is a program and a theorem is a type. From Curry-Howard to a tiny Python prover, a mini-Lean in Julia, and real proofs in Lean 4." />
+  <meta property="og:title" content="Theorem Proving" />
+  <meta property="og:description" content="A proof is a program and a theorem is a type. From Curry-Howard to a tiny Python prover, a mini-Lean in Julia, and real proofs in Lean 4." />
+  <meta property="og:site_name" content="Federico Carrone" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="article:author" content="https://federicocarrone.com/about/" /><meta property="og:type" content="website" />
+  <meta property="og:url" content="https://federicocarrone.com/series/theorem-proving/" />
+  <meta property="og:image" content="https://federicocarrone.com/processed_images/bombe-rebuild-bletchley.b45407601ce1a973.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="The open back of a large electromechanical machine: rows of metal rotor drums on the left, and racks of relays laced with red wiring on the right" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Theorem Proving" />
+  <meta name="twitter:description" content="A proof is a program and a theorem is a type. From Curry-Howard to a tiny Python prover, a mini-Lean in Julia, and real proofs in Lean 4." />
+  <meta name="twitter:image" content="https://federicocarrone.com/processed_images/bombe-rebuild-bletchley.b45407601ce1a973.jpg" />
+  <meta name="twitter:site" content="@federicocarrone" />
+  <meta name="twitter:creator" content="@federicocarrone" />
+  <link rel="alternate" hreflang="en" href="https://federicocarrone.com/series/theorem-proving/" />
+  <link rel="alternate" hreflang="x-default" href="https://federicocarrone.com/series/theorem-proving/" />
+  <link rel="alternate" hreflang="es" href="https://federicocarrone.com/es/series/theorem-proving/" />
+  <link rel="canonical" href="https://federicocarrone.com/series/theorem-proving/" />
+
+  <script defer src="https://cloud.umami.is/script.js" data-website-id="062ee306-b2e8-479b-80fd-1afeefa0bb29"></script>
+  <script defer src="https://federicocarrone.com/js/code-copy.js?h=92f422011ed543a4a331"></script>
+  <script defer src="https://federicocarrone.com/js/reading-progress.js?h=8ec4e2a70c0de7366ab0"></script>
+  <script defer src="https://federicocarrone.com/js/ui.js?h=b32485c832f619c91c18"></script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "@id": "https://federicocarrone.com/#website",
+    "url": "https://federicocarrone.com/",
+    "name": "Federico Carrone",
+    "alternateName": "federicocarrone.com",
+    "publisher": {
+      "@type": "Person",
+      "@id": "https://federicocarrone.com/about/#person",
+      "name": "Federico Carrone",
+      "url": "https://federicocarrone.com/about/"
+    },
+    "inLanguage": "en",
+    "potentialAction": {
+      "@type": "SearchAction",
+      "target": {
+        "@type": "EntryPoint",
+        "urlTemplate": "https://federicocarrone.com/search/?q={search_term_string}"
+      },
+      "query-input": "required name=search_term_string"
+    }
+  }
+  </script>
+
+  
+  
+</head>
+<body class="content-grid has-hero">
+
+<a class="skip-link" href="#main">Skip to content</a>
+<div id="reading-progress" class="full-width" aria-hidden="true"></div><header class="site-header full-width">
+  <a class="site-brand" href="/">Federico Carrone</a>
+  <nav id="menu" aria-label="Main navigation">
+    <button id="menu-toggle" class="menu-toggle" aria-label="Toggle menu" aria-expanded="false">&#9776;</button>
+    <ul>
+      <li><a href="/about/">About</a></li>
+      <li><a href="/articles/">Articles</a></li>
+      <li><a href="/series/" aria-current="page">Series</a></li>
+      <li><a href="/talks/">Talks</a></li>
+      <li><a href="/library/">Library</a></li>
+      <li><a href="/explore/">Explore</a></li>
+      <li><a href="/licenciatura-sistemas-complejos/">Complex Systems</a></li>
+      <li><a href="/search/">Search</a></li>
+      <li class="lang-switch" aria-label="Language">
+        <span class="lang-current" aria-current="true" title="English">EN</span><a href="https://federicocarrone.com/es/series/theorem-proving/" hreflang="es" lang="es" title="Leer en español">ES</a>
+      </li>
+    </ul>
+  </nav>
+</header>
+
+<main id="main" class="full-width content-grid" vocab="https://schema.org">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "CreativeWorkSeries",
+    "@id": "https://federicocarrone.com/series/theorem-proving/#series",
+    "url": "https://federicocarrone.com/series/theorem-proving/",
+    "name": "Theorem Proving",
+    "description": "A proof is a program and a theorem is a type. This series builds that idea from Curry-Howard to a tiny Python prover, a mini-Lean in Julia, and real proofs in Lean 4.",
+    "inLanguage": "en",
+    "isPartOf": {
+      "@id": "https://federicocarrone.com/#website"
+    },
+    "author": {
+      "@id": "https://federicocarrone.com/about/#person"
+    },
+    "creator": {
+      "@id": "https://federicocarrone.com/about/#person"
+    },
+    "publisher": {
+      "@id": "https://federicocarrone.com/about/#person"
+    },
+    "hasPart": [
+      {
+        "@type": "BlogPosting",
+        "url": "https://federicocarrone.com/series/theorem-proving/writing-your-first-proofs-in-lean/",
+        "headline": "Writing Your First Proofs in Lean",
+        "datePublished": "2026-03-20",
+        "description": "The same three theorems from the Python prover, now in Lean 4."
+      },
+      {
+        "@type": "BlogPosting",
+        "url": "https://federicocarrone.com/series/theorem-proving/programming-a-mini-lean-in-julias-type-system/",
+        "headline": "Programming a Mini-Lean in Julia's Type System",
+        "datePublished": "2026-03-19",
+        "description": "Guillermo Angeris builds a working theorem prover in 61 lines of Julia. A tiny trusted kernel, six axioms, and the compiler does the rest. Here is the construction."
+      },
+      {
+        "@type": "BlogPosting",
+        "url": "https://federicocarrone.com/series/theorem-proving/building-a-tiny-theorem-prover-in-python/",
+        "headline": "Building a Tiny Theorem Prover in Python",
+        "datePublished": "2026-03-19",
+        "description": "A tiny theorem prover is just a term language, a checker, and a small trusted kernel. We build one in plain Python to make the architecture explicit."
+      },
+      {
+        "@type": "BlogPosting",
+        "url": "https://federicocarrone.com/series/theorem-proving/propositions-are-types-proofs-are-programs/",
+        "headline": "Propositions Are Types, Proofs Are Programs",
+        "datePublished": "2026-03-18",
+        "description": "The Curry-Howard correspondence says that types and logical propositions are the same thing. Understanding why changes how you think about both programming and mathematics."
+      }
+    ]
+  }
+  </script><section typeof="CreativeWorkSeries" class="full-width content-grid">
+    <header class="page-hero full-width">
+    <img src="&#x2F;images&#x2F;photos&#x2F;bombe-rebuild-bletchley.webp"
+  srcset="https://federicocarrone.com/processed_images/bombe-rebuild-bletchley.4cc7426e5c43f4eb.webp 640w, https://federicocarrone.com/processed_images/bombe-rebuild-bletchley.06d443975f58415a.webp 1024w, https://federicocarrone.com/processed_images/bombe-rebuild-bletchley.384c47b41275ebb2.webp 1600w, https://federicocarrone.com/processed_images/bombe-rebuild-bletchley.ea36c361766bf739.webp 2400w"
+  sizes="100vw"
+  width="2560" height="1920"
+  alt="The open back of a large electromechanical machine: rows of metal rotor drums on the left, and racks of relays laced with red wiring on the right" fetchpriority="high" />
+    <div class="page-hero-body">
+      <a class="eyebrow" href="/series/">Series</a>
+      <h1 property="name">Theorem Proving</h1><p class="series-subtitle">From types and programs to machine-checked proofs</p>
+      <p class="page-hero-dek">A proof is a program and a theorem is a type. This series builds that idea from Curry-Howard to a tiny Python prover, a mini-Lean in Julia, and real proofs in Lean 4.</p>
+    </div>
+  </header>
+  <p class="hero-caption full-width">
+    <span class="eyebrow">On the image</span>
+    <span class="hero-caption-note">The Bombe ran through Enigma settings and threw out every one that contradicted a guessed piece of plaintext. It is an early case of the idea behind this series: reasoning written down precisely enough for a machine to check it.</span>
+    <span>The rebuilt Turing–Welchman Bombe at Bletchley Park, England. Photo: Mike Peel, CC BY-SA 4.0, via Wikimedia Commons.</span>
+  </p>
+
+
+    <div class="reading paper series-reading full-width">
+      <div class="prose">
+    <div class="series-summary series-shape">
+      <span class="series-dots" aria-hidden="true"><span class="series-dot"></span><span class="series-dot"></span><span class="series-dot"></span><span class="series-dot"></span></span>
+      <span>4 episodes</span>
+      <span>·</span>
+      <span>44 min in total</span>
+      <span>·</span>
+      <span class="label">Complete</span>
+    </div>
+
+    <p>A proof is a program. A theorem is a type. Once you see that you cannot unsee it, and a lot of what looks like two separate fields turns out to be one field photographed from two sides.</p>
+<p>Most people who hear about the Curry-Howard correspondence file it as a curiosity. It is the reason a modern theorem prover is structurally the same shape as a small functional compiler. A tiny trusted core. A handful of axioms. A type checker doing arithmetic on propositions. Everything else is sugar on top.</p>
+<p>The series builds the idea four ways:</p>
+<ol>
+<li><strong>Propositions are types.</strong> What Curry-Howard actually says, and why it changes how you read both programs and proofs.</li>
+<li><strong>A tiny prover in Python.</strong> A term language, a checker, and a trusted kernel, written explicitly so the architecture is impossible to hide.</li>
+<li><strong>A mini-Lean in Julia.</strong> Guillermo Angeris fits a working prover into 61 lines of Julia by leaning on the type system. Six axioms, and the compiler does the rest.</li>
+<li><strong>Writing proofs in Lean.</strong> The same three theorems from the Python prover, now in Lean 4. The version you actually use.</li>
+</ol>
+<p>Curry and Howard noticed the pattern. Martin-Löf built a logic out of it. Lean is where it lives now. Start at the top if you want the idea first; start at episode two if you would rather watch the construction and let the idea fall out of it.</p>
+
+
+    
+
+    
+
+    <h2>Episodes</h2>
+
+    <ol class="episode-list">
+    
+      <li class="episode-row" property="hasPart" typeof="Article">
+        <span class="episode-num" aria-hidden="true">1</span>
+        
+        <a href="https://federicocarrone.com/series/theorem-proving/propositions-are-types-proofs-are-programs/">
+          <img src="&#x2F;images&#x2F;photos&#x2F;rosetta-stone.webp" class="episode-thumb"
+  srcset="https://federicocarrone.com/processed_images/rosetta-stone.3e44e772d594fab4.webp 240w, https://federicocarrone.com/processed_images/rosetta-stone.4c3118d2cdf0bcf6.webp 480w"
+  sizes="(max-width: 600px) 96px, 208px"
+  width="1800" height="2106"
+  alt="Propositions Are Types, Proofs Are Programs" loading="lazy" decoding="async" />
+        </a>
+        
+        <div class="episode-body">
+          <h3><a href="https://federicocarrone.com/series/theorem-proving/propositions-are-types-proofs-are-programs/" property="url"><span class="visually-hidden">Episode 1: </span><span property="name">Propositions Are Types, Proofs Are Programs</span></a></h3>
+          <p class="episode-meta"><time datetime="2026-03-18" property="datePublished">March 18, 2026</time> · 12 min read</p>
+          
+          <div property="description">
+          <p>The Curry-Howard correspondence says that types and logical propositions are the same thing. Understanding why changes how you think about both programming and mathematics.</p>
+
+          </div>
+          
+        </div>
+      </li>
+    
+      <li class="episode-row" property="hasPart" typeof="Article">
+        <span class="episode-num" aria-hidden="true">2</span>
+        
+        <a href="https://federicocarrone.com/series/theorem-proving/building-a-tiny-theorem-prover-in-python/">
+          <img src="&#x2F;images&#x2F;photos&#x2F;kilogram-bell-jar.webp" class="episode-thumb"
+  srcset="https://federicocarrone.com/processed_images/kilogram-bell-jar.fe388946892f2f60.webp 240w, https://federicocarrone.com/processed_images/kilogram-bell-jar.661d4e8d520f7afb.webp 480w"
+  sizes="(max-width: 600px) 96px, 208px"
+  width="2400" height="1905"
+  alt="Building a Tiny Theorem Prover in Python" loading="lazy" decoding="async" />
+        </a>
+        
+        <div class="episode-body">
+          <h3><a href="https://federicocarrone.com/series/theorem-proving/building-a-tiny-theorem-prover-in-python/" property="url"><span class="visually-hidden">Episode 2: </span><span property="name">Building a Tiny Theorem Prover in Python</span></a></h3>
+          <p class="episode-meta"><time datetime="2026-03-19" property="datePublished">March 19, 2026</time> · 7 min read</p>
+          
+          <div property="description">
+          <p>A tiny theorem prover is just a term language, a checker, and a small trusted kernel. We build one in plain Python to make the architecture explicit.</p>
+
+          </div>
+          
+        </div>
+      </li>
+    
+      <li class="episode-row" property="hasPart" typeof="Article">
+        <span class="episode-num" aria-hidden="true">3</span>
+        
+        <a href="https://federicocarrone.com/series/theorem-proving/programming-a-mini-lean-in-julias-type-system/">
+          <img src="&#x2F;images&#x2F;photos&#x2F;pascaline-1642.webp" class="episode-thumb"
+  srcset="https://federicocarrone.com/processed_images/pascaline-1642.8d0eb1f45869a856.webp 240w, https://federicocarrone.com/processed_images/pascaline-1642.6d779dd85a1499a8.webp 480w"
+  sizes="(max-width: 600px) 96px, 208px"
+  width="2042" height="1119"
+  alt="Programming a Mini-Lean in Julia&#x27;s Type System" loading="lazy" decoding="async" />
+        </a>
+        
+        <div class="episode-body">
+          <h3><a href="https://federicocarrone.com/series/theorem-proving/programming-a-mini-lean-in-julias-type-system/" property="url"><span class="visually-hidden">Episode 3: </span><span property="name">Programming a Mini-Lean in Julia’s Type System</span></a></h3>
+          <p class="episode-meta"><time datetime="2026-03-19T12:00:00" property="datePublished">March 19, 2026</time> · 18 min read</p>
+          
+          <div property="description">
+          <p>Guillermo Angeris builds a working theorem prover in 61 lines of Julia. A tiny trusted kernel, six axioms, and the compiler does the rest. Here is the construction.</p>
+
+          </div>
+          
+        </div>
+      </li>
+    
+      <li class="episode-row" property="hasPart" typeof="Article">
+        <span class="episode-num" aria-hidden="true">4</span>
+        
+        <a href="https://federicocarrone.com/series/theorem-proving/writing-your-first-proofs-in-lean/">
+          <img src="&#x2F;images&#x2F;photos&#x2F;leibniz-stepped-reckoner.webp" class="episode-thumb"
+  srcset="https://federicocarrone.com/processed_images/leibniz-stepped-reckoner.98c76c4dbe63dc5c.webp 240w, https://federicocarrone.com/processed_images/leibniz-stepped-reckoner.427201c4c5fe1b88.webp 480w"
+  sizes="(max-width: 600px) 96px, 208px"
+  width="2400" height="1492"
+  alt="Writing Your First Proofs in Lean" loading="lazy" decoding="async" />
+        </a>
+        
+        <div class="episode-body">
+          <h3><a href="https://federicocarrone.com/series/theorem-proving/writing-your-first-proofs-in-lean/" property="url"><span class="visually-hidden">Episode 4: </span><span property="name">Writing Your First Proofs in Lean</span></a></h3>
+          <p class="episode-meta"><time datetime="2026-03-20" property="datePublished">March 20, 2026</time> · 7 min read</p>
+          
+          <div property="description">
+          <p>The same three theorems from the Python prover, now in Lean 4.</p>
+
+          </div>
+          
+        </div>
+      </li>
+    
+    </ol>
+
+    
+
+      </div>
+    </div>
+
+    
+    
+    
+    <nav aria-label="Other series" class="other-series">
+      <div class="section-head"><h2>Other series</h2><a href="/series/">All series</a></div>
+      <ul class="tile-grid">
+        
+          
+          
+          <li property="itemListElement" typeof="CreativeWorkSeries">
+    <a class="tile" href="https://federicocarrone.com/series/concrete/" property="url">
+      <img src="&#x2F;images&#x2F;photos&#x2F;pantheon-oculus.webp"
+  srcset="https://federicocarrone.com/processed_images/pantheon-oculus.518db4567f58bf51.webp 480w, https://federicocarrone.com/processed_images/pantheon-oculus.92ada76714f70ec0.webp 800w, https://federicocarrone.com/processed_images/pantheon-oculus.76dfa39fa6f8fbcd.webp 1200w"
+  sizes="(max-width: 700px) 100vw, 25vw"
+  width="2400" height="1351"
+  alt="" style="object-position:center 40%" loading="lazy" decoding="async" />
+      <span class="tile-title" property="name">Concrete</span>
+      <span class="tile-subtitle">Systems programming with explicit guarantees</span>
+      <span class="tile-meta">8 episodes · in progress</span>
+    </a>
+  </li>
+
+          
+        
+          
+          
+        
+          
+          
+          <li property="itemListElement" typeof="CreativeWorkSeries">
+    <a class="tile" href="https://federicocarrone.com/series/one-path/" property="url">
+      <img src="&#x2F;images&#x2F;photos&#x2F;perseverance-tracks-2022.webp"
+  srcset="https://federicocarrone.com/processed_images/perseverance-tracks-2022.f786dd2542d5fe16.webp 480w, https://federicocarrone.com/processed_images/perseverance-tracks-2022.2ddd1c82eb118a5e.webp 800w, https://federicocarrone.com/processed_images/perseverance-tracks-2022.ac6246ba66ffab45.webp 1200w"
+  sizes="(max-width: 700px) 100vw, 25vw"
+  width="2400" height="900"
+  alt="" style="object-position:center 55%" loading="lazy" decoding="async" />
+      <span class="tile-title" property="name">One Path</span>
+      <span class="tile-subtitle">Ergodicity, compounding, and survival</span>
+      <span class="tile-meta">4 episodes · in progress</span>
+    </a>
+  </li>
+
+          
+        
+          
+          
+          <li property="itemListElement" typeof="CreativeWorkSeries">
+    <a class="tile" href="https://federicocarrone.com/series/ethereum/" property="url">
+      <img src="&#x2F;images&#x2F;photos&#x2F;apollo-11-launch.webp"
+  srcset="https://federicocarrone.com/processed_images/apollo-11-launch.ca880d3007dd83e8.webp 480w, https://federicocarrone.com/processed_images/apollo-11-launch.77f7e012e0ae5a46.webp 800w, https://federicocarrone.com/processed_images/apollo-11-launch.92d6a6a8609a7ac3.webp 1200w"
+  sizes="(max-width: 700px) 100vw, 25vw"
+  width="2400" height="3000"
+  alt="" style="object-position:center" loading="lazy" decoding="async" />
+      <span class="tile-title" property="name">Ethereum</span>
+      <span class="tile-subtitle">Institutions and ownership on the internet</span>
+      <span class="tile-meta">2 episodes · in progress</span>
+    </a>
+  </li>
+
+          
+        
+          
+          
+          <li property="itemListElement" typeof="CreativeWorkSeries">
+    <a class="tile" href="https://federicocarrone.com/series/leptokurtic/" property="url">
+      <img src="&#x2F;images&#x2F;photos&#x2F;galton-board-matemateca.webp"
+  srcset="https://federicocarrone.com/processed_images/galton-board-matemateca.30a3cc85916570c4.webp 480w, https://federicocarrone.com/processed_images/galton-board-matemateca.2b5f20453ed24f44.webp 800w, https://federicocarrone.com/processed_images/galton-board-matemateca.96f102121bd45c52.webp 1200w"
+  sizes="(max-width: 700px) 100vw, 25vw"
+  width="2400" height="1996"
+  alt="" style="object-position:center" loading="lazy" decoding="async" />
+      <span class="tile-title" property="name">Leptokurtic</span>
+      <span class="tile-subtitle">Fat tails, convexity, and financial risk</span>
+      <span class="tile-meta">4 episodes · in progress</span>
+    </a>
+  </li>
+
+          
+        
+          
+          
+          <li property="itemListElement" typeof="CreativeWorkSeries">
+    <a class="tile" href="https://federicocarrone.com/series/les-circuits-longs/" property="url">
+      <img src="&#x2F;images&#x2F;photos&#x2F;cologne-cathedral-crane-1858.webp"
+  srcset="https://federicocarrone.com/processed_images/cologne-cathedral-crane-1858.a74646f6eb86b6c7.webp 480w, https://federicocarrone.com/processed_images/cologne-cathedral-crane-1858.1baf0ec9a93f1414.webp 800w, https://federicocarrone.com/processed_images/cologne-cathedral-crane-1858.2040da9101c205a4.webp 1200w"
+  sizes="(max-width: 700px) 100vw, 25vw"
+  width="2400" height="1362"
+  alt="" style="object-position:center" loading="lazy" decoding="async" />
+      <span class="tile-title" property="name">Les Circuits Longs</span>
+      <span class="tile-subtitle">Culture, institutions, and time</span>
+      <span class="tile-meta">5 episodes · in progress</span>
+    </a>
+  </li>
+
+          
+        
+          
+          
+          <li property="itemListElement" typeof="CreativeWorkSeries">
+    <a class="tile" href="https://federicocarrone.com/series/edge-of-chaos/" property="url">
+      <img src="&#x2F;images&#x2F;photos&#x2F;kilauea-lava-fountain-1983.webp"
+  srcset="https://federicocarrone.com/processed_images/kilauea-lava-fountain-1983.374749c3d2434496.webp 480w, https://federicocarrone.com/processed_images/kilauea-lava-fountain-1983.511a0deb863cd56e.webp 800w, https://federicocarrone.com/processed_images/kilauea-lava-fountain-1983.60ad5bc2ae87fb0c.webp 1200w"
+  sizes="(max-width: 700px) 100vw, 25vw"
+  width="2400" height="1600"
+  alt="" style="object-position:center" loading="lazy" decoding="async" />
+      <span class="tile-title" property="name">The Edge of Chaos</span>
+      <span class="tile-subtitle">Feedback, market crashes, and the limits of prediction</span>
+      <span class="tile-meta">8 episodes · in progress</span>
+    </a>
+  </li>
+
+          
+        
+          
+          
+          <li property="itemListElement" typeof="CreativeWorkSeries">
+    <a class="tile" href="https://federicocarrone.com/series/fixed-point-ladder/" property="url">
+      <img src="&#x2F;images&#x2F;photos&#x2F;romanesco-broccoli.webp"
+  srcset="https://federicocarrone.com/processed_images/romanesco-broccoli.f3439a008e60b450.webp 480w, https://federicocarrone.com/processed_images/romanesco-broccoli.7205684ce4a8a538.webp 800w, https://federicocarrone.com/processed_images/romanesco-broccoli.fea1dab88e6858e5.webp 1200w"
+  sizes="(max-width: 700px) 100vw, 25vw"
+  width="2400" height="1920"
+  alt="" style="object-position:center" loading="lazy" decoding="async" />
+      <span class="tile-title" property="name">When Rules Repeat: The Fixed Point Ladder</span>
+      <span class="tile-subtitle">Repeated rules, from stability to chaos and self-reference</span>
+      <span class="tile-meta">7 episodes · complete</span>
+    </a>
+  </li>
+
+          
+        
+      </ul>
+    </nav>
+    
+  </section>
+
+</main>
+
+<footer class="full-width content-grid">
+  <div class="footer">
+    <div class="footer-brand">
+      <a class="site-brand" href="/">Federico Carrone</a>
+      <p>Buenos Aires. Writing on what compounds over time.</p>
+      <p class="footer-llm">Written with an LLM, mostly Claude. The ideas and the mistakes are mine. <a href="/about/#how-i-write">How that works</a>.</p>
+    </div>
+    <div>
+      <h2>Contact me</h2>
+
+      <ul>
+        <li><a href="mailto:mail@fcarrone.com" title="Email">mail@fcarrone.com</a></li>
+        <li><a href="https://x.com/federicocarrone" title="Say hi on X" rel="me">X</a></li>
+        <li><a href="https://github.com/unbalancedparentheses" title="Say hi on GitHub">GitHub</a></li>
+        <li><a href="https://www.linkedin.com/in/federicocarrone/" title="Connect on LinkedIn" rel="me">LinkedIn</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>Companies</h2>
+
+      <ul>
+        <li><a href="https://ergodicgroup.com">ergodicgroup.com</a></li>
+        <li><a href="https://lambdaclass.com/">lambdaclass.com</a></li>
+      </ul>
+    </div>
+
+    <div>
+      <h2>Browse</h2>
+
+      <ul>
+        <li><a href="/keywords/">Topics</a></li>
+        <li><a href="https://federicocarrone.com/rss.xml">RSS</a></li>
+        <li><a href="https://federicocarrone.com/atom.xml">Atom</a></li>
+      </ul>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

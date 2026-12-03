@@ -1,0 +1,422 @@
+<!doctype html>
+<html lang="es">
+<head><meta http-equiv="content-type" content="text/html; charset=utf-8" />
+
+  <meta
+  http-equiv="content-security-policy"
+  content="default-src 'self'; img-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self' https://cloud.umami.is; child-src 'self' https://www.youtube-nocookie.com; connect-src 'self' https://api-gateway.umami.dev; form-action 'self' https://buttondown.com"
+  >
+
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="color-scheme" content="dark light" />
+  <meta name="theme-color" content="#0a0a0b" />
+
+  <title>Colas e incertidumbre | Explorar | Federico Carrone</title>
+
+  <link rel="preload" href="/fonts/gloock-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/fonts/pagella-regular-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="https://federicocarrone.com/style/min/main.css?h=0b1fb4744e9375336f1a" />
+  
+  <link rel="stylesheet" href="https://federicocarrone.com/giallo.css" />
+
+  <link rel="icon" type="image/svg+xml" href="https://federicocarrone.com/favicon.svg" />
+  <link rel="icon" type="image/png" sizes="48x48" href="https://federicocarrone.com/favicon-48.png" />
+  <link rel="icon" type="image/x-icon" href="https://federicocarrone.com/favicon.ico" />
+  <link rel="apple-touch-icon" sizes="180x180" href="https://federicocarrone.com/apple-touch-icon.png" />
+  <link rel="alternate" type="application/rss+xml" title="RSS (español)" href="https://federicocarrone.com/es/rss.xml" />
+  <link rel="alternate" type="application/atom+xml" title="Atom (español)" href="https://federicocarrone.com/es/atom.xml" />
+  <link rel="alternate" type="text/plain" title="LLM Context" href="https://federicocarrone.com/llms.txt" />
+  <link rel="alternate" type="text/plain" title="LLM Full Context" href="https://federicocarrone.com/llms-full.txt" />
+  <link rel="alternate" type="text/markdown" title="Markdown" href="https://federicocarrone.com/es/explore/tails-and-uncertainty/index.md" />
+
+  <link rel="preconnect" href="https://cloud.umami.is" crossorigin />
+  <link rel="dns-prefetch" href="https://cloud.umami.is" />
+  <link rel="preconnect" href="https://api-gateway.umami.dev" crossorigin />
+  <link rel="dns-prefetch" href="https://api-gateway.umami.dev" />
+
+  <meta name="author" content="Federico Carrone" />
+  <meta name="robots" content="index, follow" />
+  <meta name="description" content="Simulaciones interactivas de colas pesadas y ergodicidad: leyes de potencia, promedios que no convergen, tiempo vs ensamble, el estimador de Hill, LPPLS." />
+  <meta property="og:title" content="Colas e incertidumbre" />
+  <meta property="og:description" content="Simulaciones interactivas de colas pesadas y ergodicidad: leyes de potencia, promedios que no convergen, tiempo vs ensamble, el estimador de Hill, LPPLS." />
+  <meta property="og:site_name" content="Federico Carrone" />
+  <meta property="og:locale" content="es_AR" />
+  <meta property="article:author" content="https://federicocarrone.com/es/about/" /><meta property="og:type" content="website" />
+  <meta property="og:url" content="https://federicocarrone.com/es/explore/tails-and-uncertainty/" />
+  <meta property="og:image" content="https://federicocarrone.com/images/twitter-card.png" />
+  <meta property="og:image:alt" content="Federico Carrone" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Colas e incertidumbre" />
+  <meta name="twitter:description" content="Simulaciones interactivas de colas pesadas y ergodicidad: leyes de potencia, promedios que no convergen, tiempo vs ensamble, el estimador de Hill, LPPLS." />
+  <meta name="twitter:image" content="https://federicocarrone.com/images/twitter-card.png" />
+  <meta name="twitter:site" content="@federicocarrone" />
+  <meta name="twitter:creator" content="@federicocarrone" />
+  <link rel="alternate" hreflang="en" href="https://federicocarrone.com/explore/tails-and-uncertainty/" />
+  <link rel="alternate" hreflang="x-default" href="https://federicocarrone.com/explore/tails-and-uncertainty/" />
+  <link rel="alternate" hreflang="es" href="https://federicocarrone.com/es/explore/tails-and-uncertainty/" />
+  <link rel="canonical" href="https://federicocarrone.com/es/explore/tails-and-uncertainty/" />
+
+  <script defer src="https://cloud.umami.is/script.js" data-website-id="062ee306-b2e8-479b-80fd-1afeefa0bb29"></script>
+  <script defer src="https://federicocarrone.com/js/code-copy.js?h=92f422011ed543a4a331"></script>
+  <script defer src="https://federicocarrone.com/js/reading-progress.js?h=8ec4e2a70c0de7366ab0"></script>
+  <script defer src="https://federicocarrone.com/js/ui.js?h=b32485c832f619c91c18"></script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "@id": "https://federicocarrone.com/#website",
+    "url": "https://federicocarrone.com/es/",
+    "name": "Federico Carrone",
+    "alternateName": "federicocarrone.com",
+    "publisher": {
+      "@type": "Person",
+      "@id": "https://federicocarrone.com/about/#person",
+      "name": "Federico Carrone",
+      "url": "https://federicocarrone.com/about/"
+    },
+    "inLanguage": "es",
+    "potentialAction": {
+      "@type": "SearchAction",
+      "target": {
+        "@type": "EntryPoint",
+        "urlTemplate": "https://federicocarrone.com/es/search/?q={search_term_string}"
+      },
+      "query-input": "required name=search_term_string"
+    }
+  }
+  </script>
+
+  
+  
+</head>
+<body class="content-grid has-hero">
+
+<a class="skip-link" href="#main">Ir al contenido</a>
+<div id="reading-progress" class="full-width" aria-hidden="true"></div><header class="site-header full-width">
+  <a class="site-brand" href="&#x2F;es/">Federico Carrone</a>
+  <nav id="menu" aria-label="Navegación principal">
+    <button id="menu-toggle" class="menu-toggle" aria-label="Abrir menú" aria-expanded="false">&#9776;</button>
+    <ul>
+      <li><a href="&#x2F;es/about/">Sobre mí</a></li>
+      <li><a href="&#x2F;es/articles/">Artículos</a></li>
+      <li><a href="&#x2F;es/series/">Series</a></li>
+      <li><a href="&#x2F;es/talks/">Charlas</a></li>
+      <li><a href="&#x2F;es/library/">Biblioteca</a></li>
+      <li><a href="&#x2F;es/explore/" aria-current="page">Explorar</a></li>
+      <li><a href="&#x2F;es/licenciatura-sistemas-complejos/">Licenciatura</a></li>
+      <li><a href="&#x2F;es/search/">Buscar</a></li>
+      <li class="lang-switch" aria-label="Idioma">
+        <a href="https://federicocarrone.com/explore/tails-and-uncertainty/" hreflang="en" lang="en" title="Read in English">EN</a><span class="lang-current" aria-current="true" title="Español">ES</span>
+      </li>
+    </ul>
+  </nav>
+</header>
+
+<main id="main" class="full-width content-grid" vocab="https://schema.org">
+
+<article class="article explore-article">
+  <header class="page-hero full-width no-image">
+    <div class="page-hero-body">
+      <a class="eyebrow" href="/es/explore/">Explorar</a>
+      <h1>Colas e incertidumbre</h1>
+      <p class="page-hero-dek">Qué se puede y qué no se puede saber a partir de los datos: reconocer colas de ley de potencia, cuándo promediar muestras deja de converger, promedios temporales contra promedios de ensamble y ergodicidad, el estimador de Hill del índice de cola, la desaceleración crítica y la forma de burbuja más rápida que exponencial de LPPLS.</p>
+    </div>
+  </header>
+
+  <div class="reading paper">
+    
+    
+    <aside class="reading-rail">
+      <nav class="toc" aria-label="Simulaciones en esta página">
+        <h2>En esta página</h2>
+        <ul>
+          
+          
+          <li><a href="#power-law">Reconocer una cola pesada</a></li>
+          
+          
+          <li><a href="#sampling">Cuando promediar deja de funcionar</a></li>
+          
+          
+          <li><a href="#ergodicity">Promedios temporales contra promedios de ensamble</a></li>
+          
+          
+          <li><a href="#volatility-drag">El arrastre de la volatilidad</a></li>
+          
+          
+          <li><a href="#kelly-growth">El criterio de Kelly</a></li>
+          
+          
+          <li><a href="#insurance">El seguro como trato donde ganan los dos</a></li>
+          
+          
+          <li><a href="#tail-estimator">Estimar el índice de cola</a></li>
+          
+          
+          <li><a href="#slowing">Desaceleración crítica</a></li>
+          
+          
+          <li><a href="#lppls">Una forma más rápida que exponencial</a></li>
+          
+        </ul>
+      </nav>
+    </aside>
+    
+
+    <div class="prose">
+      <p class="mt-notice">Traducción automática del original en inglés, todavía sin revisar. <a href="https://federicocarrone.com/explore/tails-and-uncertainty/" hreflang="en" lang="en">Leer el original</a>.</p>
+      <p>Nueve simulaciones sobre los límites de la inferencia. Las seis primeras muestran
+qué les hacen las colas pesadas y la composición a las herramientas de siempre:
+el promedio, la muestra, la esperanza, la tasa de crecimiento, el tamaño de una
+apuesta y el precio de un seguro. Las tres últimas son intentos de detectar algo antes de
+que pase, y cada una viene con una razón concreta por la que detectarlo es más
+difícil de lo que parece.</p>
+<p>Dos advertencias que valen especialmente para esta página. El estimador de colas
+genera sus propias muestras sintéticas y no acepta tus datos. La última demo
+dibuja una curva más rápida que exponencial a partir de parámetros que elegís
+vos y no se ajusta a precios de mercado. Ninguna de las dos es un detector, y la
+segunda es fácil de confundir con uno.</p>
+<h2 id="power-law">Reconocer una cola pesada</h2>
+<p><strong>¿Cómo te darías cuenta, mirándola, de que una distribución tiene cola pesada?</strong></p>
+<figure class="fixed-point-sim-fig">
+  <div class="fixed-point-sim" data-sim="power-law">
+    <noscript>Esta simulación interactiva necesita JavaScript.</noscript>
+  </div>
+  
+  <figcaption>En ejes log-log, una ley de potencia es una recta. Las distribuciones de cola liviana se curvan hacia abajo porque sus eventos grandes desaparecen mucho más rápido.</figcaption>
+  
+</figure>
+<script defer src="https://federicocarrone.com/js/fixed-point-sims.js?h=1f2b59e5e6552282dc04"></script>
+<p><em>Probá esto.</em> Pasá de una a otra y mirá el extremo derecho. Ser recta en ejes
+log-log es la firma; la curva hacia abajo es una cola liviana que se queda sin
+eventos grandes.</p>
+<p><em>Supuestos y límites.</em> Recta en log-log es una pista, no una prueba. Las
+lognormales se ven rectas en un rango, y la cola es justo donde tenés menos
+observaciones, así que al ojo se le pide que juzgue la parte más ruidosa.</p>
+<p><a href="/es/series/fixed-point-ladder/power-laws-extremistan-and-non-ergodicity/">Ensayo: Leyes de potencia, Extremistán y no ergodicidad</a> · <a rel="noopener external" target="_blank" href="https://federicocarrone.com/js/fixed-point-sims.js">Código</a></p>
+<h2 id="sampling">Cuando promediar deja de funcionar</h2>
+<p><strong>¿Cuántas observaciones hacen falta para que la media signifique algo?</strong></p>
+<figure class="fixed-point-sim-fig">
+  <div class="fixed-point-sim" data-sim="sampling">
+    <noscript>Esta simulación interactiva necesita JavaScript.</noscript>
+  </div>
+  
+  <figcaption>La media acumulada gaussiana se estabiliza. La media acumulada de Pareto la siguen reescribiendo los extremos nuevos.</figcaption>
+  
+</figure>
+<script defer src="https://federicocarrone.com/js/fixed-point-sims.js?h=1f2b59e5e6552282dc04"></script>
+<p><em>Probá esto.</em> Corré las dos el tiempo suficiente como para que la media
+gaussiana se vea plana. La media de Pareto va a seguir saltando, y cada salto es
+una sola observación nueva que reescribe toda la historia.</p>
+<p><em>Supuestos y límites.</em> Con un índice de cola menor que dos, la varianza es
+infinita y la media muestral no tiene un objetivo fijo al que converger. Eso es
+una propiedad del generador de acá; establecerlo para datos reales es el
+problema difícil del que trata la demo siguiente.</p>
+<p><a href="/es/series/fixed-point-ladder/power-laws-extremistan-and-non-ergodicity/">Ensayo: Leyes de potencia, Extremistán y no ergodicidad</a> · <a rel="noopener external" target="_blank" href="https://federicocarrone.com/js/fixed-point-sims.js">Código</a></p>
+<h2 id="ergodicity">Promedios temporales contra promedios de ensamble</h2>
+<p><strong>¿El resultado promedio es el resultado que tenés que esperar?</strong></p>
+<figure class="fixed-point-sim-fig">
+  <div class="fixed-point-sim" data-sim="ergodicity">
+    <noscript>Esta simulación interactiva necesita JavaScript.</noscript>
+  </div>
+  
+  <figcaption>La media del ensamble puede subir mientras la trayectoria mediana vivida se estanca. Los promedios temporales y los de ensamble son objetos distintos.</figcaption>
+  
+</figure>
+<script defer src="https://federicocarrone.com/js/fixed-point-sims.js?h=1f2b59e5e6552282dc04"></script>
+<p><em>Probá esto.</em> Mirá cómo se separan las dos líneas. La media del ensamble sube
+gracias a unas pocas trayectorias, mientras que el camino que vive de verdad un
+participante típico no va a ningún lado. Los dos números son correctos;
+responden preguntas distintas.</p>
+<p><em>Supuestos y límites.</em> Es un proceso multiplicativo específico, sin barrera de
+ruina. La brecha entre promedios temporales y de ensamble es una propiedad de la
+dinámica multiplicativa, no un hecho universal sobre los promedios.</p>
+<p><a href="/es/series/fixed-point-ladder/power-laws-extremistan-and-non-ergodicity/">Ensayo: Leyes de potencia, Extremistán y no ergodicidad</a> · <a rel="noopener external" target="_blank" href="https://federicocarrone.com/js/fixed-point-sims.js">Código</a></p>
+<h2 id="volatility-drag">El arrastre de la volatilidad</h2>
+<p><strong>¿Por qué una inversión que promedia 10% anual se compone a menos?</strong></p>
+<figure class="fixed-point-sim-fig">
+  <div class="fixed-point-sim" data-sim="volatility-drag">
+    <noscript>Esta simulación interactiva necesita JavaScript.</noscript>
+  </div>
+  
+  <figcaption>Cuatrocientos inversores con el mismo retorno promedio. Subí la volatilidad y mirá cómo el inversor mediano cae por debajo del promedio compuesto, cerca de lo que predice μ − σ²&#x2F;2.</figcaption>
+  
+</figure>
+<script defer src="https://federicocarrone.com/js/fixed-point-sims.js?h=1f2b59e5e6552282dc04"></script>
+<p><em>Probá esto.</em> Dejá el retorno promedio en 10% y mové la volatilidad de 0% a 40%. Con 0% todas las trayectorias son la línea roja. Con 20% el inversor mediano se compone cerca del 8%, con 40% cerca del 2%. El retorno promedio no cambió nunca.</p>
+<p><em>Supuestos y límites.</em> Los retornos anuales salen de una distribución normal con un piso de −95%, independientes cada año. Los retornos reales tienen colas pesadas y asimetría, que alejan el arrastre de σ²/2 en las dos direcciones; el ensayo contrasta la fórmula con cuarenta monedas reales.</p>
+<p><a href="/es/series/one-path/volatility-drag/">Ensayo: El arrastre de la volatilidad</a> · <a rel="noopener external" target="_blank" href="https://federicocarrone.com/js/fixed-point-sims.js">Código</a></p>
+<h2 id="kelly-growth">El criterio de Kelly</h2>
+<p><strong>¿Qué parte de tu riqueza conviene apostar cuando las probabilidades están a tu favor?</strong></p>
+<figure class="fixed-point-sim-fig">
+  <div class="fixed-point-sim" data-sim="kelly-growth">
+    <noscript>Esta simulación interactiva necesita JavaScript.</noscript>
+  </div>
+  
+  <figcaption>Crecimiento por ronda según la fracción apostada en la moneda de 1,5 y 0,6. La curva tiene su máximo en 25%, cruza el cero exactamente en 50% y es muy negativa en 100%.</figcaption>
+  
+</figure>
+<script defer src="https://federicocarrone.com/js/fixed-point-sims.js?h=1f2b59e5e6552282dc04"></script>
+<p><em>Probá esto.</em> Empezá en 25% y contá los jugadores que quedan arriba después de cien rondas. Pasá a 50%: la tasa de crecimiento es exactamente cero, y las trayectorias se abren mucho sin nada que mostrar. Con 100%, casi todos los jugadores terminan muy por debajo de donde empezaron, en una apuesta con valor esperado positivo.</p>
+<p><em>Supuestos y límites.</em> Una sola moneda conocida, tiradas justas, rondas independientes y ningún otro ingreso. Kelly es óptimo solo si conocés las probabilidades; con una ventaja estimada, apostar una fracción de Kelly es más seguro que apostar más.</p>
+<p><a href="/es/series/one-path/kelly-criterion/">Ensayo: El criterio de Kelly</a> · <a rel="noopener external" target="_blank" href="https://federicocarrone.com/js/fixed-point-sims.js">Código</a></p>
+<h2 id="insurance">El seguro como trato donde ganan los dos</h2>
+<p><strong>¿Un contrato que una de las partes pierde en promedio puede hacer más ricas a las dos?</strong></p>
+<figure class="fixed-point-sim-fig">
+  <div class="fixed-point-sim" data-sim="insurance">
+    <noscript>Esta simulación interactiva necesita JavaScript.</noscript>
+  </div>
+  
+  <figcaption>Cambio en la tasa de crecimiento del armador y de la aseguradora según la prima. La franja verde es el conjunto de primas que hacen crecer más rápido a los dos. Se ensancha cuando la aseguradora es más rica y se cierra cuando tiene menos de unas tres cuartas partes de lo que tiene el armador.</figcaption>
+  
+</figure>
+<script defer src="https://federicocarrone.com/js/fixed-point-sims.js?h=1f2b59e5e6552282dc04"></script>
+<p><em>Probá esto.</em> Empezá con la aseguradora en 10. Todas las primas de la franja verde están por encima de la pérdida esperada de 0,5, así que la aseguradora gana en promedio, y el armador igual crece más rápido. Subí la riqueza de la aseguradora y la franja se corre hacia 0,5. Bajala por debajo de alrededor de 1,5 y la franja desaparece.</p>
+<p><em>Supuestos y límites.</em> Un armador con riqueza 2 que enfrenta una pérdida de 1 con probabilidad un medio, una aseguradora, una póliza, un período. Las aseguradoras reales juntan muchas pólizas independientes, lo que solo ensancha la franja.</p>
+<p><a href="/es/series/one-path/insurance/">Ensayo: Por qué el seguro hace más ricas a las dos partes</a> · <a rel="noopener external" target="_blank" href="https://federicocarrone.com/js/fixed-point-sims.js">Código</a></p>
+<h2 id="tail-estimator">Estimar el índice de cola</h2>
+<p><strong>¿Con cuánta precisión podés determinar qué tan pesada es una cola?</strong></p>
+<figure class="tail-estimator-fig">
+  <div class="tail-estimator-sim">
+    <noscript>Esta simulación interactiva necesita JavaScript.</noscript>
+  </div>
+  <figcaption>Mové el umbral y mirá cómo salta la estimación de Hill del índice de cola. Cuanto más te metés en la cola, menos observaciones quedan; la estimación se vuelve más relevante y menos estable al mismo tiempo.</figcaption>
+</figure>
+<script defer src="https://federicocarrone.com/js/tail-estimator.js?h=a258f19ff1d054bf1046"></script>
+<style>
+.tail-estimator-fig { margin: 2rem 0 3rem; text-align: center; }
+.tail-estimator-fig :not(figcaption) { max-height: none; }
+.tail-estimator-sim { display: flex; flex-direction: column; gap: .75rem; max-width: 560px; width: 100%; margin: 0 auto; }
+.tail-estimator-canvas { width: 100%; height: auto; border-radius: 6px; border: 1px solid rgba(128,128,128,.35); background: #fff; }
+.tail-estimator-readout { font-size: .85rem; line-height: 1.35; opacity: .86; font-variant-numeric: tabular-nums; }
+.tail-estimator-controls { display: flex; flex-direction: column; gap: .65rem; font-size: .85rem; }
+.tail-estimator-row { display: flex; flex-direction: column; gap: .15rem; text-align: left; }
+.tail-estimator-row input[type=range] { width: 100%; }
+.tail-estimator-label { opacity: .85; font-variant-numeric: tabular-nums; }
+.tail-estimator-bar { display: flex; justify-content: center; }
+.tail-estimator-bar button { font: inherit; padding: .25rem .75rem; border: 1px solid rgba(112,101,89,.45); border-radius: 5px; background: rgba(247,243,236,.9); color: inherit; cursor: pointer; }
+.tail-estimator-fig figcaption { font-size: .85rem; opacity: .8; margin-top: 1rem; max-width: 620px; margin-left: auto; margin-right: auto; }
+</style>
+
+<p><em>Probá esto.</em> Mové el umbral por todo su rango y mirá cómo la estimación se mueve
+con él. No hay ningún umbral a partir del cual la respuesta deje de depender del
+umbral: ese es el hallazgo, no una falla de la demo.</p>
+<p><em>Supuestos y límites.</em> <strong>Esto genera 500 muestras sintéticas de Pareto con un
+índice de cola conocido; no lee datos que vos le des.</strong> El estimador de Hill
+supone que la cola es exactamente Pareto por encima del corte, y negocia sesgo
+contra varianza: un umbral bajo contamina la estimación con el cuerpo de la
+distribución, uno alto deja muy pocos puntos. Acá la respuesta verdadera se
+conoce, que es el único lujo que los datos reales nunca te dan.</p>
+<p><a href="/es/series/edge-of-chaos/the-limits-of-knowing/">Ensayo: Los límites del conocimiento</a> · <a rel="noopener external" target="_blank" href="https://federicocarrone.com/js/tail-estimator.js">Código</a></p>
+<h2 id="slowing">Desaceleración crítica</h2>
+<p><strong>¿Un sistema te avisa antes de volcarse?</strong></p>
+<figure class="slowing-fig">
+  <div class="slowing-sim">
+    <noscript>Esta simulación interactiva necesita JavaScript.</noscript>
+  </div>
+  <figcaption>Aplaná el valle y los mismos golpes aleatorios producen una recuperación más lenta, un deambular más amplio y más autocorrelación. Eso es la desaceleración crítica (critical slowing down).</figcaption>
+</figure>
+<script defer src="https://federicocarrone.com/js/slowing.js?h=e6627aa994b7cef41879"></script>
+<style>
+.slowing-fig { margin: 2rem 0 3rem; text-align: center; }
+.slowing-fig :not(figcaption) { max-height: none; }
+.slowing-sim { display: flex; flex-direction: column; gap: .75rem; max-width: 560px; width: 100%; margin: 0 auto; }
+.slowing-canvas { width: 100%; height: auto; border-radius: 6px; border: 1px solid rgba(128,128,128,.35); background: #fff; }
+.slowing-controls { display: flex; flex-direction: column; gap: .65rem; font-size: .85rem; width: 100%; }
+.slowing-row { display: flex; flex-direction: column; gap: .15rem; text-align: left; }
+.slowing-row input[type=range] { width: 100%; }
+.slowing-label, .slowing-readout { opacity: .85; font-variant-numeric: tabular-nums; }
+.slowing-fig figcaption { font-size: .85rem; opacity: .8; margin-top: 1rem; max-width: 620px; margin-left: auto; margin-right: auto; }
+</style>
+
+<p><em>Probá esto.</em> Aplaná el valle por etapas. Las perturbaciones no cambian en ningún
+momento; lo que cambia es cuánto tarda la recuperación, cuánto deambula el
+estado y cuánto se parece cada momento al anterior.</p>
+<p><em>Supuestos y límites.</em> La desaceleración crítica es una firma real de que se
+acerca una bifurcación, y en la práctica es un detector débil. También aparece
+sin que después venga ninguna transición, necesita registros largos y limpios
+para medirse, y un sistema puede volcarse por un shock tan grande que no le
+importa qué tan estable era el valle.</p>
+<p><a href="/es/series/edge-of-chaos/why-the-calm-is-dangerous/">Ensayo: Por qué la calma es peligrosa</a> · <a rel="noopener external" target="_blank" href="https://federicocarrone.com/js/slowing.js">Código</a></p>
+<h2 id="lppls">Una forma más rápida que exponencial</h2>
+<p><strong>¿Cómo se ve una burbuja, y alcanza la forma para actuar?</strong></p>
+<figure class="lppls-fig">
+  <div class="lppls-sim">
+    <noscript>Esta simulación interactiva necesita JavaScript.</noscript>
+  </div>
+  <figcaption>Mové los controles de crecimiento, feedback, oscilación y tiempo crítico. La trayectoria se curva para arriba más rápido que un crecimiento exponencial, mientras las oscilaciones se comprimen a medida que se acerca el tiempo crítico.</figcaption>
+</figure>
+<script defer src="https://federicocarrone.com/js/lppls.js?h=d1159fe691d17ac5484b"></script>
+<style>
+.lppls-fig { margin: 2rem 0 3rem; text-align: center; }
+.lppls-fig :not(figcaption) { max-height: none; }
+.lppls-sim { display: flex; flex-direction: column; gap: .75rem; max-width: 560px; width: 100%; margin: 0 auto; }
+.lppls-canvas { width: 100%; height: auto; border-radius: 6px; border: 1px solid rgba(128,128,128,.35); background: #fff; }
+.lppls-readout { font-size: .85rem; line-height: 1.35; opacity: .86; font-variant-numeric: tabular-nums; }
+.lppls-controls { display: flex; flex-direction: column; gap: .65rem; font-size: .85rem; }
+.lppls-row { display: flex; flex-direction: column; gap: .15rem; text-align: left; }
+.lppls-row input[type=range] { width: 100%; }
+.lppls-label { opacity: .85; font-variant-numeric: tabular-nums; }
+.lppls-fig figcaption { font-size: .85rem; opacity: .8; margin-top: 1rem; max-width: 620px; margin-left: auto; margin-right: auto; }
+</style>
+
+<p><em>Probá esto.</em> Subí el exponente de retroalimentación hasta que el crecimiento le
+gane al exponencial, y mirá cómo las oscilaciones se comprimen hacia el tiempo
+crítico. Ahora mové el tiempo crítico: la curva se acomoda a casi cualquier
+valor que elijas, y esa es la debilidad de todo el enfoque.</p>
+<p><em>Supuestos y límites.</em> <strong>Esto dibuja una curva a partir de parámetros que elegís
+vos. No se ajusta a datos de mercado.</strong> En palabras del archivo de código: el
+marcador del tiempo crítico es un parámetro frágil del modelo, no la afirmación
+de que los crashes reales se puedan predecir con la curva. Ajustados sobre
+precios reales, los tiempos críticos de LPPLS son famosos por su inestabilidad
+entre ventanas: cada reajuste mueve la fecha predicha, y una predicción que se
+mueve no es una predicción.</p>
+<p><a href="/es/series/edge-of-chaos/faster-than-exponential-can-you-see-a-crash-coming/">Ensayo: Más rápido que exponencial</a> · <a rel="noopener external" target="_blank" href="https://federicocarrone.com/js/lppls.js">Código</a></p>
+
+    </div>
+  </div>
+</article>
+
+</main>
+
+<footer class="full-width content-grid">
+  <div class="footer">
+    <div class="footer-brand">
+      <a class="site-brand" href="&#x2F;es/">Federico Carrone</a>
+      <p>Buenos Aires. Escribo sobre lo que se compone con el tiempo.</p>
+      <p class="footer-llm">Escrito con un LLM, sobre todo Claude. Las ideas y los errores son míos. <a href="/es/about/#how-i-write">Cómo funciona</a>.</p>
+    </div>
+    <div>
+      <h2>Contacto</h2>
+
+      <ul>
+        <li><a href="mailto:mail@fcarrone.com" title="Email">mail@fcarrone.com</a></li>
+        <li><a href="https://x.com/federicocarrone" title="Saludame en X" rel="me">X</a></li>
+        <li><a href="https://github.com/unbalancedparentheses" title="Saludame en GitHub">GitHub</a></li>
+        <li><a href="https://www.linkedin.com/in/federicocarrone/" title="Conectemos en LinkedIn" rel="me">LinkedIn</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>Empresas</h2>
+
+      <ul>
+        <li><a href="https://ergodicgroup.com">ergodicgroup.com</a></li>
+        <li><a href="https://lambdaclass.com/">lambdaclass.com</a></li>
+      </ul>
+    </div>
+
+    <div>
+      <h2>Explorar</h2>
+
+      <ul>
+        <li><a href="&#x2F;es/keywords/">Temas</a></li>
+        <li><a href="https://federicocarrone.com/es/rss.xml">RSS</a></li>
+        <li><a href="https://federicocarrone.com/es/atom.xml">Atom</a></li>
+      </ul>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

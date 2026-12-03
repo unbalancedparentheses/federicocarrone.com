@@ -1,0 +1,550 @@
+<!doctype html>
+<html lang="en">
+<head><meta http-equiv="content-type" content="text/html; charset=utf-8" />
+
+  <meta
+  http-equiv="content-security-policy"
+  content="default-src 'self'; img-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self' https://cloud.umami.is; child-src 'self' https://www.youtube-nocookie.com; connect-src 'self' https://api-gateway.umami.dev; form-action 'self' https://buttondown.com"
+  >
+
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="color-scheme" content="dark light" />
+  <meta name="theme-color" content="#0a0a0b" />
+
+  <title>Sandpiles and Crashes: How Systems Tune Themselves to the Brink</title>
+
+  <link rel="preload" href="/fonts/gloock-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/fonts/pagella-regular-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="https://federicocarrone.com/style/min/main.css?h=0b1fb4744e9375336f1a" />
+  
+  <link rel="stylesheet" href="https://federicocarrone.com/giallo.css" />
+
+  <link rel="icon" type="image/svg+xml" href="https://federicocarrone.com/favicon.svg" />
+  <link rel="icon" type="image/png" sizes="48x48" href="https://federicocarrone.com/favicon-48.png" />
+  <link rel="icon" type="image/x-icon" href="https://federicocarrone.com/favicon.ico" />
+  <link rel="apple-touch-icon" sizes="180x180" href="https://federicocarrone.com/apple-touch-icon.png" />
+  <link rel="alternate" type="application/rss+xml" title="RSS Feed" href="https://federicocarrone.com/rss.xml" />
+  <link rel="alternate" type="application/atom+xml" title="Atom Feed" href="https://federicocarrone.com/atom.xml" />
+  <link rel="alternate" type="text/plain" title="LLM Context" href="https://federicocarrone.com/llms.txt" />
+  <link rel="alternate" type="text/plain" title="LLM Full Context" href="https://federicocarrone.com/llms-full.txt" />
+  <link rel="alternate" type="text/markdown" title="Markdown" href="https://federicocarrone.com/series/edge-of-chaos/sandpiles-and-crashes-how-systems-tune-themselves-to-the-brink/index.md" />
+
+  <link rel="preconnect" href="https://cloud.umami.is" crossorigin />
+  <link rel="dns-prefetch" href="https://cloud.umami.is" />
+  <link rel="preconnect" href="https://api-gateway.umami.dev" crossorigin />
+  <link rel="dns-prefetch" href="https://api-gateway.umami.dev" />
+
+  <meta name="author" content="Federico Carrone" />
+  <meta name="robots" content="index, follow" />
+  <meta name="description" content="Self-organized criticality explained with a sandpile: some systems walk to the brink on their own, and that is where their crashes come from." />
+  <meta property="og:title" content="Sandpiles and Crashes: How Systems Tune Themselves to the Brink, from the series The Edge of Chaos" />
+  <meta property="og:description" content="Self-organized criticality explained with a sandpile: some systems walk to the brink on their own, and that is where their crashes come from." />
+  <meta property="og:site_name" content="Federico Carrone" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="article:published_time" content="2025-05-31T00:00:00Z" />
+  <meta property="article:author" content="https://federicocarrone.com/about/" />
+  <meta property="article:tag" content="self-organized criticality" />
+  <meta property="article:tag" content="sandpile model" />
+  <meta property="article:tag" content="Per Bak" />
+  <meta property="article:tag" content="power laws" />
+  <meta property="article:tag" content="avalanches" />
+  <meta property="article:tag" content="Bouchaud" />
+  <meta property="article:tag" content="efficiency" />
+  <meta property="article:tag" content="fat tails" />
+  <meta property="article:tag" content="crashes" /><meta property="og:type" content="article" />
+  <meta property="og:url" content="https://federicocarrone.com/series/edge-of-chaos/sandpiles-and-crashes-how-systems-tune-themselves-to-the-brink/" />
+  <meta property="og:image" content="https://federicocarrone.com/processed_images/sand-dune-avalanche-slope.b960ba8b262ea977.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="A steep wall of sand streaked from top to bottom with long avalanche grooves of many widths, one deep chute cutting through the middle, a strip of blue sky above" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Sandpiles and Crashes: How Systems Tune Themselves to the Brink" />
+  <meta name="twitter:description" content="Self-organized criticality explained with a sandpile: some systems walk to the brink on their own, and that is where their crashes come from." />
+  <meta name="twitter:image" content="https://federicocarrone.com/processed_images/sand-dune-avalanche-slope.b960ba8b262ea977.jpg" />
+  <meta name="twitter:site" content="@federicocarrone" />
+  <meta name="twitter:creator" content="@federicocarrone" />
+  <link rel="alternate" hreflang="en" href="https://federicocarrone.com/series/edge-of-chaos/sandpiles-and-crashes-how-systems-tune-themselves-to-the-brink/" />
+  <link rel="alternate" hreflang="x-default" href="https://federicocarrone.com/series/edge-of-chaos/sandpiles-and-crashes-how-systems-tune-themselves-to-the-brink/" />
+  <link rel="alternate" hreflang="es" href="https://federicocarrone.com/es/series/edge-of-chaos/sandpiles-and-crashes-how-systems-tune-themselves-to-the-brink/" />
+  <link rel="canonical" href="https://federicocarrone.com/series/edge-of-chaos/sandpiles-and-crashes-how-systems-tune-themselves-to-the-brink/" />
+
+  <script defer src="https://cloud.umami.is/script.js" data-website-id="062ee306-b2e8-479b-80fd-1afeefa0bb29"></script>
+  <script defer src="https://federicocarrone.com/js/code-copy.js?h=92f422011ed543a4a331"></script>
+  <script defer src="https://federicocarrone.com/js/reading-progress.js?h=8ec4e2a70c0de7366ab0"></script>
+  <script defer src="https://federicocarrone.com/js/ui.js?h=b32485c832f619c91c18"></script>
+  <link rel="stylesheet" href="https://federicocarrone.com/vendor/katex/katex.min.css" />
+  <script defer src="https://federicocarrone.com/vendor/katex/katex.min.js"></script>
+  <script defer src="https://federicocarrone.com/vendor/katex/auto-render.min.js"></script>
+  <script defer src="https://federicocarrone.com/js/katex-init.js?h=44c2f3024d1731718ea5"></script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "@id": "https://federicocarrone.com/#website",
+    "url": "https://federicocarrone.com/",
+    "name": "Federico Carrone",
+    "alternateName": "federicocarrone.com",
+    "publisher": {
+      "@type": "Person",
+      "@id": "https://federicocarrone.com/about/#person",
+      "name": "Federico Carrone",
+      "url": "https://federicocarrone.com/about/"
+    },
+    "inLanguage": "en",
+    "potentialAction": {
+      "@type": "SearchAction",
+      "target": {
+        "@type": "EntryPoint",
+        "urlTemplate": "https://federicocarrone.com/search/?q={search_term_string}"
+      },
+      "query-input": "required name=search_term_string"
+    }
+  }
+  </script>
+
+  
+  
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": "Sandpiles and Crashes: How Systems Tune Themselves to the Brink",
+    "author": [{
+      "@type": "Person",
+      "@id": "https://federicocarrone.com/about/#person",
+      "name": "Federico Carrone",
+      "url": "https://federicocarrone.com/about/",
+      "sameAs": [
+        "https://x.com/federicocarrone",
+        "https://github.com/unbalancedparentheses",
+        "https://www.linkedin.com/in/federicocarrone/",
+        "https://ergodicgroup.com/team/"
+      ]
+    }],
+    "publisher": {
+      "@type": "Person",
+      "@id": "https://federicocarrone.com/about/#person",
+      "name": "Federico Carrone",
+      "url": "https://federicocarrone.com"
+    },
+    "url": "https://federicocarrone.com/series/edge-of-chaos/sandpiles-and-crashes-how-systems-tune-themselves-to-the-brink/",
+    "isPartOf": [
+      {
+        "@id": "https://federicocarrone.com/#website"
+      },
+      {
+        "@type": "CreativeWorkSeries",
+        "name": "The Edge of Chaos",
+        "url": "https://federicocarrone.com/series/edge-of-chaos/"
+      }
+    ],
+    "inLanguage": "en",
+    "datePublished": "2025-05-31",
+    "image": "https://federicocarrone.com/processed_images/sand-dune-avalanche-slope.b960ba8b262ea977.jpg",
+    "description": "The last essay left a loose end. Markets can sit near a critical edge where small shocks cascade, but critical points are usually finely tuned, so who keeps a market balanced there? The answer, found in a pile of sand, is that nobody does. Some systems walk to the brink on their own, and that is where their crashes come from.",
+    "keywords": "self-organized criticality, sandpile model, Per Bak, power laws, avalanches, Bouchaud, efficiency, fat tails, crashes",
+    "wordCount": 2713,
+    "timeRequired": "PT14M",
+    "mainEntityOfPage": {
+      "@type": "WebPage",
+      "@id": "https://federicocarrone.com/series/edge-of-chaos/sandpiles-and-crashes-how-systems-tune-themselves-to-the-brink/"
+    }
+  }
+  </script>
+  
+</head>
+<body class="content-grid has-hero">
+
+<a class="skip-link" href="#main">Skip to content</a>
+<div id="reading-progress" class="full-width" aria-hidden="true"></div><header class="site-header full-width">
+  <a class="site-brand" href="/">Federico Carrone</a>
+  <nav id="menu" aria-label="Main navigation">
+    <button id="menu-toggle" class="menu-toggle" aria-label="Toggle menu" aria-expanded="false">&#9776;</button>
+    <ul>
+      <li><a href="/about/">About</a></li>
+      <li><a href="/articles/">Articles</a></li>
+      <li><a href="/series/" aria-current="page">Series</a></li>
+      <li><a href="/talks/">Talks</a></li>
+      <li><a href="/library/">Library</a></li>
+      <li><a href="/explore/">Explore</a></li>
+      <li><a href="/licenciatura-sistemas-complejos/">Complex Systems</a></li>
+      <li><a href="/search/">Search</a></li>
+      <li class="lang-switch" aria-label="Language">
+        <span class="lang-current" aria-current="true" title="English">EN</span><a href="https://federicocarrone.com/es/series/edge-of-chaos/sandpiles-and-crashes-how-systems-tune-themselves-to-the-brink/" hreflang="es" lang="es" title="Leer en español">ES</a>
+      </li>
+    </ul>
+  </nav>
+</header>
+
+<main id="main" class="full-width content-grid" vocab="https://schema.org">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Home",
+        "item": "https://federicocarrone.com/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Series",
+        "item": "https://federicocarrone.com/series/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "The Edge of Chaos",
+        "item": "https://federicocarrone.com/series/edge-of-chaos/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 4,
+        "name": "Sandpiles and Crashes: How Systems Tune Themselves to the Brink"
+      }
+    ]
+  }
+  </script>
+
+  <article class="series-episode" typeof="Article">
+    <span property="isPartOf" typeof="CreativeWorkSeries" hidden><span property="name">The Edge of Chaos</span><link property="url" href="https://federicocarrone.com/series/edge-of-chaos/" /></span>
+    <header class="page-hero full-width">
+    <img src="&#x2F;images&#x2F;photos&#x2F;sand-dune-avalanche-slope.webp"
+  srcset="https://federicocarrone.com/processed_images/sand-dune-avalanche-slope.011f69af03bae801.webp 640w, https://federicocarrone.com/processed_images/sand-dune-avalanche-slope.36488672ae1a31ee.webp 1024w, https://federicocarrone.com/processed_images/sand-dune-avalanche-slope.b04d56a592e813e3.webp 1600w, https://federicocarrone.com/processed_images/sand-dune-avalanche-slope.f3a4b5fd17d4a39d.webp 2400w"
+  sizes="100vw"
+  width="2400" height="1800"
+  alt="A steep wall of sand streaked from top to bottom with long avalanche grooves of many widths, one deep chute cutting through the middle, a strip of blue sky above" fetchpriority="high" />
+    <div class="page-hero-body">
+      <a class="eyebrow" href="/series/edge-of-chaos/">Series · The Edge of Chaos — Feedback, market crashes, and the limits of prediction</a>
+      <h1 property="name">Sandpiles and Crashes: How Systems Tune Themselves to the Brink</h1>
+      <p class="page-hero-dek">The last essay left a loose end. Markets can sit near a critical edge where small shocks cascade, but critical points are usually finely tuned, so who keeps a market balanced there? The answer, found in a pile of sand, is that nobody does. Some systems walk to the brink on their own, and that is where their crashes come from.</p>
+      <div class="page-hero-meta">
+        <time datetime="2025-05-31" property="datePublished">May 31, 2025</time>
+        <span property="timeRequired" content="PT14M">14 min read</span>
+        <span property="keywords" content="self-organized criticality, sandpile model, Per Bak, power laws, avalanches, Bouchaud, efficiency, fat tails, crashes"><a href="/keywords/self-organized-criticality/">self-organized criticality</a> · <a href="/keywords/sandpile-model/">sandpile model</a> · <a href="/keywords/per-bak/">Per Bak</a> · <a href="/keywords/power-laws/">power laws</a> · <a href="/keywords/avalanches/">avalanches</a> · <a href="/keywords/bouchaud/">Bouchaud</a> · <a href="/keywords/efficiency/">efficiency</a> · <a href="/keywords/fat-tails/">fat tails</a> · <a href="/keywords/crashes/">crashes</a></span>
+      </div>
+    </div>
+  </header>
+  <p class="hero-caption full-width">
+    <span class="eyebrow">On the image</span>
+    <span class="hero-caption-note">Wind keeps adding grains until the slip face sits at its angle of repose, and then it sheds sand in slides of every size, from a trickle to the deep central chute. Nobody tunes the slope to that edge; the pile walks there by itself, which is Bak’s sandpile in the wild.</span>
+    <span>Avalanche chutes on the slip face of a dune, Great Sand Dunes National Park, Colorado, 2018. Photo: Patrick Myers, National Park Service (public domain), via Wikimedia Commons.</span>
+  </p>
+
+
+    <div class="reading paper">
+      <aside class="reading-rail">
+        
+  
+  <nav class="toc" aria-label="Table of contents">
+    <h2>Table of contents</h2>
+    <ul>
+      <li>
+        <a href="https://federicocarrone.com/series/edge-of-chaos/sandpiles-and-crashes-how-systems-tune-themselves-to-the-brink/#i-a-pile-of-sand">I. A pile of sand</a>
+      </li>
+      <li>
+        <a href="https://federicocarrone.com/series/edge-of-chaos/sandpiles-and-crashes-how-systems-tune-themselves-to-the-brink/#ii-avalanches-of-every-size">II. Avalanches of every size</a>
+      </li>
+      <li>
+        <a href="https://federicocarrone.com/series/edge-of-chaos/sandpiles-and-crashes-how-systems-tune-themselves-to-the-brink/#iii-the-calm-is-the-setup">III. The calm is the setup</a>
+      </li>
+      <li>
+        <a href="https://federicocarrone.com/series/edge-of-chaos/sandpiles-and-crashes-how-systems-tune-themselves-to-the-brink/#iv-what-self-organized-means">IV. What “self-organized” means</a>
+      </li>
+      <li>
+        <a href="https://federicocarrone.com/series/edge-of-chaos/sandpiles-and-crashes-how-systems-tune-themselves-to-the-brink/#v-the-same-fingerprint-everywhere">V. The same fingerprint everywhere</a>
+      </li>
+      <li>
+        <a href="https://federicocarrone.com/series/edge-of-chaos/sandpiles-and-crashes-how-systems-tune-themselves-to-the-brink/#vi-markets-as-sandpiles">VI. Markets as sandpiles</a>
+      </li>
+      <li>
+        <a href="https://federicocarrone.com/series/edge-of-chaos/sandpiles-and-crashes-how-systems-tune-themselves-to-the-brink/#vii-efficiency-is-the-road-to-the-edge">VII. Efficiency is the road to the edge</a>
+      </li>
+      <li>
+        <a href="https://federicocarrone.com/series/edge-of-chaos/sandpiles-and-crashes-how-systems-tune-themselves-to-the-brink/#viii-what-you-can-and-cannot-do-with-this">VIII. What you can and cannot do with this</a>
+      </li>
+      <li>
+        <a href="https://federicocarrone.com/series/edge-of-chaos/sandpiles-and-crashes-how-systems-tune-themselves-to-the-brink/#further-reading">Further reading</a>
+      </li>
+    </ul>
+  </nav>
+  
+
+      </aside>
+
+      <div class="prose">
+        
+
+        <p>The last essay ended with a puzzle it did not solve. Markets, it argued, sit near a critical point, the knife-edge where a tiny shock can cascade into a huge move. But phase transitions are fussy. Water turns to ice at one exact temperature. A magnet loses its magnetism at one exact spot on the dial. To sit near that kind of edge, something usually has to hold the dial there with great care.</p>
+<p>So who holds the market’s dial? Who tunes millions of independent traders to balance near the edge?</p>
+<p>The answer, worked out in 1987 by three physicists, is that nobody does. Some systems walk to the edge on their own and stay there. Per Bak, Chao Tang, and Kurt Wiesenfeld called it self-organized criticality, and the toy they used to show it was a pile of sand.</p>
+<span id="continue-reading"></span><h2 id="i-a-pile-of-sand"><a class="zola-anchor" href="#i-a-pile-of-sand" aria-label="Anchor link for: i-a-pile-of-sand">#</a>I. A pile of sand</h2>
+<p>Drop sand onto a table, one grain at a time. At first the grains sit where they land. The pile grows, the sides get steeper, and now and then a grain you add rolls a little and knocks another loose. Keep going and the slope reaches a steepness it cannot exceed. Add one more grain there and you might get nothing, or a small slip, or a slide that takes a whole face of the pile down at once. From then on the pile holds that slope. Add sand and it sheds sand, in fits and starts, forever.</p>
+<p>That is the whole idea, and it boils down to a rule simple enough to run on a grid. Give every cell a count of grains. Drop a grain on a random cell. If a cell ever holds four or more, it topples: it gives one grain to each of its four neighbors and keeps the rest. Grains that fall off the edge of the grid are gone. A neighbor that just received a grain might now hold four itself, so it topples too, and the spill can run on and on. Count how many topplings a single added grain sets off. That count is the avalanche.</p>
+<p><img width="3187" height="1599" src="/images/charts/soc-1-sandpile.png" alt="Two square grids. Left, a speckled map of grain counts from zero to three across the whole pile. Right, mostly empty except for one connected blob of cells, the ones that toppled during a single avalanche." /></p>
+<p><em>Left, the pile after it has settled into its self-organized state, with cells spread below the toppling threshold. Right, the footprint of one avalanche: every cell that toppled after a single grain landed.</em></p>
+<p>Start the grid empty and drip grains. Early on, little happens. The pile fills up, cells get fuller, the first avalanches appear. Before long it settles into the state on the left, loaded across the grid and close to the edge of toppling. It got there by itself. No one set the slope. The pile found it and stays there.</p>
+<p>Run it yourself. The red cells are the last avalanche. Most drops barely move anything, but every so often one grain runs through a large part of the pile. The histogram on the right builds the fingerprint as the pile runs.</p>
+<figure class="sandpile-fig">
+  <div class="sandpile-sim" data-n="96" data-display="384">
+    <noscript>This interactive simulation needs JavaScript enabled.</noscript>
+  </div>
+  <figcaption>Drop grains one at a time. The pile loads itself to the edge, then releases through avalanches of many sizes. Bright cells are the last avalanche; the plot records avalanche sizes on log-log axes.</figcaption>
+</figure>
+<script defer src="https://federicocarrone.com/js/sandpile.js?h=27380e9d2f345f0d5abf"></script>
+<style>
+.sandpile-fig { margin: 2rem 0 3rem; text-align: center; }
+.sandpile-fig :not(figcaption) { max-height: none; }
+.sandpile-sim { display: flex; flex-direction: column; gap: .75rem; max-width: 560px; width: 100%; margin-left: auto; margin-right: auto; overflow: visible; }
+.sandpile-stage { display: grid; grid-template-columns: minmax(0, 384px) minmax(0, 1fr); gap: .75rem; align-items: stretch; }
+.sandpile-canvas, .sandpile-hist { width: 100%; height: auto; border-radius: 6px; border: 1px solid rgba(128,128,128,.35); background: #fff; }
+.sandpile-canvas { image-rendering: pixelated; }
+.sandpile-controls { display: flex; flex-direction: column; gap: .65rem; font-size: .85rem; width: 100%; }
+.sandpile-row { display: flex; flex-direction: column; gap: .15rem; text-align: left; }
+.sandpile-row input[type=range] { width: 100%; }
+.sandpile-label { opacity: .85; }
+.sandpile-bar { display: flex; align-items: center; gap: .5rem; flex-wrap: wrap; }
+.sandpile-bar button { font: inherit; font-size: .85rem; padding: .25rem .6rem; border: 1px solid rgba(128,128,128,.5); border-radius: 5px; background: transparent; color: inherit; cursor: pointer; }
+.sandpile-bar button:hover { border-color: currentColor; }
+.sandpile-readout { margin-left: auto; opacity: .85; font-variant-numeric: tabular-nums; }
+.sandpile-fig figcaption { font-size: .85rem; opacity: .8; margin-top: 1rem; max-width: 620px; margin-left: auto; margin-right: auto; }
+@media (max-width: 640px) {
+  .sandpile-stage { grid-template-columns: 1fr; }
+  .sandpile-readout { margin-left: 0; flex-basis: 100%; text-align: left; }
+}
+</style>
+
+<p class="explore-backlink"><a href="/explore/feedback-and-cascades/#sandpile">Open this simulation in Explore &rarr;</a></p><h2 id="ii-avalanches-of-every-size"><a class="zola-anchor" href="#ii-avalanches-of-every-size" aria-label="Anchor link for: ii-avalanches-of-every-size">#</a>II. Avalanches of every size</h2>
+<p>Now the surprising part. Record the size of every avalanche, meaning how many topplings each added grain triggers, and count how often each size shows up. <em>Guess first: is there a typical avalanche, the way human heights cluster around an average?</em> You do not get that. You get this.</p>
+<p><img width="2614" height="1774" src="/images/charts/soc-2-powerlaw.png" alt="A log-log plot. Blue dots, the avalanche sizes from the simulation, fall along a straight downward line across four decades. A dashed line marks a power law of slope about minus 1.2. A red curve, labeled as the “typical size” expectation, starts flat and then plunges steeply, far below the dots, at large sizes." /></p>
+<p><em>On a log-log plot the avalanche sizes fall on a straight line. That is a power law, and it means there is no typical avalanche. The red curve shows what a world with a typical size would look like, where anything much bigger than average essentially never happens. The pile lives elsewhere.</em></p>
+<p>A straight line on a log-log plot is a power law, and a power law has no characteristic scale. Tiny avalanches are common, big ones rare, enormous ones rarer still, but they all sit on the same smooth slope. There is no special size where the pile says “this one is normal and that one is a freak.” The red curve is the bell-curve intuition, a world with a typical size where large events are effectively impossible. The pile lives somewhere else. Big avalanches are rare, but they are always on the menu.</p>
+<p>Here is the part that should sound familiar from the last essay. Every grain is identical. The grain that sets off a thousand-cell cascade is exactly the same as the millions of grains that did nothing. The big avalanche has no special cause. It is the same process as a small one that happened to keep going. A crash without a cause, built into the rules.</p>
+<h2 id="iii-the-calm-is-the-setup"><a class="zola-anchor" href="#iii-the-calm-is-the-setup" aria-label="Anchor link for: iii-the-calm-is-the-setup">#</a>III. The calm is the setup</h2>
+<p>Watch the avalanches over time and the pattern is its own kind of warning.</p>
+<p><img width="3454" height="1284" src="/images/charts/soc-3-punctuated.png" alt="A plot of avalanche size against grains added, one at a time, on a linear scale. Most of the time the line sits near zero, broken by occasional tall spikes reaching into the thousands." /></p>
+<p><em>Long quiet stretches broken by sudden cascades, all from the same steady drip of identical grains. The quiet and the cascade are the same state at different moments: loading and release.</em></p>
+<p>Nothing changes about the input. The grains keep coming at the same rate, all alike. Yet the output is long calm punctuated by sudden collapse. The calm and the cascade belong to the same regime, one quietly loading and the other releasing. Every quiet grain nudges the pile a little closer to the next slide. The stillness is the system loading itself.</p>
+<h2 id="iv-what-self-organized-means"><a class="zola-anchor" href="#iv-what-self-organized-means" aria-label="Anchor link for: iv-what-self-organized-means">#</a>IV. What “self-organized” means</h2>
+<p>This is the piece the last essay was missing. The magnet model needed someone to set the temperature close to its critical value by hand. The sandpile needs no one. Three plain ingredients do the tuning automatically: a slow drive, the grains added gently one at a time; a threshold, the rule that a cell holds on until it reaches four and only then lets go; and leakage, the grains that fall off the edges and leave.</p>
+<p>Put those together and the pile drives itself to the critical slope and stays there. Push it too hard and avalanches carry off the excess; let it slacken and the drip builds it back up. The system falls toward the critical state from wherever it starts.</p>
+<p>It is worth connecting this to the attractor picture from the last essay. There the critical point was a knife-edge someone had to tune the dial to by hand, the unstable border between two stable moods. Self-organized criticality turns that border into a destination. The slow drive, the threshold, and the leakage make the critical state itself an attractor of the pile’s dynamics, and every avalanche is the restoring nudge that carries the pile back to the edge after it slips over. Nothing has to balance the market on the edge by luck or by a careful hand. The loading and the cascades pull it there and keep it there.</p>
+<p>One word is worth being exact about. An idealized, infinitely large pile would sit exactly at the critical slope. A real one, finite and constantly disturbed, hovers just below it, tipping over and settling back. That gap is not vagueness in the theory, it is the difference between the clean critical point of an equation and the restless, driven version a market actually lives in. Either way the moral holds, and it answers the question we opened with: nobody tunes the market to the edge, because a market that keeps loading risk and shedding it in cascades tunes itself there.</p>
+<h2 id="v-the-same-fingerprint-everywhere"><a class="zola-anchor" href="#v-the-same-fingerprint-everywhere" aria-label="Anchor link for: v-the-same-fingerprint-everywhere">#</a>V. The same fingerprint everywhere</h2>
+<p>Bak’s claim was bigger than sand. The same signature, events of every size with no typical scale and no special cause, turns up across nature. Earthquakes obey it: the Gutenberg-Richter law says that a quake ten times larger is a fixed factor rarer, a straight line on a log-log plot, and a great earthquake is just a small tremor whose rupture kept going. Forest fires follow it, and solar flares, and real snow avalanches, and bursts of firing in networks of neurons, and even the sizes of extinctions in the fossil record. Different machinery, the same statistical shape. This is the universality from the last essay again. Near the critical state the details stop mattering and only the large-scale pattern survives, which is exactly why a model of sand can have anything to say about a market.</p>
+<h2 id="vi-markets-as-sandpiles"><a class="zola-anchor" href="#vi-markets-as-sandpiles" aria-label="Anchor link for: vi-markets-as-sandpiles">#</a>VI. Markets as sandpiles</h2>
+<p>The mapping to finance is concrete, even if it stays an analogy and not an identity. The grains are risk piling up: leverage taken on, positions crowding into the same trades, stop-loss orders stacked at similar prices, promises to deliver that quietly depend on everyone else delivering. The slow drive is an ordinary calm market, where risk accumulates precisely because nothing has gone wrong lately. The toppling is forced selling: a margin call, a triggered stop, a fund that has to liquidate, which pushes the price down, which trips the next stop, which pushes the price again. One sale sets off the next, exactly like one toppling cell spilling into its neighbors.</p>
+<p>October 19, 1987 is the textbook case. By then a product called portfolio insurance covered something like 80 billion dollars of holdings, all following the same mechanical rule: when prices fall, sell index futures to hedge. Because everyone ran the same rule, the early decline that Monday told all of them to sell at once, the selling drove prices lower, the lower prices told the programs to sell still more, and the loop fed itself. The Brady Commission that investigated the crash found the ten largest sellers accounted for half of all non-market-maker volume in the futures that day. The Dow fell 22.6 percent in a single session, the worst day in its history, with no news anywhere near large enough to explain it. A pile loaded with identical automatic selling rules, and one ordinary down day to start the slide.</p>
+<p>And the output is the power law. Market moves have tails too fat for a bell curve. The big moves are far too common, and they fall on roughly a straight line on a log-log plot, a power law like the sandpile and the earthquakes, though with a steeper exponent of its own. Gabaix and colleagues, sifting tens of millions of trades, found the tail of large price moves following close to an inverse-cube power law, steady across markets and decades. The fat tails from the last essay are the avalanche distribution of a market that has loaded itself near the edge. This is the mechanism under the measurement we ended on last time. Bouchaud’s finding that markets sit close to criticality is what a self-organizing system would lead you to expect.</p>
+<h2 id="vii-efficiency-is-the-road-to-the-edge"><a class="zola-anchor" href="#vii-efficiency-is-the-road-to-the-edge" aria-label="Anchor link for: vii-efficiency-is-the-road-to-the-edge">#</a>VII. Efficiency is the road to the edge</h2>
+<p>There is a sting in this for anyone who runs anything. What pushes a market, or a supply chain, or a power grid toward the critical edge? Bouchaud’s answer, in his 2024 survey of the field, is uncomfortable. It is the pursuit of efficiency.</p>
+<p>An efficient system has no slack. Every resource is used, every buffer trimmed, every part coupled tightly to the next so nothing is wasted. That is also a fair description of a sandpile at the critical slope: fully loaded, nothing to spare, every cell ready to pass a disturbance along. Slack is exactly what keeps a system below the edge. Redundancy, inventory, idle capital, traders who disagree with each other, all of it looks like waste in the good times, and all of it is what stops a local problem from becoming a system-wide cascade.</p>
+<p>So the choice is a real tradeoff rather than a failure to optimize. You can have a maximally efficient system or a resilient one, but the same lever moves both, in opposite directions. Just-in-time supply chains learned this when one stuck ship or one shut factory rippled around the world. Tightly coupled, heavily leveraged financial systems relearn it every decade or so. Bouchaud’s line, that the quest for efficiency and the need for resilience may be incompatible, is the sandpile talking.</p>
+<h2 id="viii-what-you-can-and-cannot-do-with-this"><a class="zola-anchor" href="#viii-what-you-can-and-cannot-do-with-this" aria-label="Anchor link for: viii-what-you-can-and-cannot-do-with-this">#</a>VIII. What you can and cannot do with this</h2>
+<p>The sandpile is honest about its limits, and they are worth saying plainly.</p>
+<p>The trigger does not tell you whether the big one is coming. Every grain is the same, so “what caused the crash” is close to meaningless. The honest answer is the slope, not the grain, and hunting through the news for the cause of an endogenous cascade is hunting for a grain that was never special.</p>
+<p>But you can know what kind of system you are standing on. If market moves follow a power law, then large cascades are not flukes to be engineered away. They are a permanent feature of the system. You cannot say when one will arrive, but you can stop being surprised, and you can act on the slope instead of the grain: carry slack, cut leverage and tight coupling where you can, and read a long calm as loading rather than as safety.</p>
+<p>That leaves one question hanging. If the big cascades are built in, and the trigger tells you nothing, is there anything in the run-up that does? Can you see the slope turn dangerous before it goes? That is exactly where Sornette says yes and Taleb says no, and it is where this series goes next.</p>
+<aside class="toolkit">
+  <p class="toolkit-label">Toolkit</p>
+  <p>What this essay added to the series’ instrument panel.</p>
+<ul>
+<li><strong>$s$</strong>: the size of an avalanche, the number of topplings one added grain sets off.</li>
+<li><strong>The fingerprint</strong>: avalanche sizes follow a power law, $P(s) \sim s^{-\alpha}$, a straight line on a log-log plot. No typical size, and no special cause for the big ones; a giant avalanche is a small one that kept going.</li>
+<li><strong>The recipe for self-organized criticality</strong>: a slow drive, a threshold, and leakage. Together they make the critical state an attractor. The system walks to the edge and stays there with nobody tuning it.</li>
+<li><strong>The reading of calm</strong>: a long quiet stretch is loading, not safety. The quiet and the cascade are the same regime at different moments.</li>
+<li><strong>The tradeoff</strong>: efficiency strips out the slack that keeps a system below the edge. Maximally efficient and resilient are the same lever pushed in opposite directions.</li>
+</ul>
+<p>Carried forward: the power law and the self-tuned edge. The next essays ask whether the loaded state can be seen before it lets go.</p>
+
+</aside>
+<h2 id="further-reading"><a class="zola-anchor" href="#further-reading" aria-label="Anchor link for: further-reading">#</a>Further reading</h2>
+<p>The original idea:</p>
+<ul>
+<li>Bak, P., Tang, C., and Wiesenfeld, K. (1987). <a rel="noopener external" target="_blank" href="https://doi.org/10.1103/PhysRevLett.59.381"><em>Self-Organized Criticality: An Explanation of 1/f Noise</em></a>. Physical Review Letters, 59(4).</li>
+<li>Bak, P. (1996). <a rel="noopener external" target="_blank" href="https://link.springer.com/book/10.1007/978-1-4757-5426-1"><em>How Nature Works: The Science of Self-Organized Criticality</em></a>. Copernicus.</li>
+</ul>
+<p>Power laws in nature and markets:</p>
+<ul>
+<li>Gutenberg, B., and Richter, C. F. (1944). <a rel="noopener external" target="_blank" href="https://doi.org/10.1785/BSSA0340040185"><em>Frequency of Earthquakes in California</em></a>. Bulletin of the Seismological Society of America, 34(4).</li>
+<li>Gabaix, X., Gopikrishnan, P., Plerou, V., and Stanley, H. E. (2003). <a rel="noopener external" target="_blank" href="https://doi.org/10.1038/nature01624"><em>A Theory of Power-Law Distributions in Financial Market Fluctuations</em></a>. Nature, 423.</li>
+<li>Gabaix, X. (2009). <a rel="noopener external" target="_blank" href="https://doi.org/10.1146/annurev.economics.050708.142940"><em>Power Laws in Economics and Finance</em></a>. Annual Review of Economics, 1.</li>
+</ul>
+<p>Self-organized criticality in finance, and the efficiency tradeoff:</p>
+<ul>
+<li>Bouchaud, J.-P. (2024). <a rel="noopener external" target="_blank" href="https://arxiv.org/abs/2407.10284"><em>The Self-Organized Criticality Paradigm in Economics and Finance</em></a>. arXiv:2407.10284.</li>
+</ul>
+<p>The 1987 cascade:</p>
+<ul>
+<li>Presidential Task Force on Market Mechanisms. (1988). <a rel="noopener external" target="_blank" href="https://archive.org/details/reportofpresiden01unit"><em>Report of the Presidential Task Force on Market Mechanisms</em></a>.</li>
+<li>Federal Reserve History. <a rel="noopener external" target="_blank" href="https://www.federalreservehistory.org/essays/stock-market-crash-of-1987"><em>Stock Market Crash of 1987</em></a>.</li>
+</ul>
+
+
+        <div class="end-matter">
+          <nav class="previous-next-episodes" aria-label="Series navigation"><a href="https:&#x2F;&#x2F;federicocarrone.com&#x2F;series&#x2F;edge-of-chaos&#x2F;crashes-without-a-cause-markets-as-phase-transitions&#x2F;" class="button text-align-start" rel="prev">
+                <span class="episode-nav-label">Previous episode</span>
+                <span class="episode-nav-title">Crashes Without a Cause: Markets as Phase Transitions</span>
+              </a><a href="https:&#x2F;&#x2F;federicocarrone.com&#x2F;series&#x2F;edge-of-chaos&#x2F;faster-than-exponential-can-you-see-a-crash-coming&#x2F;" class="button text-align-end" rel="next">
+                <span class="episode-nav-label">Next episode</span>
+                <span class="episode-nav-title">Faster Than Exponential: Can You See a Crash Coming?</span>
+              </a></nav>
+
+          <p class="series-backlink">From the series <a href="/series/edge-of-chaos/">The Edge of Chaos</a>.</p>
+
+          <section class="cite" aria-label="How to cite">
+    <p class="cite-label eyebrow">Cite this</p><p class="cite-plain">Carrone, Federico. “Sandpiles and Crashes: How Systems Tune Themselves to the Brink.” From the series <em>The Edge of Chaos</em>. federicocarrone.com (May 2025). https:&#x2F;&#x2F;federicocarrone.com&#x2F;series&#x2F;edge-of-chaos&#x2F;sandpiles-and-crashes-how-systems-tune-themselves-to-the-brink.</p>
+<pre class="cite-bibtex"><code>@misc{carrone2025sandpilescrashes,
+  title        = {Sandpiles and Crashes: How Systems Tune Themselves to the Brink},
+  author       = {Carrone, Federico},
+  series       = {The Edge of Chaos},
+  howpublished = {federicocarrone.com},
+  year         = {2025},
+  month        = may,
+  url          = {https:&#x2F;&#x2F;federicocarrone.com&#x2F;series&#x2F;edge-of-chaos&#x2F;sandpiles-and-crashes-how-systems-tune-themselves-to-the-brink}
+}</code></pre>
+  </section>
+
+
+          
+<p class="ai-colophon">Written with an LLM in the loop, like everything here. The ideas and the mistakes are mine. <a href="/about/#how-i-write">More on how I write</a>.</p>
+
+
+          
+          <ul class="tag-list" aria-label="Keywords">
+            <li><a href="/keywords/self-organized-criticality/">self-organized criticality</a></li>
+            <li><a href="/keywords/sandpile-model/">sandpile model</a></li>
+            <li><a href="/keywords/per-bak/">Per Bak</a></li>
+            <li><a href="/keywords/power-laws/">power laws</a></li>
+            <li><a href="/keywords/avalanches/">avalanches</a></li>
+            <li><a href="/keywords/bouchaud/">Bouchaud</a></li>
+            <li><a href="/keywords/efficiency/">efficiency</a></li>
+            <li><a href="/keywords/fat-tails/">fat tails</a></li>
+            <li><a href="/keywords/crashes/">crashes</a></li>
+          </ul>
+          
+
+          
+  <nav class="ideas-in" aria-label="Ideas in this piece">
+    <span class="ideas-in-label">Ideas in this piece</span>
+    <a class="ideas-in-chip ideas-in-chip--markets" href="/explore/#idea=power-laws">Power laws</a>
+    <a class="ideas-in-chip ideas-in-chip--markets" href="/explore/#idea=criticality">Criticality</a>
+    <a class="ideas-in-chip ideas-in-chip--markets" href="/explore/#idea=crashes">Crashes</a>
+    <a class="ideas-in-chip ideas-in-chip--markets" href="/explore/#idea=leverage">Leverage</a>
+  </nav>
+
+
+
+          
+          
+          <nav class="share-bar" aria-label="Share this article">
+            <span class="share-label">Share</span>
+            <a href="https://x.com/intent/tweet?url=https%3A%2F%2Ffedericocarrone%2Ecom%2Fseries%2Fedge%2Dof%2Dchaos%2Fsandpiles%2Dand%2Dcrashes%2Dhow%2Dsystems%2Dtune%2Dthemselves%2Dto%2Dthe%2Dbrink%2F&text=Sandpiles%20and%20Crashes%3A%20How%20Systems%20Tune%20Themselves%20to%20the%20Brink" target="_blank" rel="noopener noreferrer" title="Share on X">X</a>
+            <a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Ffedericocarrone%2Ecom%2Fseries%2Fedge%2Dof%2Dchaos%2Fsandpiles%2Dand%2Dcrashes%2Dhow%2Dsystems%2Dtune%2Dthemselves%2Dto%2Dthe%2Dbrink%2F" target="_blank" rel="noopener noreferrer" title="Share on LinkedIn">LinkedIn</a>
+            <a href="mailto:?subject=Sandpiles%20and%20Crashes%3A%20How%20Systems%20Tune%20Themselves%20to%20the%20Brink&body=https%3A%2F%2Ffedericocarrone%2Ecom%2Fseries%2Fedge%2Dof%2Dchaos%2Fsandpiles%2Dand%2Dcrashes%2Dhow%2Dsystems%2Dtune%2Dthemselves%2Dto%2Dthe%2Dbrink%2F" title="Share via email">Email</a>
+            <button class="share-copy" data-url="https:&#x2F;&#x2F;federicocarrone.com&#x2F;series&#x2F;edge-of-chaos&#x2F;sandpiles-and-crashes-how-systems-tune-themselves-to-the-brink&#x2F;" title="Copy link">Copy link</button>
+          </nav>
+
+          <aside class="newsletter">
+  <p class="newsletter-cta">Enjoyed this? Subscribe to get new essays by email.</p>
+  <form action="https://buttondown.com/api/emails/embed-subscribe/federicocarrone" method="post" class="newsletter-form">
+    <input type="hidden" name="tag" value="federicocarrone.com" />
+    <input type="email" name="email" placeholder="your@email.com" required aria-label="Email address" autocomplete="email" />
+    <button type="submit">Subscribe</button>
+  </form>
+</aside>
+
+        </div>
+      </div>
+    </div>
+
+    
+  <nav class="read-next" aria-label="Read next">
+    <div class="section-head"><h2>Read next</h2></div>
+    <ul class="card-grid">
+      <li>
+        <a class="card" href="https://federicocarrone.com/series/fixed-point-ladder/markets-as-reflexive-fixed-points/">
+          <img src="&#x2F;images&#x2F;photos&#x2F;american-union-bank-run-1931.webp" class="card-image"
+  srcset="https://federicocarrone.com/processed_images/american-union-bank-run-1931.ae312424faa8f867.webp 480w, https://federicocarrone.com/processed_images/american-union-bank-run-1931.49226e7772dadf9c.webp 800w, https://federicocarrone.com/processed_images/american-union-bank-run-1931.7ed7e8e36d5dec9c.webp 1200w"
+  sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 30vw"
+  width="2400" height="1873"
+  alt="A black-and-white photograph of a dense crowd in hats and suits packed on the pavement outside a corner bank with a large sign reading American Union Bank, a delivery truck in the foreground" style="object-position:center" loading="lazy" decoding="async" />
+          <span class="card-title">Markets as Reflexive Fixed Points</span>
+          <span class="card-dek">Markets are more than noisy aggregators of information: beliefs about prices help determine prices, which makes reflexivity a fixed-point problem with fat tails, non-ergodicity, and hysteresis.</span>
+        </a>
+      </li>
+      <li>
+        <a class="card" href="https://federicocarrone.com/series/fixed-point-ladder/power-laws-extremistan-and-non-ergodicity/">
+          <img src="&#x2F;images&#x2F;photos&#x2F;tunguska-kulik-1929.webp" class="card-image"
+  srcset="https://federicocarrone.com/processed_images/tunguska-kulik-1929.cceabd8701abdb54.webp 480w, https://federicocarrone.com/processed_images/tunguska-kulik-1929.d43606b994ef0276.webp 800w, https://federicocarrone.com/processed_images/tunguska-kulik-1929.abb9d397b9adc4e8.webp 1200w"
+  sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 30vw"
+  width="2400" height="1630"
+  alt="A black-and-white photograph of a Siberian hillside where hundreds of bare tree trunks lie flattened in the same direction, with a few snapped standing poles and patches of snow" style="object-position:center" loading="lazy" decoding="async" />
+          <span class="card-title">Power Laws, Extremistan, and Non-Ergodicity</span>
+          <span class="card-dek">Scale invariance becomes power laws; power laws move importance to extremes; extremes make averages unstable through time.</span>
+        </a>
+      </li>
+      <li>
+        <a class="card" href="https://federicocarrone.com/series/edge-of-chaos/crashes-without-a-cause-markets-as-phase-transitions/">
+          <img src="&#x2F;images&#x2F;photos&#x2F;magnetic-domains-steel.webp" class="card-image"
+  srcset="https://federicocarrone.com/processed_images/magnetic-domains-steel.8fc7b005ce3b4e03.webp 480w, https://federicocarrone.com/processed_images/magnetic-domains-steel.5024d75b6af7d7c3.webp 800w, https://federicocarrone.com/processed_images/magnetic-domains-steel.15346c133d1776d1.webp 1200w"
+  sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 30vw"
+  width="1945" height="1272"
+  alt="A grey microscope image of fine parallel stripes grouped into patches, each patch with its own stripe width and angle, separated by ragged boundaries" style="object-position:center" loading="lazy" decoding="async" />
+          <span class="card-title">Crashes Without a Cause: Markets as Phase Transitions</span>
+          <span class="card-dek">Big market moves often show up with no news to explain them. A hundred-year-old model of magnets shows why. When people copy each other strongly enough, a market can hold two moods at once, and the smallest nudge tips it from one to the other. We build the model from scratch, with pictures, then turn it on markets.</span>
+        </a>
+      </li>
+      
+    </ul>
+  </nav>
+  
+
+  </article>
+
+</main>
+
+<footer class="full-width content-grid">
+  <div class="footer">
+    <div class="footer-brand">
+      <a class="site-brand" href="/">Federico Carrone</a>
+      <p>Buenos Aires. Writing on what compounds over time.</p>
+    </div>
+    <div>
+      <h2>Contact me</h2>
+
+      <ul>
+        <li><a href="mailto:mail@fcarrone.com" title="Email">mail@fcarrone.com</a></li>
+        <li><a href="https://x.com/federicocarrone" title="Say hi on X" rel="me">X</a></li>
+        <li><a href="https://github.com/unbalancedparentheses" title="Say hi on GitHub">GitHub</a></li>
+        <li><a href="https://www.linkedin.com/in/federicocarrone/" title="Connect on LinkedIn" rel="me">LinkedIn</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>Companies</h2>
+
+      <ul>
+        <li><a href="https://ergodicgroup.com">ergodicgroup.com</a></li>
+        <li><a href="https://lambdaclass.com/">lambdaclass.com</a></li>
+      </ul>
+    </div>
+
+    <div>
+      <h2>Browse</h2>
+
+      <ul>
+        <li><a href="/keywords/">Topics</a></li>
+        <li><a href="https://federicocarrone.com/rss.xml">RSS</a></li>
+        <li><a href="https://federicocarrone.com/atom.xml">Atom</a></li>
+      </ul>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,491 @@
+<!doctype html>
+<html lang="en">
+<head><meta http-equiv="content-type" content="text/html; charset=utf-8" />
+
+  <meta
+  http-equiv="content-security-policy"
+  content="default-src 'self'; img-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self' https://cloud.umami.is; child-src 'self' https://www.youtube-nocookie.com; connect-src 'self' https://api-gateway.umami.dev; form-action 'self' https://buttondown.com"
+  >
+
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="color-scheme" content="dark light" />
+  <meta name="theme-color" content="#0a0a0b" />
+
+  <title>Ergodicity, Explained: The Average Is Not Your Outcome</title>
+
+  <link rel="preload" href="/fonts/gloock-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/fonts/pagella-regular-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="https://federicocarrone.com/style/min/main.css?h=0b1fb4744e9375336f1a" />
+  
+  <link rel="stylesheet" href="https://federicocarrone.com/giallo.css" />
+
+  <link rel="icon" type="image/svg+xml" href="https://federicocarrone.com/favicon.svg" />
+  <link rel="icon" type="image/png" sizes="48x48" href="https://federicocarrone.com/favicon-48.png" />
+  <link rel="icon" type="image/x-icon" href="https://federicocarrone.com/favicon.ico" />
+  <link rel="apple-touch-icon" sizes="180x180" href="https://federicocarrone.com/apple-touch-icon.png" />
+  <link rel="alternate" type="application/rss+xml" title="RSS Feed" href="https://federicocarrone.com/rss.xml" />
+  <link rel="alternate" type="application/atom+xml" title="Atom Feed" href="https://federicocarrone.com/atom.xml" />
+  <link rel="alternate" type="text/plain" title="LLM Context" href="https://federicocarrone.com/llms.txt" />
+  <link rel="alternate" type="text/plain" title="LLM Full Context" href="https://federicocarrone.com/llms-full.txt" />
+  <link rel="alternate" type="text/markdown" title="Markdown" href="https://federicocarrone.com/series/one-path/ergodicity-explained/index.md" />
+
+  <link rel="preconnect" href="https://cloud.umami.is" crossorigin />
+  <link rel="dns-prefetch" href="https://cloud.umami.is" />
+  <link rel="preconnect" href="https://api-gateway.umami.dev" crossorigin />
+  <link rel="dns-prefetch" href="https://api-gateway.umami.dev" />
+
+  <meta name="author" content="Federico Carrone" />
+  <meta name="robots" content="index, follow" />
+  <meta name="description" content="Ergodicity explained with one coin: the average player gets rich while almost every player goes broke. Time averages, ensemble averages, and what to do." />
+  <meta property="og:title" content="Ergodicity, Explained: The Average Is Not Your Outcome, from the series One Path" />
+  <meta property="og:description" content="Ergodicity explained with one coin: the average player gets rich while almost every player goes broke. Time averages, ensemble averages, and what to do." />
+  <meta property="og:site_name" content="Federico Carrone" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="article:published_time" content="2026-10-22T00:00:00Z" />
+  <meta property="article:author" content="https://federicocarrone.com/about/" />
+  <meta property="article:tag" content="ergodicity" />
+  <meta property="article:tag" content="ergodicity economics" />
+  <meta property="article:tag" content="Kelly criterion" />
+  <meta property="article:tag" content="fat tails" /><meta property="og:type" content="article" />
+  <meta property="og:url" content="https://federicocarrone.com/series/one-path/ergodicity-explained/" />
+  <meta property="og:image" content="https://federicocarrone.com/processed_images/boltzmann-1902.6177d11a27e1a45b.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Engraved portrait of a bearded man in round glasses and a dark jacket, with a handwritten signature below" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Ergodicity, Explained: The Average Is Not Your Outcome" />
+  <meta name="twitter:description" content="Ergodicity explained with one coin: the average player gets rich while almost every player goes broke. Time averages, ensemble averages, and what to do." />
+  <meta name="twitter:image" content="https://federicocarrone.com/processed_images/boltzmann-1902.6177d11a27e1a45b.jpg" />
+  <meta name="twitter:site" content="@federicocarrone" />
+  <meta name="twitter:creator" content="@federicocarrone" />
+  <link rel="alternate" hreflang="en" href="https://federicocarrone.com/series/one-path/ergodicity-explained/" />
+  <link rel="alternate" hreflang="x-default" href="https://federicocarrone.com/series/one-path/ergodicity-explained/" />
+  <link rel="alternate" hreflang="es" href="https://federicocarrone.com/es/series/one-path/ergodicity-explained/" />
+  <link rel="canonical" href="https://federicocarrone.com/series/one-path/ergodicity-explained/" />
+
+  <script defer src="https://cloud.umami.is/script.js" data-website-id="062ee306-b2e8-479b-80fd-1afeefa0bb29"></script>
+  <script defer src="https://federicocarrone.com/js/code-copy.js?h=92f422011ed543a4a331"></script>
+  <script defer src="https://federicocarrone.com/js/reading-progress.js?h=8ec4e2a70c0de7366ab0"></script>
+  <script defer src="https://federicocarrone.com/js/ui.js?h=b32485c832f619c91c18"></script>
+  <link rel="stylesheet" href="https://federicocarrone.com/vendor/katex/katex.min.css" />
+  <script defer src="https://federicocarrone.com/vendor/katex/katex.min.js"></script>
+  <script defer src="https://federicocarrone.com/vendor/katex/auto-render.min.js"></script>
+  <script defer src="https://federicocarrone.com/js/katex-init.js?h=44c2f3024d1731718ea5"></script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "@id": "https://federicocarrone.com/#website",
+    "url": "https://federicocarrone.com/",
+    "name": "Federico Carrone",
+    "alternateName": "federicocarrone.com",
+    "publisher": {
+      "@type": "Person",
+      "@id": "https://federicocarrone.com/about/#person",
+      "name": "Federico Carrone",
+      "url": "https://federicocarrone.com/about/"
+    },
+    "inLanguage": "en",
+    "potentialAction": {
+      "@type": "SearchAction",
+      "target": {
+        "@type": "EntryPoint",
+        "urlTemplate": "https://federicocarrone.com/search/?q={search_term_string}"
+      },
+      "query-input": "required name=search_term_string"
+    }
+  }
+  </script>
+
+  
+  
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": "Ergodicity, Explained: Why the Average Outcome Is Not Your Outcome",
+    "author": [{
+      "@type": "Person",
+      "@id": "https://federicocarrone.com/about/#person",
+      "name": "Federico Carrone",
+      "url": "https://federicocarrone.com/about/",
+      "sameAs": [
+        "https://x.com/federicocarrone",
+        "https://github.com/unbalancedparentheses",
+        "https://www.linkedin.com/in/federicocarrone/",
+        "https://ergodicgroup.com/team/"
+      ]
+    }],
+    "publisher": {
+      "@type": "Person",
+      "@id": "https://federicocarrone.com/about/#person",
+      "name": "Federico Carrone",
+      "url": "https://federicocarrone.com"
+    },
+    "url": "https://federicocarrone.com/series/one-path/ergodicity-explained/",
+    "isPartOf": [
+      {
+        "@id": "https://federicocarrone.com/#website"
+      },
+      {
+        "@type": "CreativeWorkSeries",
+        "name": "One Path",
+        "url": "https://federicocarrone.com/series/one-path/"
+      }
+    ],
+    "inLanguage": "en",
+    "datePublished": "2026-10-22",
+    "image": "https://federicocarrone.com/processed_images/boltzmann-1902.6177d11a27e1a45b.jpg",
+    "description": "A process is ergodic when the average over time equals the average across people. Wealth is not ergodic, and that changes how you should bet, invest and size risk.",
+    "keywords": "ergodicity, ergodicity economics, Kelly criterion, fat tails",
+    "wordCount": 1536,
+    "timeRequired": "PT8M",
+    "mainEntityOfPage": {
+      "@type": "WebPage",
+      "@id": "https://federicocarrone.com/series/one-path/ergodicity-explained/"
+    }
+  }
+  </script>
+  
+</head>
+<body class="content-grid has-hero">
+
+<a class="skip-link" href="#main">Skip to content</a>
+<div id="reading-progress" class="full-width" aria-hidden="true"></div><header class="site-header full-width">
+  <a class="site-brand" href="/">Federico Carrone</a>
+  <nav id="menu" aria-label="Main navigation">
+    <button id="menu-toggle" class="menu-toggle" aria-label="Toggle menu" aria-expanded="false">&#9776;</button>
+    <ul>
+      <li><a href="/about/">About</a></li>
+      <li><a href="/articles/">Articles</a></li>
+      <li><a href="/series/" aria-current="page">Series</a></li>
+      <li><a href="/talks/">Talks</a></li>
+      <li><a href="/library/">Library</a></li>
+      <li><a href="/explore/">Explore</a></li>
+      <li><a href="/licenciatura-sistemas-complejos/">Complex Systems</a></li>
+      <li><a href="/search/">Search</a></li>
+      <li class="lang-switch" aria-label="Language">
+        <span class="lang-current" aria-current="true" title="English">EN</span><a href="https://federicocarrone.com/es/series/one-path/ergodicity-explained/" hreflang="es" lang="es" title="Leer en español">ES</a>
+      </li>
+    </ul>
+  </nav>
+</header>
+
+<main id="main" class="full-width content-grid" vocab="https://schema.org">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Home",
+        "item": "https://federicocarrone.com/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Series",
+        "item": "https://federicocarrone.com/series/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "One Path",
+        "item": "https://federicocarrone.com/series/one-path/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 4,
+        "name": "Ergodicity, Explained: Why the Average Outcome Is Not Your Outcome"
+      }
+    ]
+  }
+  </script>
+
+  <article class="series-episode" typeof="Article">
+    <span property="isPartOf" typeof="CreativeWorkSeries" hidden><span property="name">One Path</span><link property="url" href="https://federicocarrone.com/series/one-path/" /></span>
+    <header class="page-hero full-width is-uncropped">
+    <img src="&#x2F;images&#x2F;photos&#x2F;boltzmann-1902.webp"
+  srcset="https://federicocarrone.com/processed_images/boltzmann-1902.5c617dc8d0e7b1a8.webp 480w, https://federicocarrone.com/processed_images/boltzmann-1902.06c7c5d39d1e6582.webp 800w, https://federicocarrone.com/processed_images/boltzmann-1902.25e36c5642233f2b.webp 1200w, https://federicocarrone.com/processed_images/boltzmann-1902.86df80809c0553b7.webp 1600w"
+  sizes="(max-width: 700px) min(100vw, 47.8vh), min(44vw, 36rem, 57.4vh)"
+  width="1632" height="2048"
+  alt="Engraved portrait of a bearded man in round glasses and a dark jacket, with a handwritten signature below" fetchpriority="high" />
+    <div class="page-hero-body">
+      <a class="eyebrow" href="/series/one-path/">Series · One Path — Ergodicity, compounding, and survival</a>
+      <h1 property="name">Ergodicity, Explained: Why the Average Outcome Is Not Your Outcome</h1>
+      <p class="page-hero-dek">A process is ergodic when the average over time equals the average across people. Wealth is not ergodic, and that changes how you should bet, invest and size risk.</p>
+      <div class="page-hero-meta">
+        <time datetime="2026-10-22" property="datePublished">October 22, 2026</time>
+        <span property="timeRequired" content="PT8M">8 min read</span>
+        <span property="keywords" content="ergodicity, ergodicity economics, Kelly criterion, fat tails"><a href="/keywords/ergodicity/">ergodicity</a> · <a href="/keywords/ergodicity-economics/">ergodicity economics</a> · <a href="/keywords/kelly-criterion/">Kelly criterion</a> · <a href="/keywords/fat-tails/">fat tails</a></span>
+      </div>
+    </div>
+  </header>
+  <p class="hero-caption full-width">
+    <span class="eyebrow">On the image</span>
+    <span class="hero-caption-note">Boltzmann's ergodic hypothesis let physicists replace the history of one molecule with an average over many copies of the gas. That swap is exactly what fails when the thing being averaged is your wealth.</span>
+    <span>Ludwig Boltzmann, the Austrian physicist, in 1902. Photographer unknown, public domain, via Wikimedia Commons.</span>
+  </p>
+
+
+    <div class="reading paper">
+      <aside class="reading-rail">
+        
+  
+  <nav class="toc" aria-label="Table of contents">
+    <h2>Table of contents</h2>
+    <ul>
+      <li>
+        <a href="https://federicocarrone.com/series/one-path/ergodicity-explained/#one-coin-two-answers">One coin, two answers</a>
+      </li>
+      <li>
+        <a href="https://federicocarrone.com/series/one-path/ergodicity-explained/#why-they-split">Why they split</a>
+      </li>
+      <li>
+        <a href="https://federicocarrone.com/series/one-path/ergodicity-explained/#where-the-word-comes-from">Where the word comes from</a>
+      </li>
+      <li>
+        <a href="https://federicocarrone.com/series/one-path/ergodicity-explained/#see-it-happen">See it happen</a>
+      </li>
+      <li>
+        <a href="https://federicocarrone.com/series/one-path/ergodicity-explained/#what-to-do-with-it">What to do with it</a>
+      </li>
+      <li>
+        <a href="https://federicocarrone.com/series/one-path/ergodicity-explained/#checked-in-lean">Checked in Lean</a>
+      </li>
+      <li>
+        <a href="https://federicocarrone.com/series/one-path/ergodicity-explained/#the-limits">The limits</a>
+      </li>
+      <li>
+        <a href="https://federicocarrone.com/series/one-path/ergodicity-explained/#further-reading">Further reading</a>
+      </li>
+    </ul>
+  </nav>
+  
+
+      </aside>
+
+      <div class="prose">
+        
+
+        <p>A process is <strong>ergodic</strong> when the average over time, for one participant, equals the average across many participants at a single moment. Wealth is not ergodic. The average wealth of a group can grow while almost every person in it gets poorer. That is why the expected value of a bet is the wrong guide for decisions you repeat with the same money.</p>
+<span id="continue-reading"></span>
+<p>This is the short version of an idea that runs through most of what I write about finance. The word comes from statistical physics, where it describes molecules in a gas. Here it is only about money. The long versions are linked at the end.</p>
+<h2 id="one-coin-two-answers"><a class="zola-anchor" href="#one-coin-two-answers" aria-label="Anchor link for: one-coin-two-answers">#</a>One coin, two answers</h2>
+<p>Take a coin. Heads, your wealth is multiplied by 1.5. Tails, it is multiplied by 0.6. Is it a good bet?</p>
+<p>The textbook answer says yes. The expected outcome of one toss is $0.5 \times 1.5 + 0.5 \times 0.6 = 1.05$, a 5% gain. Give the coin to ten thousand people, let each toss once, and the group as a whole is 5% richer.</p>
+<p>Now play it yourself, a hundred times in a row, starting with 100 dollars. Heads and tails each come up about fifty times. Fifty gains of 50% and fifty losses of 40% leave you with</p>
+<p>$$\$100 \times 1.5^{50} \times 0.6^{50} = \$100 \times 0.9^{50} \approx \$0.51$$</p>
+<p>That is fifty-one cents. Per round, your wealth shrinks by a factor of $\sqrt{1.5 \times 0.6} = \sqrt{0.9} \approx 0.95$, a loss of about 5% each time.</p>
+<p>Both numbers are right. The expected wealth after a hundred tosses is about 13,150 dollars, because $1.05^{100} \approx 131$. The median player ends with about fifty cents, and only about 14% of players finish above where they started. The expected value is carried by paths with around 71 heads out of 100, which are so rare that among ten thousand players you would most likely not see a single one. The average is real as arithmetic, and nobody lives it.</p>
+<p>The first number is the <strong>ensemble average</strong>: across people, at one moment. The second is the <strong>time average</strong>: one person, across many rounds. When the two agree, the process is ergodic and you can use either. Here they point in opposite directions.</p>
+<h2 id="why-they-split"><a class="zola-anchor" href="#why-they-split" aria-label="Anchor link for: why-they-split">#</a>Why they split</h2>
+<p>The coin multiplies. A 50% gain followed by a 40% loss does not leave you 10% up, it leaves you at $1.5 \times 0.6 = 0.9$, down 10%. Losses hit whatever you have built, and gains have to rebuild from what is left.</p>
+<p>Change the coin so it adds instead. Heads you win 50 dollars, tails you lose 40 dollars, no matter how much you have. Now the average across people and the path of one person agree: both gain about 5 dollars a round. Additive bets are ergodic. The trouble starts when outcomes compound, which is the case for savings, portfolios, companies, and most things that grow.</p>
+<p>For a multiplicative process, the number that governs one person through time is the average of the logarithm of the growth factor:</p>
+<p>$$g = \mathbb{E}[\ln(\text{factor})] = 0.5 \ln 1.5 + 0.5 \ln 0.6 \approx -0.053$$</p>
+<p>The ensemble average is the logarithm of the average factor, $\ln 1.05 \approx +0.049$. Because the logarithm bends downward, the first is always below the second whenever outcomes vary. That gap is <a href="/series/leptokurtic/at-the-core-of-finance-lies-geometry-in-the-end-its-all-jensens-inequality/">Jensen’s inequality</a>, and it is the whole reason the averages split.</p>
+<h2 id="where-the-word-comes-from"><a class="zola-anchor" href="#where-the-word-comes-from" aria-label="Anchor link for: where-the-word-comes-from">#</a>Where the word comes from</h2>
+<p>Ludwig Boltzmann needed a shortcut in the 1870s. To compute the properties of a gas, you would have to follow one molecule for a very long time. He assumed instead that a molecule, given enough time, visits every state the gas allows, so its history looks like a snapshot of many molecules at once. With that assumption, time averages and ensemble averages are interchangeable, and statistical mechanics becomes tractable. That is the ergodic hypothesis.</p>
+<p>Economics borrowed the shortcut without the assumption. Expected value, and much of expected utility theory, averages over possible worlds as if the investor could live all of them. In 2019 the physicist Ole Peters published “The ergodicity problem in economics” in <em>Nature Physics</em>, arguing that this is the central mistake: a person lives one path through time, and for wealth that path does not behave like the average across paths.</p>
+<h2 id="see-it-happen"><a class="zola-anchor" href="#see-it-happen" aria-label="Anchor link for: see-it-happen">#</a>See it happen</h2>
+<p>The simulation below runs 180 paths of a strategy that gains 0.9% in most periods and loses 58% about once every 80 periods. In expectation the average across paths grows about 0.2% per period, while the typical path shrinks about 0.16% per period. Press replay and watch the red and blue lines separate.</p>
+<figure class="fixed-point-sim-fig">
+  <div class="fixed-point-sim" data-sim="ergodicity">
+    <noscript>This interactive simulation needs JavaScript enabled.</noscript>
+  </div>
+  
+  <figcaption>The ensemble mean can rise while the median lived path stagnates. Time averages and ensemble averages are different objects.</figcaption>
+  
+</figure>
+<script defer src="https://federicocarrone.com/js/fixed-point-sims.js?h=1f2b59e5e6552282dc04"></script>
+<p class="explore-backlink"><a href="/explore/tails-and-uncertainty/#ergodicity">Open this simulation in Explore &rarr;</a></p>
+<p>The rare crash is what does it. In the average across paths, a 58% loss is one bad event among many good ones, and the paths that missed it pull the average up. On your own path, it takes away more than half of everything the good periods built.</p>
+<h2 id="what-to-do-with-it"><a class="zola-anchor" href="#what-to-do-with-it" aria-label="Anchor link for: what-to-do-with-it">#</a>What to do with it</h2>
+<p>If you only live the time average, maximize the time average. For bets you repeat with the same money, that means maximizing the expected logarithm of wealth, which is the <strong>Kelly criterion</strong>.</p>
+<p>Go back to the coin. Instead of betting everything each round, bet a fraction $f$ of your wealth. Heads multiplies your wealth by $1 + 0.5f$, tails by $1 - 0.4f$. The growth rate per round is</p>
+<p>$$g(f) = 0.5 \ln(1 + 0.5f) + 0.5 \ln(1 - 0.4f)$$</p>
+<p>which peaks at $f = 0.25$, with $g \approx +0.62\%$ per round. Betting everything loses about 5% a round for almost everyone. Betting a quarter makes about 0.6% a round for almost everyone, and after a hundred rounds the median player has about 186 dollars instead of fifty cents. Nothing about the coin changed, only how much of your wealth you put on it.</p>
+<p>Three practical consequences follow.</p>
+<p><strong>Ruin is different from a loss.</strong> Zero is an absorbing barrier: once you hit it, you cannot compound back. An average that includes paths where you went broke is averaging over outcomes you will never get to continue from. Taleb’s version is that you should never cross a river that is on average four feet deep.</p>
+<p><strong>Variance is a cost.</strong> On a single path, volatility lowers the growth rate even when the average return stays the same. For small returns the drag is about half the variance per period. I wrote <a href="/series/one-path/volatility-drag/">a separate short piece on volatility drag</a>.</p>
+<p><strong>Paying for protection can raise growth.</strong> Insurance has negative expected value across policyholders and can still raise the time-average growth of the one who buys it, if it cuts off the losses that do the most damage to compounding. This is the argument behind tail hedging, which I tested on seventeen years of options data in <a href="/series/leptokurtic/the-tail-hedge-debate-spitznagel-is-right/">the tail hedge debate</a>.</p>
+<h2 id="checked-in-lean"><a class="zola-anchor" href="#checked-in-lean" aria-label="Anchor link for: checked-in-lean">#</a>Checked in Lean</h2>
+<p>The central claim is proved in <a rel="noopener external" target="_blank" href="https://github.com/unbalancedparentheses/lean-ergodicity">lean-ergodicity</a>, from the strong law of large numbers. If each round multiplies wealth by an independent factor $G$ and $\mathbb{E}[\ln G] &lt; 0$, then wealth goes to zero along almost every path. Nothing in the hypotheses says anything about $\mathbb{E}[G]$, which can be as large as you like.</p>
+<pre class="giallo z-code"><code data-lang="lean"><span class="giallo-l"><span class="z-keyword">theorem</span><span class="z-entity z-name"> ae_wealth_tendsto_zero</span><span> (G : ℕ → Ω → ℝ) (hpos : ∀ i ω, </span><span class="z-constant">0</span><span> &lt; G i ω)</span></span>
+<span class="giallo-l"><span>    (hint : Integrable (</span><span class="z-keyword">fun</span><span> ω =&gt; log (G </span><span class="z-constant">0</span><span> ω)) μ)</span></span>
+<span class="giallo-l"><span>    (hindep : Pairwise (</span><span class="z-keyword">fun</span><span> i j =&gt; IndepFun (G i) (G j) μ))</span></span>
+<span class="giallo-l"><span>    (hident : ∀ i, IdentDistrib (G i) (G </span><span class="z-constant">0</span><span>) μ μ)</span></span>
+<span class="giallo-l"><span>    (hneg : μ[</span><span class="z-keyword">fun</span><span> ω =&gt; log (G </span><span class="z-constant">0</span><span> ω)] &lt; </span><span class="z-constant">0</span><span>) :</span></span>
+<span class="giallo-l"><span>    ∀ᵐ ω ∂μ, Tendsto (</span><span class="z-keyword">fun</span><span> n : ℕ =&gt; ∏ i ∈ range n, G i ω) atTop (𝓝 </span><span class="z-constant">0</span><span>)</span></span></code></pre>
+<p>The same repository applies this to the coin itself, on a probability space of infinitely many fair flips, and proves that with probability one a player who bets everything ends with nothing. It also proves the coin’s other numbers, Kelly’s fraction of one quarter, and that the two averages differ for every bet that is not a sure thing.</p>
+<h2 id="the-limits"><a class="zola-anchor" href="#the-limits" aria-label="Anchor link for: the-limits">#</a>The limits</h2>
+<p>Ergodicity economics is not settled. Paul Samuelson spent years arguing against treating Kelly as the one rational rule, and critics of Peters point out that maximizing log wealth is equivalent to a particular choice of utility function, so expected utility theory can already express it. That is a fair point. What the ergodicity framing adds is a reason to choose the logarithm that comes from the dynamics of compounding rather than from taste.</p>
+<p>The clean results also depend on clean assumptions: a known coin, repeated independent bets, and no other income. Real returns have fat tails, and estimating the tail is much harder than estimating the average, which is the subject of <a href="/series/leptokurtic/">the Leptokurtic series</a>.</p>
+<h2 id="further-reading"><a class="zola-anchor" href="#further-reading" aria-label="Anchor link for: further-reading">#</a>Further reading</h2>
+<ul>
+<li><a href="/series/leptokurtic/at-the-core-of-finance-lies-geometry-in-the-end-its-all-jensens-inequality/">Finance Is Geometry, and It All Comes Back to Jensen’s Inequality</a>: the long version, from logarithms to Kelly to tail hedging.</li>
+<li><a href="/series/fixed-point-ladder/power-laws-extremistan-and-non-ergodicity/">Power Laws, Extremistan, and Non-Ergodicity</a>: what fat tails do to averages.</li>
+<li><a href="/explore/tails-and-uncertainty/">Tails and Uncertainty</a>: this simulation and five more about what data can and cannot tell you.</li>
+<li>Ole Peters. (2019). “The ergodicity problem in economics.” <em>Nature Physics</em> 15, 1216 to 1221.</li>
+<li>John L. Kelly Jr. (1956). “A New Interpretation of Information Rate.” <em>Bell System Technical Journal</em> 35(4).</li>
+</ul>
+
+
+        <div class="end-matter">
+          <nav class="previous-next-episodes" aria-label="Series navigation"><a href="https:&#x2F;&#x2F;federicocarrone.com&#x2F;series&#x2F;one-path&#x2F;volatility-drag&#x2F;" class="button text-align-start" rel="prev">
+                <span class="episode-nav-label">Previous episode</span>
+                <span class="episode-nav-title">Volatility Drag: Why Your Average Return Overstates Your Wealth</span>
+              </a></nav>
+
+          <p class="series-backlink">From the series <a href="/series/one-path/">One Path</a>.</p>
+
+          <section class="cite" aria-label="How to cite">
+    <p class="cite-label eyebrow">Cite this</p><p class="cite-plain">Carrone, Federico. “Ergodicity, Explained: Why the Average Outcome Is Not Your Outcome.” From the series <em>One Path</em>. federicocarrone.com (October 2026). https:&#x2F;&#x2F;federicocarrone.com&#x2F;series&#x2F;one-path&#x2F;ergodicity-explained.</p>
+<pre class="cite-bibtex"><code>@misc{carrone2026ergodicityexplained,
+  title        = {Ergodicity, Explained: Why the Average Outcome Is Not Your Outcome},
+  author       = {Carrone, Federico},
+  series       = {One Path},
+  howpublished = {federicocarrone.com},
+  year         = {2026},
+  month        = oct,
+  url          = {https:&#x2F;&#x2F;federicocarrone.com&#x2F;series&#x2F;one-path&#x2F;ergodicity-explained}
+}</code></pre>
+  </section>
+
+
+          
+<p class="ai-colophon">Written with an LLM in the loop, like everything here. The ideas and the mistakes are mine. <a href="/about/#how-i-write">More on how I write</a>.</p>
+
+
+          
+          <ul class="tag-list" aria-label="Keywords">
+            <li><a href="/keywords/ergodicity/">ergodicity</a></li>
+            <li><a href="/keywords/ergodicity-economics/">ergodicity economics</a></li>
+            <li><a href="/keywords/kelly-criterion/">Kelly criterion</a></li>
+            <li><a href="/keywords/fat-tails/">fat tails</a></li>
+          </ul>
+          
+
+          
+  <nav class="ideas-in" aria-label="Ideas in this piece">
+    <span class="ideas-in-label">Ideas in this piece</span>
+    <a class="ideas-in-chip ideas-in-chip--markets" href="/explore/#idea=ergodicity">Ergodicity</a>
+    <a class="ideas-in-chip ideas-in-chip--markets" href="/explore/#idea=convexity">Convexity</a>
+    <a class="ideas-in-chip ideas-in-chip--markets" href="/explore/#idea=compounding">Compounding</a>
+  </nav>
+
+
+
+          
+          
+          <nav class="share-bar" aria-label="Share this article">
+            <span class="share-label">Share</span>
+            <a href="https://x.com/intent/tweet?url=https%3A%2F%2Ffedericocarrone%2Ecom%2Fseries%2Fone%2Dpath%2Fergodicity%2Dexplained%2F&text=Ergodicity%2C%20Explained%3A%20Why%20the%20Average%20Outcome%20Is%20Not%20Your%20Outcome" target="_blank" rel="noopener noreferrer" title="Share on X">X</a>
+            <a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Ffedericocarrone%2Ecom%2Fseries%2Fone%2Dpath%2Fergodicity%2Dexplained%2F" target="_blank" rel="noopener noreferrer" title="Share on LinkedIn">LinkedIn</a>
+            <a href="mailto:?subject=Ergodicity%2C%20Explained%3A%20Why%20the%20Average%20Outcome%20Is%20Not%20Your%20Outcome&body=https%3A%2F%2Ffedericocarrone%2Ecom%2Fseries%2Fone%2Dpath%2Fergodicity%2Dexplained%2F" title="Share via email">Email</a>
+            <button class="share-copy" data-url="https:&#x2F;&#x2F;federicocarrone.com&#x2F;series&#x2F;one-path&#x2F;ergodicity-explained&#x2F;" title="Copy link">Copy link</button>
+          </nav>
+
+          <aside class="newsletter">
+  <p class="newsletter-cta">Enjoyed this? Subscribe to get new essays by email.</p>
+  <form action="https://buttondown.com/api/emails/embed-subscribe/federicocarrone" method="post" class="newsletter-form">
+    <input type="hidden" name="tag" value="federicocarrone.com" />
+    <input type="email" name="email" placeholder="your@email.com" required aria-label="Email address" autocomplete="email" />
+    <button type="submit">Subscribe</button>
+  </form>
+</aside>
+
+        </div>
+      </div>
+    </div>
+
+    
+  <nav class="read-next" aria-label="Read next">
+    <div class="section-head"><h2>Read next</h2></div>
+    <ul class="card-grid">
+      <li>
+        <a class="card" href="https://federicocarrone.com/series/leptokurtic/at-the-core-of-finance-lies-geometry-in-the-end-its-all-jensens-inequality/">
+          <img src="&#x2F;images&#x2F;photos&#x2F;nautilus-cutaway.webp" class="card-image"
+  srcset="https://federicocarrone.com/processed_images/nautilus-cutaway.8b4abb15a914861d.webp 480w, https://federicocarrone.com/processed_images/nautilus-cutaway.b40b22cf0d3dc4a7.webp 800w, https://federicocarrone.com/processed_images/nautilus-cutaway.e82ad15788e7070b.webp 1200w"
+  sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 30vw"
+  width="2240" height="1693"
+  alt="A sectioned nautilus shell on a stone surface, its pearly chambers winding inward in a tightening spiral to a small dark centre" style="object-position:center" loading="lazy" decoding="async" />
+          <span class="card-title">Finance Is Geometry, and It All Comes Back to Jensen’s Inequality</span>
+          <span class="card-dek">Logarithms, Kelly, ergodicity, and tail risk meet at the same geometry: wealth compounds multiplicatively, the logarithm is concave, and Jensen&#x27;s inequality measures the cost of variability.</span>
+        </a>
+      </li>
+      <li>
+        <a class="card" href="https://federicocarrone.com/series/fixed-point-ladder/power-laws-extremistan-and-non-ergodicity/">
+          <img src="&#x2F;images&#x2F;photos&#x2F;tunguska-kulik-1929.webp" class="card-image"
+  srcset="https://federicocarrone.com/processed_images/tunguska-kulik-1929.cceabd8701abdb54.webp 480w, https://federicocarrone.com/processed_images/tunguska-kulik-1929.d43606b994ef0276.webp 800w, https://federicocarrone.com/processed_images/tunguska-kulik-1929.abb9d397b9adc4e8.webp 1200w"
+  sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 30vw"
+  width="2400" height="1630"
+  alt="A black-and-white photograph of a Siberian hillside where hundreds of bare tree trunks lie flattened in the same direction, with a few snapped standing poles and patches of snow" style="object-position:center" loading="lazy" decoding="async" />
+          <span class="card-title">Power Laws, Extremistan, and Non-Ergodicity</span>
+          <span class="card-dek">Scale invariance becomes power laws; power laws move importance to extremes; extremes make averages unstable through time.</span>
+        </a>
+      </li>
+      <li>
+        <a class="card" href="https://federicocarrone.com/series/one-path/volatility-drag/">
+          <img src="&#x2F;images&#x2F;photos&#x2F;nyse-crowd-1929.webp" class="card-image"
+  srcset="https://federicocarrone.com/processed_images/nyse-crowd-1929.d5891a35238d924b.webp 480w"
+  sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 30vw"
+  width="718" height="1024"
+  alt="View from above of a dense crowd of men in hats filling a narrow street between tall stone buildings, with cars stuck among them" style="object-position:center" loading="lazy" decoding="async" />
+          <span class="card-title">Volatility Drag: Why Your Average Return Overstates Your Wealth</span>
+          <span class="card-dek">Volatility drag is the gap between an investment&#x27;s average return and the rate it actually compounds at: roughly half the variance. Where it comes from and what to do about it.</span>
+        </a>
+      </li>
+      
+    </ul>
+  </nav>
+  
+
+  </article>
+
+</main>
+
+<footer class="full-width content-grid">
+  <div class="footer">
+    <div class="footer-brand">
+      <a class="site-brand" href="/">Federico Carrone</a>
+      <p>Buenos Aires. Writing on what compounds over time.</p>
+    </div>
+    <div>
+      <h2>Contact me</h2>
+
+      <ul>
+        <li><a href="mailto:mail@fcarrone.com" title="Email">mail@fcarrone.com</a></li>
+        <li><a href="https://x.com/federicocarrone" title="Say hi on X" rel="me">X</a></li>
+        <li><a href="https://github.com/unbalancedparentheses" title="Say hi on GitHub">GitHub</a></li>
+        <li><a href="https://www.linkedin.com/in/federicocarrone/" title="Connect on LinkedIn" rel="me">LinkedIn</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>Companies</h2>
+
+      <ul>
+        <li><a href="https://ergodicgroup.com">ergodicgroup.com</a></li>
+        <li><a href="https://lambdaclass.com/">lambdaclass.com</a></li>
+      </ul>
+    </div>
+
+    <div>
+      <h2>Browse</h2>
+
+      <ul>
+        <li><a href="/keywords/">Topics</a></li>
+        <li><a href="https://federicocarrone.com/rss.xml">RSS</a></li>
+        <li><a href="https://federicocarrone.com/atom.xml">Atom</a></li>
+      </ul>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

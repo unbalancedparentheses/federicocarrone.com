@@ -1,0 +1,445 @@
+<!doctype html>
+<html lang="es">
+<head><meta http-equiv="content-type" content="text/html; charset=utf-8" />
+
+  <meta
+  http-equiv="content-security-policy"
+  content="default-src 'self'; img-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self' https://cloud.umami.is; child-src 'self' https://www.youtube-nocookie.com; connect-src 'self' https://api-gateway.umami.dev; form-action 'self' https://buttondown.com"
+  >
+
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="color-scheme" content="dark light" />
+  <meta name="theme-color" content="#0a0a0b" />
+
+  <title>El nuevo backend financiero del mundo | Federico Carrone</title>
+
+  <link rel="preload" href="/fonts/gloock-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/fonts/pagella-regular-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="https://federicocarrone.com/style/min/main.css?h=0b1fb4744e9375336f1a" />
+  
+  <link rel="stylesheet" href="https://federicocarrone.com/giallo.css" />
+
+  <link rel="icon" type="image/svg+xml" href="https://federicocarrone.com/favicon.svg" />
+  <link rel="icon" type="image/png" sizes="48x48" href="https://federicocarrone.com/favicon-48.png" />
+  <link rel="icon" type="image/x-icon" href="https://federicocarrone.com/favicon.ico" />
+  <link rel="apple-touch-icon" sizes="180x180" href="https://federicocarrone.com/apple-touch-icon.png" />
+  <link rel="alternate" type="application/rss+xml" title="RSS (español)" href="https://federicocarrone.com/es/rss.xml" />
+  <link rel="alternate" type="application/atom+xml" title="Atom (español)" href="https://federicocarrone.com/es/atom.xml" />
+  <link rel="alternate" type="text/plain" title="LLM Context" href="https://federicocarrone.com/llms.txt" />
+  <link rel="alternate" type="text/plain" title="LLM Full Context" href="https://federicocarrone.com/llms-full.txt" />
+  <link rel="alternate" type="text/markdown" title="Markdown" href="https://federicocarrone.com/es/series/ethereum/the-new-financial-backend-of-the-world/index.md" />
+
+  <link rel="preconnect" href="https://cloud.umami.is" crossorigin />
+  <link rel="dns-prefetch" href="https://cloud.umami.is" />
+  <link rel="preconnect" href="https://api-gateway.umami.dev" crossorigin />
+  <link rel="dns-prefetch" href="https://api-gateway.umami.dev" />
+
+  <meta name="author" content="Federico Carrone" />
+  <meta name="robots" content="index, follow" />
+  <meta name="description" content="Ethereum se está volviendo un backend financiero neutral que abarata los servicios financieros globales al codificar propiedad y obligaciones." />
+  <meta property="og:title" content="El nuevo backend financiero del mundo, de la serie Ethereum" />
+  <meta property="og:description" content="Ethereum se está volviendo un backend financiero neutral que abarata los servicios financieros globales al codificar propiedad y obligaciones." />
+  <meta property="og:site_name" content="Federico Carrone" />
+  <meta property="og:locale" content="es_AR" />
+  <meta property="article:published_time" content="2025-12-09T00:00:00Z" />
+  <meta property="article:author" content="https://federicocarrone.com/es/about/" />
+  <meta property="article:tag" content="ethereum" />
+  <meta property="article:tag" content="economy" />
+  <meta property="article:tag" content="crypto" /><meta property="og:type" content="article" />
+  <meta property="og:url" content="https://federicocarrone.com/es/series/ethereum/the-new-financial-backend-of-the-world/" />
+  <meta property="og:image" content="https://federicocarrone.com/processed_images/yap-rai-stones.4d39b0c85902e23a.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Una fila de grandes discos de piedra tallada con agujeros en el centro, parados a lo largo de un camino de pasto bajo palmeras altas" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="El nuevo backend financiero del mundo" />
+  <meta name="twitter:description" content="Ethereum se está volviendo un backend financiero neutral que abarata los servicios financieros globales al codificar propiedad y obligaciones." />
+  <meta name="twitter:image" content="https://federicocarrone.com/processed_images/yap-rai-stones.4d39b0c85902e23a.jpg" />
+  <meta name="twitter:site" content="@federicocarrone" />
+  <meta name="twitter:creator" content="@federicocarrone" />
+  <link rel="alternate" hreflang="en" href="https://federicocarrone.com/series/ethereum/the-new-financial-backend-of-the-world/" />
+  <link rel="alternate" hreflang="x-default" href="https://federicocarrone.com/series/ethereum/the-new-financial-backend-of-the-world/" />
+  <link rel="alternate" hreflang="es" href="https://federicocarrone.com/es/series/ethereum/the-new-financial-backend-of-the-world/" />
+  <link rel="canonical" href="https://federicocarrone.com/es/series/ethereum/the-new-financial-backend-of-the-world/" />
+
+  <script defer src="https://cloud.umami.is/script.js" data-website-id="062ee306-b2e8-479b-80fd-1afeefa0bb29"></script>
+  <script defer src="https://federicocarrone.com/js/code-copy.js?h=92f422011ed543a4a331"></script>
+  <script defer src="https://federicocarrone.com/js/reading-progress.js?h=8ec4e2a70c0de7366ab0"></script>
+  <script defer src="https://federicocarrone.com/js/ui.js?h=b32485c832f619c91c18"></script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "@id": "https://federicocarrone.com/#website",
+    "url": "https://federicocarrone.com/es/",
+    "name": "Federico Carrone",
+    "alternateName": "federicocarrone.com",
+    "publisher": {
+      "@type": "Person",
+      "@id": "https://federicocarrone.com/about/#person",
+      "name": "Federico Carrone",
+      "url": "https://federicocarrone.com/about/"
+    },
+    "inLanguage": "es",
+    "potentialAction": {
+      "@type": "SearchAction",
+      "target": {
+        "@type": "EntryPoint",
+        "urlTemplate": "https://federicocarrone.com/es/search/?q={search_term_string}"
+      },
+      "query-input": "required name=search_term_string"
+    }
+  }
+  </script>
+
+  
+  
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": "El nuevo backend financiero del mundo",
+    "author": [{
+      "@type": "Person",
+      "@id": "https://federicocarrone.com/about/#person",
+      "name": "Federico Carrone",
+      "url": "https://federicocarrone.com/about/",
+      "sameAs": [
+        "https://x.com/federicocarrone",
+        "https://github.com/unbalancedparentheses",
+        "https://www.linkedin.com/in/federicocarrone/",
+        "https://ergodicgroup.com/team/"
+      ]
+    }, {
+      "@type": "Person",
+      "name": "Roberto Catalan"
+    }],
+    "publisher": {
+      "@type": "Person",
+      "@id": "https://federicocarrone.com/about/#person",
+      "name": "Federico Carrone",
+      "url": "https://federicocarrone.com"
+    },
+    "url": "https://federicocarrone.com/es/series/ethereum/the-new-financial-backend-of-the-world/",
+    "isPartOf": [
+      {
+        "@id": "https://federicocarrone.com/#website"
+      },
+      {
+        "@type": "CreativeWorkSeries",
+        "name": "Ethereum",
+        "url": "https://federicocarrone.com/es/series/ethereum/"
+      }
+    ],
+    "inLanguage": "es",
+    "datePublished": "2025-12-09",
+    "image": "https://federicocarrone.com/processed_images/yap-rai-stones.4d39b0c85902e23a.jpg",
+    "description": "Ethereum está surgiendo como un backend financiero neutral, que baja el costo de los servicios financieros globales al codificar la propiedad y las obligaciones en infraestructura compartida.",
+    "keywords": "ethereum, economy, crypto",
+    "wordCount": 1192,
+    "timeRequired": "PT6M",
+    "mainEntityOfPage": {
+      "@type": "WebPage",
+      "@id": "https://federicocarrone.com/es/series/ethereum/the-new-financial-backend-of-the-world/"
+    }
+  }
+  </script>
+  
+</head>
+<body class="content-grid has-hero">
+
+<a class="skip-link" href="#main">Ir al contenido</a>
+<div id="reading-progress" class="full-width" aria-hidden="true"></div><header class="site-header full-width">
+  <a class="site-brand" href="&#x2F;es/">Federico Carrone</a>
+  <nav id="menu" aria-label="Navegación principal">
+    <button id="menu-toggle" class="menu-toggle" aria-label="Abrir menú" aria-expanded="false">&#9776;</button>
+    <ul>
+      <li><a href="&#x2F;es/about/">Sobre mí</a></li>
+      <li><a href="&#x2F;es/articles/">Artículos</a></li>
+      <li><a href="&#x2F;es/series/" aria-current="page">Series</a></li>
+      <li><a href="&#x2F;es/talks/">Charlas</a></li>
+      <li><a href="&#x2F;es/library/">Biblioteca</a></li>
+      <li><a href="&#x2F;es/explore/">Explorar</a></li>
+      <li><a href="&#x2F;es/licenciatura-sistemas-complejos/">Licenciatura</a></li>
+      <li><a href="&#x2F;es/search/">Buscar</a></li>
+      <li class="lang-switch" aria-label="Idioma">
+        <a href="https://federicocarrone.com/series/ethereum/the-new-financial-backend-of-the-world/" hreflang="en" lang="en" title="Read in English">EN</a><span class="lang-current" aria-current="true" title="Español">ES</span>
+      </li>
+    </ul>
+  </nav>
+</header>
+
+<main id="main" class="full-width content-grid" vocab="https://schema.org">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Inicio",
+        "item": "https://federicocarrone.com/es/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Series",
+        "item": "https://federicocarrone.com/es/series/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "Ethereum",
+        "item": "https://federicocarrone.com/es/series/ethereum/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 4,
+        "name": "El nuevo backend financiero del mundo"
+      }
+    ]
+  }
+  </script>
+
+  <article class="series-episode" typeof="Article">
+    <span property="isPartOf" typeof="CreativeWorkSeries" hidden><span property="name">Ethereum</span><link property="url" href="https://federicocarrone.com/es/series/ethereum/" /></span>
+    <header class="page-hero full-width">
+    <img src="&#x2F;images&#x2F;photos&#x2F;yap-rai-stones.webp"
+  srcset="https://federicocarrone.com/processed_images/yap-rai-stones.6bb5c95347c2499f.webp 640w, https://federicocarrone.com/processed_images/yap-rai-stones.e6b86bde3e684b9a.webp 1024w, https://federicocarrone.com/processed_images/yap-rai-stones.750af24d2c047ba7.webp 1600w, https://federicocarrone.com/processed_images/yap-rai-stones.681a54d2cabcb4e1.webp 2400w"
+  sizes="100vw"
+  width="2400" height="1600"
+  alt="Una fila de grandes discos de piedra tallada con agujeros en el centro, parados a lo largo de un camino de pasto bajo palmeras altas" fetchpriority="high" />
+    <div class="page-hero-body">
+      <a class="eyebrow" href="/es/series/ethereum/">Series · Ethereum — Instituciones y propiedad en internet</a>
+      <h1 property="name">El nuevo backend financiero del mundo</h1>
+      <p class="page-hero-dek">Ethereum está surgiendo como un backend financiero neutral, que baja el costo de los servicios financieros globales al codificar la propiedad y las obligaciones en infraestructura compartida.</p>
+      <div class="page-hero-meta">
+        <time datetime="2025-12-09" property="datePublished">9 de diciembre de 2025</time>
+        <span property="timeRequired" content="PT6M">6 min de lectura</span>
+        <span property="keywords" content="ethereum, economy, crypto"><a href="/es/keywords/ethereum/">Ethereum</a> · <a href="/es/keywords/economy/">Economía</a> · <a href="/es/keywords/crypto/">Cripto</a></span>
+      </div>
+    </div>
+  </header>
+  <p class="hero-caption full-width">
+    <span class="eyebrow">Sobre la imagen</span>
+    <span class="hero-caption-note">En Yap, grandes discos de piedra cambiaban de dueño sin moverse nunca: toda la comunidad llevaba la cuenta de quién era dueño de cuál. Ese es el trabajo de un backend financiero, un registro compartido de propiedad y obligaciones en el que todos pueden confiar sin tener que cargar el activo de un lado a otro.</span>
+    <span>Piedras rai alineadas en un banco de dinero de piedra en el pueblo de Gal, Kanifay, Yap, Estados Federados de Micronesia, 2013. Foto: stevenson_john, CC BY-SA 2.0, vía Wikimedia Commons.</span>
+  </p>
+
+
+    <div class="reading paper">
+      <aside class="reading-rail">
+        
+  
+  <nav class="toc" aria-label="Contenido">
+    <h2>Contenido</h2>
+    <ul>
+      <li>
+        <a href="https://federicocarrone.com/es/series/ethereum/the-new-financial-backend-of-the-world/#three-frictions">Tres fricciones</a>
+      </li>
+      <li>
+        <a href="https://federicocarrone.com/es/series/ethereum/the-new-financial-backend-of-the-world/#new-financial-services-and-global-reach">Nuevos servicios financieros y alcance global</a>
+      </li>
+      <li>
+        <a href="https://federicocarrone.com/es/series/ethereum/the-new-financial-backend-of-the-world/#institutional-transformation-and-long-term-dynamics">Transformación institucional y dinámicas de largo plazo</a>
+      </li>
+      <li>
+        <a href="https://federicocarrone.com/es/series/ethereum/the-new-financial-backend-of-the-world/#conclusion">Conclusión</a>
+      </li>
+      <li>
+        <a href="https://federicocarrone.com/es/series/ethereum/the-new-financial-backend-of-the-world/#further-reading">Lecturas recomendadas</a>
+      </li>
+    </ul>
+  </nav>
+  
+
+      </aside>
+
+      <div class="prose">
+        <p class="mt-notice">Traducción automática del original en inglés, todavía sin revisar. <a href="https://federicocarrone.com/series/ethereum/the-new-financial-backend-of-the-world/" hreflang="en" lang="en">Leer el original</a>.</p>
+        
+
+        <p><strong>Por Federico Carrone y Roberto Catalan</strong></p>
+<p>El <a href="https://federicocarrone.com/es/series/ethereum/the-missing-institution-of-the-internet/">artículo anterior</a> sostuvo que internet dejó un hueco en la infraestructura institucional: movió la información pero no la propiedad. Ethereum llena ese hueco incorporando la propiedad, la transferencia y el cumplimiento en software compartido. Hoy las instituciones financieras gastan recursos enormes en autorización, contabilidad, conciliación y compliance. Ethereum reemplaza una parte de ese aparato con un entorno de ejecución programable y cumplimiento criptográfico. Este artículo mira los mecanismos económicos concretos a través de los cuales funciona ese reemplazo.</p>
+<h2 id="three-frictions"><a class="zola-anchor" href="#three-frictions" aria-label="Anchor link for: three-frictions">#</a>Tres fricciones</h2>
+<p>Algunos economistas describen los costos de transacción a través de tres fricciones: triangulación, transferencia y confianza. La triangulación tiene que ver con cómo los actores económicos se identifican entre sí y acuerdan los términos. La transferencia, con cómo se mueve el valor entre ellos. La confianza, con el cumplimiento de las obligaciones. La arquitectura financiera tradicional maneja estas fricciones con escala, sistemas propietarios y coordinación entre intermediarios.</p>
+<p>Ethereum baja las tres, y los números ya son difíciles de ignorar. Tomá la transferencia: las stablecoins, tokens en dólares que viven en la cadena, liquidaron unos 27,6 billones de dólares en 2024, más que Visa y Mastercard juntas, con cerca del 95% de ese volumen sobre Ethereum y sus rollups. La mayor parte de esa cifra es flujo de exchanges y bots más que pagos genuinos, así que hay que descontarla mucho, pero la porción de pagos es real y está creciendo, y un dólar se puede mover entre dos desconocidos en países distintos en segundos y por centavos, sin una cadena de bancos corresponsales en el medio. Tomá la confianza: un préstamo en Aave nunca pregunta quién sos. Las reglas de garantía están en un contrato que liquida la posición automáticamente cuando cruza un umbral, y cualquiera puede leer ese contrato antes de firmar.</p>
+<p>Nada de esto elimina a las instituciones; cambia qué partes del stack tienen que construir. Una startup que ofrece cuentas en dólares en Lagos o en Buenos Aires ya no construye liquidación, custodia ni compensación. Las hereda como una startup web hereda TCP/IP, y pone su esfuerzo en el producto y la distribución. Eso les permite a las empresas atender mercados que los jugadores establecidos descartan por demasiado chicos o demasiado complejos.</p>
+<p>Tener un único libro contable global también cambia la dinámica operativa. Muchas instituciones manejan varias bases de datos que requieren conciliaciones frecuentes y siguen siendo vulnerables a errores. Ethereum mantiene un registro replicado y actualizado de forma continua que no se puede modificar retroactivamente. La redundancia y la capacidad de recuperación pasan a ser propiedades por defecto y no funciones internas costosas.</p>
+<p>La seguridad sigue el mismo patrón. En vez de defender una base de datos central, Ethereum reparte la verificación entre muchos actores independientes. Alterar la historia exige coordinación a gran escala y se vuelve prohibitivamente caro. La confianza surge del diseño del sistema y no de promesas institucionales.</p>
+<h2 id="new-financial-services-and-global-reach"><a class="zola-anchor" href="#new-financial-services-and-global-reach" aria-label="Anchor link for: new-financial-services-and-global-reach">#</a>Nuevos servicios financieros y alcance global</h2>
+<p>Esto se ve en lo que la gente realmente hace con Ethereum. En Argentina, donde el peso perdió más de la mitad de su valor frente al dólar en 2023, los ahorristas comunes tienen USDT como antes tenían dólares billete en un cajón, salvo que esta versión se mueve. Las remesas que cuestan el promedio global de alrededor del 6% a través de una empresa de envío de dinero se mueven como stablecoins por una fracción de eso. Y los instrumentos van subiendo en la escala de respetabilidad: los fondos tokenizados de letras del Tesoro de EE. UU. pasaron de unos 140 millones de dólares a principios de 2024 a cerca de 8.000 millones a fines de 2025, encabezados por BUIDL de BlackRock con alrededor de 2.800 millones, mientras Franklin Templeton maneja un fondo money market de deuda pública cuyos registros de cuotapartistas viven en siete cadenas distintas.</p>
+<p>El patrón de fondo es siempre el mismo. El trabajo que antes vivía dentro de una organización, conciliar libros contables, probar saldos, hacer cumplir los términos de un acuerdo, pasa a un software compartido que cualquier participante puede leer. A la empresa le quedan las partes que realmente la diferencian, el producto y la distribución, y crece ganando usuarios y no reconstruyendo la plomería que sus competidores ya tienen.</p>
+<p>El impacto se ve más en mercados con sistemas financieros frágiles. En economías con monedas inestables o redes de pago lentas, Ethereum da mejoras funcionales inmediatas. En los mercados desarrollados los beneficios parecen incrementales, pero se acumulan a medida que más instrumentos y procesos se vuelven programables.</p>
+<h2 id="institutional-transformation-and-long-term-dynamics"><a class="zola-anchor" href="#institutional-transformation-and-long-term-dynamics" aria-label="Anchor link for: institutional-transformation-and-long-term-dynamics">#</a>Transformación institucional y dinámicas de largo plazo</h2>
+<p>Muchos instrumentos financieros son heterogéneos. La deuda corporativa es un ejemplo claro. Los términos varían según el vencimiento, el cupón, los covenants, la garantía y el riesgo. Operarla depende de negociaciones bilaterales y de intermediarios que llevan los registros y hacen cumplir las obligaciones. Ethereum puede representar estos instrumentos de forma digital, seguir quién es dueño y ejecutar los términos automáticamente. Los contratos conservan su especificidad, mientras que la administración se vuelve estandarizada e interoperable.</p>
+<p>El límite entre lo que las empresas tienen que construir y lo que el software puede hacer cumplir se está moviendo. La regulación y los sistemas legales siguen siendo centrales, pero las instituciones que se apoyan sobre ellos se ven distintas cuando la liquidación, la custodia y el cumplimiento quedan a cargo de una infraestructura compartida en vez de sistemas propietarios.</p>
+<p>Ethereum ya funciona como un riel financiero alternativo. Varios clientes desarrollados de forma independiente, un uso real considerable, una comunidad de investigación activa y un compromiso con la apertura y la verificación lo distinguen de otras redes blockchain.</p>
+<h2 id="conclusion"><a class="zola-anchor" href="#conclusion" aria-label="Anchor link for: conclusion">#</a>Conclusión</h2>
+<p>Ethereum convierte fricciones financieras centrales en funciones de software, y eso cambia la economía de construir y operar servicios financieros. Las instituciones se vuelven más livianas, enfocadas en el producto y la distribución más que en la infraestructura interna.</p>
+<p>Las transiciones tecnológicas empiezan en nichos donde los jugadores establecidos no satisfacen la demanda. A medida que los sistemas maduran, los costos bajan y una adopción más amplia se vuelve posible. Ethereum siguió ese camino. Empezó con comunidades nativas de internet, se expandió por mercados emergentes donde los usuarios no tenían herramientas financieras confiables y ahora está en posición de mejorar los mercados masivos al hacer que las empresas financieras sean más fáciles de crear y operar.</p>
+<p>El software se está convirtiendo en el principio organizador de la infraestructura financiera. Ethereum lo vuelve concreto. La regulación y la adaptación institucional van a definir hasta dónde llega, pero los incentivos económicos ya apuntan hacia sistemas abiertos, verificables y resilientes.</p>
+<h2 id="further-reading"><a class="zola-anchor" href="#further-reading" aria-label="Anchor link for: further-reading">#</a>Lecturas recomendadas</h2>
+<ul>
+<li>DefiLlama. <a rel="noopener external" target="_blank" href="https://defillama.com/stablecoins">Stablecoin market cap and supply</a>.</li>
+<li>The Defiant (2025). <a rel="noopener external" target="_blank" href="https://thedefiant.io/news/blockchains/stablecoins-process-27-6-trillion-2024-surpassing-visa-95-settled-on-ethereum-4b7c2671">Stablecoins Process $27.6 Trillion in 2024, Surpassing Visa, With 95% Settled on Ethereum</a>.</li>
+<li>Yellow.com (2025). <a rel="noopener external" target="_blank" href="https://yellow.com/en-US/research/tokenized-us-treasuries-hit-dollar73b-in-2025-complete-guide-to-digital-treasury-bonds">Tokenized U.S. Treasuries Hit $7.3B in 2025</a>.</li>
+</ul>
+
+
+        <div class="end-matter">
+          <nav class="previous-next-episodes" aria-label="Navegación de la serie"><a href="https:&#x2F;&#x2F;federicocarrone.com&#x2F;es&#x2F;series&#x2F;ethereum&#x2F;the-missing-institution-of-the-internet&#x2F;" class="button text-align-start" rel="prev">
+                <span class="episode-nav-label">Episodio anterior</span>
+                <span class="episode-nav-title">La institución que le falta a internet</span>
+              </a></nav>
+
+          <p class="series-backlink">De la serie <a href="/es/series/ethereum/">Ethereum</a>.</p>
+
+          <section class="cite" aria-label="Cómo citar">
+    <p class="cite-label eyebrow">Citá este texto</p><p class="cite-plain">Federico Carrone, Roberto Catalan. “El nuevo backend financiero del mundo.” De la serie <em>Ethereum</em>. federicocarrone.com (diciembre de 2025). https:&#x2F;&#x2F;federicocarrone.com&#x2F;es&#x2F;series&#x2F;ethereum&#x2F;the-new-financial-backend-of-the-world.</p>
+<pre class="cite-bibtex"><code>@misc{carrone2025newfinancial,
+  title        = {El nuevo backend financiero del mundo},
+  author       = {Carrone, Federico and Roberto Catalan},
+  series       = {Ethereum},
+  howpublished = {federicocarrone.com},
+  year         = {2025},
+  month        = dec,
+  url          = {https:&#x2F;&#x2F;federicocarrone.com&#x2F;es&#x2F;series&#x2F;ethereum&#x2F;the-new-financial-backend-of-the-world}
+}</code></pre>
+  </section>
+
+
+          
+<p class="ai-colophon">Escrito con un LLM, como todo lo de este sitio. Las ideas y los errores son míos. <a href="/es/about/#how-i-write">Cómo escribo</a>.</p>
+
+
+          
+          <ul class="tag-list" aria-label="Temas">
+            <li><a href="/es/keywords/ethereum/">Ethereum</a></li>
+            <li><a href="/es/keywords/economy/">Economía</a></li>
+            <li><a href="/es/keywords/crypto/">Cripto</a></li>
+          </ul>
+          
+
+          
+  <nav class="ideas-in" aria-label="Ideas en este texto">
+    <span class="ideas-in-label">Ideas en este texto</span>
+    <a class="ideas-in-chip ideas-in-chip--markets" href="/es/explore/#idea=money">Dinero</a>
+    <a class="ideas-in-chip ideas-in-chip--systems" href="/es/explore/#idea=ethereum">Ethereum</a>
+    <a class="ideas-in-chip ideas-in-chip--culture" href="/es/explore/#idea=institutions">Instituciones</a>
+    <a class="ideas-in-chip ideas-in-chip--culture" href="/es/explore/#idea=friction">Fricción</a>
+  </nav>
+
+
+
+          
+          
+          <nav class="share-bar" aria-label="Compartir este artículo">
+            <span class="share-label">Compartir</span>
+            <a href="https://x.com/intent/tweet?url=https%3A%2F%2Ffedericocarrone%2Ecom%2Fes%2Fseries%2Fethereum%2Fthe%2Dnew%2Dfinancial%2Dbackend%2Dof%2Dthe%2Dworld%2F&text=El%20nuevo%20backend%20financiero%20del%20mundo" target="_blank" rel="noopener noreferrer" title="Compartir en X">X</a>
+            <a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Ffedericocarrone%2Ecom%2Fes%2Fseries%2Fethereum%2Fthe%2Dnew%2Dfinancial%2Dbackend%2Dof%2Dthe%2Dworld%2F" target="_blank" rel="noopener noreferrer" title="Compartir en LinkedIn">LinkedIn</a>
+            <a href="mailto:?subject=El%20nuevo%20backend%20financiero%20del%20mundo&body=https%3A%2F%2Ffedericocarrone%2Ecom%2Fes%2Fseries%2Fethereum%2Fthe%2Dnew%2Dfinancial%2Dbackend%2Dof%2Dthe%2Dworld%2F" title="Compartir por mail">Email</a>
+            <button class="share-copy" data-url="https:&#x2F;&#x2F;federicocarrone.com&#x2F;es&#x2F;series&#x2F;ethereum&#x2F;the-new-financial-backend-of-the-world&#x2F;" title="Copiar enlace">Copiar enlace</button>
+          </nav>
+
+          <aside class="newsletter">
+  <p class="newsletter-cta">¿Te gustó? Suscribite para recibir nuevos ensayos por mail.</p>
+  <form action="https://buttondown.com/api/emails/embed-subscribe/federicocarrone" method="post" class="newsletter-form">
+    <input type="hidden" name="tag" value="federicocarrone.com" />
+    <input type="email" name="email" placeholder="tu@email.com" required aria-label="Dirección de email" autocomplete="email" />
+    <button type="submit">Suscribirme</button>
+  </form>
+</aside>
+
+        </div>
+      </div>
+    </div>
+
+    
+  <nav class="read-next" aria-label="Seguí leyendo">
+    <div class="section-head"><h2>Seguí leyendo</h2></div>
+    <ul class="card-grid">
+      <li>
+        <a class="card" href="https://federicocarrone.com/es/articles/crypto-doctrine/">
+          <img src="&#x2F;images&#x2F;photos&#x2F;berlin-bank-inflation-1923.webp" class="card-image"
+  srcset="https://federicocarrone.com/processed_images/berlin-bank-inflation-1923.601f970149ca72f3.webp 480w, https://federicocarrone.com/processed_images/berlin-bank-inflation-1923.4addb26e268093b4.webp 800w, https://federicocarrone.com/processed_images/berlin-bank-inflation-1923.1480e090daeebe12.webp 1200w"
+  sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 30vw"
+  width="2400" height="1722"
+  alt="Un hombre de traje estira el brazo hacia una pared de fajos de billetes apilados del piso al techo, en una bóveda de banco iluminada por una sola lámpara colgante" style="object-position:center" loading="lazy" decoding="async" />
+          <span class="card-title">Doctrina cripto</span>
+          <span class="card-dek">Cripto encontró product-market fit donde la confianza es más débil: economías con inflación o censura, y comunidades nativas de internet que necesitan coordinación y mercados programables.</span>
+        </a>
+      </li>
+      <li>
+        <a class="card" href="https://federicocarrone.com/es/series/ethereum/the-missing-institution-of-the-internet/">
+          <img src="&#x2F;images&#x2F;photos&#x2F;land-office-line-1893.webp" class="card-image"
+  srcset="https://federicocarrone.com/processed_images/land-office-line-1893.39be5134e0881a4b.webp 480w, https://federicocarrone.com/processed_images/land-office-line-1893.9589f631cd6b18b3.webp 800w, https://federicocarrone.com/processed_images/land-office-line-1893.fe642c3c40dbdea5.webp 1200w"
+  sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 30vw"
+  width="2400" height="1478"
+  alt="Una multitud apretada de hombres con sombrero parados en la calle frente a una oficina de tierras de madera, con un cartel de abogados para impugnaciones en un edificio detrás, y una leyenda escrita a mano a lo largo del borde inferior de la copia" style="object-position:center 35%" loading="lazy" decoding="async" />
+          <span class="card-title">La institución que le falta a internet</span>
+          <span class="card-dek">Internet abarató el movimiento de la información, pero dejó la propiedad en manos de plataformas y jurisdicciones. Ethereum es un intento de arreglar esa capa faltante.</span>
+        </a>
+      </li>
+      <li>
+        <a class="card" href="https://federicocarrone.com/es/series/les-circuits-longs/dissolution-without-construction/">
+          <img src="&#x2F;images&#x2F;photos&#x2F;pruitt-igoe-demolition.webp" class="card-image"
+  srcset="https://federicocarrone.com/processed_images/pruitt-igoe-demolition.33bec437aadb5f52.webp 480w, https://federicocarrone.com/processed_images/pruitt-igoe-demolition.a360b72584ed9c8d.webp 800w, https://federicocarrone.com/processed_images/pruitt-igoe-demolition.c9f56b01e34e7dc3.webp 1200w"
+  sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 30vw"
+  width="2400" height="1895"
+  alt="Una hilera de bloques de departamentos de once pisos que se doblan y se derrumban entre nubes de polvo, con torres intactas y el Gateway Arch detrás" style="object-position:center 55%" loading="lazy" decoding="async" />
+          <span class="card-title">Disolución sin construcción</span>
+          <span class="card-dek">Cada tecnología de coordinación anterior que disolvió una forma de ser uno mismo también cultivó la siguiente. Los sistemas algorítmicos actuales solo disuelven. El problema es el desfase de velocidades.</span>
+        </a>
+      </li>
+      
+    </ul>
+  </nav>
+  
+
+  </article>
+
+</main>
+
+<footer class="full-width content-grid">
+  <div class="footer">
+    <div class="footer-brand">
+      <a class="site-brand" href="&#x2F;es/">Federico Carrone</a>
+      <p>Buenos Aires. Escribo sobre lo que se compone con el tiempo.</p>
+    </div>
+    <div>
+      <h2>Contacto</h2>
+
+      <ul>
+        <li><a href="mailto:mail@fcarrone.com" title="Email">mail@fcarrone.com</a></li>
+        <li><a href="https://x.com/federicocarrone" title="Saludame en X" rel="me">X</a></li>
+        <li><a href="https://github.com/unbalancedparentheses" title="Saludame en GitHub">GitHub</a></li>
+        <li><a href="https://www.linkedin.com/in/federicocarrone/" title="Conectemos en LinkedIn" rel="me">LinkedIn</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>Empresas</h2>
+
+      <ul>
+        <li><a href="https://ergodicgroup.com">ergodicgroup.com</a></li>
+        <li><a href="https://lambdaclass.com/">lambdaclass.com</a></li>
+      </ul>
+    </div>
+
+    <div>
+      <h2>Explorar</h2>
+
+      <ul>
+        <li><a href="&#x2F;es/keywords/">Temas</a></li>
+        <li><a href="https://federicocarrone.com/es/rss.xml">RSS</a></li>
+        <li><a href="https://federicocarrone.com/es/atom.xml">Atom</a></li>
+      </ul>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

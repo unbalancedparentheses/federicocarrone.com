@@ -1,0 +1,786 @@
+<!doctype html>
+<html lang="en">
+<head><meta http-equiv="content-type" content="text/html; charset=utf-8" />
+
+  <meta
+  http-equiv="content-security-policy"
+  content="default-src 'self'; img-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self' https://cloud.umami.is; child-src 'self' https://www.youtube-nocookie.com; connect-src 'self' https://api-gateway.umami.dev; form-action 'self' https://buttondown.com"
+  >
+
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="color-scheme" content="dark light" />
+  <meta name="theme-color" content="#0a0a0b" />
+
+  <title>Fixed Points and Attractors | Federico Carrone</title>
+
+  <link rel="preload" href="/fonts/gloock-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/fonts/pagella-regular-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="https://federicocarrone.com/style/min/main.css?h=0b1fb4744e9375336f1a" />
+  
+  <link rel="stylesheet" href="https://federicocarrone.com/giallo.css" />
+
+  <link rel="icon" type="image/svg+xml" href="https://federicocarrone.com/favicon.svg" />
+  <link rel="icon" type="image/png" sizes="48x48" href="https://federicocarrone.com/favicon-48.png" />
+  <link rel="icon" type="image/x-icon" href="https://federicocarrone.com/favicon.ico" />
+  <link rel="apple-touch-icon" sizes="180x180" href="https://federicocarrone.com/apple-touch-icon.png" />
+  <link rel="alternate" type="application/rss+xml" title="RSS Feed" href="https://federicocarrone.com/rss.xml" />
+  <link rel="alternate" type="application/atom+xml" title="Atom Feed" href="https://federicocarrone.com/atom.xml" />
+  <link rel="alternate" type="text/plain" title="LLM Context" href="https://federicocarrone.com/llms.txt" />
+  <link rel="alternate" type="text/plain" title="LLM Full Context" href="https://federicocarrone.com/llms-full.txt" />
+  <link rel="alternate" type="text/markdown" title="Markdown" href="https://federicocarrone.com/series/fixed-point-ladder/fixed-points-and-attractors/index.md" />
+
+  <link rel="preconnect" href="https://cloud.umami.is" crossorigin />
+  <link rel="dns-prefetch" href="https://cloud.umami.is" />
+  <link rel="preconnect" href="https://api-gateway.umami.dev" crossorigin />
+  <link rel="dns-prefetch" href="https://api-gateway.umami.dev" />
+
+  <meta name="author" content="Federico Carrone" />
+  <meta name="robots" content="index, follow" />
+  <meta name="description" content="The foundation of the ladder: repeated rules, dynamical systems, fixed points, attractors, basins, bifurcations, Newton iteration, and the logistic map." />
+  <meta property="og:title" content="Fixed Points and Attractors, from the series When Rules Repeat: The Fixed Point Ladder" />
+  <meta property="og:description" content="The foundation of the ladder: repeated rules, dynamical systems, fixed points, attractors, basins, bifurcations, Newton iteration, and the logistic map." />
+  <meta property="og:site_name" content="Federico Carrone" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="article:published_time" content="2025-06-08T00:00:00Z" />
+  <meta property="article:author" content="https://federicocarrone.com/about/" />
+  <meta property="article:tag" content="fixed points" />
+  <meta property="article:tag" content="attractors" />
+  <meta property="article:tag" content="dynamical systems" />
+  <meta property="article:tag" content="Banach" />
+  <meta property="article:tag" content="Newton method" />
+  <meta property="article:tag" content="logistic map" /><meta property="og:type" content="article" />
+  <meta property="og:url" content="https://federicocarrone.com/series/fixed-point-ladder/fixed-points-and-attractors/" />
+  <meta property="og:image" content="https://federicocarrone.com/processed_images/kitt-peak-star-trails.62c8699d228151b0.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Hundreds of concentric star trails wheeling around a dark centre in the night sky above a mountaintop observatory with a white domed telescope and scattered city lights on the horizon" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Fixed Points and Attractors" />
+  <meta name="twitter:description" content="The foundation of the ladder: repeated rules, dynamical systems, fixed points, attractors, basins, bifurcations, Newton iteration, and the logistic map." />
+  <meta name="twitter:image" content="https://federicocarrone.com/processed_images/kitt-peak-star-trails.62c8699d228151b0.jpg" />
+  <meta name="twitter:site" content="@federicocarrone" />
+  <meta name="twitter:creator" content="@federicocarrone" />
+  <link rel="alternate" hreflang="en" href="https://federicocarrone.com/series/fixed-point-ladder/fixed-points-and-attractors/" />
+  <link rel="alternate" hreflang="x-default" href="https://federicocarrone.com/series/fixed-point-ladder/fixed-points-and-attractors/" />
+  <link rel="alternate" hreflang="es" href="https://federicocarrone.com/es/series/fixed-point-ladder/fixed-points-and-attractors/" />
+  <link rel="canonical" href="https://federicocarrone.com/series/fixed-point-ladder/fixed-points-and-attractors/" />
+
+  <script defer src="https://cloud.umami.is/script.js" data-website-id="062ee306-b2e8-479b-80fd-1afeefa0bb29"></script>
+  <script defer src="https://federicocarrone.com/js/code-copy.js?h=92f422011ed543a4a331"></script>
+  <script defer src="https://federicocarrone.com/js/reading-progress.js?h=8ec4e2a70c0de7366ab0"></script>
+  <script defer src="https://federicocarrone.com/js/ui.js?h=b32485c832f619c91c18"></script>
+  <link rel="stylesheet" href="https://federicocarrone.com/vendor/katex/katex.min.css" />
+  <script defer src="https://federicocarrone.com/vendor/katex/katex.min.js"></script>
+  <script defer src="https://federicocarrone.com/vendor/katex/auto-render.min.js"></script>
+  <script defer src="https://federicocarrone.com/js/katex-init.js?h=44c2f3024d1731718ea5"></script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "@id": "https://federicocarrone.com/#website",
+    "url": "https://federicocarrone.com/",
+    "name": "Federico Carrone",
+    "alternateName": "federicocarrone.com",
+    "publisher": {
+      "@type": "Person",
+      "@id": "https://federicocarrone.com/about/#person",
+      "name": "Federico Carrone",
+      "url": "https://federicocarrone.com/about/"
+    },
+    "inLanguage": "en",
+    "potentialAction": {
+      "@type": "SearchAction",
+      "target": {
+        "@type": "EntryPoint",
+        "urlTemplate": "https://federicocarrone.com/search/?q={search_term_string}"
+      },
+      "query-input": "required name=search_term_string"
+    }
+  }
+  </script>
+
+  
+  
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": "Fixed Points and Attractors",
+    "author": [{
+      "@type": "Person",
+      "@id": "https://federicocarrone.com/about/#person",
+      "name": "Federico Carrone",
+      "url": "https://federicocarrone.com/about/",
+      "sameAs": [
+        "https://x.com/federicocarrone",
+        "https://github.com/unbalancedparentheses",
+        "https://www.linkedin.com/in/federicocarrone/",
+        "https://ergodicgroup.com/team/"
+      ]
+    }],
+    "publisher": {
+      "@type": "Person",
+      "@id": "https://federicocarrone.com/about/#person",
+      "name": "Federico Carrone",
+      "url": "https://federicocarrone.com"
+    },
+    "url": "https://federicocarrone.com/series/fixed-point-ladder/fixed-points-and-attractors/",
+    "isPartOf": [
+      {
+        "@id": "https://federicocarrone.com/#website"
+      },
+      {
+        "@type": "CreativeWorkSeries",
+        "name": "When Rules Repeat: The Fixed Point Ladder",
+        "url": "https://federicocarrone.com/series/fixed-point-ladder/"
+      }
+    ],
+    "inLanguage": "en",
+    "datePublished": "2025-06-08",
+    "image": "https://federicocarrone.com/processed_images/kitt-peak-star-trails.62c8699d228151b0.jpg",
+    "description": "The foundation of the ladder: repeated rules, dynamical systems, fixed points, attractors, basins, bifurcations, Newton iteration, and the logistic map.",
+    "keywords": "fixed points, attractors, dynamical systems, Banach, Newton method, logistic map",
+    "wordCount": 3720,
+    "timeRequired": "PT19M",
+    "mainEntityOfPage": {
+      "@type": "WebPage",
+      "@id": "https://federicocarrone.com/series/fixed-point-ladder/fixed-points-and-attractors/"
+    }
+  }
+  </script>
+  
+</head>
+<body class="content-grid has-hero">
+
+<a class="skip-link" href="#main">Skip to content</a>
+<div id="reading-progress" class="full-width" aria-hidden="true"></div><header class="site-header full-width">
+  <a class="site-brand" href="/">Federico Carrone</a>
+  <nav id="menu" aria-label="Main navigation">
+    <button id="menu-toggle" class="menu-toggle" aria-label="Toggle menu" aria-expanded="false">&#9776;</button>
+    <ul>
+      <li><a href="/about/">About</a></li>
+      <li><a href="/articles/">Articles</a></li>
+      <li><a href="/series/" aria-current="page">Series</a></li>
+      <li><a href="/talks/">Talks</a></li>
+      <li><a href="/library/">Library</a></li>
+      <li><a href="/explore/">Explore</a></li>
+      <li><a href="/licenciatura-sistemas-complejos/">Complex Systems</a></li>
+      <li><a href="/search/">Search</a></li>
+      <li class="lang-switch" aria-label="Language">
+        <span class="lang-current" aria-current="true" title="English">EN</span><a href="https://federicocarrone.com/es/series/fixed-point-ladder/fixed-points-and-attractors/" hreflang="es" lang="es" title="Leer en español">ES</a>
+      </li>
+    </ul>
+  </nav>
+</header>
+
+<main id="main" class="full-width content-grid" vocab="https://schema.org">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Home",
+        "item": "https://federicocarrone.com/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Series",
+        "item": "https://federicocarrone.com/series/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "When Rules Repeat: The Fixed Point Ladder",
+        "item": "https://federicocarrone.com/series/fixed-point-ladder/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 4,
+        "name": "Fixed Points and Attractors"
+      }
+    ]
+  }
+  </script>
+
+  <article class="series-episode" typeof="Article">
+    <span property="isPartOf" typeof="CreativeWorkSeries" hidden><span property="name">When Rules Repeat: The Fixed Point Ladder</span><link property="url" href="https://federicocarrone.com/series/fixed-point-ladder/" /></span>
+    <header class="page-hero full-width">
+    <img src="&#x2F;images&#x2F;photos&#x2F;kitt-peak-star-trails.webp"
+  srcset="https://federicocarrone.com/processed_images/kitt-peak-star-trails.a8219e5f9b415198.webp 640w, https://federicocarrone.com/processed_images/kitt-peak-star-trails.1512295835a70ec9.webp 1024w, https://federicocarrone.com/processed_images/kitt-peak-star-trails.526f6749b93e0ab0.webp 1600w, https://federicocarrone.com/processed_images/kitt-peak-star-trails.07e3d817422a3f2b.webp 2400w"
+  sizes="100vw"
+  width="2400" height="1603"
+  alt="Hundreds of concentric star trails wheeling around a dark centre in the night sky above a mountaintop observatory with a white domed telescope and scattered city lights on the horizon" fetchpriority="high" />
+    <div class="page-hero-body">
+      <a class="eyebrow" href="/series/fixed-point-ladder/">Series · When Rules Repeat: The Fixed Point Ladder — Repeated rules, from stability to chaos and self-reference</a>
+      <h1 property="name">Fixed Points and Attractors</h1>
+      <p class="page-hero-dek">The foundation of the ladder: repeated rules, dynamical systems, fixed points, attractors, basins, bifurcations, Newton iteration, and the logistic map.</p>
+      <div class="page-hero-meta">
+        <time datetime="2025-06-08" property="datePublished">June 8, 2025</time>
+        <span property="timeRequired" content="PT19M">19 min read</span>
+        <span property="keywords" content="fixed points, attractors, dynamical systems, Banach, Newton method, logistic map"><a href="/keywords/fixed-points/">fixed points</a> · <a href="/keywords/attractors/">attractors</a> · <a href="/keywords/dynamical-systems/">dynamical systems</a> · <a href="/keywords/banach/">Banach</a> · <a href="/keywords/newton-method/">Newton method</a> · <a href="/keywords/logistic-map/">logistic map</a></span>
+      </div>
+    </div>
+  </header>
+  <p class="hero-caption full-width">
+    <span class="eyebrow">On the image</span>
+    <span class="hero-caption-note">As the Earth turns, every star in a long exposure draws an arc around a single point that does not move. The whole sky is transformed and one point is left where it was, which is what a fixed point is.</span>
+    <span>Star trails circling the celestial pole above Kitt Peak National Observatory, Arizona, 2025. Photo: DESI Collaboration/DOE/KPNO/NOIRLab/NSF/AURA/L. Tyas, CC BY 4.0, via Wikimedia Commons.</span>
+  </p>
+
+
+    <div class="reading paper">
+      <aside class="reading-rail">
+        
+  
+  <nav class="toc" aria-label="Table of contents">
+    <h2>Table of contents</h2>
+    <ul>
+      <li>
+        <a href="https://federicocarrone.com/series/fixed-point-ladder/fixed-points-and-attractors/#the-minimum-vocabulary">The Minimum Vocabulary</a>
+      </li>
+      <li>
+        <a href="https://federicocarrone.com/series/fixed-point-ladder/fixed-points-and-attractors/#repetition-creates-fixed-points">Repetition Creates Fixed Points</a>
+        <ul>
+            <li>
+              <a href="https://federicocarrone.com/series/fixed-point-ladder/fixed-points-and-attractors/#simulation-contraction">Simulation: Contraction</a>
+            </li>
+            <li>
+              <a href="https://federicocarrone.com/series/fixed-point-ladder/fixed-points-and-attractors/#newton-s-method-practical-fixed-point-iteration">Newton’s Method: Practical Fixed-Point Iteration</a>
+            </li>
+        </ul>
+      </li>
+      <li>
+        <a href="https://federicocarrone.com/series/fixed-point-ladder/fixed-points-and-attractors/#fixed-points-create-attractors">Fixed Points Create Attractors</a>
+      </li>
+      <li>
+        <a href="https://federicocarrone.com/series/fixed-point-ladder/fixed-points-and-attractors/#parameters-create-bifurcations">Parameters Create Bifurcations</a>
+        <ul>
+            <li>
+              <a href="https://federicocarrone.com/series/fixed-point-ladder/fixed-points-and-attractors/#simulation-stability-derivative">Simulation: Stability Derivative</a>
+            </li>
+            <li>
+              <a href="https://federicocarrone.com/series/fixed-point-ladder/fixed-points-and-attractors/#simulation-cobweb-diagram">Simulation: Cobweb Diagram</a>
+            </li>
+            <li>
+              <a href="https://federicocarrone.com/series/fixed-point-ladder/fixed-points-and-attractors/#simulation-logistic-bifurcation">Simulation: Logistic Bifurcation</a>
+            </li>
+        </ul>
+      </li>
+      <li>
+        <a href="https://federicocarrone.com/series/fixed-point-ladder/fixed-points-and-attractors/#further-reading">Further Reading</a>
+      </li>
+    </ul>
+  </nav>
+  
+
+      </aside>
+
+      <div class="prose">
+        
+
+        <p>Start with something small: a number, a rule, and the patience to apply the rule again.</p>
+<p><strong>What happens when you repeatedly apply a rule?</strong></p>
+<p>That question is small enough to fit into a first course in analysis, but it opens into a surprising amount of modern mathematics. A repeated rule can settle into a fixed point. A fixed point can become an attractor. An attractor can split. Repeated splitting can become chaos. Chaos can leave behind fractal geometry. Fractal geometry can show up statistically as power laws. Power laws can make averages unstable. Once time and recurrence matter, number theory enters. Once a system can encode and act on itself, logic and computation enter. Once you want the same pattern without caring whether the objects are numbers, programs, proofs, or types, category theory enters.</p>
+<p>I will keep the level deliberately concrete. Whenever a bigger word appears, the word should earn its keep.</p>
+<h2 id="the-minimum-vocabulary"><a class="zola-anchor" href="#the-minimum-vocabulary" aria-label="Anchor link for: the-minimum-vocabulary">#</a>The Minimum Vocabulary</h2>
+<p>A <strong>dynamical system</strong> is a system whose state changes according to a rule.</p>
+<p>The state is the information you need in order to know where the system is. For a one-dimensional example, the state might be a single number $x$. For a planet, the state might include position and velocity. For a market, it might include prices, inventories, leverage, and beliefs. For a program, it might include memory, registers, and input.</p>
+<p>The set of all possible states is called the <strong>state space</strong>.</p>
+<p>If time moves in discrete steps, the rule usually looks like:</p>
+<p>$$x_{n+1}=f(x_n).$$</p>
+<p>Read this as:</p>
+<blockquote>
+<p>the next state equals a function of the current state.</p>
+</blockquote>
+<p>The sequence:</p>
+<p>$$x_0,x_1,x_2,x_3,\ldots$$</p>
+<p>is called the <strong>orbit</strong> or <strong>trajectory</strong> of the starting point $x_0$.</p>
+<p>So the whole question becomes:</p>
+<blockquote>
+<p>If I start here and keep applying the same function, where does the orbit go?</p>
+</blockquote>
+<p>That is all a discrete dynamical system is.</p>
+<p>If time is continuous instead, the rule is usually written as a differential equation:</p>
+<p>$$\frac{dx}{dt}=F(x).$$</p>
+<p>Read this as:</p>
+<blockquote>
+<p>the velocity of the state is determined by the current state.</p>
+</blockquote>
+<p>This article mostly uses the discrete version because it is easier to see the fixed-point structure. But the same ideas apply to differential equations.</p>
+<p><img src="/images/articles/fixed-point-ladder.svg" alt="A vertical ladder connecting repeated transformations, fixed points, attractors, bifurcations, chaos, fractals, power laws, non-ergodicity, number theory, logic, and category theory" /></p>
+<h2 id="repetition-creates-fixed-points"><a class="zola-anchor" href="#repetition-creates-fixed-points" aria-label="Anchor link for: repetition-creates-fixed-points">#</a>Repetition Creates Fixed Points</h2>
+<p>Start with the simplest possible dynamical system:</p>
+<p>$$x_{n+1} = f(x_n).$$</p>
+<p>You choose an initial condition $x_0$, apply the rule once, get $x_1$, apply the same rule again, get $x_2$, and keep going. Eventually one of three things can happen:</p>
+<ol>
+<li>the sequence converges,</li>
+<li>the sequence cycles,</li>
+<li>the sequence becomes chaotic.</li>
+</ol>
+<p>The cleanest case is convergence. Take:</p>
+<p>$$f(x)=\frac{x+1}{2}.$$</p>
+<p>The fixed point is the value $x^\star$ satisfying:</p>
+<p>$$x^\star = f(x^\star).$$</p>
+<p>So:</p>
+<p>$$x^\star = \frac{x^\star+1}{2}$$</p>
+<p>and therefore:</p>
+<p>$$x^\star = 1.$$</p>
+<p>The star in $x^\star$ is just notation. It means “the special value we are solving for.” Nothing mystical.</p>
+<p>What matters is not that $1$ solves the equation, but that every starting point gets pulled there. If $e_n=x_n-1$ is the distance from the fixed point, then:</p>
+<p>$$e_{n+1}=\frac{x_n+1}{2}-1=\frac{x_n-1}{2}=\frac{e_n}{2}.$$</p>
+<p>So the error halves every step:</p>
+<p>$$e_n = 2^{-n}e_0.$$</p>
+<p>That is a <strong>contraction</strong>. A contraction is a function that always brings points closer together. If two inputs are one unit apart, their images might be only half a unit apart. Apply the function again and they are a quarter unit apart. Keep going and the distance collapses.</p>
+<p>Banach formalized the general theorem: if a map brings points closer together in a complete metric space, repeated application converges to a unique fixed point.</p>
+<p>The theorem is worth stating because it is the cleanest version of the whole ladder.</p>
+<p>Let $(X,d)$ be a complete metric space, and let $f:X\to X$ satisfy:</p>
+<p>$$d(f(x),f(y))\leq q,d(x,y)$$</p>
+<p>for every $x,y\in X$ and some constant $0&lt;q&lt;1$. Then there exists a unique fixed point $x^\star$ such that:</p>
+<p>$$f(x^\star)=x^\star,$$</p>
+<p>and for every starting point $x_0$:</p>
+<p>$$x_n=f^n(x_0)\to x^\star.$$</p>
+<p>Here is the notation unpacked:</p>
+<ol>
+<li>$X$ is the state space.</li>
+<li>$d(x,y)$ is the distance between two states.</li>
+<li>Complete means Cauchy sequences actually converge inside the space. For this essay, you can think “no missing limit points.”</li>
+<li>$f^n(x_0)$ means apply $f$ repeatedly $n$ times.</li>
+<li>$q&lt;1$ is the contraction factor.</li>
+</ol>
+<p>The proof is the mechanism. Successive iterates form a Cauchy sequence because the jumps shrink geometrically:</p>
+<p>$$d(x_{n+1},x_n)\leq q^n d(x_1,x_0).$$</p>
+<p>Completeness says the sequence has a limit. Continuity of $f$ says the limit must satisfy $f(x^\star)=x^\star$. The contraction inequality says there cannot be two such points, because if $x^\star$ and $y^\star$ were both fixed:</p>
+<p>$$d(x^\star,y^\star)=d(f(x^\star),f(y^\star))\leq qd(x^\star,y^\star),$$</p>
+<p>which is impossible unless the distance is zero.</p>
+<p>This is the basic fixed-point machine: contraction plus completeness produces existence, uniqueness, and convergence. Later the same pattern gets harder to recognize because the space is no longer a line. It might be a space of functions, proofs, programs, measures, or types. But the question stays the same: what operation is being repeated, and what does it leave invariant?</p>
+<p>Banach is not the only fixed-point theorem. It is just the cleanest one to start with because the mechanism is visible: distances shrink.</p>
+<p>There are other families:</p>
+<ol>
+<li><strong>Brouwer fixed points.</strong> A continuous map from a disk to itself has a fixed point. No contraction is required. This is the topological theorem behind many equilibrium arguments.</li>
+<li><strong>Kakutani fixed points.</strong> A set-valued version of Brouwer. This is one route to Nash equilibria in game theory.</li>
+<li><strong>Knaster-Tarski fixed points.</strong> A monotone function is one that preserves order: if $a\leq b$, then $f(a)\leq f(b)$. On a complete lattice, meaning an ordered collection where every subcollection has a least upper bound and a greatest lower bound, such a function has least and greatest fixed points. This is fundamental in logic, semantics, and recursive definitions.</li>
+<li><strong>Kleene fixed points.</strong> Under continuity conditions on ordered spaces, the least fixed point can be built by iterating from the bottom element.</li>
+</ol>
+<p>These theorems differ in what kind of structure they require: metric contraction, topology, convexity, or order. But they all answer the same question: when is a rule forced to leave something unchanged?</p>
+<p>The order-theoretic case returns later as the notation $\mu F$: the least fixed point of a functor or type constructor. In programming-language semantics, a recursive datatype is built by iterating from the empty approximation upward, exactly the Kleene picture in a different category.</p>
+<p>One familiar application is PageRank. A web-surfer distribution is repeatedly multiplied by a transition matrix. The ranking is the stationary vector:</p>
+<p>$$\pi=\pi P.$$</p>
+<p>That is a fixed point. Google’s original insight was not only “links are votes”; it was that importance can be defined as the stable distribution of a repeated navigation process.</p>
+<p><img src="/images/articles/fixed-point-iteration.svg" alt="Three initial values converging toward the same fixed point under repeated averaging" /></p>
+<h3 id="simulation-contraction"><a class="zola-anchor" href="#simulation-contraction" aria-label="Anchor link for: simulation-contraction">#</a>Simulation: Contraction</h3>
+<figure class="fixed-point-sim-fig">
+  <div class="fixed-point-sim" data-sim="contraction">
+    <noscript>This interactive simulation needs JavaScript enabled.</noscript>
+  </div>
+  
+  <figcaption>Several starting values collapse toward the same fixed point. The distance to x* = 1 halves at every step.</figcaption>
+  
+</figure>
+<script defer src="https://federicocarrone.com/js/fixed-point-sims.js?h=1f2b59e5e6552282dc04"></script>
+<p class="explore-backlink"><a href="/explore/chaos-and-fixed-points/#contraction">Open this simulation in Explore &rarr;</a></p>
+<p>The whole phenomenon fits in a few lines:</p>
+<pre class="giallo z-code"><code data-lang="python"><span class="giallo-l"><span class="z-storage z-type">def</span><span class="z-entity z-name"> iterate</span><span class="z-variable z-parameter z-function">(f, x0, n</span><span class="z-keyword">=</span><span class="z-constant">20</span><span>):</span></span>
+<span class="giallo-l"><span>    xs</span><span class="z-keyword"> =</span><span> [x0]</span></span>
+<span class="giallo-l"><span class="z-keyword">    for</span><span> _</span><span class="z-keyword"> in</span><span class="z-support"> range</span><span>(n):</span></span>
+<span class="giallo-l"><span>        xs.append(f(xs[</span><span class="z-keyword">-</span><span class="z-constant">1</span><span>]))</span></span>
+<span class="giallo-l"><span class="z-keyword">    return</span><span> xs</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span>f</span><span class="z-keyword z-storage z-type"> = lambda</span><span class="z-variable z-parameter z-function"> x: (x</span><span class="z-keyword"> +</span><span class="z-constant"> 1</span><span>)</span><span class="z-keyword"> /</span><span class="z-constant"> 2</span></span>
+<span class="giallo-l"><span>paths</span><span class="z-keyword"> =</span><span> [iterate(f, x0)</span><span class="z-keyword"> for</span><span> x0</span><span class="z-keyword"> in</span><span> [</span><span class="z-keyword">-</span><span class="z-constant">0.5</span><span>,</span><span class="z-constant"> 0.0</span><span>,</span><span class="z-constant"> 1.25</span><span>]]</span></span></code></pre>
+<p>Plot those paths. Every one collapses onto $1$. The rule acts repeatedly, and repetition reveals the fixed point.</p>
+<h3 id="newton-s-method-practical-fixed-point-iteration"><a class="zola-anchor" href="#newton-s-method-practical-fixed-point-iteration" aria-label="Anchor link for: newton-s-method-practical-fixed-point-iteration">#</a>Newton’s Method: Practical Fixed-Point Iteration</h3>
+<p>The contraction example is deliberately simple. A more practical fixed-point iteration is Newton’s method.</p>
+<p>Suppose you want to solve:</p>
+<p>$$g(x)=0.$$</p>
+<p>Newton’s method replaces the equation with an iteration:</p>
+<p>$$x_{n+1}=x_n-\frac{g(x_n)}{g’(x_n)}.$$</p>
+<p>Define:</p>
+<p>$$N(x)=x-\frac{g(x)}{g’(x)}.$$</p>
+<p>Then Newton’s method is:</p>
+<p>$$x_{n+1}=N(x_n).$$</p>
+<p>A root of $g$ is a fixed point of $N$, because if $g(x^\star)=0$, then:</p>
+<p>$$N(x^\star)=x^\star.$$</p>
+<p>When Newton’s method works well, it converges extremely fast. Near a simple root, the error squares at each step. This is called quadratic convergence.</p>
+<p>But Newton’s method also foreshadows fractals. In the complex plane, if a polynomial has several roots, each starting point flows toward one of them. Color each initial point by the root it reaches. The basins of attraction often have fractal boundaries. Newton fractals tie together fixed points, attractors, basins, and fractal geometry in one practical algorithm.</p>
+<p>A modern version of the same idea is gradient descent:</p>
+<p>$$x_{n+1}=x_n-\eta\nabla L(x_n).$$</p>
+<p>The rule moves downhill on a loss landscape. Fixed points satisfy:</p>
+<p>$$\nabla L(x^\star)=0.$$</p>
+<p>So local minima, saddle points, and flat critical regions are fixed points of the optimization dynamics. This is one reason the language of stability, basins, and attractors shows up naturally in machine learning.</p>
+<p>The first lesson:</p>
+<p><strong>Repeated transformations create fixed points.</strong></p>
+<p>Before moving on, notice something subtle. The fixed point is not an extra object imported from outside the system. It is produced by the rule itself. You do not choose $1$ as the destination for $f(x)=(x+1)/2$. The rule chooses it. This matters because every later example follows the same pattern. The long-run object is not separately designed. It is the invariant object exposed by repetition.</p>
+<h2 id="fixed-points-create-attractors"><a class="zola-anchor" href="#fixed-points-create-attractors" aria-label="Anchor link for: fixed-points-create-attractors">#</a>Fixed Points Create Attractors</h2>
+<p>Now stop thinking about isolated numbers and think geometrically.</p>
+<p>Imagine a state space. A point moves through it. The rule tells it where to go next. Instead of a number being updated by a formula, imagine a marble rolling on a landscape.</p>
+<p>The valleys are attractors.</p>
+<p>An <strong>attractor</strong> is a long-run destination for many starting points.</p>
+<p>A fixed point is the static equation:</p>
+<p>$$f(x)=x.$$</p>
+<p>An attractor is the dynamic limit:</p>
+<p>$$f^n(x)\to A.$$</p>
+<p>This notation means: apply $f$ to $x$ again and again, and the result approaches the set $A$.</p>
+<p>The first statement says a point stays still when the rule is applied. The second says a whole region of starting points eventually gets pulled into the same structure.</p>
+<p>That structure does not have to be a single point. It can be:</p>
+<ol>
+<li>a point attractor,</li>
+<li>a periodic orbit,</li>
+<li>a strange attractor.</li>
+</ol>
+<p>The fixed point is the smallest member of a larger family. It is an attractor with no internal motion.</p>
+<p>The extra object you need is the <strong>basin of attraction</strong>:</p>
+<p>$$B(A)={x\in X:\operatorname{dist}(f^n(x),A)\to 0}.$$</p>
+<p>This formula says: the basin of $A$ is the set of starting points that eventually get pulled into $A$.</p>
+<p>This set is often more important than the attractor itself. It tells you which initial conditions end up in the same long-run regime. In a system with one basin, prediction is mostly about speed of convergence. In a system with several basins, prediction becomes about boundaries. A tiny perturbation near a basin boundary can send the same system into a different future.</p>
+<p>That is why attractors are already political, economic, and psychological objects, not just mathematical ones. A habit, a market regime, a cultural equilibrium, a protocol standard, a language ecosystem, a personal addiction, all can be understood as basins. More than a destination, the attractor is what pulls many different histories into the same shape.</p>
+<p>This also explains why “fixed point” is too small a phrase for many real systems. A society may never settle to one literal state. A market never stops moving. A mind never freezes. But the trajectory can still be confined to a region, a style, a recurring pattern. The fixed point has become an invariant form of motion.</p>
+<p>The second lesson:</p>
+<p><strong>Attractors are fixed points viewed dynamically.</strong></p>
+<p>The bridge from fixed points to attractors is the bridge from algebra to geometry.</p>
+<p>Algebra asks:</p>
+<p>$$f(x)=x.$$</p>
+<p>Geometry asks:</p>
+<p>$$f^n(U)\to A,$$</p>
+<p>where $U$ is a whole region of initial conditions.</p>
+<p>Those are different questions. The first question identifies a point. The second identifies the long-run fate of a neighborhood. A fixed point can exist algebraically and still be dynamically irrelevant. If nearby points move away from it, then the point solves the equation but does not explain the behavior of the system.</p>
+<p>This is the first major upgrade in the ladder. We stop asking only whether an invariant object exists and start asking whether the surrounding space is organized by that object. In analysis, the fixed point is a solution. In dynamics, the fixed point becomes a force field around a solution. The equation is still there, but now the real object is the basin: the set of histories that end up sharing the same fate.</p>
+<p>So after fixed points, the next natural question is not “what solves $f(x)=x$?” but “what pulls nearby points toward it?”</p>
+<h2 id="parameters-create-bifurcations"><a class="zola-anchor" href="#parameters-create-bifurcations" aria-label="Anchor link for: parameters-create-bifurcations">#</a>Parameters Create Bifurcations</h2>
+<p>Now introduce a parameter.</p>
+<p>Instead of one rule, consider a family of rules:</p>
+<p>$$x_{n+1}=f_r(x_n).$$</p>
+<p>The parameter $r$ is just a knob. Change the knob and you change the rule. In a population model, $r$ might be the growth rate. In physics, it might be temperature. In markets, it might be leverage or liquidity. In a neural system, it might be coupling strength.</p>
+<p>The parameter changes the landscape. Sometimes this only moves the valley. Sometimes it changes the number of valleys.</p>
+<p>Before:</p>
+<pre class="giallo z-code"><code data-lang="plain"><span class="giallo-l"><span>    \__/</span></span></code></pre>
+<p>After:</p>
+<pre class="giallo z-code"><code data-lang="plain"><span class="giallo-l"><span>  \_/  \_/</span></span></code></pre>
+<p>That is a bifurcation. One future becomes two possible futures.</p>
+<p>A <strong>bifurcation</strong> is a qualitative change in the long-run behavior of a system as a parameter changes. Not a small numerical change. A structural change.</p>
+<p>The logistic map is the canonical classroom example:</p>
+<p>$$x_{n+1}=r x_n(1-x_n).$$</p>
+<p>Slow down here: the logistic map is the miniature version of the whole series.</p>
+<p>The variable $x_n$ is usually interpreted as a normalized population at time $n$, so $0\leq x_n\leq 1$. The parameter $r$ is the growth rate. The term $rx_n$ says the population grows proportionally to its current size. The term $(1-x_n)$ says growth is limited by crowding. When $x_n$ is small, $1-x_n$ is close to $1$, so growth is easy. When $x_n$ is close to $1$, $1-x_n$ is close to $0$, so growth is suppressed.</p>
+<p>So the logistic map is a competition between two forces:</p>
+<ol>
+<li>amplification: $rx_n$,</li>
+<li>saturation: $1-x_n$.</li>
+</ol>
+<p>That is why it bends downward. It is not a straight line. It is a hump.</p>
+<p>This hump matters. Linear maps can converge or diverge, but they cannot create the full period-doubling route to chaos. The logistic map can because it expands some regions, folds the interval back into itself, and keeps everything bounded inside $[0,1]$ when $0\leq r\leq 4$.</p>
+<p>For small $r$, the system converges to one fixed point. Increase $r$, and the fixed point loses stability. A period-two cycle appears. Increase $r$ again, and the period-two cycle splits into a period-four cycle. Then period eight. Then sixteen.</p>
+<p>The system is not merely moving around inside the same landscape. The landscape itself is changing.</p>
+<p><img src="/images/articles/fixed-point-bifurcation.svg" alt="A stylized bifurcation diagram showing one attractor splitting into two, then four, then a chaotic cloud" /></p>
+<p>You can see the first split analytically. For the logistic map:</p>
+<p>$$f_r(x)=rx(1-x),$$</p>
+<p>the nonzero fixed point is:</p>
+<p>$$x^\star = 1-\frac{1}{r}.$$</p>
+<p>A fixed point is locally stable when:</p>
+<p>$$|f_r’(x^\star)|&lt;1.$$</p>
+<p>This condition comes from first-year analysis. Near a fixed point, the function is approximately linear:</p>
+<p>$$f(x^\star+h)\approx f(x^\star)+f’(x^\star)h.$$</p>
+<p>Since $f(x^\star)=x^\star$, the error after one step is approximately:</p>
+<p>$$h_{n+1}\approx f’(x^\star)h_n.$$</p>
+<p>If $|f’(x^\star)|&lt;1$, the error shrinks. If $|f’(x^\star)|&gt;1$, the error grows. That is local stability.</p>
+<p>Since:</p>
+<p>$$f_r’(x)=r(1-2x),$$</p>
+<p>we get:</p>
+<p>$$f_r’(x^\star)=r\left(1-2\left(1-\frac{1}{r}\right)\right)=2-r.$$</p>
+<p>So stability requires:</p>
+<p>$$|2-r|&lt;1,$$</p>
+<p>or:</p>
+<p>$$1&lt;r&lt;3.$$</p>
+<p>At $r=3$, the fixed point loses stability. The system does not simply become noisy. A new stable object appears: a period-two orbit. The fixed point remains algebraically present, but it no longer attracts. The future has changed because the attractor structure changed.</p>
+<p>That sentence is the key. The old fixed point does not disappear. It loses stability. The map still has the solution $x^\star=1-1/r$, but nearby points no longer settle there. They bounce around it. Stability has moved from a point to a cycle.</p>
+<p>A period-two orbit is a pair of points $a,b$ such that:</p>
+<p>$$f_r(a)=b,\qquad f_r(b)=a.$$</p>
+<p>Equivalently:</p>
+<p>$$f_r^2(a)=a.$$</p>
+<p>So a period-two orbit is a fixed point of the second iterate $f_r^2$, not of $f_r$ itself. A period-four orbit is a fixed point of $f_r^4$. A period-eight orbit is a fixed point of $f_r^8$.</p>
+<p>This is why period doubling belongs in a fixed-point essay. The system keeps creating fixed points of higher iterates:</p>
+<p>$$f_r^{2^k}(x)=x.$$</p>
+<p>The attractor is no longer a point in the original one-step dynamics, but it is still a fixed point when viewed at the right time scale. The only thing that changed is the level at which you look.</p>
+<p>This also prepares the connection to fractals. Each time the period doubles, the graph of the long-run states branches. Zoom into the bifurcation diagram near the onset of chaos and the same pattern reappears: branches split into smaller branches, which split into smaller branches, with ratios controlled by Feigenbaum’s constants. The bifurcation diagram is more than a plot; it is a self-similar object generated by repeated composition of the same map.</p>
+<h3 id="simulation-stability-derivative"><a class="zola-anchor" href="#simulation-stability-derivative" aria-label="Anchor link for: simulation-stability-derivative">#</a>Simulation: Stability Derivative</h3>
+<figure class="fixed-point-sim-fig">
+  <div class="fixed-point-sim" data-sim="stability">
+    <noscript>This interactive simulation needs JavaScript enabled.</noscript>
+  </div>
+  
+  <figcaption>Move r. The fixed point still exists after r = 3, but |f&#x27;(x*)| crosses 1 and the point stops attracting nearby states.</figcaption>
+  
+</figure>
+<script defer src="https://federicocarrone.com/js/fixed-point-sims.js?h=1f2b59e5e6552282dc04"></script>
+<p class="explore-backlink"><a href="/explore/chaos-and-fixed-points/#stability">Open this simulation in Explore &rarr;</a></p>
+<p>Let the reader move $r$ and show the fixed point:</p>
+<p>$$x^\star=1-\frac{1}{r}.$$</p>
+<p>Next to it, show:</p>
+<p>$$|f_r’(x^\star)|=|2-r|.$$</p>
+<p>The important moment is:</p>
+<p>$$|f_r’(x^\star)|=1$$</p>
+<p>at:</p>
+<p>$$r=3.$$</p>
+<pre class="giallo z-code"><code data-lang="python"><span class="giallo-l"><span class="z-keyword">import</span><span> numpy</span><span class="z-keyword"> as</span><span> np</span></span>
+<span class="giallo-l"><span class="z-keyword">import</span><span> matplotlib.pyplot</span><span class="z-keyword"> as</span><span> plt</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span>r</span><span class="z-keyword"> =</span><span> np.linspace(</span><span class="z-constant">1.1</span><span>,</span><span class="z-constant"> 4.0</span><span>,</span><span class="z-constant"> 500</span><span>)</span></span>
+<span class="giallo-l"><span>x_star</span><span class="z-keyword"> =</span><span class="z-constant"> 1</span><span class="z-keyword"> -</span><span class="z-constant"> 1</span><span class="z-keyword"> /</span><span> r</span></span>
+<span class="giallo-l"><span>stability</span><span class="z-keyword"> =</span><span> np.abs(</span><span class="z-constant">2</span><span class="z-keyword"> -</span><span> r)</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span>fig, ax</span><span class="z-keyword"> =</span><span> plt.subplots(</span><span class="z-constant">2</span><span>,</span><span class="z-constant"> 1</span><span>,</span><span class="z-variable"> sharex</span><span class="z-keyword">=</span><span class="z-constant">True</span><span>)</span></span>
+<span class="giallo-l"><span>ax[</span><span class="z-constant">0</span><span>].plot(r, x_star)</span></span>
+<span class="giallo-l"><span>ax[</span><span class="z-constant">0</span><span>].set_ylabel(</span><span class="z-punctuation z-definition z-string z-string">&quot;fixed point&quot;</span><span>)</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span>ax[</span><span class="z-constant">1</span><span>].plot(r, stability)</span></span>
+<span class="giallo-l"><span>ax[</span><span class="z-constant">1</span><span>].axhline(</span><span class="z-constant">1</span><span>,</span><span class="z-variable"> color</span><span class="z-keyword">=</span><span class="z-punctuation z-definition z-string z-string">&quot;black&quot;</span><span>,</span><span class="z-variable"> linestyle</span><span class="z-keyword">=</span><span class="z-punctuation z-definition z-string z-string">&quot;--&quot;</span><span>)</span></span>
+<span class="giallo-l"><span>ax[</span><span class="z-constant">1</span><span>].axvline(</span><span class="z-constant">3</span><span>,</span><span class="z-variable"> color</span><span class="z-keyword">=</span><span class="z-punctuation z-definition z-string z-string">&quot;red&quot;</span><span>,</span><span class="z-variable"> linestyle</span><span class="z-keyword">=</span><span class="z-punctuation z-definition z-string z-string">&quot;--&quot;</span><span>)</span></span>
+<span class="giallo-l"><span>ax[</span><span class="z-constant">1</span><span>].set_xlabel(</span><span class="z-punctuation z-definition z-string z-string">&quot;r&quot;</span><span>)</span></span>
+<span class="giallo-l"><span>ax[</span><span class="z-constant">1</span><span>].set_ylabel(</span><span class="z-punctuation z-definition z-string z-string">&quot;|f&#39;(x*)|&quot;</span><span>)</span></span>
+<span class="giallo-l"><span>plt.show()</span></span></code></pre>
+<p>What the reader should see: the fixed point does not disappear at the first bifurcation. It loses stability. The attractor moves from a point to a cycle.</p>
+<h3 id="simulation-cobweb-diagram"><a class="zola-anchor" href="#simulation-cobweb-diagram" aria-label="Anchor link for: simulation-cobweb-diagram">#</a>Simulation: Cobweb Diagram</h3>
+<figure class="fixed-point-sim-fig">
+  <div class="fixed-point-sim" data-sim="cobweb">
+    <noscript>This interactive simulation needs JavaScript enabled.</noscript>
+  </div>
+  
+  <figcaption>A cobweb diagram draws iteration directly: move vertically to y = f(x), horizontally to y = x, and repeat.</figcaption>
+  
+</figure>
+<script defer src="https://federicocarrone.com/js/fixed-point-sims.js?h=1f2b59e5e6552282dc04"></script>
+<p class="explore-backlink"><a href="/explore/chaos-and-fixed-points/#cobweb">Open this simulation in Explore &rarr;</a></p>
+<p>The cobweb diagram is the standard picture for a one-dimensional map. Draw the curve $y=f(x)$ and the diagonal $y=x$. Starting from $x_0$, move vertically to the curve, then horizontally to the diagonal. That horizontal move turns the output $f(x_0)$ into the next input $x_1$. Repeating the staircase shows convergence, cycling, or instability.</p>
+<h3 id="simulation-logistic-bifurcation"><a class="zola-anchor" href="#simulation-logistic-bifurcation" aria-label="Anchor link for: simulation-logistic-bifurcation">#</a>Simulation: Logistic Bifurcation</h3>
+<figure class="fixed-point-sim-fig">
+  <div class="fixed-point-sim" data-sim="logistic">
+    <noscript>This interactive simulation needs JavaScript enabled.</noscript>
+  </div>
+  
+  <figcaption>The logistic map&#x27;s long-run states split from one branch to two, four, eight, and then a chaotic cloud with periodic windows.</figcaption>
+  
+</figure>
+<script defer src="https://federicocarrone.com/js/fixed-point-sims.js?h=1f2b59e5e6552282dc04"></script>
+<p class="explore-backlink"><a href="/explore/chaos-and-fixed-points/#logistic">Open this simulation in Explore &rarr;</a></p><pre class="giallo z-code"><code data-lang="python"><span class="giallo-l"><span class="z-keyword">import</span><span> numpy</span><span class="z-keyword"> as</span><span> np</span></span>
+<span class="giallo-l"><span class="z-keyword">import</span><span> matplotlib.pyplot</span><span class="z-keyword"> as</span><span> plt</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span>rs</span><span class="z-keyword"> =</span><span> np.linspace(</span><span class="z-constant">2.5</span><span>,</span><span class="z-constant"> 4.0</span><span>,</span><span class="z-constant"> 2000</span><span>)</span></span>
+<span class="giallo-l"><span>xs_r</span><span class="z-keyword"> =</span><span> []</span></span>
+<span class="giallo-l"><span>ys</span><span class="z-keyword"> =</span><span> []</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-keyword">for</span><span> r</span><span class="z-keyword"> in</span><span> rs:</span></span>
+<span class="giallo-l"><span>    x</span><span class="z-keyword"> =</span><span class="z-constant"> 0.5</span></span>
+<span class="giallo-l"><span class="z-keyword">    for</span><span> _</span><span class="z-keyword"> in</span><span class="z-support"> range</span><span>(</span><span class="z-constant">1000</span><span>):</span></span>
+<span class="giallo-l"><span>        x</span><span class="z-keyword"> =</span><span> r</span><span class="z-keyword"> *</span><span> x</span><span class="z-keyword"> *</span><span> (</span><span class="z-constant">1</span><span class="z-keyword"> -</span><span> x)</span></span>
+<span class="giallo-l"><span class="z-keyword">    for</span><span> _</span><span class="z-keyword"> in</span><span class="z-support"> range</span><span>(</span><span class="z-constant">200</span><span>):</span></span>
+<span class="giallo-l"><span>        x</span><span class="z-keyword"> =</span><span> r</span><span class="z-keyword"> *</span><span> x</span><span class="z-keyword"> *</span><span> (</span><span class="z-constant">1</span><span class="z-keyword"> -</span><span> x)</span></span>
+<span class="giallo-l"><span>        xs_r.append(r)</span></span>
+<span class="giallo-l"><span>        ys.append(x)</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span>plt.plot(xs_r, ys,</span><span class="z-punctuation z-definition z-string z-string"> &quot;,&quot;</span><span>,</span><span class="z-variable"> color</span><span class="z-keyword">=</span><span class="z-punctuation z-definition z-string z-string">&quot;black&quot;</span><span>,</span><span class="z-variable"> alpha</span><span class="z-keyword">=</span><span class="z-constant">0.35</span><span>)</span></span>
+<span class="giallo-l"><span>plt.xlabel(</span><span class="z-punctuation z-definition z-string z-string">&quot;r&quot;</span><span>)</span></span>
+<span class="giallo-l"><span>plt.ylabel(</span><span class="z-punctuation z-definition z-string z-string">&quot;long-run x&quot;</span><span>)</span></span>
+<span class="giallo-l"><span>plt.show()</span></span></code></pre>
+<p>The third lesson:</p>
+<p><strong>Bifurcations change the attractor structure.</strong></p>
+<p>The bridge from attractors to bifurcations is the parameter.</p>
+<p>A parameter turns one dynamical system into a family of dynamical systems. That sounds innocent, but it changes the question completely. With one system, you ask what the attractors are. With a family of systems, you ask how the attractors are born, move, split, collide, and disappear as the parameter changes.</p>
+<p>This is where stability becomes historical. A fixed point may be stable today and unstable tomorrow because a parameter crossed a threshold. The point did not vanish as a solution; it lost its authority over nearby trajectories. That loss of authority is exactly what a bifurcation records.</p>
+<p>This is why bifurcation theory is not interested in every small numerical change. If a fixed point moves from $0.41$ to $0.42$, the system changed quantitatively. If one attracting fixed point becomes an attracting two-cycle, the future changed qualitatively. The map of possible futures changed its topology.</p>
+<p>The conceptual move is:</p>
+<p>$$\text{long-run destination} \quad\longrightarrow\quad \text{change in the set of destinations}.$$</p>
+<p>That move is what lets the essay pass from convergence to chaos. Chaos does not arrive from nowhere. It arrives because the attractor structure keeps changing.</p>
+<p>The invariant summary of this essay is:</p>
+<p>$$
+x_{n+1}=f(x_n)
+$$</p>
+<p>creates the first fixed-point question:</p>
+<p>$$
+f(x^\star)=x^\star.
+$$</p>
+<p>But the real dynamical question is larger:</p>
+<p>$$
+f^n(x_0)\longrightarrow A,
+$$</p>
+<p>where $A$ may be a point, a cycle, a basin, or a more complicated attractor. Parameters then change $A$. That is the doorway to the next essay: bifurcations, chaos, and fractal invariant sets.</p>
+<aside class="toolkit">
+  <p class="toolkit-label">Takeaway</p>
+  <ul>
+<li><strong>Space:</strong> a state space, from a single number on a line to a metric space of states.</li>
+<li><strong>Transformation:</strong> a rule applied again and again, $x_{n+1}=f(x_n)$.</li>
+<li><strong>Invariant object:</strong> a fixed point, and then the attractor or cycle that nearby orbits fall into.</li>
+<li><strong>Failure mode:</strong> instability, a bifurcation that breaks the fixed point, or convergence to the wrong basin.</li>
+</ul>
+
+</aside>
+<h2 id="further-reading"><a class="zola-anchor" href="#further-reading" aria-label="Anchor link for: further-reading">#</a>Further Reading</h2>
+<ol>
+<li>Steven Strogatz, <a rel="noopener external" target="_blank" href="https://www.routledge.com/Nonlinear-Dynamics-and-Chaos-With-Applications-to-Physics-Biology-Chemistry-and-Engineering/Strogatz/p/book/9780367026509"><em>Nonlinear Dynamics and Chaos</em></a>. The best first book for fixed points, stability, bifurcations, and the logistic map.</li>
+<li>Robert May, <a rel="noopener external" target="_blank" href="https://doi.org/10.1038/261459a0"><em>Simple mathematical models with very complicated dynamics</em></a> (1976). The classic short paper that made the logistic map famous outside pure dynamics.</li>
+<li>James Munkres, <a rel="noopener external" target="_blank" href="https://en.wikipedia.org/wiki/James_Munkres"><em>Topology</em></a>. Useful background for Brouwer-style fixed-point thinking.</li>
+<li>Alfred Tarski, <a rel="noopener external" target="_blank" href="https://doi.org/10.2140/pjm.1955.5.285"><em>A lattice-theoretical fixpoint theorem</em></a> (1955). The source for Knaster-Tarski fixed points.</li>
+<li>Heinz-Otto Peitgen and Peter Richter, <a rel="noopener external" target="_blank" href="https://en.wikipedia.org/wiki/The_Beauty_of_Fractals"><em>The Beauty of Fractals</em></a>. A visual route into Newton fractals and basins of attraction.</li>
+<li>Henri Poincaré, <a rel="noopener external" target="_blank" href="https://en.wikipedia.org/wiki/Science_and_Method"><em>Science and Method</em></a> (1908). Where dynamical-systems thinking and sensitive dependence on initial conditions begin: small differences in the initial conditions producing very great ones in the final phenomena.</li>
+</ol>
+
+
+        <div class="end-matter">
+          <nav class="previous-next-episodes" aria-label="Series navigation"><a href="https:&#x2F;&#x2F;federicocarrone.com&#x2F;series&#x2F;fixed-point-ladder&#x2F;chaos-fractals-and-renormalization&#x2F;" class="button text-align-end" rel="next">
+                <span class="episode-nav-label">Next episode</span>
+                <span class="episode-nav-title">Chaos, Fractals, and Renormalization</span>
+              </a></nav>
+
+          <p class="series-backlink">From the series <a href="/series/fixed-point-ladder/">When Rules Repeat: The Fixed Point Ladder</a>.</p>
+
+          <section class="cite" aria-label="How to cite">
+    <p class="cite-label eyebrow">Cite this</p><p class="cite-plain">Carrone, Federico. “Fixed Points and Attractors.” From the series <em>When Rules Repeat: The Fixed Point Ladder</em>. federicocarrone.com (June 2025). https:&#x2F;&#x2F;federicocarrone.com&#x2F;series&#x2F;fixed-point-ladder&#x2F;fixed-points-and-attractors.</p>
+<pre class="cite-bibtex"><code>@misc{carrone2025fixedpoints,
+  title        = {Fixed Points and Attractors},
+  author       = {Carrone, Federico},
+  series       = {When Rules Repeat: The Fixed Point Ladder},
+  howpublished = {federicocarrone.com},
+  year         = {2025},
+  month        = jun,
+  url          = {https:&#x2F;&#x2F;federicocarrone.com&#x2F;series&#x2F;fixed-point-ladder&#x2F;fixed-points-and-attractors}
+}</code></pre>
+  </section>
+
+
+          
+<p class="ai-colophon">Written with an LLM in the loop, like everything here. The ideas and the mistakes are mine. <a href="/about/#how-i-write">More on how I write</a>.</p>
+
+
+          
+          <ul class="tag-list" aria-label="Keywords">
+            <li><a href="/keywords/fixed-points/">fixed points</a></li>
+            <li><a href="/keywords/attractors/">attractors</a></li>
+            <li><a href="/keywords/dynamical-systems/">dynamical systems</a></li>
+            <li><a href="/keywords/banach/">Banach</a></li>
+            <li><a href="/keywords/newton-method/">Newton method</a></li>
+            <li><a href="/keywords/logistic-map/">logistic map</a></li>
+          </ul>
+          
+
+          
+  <nav class="ideas-in" aria-label="Ideas in this piece">
+    <span class="ideas-in-label">Ideas in this piece</span>
+    <a class="ideas-in-chip ideas-in-chip--systems" href="/explore/#idea=fixed-points">Fixed points</a>
+    <a class="ideas-in-chip ideas-in-chip--systems" href="/explore/#idea=chaos">Chaos</a>
+    <a class="ideas-in-chip ideas-in-chip--systems" href="/explore/#idea=proof">Proof</a>
+  </nav>
+
+
+
+          
+          
+          <nav class="share-bar" aria-label="Share this article">
+            <span class="share-label">Share</span>
+            <a href="https://x.com/intent/tweet?url=https%3A%2F%2Ffedericocarrone%2Ecom%2Fseries%2Ffixed%2Dpoint%2Dladder%2Ffixed%2Dpoints%2Dand%2Dattractors%2F&text=Fixed%20Points%20and%20Attractors" target="_blank" rel="noopener noreferrer" title="Share on X">X</a>
+            <a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Ffedericocarrone%2Ecom%2Fseries%2Ffixed%2Dpoint%2Dladder%2Ffixed%2Dpoints%2Dand%2Dattractors%2F" target="_blank" rel="noopener noreferrer" title="Share on LinkedIn">LinkedIn</a>
+            <a href="mailto:?subject=Fixed%20Points%20and%20Attractors&body=https%3A%2F%2Ffedericocarrone%2Ecom%2Fseries%2Ffixed%2Dpoint%2Dladder%2Ffixed%2Dpoints%2Dand%2Dattractors%2F" title="Share via email">Email</a>
+            <button class="share-copy" data-url="https:&#x2F;&#x2F;federicocarrone.com&#x2F;series&#x2F;fixed-point-ladder&#x2F;fixed-points-and-attractors&#x2F;" title="Copy link">Copy link</button>
+          </nav>
+
+          <aside class="newsletter">
+  <p class="newsletter-cta">Enjoyed this? Subscribe to get new essays by email.</p>
+  <form action="https://buttondown.com/api/emails/embed-subscribe/federicocarrone" method="post" class="newsletter-form">
+    <input type="hidden" name="tag" value="federicocarrone.com" />
+    <input type="email" name="email" placeholder="your@email.com" required aria-label="Email address" autocomplete="email" />
+    <button type="submit">Subscribe</button>
+  </form>
+</aside>
+
+        </div>
+      </div>
+    </div>
+
+    
+  <nav class="read-next" aria-label="Read next">
+    <div class="section-head"><h2>Read next</h2></div>
+    <ul class="card-grid">
+      <li>
+        <a class="card" href="https://federicocarrone.com/series/fixed-point-ladder/life-as-a-double-fixed-point/">
+          <img src="&#x2F;images&#x2F;photos&#x2F;volvox-daughter-colonies.webp" class="card-image"
+  srcset="https://federicocarrone.com/processed_images/volvox-daughter-colonies.903e3d3f47215aad.webp 480w, https://federicocarrone.com/processed_images/volvox-daughter-colonies.6751f80e8208e8fe.webp 800w, https://federicocarrone.com/processed_images/volvox-daughter-colonies.288e864c42954ca6.webp 1200w"
+  sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 30vw"
+  width="2400" height="1537"
+  alt="Two glowing spheres made of hundreds of tiny cells against a black background, each sphere holding several golden daughter colonies inside it, with a scale bar reading 0.1 mm" style="object-position:center" loading="lazy" decoding="async" />
+          <span class="card-title">Life as a Double Fixed Point</span>
+          <span class="card-dek">Living systems are not fixed points in the naive sense but robust attractors and self-reproducing machines, whose encoded description takes part in their own continuation.</span>
+        </a>
+      </li>
+      <li>
+        <a class="card" href="https://federicocarrone.com/series/edge-of-chaos/crashes-without-a-cause-markets-as-phase-transitions/">
+          <img src="&#x2F;images&#x2F;photos&#x2F;magnetic-domains-steel.webp" class="card-image"
+  srcset="https://federicocarrone.com/processed_images/magnetic-domains-steel.8fc7b005ce3b4e03.webp 480w, https://federicocarrone.com/processed_images/magnetic-domains-steel.5024d75b6af7d7c3.webp 800w, https://federicocarrone.com/processed_images/magnetic-domains-steel.15346c133d1776d1.webp 1200w"
+  sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 30vw"
+  width="1945" height="1272"
+  alt="A grey microscope image of fine parallel stripes grouped into patches, each patch with its own stripe width and angle, separated by ragged boundaries" style="object-position:center" loading="lazy" decoding="async" />
+          <span class="card-title">Crashes Without a Cause: Markets as Phase Transitions</span>
+          <span class="card-dek">Big market moves often show up with no news to explain them. A hundred-year-old model of magnets shows why. When people copy each other strongly enough, a market can hold two moods at once, and the smallest nudge tips it from one to the other. We build the model from scratch, with pictures, then turn it on markets.</span>
+        </a>
+      </li>
+      <li>
+        <a class="card" href="https://federicocarrone.com/articles/commitllm/">
+          <img src="&#x2F;images&#x2F;photos&#x2F;very-large-array.webp" class="card-image"
+  srcset="https://federicocarrone.com/processed_images/very-large-array.a21dbd380668814e.webp 480w, https://federicocarrone.com/processed_images/very-large-array.8a0ff439b4757508.webp 800w, https://federicocarrone.com/processed_images/very-large-array.de5f24cb67f57abb.webp 1200w"
+  sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 30vw"
+  width="2400" height="1600"
+  alt="Aerial view of the Y-shaped Very Large Array spread across a pale desert plain" style="object-position:center" loading="lazy" decoding="async" />
+          <span class="card-title">CommitLLM: How to Verify an LLM Inference</span>
+          <span class="card-dek">LLM APIs ask you to trust that the provider ran the model and settings they advertise. CommitLLM adds cryptographic receipts and audits without zero-knowledge prover costs.</span>
+        </a>
+      </li>
+      
+    </ul>
+  </nav>
+  
+
+  </article>
+
+</main>
+
+<footer class="full-width content-grid">
+  <div class="footer">
+    <div class="footer-brand">
+      <a class="site-brand" href="/">Federico Carrone</a>
+      <p>Buenos Aires. Writing on what compounds over time.</p>
+    </div>
+    <div>
+      <h2>Contact me</h2>
+
+      <ul>
+        <li><a href="mailto:mail@fcarrone.com" title="Email">mail@fcarrone.com</a></li>
+        <li><a href="https://x.com/federicocarrone" title="Say hi on X" rel="me">X</a></li>
+        <li><a href="https://github.com/unbalancedparentheses" title="Say hi on GitHub">GitHub</a></li>
+        <li><a href="https://www.linkedin.com/in/federicocarrone/" title="Connect on LinkedIn" rel="me">LinkedIn</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>Companies</h2>
+
+      <ul>
+        <li><a href="https://ergodicgroup.com">ergodicgroup.com</a></li>
+        <li><a href="https://lambdaclass.com/">lambdaclass.com</a></li>
+      </ul>
+    </div>
+
+    <div>
+      <h2>Browse</h2>
+
+      <ul>
+        <li><a href="/keywords/">Topics</a></li>
+        <li><a href="https://federicocarrone.com/rss.xml">RSS</a></li>
+        <li><a href="https://federicocarrone.com/atom.xml">Atom</a></li>
+      </ul>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

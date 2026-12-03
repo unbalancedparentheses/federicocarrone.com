@@ -1,0 +1,694 @@
+<!doctype html>
+<html lang="es">
+<head><meta http-equiv="content-type" content="text/html; charset=utf-8" />
+
+  <meta
+  http-equiv="content-security-policy"
+  content="default-src 'self'; img-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self' https://cloud.umami.is; child-src 'self' https://www.youtube-nocookie.com; connect-src 'self' https://api-gateway.umami.dev; form-action 'self' https://buttondown.com"
+  >
+
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="color-scheme" content="dark light" />
+  <meta name="theme-color" content="#0a0a0b" />
+
+  <title>Teoría de números y la aritmética de la recurrencia</title>
+
+  <link rel="preload" href="/fonts/gloock-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/fonts/pagella-regular-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="https://federicocarrone.com/style/min/main.css?h=0b1fb4744e9375336f1a" />
+  
+  <link rel="stylesheet" href="https://federicocarrone.com/giallo.css" />
+
+  <link rel="icon" type="image/svg+xml" href="https://federicocarrone.com/favicon.svg" />
+  <link rel="icon" type="image/png" sizes="48x48" href="https://federicocarrone.com/favicon-48.png" />
+  <link rel="icon" type="image/x-icon" href="https://federicocarrone.com/favicon.ico" />
+  <link rel="apple-touch-icon" sizes="180x180" href="https://federicocarrone.com/apple-touch-icon.png" />
+  <link rel="alternate" type="application/rss+xml" title="RSS (español)" href="https://federicocarrone.com/es/rss.xml" />
+  <link rel="alternate" type="application/atom+xml" title="Atom (español)" href="https://federicocarrone.com/es/atom.xml" />
+  <link rel="alternate" type="text/plain" title="LLM Context" href="https://federicocarrone.com/llms.txt" />
+  <link rel="alternate" type="text/plain" title="LLM Full Context" href="https://federicocarrone.com/llms-full.txt" />
+  <link rel="alternate" type="text/markdown" title="Markdown" href="https://federicocarrone.com/es/series/fixed-point-ladder/number-theory-and-recurrence/index.md" />
+
+  <link rel="preconnect" href="https://cloud.umami.is" crossorigin />
+  <link rel="dns-prefetch" href="https://cloud.umami.is" />
+  <link rel="preconnect" href="https://api-gateway.umami.dev" crossorigin />
+  <link rel="dns-prefetch" href="https://api-gateway.umami.dev" />
+
+  <meta name="author" content="Federico Carrone" />
+  <meta name="robots" content="index, follow" />
+  <meta name="description" content="Cuando una regla se repite en el tiempo aparecen los enteros. Recurrencia, resonancia, fracciones continuas y KAM deciden qué movimientos son estables." />
+  <meta property="og:title" content="Teoría de números y la aritmética de la recurrencia, de la serie Cuando las reglas se repiten: la escalera del punto fijo" />
+  <meta property="og:description" content="Cuando una regla se repite en el tiempo aparecen los enteros. Recurrencia, resonancia, fracciones continuas y KAM deciden qué movimientos son estables." />
+  <meta property="og:site_name" content="Federico Carrone" />
+  <meta property="og:locale" content="es_AR" />
+  <meta property="article:published_time" content="2025-06-11T00:00:00Z" />
+  <meta property="article:author" content="https://federicocarrone.com/es/about/" />
+  <meta property="article:tag" content="number theory" />
+  <meta property="article:tag" content="KAM" />
+  <meta property="article:tag" content="Diophantine approximation" />
+  <meta property="article:tag" content="continued fractions" />
+  <meta property="article:tag" content="resonance" />
+  <meta property="article:tag" content="invariant tori" /><meta property="og:type" content="article" />
+  <meta property="og:url" content="https://federicocarrone.com/es/series/fixed-point-ladder/number-theory-and-recurrence/" />
+  <meta property="og:image" content="https://federicocarrone.com/processed_images/antikythera-mechanism.0b3bd5418736b4c7.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Un fragmento de bronce verde y corroído con una gran rueda dentada de cuatro rayos y engranajes más chicos incrustados, montado sobre un soporte de acrílico transparente en una vitrina de museo con poca luz y otros fragmentos en los bordes" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Teoría de números y la aritmética de la recurrencia" />
+  <meta name="twitter:description" content="Cuando una regla se repite en el tiempo aparecen los enteros. Recurrencia, resonancia, fracciones continuas y KAM deciden qué movimientos son estables." />
+  <meta name="twitter:image" content="https://federicocarrone.com/processed_images/antikythera-mechanism.0b3bd5418736b4c7.jpg" />
+  <meta name="twitter:site" content="@federicocarrone" />
+  <meta name="twitter:creator" content="@federicocarrone" />
+  <link rel="alternate" hreflang="es" href="https://federicocarrone.com/es/series/fixed-point-ladder/number-theory-and-recurrence/" />
+  <link rel="alternate" hreflang="en" href="https://federicocarrone.com/series/fixed-point-ladder/number-theory-and-recurrence/" />
+  <link rel="alternate" hreflang="x-default" href="https://federicocarrone.com/series/fixed-point-ladder/number-theory-and-recurrence/" />
+  <link rel="canonical" href="https://federicocarrone.com/es/series/fixed-point-ladder/number-theory-and-recurrence/" />
+
+  <script defer src="https://cloud.umami.is/script.js" data-website-id="062ee306-b2e8-479b-80fd-1afeefa0bb29"></script>
+  <script defer src="https://federicocarrone.com/js/code-copy.js?h=92f422011ed543a4a331"></script>
+  <script defer src="https://federicocarrone.com/js/reading-progress.js?h=8ec4e2a70c0de7366ab0"></script>
+  <script defer src="https://federicocarrone.com/js/ui.js?h=b32485c832f619c91c18"></script>
+  <link rel="stylesheet" href="https://federicocarrone.com/vendor/katex/katex.min.css" />
+  <script defer src="https://federicocarrone.com/vendor/katex/katex.min.js"></script>
+  <script defer src="https://federicocarrone.com/vendor/katex/auto-render.min.js"></script>
+  <script defer src="https://federicocarrone.com/js/katex-init.js?h=44c2f3024d1731718ea5"></script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "@id": "https://federicocarrone.com/#website",
+    "url": "https://federicocarrone.com/es/",
+    "name": "Federico Carrone",
+    "alternateName": "federicocarrone.com",
+    "publisher": {
+      "@type": "Person",
+      "@id": "https://federicocarrone.com/about/#person",
+      "name": "Federico Carrone",
+      "url": "https://federicocarrone.com/about/"
+    },
+    "inLanguage": "es",
+    "potentialAction": {
+      "@type": "SearchAction",
+      "target": {
+        "@type": "EntryPoint",
+        "urlTemplate": "https://federicocarrone.com/es/search/?q={search_term_string}"
+      },
+      "query-input": "required name=search_term_string"
+    }
+  }
+  </script>
+
+  
+  
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": "Teoría de números y la aritmética de la recurrencia",
+    "author": [{
+      "@type": "Person",
+      "@id": "https://federicocarrone.com/about/#person",
+      "name": "Federico Carrone",
+      "url": "https://federicocarrone.com/about/",
+      "sameAs": [
+        "https://x.com/federicocarrone",
+        "https://github.com/unbalancedparentheses",
+        "https://www.linkedin.com/in/federicocarrone/",
+        "https://ergodicgroup.com/team/"
+      ]
+    }],
+    "publisher": {
+      "@type": "Person",
+      "@id": "https://federicocarrone.com/about/#person",
+      "name": "Federico Carrone",
+      "url": "https://federicocarrone.com"
+    },
+    "url": "https://federicocarrone.com/es/series/fixed-point-ladder/number-theory-and-recurrence/",
+    "isPartOf": [
+      {
+        "@id": "https://federicocarrone.com/#website"
+      },
+      {
+        "@type": "CreativeWorkSeries",
+        "name": "Cuando las reglas se repiten: la escalera del punto fijo",
+        "url": "https://federicocarrone.com/es/series/fixed-point-ladder/"
+      }
+    ],
+    "inLanguage": "es",
+    "datePublished": "2025-06-11",
+    "image": "https://federicocarrone.com/processed_images/antikythera-mechanism.0b3bd5418736b4c7.jpg",
+    "description": "Apenas una regla se repite en el tiempo, aparecen los enteros. La recurrencia, la resonancia, las fracciones continuas y la teoría KAM muestran cómo la aritmética decide qué movimientos son estables y cuáles se desarman.",
+    "keywords": "number theory, KAM, Diophantine approximation, continued fractions, resonance, invariant tori",
+    "wordCount": 5937,
+    "timeRequired": "PT30M",
+    "mainEntityOfPage": {
+      "@type": "WebPage",
+      "@id": "https://federicocarrone.com/es/series/fixed-point-ladder/number-theory-and-recurrence/"
+    }
+  }
+  </script>
+  
+</head>
+<body class="content-grid has-hero">
+
+<a class="skip-link" href="#main">Ir al contenido</a>
+<div id="reading-progress" class="full-width" aria-hidden="true"></div><header class="site-header full-width">
+  <a class="site-brand" href="&#x2F;es/">Federico Carrone</a>
+  <nav id="menu" aria-label="Navegación principal">
+    <button id="menu-toggle" class="menu-toggle" aria-label="Abrir menú" aria-expanded="false">&#9776;</button>
+    <ul>
+      <li><a href="&#x2F;es/about/">Sobre mí</a></li>
+      <li><a href="&#x2F;es/articles/">Artículos</a></li>
+      <li><a href="&#x2F;es/series/" aria-current="page">Series</a></li>
+      <li><a href="&#x2F;es/talks/">Charlas</a></li>
+      <li><a href="&#x2F;es/library/">Biblioteca</a></li>
+      <li><a href="&#x2F;es/explore/">Explorar</a></li>
+      <li><a href="&#x2F;es/licenciatura-sistemas-complejos/">Licenciatura</a></li>
+      <li><a href="&#x2F;es/search/">Buscar</a></li>
+      <li class="lang-switch" aria-label="Idioma">
+        <a href="https://federicocarrone.com/series/fixed-point-ladder/number-theory-and-recurrence/" hreflang="en" lang="en" title="Read in English">EN</a><span class="lang-current" aria-current="true" title="Español">ES</span>
+      </li>
+    </ul>
+  </nav>
+</header>
+
+<main id="main" class="full-width content-grid" vocab="https://schema.org">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Inicio",
+        "item": "https://federicocarrone.com/es/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Series",
+        "item": "https://federicocarrone.com/es/series/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "Cuando las reglas se repiten: la escalera del punto fijo",
+        "item": "https://federicocarrone.com/es/series/fixed-point-ladder/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 4,
+        "name": "Teoría de números y la aritmética de la recurrencia"
+      }
+    ]
+  }
+  </script>
+
+  <article class="series-episode" typeof="Article">
+    <span property="isPartOf" typeof="CreativeWorkSeries" hidden><span property="name">Cuando las reglas se repiten: la escalera del punto fijo</span><link property="url" href="https://federicocarrone.com/es/series/fixed-point-ladder/" /></span>
+    <header class="page-hero full-width">
+    <img src="&#x2F;images&#x2F;photos&#x2F;antikythera-mechanism.webp"
+  srcset="https://federicocarrone.com/processed_images/antikythera-mechanism.f5c53a372f5409c5.webp 640w, https://federicocarrone.com/processed_images/antikythera-mechanism.cf52391b9173c942.webp 1024w, https://federicocarrone.com/processed_images/antikythera-mechanism.c09327f275a9486f.webp 1600w, https://federicocarrone.com/processed_images/antikythera-mechanism.60a190abae1b429e.webp 2400w"
+  sizes="100vw"
+  width="2400" height="1600"
+  alt="Un fragmento de bronce verde y corroído con una gran rueda dentada de cuatro rayos y engranajes más chicos incrustados, montado sobre un soporte de acrílico transparente en una vitrina de museo con poca luz y otros fragmentos en los bordes" fetchpriority="high" />
+    <div class="page-hero-body">
+      <a class="eyebrow" href="/es/series/fixed-point-ladder/">Series · Cuando las reglas se repiten: la escalera del punto fijo — Reglas repetidas, de la estabilidad al caos y la autorreferencia</a>
+      <h1 property="name">Teoría de números y la aritmética de la recurrencia</h1>
+      <p class="page-hero-dek">Apenas una regla se repite en el tiempo, aparecen los enteros. La recurrencia, la resonancia, las fracciones continuas y la teoría KAM muestran cómo la aritmética decide qué movimientos son estables y cuáles se desarman.</p>
+      <div class="page-hero-meta">
+        <time datetime="2025-06-11" property="datePublished">11 de junio de 2025</time>
+        <span property="timeRequired" content="PT30M">30 min de lectura</span>
+        <span property="keywords" content="number theory, KAM, Diophantine approximation, continued fractions, resonance, invariant tori"><a href="/es/keywords/number-theory/">Teoría de números</a> · <a href="/es/keywords/kam/">KAM</a> · <a href="/es/keywords/diophantine-approximation/">Aproximación diofántica</a> · <a href="/es/keywords/continued-fractions/">Fracciones continuas</a> · <a href="/es/keywords/resonance/">Resonancia</a> · <a href="/es/keywords/invariant-tori/">Toros invariantes</a></span>
+      </div>
+    </div>
+  </header>
+  <p class="hero-caption full-width">
+    <span class="eyebrow">Sobre la imagen</span>
+    <span class="hero-caption-note">Sus trenes de engranajes codifican razones como 235 meses lunares en 19 años, las aproximaciones racionales que hacen que los calendarios del Sol y de la Luna vuelvan a ponerse en fase. La recurrencia se vuelve aritmética, y la aritmética queda tallada en bronce.</span>
+    <span>El fragmento principal del mecanismo de Anticitera, una computadora astronómica griega de engranajes de c. 150-100 a. C., Museo Arqueológico Nacional, Atenas, 2019. Foto: Zde, CC BY-SA 4.0, vía Wikimedia Commons.</span>
+  </p>
+
+
+    <div class="reading paper">
+      <aside class="reading-rail">
+        
+  
+  <nav class="toc" aria-label="Contenido">
+    <h2>Contenido</h2>
+    <ul>
+      <li>
+        <a href="https://federicocarrone.com/es/series/fixed-point-ladder/number-theory-and-recurrence/#the-minimum-vocabulary">El vocabulario mínimo</a>
+      </li>
+      <li>
+        <a href="https://federicocarrone.com/es/series/fixed-point-ladder/number-theory-and-recurrence/#two-engines-and-why-this-one-reaches-arithmetic">Dos motores, y por qué este llega a la aritmética</a>
+      </li>
+      <li>
+        <a href="https://federicocarrone.com/es/series/fixed-point-ladder/number-theory-and-recurrence/#why-number-theory-suddenly-appears">Por qué aparece de golpe la teoría de números</a>
+        <ul>
+            <li>
+              <a href="https://federicocarrone.com/es/series/fixed-point-ladder/number-theory-and-recurrence/#a-circle-is-the-simplest-place-repetition-lives">Un círculo es el lugar más simple donde vive la repetición</a>
+            </li>
+            <li>
+              <a href="https://federicocarrone.com/es/series/fixed-point-ladder/number-theory-and-recurrence/#measuring-how-close-to-a-fraction">Medir “qué tan cerca de una fracción”</a>
+            </li>
+            <li>
+              <a href="https://federicocarrone.com/es/series/fixed-point-ladder/number-theory-and-recurrence/#continued-fractions-the-right-ruler-for-irrationality">Fracciones continuas: la regla correcta para medir la irracionalidad</a>
+            </li>
+            <li>
+              <a href="https://federicocarrone.com/es/series/fixed-point-ladder/number-theory-and-recurrence/#simulation-small-divisors">Simulación: pequeños divisores</a>
+            </li>
+            <li>
+              <a href="https://federicocarrone.com/es/series/fixed-point-ladder/number-theory-and-recurrence/#the-ruler-is-itself-a-dynamical-system">La regla de medir es ella misma un sistema dinámico</a>
+            </li>
+            <li>
+              <a href="https://federicocarrone.com/es/series/fixed-point-ladder/number-theory-and-recurrence/#simulation-gauss-map">Simulación: mapa de Gauss</a>
+            </li>
+        </ul>
+      </li>
+      <li>
+        <a href="https://federicocarrone.com/es/series/fixed-point-ladder/number-theory-and-recurrence/#from-one-frequency-to-many-kam-theory">De una frecuencia a muchas: la teoría KAM</a>
+        <ul>
+            <li>
+              <a href="https://federicocarrone.com/es/series/fixed-point-ladder/number-theory-and-recurrence/#the-question-kam-answers">La pregunta que responde KAM</a>
+            </li>
+            <li>
+              <a href="https://federicocarrone.com/es/series/fixed-point-ladder/number-theory-and-recurrence/#why-near-resonance-is-dangerous-small-divisors">Por qué la casi resonancia es peligrosa: los pequeños divisores</a>
+            </li>
+            <li>
+              <a href="https://federicocarrone.com/es/series/fixed-point-ladder/number-theory-and-recurrence/#the-diophantine-condition">La condición diofántica</a>
+            </li>
+            <li>
+              <a href="https://federicocarrone.com/es/series/fixed-point-ladder/number-theory-and-recurrence/#what-the-surviving-phase-space-looks-like">Cómo se ve el espacio de fases que sobrevive</a>
+            </li>
+            <li>
+              <a href="https://federicocarrone.com/es/series/fixed-point-ladder/number-theory-and-recurrence/#kam-as-a-fixed-point-statement">KAM como enunciado de punto fijo</a>
+            </li>
+        </ul>
+      </li>
+      <li>
+        <a href="https://federicocarrone.com/es/series/fixed-point-ladder/number-theory-and-recurrence/#the-bridge-from-non-ergodicity-to-recurrence">El puente: de la no ergodicidad a la recurrencia</a>
+      </li>
+      <li>
+        <a href="https://federicocarrone.com/es/series/fixed-point-ladder/number-theory-and-recurrence/#arithmetic-as-the-hinge">La aritmética como bisagra</a>
+      </li>
+      <li>
+        <a href="https://federicocarrone.com/es/series/fixed-point-ladder/number-theory-and-recurrence/#further-reading">Lecturas recomendadas</a>
+      </li>
+    </ul>
+  </nav>
+  
+
+      </aside>
+
+      <div class="prose">
+        <p class="mt-notice">Traducción automática del original en inglés, todavía sin revisar. <a href="https://federicocarrone.com/series/fixed-point-ladder/number-theory-and-recurrence/" hreflang="en" lang="en">Leer el original</a>.</p>
+        
+
+        <p>Los <a href="https://federicocarrone.com/es/series/fixed-point-ladder/fixed-points-and-attractors/">tres primeros ensayos</a> trataban sobre un solo motor: la iteración. Una regla se aplica una y otra vez, y aparecen objetos invariantes. Puntos fijos. Atractores. Conjuntos invariantes. Medidas invariantes. Leyes de escala. Ninguno de esos sistemas sabía nada sobre sí mismo. El mapa logístico no contiene su propia fórmula. Es una regla que se hace girar, y nosotros miramos lo que ese giro dejaba atrás.</p>
+<p>Este ensayo sigue tratando sobre ese motor, pero lo sigue hasta un lugar que al principio parece un tema completamente distinto: la teoría de números.</p>
+<p>La razón por la que la teoría de números tiene que entrar es simple una vez que la decís en voz alta. <strong>En el momento en que un sistema se repite en el tiempo, aparecen los enteros.</strong> Un ciclo. Dos ciclos. Tres. “Volvé después de $q$ pasos.” “Alineate después de $p$ vueltas de un oscilador y $q$ vueltas de otro.” Repetir es contar, y contar es aritmética. Así que apenas nos tomamos en serio la trayectoria individual, preguntándonos si vuelve, qué tan cerca vuelve y con qué frecuencia, estamos haciendo teoría de números, lo quisiéramos o no.</p>
+<p>Ese es todo el contenido de este ensayo. Que un movimiento sea estable puede reducirse a si una sola razón es racional y, si es irracional, <em>qué tan</em> irracional es. Al final, que una frecuencia sea “difícil de aproximar por fracciones” va a ser la diferencia entre una estructura que sobrevive a una perturbación y una que se desintegra.</p>
+<p>Hay además un segundo papel, más profundo, para la aritmética esperando en el otro extremo. Los mismos enteros que cuentan retornos también pueden usarse para <em>codificar</em> cosas: fórmulas, programas, demostraciones. Cuando eso pasa, un sistema puede empezar a actuar sobre descripciones de sí mismo, y la serie cambia de motor. Pero eso es el <a href="https://federicocarrone.com/es/series/fixed-point-ladder/logic-self-reference-and-category-theory/">próximo ensayo</a>. Acá, la aritmética sigue siendo el reloj y la regla de medir de la dinámica, todavía no un lenguaje en el que un sistema habla de sí mismo.</p>
+<h2 id="the-minimum-vocabulary"><a class="zola-anchor" href="#the-minimum-vocabulary" aria-label="Anchor link for: the-minimum-vocabulary">#</a>El vocabulario mínimo</h2>
+<p>Una <strong>frecuencia</strong> es una tasa de rotación u oscilación: cuántas vueltas o ciclos completos ocurren por unidad de tiempo. La aguja de un reloj tiene una frecuencia. Un planeta que orbita el sol tiene una. Un péndulo tiene una.</p>
+<p>Dos frecuencias son <strong>conmensurables</strong> si su razón es un número racional, como $2/3$ o $7/4$. Son <strong>inconmensurables</strong> si su razón es irracional, como $\sqrt{2}$ o la razón áurea. Esta distinción va a terminar decidiendo si dos movimientos repetitivos vuelven alguna vez a alinearse exactamente.</p>
+<p>Una <strong>resonancia</strong> ocurre cuando combinaciones enteras de frecuencias casi se cancelan:</p>
+<p>$$k\cdot\omega\approx 0.$$</p>
+<p>No dejes que la notación esconda la imagen. $\omega$ es una lista de frecuencias, $k$ es una lista de números enteros, y el producto escalar pregunta: ¿hay una receta chica de números enteros que haga que estas frecuencias casi se cancelen? Cuando la respuesta es sí, un empujoncito dado al ritmo justo puede acumularse en vez de promediarse hasta desaparecer. Un chico en una hamaca lo aprende con el cuerpo: empujá a la frecuencia justa y los empujoncitos se acumulan en un arco grande.</p>
+<p>Para una primera intuición desde el álgebra lineal, pensá en resolver un sistema de ecuaciones y encontrarte con un denominador que es casi cero. La respuesta explota. Las casi resonancias son exactamente los lugares donde los denominadores de la teoría de perturbaciones se vuelven casi cero, y entonces las correcciones explotan. Más adelante lo vamos a hacer preciso.</p>
+<p>La <strong>aproximación diofántica</strong> (Diophantine approximation) es la parte de la teoría de números que pregunta qué tan bien se puede aproximar un número irracional por fracciones $p/q$. Este es el corazón técnico del ensayo. Las frecuencias casi racionales crean casi retornos, los casi retornos crean casi resonancias, y las casi resonancias deciden la estabilidad. Así que “¿qué tan cerca está este número de una fracción?” no es aritmética ociosa. Es el parámetro de control.</p>
+<h2 id="two-engines-and-why-this-one-reaches-arithmetic"><a class="zola-anchor" href="#two-engines-and-why-this-one-reaches-arithmetic" aria-label="Anchor link for: two-engines-and-why-this-one-reaches-arithmetic">#</a>Dos motores, y por qué este llega a la aritmética</h2>
+<p>Antes de seguir, unas palabras sobre dónde se ubica este ensayo, porque la serie está por cambiar de carácter.</p>
+<p>La tesis de la serie nunca fue que el caos, los fractales, las leyes de potencia, las oraciones de Gödel y los tipos recursivos sean en secreto el mismo objeto. No lo son. Viven en mundos matemáticos distintos. La tesis es más acotada y más defendible: <strong>dos mecanismos emparentados siguen forzando la aparición de objetos invariantes.</strong></p>
+<p>El primer mecanismo es la <strong>iteración</strong>. Tomá una regla,</p>
+<p>$$x\mapsto f(x),$$</p>
+<p>y aplicala una y otra vez. Eso solo alcanza para producir todo lo de los tres primeros ensayos: puntos fijos, atractores, ciclos, bifurcaciones, caos, fractales, medidas invariantes y escalamiento con leyes de potencia. El sistema nunca se representa a sí mismo. Simplemente se lo hace girar.</p>
+<p>El segundo mecanismo es la <strong>autorreferencia</strong> (self-reference): un sistema se vuelve lo bastante rico como para representar sus propias reglas, y después actuar sobre esas representaciones. Ese es el mundo de la numeración de Gödel, las máquinas de Turing, los quines y los tipos recursivos. Es el tema del próximo ensayo, no de este.</p>
+<p>Este ensayo es el puente entre ellos, y la teoría de números es la clave del arco de ese puente. Esta es la razón. La teoría de números cumple dos papeles completamente distintos según qué motor estés haciendo andar.</p>
+<table><thead><tr><th>Papel de la aritmética</th><th>Qué hace la aritmética</th><th>Motor</th></tr></thead><tbody>
+<tr><td>Cronometrista</td><td>cuenta retornos, períodos, casi retornos</td><td>iteración</td></tr>
+<tr><td>Filtro de estabilidad</td><td>controla los denominadores chicos en la teoría de perturbaciones</td><td>iteración</td></tr>
+<tr><td>Sustrato de codificación</td><td>convierte fórmulas y demostraciones en números</td><td>autorreferencia</td></tr>
+<tr><td>Medio de autorreferencia</td><td>permite que los enunciados hablen de sus propios códigos</td><td>autorreferencia</td></tr>
+</tbody></table>
+<p>Las dos filas de arriba son este ensayo. Los enteros cuentan cómo vuelve un movimiento repetido, y qué tan irracional es una frecuencia decide si una estructura sobrevive a una perturbación. Las dos filas de abajo son el próximo ensayo, donde los mismos enteros dejan de ser un reloj y se vuelven un alfabeto. Mantener separados estos papeles es el hábito más útil para leer el resto de la serie. El mismo tema, la teoría de números, articula las dos mitades porque puede hacer los dos trabajos.</p>
+<p>Un punto fijo, solo, suele ser una ecuación aburrida. La matemática cobra vida cuando preguntás cómo se llega a él, cómo se rompe ante un cambio chico y si la misma forma reaparece un nivel más arriba. Ese es el espíritu de todo lo que sigue.</p>
+<h2 id="why-number-theory-suddenly-appears"><a class="zola-anchor" href="#why-number-theory-suddenly-appears" aria-label="Anchor link for: why-number-theory-suddenly-appears">#</a>Por qué aparece de golpe la teoría de números</h2>
+<p>Al principio, la teoría de números parece no tener nada que ver con la dinámica. Pero sí tiene.</p>
+<p>La <strong>teoría de números</strong> es el estudio de los enteros y de las estructuras construidas a partir de ellos: divisibilidad, primos, congruencias, números racionales, números irracionales, y qué tan bien unos pueden aproximarse por los otros. Eso suena lejos de bolitas rodando y de intervalos que se pliegan. Pero acordate de la observación con la que empezamos: en el instante en que un sistema se repite, entran los enteros. Un retorno. Dos retornos. Un movimiento que se cierra después de $q$ pasos. Dos osciladores que se vuelven a alinear después de $p$ vueltas de uno y $q$ del otro. Repetir es contar, y contar es la puerta.</p>
+<p>La pregunta básica que necesitamos es la más simple que puede hacerse la teoría de números:</p>
+<blockquote>
+<p>¿Qué tan cerca está un número real de una fracción?</p>
+</blockquote>
+<p>Eso es la aproximación diofántica, llamada así por Diofanto. Vamos a ver que controla si un movimiento repetitivo vuelve cerca de donde empezó, y cómo cae una perturbación chica cuando lo hace.</p>
+<h3 id="a-circle-is-the-simplest-place-repetition-lives"><a class="zola-anchor" href="#a-circle-is-the-simplest-place-repetition-lives" aria-label="Anchor link for: a-circle-is-the-simplest-place-repetition-lives">#</a>Un círculo es el lugar más simple donde vive la repetición</h3>
+<p>Para ver entrar a la aritmética, tomá el sistema repetitivo más limpio posible: un punto que salta alrededor de un círculo una cantidad fija en cada paso.</p>
+<p>$$\theta_{n+1}=\theta_n+\omega \pmod 1.$$</p>
+<p>Leé $\theta$ como una posición en la esfera de un reloj, salvo que el reloj está normalizado para que $0$ y $1$ sean el mismo punto, así como las 12 y las 0 horas son el mismo lugar. Cada paso suma $\omega$ y, cuando el total pasa de $1$, vuelve a dar la vuelta. El número $\omega$ es el <strong>número de rotación</strong>: cuánto avanzás por paso alrededor del círculo. La expresión $\pmod 1$ solo significa “quedate con la parte fraccionaria”, porque dar la vuelta completa te devuelve al mismo lugar.</p>
+<p>Esta es la versión de un paso de cada reloj, órbita y oscilación del ensayo. Todo lo demás es esto con más dimensiones.</p>
+<p>Ahora hacé la única pregunta interesante: ¿el punto vuelve alguna vez exactamente a donde empezó?</p>
+<p><strong>Caso uno: una rotación racional.</strong> Supongamos que</p>
+<p>$$\omega=\frac{p}{q},$$</p>
+<p>una fracción irreducible. Entonces después de $q$ pasos,</p>
+<p>$$\theta_q=\theta_0+q\cdot\frac{p}{q}=\theta_0+p\equiv \theta_0 \pmod 1.$$</p>
+<p>El $+p$ es un número entero de vueltas completas, que el $\pmod 1$ borra. Así que el punto cae exactamente de nuevo en su inicio. La órbita es <strong>periódica</strong>, y su período es el denominador $q$. Rotación racional significa recurrencia exacta. El denominador te dice literalmente cuántos pasos lleva el ciclo.</p>
+<p><strong>Caso dos: una rotación irracional.</strong> Supongamos que $\omega$ es irracional. Entonces la órbita nunca vuelve exactamente, porque $q\omega$ nunca es un número entero para ningún $q$, así que $\theta_q$ nunca es exactamente $\theta_0$. Pero pasa algo más sutil: la órbita se acerca arbitrariamente a cada punto del círculo. Con suficientes pasos, va a pasar tan cerca como quieras de cualquier objetivo. Los matemáticos dicen que la órbita es <strong>densa</strong>. Nunca se repite y, sin embargo, termina visitando todo el círculo.</p>
+<p>Así que ya, a partir de una línea de aritmética, tenemos tres regímenes:</p>
+<ol>
+<li>rotación racional: recurrencia exacta,</li>
+<li>rotación irracional: no hay recurrencia exacta, pero la órbita llena el círculo,</li>
+<li>rotación irracional <em>bien aproximable</em>: no hay recurrencia exacta, pero sí casi retornos muy cercanos.</li>
+</ol>
+<p>El tercer régimen es donde está la acción de verdad, y es el que necesita la aproximación diofántica para describirse. A la dinámica muchas veces no le importa si un movimiento vuelve <em>exactamente</em>. Le importa si vuelve <em>lo bastante cerca, lo bastante seguido,</em> como para que un empujoncito repetido se acumule. Esa es una pregunta sobre qué tan bien se puede aproximar $\omega$ por fracciones.</p>
+<h3 id="measuring-how-close-to-a-fraction"><a class="zola-anchor" href="#measuring-how-close-to-a-fraction" aria-label="Anchor link for: measuring-how-close-to-a-fraction">#</a>Medir “qué tan cerca de una fracción”</h3>
+<p>Para un $\omega$ irracional, la cantidad precisa es</p>
+<p>$$|q\omega-p|,$$</p>
+<p>y la pregunta es qué tan chica puede hacerse eligiendo enteros $p$ y $q$. Mide la distancia entre $\omega$ y la fracción más cercana $p/q$, porque dividiendo por $q$ queda</p>
+<p>$$\left|\omega-\frac{p}{q}\right|=\frac{|q\omega-p|}{q}.$$</p>
+<p>¿Por qué importa dinámicamente este número? Porque si $|q\omega-p|$ es diminuto, entonces después de $q$ rotaciones el punto está muy cerca de su inicio:</p>
+<p>$$\theta_q=\theta_0+q\omega\approx \theta_0+p\equiv\theta_0\pmod 1.$$</p>
+<p>Eso es un <strong>casi período</strong>. El movimiento no se cierra, pero casi, y “casi” puede alcanzar. Si algún forzamiento externo chico empuja al sistema una vez por rotación, entonces en un casi período los empujones llegan casi en la misma fase una y otra vez, todos empujando casi en la misma dirección. A lo largo de muchos casi retornos, esos empujones alineados se acumulan. Esa acumulación es lo que significa “resonancia”, escrito en el lenguaje de la aritmética. Una frecuencia que admite muy buenas aproximaciones racionales es una frecuencia que resuena con facilidad.</p>
+<h3 id="continued-fractions-the-right-ruler-for-irrationality"><a class="zola-anchor" href="#continued-fractions-the-right-ruler-for-irrationality" aria-label="Anchor link for: continued-fractions-the-right-ruler-for-irrationality">#</a>Fracciones continuas: la regla correcta para medir la irracionalidad</h3>
+<p>Para hablar de <em>qué tan bien</em> se puede aproximar un número, necesitamos la herramienta correcta. Esa herramienta es la <strong>fracción continua</strong> (continued fraction).</p>
+<p>Todo número irracional tiene un desarrollo único en fracción continua, que se escribe en forma compacta como</p>
+<p>$$\omega=[a_0;a_1,a_2,a_3,\ldots],$$</p>
+<p>y que se despliega en una torre anidada de fracciones,</p>
+<p>$$\omega=a_0+\cfrac{1}{a_1+\cfrac{1}{a_2+\cfrac{1}{a_3+\cdots}}}.$$</p>
+<p>Los números enteros $a_0,a_1,a_2,\ldots$ se llaman cocientes parciales. Si cortás la torre antes, obtenés una fracción llamada <strong>convergente</strong> (o reducida), y las convergentes son, en un sentido preciso, las <em>mejores posibles</em> aproximaciones racionales de $\omega$ para su tamaño de denominador. Son las fracciones que elegiría un relojero.</p>
+<p>El dato crucial es que el tamaño de los cocientes parciales te dice qué tan aproximable es el número. Un cociente parcial grande significa que hay disponible una aproximación inusualmente buena, porque implica que la siguiente convergente casi no cambia el valor mientras achica bruscamente el error. Un número con cocientes parciales grandes es <em>fácil</em> de aproximar por fracciones, y por eso resuena con facilidad.</p>
+<p>Dos ejemplos lo hacen concreto:</p>
+<p>$$\sqrt{2}=[1;2,2,2,\ldots],\qquad \varphi=[1;1,1,1,\ldots].$$</p>
+<p>La razón áurea $\varphi=(1+\sqrt 5)/2$ tiene los cocientes parciales más chicos posibles, todos unos, para siempre. Como los cocientes parciales grandes son los que producen aproximaciones racionales excepcionalmente buenas, tener todos unos significa que la razón áurea <em>nunca</em> ofrece una. Es, en un sentido preciso y demostrable, el número irracional más difícil de aproximar por fracciones. La frase poética es que es “el número más irracional”. El contenido concreto es que $|q\varphi-p|$ se niega a achicarse demasiado rápido a medida que crece $q$.</p>
+<p>Esto no es una curiosidad; es la razón por la que funciona la filotaxis. La cabeza de un girasol o la roseta de un aloe ubican cada semilla u hoja nueva a un ángulo fijo de rotación respecto de la anterior. Si ese ángulo es una fracción racional de una vuelta completa, las semillas se alinean en unos pocos rayos radiales y desperdician espacio. El ángulo áureo es una fracción $1/\varphi^2$ de una vuelta completa, unos $137.5^\circ$, o equivalentemente el giro complementario $1/\varphi$ módulo una rotación completa. Es la rotación que <em>nunca</em> deja que las semillas se alineen, así que se acomodan sin dirección preferida y sin huecos. La filotaxis es el mapa de rotación del círculo corriendo en una flor, que elige el número de rotación más irracional para el empaquetamiento más parejo. El mismo hecho que hace que la razón áurea llene parejo la cabeza de un girasol va a hacer, en un momento, que una órbita particular del sistema solar sea la más robusta.</p>
+<p><img src="/images/articles/fixed-point-small-divisors.svg" alt="Un gráfico conceptual que compara los pequeños divisores de la razón áurea y de un número irracional fácil de aproximar" /></p>
+<h3 id="simulation-small-divisors"><a class="zola-anchor" href="#simulation-small-divisors" aria-label="Anchor link for: simulation-small-divisors">#</a>Simulación: pequeños divisores</h3>
+<figure class="fixed-point-sim-fig">
+  <div class="fixed-point-sim" data-sim="small-divisors">
+    <noscript>Esta simulación interactiva necesita JavaScript.</noscript>
+  </div>
+  
+  <figcaption>Los valores chicos de |qω - p| son casi resonancias. La razón áurea evita denominadores excepcionalmente chicos mejor que muchos otros irracionales.</figcaption>
+  
+</figure>
+<script defer src="https://federicocarrone.com/js/fixed-point-sims.js?h=1f2b59e5e6552282dc04"></script>
+<p class="explore-backlink"><a href="/es/explore/chaos-and-fixed-points/#small-divisors">Abrí esta simulación en Explorar &rarr;</a></p>
+<p>El gráfico muestra</p>
+<p>$$|q\omega-p|$$</p>
+<p>con $p$ elegido como el entero más cercano a $q\omega$, recorriendo muchos denominadores $q$. Compará la razón áurea con un número construido a propósito para tener una aproximación racional muy buena:</p>
+<pre class="giallo z-code"><code data-lang="python"><span class="giallo-l"><span class="z-keyword">import</span><span> numpy</span><span class="z-keyword"> as</span><span> np</span></span>
+<span class="giallo-l"><span class="z-keyword">import</span><span> matplotlib.pyplot</span><span class="z-keyword"> as</span><span> plt</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span>phi</span><span class="z-keyword"> =</span><span> (</span><span class="z-constant">1</span><span class="z-keyword"> +</span><span> np.sqrt(</span><span class="z-constant">5</span><span>))</span><span class="z-keyword"> /</span><span class="z-constant"> 2</span></span>
+<span class="giallo-l"><span>easy</span><span class="z-keyword"> =</span><span> np.sqrt(</span><span class="z-constant">2</span><span>)</span><span class="z-keyword"> +</span><span class="z-constant"> 1</span><span class="z-keyword"> /</span><span class="z-constant"> 10_000</span></span>
+<span class="giallo-l"><span>qs</span><span class="z-keyword"> =</span><span> np.arange(</span><span class="z-constant">1</span><span>,</span><span class="z-constant"> 400</span><span>)</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-storage z-type">def</span><span class="z-entity z-name"> small_divisors</span><span class="z-variable z-parameter z-function">(omega):</span></span>
+<span class="giallo-l"><span>    ps</span><span class="z-keyword"> =</span><span> np.round(qs</span><span class="z-keyword"> *</span><span> omega)</span></span>
+<span class="giallo-l"><span class="z-keyword">    return</span><span> np.abs(qs</span><span class="z-keyword"> *</span><span> omega</span><span class="z-keyword"> -</span><span> ps)</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span>plt.semilogy(qs, small_divisors(phi),</span><span class="z-variable"> label</span><span class="z-keyword">=</span><span class="z-punctuation z-definition z-string z-string">&quot;golden ratio&quot;</span><span>)</span></span>
+<span class="giallo-l"><span>plt.semilogy(qs, small_divisors(easy),</span><span class="z-variable"> label</span><span class="z-keyword">=</span><span class="z-punctuation z-definition z-string z-string">&quot;easier approximation&quot;</span><span>)</span></span>
+<span class="giallo-l"><span>plt.xlabel(</span><span class="z-punctuation z-definition z-string z-string">&quot;q&quot;</span><span>)</span></span>
+<span class="giallo-l"><span>plt.ylabel(</span><span class="z-punctuation z-definition z-string z-string">&quot;|qω - p|&quot;</span><span>)</span></span>
+<span class="giallo-l"><span>plt.legend()</span></span>
+<span class="giallo-l"><span>plt.show()</span></span></code></pre>
+<p>Lo que tendrías que ver: los números irracionales no son intercambiables. Algunos producen denominadores que bajan peligrosamente; la razón áurea mantiene la distancia. En un momento, esos denominadores chicos van a ser exactamente donde se rompe la estabilidad.</p>
+<h3 id="the-ruler-is-itself-a-dynamical-system"><a class="zola-anchor" href="#the-ruler-is-itself-a-dynamical-system" aria-label="Anchor link for: the-ruler-is-itself-a-dynamical-system">#</a>La regla de medir es ella misma un sistema dinámico</h3>
+<p>Acá hay un rulo que vuelve a los ensayos anteriores y que es demasiado lindo para saltearlo. Las fracciones continuas no se producen a mano. Salen de un sistema dinámico, el <strong>mapa de Gauss</strong> (Gauss map):</p>
+<p>$$G(x)=\left{\frac{1}{x}\right},$$</p>
+<p>donde ${\cdot}$ significa “tomá la parte fraccionaria”. Metés un número entre $0$ y $1$, tomás su recíproco, tirás la parte entera y repetís. Cada aplicación despega el siguiente cociente parcial de la fracción continua. La herramienta que usamos para medir la irracionalidad es ella misma una regla que se itera.</p>
+<p>Y como los mapas caóticos del segundo ensayo, el mapa de Gauss tiene una medida invariante, la <strong>medida de Gauss</strong>:</p>
+<p>$$d\mu(x)=\frac{1}{\log 2}\frac{dx}{1+x}.$$</p>
+<p>Esta es la distribución que queda sin cambios cuando empujás una densidad entera de números iniciales a través de $G$ una vez, exactamente el tipo de objeto invariante que el <a href="https://federicocarrone.com/es/series/fixed-point-ladder/power-laws-extremistan-and-non-ergodicity/">ensayo sobre leyes de potencia</a> presentó como punto fijo del operador que hace avanzar las distribuciones. Así que las fracciones continuas atan juntas la recurrencia, el caos, las medidas invariantes y la aritmética en un solo mapa chiquito. El instrumento que construimos para estudiar la escalera resulta ser otro peldaño de ella.</p>
+<h3 id="simulation-gauss-map"><a class="zola-anchor" href="#simulation-gauss-map" aria-label="Anchor link for: simulation-gauss-map">#</a>Simulación: mapa de Gauss</h3>
+<figure class="fixed-point-sim-fig">
+  <div class="fixed-point-sim" data-sim="gauss-map">
+    <noscript>Esta simulación interactiva necesita JavaScript.</noscript>
+  </div>
+  
+  <figcaption>Mové el número inicial y volvé a reproducir la órbita. El mapa de Gauss G(x) = {1&#x2F;x} genera los dígitos de la fracción continua, lo que muestra que la aproximación racional está impulsada a su vez por un sistema dinámico caótico.</figcaption>
+  
+</figure>
+<script defer src="https://federicocarrone.com/js/fixed-point-sims.js?h=1f2b59e5e6552282dc04"></script>
+<p class="explore-backlink"><a href="/es/explore/chaos-and-fixed-points/#gauss-map">Abrí esta simulación en Explorar &rarr;</a></p><h2 id="from-one-frequency-to-many-kam-theory"><a class="zola-anchor" href="#from-one-frequency-to-many-kam-theory" aria-label="Anchor link for: from-one-frequency-to-many-kam-theory">#</a>De una frecuencia a muchas: la teoría KAM</h2>
+<p>Hasta ahora hubo un solo número de rotación en un solo círculo. Los sistemas mecánicos reales, un planeta tironeado por varios otros, un conjunto de péndulos acoplados, un asteroide entre Júpiter y el sol, tienen varias frecuencias a la vez. La pregunta por la recurrencia pasa a ser la pregunta de si <em>todas</em> esas frecuencias vuelven a alinearse, y ahí vive el resultado más profundo de este ensayo: la teoría KAM, llamada así por Kolmogorov, Arnold y Moser.</p>
+<p>Para llegar ahí, necesitamos un poco del lenguaje natural de la mecánica.</p>
+<p>Los sistemas de la mecánica clásica suelen escribirse en forma <strong>hamiltoniana</strong>, una contabilidad que conserva la energía, inventada justamente para estos problemas. Su estado vive en el <strong>espacio de fases</strong>, que registra no solo dónde están las cosas sino qué tan rápido se mueven. Para una partícula en una dimensión, el espacio de fases tiene dos coordenadas,</p>
+<p>$$q=\text{position},\qquad p=\text{momentum},$$</p>
+<p>y para muchas partes en movimiento tiene muchos pares así. Un punto del espacio de fases es una foto completa: posiciones y momentos juntos.</p>
+<p>Un sistema hamiltoniano se llama <strong>integrable</strong> cuando se puede resolver de manera lo bastante limpia como para que su movimiento quede sobre una superficie suave llamada <strong>toro invariante</strong> (invariant torus). Un toro tiene la forma de la superficie de una dona, y en más dimensiones es el producto de varios círculos. El sentido del nombre es que el movimiento sobre él es <strong>cuasiperiódico</strong>: el sistema da vueltas alrededor de la dona con varias frecuencias a la vez, como varias agujas de reloj independientes girando a ritmos inconmensurables, sin repetirse nunca del todo pero sin salirse nunca de la superficie.</p>
+<p>La rotación del círculo de antes es la versión con un solo reloj. La versión en el toro es</p>
+<p>$$\theta_{n+1}=\theta_n+\omega \pmod 1,\qquad \theta=(\theta_1,\ldots,\theta_d),\quad \omega=(\omega_1,\ldots,\omega_d).$$</p>
+<p>Cada componente es un ángulo en un círculo; cada paso los hace avanzar a todos. Si las frecuencias tienen relaciones racionales entre sí, la órbita termina cerrándose sobre un lazo de menor dimensión. Si no, da vueltas de forma cuasiperiódica y llena el toro, la versión con muchos relojes de la órbita densa en un solo círculo.</p>
+<h3 id="the-question-kam-answers"><a class="zola-anchor" href="#the-question-kam-answers" aria-label="Anchor link for: the-question-kam-answers">#</a>La pregunta que responde KAM</h3>
+<p>Los sistemas integrables son raros y especiales. Los sistemas reales son sistemas integrables más una perturbación chica: los planetas trazarían elipses perfectas si solo sintieran al sol, pero también se tironean levemente entre sí. La pregunta natural es si los hermosos toros invariantes sobreviven a ese tirón, o si la perturbación más chica los desgarra y deja que el sistema deambule libremente, lo que a escala de tiempo astronómica significaría que el sistema solar no es estable.</p>
+<p>La respuesta de la teoría KAM es extraña y precisa: <strong>depende de la aritmética.</strong> Los toros cuyas frecuencias son “suficientemente irracionales” sobreviven a una perturbación chica. Los toros cuyas frecuencias están cerca de una resonancia se destruyen primero. La estabilidad no se ordena por energía ni por tamaño sino por qué tan bien un vector de frecuencias puede aproximarse con relaciones enteras.</p>
+<p>Para esta sección, tené en mente una imagen: un toro es una pista suave en el espacio de fases, y KAM pregunta si esa pista sobrevive cuando al sistema le dan un empujoncito. La aritmética entra porque los empujoncitos repetidos son inofensivos cuando llegan desfasados, pero peligrosos cuando siguen llegando casi sincronizados.</p>
+<p>Una resonancia entre varias frecuencias es la versión multidimensional del casi período. Ocurre cuando</p>
+<p>$$k\cdot \omega \approx 0$$</p>
+<p>para algún vector de enteros $k$ que no sea todo ceros. Escrito en dos dimensiones,</p>
+<p>$$k_1\omega_1+k_2\omega_2\approx 0,$$</p>
+<p>lo que dice que una frecuencia es casi un múltiplo entero de la otra; los dos relojes casi se vuelven a trabar. El producto escalar $k\cdot\omega$ es la generalización a muchas frecuencias de la cantidad $q\omega-p$ del círculo. Exactamente cero es una resonancia exacta; casi cero es una casi resonancia.</p>
+<h3 id="why-near-resonance-is-dangerous-small-divisors"><a class="zola-anchor" href="#why-near-resonance-is-dangerous-small-divisors" aria-label="Anchor link for: why-near-resonance-is-dangerous-small-divisors">#</a>Por qué la casi resonancia es peligrosa: los pequeños divisores</h3>
+<p>Este es el mecanismo, y el núcleo técnico de todo el ensayo, así que conviene ir despacio.</p>
+<p>Cuando los físicos quieren entender un sistema levemente perturbado, intentan “cambiar de coordenadas” para hacer desaparecer la perturbación, una pieza de Fourier a la vez. Una pieza típica de la perturbación se ve como una onda alrededor del toro,</p>
+<p>$$a_k, e^{i k\cdot\theta},$$</p>
+<p>y el cambio de coordenadas que la cancela sale con esta pinta:</p>
+<p>$$\frac{a_k}{i,k\cdot\omega}, e^{i k\cdot\theta}.$$</p>
+<p>Los detalles exactos varían según el sistema, pero la forma es robusta y es todo lo que necesitamos: la corrección tiene $k\cdot\omega$ en el <strong>denominador</strong>. Ahora leé los tres casos.</p>
+<p>Si $k\cdot\omega$ está cómodamente lejos de cero, la corrección es chica y controlada. La perturbación puede absorberse.</p>
+<p>Si $k\cdot\omega$ es diminuto, la corrección es enorme, porque estamos dividiendo por un número casi cero. Una perturbación chica produce una respuesta grande.</p>
+<p>Si $k\cdot\omega$ es exactamente cero, la corrección es infinita. La perturbación está en resonancia perfecta con el movimiento y no puede eliminarse con ningún cambio chico de coordenadas.</p>
+<p>Este es el <strong>problema de los pequeños divisores</strong> (small-divisor problem), y es la misma aritmética que encontramos en el círculo, ahora con algo en juego. Ahí, que $|q\omega-p|$ fuera chico significaba un casi período. Acá, que $|k\cdot\omega|$ sea chico significa una casi resonancia por la que la teoría de perturbaciones divide. La supervivencia de una estructura geométrica, un toro invariante entero en el espacio de fases, se reduce a si estos denominadores pueden mantenerse lejos de cero.</p>
+<p>La analogía de ingeniería es la resonancia en un puente o en un circuito. Una entrada diminuta no es peligrosa por sí misma; se vuelve peligrosa cuando el timing coincide de modo que la respuesta se suma en lugar de cancelarse. KAM es la versión geométrica, en muchas dimensiones, de ese problema de timing.</p>
+<h3 id="the-diophantine-condition"><a class="zola-anchor" href="#the-diophantine-condition" aria-label="Anchor link for: the-diophantine-condition">#</a>La condición diofántica</h3>
+<p>Entonces KAM necesita frecuencias cuyos pequeños divisores se mantengan controlados. El requisito preciso es una <strong>condición diofántica</strong>:</p>
+<p>$$|k\cdot \omega| \geq \frac{\gamma}{|k|^\tau}\quad\text{for all nonzero integer vectors }k.$$</p>
+<p>En palabras: las resonancias pueden acercarse a cero a medida que el vector entero $k$ crece, pero no demasiado rápido. Las constantes $\gamma$ y $\tau$ miden qué tan tercamente irracional es el vector de frecuencias. Esta desigualdad no es decorativa. Es la promesa que impide que los denominadores del cambio de coordenadas colapsen, que es exactamente lo que KAM necesita para demostrar que un toro sobrevive.</p>
+<p>¿Qué frecuencias la cumplen mejor? Las máximamente irracionales. En dos dimensiones, el toro más robusto de todos es aquel cuya razón de frecuencias es la razón áurea,</p>
+<p>$$\varphi=\frac{1+\sqrt 5}{2}=[1;1,1,1,\ldots].$$</p>
+<p>Su fracción continua de puros unos la convierte en el número más difícil de aproximar por racionales, lo que hace que sus pequeños divisores sean los más grandes, lo que hace que su toro sea el último en romperse. El toro áureo es robusto no porque el oro sea místico sino porque la aritmética de $\varphi$ es el peor caso posible para la resonancia. Es el mismo hecho que acomodaba las semillas del girasol; acá estabiliza una órbita.</p>
+<h3 id="what-the-surviving-phase-space-looks-like"><a class="zola-anchor" href="#what-the-surviving-phase-space-looks-like" aria-label="Anchor link for: what-the-surviving-phase-space-looks-like">#</a>Cómo se ve el espacio de fases que sobrevive</h3>
+<p>KAM no promete una separación limpia entre “todo estable” y “todo caótico”. Promete una <em>mezcla</em>, y la mezcla tiene un esqueleto aritmético. Los toros suficientemente irracionales sobreviven como barreras suaves. Los toros cerca de resonancias se disuelven, y alrededor de cada resonancia aparecen islas y capas caóticas delgadas. Entre ellas, los toros diofánticos que sobreviven funcionan como paredes que las trayectorias no pueden cruzar. Hechos aritméticos discretos, qué razones están cerca de ser racionales y cuáles son tercamente irracionales, tallan estructura geométrica continua en el espacio de fases. Es uno de los enunciados más hermosos de la física matemática: una propiedad de teoría de números de una frecuencia decide una propiedad geométrica de un flujo. Los anillos de Saturno hacen visible lo mismo desde un telescopio en el patio. La oscura División de Cassini de la foto al principio de este ensayo es una banda barrida casi por completo porque las partículas que orbitaran ahí caerían en una resonancia 2:1 con la luna Mimas, el mismo empujoncito llegando casi en la misma fase órbita tras órbita hasta que se acumula.</p>
+<p>Hay una forma estándar de escribir el planteo. Partí de un sistema integrable en coordenadas de acción-ángulo, donde el movimiento sin perturbar es pura rotación,</p>
+<p>$$\dot{\theta}=\omega(I),\qquad \dot{I}=0,$$</p>
+<p>así que los ángulos giran a frecuencias $\omega$ y las acciones $I$ quedan fijas, clavando el movimiento a un toro. Ahora sumá una perturbación chica,</p>
+<p>$$H(I,\theta)=H_0(I)+\epsilon H_1(I,\theta).$$</p>
+<p>Eliminarla orden por orden produce exactamente los denominadores de pequeños divisores $k\cdot\omega$ descriptos arriba. Donde esos denominadores se mantienen grandes, el desarrollo converge y el toro sobrevive, apenas doblado. Donde se anulan, el desarrollo se rompe y el toro se destruye.</p>
+<p>Hay acá un principio que llega mucho más allá de la mecánica celeste: lo que sobrevive a una perturbación repetida muchas veces se mantiene <em>desfasado</em> respecto de ella. La resonancia, que las cosas se alineen, es un camino a la catástrofe; negarse a alinearse es un camino a la robustez. La misma forma reaparece en cualquier lugar donde un sistema tiene que sobrevivir a golpes repetidos. Un girasol evita los rayos desperdiciados dándole a cada semilla un giro irracional. Una cartera sobrevive a un crash teniendo posiciones que no se mueven todas juntas. Un sistema financiero sobrevive a un shock cuando sus instituciones usan modelos de riesgo <em>distintos</em>, y explota cuando usan el mismo y se desapalancan al unísono, la <a href="https://federicocarrone.com/es/series/edge-of-chaos/when-risk-models-create-risk/">falla por monocultivo</a> que cierra la serie hermana. La diversificación, la biodiversidad y un toro KAM que sobrevive no son el mismo mecanismo, pero comparten una forma defensiva: evitá la alineación, y un shock que se amplificaría al unísono llega disperso.</p>
+<h3 id="kam-as-a-fixed-point-statement"><a class="zola-anchor" href="#kam-as-a-fixed-point-statement" aria-label="Anchor link for: kam-as-a-fixed-point-statement">#</a>KAM como enunciado de punto fijo</h3>
+<p>Esto se conecta con la columna vertebral de la serie; es otra historia de punto fijo con ropa poco familiar.</p>
+<p>KAM no dice que los toros viejos se quedan sin cambios. Dice que muchos de ellos se <em>deforman</em> en toros cercanos, y pregunta si existe un cambio de coordenadas que lleve el movimiento perturbado de vuelta a una rotación cuasiperiódica limpia sobre el toro deformado. En lenguaje de punto fijo, estás despejando un objeto invariante: un mapa $K$ que embebe un toro abstracto en el espacio de fases real de modo que correr la dinámica física coincida con simplemente rotar el toro abstracto. Esquemáticamente,</p>
+<p>$$\text{flow}\circ K = K\circ \text{rotation}_\omega.$$</p>
+<p>Leelo así: embebés el toro y después dejás fluir, y obtenés el mismo resultado que rotando primero y embebiendo después. La incógnita $K$ no es un número, y ni siquiera un punto. Es una superficie geométrica entera que la dinámica deja invariante. KAM es la pregunta de si esa superficie invariante sobrevive a la perturbación, y la respuesta la decide la aritmética de $\omega$.</p>
+<p>La conclusión es modesta pero importante: KAM no le pide a un estudiante que memorice un teorema. Muestra que la estabilidad puede depender de la aritmética. Dos sistemas pueden verse físicamente parecidos, pero el que tiene frecuencias que evitan relaciones casi enteras puede conservar un toro invariante suave mientras el resonante se rompe en islas y caos.</p>
+<p>La novena lección:</p>
+<p><strong>La teoría de números da forma al espacio de fases porque la aritmética controla la resonancia.</strong></p>
+<h2 id="the-bridge-from-non-ergodicity-to-recurrence"><a class="zola-anchor" href="#the-bridge-from-non-ergodicity-to-recurrence" aria-label="Anchor link for: the-bridge-from-non-ergodicity-to-recurrence">#</a>El puente: de la no ergodicidad a la recurrencia</h2>
+<p>¿Por qué la teoría de números pertenece <em>acá</em>, justo después del <a href="https://federicocarrone.com/es/series/fixed-point-ladder/power-laws-extremistan-and-non-ergodicity/">ensayo anterior</a> sobre la no ergodicidad, y no como un desvío?</p>
+<p>Ese ensayo terminó con una advertencia: un promedio de conjunto (ensemble) puede ser el objeto equivocado cuando el camino vivido es una sola trayectoria a través del tiempo. En el instante en que la trayectoria individual pasa a ser lo que te importa, la recurrencia se vuelve la pregunta. ¿El camino vuelve cerca de donde empezó? ¿Revisita una región lo bastante seguido como para que los promedios se asienten? ¿Se pierde regiones enteras? ¿Un forzamiento periódico chico sigue golpeando al sistema casi en la misma fase?</p>
+<p>Estas son primero preguntas de tiempo. Se vuelven preguntas de teoría de números en el momento en que el movimiento es rotacional, oscilatorio o cuasiperiódico, porque entonces “volver cerca del inicio” se traduce directamente en aritmética. Para la rotación del círculo,</p>
+<p>$$\theta_n=\theta_0+n\omega \pmod 1,$$</p>
+<p>un casi retorno significa $\theta_n\approx\theta_0$, que después de restar $\theta_0$ se convierte en $n\omega\approx p$ para algún entero $p$, es decir,</p>
+<p>$$|n\omega-p|\approx 0.$$</p>
+<p>Así que la pregunta del camino vivido, “¿esta trayectoria vuelve cerca de donde empezó?”, es la misma pregunta que “¿qué tan bien se puede aproximar $\omega$ por racionales?”. Esa es la razón concreta por la que la recurrencia arrastra a la aritmética a la escalera. Una razón racional da un cierre exacto tarde o temprano. Una razón irracional no da cierre, pero la irracionalidad no es una sola cosa: algunos irracionales son fáciles de aproximar y resuenan enseguida, mientras que otros, con la razón áurea a la cabeza, resisten. Esa diferencia controla la casi recurrencia; la casi recurrencia controla la resonancia; la resonancia controla la estabilidad.</p>
+<p>Así que la cadena es ajustada. Una vez que el tiempo importa, importa el movimiento repetido. Una vez que importa el movimiento repetido, la pregunta es si los ciclos se alinean, casi se alinean o nunca se alinean, y esa pregunta es aritmética. El vector entero $k$ no es notación decorativa. Es el contador que lleva la cuenta de cada manera posible en que las frecuencias podrían volver a alinearse.</p>
+<h2 id="arithmetic-as-the-hinge"><a class="zola-anchor" href="#arithmetic-as-the-hinge" aria-label="Anchor link for: arithmetic-as-the-hinge">#</a>La aritmética como bisagra</h2>
+<p>Este es el punto donde la serie está por cambiar de motor, y la teoría de números es la bisagra sobre la que gira.</p>
+<p>Todo lo anterior usó la aritmética de una sola manera: como <strong>cronometrista y filtro de estabilidad</strong> de la dinámica. Los enteros cuentan retornos. Las fracciones describen razones de frecuencias. Las fracciones continuas miden la casi resonancia. Las desigualdades diofánticas deciden qué estructuras sobreviven a una perturbación. En todos los casos, la aritmética se quedó <em>afuera</em> del sistema, una regla que poníamos al lado del movimiento para medirlo.</p>
+<p>Pero la aritmética se puede usar de una segunda manera, y la diferencia es todo el giro de la serie.</p>
+<table><thead><tr><th>Papel de la aritmética</th><th>Qué hace la aritmética</th><th>Ejemplo</th></tr></thead><tbody>
+<tr><td>Cronometrista</td><td>cuenta retornos, períodos, resonancias</td><td>$q\omega\approx p$</td></tr>
+<tr><td>Filtro de estabilidad</td><td>controla los denominadores chicos</td><td>$\lvert k\cdot\omega\rvert\geq\gamma/\lvert k\rvert^\tau$</td></tr>
+<tr><td>Sustrato de codificación</td><td>convierte la sintaxis en números</td><td>numeración de Gödel</td></tr>
+<tr><td>Medio de autorreferencia</td><td>permite que los enunciados se refieran a sus propios códigos</td><td>el lema diagonal</td></tr>
+</tbody></table>
+<p>Las dos primeras filas son este ensayo, el motor de la iteración. Las dos filas de abajo son el próximo ensayo, el motor de la autorreferencia, y se apoyan en una sola idea nueva: los mismos enteros que cuentan vueltas alrededor de un reloj también pueden contar símbolos dentro de una fórmula. Un enunciado, una demostración, un programa es solo una cadena finita de símbolos, y una cadena finita de símbolos se puede empaquetar en un solo entero. Una vez hecho eso, la aritmética deja de ser una regla que ponemos al lado del sistema y se vuelve <em>un lenguaje con el que el sistema puede hablar de sí mismo.</em> Los números pueden codificar enunciados sobre números. A una regla se le puede dar de comer su propia descripción.</p>
+<p>Ese es el umbral de la clausura representacional (representational closure), y es donde los objetos invariantes de la iteración, atractores y toros, dejan paso a una familia nueva: oraciones de Gödel, problemas de la parada, quines, el combinador Y y tipos recursivos. La misma pregunta de punto fijo se traslada, pero el motor que la impulsa es otro.</p>
+<p>Ya seguimos el motor de la iteración hasta donde llega, desde un número atraído hacia $1$ hasta un toro invariante sostenido por la razón áurea. El <a href="https://federicocarrone.com/es/series/fixed-point-ladder/logic-self-reference-and-category-theory/">próximo ensayo</a> hace girar la bisagra: deja que la aritmética codifique sintaxis, y mira cómo la autorreferencia se vuelve el segundo motor que fabrica puntos fijos.</p>
+<aside class="toolkit">
+  <p class="toolkit-label">Puntos clave</p>
+  <ul>
+<li><strong>Espacio:</strong> los toros invariantes del espacio de fases, la versión con muchos relojes de un círculo.</li>
+<li><strong>Transformación:</strong> un flujo hamiltoniano perturbado, un sistema integrable más un tironcito.</li>
+<li><strong>Objeto invariante:</strong> los toros cuasiperiódicos cuyas frecuencias son lo bastante irracionales como para sobrevivir.</li>
+<li><strong>Modo de falla:</strong> la resonancia y los denominadores chicos, que desgarran los toros casi racionales.</li>
+</ul>
+
+</aside>
+<h2 id="further-reading"><a class="zola-anchor" href="#further-reading" aria-label="Anchor link for: further-reading">#</a>Lecturas recomendadas</h2>
+<p>Para la teoría de números dentro de la dinámica:</p>
+<ol>
+<li>Andrey Kolmogorov, <a rel="noopener external" target="_blank" href="https://en.wikipedia.org/wiki/Kolmogorov%E2%80%93Arnold%E2%80%93Moser_theorem"><em>On conservation of conditionally periodic motions for a small change in Hamilton’s function</em></a> (1954). La nota original de KAM, la K de KAM.</li>
+<li>Vladimir Arnold, <a rel="noopener external" target="_blank" href="https://en.wikipedia.org/wiki/Mathematical_Methods_of_Classical_Mechanics"><em>Mathematical Methods of Classical Mechanics</em></a>. La vía canónica de entrada a la mecánica hamiltoniana, las variables de acción-ángulo y el problema de los pequeños divisores.</li>
+<li>Jurgen Moser, <a rel="noopener external" target="_blank" href="https://en.wikipedia.org/wiki/J%C3%BCrgen_Moser"><em>Stable and Random Motions in Dynamical Systems</em></a>. Un tratamiento clásico de las ideas de KAM y de la supervivencia de los toros invariantes.</li>
+<li>Hendrik Broer y Floris Takens, <a rel="noopener external" target="_blank" href="https://doi.org/10.1007/978-1-4419-6870-8"><em>Dynamical Systems and Chaos</em></a>. Útil para conectar toros invariantes, resonancia y condiciones diofánticas con las bifurcaciones.</li>
+<li>A. Ya. Khinchin, <a rel="noopener external" target="_blank" href="https://en.wikipedia.org/wiki/Continued_fraction"><em>Continued Fractions</em></a>. El clásico breve sobre fracciones continuas, convergentes y qué tan bien se pueden aproximar los números por racionales.</li>
+<li>G. H. Hardy y E. M. Wright, <a rel="noopener external" target="_blank" href="https://en.wikipedia.org/wiki/An_Introduction_to_the_Theory_of_Numbers"><em>An Introduction to the Theory of Numbers</em></a>. Contexto sobre la aproximación diofántica y el papel especial de la razón áurea.</li>
+</ol>
+
+
+        <div class="end-matter">
+          <nav class="previous-next-episodes" aria-label="Navegación de la serie"><a href="https:&#x2F;&#x2F;federicocarrone.com&#x2F;es&#x2F;series&#x2F;fixed-point-ladder&#x2F;power-laws-extremistan-and-non-ergodicity&#x2F;" class="button text-align-start" rel="prev">
+                <span class="episode-nav-label">Episodio anterior</span>
+                <span class="episode-nav-title">Leyes de potencia, Extremistán y no ergodicidad</span>
+              </a><a href="https:&#x2F;&#x2F;federicocarrone.com&#x2F;es&#x2F;series&#x2F;fixed-point-ladder&#x2F;logic-self-reference-and-category-theory&#x2F;" class="button text-align-end" rel="next">
+                <span class="episode-nav-label">Episodio siguiente</span>
+                <span class="episode-nav-title">Lógica, autorreferencia y teoría de categorías</span>
+              </a></nav>
+
+          <p class="series-backlink">De la serie <a href="/es/series/fixed-point-ladder/">Cuando las reglas se repiten: la escalera del punto fijo</a>.</p>
+
+          <section class="cite" aria-label="Cómo citar">
+    <p class="cite-label eyebrow">Citá este texto</p><p class="cite-plain">Carrone, Federico. “Teoría de números y la aritmética de la recurrencia.” De la serie <em>Cuando las reglas se repiten: la escalera del punto fijo</em>. federicocarrone.com (junio de 2025). https:&#x2F;&#x2F;federicocarrone.com&#x2F;es&#x2F;series&#x2F;fixed-point-ladder&#x2F;number-theory-and-recurrence.</p>
+<pre class="cite-bibtex"><code>@misc{carrone2025numbertheory,
+  title        = {Teoría de números y la aritmética de la recurrencia},
+  author       = {Carrone, Federico},
+  series       = {Cuando las reglas se repiten: la escalera del punto fijo},
+  howpublished = {federicocarrone.com},
+  year         = {2025},
+  month        = jun,
+  url          = {https:&#x2F;&#x2F;federicocarrone.com&#x2F;es&#x2F;series&#x2F;fixed-point-ladder&#x2F;number-theory-and-recurrence}
+}</code></pre>
+  </section>
+
+
+          
+<p class="ai-colophon">Escrito con un LLM, como todo lo de este sitio. Las ideas y los errores son míos. <a href="/es/about/#how-i-write">Cómo escribo</a>.</p>
+
+
+          
+          <ul class="tag-list" aria-label="Temas">
+            <li><a href="/es/keywords/number-theory/">Teoría de números</a></li>
+            <li><a href="/es/keywords/kam/">KAM</a></li>
+            <li><a href="/es/keywords/diophantine-approximation/">Aproximación diofántica</a></li>
+            <li><a href="/es/keywords/continued-fractions/">Fracciones continuas</a></li>
+            <li><a href="/es/keywords/resonance/">Resonancia</a></li>
+            <li><a href="/es/keywords/invariant-tori/">Toros invariantes</a></li>
+          </ul>
+          
+
+          
+  <nav class="ideas-in" aria-label="Ideas en este texto">
+    <span class="ideas-in-label">Ideas en este texto</span>
+    <a class="ideas-in-chip ideas-in-chip--markets" href="/es/explore/#idea=ergodicity">Ergodicidad</a>
+    <a class="ideas-in-chip ideas-in-chip--systems" href="/es/explore/#idea=fixed-points">Puntos fijos</a>
+    <a class="ideas-in-chip ideas-in-chip--systems" href="/es/explore/#idea=chaos">Caos</a>
+    <a class="ideas-in-chip ideas-in-chip--systems" href="/es/explore/#idea=self-reference">Autorreferencia</a>
+  </nav>
+
+
+
+          
+          
+          <nav class="share-bar" aria-label="Compartir este artículo">
+            <span class="share-label">Compartir</span>
+            <a href="https://x.com/intent/tweet?url=https%3A%2F%2Ffedericocarrone%2Ecom%2Fes%2Fseries%2Ffixed%2Dpoint%2Dladder%2Fnumber%2Dtheory%2Dand%2Drecurrence%2F&text=Teor%C3%ADa%20de%20n%C3%BAmeros%20y%20la%20aritm%C3%A9tica%20de%20la%20recurrencia" target="_blank" rel="noopener noreferrer" title="Compartir en X">X</a>
+            <a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Ffedericocarrone%2Ecom%2Fes%2Fseries%2Ffixed%2Dpoint%2Dladder%2Fnumber%2Dtheory%2Dand%2Drecurrence%2F" target="_blank" rel="noopener noreferrer" title="Compartir en LinkedIn">LinkedIn</a>
+            <a href="mailto:?subject=Teor%C3%ADa%20de%20n%C3%BAmeros%20y%20la%20aritm%C3%A9tica%20de%20la%20recurrencia&body=https%3A%2F%2Ffedericocarrone%2Ecom%2Fes%2Fseries%2Ffixed%2Dpoint%2Dladder%2Fnumber%2Dtheory%2Dand%2Drecurrence%2F" title="Compartir por mail">Email</a>
+            <button class="share-copy" data-url="https:&#x2F;&#x2F;federicocarrone.com&#x2F;es&#x2F;series&#x2F;fixed-point-ladder&#x2F;number-theory-and-recurrence&#x2F;" title="Copiar enlace">Copiar enlace</button>
+          </nav>
+
+          <aside class="newsletter">
+  <p class="newsletter-cta">¿Te gustó? Suscribite para recibir nuevos ensayos por mail.</p>
+  <form action="https://buttondown.com/api/emails/embed-subscribe/federicocarrone" method="post" class="newsletter-form">
+    <input type="hidden" name="tag" value="federicocarrone.com" />
+    <input type="email" name="email" placeholder="tu@email.com" required aria-label="Dirección de email" autocomplete="email" />
+    <button type="submit">Suscribirme</button>
+  </form>
+</aside>
+
+        </div>
+      </div>
+    </div>
+
+    
+  <nav class="read-next" aria-label="Seguí leyendo">
+    <div class="section-head"><h2>Seguí leyendo</h2></div>
+    <ul class="card-grid">
+      <li>
+        <a class="card" href="https://federicocarrone.com/es/series/fixed-point-ladder/life-as-a-double-fixed-point/">
+          <img src="&#x2F;images&#x2F;photos&#x2F;volvox-daughter-colonies.webp" class="card-image"
+  srcset="https://federicocarrone.com/processed_images/volvox-daughter-colonies.903e3d3f47215aad.webp 480w, https://federicocarrone.com/processed_images/volvox-daughter-colonies.6751f80e8208e8fe.webp 800w, https://federicocarrone.com/processed_images/volvox-daughter-colonies.288e864c42954ca6.webp 1200w"
+  sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 30vw"
+  width="2400" height="1537"
+  alt="Dos esferas luminosas hechas de cientos de células diminutas sobre un fondo negro, cada una con varias colonias hijas doradas adentro, con una barra de escala que dice 0.1 mm" style="object-position:center" loading="lazy" decoding="async" />
+          <span class="card-title">La vida como doble punto fijo</span>
+          <span class="card-dek">Los sistemas vivos no son puntos fijos en el sentido ingenuo sino atractores robustos y máquinas que se autorreproducen, cuya descripción codificada participa en su propia continuación.</span>
+        </a>
+      </li>
+      <li>
+        <a class="card" href="https://federicocarrone.com/es/articles/computational-life/">
+          <img src="&#x2F;images&#x2F;photos&#x2F;pillars-of-creation.webp" class="card-image"
+  srcset="https://federicocarrone.com/processed_images/pillars-of-creation.cee4126e96c910cf.webp 480w, https://federicocarrone.com/processed_images/pillars-of-creation.ba9abd875c900142.webp 800w, https://federicocarrone.com/processed_images/pillars-of-creation.d94a1b63ab17dba7.webp 1200w"
+  sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 30vw"
+  width="2400" height="2504"
+  alt="Enormes columnas de gas y polvo oscuros iluminadas desde arriba contra una nebulosa azul verdosa brillante" style="object-position:center 35%" loading="lazy" decoding="async" />
+          <span class="card-title">Programas autorreplicantes que emergen del ruido aleatorio</span>
+          <span class="card-dek">La Turing completitud es un pozo poco profundo en el que uno cae. La autorreplicación es uno todavía menos profundo. Un paper reciente muestra que los programas autorreplicantes emergen espontáneamente de sopas de código aleatorio, sin que nadie los diseñe.</span>
+        </a>
+      </li>
+      <li>
+        <a class="card" href="https://federicocarrone.com/es/series/one-path/ergodicity-explained/">
+          <img src="&#x2F;images&#x2F;photos&#x2F;boltzmann-1902.webp" class="card-image"
+  srcset="https://federicocarrone.com/processed_images/boltzmann-1902.5c617dc8d0e7b1a8.webp 480w, https://federicocarrone.com/processed_images/boltzmann-1902.06c7c5d39d1e6582.webp 800w, https://federicocarrone.com/processed_images/boltzmann-1902.25e36c5642233f2b.webp 1200w"
+  sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 30vw"
+  width="1632" height="2048"
+  alt="Retrato grabado de un hombre con barba, anteojos redondos y saco oscuro, con una firma manuscrita debajo" style="object-position:center" loading="lazy" decoding="async" />
+          <span class="card-title">La ergodicidad, explicada: por qué el resultado promedio no es tu resultado</span>
+          <span class="card-dek">Un proceso es ergódico cuando el promedio en el tiempo es igual al promedio entre personas. La riqueza no es ergódica, y eso cambia cómo conviene apostar, invertir y medir el riesgo.</span>
+        </a>
+      </li>
+      
+    </ul>
+  </nav>
+  
+
+  </article>
+
+</main>
+
+<footer class="full-width content-grid">
+  <div class="footer">
+    <div class="footer-brand">
+      <a class="site-brand" href="&#x2F;es/">Federico Carrone</a>
+      <p>Buenos Aires. Escribo sobre lo que se compone con el tiempo.</p>
+    </div>
+    <div>
+      <h2>Contacto</h2>
+
+      <ul>
+        <li><a href="mailto:mail@fcarrone.com" title="Email">mail@fcarrone.com</a></li>
+        <li><a href="https://x.com/federicocarrone" title="Saludame en X" rel="me">X</a></li>
+        <li><a href="https://github.com/unbalancedparentheses" title="Saludame en GitHub">GitHub</a></li>
+        <li><a href="https://www.linkedin.com/in/federicocarrone/" title="Conectemos en LinkedIn" rel="me">LinkedIn</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>Empresas</h2>
+
+      <ul>
+        <li><a href="https://ergodicgroup.com">ergodicgroup.com</a></li>
+        <li><a href="https://lambdaclass.com/">lambdaclass.com</a></li>
+      </ul>
+    </div>
+
+    <div>
+      <h2>Explorar</h2>
+
+      <ul>
+        <li><a href="&#x2F;es/keywords/">Temas</a></li>
+        <li><a href="https://federicocarrone.com/es/rss.xml">RSS</a></li>
+        <li><a href="https://federicocarrone.com/es/atom.xml">Atom</a></li>
+      </ul>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

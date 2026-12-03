@@ -1,0 +1,937 @@
+<!doctype html>
+<html lang="es">
+<head><meta http-equiv="content-type" content="text/html; charset=utf-8" />
+
+  <meta
+  http-equiv="content-security-policy"
+  content="default-src 'self'; img-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self' https://cloud.umami.is; child-src 'self' https://www.youtube-nocookie.com; connect-src 'self' https://api-gateway.umami.dev; form-action 'self' https://buttondown.com"
+  >
+
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="color-scheme" content="dark light" />
+  <meta name="theme-color" content="#0a0a0b" />
+
+  <title>Detectar crashes con estadística de colas pesadas</title>
+
+  <link rel="preload" href="/fonts/gloock-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/fonts/pagella-regular-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="https://federicocarrone.com/style/min/main.css?h=0b1fb4744e9375336f1a" />
+  
+  <link rel="stylesheet" href="https://federicocarrone.com/giallo.css" />
+
+  <link rel="icon" type="image/svg+xml" href="https://federicocarrone.com/favicon.svg" />
+  <link rel="icon" type="image/png" sizes="48x48" href="https://federicocarrone.com/favicon-48.png" />
+  <link rel="icon" type="image/x-icon" href="https://federicocarrone.com/favicon.ico" />
+  <link rel="apple-touch-icon" sizes="180x180" href="https://federicocarrone.com/apple-touch-icon.png" />
+  <link rel="alternate" type="application/rss+xml" title="RSS (español)" href="https://federicocarrone.com/es/rss.xml" />
+  <link rel="alternate" type="application/atom+xml" title="Atom (español)" href="https://federicocarrone.com/es/atom.xml" />
+  <link rel="alternate" type="text/plain" title="LLM Context" href="https://federicocarrone.com/llms.txt" />
+  <link rel="alternate" type="text/plain" title="LLM Full Context" href="https://federicocarrone.com/llms-full.txt" />
+  <link rel="alternate" type="text/markdown" title="Markdown" href="https://federicocarrone.com/es/series/leptokurtic/detecting-crashes-with-fat-tail-statistics/index.md" />
+
+  <link rel="preconnect" href="https://cloud.umami.is" crossorigin />
+  <link rel="dns-prefetch" href="https://cloud.umami.is" />
+  <link rel="preconnect" href="https://api-gateway.umami.dev" crossorigin />
+  <link rel="dns-prefetch" href="https://api-gateway.umami.dev" />
+
+  <meta name="author" content="Federico Carrone" />
+  <meta name="robots" content="index, follow" />
+  <meta name="description" content="fatcrash, un toolkit en Rust y Python que prueba 15 métodos de detección de crashes (LPPLS, EVT, Hill, Hurst, GSADF) sobre 96 caídas." />
+  <meta property="og:title" content="Detectar crashes con estadística de colas pesadas, de la serie Leptocúrtico" />
+  <meta property="og:description" content="fatcrash, un toolkit en Rust y Python que prueba 15 métodos de detección de crashes (LPPLS, EVT, Hill, Hurst, GSADF) sobre 96 caídas." />
+  <meta property="og:site_name" content="Federico Carrone" />
+  <meta property="og:locale" content="es_AR" />
+  <meta property="article:published_time" content="2026-02-19T00:00:00Z" />
+  <meta property="article:author" content="https://federicocarrone.com/es/about/" />
+  <meta property="article:tag" content="fat tails" />
+  <meta property="article:tag" content="crash detection" />
+  <meta property="article:tag" content="LPPLS" />
+  <meta property="article:tag" content="extreme value theory" />
+  <meta property="article:tag" content="DFA" />
+  <meta property="article:tag" content="Hurst" />
+  <meta property="article:tag" content="Taleb" />
+  <meta property="article:tag" content="Sornette" />
+  <meta property="article:tag" content="Bouchaud" />
+  <meta property="article:tag" content="bitcoin" />
+  <meta property="article:tag" content="finance" />
+  <meta property="article:tag" content="rust" />
+  <meta property="article:tag" content="revenue" />
+  <meta property="article:tag" content="profit" />
+  <meta property="article:tag" content="momentum" />
+  <meta property="article:tag" content="volatility targeting" /><meta property="og:type" content="article" />
+  <meta property="og:url" content="https://federicocarrone.com/es/series/leptokurtic/detecting-crashes-with-fat-tail-statistics/" />
+  <meta property="og:image" content="https://federicocarrone.com/processed_images/photoelastic-stress-fringes.124e65146b31b172.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Bandas concéntricas de colores del arcoíris, rojas, violetas, azules y amarillas, que se amontonan alrededor de los dos extremos de una fina línea blanca horizontal sobre un fondo verde azulado y oliva, con un patrón de anillos oscuros en el centro" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Detectar crashes con estadística de colas pesadas" />
+  <meta name="twitter:description" content="fatcrash, un toolkit en Rust y Python que prueba 15 métodos de detección de crashes (LPPLS, EVT, Hill, Hurst, GSADF) sobre 96 caídas." />
+  <meta name="twitter:image" content="https://federicocarrone.com/processed_images/photoelastic-stress-fringes.124e65146b31b172.jpg" />
+  <meta name="twitter:site" content="@federicocarrone" />
+  <meta name="twitter:creator" content="@federicocarrone" />
+  <link rel="alternate" hreflang="en" href="https://federicocarrone.com/series/leptokurtic/detecting-crashes-with-fat-tail-statistics/" />
+  <link rel="alternate" hreflang="x-default" href="https://federicocarrone.com/series/leptokurtic/detecting-crashes-with-fat-tail-statistics/" />
+  <link rel="alternate" hreflang="es" href="https://federicocarrone.com/es/series/leptokurtic/detecting-crashes-with-fat-tail-statistics/" />
+  <link rel="canonical" href="https://federicocarrone.com/es/series/leptokurtic/detecting-crashes-with-fat-tail-statistics/" />
+
+  <script defer src="https://cloud.umami.is/script.js" data-website-id="062ee306-b2e8-479b-80fd-1afeefa0bb29"></script>
+  <script defer src="https://federicocarrone.com/js/code-copy.js?h=92f422011ed543a4a331"></script>
+  <script defer src="https://federicocarrone.com/js/reading-progress.js?h=8ec4e2a70c0de7366ab0"></script>
+  <script defer src="https://federicocarrone.com/js/ui.js?h=b32485c832f619c91c18"></script>
+  <link rel="stylesheet" href="https://federicocarrone.com/vendor/katex/katex.min.css" />
+  <script defer src="https://federicocarrone.com/vendor/katex/katex.min.js"></script>
+  <script defer src="https://federicocarrone.com/vendor/katex/auto-render.min.js"></script>
+  <script defer src="https://federicocarrone.com/js/katex-init.js?h=44c2f3024d1731718ea5"></script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "@id": "https://federicocarrone.com/#website",
+    "url": "https://federicocarrone.com/es/",
+    "name": "Federico Carrone",
+    "alternateName": "federicocarrone.com",
+    "publisher": {
+      "@type": "Person",
+      "@id": "https://federicocarrone.com/about/#person",
+      "name": "Federico Carrone",
+      "url": "https://federicocarrone.com/about/"
+    },
+    "inLanguage": "es",
+    "potentialAction": {
+      "@type": "SearchAction",
+      "target": {
+        "@type": "EntryPoint",
+        "urlTemplate": "https://federicocarrone.com/es/search/?q={search_term_string}"
+      },
+      "query-input": "required name=search_term_string"
+    }
+  }
+  </script>
+
+  
+  
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": "Detectar crashes con estadística de colas pesadas",
+    "author": [{
+      "@type": "Person",
+      "@id": "https://federicocarrone.com/about/#person",
+      "name": "Federico Carrone",
+      "url": "https://federicocarrone.com/about/",
+      "sameAs": [
+        "https://x.com/federicocarrone",
+        "https://github.com/unbalancedparentheses",
+        "https://www.linkedin.com/in/federicocarrone/",
+        "https://ergodicgroup.com/team/"
+      ]
+    }],
+    "publisher": {
+      "@type": "Person",
+      "@id": "https://federicocarrone.com/about/#person",
+      "name": "Federico Carrone",
+      "url": "https://federicocarrone.com"
+    },
+    "url": "https://federicocarrone.com/es/series/leptokurtic/detecting-crashes-with-fat-tail-statistics/",
+    "isPartOf": [
+      {
+        "@id": "https://federicocarrone.com/#website"
+      },
+      {
+        "@type": "CreativeWorkSeries",
+        "name": "Leptocúrtico",
+        "url": "https://federicocarrone.com/es/series/leptokurtic/"
+      }
+    ],
+    "inLanguage": "es",
+    "datePublished": "2026-02-19",
+    "image": "https://federicocarrone.com/processed_images/photoelastic-stress-fringes.124e65146b31b172.jpg",
+    "description": "Armamos fatcrash, un toolkit en Rust+Python con 15 métodos de detección de crashes: LPPLS, DFA, EVT, Hill, Kappa, Hurst, GSADF, momentum/reversión, velocidad de precios y más. Lo probamos sobre 96 drawdowns en BTC, SPY, oro, 23 pares de divisas y crisis de acciones, con métricas honestas de precisión/recall/F1. Además: qué métodos se trasladan a datos de facturación y ganancias.",
+    "keywords": "fat tails, crash detection, LPPLS, extreme value theory, DFA, Hurst, Taleb, Sornette, Bouchaud, bitcoin, finance, rust, revenue, profit, momentum, volatility targeting",
+    "wordCount": 9120,
+    "timeRequired": "PT46M",
+    "mainEntityOfPage": {
+      "@type": "WebPage",
+      "@id": "https://federicocarrone.com/es/series/leptokurtic/detecting-crashes-with-fat-tail-statistics/"
+    }
+  }
+  </script>
+  
+</head>
+<body class="content-grid has-hero">
+
+<a class="skip-link" href="#main">Ir al contenido</a>
+<div id="reading-progress" class="full-width" aria-hidden="true"></div><header class="site-header full-width">
+  <a class="site-brand" href="&#x2F;es/">Federico Carrone</a>
+  <nav id="menu" aria-label="Navegación principal">
+    <button id="menu-toggle" class="menu-toggle" aria-label="Abrir menú" aria-expanded="false">&#9776;</button>
+    <ul>
+      <li><a href="&#x2F;es/about/">Sobre mí</a></li>
+      <li><a href="&#x2F;es/articles/">Artículos</a></li>
+      <li><a href="&#x2F;es/series/" aria-current="page">Series</a></li>
+      <li><a href="&#x2F;es/talks/">Charlas</a></li>
+      <li><a href="&#x2F;es/library/">Biblioteca</a></li>
+      <li><a href="&#x2F;es/explore/">Explorar</a></li>
+      <li><a href="&#x2F;es/licenciatura-sistemas-complejos/">Licenciatura</a></li>
+      <li><a href="&#x2F;es/search/">Buscar</a></li>
+      <li class="lang-switch" aria-label="Idioma">
+        <a href="https://federicocarrone.com/series/leptokurtic/detecting-crashes-with-fat-tail-statistics/" hreflang="en" lang="en" title="Read in English">EN</a><span class="lang-current" aria-current="true" title="Español">ES</span>
+      </li>
+    </ul>
+  </nav>
+</header>
+
+<main id="main" class="full-width content-grid" vocab="https://schema.org">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Inicio",
+        "item": "https://federicocarrone.com/es/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Series",
+        "item": "https://federicocarrone.com/es/series/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "Leptocúrtico",
+        "item": "https://federicocarrone.com/es/series/leptokurtic/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 4,
+        "name": "Detectar crashes con estadística de colas pesadas"
+      }
+    ]
+  }
+  </script>
+
+  <article class="series-episode" typeof="Article">
+    <span property="isPartOf" typeof="CreativeWorkSeries" hidden><span property="name">Leptocúrtico</span><link property="url" href="https://federicocarrone.com/es/series/leptokurtic/" /></span>
+    <header class="page-hero full-width">
+    <img src="&#x2F;images&#x2F;photos&#x2F;photoelastic-stress-fringes.webp"
+  srcset="https://federicocarrone.com/processed_images/photoelastic-stress-fringes.782b64f7cb22df9b.webp 640w, https://federicocarrone.com/processed_images/photoelastic-stress-fringes.ce07c31bedac89b7.webp 1024w, https://federicocarrone.com/processed_images/photoelastic-stress-fringes.edf2682de65933b0.webp 1600w, https://federicocarrone.com/processed_images/photoelastic-stress-fringes.3ecc888b03615fca.webp 2400w"
+  sizes="100vw"
+  width="2400" height="1437"
+  alt="Bandas concéntricas de colores del arcoíris, rojas, violetas, azules y amarillas, que se amontonan alrededor de los dos extremos de una fina línea blanca horizontal sobre un fondo verde azulado y oliva, con un patrón de anillos oscuros en el centro" fetchpriority="high" />
+    <div class="page-hero-body">
+      <a class="eyebrow" href="/es/series/leptokurtic/">Series · Leptocúrtico — Colas pesadas, convexidad y riesgo financiero</a>
+      <h1 property="name">Detectar crashes con estadística de colas pesadas</h1>
+      <p class="page-hero-dek">Armamos fatcrash, un toolkit en Rust+Python con 15 métodos de detección de crashes: LPPLS, DFA, EVT, Hill, Kappa, Hurst, GSADF, momentum&#x2F;reversión, velocidad de precios y más. Lo probamos sobre 96 drawdowns en BTC, SPY, oro, 23 pares de divisas y crisis de acciones, con métricas honestas de precisión&#x2F;recall&#x2F;F1. Además: qué métodos se trasladan a datos de facturación y ganancias.</p>
+      <div class="page-hero-meta">
+        <time datetime="2026-02-19" property="datePublished">19 de febrero de 2026</time>
+        <span property="timeRequired" content="PT46M">46 min de lectura</span>
+        <span property="keywords" content="fat tails, crash detection, LPPLS, extreme value theory, DFA, Hurst, Taleb, Sornette, Bouchaud, bitcoin, finance, rust, revenue, profit, momentum, volatility targeting"><a href="/es/keywords/fat-tails/">Colas pesadas</a> · <a href="/es/keywords/crash-detection/">Detección de crashes</a> · <a href="/es/keywords/lppls/">LPPLS</a> · <a href="/es/keywords/extreme-value-theory/">Teoría de valores extremos</a> · <a href="/es/keywords/dfa/">DFA</a> · <a href="/es/keywords/hurst/">Hurst</a> · <a href="/es/keywords/taleb/">Taleb</a> · <a href="/es/keywords/sornette/">Sornette</a> · <a href="/es/keywords/bouchaud/">Bouchaud</a> · <a href="/es/keywords/bitcoin/">Bitcoin</a> · <a href="/es/keywords/finance/">Finanzas</a> · <a href="/es/keywords/rust/">Rust</a> · <a href="/es/keywords/revenue/">Ingresos</a> · <a href="/es/keywords/profit/">Ganancia</a> · <a href="/es/keywords/momentum/">Momentum</a> · <a href="/es/keywords/volatility-targeting/">Volatilidad objetivo</a></span>
+      </div>
+    </div>
+  </header>
+  <p class="hero-caption full-width">
+    <span class="eyebrow">Sobre la imagen</span>
+    <span class="hero-caption-note">La fotoelasticidad hace visible una tensión invisible, y las franjas de colores se amontonan en las puntas donde empezaría una grieta. La detección de crashes intenta hacer lo mismo con los mercados: encontrar la acumulación mientras todavía hay tiempo para actuar.</span>
+    <span>Franjas isocromáticas alrededor de una plaquita de acero incrustada en resina epoxi, vistas bajo luz polarizada, Laboratorio de Modelado Físico de Estructuras y Fotoelasticidad, Universidad de Trento. Foto: SSMG-ITALY, CC BY-SA 3.0, vía Wikimedia Commons.</span>
+  </p>
+
+
+    <div class="reading paper">
+      <aside class="reading-rail">
+        
+  
+  <nav class="toc" aria-label="Contenido">
+    <h2>Contenido</h2>
+    <ul>
+      <li>
+        <a href="https://federicocarrone.com/es/series/leptokurtic/detecting-crashes-with-fat-tail-statistics/#what-are-fat-tails">¿Qué son las colas pesadas?</a>
+      </li>
+      <li>
+        <a href="https://federicocarrone.com/es/series/leptokurtic/detecting-crashes-with-fat-tail-statistics/#bubble-detection">Detección de burbujas</a>
+        <ul>
+            <li>
+              <a href="https://federicocarrone.com/es/series/leptokurtic/detecting-crashes-with-fat-tail-statistics/#lppls-detecting-bubbles-before-they-burst">LPPLS: detectar burbujas antes de que exploten</a>
+            </li>
+            <li>
+              <a href="https://federicocarrone.com/es/series/leptokurtic/detecting-crashes-with-fat-tail-statistics/#gsadf-explosive-unit-roots">GSADF: raíces unitarias explosivas</a>
+            </li>
+        </ul>
+      </li>
+      <li>
+        <a href="https://federicocarrone.com/es/series/leptokurtic/detecting-crashes-with-fat-tail-statistics/#regime-detection">Detección de régimen</a>
+        <ul>
+            <li>
+              <a href="https://federicocarrone.com/es/series/leptokurtic/detecting-crashes-with-fat-tail-statistics/#dfa-detrended-fluctuation-analysis">DFA: análisis de fluctuaciones sin tendencia</a>
+            </li>
+            <li>
+              <a href="https://federicocarrone.com/es/series/leptokurtic/detecting-crashes-with-fat-tail-statistics/#hurst-exponent-persistence-detection">Exponente de Hurst: detección de persistencia</a>
+            </li>
+            <li>
+              <a href="https://federicocarrone.com/es/series/leptokurtic/detecting-crashes-with-fat-tail-statistics/#spectral-exponent-frequency-domain">Exponente espectral: dominio de la frecuencia</a>
+            </li>
+            <li>
+              <a href="https://federicocarrone.com/es/series/leptokurtic/detecting-crashes-with-fat-tail-statistics/#momentum-and-reversal">Momentum y reversión</a>
+            </li>
+            <li>
+              <a href="https://federicocarrone.com/es/series/leptokurtic/detecting-crashes-with-fat-tail-statistics/#price-velocity-cascade-detection">Velocidad de precios: detección de cascadas</a>
+            </li>
+        </ul>
+      </li>
+      <li>
+        <a href="https://federicocarrone.com/es/series/leptokurtic/detecting-crashes-with-fat-tail-statistics/#tail-estimation">Estimación de colas</a>
+        <ul>
+            <li>
+              <a href="https://federicocarrone.com/es/series/leptokurtic/detecting-crashes-with-fat-tail-statistics/#hill-estimator-measuring-tail-heaviness">Estimador de Hill: medir la pesadez de la cola</a>
+            </li>
+            <li>
+              <a href="https://federicocarrone.com/es/series/leptokurtic/detecting-crashes-with-fat-tail-statistics/#kappa-metrics-how-far-from-gaussian">Métricas kappa: ¿qué tan lejos de la gaussiana?</a>
+            </li>
+            <li>
+              <a href="https://federicocarrone.com/es/series/leptokurtic/detecting-crashes-with-fat-tail-statistics/#pickands-estimator-domain-agnostic-tail-index">Estimador de Pickands: índice de cola independiente del dominio</a>
+            </li>
+            <li>
+              <a href="https://federicocarrone.com/es/series/leptokurtic/detecting-crashes-with-fat-tail-statistics/#deh-moment-estimator">Estimador de momentos DEH</a>
+            </li>
+            <li>
+              <a href="https://federicocarrone.com/es/series/leptokurtic/detecting-crashes-with-fat-tail-statistics/#qq-estimator">Estimador QQ</a>
+            </li>
+            <li>
+              <a href="https://federicocarrone.com/es/series/leptokurtic/detecting-crashes-with-fat-tail-statistics/#maximum-to-sum-ratio">Cociente máximo sobre suma</a>
+            </li>
+            <li>
+              <a href="https://federicocarrone.com/es/series/leptokurtic/detecting-crashes-with-fat-tail-statistics/#evt-quantifying-worst-case-scenarios">EVT: cuantificar los peores escenarios</a>
+            </li>
+        </ul>
+      </li>
+      <li>
+        <a href="https://federicocarrone.com/es/series/leptokurtic/detecting-crashes-with-fat-tail-statistics/#results-on-39-drawdowns">Resultados sobre 39 drawdowns</a>
+        <ul>
+            <li>
+              <a href="https://federicocarrone.com/es/series/leptokurtic/detecting-crashes-with-fat-tail-statistics/#major-known-crashes">Grandes crashes conocidos</a>
+            </li>
+            <li>
+              <a href="https://federicocarrone.com/es/series/leptokurtic/detecting-crashes-with-fat-tail-statistics/#why-hill-underperforms">Por qué Hill rinde menos</a>
+            </li>
+            <li>
+              <a href="https://federicocarrone.com/es/series/leptokurtic/detecting-crashes-with-fat-tail-statistics/#why-lppls-leads-on-f1">Por qué LPPLS lidera en F1</a>
+            </li>
+            <li>
+              <a href="https://federicocarrone.com/es/series/leptokurtic/detecting-crashes-with-fat-tail-statistics/#why-dfa-is-the-best-non-bubble-method">Por qué DFA es el mejor método no basado en burbujas</a>
+            </li>
+            <li>
+              <a href="https://federicocarrone.com/es/series/leptokurtic/detecting-crashes-with-fat-tail-statistics/#combined-detector">Detector combinado</a>
+            </li>
+        </ul>
+      </li>
+      <li>
+        <a href="https://federicocarrone.com/es/series/leptokurtic/detecting-crashes-with-fat-tail-statistics/#long-timescales">Escalas de tiempo largas</a>
+        <ul>
+            <li>
+              <a href="https://federicocarrone.com/es/series/leptokurtic/detecting-crashes-with-fat-tail-statistics/#54-years-of-forex-gbp-usd">54 años de forex (GBP&#x2F;USD)</a>
+            </li>
+            <li>
+              <a href="https://federicocarrone.com/es/series/leptokurtic/detecting-crashes-with-fat-tail-statistics/#all-methods-on-daily-forex-1971-2025">Todos los métodos sobre forex diario (1971-2025)</a>
+            </li>
+            <li>
+              <a href="https://federicocarrone.com/es/series/leptokurtic/detecting-crashes-with-fat-tail-statistics/#500-years-138-countries">500 años, 138 países</a>
+              <ul>
+                  <li><a href="https://federicocarrone.com/es/series/leptokurtic/detecting-crashes-with-fat-tail-statistics/#century-by-century-united-kingdom-1789-2013">Siglo por siglo: Reino Unido (1789-2013)</a></li>
+              </ul>
+            </li>
+            <li>
+              <a href="https://federicocarrone.com/es/series/leptokurtic/detecting-crashes-with-fat-tail-statistics/#inflation-500-years-82-countries">Inflación: 500 años, 82 países</a>
+            </li>
+        </ul>
+      </li>
+      <li>
+        <a href="https://federicocarrone.com/es/series/leptokurtic/detecting-crashes-with-fat-tail-statistics/#extended-validation-96-crash-windows-across-forex-and-equities">Validación ampliada: 96 ventanas de crash en forex y acciones</a>
+      </li>
+      <li>
+        <a href="https://federicocarrone.com/es/series/leptokurtic/detecting-crashes-with-fat-tail-statistics/#beyond-market-prices-detecting-problems-in-revenue-and-profit-data">Más allá de los precios de mercado: detectar problemas en datos de facturación y ganancias</a>
+        <ul>
+            <li>
+              <a href="https://federicocarrone.com/es/series/leptokurtic/detecting-crashes-with-fat-tail-statistics/#what-transfers-to-company-data">Qué se traslada a los datos de empresas</a>
+            </li>
+            <li>
+              <a href="https://federicocarrone.com/es/series/leptokurtic/detecting-crashes-with-fat-tail-statistics/#practical-example">Ejemplo práctico</a>
+            </li>
+        </ul>
+      </li>
+      <li>
+        <a href="https://federicocarrone.com/es/series/leptokurtic/detecting-crashes-with-fat-tail-statistics/#conclusions">Conclusiones</a>
+      </li>
+      <li>
+        <a href="https://federicocarrone.com/es/series/leptokurtic/detecting-crashes-with-fat-tail-statistics/#references">Referencias</a>
+      </li>
+      <li>
+        <a href="https://federicocarrone.com/es/series/leptokurtic/detecting-crashes-with-fat-tail-statistics/#disclaimer">Aviso legal</a>
+      </li>
+    </ul>
+  </nav>
+  
+
+      </aside>
+
+      <div class="prose">
+        <p class="mt-notice">Traducción automática del original en inglés, todavía sin revisar. <a href="https://federicocarrone.com/series/leptokurtic/detecting-crashes-with-fat-tail-statistics/" hreflang="en" lang="en">Leer el original</a>.</p>
+        
+
+        <p><a href="https://federicocarrone.com/es/series/leptokurtic/twenty-centuries-of-financial-data/">Los mercados financieros no siguen distribuciones normales</a>. Es una afirmación sobre frecuencias, no solo sobre teoría: te dice con qué frecuencia pasan los eventos catastróficos. Bajo un modelo gaussiano ingenuo, una crisis de la escala de 2008 cae tan adentro de las colas que los modelos de riesgo estándar la tratan como prácticamente imposible. Pasó un martes.</p>
+<p>El problema es que seguimos usando herramientas diseñadas para mundos de colas livianas. Modelos de <strong>Valor en Riesgo</strong> (<strong>Value at Risk, VaR</strong>) que asumen normalidad. Métricas de riesgo que tratan el crash de 2008 como un “outlier” en vez de como un rasgo habitual de los retornos financieros.</p>
+<p>Armé <a rel="noopener external" target="_blank" href="https://github.com/unbalancedparentheses/fatcrash">fatcrash</a>, un toolkit en Rust+Python con 15 métodos clásicos, para probar si los métodos estadísticos de colas pesadas (fat tails) pueden detectar crashes antes de que pasen. La matemática crítica para el rendimiento (ajustes, simulación, todos los estimadores móviles) corre en Rust vía PyO3; todo lo demás (datos, visualización, CLI) es Python.</p>
+<span id="continue-reading"></span><aside class="toolkit">
+  <p class="toolkit-label">Puntos clave</p>
+  <ul>
+<li>Los mercados tienen colas pesadas: eventos que los modelos de riesgo gaussianos consideran casi imposibles (2008) pasan un martes cualquiera, así que el VaR y las herramientas basadas en la varianza están ajustando la distribución equivocada.</li>
+<li>Armé fatcrash, un toolkit de código abierto (open source) con 15 métodos clásicos (núcleo en Rust, capa en Python), para probar si la estadística de colas pesadas puede marcar crashes antes de que pasen, validado sobre 39 drawdowns (caídas desde máximos) y 96 ventanas de crash en forex y acciones.</li>
+<li>Los mejores detectores individuales son los métodos de régimen y de burbuja: LPPLS para burbujas (alrededor de 89 a 90 por ciento de recall) y DFA para cambios de régimen (82 por ciento); los métodos de índice de cola como Hill y Pickands tienen un recall moderado y una precisión baja, y sirven más como componentes de un ensamble.</li>
+<li>Ningún método alcanza por sí solo. Un detector combinado que se dispara solo cuando los métodos coinciden llega a alrededor de 79 por ciento de recall y filtra la mayoría de los falsos positivos.</li>
+<li>El hallazgo de fondo: las finanzas basadas en la varianza (MPT, CAPM, Black-Scholes) son frágiles acá. El 71 por ciento de los países cae en el régimen de varianza infinita ($\alpha &lt; 2$), la hiperinflación es común y no un outlier, y la mayoría de estos métodos se trasladan más allá de los precios, a datos de facturación y ganancias.</li>
+</ul>
+
+</aside>
+<h2 id="what-are-fat-tails"><a class="zola-anchor" href="#what-are-fat-tails" aria-label="Anchor link for: what-are-fat-tails">#</a>¿Qué son las colas pesadas?</h2>
+<p>Una <strong>distribución de colas pesadas</strong> es una en la que los eventos extremos pasan mucho más seguido de lo que predeciría una campana (distribución gaussiana). En una distribución normal, un evento a cinco desvíos estándar de la media es prácticamente imposible, con una probabilidad de más o menos una en 3,5 millones. En una distribución de colas pesadas, esos eventos son poco comunes pero no raros. Aparecen con regularidad en los datos financieros.</p>
+<p>La forma técnica de describir esto es a través del <strong>índice de cola</strong>, que suele escribirse $\alpha$. Una distribución de colas pesadas sigue una <strong>ley de potencias</strong> en los extremos: la probabilidad de una pérdida mayor que $x$ decae como $P(X &gt; x) \sim x^{-\alpha}$. Cuanto más chico es $\alpha$, más pesada es la cola y más probables son los eventos extremos.</p>
+<p>Acá va una guía aproximada de lo que significan los distintos valores de $\alpha$:</p>
+<ul>
+<li>$\alpha &lt; 2$: <strong>Varianza infinita.</strong> La distribución tiene colas tan pesadas que la varianza no converge aunque sumes más datos. Las estadísticas estándar como el desvío estándar y la correlación dejan de ser confiables. Este es territorio de la <a rel="noopener external" target="_blank" href="https://en.wikipedia.org/wiki/Cauchy_distribution">distribución de Cauchy</a>.</li>
+<li>$\alpha$ entre 2 y 4: <strong>Varianza finita pero curtosis infinita.</strong> La curtosis mide qué tan “puntiaguda” es una distribución y qué tan pesadas son sus colas. Cuando la curtosis es infinita, sus estimaciones muestrales son inestables y engañosas. Acá viven la mayoría de los activos financieros.</li>
+<li>$\alpha &gt; 4$: <strong>Colas relativamente livianas.</strong> Siguen siendo más pesadas que las de una gaussiana, pero se pueden manejar con herramientas convencionales.</li>
+</ul>
+<p>Los 15 métodos clásicos de fatcrash se dividen en tres grupos: <strong>detección de burbujas</strong> (encontrar el patrón de precios específico que precede a un crash), <strong>detección de régimen</strong> (detectar cambios en cómo se comporta el mercado a lo largo del tiempo, incluidas las reversiones de momentum y las cascadas de volatilidad) y <strong>estimación de colas</strong> (medir qué tan pesadas son realmente las colas). Vamos a recorrer cada grupo.</p>
+<h2 id="bubble-detection"><a class="zola-anchor" href="#bubble-detection" aria-label="Anchor link for: bubble-detection">#</a>Detección de burbujas</h2>
+<p>Estos métodos buscan patrones estructurales en los precios, no estadísticas de los retornos. Una burbuja es un régimen de crecimiento superexponencial, con precios que suben cada vez más rápido, que en algún momento se vuelve insostenible.</p>
+<h3 id="lppls-detecting-bubbles-before-they-burst"><a class="zola-anchor" href="#lppls-detecting-bubbles-before-they-burst" aria-label="Anchor link for: lppls-detecting-bubbles-before-they-burst">#</a>LPPLS: detectar burbujas antes de que exploten</h3>
+<p>El modelo <strong>Log-Periodic Power Law Singularity</strong> (singularidad de ley de potencias log-periódica) encara el problema de una forma fundamentalmente distinta a la de los métodos estadísticos. En vez de medir propiedades de los retornos, detecta un patrón específico en los precios: <strong>la firma de la burbuja</strong>.</p>
+<p>La teoría, desarrollada por <a rel="noopener external" target="_blank" href="https://en.wikipedia.org/wiki/Didier_Sornette">Didier Sornette</a> en la ETH de Zúrich y descripta en su libro <a rel="noopener external" target="_blank" href="https://press.princeton.edu/books/paperback/9780691175959/why-stock-markets-crash"><em>Why Stock Markets Crash</em></a>, propone que durante una burbuja los precios siguen un crecimiento superexponencial adornado con oscilaciones que se aceleran y convergen hacia un <strong>tiempo crítico</strong> $t_c$, la fecha más probable del crash. Pensalo como una copa de vino que vibra cada vez a mayor frecuencia antes de romperse.</p>
+<p>$$\ln p(t) = A + B(t_c - t)^m + C(t_c - t)^m \cos(\omega \ln(t_c - t) + \phi)$$</p>
+<p>En criollo: el logaritmo del precio es la suma de un crecimiento suave de ley de potencias (el término $B$) y una oscilación cuya frecuencia se acelera a medida que te acercás a $t_c$ (el término del coseno). Los siete parámetros codifican dinámicas específicas:</p>
+<ul>
+<li>$t_c$: tiempo crítico (cuándo es más probable que termine la burbuja)</li>
+<li>$m$: exponente de la ley de potencias (tiene que estar entre 0,1 y 0,9 para que la burbuja sea válida)</li>
+<li>$\omega$: frecuencia log-periódica (tiene que estar entre 6 y 13)</li>
+<li>$B &lt; 0$: obligatorio, indica crecimiento superexponencial</li>
+<li>$A, C, \phi$: parámetros de amplitud y fase</li>
+</ul>
+<p>Ajustar esto es caro computacionalmente. Para cada candidato $(t_c, m, \omega)$, los parámetros lineales $(A, B, C_1, C_2)$ se resuelven analíticamente por OLS. La búsqueda no lineal usa un optimizador estocástico basado en poblaciones sobre el espacio 3D. El <strong>filtro de Sornette</strong> descarta los ajustes que no cumplen las restricciones físicas.</p>
+<p>El <strong>indicador de confianza DS LPPLS</strong> ajusta este modelo sobre muchas ventanas temporales superpuestas. Si una fracción alta de las ventanas produce ajustes de burbuja válidos, la confianza es alta.</p>
+<p><strong>En la práctica</strong>: con el filtro más estricto de Nielsen (2024) (omega [6,13]) y una restricción de proximidad al tiempo crítico, LPPLS logra 74% de recall y 37% de precisión (F1=50%) sobre 39 drawdowns. Detecta el régimen de burbuja en sí (crecimiento superexponencial + oscilaciones), que precede tanto a correcciones chicas como a crashes grandes. El indicador de confianza LPPLS (agregación de múltiples ventanas) llega a 90% de recall pero con 29% de precisión. La alta tasa de falsos positivos es inherente: LPPLS detecta seguido “firmas de burbuja” durante mercados alcistas normales, porque los patrones de crecimiento superexponencial son comunes en mercados con tendencia.</p>
+<h3 id="gsadf-explosive-unit-roots"><a class="zola-anchor" href="#gsadf-explosive-unit-roots" aria-label="Anchor link for: gsadf-explosive-unit-roots">#</a>GSADF: raíces unitarias explosivas</h3>
+<p>El test <strong>Generalized Sup ADF</strong> (Augmented Dickey-Fuller), introducido por <a rel="noopener external" target="_blank" href="https://onlinelibrary.wiley.com/doi/abs/10.1111/iere.12132">Phillips, Shi y Yu (2015)</a>, detecta comportamiento explosivo en los precios. Para entenderlo necesitás un solo concepto: una <strong>raíz unitaria</strong>. Una serie temporal tiene raíz unitaria si sigue un paseo aleatorio, es decir, si el valor de hoy es el valor de ayer más ruido aleatorio, sin ninguna tendencia a volver a un promedio de largo plazo. Una serie <strong>explosiva</strong> va más allá: crece más rápido que un paseo aleatorio, el valor de cada día es un <em>múltiplo</em> del de ayer, como un interés compuesto desbocado.</p>
+<p>GSADF corre <a rel="noopener external" target="_blank" href="https://en.wikipedia.org/wiki/Augmented_Dickey%E2%80%93Fuller_test">tests ADF de raíz unitaria</a> con ventanas que se expanden hacia atrás sobre todas las fechas de inicio y fin posibles, y toma el supremo (el estadístico de test más grande). Si ese supremo supera los valores críticos de Monte Carlo, la serie es explosiva.</p>
+<p>GSADF es complementario de LPPLS. LPPLS detecta el patrón específico de oscilación log-periódica. GSADF detecta cualquier forma de crecimiento explosivo, más allá de la estructura de oscilación.</p>
+<p><strong>En la práctica</strong>: GSADF detectó 38% de los drawdowns en total, pero 59% de los drawdowns medianos (15-30%). Logra 38% de precisión, la más alta de todos los métodos, porque los tests de raíz unitaria explosiva son más específicos que las medidas distribucionales.</p>
+<h2 id="regime-detection"><a class="zola-anchor" href="#regime-detection" aria-label="Anchor link for: regime-detection">#</a>Detección de régimen</h2>
+<p>Estos métodos miran cómo cambia a lo largo del tiempo la <em>estructura temporal</em> de los retornos. Antes de un crash, los mercados suelen pasar de un comportamiento ruidoso y con reversión a la media a una tendencia fuerte y persistente, un cambio de régimen que los estimadores de cola no pueden ver porque solo miden la forma de la distribución, no la dependencia temporal.</p>
+<h3 id="dfa-detrended-fluctuation-analysis"><a class="zola-anchor" href="#dfa-detrended-fluctuation-analysis" aria-label="Anchor link for: dfa-detrended-fluctuation-analysis">#</a>DFA: análisis de fluctuaciones sin tendencia</h3>
+<p>El <strong>Detrended Fluctuation Analysis</strong> (análisis de fluctuaciones sin tendencia), introducido por <a rel="noopener external" target="_blank" href="https://en.wikipedia.org/wiki/Detrended_fluctuation_analysis">Peng et al. (1994)</a>, mide la <strong>dependencia de largo alcance</strong> en series temporales no estacionarias, es decir, si los retornos de hoy están correlacionados con los de hace días o semanas. El método divide la serie integrada (suma acumulada de los retornos) en ventanas, ajusta una tendencia polinómica local en cada ventana, calcula el residuo cuadrático medio (cuánto se desvían los datos de la tendencia local) y mira cómo escala ese residuo con el tamaño de la ventana:</p>
+<p>$$F(n) \sim n^{\alpha_{\text{DFA}}}$$</p>
+<p>Esta fórmula dice: la fluctuación $F$ en la escala $n$ (tamaño de ventana) crece como una potencia de $n$. El <strong>exponente de escala</strong> $\alpha_{\text{DFA}}$ clasifica la dinámica:</p>
+<ul>
+<li>$\alpha_{\text{DFA}} = 0.5$: sin correlación (paseo aleatorio), la serie no tiene memoria</li>
+<li>$\alpha_{\text{DFA}} &gt; 0.5$: <strong>persistente</strong> (las tendencias tienden a continuar), un día de suba hace más probable otro día de suba</li>
+<li>$\alpha_{\text{DFA}} &lt; 0.5$: <strong>antipersistente</strong> (con reversión a la media), un día de suba hace más probable un día de baja</li>
+</ul>
+<p>Antes de un crash, los mercados suelen pasar de una dinámica con reversión a la media a una persistente. DFA capta ese cambio de régimen. La ventaja clave frente a métodos más simples es el <strong>paso de eliminación de tendencia</strong>: al quitar las tendencias polinómicas locales antes de medir las fluctuaciones, DFA separa la dependencia de largo alcance genuina de las correlaciones espurias causadas por tendencias locales.</p>
+<p><strong>En la práctica</strong>: DFA fue el mejor detector de crashes no basado en burbujas en nuestras pruebas (82% de recall, 22% de precisión, F1=34%). Maneja la no estacionariedad mejor que el análisis R/S de Hurst porque el paso de eliminación de tendencia quita las tendencias polinómicas locales antes de medir las fluctuaciones. La precisión baja refleja que las dinámicas persistentes son comunes en los mercados financieros incluso fuera de las ventanas de crash.</p>
+<h3 id="hurst-exponent-persistence-detection"><a class="zola-anchor" href="#hurst-exponent-persistence-detection" aria-label="Anchor link for: hurst-exponent-persistence-detection">#</a>Exponente de Hurst: detección de persistencia</h3>
+<p>El <strong>exponente de Hurst</strong>, introducido por <a rel="noopener external" target="_blank" href="https://en.wikipedia.org/wiki/Hurst_exponent">Harold Edwin Hurst</a> en 1951 mientras estudiaba los patrones de crecida del río Nilo, mide la dependencia de largo alcance mediante el <strong>análisis de rango reescalado (R/S)</strong>. Para una serie temporal de largo $n$, calculás el rango de los desvíos acumulados respecto de la media, lo reescalás por el desvío estándar y medís cómo escala $R/S$ con $n$:</p>
+<p>$$\frac{R}{S} \sim n^H$$</p>
+<p>Esta fórmula dice: el rango reescalado crece como una potencia del tamaño de la muestra. $H = 0.5$ es un paseo aleatorio. $H &gt; 0.5$ es persistente. $H &lt; 0.5$ tiene reversión a la media. En muchas series de retornos líquidas, la línea de base de largo plazo está más cerca de $H \approx 0.5$, y las estimaciones R/S pueden tener un sesgo hacia arriba en muestras finitas. Un corrimiento hacia un $H$ estimado más alto antes de un crash significa que el mercado está marcando una tendencia más fuerte, algo que suele acompañar la formación de una burbuja.</p>
+<p><strong>En la práctica</strong>: Hurst detectó 59% de los drawdowns. Es más simple que DFA pero menos robusto ante la no estacionariedad, porque no quita las tendencias locales antes de medir el rango.</p>
+<h3 id="spectral-exponent-frequency-domain"><a class="zola-anchor" href="#spectral-exponent-frequency-domain" aria-label="Anchor link for: spectral-exponent-frequency-domain">#</a>Exponente espectral: dominio de la frecuencia</h3>
+<p>La <strong>regresión log-periodograma GPH</strong>, introducida por <a rel="noopener external" target="_blank" href="https://onlinelibrary.wiley.com/doi/abs/10.1111/j.1467-9892.1983.tb00371.x">Geweke y Porter-Hudak (1983)</a>, estima el <strong>parámetro de memoria larga</strong> $d$ desde el dominio de la frecuencia. En vez de mirar cómo decaen las correlaciones en el tiempo (como hacen DFA y Hurst), mira cuánta potencia tiene la señal en distintas frecuencias.</p>
+<p>La relación con Hurst: $d = H - 0.5$. Un $d$ positivo indica memoria larga (persistencia). Pensalo como medir el mismo fenómeno (la dependencia de largo alcance) a través de otro lente: dominio del tiempo contra dominio de la frecuencia.</p>
+<p><strong>En la práctica</strong>: detectó 28% de los drawdowns, comparable a Hill. El enfoque en el dominio de la frecuencia es elegante en la teoría, pero para la detección de crashes no agrega mucho más allá de lo que DFA ya captura.</p>
+<h3 id="momentum-and-reversal"><a class="zola-anchor" href="#momentum-and-reversal" aria-label="Anchor link for: momentum-and-reversal">#</a>Momentum y reversión</h3>
+<p>El <strong>momentum</strong> es la tendencia de los activos que vienen subiendo a seguir subiendo, y de los que vienen bajando a seguir bajando. <a rel="noopener external" target="_blank" href="https://doi.org/10.1111/j.1540-6261.1993.tb04702.x">Jegadeesh y Titman (1993)</a> documentaron este efecto en acciones: comprar los ganadores pasados y vender los perdedores pasados produce retornos positivos en horizontes de 3 a 12 meses. Para la detección de crashes, la señal no es el momentum en sí sino su <strong>reversión</strong>. Cuando el momentum de largo plazo es fuertemente positivo (el activo viene en tendencia alcista hace meses) pero el momentum de corto plazo se vuelve bruscamente negativo (las últimas semanas muestran una caída repentina), la divergencia señala un posible crash: la tendencia se está rompiendo.</p>
+<p>La señal de reversión se calcula así:</p>
+<p>$$\text{reversal} = \text{mom}<em>{\text{long}} - \text{mom}</em>{\text{short}}$$</p>
+<p>donde $\text{mom}(k) = \ln(P_t / P_{t-k})$ es el retorno logarítmico sobre $k$ períodos. Una reversión positiva grande significa que la tendencia de largo plazo sigue siendo alcista pero el movimiento de corto plazo es bajista, justo el patrón que se ve al comienzo de los grandes crashes, cuando un mercado alcista fuerte se da vuelta de golpe.</p>
+<p><a rel="noopener external" target="_blank" href="https://doi.org/10.1057/palgrave.jam.2240167">Scowcroft y Sefton (2005)</a> mostraron que los retornos del momentum son en parte una compensación por el riesgo de crash: las estrategias de momentum son rentables en promedio pero sufren pérdidas catastróficas durante las reversiones del mercado. Es la misma asimetría al revés: el crash desarma las posiciones que el momentum fue acumulando.</p>
+<p><strong>En la práctica</strong>: la reversión del momentum no se usa como detector independiente (no tiene su propia fila de precisión/recall). En cambio, alimenta al detector combinado como una señal independiente. Una reversión positiva grande, con retornos fuertes a 12 meses pero retornos negativos a 1 mes, es una señal de peligro que los métodos de régimen existentes (DFA, Hurst) no pueden ver, porque miden dependencia temporal, no divergencia en el nivel de precios.</p>
+<h3 id="price-velocity-cascade-detection"><a class="zola-anchor" href="#price-velocity-cascade-detection" aria-label="Anchor link for: price-velocity-cascade-detection">#</a>Velocidad de precios: detección de cascadas</h3>
+<p>La <strong>velocidad de precios</strong> mide la tasa de cambio de la volatilidad realizada: no qué tan volátil está el mercado, sino qué tan rápido se está <em>acelerando</em> la volatilidad. Un salto repentino en la aceleración de la volatilidad suele señalar una cascada de liquidaciones forzadas: llamados de margen que disparan ventas, que disparan más llamados de margen, que disparan más ventas.</p>
+<p>$$\text{velocity} = \frac{\sigma_t - \sigma_{t-\text{lag}}}{\sigma_{t-\text{lag}}}$$</p>
+<p>donde $\sigma_t$ es la volatilidad realizada (desvío estándar de los retornos recientes) y $\text{lag}$ es la ventana hacia atrás para la tasa de cambio. Cuando la velocidad supera un umbral, el mercado está en una espiral de volatilidad que se retroalimenta.</p>
+<p>El “Volmageddon” del 5 de febrero de 2018 es el ejemplo canónico: el VIX se duplicó en un solo día, lo que disparó la liquidación de los ETN de volatilidad corta (XIV, SVXY), que forzó más compras de VIX, que disparó más liquidaciones. El salto de la tasa repo de septiembre de 2019 siguió un patrón parecido en los mercados de tasas de interés. En los dos casos, la velocidad de precios, la aceleración de la volatilidad y no su nivel, distinguió una cascada mecánica de las condiciones normales de alta volatilidad.</p>
+<p><strong>En la práctica</strong>: igual que la reversión del momentum, la velocidad de precios no es un detector independiente. Alimenta al detector combinado como una señal independiente. Su valor está en atrapar un modo de falla específico que los demás métodos se pierden: la cascada mecánica, donde el crash <em>se causa a sí mismo</em> a través de ventas forzadas. Los estimadores de cola miden la distribución de los retornos; DFA y Hurst miden la persistencia; la velocidad mide el ciclo de retroalimentación en tiempo real.</p>
+<h2 id="tail-estimation"><a class="zola-anchor" href="#tail-estimation" aria-label="Anchor link for: tail-estimation">#</a>Estimación de colas</h2>
+<p>Estos métodos miden directamente qué tan pesadas son las colas, qué tan extremos son de verdad los extremos. Responden preguntas como: “¿Cada cuánto tenemos que esperar una pérdida diaria del 10%?” y “¿La varianza de esta distribución es siquiera finita?”</p>
+<h3 id="hill-estimator-measuring-tail-heaviness"><a class="zola-anchor" href="#hill-estimator-measuring-tail-heaviness" aria-label="Anchor link for: hill-estimator-measuring-tail-heaviness">#</a>Estimador de Hill: medir la pesadez de la cola</h3>
+<p>El <a rel="noopener external" target="_blank" href="https://en.wikipedia.org/wiki/Hill_estimator">estimador de Hill</a> (<a rel="noopener external" target="_blank" href="http://www.econ.uiuc.edu/~econ536/Papers/hill75.pdf">Hill, 1975</a>) es el estimador del índice de cola más usado. Ajusta una ley de potencias a los valores extremos de una distribución y estima el exponente $\alpha$.</p>
+<p>El estimador ordena los datos de mayor a menor, toma las $k$ observaciones más grandes (llamadas <strong>estadísticos de orden</strong>, que es solo un nombre elegante para los valores ordenados) y calcula:</p>
+<p>$$\hat{\alpha} = k \left( \sum_{i=1}^{k} \ln \frac{X_{(i)}}{X_{(k)}} \right)^{-1}$$</p>
+<p>donde $X_{(1)} \geq X_{(2)} \geq \ldots$ son los estadísticos de orden. En palabras: tomás los $k$ valores más grandes, calculás qué tan lejos está cada uno del $k$-ésimo más grande (en escala logarítmica), promediás esas distancias e invertís. Una brecha logarítmica promedio chica significa que los valores extremos están apretados (cola liviana), y una brecha grande significa que están desparramados (cola pesada).</p>
+<p>La elección de $k$ importa muchísimo. Si es muy chico, la estimación es ruidosa (no hay suficientes datos). Si es muy grande, estás incluyendo observaciones del cuerpo de la distribución, no de la cola. Un <strong>gráfico de Hill</strong> ($\alpha$ contra $k$) ayuda a encontrar la meseta donde la estimación se estabiliza.</p>
+<p><strong>En la práctica</strong>: el alpha de Hill sirve para caracterizar: te dice <em>con qué tipo de distribución estás tratando</em>. Pero como predictor de crashes por sí solo, es ruidoso. En nuestras pruebas, detectó apenas 28% de los drawdowns.</p>
+<h3 id="kappa-metrics-how-far-from-gaussian"><a class="zola-anchor" href="#kappa-metrics-how-far-from-gaussian" aria-label="Anchor link for: kappa-metrics-how-far-from-gaussian">#</a>Métricas kappa: ¿qué tan lejos de la gaussiana?</h3>
+<p>Dos métricas responden esta pregunta desde ángulos distintos.</p>
+<p>El <strong>kappa de Taleb</strong>, introducido en <a rel="noopener external" target="_blank" href="https://arxiv.org/abs/2001.10488"><em>Statistical Consequences of Fat Tails</em></a> por <a rel="noopener external" target="_blank" href="https://en.wikipedia.org/wiki/Nassim_Nicholas_Taleb">Nassim Nicholas Taleb</a>, mide qué tan rápido converge la <strong>desviación absoluta media</strong> (MAD), la distancia promedio de las observaciones a su media, a medida que sumás más datos. En las distribuciones que se portan bien, la MAD se estabiliza rápido. En las de colas pesadas no, porque las nuevas observaciones extremas siguen tironeando el promedio. La fórmula compara la MAD en dos tamaños de muestra $n_0$ y $n$:</p>
+<p>$$\kappa = 2 - \frac{\log n - \log n_0}{\log M(n) - \log M(n_0)}$$</p>
+<p>donde $M(n)$ es la MAD para $n$ sumandos. Para una gaussiana, $\kappa = 0$ (convergencia rápida). Para una <a rel="noopener external" target="_blank" href="https://en.wikipedia.org/wiki/Cauchy_distribution">distribución de Cauchy</a>, $\kappa = 1$ (ninguna convergencia). Los valores entre 0 y 1 miden el grado de pesadez de las colas.</p>
+<p>El <strong>kappa de max-estabilidad</strong> toma un enfoque distinto, con raíces en la <a rel="noopener external" target="_blank" href="https://en.wikipedia.org/wiki/Extreme_value_theory">teoría de valores extremos</a>. La intuición: en una distribución de colas pesadas, la observación más extrema domina todo. Si partís los datos en submuestras y buscás el máximo de cada una, esos máximos van a ser mucho más chicos que el máximo general, porque el único valor realmente extremo cayó en una sola submuestra. En una distribución gaussiana, los máximos de las submuestras estarían más cerca del máximo general.</p>
+<p>Formalmente: partís los datos en $n$ submuestras. Buscás el máximo de cada submuestra. Comparás la media de esos máximos con el máximo general:</p>
+<p>$$\kappa_{\text{max}} = \frac{\text{mean of subsample maxima}}{\text{overall maximum}}$$</p>
+<p>Para una distribución gaussiana no hay una referencia simple del tipo $1/\sqrt{n}$ para este cociente. En la práctica, estimamos el nivel de referencia gaussiano por simulación de Monte Carlo, porque los máximos gaussianos crecen solo de forma logarítmica con el tamaño de la muestra. En las distribuciones de colas pesadas, $\kappa_{\text{max}}$ cae por debajo de esa referencia simulada porque las observaciones extremas son <em>mucho</em> más extremas que lo que verías en cualquier submuestra.</p>
+<p>El cociente $\kappa_{\text{max}} / \text{benchmark}$ es la señal:</p>
+<ul>
+<li>Cerca de 1,0: se comporta como gaussiana</li>
+<li>Por debajo de 0,8: colas significativamente pesadas</li>
+<li>Por debajo de 0,5: colas extremadamente pesadas, régimen de crisis</li>
+</ul>
+<p>fatcrash implementa las dos variantes.</p>
+<p><strong>En la práctica</strong>: el kappa de max-estabilidad fue el mejor método basado en colas en nuestras pruebas (49% de tasa de detección total). Es más robusto que Hill porque no depende de elegir $k$, y se compara directamente contra la gaussiana mediante simulación de Monte Carlo. El kappa de Taleb detectó 33% de los drawdowns, pero es más útil para caracterizar a largo plazo que para predecir a corto plazo.</p>
+<h3 id="pickands-estimator-domain-agnostic-tail-index"><a class="zola-anchor" href="#pickands-estimator-domain-agnostic-tail-index" aria-label="Anchor link for: pickands-estimator-domain-agnostic-tail-index">#</a>Estimador de Pickands: índice de cola independiente del dominio</h3>
+<p>El <a rel="noopener external" target="_blank" href="https://en.wikipedia.org/wiki/Pickands%E2%80%93Balkema%E2%80%93de_Haan_theorem">estimador de Pickands</a> (<a rel="noopener external" target="_blank" href="https://projecteuclid.org/journals/annals-of-statistics/volume-3/issue-1/Statistical-Inference-Using-Extreme-Order-Statistics/10.1214/aos/1176343003.full">Pickands, 1975</a>) estima el <strong>índice de valor extremo</strong> $\gamma$ usando solo tres estadísticos de orden, lo que lo hace válido para los tres dominios de atracción (Frechet, Gumbel, Weibull, que se explican más abajo en la sección de EVT):</p>
+<p>$$\hat{\gamma} = \frac{1}{\ln 2} \ln \frac{X_{(k)} - X_{(2k)}}{X_{(2k)} - X_{(4k)}}$$</p>
+<p>En palabras: mirás las brechas entre el $k$-ésimo, el $2k$-ésimo y el $4k$-ésimo valor más grande. Si la brecha entre los valores de arriba es mucho mayor que la brecha más abajo, la cola es pesada ($\gamma &gt; 0$). Si las brechas son parecidas, la cola es exponencial ($\gamma \approx 0$). Si la brecha de arriba es más chica, la cola es acotada ($\gamma &lt; 0$).</p>
+<p>A diferencia de Hill, que asume que la cola es de Pareto (solo dominio de Frechet), Pickands funciona sin importar el tipo de cola.</p>
+<p><strong>En la práctica</strong>: Pickands detectó 49% de los drawdowns, igual que el kappa de max-estabilidad. Como no depende del dominio, es un control cruzado útil para Hill.</p>
+<h3 id="deh-moment-estimator"><a class="zola-anchor" href="#deh-moment-estimator" aria-label="Anchor link for: deh-moment-estimator">#</a>Estimador de momentos DEH</h3>
+<p>El <strong>estimador de momentos de Dekkers-Einmahl-de Haan</strong> (<a rel="noopener external" target="_blank" href="https://projecteuclid.org/journals/annals-of-statistics/volume-17/issue-4/A-Moment-Estimator-for-the-Index-of-an-Extreme-Value/10.1214/aos/1176347397.full">Dekkers, Einmahl y de Haan, 1989</a>) usa el primer y el segundo momento (promedios y promedios de cuadrados) de los espaciamientos logarítmicos entre estadísticos de orden. Igual que Pickands, es válido para todos los dominios de atracción, pero usa más datos de la cola, lo que lo hace menos volátil.</p>
+<p><strong>En la práctica</strong>: detectó 46% de los drawdowns.</p>
+<h3 id="qq-estimator"><a class="zola-anchor" href="#qq-estimator" aria-label="Anchor link for: qq-estimator">#</a>Estimador QQ</h3>
+<p>El <strong>estimador QQ</strong> calcula el índice de cola a partir de la pendiente de un <strong>gráfico QQ</strong> (cuantil-cuantil) log-log contra cuantiles exponenciales. Un gráfico QQ compara la distribución observada con una teórica; si los puntos caen sobre una línea recta, las distribuciones coinciden. La pendiente de esa recta en el espacio log-log te da el índice de cola.</p>
+<p><strong>En la práctica</strong>: detectó 38% de los drawdowns.</p>
+<h3 id="maximum-to-sum-ratio"><a class="zola-anchor" href="#maximum-to-sum-ratio" aria-label="Anchor link for: maximum-to-sum-ratio">#</a>Cociente máximo sobre suma</h3>
+<p>El <strong>cociente máximo sobre suma</strong> (Maximum-to-Sum ratio) es un diagnóstico directo de si las observaciones extremas dominan el segundo momento. Para $n$ observaciones, calculás:</p>
+<p>$$R_n^{(2)} = \frac{\max(X_i^2)}{\sum(X_i^2)}$$</p>
+<p>En palabras: ¿qué fracción de la magnitud cuadrada total viene de la observación más grande? Si una sola observación domina toda la suma de cuadrados, el segundo momento no se está estabilizando. Si $R_n^{(2)}$ se mantiene lejos de cero a medida que crece $n$, eso es evidencia en contra de un régimen de varianza finita que se porte bien.</p>
+<p><strong>En la práctica</strong>: detectó 31% de los drawdowns.</p>
+<h3 id="evt-quantifying-worst-case-scenarios"><a class="zola-anchor" href="#evt-quantifying-worst-case-scenarios" aria-label="Anchor link for: evt-quantifying-worst-case-scenarios">#</a>EVT: cuantificar los peores escenarios</h3>
+<p>La <strong>teoría de valores extremos</strong> (<a rel="noopener external" target="_blank" href="https://en.wikipedia.org/wiki/Extreme_value_theory">EVT</a>) es el marco matemático estándar para modelar el riesgo de cola. En vez de ajustar una distribución a todos los datos (donde domina el grueso y los eventos extremos se tratan como ruido), EVT se concentra solo en los extremos.</p>
+<p>Dos enfoques complementarios:</p>
+<p><strong>GPD (distribución generalizada de Pareto)</strong>: elegís un umbral alto $u$ (digamos, pérdidas peores que el percentil 95). Ajustás la <a rel="noopener external" target="_blank" href="https://en.wikipedia.org/wiki/Generalized_Pareto_distribution">GPD</a> a las pérdidas que superan $u$. El <a rel="noopener external" target="_blank" href="https://en.wikipedia.org/wiki/Pickands%E2%80%93Balkema%E2%80%93de_Haan_theorem">teorema de Pickands-Balkema-de Haan</a> garantiza que, para un $u$ lo suficientemente alto, los excesos siguen una GPD sin importar la distribución subyacente. La GPD tiene dos parámetros: escala ($\sigma$, qué tan desparramados están los excesos) y forma ($\xi$, qué tan pesada es la cola). Con ellos obtenés:</p>
+<p>$$\text{VaR}_p = u + \frac{\sigma}{\xi}\left[\left(\frac{n}{N_u}(1-p)\right)^{-\xi} - 1\right]$$</p>
+<p>$$\text{ES}_p = \frac{\text{VaR}_p + \sigma - \xi u}{1 - \xi}$$</p>
+<p>El <strong>VaR</strong> (Valor en Riesgo) te dice la pérdida que no vas a superar con probabilidad $p$. Por ejemplo, un VaR al 99% del 5% significa que en el 99% de los días vas a perder menos del 5%. El <strong>ES</strong> (<strong>Expected Shortfall</strong>, también llamado VaR condicional) te dice la pérdida promedio <em>cuando sí</em> superás el VaR, y responde la pregunta “cuando las cosas salen mal, ¿qué tan mal salen en promedio?”</p>
+<p><strong>GEV (valor extremo generalizado)</strong>: en vez de excesos sobre un umbral, ajustás a <strong>máximos por bloque</strong> (por ejemplo, la peor pérdida de cada mes). El <a rel="noopener external" target="_blank" href="https://en.wikipedia.org/wiki/Fisher%E2%80%93Tippett%E2%80%93Gnedenko_theorem">teorema de Fisher-Tippett-Gnedenko</a> garantiza que los máximos por bloque convergen a una distribución GEV. El parámetro de forma $\xi$ te dice el tipo de cola:</p>
+<ul>
+<li>$\xi &gt; 0$: <strong>Frechet</strong> (cola pesada, decaimiento de ley de potencias), típico en finanzas</li>
+<li>$\xi \approx 0$: <strong>Gumbel</strong> (cola exponencial)</li>
+<li>$\xi &lt; 0$: <strong>Weibull</strong> (cola acotada, hay un valor máximo posible)</li>
+</ul>
+<p><strong>En la práctica</strong>: el VaR GPD detectó 42% de los drawdowns. Funciona bien para correcciones medianas pero le cuesta con los crashes grandes, porque el período previo al crash ya es volátil de por sí, lo que deja el VaR de base ya elevado.</p>
+<h2 id="results-on-39-drawdowns"><a class="zola-anchor" href="#results-on-39-drawdowns" aria-label="Anchor link for: results-on-39-drawdowns">#</a>Resultados sobre 39 drawdowns</h2>
+<p>Probamos todos los métodos sobre 39 drawdowns en tres activos (BTC, SPY, oro). Un <strong>drawdown</strong> se define como una caída de pico a valle en el cierre diario; la ventana previa al crash son los 120 días hábiles anteriores al pico, y la ventana tranquila es un período similar que termina bastante antes del pico. Un método “detecta” un crash si su señal durante la ventana previa al crash está significativamente elevada en comparación con la ventana tranquila.</p>
+<p>También probamos cada método sobre ~150 ventanas sin crash (50 por activo, tomadas a por lo menos 180 días de cualquier crash) para medir las tasas de falsos positivos. Eso nos da precisión, recall (sensibilidad) y F1, no solo recall.</p>
+<p>La tabla de abajo muestra los 13 métodos clásicos que tienen puntajes propios de precisión/recall/F1. La reversión del momentum y la velocidad de precios se usan como señales del detector combinado en vez de como detectores independientes.</p>
+<table><thead><tr><th>Método</th><th style="text-align: center">Precisión</th><th style="text-align: center">Recall</th><th style="text-align: center">F1</th></tr></thead><tbody>
+<tr><td><strong>LPPLS</strong></td><td style="text-align: center"><strong>37%</strong></td><td style="text-align: center"><strong>74%</strong></td><td style="text-align: center"><strong>50%</strong></td></tr>
+<tr><td><strong>Confianza LPPLS</strong></td><td style="text-align: center"><strong>29%</strong></td><td style="text-align: center"><strong>90%</strong></td><td style="text-align: center"><strong>43%</strong></td></tr>
+<tr><td>GSADF</td><td style="text-align: center">38%</td><td style="text-align: center">38%</td><td style="text-align: center">38%</td></tr>
+<tr><td><strong>DFA</strong></td><td style="text-align: center"><strong>22%</strong></td><td style="text-align: center"><strong>82%</strong></td><td style="text-align: center"><strong>34%</strong></td></tr>
+<tr><td>Hurst</td><td style="text-align: center">19%</td><td style="text-align: center">59%</td><td style="text-align: center">28%</td></tr>
+<tr><td>Pickands</td><td style="text-align: center">19%</td><td style="text-align: center">49%</td><td style="text-align: center">27%</td></tr>
+<tr><td>Kappa</td><td style="text-align: center">19%</td><td style="text-align: center">49%</td><td style="text-align: center">27%</td></tr>
+<tr><td>DEH</td><td style="text-align: center">18%</td><td style="text-align: center">46%</td><td style="text-align: center">26%</td></tr>
+<tr><td>Espectral</td><td style="text-align: center">22%</td><td style="text-align: center">28%</td><td style="text-align: center">25%</td></tr>
+<tr><td>Kappa de Taleb</td><td style="text-align: center">20%</td><td style="text-align: center">33%</td><td style="text-align: center">25%</td></tr>
+<tr><td>QQ</td><td style="text-align: center">16%</td><td style="text-align: center">38%</td><td style="text-align: center">23%</td></tr>
+<tr><td>VaR GPD</td><td style="text-align: center">12%</td><td style="text-align: center">42%</td><td style="text-align: center">19%</td></tr>
+<tr><td>Máx. sobre suma</td><td style="text-align: center">12%</td><td style="text-align: center">31%</td><td style="text-align: center">18%</td></tr>
+<tr><td>Hill</td><td style="text-align: center">12%</td><td style="text-align: center">28%</td><td style="text-align: center">16%</td></tr>
+</tbody></table>
+<p><strong>Precisión</strong> = qué tan seguido una señal es correcta (TP/(TP+FP)). <strong>Recall</strong> = cuántos crashes se atrapan (TP/(TP+FN)). <strong>F1</strong> = media armónica de las dos.</p>
+<p><strong>Por qué la precisión es baja en los métodos de cola y de régimen</strong>: estos métodos detectan cambios de régimen distribucionales (engrosamiento de colas, dinámicas persistentes), no patrones específicos de crash. Se disparan en muchos períodos sin crash porque las colas pesadas y la persistencia están por todos lados en los datos financieros. Es así por diseño: miden el régimen distribucional, no un crash específico. LPPLS y GSADF tienen mayor precisión porque detectan estructura específica de burbuja.</p>
+<p><strong>El debate Sornette-Bouchaud sobre precisión contra recall:</strong> Sornette (el inventor de LPPLS) sostiene que LPPLS está ajustado a propósito para un recall alto a costa de la precisión, porque la función de costo es asimétrica: perderse un crash sale mucho más caro que una falsa alarma. Llama a los falsos positivos “predicciones fallidas” y sostiene que son inevitables: las burbujas pueden terminar en un desinfle lento en vez de en un crash brusco. Su paper de 2024 con Nielsen (<a rel="noopener external" target="_blank" href="https://arxiv.org/abs/2405.12803">arXiv:2405.12803</a>) introdujo el rango más estricto de omega [6,13] justamente para mejorar la precisión sin sacrificar recall.</p>
+<p>Bouchaud tiene una mirada más escéptica. En su trabajo en CFM y en papers con Potters, remarca que los estimadores de colas pesadas (Hill, etc.) miden propiedades <em>incondicionales</em> de los retornos y son malos para la predicción <em>condicional</em> de crashes. Su punto es exactamente lo que muestran los datos: los estimadores de cola tienen un recall decente pero una precisión baja porque las colas pesadas están siempre presentes, no solo antes de los crashes. Prefiere medidas de riesgo a nivel de portafolio (control de drawdown, targeting de volatilidad) antes que la predicción puntual de crashes.</p>
+<p>Las dos perspectivas están reflejadas en fatcrash: LPPLS apunta al mecanismo (el enfoque de Sornette), los estimadores de cola miden el régimen (que, como bien señala Bouchaud, siempre tiene colas pesadas) y el agregador combina las dos cosas, usando la detección de burbujas al estilo Sornette como señal principal y la medición de régimen al estilo Bouchaud como confirmación.</p>
+<p>El recall por tamaño de crash muestra que la confianza LPPLS atrapa el 93% de los crashes chicos, el 94% de los medianos y el 75% de los grandes. DFA atrapa el 86% de los chicos y el 88% de los medianos.</p>
+<h3 id="major-known-crashes"><a class="zola-anchor" href="#major-known-crashes" aria-label="Anchor link for: major-known-crashes">#</a>Grandes crashes conocidos</h3>
+<p>Prueba sobre cuatro grandes crashes, comparando el período previo al crash con un período tranquilo:</p>
+<table><thead><tr><th>Crash</th><th style="text-align: center">Kappa</th><th style="text-align: center">VaR GPD</th><th style="text-align: center">LPPLS</th><th style="text-align: center">Hill</th></tr></thead><tbody>
+<tr><td>Burbuja de BTC 2017</td><td style="text-align: center">detectado</td><td style="text-align: center">detectado</td><td style="text-align: center">detectado</td><td style="text-align: center">no detectado</td></tr>
+<tr><td>Crash de BTC 2021</td><td style="text-align: center">detectado</td><td style="text-align: center">detectado</td><td style="text-align: center">detectado</td><td style="text-align: center">no detectado</td></tr>
+<tr><td>Crisis financiera 2008</td><td style="text-align: center">detectado</td><td style="text-align: center">detectado</td><td style="text-align: center">detectado</td><td style="text-align: center">detectado</td></tr>
+<tr><td>Crash del COVID 2020</td><td style="text-align: center">detectado</td><td style="text-align: center">n/d</td><td style="text-align: center">detectado</td><td style="text-align: center">no detectado</td></tr>
+</tbody></table>
+<p>Kappa y LPPLS detectaron los cuatro. El VaR GPD detectó 3 de 4. Hill detectó 1 de 4. Estos son números de recall; las tasas de falsos positivos están en la tabla de arriba.</p>
+<h3 id="why-hill-underperforms"><a class="zola-anchor" href="#why-hill-underperforms" aria-label="Anchor link for: why-hill-underperforms">#</a>Por qué Hill rinde menos</h3>
+<p>Hill mide el índice de cola de la <em>distribución de retornos</em>, pero esa propiedad cambia despacio. Una ventana de 6 meses antes de un crash no tiene necesariamente colas más livianas que una ventana tranquila de 6 meses, porque la ventana tranquila puede incluir sus propios minishocks. El estimador de Hill sirve para caracterizar a largo plazo (este activo tiene $\alpha=3$, aquel tiene $\alpha=4$) pero no para predecir a corto plazo.</p>
+<h3 id="why-lppls-leads-on-f1"><a class="zola-anchor" href="#why-lppls-leads-on-f1" aria-label="Anchor link for: why-lppls-leads-on-f1">#</a>Por qué LPPLS lidera en F1</h3>
+<p>LPPLS detecta <em>estructura</em>, no estadística. Busca un patrón específico: crecimiento acelerado con oscilaciones log-periódicas. Ese patrón aparece antes tanto de correcciones del 10% como de crashes del 80%. Los métodos basados en colas necesitan ver que la cola se <em>engrosa</em>, y para eso el crash ya tiene que estar en marcha. LPPLS ve cómo se arma la burbuja.</p>
+<p>Con el filtro más estricto de Nielsen (2024) (omega restringido a [6,13] en vez del rango original laxo de [2,25], más una restricción de proximidad al tiempo crítico que exige que tc caiga dentro del 40% del largo de la ventana después del final), LPPLS logra el mejor puntaje F1 (50%) al equilibrar recall (74%) y precisión (37%). El indicador de confianza LPPLS cambia precisión (29%) por más recall (90%) al agregar sobre muchas subventanas.</p>
+<p>La precisión relativamente baja es inherente: LPPLS detecta seguido “firmas de burbuja” durante mercados alcistas normales porque los patrones de crecimiento superexponencial son comunes. La solución es combinarlo con los métodos de cola y de régimen. Si LPPLS dice “burbuja”, kappa dice “colas engrosándose” y DFA muestra dinámica persistente, la señal es más confiable.</p>
+<h3 id="why-dfa-is-the-best-non-bubble-method"><a class="zola-anchor" href="#why-dfa-is-the-best-non-bubble-method" aria-label="Anchor link for: why-dfa-is-the-best-non-bubble-method">#</a>Por qué DFA es el mejor método no basado en burbujas</h3>
+<p>DFA detecta cambios de régimen en la estructura de correlación de los retornos. Antes de un crash, los mercados pasan de un comportamiento ruidoso con reversión a la media a una tendencia fuertemente persistente. Esa transición es invisible para estimadores de cola como Hill o kappa, que miden la forma de la distribución. DFA mide la dependencia temporal. El paso de eliminación de tendencia le da a DFA una ventaja sobre el análisis R/S de Hurst (82% de recall contra 59%), porque el R/S crudo mezcla las tendencias locales con la dependencia de largo alcance. DFA saca las tendencias locales y mide el escalamiento residual.</p>
+<p>El 82% de recall de DFA es alto, pero su 22% de precisión significa que también se dispara en muchos períodos sin crash: las dinámicas persistentes son comunes en los mercados financieros. DFA es especialmente fuerte en drawdowns chicos y medianos (86% y 88% de recall), donde a los métodos basados en colas les cuesta porque el cambio distribucional es sutil.</p>
+<h3 id="combined-detector"><a class="zola-anchor" href="#combined-detector" aria-label="Anchor link for: combined-detector">#</a>Detector combinado</h3>
+<p>Para el detector combinado, las señales se agrupan en cuatro categorías independientes: <strong>burbuja</strong> (LPPLS y GSADF), <strong>cola</strong> (Hill, Pickands, DEH, QQ, máximo sobre suma, kappa de Taleb, kappa de max-estabilidad, VaR GPD), <strong>régimen</strong> (DFA, Hurst, espectral, reversión del momentum) y <strong>estructura</strong> (coincidencia multiescala entre frecuencias diaria, de 3 días y semanal, proximidad al tiempo crítico de LPPLS y velocidad de precios). Cuando tres o más categorías señalan de forma independiente un riesgo elevado, el detector combinado le suma un bonus de +15% a la probabilidad de crash.</p>
+<table><thead><tr><th></th><th style="text-align: center">Chico (&lt;15%)</th><th style="text-align: center">Mediano (15-30%)</th><th style="text-align: center">Grande (&gt;30%)</th><th style="text-align: center">Total</th></tr></thead><tbody>
+<tr><td>Combinado (bonus por coincidencia)</td><td style="text-align: center">64%</td><td style="text-align: center">94%</td><td style="text-align: center">75%</td><td style="text-align: center"><strong>79%</strong></td></tr>
+</tbody></table>
+<p>El detector combinado llega a 79% en total, con 94% en drawdowns medianos. El requisito de coincidencia filtra la mayoría de los falsos positivos de LPPLS y conserva la mayoría de sus verdaderos positivos. La diferencia entre drawdowns chicos (64%) y medianos/grandes (94%/75%) refleja que las correcciones chicas suelen pasar sin un engrosamiento previo de las colas ni un cambio de régimen. Son sorpresas genuinas, y no hay que esperar que ningún método las prediga todas.</p>
+<h2 id="long-timescales"><a class="zola-anchor" href="#long-timescales" aria-label="Anchor link for: long-timescales">#</a>Escalas de tiempo largas</h2>
+<h3 id="54-years-of-forex-gbp-usd"><a class="zola-anchor" href="#54-years-of-forex-gbp-usd" aria-label="Anchor link for: 54-years-of-forex-gbp-usd">#</a>54 años de forex (GBP/USD)</h3>
+<p>Probamos con datos diarios de GBP/USD de 1971 a 2025 (13.791 días hábiles):</p>
+<table><thead><tr><th>Década</th><th style="text-align: center">Alpha de Hill</th><th style="text-align: center">Kappa/referencia</th><th>Hechos destacados</th></tr></thead><tbody>
+<tr><td>Años 70</td><td style="text-align: center">2.92</td><td style="text-align: center">0.78</td><td>Crisis del petróleo, rescate del FMI</td></tr>
+<tr><td>Años 80</td><td style="text-align: center">4.36</td><td style="text-align: center">0.68</td><td>Acuerdo del Plaza</td></tr>
+<tr><td>Años 90</td><td style="text-align: center">4.51</td><td style="text-align: center">0.83</td><td>Miércoles Negro</td></tr>
+<tr><td>Años 2000</td><td style="text-align: center">2.90</td><td style="text-align: center">0.57</td><td>Crisis de 2008</td></tr>
+<tr><td>Años 2010</td><td style="text-align: center">3.86</td><td style="text-align: center">0.35</td><td>Brexit</td></tr>
+<tr><td>Años 2020</td><td style="text-align: center">3.39</td><td style="text-align: center">0.71</td><td>Minipresupuesto de Truss</td></tr>
+</tbody></table>
+<p>Todas las décadas muestran colas pesadas. En nuestro etiquetado, se detectaron los seis eventos de crisis de GBP/USD (6/6):</p>
+<ul>
+<li>Crisis del FMI de 1976</li>
+<li>Acuerdo del Plaza de 1985</li>
+<li>Miércoles Negro de 1992</li>
+<li>Crisis financiera de 2008</li>
+<li>Votación del Brexit de 2016</li>
+<li>Minipresupuesto de Truss de 2022</li>
+</ul>
+<h3 id="all-methods-on-daily-forex-1971-2025"><a class="zola-anchor" href="#all-methods-on-daily-forex-1971-2025" aria-label="Anchor link for: all-methods-on-daily-forex-1971-2025">#</a>Todos los métodos sobre forex diario (1971-2025)</h3>
+<p>Corrimos todos los métodos sobre 23 pares de monedas con datos diarios de FRED. La tabla muestra los estimadores clave de cada categoría: cola (Hill, QQ, DEH), régimen (Hurst, DFA) y burbuja (GSADF):</p>
+<table><thead><tr><th>Par</th><th style="text-align: center">Hill $\alpha$</th><th style="text-align: center">QQ $\alpha$</th><th style="text-align: center">DEH $\gamma$</th><th style="text-align: center">Hurst $H$</th><th style="text-align: center">DFA $\alpha$</th><th style="text-align: center">GSADF</th></tr></thead><tbody>
+<tr><td>VEF/USD</td><td style="text-align: center">1.20</td><td style="text-align: center">0.82</td><td style="text-align: center">1.06</td><td style="text-align: center">0.53</td><td style="text-align: center">0.82</td><td style="text-align: center">burbuja</td></tr>
+<tr><td>HKD/USD</td><td style="text-align: center">1.73</td><td style="text-align: center">2.12</td><td style="text-align: center">0.24</td><td style="text-align: center">0.54</td><td style="text-align: center">0.62</td><td style="text-align: center">burbuja</td></tr>
+<tr><td>KRW/USD</td><td style="text-align: center">1.90</td><td style="text-align: center">1.93</td><td style="text-align: center">0.44</td><td style="text-align: center">0.67</td><td style="text-align: center">0.60</td><td style="text-align: center">burbuja</td></tr>
+<tr><td>MXN/USD</td><td style="text-align: center">2.04</td><td style="text-align: center">1.98</td><td style="text-align: center">0.44</td><td style="text-align: center">0.56</td><td style="text-align: center">0.57</td><td style="text-align: center">burbuja</td></tr>
+<tr><td>LKR/USD</td><td style="text-align: center">2.14</td><td style="text-align: center">1.97</td><td style="text-align: center">0.51</td><td style="text-align: center">0.58</td><td style="text-align: center">0.66</td><td style="text-align: center">burbuja</td></tr>
+<tr><td>TWD/USD</td><td style="text-align: center">2.31</td><td style="text-align: center">2.62</td><td style="text-align: center">0.21</td><td style="text-align: center">0.60</td><td style="text-align: center">0.63</td><td style="text-align: center">burbuja</td></tr>
+<tr><td>THB/USD</td><td style="text-align: center">2.38</td><td style="text-align: center">2.43</td><td style="text-align: center">0.33</td><td style="text-align: center">0.58</td><td style="text-align: center">0.59</td><td style="text-align: center">burbuja</td></tr>
+<tr><td>MYR/USD</td><td style="text-align: center">2.42</td><td style="text-align: center">2.46</td><td style="text-align: center">0.33</td><td style="text-align: center">0.58</td><td style="text-align: center">0.60</td><td style="text-align: center">burbuja</td></tr>
+<tr><td>AUD/USD</td><td style="text-align: center">2.58</td><td style="text-align: center">2.30</td><td style="text-align: center">0.44</td><td style="text-align: center">0.56</td><td style="text-align: center">0.56</td><td style="text-align: center">burbuja</td></tr>
+<tr><td>INR/USD</td><td style="text-align: center">2.62</td><td style="text-align: center">2.56</td><td style="text-align: center">0.34</td><td style="text-align: center">0.57</td><td style="text-align: center">0.58</td><td style="text-align: center">burbuja</td></tr>
+<tr><td>CNY/USD</td><td style="text-align: center">2.79</td><td style="text-align: center">1.70</td><td style="text-align: center">0.69</td><td style="text-align: center">0.59</td><td style="text-align: center">0.71</td><td style="text-align: center">burbuja</td></tr>
+<tr><td>BRL/USD</td><td style="text-align: center">2.80</td><td style="text-align: center">3.12</td><td style="text-align: center">0.15</td><td style="text-align: center">0.56</td><td style="text-align: center">0.58</td><td style="text-align: center">burbuja</td></tr>
+<tr><td>NZD/USD</td><td style="text-align: center">2.89</td><td style="text-align: center">2.46</td><td style="text-align: center">0.44</td><td style="text-align: center">0.57</td><td style="text-align: center">0.56</td><td style="text-align: center">no</td></tr>
+<tr><td>ZAR/USD</td><td style="text-align: center">3.19</td><td style="text-align: center">3.43</td><td style="text-align: center">0.15</td><td style="text-align: center">0.58</td><td style="text-align: center">0.54</td><td style="text-align: center">burbuja</td></tr>
+<tr><td>NOK/USD</td><td style="text-align: center">3.39</td><td style="text-align: center">3.44</td><td style="text-align: center">0.22</td><td style="text-align: center">0.57</td><td style="text-align: center">0.53</td><td style="text-align: center">burbuja</td></tr>
+<tr><td>SEK/USD</td><td style="text-align: center">3.50</td><td style="text-align: center">2.88</td><td style="text-align: center">0.41</td><td style="text-align: center">0.58</td><td style="text-align: center">0.55</td><td style="text-align: center">no</td></tr>
+<tr><td>SGD/USD</td><td style="text-align: center">3.59</td><td style="text-align: center">3.66</td><td style="text-align: center">0.18</td><td style="text-align: center">0.56</td><td style="text-align: center">0.53</td><td style="text-align: center">burbuja</td></tr>
+<tr><td>CHF/USD</td><td style="text-align: center">3.81</td><td style="text-align: center">3.59</td><td style="text-align: center">0.28</td><td style="text-align: center">0.57</td><td style="text-align: center">0.54</td><td style="text-align: center">no</td></tr>
+<tr><td>CAD/USD</td><td style="text-align: center">3.84</td><td style="text-align: center">3.58</td><td style="text-align: center">0.27</td><td style="text-align: center">0.57</td><td style="text-align: center">0.53</td><td style="text-align: center">burbuja</td></tr>
+<tr><td>DKK/USD</td><td style="text-align: center">3.84</td><td style="text-align: center">3.23</td><td style="text-align: center">0.37</td><td style="text-align: center">0.58</td><td style="text-align: center">0.55</td><td style="text-align: center">no</td></tr>
+<tr><td>JPY/USD</td><td style="text-align: center">3.94</td><td style="text-align: center">4.02</td><td style="text-align: center">0.18</td><td style="text-align: center">0.58</td><td style="text-align: center">0.58</td><td style="text-align: center">burbuja</td></tr>
+<tr><td>GBP/USD</td><td style="text-align: center">4.13</td><td style="text-align: center">4.11</td><td style="text-align: center">0.19</td><td style="text-align: center">0.58</td><td style="text-align: center">0.55</td><td style="text-align: center">burbuja</td></tr>
+<tr><td>EUR/USD</td><td style="text-align: center">4.88</td><td style="text-align: center">4.90</td><td style="text-align: center">0.12</td><td style="text-align: center">0.56</td><td style="text-align: center">0.54</td><td style="text-align: center">no</td></tr>
+</tbody></table>
+<p>Los 23 pares muestran colas pesadas: DEH $\gamma &gt; 0$ en 23/23, y dos estimadores independientes del índice de cola convergen (Hill $\alpha$ medio = 2,95, QQ $\alpha$ medio = 2,84). Según estos estimadores, los 23 también muestran firmas que tiran hacia la persistencia: Hurst $H &gt; 0.5$ y DFA $\alpha &gt; 0.5$ en todos los pares. GSADF detectó episodios explosivos en 18 de los 23 pares.</p>
+<p>VEF/USD (Venezuela) es el caso extremo: Hill $\alpha$ = 1,20, QQ $\alpha$ = 0,82, DEH $\gamma$ = 1,06; todos los estimadores confirman varianza infinita. En el otro extremo, EUR/USD tiene las colas más livianas (Hill $\alpha$ = 4,88), pero igual tiene colas pesadas para cualquier estándar. KRW/USD tiene las colas más pesadas entre los pares líquidos (Hill $\alpha$ = 1,90). CNY/USD muestra la persistencia más fuerte (DFA = 0,71), coherente con la dinámica de una flotación administrada.</p>
+<h3 id="500-years-138-countries"><a class="zola-anchor" href="#500-years-138-countries" aria-label="Anchor link for: 500-years-138-countries">#</a>500 años, 138 países</h3>
+<p>Usando el <a rel="noopener external" target="_blank" href="https://clio-infra.eu/">dataset de tipos de cambio de Clio Infra</a> (1500-2013), corrimos todos los métodos de cola y de régimen sobre cada país con más de 50 años de datos.</p>
+<p>Resultados:</p>
+<table><thead><tr><th>Régimen de cola</th><th style="text-align: center">Países</th><th style="text-align: center">Porcentaje</th></tr></thead><tbody>
+<tr><td>$\alpha &lt; 2$ (estimación de Hill en el régimen de varianza infinita)</td><td style="text-align: center">98</td><td style="text-align: center"><strong>71%</strong></td></tr>
+<tr><td>$\alpha$ 2-4 (colas pesadas, varianza finita)</td><td style="text-align: center">37</td><td style="text-align: center">27%</td></tr>
+<tr><td>$\alpha &gt; 4$ (colas moderadas)</td><td style="text-align: center">3</td><td style="text-align: center">2%</td></tr>
+</tbody></table>
+<p><strong>El 71% de los países cae en el régimen $\alpha &lt; 2$ según la estimación de Hill.</strong> La mediana de $\alpha$ entre los 138 países es 1,57. Es evidencia fuerte de que la varianza es inestable o está mal estimada para una parte grande de la muestra. GEV apunta en la misma dirección: el 81% de los países muestra colas de tipo Frechet (pesadas), con una mediana de $\xi = 0.76$.</p>
+<p>Los casos más extremos:</p>
+<p>Los retornos de esta tabla son retornos logarítmicos, que pueden superar -100% o +100%. Un retorno logarítmico de -2.748% significa que la moneda perdió prácticamente todo su valor (el cociente de precios $e^{-27.48} \approx 0$). Esta convención es estándar en el análisis de colas pesadas porque los retornos logarítmicos se suman entre períodos.</p>
+<table><thead><tr><th>País</th><th style="text-align: center">Años de datos</th><th style="text-align: center">Hill $\alpha$</th><th style="text-align: center">Taleb $\kappa$</th><th style="text-align: center">Peor año</th><th style="text-align: center">Mejor año</th></tr></thead><tbody>
+<tr><td>Siria</td><td style="text-align: center">61</td><td style="text-align: center">0.32</td><td style="text-align: center">n/d</td><td style="text-align: center">-2%</td><td style="text-align: center">+105%</td></tr>
+<tr><td>Irak</td><td style="text-align: center">61</td><td style="text-align: center">0.40</td><td style="text-align: center">n/d</td><td style="text-align: center">-38%</td><td style="text-align: center">+883%</td></tr>
+<tr><td>Alemania</td><td style="text-align: center">153</td><td style="text-align: center">0.52</td><td style="text-align: center">1.00</td><td style="text-align: center"><strong>-2,748%</strong></td><td style="text-align: center">+2,104%</td></tr>
+<tr><td>Nicaragua</td><td style="text-align: center">76</td><td style="text-align: center">0.52</td><td style="text-align: center">n/d</td><td style="text-align: center">-2,159%</td><td style="text-align: center">+787%</td></tr>
+<tr><td>Zimbabue</td><td style="text-align: center">56</td><td style="text-align: center">0.55</td><td style="text-align: center">n/d</td><td style="text-align: center">-12%</td><td style="text-align: center">+1,345%</td></tr>
+<tr><td>Hungría</td><td style="text-align: center">66</td><td style="text-align: center">0.56</td><td style="text-align: center">n/d</td><td style="text-align: center">-944%</td><td style="text-align: center">+247%</td></tr>
+<tr><td>Perú</td><td style="text-align: center">64</td><td style="text-align: center">0.72</td><td style="text-align: center">n/d</td><td style="text-align: center">-1,660%</td><td style="text-align: center">+426%</td></tr>
+<tr><td>Bolivia</td><td style="text-align: center">63</td><td style="text-align: center">0.76</td><td style="text-align: center">n/d</td><td style="text-align: center">-1,794%</td><td style="text-align: center">+494%</td></tr>
+<tr><td>Brasil</td><td style="text-align: center">129</td><td style="text-align: center">1.03</td><td style="text-align: center">n/d</td><td style="text-align: center"><strong>-3,536%</strong></td><td style="text-align: center">+318%</td></tr>
+<tr><td>Argentina</td><td style="text-align: center">102</td><td style="text-align: center">1.28</td><td style="text-align: center">1.00</td><td style="text-align: center">-2,748%</td><td style="text-align: center">+388%</td></tr>
+</tbody></table>
+<p>El -2.748% de Alemania en un solo año es la hiperinflación de Weimar. El -3.536% de Brasil refleja el colapso del cruzeiro. No son outliers: son exactamente lo que predice una distribución con $\alpha &lt; 1$.</p>
+<p>Correr todos los métodos clásicos sobre los 30 países con series más largas confirma que las colas pesadas y la persistencia van de la mano:</p>
+<table><thead><tr><th>País</th><th style="text-align: center">Años</th><th style="text-align: center">Hill $\alpha$</th><th style="text-align: center">Hurst $H$</th><th style="text-align: center">Taleb $\kappa$</th><th>Veredicto</th></tr></thead><tbody>
+<tr><td>Alemania</td><td style="text-align: center">153</td><td style="text-align: center">0.52</td><td style="text-align: center">0.56</td><td style="text-align: center">1.00</td><td>extremo, persistente</td></tr>
+<tr><td>Austria</td><td style="text-align: center">104</td><td style="text-align: center">0.63</td><td style="text-align: center">0.61</td><td style="text-align: center">1.00</td><td>extremo, persistente</td></tr>
+<tr><td>Bélgica</td><td style="text-align: center">114</td><td style="text-align: center">0.89</td><td style="text-align: center">0.64</td><td style="text-align: center">0.86</td><td>extremo, persistente</td></tr>
+<tr><td>Finlandia</td><td style="text-align: center">100</td><td style="text-align: center">0.94</td><td style="text-align: center">0.58</td><td style="text-align: center">0.43</td><td>extremo, persistente</td></tr>
+<tr><td>Italia</td><td style="text-align: center">95</td><td style="text-align: center">0.77</td><td style="text-align: center">0.80</td><td style="text-align: center">0.95</td><td>extremo, persistente</td></tr>
+<tr><td>Portugal</td><td style="text-align: center">88</td><td style="text-align: center">0.98</td><td style="text-align: center">0.85</td><td style="text-align: center">1.00</td><td>extremo, persistente</td></tr>
+<tr><td>Grecia</td><td style="text-align: center">87</td><td style="text-align: center">0.77</td><td style="text-align: center">0.76</td><td style="text-align: center">0.81</td><td>extremo, persistente</td></tr>
+<tr><td>Argentina</td><td style="text-align: center">102</td><td style="text-align: center">1.28</td><td style="text-align: center">0.71</td><td style="text-align: center">1.00</td><td>extremo, persistente</td></tr>
+<tr><td>México</td><td style="text-align: center">113</td><td style="text-align: center">1.06</td><td style="text-align: center">0.70</td><td style="text-align: center">0.92</td><td>extremo, persistente</td></tr>
+<tr><td>Reino Unido</td><td style="text-align: center">223</td><td style="text-align: center">2.42</td><td style="text-align: center">0.47</td><td style="text-align: center">0.04</td><td>colas pesadas</td></tr>
+<tr><td>Canadá</td><td style="text-align: center">100</td><td style="text-align: center">3.70</td><td style="text-align: center">0.50</td><td style="text-align: center">0.00</td><td>colas pesadas</td></tr>
+</tbody></table>
+<p>De los 30 países con series más largas, 19 tienen $\alpha &lt; 2$ (varianza infinita), 25 tienen Hurst $H &gt; 0.5$ (dinámica persistente) y 28 tienen QQ $\alpha &lt; 4$ (colas pesadas confirmadas por varios estimadores). Alemania, Austria, Argentina y Portugal saturan en Taleb $\kappa = 1.0$, un comportamiento tipo Cauchy donde el teorema central del límite (CLT) no opera con ningún tamaño de muestra práctico. Italia ($H$ = 0,80) y Portugal ($H$ = 0,85) muestran la persistencia más fuerte en datos de escala secular.</p>
+<h4 id="century-by-century-united-kingdom-1789-2013"><a class="zola-anchor" href="#century-by-century-united-kingdom-1789-2013" aria-label="Anchor link for: century-by-century-united-kingdom-1789-2013">#</a>Siglo por siglo: Reino Unido (1789-2013)</h4>
+<p>El Reino Unido tiene 224 años de datos continuos de tipo de cambio:</p>
+<table><thead><tr><th>Siglo</th><th style="text-align: center">Hill $\alpha$</th><th>Régimen</th></tr></thead><tbody>
+<tr><td>Siglo XIX</td><td style="text-align: center">1.19</td><td>Varianza infinita (guerras napoleónicas, crisis bancarias)</td></tr>
+<tr><td>Siglo XX</td><td style="text-align: center">3.17</td><td>Pesada pero finita (estabilidad de Bretton Woods)</td></tr>
+<tr><td>Siglo XXI</td><td style="text-align: center">2.04</td><td>De vuelta en el límite de la varianza infinita</td></tr>
+</tbody></table>
+<p>Incluso dentro de un solo país, los regímenes de cola cambian de un siglo a otro.</p>
+<h3 id="inflation-500-years-82-countries"><a class="zola-anchor" href="#inflation-500-years-82-countries" aria-label="Anchor link for: inflation-500-years-82-countries">#</a>Inflación: 500 años, 82 países</h3>
+<p>Datos de inflación de Clio Infra (1500-2010):</p>
+<table><thead><tr><th>Estadística</th><th>Valor</th></tr></thead><tbody>
+<tr><td>Países analizados</td><td>82</td></tr>
+<tr><td>Países con hiperinflación (&gt;100%/año)</td><td><strong>32</strong> (39%)</td></tr>
+<tr><td>Países con $\alpha &lt; 2$</td><td><strong>36</strong> (44%)</td></tr>
+<tr><td>Mediana de $\alpha$</td><td>2.14</td></tr>
+</tbody></table>
+<p>Las colas de inflación más extremas:</p>
+<table><thead><tr><th>País</th><th style="text-align: center">Años</th><th style="text-align: center">Hill $\alpha$</th><th style="text-align: center">Inflación máxima</th></tr></thead><tbody>
+<tr><td>Nicaragua</td><td style="text-align: center">71</td><td style="text-align: center">0.30</td><td style="text-align: center">13,110%/yr</td></tr>
+<tr><td>Zimbabue</td><td style="text-align: center">83</td><td style="text-align: center">0.44</td><td style="text-align: center">24,411%/yr</td></tr>
+<tr><td>Alemania</td><td style="text-align: center"><strong>494</strong></td><td style="text-align: center">0.57</td><td style="text-align: center"><strong>211,427,400,000%/yr</strong></td></tr>
+<tr><td>Brasil</td><td style="text-align: center">226</td><td style="text-align: center">0.63</td><td style="text-align: center">2,948%/yr</td></tr>
+<tr><td>Perú</td><td style="text-align: center">363</td><td style="text-align: center">0.80</td><td style="text-align: center">7,482%/yr</td></tr>
+<tr><td>Argentina</td><td style="text-align: center">274</td><td style="text-align: center">0.85</td><td style="text-align: center">3,079%/yr</td></tr>
+<tr><td>China</td><td style="text-align: center">336</td><td style="text-align: center">0.86</td><td style="text-align: center">1,579%/yr</td></tr>
+<tr><td>Polonia</td><td style="text-align: center">414</td><td style="text-align: center">0.97</td><td style="text-align: center">4,738%/yr</td></tr>
+</tbody></table>
+<p>Alemania tiene 494 años de datos de inflación con $\alpha = 0.57$. Su inflación anual máxima fue de 211.000 millones por ciento (Weimar, 1923). Con $\alpha &lt; 1$, ni la media ni la varianza de esta distribución convergen. No podés calcular un intervalo de confianza. No podés armar un modelo de VaR. El toolkit estándar se rompe.</p>
+<h2 id="extended-validation-96-crash-windows-across-forex-and-equities"><a class="zola-anchor" href="#extended-validation-96-crash-windows-across-forex-and-equities" aria-label="Anchor link for: extended-validation-96-crash-windows-across-forex-and-equities">#</a>Validación ampliada: 96 ventanas de crash en forex y acciones</h2>
+<p>La evaluación original de 39 drawdowns usaba solo BTC, SPY y oro. Para probar si los resultados se generalizan, ampliamos el dataset con 23 pares de forex diarios de FRED (1971-2025) y 6 archivos de acciones que cubren las crisis de 2008, 2020 y 2022. Eso dio 96 ventanas de crash en total y 631 ventanas sin crash.</p>
+<p>El recall de LPPLS se mantuvo en 89% en el dataset ampliado y en 90% combinado. Los patrones de precisión y F1 se mantuvieron estables: LPPLS lidera en recall, GSADF lidera en precisión y DFA es el mejor método no basado en burbujas. El bonus por coincidencia del detector combinado sigue filtrando falsos positivos de forma efectiva.</p>
+<p>Los pares de forex confirmaron que las colas pesadas y la persistencia son universales: Hill $\alpha &lt; 4$ en los 23 pares, Hurst $H &gt; 0.5$ en los 23. Los pares de monedas emergentes (BRL, MXN, KRW, ZAR) muestran las colas más pesadas, como era de esperar por sus historias de crisis.</p>
+<h2 id="beyond-market-prices-detecting-problems-in-revenue-and-profit-data"><a class="zola-anchor" href="#beyond-market-prices-detecting-problems-in-revenue-and-profit-data" aria-label="Anchor link for: beyond-market-prices-detecting-problems-in-revenue-and-profit-data">#</a>Más allá de los precios de mercado: detectar problemas en datos de facturación y ganancias</h2>
+<p>Estos métodos se armaron para precios de mercado, pero la mayoría se traslada a cualquier serie temporal donde necesites detectar problemas estructurales: facturación de una empresa, márgenes de ganancia, unit economics o cualquier métrica financiera que cambie en el tiempo. La distinción clave: los <strong>precios de mercado</strong> reflejan comportamiento especulativo colectivo (efecto manada, ciclos de retroalimentación positiva), mientras que la <strong>facturación y las ganancias</strong> reflejan actividad económica real (demanda de los clientes, ejecución operativa, dinámica competitiva).</p>
+<h3 id="what-transfers-to-company-data"><a class="zola-anchor" href="#what-transfers-to-company-data" aria-label="Anchor link for: what-transfers-to-company-data">#</a>Qué se traslada a los datos de empresas</h3>
+<p><strong>Estimación de colas (Hill, DEH, QQ, Pickands, Kappa, máximo sobre suma, GPD/GEV)</strong>: sí. Las tasas de crecimiento de la facturación tienen colas pesadas. <a rel="noopener external" target="_blank" href="https://academic.oup.com/qje/article/126/1/185/1903368">Gabaix (2011)</a> mostró que los shocks idiosincráticos a nivel de firma generan fluctuaciones agregadas justamente porque las distribuciones de tamaño de las firmas tienen colas pesadas. Una empresa con Hill $\alpha &lt; 2$ en el crecimiento trimestral de la facturación tiene una distribución donde un solo trimestre catastrófico puede dominar toda la historia. EVT te da peores escenarios calibrados: ajustá una GPD a las peores caídas trimestrales para obtener una estimación válida del riesgo de cola.</p>
+<p><strong>Detección de persistencia (DFA, Hurst, espectral)</strong>: sí. Las series de facturación suelen mostrar una persistencia fuerte ($H &gt; 0.5$) por los contratos, la facturación recurrente y la fidelidad de los clientes. Un paso de persistente ($H &gt; 0.5$) a antipersistente ($H &lt; 0.5$) puede señalar un deterioro de fondo: el negocio está perdiendo su impulso de crecimiento. DFA maneja la no estacionariedad propia de las empresas en crecimiento mejor que el Hurst crudo.</p>
+<p><strong>GSADF</strong>: en parte. Detecta crecimiento exponencial insostenible. Aplicado a la facturación, podría marcar “burbujas de crecimiento”, tasas de crecimiento que para sostenerse exigirían capturar el 100% del mercado direccionable. Sirve para evaluar si la trayectoria de crecimiento de una empresa es explosiva (y por lo tanto insostenible) o simplemente fuerte.</p>
+<p><strong>Momentum y velocidad</strong>: en parte. El momentum de la facturación (tasas de crecimiento recientes) tiene sentido para analizar empresas. Una reversión en el momentum de la facturación, un crecimiento fuerte de largo plazo que de golpe se desacelera, es una señal de alerta clásica. La velocidad de precios (aceleración de la volatilidad) se aplica de forma menos directa a los datos de facturación, que no muestran las cascadas de liquidaciones forzadas para las que fue diseñada.</p>
+<p><strong>LPPLS</strong>: no. Modela la dinámica de las burbujas especulativas: efecto manada, oscilaciones log-periódicas, ciclos de retroalimentación reflexiva. La facturación no muestra esos patrones. La mueve la actividad económica real, no la especulación reflexiva. No le apliques LPPLS a tu facturación trimestral.</p>
+<h3 id="practical-example"><a class="zola-anchor" href="#practical-example" aria-label="Anchor link for: practical-example">#</a>Ejemplo práctico</h3>
+<p>Para la serie temporal de facturación trimestral de una empresa:</p>
+<pre class="giallo z-code"><code data-lang="python"><span class="giallo-l"><span class="z-keyword">import</span><span> numpy</span><span class="z-keyword"> as</span><span> np</span></span>
+<span class="giallo-l"><span class="z-keyword">from</span><span> fatcrash._core</span><span class="z-keyword"> import</span><span> hill_estimator, dfa_exponent, hurst_exponent</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-punctuation z-definition z-comment z-comment"># Quarterly revenue growth rates</span></span>
+<span class="giallo-l"><span>growth</span><span class="z-keyword"> =</span><span> np.diff(np.log(quarterly_revenue))</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span>hill_estimator(growth)</span><span class="z-punctuation z-definition z-comment z-comment">    # Tail index, are revenue shocks fat-tailed?</span></span>
+<span class="giallo-l"><span>dfa_exponent(growth)</span><span class="z-punctuation z-definition z-comment z-comment">      # Persistence, is growth momentum persistent or fading?</span></span>
+<span class="giallo-l"><span>hurst_exponent(growth)</span><span class="z-punctuation z-definition z-comment z-comment">    # Same question, different method (cross-check)</span></span></code></pre>
+<p>El desafío práctico: los datos trimestrales dan más o menos 80 observaciones en 20 años (contra más de 5.000 precios diarios). Los estimadores de cola necesitan por lo menos 100 datos para ser confiables. Usá facturación mensual o una historia más larga cuando puedas. Para series más cortas, DFA y Hurst son más robustos que Hill porque miden la estructura temporal y no la forma de la distribución.</p>
+<p><strong>Qué mirar:</strong></p>
+<ul>
+<li><strong>Hill $\alpha$ cayendo por debajo de 3</strong>: los shocks de facturación se están volviendo más extremos. La distribución se está corriendo hacia colas más pesadas.</li>
+<li><strong>DFA pasando de &gt; 0,5 a &lt; 0,5</strong>: el impulso de crecimiento se está rompiendo. Antes la facturación se retroalimentaba; ahora revierte a la media.</li>
+<li><strong>Cociente máximo sobre suma en suba</strong>: un solo trimestre está empezando a dominar toda la historia, sea una ganancia enorme o una pérdida enorme.</li>
+<li><strong>VaR GPD disparándose</strong>: la peor caída trimestral posible está empeorando, aun teniendo en cuenta las colas pesadas.</li>
+</ul>
+<p>Estos métodos no te van a decir <em>por qué</em> se está deteriorando la facturación; para eso seguís necesitando el contexto del negocio. Pero sí te pueden decir <em>que</em> algo estructural cambió en los datos antes de que se haga evidente en los números de titular.</p>
+<h2 id="conclusions"><a class="zola-anchor" href="#conclusions" aria-label="Anchor link for: conclusions">#</a>Conclusiones</h2>
+<ol>
+<li>
+<p><strong>Las colas pesadas son universales en este dataset.</strong> Todas las clases de activos y escalas de tiempo que probamos muestran colas sustancialmente más pesadas que una línea de base gaussiana. En el panel de tipos de cambio de horizonte largo, el 71% de los países cae en el régimen $\alpha &lt; 2$ según la estimación de Hill. Eso hace que los resúmenes basados en la varianza sean mucho menos confiables de lo que suelen suponer las finanzas estándar.</p>
+</li>
+<li>
+<p><strong>LPPLS tiene el mejor puntaje F1 (50%)</strong> porque detecta la <em>estructura</em> de la burbuja, no la <em>estadística</em> de la cola. Con filtros más estrictos (omega de Nielsen [6,13], restricción sobre tc), logra 74% de recall y 37% de precisión. El indicador de confianza LPPLS cambia precisión (29%) por recall (90%). Los dos tienen tasas de falsos positivos considerables: las firmas de burbuja también aparecen durante mercados alcistas normales.</p>
+</li>
+<li>
+<p><strong>DFA es el mejor método no basado en burbujas (82% de recall, F1=34%).</strong> Detecta cambios de régimen en la dependencia temporal, no en la forma de la distribución. El paso de eliminación de tendencia lo hace robusto ante la no estacionariedad, ahí donde métodos más simples como Hurst (59% de recall) se confunden con las tendencias locales. La precisión baja (22%) refleja que las dinámicas persistentes son comunes en los mercados financieros.</p>
+</li>
+<li>
+<p><strong>Los métodos basados en colas tienen un recall moderado pero una precisión baja.</strong> Kappa y Pickands (49% de recall cada uno), DEH (46%), Hill (28%). Estos métodos detectan cambios de régimen distribucionales que están por todos lados en los datos financieros, no patrones específicos de crash. Valen más como componentes de un ensamble que como detectores independientes.</p>
+</li>
+<li>
+<p><strong>El detector combinado llega a 79% de recall.</strong> Cuando los métodos de burbuja, cola, régimen y estructura coinciden de forma independiente, la señal es más confiable. El requisito de coincidencia filtra la mayoría de los falsos positivos y mantiene un 94% de detección en drawdowns medianos. La reversión del momentum y la velocidad de precios suman señales estructurales que capturan dinámicas de crash invisibles para los métodos distribucionales: quiebres de tendencia y cascadas de liquidaciones forzadas, respectivamente. Ningún método alcanza por sí solo. Estos resultados se validaron sobre un dataset ampliado de 96 ventanas de crash en 23 pares de forex y crisis de acciones, con un recall de LPPLS estable en 89-90%.</p>
+</li>
+<li>
+<p><strong>Estos datos ponen en serios aprietos a los modelos de riesgo estándar basados en la varianza.</strong> La <a rel="noopener external" target="_blank" href="https://en.wikipedia.org/wiki/Modern_portfolio_theory">teoría moderna de portafolios</a>, el <a rel="noopener external" target="_blank" href="https://en.wikipedia.org/wiki/Capital_asset_pricing_model">CAPM</a> y el razonamiento al estilo Black-Scholes dependen mucho de estimaciones estables de la varianza. En el panel de monedas de horizonte largo, el 71% de los países cae en el régimen $\alpha &lt; 2$ según la estimación de Hill, lo que significa que esos insumos de varianza suelen ser frágiles, inestables o estar muy mal especificados.</p>
+</li>
+<li>
+<p><strong>La hiperinflación no es rara.</strong> El 39% de los países tuvo en algún momento una inflación anual de más del 100%. Los 211.000 millones por ciento de Alemania son un extremo, pero decenas de países vivieron inflaciones de cuatro y cinco dígitos. Cualquier modelo que trate esto como “outliers” es un modelo que no entiende los datos que está modelando.</p>
+</li>
+<li>
+<p><strong>La mayoría de los métodos se trasladan más allá de los precios de mercado.</strong> La estimación de colas, la detección de persistencia, el momentum y EVT funcionan sobre cualquier serie temporal: facturación, ganancias, unit economics. LPPLS no se traslada (modela dinámica especulativa), pero Hill, DFA, Hurst, la reversión del momentum y la GPD funcionan con datos a nivel de empresa. El desafío es el tamaño de la muestra: los datos trimestrales dan ~80 observaciones contra más de 5.000 precios diarios. Usá datos mensuales cuando puedas.</p>
+</li>
+</ol>
+<p>Más allá de la detección de crashes, fatcrash incluye dos herramientas a nivel de portafolio. El <strong>targeting de volatilidad constante</strong> (<a rel="noopener external" target="_blank" href="https://doi.org/10.2139/ssrn.2042750">Hallerbach, 2012</a>) dimensiona las posiciones en forma inversa a la volatilidad realizada: cuando la volatilidad se dispara, reducís la exposición; cuando está baja, la aumentás. Es la respuesta de la escuela de Bouchaud al riesgo de crash: no predecir crashes, simplemente reducir la exposición de forma mecánica cuando el mercado se pone difícil. La <strong>señal de riesgo de rebalanceo</strong> (<a rel="noopener external" target="_blank" href="https://doi.org/10.3905/jpm.2020.1.131">Rattray, Granger, Harvey y Van Hemert, 2020</a>) ataca un problema más sutil: el rebalanceo mecánico (comprar acciones después de que caen para mantener una asignación objetivo) tiene convexidad negativa. Durante drawdowns persistentes, donde DFA muestra dinámica de tendencia y el momentum es negativo, “comprar la baja” amplifica las pérdidas. La señal combina la persistencia de DFA con la dirección del momentum para avisar cuándo rebalancear es peligroso. La cobertura de colas (tail hedging) con puts muy fuera del dinero (deep OTM) es la alternativa convexa a estas respuestas mecánicas; ese debate lo cubro en <a href="https://federicocarrone.com/es/series/leptokurtic/the-tail-hedge-debate-spitznagel-is-right/">El debate sobre la cobertura de colas: Spitznagel tiene razón</a>.</p>
+<p>El código es abierto (open source): <a rel="noopener external" target="_blank" href="https://github.com/unbalancedparentheses/fatcrash">github.com/unbalancedparentheses/fatcrash</a>. Los datos de forex vienen de <a rel="noopener external" target="_blank" href="https://github.com/unbalancedparentheses/forex-centuries">forex-centuries</a>.</p>
+<h2 id="references"><a class="zola-anchor" href="#references" aria-label="Anchor link for: references">#</a>Referencias</h2>
+<ul>
+<li>Jegadeesh, N. y Titman, S. (1993). <a rel="noopener external" target="_blank" href="https://doi.org/10.1111/j.1540-6261.1993.tb04702.x"><em>Returns to Buying Winners and Selling Losers: Implications for Stock Market Efficiency</em></a>. Journal of Finance, 48(1).</li>
+<li>Scowcroft, A. y Sefton, J. (2005). <a rel="noopener external" target="_blank" href="https://doi.org/10.1057/palgrave.jam.2240167"><em>Understanding Momentum</em></a>. Journal of Asset Management, 6(3).</li>
+<li>Hallerbach, W. (2012). <a rel="noopener external" target="_blank" href="https://doi.org/10.2139/ssrn.2042750"><em>A Proof of the Optimality of Volatility Weighting over Time</em></a>. Journal of Investment Strategies, 1(4).</li>
+<li>Rattray, S., Granger, N., Harvey, C. R. y Van Hemert, O. (2020). <a rel="noopener external" target="_blank" href="https://doi.org/10.3905/jpm.2020.1.131"><em>Strategic Rebalancing</em></a>. Journal of Portfolio Management, 46(6).</li>
+<li>Jordà, Ò., Schularick, M. y Taylor, A. M. (2019). <a rel="noopener external" target="_blank" href="https://doi.org/10.1093/qje/qjy004"><em>The Rate of Return on Everything, 1870-2015</em></a>. Quarterly Journal of Economics, 134(3).</li>
+<li>Nielsen, J., Sornette, D. y Raissi, M. (2024). <a rel="noopener external" target="_blank" href="https://arxiv.org/abs/2405.12803"><em>Deep LPPLS</em></a>. arXiv:2405.12803.</li>
+</ul>
+<h2 id="disclaimer"><a class="zola-anchor" href="#disclaimer" aria-label="Anchor link for: disclaimer">#</a>Aviso legal</h2>
+<p>Este artículo tiene fines exclusivamente educativos y de investigación. Nada de lo que dice constituye asesoramiento financiero, recomendaciones de trading ni una invitación a comprar o vender ningún activo. Las tasas de detección informadas son retrospectivas, se basan en eventos históricos etiquetados y no deben interpretarse como precisión predictiva para mercados futuros. Consultá siempre con un asesor financiero calificado antes de tomar decisiones de inversión.</p>
+
+
+        <div class="end-matter">
+          <nav class="previous-next-episodes" aria-label="Navegación de la serie"><a href="https:&#x2F;&#x2F;federicocarrone.com&#x2F;es&#x2F;series&#x2F;leptokurtic&#x2F;twenty-centuries-of-financial-data&#x2F;" class="button text-align-start" rel="prev">
+                <span class="episode-nav-label">Episodio anterior</span>
+                <span class="episode-nav-title">Veinte siglos de datos financieros: lo que revelan 240 países y 2.000 años</span>
+              </a><a href="https:&#x2F;&#x2F;federicocarrone.com&#x2F;es&#x2F;series&#x2F;leptokurtic&#x2F;the-tail-hedge-debate-spitznagel-is-right&#x2F;" class="button text-align-end" rel="next">
+                <span class="episode-nav-label">Episodio siguiente</span>
+                <span class="episode-nav-title">El debate sobre la cobertura de colas: Spitznagel tiene razón, AQR responde la pregunta equivocada</span>
+              </a></nav>
+
+          <p class="series-backlink">De la serie <a href="/es/series/leptokurtic/">Leptocúrtico</a>.</p>
+
+          <section class="cite" aria-label="Cómo citar">
+    <p class="cite-label eyebrow">Citá este texto</p><p class="cite-plain">Carrone, Federico. “Detectar crashes con estadística de colas pesadas.” De la serie <em>Leptocúrtico</em>. federicocarrone.com (febrero de 2026). https:&#x2F;&#x2F;federicocarrone.com&#x2F;es&#x2F;series&#x2F;leptokurtic&#x2F;detecting-crashes-with-fat-tail-statistics.</p>
+<pre class="cite-bibtex"><code>@misc{carrone2026detectingcrashes,
+  title        = {Detectar crashes con estadística de colas pesadas},
+  author       = {Carrone, Federico},
+  series       = {Leptocúrtico},
+  howpublished = {federicocarrone.com},
+  year         = {2026},
+  month        = feb,
+  url          = {https:&#x2F;&#x2F;federicocarrone.com&#x2F;es&#x2F;series&#x2F;leptokurtic&#x2F;detecting-crashes-with-fat-tail-statistics}
+}</code></pre>
+  </section>
+
+
+          
+<p class="ai-colophon">Escrito con un LLM, como todo lo de este sitio. Las ideas y los errores son míos. <a href="/es/about/#how-i-write">Cómo escribo</a>.</p>
+
+
+          
+          <ul class="tag-list" aria-label="Temas">
+            <li><a href="/es/keywords/fat-tails/">Colas pesadas</a></li>
+            <li><a href="/es/keywords/crash-detection/">Detección de crashes</a></li>
+            <li><a href="/es/keywords/lppls/">LPPLS</a></li>
+            <li><a href="/es/keywords/extreme-value-theory/">Teoría de valores extremos</a></li>
+            <li><a href="/es/keywords/dfa/">DFA</a></li>
+            <li><a href="/es/keywords/hurst/">Hurst</a></li>
+            <li><a href="/es/keywords/taleb/">Taleb</a></li>
+            <li><a href="/es/keywords/sornette/">Sornette</a></li>
+            <li><a href="/es/keywords/bouchaud/">Bouchaud</a></li>
+            <li><a href="/es/keywords/bitcoin/">Bitcoin</a></li>
+            <li><a href="/es/keywords/finance/">Finanzas</a></li>
+            <li><a href="/es/keywords/rust/">Rust</a></li>
+            <li><a href="/es/keywords/revenue/">Ingresos</a></li>
+            <li><a href="/es/keywords/profit/">Ganancia</a></li>
+            <li><a href="/es/keywords/momentum/">Momentum</a></li>
+            <li><a href="/es/keywords/volatility-targeting/">Volatilidad objetivo</a></li>
+          </ul>
+          
+
+          
+  <nav class="ideas-in" aria-label="Ideas en este texto">
+    <span class="ideas-in-label">Ideas en este texto</span>
+    <a class="ideas-in-chip ideas-in-chip--markets" href="/es/explore/#idea=fat-tails">Colas pesadas</a>
+    <a class="ideas-in-chip ideas-in-chip--markets" href="/es/explore/#idea=power-laws">Leyes de potencias</a>
+    <a class="ideas-in-chip ideas-in-chip--markets" href="/es/explore/#idea=feedback">Retroalimentación</a>
+    <a class="ideas-in-chip ideas-in-chip--markets" href="/es/explore/#idea=crashes">Crashes</a>
+    <a class="ideas-in-chip ideas-in-chip--markets" href="/es/explore/#idea=compounding">Interés compuesto</a>
+    <a class="ideas-in-chip ideas-in-chip--markets" href="/es/explore/#idea=risk-models">Modelos de riesgo</a>
+    <a class="ideas-in-chip ideas-in-chip--markets" href="/es/explore/#idea=money">Dinero</a>
+    <a class="ideas-in-chip ideas-in-chip--culture" href="/es/explore/#idea=time">El largo plazo</a>
+  </nav>
+
+
+
+          
+          
+          <nav class="share-bar" aria-label="Compartir este artículo">
+            <span class="share-label">Compartir</span>
+            <a href="https://x.com/intent/tweet?url=https%3A%2F%2Ffedericocarrone%2Ecom%2Fes%2Fseries%2Fleptokurtic%2Fdetecting%2Dcrashes%2Dwith%2Dfat%2Dtail%2Dstatistics%2F&text=Detectar%20crashes%20con%20estad%C3%ADstica%20de%20colas%20pesadas" target="_blank" rel="noopener noreferrer" title="Compartir en X">X</a>
+            <a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Ffedericocarrone%2Ecom%2Fes%2Fseries%2Fleptokurtic%2Fdetecting%2Dcrashes%2Dwith%2Dfat%2Dtail%2Dstatistics%2F" target="_blank" rel="noopener noreferrer" title="Compartir en LinkedIn">LinkedIn</a>
+            <a href="mailto:?subject=Detectar%20crashes%20con%20estad%C3%ADstica%20de%20colas%20pesadas&body=https%3A%2F%2Ffedericocarrone%2Ecom%2Fes%2Fseries%2Fleptokurtic%2Fdetecting%2Dcrashes%2Dwith%2Dfat%2Dtail%2Dstatistics%2F" title="Compartir por mail">Email</a>
+            <button class="share-copy" data-url="https:&#x2F;&#x2F;federicocarrone.com&#x2F;es&#x2F;series&#x2F;leptokurtic&#x2F;detecting-crashes-with-fat-tail-statistics&#x2F;" title="Copiar enlace">Copiar enlace</button>
+          </nav>
+
+          <aside class="newsletter">
+  <p class="newsletter-cta">¿Te gustó? Suscribite para recibir nuevos ensayos por mail.</p>
+  <form action="https://buttondown.com/api/emails/embed-subscribe/federicocarrone" method="post" class="newsletter-form">
+    <input type="hidden" name="tag" value="federicocarrone.com" />
+    <input type="email" name="email" placeholder="tu@email.com" required aria-label="Dirección de email" autocomplete="email" />
+    <button type="submit">Suscribirme</button>
+  </form>
+</aside>
+
+        </div>
+      </div>
+    </div>
+
+    
+  <nav class="read-next" aria-label="Seguí leyendo">
+    <div class="section-head"><h2>Seguí leyendo</h2></div>
+    <ul class="card-grid">
+      <li>
+        <a class="card" href="https://federicocarrone.com/es/series/edge-of-chaos/faster-than-exponential-can-you-see-a-crash-coming/">
+          <img src="&#x2F;images&#x2F;photos&#x2F;tacoma-narrows-oscillation.webp" class="card-image"
+  srcset="https://federicocarrone.com/processed_images/tacoma-narrows-oscillation.d78565f3f23f5053.webp 480w, https://federicocarrone.com/processed_images/tacoma-narrows-oscillation.539af5d57aec8a89.webp 800w, https://federicocarrone.com/processed_images/tacoma-narrows-oscillation.33502b0b2e7183a8.webp 1200w"
+  sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 30vw"
+  width="2400" height="1719"
+  alt="Un fotograma granulado en blanco y negro que mira a lo largo de la calzada de un puente colgante cuyo tablero está torcido bruscamente hacia un costado, con un auto abandonado inclinado sobre la pendiente y los cables de suspensión en diagonal" style="object-position:center" loading="lazy" decoding="async" />
+          <span class="card-title">Más rápido que exponencial: ¿se puede ver venir un crash?</span>
+          <span class="card-dek">El ensayo anterior decía que las grandes cascadas vienen de adentro y que el disparador no te dice nada. Didier Sornette no está de acuerdo, al menos sobre las más grandes. Sostiene que una burbuja crece más rápido que exponencialmente hacia una singularidad en tiempo finito, deja un temblor revelador en la subida, y que eso hace que algunos crashes sean en parte previsibles. Este es el caso optimista, y sus límites.</span>
+        </a>
+      </li>
+      <li>
+        <a class="card" href="https://federicocarrone.com/es/series/fixed-point-ladder/markets-as-reflexive-fixed-points/">
+          <img src="&#x2F;images&#x2F;photos&#x2F;american-union-bank-run-1931.webp" class="card-image"
+  srcset="https://federicocarrone.com/processed_images/american-union-bank-run-1931.ae312424faa8f867.webp 480w, https://federicocarrone.com/processed_images/american-union-bank-run-1931.49226e7772dadf9c.webp 800w, https://federicocarrone.com/processed_images/american-union-bank-run-1931.7ed7e8e36d5dec9c.webp 1200w"
+  sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 30vw"
+  width="2400" height="1873"
+  alt="Una fotografía en blanco y negro de una multitud apretada, con sombreros y trajes, sobre la vereda frente a un banco de esquina con un cartel grande que dice American Union Bank, y un camión de reparto en primer plano" style="object-position:center" loading="lazy" decoding="async" />
+          <span class="card-title">Los mercados como puntos fijos reflexivos</span>
+          <span class="card-dek">Los mercados son más que agregadores ruidosos de información: las creencias sobre los precios ayudan a determinar los precios, y eso convierte a la reflexividad en un problema de punto fijo con colas pesadas, no ergodicidad e histéresis.</span>
+        </a>
+      </li>
+      <li>
+        <a class="card" href="https://federicocarrone.com/es/series/edge-of-chaos/the-limits-of-knowing/">
+          <img src="&#x2F;images&#x2F;photos&#x2F;flood-marks-dessau.webp" class="card-image"
+  srcset="https://federicocarrone.com/processed_images/flood-marks-dessau.a448a4a14e2bc491.webp 480w, https://federicocarrone.com/processed_images/flood-marks-dessau.ba687f044883685b.webp 800w, https://federicocarrone.com/processed_images/flood-marks-dessau.ebe5ca9629bc7f08.webp 1200w"
+  sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 30vw"
+  width="2400" height="1800"
+  alt="Tres placas de nivel de inundación fijadas a distintas alturas en una pared de arenisca gastada: una chica cerca del pasto, una placa rectangular &#x27;Hochwasser August 2002’ arriba de ella, y una placa ovalada &#x27;06. Juni 2013’ más arriba que todas" style="object-position:center 75%" loading="lazy" decoding="async" />
+          <span class="card-title">Los límites del conocimiento</span>
+          <span class="card-dek">Todos los métodos de esta serie se apoyan en un número: qué tan cerca de su borde está un sistema. Nassim Taleb pasó una carrera entera argumentando que ese es justo el número en el que no podés confiar. En los sistemas de colas pesadas, los datos necesarios para fijar la cola convergen demasiado lento, y ser honesto sobre tu incertidumbre engorda la cola todavía más. Este es el contragolpe, y el lugar donde nos deja.</span>
+        </a>
+      </li>
+      
+    </ul>
+  </nav>
+  
+
+  </article>
+
+</main>
+
+<footer class="full-width content-grid">
+  <div class="footer">
+    <div class="footer-brand">
+      <a class="site-brand" href="&#x2F;es/">Federico Carrone</a>
+      <p>Buenos Aires. Escribo sobre lo que se compone con el tiempo.</p>
+    </div>
+    <div>
+      <h2>Contacto</h2>
+
+      <ul>
+        <li><a href="mailto:mail@fcarrone.com" title="Email">mail@fcarrone.com</a></li>
+        <li><a href="https://x.com/federicocarrone" title="Saludame en X" rel="me">X</a></li>
+        <li><a href="https://github.com/unbalancedparentheses" title="Saludame en GitHub">GitHub</a></li>
+        <li><a href="https://www.linkedin.com/in/federicocarrone/" title="Conectemos en LinkedIn" rel="me">LinkedIn</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>Empresas</h2>
+
+      <ul>
+        <li><a href="https://ergodicgroup.com">ergodicgroup.com</a></li>
+        <li><a href="https://lambdaclass.com/">lambdaclass.com</a></li>
+      </ul>
+    </div>
+
+    <div>
+      <h2>Explorar</h2>
+
+      <ul>
+        <li><a href="&#x2F;es/keywords/">Temas</a></li>
+        <li><a href="https://federicocarrone.com/es/rss.xml">RSS</a></li>
+        <li><a href="https://federicocarrone.com/es/atom.xml">Atom</a></li>
+      </ul>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

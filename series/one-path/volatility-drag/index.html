@@ -1,0 +1,507 @@
+<!doctype html>
+<html lang="en">
+<head><meta http-equiv="content-type" content="text/html; charset=utf-8" />
+
+  <meta
+  http-equiv="content-security-policy"
+  content="default-src 'self'; img-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self' https://cloud.umami.is; child-src 'self' https://www.youtube-nocookie.com; connect-src 'self' https://api-gateway.umami.dev; form-action 'self' https://buttondown.com"
+  >
+
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="color-scheme" content="dark light" />
+  <meta name="theme-color" content="#0a0a0b" />
+
+  <title>Volatility Drag: Why Your Average Return Overstates Your Wealth</title>
+
+  <link rel="preload" href="/fonts/gloock-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/fonts/pagella-regular-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="https://federicocarrone.com/style/min/main.css?h=0b1fb4744e9375336f1a" />
+  
+  <link rel="stylesheet" href="https://federicocarrone.com/giallo.css" />
+
+  <link rel="icon" type="image/svg+xml" href="https://federicocarrone.com/favicon.svg" />
+  <link rel="icon" type="image/png" sizes="48x48" href="https://federicocarrone.com/favicon-48.png" />
+  <link rel="icon" type="image/x-icon" href="https://federicocarrone.com/favicon.ico" />
+  <link rel="apple-touch-icon" sizes="180x180" href="https://federicocarrone.com/apple-touch-icon.png" />
+  <link rel="alternate" type="application/rss+xml" title="RSS Feed" href="https://federicocarrone.com/rss.xml" />
+  <link rel="alternate" type="application/atom+xml" title="Atom Feed" href="https://federicocarrone.com/atom.xml" />
+  <link rel="alternate" type="text/plain" title="LLM Context" href="https://federicocarrone.com/llms.txt" />
+  <link rel="alternate" type="text/plain" title="LLM Full Context" href="https://federicocarrone.com/llms-full.txt" />
+  <link rel="alternate" type="text/markdown" title="Markdown" href="https://federicocarrone.com/series/one-path/volatility-drag/index.md" />
+
+  <link rel="preconnect" href="https://cloud.umami.is" crossorigin />
+  <link rel="dns-prefetch" href="https://cloud.umami.is" />
+  <link rel="preconnect" href="https://api-gateway.umami.dev" crossorigin />
+  <link rel="dns-prefetch" href="https://api-gateway.umami.dev" />
+
+  <meta name="author" content="Federico Carrone" />
+  <meta name="robots" content="index, follow" />
+  <meta name="description" content="Volatility drag explained: why a +50%, -50% year loses money, why growth is roughly μ − σ²&#x2F;2, and how a 30-year horizon turns the gap into a fortune." />
+  <meta property="og:title" content="Volatility Drag: Why Your Average Return Overstates Your Wealth, from the series One Path" />
+  <meta property="og:description" content="Volatility drag explained: why a +50%, -50% year loses money, why growth is roughly μ − σ²&#x2F;2, and how a 30-year horizon turns the gap into a fortune." />
+  <meta property="og:site_name" content="Federico Carrone" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="article:published_time" content="2026-10-22T00:00:00Z" />
+  <meta property="article:author" content="https://federicocarrone.com/about/" />
+  <meta property="article:tag" content="volatility" />
+  <meta property="article:tag" content="Jensen&#x27;s inequality" />
+  <meta property="article:tag" content="Kelly criterion" />
+  <meta property="article:tag" content="ergodicity" />
+  <meta property="article:tag" content="logarithms" /><meta property="og:type" content="article" />
+  <meta property="og:url" content="https://federicocarrone.com/series/one-path/volatility-drag/" />
+  <meta property="og:image" content="https://federicocarrone.com/processed_images/nyse-crowd-1929.7c71cfedc5c904fc.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="View from above of a dense crowd of men in hats filling a narrow street between tall stone buildings, with cars stuck among them" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Volatility Drag: Why Your Average Return Overstates Your Wealth" />
+  <meta name="twitter:description" content="Volatility drag explained: why a +50%, -50% year loses money, why growth is roughly μ − σ²&#x2F;2, and how a 30-year horizon turns the gap into a fortune." />
+  <meta name="twitter:image" content="https://federicocarrone.com/processed_images/nyse-crowd-1929.7c71cfedc5c904fc.jpg" />
+  <meta name="twitter:site" content="@federicocarrone" />
+  <meta name="twitter:creator" content="@federicocarrone" />
+  <link rel="alternate" hreflang="es" href="https://federicocarrone.com/es/series/one-path/volatility-drag/" />
+  <link rel="alternate" hreflang="en" href="https://federicocarrone.com/series/one-path/volatility-drag/" />
+  <link rel="alternate" hreflang="x-default" href="https://federicocarrone.com/series/one-path/volatility-drag/" />
+  <link rel="canonical" href="https://federicocarrone.com/series/one-path/volatility-drag/" />
+
+  <script defer src="https://cloud.umami.is/script.js" data-website-id="062ee306-b2e8-479b-80fd-1afeefa0bb29"></script>
+  <script defer src="https://federicocarrone.com/js/code-copy.js?h=92f422011ed543a4a331"></script>
+  <script defer src="https://federicocarrone.com/js/reading-progress.js?h=8ec4e2a70c0de7366ab0"></script>
+  <script defer src="https://federicocarrone.com/js/ui.js?h=b32485c832f619c91c18"></script>
+  <link rel="stylesheet" href="https://federicocarrone.com/vendor/katex/katex.min.css" />
+  <script defer src="https://federicocarrone.com/vendor/katex/katex.min.js"></script>
+  <script defer src="https://federicocarrone.com/vendor/katex/auto-render.min.js"></script>
+  <script defer src="https://federicocarrone.com/js/katex-init.js?h=44c2f3024d1731718ea5"></script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "@id": "https://federicocarrone.com/#website",
+    "url": "https://federicocarrone.com/",
+    "name": "Federico Carrone",
+    "alternateName": "federicocarrone.com",
+    "publisher": {
+      "@type": "Person",
+      "@id": "https://federicocarrone.com/about/#person",
+      "name": "Federico Carrone",
+      "url": "https://federicocarrone.com/about/"
+    },
+    "inLanguage": "en",
+    "potentialAction": {
+      "@type": "SearchAction",
+      "target": {
+        "@type": "EntryPoint",
+        "urlTemplate": "https://federicocarrone.com/search/?q={search_term_string}"
+      },
+      "query-input": "required name=search_term_string"
+    }
+  }
+  </script>
+
+  
+  
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": "Volatility Drag: Why Your Average Return Overstates Your Wealth",
+    "author": [{
+      "@type": "Person",
+      "@id": "https://federicocarrone.com/about/#person",
+      "name": "Federico Carrone",
+      "url": "https://federicocarrone.com/about/",
+      "sameAs": [
+        "https://x.com/federicocarrone",
+        "https://github.com/unbalancedparentheses",
+        "https://www.linkedin.com/in/federicocarrone/",
+        "https://ergodicgroup.com/team/"
+      ]
+    }],
+    "publisher": {
+      "@type": "Person",
+      "@id": "https://federicocarrone.com/about/#person",
+      "name": "Federico Carrone",
+      "url": "https://federicocarrone.com"
+    },
+    "url": "https://federicocarrone.com/series/one-path/volatility-drag/",
+    "isPartOf": [
+      {
+        "@id": "https://federicocarrone.com/#website"
+      },
+      {
+        "@type": "CreativeWorkSeries",
+        "name": "One Path",
+        "url": "https://federicocarrone.com/series/one-path/"
+      }
+    ],
+    "inLanguage": "en",
+    "datePublished": "2026-10-22",
+    "image": "https://federicocarrone.com/processed_images/nyse-crowd-1929.7c71cfedc5c904fc.jpg",
+    "description": "Volatility drag is the gap between an investment's average return and the rate it actually compounds at: roughly half the variance. Where it comes from and what to do about it.",
+    "keywords": "volatility, Jensen&#x27;s inequality, Kelly criterion, ergodicity, logarithms",
+    "wordCount": 1528,
+    "timeRequired": "PT8M",
+    "mainEntityOfPage": {
+      "@type": "WebPage",
+      "@id": "https://federicocarrone.com/series/one-path/volatility-drag/"
+    }
+  }
+  </script>
+  
+</head>
+<body class="content-grid has-hero">
+
+<a class="skip-link" href="#main">Skip to content</a>
+<div id="reading-progress" class="full-width" aria-hidden="true"></div><header class="site-header full-width">
+  <a class="site-brand" href="/">Federico Carrone</a>
+  <nav id="menu" aria-label="Main navigation">
+    <button id="menu-toggle" class="menu-toggle" aria-label="Toggle menu" aria-expanded="false">&#9776;</button>
+    <ul>
+      <li><a href="/about/">About</a></li>
+      <li><a href="/articles/">Articles</a></li>
+      <li><a href="/series/" aria-current="page">Series</a></li>
+      <li><a href="/talks/">Talks</a></li>
+      <li><a href="/library/">Library</a></li>
+      <li><a href="/explore/">Explore</a></li>
+      <li><a href="/licenciatura-sistemas-complejos/">Complex Systems</a></li>
+      <li><a href="/search/">Search</a></li>
+      <li class="lang-switch" aria-label="Language">
+        <span class="lang-current" aria-current="true" title="English">EN</span><a href="https://federicocarrone.com/es/series/one-path/volatility-drag/" hreflang="es" lang="es" title="Leer en español">ES</a>
+      </li>
+    </ul>
+  </nav>
+</header>
+
+<main id="main" class="full-width content-grid" vocab="https://schema.org">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Home",
+        "item": "https://federicocarrone.com/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Series",
+        "item": "https://federicocarrone.com/series/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "One Path",
+        "item": "https://federicocarrone.com/series/one-path/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 4,
+        "name": "Volatility Drag: Why Your Average Return Overstates Your Wealth"
+      }
+    ]
+  }
+  </script>
+
+  <article class="series-episode" typeof="Article">
+    <span property="isPartOf" typeof="CreativeWorkSeries" hidden><span property="name">One Path</span><link property="url" href="https://federicocarrone.com/series/one-path/" /></span>
+    <header class="page-hero full-width is-uncropped">
+    <img src="&#x2F;images&#x2F;photos&#x2F;nyse-crowd-1929.webp"
+  srcset="https://federicocarrone.com/processed_images/nyse-crowd-1929.d5891a35238d924b.webp 480w"
+  sizes="(max-width: 700px) min(100vw, 42.1vh), min(44vw, 36rem, 50.5vh)"
+  width="718" height="1024"
+  alt="View from above of a dense crowd of men in hats filling a narrow street between tall stone buildings, with cars stuck among them" fetchpriority="high" />
+    <div class="page-hero-body">
+      <a class="eyebrow" href="/series/one-path/">Series · One Path — Ergodicity, compounding, and survival</a>
+      <h1 property="name">Volatility Drag: Why Your Average Return Overstates Your Wealth</h1>
+      <p class="page-hero-dek">Volatility drag is the gap between an investment&#x27;s average return and the rate it actually compounds at: roughly half the variance. Where it comes from and what to do about it.</p>
+      <div class="page-hero-meta">
+        <time datetime="2026-10-22" property="datePublished">October 22, 2026</time>
+        <span property="timeRequired" content="PT8M">8 min read</span>
+        <span property="keywords" content="volatility, Jensen&#x27;s inequality, Kelly criterion, ergodicity, logarithms"><a href="/keywords/volatility/">volatility</a> · <a href="/keywords/jensen-s-inequality/">Jensen&#x27;s inequality</a> · <a href="/keywords/kelly-criterion/">Kelly criterion</a> · <a href="/keywords/ergodicity/">ergodicity</a> · <a href="/keywords/logarithms/">logarithms</a></span>
+      </div>
+    </div>
+  </header>
+  <p class="hero-caption full-width">
+    <span class="eyebrow">On the image</span>
+    <span class="hero-caption-note">The Dow lost 89% between its 1929 peak and its 1932 low. To get back it had to gain more than 800%, and in price terms it did not return to the 1929 high until 1954.</span>
+    <span>A crowd fills Wall Street outside the New York Stock Exchange during the crash, 29 October 1929. Photo: United States government, public domain, via Wikimedia Commons.</span>
+  </p>
+
+
+    <div class="reading paper">
+      <aside class="reading-rail">
+        
+  
+  <nav class="toc" aria-label="Table of contents">
+    <h2>Table of contents</h2>
+    <ul>
+      <li>
+        <a href="https://federicocarrone.com/series/one-path/volatility-drag/#a-year-that-averages-zero-and-loses-money">A year that averages zero and loses money</a>
+      </li>
+      <li>
+        <a href="https://federicocarrone.com/series/one-path/volatility-drag/#the-formula">The formula</a>
+      </li>
+      <li>
+        <a href="https://federicocarrone.com/series/one-path/volatility-drag/#why-it-happens">Why it happens</a>
+      </li>
+      <li>
+        <a href="https://federicocarrone.com/series/one-path/volatility-drag/#which-average-is-yours">Which average is yours</a>
+      </li>
+      <li>
+        <a href="https://federicocarrone.com/series/one-path/volatility-drag/#what-to-do-about-it">What to do about it</a>
+      </li>
+      <li>
+        <a href="https://federicocarrone.com/series/one-path/volatility-drag/#what-the-data-says">What the data says</a>
+      </li>
+      <li>
+        <a href="https://federicocarrone.com/series/one-path/volatility-drag/#checked-in-lean">Checked in Lean</a>
+      </li>
+      <li>
+        <a href="https://federicocarrone.com/series/one-path/volatility-drag/#the-limits">The limits</a>
+      </li>
+      <li>
+        <a href="https://federicocarrone.com/series/one-path/volatility-drag/#further-reading">Further reading</a>
+      </li>
+    </ul>
+  </nav>
+  
+
+      </aside>
+
+      <div class="prose">
+        
+
+        <p><strong>Volatility drag</strong> is the gap between the average return of an investment and the rate at which it actually compounds. For returns that are not too large, the compound growth rate is roughly the average return minus half the variance, $G \approx \mu - \sigma^2/2$. The more an investment swings, the more its average return overstates what you end up with.</p>
+<span id="continue-reading"></span>
+<p>This is the short version of an argument I make at length in <a href="/series/leptokurtic/at-the-core-of-finance-lies-geometry-in-the-end-its-all-jensens-inequality/">Finance Is Geometry</a>. If you only read one thing about it, read this.</p>
+<h2 id="a-year-that-averages-zero-and-loses-money"><a class="zola-anchor" href="#a-year-that-averages-zero-and-loses-money" aria-label="Anchor link for: a-year-that-averages-zero-and-loses-money">#</a>A year that averages zero and loses money</h2>
+<p>Start with 100 dollars. It goes up 50%, then down 50%.</p>
+<ul>
+<li>After the gain: $\$100 \times 1.5 = \$150$</li>
+<li>After the loss: $\$150 \times 0.5 = \$75$</li>
+</ul>
+<p>The average of the two returns is zero, and you lost a quarter of your money. The loss was applied to 150 dollars, the gain to 100 dollars, so the loss took away more than the gain added. Nothing exotic happened. This is what compounding does to anything that swings.</p>
+<p>The same asymmetry shows up in the gain you need to recover from a loss:</p>
+<table><thead><tr><th>Loss</th><th>Gain needed to break even</th></tr></thead><tbody>
+<tr><td>10%</td><td>11.1%</td></tr>
+<tr><td>20%</td><td>25%</td></tr>
+<tr><td>50%</td><td>100%</td></tr>
+<tr><td>80%</td><td>400%</td></tr>
+<tr><td>89%</td><td>809%</td></tr>
+</tbody></table>
+<p>The last row is the Dow Jones Industrial Average from September 1929 to July 1932. In price terms it took until November 1954 to get back to its 1929 peak.</p>
+<p><img src="/images/articles/jensen-recovery.svg" alt="A convex curve of the percentage gain required to break even against the size of the loss, rising far above the symmetric gain-equals-loss reference line and curving sharply upward past a 50% loss" /></p>
+<p><em>If recovery were symmetric it would track the dashed line. The deeper the loss, the further the required gain runs away from it.</em></p>
+<h2 id="the-formula"><a class="zola-anchor" href="#the-formula" aria-label="Anchor link for: the-formula">#</a>The formula</h2>
+<p>The general rule is that a loss of $L$ needs a gain of $L/(1-L)$ to recover. For a whole sequence of returns, the number that matters is the average of $\ln(1+R)$, the log of each period’s growth factor, because logs turn the multiplication of compounding into addition. Expanding that around the average return $\mu$ gives</p>
+<p>$$G = \mathbb{E}[\ln(1+R)] \approx \mu - \frac{\sigma^2}{2}$$</p>
+<p>where $\sigma^2$ is the variance of returns. In continuous-time finance the same term appears exactly: under geometric Brownian motion, log wealth drifts at $\mu - \sigma^2/2$, not at $\mu$.</p>
+<p>Some numbers. A portfolio averaging 10% a year with 20% volatility compounds at roughly 8%. Two funds that both average 10% a year, one with 10% volatility and one with 30%, compound at roughly 9.5% and 5.5%. Over thirty years that is the difference between turning 10,000 dollars into about 150,000 dollars and into about 50,000 dollars. The average return is the same, and the ending wealth differs by a factor of three.</p>
+<h2 id="why-it-happens"><a class="zola-anchor" href="#why-it-happens" aria-label="Anchor link for: why-it-happens">#</a>Why it happens</h2>
+<p>The logarithm bends downward. Take the two outcomes from the example, a factor of 1.5 and a factor of 0.5, and mark them on the log curve. Averaging the factors first gives 1.0, and $\ln 1.0 = 0$. Taking logs first and then averaging gives $\frac{\ln 1.5 + \ln 0.5}{2} \approx -0.144$. The second is below the first because the straight line between two points of a downward-bending curve sits under the curve.</p>
+<p><img src="/images/articles/jensen-concavity.svg" alt="A concave logarithm curve with the points for a 50% loss and a 50% gain marked, the straight chord between them, and a vertical arrow showing the gap between the log of the average wealth factor and the average of the logs" /></p>
+<p><em>Averaging first lands on the curve at zero. Taking logs first lands on the chord, below it, at about −0.14. That vertical gap is the cost of variance.</em></p>
+<p>That is Jensen’s inequality: for a concave function, the average of the function is at most the function of the average. Applied to wealth it says $\mathbb{E}[\ln(1+R)] \le \ln(1 + \mathbb{E}[R])$, with equality only when returns never vary. The $\sigma^2/2$ formula is the first term of the gap.</p>
+<h2 id="which-average-is-yours"><a class="zola-anchor" href="#which-average-is-yours" aria-label="Anchor link for: which-average-is-yours">#</a>Which average is yours</h2>
+<p>The arithmetic average is not wrong. It is the right number for one period, or for the average result across many investors who each hold the asset once. It is the wrong number for one investor holding it through many periods, which is what most of us do. That investor lives the compound rate.</p>
+<p>The gap between those two averages is what makes wealth non-ergodic, which I explain with a single coin in <a href="/series/one-path/ergodicity-explained/">Ergodicity, Explained</a>.</p>
+<figure class="fixed-point-sim-fig">
+  <div class="fixed-point-sim" data-sim="volatility-drag">
+    <noscript>This interactive simulation needs JavaScript enabled.</noscript>
+  </div>
+  
+  <figcaption>Four hundred investors with the same average return. Raise the volatility and watch the median investor fall below the average compounded, close to what μ − σ²&#x2F;2 predicts.</figcaption>
+  
+</figure>
+<script defer src="https://federicocarrone.com/js/fixed-point-sims.js?h=1f2b59e5e6552282dc04"></script>
+<p class="explore-backlink"><a href="/explore/tails-and-uncertainty/#volatility-drag">Open this simulation in Explore &rarr;</a></p>
+<p>Set the average return to 10% and move the volatility. At 0% every path is the red line. At 20% the median investor compounds near 8%, and at 40% near 2%, with the same average return throughout.</p>
+<h2 id="what-to-do-about-it"><a class="zola-anchor" href="#what-to-do-about-it" aria-label="Anchor link for: what-to-do-about-it">#</a>What to do about it</h2>
+<p>If volatility is a cost, then reducing it is worth something even when it does not raise the average return.</p>
+<p><strong>Diversify.</strong> Combining assets that do not move together lowers $\sigma^2$ for a given $\mu$. The drag falls with the square of volatility, so halving volatility cuts the drag to a quarter.</p>
+<p><strong>Be careful with leverage.</strong> Doubling your exposure doubles $\mu$ and quadruples $\sigma^2$. Past a point, more leverage lowers the growth rate, and the point where growth is highest is the Kelly fraction, which in this approximation is $\mu/\sigma^2$ with $\mu$ measured above the risk-free rate.</p>
+<p><strong>Cut the worst losses.</strong> Because the drag comes from the size of the swings, the large losses do most of the damage. Paying a small, steady cost to remove them can raise the compound rate even though it lowers the average. That is the case for tail hedging, which I tested with seventeen years of options data in <a href="/series/leptokurtic/the-tail-hedge-debate-spitznagel-is-right/">the tail hedge debate</a>.</p>
+<h2 id="what-the-data-says"><a class="zola-anchor" href="#what-the-data-says" aria-label="Anchor link for: what-the-data-says">#</a>What the data says</h2>
+<p>The formula is not just a model. Take the forty currencies in <a href="/data/forex-centuries/">forex-centuries</a>, the open dataset of exchange rates I assembled for <a href="/series/leptokurtic/twenty-centuries-of-financial-data/">Leptokurtic</a>, with yearly data going back as far as 1791. For each one, measure the gap between the average yearly change in its exchange rate against the dollar and the compound yearly change, and compare it with what $\sigma^2/2$ predicts.</p>
+<p><img width="2550" height="1860" src="/images/charts/one-path-currency-drag.png" alt="Scatter plot on log axes of the measured gap between average and compound yearly change against the gap predicted by sigma squared over two, for 40 currencies. Calm currencies such as Singapore, the Netherlands and Japan sit on the diagonal; volatile ones such as Mexico, Chile, Brazil and Argentina leave it, mostly below." /></p>
+<p><em>Each point is one currency. Blue points are within 25% of the prediction, red points are not.</em></p>
+<p>For calm currencies the match is almost exact. The Netherlands shows a measured gap of 0.430% a year against a predicted 0.429%; Singapore, 0.082% against 0.083%. Past a few percent a year the points leave the line. $\sigma^2/2$ is only the second-order term, and the next one, $+\mathbb{E}[R^3]/3$, gets large when the moves are big and lopsided. Here the big moves are devaluations, jumps in the price of a dollar, which pull the measured gap below the prediction. For someone holding the peso or the real, the same jumps are losses, and they push the drag the other way.</p>
+<h2 id="checked-in-lean"><a class="zola-anchor" href="#checked-in-lean" aria-label="Anchor link for: checked-in-lean">#</a>Checked in Lean</h2>
+<p>The formula is proved, not just derived, in <a rel="noopener external" target="_blank" href="https://github.com/unbalancedparentheses/lean-ergodicity">lean-ergodicity</a>. For any finite distribution of returns smaller than 100%, the compound growth rate equals $\mu - \sigma^2/2 - \mu^2/2$ up to an error the theorem bounds explicitly. The extra $\mu^2/2$ is the price of working in discrete time; it vanishes in the continuous-time version.</p>
+<pre class="giallo z-code"><code data-lang="lean"><span class="giallo-l"><span class="z-keyword">theorem</span><span class="z-entity z-name"> volatility_drag</span><span> (s : Finset ι) (w R : ι → ℝ)</span></span>
+<span class="giallo-l"><span>    (hw : ∀ i ∈ s, </span><span class="z-constant">0</span><span> ≤ w i) (hsum : ∑ i ∈ s, w i = </span><span class="z-constant">1</span><span>) (hR : ∀ i ∈ s, |R i| &lt; </span><span class="z-constant">1</span><span>) :</span></span>
+<span class="giallo-l"><span>    |∑ i ∈ s, w i * log (</span><span class="z-constant">1</span><span> + R i) -</span></span>
+<span class="giallo-l"><span>        (mean s w R - variance s w R / </span><span class="z-constant">2</span><span> - mean s w R ^ </span><span class="z-constant">2</span><span> / </span><span class="z-constant">2</span><span>)| ≤</span></span>
+<span class="giallo-l"><span>      ∑ i ∈ s, w i * (|R i| ^ </span><span class="z-constant">3</span><span> / (</span><span class="z-constant">1</span><span> - |R i|))</span></span></code></pre><h2 id="the-limits"><a class="zola-anchor" href="#the-limits" aria-label="Anchor link for: the-limits">#</a>The limits</h2>
+<p>The $\sigma^2/2$ formula is an approximation for small, roughly normal returns. Real returns have fat tails, and the higher moments move the drag away from $\sigma^2/2$ in both directions: big losses (negative skew) make it worse, big gains (positive skew) make it smaller, and large kurtosis adds to it. The exact quantity is always $\mathbb{E}[\ln(1+R)]$, and when one loss is large enough to wipe you out, no formula based on variance captures it. Zero is a point you do not come back from.</p>
+<h2 id="further-reading"><a class="zola-anchor" href="#further-reading" aria-label="Anchor link for: further-reading">#</a>Further reading</h2>
+<ul>
+<li><a href="/series/leptokurtic/at-the-core-of-finance-lies-geometry-in-the-end-its-all-jensens-inequality/">Finance Is Geometry, and It All Comes Back to Jensen’s Inequality</a>: the long version, with the Taylor expansion, Itô’s lemma, Kelly and fat tails.</li>
+<li><a href="/series/one-path/ergodicity-explained/">Ergodicity, Explained</a>: the same gap seen as time averages against ensemble averages.</li>
+<li><a href="/series/leptokurtic/">The Leptokurtic series</a>: two thousand years of financial data, crash detection, and tail hedging on real options.</li>
+</ul>
+
+
+        <div class="end-matter">
+          <nav class="previous-next-episodes" aria-label="Series navigation"><a href="https:&#x2F;&#x2F;federicocarrone.com&#x2F;series&#x2F;one-path&#x2F;kelly-criterion&#x2F;" class="button text-align-start" rel="prev">
+                <span class="episode-nav-label">Previous episode</span>
+                <span class="episode-nav-title">The Kelly Criterion: How Much to Bet When You Have an Edge</span>
+              </a><a href="https:&#x2F;&#x2F;federicocarrone.com&#x2F;series&#x2F;one-path&#x2F;ergodicity-explained&#x2F;" class="button text-align-end" rel="next">
+                <span class="episode-nav-label">Next episode</span>
+                <span class="episode-nav-title">Ergodicity, Explained: Why the Average Outcome Is Not Your Outcome</span>
+              </a></nav>
+
+          <p class="series-backlink">From the series <a href="/series/one-path/">One Path</a>.</p>
+
+          <section class="cite" aria-label="How to cite">
+    <p class="cite-label eyebrow">Cite this</p><p class="cite-plain">Carrone, Federico. “Volatility Drag: Why Your Average Return Overstates Your Wealth.” From the series <em>One Path</em>. federicocarrone.com (October 2026). https:&#x2F;&#x2F;federicocarrone.com&#x2F;series&#x2F;one-path&#x2F;volatility-drag.</p>
+<pre class="cite-bibtex"><code>@misc{carrone2026volatilitydrag,
+  title        = {Volatility Drag: Why Your Average Return Overstates Your Wealth},
+  author       = {Carrone, Federico},
+  series       = {One Path},
+  howpublished = {federicocarrone.com},
+  year         = {2026},
+  month        = oct,
+  url          = {https:&#x2F;&#x2F;federicocarrone.com&#x2F;series&#x2F;one-path&#x2F;volatility-drag}
+}</code></pre>
+  </section>
+
+
+          
+<p class="ai-colophon">Written with an LLM in the loop, like everything here. The ideas and the mistakes are mine. <a href="/about/#how-i-write">More on how I write</a>.</p>
+
+
+          
+          <ul class="tag-list" aria-label="Keywords">
+            <li><a href="/keywords/volatility/">volatility</a></li>
+            <li><a href="/keywords/jensen-s-inequality/">Jensen&#x27;s inequality</a></li>
+            <li><a href="/keywords/kelly-criterion/">Kelly criterion</a></li>
+            <li><a href="/keywords/ergodicity/">ergodicity</a></li>
+            <li><a href="/keywords/logarithms/">logarithms</a></li>
+          </ul>
+          
+
+          
+  <nav class="ideas-in" aria-label="Ideas in this piece">
+    <span class="ideas-in-label">Ideas in this piece</span>
+    <a class="ideas-in-chip ideas-in-chip--markets" href="/explore/#idea=ergodicity">Ergodicity</a>
+    <a class="ideas-in-chip ideas-in-chip--markets" href="/explore/#idea=convexity">Convexity</a>
+    <a class="ideas-in-chip ideas-in-chip--markets" href="/explore/#idea=compounding">Compounding</a>
+    <a class="ideas-in-chip ideas-in-chip--markets" href="/explore/#idea=money">Money</a>
+  </nav>
+
+
+
+          
+          
+          <nav class="share-bar" aria-label="Share this article">
+            <span class="share-label">Share</span>
+            <a href="https://x.com/intent/tweet?url=https%3A%2F%2Ffedericocarrone%2Ecom%2Fseries%2Fone%2Dpath%2Fvolatility%2Ddrag%2F&text=Volatility%20Drag%3A%20Why%20Your%20Average%20Return%20Overstates%20Your%20Wealth" target="_blank" rel="noopener noreferrer" title="Share on X">X</a>
+            <a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Ffedericocarrone%2Ecom%2Fseries%2Fone%2Dpath%2Fvolatility%2Ddrag%2F" target="_blank" rel="noopener noreferrer" title="Share on LinkedIn">LinkedIn</a>
+            <a href="mailto:?subject=Volatility%20Drag%3A%20Why%20Your%20Average%20Return%20Overstates%20Your%20Wealth&body=https%3A%2F%2Ffedericocarrone%2Ecom%2Fseries%2Fone%2Dpath%2Fvolatility%2Ddrag%2F" title="Share via email">Email</a>
+            <button class="share-copy" data-url="https:&#x2F;&#x2F;federicocarrone.com&#x2F;series&#x2F;one-path&#x2F;volatility-drag&#x2F;" title="Copy link">Copy link</button>
+          </nav>
+
+          <aside class="newsletter">
+  <p class="newsletter-cta">Enjoyed this? Subscribe to get new essays by email.</p>
+  <form action="https://buttondown.com/api/emails/embed-subscribe/federicocarrone" method="post" class="newsletter-form">
+    <input type="hidden" name="tag" value="federicocarrone.com" />
+    <input type="email" name="email" placeholder="your@email.com" required aria-label="Email address" autocomplete="email" />
+    <button type="submit">Subscribe</button>
+  </form>
+</aside>
+
+        </div>
+      </div>
+    </div>
+
+    
+  <nav class="read-next" aria-label="Read next">
+    <div class="section-head"><h2>Read next</h2></div>
+    <ul class="card-grid">
+      <li>
+        <a class="card" href="https://federicocarrone.com/series/leptokurtic/at-the-core-of-finance-lies-geometry-in-the-end-its-all-jensens-inequality/">
+          <img src="&#x2F;images&#x2F;photos&#x2F;nautilus-cutaway.webp" class="card-image"
+  srcset="https://federicocarrone.com/processed_images/nautilus-cutaway.8b4abb15a914861d.webp 480w, https://federicocarrone.com/processed_images/nautilus-cutaway.b40b22cf0d3dc4a7.webp 800w, https://federicocarrone.com/processed_images/nautilus-cutaway.e82ad15788e7070b.webp 1200w"
+  sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 30vw"
+  width="2240" height="1693"
+  alt="A sectioned nautilus shell on a stone surface, its pearly chambers winding inward in a tightening spiral to a small dark centre" style="object-position:center" loading="lazy" decoding="async" />
+          <span class="card-title">Finance Is Geometry, and It All Comes Back to Jensen’s Inequality</span>
+          <span class="card-dek">Logarithms, Kelly, ergodicity, and tail risk meet at the same geometry: wealth compounds multiplicatively, the logarithm is concave, and Jensen&#x27;s inequality measures the cost of variability.</span>
+        </a>
+      </li>
+      <li>
+        <a class="card" href="https://federicocarrone.com/series/one-path/kelly-criterion/">
+          <img src="&#x2F;images&#x2F;photos&#x2F;las-vegas-money-wheel.webp" class="card-image"
+  srcset="https://federicocarrone.com/processed_images/las-vegas-money-wheel.4758f5222db1bdc8.webp 480w, https://federicocarrone.com/processed_images/las-vegas-money-wheel.ff94c23b39709952.webp 800w, https://federicocarrone.com/processed_images/las-vegas-money-wheel.0884b611e08ef6ef.webp 1200w"
+  sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 30vw"
+  width="1800" height="2280"
+  alt="A large illuminated casino money wheel lined with dollar bills under a neon Wheel of Fortune sign, above a betting table with dollar notes under glass" style="object-position:center" loading="lazy" decoding="async" />
+          <span class="card-title">The Kelly Criterion: How Much to Bet When You Have an Edge</span>
+          <span class="card-dek">The Kelly criterion says how much of your wealth to put on a bet you expect to win: the fraction that maximizes the growth rate you live through over time. Why overbetting is worse than underbetting, and what it means for investors.</span>
+        </a>
+      </li>
+      <li>
+        <a class="card" href="https://federicocarrone.com/series/leptokurtic/the-tail-hedge-debate-spitznagel-is-right/">
+          <img src="&#x2F;images&#x2F;photos&#x2F;galveston-seawall-1905.webp" class="card-image"
+  srcset="https://federicocarrone.com/processed_images/galveston-seawall-1905.5eaf33f7253fc449.webp 480w, https://federicocarrone.com/processed_images/galveston-seawall-1905.88ceaf6662894f25.webp 800w, https://federicocarrone.com/processed_images/galveston-seawall-1905.13be20892f0e8307.webp 1200w"
+  sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 30vw"
+  width="2400" height="1921"
+  alt="A black-and-white photograph of a new curved concrete seawall running away from the camera, its seaward face sloping and banked with broken rock, a surveyor’s tripod on top and railway tracks behind it" style="object-position:center" loading="lazy" decoding="async" />
+          <span class="card-title">The Tail Hedge Debate: Spitznagel Is Right, AQR Is Answering the Wrong Question</span>
+          <span class="card-dek">We tested Spitznagel&#x27;s tail hedging strategy and AQR&#x27;s critique with 17 years of real SPY options data. In the allocation-reducing framing AQR uses, selling SPY to fund puts, deep OTM puts lose at every budget. In the externally funded overlay Spitznagel actually proposes (100% SPY + put budget on top), the strategy shows a positive raw gap versus plain SPY only when the OTM band is set by strike (not delta), held for longer than the article first published, and tested across rolling windows that include a crash. The edge is regime-conditional: it pays in 6 of 13 rolling 5-year windows (every window that contains a ≥25% SPY drawdown) and drags by 2-3pp&#x2F;yr in windows that don&#x27;t.</span>
+        </a>
+      </li>
+      
+    </ul>
+  </nav>
+  
+
+  </article>
+
+</main>
+
+<footer class="full-width content-grid">
+  <div class="footer">
+    <div class="footer-brand">
+      <a class="site-brand" href="/">Federico Carrone</a>
+      <p>Buenos Aires. Writing on what compounds over time.</p>
+    </div>
+    <div>
+      <h2>Contact me</h2>
+
+      <ul>
+        <li><a href="mailto:mail@fcarrone.com" title="Email">mail@fcarrone.com</a></li>
+        <li><a href="https://x.com/federicocarrone" title="Say hi on X" rel="me">X</a></li>
+        <li><a href="https://github.com/unbalancedparentheses" title="Say hi on GitHub">GitHub</a></li>
+        <li><a href="https://www.linkedin.com/in/federicocarrone/" title="Connect on LinkedIn" rel="me">LinkedIn</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>Companies</h2>
+
+      <ul>
+        <li><a href="https://ergodicgroup.com">ergodicgroup.com</a></li>
+        <li><a href="https://lambdaclass.com/">lambdaclass.com</a></li>
+      </ul>
+    </div>
+
+    <div>
+      <h2>Browse</h2>
+
+      <ul>
+        <li><a href="/keywords/">Topics</a></li>
+        <li><a href="https://federicocarrone.com/rss.xml">RSS</a></li>
+        <li><a href="https://federicocarrone.com/atom.xml">Atom</a></li>
+      </ul>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

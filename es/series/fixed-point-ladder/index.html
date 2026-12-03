@@ -1,0 +1,658 @@
+<!doctype html>
+<html lang="es">
+<head><meta http-equiv="content-type" content="text/html; charset=utf-8" />
+
+  <meta
+  http-equiv="content-security-policy"
+  content="default-src 'self'; img-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self' https://cloud.umami.is; child-src 'self' https://www.youtube-nocookie.com; connect-src 'self' https://api-gateway.umami.dev; form-action 'self' https://buttondown.com"
+  >
+
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="color-scheme" content="dark light" />
+  <meta name="theme-color" content="#0a0a0b" />
+
+  <title>Cuando las reglas se repiten: la escalera del punto fijo</title>
+
+  <link rel="preload" href="/fonts/gloock-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/fonts/pagella-regular-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="https://federicocarrone.com/style/min/main.css?h=0b1fb4744e9375336f1a" />
+  
+  <link rel="stylesheet" href="https://federicocarrone.com/giallo.css" />
+
+  <link rel="icon" type="image/svg+xml" href="https://federicocarrone.com/favicon.svg" />
+  <link rel="icon" type="image/png" sizes="48x48" href="https://federicocarrone.com/favicon-48.png" />
+  <link rel="icon" type="image/x-icon" href="https://federicocarrone.com/favicon.ico" />
+  <link rel="apple-touch-icon" sizes="180x180" href="https://federicocarrone.com/apple-touch-icon.png" />
+  <link rel="alternate" type="application/rss+xml" title="RSS (español)" href="https://federicocarrone.com/es/rss.xml" />
+  <link rel="alternate" type="application/atom+xml" title="Atom (español)" href="https://federicocarrone.com/es/atom.xml" />
+  <link rel="alternate" type="text/plain" title="LLM Context" href="https://federicocarrone.com/llms.txt" />
+  <link rel="alternate" type="text/plain" title="LLM Full Context" href="https://federicocarrone.com/llms-full.txt" />
+
+  <link rel="preconnect" href="https://cloud.umami.is" crossorigin />
+  <link rel="dns-prefetch" href="https://cloud.umami.is" />
+  <link rel="preconnect" href="https://api-gateway.umami.dev" crossorigin />
+  <link rel="dns-prefetch" href="https://api-gateway.umami.dev" />
+
+  <meta name="author" content="Federico Carrone" />
+  <meta name="robots" content="index, follow" />
+  <meta name="description" content="Siete partes sobre reglas que se repiten: puntos fijos, atractores, caos, fractales, leyes de potencia, ergodicidad, autorreferencia, la vida y los mercados." />
+  <meta property="og:title" content="Cuando las reglas se repiten: la escalera del punto fijo" />
+  <meta property="og:description" content="Siete partes sobre reglas que se repiten: puntos fijos, atractores, caos, fractales, leyes de potencia, ergodicidad, autorreferencia, la vida y los mercados." />
+  <meta property="og:site_name" content="Federico Carrone" />
+  <meta property="og:locale" content="es_AR" />
+  <meta property="article:author" content="https://federicocarrone.com/es/about/" /><meta property="og:type" content="website" />
+  <meta property="og:url" content="https://federicocarrone.com/es/series/fixed-point-ladder/" />
+  <meta property="og:image" content="https://federicocarrone.com/processed_images/romanesco-broccoli.cb254b6ffdf91e0d.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Una cabeza de brócoli romanesco verde lima hecha de conos en espiral, cada uno formado por conos en espiral más chicos" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Cuando las reglas se repiten: la escalera del punto fijo" />
+  <meta name="twitter:description" content="Siete partes sobre reglas que se repiten: puntos fijos, atractores, caos, fractales, leyes de potencia, ergodicidad, autorreferencia, la vida y los mercados." />
+  <meta name="twitter:image" content="https://federicocarrone.com/processed_images/romanesco-broccoli.cb254b6ffdf91e0d.jpg" />
+  <meta name="twitter:site" content="@federicocarrone" />
+  <meta name="twitter:creator" content="@federicocarrone" />
+  <link rel="alternate" hreflang="es" href="https://federicocarrone.com/es/series/fixed-point-ladder/" />
+  <link rel="alternate" hreflang="en" href="https://federicocarrone.com/series/fixed-point-ladder/" />
+  <link rel="alternate" hreflang="x-default" href="https://federicocarrone.com/series/fixed-point-ladder/" />
+  <link rel="canonical" href="https://federicocarrone.com/es/series/fixed-point-ladder/" />
+
+  <script defer src="https://cloud.umami.is/script.js" data-website-id="062ee306-b2e8-479b-80fd-1afeefa0bb29"></script>
+  <script defer src="https://federicocarrone.com/js/code-copy.js?h=92f422011ed543a4a331"></script>
+  <script defer src="https://federicocarrone.com/js/reading-progress.js?h=8ec4e2a70c0de7366ab0"></script>
+  <script defer src="https://federicocarrone.com/js/ui.js?h=b32485c832f619c91c18"></script>
+  <link rel="stylesheet" href="https://federicocarrone.com/vendor/katex/katex.min.css" />
+  <script defer src="https://federicocarrone.com/vendor/katex/katex.min.js"></script>
+  <script defer src="https://federicocarrone.com/vendor/katex/auto-render.min.js"></script>
+  <script defer src="https://federicocarrone.com/js/katex-init.js?h=44c2f3024d1731718ea5"></script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "@id": "https://federicocarrone.com/#website",
+    "url": "https://federicocarrone.com/es/",
+    "name": "Federico Carrone",
+    "alternateName": "federicocarrone.com",
+    "publisher": {
+      "@type": "Person",
+      "@id": "https://federicocarrone.com/about/#person",
+      "name": "Federico Carrone",
+      "url": "https://federicocarrone.com/about/"
+    },
+    "inLanguage": "es",
+    "potentialAction": {
+      "@type": "SearchAction",
+      "target": {
+        "@type": "EntryPoint",
+        "urlTemplate": "https://federicocarrone.com/es/search/?q={search_term_string}"
+      },
+      "query-input": "required name=search_term_string"
+    }
+  }
+  </script>
+
+  
+  
+</head>
+<body class="content-grid has-hero">
+
+<a class="skip-link" href="#main">Ir al contenido</a>
+<div id="reading-progress" class="full-width" aria-hidden="true"></div><header class="site-header full-width">
+  <a class="site-brand" href="&#x2F;es/">Federico Carrone</a>
+  <nav id="menu" aria-label="Navegación principal">
+    <button id="menu-toggle" class="menu-toggle" aria-label="Abrir menú" aria-expanded="false">&#9776;</button>
+    <ul>
+      <li><a href="&#x2F;es/about/">Sobre mí</a></li>
+      <li><a href="&#x2F;es/articles/">Artículos</a></li>
+      <li><a href="&#x2F;es/series/" aria-current="page">Series</a></li>
+      <li><a href="&#x2F;es/talks/">Charlas</a></li>
+      <li><a href="&#x2F;es/library/">Biblioteca</a></li>
+      <li><a href="&#x2F;es/explore/">Explorar</a></li>
+      <li><a href="&#x2F;es/licenciatura-sistemas-complejos/">Licenciatura</a></li>
+      <li><a href="&#x2F;es/search/">Buscar</a></li>
+      <li class="lang-switch" aria-label="Idioma">
+        <a href="https://federicocarrone.com/series/fixed-point-ladder/" hreflang="en" lang="en" title="Read in English">EN</a><span class="lang-current" aria-current="true" title="Español">ES</span>
+      </li>
+    </ul>
+  </nav>
+</header>
+
+<main id="main" class="full-width content-grid" vocab="https://schema.org">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "CreativeWorkSeries",
+    "@id": "https://federicocarrone.com/es/series/fixed-point-ladder/#series",
+    "url": "https://federicocarrone.com/es/series/fixed-point-ladder/",
+    "name": "Cuando las reglas se repiten: la escalera del punto fijo",
+    "description": "Una serie en siete partes sobre reglas repetidas, puntos fijos, atractores, caos, fractales, leyes de potencia, no ergodicidad, teoría de números, autorreferencia, la vida y los mercados.",
+    "inLanguage": "es",
+    "isPartOf": {
+      "@id": "https://federicocarrone.com/#website"
+    },
+    "author": {
+      "@id": "https://federicocarrone.com/about/#person"
+    },
+    "creator": {
+      "@id": "https://federicocarrone.com/about/#person"
+    },
+    "publisher": {
+      "@id": "https://federicocarrone.com/about/#person"
+    },
+    "hasPart": [
+      {
+        "@type": "BlogPosting",
+        "url": "https://federicocarrone.com/es/series/fixed-point-ladder/markets-as-reflexive-fixed-points/",
+        "headline": "Los mercados como puntos fijos reflexivos",
+        "datePublished": "2025-06-14",
+        "description": "Los mercados son más que agregadores ruidosos de información: las creencias sobre los precios ayudan a determinar los precios, y eso convierte a la reflexividad en un problema de punto fijo con colas pesadas, no ergodicidad e histéresis."
+      },
+      {
+        "@type": "BlogPosting",
+        "url": "https://federicocarrone.com/es/series/fixed-point-ladder/life-as-a-double-fixed-point/",
+        "headline": "La vida como doble punto fijo",
+        "datePublished": "2025-06-13",
+        "description": "Los sistemas vivos no son puntos fijos en el sentido ingenuo sino atractores robustos y máquinas que se autorreproducen, cuya descripción codificada participa en su propia continuación."
+      },
+      {
+        "@type": "BlogPosting",
+        "url": "https://federicocarrone.com/es/series/fixed-point-ladder/logic-self-reference-and-category-theory/",
+        "headline": "Lógica, autorreferencia y teoría de categorías",
+        "datePublished": "2025-06-12",
+        "description": "Una vez que la aritmética puede codificar sintaxis, un sistema puede actuar sobre descripciones de sí mismo. Ese segundo motor produce oraciones de Gödel, quines, el combinador Y, tipos recursivos y el teorema del punto fijo de Lawvere."
+      },
+      {
+        "@type": "BlogPosting",
+        "url": "https://federicocarrone.com/es/series/fixed-point-ladder/number-theory-and-recurrence/",
+        "headline": "Teoría de números y la aritmética de la recurrencia",
+        "datePublished": "2025-06-11",
+        "description": "Apenas una regla se repite en el tiempo, aparecen los enteros. La recurrencia, la resonancia, las fracciones continuas y la teoría KAM muestran cómo la aritmética decide qué movimientos son estables y cuáles se desarman."
+      },
+      {
+        "@type": "BlogPosting",
+        "url": "https://federicocarrone.com/es/series/fixed-point-ladder/power-laws-extremistan-and-non-ergodicity/",
+        "headline": "Leyes de potencia, Extremistán y no ergodicidad",
+        "datePublished": "2025-06-10",
+        "description": "La invariancia de escala se vuelve ley de potencia; las leyes de potencia mueven la importancia hacia los extremos; los extremos vuelven inestables los promedios a lo largo del tiempo."
+      },
+      {
+        "@type": "BlogPosting",
+        "url": "https://federicocarrone.com/es/series/fixed-point-ladder/chaos-fractals-and-renormalization/",
+        "headline": "Caos, fractales y renormalización",
+        "datePublished": "2025-06-09",
+        "description": "Cómo la duplicación de período genera caos, por qué aparece la universalidad de Feigenbaum y cómo los fractales se vuelven puntos fijos de mapas de contracción sobre conjuntos."
+      },
+      {
+        "@type": "BlogPosting",
+        "url": "https://federicocarrone.com/es/series/fixed-point-ladder/fixed-points-and-attractors/",
+        "headline": "Puntos fijos y atractores",
+        "datePublished": "2025-06-08",
+        "description": "La base de la escalera: reglas repetidas, sistemas dinámicos, puntos fijos, atractores, cuencas, bifurcaciones, la iteración de Newton y el mapa logístico."
+      }
+    ]
+  }
+  </script><section typeof="CreativeWorkSeries" class="full-width content-grid">
+    <header class="page-hero full-width">
+    <img src="&#x2F;images&#x2F;photos&#x2F;romanesco-broccoli.webp"
+  srcset="https://federicocarrone.com/processed_images/romanesco-broccoli.abf9c1c575da9fc5.webp 640w, https://federicocarrone.com/processed_images/romanesco-broccoli.0ba88aa590dcd72b.webp 1024w, https://federicocarrone.com/processed_images/romanesco-broccoli.ac097ba586d0020f.webp 1600w, https://federicocarrone.com/processed_images/romanesco-broccoli.ec5696bd538e06fa.webp 2400w"
+  sizes="100vw"
+  width="2400" height="1920"
+  alt="Una cabeza de brócoli romanesco verde lima hecha de conos en espiral, cada uno formado por conos en espiral más chicos" fetchpriority="high" />
+    <div class="page-hero-body">
+      <a class="eyebrow" href="/es/series/">Series</a>
+      <h1 property="name">Cuando las reglas se repiten: la escalera del punto fijo</h1><p class="series-subtitle">Reglas repetidas, de la estabilidad al caos y la autorreferencia</p>
+      <p class="page-hero-dek">Una serie en siete partes sobre reglas repetidas, puntos fijos, atractores, caos, fractales, leyes de potencia, no ergodicidad, teoría de números, autorreferencia, la vida y los mercados.</p>
+    </div>
+  </header>
+  <p class="hero-caption full-width">
+    <span class="eyebrow">Sobre la imagen</span>
+    <span class="hero-caption-note">Cada florete es una copia más chica de la cabeza entera, y cada uno de sus floretes otra copia más chica. La planta es una sola regla de crecimiento aplicada a su propio resultado, que es la escalera que sube esta serie.</span>
+    <span>Una cabeza de brócoli romanesco. Foto: Ivar Leidus, CC BY-SA 4.0, vía Wikimedia Commons.</span>
+  </p>
+
+
+    <div class="reading paper series-reading full-width">
+      <div class="prose">
+    <div class="series-summary series-shape">
+      <span class="series-dots" aria-hidden="true"><span class="series-dot"></span><span class="series-dot"></span><span class="series-dot"></span><span class="series-dot"></span><span class="series-dot"></span><span class="series-dot"></span><span class="series-dot"></span></span>
+      <span>7 episodios</span>
+      <span>·</span>
+      <span>203 min en total</span>
+      <span>·</span>
+      <span class="label">Completa</span>
+    </div>
+    <p class="mt-notice">Traducción automática del original en inglés, todavía sin revisar. <a href="https://federicocarrone.com/series/fixed-point-ladder/" hreflang="en" lang="en">Leer el original</a>.</p>
+
+    <p>Empezá con una regla y aplicala otra vez. A veces la regla se asienta. A veces cicla. A veces pliega el espacio de estados hasta que aparece el caos. A veces el objeto invariante ya no es un punto sino un conjunto, una ley de probabilidad, un tipo, un programa, una demostración, un linaje o un régimen de mercado.</p>
+<p>Esta serie sigue esa forma a través de varios mundos matemáticos. No estoy tratando de probar que un mercado, una demostración, un fractal y un organismo sean en secreto la misma cosa. No lo son. El patrón útil es más chico y más raro: una y otra vez, te preguntás sobre qué espacio actúa una regla, qué hace la regla y qué sobrevive a que actúen sobre ello.</p>
+<p>Leé los ensayos en orden. La expresión “punto fijo” (fixed point) cambia de nivel a medida que avanza la serie. Al principio significa un número que una función deja sin cambios. Después pasa a ser un punto, un ciclo o una cuenca en un espacio de estados. Después un conjunto fractal, una distribución de probabilidad, una ley de escala, un toro, una oración, un programa, un tipo, un linaje y, al final, un régimen de mercado. Los objetos cambian. La pregunta vuelve siempre:</p>
+<blockquote>
+<p>¿qué transformación actúa acá, y qué objeto deja invariante?</p>
+</blockquote>
+<p>No necesitás cada detalle de los teoremas en una primera lectura. Seguí tres cosas: el <strong>espacio</strong>, la <strong>transformación</strong> y el <strong>objeto invariante</strong>. Con eso alcanza para seguir el ascenso. Las demostraciones y las fórmulas están ahí para cuando quieras la versión más difícil.</p>
+<p>En realidad hay dos tipos de repetición en la serie. El primero es la iteración común: aplicás una regla una y otra vez y mirás en qué se asienta. El segundo es la autorreferencia: un sistema se vuelve lo bastante rico como para representar algo sobre sí mismo, y después actúa sobre esa representación. Mantenerlos separados evita un montón de malas metáforas.</p>
+<p>Dos ejemplos mantienen honesta la metáfora. La aritmética de Peano es lo bastante expresiva como para hablar de sus propias oraciones, pero no fluctúa; la autorreferencia le da oraciones de Gödel, no colas pesadas. Una pila de arena te da avalanchas libres de escala, pero no representa nada. La iteración da puntos fijos de estado. La autorreferencia da puntos fijos de descripción. La biología y los mercados se vuelven interesantes porque las dos cosas están presentes a la vez: el sistema tiene dinámica, y algunas de sus descripciones internas se realimentan en esa dinámica.</p>
+<h2 id="the-whole-argument"><a class="zola-anchor" href="#the-whole-argument" aria-label="Anchor link for: the-whole-argument">#</a>El argumento completo</h2>
+<p>La serie es larga, así que acá está el recorrido antes de que empiecen los detalles. Cada ensayo elige un espacio, elige una transformación y pregunta qué deja invariante. La aritmética está en el medio porque pertenece a los dos lados: mide la recurrencia en la dinámica y le permite a la sintaxis codificarse a sí misma en la lógica.</p>
+<p><strong>Motor A, iteración.</strong></p>
+<blockquote>
+<p>repetición → invariancia → puntos fijos de estado → atractores → bifurcaciones → caos → conjuntos invariantes → medidas invariantes → invariancia de escala → leyes de potencia → dominio de los extremos → no ergodicidad → recurrencia → aritmética</p>
+</blockquote>
+<p><strong>Motor B, autorreferencia.</strong></p>
+<blockquote>
+<p>aritmética → codificación → autorreferencia → puntos fijos representacionales o imposibilidad → recursión e indecidibilidad</p>
+</blockquote>
+<p><strong>Aplicaciones.</strong></p>
+<blockquote>
+<p>la vida y los mercados, los sistemas donde interactúan los dos motores.</p>
+</blockquote>
+<p>La expresión “punto fijo” aparece dos veces a propósito. La primera vez significa un <strong>punto fijo de estado</strong>: un punto $x^\star$ que una regla dinámica deja sin cambios, $f(x^\star)=x^\star$. La segunda vez significa un <strong>punto fijo representacional</strong>: una oración, un programa, una demostración, un tipo o una construcción que se pliega sobre su propia descripción. La misma ecuación abstracta, $T(x)=x$, en otro nivel. La primera pertenece al Motor A, la iteración. La segunda pertenece al Motor B, la autorreferencia.</p>
+<blockquote>
+<p>La escalera empieza con puntos fijos de la dinámica y termina con puntos fijos de la autorreferencia. La misma forma abstracta, un nivel más arriba.</p>
+</blockquote>
+<p>Leído de izquierda a derecha, ese es el ascenso. Las reglas repetidas crean objetos invariantes. El más simple es un punto fijo; una vez que los estados cercanos caen en él, se vuelve un atractor (attractor). Variá un parámetro y los atractores nacen, se mueven, se dividen o desaparecen. Llevá eso lo bastante lejos y obtenés caos. El caos no elimina la invariancia; deja atrás invariantes más raros: conjuntos fractales en el espacio de estados y medidas invariantes en el espacio de probabilidad. Esas medidas llevan a la invariancia de escala y a las leyes de potencia. Las leyes de potencia mueven la importancia hacia los extremos. Los extremos a lo largo del tiempo rompen la comodidad de los promedios de conjunto (ensemble averages). Una sola trayectoria te obliga entonces a prestarle atención a la recurrencia, y la recurrencia trae la aritmética a la historia. La misma aritmética puede codificar sintaxis, y una vez que la sintaxis puede hablar de sí misma toda la serie sube un nivel: oraciones de Gödel, quines, tipos recursivos y programas indecidibles. La vida y los mercados son donde los dos tipos de repetición corren juntos.</p>
+<p>Una advertencia antes del ascenso. <strong>Estas flechas son el camino que toma esta serie, no un conjunto de leyes causales universales.</strong> Dichas con cuidado, las afirmaciones reales son más débiles, y más útiles:</p>
+<ul>
+<li>la iteración no lineal <em>puede</em> crear caos;</li>
+<li>la invariancia de escala <em>crea</em> formas de ley de potencia;</li>
+<li>las leyes de potencia <em>pueden</em> volver inestables los promedios a lo largo del tiempo;</li>
+<li>la recurrencia <em>trae</em> la aritmética;</li>
+<li>codificar la sintaxis <em>habilita</em> la autorreferencia;</li>
+<li>la autorreferencia <em>fuerza</em> un punto fijo, o prueba que uno es imposible.</li>
+</ul>
+<p>Así que leé la cadena como una ruta por el terreno, no como un teorema. Cada flecha se construye, y se matiza, en el ensayo que le corresponde.</p>
+<h2 id="short-glossary"><a class="zola-anchor" href="#short-glossary" aria-label="Anchor link for: short-glossary">#</a>Glosario breve</h2>
+<p><strong>Punto fijo.</strong> Un objeto que una transformación deja sin cambios: $T(x)=x$.</p>
+<p><strong>Atractor.</strong> Un estado, ciclo, conjunto o distribución al que se acercan con el tiempo las trayectorias cercanas.</p>
+<p><strong>Medida invariante.</strong> Una distribución de probabilidad que la dinámica deja sin cambios.</p>
+<p><strong>Bifurcación.</strong> Un cambio cualitativo en la estructura de atractores a medida que cambia un parámetro.</p>
+<p><strong>Renormalización.</strong> Una transformación que vuelve más grueso (coarse-grains) un sistema y lo reescala, y que a menudo revela puntos fijos en un espacio de funciones o de distribuciones.</p>
+<p><strong>Ley de potencia.</strong> Una relación invariante de escala como $P(X&gt;x)\sim x^{-\alpha}$.</p>
+<p><strong>Ergodicidad.</strong> La condición bajo la cual los promedios temporales y los promedios de conjunto coinciden.</p>
+<p><strong>Resonancia.</strong> Una relación casi entera entre frecuencias que puede amplificar perturbaciones.</p>
+<p><strong>Diagonalización.</strong> Un movimiento de autoaplicación: construir un objeto alimentando una regla con su propio código o índice.</p>
+<p><strong>Clausura representacional.</strong> El momento en que un sistema puede representar lo suficiente de sus propias expresiones, reglas o mapas como para que la autorreferencia se vuelva posible.</p>
+<h2 id="what-this-is-not-saying"><a class="zola-anchor" href="#what-this-is-not-saying" aria-label="Anchor link for: what-this-is-not-saying">#</a>Lo que esto no está diciendo</h2>
+<p>No todo punto fijo es estable. Algunos puntos fijos existen algebraicamente pero repelen a las trayectorias cercanas.</p>
+<p>No todo atractor es un punto. Ciclos, atractores extraños, medidas invariantes y regímenes pueden ser el objeto invariante.</p>
+<p>No todo fractal produce una ley de potencia, y no toda ley de potencia viene de un fractal.</p>
+<p>No toda ley de potencia prueba criticidad. El escalamiento puede venir de varios mecanismos.</p>
+<p>No toda autorreferencia es paradoja. Algunas autorreferencias producen recursión, quines y puntos fijos útiles.</p>
+<p>Los mercados no son literalmente categorías de Lawvere, y los organismos no son puntos matemáticos estáticos. La serie usa el lenguaje de los puntos fijos para identificar transformaciones e invariantes, no para borrar los mecanismos propios de cada dominio.</p>
+<p>Son siete ensayos:</p>
+<ol>
+<li><strong>Puntos fijos y atractores.</strong> Reglas repetidas, contracciones de Banach, familias de puntos fijos, iteración de Newton, atractores, cuencas, bifurcaciones, diagramas de telaraña (cobweb) y el mapa logístico.</li>
+<li><strong>Caos, fractales y renormalización.</strong> Duplicación de período, universalidad de Feigenbaum, atractores extraños, geometría fractal, sistemas de funciones iteradas y puntos fijos de renormalización.</li>
+<li><strong>Leyes de potencia, Extremistán y no ergodicidad.</strong> Invariancia de escala, colas pesadas (fat tails), promedios inestables, el TCL y los puntos fijos estables de Lévy, criticidad autoorganizada, Kelly y promedios temporales.</li>
+<li><strong>Teoría de números y la aritmética de la recurrencia.</strong> Recurrencia, resonancia, fracciones continuas, el mapa de Gauss, la teoría KAM, aproximación diofántica y toros invariantes. La aritmética como la bisagra entre los dos motores.</li>
+<li><strong>Lógica, autorreferencia y teoría de categorías.</strong> Numeración de Gödel, el lema diagonal, Turing, quines, el combinador Y, tipos recursivos, coálgebras y el teorema del punto fijo de Lawvere.</li>
+<li><strong>La vida como doble punto fijo.</strong> Homeostasis, desarrollo, evolución, ADN, autorreproducción, y por qué la biología está donde los atractores dinámicos se encuentran con la autodescripción.</li>
+<li><strong>Los mercados como puntos fijos reflexivos.</strong> Reflexividad, ecosistemas de estrategias, estadísticas de retornos libres de escala, no ergodicidad, histéresis y las crisis como cambios de régimen.</li>
+</ol>
+<p>Esta es la columna vertebral antes de los detalles:</p>
+<table><thead><tr><th>Ensayo</th><th>Espacio</th><th>Transformación</th><th>Objeto invariante</th><th>Modo de falla</th></tr></thead><tbody>
+<tr><td>Puntos fijos y atractores</td><td>Espacio de estados</td><td>Mapa repetido $x_{n+1}=f(x_n)$</td><td>Punto fijo, ciclo, cuenca, atractor</td><td>Inestabilidad, bifurcación, cuenca equivocada</td></tr>
+<tr><td>Caos y fractales</td><td>Espacio de estados o de mapas</td><td>Dinámica de estirar y plegar, renormalización</td><td>Atractor extraño, conjunto fractal, función de escala universal</td><td>Dependencia sensible, horizonte de predicción</td></tr>
+<tr><td>Leyes de potencia y no ergodicidad</td><td>Distribuciones y trayectorias de riqueza</td><td>Reescalamiento, multiplicación a lo largo del tiempo</td><td>Exponente de cola, tasa de crecimiento del promedio temporal</td><td>Extremos, ruina, desajuste entre conjunto y tiempo</td></tr>
+<tr><td>Teoría de números y autorreferencia</td><td>Frecuencias, sintaxis, programas, tipos</td><td>Recurrencia, codificación, diagonalización</td><td>Toro que sobrevive, oración autorreferencial, quine, tipo recursivo</td><td>Resonancia, indecidibilidad, paradoja</td></tr>
+<tr><td>La vida</td><td>Estado del organismo más genoma</td><td>Realimentación disipativa más autorreproducción</td><td>Doble punto fijo: atractor más autodescripción</td><td>Muerte, pérdida de canalización, inestabilidad desbocada</td></tr>
+<tr><td>Los mercados</td><td>Precios más ecosistema de estrategias</td><td>Creencias que se vuelven operaciones que se vuelven precios</td><td>Punto fijo reflexivo de modelos, flujos y precios</td><td>Crashes, histéresis, liquidación forzada, ruina</td></tr>
+</tbody></table>
+<p>La lección práctica es incómoda: los sistemas que actúan sobre sí mismos rara vez se comportan como promedios independientes. Se organizan alrededor de estructuras invariantes, y esas estructuras determinan qué se puede predecir, qué puede sobrevivir y qué se puede romper.</p>
+<p>Las veinte simulaciones construidas para esta serie están reunidas en <a href="/es/explore/">Explore</a>, cada una con la pregunta que responde y lo que supone: <a href="/es/explore/chaos-and-fixed-points/">caos y puntos fijos</a>, los <a href="/es/explore/feedback-and-cascades/">modelos de realimentación y cascadas</a> y <a href="/es/explore/tails-and-uncertainty/">colas e incertidumbre</a>.</p>
+
+
+    
+
+    
+
+    <h2>Episodios</h2>
+
+    <ol class="episode-list">
+    
+      <li class="episode-row" property="hasPart" typeof="Article">
+        <span class="episode-num" aria-hidden="true">1</span>
+        
+        <a href="https://federicocarrone.com/es/series/fixed-point-ladder/fixed-points-and-attractors/">
+          <img src="&#x2F;images&#x2F;photos&#x2F;kitt-peak-star-trails.webp" class="episode-thumb"
+  srcset="https://federicocarrone.com/processed_images/kitt-peak-star-trails.a19328afb7ae3967.webp 240w, https://federicocarrone.com/processed_images/kitt-peak-star-trails.9827e51bb52244f5.webp 480w"
+  sizes="(max-width: 600px) 96px, 208px"
+  width="2400" height="1603"
+  alt="Puntos fijos y atractores" loading="lazy" decoding="async" />
+        </a>
+        
+        <div class="episode-body">
+          <h3><a href="https://federicocarrone.com/es/series/fixed-point-ladder/fixed-points-and-attractors/" property="url"><span class="visually-hidden">Episodio 1: </span><span property="name">Puntos fijos y atractores</span></a></h3>
+          <p class="episode-meta"><time datetime="2025-06-08" property="datePublished">8 de junio de 2025</time> · 21 min de lectura</p>
+          
+          <div property="description">
+          <p>La base de la escalera: reglas repetidas, sistemas dinámicos, puntos fijos, atractores, cuencas, bifurcaciones, la iteración de Newton y el mapa logístico.</p>
+
+          </div>
+          
+        </div>
+      </li>
+    
+      <li class="episode-row" property="hasPart" typeof="Article">
+        <span class="episode-num" aria-hidden="true">2</span>
+        
+        <a href="https://federicocarrone.com/es/series/fixed-point-ladder/chaos-fractals-and-renormalization/">
+          <img src="&#x2F;images&#x2F;photos&#x2F;lena-delta-landsat-2000.webp" class="episode-thumb"
+  srcset="https://federicocarrone.com/processed_images/lena-delta-landsat-2000.a98538bd3ab7e439.webp 240w, https://federicocarrone.com/processed_images/lena-delta-landsat-2000.a6d32aa74a24159d.webp 480w"
+  sizes="(max-width: 600px) 96px, 208px"
+  width="2400" height="2400"
+  alt="Caos, fractales y renormalización" loading="lazy" decoding="async" />
+        </a>
+        
+        <div class="episode-body">
+          <h3><a href="https://federicocarrone.com/es/series/fixed-point-ladder/chaos-fractals-and-renormalization/" property="url"><span class="visually-hidden">Episodio 2: </span><span property="name">Caos, fractales y renormalización</span></a></h3>
+          <p class="episode-meta"><time datetime="2025-06-09" property="datePublished">9 de junio de 2025</time> · 27 min de lectura</p>
+          
+          <div property="description">
+          <p>Cómo la duplicación de período genera caos, por qué aparece la universalidad de Feigenbaum y cómo los fractales se vuelven puntos fijos de mapas de contracción sobre conjuntos.</p>
+
+          </div>
+          
+        </div>
+      </li>
+    
+      <li class="episode-row" property="hasPart" typeof="Article">
+        <span class="episode-num" aria-hidden="true">3</span>
+        
+        <a href="https://federicocarrone.com/es/series/fixed-point-ladder/power-laws-extremistan-and-non-ergodicity/">
+          <img src="&#x2F;images&#x2F;photos&#x2F;tunguska-kulik-1929.webp" class="episode-thumb"
+  srcset="https://federicocarrone.com/processed_images/tunguska-kulik-1929.aec41f7c9c35e41d.webp 240w, https://federicocarrone.com/processed_images/tunguska-kulik-1929.cceabd8701abdb54.webp 480w"
+  sizes="(max-width: 600px) 96px, 208px"
+  width="2400" height="1630"
+  alt="Leyes de potencia, Extremistán y no ergodicidad" loading="lazy" decoding="async" />
+        </a>
+        
+        <div class="episode-body">
+          <h3><a href="https://federicocarrone.com/es/series/fixed-point-ladder/power-laws-extremistan-and-non-ergodicity/" property="url"><span class="visually-hidden">Episodio 3: </span><span property="name">Leyes de potencia, Extremistán y no ergodicidad</span></a></h3>
+          <p class="episode-meta"><time datetime="2025-06-10" property="datePublished">10 de junio de 2025</time> · 24 min de lectura</p>
+          
+          <div property="description">
+          <p>La invariancia de escala se vuelve ley de potencia; las leyes de potencia mueven la importancia hacia los extremos; los extremos vuelven inestables los promedios a lo largo del tiempo.</p>
+
+          </div>
+          
+        </div>
+      </li>
+    
+      <li class="episode-row" property="hasPart" typeof="Article">
+        <span class="episode-num" aria-hidden="true">4</span>
+        
+        <a href="https://federicocarrone.com/es/series/fixed-point-ladder/number-theory-and-recurrence/">
+          <img src="&#x2F;images&#x2F;photos&#x2F;antikythera-mechanism.webp" class="episode-thumb"
+  srcset="https://federicocarrone.com/processed_images/antikythera-mechanism.56ca018820a57612.webp 240w, https://federicocarrone.com/processed_images/antikythera-mechanism.05e4022ebf97ed4d.webp 480w"
+  sizes="(max-width: 600px) 96px, 208px"
+  width="2400" height="1600"
+  alt="Teoría de números y la aritmética de la recurrencia" loading="lazy" decoding="async" />
+        </a>
+        
+        <div class="episode-body">
+          <h3><a href="https://federicocarrone.com/es/series/fixed-point-ladder/number-theory-and-recurrence/" property="url"><span class="visually-hidden">Episodio 4: </span><span property="name">Teoría de números y la aritmética de la recurrencia</span></a></h3>
+          <p class="episode-meta"><time datetime="2025-06-11" property="datePublished">11 de junio de 2025</time> · 30 min de lectura</p>
+          
+          <div property="description">
+          <p>Apenas una regla se repite en el tiempo, aparecen los enteros. La recurrencia, la resonancia, las fracciones continuas y la teoría KAM muestran cómo la aritmética decide qué movimientos son estables y cuáles se desarman.</p>
+
+          </div>
+          
+        </div>
+      </li>
+    
+      <li class="episode-row" property="hasPart" typeof="Article">
+        <span class="episode-num" aria-hidden="true">5</span>
+        
+        <a href="https://federicocarrone.com/es/series/fixed-point-ladder/logic-self-reference-and-category-theory/">
+          <img src="&#x2F;images&#x2F;photos&#x2F;voyager-golden-record-cover.webp" class="episode-thumb"
+  srcset="https://federicocarrone.com/processed_images/voyager-golden-record-cover.0339d3197a87735a.webp 240w, https://federicocarrone.com/processed_images/voyager-golden-record-cover.9324778fc3f313e4.webp 480w"
+  sizes="(max-width: 600px) 96px, 208px"
+  width="2215" height="2215"
+  alt="Lógica, autorreferencia y teoría de categorías" loading="lazy" decoding="async" />
+        </a>
+        
+        <div class="episode-body">
+          <h3><a href="https://federicocarrone.com/es/series/fixed-point-ladder/logic-self-reference-and-category-theory/" property="url"><span class="visually-hidden">Episodio 5: </span><span property="name">Lógica, autorreferencia y teoría de categorías</span></a></h3>
+          <p class="episode-meta"><time datetime="2025-06-12" property="datePublished">12 de junio de 2025</time> · 34 min de lectura</p>
+          
+          <div property="description">
+          <p>Una vez que la aritmética puede codificar sintaxis, un sistema puede actuar sobre descripciones de sí mismo. Ese segundo motor produce oraciones de Gödel, quines, el combinador Y, tipos recursivos y el teorema del punto fijo de Lawvere.</p>
+
+          </div>
+          
+        </div>
+      </li>
+    
+      <li class="episode-row" property="hasPart" typeof="Article">
+        <span class="episode-num" aria-hidden="true">6</span>
+        
+        <a href="https://federicocarrone.com/es/series/fixed-point-ladder/life-as-a-double-fixed-point/">
+          <img src="&#x2F;images&#x2F;photos&#x2F;volvox-daughter-colonies.webp" class="episode-thumb"
+  srcset="https://federicocarrone.com/processed_images/volvox-daughter-colonies.000199f13c57b989.webp 240w, https://federicocarrone.com/processed_images/volvox-daughter-colonies.903e3d3f47215aad.webp 480w"
+  sizes="(max-width: 600px) 96px, 208px"
+  width="2400" height="1537"
+  alt="La vida como doble punto fijo" loading="lazy" decoding="async" />
+        </a>
+        
+        <div class="episode-body">
+          <h3><a href="https://federicocarrone.com/es/series/fixed-point-ladder/life-as-a-double-fixed-point/" property="url"><span class="visually-hidden">Episodio 6: </span><span property="name">La vida como doble punto fijo</span></a></h3>
+          <p class="episode-meta"><time datetime="2025-06-13" property="datePublished">13 de junio de 2025</time> · 27 min de lectura</p>
+          
+          <div property="description">
+          <p>Los sistemas vivos no son puntos fijos en el sentido ingenuo sino atractores robustos y máquinas que se autorreproducen, cuya descripción codificada participa en su propia continuación.</p>
+
+          </div>
+          
+        </div>
+      </li>
+    
+      <li class="episode-row" property="hasPart" typeof="Article">
+        <span class="episode-num" aria-hidden="true">7</span>
+        
+        <a href="https://federicocarrone.com/es/series/fixed-point-ladder/markets-as-reflexive-fixed-points/">
+          <img src="&#x2F;images&#x2F;photos&#x2F;american-union-bank-run-1931.webp" class="episode-thumb"
+  srcset="https://federicocarrone.com/processed_images/american-union-bank-run-1931.12fee221a2840165.webp 240w, https://federicocarrone.com/processed_images/american-union-bank-run-1931.ae312424faa8f867.webp 480w"
+  sizes="(max-width: 600px) 96px, 208px"
+  width="2400" height="1873"
+  alt="Los mercados como puntos fijos reflexivos" loading="lazy" decoding="async" />
+        </a>
+        
+        <div class="episode-body">
+          <h3><a href="https://federicocarrone.com/es/series/fixed-point-ladder/markets-as-reflexive-fixed-points/" property="url"><span class="visually-hidden">Episodio 7: </span><span property="name">Los mercados como puntos fijos reflexivos</span></a></h3>
+          <p class="episode-meta"><time datetime="2025-06-14" property="datePublished">14 de junio de 2025</time> · 40 min de lectura</p>
+          
+          <div property="description">
+          <p>Los mercados son más que agregadores ruidosos de información: las creencias sobre los precios ayudan a determinar los precios, y eso convierte a la reflexividad en un problema de punto fijo con colas pesadas, no ergodicidad e histéresis.</p>
+
+          </div>
+          
+        </div>
+      </li>
+    
+    </ol>
+
+    
+
+      </div>
+    </div>
+
+    
+    
+    
+    <nav aria-label="Otras series" class="other-series">
+      <div class="section-head"><h2>Otras series</h2><a href="&#x2F;es/series/">Todas las series</a></div>
+      <ul class="tile-grid">
+        
+          
+          
+          <li property="itemListElement" typeof="CreativeWorkSeries">
+    <a class="tile" href="https://federicocarrone.com/es/series/one-path/" property="url">
+      <img src="&#x2F;images&#x2F;photos&#x2F;perseverance-tracks-2022.webp"
+  srcset="https://federicocarrone.com/processed_images/perseverance-tracks-2022.f786dd2542d5fe16.webp 480w, https://federicocarrone.com/processed_images/perseverance-tracks-2022.2ddd1c82eb118a5e.webp 800w, https://federicocarrone.com/processed_images/perseverance-tracks-2022.ac6246ba66ffab45.webp 1200w"
+  sizes="(max-width: 700px) 100vw, 25vw"
+  width="2400" height="900"
+  alt="" style="object-position:center 55%" loading="lazy" decoding="async" />
+      <span class="tile-title" property="name">Una sola trayectoria</span>
+      <span class="tile-subtitle">Ergodicidad, crecimiento compuesto y supervivencia</span>
+      <span class="tile-meta">4 episodios · en curso</span>
+    </a>
+  </li>
+
+          
+        
+          
+          
+          <li property="itemListElement" typeof="CreativeWorkSeries">
+    <a class="tile" href="https://federicocarrone.com/es/series/concrete/" property="url">
+      <img src="&#x2F;images&#x2F;photos&#x2F;pantheon-oculus.webp"
+  srcset="https://federicocarrone.com/processed_images/pantheon-oculus.518db4567f58bf51.webp 480w, https://federicocarrone.com/processed_images/pantheon-oculus.92ada76714f70ec0.webp 800w, https://federicocarrone.com/processed_images/pantheon-oculus.76dfa39fa6f8fbcd.webp 1200w"
+  sizes="(max-width: 700px) 100vw, 25vw"
+  width="2400" height="1351"
+  alt="" style="object-position:center 40%" loading="lazy" decoding="async" />
+      <span class="tile-title" property="name">Concrete</span>
+      <span class="tile-subtitle">Programación de sistemas con garantías explícitas</span>
+      <span class="tile-meta">8 episodios · en curso</span>
+    </a>
+  </li>
+
+          
+        
+          
+          
+          <li property="itemListElement" typeof="CreativeWorkSeries">
+    <a class="tile" href="https://federicocarrone.com/es/series/theorem-proving/" property="url">
+      <img src="&#x2F;images&#x2F;photos&#x2F;bombe-rebuild-bletchley.webp"
+  srcset="https://federicocarrone.com/processed_images/bombe-rebuild-bletchley.709d7590bb83820d.webp 480w, https://federicocarrone.com/processed_images/bombe-rebuild-bletchley.f91eff46a32b640b.webp 800w, https://federicocarrone.com/processed_images/bombe-rebuild-bletchley.59849c485b975864.webp 1200w"
+  sizes="(max-width: 700px) 100vw, 25vw"
+  width="2560" height="1920"
+  alt="" style="object-position:center" loading="lazy" decoding="async" />
+      <span class="tile-title" property="name">Demostración de teoremas</span>
+      <span class="tile-subtitle">De tipos y programas a pruebas verificadas por máquinas</span>
+      <span class="tile-meta">4 episodios · completa</span>
+    </a>
+  </li>
+
+          
+        
+          
+          
+          <li property="itemListElement" typeof="CreativeWorkSeries">
+    <a class="tile" href="https://federicocarrone.com/es/series/ethereum/" property="url">
+      <img src="&#x2F;images&#x2F;photos&#x2F;apollo-11-launch.webp"
+  srcset="https://federicocarrone.com/processed_images/apollo-11-launch.ca880d3007dd83e8.webp 480w, https://federicocarrone.com/processed_images/apollo-11-launch.77f7e012e0ae5a46.webp 800w, https://federicocarrone.com/processed_images/apollo-11-launch.92d6a6a8609a7ac3.webp 1200w"
+  sizes="(max-width: 700px) 100vw, 25vw"
+  width="2400" height="3000"
+  alt="" style="object-position:center" loading="lazy" decoding="async" />
+      <span class="tile-title" property="name">Ethereum</span>
+      <span class="tile-subtitle">Instituciones y propiedad en internet</span>
+      <span class="tile-meta">2 episodios · en curso</span>
+    </a>
+  </li>
+
+          
+        
+          
+          
+          <li property="itemListElement" typeof="CreativeWorkSeries">
+    <a class="tile" href="https://federicocarrone.com/es/series/leptokurtic/" property="url">
+      <img src="&#x2F;images&#x2F;photos&#x2F;galton-board-matemateca.webp"
+  srcset="https://federicocarrone.com/processed_images/galton-board-matemateca.30a3cc85916570c4.webp 480w, https://federicocarrone.com/processed_images/galton-board-matemateca.2b5f20453ed24f44.webp 800w, https://federicocarrone.com/processed_images/galton-board-matemateca.96f102121bd45c52.webp 1200w"
+  sizes="(max-width: 700px) 100vw, 25vw"
+  width="2400" height="1996"
+  alt="" style="object-position:center" loading="lazy" decoding="async" />
+      <span class="tile-title" property="name">Leptocúrtico</span>
+      <span class="tile-subtitle">Colas pesadas, convexidad y riesgo financiero</span>
+      <span class="tile-meta">4 episodios · en curso</span>
+    </a>
+  </li>
+
+          
+        
+          
+          
+          <li property="itemListElement" typeof="CreativeWorkSeries">
+    <a class="tile" href="https://federicocarrone.com/es/series/les-circuits-longs/" property="url">
+      <img src="&#x2F;images&#x2F;photos&#x2F;cologne-cathedral-crane-1858.webp"
+  srcset="https://federicocarrone.com/processed_images/cologne-cathedral-crane-1858.a74646f6eb86b6c7.webp 480w, https://federicocarrone.com/processed_images/cologne-cathedral-crane-1858.1baf0ec9a93f1414.webp 800w, https://federicocarrone.com/processed_images/cologne-cathedral-crane-1858.2040da9101c205a4.webp 1200w"
+  sizes="(max-width: 700px) 100vw, 25vw"
+  width="2400" height="1362"
+  alt="" style="object-position:center" loading="lazy" decoding="async" />
+      <span class="tile-title" property="name">Les Circuits Longs</span>
+      <span class="tile-subtitle">Cultura, instituciones y tiempo</span>
+      <span class="tile-meta">5 episodios · en curso</span>
+    </a>
+  </li>
+
+          
+        
+          
+          
+          <li property="itemListElement" typeof="CreativeWorkSeries">
+    <a class="tile" href="https://federicocarrone.com/es/series/edge-of-chaos/" property="url">
+      <img src="&#x2F;images&#x2F;photos&#x2F;kilauea-lava-fountain-1983.webp"
+  srcset="https://federicocarrone.com/processed_images/kilauea-lava-fountain-1983.374749c3d2434496.webp 480w, https://federicocarrone.com/processed_images/kilauea-lava-fountain-1983.511a0deb863cd56e.webp 800w, https://federicocarrone.com/processed_images/kilauea-lava-fountain-1983.60ad5bc2ae87fb0c.webp 1200w"
+  sizes="(max-width: 700px) 100vw, 25vw"
+  width="2400" height="1600"
+  alt="" style="object-position:center" loading="lazy" decoding="async" />
+      <span class="tile-title" property="name">Al borde del caos</span>
+      <span class="tile-subtitle">Retroalimentación, crisis de mercado y límites de la predicción</span>
+      <span class="tile-meta">8 episodios · en curso</span>
+    </a>
+  </li>
+
+          
+        
+          
+          
+        
+      </ul>
+    </nav>
+    
+  </section>
+
+</main>
+
+<footer class="full-width content-grid">
+  <div class="footer">
+    <div class="footer-brand">
+      <a class="site-brand" href="&#x2F;es/">Federico Carrone</a>
+      <p>Buenos Aires. Escribo sobre lo que se compone con el tiempo.</p>
+      <p class="footer-llm">Escrito con un LLM, sobre todo Claude. Las ideas y los errores son míos. <a href="/es/about/#how-i-write">Cómo funciona</a>.</p>
+    </div>
+    <div>
+      <h2>Contacto</h2>
+
+      <ul>
+        <li><a href="mailto:mail@fcarrone.com" title="Email">mail@fcarrone.com</a></li>
+        <li><a href="https://x.com/federicocarrone" title="Saludame en X" rel="me">X</a></li>
+        <li><a href="https://github.com/unbalancedparentheses" title="Saludame en GitHub">GitHub</a></li>
+        <li><a href="https://www.linkedin.com/in/federicocarrone/" title="Conectemos en LinkedIn" rel="me">LinkedIn</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>Empresas</h2>
+
+      <ul>
+        <li><a href="https://ergodicgroup.com">ergodicgroup.com</a></li>
+        <li><a href="https://lambdaclass.com/">lambdaclass.com</a></li>
+      </ul>
+    </div>
+
+    <div>
+      <h2>Explorar</h2>
+
+      <ul>
+        <li><a href="&#x2F;es/keywords/">Temas</a></li>
+        <li><a href="https://federicocarrone.com/es/rss.xml">RSS</a></li>
+        <li><a href="https://federicocarrone.com/es/atom.xml">Atom</a></li>
+      </ul>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

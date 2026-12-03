@@ -1,0 +1,633 @@
+<!doctype html>
+<html lang="en">
+<head><meta http-equiv="content-type" content="text/html; charset=utf-8" />
+
+  <meta
+  http-equiv="content-security-policy"
+  content="default-src 'self'; img-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self' https://cloud.umami.is; child-src 'self' https://www.youtube-nocookie.com; connect-src 'self' https://api-gateway.umami.dev; form-action 'self' https://buttondown.com"
+  >
+
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="color-scheme" content="dark light" />
+  <meta name="theme-color" content="#0a0a0b" />
+
+  <title>Programming a Mini-Lean in Julia&#x27;s Type System</title>
+
+  <link rel="preload" href="/fonts/gloock-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/fonts/pagella-regular-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="https://federicocarrone.com/style/min/main.css?h=0b1fb4744e9375336f1a" />
+  
+  <link rel="stylesheet" href="https://federicocarrone.com/giallo.css" />
+
+  <link rel="icon" type="image/svg+xml" href="https://federicocarrone.com/favicon.svg" />
+  <link rel="icon" type="image/png" sizes="48x48" href="https://federicocarrone.com/favicon-48.png" />
+  <link rel="icon" type="image/x-icon" href="https://federicocarrone.com/favicon.ico" />
+  <link rel="apple-touch-icon" sizes="180x180" href="https://federicocarrone.com/apple-touch-icon.png" />
+  <link rel="alternate" type="application/rss+xml" title="RSS Feed" href="https://federicocarrone.com/rss.xml" />
+  <link rel="alternate" type="application/atom+xml" title="Atom Feed" href="https://federicocarrone.com/atom.xml" />
+  <link rel="alternate" type="text/plain" title="LLM Context" href="https://federicocarrone.com/llms.txt" />
+  <link rel="alternate" type="text/plain" title="LLM Full Context" href="https://federicocarrone.com/llms-full.txt" />
+  <link rel="alternate" type="text/markdown" title="Markdown" href="https://federicocarrone.com/series/theorem-proving/programming-a-mini-lean-in-julias-type-system/index.md" />
+
+  <link rel="preconnect" href="https://cloud.umami.is" crossorigin />
+  <link rel="dns-prefetch" href="https://cloud.umami.is" />
+  <link rel="preconnect" href="https://api-gateway.umami.dev" crossorigin />
+  <link rel="dns-prefetch" href="https://api-gateway.umami.dev" />
+
+  <meta name="author" content="Federico Carrone" />
+  <meta name="robots" content="index, follow" />
+  <meta name="description" content="Guillermo Angeris builds a working theorem prover in 61 lines of Julia, with a tiny trusted kernel and six axioms. The compiler does the rest." />
+  <meta property="og:title" content="Programming a Mini-Lean in Julia&amp;#x27;s Type System, from the series Theorem Proving" />
+  <meta property="og:description" content="Guillermo Angeris builds a working theorem prover in 61 lines of Julia, with a tiny trusted kernel and six axioms. The compiler does the rest." />
+  <meta property="og:site_name" content="Federico Carrone" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="article:published_time" content="2026-03-19T12:00:00Z" />
+  <meta property="article:author" content="https://federicocarrone.com/about/" />
+  <meta property="article:tag" content="theorem proving" />
+  <meta property="article:tag" content="julia" />
+  <meta property="article:tag" content="lean" />
+  <meta property="article:tag" content="curry-howard" />
+  <meta property="article:tag" content="type systems" />
+  <meta property="article:tag" content="formal verification" /><meta property="og:type" content="article" />
+  <meta property="og:url" content="https://federicocarrone.com/series/theorem-proving/programming-a-mini-lean-in-julias-type-system/" />
+  <meta property="og:image" content="https://federicocarrone.com/processed_images/pascaline-1642.b0afbfa97efc28a2.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="A brass box with a row of six spoked dials along its front and small result windows along the top edge" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Programming a Mini-Lean in Julia&amp;#x27;s Type System" />
+  <meta name="twitter:description" content="Guillermo Angeris builds a working theorem prover in 61 lines of Julia, with a tiny trusted kernel and six axioms. The compiler does the rest." />
+  <meta name="twitter:image" content="https://federicocarrone.com/processed_images/pascaline-1642.b0afbfa97efc28a2.jpg" />
+  <meta name="twitter:site" content="@federicocarrone" />
+  <meta name="twitter:creator" content="@federicocarrone" />
+  <link rel="alternate" hreflang="en" href="https://federicocarrone.com/series/theorem-proving/programming-a-mini-lean-in-julias-type-system/" />
+  <link rel="alternate" hreflang="x-default" href="https://federicocarrone.com/series/theorem-proving/programming-a-mini-lean-in-julias-type-system/" />
+  <link rel="alternate" hreflang="es" href="https://federicocarrone.com/es/series/theorem-proving/programming-a-mini-lean-in-julias-type-system/" />
+  <link rel="canonical" href="https://federicocarrone.com/series/theorem-proving/programming-a-mini-lean-in-julias-type-system/" />
+
+  <script defer src="https://cloud.umami.is/script.js" data-website-id="062ee306-b2e8-479b-80fd-1afeefa0bb29"></script>
+  <script defer src="https://federicocarrone.com/js/code-copy.js?h=92f422011ed543a4a331"></script>
+  <script defer src="https://federicocarrone.com/js/reading-progress.js?h=8ec4e2a70c0de7366ab0"></script>
+  <script defer src="https://federicocarrone.com/js/ui.js?h=b32485c832f619c91c18"></script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "@id": "https://federicocarrone.com/#website",
+    "url": "https://federicocarrone.com/",
+    "name": "Federico Carrone",
+    "alternateName": "federicocarrone.com",
+    "publisher": {
+      "@type": "Person",
+      "@id": "https://federicocarrone.com/about/#person",
+      "name": "Federico Carrone",
+      "url": "https://federicocarrone.com/about/"
+    },
+    "inLanguage": "en",
+    "potentialAction": {
+      "@type": "SearchAction",
+      "target": {
+        "@type": "EntryPoint",
+        "urlTemplate": "https://federicocarrone.com/search/?q={search_term_string}"
+      },
+      "query-input": "required name=search_term_string"
+    }
+  }
+  </script>
+
+  
+  
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": "Programming a Mini-Lean in Julia's Type System",
+    "author": [{
+      "@type": "Person",
+      "@id": "https://federicocarrone.com/about/#person",
+      "name": "Federico Carrone",
+      "url": "https://federicocarrone.com/about/",
+      "sameAs": [
+        "https://x.com/federicocarrone",
+        "https://github.com/unbalancedparentheses",
+        "https://www.linkedin.com/in/federicocarrone/",
+        "https://ergodicgroup.com/team/"
+      ]
+    }],
+    "publisher": {
+      "@type": "Person",
+      "@id": "https://federicocarrone.com/about/#person",
+      "name": "Federico Carrone",
+      "url": "https://federicocarrone.com"
+    },
+    "url": "https://federicocarrone.com/series/theorem-proving/programming-a-mini-lean-in-julias-type-system/",
+    "isPartOf": [
+      {
+        "@id": "https://federicocarrone.com/#website"
+      },
+      {
+        "@type": "CreativeWorkSeries",
+        "name": "Theorem Proving",
+        "url": "https://federicocarrone.com/series/theorem-proving/"
+      }
+    ],
+    "inLanguage": "en",
+    "datePublished": "2026-03-19",
+    "image": "https://federicocarrone.com/processed_images/pascaline-1642.b0afbfa97efc28a2.jpg",
+    "description": "Guillermo Angeris builds a working theorem prover in 61 lines of Julia. A tiny trusted kernel, six axioms, and the compiler does the rest. Here is the construction.",
+    "keywords": "theorem proving, julia, lean, curry-howard, type systems, formal verification",
+    "wordCount": 3517,
+    "timeRequired": "PT18M",
+    "mainEntityOfPage": {
+      "@type": "WebPage",
+      "@id": "https://federicocarrone.com/series/theorem-proving/programming-a-mini-lean-in-julias-type-system/"
+    }
+  }
+  </script>
+  
+</head>
+<body class="content-grid has-hero">
+
+<a class="skip-link" href="#main">Skip to content</a>
+<div id="reading-progress" class="full-width" aria-hidden="true"></div><header class="site-header full-width">
+  <a class="site-brand" href="/">Federico Carrone</a>
+  <nav id="menu" aria-label="Main navigation">
+    <button id="menu-toggle" class="menu-toggle" aria-label="Toggle menu" aria-expanded="false">&#9776;</button>
+    <ul>
+      <li><a href="/about/">About</a></li>
+      <li><a href="/articles/">Articles</a></li>
+      <li><a href="/series/" aria-current="page">Series</a></li>
+      <li><a href="/talks/">Talks</a></li>
+      <li><a href="/library/">Library</a></li>
+      <li><a href="/explore/">Explore</a></li>
+      <li><a href="/licenciatura-sistemas-complejos/">Complex Systems</a></li>
+      <li><a href="/search/">Search</a></li>
+      <li class="lang-switch" aria-label="Language">
+        <span class="lang-current" aria-current="true" title="English">EN</span><a href="https://federicocarrone.com/es/series/theorem-proving/programming-a-mini-lean-in-julias-type-system/" hreflang="es" lang="es" title="Leer en español">ES</a>
+      </li>
+    </ul>
+  </nav>
+</header>
+
+<main id="main" class="full-width content-grid" vocab="https://schema.org">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Home",
+        "item": "https://federicocarrone.com/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Series",
+        "item": "https://federicocarrone.com/series/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "Theorem Proving",
+        "item": "https://federicocarrone.com/series/theorem-proving/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 4,
+        "name": "Programming a Mini-Lean in Julia's Type System"
+      }
+    ]
+  }
+  </script>
+
+  <article class="series-episode" typeof="Article">
+    <span property="isPartOf" typeof="CreativeWorkSeries" hidden><span property="name">Theorem Proving</span><link property="url" href="https://federicocarrone.com/series/theorem-proving/" /></span>
+    <header class="page-hero full-width">
+    <img src="&#x2F;images&#x2F;photos&#x2F;pascaline-1642.webp"
+  srcset="https://federicocarrone.com/processed_images/pascaline-1642.031c5e5f51cfbac4.webp 640w, https://federicocarrone.com/processed_images/pascaline-1642.6d96ae1ac11f65c0.webp 1024w, https://federicocarrone.com/processed_images/pascaline-1642.867c46f4ec1dd3fc.webp 1600w"
+  sizes="100vw"
+  width="2042" height="1119"
+  alt="A brass box with a row of six spoked dials along its front and small result windows along the top edge" fetchpriority="high" />
+    <div class="page-hero-body">
+      <a class="eyebrow" href="/series/theorem-proving/">Series · Theorem Proving — From types and programs to machine-checked proofs</a>
+      <h1 property="name">Programming a Mini-Lean in Julia’s Type System</h1>
+      <p class="page-hero-dek">Guillermo Angeris builds a working theorem prover in 61 lines of Julia. A tiny trusted kernel, six axioms, and the compiler does the rest. Here is the construction.</p>
+      <div class="page-hero-meta">
+        <time datetime="2026-03-19T12:00:00" property="datePublished">March 19, 2026</time>
+        <span property="timeRequired" content="PT18M">18 min read</span>
+        <span property="keywords" content="theorem proving, julia, lean, curry-howard, type systems, formal verification"><a href="/keywords/theorem-proving/">theorem proving</a> · <a href="/keywords/julia/">Julia</a> · <a href="/keywords/lean/">Lean</a> · <a href="/keywords/curry-howard/">Curry–Howard</a> · <a href="/keywords/type-systems/">Type Systems</a> · <a href="/keywords/formal-verification/">formal verification</a></span>
+      </div>
+    </div>
+  </header>
+  <p class="hero-caption full-width">
+    <span class="eyebrow">On the image</span>
+    <span class="hero-caption-note">The Pascaline adds by turning a wheel one step at a time and carrying to the next wheel, arithmetic built from the successor. The mini-Lean does the same with types, getting 1 + 1 = 2 out of a few rules.</span>
+    <span>A Pascaline, the calculating machine Blaise Pascal built and signed in 1642, Musée des Arts et Métiers, Paris. Photo: David Monniaux, CC BY-SA 3.0, via Wikimedia Commons.</span>
+  </p>
+
+
+    <div class="reading paper">
+      <aside class="reading-rail">
+        
+  
+  <nav class="toc" aria-label="Table of contents">
+    <h2>Table of contents</h2>
+    <ul>
+      <li>
+        <a href="https://federicocarrone.com/series/theorem-proving/programming-a-mini-lean-in-julias-type-system/#the-architecture">The Architecture</a>
+      </li>
+      <li>
+        <a href="https://federicocarrone.com/series/theorem-proving/programming-a-mini-lean-in-julias-type-system/#building-the-kernel-peano-arithmetic-in-julia-s-type-system">Building the Kernel: Peano Arithmetic in Julia’s Type System</a>
+        <ul>
+            <li>
+              <a href="https://federicocarrone.com/series/theorem-proving/programming-a-mini-lean-in-julias-type-system/#natural-numbers-as-types">Natural Numbers as Types</a>
+            </li>
+            <li>
+              <a href="https://federicocarrone.com/series/theorem-proving/programming-a-mini-lean-in-julias-type-system/#equality-as-a-type">Equality as a Type</a>
+            </li>
+            <li>
+              <a href="https://federicocarrone.com/series/theorem-proving/programming-a-mini-lean-in-julias-type-system/#addition-at-the-type-level">Addition at the Type Level</a>
+            </li>
+            <li>
+              <a href="https://federicocarrone.com/series/theorem-proving/programming-a-mini-lean-in-julias-type-system/#the-six-axioms">The Six Axioms</a>
+            </li>
+        </ul>
+      </li>
+      <li>
+        <a href="https://federicocarrone.com/series/theorem-proving/programming-a-mini-lean-in-julias-type-system/#proving-1-1-2">Proving 1 + 1 = 2</a>
+      </li>
+      <li>
+        <a href="https://federicocarrone.com/series/theorem-proving/programming-a-mini-lean-in-julias-type-system/#universal-quantification-for-all-n-n-1-succ-n">Universal Quantification: For All n, n + 1 = Succ(n)</a>
+        <ul>
+            <li>
+              <a href="https://federicocarrone.com/series/theorem-proving/programming-a-mini-lean-in-julias-type-system/#a-small-julia-specific-bonus">A Small Julia-Specific Bonus</a>
+            </li>
+        </ul>
+      </li>
+      <li>
+        <a href="https://federicocarrone.com/series/theorem-proving/programming-a-mini-lean-in-julias-type-system/#proving-negation-zero-does-not-equal-one">Proving Negation: Zero Does Not Equal One</a>
+        <ul>
+            <li>
+              <a href="https://federicocarrone.com/series/theorem-proving/programming-a-mini-lean-in-julias-type-system/#false-as-an-uninhabitable-type">False as an Uninhabitable Type</a>
+            </li>
+            <li>
+              <a href="https://federicocarrone.com/series/theorem-proving/programming-a-mini-lean-in-julias-type-system/#the-last-peano-axiom">The Last Peano Axiom</a>
+            </li>
+            <li>
+              <a href="https://federicocarrone.com/series/theorem-proving/programming-a-mini-lean-in-julias-type-system/#proving-0-1">Proving 0 ≠ 1</a>
+            </li>
+        </ul>
+      </li>
+      <li>
+        <a href="https://federicocarrone.com/series/theorem-proving/programming-a-mini-lean-in-julias-type-system/#induction-recursion-as-proof">Induction: Recursion as Proof</a>
+      </li>
+      <li>
+        <a href="https://federicocarrone.com/series/theorem-proving/programming-a-mini-lean-in-julias-type-system/#where-julia-falls-short">Where Julia Falls Short</a>
+        <ul>
+            <li>
+              <a href="https://federicocarrone.com/series/theorem-proving/programming-a-mini-lean-in-julias-type-system/#no-private-constructors">No Private Constructors</a>
+            </li>
+            <li>
+              <a href="https://federicocarrone.com/series/theorem-proving/programming-a-mini-lean-in-julias-type-system/#no-tactics-only-manual-proofs">No Tactics, Only Manual Proofs</a>
+            </li>
+            <li>
+              <a href="https://federicocarrone.com/series/theorem-proving/programming-a-mini-lean-in-julias-type-system/#type-error-messages-are-unhelpful">Type Error Messages Are Unhelpful</a>
+            </li>
+        </ul>
+      </li>
+      <li>
+        <a href="https://federicocarrone.com/series/theorem-proving/programming-a-mini-lean-in-julias-type-system/#performance-the-generated-trick">Performance: The @generated Trick</a>
+      </li>
+      <li>
+        <a href="https://federicocarrone.com/series/theorem-proving/programming-a-mini-lean-in-julias-type-system/#what-production-provers-add">What Production Provers Add</a>
+        <ul>
+            <li>
+              <a href="https://federicocarrone.com/series/theorem-proving/programming-a-mini-lean-in-julias-type-system/#the-kernel-is-the-same">The Kernel Is the Same</a>
+            </li>
+            <li>
+              <a href="https://federicocarrone.com/series/theorem-proving/programming-a-mini-lean-in-julias-type-system/#what-lean-adds-on-top">What Lean Adds on Top</a>
+            </li>
+            <li>
+              <a href="https://federicocarrone.com/series/theorem-proving/programming-a-mini-lean-in-julias-type-system/#the-universe-tower">The Universe Tower</a>
+            </li>
+            <li>
+              <a href="https://federicocarrone.com/series/theorem-proving/programming-a-mini-lean-in-julias-type-system/#some-host-type-systems-can-do-this-too">Some Host Type Systems Can Do This Too</a>
+            </li>
+        </ul>
+      </li>
+      <li>
+        <a href="https://federicocarrone.com/series/theorem-proving/programming-a-mini-lean-in-julias-type-system/#conclusion">Conclusion</a>
+      </li>
+    </ul>
+  </nav>
+  
+
+      </aside>
+
+      <div class="prose">
+        
+
+        <p>This article is based on Guillermo Angeris’s talk <a rel="noopener external" target="_blank" href="https://youtu.be/Bp3kP6mJNqs">“Programming a (mini-)Lean in Julia’s type system”</a>.</p>
+<p>A theorem prover, stripped to its engine, is a small trusted kernel, a type checker, and a boundary between the two.</p>
+<p>Guillermo Angeris answers this by live-coding a toy theorem-proving kernel inside Julia that illustrates how Lean works architecturally. The result is a tiny kernel that makes the trust boundary visible: if you accept the kernel, then anything built on top of it has to pass through the type checker.</p>
+<p>This is the third article in the <a href="https://federicocarrone.com/series/theorem-proving/">Theorem Proving</a> series. The <a href="https://federicocarrone.com/series/theorem-proving/propositions-are-types-proofs-are-programs/">first article</a> covers the Curry-Howard correspondence. The <a href="https://federicocarrone.com/series/theorem-proving/building-a-tiny-theorem-prover-in-python/">second</a> implements a tiny prover explicitly in Python. This article embeds those same ideas inside a host language’s type system.</p>
+<span id="continue-reading"></span><h2 id="the-architecture"><a class="zola-anchor" href="#the-architecture" aria-label="Anchor link for: the-architecture">#</a>The Architecture</h2>
+<p>You could build a theorem prover by treating proofs as strings and implementing symbol-rewriting rules on top of them. That works, but it fights the host language. Curry-Howard gives a better route for programming languages: make propositions into types, proofs into values, and let the type checker enforce the rules.</p>
+<p>Every real theorem prover has the same basic structure:</p>
+<ol>
+<li>A <strong>small trusted kernel</strong> that defines the rules of the game</li>
+<li><strong>User proof code</strong> that builds on those rules</li>
+<li>A <strong>type checker</strong> that enforces the boundary</li>
+</ol>
+<p>The kernel is the only code you have to trust. Everything outside it, every proof, every theorem, can only combine results that the kernel produced. If the kernel is correct, then any proof that type-checks is correct, no matter how complex.</p>
+<p>This is sometimes called the <strong>de Bruijn criterion</strong>: make the kernel small enough that a human can read every line, convince themselves it’s correct, and then trust everything the system derives. Lean’s kernel is a few thousand lines of C++. The mini-Lean’s is 61 lines of Julia.</p>
+<h2 id="building-the-kernel-peano-arithmetic-in-julia-s-type-system"><a class="zola-anchor" href="#building-the-kernel-peano-arithmetic-in-julia-s-type-system" aria-label="Anchor link for: building-the-kernel-peano-arithmetic-in-julia-s-type-system">#</a>Building the Kernel: Peano Arithmetic in Julia’s Type System</h2>
+<p>Angeris encodes <strong>Peano arithmetic</strong> entirely within Julia’s type system. Peano arithmetic is a formal way of defining natural numbers (0, 1, 2, 3, …) from scratch using two simple rules.</p>
+<h3 id="natural-numbers-as-types"><a class="zola-anchor" href="#natural-numbers-as-types" aria-label="Anchor link for: natural-numbers-as-types">#</a>Natural Numbers as Types</h3>
+<p>Natural numbers are defined using just two rules:</p>
+<ol>
+<li><strong>Zero</strong> exists and is a natural number.</li>
+<li><strong>Successor</strong>: for any natural number <code>n</code>, there exists <code>S(n)</code>, which is also a natural number.</li>
+</ol>
+<p>This gives you: 0 = <code>Zero</code>, 1 = <code>Succ{Zero}</code>, 2 = <code>Succ{Succ{Zero}}</code>, 3 = <code>Succ{Succ{Succ{Zero}}}</code>, and so on. Every natural number is either zero or the successor of some other natural number. There is no third option.</p>
+<p>In Julia, this becomes an abstract type <code>Nat</code> with two subtypes: <code>Zero &lt;: Nat</code> (a type with no data, just representing the concept of zero) and <code>Succ{N} &lt;: Nat</code> where <code>N</code> must itself be a <code>Nat</code>. So <code>Succ{Zero}</code> is 1, <code>Succ{Succ{Zero}}</code> is 2, and so on.</p>
+<p>These exist purely at the type level. Julia never creates runtime values for them. The type checker does all the work during compilation.</p>
+<h3 id="equality-as-a-type"><a class="zola-anchor" href="#equality-as-a-type" aria-label="Anchor link for: equality-as-a-type">#</a>Equality as a Type</h3>
+<p>Equality between two type-level numbers is a type called <code>Eq{A, B}</code>. The two type parameters are the two sides of the equation. So the proposition “1 + 1 = 2” is the type <code>Eq{Add{Succ{Zero}, Succ{Zero}}, Succ{Succ{Zero}}}</code>. That looks noisy, but all it says is “the sum of 1 and 1 equals 2.”</p>
+<p>Here’s the crucial trick: the constructor for <code>Eq</code> is <em>not</em> exported to users. You can write down the type <code>Eq{A, B}</code> (you can <em>state</em> a proposition), but you can’t create a value of that type directly (you can’t <em>fabricate</em> a proof). The only way to get an <code>Eq</code> value is through the axiom functions that the kernel provides.</p>
+<h3 id="addition-at-the-type-level"><a class="zola-anchor" href="#addition-at-the-type-level" aria-label="Anchor link for: addition-at-the-type-level">#</a>Addition at the Type Level</h3>
+<p>Addition is defined recursively, the same way you’d teach a child to add by counting up:</p>
+<ul>
+<li><code>Add{Zero, N}</code> reduces to <code>N</code>. Adding zero to anything gives you that thing back. (0 + 5 = 5.)</li>
+<li><code>Add{Succ{M}, N}</code> reduces to <code>Succ{Add{M, N}}</code>. To add a nonzero number, peel off one, add what’s left, then put the one back on top. (3 + 5 = 1 + (2 + 5) = 1 + (1 + (1 + 5)) = 8.)</li>
+</ul>
+<p>Julia uses <strong>multiple dispatch</strong> to pick the right rule based on the types. The type system evaluates these reductions during compilation. By the time your code runs (if there’s anything to run), the types have already been fully computed.</p>
+<h3 id="the-six-axioms"><a class="zola-anchor" href="#the-six-axioms" aria-label="Anchor link for: the-six-axioms">#</a>The Six Axioms</h3>
+<p>The kernel exports exactly six axiom functions. These are the <em>only</em> legitimate ways to construct equality proofs:</p>
+<p><strong>1. Reflexivity.</strong> For any <code>n</code>, you can construct <code>Eq{n, n}</code>. Anything equals itself. This is the starting point, the simplest proof that exists.</p>
+<p><strong>2. Symmetry.</strong> Given <code>Eq{a, b}</code>, produce <code>Eq{b, a}</code>. Equality is a two-way street.</p>
+<p><strong>3. Transitivity.</strong> Given <code>Eq{a, b}</code> and <code>Eq{b, c}</code>, produce <code>Eq{a, c}</code>. This is the critical chaining axiom. Most proofs are sequences of equalities connected by transitivity: “A = B, and B = C, and C = D, therefore A = D.”</p>
+<p><strong>4. Successor congruence.</strong> Given <code>Eq{a, b}</code>, produce <code>Eq{Succ{a}, Succ{b}}</code>. Applying the same operation to both sides of an equality preserves equality. This lets you “lift” a proof through a layer of successor.</p>
+<p><strong>5. Addition base case: Zero + n = n.</strong> Produces <code>Eq{Add{Zero, N}, N}</code>. This directly encodes the first clause of the recursive definition of addition.</p>
+<p><strong>6. Addition recursive case: Succ(m) + n = Succ(m + n).</strong> Produces <code>Eq{Add{Succ{M}, N}, Succ{Add{M, N}}}</code>. This encodes the second clause.</p>
+<p>That’s the entire foundation. Six functions plus the type definitions for <code>Nat</code>, <code>Zero</code>, <code>Succ</code>, <code>Eq</code>, and <code>Add</code>. About 61 lines of Julia with whitespace.</p>
+<p>These six axiom functions are the only code allowed to create <code>Eq</code> values from scratch. Everything outside the kernel can only combine <code>Eq</code> values that the axioms produced. The trust boundary from the previous section is now concrete: the 61 lines of kernel are the only code you need to audit.</p>
+<h2 id="proving-1-1-2"><a class="zola-anchor" href="#proving-1-1-2" aria-label="Anchor link for: proving-1-1-2">#</a>Proving 1 + 1 = 2</h2>
+<p>With the kernel in place, the first goal is to prove that 1 + 1 = 2. Formally, this means constructing a value whose type is:</p>
+<pre class="giallo z-code"><code data-lang="plain"><span class="giallo-l"><span>Eq{Add{Succ{Zero}, Succ{Zero}}, Succ{Succ{Zero}}}</span></span></code></pre>
+<p>The proof is a chain of axiom applications:</p>
+<p><strong>Step 1.</strong> Apply addition rule 2 (the recursive case). <code>Succ{Zero} + Succ{Zero}</code> reduces to <code>Succ{Zero + Succ{Zero}}</code>. This gives us an <code>Eq</code> between <code>Add{Succ{Zero}, Succ{Zero}}</code> and <code>Succ{Add{Zero, Succ{Zero}}}</code>. We’ve peeled off one layer of successor from the left operand.</p>
+<p><strong>Step 2.</strong> Apply addition rule 1 (the base case) to the inner term. <code>Zero + Succ{Zero}</code> reduces to <code>Succ{Zero}</code>. This gives us <code>Eq{Add{Zero, Succ{Zero}}, Succ{Zero}}</code>.</p>
+<p><strong>Step 3.</strong> Apply successor congruence to step 2. Since <code>Zero + Succ{Zero} = Succ{Zero}</code>, wrapping both sides in <code>Succ</code> gives us <code>Succ{Zero + Succ{Zero}} = Succ{Succ{Zero}}</code>.</p>
+<p><strong>Step 4.</strong> Apply transitivity to connect steps 1 and 3. Step 1 says <code>Succ{Zero} + Succ{Zero} = Succ{Zero + Succ{Zero}}</code>. Step 3 says <code>Succ{Zero + Succ{Zero}} = Succ{Succ{Zero}}</code>. Transitivity chains them: <code>Succ{Zero} + Succ{Zero} = Succ{Succ{Zero}}</code>. That’s 1 + 1 = 2.</p>
+<p>The final value has exactly the goal type. Julia’s type checker verifies every intermediate step. If you pass the wrong <code>Eq</code> to transitivity, or if the types of two chained equalities don’t share a common middle term, compilation fails.</p>
+<p>The proof is verbose and mechanical. That’s the point. Every step is independently checkable, and the compiler is the referee.</p>
+<p>The entire derivation happens during compilation, at the type level. The proof exists purely as a chain of <code>Eq</code> values whose types constrain each other into a valid derivation. If you mess up any link in the chain, the code won’t compile. The type system catches the error before anything runs, the same way it would catch you trying to add a string to an integer.</p>
+<h2 id="universal-quantification-for-all-n-n-1-succ-n"><a class="zola-anchor" href="#universal-quantification-for-all-n-n-1-succ-n" aria-label="Anchor link for: universal-quantification-for-all-n-n-1-succ-n">#</a>Universal Quantification: For All n, n + 1 = Succ(n)</h2>
+<p>Proving something about all natural numbers requires a different tool: a function type.</p>
+<p>The statement “for all n, n + 1 = Succ(n)” means: no matter what number you pick, adding 1 gives you the next number. Under Curry-Howard, this becomes a function type: given <em>any</em> natural number type <code>N</code>, return a value of type <code>Eq{Add{N, Succ{Zero}}, Succ{N}}</code>.</p>
+<p>A specific proof like “1 + 1 = 2” is like testing one input. A universal proof like “for all n, n + 1 = Succ(n)” is like writing a function that passes for <em>every</em> input. You’re not testing, you’re proving.</p>
+<p>The proof is a function that takes an abstract type parameter <code>N &lt;: Nat</code>, not a specific number but a placeholder for any number. Inside the body, Angeris chains the same axioms as before, but now they operate on the generic <code>N</code> instead of a concrete <code>Succ{Zero}</code>.</p>
+<p>The key insight: the proof function works by structural recursion on <code>N</code>. For <code>Zero</code>, you apply the base case of addition. For <code>Succ{M}</code>, you use the recursive addition rule, apply the proof recursively for <code>M</code>, then use congruence and transitivity to assemble the result.</p>
+<p><strong>The fact that this function compiles is the proof.</strong> Julia’s type checker has verified that for any possible <code>N</code>, the return type is <code>Eq{Add{N, Succ{Zero}}, Succ{N}}</code>. You can instantiate it: calling the function with <code>Succ{Zero}</code> (the number 1) recovers the specific fact that 1 + 1 = 2. Calling it with <code>Succ{Succ{Zero}}</code> gives you 2 + 1 = 3. But the function itself, the generic version, proves the universal statement.</p>
+<p>“For all” doesn’t need special machinery. It’s just a generic function, the same concept you already use when you write code that works on “any list” or “any comparable type.”</p>
+<h3 id="a-small-julia-specific-bonus"><a class="zola-anchor" href="#a-small-julia-specific-bonus" aria-label="Anchor link for: a-small-julia-specific-bonus">#</a>A Small Julia-Specific Bonus</h3>
+<p>Angeris also shows an extra Julia-specific trick: the subtype lattice ends up reflecting part of the relationship between generic and specific proofs. The real point is still the kernel, the proof terms, and the checker boundary.</p>
+<h2 id="proving-negation-zero-does-not-equal-one"><a class="zola-anchor" href="#proving-negation-zero-does-not-equal-one" aria-label="Anchor link for: proving-negation-zero-does-not-equal-one">#</a>Proving Negation: Zero Does Not Equal One</h2>
+<p>So far, every proof has been about showing two things are equal. But mathematics also needs <em>negation</em>, the ability to prove that something is false. How do you represent “0 ≠ 1” as a type?</p>
+<h3 id="false-as-an-uninhabitable-type"><a class="zola-anchor" href="#false-as-an-uninhabitable-type" aria-label="Anchor link for: false-as-an-uninhabitable-type">#</a>False as an Uninhabitable Type</h3>
+<p>The trick is elegant. Define a type called <code>FalseProp</code> that has <em>no public constructor</em>. It’s a type that can never have a value. You can write down the type (you can state “False”), but you can never create a value of it (you can never prove False).</p>
+<p>Then define “not P” as “a function from P to <code>FalseProp</code>.” In other words: if assuming P lets you produce a value of <code>FalseProp</code>, something went wrong, because <code>FalseProp</code> values can’t exist. So P must be false.</p>
+<p>This is how constructive mathematics works: “not P” means “P leads to a contradiction.”</p>
+<p>Julia doesn’t have real access control, so this is a convention. Users <em>could</em> technically call the internal constructor and cheat. (More on this in the limitations section.) But the disciplined version is: the kernel never exports <code>FalseProp</code>’s constructor, so legitimate proofs can never produce one.</p>
+<h3 id="the-last-peano-axiom"><a class="zola-anchor" href="#the-last-peano-axiom" aria-label="Anchor link for: the-last-peano-axiom">#</a>The Last Peano Axiom</h3>
+<p>The final Peano axiom encodes a basic fact about natural numbers: <strong>no successor is zero.</strong> 1 is not 0. 2 is not 0. 47 is not 0. You can always count forward, but you never wrap back around to zero.</p>
+<p>In the kernel, this axiom is a function with type <code>Eq{Succ{N}, Zero} → FalseProp</code> for any <code>N</code>. It says: give me a proof that some successor equals zero, and I’ll give you a proof of False. Since <code>FalseProp</code> values can never be legitimately created, this means no legitimate proof of <code>Succ(n) = 0</code> can exist either. The axiom function is allowed to use the internal <code>FalseProp</code> constructor because it’s part of the trusted kernel.</p>
+<h3 id="proving-0-1"><a class="zola-anchor" href="#proving-0-1" aria-label="Anchor link for: proving-0-1">#</a>Proving 0 ≠ 1</h3>
+<p>To prove that <code>Succ{Zero} ≠ Zero</code>, i.e. 1 ≠ 0, you write a function of type <code>Eq{Succ{Zero}, Zero} → FalseProp</code>:</p>
+<ol>
+<li>Assume a “bad assumption,” a hypothetical proof that <code>Succ{Zero} = Zero</code>.</li>
+<li>Feed this assumption into the Peano axiom <code>succ_ne_zero</code>.</li>
+<li>The axiom returns <code>FalseProp</code>.</li>
+</ol>
+<p>The function compiles and type-checks. Its type signature <em>is</em> the statement “1 = 0 implies False,” which <em>is</em> the statement “1 ≠ 0.” Proof complete.</p>
+<p>This is proof by contradiction, one of the oldest techniques in mathematics, encoded as a function. You assume something (1 = 0), show that it leads somewhere impossible (<code>FalseProp</code>), and conclude the assumption was wrong. “Impossible” is a type with no values. “Leads to impossible” is a function that returns that type.</p>
+<p>A complete system would also need the <strong>principle of explosion</strong>: “from False, anything follows.” If you somehow had a <code>FalseProp</code> value, you could produce a value of <em>any</em> type. This sounds absurd, but it’s safe because <code>FalseProp</code> values can never exist in the first place.</p>
+<h2 id="induction-recursion-as-proof"><a class="zola-anchor" href="#induction-recursion-as-proof" aria-label="Anchor link for: induction-recursion-as-proof">#</a>Induction: Recursion as Proof</h2>
+<p>Mathematical induction is how you prove things about all natural numbers. The idea: if something is true for 0, and being true for any number means it’s also true for the next number, then it’s true for all numbers.</p>
+<p>Under Curry-Howard, induction doesn’t need to be a separate rule. It <em>is</em> recursive programming. An inductive proof is a recursive function that:</p>
+<ol>
+<li><strong>Base case</strong>: given <code>Zero</code>, return a proof of P(Zero).</li>
+<li><strong>Inductive step</strong>: given <code>Succ{N}</code> and a proof of P(N) (obtained by recursion), construct a proof of P(Succ{N}).</li>
+</ol>
+<p>If this function compiles, the induction is valid. The compiler verifies that every case is handled and every return type matches the goal.</p>
+<p>The universal proof of “for all n, n + 1 = Succ(n)” already uses this pattern. It recurses on the structure of <code>N</code>: handle the zero case, then handle the successor case by calling yourself on a smaller number. Induction is just what recursion looks like when your return types carry logical content.</p>
+<p>Angeris starts coding a standalone <code>induction</code> combinator but runs short on time. The idea is a higher-order function (a function that takes other functions as arguments) that accepts a base case proof and a step function, then composes them recursively.</p>
+<p>This is where Julia starts to creak. In Lean, function return types can depend on argument <em>values</em>. That’s what “dependent types” means: the type of the output changes based on the input. In Julia, you can simulate this with parametric types and multiple dispatch, but it’s indirect. The type system is powerful enough to encode the proofs, but the ergonomics are not designed for it.</p>
+<h2 id="where-julia-falls-short"><a class="zola-anchor" href="#where-julia-falls-short" aria-label="Anchor link for: where-julia-falls-short">#</a>Where Julia Falls Short</h2>
+<p>The mini-Lean works, but Julia was not designed for this, and it shows.</p>
+<h3 id="no-private-constructors"><a class="zola-anchor" href="#no-private-constructors" aria-label="Anchor link for: no-private-constructors">#</a>No Private Constructors</h3>
+<p>Julia has no private fields or constructors. Everything is accessible by name. Angeris demonstrates the problem live by directly typing <code>Eq{Succ{Zero}, Zero}()</code>, fabricating a proof that 1 = 0 without going through any axiom.</p>
+<p>Once you have one false statement, you can derive anything. (That’s the principle of explosion from earlier, except now it’s working against you.) The entire system collapses if users cheat. In Lean, the kernel is a hard trust boundary with genuinely private constructors, so this can’t happen. In Julia, it’s an honor system.</p>
+<h3 id="no-tactics-only-manual-proofs"><a class="zola-anchor" href="#no-tactics-only-manual-proofs" aria-label="Anchor link for: no-tactics-only-manual-proofs">#</a>No Tactics, Only Manual Proofs</h3>
+<p>Lean has a tactic language that automates routine proof steps. <code>ring</code> solves ring equalities, <code>simp</code> simplifies expressions, <code>omega</code> handles linear arithmetic. When you need to prove 2 + 2 = 4 in Lean, it’s one line.</p>
+<p>In the mini-Lean, every proof is assembled by hand, axiom by axiom. Extending the 1+1=2 proof to 2+1=3 means more unrolling, more congruences, more transitivities. Angeris hits type errors live and spends minutes debugging, muttering “I have no idea what the hell is wrong here.” He gets it working without fully understanding what changed, shrugs, and moves on.</p>
+<p>This is the best demonstration of what tactic automation buys you. In Lean, you’d write <code>by omega</code> and the proof would be done. The tactic system knows how to solve arithmetic equalities automatically. It can verify 100 + 100 = 200 just as easily as 1 + 1 = 2, because it has algorithms instead of manual unrolling. Lean also has <code>simp</code> (simplify using known facts), <code>norm_num</code> (verified numeric computation), and the ability to write custom tactics.</p>
+<p>The gap between the mini-Lean and production Lean is almost entirely in automation, not in the foundational ideas. The engine is the same. Lean just has power steering.</p>
+<h3 id="type-error-messages-are-unhelpful"><a class="zola-anchor" href="#type-error-messages-are-unhelpful" aria-label="Anchor link for: type-error-messages-are-unhelpful">#</a>Type Error Messages Are Unhelpful</h3>
+<p>When a proof step fails in Lean, you see your proof state: what you’re trying to prove, what you already know, and where things went wrong. In Julia, you get a generic type mismatch error with no context. Debugging means sprinkling <code>typeof()</code> calls everywhere and staring at intermediate values. It’s printf debugging, but for types.</p>
+<h2 id="performance-the-generated-trick"><a class="zola-anchor" href="#performance-the-generated-trick" aria-label="Anchor link for: performance-the-generated-trick">#</a>Performance: The @generated Trick</h2>
+<p>One practical note: Julia recomputes type-level operations on every call by default. For proofs with deep type nesting (imagine proving something about the number 100, which is <code>Succ</code> wrapped 100 times), this gets slow. Julia’s <code>@generated</code> functions can cache type-level computations so the proof verification only happens once per unique set of type parameters.</p>
+<h2 id="what-production-provers-add"><a class="zola-anchor" href="#what-production-provers-add" aria-label="Anchor link for: what-production-provers-add">#</a>What Production Provers Add</h2>
+<p>This exercise shows what theorem provers are at the kernel level, and what the layers above buy you.</p>
+<h3 id="the-kernel-is-the-same"><a class="zola-anchor" href="#the-kernel-is-the-same" aria-label="Anchor link for: the-kernel-is-the-same">#</a>The Kernel Is the Same</h3>
+<p>Lean, at its core, works exactly like this mini-Lean. Small trusted kernel, untrusted proof code on top, type checker enforcing the boundary. The difference is scale and scope: Lean’s kernel handles dependent types, universe polymorphism, and inductive types. The mini-Lean handles Peano arithmetic. But the architecture is the same.</p>
+<p>Lean’s large verified mathematical library all reduces to checks against a kernel of a few thousand lines of C++.</p>
+<h3 id="what-lean-adds-on-top"><a class="zola-anchor" href="#what-lean-adds-on-top" aria-label="Anchor link for: what-lean-adds-on-top">#</a>What Lean Adds on Top</h3>
+<table><thead><tr><th>Layer</th><th>Mini-Lean</th><th>Lean</th></tr></thead><tbody>
+<tr><td><strong>Kernel</strong></td><td>61 lines, Peano arithmetic</td><td>~4,000 lines C++, dependent type theory</td></tr>
+<tr><td><strong>Trust boundary</strong></td><td>Convention (honor system)</td><td>Enforced (private constructors)</td></tr>
+<tr><td><strong>Proof style</strong></td><td>Manual axiom chaining</td><td>Tactics (<code>simp</code>, <code>omega</code>, <code>ring</code>, <code>rw</code>)</td></tr>
+<tr><td><strong>Automation</strong></td><td>None</td><td>Decision procedures, simplifier, custom tactics</td></tr>
+<tr><td><strong>Error messages</strong></td><td>Generic type mismatch</td><td>Proof state: goals, hypotheses, context</td></tr>
+<tr><td><strong>Expressiveness</strong></td><td>Natural numbers, equality</td><td>Arbitrary mathematics</td></tr>
+<tr><td><strong>Library</strong></td><td>None</td><td>mathlib (large standard library)</td></tr>
+<tr><td><strong>Tooling</strong></td><td>Julia REPL</td><td>VS Code, LSP, widgets, documentation</td></tr>
+</tbody></table>
+<p>The automation layer is the biggest gap. Tactics let you work at the level of mathematical reasoning instead of mechanical axiom chaining. <code>by omega</code> replaces twenty lines of manual unrolling. <code>simp [lemma1, lemma2]</code> replaces long chains of rewrites. Custom tactics let library authors package proof strategies so users don’t have to reinvent them.</p>
+<h3 id="the-universe-tower"><a class="zola-anchor" href="#the-universe-tower" aria-label="Anchor link for: the-universe-tower">#</a>The Universe Tower</h3>
+<p>Angeris hints at deeper possibilities. Julia has a <code>Type</code> type, the type of types. And <code>Type</code> itself has a type (<code>Type{Type}</code>), and so on. This creates a hierarchy that type theorists call a <strong>universe tower</strong>, where each level can talk about things at the level below.</p>
+<p>Why does this matter? Without it, you can create paradoxes. If you allow a “set of all sets,” you get Russell’s paradox: does the set of all sets that don’t contain themselves contain itself? (If it does, it doesn’t. If it doesn’t, it does.) The universe tower prevents this by saying: types at level 1 can only talk about types at level 0, types at level 2 can only talk about types at level 1, and so on. No level can talk about itself.</p>
+<p>In Lean, this hierarchy is carefully designed. <code>Prop</code> (propositions) lives at one level. <code>Type</code> (data types) lives at another. <code>Type 1</code> (the universe containing <code>Type</code>) lives above that. Julia has hints of the same structure, you can write <code>Type{Type}</code> and it’s a valid expression, but it’s more of an accident of the implementation than a deliberate logical framework.</p>
+<h3 id="some-host-type-systems-can-do-this-too"><a class="zola-anchor" href="#some-host-type-systems-can-do-this-too" aria-label="Anchor link for: some-host-type-systems-can-do-this-too">#</a>Some Host Type Systems Can Do This Too</h3>
+<p>This works in Julia because Julia’s type system is unusually rich in the right ways: parametric types, abstract supertypes, and multiple dispatch that can drive type-level reduction. Some other languages can host fragments of the same idea too. Haskell with GADTs can get close. TypeScript can encode surprising pieces of it. But this is not something you get automatically from “having generics.”</p>
+<p>The lesson is specific: once a host type system is expressive enough, you can start smuggling logical reasoning into it. Julia happens to be just strong enough to make the architecture visible.</p>
+<h2 id="conclusion"><a class="zola-anchor" href="#conclusion" aria-label="Anchor link for: conclusion">#</a>Conclusion</h2>
+<p>From scratch, with no macros and no dependencies, Angeris builds a working theorem prover in 61 lines of Julia. The kernel defines natural numbers, equality, addition, and six axioms. From these primitives alone, he proves 1+1=2, proves n+1=Succ(n) for all n, and proves 0≠1.</p>
+<p>The construction makes visible what is usually hidden: theorem provers are not magic. They are a small trusted kernel, a type checker, and a sharp boundary between the two. Everything else, the tactics, the libraries, the tooling, is engineering built on that foundation.</p>
+<p>The <a href="https://federicocarrone.com/series/theorem-proving/writing-your-first-proofs-in-lean/">next article</a> in this series puts that engine to work: writing real proofs in Lean, with all the automation the mini-Lean is missing.</p>
+
+
+        <div class="end-matter">
+          <nav class="previous-next-episodes" aria-label="Series navigation"><a href="https:&#x2F;&#x2F;federicocarrone.com&#x2F;series&#x2F;theorem-proving&#x2F;building-a-tiny-theorem-prover-in-python&#x2F;" class="button text-align-start" rel="prev">
+                <span class="episode-nav-label">Previous episode</span>
+                <span class="episode-nav-title">Building a Tiny Theorem Prover in Python</span>
+              </a><a href="https:&#x2F;&#x2F;federicocarrone.com&#x2F;series&#x2F;theorem-proving&#x2F;writing-your-first-proofs-in-lean&#x2F;" class="button text-align-end" rel="next">
+                <span class="episode-nav-label">Next episode</span>
+                <span class="episode-nav-title">Writing Your First Proofs in Lean</span>
+              </a></nav>
+
+          <p class="series-backlink">From the series <a href="/series/theorem-proving/">Theorem Proving</a>.</p>
+
+          <section class="cite" aria-label="How to cite">
+    <p class="cite-label eyebrow">Cite this</p><p class="cite-plain">Carrone, Federico. “Programming a Mini-Lean in Julia&#x27;s Type System.” From the series <em>Theorem Proving</em>. federicocarrone.com (March 2026). https:&#x2F;&#x2F;federicocarrone.com&#x2F;series&#x2F;theorem-proving&#x2F;programming-a-mini-lean-in-julias-type-system.</p>
+<pre class="cite-bibtex"><code>@misc{carrone2026programmingmini,
+  title        = {Programming a Mini-Lean in Julia&#x27;s Type System},
+  author       = {Carrone, Federico},
+  series       = {Theorem Proving},
+  howpublished = {federicocarrone.com},
+  year         = {2026},
+  month        = mar,
+  url          = {https:&#x2F;&#x2F;federicocarrone.com&#x2F;series&#x2F;theorem-proving&#x2F;programming-a-mini-lean-in-julias-type-system}
+}</code></pre>
+  </section>
+
+
+          
+<p class="ai-colophon">Written with an LLM in the loop, like everything here. The ideas and the mistakes are mine. <a href="/about/#how-i-write">More on how I write</a>.</p>
+
+
+          
+          <ul class="tag-list" aria-label="Keywords">
+            <li><a href="/keywords/theorem-proving/">theorem proving</a></li>
+            <li><a href="/keywords/julia/">Julia</a></li>
+            <li><a href="/keywords/lean/">Lean</a></li>
+            <li><a href="/keywords/curry-howard/">Curry–Howard</a></li>
+            <li><a href="/keywords/type-systems/">Type Systems</a></li>
+            <li><a href="/keywords/formal-verification/">formal verification</a></li>
+          </ul>
+          
+
+          
+  <nav class="ideas-in" aria-label="Ideas in this piece">
+    <span class="ideas-in-label">Ideas in this piece</span>
+    <a class="ideas-in-chip ideas-in-chip--systems" href="/explore/#idea=proof">Proof</a>
+    <a class="ideas-in-chip ideas-in-chip--systems" href="/explore/#idea=types">Types</a>
+    <a class="ideas-in-chip ideas-in-chip--systems" href="/explore/#idea=compilers">Compilers</a>
+    <a class="ideas-in-chip ideas-in-chip--systems" href="/explore/#idea=trust">Trust</a>
+  </nav>
+
+
+
+          
+          
+          <nav class="share-bar" aria-label="Share this article">
+            <span class="share-label">Share</span>
+            <a href="https://x.com/intent/tweet?url=https%3A%2F%2Ffedericocarrone%2Ecom%2Fseries%2Ftheorem%2Dproving%2Fprogramming%2Da%2Dmini%2Dlean%2Din%2Djulias%2Dtype%2Dsystem%2F&text=Programming%20a%20Mini%2DLean%20in%20Julia%27s%20Type%20System" target="_blank" rel="noopener noreferrer" title="Share on X">X</a>
+            <a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Ffedericocarrone%2Ecom%2Fseries%2Ftheorem%2Dproving%2Fprogramming%2Da%2Dmini%2Dlean%2Din%2Djulias%2Dtype%2Dsystem%2F" target="_blank" rel="noopener noreferrer" title="Share on LinkedIn">LinkedIn</a>
+            <a href="mailto:?subject=Programming%20a%20Mini%2DLean%20in%20Julia%27s%20Type%20System&body=https%3A%2F%2Ffedericocarrone%2Ecom%2Fseries%2Ftheorem%2Dproving%2Fprogramming%2Da%2Dmini%2Dlean%2Din%2Djulias%2Dtype%2Dsystem%2F" title="Share via email">Email</a>
+            <button class="share-copy" data-url="https:&#x2F;&#x2F;federicocarrone.com&#x2F;series&#x2F;theorem-proving&#x2F;programming-a-mini-lean-in-julias-type-system&#x2F;" title="Copy link">Copy link</button>
+          </nav>
+
+          <aside class="newsletter">
+  <p class="newsletter-cta">Enjoyed this? Subscribe to get new essays by email.</p>
+  <form action="https://buttondown.com/api/emails/embed-subscribe/federicocarrone" method="post" class="newsletter-form">
+    <input type="hidden" name="tag" value="federicocarrone.com" />
+    <input type="email" name="email" placeholder="your@email.com" required aria-label="Email address" autocomplete="email" />
+    <button type="submit">Subscribe</button>
+  </form>
+</aside>
+
+        </div>
+      </div>
+    </div>
+
+    
+  <nav class="read-next" aria-label="Read next">
+    <div class="section-head"><h2>Read next</h2></div>
+    <ul class="card-grid">
+      <li>
+        <a class="card" href="https://federicocarrone.com/series/concrete/proving-systems-code-in-lean/">
+          <img src="&#x2F;images&#x2F;photos&#x2F;gotthard-bridge-load-test.webp" class="card-image"
+  srcset="https://federicocarrone.com/processed_images/gotthard-bridge-load-test.e68c676c093f245d.webp 480w, https://federicocarrone.com/processed_images/gotthard-bridge-load-test.2c721aeec530db80.webp 800w, https://federicocarrone.com/processed_images/gotthard-bridge-load-test.0b77ed53c6cadf4c.webp 1200w"
+  sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 30vw"
+  width="2400" height="1350"
+  alt="Five steam locomotives stand in a row on an iron lattice railway bridge carried on tall stone piers over a misty Alpine gorge" style="object-position:center" loading="lazy" decoding="async" />
+          <span class="card-title">Can I prove Concrete programs in Lean?</span>
+          <span class="card-dek">The original roadmap for proving Concrete programs in Lean, updated now that part of that bridge exists: source contracts, proof obligations, Lean-checked evidence, stale detection, and an explicit trusted base.</span>
+        </a>
+      </li>
+      <li>
+        <a class="card" href="https://federicocarrone.com/series/concrete/the-concrete-programming-language-systems-programming-for-formal-reasoning/">
+          <img src="&#x2F;images&#x2F;photos&#x2F;hoover-dam-tunnel-lining.webp" class="card-image"
+  srcset="https://federicocarrone.com/processed_images/hoover-dam-tunnel-lining.4982f2f39a76ba87.webp 480w, https://federicocarrone.com/processed_images/hoover-dam-tunnel-lining.2eebbf89123fbfc4.webp 800w, https://federicocarrone.com/processed_images/hoover-dam-tunnel-lining.b0e88a17b2cb634e.webp 1200w"
+  sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 30vw"
+  width="2400" height="1696"
+  alt="Inside a huge circular tunnel, a lit steel formwork carriage stands between a rough blasted rock wall and a smooth curved concrete lining, with workers and a truck on the wet floor" style="object-position:center" loading="lazy" decoding="async" />
+          <span class="card-title">Why Concrete Exists</span>
+          <span class="card-dek">Concrete is a systems language designed so the compiler can reason about what code does: authority, allocation, resource lifetimes, and proof surface.</span>
+        </a>
+      </li>
+      <li>
+        <a class="card" href="https://federicocarrone.com/articles/formal-verification-moves-trust/">
+          <img src="&#x2F;images&#x2F;photos&#x2F;difference-engine.webp" class="card-image"
+  srcset="https://federicocarrone.com/processed_images/difference-engine.4b2a06aa0e699d8b.webp 480w, https://federicocarrone.com/processed_images/difference-engine.8a58e1aaa44df9db.webp 800w, https://federicocarrone.com/processed_images/difference-engine.acac159c7496da1c.webp 1200w"
+  sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 30vw"
+  width="2400" height="1983"
+  alt="Brass columns of numbered gear wheels on a working Babbage Difference Engine" style="object-position:center" loading="lazy" decoding="async" />
+          <span class="card-title">A Proof Is Only as Good as Its Spec</span>
+          <span class="card-dek">Formal verification doesn&#x27;t eliminate risk. It relocates it into the spec, the model, and the trusted base. Five runnable Lean 4 proofs that compile cleanly and still sit on real bugs.</span>
+        </a>
+      </li>
+      
+    </ul>
+  </nav>
+  
+
+  </article>
+
+</main>
+
+<footer class="full-width content-grid">
+  <div class="footer">
+    <div class="footer-brand">
+      <a class="site-brand" href="/">Federico Carrone</a>
+      <p>Buenos Aires. Writing on what compounds over time.</p>
+    </div>
+    <div>
+      <h2>Contact me</h2>
+
+      <ul>
+        <li><a href="mailto:mail@fcarrone.com" title="Email">mail@fcarrone.com</a></li>
+        <li><a href="https://x.com/federicocarrone" title="Say hi on X" rel="me">X</a></li>
+        <li><a href="https://github.com/unbalancedparentheses" title="Say hi on GitHub">GitHub</a></li>
+        <li><a href="https://www.linkedin.com/in/federicocarrone/" title="Connect on LinkedIn" rel="me">LinkedIn</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>Companies</h2>
+
+      <ul>
+        <li><a href="https://ergodicgroup.com">ergodicgroup.com</a></li>
+        <li><a href="https://lambdaclass.com/">lambdaclass.com</a></li>
+      </ul>
+    </div>
+
+    <div>
+      <h2>Browse</h2>
+
+      <ul>
+        <li><a href="/keywords/">Topics</a></li>
+        <li><a href="https://federicocarrone.com/rss.xml">RSS</a></li>
+        <li><a href="https://federicocarrone.com/atom.xml">Atom</a></li>
+      </ul>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

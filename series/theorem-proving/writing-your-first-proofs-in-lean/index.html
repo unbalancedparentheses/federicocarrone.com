@@ -1,0 +1,578 @@
+<!doctype html>
+<html lang="en">
+<head><meta http-equiv="content-type" content="text/html; charset=utf-8" />
+
+  <meta
+  http-equiv="content-security-policy"
+  content="default-src 'self'; img-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self' https://cloud.umami.is; child-src 'self' https://www.youtube-nocookie.com; connect-src 'self' https://api-gateway.umami.dev; form-action 'self' https://buttondown.com"
+  >
+
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="color-scheme" content="dark light" />
+  <meta name="theme-color" content="#0a0a0b" />
+
+  <title>Writing Your First Proofs in Lean | Federico Carrone</title>
+
+  <link rel="preload" href="/fonts/gloock-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/fonts/pagella-regular-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="https://federicocarrone.com/style/min/main.css?h=0b1fb4744e9375336f1a" />
+  
+  <link rel="stylesheet" href="https://federicocarrone.com/giallo.css" />
+
+  <link rel="icon" type="image/svg+xml" href="https://federicocarrone.com/favicon.svg" />
+  <link rel="icon" type="image/png" sizes="48x48" href="https://federicocarrone.com/favicon-48.png" />
+  <link rel="icon" type="image/x-icon" href="https://federicocarrone.com/favicon.ico" />
+  <link rel="apple-touch-icon" sizes="180x180" href="https://federicocarrone.com/apple-touch-icon.png" />
+  <link rel="alternate" type="application/rss+xml" title="RSS Feed" href="https://federicocarrone.com/rss.xml" />
+  <link rel="alternate" type="application/atom+xml" title="Atom Feed" href="https://federicocarrone.com/atom.xml" />
+  <link rel="alternate" type="text/plain" title="LLM Context" href="https://federicocarrone.com/llms.txt" />
+  <link rel="alternate" type="text/plain" title="LLM Full Context" href="https://federicocarrone.com/llms-full.txt" />
+  <link rel="alternate" type="text/markdown" title="Markdown" href="https://federicocarrone.com/series/theorem-proving/writing-your-first-proofs-in-lean/index.md" />
+
+  <link rel="preconnect" href="https://cloud.umami.is" crossorigin />
+  <link rel="dns-prefetch" href="https://cloud.umami.is" />
+  <link rel="preconnect" href="https://api-gateway.umami.dev" crossorigin />
+  <link rel="dns-prefetch" href="https://api-gateway.umami.dev" />
+
+  <meta name="author" content="Federico Carrone" />
+  <meta name="robots" content="index, follow" />
+  <meta name="description" content="The same three theorems from the Python prover, now written and checked in Lean 4, as a first hands-on introduction to tactics and proof assistants." />
+  <meta property="og:title" content="Writing Your First Proofs in Lean, from the series Theorem Proving" />
+  <meta property="og:description" content="The same three theorems from the Python prover, now written and checked in Lean 4, as a first hands-on introduction to tactics and proof assistants." />
+  <meta property="og:site_name" content="Federico Carrone" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="article:published_time" content="2026-03-20T00:00:00Z" />
+  <meta property="article:author" content="https://federicocarrone.com/about/" />
+  <meta property="article:tag" content="lean" />
+  <meta property="article:tag" content="theorem proving" />
+  <meta property="article:tag" content="formal verification" />
+  <meta property="article:tag" content="tactics" />
+  <meta property="article:tag" content="induction" />
+  <meta property="article:tag" content="lean 4" /><meta property="og:type" content="article" />
+  <meta property="og:url" content="https://federicocarrone.com/series/theorem-proving/writing-your-first-proofs-in-lean/" />
+  <meta property="og:image" content="https://federicocarrone.com/processed_images/leibniz-stepped-reckoner.e1451b13052ab756.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="An ornate brass calculating mechanism with a row of stepped drums and a crank handle inside an open wooden case" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Writing Your First Proofs in Lean" />
+  <meta name="twitter:description" content="The same three theorems from the Python prover, now written and checked in Lean 4, as a first hands-on introduction to tactics and proof assistants." />
+  <meta name="twitter:image" content="https://federicocarrone.com/processed_images/leibniz-stepped-reckoner.e1451b13052ab756.jpg" />
+  <meta name="twitter:site" content="@federicocarrone" />
+  <meta name="twitter:creator" content="@federicocarrone" />
+  <link rel="alternate" hreflang="en" href="https://federicocarrone.com/series/theorem-proving/writing-your-first-proofs-in-lean/" />
+  <link rel="alternate" hreflang="x-default" href="https://federicocarrone.com/series/theorem-proving/writing-your-first-proofs-in-lean/" />
+  <link rel="alternate" hreflang="es" href="https://federicocarrone.com/es/series/theorem-proving/writing-your-first-proofs-in-lean/" />
+  <link rel="canonical" href="https://federicocarrone.com/series/theorem-proving/writing-your-first-proofs-in-lean/" />
+
+  <script defer src="https://cloud.umami.is/script.js" data-website-id="062ee306-b2e8-479b-80fd-1afeefa0bb29"></script>
+  <script defer src="https://federicocarrone.com/js/code-copy.js?h=92f422011ed543a4a331"></script>
+  <script defer src="https://federicocarrone.com/js/reading-progress.js?h=8ec4e2a70c0de7366ab0"></script>
+  <script defer src="https://federicocarrone.com/js/ui.js?h=b32485c832f619c91c18"></script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "@id": "https://federicocarrone.com/#website",
+    "url": "https://federicocarrone.com/",
+    "name": "Federico Carrone",
+    "alternateName": "federicocarrone.com",
+    "publisher": {
+      "@type": "Person",
+      "@id": "https://federicocarrone.com/about/#person",
+      "name": "Federico Carrone",
+      "url": "https://federicocarrone.com/about/"
+    },
+    "inLanguage": "en",
+    "potentialAction": {
+      "@type": "SearchAction",
+      "target": {
+        "@type": "EntryPoint",
+        "urlTemplate": "https://federicocarrone.com/search/?q={search_term_string}"
+      },
+      "query-input": "required name=search_term_string"
+    }
+  }
+  </script>
+
+  
+  
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": "Writing Your First Proofs in Lean",
+    "author": [{
+      "@type": "Person",
+      "@id": "https://federicocarrone.com/about/#person",
+      "name": "Federico Carrone",
+      "url": "https://federicocarrone.com/about/",
+      "sameAs": [
+        "https://x.com/federicocarrone",
+        "https://github.com/unbalancedparentheses",
+        "https://www.linkedin.com/in/federicocarrone/",
+        "https://ergodicgroup.com/team/"
+      ]
+    }],
+    "publisher": {
+      "@type": "Person",
+      "@id": "https://federicocarrone.com/about/#person",
+      "name": "Federico Carrone",
+      "url": "https://federicocarrone.com"
+    },
+    "url": "https://federicocarrone.com/series/theorem-proving/writing-your-first-proofs-in-lean/",
+    "isPartOf": [
+      {
+        "@id": "https://federicocarrone.com/#website"
+      },
+      {
+        "@type": "CreativeWorkSeries",
+        "name": "Theorem Proving",
+        "url": "https://federicocarrone.com/series/theorem-proving/"
+      }
+    ],
+    "inLanguage": "en",
+    "datePublished": "2026-03-20",
+    "image": "https://federicocarrone.com/processed_images/leibniz-stepped-reckoner.e1451b13052ab756.jpg",
+    "description": "The same three theorems from the Python prover, now in Lean 4.",
+    "keywords": "lean, theorem proving, formal verification, tactics, induction, lean 4",
+    "wordCount": 1354,
+    "timeRequired": "PT7M",
+    "mainEntityOfPage": {
+      "@type": "WebPage",
+      "@id": "https://federicocarrone.com/series/theorem-proving/writing-your-first-proofs-in-lean/"
+    }
+  }
+  </script>
+  
+</head>
+<body class="content-grid has-hero">
+
+<a class="skip-link" href="#main">Skip to content</a>
+<div id="reading-progress" class="full-width" aria-hidden="true"></div><header class="site-header full-width">
+  <a class="site-brand" href="/">Federico Carrone</a>
+  <nav id="menu" aria-label="Main navigation">
+    <button id="menu-toggle" class="menu-toggle" aria-label="Toggle menu" aria-expanded="false">&#9776;</button>
+    <ul>
+      <li><a href="/about/">About</a></li>
+      <li><a href="/articles/">Articles</a></li>
+      <li><a href="/series/" aria-current="page">Series</a></li>
+      <li><a href="/talks/">Talks</a></li>
+      <li><a href="/library/">Library</a></li>
+      <li><a href="/explore/">Explore</a></li>
+      <li><a href="/licenciatura-sistemas-complejos/">Complex Systems</a></li>
+      <li><a href="/search/">Search</a></li>
+      <li class="lang-switch" aria-label="Language">
+        <span class="lang-current" aria-current="true" title="English">EN</span><a href="https://federicocarrone.com/es/series/theorem-proving/writing-your-first-proofs-in-lean/" hreflang="es" lang="es" title="Leer en español">ES</a>
+      </li>
+    </ul>
+  </nav>
+</header>
+
+<main id="main" class="full-width content-grid" vocab="https://schema.org">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Home",
+        "item": "https://federicocarrone.com/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Series",
+        "item": "https://federicocarrone.com/series/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "Theorem Proving",
+        "item": "https://federicocarrone.com/series/theorem-proving/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 4,
+        "name": "Writing Your First Proofs in Lean"
+      }
+    ]
+  }
+  </script>
+
+  <article class="series-episode" typeof="Article">
+    <span property="isPartOf" typeof="CreativeWorkSeries" hidden><span property="name">Theorem Proving</span><link property="url" href="https://federicocarrone.com/series/theorem-proving/" /></span>
+    <header class="page-hero full-width">
+    <img src="&#x2F;images&#x2F;photos&#x2F;leibniz-stepped-reckoner.webp"
+  srcset="https://federicocarrone.com/processed_images/leibniz-stepped-reckoner.9ab31c3e18887e45.webp 640w, https://federicocarrone.com/processed_images/leibniz-stepped-reckoner.b55d9176c01b12dc.webp 1024w, https://federicocarrone.com/processed_images/leibniz-stepped-reckoner.519d66555a5fbd6b.webp 1600w, https://federicocarrone.com/processed_images/leibniz-stepped-reckoner.9e738a5d01ea7146.webp 2400w"
+  sizes="100vw"
+  width="2400" height="1492"
+  alt="An ornate brass calculating mechanism with a row of stepped drums and a crank handle inside an open wooden case" fetchpriority="high" />
+    <div class="page-hero-body">
+      <a class="eyebrow" href="/series/theorem-proving/">Series · Theorem Proving — From types and programs to machine-checked proofs</a>
+      <h1 property="name">Writing Your First Proofs in Lean</h1>
+      <p class="page-hero-dek">The same three theorems from the Python prover, now in Lean 4.</p>
+      <div class="page-hero-meta">
+        <time datetime="2026-03-20" property="datePublished">March 20, 2026</time>
+        <span property="timeRequired" content="PT7M">7 min read</span>
+        <span property="keywords" content="lean, theorem proving, formal verification, tactics, induction, lean 4"><a href="/keywords/lean/">Lean</a> · <a href="/keywords/theorem-proving/">theorem proving</a> · <a href="/keywords/formal-verification/">formal verification</a> · <a href="/keywords/tactics/">tactics</a> · <a href="/keywords/induction/">induction</a> · <a href="/keywords/lean-4/">Lean 4</a></span>
+      </div>
+    </div>
+  </header>
+  <p class="hero-caption full-width">
+    <span class="eyebrow">On the image</span>
+    <span class="hero-caption-note">Leibniz hoped that disputes could one day be settled by saying “let us calculate”, and built this machine to do arithmetic by turning a crank. Lean is a working version of that hope: a proof you can hand to a machine and have checked.</span>
+    <span>Leibniz’s calculating machine, the original of about 1690, at the Herrenhausen Palace museum, Hanover. Photo: Hajotthu, CC BY 3.0, via Wikimedia Commons.</span>
+  </p>
+
+
+    <div class="reading paper">
+      <aside class="reading-rail">
+        
+  
+  <nav class="toc" aria-label="Table of contents">
+    <h2>Table of contents</h2>
+    <ul>
+      <li>
+        <a href="https://federicocarrone.com/series/theorem-proving/writing-your-first-proofs-in-lean/#the-same-three-theorems">The Same Three Theorems</a>
+      </li>
+      <li>
+        <a href="https://federicocarrone.com/series/theorem-proving/writing-your-first-proofs-in-lean/#proof-1-a-a">Proof 1: A -&gt; A</a>
+      </li>
+      <li>
+        <a href="https://federicocarrone.com/series/theorem-proving/writing-your-first-proofs-in-lean/#proof-2-a-b-a">Proof 2: A -&gt; B -&gt; A</a>
+      </li>
+      <li>
+        <a href="https://federicocarrone.com/series/theorem-proving/writing-your-first-proofs-in-lean/#proof-3-a-b-b-c-a-c">Proof 3: (A -&gt; B) -&gt; (B -&gt; C) -&gt; A -&gt; C</a>
+      </li>
+      <li>
+        <a href="https://federicocarrone.com/series/theorem-proving/writing-your-first-proofs-in-lean/#what-you-just-saw">What You Just Saw</a>
+      </li>
+      <li>
+        <a href="https://federicocarrone.com/series/theorem-proving/writing-your-first-proofs-in-lean/#beyond-implication-equality-and-computation">Beyond Implication: Equality and Computation</a>
+      </li>
+      <li>
+        <a href="https://federicocarrone.com/series/theorem-proving/writing-your-first-proofs-in-lean/#rewriting">Rewriting</a>
+      </li>
+      <li>
+        <a href="https://federicocarrone.com/series/theorem-proving/writing-your-first-proofs-in-lean/#simplification">Simplification</a>
+      </li>
+      <li>
+        <a href="https://federicocarrone.com/series/theorem-proving/writing-your-first-proofs-in-lean/#induction">Induction</a>
+      </li>
+      <li>
+        <a href="https://federicocarrone.com/series/theorem-proving/writing-your-first-proofs-in-lean/#what-makes-lean-feel-different-from-programming">What Makes Lean Feel Different from Programming</a>
+      </li>
+      <li>
+        <a href="https://federicocarrone.com/series/theorem-proving/writing-your-first-proofs-in-lean/#a-good-way-to-learn">A Good Way to Learn</a>
+      </li>
+      <li>
+        <a href="https://federicocarrone.com/series/theorem-proving/writing-your-first-proofs-in-lean/#where-to-go-next">Where to Go Next</a>
+      </li>
+    </ul>
+  </nav>
+  
+
+      </aside>
+
+      <div class="prose">
+        
+
+        <p>The <a href="https://federicocarrone.com/series/theorem-proving/propositions-are-types-proofs-are-programs/">first article</a> in this series explained the Curry-Howard correspondence: propositions are types, proofs are programs. The <a href="https://federicocarrone.com/series/theorem-proving/building-a-tiny-theorem-prover-in-python/">second</a> built a tiny theorem prover from scratch in Python. The <a href="https://federicocarrone.com/series/theorem-proving/programming-a-mini-lean-in-julias-type-system/">third</a> embedded the same ideas inside Julia’s type system.</p>
+<p>Now we use the real tool. This article takes the exact same theorems you proved by hand in Python and shows them in Lean 4. You will see what changes and what stays the same: the syntax shifts, the logic does not.</p>
+<span id="continue-reading"></span><h2 id="the-same-three-theorems"><a class="zola-anchor" href="#the-same-three-theorems" aria-label="Anchor link for: the-same-three-theorems">#</a>The Same Three Theorems</h2>
+<p>In the Python article, we proved three things:</p>
+<ol>
+<li><code>A -&gt; A</code> (if A then A)</li>
+<li><code>A -&gt; B -&gt; A</code> (if A and B, then A)</li>
+<li><code>(A -&gt; B) -&gt; (B -&gt; C) -&gt; A -&gt; C</code> (composition of implications)</li>
+</ol>
+<p>We built each proof as a lambda term and fed it to a 30-line type checker. If the checker accepted the term, the proof was valid.</p>
+<p>Lean works the same way. The difference is that Lean’s kernel is much more powerful, and there are layers of automation on top. But underneath, it is still: construct a term, check its type.</p>
+<h2 id="proof-1-a-a"><a class="zola-anchor" href="#proof-1-a-a" aria-label="Anchor link for: proof-1-a-a">#</a>Proof 1: A -&gt; A</h2>
+<p>In Python, the proof was:</p>
+<pre class="giallo z-code"><code data-lang="python"><span class="giallo-l"><span>identity</span><span class="z-keyword"> =</span><span> Lam(</span><span class="z-punctuation z-definition z-string z-string">&quot;x&quot;</span><span>, A, Var(</span><span class="z-punctuation z-definition z-string z-string">&quot;x&quot;</span><span>))</span></span>
+<span class="giallo-l"><span class="z-punctuation z-definition z-comment z-comment"># inferred type: Arrow(Atom(&quot;A&quot;), Atom(&quot;A&quot;))</span></span></code></pre>
+<p>In Lean:</p>
+<pre class="giallo z-code"><code data-lang="plain"><span class="giallo-l"><span>theorem identity (A : Prop) : A -&gt; A :=</span></span>
+<span class="giallo-l"><span>  fun hA =&gt; hA</span></span></code></pre>
+<p>Same structure. <code>fun hA =&gt; hA</code> is a lambda that takes evidence of <code>A</code> and returns it. The type <code>A -&gt; A</code> is both the function signature and the logical claim. The term is both the program and the proof.</p>
+<p>In the Python prover, we had to call <code>infer({}, identity)</code> to check the proof. In Lean, writing <code>theorem</code> triggers the type checker automatically. If the term does not inhabit the claimed type, the file does not compile.</p>
+<h2 id="proof-2-a-b-a"><a class="zola-anchor" href="#proof-2-a-b-a" aria-label="Anchor link for: proof-2-a-b-a">#</a>Proof 2: A -&gt; B -&gt; A</h2>
+<p>In Python:</p>
+<pre class="giallo z-code"><code data-lang="python"><span class="giallo-l"><span>proof</span><span class="z-keyword"> =</span><span> Lam(</span><span class="z-punctuation z-definition z-string z-string">&quot;x&quot;</span><span>, A, Lam(</span><span class="z-punctuation z-definition z-string z-string">&quot;y&quot;</span><span>, B, Var(</span><span class="z-punctuation z-definition z-string z-string">&quot;x&quot;</span><span>)))</span></span>
+<span class="giallo-l"><span class="z-punctuation z-definition z-comment z-comment"># inferred type: Arrow(A, Arrow(B, A))</span></span></code></pre>
+<p>In Lean:</p>
+<pre class="giallo z-code"><code data-lang="plain"><span class="giallo-l"><span>theorem keep_first (A B : Prop) : A -&gt; B -&gt; A :=</span></span>
+<span class="giallo-l"><span>  fun hA _hB =&gt; hA</span></span></code></pre>
+<p>Ignore the second assumption, return the first. The proof term is identical in structure to the Python version. The only difference is syntax: <code>fun</code> instead of <code>Lam</code>, <code>=&gt;</code> instead of a comma, underscores for unused bindings.</p>
+<p>The same proof as a <strong>tactic proof</strong>:</p>
+<pre class="giallo z-code"><code data-lang="plain"><span class="giallo-l"><span>theorem keep_first_tac (A B : Prop) : A -&gt; B -&gt; A := by</span></span>
+<span class="giallo-l"><span>  intro hA</span></span>
+<span class="giallo-l"><span>  intro _hB</span></span>
+<span class="giallo-l"><span>  exact hA</span></span></code></pre>
+<ul>
+<li><code>intro hA</code> moves the first assumption from the goal into the local context</li>
+<li><code>intro _hB</code> moves the second</li>
+<li><code>exact hA</code> closes the goal with a term already in scope</li>
+</ul>
+<p>The Python prover has no tactic system. You write the proof term or you write nothing. Lean gives you both options: write the term directly, or use tactics to construct it step by step. Tactics scale to longer proofs in ways that term construction does not.</p>
+<h2 id="proof-3-a-b-b-c-a-c"><a class="zola-anchor" href="#proof-3-a-b-b-c-a-c" aria-label="Anchor link for: proof-3-a-b-b-c-a-c">#</a>Proof 3: (A -&gt; B) -&gt; (B -&gt; C) -&gt; A -&gt; C</h2>
+<p>This was the most complex proof in the Python article:</p>
+<pre class="giallo z-code"><code data-lang="python"><span class="giallo-l"><span>compose</span><span class="z-keyword"> =</span><span> Lam(</span></span>
+<span class="giallo-l"><span class="z-punctuation z-definition z-string z-string">    &quot;f&quot;</span><span>, Arrow(A, B),</span></span>
+<span class="giallo-l"><span>    Lam(</span></span>
+<span class="giallo-l"><span class="z-punctuation z-definition z-string z-string">        &quot;g&quot;</span><span>, Arrow(B, C),</span></span>
+<span class="giallo-l"><span>        Lam(</span></span>
+<span class="giallo-l"><span class="z-punctuation z-definition z-string z-string">            &quot;x&quot;</span><span>, A,</span></span>
+<span class="giallo-l"><span>            App(Var(</span><span class="z-punctuation z-definition z-string z-string">&quot;g&quot;</span><span>), App(Var(</span><span class="z-punctuation z-definition z-string z-string">&quot;f&quot;</span><span>), Var(</span><span class="z-punctuation z-definition z-string z-string">&quot;x&quot;</span><span>)))</span></span>
+<span class="giallo-l"><span>        )</span></span>
+<span class="giallo-l"><span>    )</span></span>
+<span class="giallo-l"><span>)</span></span></code></pre>
+<p>In Lean:</p>
+<pre class="giallo z-code"><code data-lang="plain"><span class="giallo-l"><span>theorem compose (A B C : Prop) : (A -&gt; B) -&gt; (B -&gt; C) -&gt; A -&gt; C :=</span></span>
+<span class="giallo-l"><span>  fun hAB hBC hA =&gt; hBC (hAB hA)</span></span></code></pre>
+<p>Function application in Lean is just juxtaposition: <code>hAB hA</code> applies <code>hAB</code> to <code>hA</code>. No <code>App(Var("f"), Var("x"))</code> wrapper needed. The proof is a one-liner instead of a nested tree.</p>
+<p>The tactic version:</p>
+<pre class="giallo z-code"><code data-lang="plain"><span class="giallo-l"><span>theorem compose_tac (A B C : Prop) : (A -&gt; B) -&gt; (B -&gt; C) -&gt; A -&gt; C := by</span></span>
+<span class="giallo-l"><span>  intro hAB hBC hA</span></span>
+<span class="giallo-l"><span>  apply hBC</span></span>
+<span class="giallo-l"><span>  apply hAB</span></span>
+<span class="giallo-l"><span>  exact hA</span></span></code></pre>
+<p>Here <code>apply</code> works backwards from the goal. The goal is <code>C</code>. <code>apply hBC</code> says “I have <code>B -&gt; C</code>, so if I can prove <code>B</code>, I’m done.” Now the goal becomes <code>B</code>. <code>apply hAB</code> says “I have <code>A -&gt; B</code>, so if I can prove <code>A</code>, I’m done.” Now the goal becomes <code>A</code>. <code>exact hA</code> closes it.</p>
+<p>Working backwards from the goal is a tactic idiom that has no analog in the Python prover. It is one of the things that makes Lean proofs more natural than raw term construction.</p>
+<h2 id="what-you-just-saw"><a class="zola-anchor" href="#what-you-just-saw" aria-label="Anchor link for: what-you-just-saw">#</a>What You Just Saw</h2>
+<p>You proved three theorems in two systems. The logic is the same. The checker is the same kind of machine. But Lean gives you:</p>
+<ul>
+<li><strong>Cleaner syntax.</strong> <code>fun hA =&gt; hA</code> instead of <code>Lam("x", A, Var("x"))</code>.</li>
+<li><strong>Tactics.</strong> <code>intro</code>, <code>exact</code>, <code>apply</code> let you construct proofs step by step instead of writing the whole term at once.</li>
+<li><strong>Backwards reasoning.</strong> <code>apply</code> lets you work from the goal toward the hypotheses, which is often more natural than forward construction.</li>
+</ul>
+<h2 id="beyond-implication-equality-and-computation"><a class="zola-anchor" href="#beyond-implication-equality-and-computation" aria-label="Anchor link for: beyond-implication-equality-and-computation">#</a>Beyond Implication: Equality and Computation</h2>
+<p>The Python prover handles only implication. It cannot talk about equality, numbers, or computation inside types. Lean can.</p>
+<pre class="giallo z-code"><code data-lang="plain"><span class="giallo-l"><span>theorem one_plus_one : 1 + 1 = 2 := by</span></span>
+<span class="giallo-l"><span>  rfl</span></span></code></pre>
+<p><code>rfl</code> means reflexivity: both sides reduce to the same normal form, so equality holds by computation. Lean evaluates <code>1 + 1</code> to <code>2</code>, sees that both sides are identical, and closes the goal.</p>
+<p>This is one of the most important ideas in Lean. A lot of proving is not deep reasoning but getting both sides of a statement into forms that Lean’s reduction machinery can recognize as equal. In the Julia article, proving 1 + 1 = 2 took four steps of manual axiom chaining. In Lean, <code>rfl</code> triggers the kernel’s reduction and closes the goal.</p>
+<h2 id="rewriting"><a class="zola-anchor" href="#rewriting" aria-label="Anchor link for: rewriting">#</a>Rewriting</h2>
+<p>When <code>rfl</code> is not enough, you can rewrite one equality into another.</p>
+<pre class="giallo z-code"><code data-lang="plain"><span class="giallo-l"><span>theorem add_zero_twice (n : Nat) : (n + 0) + 0 = n := by</span></span>
+<span class="giallo-l"><span>  rw [Nat.add_zero]</span></span></code></pre>
+<p><code>rw</code> means: use an equality as a rewrite rule. <code>Nat.add_zero</code> is the lemma that <code>n + 0 = n</code>. Lean applies it to all matching subterms in the goal, closing it in one step.</p>
+<p>This is where Lean starts to feel less like programming and more like symbolic transformation. You apply proven equalities to transform the goal.</p>
+<h2 id="simplification"><a class="zola-anchor" href="#simplification" aria-label="Anchor link for: simplification">#</a>Simplification</h2>
+<p>Repeated rewriting gets tedious. <code>simp</code> is Lean’s general-purpose simplifier.</p>
+<pre class="giallo z-code"><code data-lang="plain"><span class="giallo-l"><span>theorem add_zero_twice_simp (n : Nat) : (n + 0) + 0 = n := by</span></span>
+<span class="giallo-l"><span>  simp</span></span></code></pre>
+<p><code>simp</code> applies a large collection of known simplification lemmas automatically. This is the first point where the gap between a toy prover and Lean becomes unmistakable. In the Python prover, you do everything by hand. In the Julia article, every step is a manual axiom chain. In Lean, <code>simp</code> handles the routine work.</p>
+<h2 id="induction"><a class="zola-anchor" href="#induction" aria-label="Anchor link for: induction">#</a>Induction</h2>
+<p>For properties that hold for all natural numbers, you need induction.</p>
+<pre class="giallo z-code"><code data-lang="plain"><span class="giallo-l"><span>theorem add_zero (n : Nat) : n + 0 = n := by</span></span>
+<span class="giallo-l"><span>  induction n with</span></span>
+<span class="giallo-l"><span>  | zero =&gt;</span></span>
+<span class="giallo-l"><span>      rfl</span></span>
+<span class="giallo-l"><span>  | succ n ih =&gt;</span></span>
+<span class="giallo-l"><span>      simp</span></span></code></pre>
+<p><code>induction n with</code> splits the proof into:</p>
+<ul>
+<li>the <code>zero</code> case</li>
+<li>the <code>succ</code> case, where you get an induction hypothesis <code>ih</code></li>
+</ul>
+<p>That is mathematical induction in executable form: base case, then inductive step.</p>
+<p>This is the moment where the earlier articles should click together:</p>
+<ul>
+<li>In the Python article, we could not do induction at all. The prover only handled propositional logic.</li>
+<li>In the Julia article, induction looked like recursion over <code>Nat</code> types, and every step was a manual axiom chain.</li>
+<li>In Lean, <code>induction</code> is a built-in tactic, and <code>simp</code> handles the routine cases. The same idea, but with the mechanical drudgery removed.</li>
+</ul>
+<h2 id="what-makes-lean-feel-different-from-programming"><a class="zola-anchor" href="#what-makes-lean-feel-different-from-programming" aria-label="Anchor link for: what-makes-lean-feel-different-from-programming">#</a>What Makes Lean Feel Different from Programming</h2>
+<p>Working in Lean is less like writing code and more like steering toward a target the tool keeps in front of you. The goal is always visible: you are trying to inhabit one specific type, and at every step Lean prints what remains to prove. The hypotheses in scope usually matter more than the order of commands you typed. And the high-level tactics, <code>rfl</code>, <code>rw</code>, <code>simp</code>, <code>induction</code>, all bottom out in a proof term checked against a small kernel, the same architecture as the Python and Julia provers earlier in this series, with far better tooling on top. The mental shift is from tracing how code runs to asking what would count as evidence that a statement holds.</p>
+<h2 id="a-good-way-to-learn"><a class="zola-anchor" href="#a-good-way-to-learn" aria-label="Anchor link for: a-good-way-to-learn">#</a>A Good Way to Learn</h2>
+<p>Learn Lean by reading goals, not by memorizing tactics.</p>
+<ol>
+<li>Look at the goal.</li>
+<li>Ask what shape of term would inhabit it.</li>
+<li>Use tactics only to help construct that term.</li>
+</ol>
+<p>So when you see:</p>
+<pre class="giallo z-code"><code data-lang="plain"><span class="giallo-l"><span>⊢ A -&gt; B -&gt; A</span></span></code></pre>
+<p>you should think:</p>
+<ul>
+<li>This is an implication, so I probably need <code>intro</code></li>
+<li>After two <code>intro</code>s, I should have <code>A</code> in the context</li>
+<li>Then <code>exact</code> that hypothesis</li>
+</ul>
+<p>You already know this from the Python article. The proof term is <code>fun hA _hB =&gt; hA</code>. The tactics are just an interface for building that same term incrementally.</p>
+<h2 id="where-to-go-next"><a class="zola-anchor" href="#where-to-go-next" aria-label="Anchor link for: where-to-go-next">#</a>Where to Go Next</h2>
+<p>After these first proofs, the next things worth learning are:</p>
+<ul>
+<li><code>cases</code> for splitting on inductive data</li>
+<li><code>constructor</code> for building structured proofs</li>
+<li><code>have</code> for introducing intermediate lemmas</li>
+<li><code>apply</code> for working backwards from the goal</li>
+<li><code>omega</code> for automatically solving linear arithmetic</li>
+<li><code>simp</code> and <code>rw</code> well enough that arithmetic proofs stop feeling manual</li>
+</ul>
+<p>At that point Lean becomes pleasant to use.</p>
+<p>Once you see proofs as typed constructions rather than ceremony, Lean’s tactics become predictable. And if you have followed this series from the beginning, you already have that mental model. The Python prover gave you the architecture. The Julia prover gave you the trust boundary. Lean gives you the automation to work at scale.</p>
+<p>The difficulty is the same as programming: details require precision.</p>
+
+
+        <div class="end-matter">
+          <nav class="previous-next-episodes" aria-label="Series navigation"><a href="https:&#x2F;&#x2F;federicocarrone.com&#x2F;series&#x2F;theorem-proving&#x2F;programming-a-mini-lean-in-julias-type-system&#x2F;" class="button text-align-start" rel="prev">
+                <span class="episode-nav-label">Previous episode</span>
+                <span class="episode-nav-title">Programming a Mini-Lean in Julia&#x27;s Type System</span>
+              </a></nav>
+
+          <p class="series-backlink">From the series <a href="/series/theorem-proving/">Theorem Proving</a>.</p>
+
+          <section class="cite" aria-label="How to cite">
+    <p class="cite-label eyebrow">Cite this</p><p class="cite-plain">Carrone, Federico. “Writing Your First Proofs in Lean.” From the series <em>Theorem Proving</em>. federicocarrone.com (March 2026). https:&#x2F;&#x2F;federicocarrone.com&#x2F;series&#x2F;theorem-proving&#x2F;writing-your-first-proofs-in-lean.</p>
+<pre class="cite-bibtex"><code>@misc{carrone2026writingyour,
+  title        = {Writing Your First Proofs in Lean},
+  author       = {Carrone, Federico},
+  series       = {Theorem Proving},
+  howpublished = {federicocarrone.com},
+  year         = {2026},
+  month        = mar,
+  url          = {https:&#x2F;&#x2F;federicocarrone.com&#x2F;series&#x2F;theorem-proving&#x2F;writing-your-first-proofs-in-lean}
+}</code></pre>
+  </section>
+
+
+          
+<p class="ai-colophon">Written with an LLM in the loop, like everything here. The ideas and the mistakes are mine. <a href="/about/#how-i-write">More on how I write</a>.</p>
+
+
+          
+          <ul class="tag-list" aria-label="Keywords">
+            <li><a href="/keywords/lean/">Lean</a></li>
+            <li><a href="/keywords/theorem-proving/">theorem proving</a></li>
+            <li><a href="/keywords/formal-verification/">formal verification</a></li>
+            <li><a href="/keywords/tactics/">tactics</a></li>
+            <li><a href="/keywords/induction/">induction</a></li>
+            <li><a href="/keywords/lean-4/">Lean 4</a></li>
+          </ul>
+          
+
+          
+  <nav class="ideas-in" aria-label="Ideas in this piece">
+    <span class="ideas-in-label">Ideas in this piece</span>
+    <a class="ideas-in-chip ideas-in-chip--systems" href="/explore/#idea=proof">Proof</a>
+    <a class="ideas-in-chip ideas-in-chip--systems" href="/explore/#idea=types">Types</a>
+  </nav>
+
+
+
+          
+          
+          <nav class="share-bar" aria-label="Share this article">
+            <span class="share-label">Share</span>
+            <a href="https://x.com/intent/tweet?url=https%3A%2F%2Ffedericocarrone%2Ecom%2Fseries%2Ftheorem%2Dproving%2Fwriting%2Dyour%2Dfirst%2Dproofs%2Din%2Dlean%2F&text=Writing%20Your%20First%20Proofs%20in%20Lean" target="_blank" rel="noopener noreferrer" title="Share on X">X</a>
+            <a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Ffedericocarrone%2Ecom%2Fseries%2Ftheorem%2Dproving%2Fwriting%2Dyour%2Dfirst%2Dproofs%2Din%2Dlean%2F" target="_blank" rel="noopener noreferrer" title="Share on LinkedIn">LinkedIn</a>
+            <a href="mailto:?subject=Writing%20Your%20First%20Proofs%20in%20Lean&body=https%3A%2F%2Ffedericocarrone%2Ecom%2Fseries%2Ftheorem%2Dproving%2Fwriting%2Dyour%2Dfirst%2Dproofs%2Din%2Dlean%2F" title="Share via email">Email</a>
+            <button class="share-copy" data-url="https:&#x2F;&#x2F;federicocarrone.com&#x2F;series&#x2F;theorem-proving&#x2F;writing-your-first-proofs-in-lean&#x2F;" title="Copy link">Copy link</button>
+          </nav>
+
+          <aside class="newsletter">
+  <p class="newsletter-cta">Enjoyed this? Subscribe to get new essays by email.</p>
+  <form action="https://buttondown.com/api/emails/embed-subscribe/federicocarrone" method="post" class="newsletter-form">
+    <input type="hidden" name="tag" value="federicocarrone.com" />
+    <input type="email" name="email" placeholder="your@email.com" required aria-label="Email address" autocomplete="email" />
+    <button type="submit">Subscribe</button>
+  </form>
+</aside>
+
+        </div>
+      </div>
+    </div>
+
+    
+  <nav class="read-next" aria-label="Read next">
+    <div class="section-head"><h2>Read next</h2></div>
+    <ul class="card-grid">
+      <li>
+        <a class="card" href="https://federicocarrone.com/series/concrete/proving-systems-code-in-lean/">
+          <img src="&#x2F;images&#x2F;photos&#x2F;gotthard-bridge-load-test.webp" class="card-image"
+  srcset="https://federicocarrone.com/processed_images/gotthard-bridge-load-test.e68c676c093f245d.webp 480w, https://federicocarrone.com/processed_images/gotthard-bridge-load-test.2c721aeec530db80.webp 800w, https://federicocarrone.com/processed_images/gotthard-bridge-load-test.0b77ed53c6cadf4c.webp 1200w"
+  sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 30vw"
+  width="2400" height="1350"
+  alt="Five steam locomotives stand in a row on an iron lattice railway bridge carried on tall stone piers over a misty Alpine gorge" style="object-position:center" loading="lazy" decoding="async" />
+          <span class="card-title">Can I prove Concrete programs in Lean?</span>
+          <span class="card-dek">The original roadmap for proving Concrete programs in Lean, updated now that part of that bridge exists: source contracts, proof obligations, Lean-checked evidence, stale detection, and an explicit trusted base.</span>
+        </a>
+      </li>
+      <li>
+        <a class="card" href="https://federicocarrone.com/series/theorem-proving/programming-a-mini-lean-in-julias-type-system/">
+          <img src="&#x2F;images&#x2F;photos&#x2F;pascaline-1642.webp" class="card-image"
+  srcset="https://federicocarrone.com/processed_images/pascaline-1642.6d779dd85a1499a8.webp 480w, https://federicocarrone.com/processed_images/pascaline-1642.dc6ad713ff465721.webp 800w, https://federicocarrone.com/processed_images/pascaline-1642.7f184cbf9bd0e426.webp 1200w"
+  sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 30vw"
+  width="2042" height="1119"
+  alt="A brass box with a row of six spoked dials along its front and small result windows along the top edge" style="object-position:center" loading="lazy" decoding="async" />
+          <span class="card-title">Programming a Mini-Lean in Julia’s Type System</span>
+          <span class="card-dek">Guillermo Angeris builds a working theorem prover in 61 lines of Julia. A tiny trusted kernel, six axioms, and the compiler does the rest. Here is the construction.</span>
+        </a>
+      </li>
+      <li>
+        <a class="card" href="https://federicocarrone.com/articles/formal-verification-moves-trust/">
+          <img src="&#x2F;images&#x2F;photos&#x2F;difference-engine.webp" class="card-image"
+  srcset="https://federicocarrone.com/processed_images/difference-engine.4b2a06aa0e699d8b.webp 480w, https://federicocarrone.com/processed_images/difference-engine.8a58e1aaa44df9db.webp 800w, https://federicocarrone.com/processed_images/difference-engine.acac159c7496da1c.webp 1200w"
+  sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 30vw"
+  width="2400" height="1983"
+  alt="Brass columns of numbered gear wheels on a working Babbage Difference Engine" style="object-position:center" loading="lazy" decoding="async" />
+          <span class="card-title">A Proof Is Only as Good as Its Spec</span>
+          <span class="card-dek">Formal verification doesn&#x27;t eliminate risk. It relocates it into the spec, the model, and the trusted base. Five runnable Lean 4 proofs that compile cleanly and still sit on real bugs.</span>
+        </a>
+      </li>
+      
+    </ul>
+  </nav>
+  
+
+  </article>
+
+</main>
+
+<footer class="full-width content-grid">
+  <div class="footer">
+    <div class="footer-brand">
+      <a class="site-brand" href="/">Federico Carrone</a>
+      <p>Buenos Aires. Writing on what compounds over time.</p>
+    </div>
+    <div>
+      <h2>Contact me</h2>
+
+      <ul>
+        <li><a href="mailto:mail@fcarrone.com" title="Email">mail@fcarrone.com</a></li>
+        <li><a href="https://x.com/federicocarrone" title="Say hi on X" rel="me">X</a></li>
+        <li><a href="https://github.com/unbalancedparentheses" title="Say hi on GitHub">GitHub</a></li>
+        <li><a href="https://www.linkedin.com/in/federicocarrone/" title="Connect on LinkedIn" rel="me">LinkedIn</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>Companies</h2>
+
+      <ul>
+        <li><a href="https://ergodicgroup.com">ergodicgroup.com</a></li>
+        <li><a href="https://lambdaclass.com/">lambdaclass.com</a></li>
+      </ul>
+    </div>
+
+    <div>
+      <h2>Browse</h2>
+
+      <ul>
+        <li><a href="/keywords/">Topics</a></li>
+        <li><a href="https://federicocarrone.com/rss.xml">RSS</a></li>
+        <li><a href="https://federicocarrone.com/atom.xml">Atom</a></li>
+      </ul>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

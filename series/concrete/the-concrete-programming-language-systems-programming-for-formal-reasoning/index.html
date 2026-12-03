@@ -1,0 +1,523 @@
+<!doctype html>
+<html lang="en">
+<head><meta http-equiv="content-type" content="text/html; charset=utf-8" />
+
+  <meta
+  http-equiv="content-security-policy"
+  content="default-src 'self'; img-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self' https://cloud.umami.is; child-src 'self' https://www.youtube-nocookie.com; connect-src 'self' https://api-gateway.umami.dev; form-action 'self' https://buttondown.com"
+  >
+
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="color-scheme" content="dark light" />
+  <meta name="theme-color" content="#0a0a0b" />
+
+  <title>Why Concrete Exists | Federico Carrone</title>
+
+  <link rel="preload" href="/fonts/gloock-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/fonts/pagella-regular-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="https://federicocarrone.com/style/min/main.css?h=0b1fb4744e9375336f1a" />
+  
+  <link rel="stylesheet" href="https://federicocarrone.com/giallo.css" />
+
+  <link rel="icon" type="image/svg+xml" href="https://federicocarrone.com/favicon.svg" />
+  <link rel="icon" type="image/png" sizes="48x48" href="https://federicocarrone.com/favicon-48.png" />
+  <link rel="icon" type="image/x-icon" href="https://federicocarrone.com/favicon.ico" />
+  <link rel="apple-touch-icon" sizes="180x180" href="https://federicocarrone.com/apple-touch-icon.png" />
+  <link rel="alternate" type="application/rss+xml" title="RSS Feed" href="https://federicocarrone.com/rss.xml" />
+  <link rel="alternate" type="application/atom+xml" title="Atom Feed" href="https://federicocarrone.com/atom.xml" />
+  <link rel="alternate" type="text/plain" title="LLM Context" href="https://federicocarrone.com/llms.txt" />
+  <link rel="alternate" type="text/plain" title="LLM Full Context" href="https://federicocarrone.com/llms-full.txt" />
+  <link rel="alternate" type="text/markdown" title="Markdown" href="https://federicocarrone.com/series/concrete/the-concrete-programming-language-systems-programming-for-formal-reasoning/index.md" />
+
+  <link rel="preconnect" href="https://cloud.umami.is" crossorigin />
+  <link rel="dns-prefetch" href="https://cloud.umami.is" />
+  <link rel="preconnect" href="https://api-gateway.umami.dev" crossorigin />
+  <link rel="dns-prefetch" href="https://api-gateway.umami.dev" />
+
+  <meta name="author" content="Federico Carrone" />
+  <meta name="robots" content="index, follow" />
+  <meta name="description" content="Concrete is a systems language designed so the compiler can reason about what code does: authority, allocation, resource lifetimes, and proof surface." />
+  <meta property="og:title" content="Why Concrete Exists, from the series Concrete" />
+  <meta property="og:description" content="Concrete is a systems language designed so the compiler can reason about what code does: authority, allocation, resource lifetimes, and proof surface." />
+  <meta property="og:site_name" content="Federico Carrone" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="article:published_time" content="2025-12-26T00:00:00Z" />
+  <meta property="article:modified_time" content="2026-10-04T00:00:00Z" />
+  <meta property="article:author" content="https://federicocarrone.com/about/" />
+  <meta property="article:tag" content="programming-languages" />
+  <meta property="article:tag" content="formal-verification" />
+  <meta property="article:tag" content="type systems" />
+  <meta property="article:tag" content="lean" />
+  <meta property="article:tag" content="concrete" /><meta property="og:type" content="article" />
+  <meta property="og:url" content="https://federicocarrone.com/series/concrete/the-concrete-programming-language-systems-programming-for-formal-reasoning/" />
+  <meta property="og:image" content="https://federicocarrone.com/processed_images/hoover-dam-tunnel-lining.246b271d968483a9.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Inside a huge circular tunnel, a lit steel formwork carriage stands between a rough blasted rock wall and a smooth curved concrete lining, with workers and a truck on the wet floor" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Why Concrete Exists" />
+  <meta name="twitter:description" content="Concrete is a systems language designed so the compiler can reason about what code does: authority, allocation, resource lifetimes, and proof surface." />
+  <meta name="twitter:image" content="https://federicocarrone.com/processed_images/hoover-dam-tunnel-lining.246b271d968483a9.jpg" />
+  <meta name="twitter:site" content="@federicocarrone" />
+  <meta name="twitter:creator" content="@federicocarrone" />
+  <link rel="alternate" hreflang="en" href="https://federicocarrone.com/series/concrete/the-concrete-programming-language-systems-programming-for-formal-reasoning/" />
+  <link rel="alternate" hreflang="x-default" href="https://federicocarrone.com/series/concrete/the-concrete-programming-language-systems-programming-for-formal-reasoning/" />
+  <link rel="alternate" hreflang="es" href="https://federicocarrone.com/es/series/concrete/the-concrete-programming-language-systems-programming-for-formal-reasoning/" />
+  <link rel="canonical" href="https://federicocarrone.com/series/concrete/the-concrete-programming-language-systems-programming-for-formal-reasoning/" />
+
+  <script defer src="https://cloud.umami.is/script.js" data-website-id="062ee306-b2e8-479b-80fd-1afeefa0bb29"></script>
+  <script defer src="https://federicocarrone.com/js/code-copy.js?h=92f422011ed543a4a331"></script>
+  <script defer src="https://federicocarrone.com/js/reading-progress.js?h=8ec4e2a70c0de7366ab0"></script>
+  <script defer src="https://federicocarrone.com/js/ui.js?h=b32485c832f619c91c18"></script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "@id": "https://federicocarrone.com/#website",
+    "url": "https://federicocarrone.com/",
+    "name": "Federico Carrone",
+    "alternateName": "federicocarrone.com",
+    "publisher": {
+      "@type": "Person",
+      "@id": "https://federicocarrone.com/about/#person",
+      "name": "Federico Carrone",
+      "url": "https://federicocarrone.com/about/"
+    },
+    "inLanguage": "en",
+    "potentialAction": {
+      "@type": "SearchAction",
+      "target": {
+        "@type": "EntryPoint",
+        "urlTemplate": "https://federicocarrone.com/search/?q={search_term_string}"
+      },
+      "query-input": "required name=search_term_string"
+    }
+  }
+  </script>
+
+  
+  
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": "Why Concrete Exists",
+    "author": [{
+      "@type": "Person",
+      "@id": "https://federicocarrone.com/about/#person",
+      "name": "Federico Carrone",
+      "url": "https://federicocarrone.com/about/",
+      "sameAs": [
+        "https://x.com/federicocarrone",
+        "https://github.com/unbalancedparentheses",
+        "https://www.linkedin.com/in/federicocarrone/",
+        "https://ergodicgroup.com/team/"
+      ]
+    }],
+    "publisher": {
+      "@type": "Person",
+      "@id": "https://federicocarrone.com/about/#person",
+      "name": "Federico Carrone",
+      "url": "https://federicocarrone.com"
+    },
+    "url": "https://federicocarrone.com/series/concrete/the-concrete-programming-language-systems-programming-for-formal-reasoning/",
+    "isPartOf": [
+      {
+        "@id": "https://federicocarrone.com/#website"
+      },
+      {
+        "@type": "CreativeWorkSeries",
+        "name": "Concrete",
+        "url": "https://federicocarrone.com/series/concrete/"
+      }
+    ],
+    "inLanguage": "en",
+    "datePublished": "2025-12-26",
+    "dateModified": "2026-10-04",
+    "image": "https://federicocarrone.com/processed_images/hoover-dam-tunnel-lining.246b271d968483a9.jpg",
+    "description": "Concrete is a systems language designed so the compiler can reason about what code does: authority, allocation, resource lifetimes, and proof surface.",
+    "keywords": "programming-languages, formal-verification, type systems, lean, concrete",
+    "wordCount": 1552,
+    "timeRequired": "PT8M",
+    "mainEntityOfPage": {
+      "@type": "WebPage",
+      "@id": "https://federicocarrone.com/series/concrete/the-concrete-programming-language-systems-programming-for-formal-reasoning/"
+    }
+  }
+  </script>
+  
+</head>
+<body class="content-grid has-hero">
+
+<a class="skip-link" href="#main">Skip to content</a>
+<div id="reading-progress" class="full-width" aria-hidden="true"></div><header class="site-header full-width">
+  <a class="site-brand" href="/">Federico Carrone</a>
+  <nav id="menu" aria-label="Main navigation">
+    <button id="menu-toggle" class="menu-toggle" aria-label="Toggle menu" aria-expanded="false">&#9776;</button>
+    <ul>
+      <li><a href="/about/">About</a></li>
+      <li><a href="/articles/">Articles</a></li>
+      <li><a href="/series/" aria-current="page">Series</a></li>
+      <li><a href="/talks/">Talks</a></li>
+      <li><a href="/library/">Library</a></li>
+      <li><a href="/explore/">Explore</a></li>
+      <li><a href="/licenciatura-sistemas-complejos/">Complex Systems</a></li>
+      <li><a href="/search/">Search</a></li>
+      <li class="lang-switch" aria-label="Language">
+        <span class="lang-current" aria-current="true" title="English">EN</span><a href="https://federicocarrone.com/es/series/concrete/the-concrete-programming-language-systems-programming-for-formal-reasoning/" hreflang="es" lang="es" title="Leer en español">ES</a>
+      </li>
+    </ul>
+  </nav>
+</header>
+
+<main id="main" class="full-width content-grid" vocab="https://schema.org">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Home",
+        "item": "https://federicocarrone.com/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Series",
+        "item": "https://federicocarrone.com/series/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "Concrete",
+        "item": "https://federicocarrone.com/series/concrete/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 4,
+        "name": "Why Concrete Exists"
+      }
+    ]
+  }
+  </script>
+
+  <article class="series-episode" typeof="Article">
+    <span property="isPartOf" typeof="CreativeWorkSeries" hidden><span property="name">Concrete</span><link property="url" href="https://federicocarrone.com/series/concrete/" /></span>
+    <header class="page-hero full-width">
+    <img src="&#x2F;images&#x2F;photos&#x2F;hoover-dam-tunnel-lining.webp"
+  srcset="https://federicocarrone.com/processed_images/hoover-dam-tunnel-lining.f49cf6f1a83ac0be.webp 640w, https://federicocarrone.com/processed_images/hoover-dam-tunnel-lining.0f39c7fb6000ceb4.webp 1024w, https://federicocarrone.com/processed_images/hoover-dam-tunnel-lining.8f00ffb716ed3fef.webp 1600w, https://federicocarrone.com/processed_images/hoover-dam-tunnel-lining.0fac970efc695a2d.webp 2400w"
+  sizes="100vw"
+  width="2400" height="1696"
+  alt="Inside a huge circular tunnel, a lit steel formwork carriage stands between a rough blasted rock wall and a smooth curved concrete lining, with workers and a truck on the wet floor" fetchpriority="high" />
+    <div class="page-hero-body">
+      <a class="eyebrow" href="/series/concrete/">Series · Concrete — Systems programming with explicit guarantees</a>
+      <h1 property="name">Why Concrete Exists</h1>
+      <p class="page-hero-dek">Concrete is a systems language designed so the compiler can reason about what code does: authority, allocation, resource lifetimes, and proof surface.</p>
+      <div class="page-hero-meta">
+        <time datetime="2025-12-26" property="datePublished">December 26, 2025</time>
+        <span property="timeRequired" content="PT8M">8 min read</span>
+        <span property="keywords" content="programming-languages, formal-verification, type systems, lean, concrete"><a href="/keywords/programming-languages/">Programming Languages</a> · <a href="/keywords/formal-verification/">Formal Verification</a> · <a href="/keywords/type-systems/">Type Systems</a> · <a href="/keywords/lean/">Lean</a> · <a href="/keywords/concrete/">Concrete</a></span>
+      </div>
+    </div>
+  </header>
+  <p class="hero-caption full-width">
+    <span class="eyebrow">On the image</span>
+    <span class="hero-caption-note">Raw blasted rock on one side, a smooth poured wall on the other, and the steel form that turns one into the other. Concrete exists to do that to systems code: take behavior that is rough and implicit and give it a surface the compiler can measure.</span>
+    <span>Pouring the side-wall lining of Diversion Tunnel No. 4, Hoover Dam, July 1932. Photo: unknown U.S. Bureau of Reclamation photographer, public domain, via Wikimedia Commons (National Archives 293698).</span>
+  </p>
+
+
+    <div class="reading paper">
+      <aside class="reading-rail">
+        
+  
+  <nav class="toc" aria-label="Table of contents">
+    <h2>Table of contents</h2>
+    <ul>
+      <li>
+        <a href="https://federicocarrone.com/series/concrete/the-concrete-programming-language-systems-programming-for-formal-reasoning/#the-problem">The problem</a>
+      </li>
+      <li>
+        <a href="https://federicocarrone.com/series/concrete/the-concrete-programming-language-systems-programming-for-formal-reasoning/#the-core-bets">The core bets</a>
+      </li>
+      <li>
+        <a href="https://federicocarrone.com/series/concrete/the-concrete-programming-language-systems-programming-for-formal-reasoning/#what-that-looks-like-in-practice">What that looks like in practice</a>
+      </li>
+      <li>
+        <a href="https://federicocarrone.com/series/concrete/the-concrete-programming-language-systems-programming-for-formal-reasoning/#what-concrete-is-for">What Concrete is for</a>
+      </li>
+      <li>
+        <a href="https://federicocarrone.com/series/concrete/the-concrete-programming-language-systems-programming-for-formal-reasoning/#what-concrete-is-not-for">What Concrete is not for</a>
+      </li>
+      <li>
+        <a href="https://federicocarrone.com/series/concrete/the-concrete-programming-language-systems-programming-for-formal-reasoning/#why-lean-matters">Why Lean matters</a>
+      </li>
+      <li>
+        <a href="https://federicocarrone.com/series/concrete/the-concrete-programming-language-systems-programming-for-formal-reasoning/#what-exists-today">What exists today</a>
+      </li>
+      <li>
+        <a href="https://federicocarrone.com/series/concrete/the-concrete-programming-language-systems-programming-for-formal-reasoning/#where-to-go-next">Where to go next</a>
+      </li>
+    </ul>
+  </nav>
+  
+
+      </aside>
+
+      <div class="prose">
+        
+
+        <blockquote>
+<p>This is the foundation piece for the Concrete series.
+If you want the most practical demonstration first, start with <a href="https://federicocarrone.com/series/concrete/when-the-compiler-is-the-oracle/">When the Compiler Is the Oracle</a>. If you want the living language reference, use <a href="https://federicocarrone.com/series/concrete/spec/">Concrete Spec</a>.</p>
+</blockquote>
+<p>Systems programming has a recurring problem. We want to write code close to the machine, but we also want to make strong claims about what that code does. Does it allocate? Does it touch the network? Does it leak resources? Can it be audited without tracing twenty helper functions and three layers of library convention?</p>
+<p>Most languages answer those questions indirectly. You read the implementation. You profile. You infer from style. You trust <code>unsafe</code> blocks, docs, and review discipline. Even in strong languages, much of what matters about a program lives outside the type system.</p>
+<p>Concrete exists because I think that is the wrong place to stop.</p>
+<p>Concrete is a systems language built around a single organizing principle: <strong>every important property the compiler can know about a program should be explicit enough for humans and machines to act on directly</strong>.</p>
+<span id="continue-reading"></span><h2 id="the-problem"><a class="zola-anchor" href="#the-problem" aria-label="Anchor link for: the-problem">#</a>The problem</h2>
+<p>The usual systems-language tradeoff is framed as performance versus safety. That is real, but it is not the only tension that matters.</p>
+<p>There is another one:</p>
+<ul>
+<li>languages can be expressive enough to build serious software</li>
+<li>or they can be simple enough that the compiler can explain what the software is doing</li>
+</ul>
+<p>When a language gets more implicit, more inferential, and more feature-rich, the gap between “what the code does” and “what the compiler can state plainly” gets wider. Destructors run invisibly. Allocation hides inside convenience patterns. Effectful behavior is ambient. Trust boundaries collapse into one broad <code>unsafe</code> bucket. Code remains writable, but it gets harder to audit, harder to prove, and harder to optimize from semantic facts rather than benchmark noise.</p>
+<p>Concrete is an attempt to push in the other direction: a narrower language that gives up convenience so the compiler can expose more truth.</p>
+<h2 id="the-core-bets"><a class="zola-anchor" href="#the-core-bets" aria-label="Anchor link for: the-core-bets">#</a>The core bets</h2>
+<p>Concrete makes five bets.</p>
+<p><strong>1. Effects belong in function signatures.</strong> If a function reads a file, allocates, touches the clock, or calls the network, that should be visible in its type via capabilities such as <code>with(File)</code> or <code>with(Alloc)</code>. No ambient authority, no guessing from implementation detail.</p>
+<p><strong>2. Ownership should be linear by default.</strong> Rust’s affine ownership prevents use-after-free, but it still lets you forget a value and let Drop clean up behind your back. Concrete is stricter. Owned values must be consumed exactly once. Cleanup is explicit with <code>destroy</code> and <code>defer</code>. That is more ceremonial, but it means resource lifetimes are part of the visible program rather than a hidden compiler action.</p>
+<p><strong>3. Hidden behavior is the enemy.</strong> No implicit destructors, no hidden allocation, no operator overloading, no closures with invisible captures, no exceptions unwinding through code you cannot see. When you read a function, the goal is that you are looking at what actually executes.</p>
+<p><strong>4. Smaller beats cleverer.</strong> I do not want a language that keeps absorbing more machinery in exchange for stronger guarantees. I want one effect model, one ownership model, one small grammar, and a core language that still fits in a human head.</p>
+<p><strong>5. The compiler should produce structured knowledge, not just pass/fail.</strong> If the language is explicit enough, the compiler can report things like capability usage, trust boundaries, allocation sites, public interface surface, and proof-eligible subsets. That changes how humans review code and how automated agents improve it.</p>
+<h2 id="what-that-looks-like-in-practice"><a class="zola-anchor" href="#what-that-looks-like-in-practice" aria-label="Anchor link for: what-that-looks-like-in-practice">#</a>What that looks like in practice</h2>
+<p>This design leads to a specific kind of language.</p>
+<p>A pure function is pure because it declares no capabilities and the compiler proves that claim through the call graph.</p>
+<p>A function that allocates says <code>with(Alloc)</code>.</p>
+<p>A function that can read files says <code>with(File)</code>.</p>
+<p>A function that crosses a foreign or semantically dangerous boundary says <code>with(Unsafe)</code>.</p>
+<p>A function that manages a resource shows its cleanup in the source with <code>defer destroy(x)</code>.</p>
+<p>A piece of low-level implementation trickery can be marked <code>trusted</code>, separating internal pointer-level unsafety from externally visible semantic authority.</p>
+<p>The result goes beyond “safer C” or “stricter Rust.” It is a language whose semantics are meant to be legible enough that the compiler can answer higher-level questions directly.</p>
+<p>That is why the later posts in this series focus on things like:</p>
+<ul>
+<li>why Rust’s effect debate points toward a smaller language, not a larger one</li>
+<li>why explicitness matters for AI-assisted generation</li>
+<li>why a Lean-based compiler creates an opening for proving real systems code</li>
+<li>why compiler reports can become a practical optimization loop</li>
+<li>what Concrete makes worse in exchange for those properties</li>
+</ul>
+<h2 id="what-concrete-is-for"><a class="zola-anchor" href="#what-concrete-is-for" aria-label="Anchor link for: what-concrete-is-for">#</a>What Concrete is for</h2>
+<p>Concrete is not trying to be the best language for everything.</p>
+<p>It is aimed at code where hidden behavior is expensive:</p>
+<ul>
+<li>firmware</li>
+<li>security boundaries</li>
+<li>cryptographic software</li>
+<li>policy engines</li>
+<li>safety-critical components</li>
+<li>systems code that may eventually need formal verification</li>
+</ul>
+<p>These are domains where “what can this function do?” is not a stylistic question but an audit question, sometimes a certification question.</p>
+<p>For those domains, I think a smaller and more explicit language is a better trade than a more ergonomic and more magical one.</p>
+<h2 id="what-concrete-is-not-for"><a class="zola-anchor" href="#what-concrete-is-not-for" aria-label="Anchor link for: what-concrete-is-not-for">#</a>What Concrete is not for</h2>
+<p>Concrete is not a convenience-first language.</p>
+<p>It is worse than Rust or Zig at many pleasant things:</p>
+<ul>
+<li>resource-heavy code is more verbose because cleanup is explicit</li>
+<li>higher-order composition is more explicit because there are no closures with hidden captures</li>
+<li>the ecosystem is early</li>
+<li>the tooling stack is still immature compared with established languages</li>
+</ul>
+<p>That cost comes from the design. A later tradeoffs post will make it explicit in more detail.</p>
+<p>I think those costs are worth paying for some domains and not worth paying for others. Concrete’s upsides and downsides come from the same constraints.</p>
+<h2 id="why-lean-matters"><a class="zola-anchor" href="#why-lean-matters" aria-label="Anchor link for: why-lean-matters">#</a>Why Lean matters</h2>
+<p>Concrete’s compiler is written in Lean 4. That started as a practical implementation decision, but it has architectural consequences.</p>
+<p>Every Concrete program becomes native Lean data as it moves through the compiler pipeline. That creates a path, still incomplete but very real, from systems code to proof tooling without stitching together two unrelated ecosystems. It also encourages a language shape that can actually be formalized: small core semantics, explicit effects, explicit ownership, limited implicit machinery.</p>
+<p>I do not think “written in Lean” is the main reason to care about Concrete. The main reason is the language design itself. But Lean makes the long-term verification story more plausible than it would be otherwise.</p>
+<h2 id="what-exists-today"><a class="zola-anchor" href="#what-exists-today" aria-label="Anchor link for: what-exists-today">#</a>What exists today</h2>
+<p>Concrete is no longer just a sketch. The compiler is a real Lean 4 codebase with a staged pipeline, a substantial test suite, an expanding standard library, contracts in source, proof reports, and audit-oriented report modes.</p>
+<p>What does not yet exist is just as important:</p>
+<ul>
+<li>no proof that the checker or the compilation pipeline is sound, and no verified path from the compiler’s core IR to the binary</li>
+<li>no mature formatter, package manager, or LSP</li>
+<li>no broad adoption story yet</li>
+</ul>
+<p>The biggest change since this foundation piece was first written is that the proof story has stopped being just a direction. Some functions now carry proof links in the source. If the function changes, the proof can go stale instead of quietly staying green. Reports distinguish a Lean-checked theorem from a compiler-enforced fact, a solver result, an assumption, or a missing proof. The honest claim is still not “the compiler is verified.” It is narrower and more useful: selected claims about selected functions can now be proved, reported, diffed, and audited without pretending they are all the same kind of guarantee.</p>
+<p>So the right way to read this series is not “finished language announcement.” It is “a case for a particular design direction, with some parts already working and others still being built.”</p>
+<h2 id="where-to-go-next"><a class="zola-anchor" href="#where-to-go-next" aria-label="Anchor link for: where-to-go-next">#</a>Where to go next</h2>
+<p>If you want the rest of the argument, read the series in roughly this order:</p>
+<ol>
+<li><a href="https://federicocarrone.com/series/concrete/the-concrete-programming-language-systems-programming-for-formal-reasoning/">Why Concrete Exists</a></li>
+<li><a href="https://federicocarrone.com/series/concrete/rusts-grand-vision-and-concretes-answer/">The Rust Effects Debate and Concrete’s Case for a Smaller Language</a></li>
+<li><a href="https://federicocarrone.com/series/concrete/the-ai-training-data-trap-for-programming-languages-has-an-exit/">The AI Training Data Trap for Programming Languages Has an Exit</a></li>
+<li><a href="https://federicocarrone.com/series/concrete/proving-systems-code-in-lean/">Can I prove Concrete programs in Lean?</a></li>
+<li><a href="https://federicocarrone.com/series/concrete/when-the-compiler-is-the-oracle/">When the Compiler Is the Oracle</a></li>
+<li><a href="https://federicocarrone.com/series/concrete/what-concrete-makes-worse/">What Concrete Makes Worse</a></li>
+<li><a href="https://federicocarrone.com/series/concrete/a-fact-producing-compiler/">A Fact-Producing Compiler</a></li>
+</ol>
+<p>If you want the language details rather than the essay version, use <a href="https://federicocarrone.com/series/concrete/spec/">Concrete Spec</a>.</p>
+<p>That is the bet behind Concrete: not a more expressive systems language, but a more legible one. A language that constrains the programmer so the compiler can say more that is actually useful.</p>
+<p><em>Updated October 2026 to match the current compiler: the list of what does not exist yet now names the unproven checker and pipeline instead of a verified kernel.</em></p>
+
+
+        <div class="end-matter">
+          <nav class="previous-next-episodes" aria-label="Series navigation"><a href="https:&#x2F;&#x2F;federicocarrone.com&#x2F;series&#x2F;concrete&#x2F;rusts-grand-vision-and-concretes-answer&#x2F;" class="button text-align-end" rel="next">
+                <span class="episode-nav-label">Next episode</span>
+                <span class="episode-nav-title">The Rust Effects Debate and Concrete&#x27;s Case for a Smaller Language</span>
+              </a></nav>
+
+          <p class="series-backlink">From the series <a href="/series/concrete/">Concrete</a>.</p>
+
+          <section class="cite" aria-label="How to cite">
+    <p class="cite-label eyebrow">Cite this</p><p class="cite-plain">Carrone, Federico. “Why Concrete Exists.” From the series <em>Concrete</em>. federicocarrone.com (December 2025). https:&#x2F;&#x2F;federicocarrone.com&#x2F;series&#x2F;concrete&#x2F;the-concrete-programming-language-systems-programming-for-formal-reasoning.</p>
+<pre class="cite-bibtex"><code>@misc{carrone2025concreteprogramming,
+  title        = {Why Concrete Exists},
+  author       = {Carrone, Federico},
+  series       = {Concrete},
+  howpublished = {federicocarrone.com},
+  year         = {2025},
+  month        = dec,
+  url          = {https:&#x2F;&#x2F;federicocarrone.com&#x2F;series&#x2F;concrete&#x2F;the-concrete-programming-language-systems-programming-for-formal-reasoning}
+}</code></pre>
+  </section>
+
+
+          
+<p class="ai-colophon">Written with an LLM in the loop, like everything here. The ideas and the mistakes are mine. <a href="/about/#how-i-write">More on how I write</a>.</p>
+
+
+          
+          <ul class="tag-list" aria-label="Keywords">
+            <li><a href="/keywords/programming-languages/">Programming Languages</a></li>
+            <li><a href="/keywords/formal-verification/">Formal Verification</a></li>
+            <li><a href="/keywords/type-systems/">Type Systems</a></li>
+            <li><a href="/keywords/lean/">Lean</a></li>
+            <li><a href="/keywords/concrete/">Concrete</a></li>
+          </ul>
+          
+
+          
+  <nav class="ideas-in" aria-label="Ideas in this piece">
+    <span class="ideas-in-label">Ideas in this piece</span>
+    <a class="ideas-in-chip ideas-in-chip--systems" href="/explore/#idea=proof">Proof</a>
+    <a class="ideas-in-chip ideas-in-chip--systems" href="/explore/#idea=capabilities">Capabilities</a>
+    <a class="ideas-in-chip ideas-in-chip--systems" href="/explore/#idea=compilers">Compilers</a>
+    <a class="ideas-in-chip ideas-in-chip--systems" href="/explore/#idea=trust">Trust</a>
+  </nav>
+
+
+
+          
+          
+          <nav class="share-bar" aria-label="Share this article">
+            <span class="share-label">Share</span>
+            <a href="https://x.com/intent/tweet?url=https%3A%2F%2Ffedericocarrone%2Ecom%2Fseries%2Fconcrete%2Fthe%2Dconcrete%2Dprogramming%2Dlanguage%2Dsystems%2Dprogramming%2Dfor%2Dformal%2Dreasoning%2F&text=Why%20Concrete%20Exists" target="_blank" rel="noopener noreferrer" title="Share on X">X</a>
+            <a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Ffedericocarrone%2Ecom%2Fseries%2Fconcrete%2Fthe%2Dconcrete%2Dprogramming%2Dlanguage%2Dsystems%2Dprogramming%2Dfor%2Dformal%2Dreasoning%2F" target="_blank" rel="noopener noreferrer" title="Share on LinkedIn">LinkedIn</a>
+            <a href="mailto:?subject=Why%20Concrete%20Exists&body=https%3A%2F%2Ffedericocarrone%2Ecom%2Fseries%2Fconcrete%2Fthe%2Dconcrete%2Dprogramming%2Dlanguage%2Dsystems%2Dprogramming%2Dfor%2Dformal%2Dreasoning%2F" title="Share via email">Email</a>
+            <button class="share-copy" data-url="https:&#x2F;&#x2F;federicocarrone.com&#x2F;series&#x2F;concrete&#x2F;the-concrete-programming-language-systems-programming-for-formal-reasoning&#x2F;" title="Copy link">Copy link</button>
+          </nav>
+
+          <aside class="newsletter">
+  <p class="newsletter-cta">Enjoyed this? Subscribe to get new essays by email.</p>
+  <form action="https://buttondown.com/api/emails/embed-subscribe/federicocarrone" method="post" class="newsletter-form">
+    <input type="hidden" name="tag" value="federicocarrone.com" />
+    <input type="email" name="email" placeholder="your@email.com" required aria-label="Email address" autocomplete="email" />
+    <button type="submit">Subscribe</button>
+  </form>
+</aside>
+
+        </div>
+      </div>
+    </div>
+
+    
+  <nav class="read-next" aria-label="Read next">
+    <div class="section-head"><h2>Read next</h2></div>
+    <ul class="card-grid">
+      <li>
+        <a class="card" href="https://federicocarrone.com/series/theorem-proving/programming-a-mini-lean-in-julias-type-system/">
+          <img src="&#x2F;images&#x2F;photos&#x2F;pascaline-1642.webp" class="card-image"
+  srcset="https://federicocarrone.com/processed_images/pascaline-1642.6d779dd85a1499a8.webp 480w, https://federicocarrone.com/processed_images/pascaline-1642.dc6ad713ff465721.webp 800w, https://federicocarrone.com/processed_images/pascaline-1642.7f184cbf9bd0e426.webp 1200w"
+  sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 30vw"
+  width="2042" height="1119"
+  alt="A brass box with a row of six spoked dials along its front and small result windows along the top edge" style="object-position:center" loading="lazy" decoding="async" />
+          <span class="card-title">Programming a Mini-Lean in Julia’s Type System</span>
+          <span class="card-dek">Guillermo Angeris builds a working theorem prover in 61 lines of Julia. A tiny trusted kernel, six axioms, and the compiler does the rest. Here is the construction.</span>
+        </a>
+      </li>
+      <li>
+        <a class="card" href="https://federicocarrone.com/series/concrete/nutrition-labels-for-trust/">
+          <img src="&#x2F;images&#x2F;photos&#x2F;seattle-scale-inspector.webp" class="card-image"
+  srcset="https://federicocarrone.com/processed_images/seattle-scale-inspector.fc4a0e34719399e6.webp 480w, https://federicocarrone.com/processed_images/seattle-scale-inspector.75bd9a1a065b4bd0.webp 800w, https://federicocarrone.com/processed_images/seattle-scale-inspector.4650d8e9f53b3b35.webp 1200w"
+  sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 30vw"
+  width="2400" height="1452"
+  alt="A man in a hat and overcoat adjusts the beam of a scale inside a shed window while a wheeled cart stacked with rectangular test weights stands beside him" style="object-position:center" loading="lazy" decoding="async" />
+          <span class="card-title">Nutrition Labels for Trust</span>
+          <span class="card-dek">Vitalik Buterin wants trust nutrition labels for software. Concrete shows what the machine-and-math half looks like when the compiler produces it instead of a vendor writing prose.</span>
+        </a>
+      </li>
+      <li>
+        <a class="card" href="https://federicocarrone.com/articles/type-systems/">
+          <img src="&#x2F;images&#x2F;photos&#x2F;eniac-front-panels.webp" class="card-image"
+  srcset="https://federicocarrone.com/processed_images/eniac-front-panels.663da342e2465336.webp 480w, https://federicocarrone.com/processed_images/eniac-front-panels.fe817a9bf458f261.webp 800w, https://federicocarrone.com/processed_images/eniac-front-panels.54f87e8efa4b8932.webp 1200w"
+  sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 30vw"
+  width="2400" height="1924"
+  alt="A long row of ENIAC panels covered in dials, switches and patch cables" style="object-position:center" loading="lazy" decoding="async" />
+          <span class="card-title">Fede’s Guide to Type Systems: From Generics to Dependent Types</span>
+          <span class="card-dek">A practical guide to type systems, from everyday generics to dependent types that prove correctness, with examples in Rust, Scala, and Idris</span>
+        </a>
+      </li>
+      
+    </ul>
+  </nav>
+  
+
+  </article>
+
+</main>
+
+<footer class="full-width content-grid">
+  <div class="footer">
+    <div class="footer-brand">
+      <a class="site-brand" href="/">Federico Carrone</a>
+      <p>Buenos Aires. Writing on what compounds over time.</p>
+    </div>
+    <div>
+      <h2>Contact me</h2>
+
+      <ul>
+        <li><a href="mailto:mail@fcarrone.com" title="Email">mail@fcarrone.com</a></li>
+        <li><a href="https://x.com/federicocarrone" title="Say hi on X" rel="me">X</a></li>
+        <li><a href="https://github.com/unbalancedparentheses" title="Say hi on GitHub">GitHub</a></li>
+        <li><a href="https://www.linkedin.com/in/federicocarrone/" title="Connect on LinkedIn" rel="me">LinkedIn</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>Companies</h2>
+
+      <ul>
+        <li><a href="https://ergodicgroup.com">ergodicgroup.com</a></li>
+        <li><a href="https://lambdaclass.com/">lambdaclass.com</a></li>
+      </ul>
+    </div>
+
+    <div>
+      <h2>Browse</h2>
+
+      <ul>
+        <li><a href="/keywords/">Topics</a></li>
+        <li><a href="https://federicocarrone.com/rss.xml">RSS</a></li>
+        <li><a href="https://federicocarrone.com/atom.xml">Atom</a></li>
+      </ul>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

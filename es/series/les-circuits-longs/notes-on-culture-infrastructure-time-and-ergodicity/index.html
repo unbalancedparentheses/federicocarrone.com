@@ -1,0 +1,448 @@
+<!doctype html>
+<html lang="es">
+<head><meta http-equiv="content-type" content="text/html; charset=utf-8" />
+
+  <meta
+  http-equiv="content-security-policy"
+  content="default-src 'self'; img-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self' https://cloud.umami.is; child-src 'self' https://www.youtube-nocookie.com; connect-src 'self' https://api-gateway.umami.dev; form-action 'self' https://buttondown.com"
+  >
+
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="color-scheme" content="dark light" />
+  <meta name="theme-color" content="#0a0a0b" />
+
+  <title>Notas sobre la permanencia, el tiempo y la ergodicidad</title>
+
+  <link rel="preload" href="/fonts/gloock-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/fonts/pagella-regular-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="https://federicocarrone.com/style/min/main.css?h=0b1fb4744e9375336f1a" />
+  
+  <link rel="stylesheet" href="https://federicocarrone.com/giallo.css" />
+
+  <link rel="icon" type="image/svg+xml" href="https://federicocarrone.com/favicon.svg" />
+  <link rel="icon" type="image/png" sizes="48x48" href="https://federicocarrone.com/favicon-48.png" />
+  <link rel="icon" type="image/x-icon" href="https://federicocarrone.com/favicon.ico" />
+  <link rel="apple-touch-icon" sizes="180x180" href="https://federicocarrone.com/apple-touch-icon.png" />
+  <link rel="alternate" type="application/rss+xml" title="RSS (español)" href="https://federicocarrone.com/es/rss.xml" />
+  <link rel="alternate" type="application/atom+xml" title="Atom (español)" href="https://federicocarrone.com/es/atom.xml" />
+  <link rel="alternate" type="text/plain" title="LLM Context" href="https://federicocarrone.com/llms.txt" />
+  <link rel="alternate" type="text/plain" title="LLM Full Context" href="https://federicocarrone.com/llms-full.txt" />
+  <link rel="alternate" type="text/markdown" title="Markdown" href="https://federicocarrone.com/es/series/les-circuits-longs/notes-on-culture-infrastructure-time-and-ergodicity/index.md" />
+
+  <link rel="preconnect" href="https://cloud.umami.is" crossorigin />
+  <link rel="dns-prefetch" href="https://cloud.umami.is" />
+  <link rel="preconnect" href="https://api-gateway.umami.dev" crossorigin />
+  <link rel="dns-prefetch" href="https://api-gateway.umami.dev" />
+
+  <meta name="author" content="Federico Carrone" />
+  <meta name="robots" content="index, follow" />
+  <meta name="description" content="Algunos negocios mejoran con el tiempo. Otros pierden el coraje, los estándares y la memoria. Este texto es sobre esa diferencia." />
+  <meta property="og:title" content="Notas sobre la permanencia, el tiempo y la ergodicidad, de la serie Les Circuits Longs" />
+  <meta property="og:description" content="Algunos negocios mejoran con el tiempo. Otros pierden el coraje, los estándares y la memoria. Este texto es sobre esa diferencia." />
+  <meta property="og:site_name" content="Federico Carrone" />
+  <meta property="og:locale" content="es_AR" />
+  <meta property="article:published_time" content="2025-12-15T00:00:00Z" />
+  <meta property="article:author" content="https://federicocarrone.com/es/about/" />
+  <meta property="article:tag" content="ergodic" />
+  <meta property="article:tag" content="culture" />
+  <meta property="article:tag" content="infrastructure" />
+  <meta property="article:tag" content="philosophy" /><meta property="og:type" content="article" />
+  <meta property="og:url" content="https://federicocarrone.com/es/series/les-circuits-longs/notes-on-culture-infrastructure-time-and-ergodicity/" />
+  <meta property="og:image" content="https://federicocarrone.com/processed_images/ise-naiku-rebuilding-1953.ab6b1df1043ea35a.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Una fotografía aérea en blanco y negro de dos recintos rectangulares amurallados con edificios de madera de un santuario, uno al lado del otro, en medio de un bosque denso" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Notas sobre la permanencia, el tiempo y la ergodicidad" />
+  <meta name="twitter:description" content="Algunos negocios mejoran con el tiempo. Otros pierden el coraje, los estándares y la memoria. Este texto es sobre esa diferencia." />
+  <meta name="twitter:image" content="https://federicocarrone.com/processed_images/ise-naiku-rebuilding-1953.ab6b1df1043ea35a.jpg" />
+  <meta name="twitter:site" content="@federicocarrone" />
+  <meta name="twitter:creator" content="@federicocarrone" />
+  <link rel="alternate" hreflang="en" href="https://federicocarrone.com/series/les-circuits-longs/notes-on-culture-infrastructure-time-and-ergodicity/" />
+  <link rel="alternate" hreflang="x-default" href="https://federicocarrone.com/series/les-circuits-longs/notes-on-culture-infrastructure-time-and-ergodicity/" />
+  <link rel="alternate" hreflang="es" href="https://federicocarrone.com/es/series/les-circuits-longs/notes-on-culture-infrastructure-time-and-ergodicity/" />
+  <link rel="canonical" href="https://federicocarrone.com/es/series/les-circuits-longs/notes-on-culture-infrastructure-time-and-ergodicity/" />
+
+  <script defer src="https://cloud.umami.is/script.js" data-website-id="062ee306-b2e8-479b-80fd-1afeefa0bb29"></script>
+  <script defer src="https://federicocarrone.com/js/code-copy.js?h=92f422011ed543a4a331"></script>
+  <script defer src="https://federicocarrone.com/js/reading-progress.js?h=8ec4e2a70c0de7366ab0"></script>
+  <script defer src="https://federicocarrone.com/js/ui.js?h=b32485c832f619c91c18"></script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "@id": "https://federicocarrone.com/#website",
+    "url": "https://federicocarrone.com/es/",
+    "name": "Federico Carrone",
+    "alternateName": "federicocarrone.com",
+    "publisher": {
+      "@type": "Person",
+      "@id": "https://federicocarrone.com/about/#person",
+      "name": "Federico Carrone",
+      "url": "https://federicocarrone.com/about/"
+    },
+    "inLanguage": "es",
+    "potentialAction": {
+      "@type": "SearchAction",
+      "target": {
+        "@type": "EntryPoint",
+        "urlTemplate": "https://federicocarrone.com/es/search/?q={search_term_string}"
+      },
+      "query-input": "required name=search_term_string"
+    }
+  }
+  </script>
+
+  
+  
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": "Notas sobre la permanencia, el tiempo y la ergodicidad",
+    "author": [{
+      "@type": "Person",
+      "@id": "https://federicocarrone.com/about/#person",
+      "name": "Federico Carrone",
+      "url": "https://federicocarrone.com/about/",
+      "sameAs": [
+        "https://x.com/federicocarrone",
+        "https://github.com/unbalancedparentheses",
+        "https://www.linkedin.com/in/federicocarrone/",
+        "https://ergodicgroup.com/team/"
+      ]
+    }],
+    "publisher": {
+      "@type": "Person",
+      "@id": "https://federicocarrone.com/about/#person",
+      "name": "Federico Carrone",
+      "url": "https://federicocarrone.com"
+    },
+    "url": "https://federicocarrone.com/es/series/les-circuits-longs/notes-on-culture-infrastructure-time-and-ergodicity/",
+    "isPartOf": [
+      {
+        "@id": "https://federicocarrone.com/#website"
+      },
+      {
+        "@type": "CreativeWorkSeries",
+        "name": "Les Circuits Longs",
+        "url": "https://federicocarrone.com/es/series/les-circuits-longs/"
+      }
+    ],
+    "inLanguage": "es",
+    "datePublished": "2025-12-15",
+    "image": "https://federicocarrone.com/processed_images/ise-naiku-rebuilding-1953.ab6b1df1043ea35a.jpg",
+    "description": "Algunos negocios mejoran con el tiempo. Otros pierden el coraje, los estándares y la memoria. Este texto es sobre esa diferencia.",
+    "keywords": "ergodic, culture, infrastructure, philosophy",
+    "wordCount": 1472,
+    "timeRequired": "PT8M",
+    "mainEntityOfPage": {
+      "@type": "WebPage",
+      "@id": "https://federicocarrone.com/es/series/les-circuits-longs/notes-on-culture-infrastructure-time-and-ergodicity/"
+    }
+  }
+  </script>
+  
+</head>
+<body class="content-grid has-hero">
+
+<a class="skip-link" href="#main">Ir al contenido</a>
+<div id="reading-progress" class="full-width" aria-hidden="true"></div><header class="site-header full-width">
+  <a class="site-brand" href="&#x2F;es/">Federico Carrone</a>
+  <nav id="menu" aria-label="Navegación principal">
+    <button id="menu-toggle" class="menu-toggle" aria-label="Abrir menú" aria-expanded="false">&#9776;</button>
+    <ul>
+      <li><a href="&#x2F;es/about/">Sobre mí</a></li>
+      <li><a href="&#x2F;es/articles/">Artículos</a></li>
+      <li><a href="&#x2F;es/series/" aria-current="page">Series</a></li>
+      <li><a href="&#x2F;es/talks/">Charlas</a></li>
+      <li><a href="&#x2F;es/library/">Biblioteca</a></li>
+      <li><a href="&#x2F;es/explore/">Explorar</a></li>
+      <li><a href="&#x2F;es/licenciatura-sistemas-complejos/">Licenciatura</a></li>
+      <li><a href="&#x2F;es/search/">Buscar</a></li>
+      <li class="lang-switch" aria-label="Idioma">
+        <a href="https://federicocarrone.com/series/les-circuits-longs/notes-on-culture-infrastructure-time-and-ergodicity/" hreflang="en" lang="en" title="Read in English">EN</a><span class="lang-current" aria-current="true" title="Español">ES</span>
+      </li>
+    </ul>
+  </nav>
+</header>
+
+<main id="main" class="full-width content-grid" vocab="https://schema.org">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Inicio",
+        "item": "https://federicocarrone.com/es/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Series",
+        "item": "https://federicocarrone.com/es/series/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "Les Circuits Longs",
+        "item": "https://federicocarrone.com/es/series/les-circuits-longs/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 4,
+        "name": "Notas sobre la permanencia, el tiempo y la ergodicidad"
+      }
+    ]
+  }
+  </script>
+
+  <article class="series-episode" typeof="Article">
+    <span property="isPartOf" typeof="CreativeWorkSeries" hidden><span property="name">Les Circuits Longs</span><link property="url" href="https://federicocarrone.com/es/series/les-circuits-longs/" /></span>
+    <header class="page-hero full-width">
+    <img src="&#x2F;images&#x2F;photos&#x2F;ise-naiku-rebuilding-1953.webp"
+  srcset="https://federicocarrone.com/processed_images/ise-naiku-rebuilding-1953.d4443bbfa83dea78.webp 640w, https://federicocarrone.com/processed_images/ise-naiku-rebuilding-1953.eaefd09a8b4da16a.webp 1024w, https://federicocarrone.com/processed_images/ise-naiku-rebuilding-1953.36f9a8522e618fcc.webp 1600w"
+  sizes="100vw"
+  width="1826" height="1188"
+  alt="Una fotografía aérea en blanco y negro de dos recintos rectangulares amurallados con edificios de madera de un santuario, uno al lado del otro, en medio de un bosque denso" fetchpriority="high" />
+    <div class="page-hero-body">
+      <a class="eyebrow" href="/es/series/les-circuits-longs/">Series · Les Circuits Longs — Cultura, instituciones y tiempo</a>
+      <h1 property="name">Notas sobre la permanencia, el tiempo y la ergodicidad</h1>
+      <p class="page-hero-dek">Algunos negocios mejoran con el tiempo. Otros pierden el coraje, los estándares y la memoria. Este texto es sobre esa diferencia.</p>
+      <div class="page-hero-meta">
+        <time datetime="2025-12-15" property="datePublished">15 de diciembre de 2025</time>
+        <span property="timeRequired" content="PT8M">8 min de lectura</span>
+        <span property="keywords" content="ergodic, culture, infrastructure, philosophy"><a href="/es/keywords/ergodic/">Ergódico</a> · <a href="/es/keywords/culture/">Cultura</a> · <a href="/es/keywords/infrastructure/">Infraestructura</a> · <a href="/es/keywords/philosophy/">Filosofía</a></span>
+      </div>
+    </div>
+  </header>
+  <p class="hero-caption full-width">
+    <span class="eyebrow">Sobre la imagen</span>
+    <span class="hero-caption-note">Ise se demuele y se reconstruye en el terreno vecino cada veinte años, y así viene siendo desde hace unos trece siglos. El edificio es nuevo, el oficio que lo hace es viejo, y la permanencia vive en la repetición.</span>
+    <span>Vista aérea del Santuario Interior de Ise, Japón, 26 de agosto de 1953, con el santuario recién construido (arriba) al lado del viejo (abajo) durante la reconstrucción número 59. Foto: Teruo Honda, Asahi Shimbun, dominio público, vía Wikimedia Commons.</span>
+  </p>
+
+
+    <div class="reading paper">
+      <aside class="reading-rail">
+        
+  
+  <nav class="toc" aria-label="Contenido">
+    <h2>Contenido</h2>
+    <ul>
+      <li>
+        <a href="https://federicocarrone.com/es/series/les-circuits-longs/notes-on-culture-infrastructure-time-and-ergodicity/#two-forms-of-time">Dos formas del tiempo</a>
+      </li>
+      <li>
+        <a href="https://federicocarrone.com/es/series/les-circuits-longs/notes-on-culture-infrastructure-time-and-ergodicity/#formation-under-constraint">Formación bajo restricción</a>
+      </li>
+      <li>
+        <a href="https://federicocarrone.com/es/series/les-circuits-longs/notes-on-culture-infrastructure-time-and-ergodicity/#four-domains">Cuatro dominios</a>
+      </li>
+      <li>
+        <a href="https://federicocarrone.com/es/series/les-circuits-longs/notes-on-culture-infrastructure-time-and-ergodicity/#ergodicity-as-a-filter">La ergodicidad como filtro</a>
+      </li>
+      <li>
+        <a href="https://federicocarrone.com/es/series/les-circuits-longs/notes-on-culture-infrastructure-time-and-ergodicity/#operation">Operación</a>
+      </li>
+    </ul>
+  </nav>
+  
+
+      </aside>
+
+      <div class="prose">
+        <p class="mt-notice">Traducción automática del original en inglés, todavía sin revisar. <a href="https://federicocarrone.com/series/les-circuits-longs/notes-on-culture-infrastructure-time-and-ergodicity/" hreflang="en" lang="en">Leer el original</a>.</p>
+        
+
+        <p>Algunos sistemas mejoran cuanto más tiempo te quedás con ellos. La repetición afina la ejecución, la experiencia se arrastra hacia adelante y el criterio se construye sobre sí mismo.</p>
+<p>En Hermès, un artesano del cuero se entrena dos años antes de tocar una cartera. Un solo artesano hace una cartera de principio a fin, cada puntada a mano, entre quince y veinticuatro horas de trabajo por pieza. Esto es <a href="https://federicocarrone.com/es/series/les-circuits-longs/friction-as-luxury/">lo opuesto a la velocidad a cualquier costo</a>. También es una de las empresas de lujo más exitosas del mundo. La restricción es parte de lo que el cliente paga.</p>
+<p>La cultura en general va en la dirección contraria. Los ciclos se acortan. Las señales se multiplican. Los horizontes de decisión se achican. Muchas instituciones siguen en movimiento mientras pierden en silencio el criterio que alguna vez tuvieron. Siguen ocupadas, pero dejan de mejorar. La copia le gana al aprendizaje.</p>
+<p>En ese contexto, la resistencia te dice algo. Si un sistema sigue funcionando bajo presión durante mucho tiempo, su estructura probablemente se ajusta a la realidad mejor que la de sus competidores. Internet no aplanó todo. Hizo más fácil ver quién tenía sustancia y quién vivía de la distribución.</p>
+<h2 id="two-forms-of-time"><a class="zola-anchor" href="#two-forms-of-time" aria-label="Anchor link for: two-forms-of-time">#</a>Dos formas del tiempo</h2>
+<p>El tiempo opera en los sistemas humanos de dos maneras fundamentalmente distintas.</p>
+<p>El tiempo medido es divisible y uniforme: cronogramas, plazos, períodos contables, tasas de descuento. Se puede asignar, optimizar e intercambiar. La mayoría de los sistemas de planificación viven acá. Suponen que el valor se puede juzgar aparte de la historia.</p>
+<p>El tiempo vivido funciona distinto. Se acumula. El aprendizaje, la memoria y el criterio se desarrollan a través de él, y cada ciclo cambia el siguiente. Todo lo que depende de la formación pasa acá. Las fotos instantáneas no captan lo importante porque el valor está en lo que se compone.</p>
+<p>En 2001, Boeing mudó su sede de Seattle a Chicago. La razón declarada era ubicar a la empresa más cerca de “Wall Street y los gobiernos”. Los ingenieros que entendían los aviones quedaron físicamente separados de los ejecutivos que entendían las planillas de cálculo. En las dos décadas siguientes, Boeing gastó más de 40.000 millones de dólares en recompras de acciones mientras recortaba la inversión de capital a la mitad del ritmo de Airbus. Harry Stonecipher, que asumió como CEO, dijo que quería que Boeing “se manejara como un negocio y no como una gran firma de ingeniería”. El 737 MAX, diseñado para evitar el costo de volver a entrenar a los pilotos, mató a 346 personas. Esto es lo que pasa cuando el tiempo vivido se fuerza a entrar en el tiempo medido.</p>
+<p>Berkshire Hathaway hizo la apuesta contraria. Buffett se niega a dar proyecciones trimestrales de ganancias desde 1996. A los accionistas se les dice que juzguen el negocio a lo largo de décadas, no de trimestres. El resultado son seis décadas de criterio que se compone, el historial sostenido más largo de la historia corporativa estadounidense. Mismos mercados, distinto uso del tiempo.</p>
+<p>Cuando el tiempo vivido se fuerza a entrar en el tiempo medido, la formación se rompe. Los estándares no se asientan. El criterio no se compone. Solo descubrís qué es realmente un sistema si lo dejás tranquilo el tiempo suficiente para que te lo muestre.</p>
+<h2 id="formation-under-constraint"><a class="zola-anchor" href="#formation-under-constraint" aria-label="Anchor link for: formation-under-constraint">#</a>Formación bajo restricción</h2>
+<p>La excelencia sale de la práctica sostenida bajo las restricciones correctas. Los errores tienen que ser sobrevivibles. La gente necesita espacio para ajustar sin que cada iteración mala se vuelva fatal. El criterio mejora cuando la experiencia pasa de un intento al siguiente.</p>
+<p>En Pixar, cada película es malísima durante años antes de ser buena. Ed Catmull describe el proceso como llevar las películas “de ser un desastre a dejar de serlo”. El mecanismo es el Braintrust: un grupo de directores y narradores colegas que se reúnen cada pocos meses para revisar cada película en producción. El detalle clave es que el Braintrust no tiene autoridad. El director no está obligado a tomar ni una sola sugerencia. Eso mantiene alta la franqueza sin convertir la devolución en burocracia.</p>
+<p>La mayoría de los estudios matan un proyecto después de una mala proyección de prueba. Pixar trata las malas proyecciones como información, no como veredictos. La diferencia es de estructura, no de talento. La formación lleva tiempo, y el Braintrust protege ese tiempo separando la devolución honesta del poder de cancelar.</p>
+<h2 id="four-domains"><a class="zola-anchor" href="#four-domains" aria-label="Anchor link for: four-domains">#</a>Cuatro dominios</h2>
+<p>Armamos <a rel="noopener external" target="_blank" href="https://ergodicgroup.com/">Ergodic Group</a> alrededor de la idea de que las organizaciones que perduran trabajan en cuatro dominios: matemática, código, cultura y oficio. La mayoría vive casi siempre en uno. La ventaja sale de conectarlos.</p>
+<p>La matemática fija la estructura y las restricciones. El código convierte esa estructura en acción y la pone a prueba contra la realidad. La cultura permite que la intención sobreviva a los cambios de personal. El oficio devuelve todo a los materiales, las tolerancias y las consecuencias físicas.</p>
+<p>SpaceX muestra cómo estos dominios actúan unos sobre otros. La matemática: una técnica llamada convexificación sin pérdida (lossless convexification) le permite a una computadora de a bordo resolver en tiempo real trayectorias de aterrizaje óptimas en combustible, calculando el momento exacto para encender los motores de modo que la velocidad llegue a cero al tocar el suelo. El código: un software de guiado autónomo recalcula las trayectorias durante el descenso, ajustando por viento y lecturas de sensores, lo que hace posibles los aterrizajes en plataformas en el océano. La cultura: las fallas se instrumentan, no se esconden. Entre 2013 y 2016, SpaceX estrelló un propulsor tras otro, y cada choque produjo telemetría que llevó a un arreglo concreto. Se quedaron sin fluido hidráulico, así que agregaron más. Se trabó una válvula de aceleración, así que la rediseñaron. El oficio: cuando el laminado de fibra de carbono producía arrugas a unos 200 dólares por kilo, SpaceX pasó Starship a acero inoxidable a unos 3 dólares por kilo. El acero se vuelve más resistente a temperaturas criogénicas, aguanta mucho más calor y abrió perfiles de reentrada que la fibra de carbono no permitía. Una decisión de materiales cambió el vehículo, el software y la matemática.</p>
+<p>El aprendizaje se compone cuando estos dominios siguen conectados.</p>
+<h2 id="ergodicity-as-a-filter"><a class="zola-anchor" href="#ergodicity-as-a-filter" aria-label="Anchor link for: ergodicity-as-a-filter">#</a>La ergodicidad como filtro</h2>
+<p>La ergodicidad describe una situación en la que la repetición mejora el resultado habitual porque el aprendizaje pasa de una ronda a la siguiente.</p>
+<p>Claude Shannon pasó quince años en Bell Labs antes de publicar “A Mathematical Theory of Communication” en 1948. No lo evaluaban por su producción trimestral. Bell Labs les daba a los investigadores algo que las organizaciones modernas casi nunca le dan a nadie: suficiente tiempo sin interrupciones para llegar al fondo de un problema. Esa configuración produjo el transistor, la teoría de la información, Unix, el láser y la telefonía celular. El transistor no salió de un brainstorming sino de gente con distintas especialidades trabajando cerca durante años.</p>
+<p>Cuando dividieron AT&amp;T en 1984, ese modelo desapareció con ella. Ninguna empresa de tecnología posterior reprodujo la misma producción. La institución misma guardaba el criterio, y ese criterio no sobrevivió al desarme.</p>
+<p>A medida que la aceleración se intensifica, la mayoría de los sectores se vuelven más ruidosos y más frágiles. La coordinación se hace más difícil. La memoria institucional se adelgaza. Ventajas que parecían durables resultan depender de unas pocas personas, unos pocos hábitos o una ventaja de distribución que desaparece. La infraestructura y la cultura duran más porque son entornos dentro de los cuales la gente opera, no productos para vender. Cuando el aprendizaje se arrastra hacia adelante, el tiempo empieza a jugar a tu favor.</p>
+<h2 id="operation"><a class="zola-anchor" href="#operation" aria-label="Anchor link for: operation">#</a>Operación</h2>
+<p>En 1984, GM y Toyota abrieron una fábrica conjunta en Fremont, California, llamada NUMMI. Toyota mandó a más de cuatrocientos instructores desde Japón para meses de trabajo codo a codo con empleados estadounidenses. El ausentismo bajó del veinte por ciento al dos por ciento. Las tasas de defectos cayeron a las más bajas de Estados Unidos.</p>
+<p>GM intentó exportar las lecciones. Un vicepresidente les dijo a los empleados que “sacaran una foto de cada centímetro cuadrado” de NUMMI y lo replicaran en otras plantas. Fracasó en todos lados. El proceso visible se veía igual. Los resultados no. La pieza que faltaba era el criterio, y <a href="https://federicocarrone.com/es/series/les-circuits-longs/legibility-kills-what-it-measures/">el criterio no viaja bien en un memo</a>. Toyota no había armado una checklist. Había armado una forma de trabajar.</p>
+<p>La lección de NUMMI va más allá de cualquier práctica concreta. El valor nunca estuvo en el proceso visible; estaba en el criterio que se acumula cuando la gente tiene tiempo para aprender, cuando los vínculos entre dominios siguen intactos y cuando la repetición realmente mejora el trabajo.</p>
+
+
+        <div class="end-matter">
+          <nav class="previous-next-episodes" aria-label="Navegación de la serie"><a href="https:&#x2F;&#x2F;federicocarrone.com&#x2F;es&#x2F;series&#x2F;les-circuits-longs&#x2F;the-death-of-the-inner-self&#x2F;" class="button text-align-end" rel="next">
+                <span class="episode-nav-label">Episodio siguiente</span>
+                <span class="episode-nav-title">La muerte del yo interior</span>
+              </a></nav>
+
+          <p class="series-backlink">De la serie <a href="/es/series/les-circuits-longs/">Les Circuits Longs</a>.</p>
+
+          <section class="cite" aria-label="Cómo citar">
+    <p class="cite-label eyebrow">Citá este texto</p><p class="cite-plain">Carrone, Federico. “Notas sobre la permanencia, el tiempo y la ergodicidad.” De la serie <em>Les Circuits Longs</em>. federicocarrone.com (diciembre de 2025). https:&#x2F;&#x2F;federicocarrone.com&#x2F;es&#x2F;series&#x2F;les-circuits-longs&#x2F;notes-on-culture-infrastructure-time-and-ergodicity.</p>
+<pre class="cite-bibtex"><code>@misc{carrone2025notesculture,
+  title        = {Notas sobre la permanencia, el tiempo y la ergodicidad},
+  author       = {Carrone, Federico},
+  series       = {Les Circuits Longs},
+  howpublished = {federicocarrone.com},
+  year         = {2025},
+  month        = dec,
+  url          = {https:&#x2F;&#x2F;federicocarrone.com&#x2F;es&#x2F;series&#x2F;les-circuits-longs&#x2F;notes-on-culture-infrastructure-time-and-ergodicity}
+}</code></pre>
+  </section>
+
+
+          
+<p class="ai-colophon">Escrito con un LLM, como todo lo de este sitio. Las ideas y los errores son míos. <a href="/es/about/#how-i-write">Cómo escribo</a>.</p>
+
+
+          
+          <ul class="tag-list" aria-label="Temas">
+            <li><a href="/es/keywords/ergodic/">Ergódico</a></li>
+            <li><a href="/es/keywords/culture/">Cultura</a></li>
+            <li><a href="/es/keywords/infrastructure/">Infraestructura</a></li>
+            <li><a href="/es/keywords/philosophy/">Filosofía</a></li>
+          </ul>
+          
+
+          
+  <nav class="ideas-in" aria-label="Ideas en este texto">
+    <span class="ideas-in-label">Ideas en este texto</span>
+    <a class="ideas-in-chip ideas-in-chip--markets" href="/es/explore/#idea=ergodicity">Ergodicidad</a>
+    <a class="ideas-in-chip ideas-in-chip--markets" href="/es/explore/#idea=compounding">Interés compuesto</a>
+    <a class="ideas-in-chip ideas-in-chip--culture" href="/es/explore/#idea=tacit-knowledge">Conocimiento tácito</a>
+    <a class="ideas-in-chip ideas-in-chip--culture" href="/es/explore/#idea=time">El largo plazo</a>
+    <a class="ideas-in-chip ideas-in-chip--culture" href="/es/explore/#idea=culture">Cultura</a>
+  </nav>
+
+
+
+          
+          
+          <nav class="share-bar" aria-label="Compartir este artículo">
+            <span class="share-label">Compartir</span>
+            <a href="https://x.com/intent/tweet?url=https%3A%2F%2Ffedericocarrone%2Ecom%2Fes%2Fseries%2Fles%2Dcircuits%2Dlongs%2Fnotes%2Don%2Dculture%2Dinfrastructure%2Dtime%2Dand%2Dergodicity%2F&text=Notas%20sobre%20la%20permanencia%2C%20el%20tiempo%20y%20la%20ergodicidad" target="_blank" rel="noopener noreferrer" title="Compartir en X">X</a>
+            <a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Ffedericocarrone%2Ecom%2Fes%2Fseries%2Fles%2Dcircuits%2Dlongs%2Fnotes%2Don%2Dculture%2Dinfrastructure%2Dtime%2Dand%2Dergodicity%2F" target="_blank" rel="noopener noreferrer" title="Compartir en LinkedIn">LinkedIn</a>
+            <a href="mailto:?subject=Notas%20sobre%20la%20permanencia%2C%20el%20tiempo%20y%20la%20ergodicidad&body=https%3A%2F%2Ffedericocarrone%2Ecom%2Fes%2Fseries%2Fles%2Dcircuits%2Dlongs%2Fnotes%2Don%2Dculture%2Dinfrastructure%2Dtime%2Dand%2Dergodicity%2F" title="Compartir por mail">Email</a>
+            <button class="share-copy" data-url="https:&#x2F;&#x2F;federicocarrone.com&#x2F;es&#x2F;series&#x2F;les-circuits-longs&#x2F;notes-on-culture-infrastructure-time-and-ergodicity&#x2F;" title="Copiar enlace">Copiar enlace</button>
+          </nav>
+
+          <aside class="newsletter">
+  <p class="newsletter-cta">¿Te gustó? Suscribite para recibir nuevos ensayos por mail.</p>
+  <form action="https://buttondown.com/api/emails/embed-subscribe/federicocarrone" method="post" class="newsletter-form">
+    <input type="hidden" name="tag" value="federicocarrone.com" />
+    <input type="email" name="email" placeholder="tu@email.com" required aria-label="Dirección de email" autocomplete="email" />
+    <button type="submit">Suscribirme</button>
+  </form>
+</aside>
+
+        </div>
+      </div>
+    </div>
+
+    
+  <nav class="read-next" aria-label="Seguí leyendo">
+    <div class="section-head"><h2>Seguí leyendo</h2></div>
+    <ul class="card-grid">
+      <li>
+        <a class="card" href="https://federicocarrone.com/es/series/one-path/ergodicity-explained/">
+          <img src="&#x2F;images&#x2F;photos&#x2F;boltzmann-1902.webp" class="card-image"
+  srcset="https://federicocarrone.com/processed_images/boltzmann-1902.5c617dc8d0e7b1a8.webp 480w, https://federicocarrone.com/processed_images/boltzmann-1902.06c7c5d39d1e6582.webp 800w, https://federicocarrone.com/processed_images/boltzmann-1902.25e36c5642233f2b.webp 1200w"
+  sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 30vw"
+  width="1632" height="2048"
+  alt="Retrato grabado de un hombre con barba, anteojos redondos y saco oscuro, con una firma manuscrita debajo" style="object-position:center" loading="lazy" decoding="async" />
+          <span class="card-title">La ergodicidad, explicada: por qué el resultado promedio no es tu resultado</span>
+          <span class="card-dek">Un proceso es ergódico cuando el promedio en el tiempo es igual al promedio entre personas. La riqueza no es ergódica, y eso cambia cómo conviene apostar, invertir y medir el riesgo.</span>
+        </a>
+      </li>
+      <li>
+        <a class="card" href="https://federicocarrone.com/es/series/les-circuits-longs/legibility-kills-what-it-measures/">
+          <img src="&#x2F;images&#x2F;photos&#x2F;harz-dead-spruce.webp" class="card-image"
+  srcset="https://federicocarrone.com/processed_images/harz-dead-spruce.f73665ba9e707713.webp 480w, https://federicocarrone.com/processed_images/harz-dead-spruce.a4f040c9cef12867.webp 800w, https://federicocarrone.com/processed_images/harz-dead-spruce.f03ad85c5da59ada.webp 1200w"
+  sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 30vw"
+  width="2400" height="1800"
+  alt="Una ladera de píceas altas, grises y muertas, paradas en filas densas y uniformes, con troncos caídos y ramas secas en primer plano" style="object-position:center" loading="lazy" decoding="async" />
+          <span class="card-title">La legibilidad mata lo que mide</span>
+          <span class="card-dek">¿Qué pasa cuando la IA vuelve todo legible? Las cosas que funcionaban porque no se podían ver con claridad pueden dejar de funcionar cuando se pueden ver.</span>
+        </a>
+      </li>
+      <li>
+        <a class="card" href="https://federicocarrone.com/es/series/one-path/volatility-drag/">
+          <img src="&#x2F;images&#x2F;photos&#x2F;nyse-crowd-1929.webp" class="card-image"
+  srcset="https://federicocarrone.com/processed_images/nyse-crowd-1929.d5891a35238d924b.webp 480w"
+  sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 30vw"
+  width="718" height="1024"
+  alt="Vista desde arriba de una multitud de hombres con sombrero que llena una calle angosta entre edificios altos de piedra, con autos atrapados en el medio" style="object-position:center" loading="lazy" decoding="async" />
+          <span class="card-title">El arrastre de la volatilidad: por qué tu retorno promedio exagera tu riqueza</span>
+          <span class="card-dek">El arrastre de la volatilidad es la brecha entre el retorno promedio de una inversión y la tasa a la que realmente se compone: más o menos la mitad de la varianza. De dónde sale y qué hacer.</span>
+        </a>
+      </li>
+      
+    </ul>
+  </nav>
+  
+
+  </article>
+
+</main>
+
+<footer class="full-width content-grid">
+  <div class="footer">
+    <div class="footer-brand">
+      <a class="site-brand" href="&#x2F;es/">Federico Carrone</a>
+      <p>Buenos Aires. Escribo sobre lo que se compone con el tiempo.</p>
+    </div>
+    <div>
+      <h2>Contacto</h2>
+
+      <ul>
+        <li><a href="mailto:mail@fcarrone.com" title="Email">mail@fcarrone.com</a></li>
+        <li><a href="https://x.com/federicocarrone" title="Saludame en X" rel="me">X</a></li>
+        <li><a href="https://github.com/unbalancedparentheses" title="Saludame en GitHub">GitHub</a></li>
+        <li><a href="https://www.linkedin.com/in/federicocarrone/" title="Conectemos en LinkedIn" rel="me">LinkedIn</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>Empresas</h2>
+
+      <ul>
+        <li><a href="https://ergodicgroup.com">ergodicgroup.com</a></li>
+        <li><a href="https://lambdaclass.com/">lambdaclass.com</a></li>
+      </ul>
+    </div>
+
+    <div>
+      <h2>Explorar</h2>
+
+      <ul>
+        <li><a href="&#x2F;es/keywords/">Temas</a></li>
+        <li><a href="https://federicocarrone.com/es/rss.xml">RSS</a></li>
+        <li><a href="https://federicocarrone.com/es/atom.xml">Atom</a></li>
+      </ul>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

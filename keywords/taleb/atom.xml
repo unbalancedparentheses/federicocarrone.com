@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="en">
+    <title> - Taleb</title>
+    <link rel="self" type="application/atom+xml" href="https://federicocarrone.com/keywords/taleb/atom.xml"/>
+    <link rel="alternate" type="text/html" href="https://federicocarrone.com"/>
+    <generator uri="https://www.getzola.org/">Zola</generator>
+    <updated>2026-03-01T00:00:00+00:00</updated>
+    <id>https://federicocarrone.com/keywords/taleb/atom.xml</id>
+    <entry xml:lang="en">
+        <title>Finance Is Geometry, and It All Comes Back to Jensen’s Inequality</title>
+        <published>2026-03-01T00:00:00+00:00</published>
+        <updated>2026-03-01T00:00:00+00:00</updated>
+        
+        <author>
+          <name>
+            
+              Unknown
+            
+          </name>
+        </author>
+        
+        <link rel="alternate" type="text/html" href="https://federicocarrone.com/series/leptokurtic/at-the-core-of-finance-lies-geometry-in-the-end-its-all-jensens-inequality/"/>
+        <id>https://federicocarrone.com/series/leptokurtic/at-the-core-of-finance-lies-geometry-in-the-end-its-all-jensens-inequality/</id>
+        
+        <summary type="html">&lt;p&gt;&lt;em&gt;The short version of this essay is &lt;a href=&quot;https:&#x2F;&#x2F;federicocarrone.com&#x2F;series&#x2F;one-path&#x2F;&quot;&gt;One Path&lt;&#x2F;a&gt;, three short pieces on &lt;a href=&quot;https:&#x2F;&#x2F;federicocarrone.com&#x2F;series&#x2F;one-path&#x2F;ergodicity-explained&#x2F;&quot;&gt;ergodicity&lt;&#x2F;a&gt;, &lt;a href=&quot;https:&#x2F;&#x2F;federicocarrone.com&#x2F;series&#x2F;one-path&#x2F;volatility-drag&#x2F;&quot;&gt;volatility drag&lt;&#x2F;a&gt; and &lt;a href=&quot;https:&#x2F;&#x2F;federicocarrone.com&#x2F;series&#x2F;one-path&#x2F;kelly-criterion&#x2F;&quot;&gt;the Kelly criterion&lt;&#x2F;a&gt;, with simulations and the mathematics proved in Lean.&lt;&#x2F;em&gt;&lt;&#x2F;p&gt;
+&lt;p&gt;Never cross a river that is on average four feet deep. If the river is eight feet deep in the middle and dry on the sides, the average tells you nothing about whether you will drown. You will drown in the middle, or you won’t. There is no averaging across parallel universes where you both survive and die.&lt;&#x2F;p&gt;
+&lt;p&gt;The same asymmetry shows up wherever outcomes compound. Lose 50% of your wealth and you need a 100% gain just to break even, because the loss hits a larger base than the recovery builds from. Going from $100 to $200 and from $200 to $400 are different dollar amounts but the same proportional move: one doubling. Wealth is about ratios and scaling, not absolute differences.&lt;&#x2F;p&gt;
+&lt;p&gt;This multiplicative structure has consequences that run deeper than intuition suggests. The mathematics that governs survival in compounding environments was invented 400 years ago to help astronomers multiply large numbers, partially rediscovered in the 18th century to solve a paradox about gambling, formalized again through information theory, and then largely obscured by theories that optimized across hypothetical worlds instead of along a single path through time.&lt;&#x2F;p&gt;
+&lt;p&gt;That is the geometric claim in this essay: wealth evolves multiplicatively, while most ordinary intuition is additive. The logarithm is the change of coordinates that lets us move between those two descriptions.&lt;&#x2F;p&gt;
+&lt;p&gt;This is the story of why geometry sits at the core of finance, why a single inequality ties the whole picture together, and why reducing variance can be more valuable than increasing returns.&lt;&#x2F;p&gt;
+&lt;p&gt;None of the parts are mine. Kelly, Peters, Spitznagel, and Taleb each worked one of them out. My only claim is that they are the same picture, and this essay traces how the pieces fit.&lt;&#x2F;p&gt;</summary>
+        
+    </entry>
+    <entry xml:lang="en">
+        <title>Detecting Crashes with Fat-Tail Statistics</title>
+        <published>2026-02-19T00:00:00+00:00</published>
+        <updated>2026-02-19T00:00:00+00:00</updated>
+        
+        <author>
+          <name>
+            
+              Unknown
+            
+          </name>
+        </author>
+        
+        <link rel="alternate" type="text/html" href="https://federicocarrone.com/series/leptokurtic/detecting-crashes-with-fat-tail-statistics/"/>
+        <id>https://federicocarrone.com/series/leptokurtic/detecting-crashes-with-fat-tail-statistics/</id>
+        
+        <summary type="html">&lt;p&gt;&lt;a href=&quot;https:&#x2F;&#x2F;federicocarrone.com&#x2F;series&#x2F;leptokurtic&#x2F;twenty-centuries-of-financial-data&#x2F;&quot;&gt;Financial markets don’t follow normal distributions&lt;&#x2F;a&gt;. That is a claim about frequency, not just theory: it tells you how often catastrophic events happen. Under a naive Gaussian model, a crisis on the scale of 2008 lands so deep in the tails that standard risk models treat it as effectively impossible. It happened on a Tuesday.&lt;&#x2F;p&gt;
+&lt;p&gt;The problem is that we keep using tools designed for thin-tailed worlds. &lt;strong&gt;Value at Risk&lt;&#x2F;strong&gt; (&lt;strong&gt;VaR&lt;&#x2F;strong&gt;) models that assume normality. Risk metrics that treat the 2008 crash as an “outlier” rather than a regular feature of financial returns.&lt;&#x2F;p&gt;
+&lt;p&gt;I built &lt;a rel=&quot;noopener external&quot; target=&quot;_blank&quot; href=&quot;https:&#x2F;&#x2F;github.com&#x2F;unbalancedparentheses&#x2F;fatcrash&quot;&gt;fatcrash&lt;&#x2F;a&gt;, a Rust+Python toolkit with 15 classical methods, to test whether fat-tail statistical methods can detect crashes before they happen. The performance-critical math (fitting, simulation, all rolling estimators) runs in Rust via PyO3; everything else (data, viz, CLI) is Python.&lt;&#x2F;p&gt;</summary>
+        
+    </entry>
+    <entry xml:lang="en">
+        <title>When Risk Models Create Risk</title>
+        <published>2025-06-06T00:00:00+00:00</published>
+        <updated>2025-06-06T00:00:00+00:00</updated>
+        
+        <author>
+          <name>
+            
+              Unknown
+            
+          </name>
+        </author>
+        
+        <link rel="alternate" type="text/html" href="https://federicocarrone.com/series/edge-of-chaos/when-risk-models-create-risk/"/>
+        <id>https://federicocarrone.com/series/edge-of-chaos/when-risk-models-create-risk/</id>
+        
+        <summary type="html">&lt;p&gt;The last essay ended with Taleb’s objection. The tail is where the risk is, and the tail is exactly the part of the distribution the data refuses to pin down. If you cannot know the probability of ruin, stop pretending you can. Change your exposure instead.&lt;&#x2F;p&gt;
+&lt;p&gt;Jón Daníelsson adds a colder institutional version of the same argument. He says something stronger than “risk models are inaccurate”: in finance, the act of measuring risk changes the risk. A model works less like a thermometer held up to the weather and more like a rule handed to people who then trade, hedge, deleverage, report, and regulate according to it. The number enters the system it tries to describe.&lt;&#x2F;p&gt;
+&lt;p&gt;That is the final turn in this series. If everyone copies each other, small shocks cascade. If everyone uses the same risk model, the model itself becomes one of the things they copy.&lt;&#x2F;p&gt;</summary>
+        
+    </entry>
+    <entry xml:lang="en">
+        <title>The Limits of Knowing</title>
+        <published>2025-06-05T00:00:00+00:00</published>
+        <updated>2025-06-05T00:00:00+00:00</updated>
+        
+        <author>
+          <name>
+            
+              Unknown
+            
+          </name>
+        </author>
+        
+        <link rel="alternate" type="text/html" href="https://federicocarrone.com/series/edge-of-chaos/the-limits-of-knowing/"/>
+        <id>https://federicocarrone.com/series/edge-of-chaos/the-limits-of-knowing/</id>
+        
+        <summary type="html">&lt;p&gt;Six essays in, we have a toolkit. Bouchaud’s branching ratio, Sornette’s critical time, Gabaix and Koijen’s flow multiplier, Scheffer’s slowing-down: different instruments, all pointed at the same condition, a system loaded near its edge. This essay is about the catch that has been sitting in the room the whole time. That condition, the distance to the edge, is the single hardest thing to pin down on exactly the kind of system where it matters most. Nassim Taleb built a career on this objection, and it is the strongest case against everything that came before.&lt;&#x2F;p&gt;</summary>
+        
+    </entry>
+</feed>

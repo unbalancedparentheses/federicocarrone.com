@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="en">
+    <title> - llm</title>
+    <link rel="self" type="application/atom+xml" href="https://federicocarrone.com/keywords/llm/atom.xml"/>
+    <link rel="alternate" type="text/html" href="https://federicocarrone.com"/>
+    <generator uri="https://www.getzola.org/">Zola</generator>
+    <updated>2026-10-04T00:00:00+00:00</updated>
+    <id>https://federicocarrone.com/keywords/llm/atom.xml</id>
+    <entry xml:lang="en">
+        <title>A Fact-Producing Compiler</title>
+        <published>2026-04-09T00:00:00+00:00</published>
+        <updated>2026-10-04T00:00:00+00:00</updated>
+        
+        <author>
+          <name>
+            
+              Unknown
+            
+          </name>
+        </author>
+        
+        <link rel="alternate" type="text/html" href="https://federicocarrone.com/series/concrete/a-fact-producing-compiler/"/>
+        <id>https://federicocarrone.com/series/concrete/a-fact-producing-compiler/</id>
+        
+        <summary type="html">&lt;blockquote&gt;
+&lt;p&gt;Series note: this article is part of the Concrete series and responds to Dmitri Sotnikov’s &lt;a rel=&quot;noopener external&quot; target=&quot;_blank&quot; href=&quot;https:&#x2F;&#x2F;yogthos.net&#x2F;posts&#x2F;2026-04-08-neurosymbolic-mcp.html&quot;&gt;Giving LLMs a Formal Reasoning Engine for Code Analysis&lt;&#x2F;a&gt;.
+Related: &lt;a href=&quot;https:&#x2F;&#x2F;federicocarrone.com&#x2F;series&#x2F;concrete&#x2F;when-the-compiler-is-the-oracle&#x2F;&quot;&gt;When the Compiler Is the Oracle&lt;&#x2F;a&gt; and &lt;a href=&quot;https:&#x2F;&#x2F;federicocarrone.com&#x2F;series&#x2F;concrete&#x2F;the-concrete-programming-language-systems-programming-for-formal-reasoning&#x2F;&quot;&gt;Why Concrete Exists&lt;&#x2F;a&gt;.&lt;&#x2F;p&gt;
+&lt;&#x2F;blockquote&gt;
+&lt;p&gt;When an AI agent explores a codebase, it usually greps for names, reads a few matches, searches for callers, reads those, and tries to piece together a mental model of the program from text fragments. This works about as well as you would expect. The agent is asking structural questions about a program, things like “can user input reach this SQL query?” or “what changes if I touch this function?”, but the only tool it has is text search.&lt;&#x2F;p&gt;
+&lt;p&gt;Yesterday I read Dmitri Sotnikov’s &lt;a rel=&quot;noopener external&quot; target=&quot;_blank&quot; href=&quot;https:&#x2F;&#x2F;yogthos.net&#x2F;posts&#x2F;2026-04-08-neurosymbolic-mcp.html&quot;&gt;article&lt;&#x2F;a&gt; about giving LLMs a symbolic reasoning engine for code analysis. His tool, &lt;a rel=&quot;noopener external&quot; target=&quot;_blank&quot; href=&quot;https:&#x2F;&#x2F;github.com&#x2F;yogthos&#x2F;chiasmus&quot;&gt;Chiasmus&lt;&#x2F;a&gt;, parses source code with tree-sitter (a syntax parser), turns definitions and calls into logic facts, and lets an LLM run graph queries instead of grepping through files. That is a much better interface: the agent asks a structural question and gets a structural answer.&lt;&#x2F;p&gt;
+&lt;p&gt;Reading the post gave me a better phrase for part of what we are building with Concrete: a &lt;strong&gt;fact-producing compiler&lt;&#x2F;strong&gt;.&lt;&#x2F;p&gt;
+&lt;p&gt;Concrete is the systems programming language we are building for programs that need auditability. It compiles code into an executable and into checked statements about what that executable can do.&lt;&#x2F;p&gt;</summary>
+        
+    </entry>
+    <entry xml:lang="en">
+        <title>CommitLLM: How to Verify an LLM Inference</title>
+        <published>2026-04-02T00:00:00+00:00</published>
+        <updated>2026-04-02T00:00:00+00:00</updated>
+        
+        <author>
+          <name>
+            
+              Unknown
+            
+          </name>
+        </author>
+        
+        <link rel="alternate" type="text/html" href="https://federicocarrone.com/articles/commitllm/"/>
+        <id>https://federicocarrone.com/articles/commitllm/</id>
+        
+        <summary type="html">&lt;p&gt;You send a prompt to an LLM API. The provider says it ran Llama 70B. Maybe it did. Maybe it served a smaller model to save money, changed the quantization, altered the decode settings, or patched the answer after generation. Today you usually cannot tell. You get text back, an invoice, and a promise.&lt;&#x2F;p&gt;
+&lt;p&gt;For casual use, a promise is often enough. For enterprise procurement, regulated systems, benchmark evaluation, or agent workflows making consequential decisions, it is not. If the model behind the answer matters, “trust us” is not a satisfying interface.&lt;&#x2F;p&gt;</summary>
+        
+    </entry>
+    <entry xml:lang="en">
+        <title>Designing a Programming Language for the AI Era</title>
+        <published>2026-03-11T00:00:00+00:00</published>
+        <updated>2026-10-04T00:00:00+00:00</updated>
+        
+        <author>
+          <name>
+            
+              Unknown
+            
+          </name>
+        </author>
+        
+        <link rel="alternate" type="text/html" href="https://federicocarrone.com/series/concrete/the-ai-training-data-trap-for-programming-languages-has-an-exit/"/>
+        <id>https://federicocarrone.com/series/concrete/the-ai-training-data-trap-for-programming-languages-has-an-exit/</id>
+        
+        <summary type="html">&lt;blockquote&gt;
+&lt;p&gt;Series note: this article assumes the basic Concrete frame is already in place and asks a narrower question about AI-era language adoption.
+For the series foundation, read &lt;a href=&quot;https:&#x2F;&#x2F;federicocarrone.com&#x2F;series&#x2F;concrete&#x2F;the-concrete-programming-language-systems-programming-for-formal-reasoning&#x2F;&quot;&gt;Why Concrete Exists&lt;&#x2F;a&gt;. For the main Rust comparison, read &lt;a href=&quot;https:&#x2F;&#x2F;federicocarrone.com&#x2F;series&#x2F;concrete&#x2F;rusts-grand-vision-and-concretes-answer&#x2F;&quot;&gt;The Rust Effects Debate and Concrete’s Case for a Smaller Language&lt;&#x2F;a&gt;.&lt;&#x2F;p&gt;
+&lt;&#x2F;blockquote&gt;
+&lt;p&gt;Edgar Luque recently wrote about how &lt;a rel=&quot;noopener external&quot; target=&quot;_blank&quot; href=&quot;https:&#x2F;&#x2F;edgl.dev&#x2F;blog&#x2F;ai-language-adoption&#x2F;&quot;&gt;AI creates a new adoption barrier for programming languages&lt;&#x2F;a&gt;. His claim is that AI coding assistants need training data, training data only exists for popular languages, and so new languages get bad AI support, which prevents adoption, which in turn prevents training data from accumulating. A self-reinforcing loop that locks in whatever is already dominant.&lt;&#x2F;p&gt;
+&lt;p&gt;If you are building a new general-purpose language that competes with Python, Go, or Rust on roughly the same terms, Luque’s analysis is devastating. What makes it worse than previous adoption barriers is that you cannot community-effort your way out of it. The AI training pipelines belong to a handful of companies, and those companies will always prioritize the languages where the most data already exists.&lt;&#x2F;p&gt;
+&lt;p&gt;But there is a blind spot in the argument.&lt;&#x2F;p&gt;</summary>
+        
+    </entry>
+</feed>

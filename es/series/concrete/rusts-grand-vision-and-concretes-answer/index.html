@@ -1,0 +1,508 @@
+<!doctype html>
+<html lang="es">
+<head><meta http-equiv="content-type" content="text/html; charset=utf-8" />
+
+  <meta
+  http-equiv="content-security-policy"
+  content="default-src 'self'; img-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self' https://cloud.umami.is; child-src 'self' https://www.youtube-nocookie.com; connect-src 'self' https://api-gateway.umami.dev; form-action 'self' https://buttondown.com"
+  >
+
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="color-scheme" content="dark light" />
+  <meta name="theme-color" content="#0a0a0b" />
+
+  <title>El debate de efectos en Rust y el caso de Concrete</title>
+
+  <link rel="preload" href="/fonts/gloock-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/fonts/pagella-regular-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="https://federicocarrone.com/style/min/main.css?h=0b1fb4744e9375336f1a" />
+  
+  <link rel="stylesheet" href="https://federicocarrone.com/giallo.css" />
+
+  <link rel="icon" type="image/svg+xml" href="https://federicocarrone.com/favicon.svg" />
+  <link rel="icon" type="image/png" sizes="48x48" href="https://federicocarrone.com/favicon-48.png" />
+  <link rel="icon" type="image/x-icon" href="https://federicocarrone.com/favicon.ico" />
+  <link rel="apple-touch-icon" sizes="180x180" href="https://federicocarrone.com/apple-touch-icon.png" />
+  <link rel="alternate" type="application/rss+xml" title="RSS (español)" href="https://federicocarrone.com/es/rss.xml" />
+  <link rel="alternate" type="application/atom+xml" title="Atom (español)" href="https://federicocarrone.com/es/atom.xml" />
+  <link rel="alternate" type="text/plain" title="LLM Context" href="https://federicocarrone.com/llms.txt" />
+  <link rel="alternate" type="text/plain" title="LLM Full Context" href="https://federicocarrone.com/llms-full.txt" />
+  <link rel="alternate" type="text/markdown" title="Markdown" href="https://federicocarrone.com/es/series/concrete/rusts-grand-vision-and-concretes-answer/index.md" />
+
+  <link rel="preconnect" href="https://cloud.umami.is" crossorigin />
+  <link rel="dns-prefetch" href="https://cloud.umami.is" />
+  <link rel="preconnect" href="https://api-gateway.umami.dev" crossorigin />
+  <link rel="dns-prefetch" href="https://api-gateway.umami.dev" />
+
+  <meta name="author" content="Federico Carrone" />
+  <meta name="robots" content="index, follow" />
+  <meta name="description" content="Wuyts acierta sobre efectos y ownership, y los escépticos sobre la complejidad. Concrete acepta las dos cosas y rechaza los tipos refinados." />
+  <meta property="og:title" content="El debate de efectos en Rust y el caso de Concrete, de la serie Concrete" />
+  <meta property="og:description" content="Wuyts acierta sobre efectos y ownership, y los escépticos sobre la complejidad. Concrete acepta las dos cosas y rechaza los tipos refinados." />
+  <meta property="og:site_name" content="Federico Carrone" />
+  <meta property="og:locale" content="es_AR" />
+  <meta property="article:published_time" content="2026-03-09T00:00:00Z" />
+  <meta property="article:modified_time" content="2026-10-04T00:00:00Z" />
+  <meta property="article:author" content="https://federicocarrone.com/es/about/" />
+  <meta property="article:tag" content="programming-languages" />
+  <meta property="article:tag" content="formal-verification" />
+  <meta property="article:tag" content="rust" />
+  <meta property="article:tag" content="type systems" />
+  <meta property="article:tag" content="lean" /><meta property="og:type" content="article" />
+  <meta property="og:url" content="https://federicocarrone.com/es/series/concrete/rusts-grand-vision-and-concretes-answer/" />
+  <meta property="og:image" content="https://federicocarrone.com/processed_images/forth-bridge-human-cantilever.803038ec952e5528.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Dos hombres sentados sostienen puntales de madera que salen de sus hombros hacia pilas de ladrillos, y entre ellos un tercer hombre está suspendido sobre una tabla, con un dibujo del Forth Bridge colgado en la pared del galpón detrás" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="El debate de efectos en Rust y el caso de Concrete" />
+  <meta name="twitter:description" content="Wuyts acierta sobre efectos y ownership, y los escépticos sobre la complejidad. Concrete acepta las dos cosas y rechaza los tipos refinados." />
+  <meta name="twitter:image" content="https://federicocarrone.com/processed_images/forth-bridge-human-cantilever.803038ec952e5528.jpg" />
+  <meta name="twitter:site" content="@federicocarrone" />
+  <meta name="twitter:creator" content="@federicocarrone" />
+  <link rel="alternate" hreflang="es" href="https://federicocarrone.com/es/series/concrete/rusts-grand-vision-and-concretes-answer/" />
+  <link rel="alternate" hreflang="en" href="https://federicocarrone.com/series/concrete/rusts-grand-vision-and-concretes-answer/" />
+  <link rel="alternate" hreflang="x-default" href="https://federicocarrone.com/series/concrete/rusts-grand-vision-and-concretes-answer/" />
+  <link rel="canonical" href="https://federicocarrone.com/es/series/concrete/rusts-grand-vision-and-concretes-answer/" />
+
+  <script defer src="https://cloud.umami.is/script.js" data-website-id="062ee306-b2e8-479b-80fd-1afeefa0bb29"></script>
+  <script defer src="https://federicocarrone.com/js/code-copy.js?h=92f422011ed543a4a331"></script>
+  <script defer src="https://federicocarrone.com/js/reading-progress.js?h=8ec4e2a70c0de7366ab0"></script>
+  <script defer src="https://federicocarrone.com/js/ui.js?h=b32485c832f619c91c18"></script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "@id": "https://federicocarrone.com/#website",
+    "url": "https://federicocarrone.com/es/",
+    "name": "Federico Carrone",
+    "alternateName": "federicocarrone.com",
+    "publisher": {
+      "@type": "Person",
+      "@id": "https://federicocarrone.com/about/#person",
+      "name": "Federico Carrone",
+      "url": "https://federicocarrone.com/about/"
+    },
+    "inLanguage": "es",
+    "potentialAction": {
+      "@type": "SearchAction",
+      "target": {
+        "@type": "EntryPoint",
+        "urlTemplate": "https://federicocarrone.com/es/search/?q={search_term_string}"
+      },
+      "query-input": "required name=search_term_string"
+    }
+  }
+  </script>
+
+  
+  
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": "El debate sobre efectos en Rust y el argumento de Concrete a favor de un lenguaje más chico",
+    "author": [{
+      "@type": "Person",
+      "@id": "https://federicocarrone.com/about/#person",
+      "name": "Federico Carrone",
+      "url": "https://federicocarrone.com/about/",
+      "sameAs": [
+        "https://x.com/federicocarrone",
+        "https://github.com/unbalancedparentheses",
+        "https://www.linkedin.com/in/federicocarrone/",
+        "https://ergodicgroup.com/team/"
+      ]
+    }],
+    "publisher": {
+      "@type": "Person",
+      "@id": "https://federicocarrone.com/about/#person",
+      "name": "Federico Carrone",
+      "url": "https://federicocarrone.com"
+    },
+    "url": "https://federicocarrone.com/es/series/concrete/rusts-grand-vision-and-concretes-answer/",
+    "isPartOf": [
+      {
+        "@id": "https://federicocarrone.com/#website"
+      },
+      {
+        "@type": "CreativeWorkSeries",
+        "name": "Concrete",
+        "url": "https://federicocarrone.com/es/series/concrete/"
+      }
+    ],
+    "inLanguage": "es",
+    "datePublished": "2026-03-09",
+    "dateModified": "2026-10-04",
+    "image": "https://federicocarrone.com/processed_images/forth-bridge-human-cantilever.803038ec952e5528.jpg",
+    "description": "Wuyts tiene razón sobre los efectos y el ownership. Los escépticos de Hacker News tienen razón sobre la complejidad. Concrete acepta las dos cosas y les dice que no a los tipos refinados.",
+    "keywords": "programming-languages, formal-verification, rust, type systems, lean",
+    "wordCount": 2013,
+    "timeRequired": "PT11M",
+    "mainEntityOfPage": {
+      "@type": "WebPage",
+      "@id": "https://federicocarrone.com/es/series/concrete/rusts-grand-vision-and-concretes-answer/"
+    }
+  }
+  </script>
+  
+</head>
+<body class="content-grid has-hero">
+
+<a class="skip-link" href="#main">Ir al contenido</a>
+<div id="reading-progress" class="full-width" aria-hidden="true"></div><header class="site-header full-width">
+  <a class="site-brand" href="&#x2F;es/">Federico Carrone</a>
+  <nav id="menu" aria-label="Navegación principal">
+    <button id="menu-toggle" class="menu-toggle" aria-label="Abrir menú" aria-expanded="false">&#9776;</button>
+    <ul>
+      <li><a href="&#x2F;es/about/">Sobre mí</a></li>
+      <li><a href="&#x2F;es/articles/">Artículos</a></li>
+      <li><a href="&#x2F;es/series/" aria-current="page">Series</a></li>
+      <li><a href="&#x2F;es/talks/">Charlas</a></li>
+      <li><a href="&#x2F;es/library/">Biblioteca</a></li>
+      <li><a href="&#x2F;es/explore/">Explorar</a></li>
+      <li><a href="&#x2F;es/licenciatura-sistemas-complejos/">Licenciatura</a></li>
+      <li><a href="&#x2F;es/search/">Buscar</a></li>
+      <li class="lang-switch" aria-label="Idioma">
+        <a href="https://federicocarrone.com/series/concrete/rusts-grand-vision-and-concretes-answer/" hreflang="en" lang="en" title="Read in English">EN</a><span class="lang-current" aria-current="true" title="Español">ES</span>
+      </li>
+    </ul>
+  </nav>
+</header>
+
+<main id="main" class="full-width content-grid" vocab="https://schema.org">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Inicio",
+        "item": "https://federicocarrone.com/es/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Series",
+        "item": "https://federicocarrone.com/es/series/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "Concrete",
+        "item": "https://federicocarrone.com/es/series/concrete/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 4,
+        "name": "El debate sobre efectos en Rust y el argumento de Concrete a favor de un lenguaje más chico"
+      }
+    ]
+  }
+  </script>
+
+  <article class="series-episode" typeof="Article">
+    <span property="isPartOf" typeof="CreativeWorkSeries" hidden><span property="name">Concrete</span><link property="url" href="https://federicocarrone.com/es/series/concrete/" /></span>
+    <header class="page-hero full-width">
+    <img src="&#x2F;images&#x2F;photos&#x2F;forth-bridge-human-cantilever.webp"
+  srcset="https://federicocarrone.com/processed_images/forth-bridge-human-cantilever.3a00b356a45f783b.webp 640w, https://federicocarrone.com/processed_images/forth-bridge-human-cantilever.552326eb4b7d3531.webp 1024w, https://federicocarrone.com/processed_images/forth-bridge-human-cantilever.18d79b512d853473.webp 1600w"
+  sizes="100vw"
+  width="2352" height="1800"
+  alt="Dos hombres sentados sostienen puntales de madera que salen de sus hombros hacia pilas de ladrillos, y entre ellos un tercer hombre está suspendido sobre una tabla, con un dibujo del Forth Bridge colgado en la pared del galpón detrás" fetchpriority="high" />
+    <div class="page-hero-body">
+      <a class="eyebrow" href="/es/series/concrete/">Series · Concrete — Programación de sistemas con garantías explícitas</a>
+      <h1 property="name">El debate sobre efectos en Rust y el argumento de Concrete a favor de un lenguaje más chico</h1>
+      <p class="page-hero-dek">Wuyts tiene razón sobre los efectos y el ownership. Los escépticos de Hacker News tienen razón sobre la complejidad. Concrete acepta las dos cosas y les dice que no a los tipos refinados.</p>
+      <div class="page-hero-meta">
+        <time datetime="2026-03-09" property="datePublished">9 de marzo de 2026</time>
+        <span property="timeRequired" content="PT11M">11 min de lectura</span>
+        <span property="keywords" content="programming-languages, formal-verification, rust, type systems, lean"><a href="/es/keywords/programming-languages/">Lenguajes de programación</a> · <a href="/es/keywords/formal-verification/">Verificación formal</a> · <a href="/es/keywords/rust/">Rust</a> · <a href="/es/keywords/type-systems/">Sistemas de tipos</a> · <a href="/es/keywords/lean/">Lean</a></span>
+      </div>
+    </div>
+  </header>
+  <p class="hero-caption full-width">
+    <span class="eyebrow">Sobre la imagen</span>
+    <span class="hero-caption-note">Baker explicó todo el recorrido de cargas del puente más grande de su época con dos sillas, cuatro palos, dos pilas de ladrillos y tres hombres. Un diseño cuyo principio es chico se puede razonar; uno armado a partir de features acumuladas, no.</span>
+    <span>Modelo viviente del principio de voladizo (cantilever) del Forth Bridge, armado para Benjamin Baker, c. 1887. El ingeniero japonés Kaichi Watanabe está sentado en el centro. Fotógrafo desconocido, dominio público, vía Wikimedia Commons.</span>
+  </p>
+
+
+    <div class="reading paper">
+      <aside class="reading-rail">
+        
+  
+  <nav class="toc" aria-label="Contenido">
+    <h2>Contenido</h2>
+    <ul>
+      <li>
+        <a href="https://federicocarrone.com/es/series/concrete/rusts-grand-vision-and-concretes-answer/#the-diagnosis-is-correct">El diagnóstico es correcto</a>
+      </li>
+      <li>
+        <a href="https://federicocarrone.com/es/series/concrete/rusts-grand-vision-and-concretes-answer/#the-complexity-objection-is-also-correct">La objeción de la complejidad también es correcta</a>
+      </li>
+      <li>
+        <a href="https://federicocarrone.com/es/series/concrete/rusts-grand-vision-and-concretes-answer/#effects-and-ownership-yes">Efectos y ownership: sí</a>
+      </li>
+      <li>
+        <a href="https://federicocarrone.com/es/series/concrete/rusts-grand-vision-and-concretes-answer/#refinement-types-no">Tipos refinados: no</a>
+      </li>
+      <li>
+        <a href="https://federicocarrone.com/es/series/concrete/rusts-grand-vision-and-concretes-answer/#smaller-not-smarter">Más chico, no más inteligente</a>
+      </li>
+      <li>
+        <a href="https://federicocarrone.com/es/series/concrete/rusts-grand-vision-and-concretes-answer/#the-dividing-line">La línea divisoria</a>
+      </li>
+      <li>
+        <a href="https://federicocarrone.com/es/series/concrete/rusts-grand-vision-and-concretes-answer/#further-watching">Para seguir mirando</a>
+      </li>
+    </ul>
+  </nav>
+  
+
+      </aside>
+
+      <div class="prose">
+        <p class="mt-notice">Traducción automática del original en inglés, todavía sin revisar. <a href="https://federicocarrone.com/series/concrete/rusts-grand-vision-and-concretes-answer/" hreflang="en" lang="en">Leer el original</a>.</p>
+        
+
+        <blockquote>
+<p>Nota de la serie: esta es la entrada principal de comparación con Rust en la serie sobre Concrete.
+Si recién llegás, empezá por <a href="https://federicocarrone.com/es/series/concrete/the-concrete-programming-language-systems-programming-for-formal-reasoning/">Por qué existe Concrete</a>. Si querés la referencia del lenguaje, usá la <a href="https://federicocarrone.com/es/series/concrete/spec/">Especificación de Concrete</a>.</p>
+</blockquote>
+<p>Yosh Wuyts escribió hace poco sobre su <a rel="noopener external" target="_blank" href="https://blog.yoshuawuyts.com/a-grand-vision-for-rust/">“gran visión” para Rust</a>, donde plantea tres direcciones que cree que el lenguaje debería seguir: efectos, tipos subestructurales más fuertes y tipos refinados (refinement types). El <a rel="noopener external" target="_blank" href="https://news.ycombinator.com/item?id=47256376">hilo de Hacker News</a> que vino después se dividió de manera previsible: un bando vio tomar forma un lenguaje de sistemas más seguro y con más principios, mientras el otro vio ecos de Scala, de C++ y de un lenguaje que se vuelve más difícil de leer que el software que pretende aclarar.</p>
+<p>Los dos bandos están viendo algo real, y creo que resolver la tensión entre ellos requiere algo distinto de agregarle más features a Rust. Ahí es donde entra <a rel="noopener external" target="_blank" href="https://github.com/unbalancedparentheses/concrete2">Concrete</a>.</p>
+<span id="continue-reading"></span><h2 id="the-diagnosis-is-correct"><a class="zola-anchor" href="#the-diagnosis-is-correct" aria-label="Anchor link for: the-diagnosis-is-correct">#</a>El diagnóstico es correcto</h2>
+<p>Olvidate de la sintaxis específica de Rust que propone Wuyts. La parte más fuerte de su post es el problema que identifica.</p>
+<p>Rust ya tiene una colección creciente de “colores de funciones”: <code>async</code>, <code>const</code>, la posibilidad de fallar, los generators y muchas otras propiedades que el software de bajo nivel quiere rastrear. Cuantas más se acumulan, más se siente el lenguaje como una colección de casos especiales y no como un único modelo de lo que las funciones pueden y no pueden hacer.</p>
+<p>El código de sistemas necesita expresar cosas como:</p>
+<ul>
+<li>esta función no puede hacer I/O</li>
+<li>esta función no puede desenrollar la pila</li>
+<li>esta función no puede asignar memoria</li>
+<li>esta función no puede llamar al host</li>
+<li>esta función es determinística</li>
+</ul>
+<p>Estas cosas importan en la práctica. Código embebido, kernels, runtimes, infraestructura crítica, verificación formal y cualquier base de código donde las auditorías son parte del laburo.</p>
+<p>Wuyts tiene razón en todo esto. Donde no estoy de acuerdo es con la solución. Esto no se arregla agregándoles más “colores” a las funciones dentro de Rust. Se arregla diseñando un lenguaje donde los efectos están incorporados desde el principio.</p>
+<p>Para hacerlo más concreto, imaginate una función de bajo nivel que parsea una entrada, asigna un buffer y escribe en un archivo. En Rust, las propiedades relevantes terminan repartidas entre distintos mecanismos: <code>async</code> si cede el control, <code>Result</code> si falla, el comportamiento del allocator en la implementación, los permisos de I/O por convención y no en el tipo, y posiblemente más marcadores más adelante si el lenguaje crece en esa dirección. En Concrete, la misma pregunta se responde en un solo lugar: esta función es pura salvo que se declare lo contrario, y si asigna memoria y escribe un archivo su firma dice <code>with(Alloc, File)</code>. La sintaxis exacta no importa acá. Lo que importa es que el seguimiento de efectos es un único modelo, no una pila de casos especiales.</p>
+<p>El lenguaje se vuelve más simple cuando el modelo de efectos es consistente desde el principio.</p>
+<h2 id="the-complexity-objection-is-also-correct"><a class="zola-anchor" href="#the-complexity-objection-is-also-correct" aria-label="Anchor link for: the-complexity-objection-is-also-correct">#</a>La objeción de la complejidad también es correcta</h2>
+<p>Los escépticos de Hacker News también tienen razón en que los lenguajes no se vuelven complejos solo porque tengan ideas poderosas, sino porque esas ideas se acumulan y las interacciones entre ellas se multiplican de maneras que nadie planeó.</p>
+<p>Los efectos interactúan con async. Async interactúa con los traits. Los traits interactúan con los generics. Los generics interactúan con la inferencia. La inferencia interactúa con las macros. Las macros interactúan con los diagnósticos. Cada feature tiene sentido por separado, pero juntas pueden hacer que un lenguaje sea agotador de leer.</p>
+<p>El comentario que me quedó grabado no fue “no quiero seguridad”. Fue algo más parecido a: quiero leer lógica de negocio sin sentir que cada línea es una obligación de prueba. Esta objeción va más directo a las concesiones (trade-offs) del lenguaje, porque un lenguaje puede volverse “más seguro” en un sentido técnico mientras se vuelve más difícil de entender en la práctica.</p>
+<p>Tomo esta preocupación como una restricción de diseño para Concrete. Si una feature hace más grande al lenguaje sin hacer más fácil de leer el código común, no debería salir. Por eso Concrete les dice que no a cosas que los lenguajes mainstream mantienen por conveniencia:</p>
+<ul>
+<li>nada de flujo de control oculto</li>
+<li>nada de destrucción implícita</li>
+<li>nada de asignación de memoria (allocation) oculta</li>
+<li>nada de excepciones</li>
+<li>nada de closures con capturas ocultas</li>
+<li>nada de trait objects</li>
+<li>nada de sobrecarga de operadores</li>
+<li>nada de efectos definidos por el usuario</li>
+<li>nada de un sistema general de atributos</li>
+</ul>
+<p>Hay un patrón común detrás de esa lista: cada ítem o le esconde trabajo al lector, o crea más de una forma de expresar el mismo comportamiento, o obliga al compilador y a las herramientas a razonar sobre más interacciones implícitas. Concrete elimina esas presiones en la frontera del lenguaje en lugar de administrarlas después. Este minimalismo es el pago de una apuesta: que las garantías más fuertes y la legibilidad pueden convivir, pero solo si el lenguaje se mantiene chico.</p>
+<h2 id="effects-and-ownership-yes"><a class="zola-anchor" href="#effects-and-ownership-yes" aria-label="Anchor link for: effects-and-ownership-yes">#</a>Efectos y ownership: sí</h2>
+<p>Concrete coincide con Wuyts en dos de los tres ejes.</p>
+<p>Nadie discute que los efectos pertenecen a un lenguaje de sistemas. La pregunta real es si diseñás un modelo para todos ellos de entrada o si los dejás acumularse como casos especiales. Rust en algún momento va a necesitar una solución real acá si sigue moviéndose en esta dirección, y este tipo de cosas es mucho más fácil de hacer bien en un lenguaje nuevo que en uno con una base instalada grande y un ecosistema de bibliotecas grande. Lo que importa es un único modelo de efectos que los maneje a todos.</p>
+<p>En cuanto al ownership, Rust es afín: los valores se pueden usar como mucho una vez. Eso evita el use-after-free en código seguro, pero todavía te permite olvidarte de los valores por completo. Concrete va más lejos. Los valores con dueño son lineales por defecto, lo que significa que se tienen que usar exactamente una vez. Si querés evitar fugas de recursos en tiempo de compilación en lugar de esperar lo mejor en tiempo de ejecución, “como mucho una vez” no alcanza. En Concrete, el compilador no hace drop de los recursos por vos en silencio. La limpieza (cleanup) es explícita con <code>destroy</code> y <code>defer</code>, y si un valor lineal no se consume, el programa no compila. Esto es más estricto que Rust, y más cercano en espíritu a Austral. También cuesta más. Los programadores tienen que escribir los caminos de limpieza de forma más explícita, las APIs tienen menos margen para tapar decisiones de ownership y algunos patrones comunes se vuelven más ceremoniosos. Creo que es un precio aceptable, pero es un precio real.</p>
+<h2 id="refinement-types-no"><a class="zola-anchor" href="#refinement-types-no" aria-label="Anchor link for: refinement-types-no">#</a>Tipos refinados: no</h2>
+<p>El desacuerdo principal son los tipos refinados, y acá me pongo del lado de los escépticos.</p>
+<p>Los tipos refinados son poderosos. Los pattern types y los view types son ingeniosos. Pueden eliminar chequeos en tiempo de ejecución, expresar conocimiento parcial y hacer legales más borrows. Todo cierto. Pero empujan al lenguaje desde “el compilador verifica reglas de recursos y efectos” hacia “el compilador espera que los programadores codifiquen hechos sobre sus programas en los tipos”. Ese es un tipo de lenguaje muy distinto del que Concrete intenta ser.</p>
+<p>Para ser preciso, quiero decir que Concrete no debería poner esta maquinaria en el lenguaje núcleo. Eso es distinto de decir que las técnicas de refinamiento son inútiles. Pueden seguir teniendo su lugar en herramientas de prueba externas, en bibliotecas orientadas a verificación o en obligaciones generadas que están por encima del lenguaje propiamente dicho. Pero no pertenecen al centro de un lenguaje cuyo trabajo principal es mantenerse chico, explícito y revisable.</p>
+<p>Hay tres razones por las que Concrete no los pone en el lenguaje núcleo.</p>
+<p>Primero, los tipos refinados aumentan muchísimo lo que el type checker tiene que probar. Cambian la naturaleza de lo que se espera que verifique el compilador, y ese cambio afecta a todo el lenguaje.</p>
+<p>Segundo, hacen que el código sea más difícil de leer. Cada restricción metida en una firma de tipos compite por atención con lo que el código realmente hace. Los programadores pueden manejar tipos refinados sin problema. Pero la atención es limitada, y las firmas de tipos deberían ayudarte a entender una función, no convertirse en acertijos por sí mismas.</p>
+<p>Tercero, van en contra de uno de los objetivos de Concrete: ser amigable para la generación y la revisión por máquinas. Los sistemas de refinamiento son el lugar donde el código generado, la revisión humana y las herramientas de prueba empiezan a tirar para lados distintos.</p>
+<p>Entonces el desglose es:</p>
+<ul>
+<li>efectos explícitos: sí</li>
+<li>ownership más fuerte: sí</li>
+<li>tipos refinados en el lenguaje núcleo: no</li>
+</ul>
+<p>Los tipos refinados son útiles en el contexto adecuado. También son caros, y no creo que ese costo pertenezca al núcleo de un lenguaje construido alrededor de la idea de que la legibilidad y el razonamiento formal deberían ayudarse en lugar de competir.</p>
+<h2 id="smaller-not-smarter"><a class="zola-anchor" href="#smaller-not-smarter" aria-label="Anchor link for: smaller-not-smarter">#</a>Más chico, no más inteligente</h2>
+<p>Si leés el post de Wuyts y pensás “esto es Rust volviéndose más académico”, puede parecer que Concrete va todavía más lejos. Está escrito en Lean, habla de pruebas, de soundness y de linealidad, y usa lenguaje formal a propósito.</p>
+<p>Pero Concrete va en la dirección opuesta: un lenguaje más chico con reglas más estrictas. Esa diferencia importa. Un lenguaje se vuelve difícil de leer cuando su teoría se hace más profunda, cuando hay demasiadas formas de escribir lo mismo, cuando se acumulan comportamientos implícitos y cuando demasiados estilos son todos técnicamente válidos.</p>
+<p>Concrete consigue garantías más fuertes quitando opciones en lugar de agregarlas:</p>
+<ul>
+<li>un solo modelo de efectos</li>
+<li>un solo modelo de ownership</li>
+<li>nada de trabajo invisible</li>
+<li>un IR núcleo chico al que baja cada feature</li>
+<li>una gramática que el CI verifica que es LL(1)</li>
+</ul>
+<p>Si Concrete fracasa, va a fracasar por otras razones. Convertirse en C++ por acumulación de features es justamente el modo de falla que el lenguaje está construido para evitar.</p>
+<h2 id="the-dividing-line"><a class="zola-anchor" href="#the-dividing-line" aria-label="Anchor link for: the-dividing-line">#</a>La línea divisoria</h2>
+<p>Este debate no es realmente sobre “teoría de tipos contra pragmatismo”. Se reduce a algo más específico: ¿un lenguaje de sistemas debería conseguir garantías más fuertes volviéndose más expresivo, o volviéndose más acotado y más explícito?</p>
+<p>Rust intenta seguir siendo expresivo mientras agrega más garantías. Eso tiene sentido para un lenguaje mainstream con un ecosistema grande. Concrete toma el otro camino. Si una garantía necesita más maquinaria oculta, más interacciones entre features o más inferencia, prefiero no tenerla. Si una garantía viene de hacer el lenguaje más explícito, más uniforme y más chico, entonces la quiero.</p>
+<p>La programación de sistemas necesita mejores herramientas para rastrear efectos y administrar recursos. Los escépticos tienen razón en que la complejidad del lenguaje también es un riesgo, y en que las features del sistema de tipos se vuelven contraproducentes cuando hacen que el lenguaje sea más difícil de tener en la cabeza. Concrete acepta el primer punto y trata el segundo como una restricción dura.</p>
+<p>Si Rust se está preguntando cómo volverse más seguro sin volverse ilegible, mi opinión es que eso se vuelve mucho más fácil cuando el lenguaje está dispuesto a decirles que no a más cosas. Concrete no intenta ganarle a Rust en expresividad. Intenta ganarle en restricción.</p>
+<h2 id="further-watching"><a class="zola-anchor" href="#further-watching" aria-label="Anchor link for: further-watching">#</a>Para seguir mirando</h2>
+<ul>
+<li>Rich Hickey, <a rel="noopener external" target="_blank" href="https://www.youtube.com/watch?v=SxdOUGdseq4"><em>Simple Made Easy</em></a> (Strange Loop). El argumento canónico de que lo simple, en el sentido de no enredado, le gana a lo fácil, que es todo el argumento a favor de un lenguaje más chico dicho con otro vocabulario.</li>
+</ul>
+<p><em>Actualizado en octubre de 2026 para reflejar el compilador actual: el link al repositorio, el IR núcleo chico en lugar de un kernel planeado y el chequeo LL(1).</em></p>
+
+
+        <div class="end-matter">
+          <nav class="previous-next-episodes" aria-label="Navegación de la serie"><a href="https:&#x2F;&#x2F;federicocarrone.com&#x2F;es&#x2F;series&#x2F;concrete&#x2F;the-concrete-programming-language-systems-programming-for-formal-reasoning&#x2F;" class="button text-align-start" rel="prev">
+                <span class="episode-nav-label">Episodio anterior</span>
+                <span class="episode-nav-title">Por qué existe Concrete</span>
+              </a><a href="https:&#x2F;&#x2F;federicocarrone.com&#x2F;es&#x2F;series&#x2F;concrete&#x2F;the-ai-training-data-trap-for-programming-languages-has-an-exit&#x2F;" class="button text-align-end" rel="next">
+                <span class="episode-nav-label">Episodio siguiente</span>
+                <span class="episode-nav-title">Diseñar un lenguaje de programación para la era de la IA</span>
+              </a></nav>
+
+          <p class="series-backlink">De la serie <a href="/es/series/concrete/">Concrete</a>.</p>
+
+          <section class="cite" aria-label="Cómo citar">
+    <p class="cite-label eyebrow">Citá este texto</p><p class="cite-plain">Carrone, Federico. “El debate sobre efectos en Rust y el argumento de Concrete a favor de un lenguaje más chico.” De la serie <em>Concrete</em>. federicocarrone.com (marzo de 2026). https:&#x2F;&#x2F;federicocarrone.com&#x2F;es&#x2F;series&#x2F;concrete&#x2F;rusts-grand-vision-and-concretes-answer.</p>
+<pre class="cite-bibtex"><code>@misc{carrone2026rustsgrand,
+  title        = {El debate sobre efectos en Rust y el argumento de Concrete a favor de un lenguaje más chico},
+  author       = {Carrone, Federico},
+  series       = {Concrete},
+  howpublished = {federicocarrone.com},
+  year         = {2026},
+  month        = mar,
+  url          = {https:&#x2F;&#x2F;federicocarrone.com&#x2F;es&#x2F;series&#x2F;concrete&#x2F;rusts-grand-vision-and-concretes-answer}
+}</code></pre>
+  </section>
+
+
+          
+<p class="ai-colophon">Escrito con un LLM, como todo lo de este sitio. Las ideas y los errores son míos. <a href="/es/about/#how-i-write">Cómo escribo</a>.</p>
+
+
+          
+          <ul class="tag-list" aria-label="Temas">
+            <li><a href="/es/keywords/programming-languages/">Lenguajes de programación</a></li>
+            <li><a href="/es/keywords/formal-verification/">Verificación formal</a></li>
+            <li><a href="/es/keywords/rust/">Rust</a></li>
+            <li><a href="/es/keywords/type-systems/">Sistemas de tipos</a></li>
+            <li><a href="/es/keywords/lean/">Lean</a></li>
+          </ul>
+          
+
+          
+  <nav class="ideas-in" aria-label="Ideas en este texto">
+    <span class="ideas-in-label">Ideas en este texto</span>
+    <a class="ideas-in-chip ideas-in-chip--systems" href="/es/explore/#idea=types">Tipos</a>
+    <a class="ideas-in-chip ideas-in-chip--systems" href="/es/explore/#idea=compilers">Compiladores</a>
+  </nav>
+
+
+
+          
+          
+          <nav class="share-bar" aria-label="Compartir este artículo">
+            <span class="share-label">Compartir</span>
+            <a href="https://x.com/intent/tweet?url=https%3A%2F%2Ffedericocarrone%2Ecom%2Fes%2Fseries%2Fconcrete%2Frusts%2Dgrand%2Dvision%2Dand%2Dconcretes%2Danswer%2F&text=El%20debate%20sobre%20efectos%20en%20Rust%20y%20el%20argumento%20de%20Concrete%20a%20favor%20de%20un%20lenguaje%20m%C3%A1s%20chico" target="_blank" rel="noopener noreferrer" title="Compartir en X">X</a>
+            <a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Ffedericocarrone%2Ecom%2Fes%2Fseries%2Fconcrete%2Frusts%2Dgrand%2Dvision%2Dand%2Dconcretes%2Danswer%2F" target="_blank" rel="noopener noreferrer" title="Compartir en LinkedIn">LinkedIn</a>
+            <a href="mailto:?subject=El%20debate%20sobre%20efectos%20en%20Rust%20y%20el%20argumento%20de%20Concrete%20a%20favor%20de%20un%20lenguaje%20m%C3%A1s%20chico&body=https%3A%2F%2Ffedericocarrone%2Ecom%2Fes%2Fseries%2Fconcrete%2Frusts%2Dgrand%2Dvision%2Dand%2Dconcretes%2Danswer%2F" title="Compartir por mail">Email</a>
+            <button class="share-copy" data-url="https:&#x2F;&#x2F;federicocarrone.com&#x2F;es&#x2F;series&#x2F;concrete&#x2F;rusts-grand-vision-and-concretes-answer&#x2F;" title="Copiar enlace">Copiar enlace</button>
+          </nav>
+
+          <aside class="newsletter">
+  <p class="newsletter-cta">¿Te gustó? Suscribite para recibir nuevos ensayos por mail.</p>
+  <form action="https://buttondown.com/api/emails/embed-subscribe/federicocarrone" method="post" class="newsletter-form">
+    <input type="hidden" name="tag" value="federicocarrone.com" />
+    <input type="email" name="email" placeholder="tu@email.com" required aria-label="Dirección de email" autocomplete="email" />
+    <button type="submit">Suscribirme</button>
+  </form>
+</aside>
+
+        </div>
+      </div>
+    </div>
+
+    
+  <nav class="read-next" aria-label="Seguí leyendo">
+    <div class="section-head"><h2>Seguí leyendo</h2></div>
+    <ul class="card-grid">
+      <li>
+        <a class="card" href="https://federicocarrone.com/es/articles/type-systems/">
+          <img src="&#x2F;images&#x2F;photos&#x2F;eniac-front-panels.webp" class="card-image"
+  srcset="https://federicocarrone.com/processed_images/eniac-front-panels.663da342e2465336.webp 480w, https://federicocarrone.com/processed_images/eniac-front-panels.fe817a9bf458f261.webp 800w, https://federicocarrone.com/processed_images/eniac-front-panels.54f87e8efa4b8932.webp 1200w"
+  sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 30vw"
+  width="2400" height="1924"
+  alt="Una larga fila de paneles de la ENIAC cubiertos de diales, llaves y cables de conexión" style="object-position:center" loading="lazy" decoding="async" />
+          <span class="card-title">La guía de Fede sobre sistemas de tipos: de generics a tipos dependientes</span>
+          <span class="card-dek">Una guía práctica de sistemas de tipos, desde los generics de todos los días hasta los tipos dependientes que prueban corrección, con ejemplos en Rust, Scala e Idris</span>
+        </a>
+      </li>
+      <li>
+        <a class="card" href="https://federicocarrone.com/es/series/theorem-proving/programming-a-mini-lean-in-julias-type-system/">
+          <img src="&#x2F;images&#x2F;photos&#x2F;pascaline-1642.webp" class="card-image"
+  srcset="https://federicocarrone.com/processed_images/pascaline-1642.6d779dd85a1499a8.webp 480w, https://federicocarrone.com/processed_images/pascaline-1642.dc6ad713ff465721.webp 800w, https://federicocarrone.com/processed_images/pascaline-1642.7f184cbf9bd0e426.webp 1200w"
+  sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 30vw"
+  width="2042" height="1119"
+  alt="Una caja de bronce con una fila de seis diales de rayos en el frente y pequeñas ventanas de resultado a lo largo del borde superior" style="object-position:center" loading="lazy" decoding="async" />
+          <span class="card-title">Programar un mini-Lean en el sistema de tipos de Julia</span>
+          <span class="card-dek">Guillermo Angeris arma un demostrador de teoremas que funciona en 61 líneas de Julia. Un kernel de confianza chiquito, seis axiomas, y el compilador hace el resto. Esta es la construcción.</span>
+        </a>
+      </li>
+      <li>
+        <a class="card" href="https://federicocarrone.com/es/series/concrete/the-concrete-programming-language-systems-programming-for-formal-reasoning/">
+          <img src="&#x2F;images&#x2F;photos&#x2F;hoover-dam-tunnel-lining.webp" class="card-image"
+  srcset="https://federicocarrone.com/processed_images/hoover-dam-tunnel-lining.4982f2f39a76ba87.webp 480w, https://federicocarrone.com/processed_images/hoover-dam-tunnel-lining.2eebbf89123fbfc4.webp 800w, https://federicocarrone.com/processed_images/hoover-dam-tunnel-lining.b0e88a17b2cb634e.webp 1200w"
+  sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 30vw"
+  width="2400" height="1696"
+  alt="Dentro de un enorme túnel circular, un carro de encofrado de acero iluminado está entre una pared áspera de roca dinamitada y un revestimiento curvo y liso de hormigón, con obreros y un camión sobre el piso mojado" style="object-position:center" loading="lazy" decoding="async" />
+          <span class="card-title">Por qué existe Concrete</span>
+          <span class="card-dek">Concrete es un lenguaje de sistemas diseñado para que el compilador pueda razonar sobre lo que hace el código: autoridad, asignación de memoria, lifetimes de recursos y superficie de prueba.</span>
+        </a>
+      </li>
+      
+    </ul>
+  </nav>
+  
+
+  </article>
+
+</main>
+
+<footer class="full-width content-grid">
+  <div class="footer">
+    <div class="footer-brand">
+      <a class="site-brand" href="&#x2F;es/">Federico Carrone</a>
+      <p>Buenos Aires. Escribo sobre lo que se compone con el tiempo.</p>
+    </div>
+    <div>
+      <h2>Contacto</h2>
+
+      <ul>
+        <li><a href="mailto:mail@fcarrone.com" title="Email">mail@fcarrone.com</a></li>
+        <li><a href="https://x.com/federicocarrone" title="Saludame en X" rel="me">X</a></li>
+        <li><a href="https://github.com/unbalancedparentheses" title="Saludame en GitHub">GitHub</a></li>
+        <li><a href="https://www.linkedin.com/in/federicocarrone/" title="Conectemos en LinkedIn" rel="me">LinkedIn</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>Empresas</h2>
+
+      <ul>
+        <li><a href="https://ergodicgroup.com">ergodicgroup.com</a></li>
+        <li><a href="https://lambdaclass.com/">lambdaclass.com</a></li>
+      </ul>
+    </div>
+
+    <div>
+      <h2>Explorar</h2>
+
+      <ul>
+        <li><a href="&#x2F;es/keywords/">Temas</a></li>
+        <li><a href="https://federicocarrone.com/es/rss.xml">RSS</a></li>
+        <li><a href="https://federicocarrone.com/es/atom.xml">Atom</a></li>
+      </ul>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

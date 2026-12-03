@@ -1,0 +1,454 @@
+<!doctype html>
+<html lang="en">
+<head><meta http-equiv="content-type" content="text/html; charset=utf-8" />
+
+  <meta
+  http-equiv="content-security-policy"
+  content="default-src 'self'; img-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self' https://cloud.umami.is; child-src 'self' https://www.youtube-nocookie.com; connect-src 'self' https://api-gateway.umami.dev; form-action 'self' https://buttondown.com"
+  >
+
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="color-scheme" content="dark light" />
+  <meta name="theme-color" content="#0a0a0b" />
+
+  <title>Feedback and Cascades | Explore | Federico Carrone</title>
+
+  <link rel="preload" href="/fonts/gloock-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/fonts/pagella-regular-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="https://federicocarrone.com/style/min/main.css?h=0b1fb4744e9375336f1a" />
+  
+  <link rel="stylesheet" href="https://federicocarrone.com/giallo.css" />
+
+  <link rel="icon" type="image/svg+xml" href="https://federicocarrone.com/favicon.svg" />
+  <link rel="icon" type="image/png" sizes="48x48" href="https://federicocarrone.com/favicon-48.png" />
+  <link rel="icon" type="image/x-icon" href="https://federicocarrone.com/favicon.ico" />
+  <link rel="apple-touch-icon" sizes="180x180" href="https://federicocarrone.com/apple-touch-icon.png" />
+  <link rel="alternate" type="application/rss+xml" title="RSS Feed" href="https://federicocarrone.com/rss.xml" />
+  <link rel="alternate" type="application/atom+xml" title="Atom Feed" href="https://federicocarrone.com/atom.xml" />
+  <link rel="alternate" type="text/plain" title="LLM Context" href="https://federicocarrone.com/llms.txt" />
+  <link rel="alternate" type="text/plain" title="LLM Full Context" href="https://federicocarrone.com/llms-full.txt" />
+  <link rel="alternate" type="text/markdown" title="Markdown" href="https://federicocarrone.com/explore/feedback-and-cascades/index.md" />
+
+  <link rel="preconnect" href="https://cloud.umami.is" crossorigin />
+  <link rel="dns-prefetch" href="https://cloud.umami.is" />
+  <link rel="preconnect" href="https://api-gateway.umami.dev" crossorigin />
+  <link rel="dns-prefetch" href="https://api-gateway.umami.dev" />
+
+  <meta name="author" content="Federico Carrone" />
+  <meta name="robots" content="index, follow" />
+  <meta name="description" content="Interactive simulations of feedback: sandpile avalanches, Hawkes processes, herding on an Ising lattice, volatility clustering and leverage cascades." />
+  <meta property="og:title" content="Feedback and Cascades" />
+  <meta property="og:description" content="Interactive simulations of feedback: sandpile avalanches, Hawkes processes, herding on an Ising lattice, volatility clustering and leverage cascades." />
+  <meta property="og:site_name" content="Federico Carrone" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="article:author" content="https://federicocarrone.com/about/" /><meta property="og:type" content="website" />
+  <meta property="og:url" content="https://federicocarrone.com/explore/feedback-and-cascades/" />
+  <meta property="og:image" content="https://federicocarrone.com/images/twitter-card.png" />
+  <meta property="og:image:alt" content="Federico Carrone" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Feedback and Cascades" />
+  <meta name="twitter:description" content="Interactive simulations of feedback: sandpile avalanches, Hawkes processes, herding on an Ising lattice, volatility clustering and leverage cascades." />
+  <meta name="twitter:image" content="https://federicocarrone.com/images/twitter-card.png" />
+  <meta name="twitter:site" content="@federicocarrone" />
+  <meta name="twitter:creator" content="@federicocarrone" />
+  <link rel="alternate" hreflang="es" href="https://federicocarrone.com/es/explore/feedback-and-cascades/" />
+  <link rel="alternate" hreflang="en" href="https://federicocarrone.com/explore/feedback-and-cascades/" />
+  <link rel="alternate" hreflang="x-default" href="https://federicocarrone.com/explore/feedback-and-cascades/" />
+  <link rel="canonical" href="https://federicocarrone.com/explore/feedback-and-cascades/" />
+
+  <script defer src="https://cloud.umami.is/script.js" data-website-id="062ee306-b2e8-479b-80fd-1afeefa0bb29"></script>
+  <script defer src="https://federicocarrone.com/js/code-copy.js?h=92f422011ed543a4a331"></script>
+  <script defer src="https://federicocarrone.com/js/reading-progress.js?h=8ec4e2a70c0de7366ab0"></script>
+  <script defer src="https://federicocarrone.com/js/ui.js?h=b32485c832f619c91c18"></script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "@id": "https://federicocarrone.com/#website",
+    "url": "https://federicocarrone.com/",
+    "name": "Federico Carrone",
+    "alternateName": "federicocarrone.com",
+    "publisher": {
+      "@type": "Person",
+      "@id": "https://federicocarrone.com/about/#person",
+      "name": "Federico Carrone",
+      "url": "https://federicocarrone.com/about/"
+    },
+    "inLanguage": "en",
+    "potentialAction": {
+      "@type": "SearchAction",
+      "target": {
+        "@type": "EntryPoint",
+        "urlTemplate": "https://federicocarrone.com/search/?q={search_term_string}"
+      },
+      "query-input": "required name=search_term_string"
+    }
+  }
+  </script>
+
+  
+  
+</head>
+<body class="content-grid has-hero">
+
+<a class="skip-link" href="#main">Skip to content</a>
+<div id="reading-progress" class="full-width" aria-hidden="true"></div><header class="site-header full-width">
+  <a class="site-brand" href="/">Federico Carrone</a>
+  <nav id="menu" aria-label="Main navigation">
+    <button id="menu-toggle" class="menu-toggle" aria-label="Toggle menu" aria-expanded="false">&#9776;</button>
+    <ul>
+      <li><a href="/about/">About</a></li>
+      <li><a href="/articles/">Articles</a></li>
+      <li><a href="/series/">Series</a></li>
+      <li><a href="/talks/">Talks</a></li>
+      <li><a href="/library/">Library</a></li>
+      <li><a href="/explore/" aria-current="page">Explore</a></li>
+      <li><a href="/licenciatura-sistemas-complejos/">Complex Systems</a></li>
+      <li><a href="/search/">Search</a></li>
+      <li class="lang-switch" aria-label="Language">
+        <span class="lang-current" aria-current="true" title="English">EN</span><a href="https://federicocarrone.com/es/explore/feedback-and-cascades/" hreflang="es" lang="es" title="Leer en español">ES</a>
+      </li>
+    </ul>
+  </nav>
+</header>
+
+<main id="main" class="full-width content-grid" vocab="https://schema.org">
+
+<article class="article explore-article">
+  <header class="page-hero full-width no-image">
+    <div class="page-hero-body">
+      <a class="eyebrow" href="/explore/">Explore</a>
+      <h1>Feedback and Cascades</h1>
+      <p class="page-hero-dek">Systems where an event makes the next event more likely: sandpile avalanches, the branching ratio, self-exciting Hawkes events, herding on an Ising lattice, reflexive feedback, volatility clustering, risk models creating risk, leverage cascades, and inelastic markets.</p>
+    </div>
+  </header>
+
+  <div class="reading paper">
+    
+    
+    <aside class="reading-rail">
+      <nav class="toc" aria-label="Simulations on this page">
+        <h2>On this page</h2>
+        <ul>
+          
+          
+          <li><a href="#sandpile">Sandpile avalanches</a></li>
+          
+          
+          <li><a href="#branching-criticality">Branching ratio</a></li>
+          
+          
+          <li><a href="#hawkes">Self-exciting events</a></li>
+          
+          
+          <li><a href="#ising">Herding on a lattice</a></li>
+          
+          
+          <li><a href="#market-reflexivity">Reflexive feedback</a></li>
+          
+          
+          <li><a href="#volatility-clustering">Volatility clustering</a></li>
+          
+          
+          <li><a href="#risk-feedback">Risk models creating risk</a></li>
+          
+          
+          <li><a href="#leverage-cascade">Leverage cascade</a></li>
+          
+          
+          <li><a href="#inelastic">Inelastic markets</a></li>
+          
+        </ul>
+      </nav>
+    </aside>
+    
+
+    <div class="prose">
+      <p>Nine simulations of the same underlying shape: a system where the occurrence of
+one event changes the probability of the next. When that coupling is weak,
+disturbances die out and averages describe the system well. As it approaches one,
+the same small disturbance can produce a response of any size, and the average
+stops being a useful summary. Nothing here is fitted to market data — each demo
+generates its own from parameters you set.</p>
+<h2 id="sandpile">Sandpile avalanches</h2>
+<p><strong>Can a system arrive at the edge of instability without anyone tuning it there?</strong></p>
+<figure class="sandpile-fig">
+  <div class="sandpile-sim" data-n="96" data-display="384">
+    <noscript>This interactive simulation needs JavaScript enabled.</noscript>
+  </div>
+  <figcaption>Drop grains one at a time. The pile loads itself to the edge, then releases through avalanches of many sizes. Bright cells are the last avalanche; the plot records avalanche sizes on log-log axes.</figcaption>
+</figure>
+<script defer src="https://federicocarrone.com/js/sandpile.js?h=27380e9d2f345f0d5abf"></script>
+<style>
+.sandpile-fig { margin: 2rem 0 3rem; text-align: center; }
+.sandpile-fig :not(figcaption) { max-height: none; }
+.sandpile-sim { display: flex; flex-direction: column; gap: .75rem; max-width: 560px; width: 100%; margin-left: auto; margin-right: auto; overflow: visible; }
+.sandpile-stage { display: grid; grid-template-columns: minmax(0, 384px) minmax(0, 1fr); gap: .75rem; align-items: stretch; }
+.sandpile-canvas, .sandpile-hist { width: 100%; height: auto; border-radius: 6px; border: 1px solid rgba(128,128,128,.35); background: #fff; }
+.sandpile-canvas { image-rendering: pixelated; }
+.sandpile-controls { display: flex; flex-direction: column; gap: .65rem; font-size: .85rem; width: 100%; }
+.sandpile-row { display: flex; flex-direction: column; gap: .15rem; text-align: left; }
+.sandpile-row input[type=range] { width: 100%; }
+.sandpile-label { opacity: .85; }
+.sandpile-bar { display: flex; align-items: center; gap: .5rem; flex-wrap: wrap; }
+.sandpile-bar button { font: inherit; font-size: .85rem; padding: .25rem .6rem; border: 1px solid rgba(128,128,128,.5); border-radius: 5px; background: transparent; color: inherit; cursor: pointer; }
+.sandpile-bar button:hover { border-color: currentColor; }
+.sandpile-readout { margin-left: auto; opacity: .85; font-variant-numeric: tabular-nums; }
+.sandpile-fig figcaption { font-size: .85rem; opacity: .8; margin-top: 1rem; max-width: 620px; margin-left: auto; margin-right: auto; }
+@media (max-width: 640px) {
+  .sandpile-stage { grid-template-columns: 1fr; }
+  .sandpile-readout { margin-left: 0; flex-basis: 100%; text-align: left; }
+}
+</style>
+
+<p><em>Try this.</em> Drop grains steadily and leave it running while the histogram fills.
+No parameter sets the distribution of avalanche sizes; the pile finds its own
+slope and then stays there, releasing through slides of every scale.</p>
+<p><em>Assumptions and limits.</em> The Bak–Tang–Wiesenfeld pile has one toppling rule and
+no agents, prices, or money. It demonstrates that scale-free avalanches can be
+self-organized rather than tuned. It is not evidence that any particular market
+is a sandpile.</p>
+<p><a href="/series/edge-of-chaos/sandpiles-and-crashes-how-systems-tune-themselves-to-the-brink/">Essay: Sandpiles and Crashes</a> · <a rel="noopener external" target="_blank" href="https://federicocarrone.com/js/sandpile.js">Source</a></p>
+<h2 id="branching-criticality">Branching ratio</h2>
+<p><strong>Why does “just below one” behave so differently from “just above”?</strong></p>
+<figure class="fixed-point-sim-fig">
+  <div class="fixed-point-sim" data-sim="branching-criticality">
+    <noscript>This interactive simulation needs JavaScript enabled.</noscript>
+  </div>
+  
+  <figcaption>Move the branching ratio. Below one, activity dies; above one, it runs away; near one, avalanches span many scales.</figcaption>
+  
+</figure>
+<script defer src="https://federicocarrone.com/js/fixed-point-sims.js?h=1f2b59e5e6552282dc04"></script>
+<p><em>Try this.</em> Compare 0.95 and 1.05. The parameter moves by a tenth; the
+qualitative behaviour changes completely. Then sit at 0.99 and watch how long a
+single spark can keep going.</p>
+<p><em>Assumptions and limits.</em> A branching process assumes each event independently
+spawns offspring with a fixed mean. Real cascades happen in finite systems with
+correlated offspring and exhaustible fuel, all of which cut the tail short.</p>
+<p><a href="/series/fixed-point-ladder/life-as-a-double-fixed-point/">Essay: Life as a Double Fixed Point</a> · <a rel="noopener external" target="_blank" href="https://federicocarrone.com/js/fixed-point-sims.js">Source</a></p>
+<h2 id="hawkes">Self-exciting events</h2>
+<p><strong>When does one event start a family of events?</strong></p>
+<figure class="hawkes-fig">
+  <div class="hawkes-sim">
+    <noscript>This interactive simulation needs JavaScript enabled.</noscript>
+  </div>
+  <figcaption>Move the branching ratio toward one. A single outside event starts a family of triggered events; near the critical edge, small sparks produce long clustered cascades. Ticks are events; the red curve is the self-exciting intensity, how likely the next event is.</figcaption>
+</figure>
+<script defer src="https://federicocarrone.com/js/hawkes.js?h=0b1185f3512ae3daeb32"></script>
+<style>
+.hawkes-fig { margin: 2rem 0 3rem; text-align: center; }
+.hawkes-fig :not(figcaption) { max-height: none; }
+.hawkes-sim { display: flex; flex-direction: column; gap: .75rem; max-width: 560px; width: 100%; margin: 0 auto; }
+.hawkes-canvas { width: 100%; height: auto; border-radius: 6px; border: 1px solid rgba(128,128,128,.35); background: #fff; }
+.hawkes-controls { display: flex; flex-direction: column; gap: .65rem; font-size: .85rem; width: 100%; }
+.hawkes-row { display: flex; flex-direction: column; gap: .15rem; text-align: left; }
+.hawkes-row input[type=range] { width: 100%; }
+.hawkes-label, .hawkes-readout { opacity: .85; font-variant-numeric: tabular-nums; }
+.hawkes-bar { display: flex; align-items: center; gap: .5rem; flex-wrap: wrap; }
+.hawkes-bar button { font: inherit; font-size: .85rem; padding: .25rem .6rem; border: 1px solid rgba(128,128,128,.5); border-radius: 5px; background: transparent; color: inherit; cursor: pointer; }
+.hawkes-bar button:hover { border-color: currentColor; }
+.hawkes-readout { margin-left: auto; }
+.hawkes-fig figcaption { font-size: .85rem; opacity: .8; margin-top: 1rem; max-width: 620px; margin-left: auto; margin-right: auto; }
+@media (max-width: 640px) { .hawkes-readout { margin-left: 0; flex-basis: 100%; text-align: left; } }
+</style>
+
+<p><em>Try this.</em> Start at a branching ratio of 0.3, where the intensity curve returns
+to baseline between events. Push it toward 1 and watch it stop coming back down:
+the cluster sustains itself long after the original outside event.</p>
+<p><em>Assumptions and limits.</em> The parameters are set by hand, not estimated from any
+market. A branching ratio near one is a property of this generator, not a
+measurement of anything real.</p>
+<p><a href="/series/edge-of-chaos/reflexivity-by-the-numbers/">Essay: Reflexivity by the Numbers</a> · <a rel="noopener external" target="_blank" href="https://federicocarrone.com/js/hawkes.js">Source</a></p>
+<h2 id="ising">Herding on a lattice</h2>
+<p><strong>Does a large move require a cause proportional to its size?</strong></p>
+<figure class="ising-fig">
+  <div class="ising-sim" data-n="220" data-display="440">
+    <noscript>This interactive simulation needs JavaScript enabled.</noscript>
+  </div>
+  <figcaption>Adjust <strong>copying J</strong>, <strong>temperature T</strong>, and <strong>news h</strong>. High J/T makes one opinion take over; low J/T melts the grid into noise; near <strong>Tc(J)</strong> clusters of every size appear. The landscape below shows the attractors: valleys are stable moods, and the dot is the current net opinion.</figcaption>
+</figure>
+<script defer src="https://federicocarrone.com/js/ising.js?h=e9514ab93abbecbb88ff"></script>
+<style>
+.ising-fig { margin: 2rem 0 3rem; text-align: center; }
+.ising-fig :not(figcaption) { max-height: none; }
+.ising-sim { display: flex; flex-direction: column; gap: .75rem; max-width: 480px; width: 100%; margin-left: auto; margin-right: auto; overflow: visible; }
+.ising-canvas { width: 100%; height: auto; image-rendering: pixelated; border-radius: 6px; border: 1px solid rgba(128,128,128,.35); background: #fff; }
+.ising-attractor { width: 100%; height: auto; border-radius: 6px; border: 1px solid rgba(128,128,128,.25); background: #f1ede5; }
+.ising-controls { display: flex; flex-direction: column; gap: .65rem; font-size: .85rem; width: 100%; }
+.ising-row { display: flex; flex-direction: column; gap: .15rem; text-align: left; }
+.ising-row input[type=range] { width: 100%; }
+.ising-label { opacity: .85; }
+.ising-bar { display: flex; align-items: center; gap: .5rem; flex-wrap: wrap; }
+.ising-bar button { font: inherit; font-size: .85rem; padding: .25rem .6rem; border: 1px solid rgba(128,128,128,.5); border-radius: 5px; background: transparent; color: inherit; cursor: pointer; }
+.ising-bar button:hover { border-color: currentColor; }
+.ising-readout { margin-left: auto; opacity: .85; font-variant-numeric: tabular-nums; }
+.ising-fig figcaption { font-size: .85rem; opacity: .8; margin-top: 1rem; max-width: 540px; margin-left: auto; margin-right: auto; }
+</style>
+
+<p><em>Try this.</em> Hold news at zero, so there is no external information at all, and
+raise copying past the critical temperature. The grid still commits to a side.
+Then sit just below the critical point and watch clusters of every size form.</p>
+<p><em>Assumptions and limits.</em> A lattice of imitating spins is not a market. It shows
+that collective swings can emerge from local copying with no news; it says
+nothing about which real episodes were of this kind.</p>
+<p><a href="/series/edge-of-chaos/crashes-without-a-cause-markets-as-phase-transitions/">Essay: Crashes Without a Cause</a> · <a rel="noopener external" target="_blank" href="https://federicocarrone.com/js/ising.js">Source</a></p>
+<h2 id="market-reflexivity">Reflexive feedback</h2>
+<p><strong>What happens when beliefs move prices and prices move beliefs?</strong></p>
+<figure class="fixed-point-sim-fig">
+  <div class="fixed-point-sim" data-sim="market-reflexivity">
+    <noscript>This interactive simulation needs JavaScript enabled.</noscript>
+  </div>
+  
+  <figcaption>Increase reflexive feedback. Weak feedback damps price-belief deviations; strong feedback turns small shocks into persistent swings.</figcaption>
+  
+</figure>
+<script defer src="https://federicocarrone.com/js/fixed-point-sims.js?h=1f2b59e5e6552282dc04"></script>
+<p><em>Try this.</em> Give the system one shock at low feedback and watch it decay. Repeat
+the identical shock at high feedback: the same input now leaves a swing that
+outlives it.</p>
+<p><em>Assumptions and limits.</em> Two coupled variables, no explicit agents and no
+trading mechanics. It is a picture of the loop Soros described, not a model of
+how any market implements it.</p>
+<p><a href="/series/fixed-point-ladder/markets-as-reflexive-fixed-points/">Essay: Markets as Reflexive Fixed Points</a> · <a rel="noopener external" target="_blank" href="https://federicocarrone.com/js/fixed-point-sims.js">Source</a></p>
+<h2 id="volatility-clustering">Volatility clustering</h2>
+<p><strong>Why does volatility arrive in bursts rather than evenly?</strong></p>
+<figure class="fixed-point-sim-fig">
+  <div class="fixed-point-sim" data-sim="volatility-clustering">
+    <noscript>This interactive simulation needs JavaScript enabled.</noscript>
+  </div>
+  
+  <figcaption>Change shock feedback and volatility memory. Even with ordinary shocks, the conditional variance remembers large moves, so volatility arrives in clusters instead of independent isolated jumps.</figcaption>
+  
+</figure>
+<script defer src="https://federicocarrone.com/js/fixed-point-sims.js?h=1f2b59e5e6552282dc04"></script>
+<p><em>Try this.</em> Set memory to nearly zero for a baseline of independent jumps, then
+raise it. The shocks are drawn the same way throughout; only the memory changes,
+and the calm and violent stretches appear.</p>
+<p><em>Assumptions and limits.</em> This is a GARCH-flavoured generator: it produces
+clustering by construction. That demonstrates the mechanism is <em>sufficient</em> to
+produce the pattern, not that it is the mechanism operating in real returns.</p>
+<p><a href="/series/fixed-point-ladder/markets-as-reflexive-fixed-points/">Essay: Markets as Reflexive Fixed Points</a> · <a rel="noopener external" target="_blank" href="https://federicocarrone.com/js/fixed-point-sims.js">Source</a></p>
+<h2 id="risk-feedback">Risk models creating risk</h2>
+<p><strong>What happens when everyone measures risk the same way?</strong></p>
+<figure class="risk-feedback-fig">
+  <div class="risk-feedback-sim">
+    <noscript>This interactive simulation needs JavaScript enabled.</noscript>
+  </div>
+  <figcaption>A small price shock raises measured risk. If many balance sheets follow the same rule, forced selling pushes the price down, which raises measured risk again.</figcaption>
+</figure>
+<script defer src="https://federicocarrone.com/js/risk-feedback.js?h=c6d11f8f25c8d8070d76"></script>
+<style>
+.risk-feedback-fig { margin: 2rem 0 3rem; text-align: center; }
+.risk-feedback-fig :not(figcaption) { max-height: none; }
+.risk-feedback-sim { display: flex; flex-direction: column; gap: .75rem; max-width: 560px; width: 100%; margin: 0 auto; }
+.risk-feedback-canvas { width: 100%; height: auto; border-radius: 6px; border: 1px solid rgba(128,128,128,.35); background: #fff; }
+.risk-feedback-readout { font-size: .85rem; line-height: 1.35; opacity: .86; font-variant-numeric: tabular-nums; }
+.risk-feedback-controls { display: flex; flex-direction: column; gap: .65rem; font-size: .85rem; }
+.risk-feedback-row { display: flex; flex-direction: column; gap: .15rem; text-align: left; }
+.risk-feedback-row input[type=range] { width: 100%; }
+.risk-feedback-label { opacity: .85; font-variant-numeric: tabular-nums; }
+.risk-feedback-fig figcaption { font-size: .85rem; opacity: .8; margin-top: 1rem; max-width: 620px; margin-left: auto; margin-right: auto; }
+</style>
+
+<p><em>Try this.</em> Increase the number of balance sheets following the same rule. The
+initial shock stays the same size; the response does not.</p>
+<p><em>Assumptions and limits.</em> One rule, one asset, and no variation in funding,
+horizon, or willingness to buy. A sketch of the mechanism behind a deleveraging
+spiral rather than a model of one.</p>
+<p><a href="/series/edge-of-chaos/when-risk-models-create-risk/">Essay: When Risk Models Create Risk</a> · <a rel="noopener external" target="_blank" href="https://federicocarrone.com/js/risk-feedback.js">Source</a></p>
+<h2 id="leverage-cascade">Leverage cascade</h2>
+<p><strong>Why do losses accelerate instead of arriving at a steady rate?</strong></p>
+<figure class="fixed-point-sim-fig">
+  <div class="fixed-point-sim" data-sim="leverage-cascade">
+    <noscript>This interactive simulation needs JavaScript enabled.</noscript>
+  </div>
+  
+  <figcaption>Increase leverage or reduce liquidity. A small initial shock can become forced selling because losses raise effective leverage.</figcaption>
+  
+</figure>
+<script defer src="https://federicocarrone.com/js/fixed-point-sims.js?h=1f2b59e5e6552282dc04"></script>
+<p><em>Try this.</em> Fix the shock and raise leverage alone. Then restore leverage and
+cut liquidity instead. Both routes reach forced selling, which is the point:
+the fragility is in the combination, not in either number.</p>
+<p><em>Assumptions and limits.</em> Purely mechanical. No central bank, no buyers stepping
+in at a discount, no differences between holders. Real cascades stop for reasons
+this model has no way to represent.</p>
+<p><a href="/series/fixed-point-ladder/markets-as-reflexive-fixed-points/">Essay: Markets as Reflexive Fixed Points</a> · <a rel="noopener external" target="_blank" href="https://federicocarrone.com/js/fixed-point-sims.js">Source</a></p>
+<h2 id="inelastic">Inelastic markets</h2>
+<p><strong>How much does it actually cost to move a market?</strong></p>
+<figure class="inelastic-fig">
+  <div class="inelastic-sim">
+    <noscript>This interactive simulation needs JavaScript enabled.</noscript>
+  </div>
+  <figcaption>Change the flow and the market's elasticity. The same flow barely moves a deep market and moves an inelastic market by a multiple. The gray line is the old deep-market intuition; the steep blue line is the inelastic estimate; the red gap is the extra move the multiplier adds.</figcaption>
+</figure>
+<script defer src="https://federicocarrone.com/js/inelastic.js?h=21bfac17aefa0dad7fc4"></script>
+<style>
+.inelastic-fig { margin: 2rem 0 3rem; text-align: center; }
+.inelastic-fig :not(figcaption) { max-height: none; }
+.inelastic-sim { display: flex; flex-direction: column; gap: .75rem; max-width: 560px; width: 100%; margin: 0 auto; }
+.inelastic-canvas { width: 100%; height: auto; border-radius: 6px; border: 1px solid rgba(128,128,128,.35); background: #fff; }
+.inelastic-controls { display: flex; flex-direction: column; gap: .65rem; font-size: .85rem; width: 100%; }
+.inelastic-row { display: flex; flex-direction: column; gap: .15rem; text-align: left; }
+.inelastic-row input[type=range] { width: 100%; }
+.inelastic-label { opacity: .85; font-variant-numeric: tabular-nums; }
+.inelastic-fig figcaption { font-size: .85rem; opacity: .8; margin-top: 1rem; max-width: 620px; margin-left: auto; margin-right: auto; }
+</style>
+
+<p><em>Try this.</em> Send the same flow into both settings. The gap between the two lines
+is the multiplier, and it is the whole argument: under the deep-market intuition
+that flow is nearly free, the red gap should not exist.</p>
+<p><em>Assumptions and limits.</em> The multiplier is a dial here, not an estimate.
+Gabaix and Koijen put it around five for US equities; this demo lets you set it
+to whatever you like, which makes it a way to build intuition rather than
+evidence for any particular value.</p>
+<p><a href="/series/edge-of-chaos/what-actually-moves-prices/">Essay: What Actually Moves Prices</a> · <a rel="noopener external" target="_blank" href="https://federicocarrone.com/js/inelastic.js">Source</a></p>
+
+    </div>
+  </div>
+</article>
+
+</main>
+
+<footer class="full-width content-grid">
+  <div class="footer">
+    <div class="footer-brand">
+      <a class="site-brand" href="/">Federico Carrone</a>
+      <p>Buenos Aires. Writing on what compounds over time.</p>
+      <p class="footer-llm">Written with an LLM, mostly Claude. The ideas and the mistakes are mine. <a href="/about/#how-i-write">How that works</a>.</p>
+    </div>
+    <div>
+      <h2>Contact me</h2>
+
+      <ul>
+        <li><a href="mailto:mail@fcarrone.com" title="Email">mail@fcarrone.com</a></li>
+        <li><a href="https://x.com/federicocarrone" title="Say hi on X" rel="me">X</a></li>
+        <li><a href="https://github.com/unbalancedparentheses" title="Say hi on GitHub">GitHub</a></li>
+        <li><a href="https://www.linkedin.com/in/federicocarrone/" title="Connect on LinkedIn" rel="me">LinkedIn</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>Companies</h2>
+
+      <ul>
+        <li><a href="https://ergodicgroup.com">ergodicgroup.com</a></li>
+        <li><a href="https://lambdaclass.com/">lambdaclass.com</a></li>
+      </ul>
+    </div>
+
+    <div>
+      <h2>Browse</h2>
+
+      <ul>
+        <li><a href="/keywords/">Topics</a></li>
+        <li><a href="https://federicocarrone.com/rss.xml">RSS</a></li>
+        <li><a href="https://federicocarrone.com/atom.xml">Atom</a></li>
+      </ul>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

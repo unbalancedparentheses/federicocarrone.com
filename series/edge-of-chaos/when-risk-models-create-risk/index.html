@@ -1,0 +1,552 @@
+<!doctype html>
+<html lang="en">
+<head><meta http-equiv="content-type" content="text/html; charset=utf-8" />
+
+  <meta
+  http-equiv="content-security-policy"
+  content="default-src 'self'; img-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self' https://cloud.umami.is; child-src 'self' https://www.youtube-nocookie.com; connect-src 'self' https://api-gateway.umami.dev; form-action 'self' https://buttondown.com"
+  >
+
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="color-scheme" content="dark light" />
+  <meta name="theme-color" content="#0a0a0b" />
+
+  <title>When Risk Models Create Risk | Federico Carrone</title>
+
+  <link rel="preload" href="/fonts/gloock-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/fonts/pagella-regular-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="https://federicocarrone.com/style/min/main.css?h=0b1fb4744e9375336f1a" />
+  
+  <link rel="stylesheet" href="https://federicocarrone.com/giallo.css" />
+
+  <link rel="icon" type="image/svg+xml" href="https://federicocarrone.com/favicon.svg" />
+  <link rel="icon" type="image/png" sizes="48x48" href="https://federicocarrone.com/favicon-48.png" />
+  <link rel="icon" type="image/x-icon" href="https://federicocarrone.com/favicon.ico" />
+  <link rel="apple-touch-icon" sizes="180x180" href="https://federicocarrone.com/apple-touch-icon.png" />
+  <link rel="alternate" type="application/rss+xml" title="RSS Feed" href="https://federicocarrone.com/rss.xml" />
+  <link rel="alternate" type="application/atom+xml" title="Atom Feed" href="https://federicocarrone.com/atom.xml" />
+  <link rel="alternate" type="text/plain" title="LLM Context" href="https://federicocarrone.com/llms.txt" />
+  <link rel="alternate" type="text/plain" title="LLM Full Context" href="https://federicocarrone.com/llms-full.txt" />
+  <link rel="alternate" type="text/markdown" title="Markdown" href="https://federicocarrone.com/series/edge-of-chaos/when-risk-models-create-risk/index.md" />
+
+  <link rel="preconnect" href="https://cloud.umami.is" crossorigin />
+  <link rel="dns-prefetch" href="https://cloud.umami.is" />
+  <link rel="preconnect" href="https://api-gateway.umami.dev" crossorigin />
+  <link rel="dns-prefetch" href="https://api-gateway.umami.dev" />
+
+  <meta name="author" content="Federico Carrone" />
+  <meta name="robots" content="index, follow" />
+  <meta name="description" content="Jón Daníelsson&#x27;s endogenous risk: when everyone uses the same risk model, it synchronizes behavior and creates the crash it was meant to measure." />
+  <meta property="og:title" content="When Risk Models Create Risk, from the series The Edge of Chaos" />
+  <meta property="og:description" content="Jón Daníelsson&#x27;s endogenous risk: when everyone uses the same risk model, it synchronizes behavior and creates the crash it was meant to measure." />
+  <meta property="og:site_name" content="Federico Carrone" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="article:published_time" content="2025-06-06T00:00:00Z" />
+  <meta property="article:author" content="https://federicocarrone.com/about/" />
+  <meta property="article:tag" content="Daníelsson" />
+  <meta property="article:tag" content="endogenous risk" />
+  <meta property="article:tag" content="VaR" />
+  <meta property="article:tag" content="systemic risk" />
+  <meta property="article:tag" content="risk models" />
+  <meta property="article:tag" content="monoculture" />
+  <meta property="article:tag" content="macroprudential regulation" />
+  <meta property="article:tag" content="Taleb" />
+  <meta property="article:tag" content="Minsky" />
+  <meta property="article:tag" content="financial stability" /><meta property="og:type" content="article" />
+  <meta property="og:url" content="https://federicocarrone.com/series/edge-of-chaos/when-risk-models-create-risk/" />
+  <meta property="og:image" content="https://federicocarrone.com/processed_images/amsterdam-exchange-1987.4037d7e51571fd20.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Black-and-white view from a balcony over a vaulted exchange hall: a bronze statue of Mercury in the foreground, a large quotation board on the far wall, and scattered traders on the patterned floor below" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="When Risk Models Create Risk" />
+  <meta name="twitter:description" content="Jón Daníelsson&#x27;s endogenous risk: when everyone uses the same risk model, it synchronizes behavior and creates the crash it was meant to measure." />
+  <meta name="twitter:image" content="https://federicocarrone.com/processed_images/amsterdam-exchange-1987.4037d7e51571fd20.jpg" />
+  <meta name="twitter:site" content="@federicocarrone" />
+  <meta name="twitter:creator" content="@federicocarrone" />
+  <link rel="alternate" hreflang="es" href="https://federicocarrone.com/es/series/edge-of-chaos/when-risk-models-create-risk/" />
+  <link rel="alternate" hreflang="en" href="https://federicocarrone.com/series/edge-of-chaos/when-risk-models-create-risk/" />
+  <link rel="alternate" hreflang="x-default" href="https://federicocarrone.com/series/edge-of-chaos/when-risk-models-create-risk/" />
+  <link rel="canonical" href="https://federicocarrone.com/series/edge-of-chaos/when-risk-models-create-risk/" />
+
+  <script defer src="https://cloud.umami.is/script.js" data-website-id="062ee306-b2e8-479b-80fd-1afeefa0bb29"></script>
+  <script defer src="https://federicocarrone.com/js/code-copy.js?h=92f422011ed543a4a331"></script>
+  <script defer src="https://federicocarrone.com/js/reading-progress.js?h=8ec4e2a70c0de7366ab0"></script>
+  <script defer src="https://federicocarrone.com/js/ui.js?h=b32485c832f619c91c18"></script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "@id": "https://federicocarrone.com/#website",
+    "url": "https://federicocarrone.com/",
+    "name": "Federico Carrone",
+    "alternateName": "federicocarrone.com",
+    "publisher": {
+      "@type": "Person",
+      "@id": "https://federicocarrone.com/about/#person",
+      "name": "Federico Carrone",
+      "url": "https://federicocarrone.com/about/"
+    },
+    "inLanguage": "en",
+    "potentialAction": {
+      "@type": "SearchAction",
+      "target": {
+        "@type": "EntryPoint",
+        "urlTemplate": "https://federicocarrone.com/search/?q={search_term_string}"
+      },
+      "query-input": "required name=search_term_string"
+    }
+  }
+  </script>
+
+  
+  
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": "When Risk Models Create Risk",
+    "author": [{
+      "@type": "Person",
+      "@id": "https://federicocarrone.com/about/#person",
+      "name": "Federico Carrone",
+      "url": "https://federicocarrone.com/about/",
+      "sameAs": [
+        "https://x.com/federicocarrone",
+        "https://github.com/unbalancedparentheses",
+        "https://www.linkedin.com/in/federicocarrone/",
+        "https://ergodicgroup.com/team/"
+      ]
+    }],
+    "publisher": {
+      "@type": "Person",
+      "@id": "https://federicocarrone.com/about/#person",
+      "name": "Federico Carrone",
+      "url": "https://federicocarrone.com"
+    },
+    "url": "https://federicocarrone.com/series/edge-of-chaos/when-risk-models-create-risk/",
+    "isPartOf": [
+      {
+        "@id": "https://federicocarrone.com/#website"
+      },
+      {
+        "@type": "CreativeWorkSeries",
+        "name": "The Edge of Chaos",
+        "url": "https://federicocarrone.com/series/edge-of-chaos/"
+      }
+    ],
+    "inLanguage": "en",
+    "datePublished": "2025-06-06",
+    "image": "https://federicocarrone.com/processed_images/amsterdam-exchange-1987.4037d7e51571fd20.jpg",
+    "description": "The last essay said the tail is too hard to measure. Jón Daníelsson goes one step further: in finance, the measurement itself changes the thing measured. When everyone uses the same risk model, the model becomes a synchronization device. The answer is a system designed to survive without everyone trusting the same number.",
+    "keywords": "Daníelsson, endogenous risk, VaR, systemic risk, risk models, monoculture, macroprudential regulation, Taleb, Minsky, financial stability",
+    "wordCount": 2279,
+    "timeRequired": "PT12M",
+    "mainEntityOfPage": {
+      "@type": "WebPage",
+      "@id": "https://federicocarrone.com/series/edge-of-chaos/when-risk-models-create-risk/"
+    }
+  }
+  </script>
+  
+</head>
+<body class="content-grid has-hero">
+
+<a class="skip-link" href="#main">Skip to content</a>
+<div id="reading-progress" class="full-width" aria-hidden="true"></div><header class="site-header full-width">
+  <a class="site-brand" href="/">Federico Carrone</a>
+  <nav id="menu" aria-label="Main navigation">
+    <button id="menu-toggle" class="menu-toggle" aria-label="Toggle menu" aria-expanded="false">&#9776;</button>
+    <ul>
+      <li><a href="/about/">About</a></li>
+      <li><a href="/articles/">Articles</a></li>
+      <li><a href="/series/" aria-current="page">Series</a></li>
+      <li><a href="/talks/">Talks</a></li>
+      <li><a href="/library/">Library</a></li>
+      <li><a href="/explore/">Explore</a></li>
+      <li><a href="/licenciatura-sistemas-complejos/">Complex Systems</a></li>
+      <li><a href="/search/">Search</a></li>
+      <li class="lang-switch" aria-label="Language">
+        <span class="lang-current" aria-current="true" title="English">EN</span><a href="https://federicocarrone.com/es/series/edge-of-chaos/when-risk-models-create-risk/" hreflang="es" lang="es" title="Leer en español">ES</a>
+      </li>
+    </ul>
+  </nav>
+</header>
+
+<main id="main" class="full-width content-grid" vocab="https://schema.org">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Home",
+        "item": "https://federicocarrone.com/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Series",
+        "item": "https://federicocarrone.com/series/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "The Edge of Chaos",
+        "item": "https://federicocarrone.com/series/edge-of-chaos/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 4,
+        "name": "When Risk Models Create Risk"
+      }
+    ]
+  }
+  </script>
+
+  <article class="series-episode" typeof="Article">
+    <span property="isPartOf" typeof="CreativeWorkSeries" hidden><span property="name">The Edge of Chaos</span><link property="url" href="https://federicocarrone.com/series/edge-of-chaos/" /></span>
+    <header class="page-hero full-width">
+    <img src="&#x2F;images&#x2F;photos&#x2F;amsterdam-exchange-1987.webp"
+  srcset="https://federicocarrone.com/processed_images/amsterdam-exchange-1987.8397cea46067c6d5.webp 640w, https://federicocarrone.com/processed_images/amsterdam-exchange-1987.f0bd43969da23bee.webp 1024w, https://federicocarrone.com/processed_images/amsterdam-exchange-1987.a92c5411fa835022.webp 1600w, https://federicocarrone.com/processed_images/amsterdam-exchange-1987.8f1257b43da81fe2.webp 2400w"
+  sizes="100vw"
+  width="2400" height="1601"
+  alt="Black-and-white view from a balcony over a vaulted exchange hall: a bronze statue of Mercury in the foreground, a large quotation board on the far wall, and scattered traders on the patterned floor below" fetchpriority="high" />
+    <div class="page-hero-body">
+      <a class="eyebrow" href="/series/edge-of-chaos/">Series · The Edge of Chaos — Feedback, market crashes, and the limits of prediction</a>
+      <h1 property="name">When Risk Models Create Risk</h1>
+      <p class="page-hero-dek">The last essay said the tail is too hard to measure. Jón Daníelsson goes one step further: in finance, the measurement itself changes the thing measured. When everyone uses the same risk model, the model becomes a synchronization device. The answer is a system designed to survive without everyone trusting the same number.</p>
+      <div class="page-hero-meta">
+        <time datetime="2025-06-06" property="datePublished">June 6, 2025</time>
+        <span property="timeRequired" content="PT12M">12 min read</span>
+        <span property="keywords" content="Daníelsson, endogenous risk, VaR, systemic risk, risk models, monoculture, macroprudential regulation, Taleb, Minsky, financial stability"><a href="/keywords/danielsson/">Daníelsson</a> · <a href="/keywords/endogenous-risk/">endogenous risk</a> · <a href="/keywords/var/">VaR</a> · <a href="/keywords/systemic-risk/">systemic risk</a> · <a href="/keywords/risk-models/">risk models</a> · <a href="/keywords/monoculture/">monoculture</a> · <a href="/keywords/macroprudential-regulation/">macroprudential regulation</a> · <a href="/keywords/taleb/">Taleb</a> · <a href="/keywords/minsky/">Minsky</a> · <a href="/keywords/financial-stability/">financial stability</a></span>
+      </div>
+    </div>
+  </header>
+  <p class="hero-caption full-width">
+    <span class="eyebrow">On the image</span>
+    <span class="hero-caption-note">Two days earlier, portfolio insurance, a risk model many large funds ran at once, told them all to sell into the same falling market, and the crash spread from New York to every exchange. When everyone trusts the same number, the model itself synchronises the selling.</span>
+    <span>The trading floor of the Amsterdam Stock Exchange after the crash, 21 October 1987. Photo: Bart Molendijk / Anefo, Nationaal Archief, CC0, via Wikimedia Commons.</span>
+  </p>
+
+
+    <div class="reading paper">
+      <aside class="reading-rail">
+        
+  
+  <nav class="toc" aria-label="Table of contents">
+    <h2>Table of contents</h2>
+    <ul>
+      <li>
+        <a href="https://federicocarrone.com/series/edge-of-chaos/when-risk-models-create-risk/#i-risk-is-not-weather">I. Risk is not weather</a>
+      </li>
+      <li>
+        <a href="https://federicocarrone.com/series/edge-of-chaos/when-risk-models-create-risk/#ii-the-model-works-until-it-matters">II. The model works until it matters</a>
+      </li>
+      <li>
+        <a href="https://federicocarrone.com/series/edge-of-chaos/when-risk-models-create-risk/#iii-the-hidden-danger-is-uniformity">III. The hidden danger is uniformity</a>
+      </li>
+      <li>
+        <a href="https://federicocarrone.com/series/edge-of-chaos/when-risk-models-create-risk/#iv-microprudential-is-not-macroprudential">IV. Microprudential is not macroprudential</a>
+      </li>
+      <li>
+        <a href="https://federicocarrone.com/series/edge-of-chaos/when-risk-models-create-risk/#v-what-a-better-system-looks-like">V. What a better system looks like</a>
+      </li>
+      <li>
+        <a href="https://federicocarrone.com/series/edge-of-chaos/when-risk-models-create-risk/#vi-the-ai-version-of-the-same-problem">VI. The AI version of the same problem</a>
+      </li>
+      <li>
+        <a href="https://federicocarrone.com/series/edge-of-chaos/when-risk-models-create-risk/#vii-the-final-lesson">VII. The final lesson</a>
+      </li>
+      <li>
+        <a href="https://federicocarrone.com/series/edge-of-chaos/when-risk-models-create-risk/#further-reading">Further reading</a>
+      </li>
+    </ul>
+  </nav>
+  
+
+      </aside>
+
+      <div class="prose">
+        
+
+        <p>The last essay ended with Taleb’s objection. The tail is where the risk is, and the tail is exactly the part of the distribution the data refuses to pin down. If you cannot know the probability of ruin, stop pretending you can. Change your exposure instead.</p>
+<p>Jón Daníelsson adds a colder institutional version of the same argument. He says something stronger than “risk models are inaccurate”: in finance, the act of measuring risk changes the risk. A model works less like a thermometer held up to the weather and more like a rule handed to people who then trade, hedge, deleverage, report, and regulate according to it. The number enters the system it tries to describe.</p>
+<p>That is the final turn in this series. If everyone copies each other, small shocks cascade. If everyone uses the same risk model, the model itself becomes one of the things they copy.</p>
+<span id="continue-reading"></span><h2 id="i-risk-is-not-weather"><a class="zola-anchor" href="#i-risk-is-not-weather" aria-label="Anchor link for: i-risk-is-not-weather">#</a>I. Risk is not weather</h2>
+<p>Daníelsson’s core distinction is simple. Some risks are mostly exogenous. A storm is coming whether you measure it or not. Your forecast can be wrong, but the forecast does not usually create the storm.</p>
+<p>Financial risk is different. It is endogenous. It is generated by the interaction of people who watch the same prices, use similar models, face similar constraints, and react to one another. A small price move changes measured volatility. The change in measured volatility changes risk limits. The changed risk limits force sales. The forced sales move prices. The price move confirms the model’s warning and forces the next sale.</p>
+<p>The inelastic-markets essay earlier in this series showed flows moving prices against a steep demand curve. This loop has a different trigger: the measured risk that every desk is watching and acting on at the same time.</p>
+<p><img width="3131" height="2977" src="/images/charts/risk-1-feedback-loop.png" alt="A circular feedback diagram. A price fall raises measured risk, rising measured risk makes risk limits bind, binding limits force sales, sales thin liquidity, and thin liquidity feeds back into another price fall." /></p>
+<p><em>The risk model sits inside the market. Its output changes behavior, and that behavior changes the market the model is trying to measure.</em></p>
+<p>Run the loop directly. Raise leverage or shared-rule monoculture and the same first shock turns into a larger forced-selling cascade; lower liquidity and each sale hits the price harder. Cranking up monoculture is also the portfolio-insurance lesson from 1987: many balance sheets following the same sell-on-decline rule.</p>
+<figure class="risk-feedback-fig">
+  <div class="risk-feedback-sim">
+    <noscript>This interactive simulation needs JavaScript enabled.</noscript>
+  </div>
+  <figcaption>A small price shock raises measured risk. If many balance sheets follow the same rule, forced selling pushes the price down, which raises measured risk again.</figcaption>
+</figure>
+<script defer src="https://federicocarrone.com/js/risk-feedback.js?h=c6d11f8f25c8d8070d76"></script>
+<style>
+.risk-feedback-fig { margin: 2rem 0 3rem; text-align: center; }
+.risk-feedback-fig :not(figcaption) { max-height: none; }
+.risk-feedback-sim { display: flex; flex-direction: column; gap: .75rem; max-width: 560px; width: 100%; margin: 0 auto; }
+.risk-feedback-canvas { width: 100%; height: auto; border-radius: 6px; border: 1px solid rgba(128,128,128,.35); background: #fff; }
+.risk-feedback-readout { font-size: .85rem; line-height: 1.35; opacity: .86; font-variant-numeric: tabular-nums; }
+.risk-feedback-controls { display: flex; flex-direction: column; gap: .65rem; font-size: .85rem; }
+.risk-feedback-row { display: flex; flex-direction: column; gap: .15rem; text-align: left; }
+.risk-feedback-row input[type=range] { width: 100%; }
+.risk-feedback-label { opacity: .85; font-variant-numeric: tabular-nums; }
+.risk-feedback-fig figcaption { font-size: .85rem; opacity: .8; margin-top: 1rem; max-width: 620px; margin-left: auto; margin-right: auto; }
+</style>
+
+<p class="explore-backlink"><a href="/explore/feedback-and-cascades/#risk-feedback">Open this simulation in Explore &rarr;</a></p>
+<p>This is the Millennium Bridge in market form. When the London bridge opened in 2000, pedestrians felt a tiny sideways sway and unconsciously adjusted their steps. Those synchronized steps amplified the sway, which synchronized the pedestrians further, which amplified it again. No one planned the movement. No outside shock had to keep pushing. The crowd and the bridge made the instability together.</p>
+<p>Markets do the same thing with balance sheets.</p>
+<h2 id="ii-the-model-works-until-it-matters"><a class="zola-anchor" href="#ii-the-model-works-until-it-matters" aria-label="Anchor link for: ii-the-model-works-until-it-matters">#</a>II. The model works until it matters</h2>
+<p>This is why Daníelsson’s 2002 paper, “The Emperor has no Clothes,” cuts deeper than an ordinary complaint about Value-at-Risk.</p>
+<p>The usual criticism is that VaR misses the tails. True, but familiar. Daníelsson’s sharper point is that the data used to estimate risk comes mostly from ordinary times, when the system is not yet feeding back on itself. In those times, risk looks measurable. Volatility is low. Correlations behave. Historical losses seem bounded. The model passes its tests.</p>
+<p>Then the crisis starts, and the object being measured changes character. Risk stops looking like a property of an asset and starts looking like a property of a crowd. People who were diversified discover they all own the same trade. People who thought they had risk limits discover everyone else’s risk limits trigger at the same time. The model that looked conservative in the calm becomes a lever in the panic.</p>
+<p>So the failure is performative as well as statistical. A shared risk model can make the market more fragile by making everyone respond to the same signal in the same way.</p>
+<h2 id="iii-the-hidden-danger-is-uniformity"><a class="zola-anchor" href="#iii-the-hidden-danger-is-uniformity" aria-label="Anchor link for: iii-the-hidden-danger-is-uniformity">#</a>III. The hidden danger is uniformity</h2>
+<p>This is Daníelsson’s most useful addition to the story. Leverage matters, but monoculture is the deeper danger.</p>
+<p>Regulators like common rules because common rules look fair. Same assets, same risk weights, same capital formulas, same stress tests. No one gets special treatment. Everyone is comparable. The system becomes legible.</p>
+<p>But a legible system can be a synchronized system. If every bank measures risk the same way, every bank sees risk fall in the boom. If every bank sees risk fall, every bank is allowed to expand. If every bank expands, prices rise, losses look even less likely, and the model approves still more balance-sheet growth. Then the sign flips. Measured risk rises, capital becomes scarce, and everyone tries to shrink at once.</p>
+<p><em>Before you look: the same shock hits a hundred institutions running one shared model, then a hundred running different ones. Sketch the system-wide selling in each world.</em></p>
+<p><img width="3104" height="1634" src="/images/charts/risk-2-monoculture.png" alt="A plot of system-wide selling pressure through time. A red spike shows monoculture, where institutions sell at the same moment. A green, lower, wider curve shows diverse models and constraints spreading the response over time." /></p>
+<p><em>A common model turns many balance sheets into one reflex. Heterogeneous rules spread the same shock across time and reduce the peak pressure.</em></p>
+<p>That is one giant common error, copied across institutions.</p>
+<p>August 2007 is the clean example. In the second week of the month, quantitative equity funds running similar statistical-arbitrage models all hit the wall at once. As one large fund deleveraged, it pushed down exactly the stocks the others held, whose models then flagged the same risk and forced them to sell too, a domino none of them could see from inside. Goldman’s Global Equity Opportunities fund lost nearly a third of its value, and its CFO explained the week as “25 standard deviation moves, several days in a row,” events the models said should not happen across the lifetime of the universe. They were not freak draws. They were the signature of many institutions running one kind of model and selling into each other. Amir Khandani and Andrew Lo later reconstructed the mechanism and called it the unwind.</p>
+<p>The lesson is uncomfortable because it runs against the administrative instinct. A financial system made of heterogeneous institutions, different models, different constraints, different time horizons, different kinds of wrongness, looks messy. It is harder to supervise. It is harder to compare. But the mess is doing work. Diversity breaks synchronization. A market where everyone disagrees is annoying. A market where everyone agrees is dangerous.</p>
+<h2 id="iv-microprudential-is-not-macroprudential"><a class="zola-anchor" href="#iv-microprudential-is-not-macroprudential" aria-label="Anchor link for: iv-microprudential-is-not-macroprudential">#</a>IV. Microprudential is not macroprudential</h2>
+<p>The distinction matters.</p>
+<p>Microprudential regulation asks whether each institution is safe on its own. Does this bank have enough capital? Is this portfolio inside its VaR limit? Did this desk pass its stress test?</p>
+<p>Macroprudential regulation asks what happens when all those individually sensible actions are taken together. If every bank sells the risky asset to reduce risk, who buys it? If every model raises margin at once, who supplies liquidity? If every institution tries to become safer by shrinking the balance sheet, does the system become safer or does it crash the price of the thing everyone is selling?</p>
+<p>This is Minsky in regulatory language. Stability lowers measured risk. Low measured risk invites leverage. Leverage makes the next disturbance more dangerous. When the disturbance arrives, the same risk controls that looked prudent institution by institution can force a collective deleveraging.</p>
+<p>The solution keeps measurement and demotes it. Stop confusing a bank’s measured safety with the system’s safety. A rule that makes one institution safer can make the system more fragile if everyone follows it at once.</p>
+<h2 id="v-what-a-better-system-looks-like"><a class="zola-anchor" href="#v-what-a-better-system-looks-like" aria-label="Anchor link for: v-what-a-better-system-looks-like">#</a>V. What a better system looks like</h2>
+<p>Daníelsson’s answer is structural, not predictive.</p>
+<p>First, preserve diversity. Do not force every institution onto the same model, the same risk horizon, the same trading rule, the same capital response. A market needs different kinds of balance sheets the way an ecosystem needs different species. Uniformity is efficient right up to the moment it becomes a cascade.</p>
+<p>Second, lean against procyclicality. If measured risk is lowest in the boom, that is exactly when buffers should rise, not fall. Capital and liquidity should be built when they look least necessary, because that is when the system is quietly loading itself.</p>
+<p>Third, build slack. Redundancy, liquidity, circuit breakers, slower feedback loops, and limits on tight coupling all look wasteful in calm periods. That is why they matter. Slack exists to keep normal times from becoming the launch ramp for a crisis.</p>
+<p>Fourth, treat model outputs as signals, not commands. A risk number should start a conversation, not end one. The moment the number becomes a mechanical instruction, it can become a synchronization device.</p>
+<h2 id="vi-the-ai-version-of-the-same-problem"><a class="zola-anchor" href="#vi-the-ai-version-of-the-same-problem" aria-label="Anchor link for: vi-the-ai-version-of-the-same-problem">#</a>VI. The AI version of the same problem</h2>
+<p>There is a new version of this problem forming.</p>
+<p>If every bank builds its own small model, they will be wrong in different ways. If every bank and regulator leans on the same handful of foundation models, the errors can become correlated. The model recommends similar hedges, flags similar risks, summarizes similar news, writes similar stress scenarios, and nudges similar decisions across institutions that believe they are acting independently.</p>
+<p>That is endogenous risk with a faster nervous system.</p>
+<p>The danger is persuasion, centralization, and shared use. A common machine can become a common reflex. And in a market, a common reflex is how a small move becomes a stampede.</p>
+<h2 id="vii-the-final-lesson"><a class="zola-anchor" href="#vii-the-final-lesson" aria-label="Anchor link for: vii-the-final-lesson">#</a>VII. The final lesson</h2>
+<p>The series began with a market crash that had no cause large enough to explain it. It moved through magnets, sandpiles, bubbles, Hawkes processes, warning signs, and fat-tailed ignorance. Daníelsson gives the institutional moral of the whole thing.</p>
+<p>Do not build a system whose safety depends on everyone trusting the same fragile number.</p>
+<p>Taleb’s advice is personal: do not stand where the tail lands. Daníelsson’s advice is institutional: do not make everyone stand in the same place. The first protects the individual from ruin. The second protects the system from synchronized ruin.</p>
+<p>Measure anyway. Fit the tail, watch the branching ratio, track the bubble, look for slowing recovery, use every instrument this series has described. Just keep the instruments in their place. They exist to help you build slack, diversity, and convexity before the cascade starts, rather than to certify that the cascade cannot happen.</p>
+<p>The edge is real. The number is unstable. The system is watching the number. That is why the design matters more than the estimate.</p>
+<aside class="toolkit">
+  <p class="toolkit-label">Toolkit</p>
+  <p>What this essay added to the series’ instrument panel.</p>
+<ul>
+<li><strong>Exogenous vs endogenous risk</strong>: the storm exists whether or not you measure it; the stampede is made by the people measuring it. Financial risk is mostly the second kind.</li>
+<li><strong>The loop</strong>: a price fall raises measured risk, rising measured risk binds limits, binding limits force sales, sales thin liquidity, and thin liquidity feeds the next fall. The model sits inside the market it measures.</li>
+<li><strong>Monoculture</strong>: a shared risk model is a synchronization device. Diversity of models, constraints, and horizons breaks the synchrony, and the mess is doing work.</li>
+<li><strong>Micro vs macro prudence</strong>: every institution safe on its own is not the same as the system being safe. Ask who buys when every model says sell.</li>
+<li><strong>The design rules</strong>: preserve diversity, raise buffers in the boom, build slack, and treat model outputs as signals rather than commands.</li>
+</ul>
+<p>Carried forward: the institutional moral of the whole series. The edge is real, the number is unstable, the system is watching the number, so design beats estimation.</p>
+
+</aside>
+<h2 id="further-reading"><a class="zola-anchor" href="#further-reading" aria-label="Anchor link for: further-reading">#</a>Further reading</h2>
+<p>On endogenous risk:</p>
+<ul>
+<li>Daníelsson, J., Shin, H. S., and Zigrand, J.-P. (2013). <a rel="noopener external" target="_blank" href="https://www.nber.org/books-and-chapters/quantifying-systemic-risk/endogenous-and-systemic-risk"><em>Endogenous and Systemic Risk</em></a>. In <em>Quantifying Systemic Risk</em>, University of Chicago Press.</li>
+<li>Daníelsson, J. (2002). <a rel="noopener external" target="_blank" href="https://doi.org/10.1016/S0378-4266(02)00263-7"><em>The Emperor has no Clothes: Limits to Risk Modelling</em></a>. Journal of Banking &amp; Finance, 26(7).</li>
+</ul>
+<p>On liquidity spirals and the leverage cycle:</p>
+<ul>
+<li>Brunnermeier, M. K., and Pedersen, L. H. (2009). <a rel="noopener external" target="_blank" href="https://doi.org/10.1093/rfs/hhn098"><em>Market Liquidity and Funding Liquidity</em></a>. Review of Financial Studies, 22(6). The “liquidity spiral” the simulation above models.</li>
+<li>Adrian, T., and Shin, H. S. (2010). <a rel="noopener external" target="_blank" href="https://doi.org/10.1016/j.jfi.2008.12.002"><em>Liquidity and Leverage</em></a>. Journal of Financial Intermediation, 19(3).</li>
+<li>Aymanns, C., and Farmer, J. D. (2015). <a rel="noopener external" target="_blank" href="https://ideas.repec.org/a/eee/dyncon/v50y2015icp155-179.html"><em>The Dynamics of the Leverage Cycle</em></a>. Journal of Economic Dynamics and Control, 50. A leverage-cycle agent-based model.</li>
+</ul>
+<p>On the Millennium Bridge:</p>
+<ul>
+<li>Strogatz, S. H., Abrams, D. M., McRobie, A., Eckhardt, B., and Ott, E. (2005). <a rel="noopener external" target="_blank" href="https://www.nature.com/articles/438043a"><em>Crowd Synchrony on the Millennium Bridge</em></a>. Nature, 438(7064).</li>
+</ul>
+<p>On the 2007 quant quake:</p>
+<ul>
+<li>Khandani, A. E., and Lo, A. W. (2011). <a rel="noopener external" target="_blank" href="https://web.mit.edu/Alo/www/Papers/august07.pdf"><em>What Happened to the Quants in August 2007? Evidence from Factors and Transactions Data</em></a>. Journal of Financial Markets, 14(1).</li>
+<li>Goldman Sachs. (2007). <a rel="noopener external" target="_blank" href="https://www.goldmansachs.com/pressroom/press-releases/2007/2007-08-13"><em>Goldman Sachs and Various Investors Including C.V. Starr &amp; Co., Inc., Perry Capital LLC and Eli Broad Invest $3 Billion in Global Equity Opportunities Fund</em></a>.</li>
+</ul>
+<p>On the institutional argument:</p>
+<ul>
+<li>Daníelsson, J. (2022). <a rel="noopener external" target="_blank" href="https://yalebooks.yale.edu/9780300265095/the-illusion-of-control/"><em>The Illusion of Control: Why Financial Crises Happen, and What We Can (and Can’t) Do About It</em></a>. Yale University Press.</li>
+</ul>
+<p>On AI as the new monoculture:</p>
+<ul>
+<li>Daníelsson, J., and Uthemann, A. (2023). <a rel="noopener external" target="_blank" href="https://arxiv.org/abs/2310.11293"><em>On the Use of Artificial Intelligence in Financial Regulations and the Impact on Financial Stability</em></a>. arXiv:2310.11293.</li>
+<li>Daníelsson, J., and Uthemann, A. (2025). <a rel="noopener external" target="_blank" href="https://eprints.lse.ac.uk/128657/"><em>Artificial Intelligence and Financial Crises</em></a>. Journal of Financial Stability, 80.</li>
+</ul>
+
+
+        <div class="end-matter">
+          <nav class="previous-next-episodes" aria-label="Series navigation"><a href="https:&#x2F;&#x2F;federicocarrone.com&#x2F;series&#x2F;edge-of-chaos&#x2F;the-limits-of-knowing&#x2F;" class="button text-align-start" rel="prev">
+                <span class="episode-nav-label">Previous episode</span>
+                <span class="episode-nav-title">The Limits of Knowing</span>
+              </a></nav>
+
+          <p class="series-backlink">From the series <a href="/series/edge-of-chaos/">The Edge of Chaos</a>.</p>
+
+          <section class="cite" aria-label="How to cite">
+    <p class="cite-label eyebrow">Cite this</p><p class="cite-plain">Carrone, Federico. “When Risk Models Create Risk.” From the series <em>The Edge of Chaos</em>. federicocarrone.com (June 2025). https:&#x2F;&#x2F;federicocarrone.com&#x2F;series&#x2F;edge-of-chaos&#x2F;when-risk-models-create-risk.</p>
+<pre class="cite-bibtex"><code>@misc{carrone2025riskmodels,
+  title        = {When Risk Models Create Risk},
+  author       = {Carrone, Federico},
+  series       = {The Edge of Chaos},
+  howpublished = {federicocarrone.com},
+  year         = {2025},
+  month        = jun,
+  url          = {https:&#x2F;&#x2F;federicocarrone.com&#x2F;series&#x2F;edge-of-chaos&#x2F;when-risk-models-create-risk}
+}</code></pre>
+  </section>
+
+
+          
+<p class="ai-colophon">Written with an LLM in the loop, like everything here. The ideas and the mistakes are mine. <a href="/about/#how-i-write">More on how I write</a>.</p>
+
+
+          
+          <ul class="tag-list" aria-label="Keywords">
+            <li><a href="/keywords/danielsson/">Daníelsson</a></li>
+            <li><a href="/keywords/endogenous-risk/">endogenous risk</a></li>
+            <li><a href="/keywords/var/">VaR</a></li>
+            <li><a href="/keywords/systemic-risk/">systemic risk</a></li>
+            <li><a href="/keywords/risk-models/">risk models</a></li>
+            <li><a href="/keywords/monoculture/">monoculture</a></li>
+            <li><a href="/keywords/macroprudential-regulation/">macroprudential regulation</a></li>
+            <li><a href="/keywords/taleb/">Taleb</a></li>
+            <li><a href="/keywords/minsky/">Minsky</a></li>
+            <li><a href="/keywords/financial-stability/">financial stability</a></li>
+          </ul>
+          
+
+          
+  <nav class="ideas-in" aria-label="Ideas in this piece">
+    <span class="ideas-in-label">Ideas in this piece</span>
+    <a class="ideas-in-chip ideas-in-chip--markets" href="/explore/#idea=leverage">Leverage</a>
+    <a class="ideas-in-chip ideas-in-chip--markets" href="/explore/#idea=risk-models">Risk models</a>
+    <a class="ideas-in-chip ideas-in-chip--systems" href="/explore/#idea=ai">AI</a>
+    <a class="ideas-in-chip ideas-in-chip--culture" href="/explore/#idea=institutions">Institutions</a>
+  </nav>
+
+
+
+          
+          
+          <nav class="share-bar" aria-label="Share this article">
+            <span class="share-label">Share</span>
+            <a href="https://x.com/intent/tweet?url=https%3A%2F%2Ffedericocarrone%2Ecom%2Fseries%2Fedge%2Dof%2Dchaos%2Fwhen%2Drisk%2Dmodels%2Dcreate%2Drisk%2F&text=When%20Risk%20Models%20Create%20Risk" target="_blank" rel="noopener noreferrer" title="Share on X">X</a>
+            <a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Ffedericocarrone%2Ecom%2Fseries%2Fedge%2Dof%2Dchaos%2Fwhen%2Drisk%2Dmodels%2Dcreate%2Drisk%2F" target="_blank" rel="noopener noreferrer" title="Share on LinkedIn">LinkedIn</a>
+            <a href="mailto:?subject=When%20Risk%20Models%20Create%20Risk&body=https%3A%2F%2Ffedericocarrone%2Ecom%2Fseries%2Fedge%2Dof%2Dchaos%2Fwhen%2Drisk%2Dmodels%2Dcreate%2Drisk%2F" title="Share via email">Email</a>
+            <button class="share-copy" data-url="https:&#x2F;&#x2F;federicocarrone.com&#x2F;series&#x2F;edge-of-chaos&#x2F;when-risk-models-create-risk&#x2F;" title="Copy link">Copy link</button>
+          </nav>
+
+          <aside class="newsletter">
+  <p class="newsletter-cta">Enjoyed this? Subscribe to get new essays by email.</p>
+  <form action="https://buttondown.com/api/emails/embed-subscribe/federicocarrone" method="post" class="newsletter-form">
+    <input type="hidden" name="tag" value="federicocarrone.com" />
+    <input type="email" name="email" placeholder="your@email.com" required aria-label="Email address" autocomplete="email" />
+    <button type="submit">Subscribe</button>
+  </form>
+</aside>
+
+        </div>
+      </div>
+    </div>
+
+    
+  <nav class="read-next" aria-label="Read next">
+    <div class="section-head"><h2>Read next</h2></div>
+    <ul class="card-grid">
+      <li>
+        <a class="card" href="https://federicocarrone.com/series/fixed-point-ladder/markets-as-reflexive-fixed-points/">
+          <img src="&#x2F;images&#x2F;photos&#x2F;american-union-bank-run-1931.webp" class="card-image"
+  srcset="https://federicocarrone.com/processed_images/american-union-bank-run-1931.ae312424faa8f867.webp 480w, https://federicocarrone.com/processed_images/american-union-bank-run-1931.49226e7772dadf9c.webp 800w, https://federicocarrone.com/processed_images/american-union-bank-run-1931.7ed7e8e36d5dec9c.webp 1200w"
+  sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 30vw"
+  width="2400" height="1873"
+  alt="A black-and-white photograph of a dense crowd in hats and suits packed on the pavement outside a corner bank with a large sign reading American Union Bank, a delivery truck in the foreground" style="object-position:center" loading="lazy" decoding="async" />
+          <span class="card-title">Markets as Reflexive Fixed Points</span>
+          <span class="card-dek">Markets are more than noisy aggregators of information: beliefs about prices help determine prices, which makes reflexivity a fixed-point problem with fat tails, non-ergodicity, and hysteresis.</span>
+        </a>
+      </li>
+      <li>
+        <a class="card" href="https://federicocarrone.com/series/leptokurtic/the-tail-hedge-debate-spitznagel-is-right/">
+          <img src="&#x2F;images&#x2F;photos&#x2F;galveston-seawall-1905.webp" class="card-image"
+  srcset="https://federicocarrone.com/processed_images/galveston-seawall-1905.5eaf33f7253fc449.webp 480w, https://federicocarrone.com/processed_images/galveston-seawall-1905.88ceaf6662894f25.webp 800w, https://federicocarrone.com/processed_images/galveston-seawall-1905.13be20892f0e8307.webp 1200w"
+  sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 30vw"
+  width="2400" height="1921"
+  alt="A black-and-white photograph of a new curved concrete seawall running away from the camera, its seaward face sloping and banked with broken rock, a surveyor’s tripod on top and railway tracks behind it" style="object-position:center" loading="lazy" decoding="async" />
+          <span class="card-title">The Tail Hedge Debate: Spitznagel Is Right, AQR Is Answering the Wrong Question</span>
+          <span class="card-dek">We tested Spitznagel&#x27;s tail hedging strategy and AQR&#x27;s critique with 17 years of real SPY options data. In the allocation-reducing framing AQR uses, selling SPY to fund puts, deep OTM puts lose at every budget. In the externally funded overlay Spitznagel actually proposes (100% SPY + put budget on top), the strategy shows a positive raw gap versus plain SPY only when the OTM band is set by strike (not delta), held for longer than the article first published, and tested across rolling windows that include a crash. The edge is regime-conditional: it pays in 6 of 13 rolling 5-year windows (every window that contains a ≥25% SPY drawdown) and drags by 2-3pp&#x2F;yr in windows that don&#x27;t.</span>
+        </a>
+      </li>
+      <li>
+        <a class="card" href="https://federicocarrone.com/series/ethereum/the-missing-institution-of-the-internet/">
+          <img src="&#x2F;images&#x2F;photos&#x2F;land-office-line-1893.webp" class="card-image"
+  srcset="https://federicocarrone.com/processed_images/land-office-line-1893.39be5134e0881a4b.webp 480w, https://federicocarrone.com/processed_images/land-office-line-1893.9589f631cd6b18b3.webp 800w, https://federicocarrone.com/processed_images/land-office-line-1893.fe642c3c40dbdea5.webp 1200w"
+  sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 30vw"
+  width="2400" height="1478"
+  alt="A dense crowd of men in hats standing in the street outside a wooden clapboard land office, a sign for contesting lawyers on a building behind them, a handwritten caption across the bottom of the print" style="object-position:center 35%" loading="lazy" decoding="async" />
+          <span class="card-title">The missing institution of the Internet</span>
+          <span class="card-dek">The internet made information cheap to move, but it left ownership in the hands of platforms and jurisdictions. Ethereum is one attempt to fix that missing layer.</span>
+        </a>
+      </li>
+      
+    </ul>
+  </nav>
+  
+
+  </article>
+
+</main>
+
+<footer class="full-width content-grid">
+  <div class="footer">
+    <div class="footer-brand">
+      <a class="site-brand" href="/">Federico Carrone</a>
+      <p>Buenos Aires. Writing on what compounds over time.</p>
+    </div>
+    <div>
+      <h2>Contact me</h2>
+
+      <ul>
+        <li><a href="mailto:mail@fcarrone.com" title="Email">mail@fcarrone.com</a></li>
+        <li><a href="https://x.com/federicocarrone" title="Say hi on X" rel="me">X</a></li>
+        <li><a href="https://github.com/unbalancedparentheses" title="Say hi on GitHub">GitHub</a></li>
+        <li><a href="https://www.linkedin.com/in/federicocarrone/" title="Connect on LinkedIn" rel="me">LinkedIn</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>Companies</h2>
+
+      <ul>
+        <li><a href="https://ergodicgroup.com">ergodicgroup.com</a></li>
+        <li><a href="https://lambdaclass.com/">lambdaclass.com</a></li>
+      </ul>
+    </div>
+
+    <div>
+      <h2>Browse</h2>
+
+      <ul>
+        <li><a href="/keywords/">Topics</a></li>
+        <li><a href="https://federicocarrone.com/rss.xml">RSS</a></li>
+        <li><a href="https://federicocarrone.com/atom.xml">Atom</a></li>
+      </ul>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

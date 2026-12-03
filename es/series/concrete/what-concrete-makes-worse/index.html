@@ -1,0 +1,512 @@
+<!doctype html>
+<html lang="es">
+<head><meta http-equiv="content-type" content="text/html; charset=utf-8" />
+
+  <meta
+  http-equiv="content-security-policy"
+  content="default-src 'self'; img-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self' https://cloud.umami.is; child-src 'self' https://www.youtube-nocookie.com; connect-src 'self' https://api-gateway.umami.dev; form-action 'self' https://buttondown.com"
+  >
+
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="color-scheme" content="dark light" />
+  <meta name="theme-color" content="#0a0a0b" />
+
+  <title>Lo que Concrete empeora | Federico Carrone</title>
+
+  <link rel="preload" href="/fonts/gloock-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/fonts/pagella-regular-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="https://federicocarrone.com/style/min/main.css?h=0b1fb4744e9375336f1a" />
+  
+  <link rel="stylesheet" href="https://federicocarrone.com/giallo.css" />
+
+  <link rel="icon" type="image/svg+xml" href="https://federicocarrone.com/favicon.svg" />
+  <link rel="icon" type="image/png" sizes="48x48" href="https://federicocarrone.com/favicon-48.png" />
+  <link rel="icon" type="image/x-icon" href="https://federicocarrone.com/favicon.ico" />
+  <link rel="apple-touch-icon" sizes="180x180" href="https://federicocarrone.com/apple-touch-icon.png" />
+  <link rel="alternate" type="application/rss+xml" title="RSS (español)" href="https://federicocarrone.com/es/rss.xml" />
+  <link rel="alternate" type="application/atom+xml" title="Atom (español)" href="https://federicocarrone.com/es/atom.xml" />
+  <link rel="alternate" type="text/plain" title="LLM Context" href="https://federicocarrone.com/llms.txt" />
+  <link rel="alternate" type="text/plain" title="LLM Full Context" href="https://federicocarrone.com/llms-full.txt" />
+  <link rel="alternate" type="text/markdown" title="Markdown" href="https://federicocarrone.com/es/series/concrete/what-concrete-makes-worse/index.md" />
+
+  <link rel="preconnect" href="https://cloud.umami.is" crossorigin />
+  <link rel="dns-prefetch" href="https://cloud.umami.is" />
+  <link rel="preconnect" href="https://api-gateway.umami.dev" crossorigin />
+  <link rel="dns-prefetch" href="https://api-gateway.umami.dev" />
+
+  <meta name="author" content="Federico Carrone" />
+  <meta name="robots" content="index, follow" />
+  <meta name="description" content="Las restricciones de Concrete tienen costos reales: limpieza lineal verbosa, sin closures con captura oculta y un ecosistema todavía temprano." />
+  <meta property="og:title" content="Lo que Concrete empeora, de la serie Concrete" />
+  <meta property="og:description" content="Las restricciones de Concrete tienen costos reales: limpieza lineal verbosa, sin closures con captura oculta y un ecosistema todavía temprano." />
+  <meta property="og:site_name" content="Federico Carrone" />
+  <meta property="og:locale" content="es_AR" />
+  <meta property="article:published_time" content="2026-03-24T00:00:00Z" />
+  <meta property="article:modified_time" content="2026-10-04T00:00:00Z" />
+  <meta property="article:author" content="https://federicocarrone.com/es/about/" />
+  <meta property="article:tag" content="concrete" />
+  <meta property="article:tag" content="programming-languages" />
+  <meta property="article:tag" content="linear-types" />
+  <meta property="article:tag" content="tradeoffs" />
+  <meta property="article:tag" content="language-design" /><meta property="og:type" content="article" />
+  <meta property="og:url" content="https://federicocarrone.com/es/series/concrete/what-concrete-makes-worse/" />
+  <meta property="og:image" content="https://federicocarrone.com/processed_images/hoover-dam-formwork-blocks.d775bc2f888c9918.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Un campo denso de cajones de encofrado de madera, escaleras y andamios que suben en bloques escalonados al pie de una pared rocosa de cañón, con pequeñas figuras de obreros arriba" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Lo que Concrete empeora" />
+  <meta name="twitter:description" content="Las restricciones de Concrete tienen costos reales: limpieza lineal verbosa, sin closures con captura oculta y un ecosistema todavía temprano." />
+  <meta name="twitter:image" content="https://federicocarrone.com/processed_images/hoover-dam-formwork-blocks.d775bc2f888c9918.jpg" />
+  <meta name="twitter:site" content="@federicocarrone" />
+  <meta name="twitter:creator" content="@federicocarrone" />
+  <link rel="alternate" hreflang="es" href="https://federicocarrone.com/es/series/concrete/what-concrete-makes-worse/" />
+  <link rel="alternate" hreflang="en" href="https://federicocarrone.com/series/concrete/what-concrete-makes-worse/" />
+  <link rel="alternate" hreflang="x-default" href="https://federicocarrone.com/series/concrete/what-concrete-makes-worse/" />
+  <link rel="canonical" href="https://federicocarrone.com/es/series/concrete/what-concrete-makes-worse/" />
+
+  <script defer src="https://cloud.umami.is/script.js" data-website-id="062ee306-b2e8-479b-80fd-1afeefa0bb29"></script>
+  <script defer src="https://federicocarrone.com/js/code-copy.js?h=92f422011ed543a4a331"></script>
+  <script defer src="https://federicocarrone.com/js/reading-progress.js?h=8ec4e2a70c0de7366ab0"></script>
+  <script defer src="https://federicocarrone.com/js/ui.js?h=b32485c832f619c91c18"></script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "@id": "https://federicocarrone.com/#website",
+    "url": "https://federicocarrone.com/es/",
+    "name": "Federico Carrone",
+    "alternateName": "federicocarrone.com",
+    "publisher": {
+      "@type": "Person",
+      "@id": "https://federicocarrone.com/about/#person",
+      "name": "Federico Carrone",
+      "url": "https://federicocarrone.com/about/"
+    },
+    "inLanguage": "es",
+    "potentialAction": {
+      "@type": "SearchAction",
+      "target": {
+        "@type": "EntryPoint",
+        "urlTemplate": "https://federicocarrone.com/es/search/?q={search_term_string}"
+      },
+      "query-input": "required name=search_term_string"
+    }
+  }
+  </script>
+
+  
+  
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": "Lo que Concrete empeora",
+    "author": [{
+      "@type": "Person",
+      "@id": "https://federicocarrone.com/about/#person",
+      "name": "Federico Carrone",
+      "url": "https://federicocarrone.com/about/",
+      "sameAs": [
+        "https://x.com/federicocarrone",
+        "https://github.com/unbalancedparentheses",
+        "https://www.linkedin.com/in/federicocarrone/",
+        "https://ergodicgroup.com/team/"
+      ]
+    }],
+    "publisher": {
+      "@type": "Person",
+      "@id": "https://federicocarrone.com/about/#person",
+      "name": "Federico Carrone",
+      "url": "https://federicocarrone.com"
+    },
+    "url": "https://federicocarrone.com/es/series/concrete/what-concrete-makes-worse/",
+    "isPartOf": [
+      {
+        "@id": "https://federicocarrone.com/#website"
+      },
+      {
+        "@type": "CreativeWorkSeries",
+        "name": "Concrete",
+        "url": "https://federicocarrone.com/es/series/concrete/"
+      }
+    ],
+    "inLanguage": "es",
+    "datePublished": "2026-03-24",
+    "dateModified": "2026-10-04",
+    "image": "https://federicocarrone.com/processed_images/hoover-dam-formwork-blocks.d775bc2f888c9918.jpg",
+    "description": "Las restricciones de Concrete tienen costos reales. La limpieza lineal es verbosa, las closures con capturas ocultas no existen y el ecosistema todavía está verde. Esto es lo que el lenguaje realmente hace más difícil.",
+    "keywords": "concrete, programming-languages, linear-types, tradeoffs, language-design",
+    "wordCount": 1765,
+    "timeRequired": "PT9M",
+    "mainEntityOfPage": {
+      "@type": "WebPage",
+      "@id": "https://federicocarrone.com/es/series/concrete/what-concrete-makes-worse/"
+    }
+  }
+  </script>
+  
+</head>
+<body class="content-grid has-hero">
+
+<a class="skip-link" href="#main">Ir al contenido</a>
+<div id="reading-progress" class="full-width" aria-hidden="true"></div><header class="site-header full-width">
+  <a class="site-brand" href="&#x2F;es/">Federico Carrone</a>
+  <nav id="menu" aria-label="Navegación principal">
+    <button id="menu-toggle" class="menu-toggle" aria-label="Abrir menú" aria-expanded="false">&#9776;</button>
+    <ul>
+      <li><a href="&#x2F;es/about/">Sobre mí</a></li>
+      <li><a href="&#x2F;es/articles/">Artículos</a></li>
+      <li><a href="&#x2F;es/series/" aria-current="page">Series</a></li>
+      <li><a href="&#x2F;es/talks/">Charlas</a></li>
+      <li><a href="&#x2F;es/library/">Biblioteca</a></li>
+      <li><a href="&#x2F;es/explore/">Explorar</a></li>
+      <li><a href="&#x2F;es/licenciatura-sistemas-complejos/">Licenciatura</a></li>
+      <li><a href="&#x2F;es/search/">Buscar</a></li>
+      <li class="lang-switch" aria-label="Idioma">
+        <a href="https://federicocarrone.com/series/concrete/what-concrete-makes-worse/" hreflang="en" lang="en" title="Read in English">EN</a><span class="lang-current" aria-current="true" title="Español">ES</span>
+      </li>
+    </ul>
+  </nav>
+</header>
+
+<main id="main" class="full-width content-grid" vocab="https://schema.org">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Inicio",
+        "item": "https://federicocarrone.com/es/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Series",
+        "item": "https://federicocarrone.com/es/series/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "Concrete",
+        "item": "https://federicocarrone.com/es/series/concrete/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 4,
+        "name": "Lo que Concrete empeora"
+      }
+    ]
+  }
+  </script>
+
+  <article class="series-episode" typeof="Article">
+    <span property="isPartOf" typeof="CreativeWorkSeries" hidden><span property="name">Concrete</span><link property="url" href="https://federicocarrone.com/es/series/concrete/" /></span>
+    <header class="page-hero full-width">
+    <img src="&#x2F;images&#x2F;photos&#x2F;hoover-dam-formwork-blocks.webp"
+  srcset="https://federicocarrone.com/processed_images/hoover-dam-formwork-blocks.93f06b89e0625771.webp 640w, https://federicocarrone.com/processed_images/hoover-dam-formwork-blocks.4e70f08631f7cc64.webp 1024w, https://federicocarrone.com/processed_images/hoover-dam-formwork-blocks.4eef7cfe9ea55219.webp 1600w, https://federicocarrone.com/processed_images/hoover-dam-formwork-blocks.7332f9accd44d0ad.webp 2400w"
+  sizes="100vw"
+  width="2400" height="1696"
+  alt="Un campo denso de cajones de encofrado de madera, escaleras y andamios que suben en bloques escalonados al pie de una pared rocosa de cañón, con pequeñas figuras de obreros arriba" fetchpriority="high" />
+    <div class="page-hero-body">
+      <a class="eyebrow" href="/es/series/concrete/">Series · Concrete — Programación de sistemas con garantías explícitas</a>
+      <h1 property="name">Lo que Concrete empeora</h1>
+      <p class="page-hero-dek">Las restricciones de Concrete tienen costos reales. La limpieza lineal es verbosa, las closures con capturas ocultas no existen y el ecosistema todavía está verde. Esto es lo que el lenguaje realmente hace más difícil.</p>
+      <div class="page-hero-meta">
+        <time datetime="2026-03-24" property="datePublished">24 de marzo de 2026</time>
+        <span property="timeRequired" content="PT9M">9 min de lectura</span>
+        <span property="keywords" content="concrete, programming-languages, linear-types, tradeoffs, language-design"><a href="/es/keywords/concrete/">Concrete</a> · <a href="/es/keywords/programming-languages/">Lenguajes de programación</a> · <a href="/es/keywords/linear-types/">Tipos lineales</a> · <a href="/es/keywords/tradeoffs/">Concesiones</a> · <a href="/es/keywords/language-design/">Diseño de lenguajes</a></span>
+      </div>
+    </div>
+  </header>
+  <p class="hero-caption full-width">
+    <span class="eyebrow">Sobre la imagen</span>
+    <span class="hero-caption-note">Colar la represa en bloques separados, cada uno con sus propios encofrados y caños de refrigeración, era lento y caro, y era el precio de un hormigón que no se agrietara al enfriarse. La limpieza verbosa y las comodidades que le faltan a Concrete son esa clase de costo, pagado a propósito.</span>
+    <span>Encofrado de madera para las columnas de la represa Hoover, mirando aguas arriba desde el lado de Nevada, julio de 1933. Foto: fotógrafo desconocido del U.S. Bureau of Reclamation, dominio público, vía Wikimedia Commons (National Archives 293931).</span>
+  </p>
+
+
+    <div class="reading paper">
+      <aside class="reading-rail">
+        
+  
+  <nav class="toc" aria-label="Contenido">
+    <h2>Contenido</h2>
+    <ul>
+      <li>
+        <a href="https://federicocarrone.com/es/series/concrete/what-concrete-makes-worse/#linear-cleanup-is-verbose-and-repetitive">La limpieza lineal es verbosa y repetitiva</a>
+      </li>
+      <li>
+        <a href="https://federicocarrone.com/es/series/concrete/what-concrete-makes-worse/#no-hidden-capture-closures-hurts-composition">No tener closures con capturas ocultas perjudica la composición</a>
+      </li>
+      <li>
+        <a href="https://federicocarrone.com/es/series/concrete/what-concrete-makes-worse/#the-missing-ecosystem">El ecosistema que falta</a>
+      </li>
+      <li>
+        <a href="https://federicocarrone.com/es/series/concrete/what-concrete-makes-worse/#the-cost-and-the-payoff-come-from-the-same-source">El costo y la recompensa vienen de la misma fuente</a>
+      </li>
+    </ul>
+  </nav>
+  
+
+      </aside>
+
+      <div class="prose">
+        <p class="mt-notice">Traducción automática del original en inglés, todavía sin revisar. <a href="https://federicocarrone.com/series/concrete/what-concrete-makes-worse/" hreflang="en" lang="en">Leer el original</a>.</p>
+        
+
+        <blockquote>
+<p>Nota de la serie: esta es la entrega sobre las concesiones (tradeoffs) en la serie Concrete.
+Para los fundamentos, empezá por <a href="https://federicocarrone.com/es/series/concrete/the-concrete-programming-language-systems-programming-for-formal-reasoning/">Por qué existe Concrete</a>. Para la demo más práctica, leé <a href="https://federicocarrone.com/es/series/concrete/when-the-compiler-is-the-oracle/">Cuando el compilador es el oráculo</a>.</p>
+</blockquote>
+<p>Los artículos anteriores de esta serie sostuvieron que las restricciones de diseño de Concrete valen la pena. Las capabilities (capacidades) explícitas hacen que el código sea auditable. Los tipos lineales evitan fugas de recursos en tiempo de compilación. Que no haya comportamiento oculto significa que el compilador puede informar lo que tu programa realmente hace. Creo todo eso. Pero hace suficiente tiempo que escribo código en Concrete como para saber dónde muerden las restricciones, y no fui lo bastante honesto sobre eso en público.</p>
+<p>Este artículo es sobre lo que Concrete empeora. No en teoría, no como un abstracto “es más estricto”. Código concreto que es más feo, más largo o más penoso de escribir en Concrete que en Rust o Zig. Si estás evaluando si estas concesiones valen la pena para tu dominio, merecés ver el costo de entrada.</p>
+<span id="continue-reading"></span><h2 id="linear-cleanup-is-verbose-and-repetitive"><a class="zola-anchor" href="#linear-cleanup-is-verbose-and-repetitive" aria-label="Anchor link for: linear-cleanup-is-verbose-and-repetitive">#</a>La limpieza lineal es verbosa y repetitiva</h2>
+<p>En Rust, RAII se encarga de la limpieza (cleanup) de recursos. Abrís un archivo, lo usás, y cuando termina el scope el compilador inserta una llamada a Drop. Nunca escribís la limpieza. Tres recursos, cero líneas de limpieza:</p>
+<pre class="giallo z-code"><code data-lang="rust"><span class="giallo-l"><span class="z-keyword">fn</span><span class="z-entity z-name"> process</span><span class="z-variable z-other">(path</span><span class="z-keyword">: &amp;</span><span class="z-entity z-name">str</span><span>)</span><span class="z-keyword"> -&gt;</span><span class="z-entity z-name"> Result</span><span>&lt;</span><span class="z-entity z-name">Report</span><span>,</span><span class="z-entity z-name"> Error</span><span>&gt; {</span></span>
+<span class="giallo-l"><span class="z-storage z-type">    let</span><span class="z-variable z-other"> config</span><span class="z-keyword"> =</span><span class="z-entity z-name"> File</span><span class="z-keyword">::</span><span class="z-entity z-name">open</span><span>(</span><span class="z-punctuation z-definition z-string z-string">&quot;config.toml&quot;</span><span>)</span><span class="z-keyword">?</span><span>;</span></span>
+<span class="giallo-l"><span class="z-storage z-type">    let</span><span class="z-variable z-other"> input</span><span class="z-keyword"> =</span><span class="z-entity z-name"> File</span><span class="z-keyword">::</span><span class="z-entity z-name">open</span><span class="z-variable z-other">(path)</span><span class="z-keyword">?</span><span>;</span></span>
+<span class="giallo-l"><span class="z-storage z-type z-storage">    let mut</span><span class="z-variable z-other"> output</span><span class="z-keyword"> =</span><span class="z-entity z-name"> File</span><span class="z-keyword">::</span><span class="z-entity z-name">create</span><span>(</span><span class="z-punctuation z-definition z-string z-string">&quot;report.txt&quot;</span><span>)</span><span class="z-keyword">?</span><span>;</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-storage z-type">    let</span><span class="z-variable z-other"> settings</span><span class="z-keyword"> =</span><span class="z-entity z-name"> parse_config</span><span class="z-variable z-other">(config);</span></span>
+<span class="giallo-l"><span class="z-storage z-type">    let</span><span class="z-variable z-other"> data</span><span class="z-keyword"> =</span><span class="z-entity z-name"> read_all</span><span class="z-variable z-other">(input);</span></span>
+<span class="giallo-l"><span class="z-storage z-type">    let</span><span class="z-variable z-other"> report</span><span class="z-keyword"> =</span><span class="z-entity z-name"> analyze</span><span>(</span><span class="z-keyword">&amp;</span><span class="z-variable z-other">settings,</span><span class="z-keyword"> &amp;</span><span class="z-variable z-other">data);</span></span>
+<span class="giallo-l"><span class="z-entity z-name">    write!</span><span class="z-variable z-other">(output,</span><span class="z-punctuation z-definition z-string z-string"> &quot;{}&quot;</span><span class="z-variable z-other">, report)</span><span class="z-keyword">?</span><span>;</span></span>
+<span class="giallo-l"><span class="z-entity z-name">    Ok</span><span class="z-variable z-other">(report)</span></span>
+<span class="giallo-l"><span>}</span></span></code></pre>
+<p>En Concrete, cada recurso necesita limpieza explícita. Los valores con dueño tienen que consumirse exactamente una vez. Si te olvidás, el programa no compila. Ese es el punto, pero así es como se ve:</p>
+<pre class="giallo z-code"><code data-lang="plain"><span class="giallo-l"><span>fn process(path: &amp;String) with(File, Alloc) -&gt; Result&lt;Report, Error&gt; {</span></span>
+<span class="giallo-l"><span>    let config: Handle = match open(&amp;&quot;config.toml&quot;) {</span></span>
+<span class="giallo-l"><span>        Result::Ok { value } =&gt; value,</span></span>
+<span class="giallo-l"><span>        Result::Err { error } =&gt; { return Result::Err { error: error }; },</span></span>
+<span class="giallo-l"><span>    };</span></span>
+<span class="giallo-l"><span>    defer destroy(config);</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span>    let input: Handle = match open(path) {</span></span>
+<span class="giallo-l"><span>        Result::Ok { value } =&gt; value,</span></span>
+<span class="giallo-l"><span>        Result::Err { error } =&gt; { return Result::Err { error: error }; },</span></span>
+<span class="giallo-l"><span>    };</span></span>
+<span class="giallo-l"><span>    defer destroy(input);</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span>    let mut output: Handle = match create(&amp;&quot;report.txt&quot;) {</span></span>
+<span class="giallo-l"><span>        Result::Ok { value } =&gt; value,</span></span>
+<span class="giallo-l"><span>        Result::Err { error } =&gt; { return Result::Err { error: error }; },</span></span>
+<span class="giallo-l"><span>    };</span></span>
+<span class="giallo-l"><span>    defer destroy(output);</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span>    let settings: Settings = parse_config(&amp;config);</span></span>
+<span class="giallo-l"><span>    defer destroy(settings);</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span>    let data: Data = read_all(&amp;input);</span></span>
+<span class="giallo-l"><span>    defer destroy(data);</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span>    let report: Report = analyze(&amp;settings, &amp;data);</span></span>
+<span class="giallo-l"><span>    match write(&amp;mut output, &amp;report) {</span></span>
+<span class="giallo-l"><span>        Result::Ok { value } =&gt; {},</span></span>
+<span class="giallo-l"><span>        Result::Err { error } =&gt; { return Result::Err { error: error }; },</span></span>
+<span class="giallo-l"><span>    }</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span>    return Result::Ok { value: report };</span></span>
+<span class="giallo-l"><span>}</span></span></code></pre>
+<p>Cinco líneas de <code>defer destroy</code>, más un bloque match por cada llamada que puede fallar, porque Concrete no tiene el operador <code>?</code>. La lógica de la función es la misma, pero la mayoría de las líneas son ceremonia de limpieza y de manejo de errores. El código real de Concrete se ve así cuando trabajás con varios recursos. La proporción empeora a medida que las funciones se vuelven más complejas.</p>
+<p>Es tentador decir “bueno, al menos podés ver cada punto de limpieza”. Es cierto. Es la razón por la que funciona el reporte de asignaciones de memoria (allocation), la razón por la que los auditores pueden seguir los lifetimes de los recursos sin leer la implementación de cada tipo, la razón por la que el experimento del oráculo pudo identificar mecánicamente asignaciones innecesarias. Pero cuando estás escribiendo el código, sentís el peso.</p>
+<p>En Rust, confiás en que Drop corre al salir del scope y seguís adelante. En Concrete, pensás en el orden de destrucción, tipeás <code>defer destroy</code> para cada binding con dueño, y de vez en cuando te quedás mirando una función preguntándote si hay forma de factorizar la ceremonia. Normalmente no la hay.</p>
+<p>El peor caso son los caminos de error. Si una función abre el recurso A, después intenta abrir el recurso B y falla, el <code>return Result::Err { ... }</code> explícito en la rama de error ejecuta la limpieza diferida de A. Esa parte funciona. Pero si necesitás limpieza condicional, con distintos caminos que son dueños de distintos subconjuntos de recursos, el checker de linealidad te obliga a manejar cada caso explícitamente. El Drop de Rust maneja esto de forma invisible. Concrete te hace escribirlo.</p>
+<p>Creo que la concesión es la correcta para los dominios a los que apunta Concrete. Pero ya no lo describo como “más molesto de escribir” como si fuera una incomodidad menor. Es un costo ergonómico sustancial que pagás en cada función que maneja recursos.</p>
+<h2 id="no-hidden-capture-closures-hurts-composition"><a class="zola-anchor" href="#no-hidden-capture-closures-hurts-composition" aria-label="Anchor link for: no-hidden-capture-closures-hurts-composition">#</a>No tener closures con capturas ocultas perjudica la composición</h2>
+<p>En Rust, filtrar una lista es una línea:</p>
+<pre class="giallo z-code"><code data-lang="rust"><span class="giallo-l"><span class="z-storage z-type">let</span><span class="z-variable z-other"> active</span><span class="z-keyword">:</span><span class="z-entity z-name"> Vec</span><span class="z-variable z-other">&lt;_&gt;</span><span class="z-keyword"> =</span><span class="z-variable z-other"> users</span><span class="z-keyword">.</span><span class="z-entity z-name">iter</span><span>()</span><span class="z-keyword">.</span><span class="z-entity z-name">filter</span><span>(</span><span class="z-keyword">|</span><span class="z-variable z-other">u</span><span class="z-keyword">|</span><span class="z-variable z-other"> u</span><span class="z-keyword">.</span><span class="z-entity z-name">is_active</span><span>())</span><span class="z-keyword">.</span><span class="z-entity z-name">collect</span><span>();</span></span></code></pre>
+<p>En Concrete no hay closures en el sentido de Rust o JavaScript. No hay lambdas con capturas invisibles. Escribís una función con nombre y la pasás:</p>
+<pre class="giallo z-code"><code data-lang="plain"><span class="giallo-l"><span>fn is_active(user: &amp;User) -&gt; bool {</span></span>
+<span class="giallo-l"><span>    return user.active;</span></span>
+<span class="giallo-l"><span>}</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span>// inside a function declared with(Alloc)</span></span>
+<span class="giallo-l"><span>let active: Vec&lt;User&gt; = filter::&lt;User&gt;(&amp;users, is_active);</span></span></code></pre>
+<p><code>filter</code> acá es una función auxiliar chica que escribís vos. El <code>Vec</code> estándar tiene <code>map</code>, <code>fold</code> y <code>for_each</code>, pero no <code>filter</code>.</p>
+<p>Esto está bien para <code>is_active</code>. Es un predicado con significado que merece un nombre. ¿Pero qué pasa con filtrar por un umbral que cambia?</p>
+<p>En Rust:</p>
+<pre class="giallo z-code"><code data-lang="rust"><span class="giallo-l"><span class="z-storage z-type">let</span><span class="z-variable z-other"> expensive</span><span class="z-keyword">:</span><span class="z-entity z-name"> Vec</span><span class="z-variable z-other">&lt;_&gt;</span><span class="z-keyword"> =</span><span class="z-variable z-other"> items</span><span class="z-keyword">.</span><span class="z-entity z-name">iter</span><span>()</span><span class="z-keyword">.</span><span class="z-entity z-name">filter</span><span>(</span><span class="z-keyword">|</span><span class="z-variable z-other">i</span><span class="z-keyword">|</span><span class="z-variable z-other"> i</span><span class="z-keyword">.</span><span>price</span><span class="z-keyword"> &gt;</span><span class="z-variable z-other"> threshold)</span><span class="z-keyword">.</span><span class="z-entity z-name">collect</span><span>();</span></span></code></pre>
+<p>La closure captura <code>threshold</code> del scope que la rodea. Una línea, y es obvio lo que hace.</p>
+<p>En Concrete no podés capturar implícitamente. La función que le pasás a <code>filter</code> solo puede usar sus argumentos. Si necesita el umbral, lo tenés que decir: pasarlo como otro argumento, escribir una función auxiliar especializada, o pasar un puntero a función explícito con un valor de contexto explícito. El trabajo reciente sobre valores invocables hace que esa última opción sea mucho más usable que cuando se escribió este artículo por primera vez. Igual no se siente como una closure de Rust, y ese es el punto. El contexto es visible. Las capabilities del callback son visibles. El compilador puede ver la forma de lo que estás haciendo.</p>
+<p>La justificación es real. Las closures son capturas ocultas. Una closure que captura una referencia mutable es aliasing implícito. Una closure que captura un valor con dueño es un move implícito. Una closure que captura por clone es una asignación implícita. En Concrete, todo el flujo de datos es visible: los argumentos de la función entran, los valores de retorno salen. Nada se pasa de contrabando a través de un entorno capturado.</p>
+<p>Pero la expresividad tiene un piso. Por debajo de ese piso, el código deja de ser claro y empieza a ser burocrático. Transformaciones de datos simples, cadenas de map/filter/reduce, patrones de callbacks, handlers de eventos: todo eso es natural con closures y más pesado cuando el estado del callback tiene que ser explícito. Concrete todavía está por debajo del piso ergonómico para esta clase de problemas.</p>
+<p>La respuesta que adoptó Concrete no es meter las closures de vuelta por la ventana. Son los callbacks ligados (bound callbacks): un puntero a función explícito más un contexto explícito, con las capabilities en el tipo del callback y con los borrows acotados impedidos de escaparse. Es menos agradable mientras escribís el código, pero mucho más fácil de auditar después. Preserva lo que a Concrete más le importa: nada de flujo de datos oculto.</p>
+<h2 id="the-missing-ecosystem"><a class="zola-anchor" href="#the-missing-ecosystem" aria-label="Anchor link for: the-missing-ecosystem">#</a>El ecosistema que falta</h2>
+<p>Si probás Concrete hoy, te vas a chocar con paredes que no tienen nada que ver con el diseño del lenguaje.</p>
+<p>No hay gestor de paquetes. Un proyecto puede listar dependencias locales por path en <code>Concrete.toml</code> y <code>concrete build</code> las toma, pero no hay registro, ni resolución de versiones, ni lockfile. El formateador ya existe, pero todavía es joven comparado con <code>rustfmt</code> o <code>zig fmt</code>. No hay LSP, así que tu editor te da poco: nada de autocompletado maduro, nada de errores semánticos en línea, nada de go-to-definition. La biblioteca estándar tiene más de 30 módulos, lo que suena a mucho hasta que necesitás algo que no cubre y te das cuenta de que lo estás escribiendo desde cero o llamando a C por FFI.</p>
+<p>Rust tiene crates.io, cargo, rustfmt, rust-analyzer y una biblioteca para casi cualquier cosa. Zig tiene un gestor de paquetes y un ecosistema que crece. Concrete tiene un compilador, un runner de tests, un formateador y herramientas tempranas de auditoría y pruebas.</p>
+<p>Este es un problema de madurez, no de diseño. El compilador funciona. El lenguaje es real. Pero la infraestructura alrededor, la que hace que un lenguaje sea vivible para el laburo diario, está en sus comienzos. Si elegís Concrete para un proyecto hoy, te estás anotando para construir parte de esa infraestructura vos mismo, o para esperar.</p>
+<p>No voy a hacer de cuenta que esto no importa. Las herramientas no son secundarias al diseño del lenguaje. Un formateador inmaduro igual deja el estilo y la integración con el editor sintiéndose ásperos. Un lenguaje sin LSP significa ciclos de feedback más lentos. Un lenguaje sin gestor de paquetes significa que manejar dependencias es trabajo manual. No son lujos. Son la diferencia entre un lenguaje que podés recomendar y uno que usás solo.</p>
+<p>El plan es construir el resto. La hoja de ruta pone los paquetes antes que el editor y el LSP, y las dos cosas después del umbral de la versión pública. Pero los planes no son herramientas, y prefiero ser honesto sobre lo que existe hoy antes que dejar que alguien descubra los huecos después de haberse comprometido.</p>
+<h2 id="the-cost-and-the-payoff-come-from-the-same-source"><a class="zola-anchor" href="#the-cost-and-the-payoff-come-from-the-same-source" aria-label="Anchor link for: the-cost-and-the-payoff-come-from-the-same-source">#</a>El costo y la recompensa vienen de la misma fuente</h2>
+<p>Cada punto de dolor de este artículo se remonta a las mismas decisiones de diseño que hacen posibles las fortalezas de Concrete.</p>
+<p>La limpieza lineal es verbosa porque cada lifetime de recurso es explícito. Esa explicitud es la razón por la que funciona el reporte de asignaciones, por la que el compilador te puede decir exactamente dónde ocurre la asignación y a través de qué cadena de llamadas.</p>
+<p>No tener closures con capturas ocultas duele porque elimina un patrón de composición natural. Esa eliminación es la razón por la que todo el flujo de datos es visible, por la que las capabilities de los callbacks se pueden seguir a través del grafo de llamadas, por la que la superficie de prueba no está contaminada por capturas invisibles.</p>
+<p>El ecosistema que falta es el costo de construir un lenguaje nuevo en lugar de extender uno existente. Esa independencia es la razón por la que la gramática es LL(1), por la que las capabilities están incorporadas desde el principio, por la que el compilador puede ser un oráculo en lugar de un portero.</p>
+<p>No son concesiones separadas; son la misma vista desde distintos ángulos. No podés tener los reportes sin la verbosidad. No podés tener el grafo de llamadas rastreable sin hacer explícito el estado de los callbacks. No podés tener un lenguaje diseñado para el razonamiento por máquinas sin arrancar de cero.</p>
+<p>Para firmware, fronteras de seguridad, políticas criptográficas y componentes críticos para la seguridad, sigo creyendo que la concesión es la correcta. Los artículos anteriores de esta serie explican por qué. Este explica cuánto cuesta. Las dos cosas son ciertas al mismo tiempo.</p>
+<p><em>Actualizado en octubre de 2026 para reflejar el compilador actual: el ejemplo <code>process</code> ahora propaga los errores con match explícitos (se eliminó el <code>?</code> postfijo) y cuenta cinco líneas de <code>defer destroy</code>, el snippet de <code>filter</code> usa la sintaxis actual, y la sección de herramientas refleja las dependencias por path y el orden de la hoja de ruta para los paquetes y el LSP.</em></p>
+
+
+        <div class="end-matter">
+          <nav class="previous-next-episodes" aria-label="Navegación de la serie"><a href="https:&#x2F;&#x2F;federicocarrone.com&#x2F;es&#x2F;series&#x2F;concrete&#x2F;when-the-compiler-is-the-oracle&#x2F;" class="button text-align-start" rel="prev">
+                <span class="episode-nav-label">Episodio anterior</span>
+                <span class="episode-nav-title">Cuando el compilador es el oráculo</span>
+              </a><a href="https:&#x2F;&#x2F;federicocarrone.com&#x2F;es&#x2F;series&#x2F;concrete&#x2F;a-fact-producing-compiler&#x2F;" class="button text-align-end" rel="next">
+                <span class="episode-nav-label">Episodio siguiente</span>
+                <span class="episode-nav-title">Un compilador que produce hechos</span>
+              </a></nav>
+
+          <p class="series-backlink">De la serie <a href="/es/series/concrete/">Concrete</a>.</p>
+
+          <section class="cite" aria-label="Cómo citar">
+    <p class="cite-label eyebrow">Citá este texto</p><p class="cite-plain">Carrone, Federico. “Lo que Concrete empeora.” De la serie <em>Concrete</em>. federicocarrone.com (marzo de 2026). https:&#x2F;&#x2F;federicocarrone.com&#x2F;es&#x2F;series&#x2F;concrete&#x2F;what-concrete-makes-worse.</p>
+<pre class="cite-bibtex"><code>@misc{carrone2026concretemakes,
+  title        = {Lo que Concrete empeora},
+  author       = {Carrone, Federico},
+  series       = {Concrete},
+  howpublished = {federicocarrone.com},
+  year         = {2026},
+  month        = mar,
+  url          = {https:&#x2F;&#x2F;federicocarrone.com&#x2F;es&#x2F;series&#x2F;concrete&#x2F;what-concrete-makes-worse}
+}</code></pre>
+  </section>
+
+
+          
+<p class="ai-colophon">Escrito con un LLM, como todo lo de este sitio. Las ideas y los errores son míos. <a href="/es/about/#how-i-write">Cómo escribo</a>.</p>
+
+
+          
+          <ul class="tag-list" aria-label="Temas">
+            <li><a href="/es/keywords/concrete/">Concrete</a></li>
+            <li><a href="/es/keywords/programming-languages/">Lenguajes de programación</a></li>
+            <li><a href="/es/keywords/linear-types/">Tipos lineales</a></li>
+            <li><a href="/es/keywords/tradeoffs/">Concesiones</a></li>
+            <li><a href="/es/keywords/language-design/">Diseño de lenguajes</a></li>
+          </ul>
+          
+
+          
+  <nav class="ideas-in" aria-label="Ideas en este texto">
+    <span class="ideas-in-label">Ideas en este texto</span>
+    <a class="ideas-in-chip ideas-in-chip--systems" href="/es/explore/#idea=capabilities">Capabilities</a>
+    <a class="ideas-in-chip ideas-in-chip--systems" href="/es/explore/#idea=compilers">Compiladores</a>
+  </nav>
+
+
+
+          
+          
+          <nav class="share-bar" aria-label="Compartir este artículo">
+            <span class="share-label">Compartir</span>
+            <a href="https://x.com/intent/tweet?url=https%3A%2F%2Ffedericocarrone%2Ecom%2Fes%2Fseries%2Fconcrete%2Fwhat%2Dconcrete%2Dmakes%2Dworse%2F&text=Lo%20que%20Concrete%20empeora" target="_blank" rel="noopener noreferrer" title="Compartir en X">X</a>
+            <a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Ffedericocarrone%2Ecom%2Fes%2Fseries%2Fconcrete%2Fwhat%2Dconcrete%2Dmakes%2Dworse%2F" target="_blank" rel="noopener noreferrer" title="Compartir en LinkedIn">LinkedIn</a>
+            <a href="mailto:?subject=Lo%20que%20Concrete%20empeora&body=https%3A%2F%2Ffedericocarrone%2Ecom%2Fes%2Fseries%2Fconcrete%2Fwhat%2Dconcrete%2Dmakes%2Dworse%2F" title="Compartir por mail">Email</a>
+            <button class="share-copy" data-url="https:&#x2F;&#x2F;federicocarrone.com&#x2F;es&#x2F;series&#x2F;concrete&#x2F;what-concrete-makes-worse&#x2F;" title="Copiar enlace">Copiar enlace</button>
+          </nav>
+
+          <aside class="newsletter">
+  <p class="newsletter-cta">¿Te gustó? Suscribite para recibir nuevos ensayos por mail.</p>
+  <form action="https://buttondown.com/api/emails/embed-subscribe/federicocarrone" method="post" class="newsletter-form">
+    <input type="hidden" name="tag" value="federicocarrone.com" />
+    <input type="email" name="email" placeholder="tu@email.com" required aria-label="Dirección de email" autocomplete="email" />
+    <button type="submit">Suscribirme</button>
+  </form>
+</aside>
+
+        </div>
+      </div>
+    </div>
+
+    
+  <nav class="read-next" aria-label="Seguí leyendo">
+    <div class="section-head"><h2>Seguí leyendo</h2></div>
+    <ul class="card-grid">
+      <li>
+        <a class="card" href="https://federicocarrone.com/es/series/concrete/the-ai-training-data-trap-for-programming-languages-has-an-exit/">
+          <img src="&#x2F;images&#x2F;photos&#x2F;jacquard-loom-punchcards.webp" class="card-image"
+  srcset="https://federicocarrone.com/processed_images/jacquard-loom-punchcards.6fe408f4e3536d43.webp 480w, https://federicocarrone.com/processed_images/jacquard-loom-punchcards.802065ac30232dac.webp 800w, https://federicocarrone.com/processed_images/jacquard-loom-punchcards.11013bdf86ad4779.webp 1200w"
+  sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 30vw"
+  width="2400" height="1598"
+  alt="Un telar Jacquard de madera con cientos de hilos tensos que bajan en abanico a la izquierda y una larga cadena de tarjetas de madera perforadas colgando a la derecha" style="object-position:center" loading="lazy" decoding="async" />
+          <span class="card-title">Diseñar un lenguaje de programación para la era de la IA</span>
+          <span class="card-dek">Edgar Luque tiene razón en que la IA crea una nueva barrera para los lenguajes de programación. Se equivoca en que la barrera sea universal. Los lenguajes diseñados para la generación y la verificación por máquinas invierten el problema por completo.</span>
+        </a>
+      </li>
+      <li>
+        <a class="card" href="https://federicocarrone.com/es/articles/type-systems/">
+          <img src="&#x2F;images&#x2F;photos&#x2F;eniac-front-panels.webp" class="card-image"
+  srcset="https://federicocarrone.com/processed_images/eniac-front-panels.663da342e2465336.webp 480w, https://federicocarrone.com/processed_images/eniac-front-panels.fe817a9bf458f261.webp 800w, https://federicocarrone.com/processed_images/eniac-front-panels.54f87e8efa4b8932.webp 1200w"
+  sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 30vw"
+  width="2400" height="1924"
+  alt="Una larga fila de paneles de la ENIAC cubiertos de diales, llaves y cables de conexión" style="object-position:center" loading="lazy" decoding="async" />
+          <span class="card-title">La guía de Fede sobre sistemas de tipos: de generics a tipos dependientes</span>
+          <span class="card-dek">Una guía práctica de sistemas de tipos, desde los generics de todos los días hasta los tipos dependientes que prueban corrección, con ejemplos en Rust, Scala e Idris</span>
+        </a>
+      </li>
+      <li>
+        <a class="card" href="https://federicocarrone.com/es/articles/formal-verification-moves-trust/">
+          <img src="&#x2F;images&#x2F;photos&#x2F;difference-engine.webp" class="card-image"
+  srcset="https://federicocarrone.com/processed_images/difference-engine.4b2a06aa0e699d8b.webp 480w, https://federicocarrone.com/processed_images/difference-engine.8a58e1aaa44df9db.webp 800w, https://federicocarrone.com/processed_images/difference-engine.acac159c7496da1c.webp 1200w"
+  sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 30vw"
+  width="2400" height="1983"
+  alt="Columnas de bronce con ruedas dentadas numeradas en una Máquina Diferencial de Babbage en funcionamiento" style="object-position:center" loading="lazy" decoding="async" />
+          <span class="card-title">Una prueba vale lo que vale su spec</span>
+          <span class="card-dek">La verificación formal no elimina el riesgo. Lo traslada a la spec, al modelo y a la trusted base. Cinco pruebas ejecutables en Lean 4 que compilan sin errores y aun así esconden bugs reales.</span>
+        </a>
+      </li>
+      
+    </ul>
+  </nav>
+  
+
+  </article>
+
+</main>
+
+<footer class="full-width content-grid">
+  <div class="footer">
+    <div class="footer-brand">
+      <a class="site-brand" href="&#x2F;es/">Federico Carrone</a>
+      <p>Buenos Aires. Escribo sobre lo que se compone con el tiempo.</p>
+    </div>
+    <div>
+      <h2>Contacto</h2>
+
+      <ul>
+        <li><a href="mailto:mail@fcarrone.com" title="Email">mail@fcarrone.com</a></li>
+        <li><a href="https://x.com/federicocarrone" title="Saludame en X" rel="me">X</a></li>
+        <li><a href="https://github.com/unbalancedparentheses" title="Saludame en GitHub">GitHub</a></li>
+        <li><a href="https://www.linkedin.com/in/federicocarrone/" title="Conectemos en LinkedIn" rel="me">LinkedIn</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>Empresas</h2>
+
+      <ul>
+        <li><a href="https://ergodicgroup.com">ergodicgroup.com</a></li>
+        <li><a href="https://lambdaclass.com/">lambdaclass.com</a></li>
+      </ul>
+    </div>
+
+    <div>
+      <h2>Explorar</h2>
+
+      <ul>
+        <li><a href="&#x2F;es/keywords/">Temas</a></li>
+        <li><a href="https://federicocarrone.com/es/rss.xml">RSS</a></li>
+        <li><a href="https://federicocarrone.com/es/atom.xml">Atom</a></li>
+      </ul>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

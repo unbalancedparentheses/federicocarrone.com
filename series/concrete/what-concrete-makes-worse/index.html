@@ -1,0 +1,511 @@
+<!doctype html>
+<html lang="en">
+<head><meta http-equiv="content-type" content="text/html; charset=utf-8" />
+
+  <meta
+  http-equiv="content-security-policy"
+  content="default-src 'self'; img-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self' https://cloud.umami.is; child-src 'self' https://www.youtube-nocookie.com; connect-src 'self' https://api-gateway.umami.dev; form-action 'self' https://buttondown.com"
+  >
+
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="color-scheme" content="dark light" />
+  <meta name="theme-color" content="#0a0a0b" />
+
+  <title>What Concrete Makes Worse | Federico Carrone</title>
+
+  <link rel="preload" href="/fonts/gloock-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/fonts/pagella-regular-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="https://federicocarrone.com/style/min/main.css?h=0b1fb4744e9375336f1a" />
+  
+  <link rel="stylesheet" href="https://federicocarrone.com/giallo.css" />
+
+  <link rel="icon" type="image/svg+xml" href="https://federicocarrone.com/favicon.svg" />
+  <link rel="icon" type="image/png" sizes="48x48" href="https://federicocarrone.com/favicon-48.png" />
+  <link rel="icon" type="image/x-icon" href="https://federicocarrone.com/favicon.ico" />
+  <link rel="apple-touch-icon" sizes="180x180" href="https://federicocarrone.com/apple-touch-icon.png" />
+  <link rel="alternate" type="application/rss+xml" title="RSS Feed" href="https://federicocarrone.com/rss.xml" />
+  <link rel="alternate" type="application/atom+xml" title="Atom Feed" href="https://federicocarrone.com/atom.xml" />
+  <link rel="alternate" type="text/plain" title="LLM Context" href="https://federicocarrone.com/llms.txt" />
+  <link rel="alternate" type="text/plain" title="LLM Full Context" href="https://federicocarrone.com/llms-full.txt" />
+  <link rel="alternate" type="text/markdown" title="Markdown" href="https://federicocarrone.com/series/concrete/what-concrete-makes-worse/index.md" />
+
+  <link rel="preconnect" href="https://cloud.umami.is" crossorigin />
+  <link rel="dns-prefetch" href="https://cloud.umami.is" />
+  <link rel="preconnect" href="https://api-gateway.umami.dev" crossorigin />
+  <link rel="dns-prefetch" href="https://api-gateway.umami.dev" />
+
+  <meta name="author" content="Federico Carrone" />
+  <meta name="robots" content="index, follow" />
+  <meta name="description" content="Concrete&#x27;s constraints have real costs. Linear cleanup is verbose, hidden-capture closures are gone, and the ecosystem is still early." />
+  <meta property="og:title" content="What Concrete Makes Worse, from the series Concrete" />
+  <meta property="og:description" content="Concrete&#x27;s constraints have real costs. Linear cleanup is verbose, hidden-capture closures are gone, and the ecosystem is still early." />
+  <meta property="og:site_name" content="Federico Carrone" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="article:published_time" content="2026-03-24T00:00:00Z" />
+  <meta property="article:modified_time" content="2026-10-04T00:00:00Z" />
+  <meta property="article:author" content="https://federicocarrone.com/about/" />
+  <meta property="article:tag" content="concrete" />
+  <meta property="article:tag" content="programming-languages" />
+  <meta property="article:tag" content="linear-types" />
+  <meta property="article:tag" content="tradeoffs" />
+  <meta property="article:tag" content="language-design" /><meta property="og:type" content="article" />
+  <meta property="og:url" content="https://federicocarrone.com/series/concrete/what-concrete-makes-worse/" />
+  <meta property="og:image" content="https://federicocarrone.com/processed_images/hoover-dam-formwork-blocks.d775bc2f888c9918.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="A dense field of wooden formwork boxes, ladders and scaffolding rising in stepped blocks at the base of a rocky canyon wall, with small figures of workers on top" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="What Concrete Makes Worse" />
+  <meta name="twitter:description" content="Concrete&#x27;s constraints have real costs. Linear cleanup is verbose, hidden-capture closures are gone, and the ecosystem is still early." />
+  <meta name="twitter:image" content="https://federicocarrone.com/processed_images/hoover-dam-formwork-blocks.d775bc2f888c9918.jpg" />
+  <meta name="twitter:site" content="@federicocarrone" />
+  <meta name="twitter:creator" content="@federicocarrone" />
+  <link rel="alternate" hreflang="es" href="https://federicocarrone.com/es/series/concrete/what-concrete-makes-worse/" />
+  <link rel="alternate" hreflang="en" href="https://federicocarrone.com/series/concrete/what-concrete-makes-worse/" />
+  <link rel="alternate" hreflang="x-default" href="https://federicocarrone.com/series/concrete/what-concrete-makes-worse/" />
+  <link rel="canonical" href="https://federicocarrone.com/series/concrete/what-concrete-makes-worse/" />
+
+  <script defer src="https://cloud.umami.is/script.js" data-website-id="062ee306-b2e8-479b-80fd-1afeefa0bb29"></script>
+  <script defer src="https://federicocarrone.com/js/code-copy.js?h=92f422011ed543a4a331"></script>
+  <script defer src="https://federicocarrone.com/js/reading-progress.js?h=8ec4e2a70c0de7366ab0"></script>
+  <script defer src="https://federicocarrone.com/js/ui.js?h=b32485c832f619c91c18"></script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "@id": "https://federicocarrone.com/#website",
+    "url": "https://federicocarrone.com/",
+    "name": "Federico Carrone",
+    "alternateName": "federicocarrone.com",
+    "publisher": {
+      "@type": "Person",
+      "@id": "https://federicocarrone.com/about/#person",
+      "name": "Federico Carrone",
+      "url": "https://federicocarrone.com/about/"
+    },
+    "inLanguage": "en",
+    "potentialAction": {
+      "@type": "SearchAction",
+      "target": {
+        "@type": "EntryPoint",
+        "urlTemplate": "https://federicocarrone.com/search/?q={search_term_string}"
+      },
+      "query-input": "required name=search_term_string"
+    }
+  }
+  </script>
+
+  
+  
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": "What Concrete Makes Worse",
+    "author": [{
+      "@type": "Person",
+      "@id": "https://federicocarrone.com/about/#person",
+      "name": "Federico Carrone",
+      "url": "https://federicocarrone.com/about/",
+      "sameAs": [
+        "https://x.com/federicocarrone",
+        "https://github.com/unbalancedparentheses",
+        "https://www.linkedin.com/in/federicocarrone/",
+        "https://ergodicgroup.com/team/"
+      ]
+    }],
+    "publisher": {
+      "@type": "Person",
+      "@id": "https://federicocarrone.com/about/#person",
+      "name": "Federico Carrone",
+      "url": "https://federicocarrone.com"
+    },
+    "url": "https://federicocarrone.com/series/concrete/what-concrete-makes-worse/",
+    "isPartOf": [
+      {
+        "@id": "https://federicocarrone.com/#website"
+      },
+      {
+        "@type": "CreativeWorkSeries",
+        "name": "Concrete",
+        "url": "https://federicocarrone.com/series/concrete/"
+      }
+    ],
+    "inLanguage": "en",
+    "datePublished": "2026-03-24",
+    "dateModified": "2026-10-04",
+    "image": "https://federicocarrone.com/processed_images/hoover-dam-formwork-blocks.d775bc2f888c9918.jpg",
+    "description": "Concrete's constraints have real costs. Linear cleanup is verbose, hidden-capture closures are gone, and the ecosystem is still early. Here is what the language actually makes harder.",
+    "keywords": "concrete, programming-languages, linear-types, tradeoffs, language-design",
+    "wordCount": 1531,
+    "timeRequired": "PT8M",
+    "mainEntityOfPage": {
+      "@type": "WebPage",
+      "@id": "https://federicocarrone.com/series/concrete/what-concrete-makes-worse/"
+    }
+  }
+  </script>
+  
+</head>
+<body class="content-grid has-hero">
+
+<a class="skip-link" href="#main">Skip to content</a>
+<div id="reading-progress" class="full-width" aria-hidden="true"></div><header class="site-header full-width">
+  <a class="site-brand" href="/">Federico Carrone</a>
+  <nav id="menu" aria-label="Main navigation">
+    <button id="menu-toggle" class="menu-toggle" aria-label="Toggle menu" aria-expanded="false">&#9776;</button>
+    <ul>
+      <li><a href="/about/">About</a></li>
+      <li><a href="/articles/">Articles</a></li>
+      <li><a href="/series/" aria-current="page">Series</a></li>
+      <li><a href="/talks/">Talks</a></li>
+      <li><a href="/library/">Library</a></li>
+      <li><a href="/explore/">Explore</a></li>
+      <li><a href="/licenciatura-sistemas-complejos/">Complex Systems</a></li>
+      <li><a href="/search/">Search</a></li>
+      <li class="lang-switch" aria-label="Language">
+        <span class="lang-current" aria-current="true" title="English">EN</span><a href="https://federicocarrone.com/es/series/concrete/what-concrete-makes-worse/" hreflang="es" lang="es" title="Leer en español">ES</a>
+      </li>
+    </ul>
+  </nav>
+</header>
+
+<main id="main" class="full-width content-grid" vocab="https://schema.org">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Home",
+        "item": "https://federicocarrone.com/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Series",
+        "item": "https://federicocarrone.com/series/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "Concrete",
+        "item": "https://federicocarrone.com/series/concrete/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 4,
+        "name": "What Concrete Makes Worse"
+      }
+    ]
+  }
+  </script>
+
+  <article class="series-episode" typeof="Article">
+    <span property="isPartOf" typeof="CreativeWorkSeries" hidden><span property="name">Concrete</span><link property="url" href="https://federicocarrone.com/series/concrete/" /></span>
+    <header class="page-hero full-width">
+    <img src="&#x2F;images&#x2F;photos&#x2F;hoover-dam-formwork-blocks.webp"
+  srcset="https://federicocarrone.com/processed_images/hoover-dam-formwork-blocks.93f06b89e0625771.webp 640w, https://federicocarrone.com/processed_images/hoover-dam-formwork-blocks.4e70f08631f7cc64.webp 1024w, https://federicocarrone.com/processed_images/hoover-dam-formwork-blocks.4eef7cfe9ea55219.webp 1600w, https://federicocarrone.com/processed_images/hoover-dam-formwork-blocks.7332f9accd44d0ad.webp 2400w"
+  sizes="100vw"
+  width="2400" height="1696"
+  alt="A dense field of wooden formwork boxes, ladders and scaffolding rising in stepped blocks at the base of a rocky canyon wall, with small figures of workers on top" fetchpriority="high" />
+    <div class="page-hero-body">
+      <a class="eyebrow" href="/series/concrete/">Series · Concrete — Systems programming with explicit guarantees</a>
+      <h1 property="name">What Concrete Makes Worse</h1>
+      <p class="page-hero-dek">Concrete&#x27;s constraints have real costs. Linear cleanup is verbose, hidden-capture closures are gone, and the ecosystem is still early. Here is what the language actually makes harder.</p>
+      <div class="page-hero-meta">
+        <time datetime="2026-03-24" property="datePublished">March 24, 2026</time>
+        <span property="timeRequired" content="PT8M">8 min read</span>
+        <span property="keywords" content="concrete, programming-languages, linear-types, tradeoffs, language-design"><a href="/keywords/concrete/">Concrete</a> · <a href="/keywords/programming-languages/">Programming Languages</a> · <a href="/keywords/linear-types/">linear-types</a> · <a href="/keywords/tradeoffs/">tradeoffs</a> · <a href="/keywords/language-design/">language-design</a></span>
+      </div>
+    </div>
+  </header>
+  <p class="hero-caption full-width">
+    <span class="eyebrow">On the image</span>
+    <span class="hero-caption-note">Pouring the dam as separate blocks, each with its own forms and cooling pipes, was slow and costly, and it was the price of concrete that would not crack as it cooled. Concrete’s verbose cleanup and missing conveniences are that kind of cost, paid on purpose.</span>
+    <span>Timber formwork for the columns of Hoover Dam, looking upstream from the Nevada side, July 1933. Photo: unknown U.S. Bureau of Reclamation photographer, public domain, via Wikimedia Commons (National Archives 293931).</span>
+  </p>
+
+
+    <div class="reading paper">
+      <aside class="reading-rail">
+        
+  
+  <nav class="toc" aria-label="Table of contents">
+    <h2>Table of contents</h2>
+    <ul>
+      <li>
+        <a href="https://federicocarrone.com/series/concrete/what-concrete-makes-worse/#linear-cleanup-is-verbose-and-repetitive">Linear cleanup is verbose and repetitive</a>
+      </li>
+      <li>
+        <a href="https://federicocarrone.com/series/concrete/what-concrete-makes-worse/#no-hidden-capture-closures-hurts-composition">No hidden-capture closures hurts composition</a>
+      </li>
+      <li>
+        <a href="https://federicocarrone.com/series/concrete/what-concrete-makes-worse/#the-missing-ecosystem">The missing ecosystem</a>
+      </li>
+      <li>
+        <a href="https://federicocarrone.com/series/concrete/what-concrete-makes-worse/#the-cost-and-the-payoff-come-from-the-same-source">The cost and the payoff come from the same source</a>
+      </li>
+    </ul>
+  </nav>
+  
+
+      </aside>
+
+      <div class="prose">
+        
+
+        <blockquote>
+<p>Series note: this is the tradeoffs entry in the Concrete series.
+For the foundation, start with <a href="https://federicocarrone.com/series/concrete/the-concrete-programming-language-systems-programming-for-formal-reasoning/">Why Concrete Exists</a>. For the most practical demo, read <a href="https://federicocarrone.com/series/concrete/when-the-compiler-is-the-oracle/">When the Compiler Is the Oracle</a>.</p>
+</blockquote>
+<p>The previous articles in this series argued that Concrete’s design constraints are worth it. Explicit capabilities make code auditable. Linear types prevent resource leaks at compile time. No hidden behavior means the compiler can report what your program actually does. I believe all of that. But I have been writing Concrete code for long enough to know where the constraints bite, and I have not been honest enough about that in public.</p>
+<p>This article is about what Concrete makes worse. Not in theory, not as an abstract “it’s stricter.” Specific code that is uglier, longer, or more painful to write in Concrete than in Rust or Zig. If you are considering whether these tradeoffs are worth it for your domain, you deserve to see the cost up front.</p>
+<span id="continue-reading"></span><h2 id="linear-cleanup-is-verbose-and-repetitive"><a class="zola-anchor" href="#linear-cleanup-is-verbose-and-repetitive" aria-label="Anchor link for: linear-cleanup-is-verbose-and-repetitive">#</a>Linear cleanup is verbose and repetitive</h2>
+<p>In Rust, RAII handles resource cleanup. You open a file, use it, and when the scope ends the compiler inserts a Drop call. You never write the cleanup. Three resources, zero cleanup lines:</p>
+<pre class="giallo z-code"><code data-lang="rust"><span class="giallo-l"><span class="z-keyword">fn</span><span class="z-entity z-name"> process</span><span class="z-variable z-other">(path</span><span class="z-keyword">: &amp;</span><span class="z-entity z-name">str</span><span>)</span><span class="z-keyword"> -&gt;</span><span class="z-entity z-name"> Result</span><span>&lt;</span><span class="z-entity z-name">Report</span><span>,</span><span class="z-entity z-name"> Error</span><span>&gt; {</span></span>
+<span class="giallo-l"><span class="z-storage z-type">    let</span><span class="z-variable z-other"> config</span><span class="z-keyword"> =</span><span class="z-entity z-name"> File</span><span class="z-keyword">::</span><span class="z-entity z-name">open</span><span>(</span><span class="z-punctuation z-definition z-string z-string">&quot;config.toml&quot;</span><span>)</span><span class="z-keyword">?</span><span>;</span></span>
+<span class="giallo-l"><span class="z-storage z-type">    let</span><span class="z-variable z-other"> input</span><span class="z-keyword"> =</span><span class="z-entity z-name"> File</span><span class="z-keyword">::</span><span class="z-entity z-name">open</span><span class="z-variable z-other">(path)</span><span class="z-keyword">?</span><span>;</span></span>
+<span class="giallo-l"><span class="z-storage z-type z-storage">    let mut</span><span class="z-variable z-other"> output</span><span class="z-keyword"> =</span><span class="z-entity z-name"> File</span><span class="z-keyword">::</span><span class="z-entity z-name">create</span><span>(</span><span class="z-punctuation z-definition z-string z-string">&quot;report.txt&quot;</span><span>)</span><span class="z-keyword">?</span><span>;</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-storage z-type">    let</span><span class="z-variable z-other"> settings</span><span class="z-keyword"> =</span><span class="z-entity z-name"> parse_config</span><span class="z-variable z-other">(config);</span></span>
+<span class="giallo-l"><span class="z-storage z-type">    let</span><span class="z-variable z-other"> data</span><span class="z-keyword"> =</span><span class="z-entity z-name"> read_all</span><span class="z-variable z-other">(input);</span></span>
+<span class="giallo-l"><span class="z-storage z-type">    let</span><span class="z-variable z-other"> report</span><span class="z-keyword"> =</span><span class="z-entity z-name"> analyze</span><span>(</span><span class="z-keyword">&amp;</span><span class="z-variable z-other">settings,</span><span class="z-keyword"> &amp;</span><span class="z-variable z-other">data);</span></span>
+<span class="giallo-l"><span class="z-entity z-name">    write!</span><span class="z-variable z-other">(output,</span><span class="z-punctuation z-definition z-string z-string"> &quot;{}&quot;</span><span class="z-variable z-other">, report)</span><span class="z-keyword">?</span><span>;</span></span>
+<span class="giallo-l"><span class="z-entity z-name">    Ok</span><span class="z-variable z-other">(report)</span></span>
+<span class="giallo-l"><span>}</span></span></code></pre>
+<p>In Concrete, every resource needs explicit cleanup. Owned values must be consumed exactly once. If you forget, the program does not compile. That is the point, but here is what it looks like:</p>
+<pre class="giallo z-code"><code data-lang="plain"><span class="giallo-l"><span>fn process(path: &amp;String) with(File, Alloc) -&gt; Result&lt;Report, Error&gt; {</span></span>
+<span class="giallo-l"><span>    let config: Handle = match open(&amp;&quot;config.toml&quot;) {</span></span>
+<span class="giallo-l"><span>        Result::Ok { value } =&gt; value,</span></span>
+<span class="giallo-l"><span>        Result::Err { error } =&gt; { return Result::Err { error: error }; },</span></span>
+<span class="giallo-l"><span>    };</span></span>
+<span class="giallo-l"><span>    defer destroy(config);</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span>    let input: Handle = match open(path) {</span></span>
+<span class="giallo-l"><span>        Result::Ok { value } =&gt; value,</span></span>
+<span class="giallo-l"><span>        Result::Err { error } =&gt; { return Result::Err { error: error }; },</span></span>
+<span class="giallo-l"><span>    };</span></span>
+<span class="giallo-l"><span>    defer destroy(input);</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span>    let mut output: Handle = match create(&amp;&quot;report.txt&quot;) {</span></span>
+<span class="giallo-l"><span>        Result::Ok { value } =&gt; value,</span></span>
+<span class="giallo-l"><span>        Result::Err { error } =&gt; { return Result::Err { error: error }; },</span></span>
+<span class="giallo-l"><span>    };</span></span>
+<span class="giallo-l"><span>    defer destroy(output);</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span>    let settings: Settings = parse_config(&amp;config);</span></span>
+<span class="giallo-l"><span>    defer destroy(settings);</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span>    let data: Data = read_all(&amp;input);</span></span>
+<span class="giallo-l"><span>    defer destroy(data);</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span>    let report: Report = analyze(&amp;settings, &amp;data);</span></span>
+<span class="giallo-l"><span>    match write(&amp;mut output, &amp;report) {</span></span>
+<span class="giallo-l"><span>        Result::Ok { value } =&gt; {},</span></span>
+<span class="giallo-l"><span>        Result::Err { error } =&gt; { return Result::Err { error: error }; },</span></span>
+<span class="giallo-l"><span>    }</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span>    return Result::Ok { value: report };</span></span>
+<span class="giallo-l"><span>}</span></span></code></pre>
+<p>Five <code>defer destroy</code> lines, plus a match block for every call that can fail, since Concrete has no <code>?</code> operator. The function’s logic is the same, but most of the lines are cleanup and error-handling ceremony. Real Concrete code looks like this when you work with multiple resources. The ratio gets worse as functions get more complex.</p>
+<p>It is tempting to say “well, at least you can see every cleanup site.” That is true. It is the reason the alloc report works, the reason auditors can trace resource lifetimes without reading the implementation of every type, the reason the oracle experiment could identify unnecessary allocations mechanically. But when you are writing the code, you feel the weight.</p>
+<p>In Rust, you trust that Drop runs at scope exit and you move on. In Concrete, you think about destruction order, you type <code>defer destroy</code> for every owning binding, and you occasionally stare at a function wondering if there is a way to factor out the ceremony. There usually is not.</p>
+<p>The worst case is error paths. If a function opens resource A, then tries to open resource B and fails, the explicit <code>return Result::Err { ... }</code> in the error arm runs the deferred cleanup for A. That part works. But if you need conditional cleanup, different paths owning different subsets of resources, the linearity checker forces you to handle every case explicitly. Rust’s Drop handles this invisibly. Concrete makes you write it out.</p>
+<p>I think the tradeoff is correct for the domains Concrete targets. But I no longer describe it as “more annoying to write” as if it were a minor inconvenience. It is a substantial ergonomic cost that you pay on every function that manages resources.</p>
+<h2 id="no-hidden-capture-closures-hurts-composition"><a class="zola-anchor" href="#no-hidden-capture-closures-hurts-composition" aria-label="Anchor link for: no-hidden-capture-closures-hurts-composition">#</a>No hidden-capture closures hurts composition</h2>
+<p>In Rust, filtering a list is one line:</p>
+<pre class="giallo z-code"><code data-lang="rust"><span class="giallo-l"><span class="z-storage z-type">let</span><span class="z-variable z-other"> active</span><span class="z-keyword">:</span><span class="z-entity z-name"> Vec</span><span class="z-variable z-other">&lt;_&gt;</span><span class="z-keyword"> =</span><span class="z-variable z-other"> users</span><span class="z-keyword">.</span><span class="z-entity z-name">iter</span><span>()</span><span class="z-keyword">.</span><span class="z-entity z-name">filter</span><span>(</span><span class="z-keyword">|</span><span class="z-variable z-other">u</span><span class="z-keyword">|</span><span class="z-variable z-other"> u</span><span class="z-keyword">.</span><span class="z-entity z-name">is_active</span><span>())</span><span class="z-keyword">.</span><span class="z-entity z-name">collect</span><span>();</span></span></code></pre>
+<p>In Concrete, there are no closures in the Rust or JavaScript sense. No lambdas with invisible captures. You write a named function and pass it:</p>
+<pre class="giallo z-code"><code data-lang="plain"><span class="giallo-l"><span>fn is_active(user: &amp;User) -&gt; bool {</span></span>
+<span class="giallo-l"><span>    return user.active;</span></span>
+<span class="giallo-l"><span>}</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span>// inside a function declared with(Alloc)</span></span>
+<span class="giallo-l"><span>let active: Vec&lt;User&gt; = filter::&lt;User&gt;(&amp;users, is_active);</span></span></code></pre>
+<p><code>filter</code> here is a small helper you write yourself. The standard <code>Vec</code> has <code>map</code>, <code>fold</code>, and <code>for_each</code>, but no <code>filter</code>.</p>
+<p>This is fine for <code>is_active</code>. It is a meaningful predicate that deserves a name. But what about filtering by a threshold that changes?</p>
+<p>In Rust:</p>
+<pre class="giallo z-code"><code data-lang="rust"><span class="giallo-l"><span class="z-storage z-type">let</span><span class="z-variable z-other"> expensive</span><span class="z-keyword">:</span><span class="z-entity z-name"> Vec</span><span class="z-variable z-other">&lt;_&gt;</span><span class="z-keyword"> =</span><span class="z-variable z-other"> items</span><span class="z-keyword">.</span><span class="z-entity z-name">iter</span><span>()</span><span class="z-keyword">.</span><span class="z-entity z-name">filter</span><span>(</span><span class="z-keyword">|</span><span class="z-variable z-other">i</span><span class="z-keyword">|</span><span class="z-variable z-other"> i</span><span class="z-keyword">.</span><span>price</span><span class="z-keyword"> &gt;</span><span class="z-variable z-other"> threshold)</span><span class="z-keyword">.</span><span class="z-entity z-name">collect</span><span>();</span></span></code></pre>
+<p>The closure captures <code>threshold</code> from the enclosing scope. One line, obvious what it does.</p>
+<p>In Concrete, you cannot capture implicitly. The function you pass to <code>filter</code> can only use its arguments. If it needs the threshold, you have to say so: pass it as another argument, write a specialized helper, or pass an explicit function pointer with an explicit context value. Recent callable-value work makes that last option much more usable than it was when this article was first written. It still does not feel like a Rust closure, and that is the point. The context is visible. The callback’s capabilities are visible. The compiler can see the shape of the thing you are doing.</p>
+<p>The rationale is real. Closures are hidden captures. A closure that captures a mutable reference is implicit aliasing. A closure that captures an owned value is an implicit move. A closure that captures by clone is an implicit allocation. In Concrete, all data flow is visible: function arguments go in, return values come out. Nothing is smuggled through a captured environment.</p>
+<p>But expressiveness has a floor. Below that floor, code stops being clear and starts being bureaucratic. Simple data transformations, map/filter/reduce chains, callback patterns, event handlers, all of these are natural with closures and heavier when callback state has to be explicit. Concrete is still below the ergonomic floor for this class of problems.</p>
+<p>The answer Concrete has settled on is not to sneak closures back in. It is bound callbacks: an explicit function pointer plus explicit context, with capabilities carried on the callback type and scoped borrows prevented from escaping. That is less pleasant while you are writing the code, but much easier to audit later. It preserves the thing Concrete cares about most: no hidden data flow.</p>
+<h2 id="the-missing-ecosystem"><a class="zola-anchor" href="#the-missing-ecosystem" aria-label="Anchor link for: the-missing-ecosystem">#</a>The missing ecosystem</h2>
+<p>If you try Concrete today, you will hit walls that have nothing to do with the language’s design.</p>
+<p>There is no package manager. A project can list local path dependencies in <code>Concrete.toml</code> and <code>concrete build</code> picks them up, but there is no registry, no version resolution, and no lockfile. The formatter exists now, but it is still young compared with <code>rustfmt</code> or <code>zig fmt</code>. There is no LSP, so your editor gives you little: no mature autocomplete, no inline semantic errors, no go-to-definition. The standard library has more than 30 modules, which sounds like a lot until you need something it does not cover and realize you are writing it from scratch or calling C through FFI.</p>
+<p>Rust has crates.io, cargo, rustfmt, rust-analyzer, and a library for nearly anything. Zig has a package manager and a growing ecosystem. Concrete has a compiler, a test runner, a formatter, and early audit/proof tooling.</p>
+<p>This is a maturity problem, not a design one. The compiler works. The language is real. But the surrounding infrastructure that makes a language livable for daily work is early. If you pick Concrete for a project today, you are signing up to build some of that infrastructure yourself, or to wait.</p>
+<p>I am not going to pretend this does not matter. Tooling is not secondary to language design. An immature formatter still leaves style and editor integration feeling rough. A language without an LSP means slower feedback loops. A language without a package manager means dependency management is manual labor. These are not luxuries. They are the difference between a language you can advocate for and one you use alone.</p>
+<p>The plan is to build the rest of it. The roadmap puts packages before the editor and LSP work, and both after the public release bar. But plans are not tools, and I would rather be honest about what exists today than let someone discover the gaps after committing.</p>
+<h2 id="the-cost-and-the-payoff-come-from-the-same-source"><a class="zola-anchor" href="#the-cost-and-the-payoff-come-from-the-same-source" aria-label="Anchor link for: the-cost-and-the-payoff-come-from-the-same-source">#</a>The cost and the payoff come from the same source</h2>
+<p>Every pain point in this article traces back to the same design decisions that make Concrete’s strengths possible.</p>
+<p>Linear cleanup is verbose because every resource lifetime is explicit. That explicitness is why the alloc report works, why the compiler can tell you exactly where allocation happens and through which call chain.</p>
+<p>No hidden-capture closures is painful because it eliminates a natural composition pattern. That elimination is why all data flow is visible, why callback capabilities are trackable through the call graph, why the proof surface is not contaminated by invisible captures.</p>
+<p>The missing ecosystem is the cost of building a new language instead of extending an existing one. That independence is why the grammar is LL(1), why capabilities are built in from the start, why the compiler can be an oracle instead of a gatekeeper.</p>
+<p>These are not separate tradeoffs; they are the same one viewed from different angles. You cannot have the reports without the verbosity. You cannot have the trackable call graph without making callback state explicit. You cannot have a language designed for machine reasoning without starting from scratch.</p>
+<p>For firmware, security boundaries, cryptographic policy, safety-critical components, I still think the tradeoff is right. The previous articles in this series explain why. This one explains what it costs. Both are true at the same time.</p>
+<p><em>Updated October 2026 to match the current compiler: the <code>process</code> example now propagates errors with explicit matches (postfix <code>?</code> was removed) and counts five <code>defer destroy</code> lines, the <code>filter</code> snippet uses current syntax, and the tooling section reflects path dependencies and the roadmap order for packages and the LSP.</em></p>
+
+
+        <div class="end-matter">
+          <nav class="previous-next-episodes" aria-label="Series navigation"><a href="https:&#x2F;&#x2F;federicocarrone.com&#x2F;series&#x2F;concrete&#x2F;when-the-compiler-is-the-oracle&#x2F;" class="button text-align-start" rel="prev">
+                <span class="episode-nav-label">Previous episode</span>
+                <span class="episode-nav-title">When the Compiler Is the Oracle</span>
+              </a><a href="https:&#x2F;&#x2F;federicocarrone.com&#x2F;series&#x2F;concrete&#x2F;a-fact-producing-compiler&#x2F;" class="button text-align-end" rel="next">
+                <span class="episode-nav-label">Next episode</span>
+                <span class="episode-nav-title">A Fact-Producing Compiler</span>
+              </a></nav>
+
+          <p class="series-backlink">From the series <a href="/series/concrete/">Concrete</a>.</p>
+
+          <section class="cite" aria-label="How to cite">
+    <p class="cite-label eyebrow">Cite this</p><p class="cite-plain">Carrone, Federico. “What Concrete Makes Worse.” From the series <em>Concrete</em>. federicocarrone.com (March 2026). https:&#x2F;&#x2F;federicocarrone.com&#x2F;series&#x2F;concrete&#x2F;what-concrete-makes-worse.</p>
+<pre class="cite-bibtex"><code>@misc{carrone2026concretemakes,
+  title        = {What Concrete Makes Worse},
+  author       = {Carrone, Federico},
+  series       = {Concrete},
+  howpublished = {federicocarrone.com},
+  year         = {2026},
+  month        = mar,
+  url          = {https:&#x2F;&#x2F;federicocarrone.com&#x2F;series&#x2F;concrete&#x2F;what-concrete-makes-worse}
+}</code></pre>
+  </section>
+
+
+          
+<p class="ai-colophon">Written with an LLM in the loop, like everything here. The ideas and the mistakes are mine. <a href="/about/#how-i-write">More on how I write</a>.</p>
+
+
+          
+          <ul class="tag-list" aria-label="Keywords">
+            <li><a href="/keywords/concrete/">Concrete</a></li>
+            <li><a href="/keywords/programming-languages/">Programming Languages</a></li>
+            <li><a href="/keywords/linear-types/">linear-types</a></li>
+            <li><a href="/keywords/tradeoffs/">tradeoffs</a></li>
+            <li><a href="/keywords/language-design/">language-design</a></li>
+          </ul>
+          
+
+          
+  <nav class="ideas-in" aria-label="Ideas in this piece">
+    <span class="ideas-in-label">Ideas in this piece</span>
+    <a class="ideas-in-chip ideas-in-chip--systems" href="/explore/#idea=capabilities">Capabilities</a>
+    <a class="ideas-in-chip ideas-in-chip--systems" href="/explore/#idea=compilers">Compilers</a>
+  </nav>
+
+
+
+          
+          
+          <nav class="share-bar" aria-label="Share this article">
+            <span class="share-label">Share</span>
+            <a href="https://x.com/intent/tweet?url=https%3A%2F%2Ffedericocarrone%2Ecom%2Fseries%2Fconcrete%2Fwhat%2Dconcrete%2Dmakes%2Dworse%2F&text=What%20Concrete%20Makes%20Worse" target="_blank" rel="noopener noreferrer" title="Share on X">X</a>
+            <a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Ffedericocarrone%2Ecom%2Fseries%2Fconcrete%2Fwhat%2Dconcrete%2Dmakes%2Dworse%2F" target="_blank" rel="noopener noreferrer" title="Share on LinkedIn">LinkedIn</a>
+            <a href="mailto:?subject=What%20Concrete%20Makes%20Worse&body=https%3A%2F%2Ffedericocarrone%2Ecom%2Fseries%2Fconcrete%2Fwhat%2Dconcrete%2Dmakes%2Dworse%2F" title="Share via email">Email</a>
+            <button class="share-copy" data-url="https:&#x2F;&#x2F;federicocarrone.com&#x2F;series&#x2F;concrete&#x2F;what-concrete-makes-worse&#x2F;" title="Copy link">Copy link</button>
+          </nav>
+
+          <aside class="newsletter">
+  <p class="newsletter-cta">Enjoyed this? Subscribe to get new essays by email.</p>
+  <form action="https://buttondown.com/api/emails/embed-subscribe/federicocarrone" method="post" class="newsletter-form">
+    <input type="hidden" name="tag" value="federicocarrone.com" />
+    <input type="email" name="email" placeholder="your@email.com" required aria-label="Email address" autocomplete="email" />
+    <button type="submit">Subscribe</button>
+  </form>
+</aside>
+
+        </div>
+      </div>
+    </div>
+
+    
+  <nav class="read-next" aria-label="Read next">
+    <div class="section-head"><h2>Read next</h2></div>
+    <ul class="card-grid">
+      <li>
+        <a class="card" href="https://federicocarrone.com/series/concrete/the-ai-training-data-trap-for-programming-languages-has-an-exit/">
+          <img src="&#x2F;images&#x2F;photos&#x2F;jacquard-loom-punchcards.webp" class="card-image"
+  srcset="https://federicocarrone.com/processed_images/jacquard-loom-punchcards.6fe408f4e3536d43.webp 480w, https://federicocarrone.com/processed_images/jacquard-loom-punchcards.802065ac30232dac.webp 800w, https://federicocarrone.com/processed_images/jacquard-loom-punchcards.11013bdf86ad4779.webp 1200w"
+  sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 30vw"
+  width="2400" height="1598"
+  alt="A wooden Jacquard loom with hundreds of taut threads fanning down on the left and a long chain of punched wooden cards hanging on the right" style="object-position:center" loading="lazy" decoding="async" />
+          <span class="card-title">Designing a Programming Language for the AI Era</span>
+          <span class="card-dek">Edgar Luque is right that AI creates a new barrier for programming languages. He is wrong that the barrier is universal. Languages designed for machine generation and machine verification invert the problem entirely.</span>
+        </a>
+      </li>
+      <li>
+        <a class="card" href="https://federicocarrone.com/articles/type-systems/">
+          <img src="&#x2F;images&#x2F;photos&#x2F;eniac-front-panels.webp" class="card-image"
+  srcset="https://federicocarrone.com/processed_images/eniac-front-panels.663da342e2465336.webp 480w, https://federicocarrone.com/processed_images/eniac-front-panels.fe817a9bf458f261.webp 800w, https://federicocarrone.com/processed_images/eniac-front-panels.54f87e8efa4b8932.webp 1200w"
+  sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 30vw"
+  width="2400" height="1924"
+  alt="A long row of ENIAC panels covered in dials, switches and patch cables" style="object-position:center" loading="lazy" decoding="async" />
+          <span class="card-title">Fede’s Guide to Type Systems: From Generics to Dependent Types</span>
+          <span class="card-dek">A practical guide to type systems, from everyday generics to dependent types that prove correctness, with examples in Rust, Scala, and Idris</span>
+        </a>
+      </li>
+      <li>
+        <a class="card" href="https://federicocarrone.com/articles/the-month-history-sped-up/">
+          <img src="&#x2F;images&#x2F;photos&#x2F;container-port-aerial.webp" class="card-image"
+  srcset="https://federicocarrone.com/processed_images/container-port-aerial.da4b64b9271dc5ed.webp 480w, https://federicocarrone.com/processed_images/container-port-aerial.b6401bd6ae16af2f.webp 800w, https://federicocarrone.com/processed_images/container-port-aerial.ccabf34d27601c01.webp 1200w"
+  sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 30vw"
+  width="2000" height="1125"
+  alt="Aerial photograph of a long container terminal along a wide river, with large ships docked under yellow and red cranes, stacked containers, rail yards and wind turbines in the flat land behind" style="object-position:center" loading="lazy" decoding="async" />
+          <span class="card-title">November 2026: The Month History Sped Up</span>
+          <span class="card-dek">Machine-made proofs of century-old problems, frontier models on a laptop, a nationwide ground stop and the biggest IPO in history, all in a few days. On civilizational anisochrony: what happens when our technologies evolve far faster than the institutions that have to absorb them.</span>
+        </a>
+      </li>
+      
+    </ul>
+  </nav>
+  
+
+  </article>
+
+</main>
+
+<footer class="full-width content-grid">
+  <div class="footer">
+    <div class="footer-brand">
+      <a class="site-brand" href="/">Federico Carrone</a>
+      <p>Buenos Aires. Writing on what compounds over time.</p>
+    </div>
+    <div>
+      <h2>Contact me</h2>
+
+      <ul>
+        <li><a href="mailto:mail@fcarrone.com" title="Email">mail@fcarrone.com</a></li>
+        <li><a href="https://x.com/federicocarrone" title="Say hi on X" rel="me">X</a></li>
+        <li><a href="https://github.com/unbalancedparentheses" title="Say hi on GitHub">GitHub</a></li>
+        <li><a href="https://www.linkedin.com/in/federicocarrone/" title="Connect on LinkedIn" rel="me">LinkedIn</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>Companies</h2>
+
+      <ul>
+        <li><a href="https://ergodicgroup.com">ergodicgroup.com</a></li>
+        <li><a href="https://lambdaclass.com/">lambdaclass.com</a></li>
+      </ul>
+    </div>
+
+    <div>
+      <h2>Browse</h2>
+
+      <ul>
+        <li><a href="/keywords/">Topics</a></li>
+        <li><a href="https://federicocarrone.com/rss.xml">RSS</a></li>
+        <li><a href="https://federicocarrone.com/atom.xml">Atom</a></li>
+      </ul>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,473 @@
+<!doctype html>
+<html lang="en">
+<head><meta http-equiv="content-type" content="text/html; charset=utf-8" />
+
+  <meta
+  http-equiv="content-security-policy"
+  content="default-src 'self'; img-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self' https://cloud.umami.is; child-src 'self' https://www.youtube-nocookie.com; connect-src 'self' https://api-gateway.umami.dev; form-action 'self' https://buttondown.com"
+  >
+
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="color-scheme" content="dark light" />
+  <meta name="theme-color" content="#0a0a0b" />
+
+  <title>The missing institution of the Internet | Federico Carrone</title>
+
+  <link rel="preload" href="/fonts/gloock-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/fonts/pagella-regular-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="https://federicocarrone.com/style/min/main.css?h=0b1fb4744e9375336f1a" />
+  
+  <link rel="stylesheet" href="https://federicocarrone.com/giallo.css" />
+
+  <link rel="icon" type="image/svg+xml" href="https://federicocarrone.com/favicon.svg" />
+  <link rel="icon" type="image/png" sizes="48x48" href="https://federicocarrone.com/favicon-48.png" />
+  <link rel="icon" type="image/x-icon" href="https://federicocarrone.com/favicon.ico" />
+  <link rel="apple-touch-icon" sizes="180x180" href="https://federicocarrone.com/apple-touch-icon.png" />
+  <link rel="alternate" type="application/rss+xml" title="RSS Feed" href="https://federicocarrone.com/rss.xml" />
+  <link rel="alternate" type="application/atom+xml" title="Atom Feed" href="https://federicocarrone.com/atom.xml" />
+  <link rel="alternate" type="text/plain" title="LLM Context" href="https://federicocarrone.com/llms.txt" />
+  <link rel="alternate" type="text/plain" title="LLM Full Context" href="https://federicocarrone.com/llms-full.txt" />
+  <link rel="alternate" type="text/markdown" title="Markdown" href="https://federicocarrone.com/series/ethereum/the-missing-institution-of-the-internet/index.md" />
+
+  <link rel="preconnect" href="https://cloud.umami.is" crossorigin />
+  <link rel="dns-prefetch" href="https://cloud.umami.is" />
+  <link rel="preconnect" href="https://api-gateway.umami.dev" crossorigin />
+  <link rel="dns-prefetch" href="https://api-gateway.umami.dev" />
+
+  <meta name="author" content="Federico Carrone" />
+  <meta name="robots" content="index, follow" />
+  <meta name="description" content="The internet made information cheap to move but left ownership to platforms and jurisdictions. Ethereum is one attempt to build that missing layer." />
+  <meta property="og:title" content="The missing institution of the Internet, from the series Ethereum" />
+  <meta property="og:description" content="The internet made information cheap to move but left ownership to platforms and jurisdictions. Ethereum is one attempt to build that missing layer." />
+  <meta property="og:site_name" content="Federico Carrone" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="article:published_time" content="2025-12-02T00:00:00Z" />
+  <meta property="article:author" content="https://federicocarrone.com/about/" />
+  <meta property="article:tag" content="ethereum" />
+  <meta property="article:tag" content="economy" />
+  <meta property="article:tag" content="crypto" /><meta property="og:type" content="article" />
+  <meta property="og:url" content="https://federicocarrone.com/series/ethereum/the-missing-institution-of-the-internet/" />
+  <meta property="og:image" content="https://federicocarrone.com/processed_images/land-office-line-1893.356f2d42bb084eb5.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="A dense crowd of men in hats standing in the street outside a wooden clapboard land office, a sign for contesting lawyers on a building behind them, a handwritten caption across the bottom of the print" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="The missing institution of the Internet" />
+  <meta name="twitter:description" content="The internet made information cheap to move but left ownership to platforms and jurisdictions. Ethereum is one attempt to build that missing layer." />
+  <meta name="twitter:image" content="https://federicocarrone.com/processed_images/land-office-line-1893.356f2d42bb084eb5.jpg" />
+  <meta name="twitter:site" content="@federicocarrone" />
+  <meta name="twitter:creator" content="@federicocarrone" />
+  <link rel="alternate" hreflang="es" href="https://federicocarrone.com/es/series/ethereum/the-missing-institution-of-the-internet/" />
+  <link rel="alternate" hreflang="en" href="https://federicocarrone.com/series/ethereum/the-missing-institution-of-the-internet/" />
+  <link rel="alternate" hreflang="x-default" href="https://federicocarrone.com/series/ethereum/the-missing-institution-of-the-internet/" />
+  <link rel="canonical" href="https://federicocarrone.com/series/ethereum/the-missing-institution-of-the-internet/" />
+
+  <script defer src="https://cloud.umami.is/script.js" data-website-id="062ee306-b2e8-479b-80fd-1afeefa0bb29"></script>
+  <script defer src="https://federicocarrone.com/js/code-copy.js?h=92f422011ed543a4a331"></script>
+  <script defer src="https://federicocarrone.com/js/reading-progress.js?h=8ec4e2a70c0de7366ab0"></script>
+  <script defer src="https://federicocarrone.com/js/ui.js?h=b32485c832f619c91c18"></script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "@id": "https://federicocarrone.com/#website",
+    "url": "https://federicocarrone.com/",
+    "name": "Federico Carrone",
+    "alternateName": "federicocarrone.com",
+    "publisher": {
+      "@type": "Person",
+      "@id": "https://federicocarrone.com/about/#person",
+      "name": "Federico Carrone",
+      "url": "https://federicocarrone.com/about/"
+    },
+    "inLanguage": "en",
+    "potentialAction": {
+      "@type": "SearchAction",
+      "target": {
+        "@type": "EntryPoint",
+        "urlTemplate": "https://federicocarrone.com/search/?q={search_term_string}"
+      },
+      "query-input": "required name=search_term_string"
+    }
+  }
+  </script>
+
+  
+  
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": "The missing institution of the Internet",
+    "author": [{
+      "@type": "Person",
+      "@id": "https://federicocarrone.com/about/#person",
+      "name": "Federico Carrone",
+      "url": "https://federicocarrone.com/about/",
+      "sameAs": [
+        "https://x.com/federicocarrone",
+        "https://github.com/unbalancedparentheses",
+        "https://www.linkedin.com/in/federicocarrone/",
+        "https://ergodicgroup.com/team/"
+      ]
+    }, {
+      "@type": "Person",
+      "name": "Roberto Catalan"
+    }],
+    "publisher": {
+      "@type": "Person",
+      "@id": "https://federicocarrone.com/about/#person",
+      "name": "Federico Carrone",
+      "url": "https://federicocarrone.com"
+    },
+    "url": "https://federicocarrone.com/series/ethereum/the-missing-institution-of-the-internet/",
+    "isPartOf": [
+      {
+        "@id": "https://federicocarrone.com/#website"
+      },
+      {
+        "@type": "CreativeWorkSeries",
+        "name": "Ethereum",
+        "url": "https://federicocarrone.com/series/ethereum/"
+      }
+    ],
+    "inLanguage": "en",
+    "datePublished": "2025-12-02",
+    "image": "https://federicocarrone.com/processed_images/land-office-line-1893.356f2d42bb084eb5.jpg",
+    "description": "The internet made information cheap to move, but it left ownership in the hands of platforms and jurisdictions. Ethereum is one attempt to fix that missing layer.",
+    "keywords": "ethereum, economy, crypto",
+    "wordCount": 1413,
+    "timeRequired": "PT8M",
+    "mainEntityOfPage": {
+      "@type": "WebPage",
+      "@id": "https://federicocarrone.com/series/ethereum/the-missing-institution-of-the-internet/"
+    }
+  }
+  </script>
+  
+</head>
+<body class="content-grid has-hero">
+
+<a class="skip-link" href="#main">Skip to content</a>
+<div id="reading-progress" class="full-width" aria-hidden="true"></div><header class="site-header full-width">
+  <a class="site-brand" href="/">Federico Carrone</a>
+  <nav id="menu" aria-label="Main navigation">
+    <button id="menu-toggle" class="menu-toggle" aria-label="Toggle menu" aria-expanded="false">&#9776;</button>
+    <ul>
+      <li><a href="/about/">About</a></li>
+      <li><a href="/articles/">Articles</a></li>
+      <li><a href="/series/" aria-current="page">Series</a></li>
+      <li><a href="/talks/">Talks</a></li>
+      <li><a href="/library/">Library</a></li>
+      <li><a href="/explore/">Explore</a></li>
+      <li><a href="/licenciatura-sistemas-complejos/">Complex Systems</a></li>
+      <li><a href="/search/">Search</a></li>
+      <li class="lang-switch" aria-label="Language">
+        <span class="lang-current" aria-current="true" title="English">EN</span><a href="https://federicocarrone.com/es/series/ethereum/the-missing-institution-of-the-internet/" hreflang="es" lang="es" title="Leer en español">ES</a>
+      </li>
+    </ul>
+  </nav>
+</header>
+
+<main id="main" class="full-width content-grid" vocab="https://schema.org">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Home",
+        "item": "https://federicocarrone.com/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Series",
+        "item": "https://federicocarrone.com/series/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "Ethereum",
+        "item": "https://federicocarrone.com/series/ethereum/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 4,
+        "name": "The missing institution of the Internet"
+      }
+    ]
+  }
+  </script>
+
+  <article class="series-episode" typeof="Article">
+    <span property="isPartOf" typeof="CreativeWorkSeries" hidden><span property="name">Ethereum</span><link property="url" href="https://federicocarrone.com/series/ethereum/" /></span>
+    <header class="page-hero full-width" style="--header-image-position:center 35%;">
+    <img src="&#x2F;images&#x2F;photos&#x2F;land-office-line-1893.webp"
+  srcset="https://federicocarrone.com/processed_images/land-office-line-1893.8d43edabf2332f22.webp 640w, https://federicocarrone.com/processed_images/land-office-line-1893.c497ee283b555ab3.webp 1024w, https://federicocarrone.com/processed_images/land-office-line-1893.efa97a4af787fa3a.webp 1600w, https://federicocarrone.com/processed_images/land-office-line-1893.c1061fa067c03030.webp 2400w"
+  sizes="100vw"
+  width="2400" height="1478"
+  alt="A dense crowd of men in hats standing in the street outside a wooden clapboard land office, a sign for contesting lawyers on a building behind them, a handwritten caption across the bottom of the print" fetchpriority="high" />
+    <div class="page-hero-body">
+      <a class="eyebrow" href="/series/ethereum/">Series · Ethereum — Institutions and ownership on the internet</a>
+      <h1 property="name">The missing institution of the Internet</h1>
+      <p class="page-hero-dek">The internet made information cheap to move, but it left ownership in the hands of platforms and jurisdictions. Ethereum is one attempt to fix that missing layer.</p>
+      <div class="page-hero-meta">
+        <time datetime="2025-12-02" property="datePublished">December 2, 2025</time>
+        <span property="timeRequired" content="PT8M">8 min read</span>
+        <span property="keywords" content="ethereum, economy, crypto"><a href="/keywords/ethereum/">Ethereum</a> · <a href="/keywords/economy/">economy</a> · <a href="/keywords/crypto/">crypto</a></span>
+      </div>
+    </div>
+  </header>
+  <p class="hero-caption full-width">
+    <span class="eyebrow">On the image</span>
+    <span class="hero-caption-note">Days after the Cherokee Strip land run, thousands had staked a plot, but a claim only became property once a public office recorded it. The internet built the land rush for information without building the land office, and this essay argues Ethereum is an attempt at that missing registry.</span>
+    <span>Settlers lined up at the U.S. Land Office in Perry, Oklahoma Territory, waiting to file their claims, 23 September 1893. National Archives and Records Administration (public domain), via Wikimedia Commons.</span>
+  </p>
+
+
+    <div class="reading paper">
+      <aside class="reading-rail">
+        
+  
+  <nav class="toc" aria-label="Table of contents">
+    <h2>Table of contents</h2>
+    <ul>
+      <li>
+        <a href="https://federicocarrone.com/series/ethereum/the-missing-institution-of-the-internet/#technology-culture-and-institutional-design">Technology, Culture and Institutional Design</a>
+      </li>
+      <li>
+        <a href="https://federicocarrone.com/series/ethereum/the-missing-institution-of-the-internet/#property-rights-and-markets-as-social-technologies">Property Rights and Markets as Social Technologies</a>
+      </li>
+      <li>
+        <a href="https://federicocarrone.com/series/ethereum/the-missing-institution-of-the-internet/#the-missing-architecture-of-digital-ownership">The Missing Architecture of Digital Ownership</a>
+      </li>
+      <li>
+        <a href="https://federicocarrone.com/series/ethereum/the-missing-institution-of-the-internet/#ethereum-as-an-institutional-experiment">Ethereum as an Institutional Experiment</a>
+      </li>
+      <li>
+        <a href="https://federicocarrone.com/series/ethereum/the-missing-institution-of-the-internet/#the-emergence-of-a-digital-financial-system">The Emergence of a Digital Financial System</a>
+      </li>
+      <li>
+        <a href="https://federicocarrone.com/series/ethereum/the-missing-institution-of-the-internet/#implications">Implications</a>
+      </li>
+      <li>
+        <a href="https://federicocarrone.com/series/ethereum/the-missing-institution-of-the-internet/#artificial-intelligence-and-coordination">Artificial Intelligence and Coordination</a>
+      </li>
+      <li>
+        <a href="https://federicocarrone.com/series/ethereum/the-missing-institution-of-the-internet/#conclusion">Conclusion</a>
+      </li>
+      <li>
+        <a href="https://federicocarrone.com/series/ethereum/the-missing-institution-of-the-internet/#further-reading">Further reading</a>
+      </li>
+    </ul>
+  </nav>
+  
+
+      </aside>
+
+      <div class="prose">
+        
+
+        <p><strong>By Federico Carrone and Roberto Catalan</strong></p>
+<p>The internet made copying and sending information almost free. It did not answer the harder question: who owns something online, who can transfer it, and who enforces the answer when two people disagree?</p>
+<p>For a long time the practical answer was simple: the platform decides. Facebook decides what happens to your page. Apple decides what ships in its store. Stripe, Visa, a bank, or a court decides whether a payment or claim settles. That worked well enough to build the web we have, but it left the economic layer of the internet sitting on private terms of service and local legal systems.</p>
+<p>Ethereum is interesting because it tries to put some of that missing institutional layer directly into software: records, rules, transfers, collateral, and enforcement backed by economic incentives and cryptographic verification.</p>
+<h2 id="technology-culture-and-institutional-design"><a class="zola-anchor" href="#technology-culture-and-institutional-design" aria-label="Anchor link for: technology-culture-and-institutional-design">#</a>Technology, Culture and Institutional Design</h2>
+<p>Some inventions help a person do more. Fire, agriculture, medicine, computing. Others help strangers do things together. Property rights, contracts, markets, companies, courts. Both matter. A new tool creates capacity; an institution decides who can use that capacity, who gets paid, and what happens when someone cheats.</p>
+<h2 id="property-rights-and-markets-as-social-technologies"><a class="zola-anchor" href="#property-rights-and-markets-as-social-technologies" aria-label="Anchor link for: property-rights-and-markets-as-social-technologies">#</a>Property Rights and Markets as Social Technologies</h2>
+<p>People invest when they believe they can keep what they build. Property rights give that assurance by saying who owns what, who can use it, and who can be excluded. Markets sit on top of those rights. Prices only work because there is some legal and social machinery underneath them.</p>
+<p>None of this is natural. It was built through law, politics, habit, and a lot of compromise. The global economy of the twentieth century ran on that machinery: neutral jurisdictions, corporate shells, bank rails, accounting rules, courts, and contracts that let people who did not know each other trade anyway.</p>
+<h2 id="the-missing-architecture-of-digital-ownership"><a class="zola-anchor" href="#the-missing-architecture-of-digital-ownership" aria-label="Anchor link for: the-missing-architecture-of-digital-ownership">#</a>The Missing Architecture of Digital Ownership</h2>
+<p>The internet lowered the cost of communication across borders, but it never created a neutral way to define and enforce claims on digital assets. Offline, ownership goes through courts and states. Online, if there is no shared settlement layer, ownership falls back to whoever runs the server or whichever jurisdiction can reach the dispute.</p>
+<p>Platforms filled the hole. They gave us identity, search, feeds, stores, payments, messaging, distribution. In exchange, they kept the switch. You can build inside their walls, accumulate users, even become valuable, but your rights are only as strong as the platform’s current policy and willingness to keep you around.</p>
+<p>Zynga is the clean example. It built a huge games business on Facebook and briefly became worth more than Electronic Arts. Then Facebook changed policies and economics, and the ground moved. Zynga owned its games, but not the environment those games depended on. That is the normal platform bargain: you can own the shop and still rent the street.</p>
+<p>Platform economies give you participation without full control.</p>
+<h2 id="ethereum-as-an-institutional-experiment"><a class="zola-anchor" href="#ethereum-as-an-institutional-experiment" aria-label="Anchor link for: ethereum-as-an-institutional-experiment">#</a>Ethereum as an Institutional Experiment</h2>
+<p>Ethereum is one answer to that missing layer. It gives people a way to create, transfer, and enforce digital assets without asking a company or a state to be the final record keeper. The rules live in code. The record is shared. The network checks itself.</p>
+<p>In ordinary software, the operator is sovereign. If a company runs the database, the company can change the database. Ethereum makes that harder by spreading execution across many machines that run the same code and agree on the result. Misbehavior is punished economically. Trust is still there, but some of it moves from a private operator to a public protocol.</p>
+<p>Some institutional work then becomes protocol work. Auditors check records; Ethereum makes the record public and replayable. Escrow agents hold assets; smart contracts can hold and release collateral according to rules. Courts enforce agreements after the fact; a contract on-chain can make some violations impossible in the first place. Law still matters. The claim is only that some of the work law and intermediaries used to do can move into shared infrastructure.</p>
+<p>Ignore the ideology for a moment and look at the structure: no single operator can quietly rewrite the ledger or block a transaction for everyone.</p>
+<h2 id="the-emergence-of-a-digital-financial-system"><a class="zola-anchor" href="#the-emergence-of-a-digital-financial-system" aria-label="Anchor link for: the-emergence-of-a-digital-financial-system">#</a>The Emergence of a Digital Financial System</h2>
+<p>Ethereum started with people building for themselves: wallets, tokens, exchanges, experiments, strange coordination games. Then the financial use case stopped being theoretical.</p>
+<p>The most consequential development has been the <a href="https://federicocarrone.com/series/ethereum/the-new-financial-backend-of-the-world/">rise of stablecoins</a>, dollar tokens backed by reserves of cash and short-term Treasuries. Their combined market value passed $300 billion in 2025, dominated by Tether’s USDT (about $176 billion) and Circle’s USDC (about $74 billion), most of it issued on Ethereum. The flows are no longer a rounding error: stablecoins settled around $27.6 trillion in 2024, edging past Visa and Mastercard combined, roughly 95 percent of it on Ethereum, though much of that volume is exchange and bot activity rather than genuine payments.</p>
+<p>Stablecoins are boring in the way important infrastructure is boring: dollars that move globally, settle continuously, and plug into software. Once those dollars exist on-chain, lending markets, collateral systems, automated exchanges, and payment flows can be built around them.</p>
+<p>The difference from traditional finance is practical. The system is global by default. Services share standards. Exit is fast. Risk is visible on-chain, even if users still misunderstand it.</p>
+<p>Compare that to <a href="https://federicocarrone.com/articles/crypto-doctrine/">countries like Argentina</a>, where interoperability between banks and fintech wallets, something as trivial as scanning a QR code, can become a regulatory fight. Incumbents use their position to avoid connecting. On Ethereum, interoperability is the default because the assets and contracts share the same base layer. From a phone, a user can receive dollars, swap them, lend them, borrow against collateral, or move them elsewhere. That is why adoption is strongest where ordinary intermediation is expensive, slow, or hard to trust.</p>
+<h2 id="implications"><a class="zola-anchor" href="#implications" aria-label="Anchor link for: implications">#</a>Implications</h2>
+<p>Remittances, trade finance, private credit, tokenized Treasuries, collateral markets: all of these are being pulled toward blockchain rails for the same reason. They are record-heavy, settlement-heavy, and full of intermediaries whose job is mostly to verify and move claims.</p>
+<p>Plenty can still go wrong. Regulatory uncertainty, operational risk and rough user experience all constrain adoption. Scaling throughput without giving up decentralization remains an open engineering problem. Software vulnerabilities and governance failures have already cost real money. In 2016 a bug in The DAO drained about $60 million of ether and split the community into Ethereum and Ethereum Classic over whether to claw it back. Cross-chain bridges have fared worse: the Ronin bridge lost about $625 million to North Korea’s Lazarus group in March 2022. More is coming.</p>
+<p>The serious claim is narrower than the hype. Some financial intermediation can probably run cheaper and more transparently on shared rails. Whether it becomes mainstream depends on regulation, incumbents, user experience, and whether the engineering keeps improving.</p>
+<h2 id="artificial-intelligence-and-coordination"><a class="zola-anchor" href="#artificial-intelligence-and-coordination" aria-label="Anchor link for: artificial-intelligence-and-coordination">#</a>Artificial Intelligence and Coordination</h2>
+<p>AI makes production cheaper. It does not decide who owns the output, who can use it, who gets paid, or who is liable when something goes wrong.</p>
+<p>That is why AI and Ethereum feel complementary rather than competitive. AI expands what people and agents can produce. Ethereum gives some of that activity a place to settle: accounts, payments, collateral, permissions, and contracts that do not depend on one platform operator. If agents are going to trade, hire, escrow, license, and pay each other, they will need rails where the rules are legible and settlement is not owned by a single company.</p>
+<h2 id="conclusion"><a class="zola-anchor" href="#conclusion" aria-label="Anchor link for: conclusion">#</a>Conclusion</h2>
+<p>The internet lowered the cost of transmitting information but left digital ownership in the hands of whoever runs the platform. Ethereum tries to move part of that ownership and enforcement layer into public infrastructure.</p>
+<p>It may become core infrastructure. It may remain a specialized tool. Regulators, incumbents, and engineering limits will decide a lot of that. But it has already shown something important: digital property does not have to mean “an entry in someone else’s database.”</p>
+<p>The internet built an economy before it built its own institutions. Ethereum is one attempt to build them after the fact.</p>
+<h2 id="further-reading"><a class="zola-anchor" href="#further-reading" aria-label="Anchor link for: further-reading">#</a>Further reading</h2>
+<ul>
+<li>DefiLlama. <a rel="noopener external" target="_blank" href="https://defillama.com/stablecoins">Stablecoin market cap and supply</a>.</li>
+<li>The Defiant (2025). <a rel="noopener external" target="_blank" href="https://thedefiant.io/news/blockchains/stablecoins-process-27-6-trillion-2024-surpassing-visa-95-settled-on-ethereum-4b7c2671">Stablecoins Process $27.6 Trillion in 2024, Surpassing Visa, With 95% Settled on Ethereum</a>.</li>
+<li>CoinDesk (2022). <a rel="noopener external" target="_blank" href="https://www.coindesk.com/tech/2022/03/29/axie-infinitys-ronin-network-suffers-625m-exploit">Axie Infinity’s Ronin Network Suffers $625M Exploit</a>.</li>
+</ul>
+
+
+        <div class="end-matter">
+          <nav class="previous-next-episodes" aria-label="Series navigation"><a href="https:&#x2F;&#x2F;federicocarrone.com&#x2F;series&#x2F;ethereum&#x2F;the-new-financial-backend-of-the-world&#x2F;" class="button text-align-end" rel="next">
+                <span class="episode-nav-label">Next episode</span>
+                <span class="episode-nav-title">The new financial backend of the world</span>
+              </a></nav>
+
+          <p class="series-backlink">From the series <a href="/series/ethereum/">Ethereum</a>.</p>
+
+          <section class="cite" aria-label="How to cite">
+    <p class="cite-label eyebrow">Cite this</p><p class="cite-plain">Federico Carrone, Roberto Catalan. “The missing institution of the Internet.” From the series <em>Ethereum</em>. federicocarrone.com (December 2025). https:&#x2F;&#x2F;federicocarrone.com&#x2F;series&#x2F;ethereum&#x2F;the-missing-institution-of-the-internet.</p>
+<pre class="cite-bibtex"><code>@misc{carrone2025missinginstitution,
+  title        = {The missing institution of the Internet},
+  author       = {Carrone, Federico and Roberto Catalan},
+  series       = {Ethereum},
+  howpublished = {federicocarrone.com},
+  year         = {2025},
+  month        = dec,
+  url          = {https:&#x2F;&#x2F;federicocarrone.com&#x2F;series&#x2F;ethereum&#x2F;the-missing-institution-of-the-internet}
+}</code></pre>
+  </section>
+
+
+          
+<p class="ai-colophon">Written with an LLM in the loop, like everything here. The ideas and the mistakes are mine. <a href="/about/#how-i-write">More on how I write</a>.</p>
+
+
+          
+          <ul class="tag-list" aria-label="Keywords">
+            <li><a href="/keywords/ethereum/">Ethereum</a></li>
+            <li><a href="/keywords/economy/">economy</a></li>
+            <li><a href="/keywords/crypto/">crypto</a></li>
+          </ul>
+          
+
+          
+  <nav class="ideas-in" aria-label="Ideas in this piece">
+    <span class="ideas-in-label">Ideas in this piece</span>
+    <a class="ideas-in-chip ideas-in-chip--markets" href="/explore/#idea=companies">Building companies</a>
+    <a class="ideas-in-chip ideas-in-chip--markets" href="/explore/#idea=money">Money</a>
+    <a class="ideas-in-chip ideas-in-chip--systems" href="/explore/#idea=ethereum">Ethereum</a>
+    <a class="ideas-in-chip ideas-in-chip--systems" href="/explore/#idea=ai">AI</a>
+    <a class="ideas-in-chip ideas-in-chip--culture" href="/explore/#idea=institutions">Institutions</a>
+  </nav>
+
+
+
+          
+          
+          <nav class="share-bar" aria-label="Share this article">
+            <span class="share-label">Share</span>
+            <a href="https://x.com/intent/tweet?url=https%3A%2F%2Ffedericocarrone%2Ecom%2Fseries%2Fethereum%2Fthe%2Dmissing%2Dinstitution%2Dof%2Dthe%2Dinternet%2F&text=The%20missing%20institution%20of%20the%20Internet" target="_blank" rel="noopener noreferrer" title="Share on X">X</a>
+            <a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Ffedericocarrone%2Ecom%2Fseries%2Fethereum%2Fthe%2Dmissing%2Dinstitution%2Dof%2Dthe%2Dinternet%2F" target="_blank" rel="noopener noreferrer" title="Share on LinkedIn">LinkedIn</a>
+            <a href="mailto:?subject=The%20missing%20institution%20of%20the%20Internet&body=https%3A%2F%2Ffedericocarrone%2Ecom%2Fseries%2Fethereum%2Fthe%2Dmissing%2Dinstitution%2Dof%2Dthe%2Dinternet%2F" title="Share via email">Email</a>
+            <button class="share-copy" data-url="https:&#x2F;&#x2F;federicocarrone.com&#x2F;series&#x2F;ethereum&#x2F;the-missing-institution-of-the-internet&#x2F;" title="Copy link">Copy link</button>
+          </nav>
+
+          <aside class="newsletter">
+  <p class="newsletter-cta">Enjoyed this? Subscribe to get new essays by email.</p>
+  <form action="https://buttondown.com/api/emails/embed-subscribe/federicocarrone" method="post" class="newsletter-form">
+    <input type="hidden" name="tag" value="federicocarrone.com" />
+    <input type="email" name="email" placeholder="your@email.com" required aria-label="Email address" autocomplete="email" />
+    <button type="submit">Subscribe</button>
+  </form>
+</aside>
+
+        </div>
+      </div>
+    </div>
+
+    
+  <nav class="read-next" aria-label="Read next">
+    <div class="section-head"><h2>Read next</h2></div>
+    <ul class="card-grid">
+      <li>
+        <a class="card" href="https://federicocarrone.com/articles/crypto-doctrine/">
+          <img src="&#x2F;images&#x2F;photos&#x2F;berlin-bank-inflation-1923.webp" class="card-image"
+  srcset="https://federicocarrone.com/processed_images/berlin-bank-inflation-1923.601f970149ca72f3.webp 480w, https://federicocarrone.com/processed_images/berlin-bank-inflation-1923.4addb26e268093b4.webp 800w, https://federicocarrone.com/processed_images/berlin-bank-inflation-1923.1480e090daeebe12.webp 1200w"
+  sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 30vw"
+  width="2400" height="1722"
+  alt="A man in a suit reaches up to a floor-to-ceiling wall of stacked banknote bundles in a bank vault lit by a single hanging lamp" style="object-position:center" loading="lazy" decoding="async" />
+          <span class="card-title">Crypto doctrine</span>
+          <span class="card-dek">Crypto found product-market fit where trust is weakest: inflationary or censored economies, and internet-native communities that need programmable coordination and markets.</span>
+        </a>
+      </li>
+      <li>
+        <a class="card" href="https://federicocarrone.com/series/ethereum/the-new-financial-backend-of-the-world/">
+          <img src="&#x2F;images&#x2F;photos&#x2F;yap-rai-stones.webp" class="card-image"
+  srcset="https://federicocarrone.com/processed_images/yap-rai-stones.4371b702907aafb1.webp 480w, https://federicocarrone.com/processed_images/yap-rai-stones.c71f395c1d4a0fe7.webp 800w, https://federicocarrone.com/processed_images/yap-rai-stones.6515a916eb8ecbed.webp 1200w"
+  sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 30vw"
+  width="2400" height="1600"
+  alt="A row of large carved stone discs with central holes standing upright along a grassy path under tall palm trees" style="object-position:center" loading="lazy" decoding="async" />
+          <span class="card-title">The new financial backend of the world</span>
+          <span class="card-dek">Ethereum is emerging as a neutral financial backend, lowering the cost of global financial services by encoding ownership and obligations in shared infrastructure.</span>
+        </a>
+      </li>
+      <li>
+        <a class="card" href="https://federicocarrone.com/articles/the-month-history-sped-up/">
+          <img src="&#x2F;images&#x2F;photos&#x2F;container-port-aerial.webp" class="card-image"
+  srcset="https://federicocarrone.com/processed_images/container-port-aerial.da4b64b9271dc5ed.webp 480w, https://federicocarrone.com/processed_images/container-port-aerial.b6401bd6ae16af2f.webp 800w, https://federicocarrone.com/processed_images/container-port-aerial.ccabf34d27601c01.webp 1200w"
+  sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 30vw"
+  width="2000" height="1125"
+  alt="Aerial photograph of a long container terminal along a wide river, with large ships docked under yellow and red cranes, stacked containers, rail yards and wind turbines in the flat land behind" style="object-position:center" loading="lazy" decoding="async" />
+          <span class="card-title">November 2026: The Month History Sped Up</span>
+          <span class="card-dek">Machine-made proofs of century-old problems, frontier models on a laptop, a nationwide ground stop and the biggest IPO in history, all in a few days. On civilizational anisochrony: what happens when our technologies evolve far faster than the institutions that have to absorb them.</span>
+        </a>
+      </li>
+      
+    </ul>
+  </nav>
+  
+
+  </article>
+
+</main>
+
+<footer class="full-width content-grid">
+  <div class="footer">
+    <div class="footer-brand">
+      <a class="site-brand" href="/">Federico Carrone</a>
+      <p>Buenos Aires. Writing on what compounds over time.</p>
+    </div>
+    <div>
+      <h2>Contact me</h2>
+
+      <ul>
+        <li><a href="mailto:mail@fcarrone.com" title="Email">mail@fcarrone.com</a></li>
+        <li><a href="https://x.com/federicocarrone" title="Say hi on X" rel="me">X</a></li>
+        <li><a href="https://github.com/unbalancedparentheses" title="Say hi on GitHub">GitHub</a></li>
+        <li><a href="https://www.linkedin.com/in/federicocarrone/" title="Connect on LinkedIn" rel="me">LinkedIn</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>Companies</h2>
+
+      <ul>
+        <li><a href="https://ergodicgroup.com">ergodicgroup.com</a></li>
+        <li><a href="https://lambdaclass.com/">lambdaclass.com</a></li>
+      </ul>
+    </div>
+
+    <div>
+      <h2>Browse</h2>
+
+      <ul>
+        <li><a href="/keywords/">Topics</a></li>
+        <li><a href="https://federicocarrone.com/rss.xml">RSS</a></li>
+        <li><a href="https://federicocarrone.com/atom.xml">Atom</a></li>
+      </ul>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

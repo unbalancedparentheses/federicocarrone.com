@@ -1,0 +1,841 @@
+<!doctype html>
+<html lang="en">
+<head><meta http-equiv="content-type" content="text/html; charset=utf-8" />
+
+  <meta
+  http-equiv="content-security-policy"
+  content="default-src 'self'; img-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self' https://cloud.umami.is; child-src 'self' https://www.youtube-nocookie.com; connect-src 'self' https://api-gateway.umami.dev; form-action 'self' https://buttondown.com"
+  >
+
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="color-scheme" content="dark light" />
+  <meta name="theme-color" content="#0a0a0b" />
+
+  <title>Markets as Reflexive Fixed Points | Federico Carrone</title>
+
+  <link rel="preload" href="/fonts/gloock-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/fonts/pagella-regular-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="https://federicocarrone.com/style/min/main.css?h=0b1fb4744e9375336f1a" />
+  
+  <link rel="stylesheet" href="https://federicocarrone.com/giallo.css" />
+
+  <link rel="icon" type="image/svg+xml" href="https://federicocarrone.com/favicon.svg" />
+  <link rel="icon" type="image/png" sizes="48x48" href="https://federicocarrone.com/favicon-48.png" />
+  <link rel="icon" type="image/x-icon" href="https://federicocarrone.com/favicon.ico" />
+  <link rel="apple-touch-icon" sizes="180x180" href="https://federicocarrone.com/apple-touch-icon.png" />
+  <link rel="alternate" type="application/rss+xml" title="RSS Feed" href="https://federicocarrone.com/rss.xml" />
+  <link rel="alternate" type="application/atom+xml" title="Atom Feed" href="https://federicocarrone.com/atom.xml" />
+  <link rel="alternate" type="text/plain" title="LLM Context" href="https://federicocarrone.com/llms.txt" />
+  <link rel="alternate" type="text/plain" title="LLM Full Context" href="https://federicocarrone.com/llms-full.txt" />
+  <link rel="alternate" type="text/markdown" title="Markdown" href="https://federicocarrone.com/series/fixed-point-ladder/markets-as-reflexive-fixed-points/index.md" />
+
+  <link rel="preconnect" href="https://cloud.umami.is" crossorigin />
+  <link rel="dns-prefetch" href="https://cloud.umami.is" />
+  <link rel="preconnect" href="https://api-gateway.umami.dev" crossorigin />
+  <link rel="dns-prefetch" href="https://api-gateway.umami.dev" />
+
+  <meta name="author" content="Federico Carrone" />
+  <meta name="robots" content="index, follow" />
+  <meta name="description" content="Beliefs about prices help set prices. That makes market reflexivity a fixed-point problem, with fat tails, non-ergodicity and hysteresis." />
+  <meta property="og:title" content="Markets as Reflexive Fixed Points, from the series When Rules Repeat: The Fixed Point Ladder" />
+  <meta property="og:description" content="Beliefs about prices help set prices. That makes market reflexivity a fixed-point problem, with fat tails, non-ergodicity and hysteresis." />
+  <meta property="og:site_name" content="Federico Carrone" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="article:published_time" content="2025-06-14T00:00:00Z" />
+  <meta property="article:author" content="https://federicocarrone.com/about/" />
+  <meta property="article:tag" content="markets" />
+  <meta property="article:tag" content="reflexivity" />
+  <meta property="article:tag" content="criticality" />
+  <meta property="article:tag" content="power laws" />
+  <meta property="article:tag" content="ergodicity" />
+  <meta property="article:tag" content="Soros" />
+  <meta property="article:tag" content="Mantegna" />
+  <meta property="article:tag" content="Stanley" />
+  <meta property="article:tag" content="Kelly" /><meta property="og:type" content="article" />
+  <meta property="og:url" content="https://federicocarrone.com/series/fixed-point-ladder/markets-as-reflexive-fixed-points/" />
+  <meta property="og:image" content="https://federicocarrone.com/processed_images/american-union-bank-run-1931.d45cef01c39a9398.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="A black-and-white photograph of a dense crowd in hats and suits packed on the pavement outside a corner bank with a large sign reading American Union Bank, a delivery truck in the foreground" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Markets as Reflexive Fixed Points" />
+  <meta name="twitter:description" content="Beliefs about prices help set prices. That makes market reflexivity a fixed-point problem, with fat tails, non-ergodicity and hysteresis." />
+  <meta name="twitter:image" content="https://federicocarrone.com/processed_images/american-union-bank-run-1931.d45cef01c39a9398.jpg" />
+  <meta name="twitter:site" content="@federicocarrone" />
+  <meta name="twitter:creator" content="@federicocarrone" />
+  <link rel="alternate" hreflang="es" href="https://federicocarrone.com/es/series/fixed-point-ladder/markets-as-reflexive-fixed-points/" />
+  <link rel="alternate" hreflang="en" href="https://federicocarrone.com/series/fixed-point-ladder/markets-as-reflexive-fixed-points/" />
+  <link rel="alternate" hreflang="x-default" href="https://federicocarrone.com/series/fixed-point-ladder/markets-as-reflexive-fixed-points/" />
+  <link rel="canonical" href="https://federicocarrone.com/series/fixed-point-ladder/markets-as-reflexive-fixed-points/" />
+
+  <script defer src="https://cloud.umami.is/script.js" data-website-id="062ee306-b2e8-479b-80fd-1afeefa0bb29"></script>
+  <script defer src="https://federicocarrone.com/js/code-copy.js?h=92f422011ed543a4a331"></script>
+  <script defer src="https://federicocarrone.com/js/reading-progress.js?h=8ec4e2a70c0de7366ab0"></script>
+  <script defer src="https://federicocarrone.com/js/ui.js?h=b32485c832f619c91c18"></script>
+  <link rel="stylesheet" href="https://federicocarrone.com/vendor/katex/katex.min.css" />
+  <script defer src="https://federicocarrone.com/vendor/katex/katex.min.js"></script>
+  <script defer src="https://federicocarrone.com/vendor/katex/auto-render.min.js"></script>
+  <script defer src="https://federicocarrone.com/js/katex-init.js?h=44c2f3024d1731718ea5"></script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "@id": "https://federicocarrone.com/#website",
+    "url": "https://federicocarrone.com/",
+    "name": "Federico Carrone",
+    "alternateName": "federicocarrone.com",
+    "publisher": {
+      "@type": "Person",
+      "@id": "https://federicocarrone.com/about/#person",
+      "name": "Federico Carrone",
+      "url": "https://federicocarrone.com/about/"
+    },
+    "inLanguage": "en",
+    "potentialAction": {
+      "@type": "SearchAction",
+      "target": {
+        "@type": "EntryPoint",
+        "urlTemplate": "https://federicocarrone.com/search/?q={search_term_string}"
+      },
+      "query-input": "required name=search_term_string"
+    }
+  }
+  </script>
+
+  
+  
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": "Markets as Reflexive Fixed Points",
+    "author": [{
+      "@type": "Person",
+      "@id": "https://federicocarrone.com/about/#person",
+      "name": "Federico Carrone",
+      "url": "https://federicocarrone.com/about/",
+      "sameAs": [
+        "https://x.com/federicocarrone",
+        "https://github.com/unbalancedparentheses",
+        "https://www.linkedin.com/in/federicocarrone/",
+        "https://ergodicgroup.com/team/"
+      ]
+    }],
+    "publisher": {
+      "@type": "Person",
+      "@id": "https://federicocarrone.com/about/#person",
+      "name": "Federico Carrone",
+      "url": "https://federicocarrone.com"
+    },
+    "url": "https://federicocarrone.com/series/fixed-point-ladder/markets-as-reflexive-fixed-points/",
+    "isPartOf": [
+      {
+        "@id": "https://federicocarrone.com/#website"
+      },
+      {
+        "@type": "CreativeWorkSeries",
+        "name": "When Rules Repeat: The Fixed Point Ladder",
+        "url": "https://federicocarrone.com/series/fixed-point-ladder/"
+      }
+    ],
+    "inLanguage": "en",
+    "datePublished": "2025-06-14",
+    "image": "https://federicocarrone.com/processed_images/american-union-bank-run-1931.d45cef01c39a9398.jpg",
+    "description": "Markets are more than noisy aggregators of information: beliefs about prices help determine prices, which makes reflexivity a fixed-point problem with fat tails, non-ergodicity, and hysteresis.",
+    "keywords": "markets, reflexivity, criticality, power laws, ergodicity, Soros, Mantegna, Stanley, Kelly",
+    "wordCount": 6748,
+    "timeRequired": "PT34M",
+    "mainEntityOfPage": {
+      "@type": "WebPage",
+      "@id": "https://federicocarrone.com/series/fixed-point-ladder/markets-as-reflexive-fixed-points/"
+    }
+  }
+  </script>
+  
+</head>
+<body class="content-grid has-hero">
+
+<a class="skip-link" href="#main">Skip to content</a>
+<div id="reading-progress" class="full-width" aria-hidden="true"></div><header class="site-header full-width">
+  <a class="site-brand" href="/">Federico Carrone</a>
+  <nav id="menu" aria-label="Main navigation">
+    <button id="menu-toggle" class="menu-toggle" aria-label="Toggle menu" aria-expanded="false">&#9776;</button>
+    <ul>
+      <li><a href="/about/">About</a></li>
+      <li><a href="/articles/">Articles</a></li>
+      <li><a href="/series/" aria-current="page">Series</a></li>
+      <li><a href="/talks/">Talks</a></li>
+      <li><a href="/library/">Library</a></li>
+      <li><a href="/explore/">Explore</a></li>
+      <li><a href="/licenciatura-sistemas-complejos/">Complex Systems</a></li>
+      <li><a href="/search/">Search</a></li>
+      <li class="lang-switch" aria-label="Language">
+        <span class="lang-current" aria-current="true" title="English">EN</span><a href="https://federicocarrone.com/es/series/fixed-point-ladder/markets-as-reflexive-fixed-points/" hreflang="es" lang="es" title="Leer en español">ES</a>
+      </li>
+    </ul>
+  </nav>
+</header>
+
+<main id="main" class="full-width content-grid" vocab="https://schema.org">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Home",
+        "item": "https://federicocarrone.com/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Series",
+        "item": "https://federicocarrone.com/series/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "When Rules Repeat: The Fixed Point Ladder",
+        "item": "https://federicocarrone.com/series/fixed-point-ladder/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 4,
+        "name": "Markets as Reflexive Fixed Points"
+      }
+    ]
+  }
+  </script>
+
+  <article class="series-episode" typeof="Article">
+    <span property="isPartOf" typeof="CreativeWorkSeries" hidden><span property="name">When Rules Repeat: The Fixed Point Ladder</span><link property="url" href="https://federicocarrone.com/series/fixed-point-ladder/" /></span>
+    <header class="page-hero full-width">
+    <img src="&#x2F;images&#x2F;photos&#x2F;american-union-bank-run-1931.webp"
+  srcset="https://federicocarrone.com/processed_images/american-union-bank-run-1931.8e8ef896e3a051d2.webp 640w, https://federicocarrone.com/processed_images/american-union-bank-run-1931.bccec9e3675c9a00.webp 1024w, https://federicocarrone.com/processed_images/american-union-bank-run-1931.d2c5972032a2201b.webp 1600w, https://federicocarrone.com/processed_images/american-union-bank-run-1931.0d13c234e53fccce.webp 2400w"
+  sizes="100vw"
+  width="2400" height="1873"
+  alt="A black-and-white photograph of a dense crowd in hats and suits packed on the pavement outside a corner bank with a large sign reading American Union Bank, a delivery truck in the foreground" fetchpriority="high" />
+    <div class="page-hero-body">
+      <a class="eyebrow" href="/series/fixed-point-ladder/">Series · When Rules Repeat: The Fixed Point Ladder — Repeated rules, from stability to chaos and self-reference</a>
+      <h1 property="name">Markets as Reflexive Fixed Points</h1>
+      <p class="page-hero-dek">Markets are more than noisy aggregators of information: beliefs about prices help determine prices, which makes reflexivity a fixed-point problem with fat tails, non-ergodicity, and hysteresis.</p>
+      <div class="page-hero-meta">
+        <time datetime="2025-06-14" property="datePublished">June 14, 2025</time>
+        <span property="timeRequired" content="PT34M">34 min read</span>
+        <span property="keywords" content="markets, reflexivity, criticality, power laws, ergodicity, Soros, Mantegna, Stanley, Kelly"><a href="/keywords/markets/">markets</a> · <a href="/keywords/reflexivity/">reflexivity</a> · <a href="/keywords/criticality/">criticality</a> · <a href="/keywords/power-laws/">power laws</a> · <a href="/keywords/ergodicity/">ergodicity</a> · <a href="/keywords/soros/">Soros</a> · <a href="/keywords/mantegna/">Mantegna</a> · <a href="/keywords/stanley/">Stanley</a> · <a href="/keywords/kelly/">Kelly</a></span>
+      </div>
+    </div>
+  </header>
+  <p class="hero-caption full-width">
+    <span class="eyebrow">On the image</span>
+    <span class="hero-caption-note">A bank run is a belief that makes itself true: if enough depositors expect the bank to fail and withdraw, it fails. The price of the bank is set by what people think the price will be, which is reflexivity as a fixed point.</span>
+    <span>A crowd outside the American Union Bank during a run, New York, 1931. Photo: National Archives, public domain, via Wikimedia Commons.</span>
+  </p>
+
+
+    <div class="reading paper">
+      <aside class="reading-rail">
+        
+  
+  <nav class="toc" aria-label="Table of contents">
+    <h2>Table of contents</h2>
+    <ul>
+      <li>
+        <a href="https://federicocarrone.com/series/fixed-point-ladder/markets-as-reflexive-fixed-points/#the-minimum-vocabulary">The Minimum Vocabulary</a>
+      </li>
+      <li>
+        <a href="https://federicocarrone.com/series/fixed-point-ladder/markets-as-reflexive-fixed-points/#the-state-space-of-a-market">The State Space Of A Market</a>
+      </li>
+      <li>
+        <a href="https://federicocarrone.com/series/fixed-point-ladder/markets-as-reflexive-fixed-points/#what-is-a-belief-variable">What Is A Belief Variable?</a>
+      </li>
+      <li>
+        <a href="https://federicocarrone.com/series/fixed-point-ladder/markets-as-reflexive-fixed-points/#reflexivity-as-a-fixed-point-problem">Reflexivity As A Fixed-Point Problem</a>
+        <ul>
+            <li>
+              <a href="https://federicocarrone.com/series/fixed-point-ladder/markets-as-reflexive-fixed-points/#simulation-reflexive-feedback">Simulation: Reflexive Feedback</a>
+            </li>
+        </ul>
+      </li>
+      <li>
+        <a href="https://federicocarrone.com/series/fixed-point-ladder/markets-as-reflexive-fixed-points/#leverage-as-nonlinear-feedback">Leverage As Nonlinear Feedback</a>
+        <ul>
+            <li>
+              <a href="https://federicocarrone.com/series/fixed-point-ladder/markets-as-reflexive-fixed-points/#simulation-leverage-cascade">Simulation: Leverage Cascade</a>
+            </li>
+        </ul>
+      </li>
+      <li>
+        <a href="https://federicocarrone.com/series/fixed-point-ladder/markets-as-reflexive-fixed-points/#scale-free-statistics">Scale-Free Statistics</a>
+        <ul>
+            <li>
+              <a href="https://federicocarrone.com/series/fixed-point-ladder/markets-as-reflexive-fixed-points/#simulation-volatility-clustering">Simulation: Volatility Clustering</a>
+            </li>
+        </ul>
+      </li>
+      <li>
+        <a href="https://federicocarrone.com/series/fixed-point-ladder/markets-as-reflexive-fixed-points/#coarse-graining-and-universality">Coarse-Graining And Universality</a>
+      </li>
+      <li>
+        <a href="https://federicocarrone.com/series/fixed-point-ladder/markets-as-reflexive-fixed-points/#non-ergodicity">Non-Ergodicity</a>
+      </li>
+      <li>
+        <a href="https://federicocarrone.com/series/fixed-point-ladder/markets-as-reflexive-fixed-points/#hysteresis">Hysteresis</a>
+      </li>
+      <li>
+        <a href="https://federicocarrone.com/series/fixed-point-ladder/markets-as-reflexive-fixed-points/#the-single-statement">The Single Statement</a>
+      </li>
+      <li>
+        <a href="https://federicocarrone.com/series/fixed-point-ladder/markets-as-reflexive-fixed-points/#the-same-skeleton">The Same Skeleton</a>
+      </li>
+      <li>
+        <a href="https://federicocarrone.com/series/fixed-point-ladder/markets-as-reflexive-fixed-points/#the-whole-ladder">The Whole Ladder</a>
+      </li>
+      <li>
+        <a href="https://federicocarrone.com/series/fixed-point-ladder/markets-as-reflexive-fixed-points/#what-expressiveness-buys-and-what-it-does-not">What Expressiveness Buys, And What It Does Not</a>
+      </li>
+      <li>
+        <a href="https://federicocarrone.com/series/fixed-point-ladder/markets-as-reflexive-fixed-points/#references-and-further-reading">References And Further Reading</a>
+      </li>
+    </ul>
+  </nav>
+  
+
+      </aside>
+
+      <div class="prose">
+        
+
+        <p>Markets are the cleanest laboratory for reflexive dynamics.</p>
+<p>Prices are not determined by beliefs alone. Cash flows, constraints, inventories, regulation, leverage, and flows all matter. But beliefs about prices become trades, trades become prices, and prices update beliefs.</p>
+<p>That loop is the object.</p>
+<p>Biology reaches critical-like organization through selection, feedback, and development over evolutionary time. Markets can generate critical-like statistics much faster, because the feedback loop is explicit. Participants model the market while participating in the market. Their models are not external descriptions. They are part of the thing being described.</p>
+<p>The careful claim is not that every market is literally sitting at a physical critical point. The claim is narrower and stronger: reflexivity, leverage, liquidity, imitation, and coarse-graining can make markets behave like systems near criticality. They produce fat tails, volatility clustering, correlated cascades, hysteresis, and path dependence.</p>
+<h2 id="the-minimum-vocabulary"><a class="zola-anchor" href="#the-minimum-vocabulary" aria-label="Anchor link for: the-minimum-vocabulary">#</a>The Minimum Vocabulary</h2>
+<p><strong>Reflexivity</strong> means the description of the system affects the system being described. In markets, a belief about prices can become an order, and the order can move prices.</p>
+<p>An <strong>order book</strong> is the current set of resting bids and offers. It is a local picture of liquidity: how much can be bought or sold before the price has to move.</p>
+<p><strong>Liquidity</strong> means the ability to trade without moving the price too much. Low liquidity makes feedback stronger because a given flow moves the state more.</p>
+<p><strong>Leverage</strong> means controlling a position larger than one’s own capital. It amplifies gains, losses, forced selling, and contagion.</p>
+<p><strong>Margin</strong> is collateral required to keep a leveraged position open. If losses reduce equity below the required level, positions must be reduced or liquidated.</p>
+<p><strong>Volatility clustering</strong> means large moves tend to be followed by large moves, and quiet periods tend to be followed by quiet periods. This is one reason market risk is not well described by independent Gaussian shocks.</p>
+<p><strong>Coarse-graining</strong> means replacing fine detail with larger-scale summaries. In markets, that can mean aggregating trades over longer time windows.</p>
+<p>A <strong>tail exponent</strong> describes how quickly rare large events disappear. For a survival tail:</p>
+<p>$$P(|R|&gt;x)\sim Cx^{-\alpha},$$</p>
+<p>smaller $\alpha$ means a heavier tail.</p>
+<p><strong>Hysteresis</strong> means the path matters. A system can move from one regime to another and fail to return along the same route when the original parameter is reversed.</p>
+<h2 id="the-state-space-of-a-market"><a class="zola-anchor" href="#the-state-space-of-a-market" aria-label="Anchor link for: the-state-space-of-a-market">#</a>The State Space Of A Market</h2>
+<p>A market is not just a price series. Price is the visible coordinate, but it is not the whole state.</p>
+<p>A minimal state vector might include:</p>
+<p>$$x_t=(p_t,b_t,L_t,Q_t,\sigma_t,C_t),$$</p>
+<p>where:</p>
+<ol>
+<li>$p_t$ is price,</li>
+<li>$b_t$ is the distribution of beliefs or forecasts,</li>
+<li>$L_t$ is leverage,</li>
+<li>$Q_t$ is liquidity depth,</li>
+<li>$\sigma_t$ is perceived volatility,</li>
+<li>$C_t$ is cross-asset correlation.</li>
+</ol>
+<p>This is still a caricature. Real markets include inventories, funding constraints, market makers, options dealers, passive flows, regulation, news, taxes, settlement, and institutional mandates. But even this reduced state is enough to show why markets are nonlinear.</p>
+<p>The variables do not move independently. If price falls, volatility estimates rise. If volatility rises, risk limits tighten. If risk limits tighten, positions are cut. If positions are cut into low liquidity, price falls again. That is a feedback loop, not a sequence of independent shocks.</p>
+<p>So the market update has the same form as every dynamical system in the series:</p>
+<p>$$x_{t+1}=F(x_t,\eta_t),$$</p>
+<p>but now part of $x_t$ is made of beliefs about $F$ itself. That is the extra reflexive ingredient.</p>
+<h2 id="what-is-a-belief-variable"><a class="zola-anchor" href="#what-is-a-belief-variable" aria-label="Anchor link for: what-is-a-belief-variable">#</a>What Is A Belief Variable?</h2>
+<p>“Belief” sounds psychological, but the market version can be made concrete.</p>
+<p>A belief is any rule that maps information into desired position:</p>
+<p>$$\text{information}\longrightarrow\text{forecast}\longrightarrow\text{order}.$$</p>
+<p>A discretionary investor may express this as a story: “earnings will accelerate, so the stock is cheap.” A trend follower may express it as a rule: “if twelve-month momentum is positive, buy.” A market maker may express it as an inventory-adjusted quote. A risk model may express it as a volatility target. A passive index fund may express almost no forecast, but it still follows a rule that converts flows into trades.</p>
+<p>At the population level, beliefs are not one number. They are a distribution of strategies:</p>
+<p>$$b_t=\text{distribution of forecasts, constraints, and trading rules at time }t.$$</p>
+<p>That distribution is part of the market state because it determines future flow. If enough capital uses the same model, the model becomes a force. If the model stops working, capital leaves it, and the distribution changes.</p>
+<h2 id="reflexivity-as-a-fixed-point-problem"><a class="zola-anchor" href="#reflexivity-as-a-fixed-point-problem" aria-label="Anchor link for: reflexivity-as-a-fixed-point-problem">#</a>Reflexivity As A Fixed-Point Problem</h2>
+<p>Participants model the market. Their models generate trades. The aggregate of trades sets prices. Realized prices update the models.</p>
+<p>At the level of the strategy ecosystem:</p>
+<p>$$\text{distribution of models}=F(\text{distribution of models}).$$</p>
+<p>This is Keynes’ beauty contest in fixed-point language. The market is not only asking what an asset is worth. It is asking what others believe others will believe it is worth.</p>
+<p>Soros called this reflexivity. In the language of this series, reflexivity is representational closure made institutional. A market is a system where descriptions of the system feed back into the system’s state.</p>
+<p>This does not mean markets are irrational noise. It means the object being priced is partly shaped by the act of pricing. That is why the fixed point can be unstable, non-unique, or unreachable by simple dynamics.</p>
+<p>The mechanism is concrete:</p>
+<ol>
+<li>participants model the market,</li>
+<li>models generate trades,</li>
+<li>trades move prices,</li>
+<li>prices update the models,</li>
+<li>profitable models attract capital,</li>
+<li>capital changes the market that made the models profitable.</li>
+</ol>
+<p>At that point the meta-level is financialized. There is not only a market in assets; there is a market in models of the market. Hedge funds, factor portfolios, risk models, execution algorithms, and passive rules all compete to become the dominant description. The distribution of models is determined by outcomes, and outcomes are determined by the distribution of models.</p>
+<p>That is why the fixed-point equation belongs at the level of the strategy ecosystem:</p>
+<p>$$\text{distribution of strategies}=F(\text{distribution of strategies}).$$</p>
+<p>In equilibrium language, this is related to Nash. In Keynes’ language, it is the beauty contest. In Soros’ language, it is reflexivity. In the language of the <a href="https://federicocarrone.com/series/fixed-point-ladder/life-as-a-double-fixed-point/">previous essay</a>, it is representational closure: the system contains models of itself that help produce itself.</p>
+<p>This is where the <a href="https://federicocarrone.com/series/fixed-point-ladder/fixed-points-and-attractors/">first two essays</a> pay off. A reflexive fixed point is not automatically an attractor. The logistic fixed point $x^\star=1-1/r$ keeps existing past $r=3$, but it stops attracting: nearby states orbit it instead of settling into it. The market’s belief-fixed-point can behave the same way. Leverage, crowding, and the speed of feedback play the role of control parameters. Past a threshold, the fixed point can lose stability. Prices then do not converge to it. They may oscillate, trend, overshoot, or jump between regimes.</p>
+<p>This is not a proof that every reflexive market is critical. It is a mechanism. Reflexivity supplies feedback. Leverage amplifies feedback. Liquidity constraints make feedback nonlinear. When those forces interact across many scales of capital and time, the system can produce the empirical signatures associated with criticality: clustered volatility, fat tails, drawdowns of many sizes, and sudden correlation spikes.</p>
+<p>A bubble is not simply “people being wrong.” It is a reflexive regime in which price increases validate the beliefs that caused buying, attracting more capital into the same belief. A crash is not simply “the truth arriving.” It is often the bounded system forcing positions back through liquidity constraints, margin calls, and risk limits.</p>
+<p>A minimal reflexive model has two state variables: price $p_t$ and belief $b_t$.</p>
+<p>$$p_{t+1}=F(p_t,b_t),$$</p>
+<p>$$b_{t+1}=G(b_t,p_{t+1}).$$</p>
+<p>A non-reflexive model would treat beliefs as external or fixed. A reflexive model lets beliefs and prices update each other. A local equilibrium is a fixed point:</p>
+<p>$$p^\star=F(p^\star,b^\star),\qquad b^\star=G(b^\star,p^\star).$$</p>
+<p>Stability is then a Jacobian question. Linearize the two-dimensional map around $(p^\star,b^\star)$. If the eigenvalues stay inside the unit circle, perturbations decay. If an eigenvalue crosses the unit circle, the market can move into oscillation, trend amplification, or regime change. This is the same local-stability logic as the logistic map, but the state now includes beliefs about the state.</p>
+<p>To make this concrete, use the simplest linearized form:</p>
+<div class="display-math">$$\begin{pmatrix} p_{t+1} \\ b_{t+1} \end{pmatrix}
+=
+\begin{pmatrix} a &amp; c \\ d &amp; e \end{pmatrix}
+\begin{pmatrix} p_t \\ b_t \end{pmatrix}.$$</div>
+<p>The coefficient $c$ says beliefs move prices. The coefficient $d$ says prices update beliefs. Reflexivity is the product $cd$. If $cd$ is small, the loop damps. If $cd$ is large, the loop amplifies. The eigenvalues of the matrix tell you which regime you are in.</p>
+<p>This is also where two famous worldviews turn out to be the same local stability question. Reflexivity has a sign. When the loop is self-correcting, a belief that pushes the price too high invites the trades that pull it back, the eigenvalues sit inside the unit circle, and prices track fundamentals: that is the efficient-market picture. When the loop is self-reinforcing, a belief that pushes the price up invites trades that validate the belief and push it further, an eigenvalue crosses the unit circle, and you get bubbles and crashes: that is Soros’s reflexivity. They are not rival equations for how markets work. They are different regimes of the same two-variable map. The product $cd$ measures the direct feedback loop, but the stability threshold is the spectral radius of the whole Jacobian, the <a href="https://federicocarrone.com/series/fixed-point-ladder/fixed-points-and-attractors/">same threshold</a> from the first essay, now deciding whether a market self-corrects or runs away. The disagreement is empirical, about which regime a given market is in and when, not about the mathematics.</p>
+<p>One caveat, stated plainly so the move is not oversold: this “same map, two regimes” reading is the interpretive lens this series brings, not a treaty Fama and Soros would both sign. Fama largely rejects reflexivity as too imprecise to test; Soros regards the efficient-market hypothesis as a damaging idealization. The reconciliation is what the dynamical-systems framing adds, not a neutral account each camp would endorse. What the framing does earn is a sharper question: instead of asking which side is right in general, ask which regime a given market is in, and what is pushing its loop gain across the line.</p>
+<p>This is the same mathematics as a two-dimensional feedback controller. Finance adds a nasty feature: the coefficients themselves change during stress. Liquidity $Q_t$ falls, leverage constraints bind, and volatility estimates rise. So the matrix that looked stable in calm conditions can become unstable exactly when it matters.</p>
+<h3 id="simulation-reflexive-feedback"><a class="zola-anchor" href="#simulation-reflexive-feedback" aria-label="Anchor link for: simulation-reflexive-feedback">#</a>Simulation: Reflexive Feedback</h3>
+<figure class="fixed-point-sim-fig">
+  <div class="fixed-point-sim" data-sim="market-reflexivity">
+    <noscript>This interactive simulation needs JavaScript enabled.</noscript>
+  </div>
+  
+  <figcaption>Increase reflexive feedback. Weak feedback damps price-belief deviations; strong feedback turns small shocks into persistent swings.</figcaption>
+  
+</figure>
+<script defer src="https://federicocarrone.com/js/fixed-point-sims.js?h=1f2b59e5e6552282dc04"></script>
+<p class="explore-backlink"><a href="/explore/feedback-and-cascades/#market-reflexivity">Open this simulation in Explore &rarr;</a></p><h2 id="leverage-as-nonlinear-feedback"><a class="zola-anchor" href="#leverage-as-nonlinear-feedback" aria-label="Anchor link for: leverage-as-nonlinear-feedback">#</a>Leverage As Nonlinear Feedback</h2>
+<p>Leverage is the mechanism that makes market dynamics path-dependent.</p>
+<p>Suppose a fund has equity $E$ and holds an asset position worth $A$. Its leverage is:</p>
+<p>$$\ell=\frac{A}{E}.$$</p>
+<p>If the asset falls, $A$ falls, but equity falls faster because equity is the residual claim after debt. That means leverage rises after losses.</p>
+<p>Example: a fund has $100$ of equity and $400$ of assets, so leverage is $4\times$. If the asset falls by $10%$, the asset position loses $40$. Equity falls from $100$ to $60$. Assets are now $360$. Leverage becomes:</p>
+<p>$$\ell=\frac{360}{60}=6.$$</p>
+<p>The fund did not buy more. Leverage rose because losses consumed equity.</p>
+<p>If the fund has a leverage limit, it must sell. Selling pushes price down if liquidity is limited. A lower price creates more losses for similar funds. Those funds sell too. That is the leverage-liquidity loop:</p>
+<p>$$\text{price drop}\rightarrow\text{higher leverage}\rightarrow\text{forced selling}\rightarrow\text{lower price}.$$</p>
+<p>This is why the market state includes both leverage and liquidity. A price decline in a deeply liquid, low-leverage market can be absorbed. The same decline in a crowded, leveraged, low-liquidity market becomes endogenous.</p>
+<h3 id="simulation-leverage-cascade"><a class="zola-anchor" href="#simulation-leverage-cascade" aria-label="Anchor link for: simulation-leverage-cascade">#</a>Simulation: Leverage Cascade</h3>
+<figure class="fixed-point-sim-fig">
+  <div class="fixed-point-sim" data-sim="leverage-cascade">
+    <noscript>This interactive simulation needs JavaScript enabled.</noscript>
+  </div>
+  
+  <figcaption>Increase leverage or reduce liquidity. A small initial shock can become forced selling because losses raise effective leverage.</figcaption>
+  
+</figure>
+<script defer src="https://federicocarrone.com/js/fixed-point-sims.js?h=1f2b59e5e6552282dc04"></script>
+<p class="explore-backlink"><a href="/explore/feedback-and-cascades/#leverage-cascade">Open this simulation in Explore &rarr;</a></p><h2 id="scale-free-statistics"><a class="zola-anchor" href="#scale-free-statistics" aria-label="Anchor link for: scale-free-statistics">#</a>Scale-Free Statistics</h2>
+<p>Financial returns carry a cluster of statistical facts that no Gaussian model reproduces:</p>
+<ul>
+<li>fat-tailed returns,</li>
+<li>volatility clustering,</li>
+<li>power-law order sizes,</li>
+<li>drawdowns at many scales,</li>
+<li>correlations that jump during crises.</li>
+</ul>
+<p>These are measurements, not interpretations. Whatever one decides to call the regime that produces them, the regime is not the textbook one of independent normal shocks.</p>
+<p>Mantegna and Stanley documented scaling behavior in the S&amp;P 500 across time scales. Bouchaud and collaborators developed the broader statistical-physics view of markets as collective systems with heavy tails, clustered volatility, and endogenous crises. Gabaix and coauthors connected large market moves to the size distribution of large institutions and trades. Sornette developed the crash-as-critical-phenomenon line through drawdowns, herding, and log-periodic precursors. These are not identical mechanisms, but they point to the same warning: the tails are not small Gaussian errors.</p>
+<p>The inverse-cubic law for equity returns is often summarized as:</p>
+<p>$$P(|R|&gt;x)\sim x^{-3}.$$</p>
+<p>Precision matters: $\alpha\approx 3$ implies finite variance in the ideal tail-index convention. Equity returns are far from Gaussian, but they are not automatically in the infinite-variance Lévy-stable regime Mandelbrot first emphasized.</p>
+<p>The important claim is not “variance never exists.” The important claim is that the Gaussian picture fails badly in the region that matters most: large deviations, clustered volatility, drawdowns, leverage cascades, and the sudden alignment of correlations during crises.</p>
+<p>This is why the $\alpha\approx 3$ caveat matters. The inverse-cubic law is fat-tailed but not the same as the Lévy-stable infinite-variance case with $\alpha&lt;2$. A precise article should not claim infinite variance for liquid equity returns as a blanket fact. The stronger and more defensible statement is that return tails are far too heavy for Gaussian risk models, and the dynamics that create the tails also create volatility clustering and crisis correlations.</p>
+<p>Volatility clustering is the easiest way to see why “random shocks” is too weak a model. A simple GARCH-style process writes returns as:</p>
+<p>$$r_t=\sigma_t\epsilon_t,$$</p>
+<p>with conditional variance updating as:</p>
+<p>$$\sigma_{t+1}^2=\omega+\alpha r_t^2+\beta\sigma_t^2.$$</p>
+<p>The shock $\epsilon_t$ can be ordinary noise. The memory is in $\sigma_t$. A large return today raises tomorrow’s conditional volatility through the $\alpha r_t^2$ term. The $\beta\sigma_t^2$ term keeps volatility elevated. That is how large moves cluster without requiring each shock to be independently enormous.</p>
+<h3 id="simulation-volatility-clustering"><a class="zola-anchor" href="#simulation-volatility-clustering" aria-label="Anchor link for: simulation-volatility-clustering">#</a>Simulation: Volatility Clustering</h3>
+<figure class="fixed-point-sim-fig">
+  <div class="fixed-point-sim" data-sim="volatility-clustering">
+    <noscript>This interactive simulation needs JavaScript enabled.</noscript>
+  </div>
+  
+  <figcaption>Change shock feedback and volatility memory. Even with ordinary shocks, the conditional variance remembers large moves, so volatility arrives in clusters instead of independent isolated jumps.</figcaption>
+  
+</figure>
+<script defer src="https://federicocarrone.com/js/fixed-point-sims.js?h=1f2b59e5e6552282dc04"></script>
+<p class="explore-backlink"><a href="/explore/feedback-and-cascades/#volatility-clustering">Open this simulation in Explore &rarr;</a></p>
+<p>Fat tails do not by themselves prove criticality, because a power law can come from several mechanisms:</p>
+<ol>
+<li>preferential attachment,</li>
+<li>multiplicative growth,</li>
+<li>mixtures of volatility regimes,</li>
+<li>self-organized criticality,</li>
+<li>constrained optimization under feedback,</li>
+<li>strategic imitation and crowding.</li>
+</ol>
+<p>So the inference “fat tails, therefore criticality” is invalid, and this essay does not make it. What it claims instead comes in three layers, and the layers are worth keeping apart, because they do not carry the same weight:</p>
+<ol>
+<li><strong>Fact.</strong> Return tails are far heavier than Gaussian, volatility clusters, and correlations jump toward one in a crisis. This is measured.</li>
+<li><strong>Mechanism.</strong> Reflexive feedback, leverage, liquidity constraints, imitation, and multi-scale capital flows convert small shocks into large ones. That loop, not a fat-tailed noise term bolted on by hand, is what produces the facts in the first layer. This is a causal claim, and it is the one the essay rests on.</li>
+<li><strong>Interpretation.</strong> Those same fingerprints are what critical systems often display, so criticality is a tempting and occasionally useful analogy. It is the weakest layer, and nothing in the first two depends on it.</li>
+</ol>
+<p>The fat tails stand on the mechanism, not on the label. That is why the essay leans on the word <em>reflexive</em> rather than <em>critical</em>: the mechanism is defensible on its own terms, and the phase-transition analogy is a bonus laid on top, not the foundation underneath.</p>
+<h2 id="coarse-graining-and-universality"><a class="zola-anchor" href="#coarse-graining-and-universality" aria-label="Anchor link for: coarse-graining-and-universality">#</a>Coarse-Graining And Universality</h2>
+<p>Aggregate trades over one minute, one hour, one day, one month. If the statistical shape persists after rescaling, the market is near a fixed point of a coarse-graining operator. This is the intuition behind the scaling work of Mantegna and Stanley, and behind the broader econophysics literature that treats returns as distributions transformed by time aggregation.</p>
+<p>That is the renormalization-group viewpoint:</p>
+<p>$$T(P)=P.$$</p>
+<p>Different markets can share tail exponents because they sit in the same basin of attraction. The empirical claim is approximate, finite-range, and instrument-dependent, but the recurrence of similar exponents across markets is exactly the kind of pattern that makes a renormalization viewpoint tempting.</p>
+<p>This is the finance version of renormalization. Details differ across venues, countries, regulations, participants, and technologies, but some exponents and scaling patterns recur. When details change and exponents persist, universality is the right suspicion.</p>
+<p>The same caution applies as in physics: universality does not mean all mechanisms are identical. It means the large-scale statistics are governed by a smaller set of relevant variables than the microscopic complexity suggests.</p>
+<p>The coarse-graining operation can be written schematically. Let $R_{\Delta t}$ be returns measured over interval $\Delta t$. Aggregating time means replacing many short returns with a longer return:</p>
+<p>$$R_{k\Delta t}=\sum_{i=1}^k R_{\Delta t,i}$$</p>
+<p>for log returns. A Gaussian world has a familiar scaling:</p>
+<p>$$R_{k\Delta t}\sim \sqrt{k}R_{\Delta t}.$$</p>
+<p>A critical or fat-tailed world can show slower convergence, tail persistence, volatility clustering, and scaling that is only approximate across finite ranges. The important question is not whether markets are perfectly scale invariant. They are not. The question is why approximate scaling survives across enough time scales to matter for risk.</p>
+<p>This is where the connection to Lawvere should be handled carefully. A financial market is not literally a category satisfying Lawvere’s theorem. But it has the same structural problem Lawvere isolates: representation and evaluation live inside the system. Participants represent possible market maps; their actions evaluate those representations against the market; the result changes the object being represented.</p>
+<p>That is why markets can self-tune faster than many physical systems. A magnet needs an external temperature knob. A market has internal reflexive knobs: leverage, imitation, risk limits, model adoption, and capital flows move in response to the market’s own state.</p>
+<h2 id="non-ergodicity"><a class="zola-anchor" href="#non-ergodicity" aria-label="Anchor link for: non-ergodicity">#</a>Non-Ergodicity</h2>
+<p>For wealth:</p>
+<p>$$W_{t+1}=W_t(1+r_t),$$</p>
+<p>the ensemble average depends on $\mathbb{E}[r]$, but the lived path depends on:</p>
+<p>$$\mathbb{E}[\log(1+r)].$$</p>
+<p>A strategy can have positive expected return and still destroy a typical investor through time. Kelly is the ergodicity-corrected response: optimize long-run growth, not ensemble expectation.</p>
+<p>This is why finance makes non-ergodicity emotionally obvious. In biology, failed trajectories are extinct lineages. In finance, they are bankrupt funds, forced sellers, margin calls, and investors who cannot stay in the game long enough for the ensemble average to matter.</p>
+<p>No investor is the ensemble. Each investor follows one path.</p>
+<p>This is also why positive expected return is not enough. If the downside path can force liquidation, then the strategy is not evaluated by its ensemble mean. It is evaluated by survival through time. The Kelly criterion is not merely a betting trick; it is the fixed-point ladder’s ergodicity correction in portfolio form.</p>
+<p>The smallest example is enough. Suppose each period has a 50 percent chance of gaining 50 percent and a 50 percent chance of losing 40 percent.</p>
+<p>The ensemble arithmetic return is:</p>
+<p>$$\frac{1}{2}(0.50)+\frac{1}{2}(-0.40)=0.05.$$</p>
+<p>Positive five percent.</p>
+<p>But the time-average log growth is:</p>
+<p>$$\frac{1}{2}\log(1.5)+\frac{1}{2}\log(0.6)=\frac{1}{2}\log(0.9)&lt;0.$$</p>
+<p>The average wealth across many parallel copies can rise while the typical compounded path decays. That is the whole ergodicity problem in one line.</p>
+<h2 id="hysteresis"><a class="zola-anchor" href="#hysteresis" aria-label="Anchor link for: hysteresis">#</a>Hysteresis</h2>
+<p>Crises are not rewinds. The pre-crisis attractor gives way to another attractor: higher volatility, wider spreads, forced deleveraging, broken institutions, changed regulation, changed models.</p>
+<p>The path back is not the path down. That is hysteresis.</p>
+<p>Markets add a special fact biology hides: the self-reference is explicit. Strategies model the market; strategies are traded; successful models reshape the environment that made them successful.</p>
+<p>After 2008, the market did not simply return to its previous basin. Balance sheets changed. Regulation changed. Central banks changed their role. Risk models changed. Passive investing accelerated. The post-crisis attractor was structurally different from the pre-crisis attractor.</p>
+<p>That is the same mathematics as ecological regime shifts and climate tipping points: once the basin changes, reversing the parameter does not necessarily restore the old state.</p>
+<p>The pre-crisis attractor was low volatility, tight spreads, rising leverage, and low perceived correlation. The crisis attractor was high volatility, forced deleveraging, wide spreads, and correlations jumping toward one. The post-crisis attractor was not the original state restored; it was a new basin with central-bank dominance, altered regulation, changed balance sheets, and a different ecology of strategies.</p>
+<p>This is the market version of a multi-attractor system. Let $L$ represent leverage, $V$ volatility, $S$ spread width, and $C$ cross-asset correlation. The pre-crisis regime has roughly:</p>
+<p>$$L \uparrow,\quad V \downarrow,\quad S \downarrow,\quad C \downarrow.$$</p>
+<p>The crisis regime flips the signs:</p>
+<p>$$L \downarrow\ \text{forcibly},\quad V \uparrow,\quad S \uparrow,\quad C \uparrow.$$</p>
+<p>Those arrows are not independent variables moving separately. They reinforce each other. Forced deleveraging raises volatility; higher volatility tightens risk limits; tighter risk limits force more selling; more selling widens spreads and raises correlations. The system changes basin through feedback.</p>
+<h2 id="the-single-statement"><a class="zola-anchor" href="#the-single-statement" aria-label="Anchor link for: the-single-statement">#</a>The Single Statement</h2>
+<p>Living systems and financial systems both produce the fingerprints of criticality, fat tails, scale-free fluctuations, cascades of many sizes, but they earn those fingerprints differently, and the evidence is not equally strong in the two cases.</p>
+<p>Biology arrives there slowly, through dissipation, feedback, selection, and self-reproduction over evolutionary time.</p>
+<p>Markets arrive there fast, through reflexivity, leverage, imitation, constraints, and the trading of models that model the market. The loop is explicit, which is why a market can change regime in an afternoon while a lineage takes epochs.</p>
+<p>In both cases, the system is not a passive object described from outside. It is a system whose internal dynamics help determine the object being described. That is why the fixed-point ladder matters. Engine A drives systems onto attractors. Engine B makes self-description unavoidable once a system can represent enough of itself. Where both engines run together, the result is a system that survives in basins, adapts near critical boundaries, produces power-law or power-law-like statistics, and changes regimes hysteretically.</p>
+<p>The thirteenth lesson:</p>
+<p><strong>A market is a reflexive fixed-point problem: prices, beliefs, and strategies solve for one another, so its equilibrium is self-made, often critical-like, and quick to lose stability.</strong></p>
+<p>The invariant summary of this essay is:</p>
+<p>$$
+x_{t+1}=F(x_t,\eta_t),
+$$</p>
+<p>but with beliefs and strategies inside the state:</p>
+<p>$$
+x_t=(p_t,b_t,L_t,Q_t,\sigma_t,C_t).
+$$</p>
+<p>At the strategy level the fixed-point problem is:</p>
+<p>$$
+\mu_{t+1}=\Phi(\mu_t,\text{prices produced by }\mu_t).
+$$</p>
+<p>Markets become reflexive when the descriptions inside $\mu_t$ help create the prices that select the next $\mu_{t+1}$. That is why the output is not a calm equilibrium but a moving regime structure with fat tails, cascades, and hysteresis.</p>
+<h2 id="the-same-skeleton"><a class="zola-anchor" href="#the-same-skeleton" aria-label="Anchor link for: the-same-skeleton">#</a>The Same Skeleton</h2>
+<p>The domains are different, but the pattern repeats:</p>
+<ol>
+<li>choose a space,</li>
+<li>choose a transformation,</li>
+<li>apply it repeatedly or let it act on itself,</li>
+<li>find what remains invariant,</li>
+<li>study whether that invariant object is stable.</li>
+</ol>
+<table><thead><tr><th>Domain</th><th>Engine</th><th>Space</th><th>Transformation</th><th>Fixed or invariant object</th><th>What can go wrong</th></tr></thead><tbody>
+<tr><td>Banach contraction</td><td>A: iteration</td><td>Metric space</td><td>$x\mapsto f(x)$</td><td>Unique fixed point $x^\star$</td><td>No completeness, no contraction, multiple limits</td></tr>
+<tr><td>Attractors</td><td>A: iteration</td><td>State space</td><td>Time evolution</td><td>Point, cycle, or strange attractor</td><td>Basin boundaries, unstable fixed points</td></tr>
+<tr><td>Logistic map</td><td>A: iteration</td><td>Interval $[0,1]$</td><td>$x\mapsto rx(1-x)$</td><td>Stable fixed point, then periodic orbit</td><td>Bifurcation and loss of stability</td></tr>
+<tr><td>Feigenbaum universality</td><td>A: iteration</td><td>Space of maps</td><td>Renormalization $\mathcal{R}$</td><td>Fixed function $\mathcal{R}(g)=g$</td><td>Accumulation of bifurcations into chaos</td></tr>
+<tr><td>Strange attractors</td><td>A: iteration</td><td>Phase space</td><td>Stretch and fold</td><td>Fractal invariant set</td><td>Sensitive dependence on initial conditions</td></tr>
+<tr><td>Power laws</td><td>A: iteration</td><td>Distributions</td><td>Rescaling $x\mapsto \lambda x$</td><td>Scale-invariant tail $x^{-\alpha}$</td><td>Infinite variance or infinite mean</td></tr>
+<tr><td>Ergodicity economics</td><td>A: iteration</td><td>Wealth paths</td><td>Multiplication through time</td><td>Time-average growth rate</td><td>Ensemble average differs from lived trajectory</td></tr>
+<tr><td>KAM theory</td><td>A: iteration</td><td>Phase space tori</td><td>Perturbed Hamiltonian flow</td><td>Surviving quasi-periodic torus</td><td>Resonance, small denominators</td></tr>
+<tr><td>Gödel/Turing</td><td>B: self-reference</td><td>Syntax encoded as numbers</td><td>Diagonal self-application</td><td>Self-referential sentence or program</td><td>Incompleteness, undecidability</td></tr>
+<tr><td>Recursive types</td><td>B: self-reference</td><td>Category of types</td><td>Functor $F$</td><td>$\mu F$ or $\nu F$</td><td>Nontermination, infinite unfolding</td></tr>
+<tr><td>Lawvere</td><td>B: self-reference</td><td>Category with representation</td><td>Abstract diagonal</td><td>Fixed point of every endomap</td><td>Paradox when self-reference is too strong</td></tr>
+<tr><td>Life</td><td>A + B</td><td>Organism state plus genome</td><td>Dissipative dynamics plus self-reproduction</td><td>Double fixed point: attractor plus quine-like reproductive loop</td><td>Death, loss of canalization, runaway instability</td></tr>
+<tr><td>Markets</td><td>A + B</td><td>Prices plus strategy ecosystem</td><td>Reflexive coarse-graining</td><td>Critical-like or Nash-like fixed point of beliefs, strategies, and prices</td><td>Crashes, hysteresis, forced liquidation, ruin</td></tr>
+</tbody></table>
+<p>The table is the series in compressed form. The details matter, but the high-level move is stable: a rule acts on a space, and some object becomes special because the rule cannot move past it. Sometimes the object is stable and useful. Sometimes it is unstable and dangerous. Sometimes it is impossible, and that impossibility becomes a theorem.</p>
+<h2 id="the-whole-ladder"><a class="zola-anchor" href="#the-whole-ladder" aria-label="Anchor link for: the-whole-ladder">#</a>The Whole Ladder</h2>
+<p>If I compress the whole series into one sentence:</p>
+<p><strong>Repeated transformations create state fixed points. State fixed points become attractors. Attractors change under parameters. Those changes can create chaos. Chaos can leave fractal invariant sets and invariant measures. Scale invariance, whether geometric, statistical, or renormalized, creates power-law forms. Power laws can make time averages diverge from ensemble averages. Following one trajectory through time forces the study of recurrence, and recurrence brings arithmetic through rational approximation and resonance. Arithmetic can also encode syntax; once syntax is encoded, self-reference produces representational fixed points, or proves that such fixed points are impossible, in logic, computation, and category theory. Biology and markets are where the two engines meet: systems that survive in attractor basins while carrying internal descriptions that help reproduce or price the system itself.</strong></p>
+<p>That is the ladder.</p>
+<p>Everything else, Feigenbaum, KAM, Gödel, Turing, Zipf, Mandelbrot, Lawvere, Waddington, Kauffman, Soros, Mantegna, Stanley, Kelly, is a different place where the same skeleton becomes visible.</p>
+<h2 id="what-expressiveness-buys-and-what-it-does-not"><a class="zola-anchor" href="#what-expressiveness-buys-and-what-it-does-not" aria-label="Anchor link for: what-expressiveness-buys-and-what-it-does-not">#</a>What Expressiveness Buys, And What It Does Not</h2>
+<p>There is a tempting one-sentence compression of the whole series: make a system expressive enough and power laws and fractals will follow. The sentence is close, and wrong in an instructive way, because the ladder is really two claims that do not reduce to each other.</p>
+<p>The two claims also use the series’ central phrase in two different senses, and this is the place to keep them apart. A <strong>state fixed point</strong> is a configuration the dynamics cannot move, $f(x^\star)=x^\star$; you find it by running time forward and watching where the system settles. A <strong>representational fixed point</strong> is a description that evaluation hands back unchanged, a quine, a Gödel sentence; you find it by diagonalization, and no time is involved anywhere. Same abstract equation, $T(x)=x$, but a different space and a different transformation. Attractors, power laws, and fat tails all live on the state side. Self-reference lives on the representational side.</p>
+<p>Expressiveness alone does not buy power laws. What expressiveness buys, and this is the Lawvere, Gödel, and Turing rung of the ladder, is representational fixed points. Once a system can represent enough of its own maps, diagonalization becomes unavoidable: Gödel sentences, halting problems, Y combinators, quines. But nothing about that makes anything fluctuate. Peano arithmetic is as expressive as a system can be, and it has no fat tails, because it has no dynamics at all.</p>
+<p>And power laws do not require expressiveness. The <a href="https://federicocarrone.com/series/edge-of-chaos/sandpiles-and-crashes-how-systems-tune-themselves-to-the-brink/">sandpile</a> is the cleanest counterexample: it sheds beautiful scale-free avalanches while being unable to represent anything. Slow drive, threshold, leakage. No beliefs, no models, no self-description. The point cuts the other way too, and this essay already made it: “fat tails, therefore criticality” is an invalid inference, because power laws come from preferential attachment, multiplicative growth, and volatility mixtures just as easily as from critical points.</p>
+<p>So the honest compression has three parts rather than one. Iteration and feedback make state fixed points inevitable: attractors, the configurations a system settles into. Expressiveness makes representational fixed points inevitable: the descriptions that fold back onto themselves. And the thesis of the series lives at the intersection: when a system is expressive and its self-descriptions are wired back into its own dynamics, which is what the last two essays have called representational closure, the two senses of fixed point stop being separate subjects. Evaluating the descriptions moves the state, and the state rewrites the descriptions. Self-reference stops being a logical curiosity and becomes a force. Models of the market trade in the market. The genome’s description of the organism builds the organism. At that point the feedback loops are strong, internal, and self-tuning, and critical-like behavior, with its power laws, cascades, and hysteresis, becomes a regime the system reaches fast and leaves reluctantly, rather than a knife-edge someone would have to balance it on. A magnet needs an external temperature dial. A market carries its dials inside.</p>
+<aside class="pullquote">
+  <p>Iteration guarantees fixed points of state: configurations the dynamics cannot move. Expressiveness guarantees fixed points of representation: descriptions that fold back onto themselves. When a system’s descriptions of itself become part of its state, the two kinds of fixed point entangle, and fat tails, cascades, and hysteresis stop being fine-tuned exceptions and become the neighborhood the system lives in.</p>
+</aside>
+<p>Even at the intersection, the claim is “tends toward,” never “will have.” The series rests on the mechanism, not the label, and that is why this essay leans on the word <em>reflexive</em> rather than <em>critical</em>.</p>
+<aside class="toolkit">
+  <p class="toolkit-label">Takeaway</p>
+  <ul>
+<li><strong>Space:</strong> prices together with the ecosystem of strategies trading on them.</li>
+<li><strong>Transformation:</strong> reflexive coarse-graining, beliefs becoming trades becoming prices becoming beliefs.</li>
+<li><strong>Invariant object:</strong> a critical-like or Nash-like fixed point of beliefs, strategies, and prices.</li>
+<li><strong>Failure mode:</strong> crashes, hysteresis, forced liquidation, ruin.</li>
+</ul>
+
+</aside>
+<h2 id="references-and-further-reading"><a class="zola-anchor" href="#references-and-further-reading" aria-label="Anchor link for: references-and-further-reading">#</a>References And Further Reading</h2>
+<p>This series is a guided synthesis, not a replacement for the original sources. The references below are the places I would send someone who wants to make each rung precise.</p>
+<p>For dynamical systems and chaos:</p>
+<ol>
+<li>Steven Strogatz, <a rel="noopener external" target="_blank" href="https://www.routledge.com/Nonlinear-Dynamics-and-Chaos-With-Applications-to-Physics-Biology-Chemistry-and-Engineering/Strogatz/p/book/9780367026509"><em>Nonlinear Dynamics and Chaos</em></a>. The best first book for fixed points, stability, bifurcations, and the logistic map.</li>
+<li>Robert May, <a rel="noopener external" target="_blank" href="https://doi.org/10.1038/261459a0"><em>Simple mathematical models with very complicated dynamics</em></a> (1976). The classic short paper that made the logistic map famous outside pure dynamics.</li>
+<li>Mitchell Feigenbaum, <a rel="noopener external" target="_blank" href="https://doi.org/10.1007/BF01020332"><em>Quantitative universality for a class of nonlinear transformations</em></a> (1978). The period-doubling universality paper.</li>
+<li>Robert Devaney, <a rel="noopener external" target="_blank" href="https://www.routledge.com/An-Introduction-to-Chaotic-Dynamical-Systems/Devaney/p/book/9780367235994"><em>An Introduction to Chaotic Dynamical Systems</em></a>. A more mathematical route into chaos, symbolic dynamics, and fractals.</li>
+<li>Tien-Yien Li and James Yorke, <a rel="noopener external" target="_blank" href="https://doi.org/10.1080/00029890.1975.11994008"><em>Period three implies chaos</em></a> (1975). The famous theorem behind the slogan.</li>
+<li>Stephen Smale, <a rel="noopener external" target="_blank" href="https://doi.org/10.1090/S0002-9904-1967-11798-1"><em>Differentiable dynamical systems</em></a> (1967). A foundational paper for modern dynamical systems.</li>
+<li>Heinz-Otto Peitgen and Peter Richter, <a rel="noopener external" target="_blank" href="https://en.wikipedia.org/wiki/The_Beauty_of_Fractals"><em>The Beauty of Fractals</em></a>. A good route into Newton fractals and visual complex dynamics.</li>
+<li>Henri Poincaré, <a rel="noopener external" target="_blank" href="https://en.wikipedia.org/wiki/Science_and_Method"><em>Science and Method</em></a> (1908). Where dynamical-systems thinking and sensitive dependence on initial conditions begin.</li>
+<li>David Ruelle and Floris Takens, <a rel="noopener external" target="_blank" href="https://doi.org/10.1007/BF01646553"><em>On the nature of turbulence</em></a> (1971). The paper that named the strange attractor.</li>
+<li>Jean-Pierre Eckmann and David Ruelle, <a rel="noopener external" target="_blank" href="https://doi.org/10.1103/RevModPhys.57.617"><em>Ergodic theory of chaos and strange attractors</em></a> (1985). The canonical review of chaos, Lyapunov exponents, and invariant measures.</li>
+</ol>
+<p>For fractals, scaling, and power laws:</p>
+<ol>
+<li>Benoit Mandelbrot, <a rel="noopener external" target="_blank" href="https://en.wikipedia.org/wiki/The_Fractal_Geometry_of_Nature"><em>The Fractal Geometry of Nature</em></a>. The source for the modern fractal worldview.</li>
+<li>Per Bak, Chao Tang, and Kurt Wiesenfeld, <a rel="noopener external" target="_blank" href="https://doi.org/10.1103/PhysRevLett.59.381"><em>Self-organized criticality</em></a> (1987). The sandpile paper behind many later power-law stories.</li>
+<li>Mark Newman, <a rel="noopener external" target="_blank" href="https://arxiv.org/abs/cond-mat/0412004"><em>Power laws, Pareto distributions and Zipf’s law</em></a> (2005). A clear survey of where power laws appear and how to reason about them.</li>
+<li>Aaron Clauset, Cosma Shalizi, and Mark Newman, <a rel="noopener external" target="_blank" href="https://arxiv.org/abs/0706.1062"><em>Power-law distributions in empirical data</em></a> (2009). Important because it explains how easy it is to fool yourself when fitting power laws.</li>
+<li>Kenneth Wilson, <a rel="noopener external" target="_blank" href="https://doi.org/10.1103/RevModPhys.55.583"><em>The renormalization group and critical phenomena</em></a> (1983 Nobel lecture). The clean conceptual source for renormalization and critical exponents.</li>
+<li>Herbert Simon, <a rel="noopener external" target="_blank" href="https://doi.org/10.1093/biomet/42.3-4.425"><em>On a class of skew distribution functions</em></a> (1955). The Yule-Simon preferential-attachment mechanism.</li>
+<li>Albert-Laszlo Barabasi and Reka Albert, <a rel="noopener external" target="_blank" href="https://doi.org/10.1126/science.286.5439.509"><em>Emergence of scaling in random networks</em></a> (1999). The modern network version of rich-get-richer scaling.</li>
+<li>Edwin Jaynes, <a rel="noopener external" target="_blank" href="https://doi.org/10.1103/PhysRev.106.620"><em>Information theory and statistical mechanics</em></a> (1957). Maximum entropy, the information-theoretic route to power-law forms.</li>
+</ol>
+<p>For ergodicity and multiplicative dynamics:</p>
+<ol>
+<li>Ole Peters, <a rel="noopener external" target="_blank" href="https://doi.org/10.1038/s41567-019-0732-0"><em>The ergodicity problem in economics</em></a> (2019). The cleanest entry point into the time-average versus ensemble-average distinction.</li>
+<li>Nassim Nicholas Taleb, <a rel="noopener external" target="_blank" href="https://en.wikipedia.org/wiki/The_Black_Swan_(Taleb_book)"><em>The Black Swan</em></a> and <a rel="noopener external" target="_blank" href="https://arxiv.org/abs/2001.10488"><em>Statistical Consequences of Fat Tails</em></a>. Useful for the Extremistan intuition and for the dangers of thin-tailed thinking.</li>
+<li>John Kelly, <a rel="noopener external" target="_blank" href="https://doi.org/10.1002/j.1538-7305.1956.tb03809.x"><em>A new interpretation of information rate</em></a> (1956). The original Kelly criterion paper, where logarithmic growth becomes operational.</li>
+<li>George Birkhoff, <a rel="noopener external" target="_blank" href="https://doi.org/10.1073/pnas.17.2.656"><em>Proof of the ergodic theorem</em></a> (1931). The theorem behind time averages equaling space averages.</li>
+<li>Lasota and Mackey, <a rel="noopener external" target="_blank" href="https://doi.org/10.1007/978-1-4612-4286-4"><em>Chaos, Fractals, and Noise</em></a>. A useful source for invariant densities and Perron-Frobenius operators.</li>
+<li>Ole Peters and Murray Gell-Mann, <a rel="noopener external" target="_blank" href="https://doi.org/10.1063/1.4940236"><em>Evaluating gambles using dynamics</em></a> (2016). The sharpest single statement of the time-average argument.</li>
+</ol>
+<p>For number theory inside dynamics:</p>
+<ol>
+<li>Vladimir Arnold, <a rel="noopener external" target="_blank" href="https://en.wikipedia.org/wiki/Mathematical_Methods_of_Classical_Mechanics"><em>Mathematical Methods of Classical Mechanics</em></a>. The canonical route into Hamiltonian mechanics and action-angle variables.</li>
+<li>Jurgen Moser, <a rel="noopener external" target="_blank" href="https://en.wikipedia.org/wiki/J%C3%BCrgen_Moser"><em>Stable and Random Motions in Dynamical Systems</em></a>. A classic treatment of KAM ideas.</li>
+<li>Hendrik Broer and Floris Takens, <a rel="noopener external" target="_blank" href="https://doi.org/10.1007/978-1-4419-6870-8"><em>Dynamical Systems and Chaos</em></a>. Useful for connecting invariant tori, bifurcations, and resonance.</li>
+<li>Andrey Kolmogorov, <a rel="noopener external" target="_blank" href="https://en.wikipedia.org/wiki/Kolmogorov%E2%80%93Arnold%E2%80%93Moser_theorem"><em>On conservation of conditionally periodic motions for a small change in Hamilton’s function</em></a> (1954). The original KAM note, the K in KAM.</li>
+</ol>
+<p>For logic, computation, and self-reference:</p>
+<ol>
+<li>Kurt Gödel, <a rel="noopener external" target="_blank" href="https://doi.org/10.1007/BF01700692"><em>On formally undecidable propositions of Principia Mathematica and related systems</em></a> (1931). The incompleteness paper.</li>
+<li>Alan Turing, <a rel="noopener external" target="_blank" href="https://doi.org/10.1112/plms/s2-42.1.230"><em>On computable numbers, with an application to the Entscheidungsproblem</em></a> (1936). The halting problem and the modern idea of computation.</li>
+<li>Douglas Hofstadter, <a rel="noopener external" target="_blank" href="https://en.wikipedia.org/wiki/G%C3%B6del,_Escher,_Bach"><em>Gödel, Escher, Bach</em></a>. Not the most formal source, but still one of the best ways to feel why self-reference matters.</li>
+<li>Raymond Smullyan, <a rel="noopener external" target="_blank" href="https://en.wikipedia.org/wiki/Raymond_Smullyan"><em>Gödel’s Incompleteness Theorems</em></a>. A gentler logical path into diagonalization.</li>
+<li>Haskell Curry and Robert Feys, <a rel="noopener external" target="_blank" href="https://en.wikipedia.org/wiki/Combinatory_logic"><em>Combinatory Logic</em></a>. A classical source for fixed-point combinators.</li>
+<li>Henk Barendregt, <a rel="noopener external" target="_blank" href="https://en.wikipedia.org/wiki/Lambda_calculus"><em>The Lambda Calculus</em></a>. The standard reference for lambda calculus and the Y combinator.</li>
+<li>Alfred Tarski, <a rel="noopener external" target="_blank" href="https://en.wikipedia.org/wiki/Tarski%27s_undefinability_theorem"><em>The concept of truth in formalized languages</em></a> (1936). Undefinability: a system strong enough for arithmetic cannot define its own truth.</li>
+</ol>
+<p>For category theory and fixed points:</p>
+<ol>
+<li>F. William Lawvere, <a rel="noopener external" target="_blank" href="http://www.tac.mta.ca/tac/reprints/articles/15/tr15abs.html"><em>Diagonal arguments and cartesian closed categories</em></a> (1969). The categorical abstraction of diagonalization.</li>
+<li>Joachim Lambek, <a rel="noopener external" target="_blank" href="https://doi.org/10.1007/BF01110627"><em>A fixpoint theorem for complete categories</em></a> (1968). The source of the algebraic view of recursive types.</li>
+<li>Steve Awodey, <a rel="noopener external" target="_blank" href="https://global.oup.com/academic/product/category-theory-9780199237180"><em>Category Theory</em></a>. A clean modern introduction.</li>
+<li>Benjamin Pierce, <a rel="noopener external" target="_blank" href="https://en.wikipedia.org/wiki/Benjamin_C._Pierce"><em>Basic Category Theory for Computer Scientists</em></a>. Short, practical, and good for programmers.</li>
+<li>Bart Jacobs, <a rel="noopener external" target="_blank" href="https://doi.org/10.1017/CBO9781316823187"><em>Introduction to Coalgebra</em></a>. A route from coalgebras to state-based systems and infinite behavior.</li>
+<li>Alfred Tarski, <a rel="noopener external" target="_blank" href="https://doi.org/10.2140/pjm.1955.5.285"><em>A lattice-theoretical fixpoint theorem and its applications</em></a> (1955). The order-theoretic fixed-point theorem behind many least/greatest fixed-point constructions.</li>
+<li>Stephen Kleene, <a rel="noopener external" target="_blank" href="https://en.wikipedia.org/wiki/Stephen_Cole_Kleene"><em>Introduction to Metamathematics</em></a>. A classical source for computability and iterative least fixed points.</li>
+<li>L. E. J. Brouwer, <a rel="noopener external" target="_blank" href="https://doi.org/10.1007/BF01456931"><em>Uber Abbildung von Mannigfaltigkeiten</em></a> (1911), and Shizuo Kakutani, <a rel="noopener external" target="_blank" href="https://doi.org/10.1215/S0012-7094-41-00838-4"><em>A generalization of Brouwer’s fixed point theorem</em></a> (1941). The topological and set-valued fixed-point theorems behind equilibrium arguments.</li>
+</ol>
+<p>For biology, criticality, and self-reproduction:</p>
+<ol>
+<li>C. H. Waddington, <a rel="noopener external" target="_blank" href="https://en.wikipedia.org/wiki/Conrad_Hal_Waddington"><em>The Strategy of the Genes</em></a>. The source of the developmental landscape metaphor.</li>
+<li>Stuart Kauffman, <a rel="noopener external" target="_blank" href="https://en.wikipedia.org/wiki/Stuart_Kauffman"><em>The Origins of Order</em></a>. Attractors, Boolean networks, autocatalysis, and self-organization in biology.</li>
+<li>John Beggs and Dietmar Plenz, <a rel="noopener external" target="_blank" href="https://doi.org/10.1523/JNEUROSCI.23-35-11167.2003"><em>Neuronal avalanches in neocortical circuits</em></a> (2003). The neural criticality reference.</li>
+<li>William Bialek et al., <a rel="noopener external" target="_blank" href="https://doi.org/10.1073/pnas.1118633109"><em>Statistical mechanics for natural flocks of birds</em></a> (2012). Scale-free correlations in collective behavior.</li>
+<li>Christopher Langton, <a rel="noopener external" target="_blank" href="https://doi.org/10.1016/0167-2789(90)90064-V"><em>Computation at the edge of chaos</em></a> (1990). The cellular-automata version of critical computation.</li>
+<li>John von Neumann, <a rel="noopener external" target="_blank" href="https://en.wikipedia.org/wiki/Theory_of_Self-Reproducing_Automata"><em>Theory of Self-Reproducing Automata</em></a>. The computational ancestor of the genome-as-description story.</li>
+</ol>
+<p>For markets, reflexivity, and financial criticality:</p>
+<ol>
+<li>George Soros, <a rel="noopener external" target="_blank" href="https://en.wikipedia.org/wiki/The_Alchemy_of_Finance"><em>The Alchemy of Finance</em></a>. The canonical reflexivity text.</li>
+<li>Rosario Mantegna and H. Eugene Stanley, <a rel="noopener external" target="_blank" href="https://doi.org/10.1038/376046a0"><em>Scaling behaviour in the dynamics of an economic index</em></a> (1995). The early empirical scaling paper for market returns.</li>
+<li>Rama Cont and Jean-Philippe Bouchaud, <a rel="noopener external" target="_blank" href="https://doi.org/10.1017/S1365100500015029"><em>Herd behavior and aggregate fluctuations in financial markets</em></a> (2000). A clean route from imitation to fat tails.</li>
+<li>Jean-Philippe Bouchaud, <a rel="noopener external" target="_blank" href="https://doi.org/10.1007/s10955-013-0795-8"><em>Crises and collective socio-economic phenomena</em></a> (2013). Markets as collective critical systems.</li>
+<li>John Maynard Keynes, <a rel="noopener external" target="_blank" href="https://en.wikipedia.org/wiki/The_General_Theory_of_Employment,_Interest_and_Money"><em>The General Theory of Employment, Interest and Money</em></a>, chapter 12. The beauty-contest passage.</li>
+<li>Xavier Gabaix et al., <a rel="noopener external" target="_blank" href="https://doi.org/10.1162/qjec.2006.121.2.461"><em>Institutional investors and stock market volatility</em></a> (2006), and Xavier Gabaix and Ralph Koijen, <a rel="noopener external" target="_blank" href="https://www.nber.org/papers/w28967"><em>In search of the origins of financial fluctuations</em></a> (2021). The large-flow and inelastic-market view.</li>
+<li>Didier Sornette, <a rel="noopener external" target="_blank" href="https://press.princeton.edu/books/paperback/9780691175959/why-stock-markets-crash"><em>Why Stock Markets Crash</em></a>. The log-periodic and critical-phenomena route into crashes.</li>
+<li>Ole Peters and Alexander Adamou, <a rel="noopener external" target="_blank" href="https://doi.org/10.1098/rsta.2020.0425"><em>The ergodicity solution of the cooperation puzzle</em></a> (2022). A modern entry into ergodicity economics.</li>
+</ol>
+
+
+        <div class="end-matter">
+          <nav class="previous-next-episodes" aria-label="Series navigation"><a href="https:&#x2F;&#x2F;federicocarrone.com&#x2F;series&#x2F;fixed-point-ladder&#x2F;life-as-a-double-fixed-point&#x2F;" class="button text-align-start" rel="prev">
+                <span class="episode-nav-label">Previous episode</span>
+                <span class="episode-nav-title">Life as a Double Fixed Point</span>
+              </a></nav>
+
+          <p class="series-backlink">From the series <a href="/series/fixed-point-ladder/">When Rules Repeat: The Fixed Point Ladder</a>.</p>
+
+          <section class="cite" aria-label="How to cite">
+    <p class="cite-label eyebrow">Cite this</p><p class="cite-plain">Carrone, Federico. “Markets as Reflexive Fixed Points.” From the series <em>When Rules Repeat: The Fixed Point Ladder</em>. federicocarrone.com (June 2025). https:&#x2F;&#x2F;federicocarrone.com&#x2F;series&#x2F;fixed-point-ladder&#x2F;markets-as-reflexive-fixed-points.</p>
+<pre class="cite-bibtex"><code>@misc{carrone2025marketsas,
+  title        = {Markets as Reflexive Fixed Points},
+  author       = {Carrone, Federico},
+  series       = {When Rules Repeat: The Fixed Point Ladder},
+  howpublished = {federicocarrone.com},
+  year         = {2025},
+  month        = jun,
+  url          = {https:&#x2F;&#x2F;federicocarrone.com&#x2F;series&#x2F;fixed-point-ladder&#x2F;markets-as-reflexive-fixed-points}
+}</code></pre>
+  </section>
+
+
+          
+<p class="ai-colophon">Written with an LLM in the loop, like everything here. The ideas and the mistakes are mine. <a href="/about/#how-i-write">More on how I write</a>.</p>
+
+
+          
+          <ul class="tag-list" aria-label="Keywords">
+            <li><a href="/keywords/markets/">markets</a></li>
+            <li><a href="/keywords/reflexivity/">reflexivity</a></li>
+            <li><a href="/keywords/criticality/">criticality</a></li>
+            <li><a href="/keywords/power-laws/">power laws</a></li>
+            <li><a href="/keywords/ergodicity/">ergodicity</a></li>
+            <li><a href="/keywords/soros/">Soros</a></li>
+            <li><a href="/keywords/mantegna/">Mantegna</a></li>
+            <li><a href="/keywords/stanley/">Stanley</a></li>
+            <li><a href="/keywords/kelly/">Kelly</a></li>
+          </ul>
+          
+
+          
+  <nav class="ideas-in" aria-label="Ideas in this piece">
+    <span class="ideas-in-label">Ideas in this piece</span>
+    <a class="ideas-in-chip ideas-in-chip--markets" href="/explore/#idea=ergodicity">Ergodicity</a>
+    <a class="ideas-in-chip ideas-in-chip--markets" href="/explore/#idea=fat-tails">Fat tails</a>
+    <a class="ideas-in-chip ideas-in-chip--markets" href="/explore/#idea=power-laws">Power laws</a>
+    <a class="ideas-in-chip ideas-in-chip--markets" href="/explore/#idea=criticality">Criticality</a>
+    <a class="ideas-in-chip ideas-in-chip--markets" href="/explore/#idea=feedback">Feedback loops</a>
+    <a class="ideas-in-chip ideas-in-chip--markets" href="/explore/#idea=reflexivity">Reflexivity</a>
+    <a class="ideas-in-chip ideas-in-chip--markets" href="/explore/#idea=crashes">Crashes</a>
+    <a class="ideas-in-chip ideas-in-chip--markets" href="/explore/#idea=leverage">Leverage</a>
+    <a class="ideas-in-chip ideas-in-chip--markets" href="/explore/#idea=convexity">Convexity</a>
+    <a class="ideas-in-chip ideas-in-chip--markets" href="/explore/#idea=risk-models">Risk models</a>
+    <a class="ideas-in-chip ideas-in-chip--systems" href="/explore/#idea=fixed-points">Fixed points</a>
+    <a class="ideas-in-chip ideas-in-chip--systems" href="/explore/#idea=chaos">Chaos</a>
+    <a class="ideas-in-chip ideas-in-chip--systems" href="/explore/#idea=self-reference">Self-reference</a>
+    <a class="ideas-in-chip ideas-in-chip--systems" href="/explore/#idea=proof">Proof</a>
+    <a class="ideas-in-chip ideas-in-chip--systems" href="/explore/#idea=computation">Computation</a>
+    <a class="ideas-in-chip ideas-in-chip--culture" href="/explore/#idea=institutions">Institutions</a>
+    <a class="ideas-in-chip ideas-in-chip--culture" href="/explore/#idea=life">Living systems</a>
+  </nav>
+
+
+
+          
+          
+          <nav class="share-bar" aria-label="Share this article">
+            <span class="share-label">Share</span>
+            <a href="https://x.com/intent/tweet?url=https%3A%2F%2Ffedericocarrone%2Ecom%2Fseries%2Ffixed%2Dpoint%2Dladder%2Fmarkets%2Das%2Dreflexive%2Dfixed%2Dpoints%2F&text=Markets%20as%20Reflexive%20Fixed%20Points" target="_blank" rel="noopener noreferrer" title="Share on X">X</a>
+            <a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Ffedericocarrone%2Ecom%2Fseries%2Ffixed%2Dpoint%2Dladder%2Fmarkets%2Das%2Dreflexive%2Dfixed%2Dpoints%2F" target="_blank" rel="noopener noreferrer" title="Share on LinkedIn">LinkedIn</a>
+            <a href="mailto:?subject=Markets%20as%20Reflexive%20Fixed%20Points&body=https%3A%2F%2Ffedericocarrone%2Ecom%2Fseries%2Ffixed%2Dpoint%2Dladder%2Fmarkets%2Das%2Dreflexive%2Dfixed%2Dpoints%2F" title="Share via email">Email</a>
+            <button class="share-copy" data-url="https:&#x2F;&#x2F;federicocarrone.com&#x2F;series&#x2F;fixed-point-ladder&#x2F;markets-as-reflexive-fixed-points&#x2F;" title="Copy link">Copy link</button>
+          </nav>
+
+          <aside class="newsletter">
+  <p class="newsletter-cta">Enjoyed this? Subscribe to get new essays by email.</p>
+  <form action="https://buttondown.com/api/emails/embed-subscribe/federicocarrone" method="post" class="newsletter-form">
+    <input type="hidden" name="tag" value="federicocarrone.com" />
+    <input type="email" name="email" placeholder="your@email.com" required aria-label="Email address" autocomplete="email" />
+    <button type="submit">Subscribe</button>
+  </form>
+</aside>
+
+        </div>
+      </div>
+    </div>
+
+    
+  <nav class="read-next" aria-label="Read next">
+    <div class="section-head"><h2>Read next</h2></div>
+    <ul class="card-grid">
+      <li>
+        <a class="card" href="https://federicocarrone.com/series/edge-of-chaos/reflexivity-by-the-numbers/">
+          <img src="&#x2F;images&#x2F;photos&#x2F;seismogram-drum.webp" class="card-image"
+  srcset="https://federicocarrone.com/processed_images/seismogram-drum.e1ac200f4aa9743e.webp 480w, https://federicocarrone.com/processed_images/seismogram-drum.35aed44c5fc4202c.webp 800w, https://federicocarrone.com/processed_images/seismogram-drum.3deb689e0da36860.webp 1200w"
+  sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 30vw"
+  width="2400" height="1600"
+  alt="Close-up of a white paper drum wrapped with fine parallel ink traces, one band of dense jagged marks cutting across them, a thin metal stylus resting on the paper" style="object-position:center" loading="lazy" decoding="async" />
+          <span class="card-title">Reflexivity by the Numbers</span>
+          <span class="card-dek">Everyone agrees markets react to themselves. The question is how much. A statistical tool built for earthquakes turns that vague idea into a single number: the fraction of market activity that is the market reacting to its own moves rather than to outside news. The number turns out to be close to the level where a chain reaction would run away.</span>
+        </a>
+      </li>
+      <li>
+        <a class="card" href="https://federicocarrone.com/series/fixed-point-ladder/life-as-a-double-fixed-point/">
+          <img src="&#x2F;images&#x2F;photos&#x2F;volvox-daughter-colonies.webp" class="card-image"
+  srcset="https://federicocarrone.com/processed_images/volvox-daughter-colonies.903e3d3f47215aad.webp 480w, https://federicocarrone.com/processed_images/volvox-daughter-colonies.6751f80e8208e8fe.webp 800w, https://federicocarrone.com/processed_images/volvox-daughter-colonies.288e864c42954ca6.webp 1200w"
+  sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 30vw"
+  width="2400" height="1537"
+  alt="Two glowing spheres made of hundreds of tiny cells against a black background, each sphere holding several golden daughter colonies inside it, with a scale bar reading 0.1 mm" style="object-position:center" loading="lazy" decoding="async" />
+          <span class="card-title">Life as a Double Fixed Point</span>
+          <span class="card-dek">Living systems are not fixed points in the naive sense but robust attractors and self-reproducing machines, whose encoded description takes part in their own continuation.</span>
+        </a>
+      </li>
+      <li>
+        <a class="card" href="https://federicocarrone.com/series/leptokurtic/the-tail-hedge-debate-spitznagel-is-right/">
+          <img src="&#x2F;images&#x2F;photos&#x2F;galveston-seawall-1905.webp" class="card-image"
+  srcset="https://federicocarrone.com/processed_images/galveston-seawall-1905.5eaf33f7253fc449.webp 480w, https://federicocarrone.com/processed_images/galveston-seawall-1905.88ceaf6662894f25.webp 800w, https://federicocarrone.com/processed_images/galveston-seawall-1905.13be20892f0e8307.webp 1200w"
+  sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 30vw"
+  width="2400" height="1921"
+  alt="A black-and-white photograph of a new curved concrete seawall running away from the camera, its seaward face sloping and banked with broken rock, a surveyor’s tripod on top and railway tracks behind it" style="object-position:center" loading="lazy" decoding="async" />
+          <span class="card-title">The Tail Hedge Debate: Spitznagel Is Right, AQR Is Answering the Wrong Question</span>
+          <span class="card-dek">We tested Spitznagel&#x27;s tail hedging strategy and AQR&#x27;s critique with 17 years of real SPY options data. In the allocation-reducing framing AQR uses, selling SPY to fund puts, deep OTM puts lose at every budget. In the externally funded overlay Spitznagel actually proposes (100% SPY + put budget on top), the strategy shows a positive raw gap versus plain SPY only when the OTM band is set by strike (not delta), held for longer than the article first published, and tested across rolling windows that include a crash. The edge is regime-conditional: it pays in 6 of 13 rolling 5-year windows (every window that contains a ≥25% SPY drawdown) and drags by 2-3pp&#x2F;yr in windows that don&#x27;t.</span>
+        </a>
+      </li>
+      
+    </ul>
+  </nav>
+  
+
+  </article>
+
+</main>
+
+<footer class="full-width content-grid">
+  <div class="footer">
+    <div class="footer-brand">
+      <a class="site-brand" href="/">Federico Carrone</a>
+      <p>Buenos Aires. Writing on what compounds over time.</p>
+    </div>
+    <div>
+      <h2>Contact me</h2>
+
+      <ul>
+        <li><a href="mailto:mail@fcarrone.com" title="Email">mail@fcarrone.com</a></li>
+        <li><a href="https://x.com/federicocarrone" title="Say hi on X" rel="me">X</a></li>
+        <li><a href="https://github.com/unbalancedparentheses" title="Say hi on GitHub">GitHub</a></li>
+        <li><a href="https://www.linkedin.com/in/federicocarrone/" title="Connect on LinkedIn" rel="me">LinkedIn</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>Companies</h2>
+
+      <ul>
+        <li><a href="https://ergodicgroup.com">ergodicgroup.com</a></li>
+        <li><a href="https://lambdaclass.com/">lambdaclass.com</a></li>
+      </ul>
+    </div>
+
+    <div>
+      <h2>Browse</h2>
+
+      <ul>
+        <li><a href="/keywords/">Topics</a></li>
+        <li><a href="https://federicocarrone.com/rss.xml">RSS</a></li>
+        <li><a href="https://federicocarrone.com/atom.xml">Atom</a></li>
+      </ul>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
