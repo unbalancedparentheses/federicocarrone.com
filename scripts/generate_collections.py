@@ -568,8 +568,17 @@ def generate_llms_txt(articles, series_list, talks, about, collections):
     append_named_link(lines, about["title"], about["url"], about_desc)
     lines.append("")
 
+    # The library lists ran to ~110 KB, most of llms.txt. Link them here and
+    # keep the full lists in llms-curated.txt so the index stays small.
+    lines.append("## Library")
+    lines.append("")
+    append_text_block(
+        lines,
+        f"Curated recommendations and backlogs. Every item with its note is in {BASE_URL}/llms-curated.txt.",
+    )
     for collection in collections:
-        append_collection_index(lines, collection)
+        append_named_link(lines, collection["title"], collection["url"], collection.get("description", ""))
+    lines.append("")
 
     return "\n".join(lines)
 

@@ -11,6 +11,8 @@ header_image_caption = "Muscle man from Andreas Vesalius, <em>De humani corporis
 header_image_note = "Vesalius learned the body by looking at it instead of trusting the textbooks. That is the method of this guide too."
 header_image_alt = "Woodcut of a standing human figure with the skin removed to show the muscles, set in a landscape"
 header_image_uncropped = true
+# A dense woodcut: at the default quality the phone variant was 351 KB.
+header_image_quality = 60
 author = "Federico Carrone"
 pinned = false
 +++

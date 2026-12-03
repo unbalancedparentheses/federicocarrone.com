@@ -13,6 +13,8 @@ header_image_caption = "Hombre muscular de Andreas Vesalius, <em>De humani corpo
 header_image_note = "Vesalio aprendió el cuerpo mirándolo en lugar de confiar en los libros de texto. Ese es también el método de esta guía."
 header_image_alt = "Grabado en madera de una figura humana de pie sin piel, que deja ver los músculos, sobre un paisaje"
 header_image_uncropped = true
+# A dense woodcut: at the default quality the phone variant was 351 KB.
+header_image_quality = 60
 author = "Federico Carrone"
 pinned = false
 machine_translated = true

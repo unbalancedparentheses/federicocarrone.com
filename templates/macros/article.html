@@ -257,7 +257,7 @@
       {%- set vh_desk = 72 * hm.width / hm.height -%}
       {%- set vh_desk = vh_desk | round(precision = 1) -%}
       {%- set hero_sizes = "(max-width: 700px) min(100vw, " ~ vh_phone ~ "vh), min(44vw, 36rem, " ~ vh_desk ~ "vh)" -%}
-      {%- set hero_widths = [480, 800, 1200, 1600] -%}
+      {%- set hero_widths = [480, 640, 800, 1200, 1600] -%}
     {%- else -%}
       {%- set hero_sizes = "100vw" -%}
       {%- set hero_widths = [640, 1024, 1600, 2400] -%}
@@ -269,7 +269,8 @@
       sizes = hero_sizes,
       widths = hero_widths,
       eager = true,
-      style = ""
+      style = "",
+      quality = item.extra.header_image_quality | default(value = 78)
     ) }}
     {%- endif %}
     <div class="page-hero-body">

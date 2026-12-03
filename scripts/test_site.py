@@ -227,7 +227,7 @@ def check_generate_collections():
             error("static/llms.txt: missing ## Articles section")
         if "## Series" not in text:
             error("static/llms.txt: missing ## Series section")
-        for section in ["## Talks", "## About", "## Reading", "## Anime & Animation", "## Movies", "## Games", "## Music", "## YouTube & Podcasts", "## Sources", "## Keywords"]:
+        for section in ["## Talks", "## About", "## Library", "## Keywords", "llms-curated.txt"]:
             if section not in text:
                 error(f"static/llms.txt: missing {section} section")
 
