@@ -26,7 +26,11 @@
 {#- The Data index only redirects to Explore. -#}
 {%- set data_en = get_section(path = "data/_index.md", metadata_only = true) -%}
 {%- set data_es = get_section(path = "data/_index.md", lang = "es", metadata_only = true) -%}
-{%- set_global skip = skip | concat(with = [data_en.permalink, data_es.permalink]) %}
+{%- set_global skip = skip | concat(with = [data_en.permalink, data_es.permalink]) -%}
+{#- Search is noindex (templates/search.html). -#}
+{%- set search_en = get_section(path = "search/_index.md", metadata_only = true) -%}
+{%- set search_es = get_section(path = "search/_index.md", lang = "es", metadata_only = true) -%}
+{%- set_global skip = skip | concat(with = [search_en.permalink, search_es.permalink]) %}
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
     {%- for sitemap_entry in entries %}
     {%- if not skip is containing(sitemap_entry.permalink) %}

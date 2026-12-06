@@ -3,7 +3,7 @@ title = "Al borde del caos: caja de herramientas"
 template = "page.html"
 description = "Cada perilla, fórmula y luz de alerta de la serie, en una sola página."
 [extra]
-meta_description = "Cada perilla, fórmula y luz de alerta de Al borde del caos en una sola página, de las medidas de criticidad a las señales de alerta temprana y el riesgo de cascadas."
+meta_description = "Cada perilla, fórmula y luz de alerta de Al borde del caos en una página, de la criticidad a las señales de alerta temprana y las cascadas."
 source_hash = "820061eb8833b45a"
 author = "Federico Carrone"
 math = true

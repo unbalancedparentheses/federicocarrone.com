@@ -8,6 +8,9 @@
   {% if lang == "es" %}Buscar en federicocarrone.com{% else %}Search federicocarrone.com{% endif %}
 {%- endblock long_title %}
 
+{#- An empty search box is thin content: let crawlers follow it, not index it. -#}
+{% block robots %}noindex, follow{% endblock robots %}
+
 {% block body %}
   <section class="search-page">
     {%- if lang == "es" %}

@@ -3,7 +3,7 @@ title = "Especificación de Concrete"
 template = "page.html"
 description = "Panorama vivo del lenguaje y referencia de diseño de Concrete."
 [extra]
-meta_description = "La especificación viva de Concrete, un lenguaje de programación de sistemas pensado para el razonamiento formal, con el lenguaje actual y sus decisiones de diseño."
+meta_description = "La especificación viva de Concrete, un lenguaje de sistemas pensado para el razonamiento formal: el lenguaje actual y sus decisiones de diseño."
 updated = "2026-10-04"
 source_hash = "77819b979b1f94e0"
 author = "Federico Carrone"
