@@ -9,6 +9,7 @@ build: generate-collections generate-search-index
 	$(NIX_RUN) python3 scripts/add_image_dimensions.py
 	$(NIX_RUN) python3 scripts/export_markdown.py
 	$(NIX_RUN) python3 scripts/enrich_rss.py
+	$(NIX_RUN) python3 scripts/sitemap_lastmod.py
 	$(NIX_RUN) python3 scripts/prune_processed_images.py
 
 build-css:

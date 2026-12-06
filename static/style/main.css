@@ -2774,6 +2774,56 @@ footer {
   }
 }
 
+/* Cross-posts: where the piece ran, top right of the hero under the nav. */
+.hero-sources {
+  position: absolute;
+  top: 5.5rem;
+  right: var(--gutter);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.4rem;
+  font-family: var(--font-ui);
+  font-size: 0.875rem;
+  text-align: right;
+  text-shadow: 0 1px 6px rgba(10, 10, 11, 0.6);
+
+  .eyebrow {
+    color: #c8c8c2;
+  }
+
+  ul {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 0.2rem 1rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  /* Opt out of the global list bullet and spacing (see `ul > li::before`). */
+  li {
+    margin: 0;
+
+    &::before {
+      content: none;
+    }
+  }
+
+  a {
+    color: #ededea;
+    text-decoration: underline;
+    text-decoration-color: rgba(237, 237, 234, 0.45);
+    text-underline-offset: 0.2em;
+
+    &:hover, &:focus {
+      color: #ffffff;
+      text-decoration-color: currentColor;
+    }
+  }
+}
+
 /* Portrait or square compositions: show the whole picture beside the title. */
 .page-hero.is-uncropped {
   display: grid;
@@ -2809,6 +2859,21 @@ footer {
   .page-hero {
     min-height: min(88vh, 40rem);
     padding-block-end: 2rem;
+  }
+
+  /* No room beside the nav on phones: sit under the meta line instead. */
+  .hero-sources {
+    position: static;
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.3rem 1rem;
+    margin-block-start: 1.1rem;
+    text-align: left;
+
+    ul {
+      justify-content: flex-start;
+    }
   }
 
   .page-hero.is-uncropped {

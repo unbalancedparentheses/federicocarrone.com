@@ -12,6 +12,11 @@ meta_description = "Argentina swings between austerity and consumption-led booms
 translation_url = "https://www.421.news/es/el-dia-de-la-marmota-de-la-economia-argentina-y-el-atractor-de-lorenz/"
 # First published in 421; search engines should rank that version.
 canonical_url = "https://www.421.news/en/the-day-of-the-groundhog-of-the-argentine-economy-and-the-attractor-of-lorenz/"
+# Where the piece ran; shown at the top right of the hero.
+published_in = [
+  { label = "421", url = "https://www.421.news/en/the-day-of-the-groundhog-of-the-argentine-economy-and-the-attractor-of-lorenz/", lang = "en" },
+  { label = "421 en español", url = "https://www.421.news/es/el-dia-de-la-marmota-de-la-economia-argentina-y-el-atractor-de-lorenz/", lang = "es" },
+]
 header_image = "/images/photos/groundhog-day-still.webp"
 header_image_caption = "Bill Murray and the groundhog in Groundhog Day, directed by Harold Ramis, 1993. Film still, image as published in 421."
 header_image_note = "A man wakes up every morning to the same day. Argentina keeps waking up to the same economic debate."

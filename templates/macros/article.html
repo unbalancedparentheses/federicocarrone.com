@@ -304,6 +304,18 @@
       </div>
       {%- endif %}
     </div>
+    {#- Cross-posts: where the piece ran (421, Infobae...). Top right of the
+        hero on wide screens, under the meta line on phones. -#}
+    {%- if item.extra.published_in %}
+    <nav class="hero-sources" aria-label="{% if lang == "es" %}Publicado en{% else %}Published in{% endif %}">
+      <span class="eyebrow">{% if lang == "es" %}Publicado en{% else %}Published in{% endif %}</span>
+      <ul>
+        {%- for s in item.extra.published_in %}
+        <li><a href="{{ s.url | safe }}"{% if s.lang %} hreflang="{{ s.lang }}"{% endif %}>{{ s.label }}</a></li>
+        {%- endfor %}
+      </ul>
+    </nav>
+    {%- endif %}
   </header>
   {%- if item.extra.header_image_caption or item.extra.header_image_note %}
   <p class="hero-caption full-width">

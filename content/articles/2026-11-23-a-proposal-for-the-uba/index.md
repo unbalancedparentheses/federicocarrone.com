@@ -12,6 +12,12 @@ meta_description = "With AI agents, UBA can comb through decades of its own rese
 translation_url = "https://www.421.news/es/una-propuesta-para-la-uba-vaca-muerta-esta-entre-ciudad-universitaria-y-plaza-houssay/"
 # First published in 421; search engines should rank that version.
 canonical_url = "https://www.421.news/en/a-proposal-for-the-uba-vaca-muerta-is-between-ciudad-universitaria-and-plaza-houssay/"
+# Where the piece ran; shown at the top right of the hero.
+published_in = [
+  { label = "421", url = "https://www.421.news/en/a-proposal-for-the-uba-vaca-muerta-is-between-ciudad-universitaria-and-plaza-houssay/", lang = "en" },
+  { label = "421 en español", url = "https://www.421.news/es/una-propuesta-para-la-uba-vaca-muerta-esta-entre-ciudad-universitaria-y-plaza-houssay/", lang = "es" },
+  { label = "Infobae", url = "https://www.infobae.com/sociedad/2026/11/25/una-propuesta-para-la-uba-vaca-muerta-esta-entre-ciudad-universitaria-y-plaza-houssay/", lang = "es" },
+]
 header_image = "/images/photos/uba-facultad-de-medicina.webp"
 header_image_caption = "The Facultad de Medicina of the University of Buenos Aires on Plaza Houssay, at dusk. Photo: Moderna Buenos Aires, CPAU."
 header_image_note = "One end of the line in the title. Between this building and Ciudad Universitaria sit decades of research nobody has gone through looking for what it could become."

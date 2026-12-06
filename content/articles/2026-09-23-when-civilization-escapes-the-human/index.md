@@ -11,6 +11,11 @@ meta_description = "Most analyses of AI's impact on society focus on the economy
 translation_url = "https://www.421.news/es/civilizacion-humano/"
 # First published in 421; search engines should rank that version.
 canonical_url = "https://www.421.news/en/when-civilization-escapes-the-human/"
+# Where the piece ran; shown at the top right of the hero.
+published_in = [
+  { label = "421", url = "https://www.421.news/en/when-civilization-escapes-the-human/", lang = "en" },
+  { label = "421 en español", url = "https://www.421.news/es/civilizacion-humano/", lang = "es" },
+]
 header_image = "/images/photos/iss-europe-city-lights.webp"
 header_image_caption = "Orbital twilight over the city lights of Europe, seen from the International Space Station above southern France, 9 May 2021. Photo: NASA, public domain."
 header_image_note = "From orbit, civilization looks like a single living thing: lights connected by roads and cables, with no one person visible in it. The picture was taken by a machine we built to look at ourselves from outside."

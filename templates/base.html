@@ -207,7 +207,7 @@
   <meta name="twitter:creator" content="@federicocarrone" />
 
   {%- if trs | length > 1 %}
-  {%- for t in trs %}
+  {%- for t in trs | sort(attribute = "lang") %}
   <link rel="alternate" hreflang="{{ t.lang }}" href="{{ t.permalink | safe }}" />
   {%- if t.lang == "en" %}
   <link rel="alternate" hreflang="x-default" href="{{ t.permalink | safe }}" />

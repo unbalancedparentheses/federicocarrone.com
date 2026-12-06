@@ -19,6 +19,10 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v6
+        with:
+          # Full history: scripts/sitemap_lastmod.py dates sections by their
+          # last commit, which a shallow clone cannot tell.
+          fetch-depth: 0
 
       - name: Restore processed image cache
         run: |
@@ -44,6 +48,14 @@ jobs:
       - name: Validate built output
         run: make test-built
 
+      # The site as deployed before this run, for IndexNow to diff against.
+      - name: Fetch previous deploy
+        run: |
+          rm -rf "${RUNNER_TEMP}/previous" && mkdir -p "${RUNNER_TEMP}/previous"
+          if git fetch -q --depth=1 origin gh-pages; then
+            git archive FETCH_HEAD | tar -x -C "${RUNNER_TEMP}/previous"
+          fi
+
       # Publish by pushing the built site to the gh-pages branch, which Pages
       # serves directly. This avoids Actions artifacts, whose account-wide
       # storage quota blocked deploys in November 2026.
@@ -59,3 +71,18 @@ jobs:
           git push -q -f "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" gh-pages
         env:
           GH_TOKEN: ${{ github.token }}
+
+      # Tell Bing and the other IndexNow engines which pages changed. Waits
+      # until Pages serves the new build, so they can fetch the key file.
+      - name: Submit changed pages to IndexNow
+        continue-on-error: true
+        run: |
+          key=$(basename "$(ls static/*.txt | grep -E '/[0-9a-f]{32}\.txt$' | head -1)" .txt)
+          for i in $(seq 1 40); do
+            if curl -fsS "https://federicocarrone.com/${key}.txt?run=${GITHUB_RUN_ID}" 2>/dev/null | grep -qx "${key}" \
+               && curl -fsS "https://federicocarrone.com/sitemap.xml?run=${GITHUB_RUN_ID}" | cmp -s - public/sitemap.xml; then
+              break
+            fi
+            sleep 15
+          done
+          nix develop --extra-experimental-features 'nix-command flakes' --command python3 scripts/indexnow.py "${RUNNER_TEMP}/previous" public
