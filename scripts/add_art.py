@@ -5,13 +5,14 @@ print the data/art.toml entry to paste under the right [[sections]].
 Two ways in:
 
   python3 scripts/add_art.py --card "Force of Will" [--set all]
-      A Magic card, looked up on Scryfall: art crop, artist, year, set and
-      the card's Scryfall page are filled in for you.
+      A Magic card, looked up on Scryfall: the full card at Scryfall's best
+      quality (745x1040 PNG), artist, year, set and the card's Scryfall page
+      are filled in for you.
 
   python3 scripts/add_art.py --url https://example.com/painting.jpg --id my-slug
       Any image URL. You fill in title, artist, year and source by hand.
 
-Images go to static/images/art/<id>.webp (cwebp -q 82, longest side capped
+Images go to static/images/art/<id>.webp (cwebp -q 92, longest side capped
 at 2000px). Nothing is written to data/art.toml: paste the snippet yourself,
 so the order and the notes stay yours.
 """
@@ -47,7 +48,7 @@ def to_webp(data: bytes, dest: pathlib.Path) -> None:
         tmp.write(data)
         tmp.flush()
         subprocess.run(
-            ["cwebp", "-quiet", "-q", "82", "-resize", "0", "0", tmp.name, "-o", str(dest)],
+            ["cwebp", "-quiet", "-q", "92", "-resize", "0", "0", tmp.name, "-o", str(dest)],
             check=True,
         )
         # Cap the longest side at 2000px; cwebp -resize needs explicit sizes.
@@ -58,7 +59,7 @@ def to_webp(data: bytes, dest: pathlib.Path) -> None:
             if max(w, h) > 2000:
                 size = ["2000", "0"] if w >= h else ["0", "2000"]
                 subprocess.run(
-                    ["cwebp", "-quiet", "-q", "82", "-resize", *size, tmp.name, "-o", str(dest)],
+                    ["cwebp", "-quiet", "-q", "92", "-resize", *size, tmp.name, "-o", str(dest)],
                     check=True,
                 )
 
@@ -83,9 +84,9 @@ def from_card(name: str, set_code: str | None) -> dict:
     card = json.loads(fetch("https://api.scryfall.com/cards/named?" + urllib.parse.urlencode(q), UA))
     faces = card.get("card_faces") or [card]
     images = card.get("image_uris") or faces[0].get("image_uris", {})
-    art = images.get("art_crop")
+    art = images.get("png") or images.get("large")
     if not art:
-        sys.exit(f"Scryfall has no art crop for {name!r}")
+        sys.exit(f"Scryfall has no image for {name!r}")
     slug = slugify(f"{card['name']}-{card['set']}")
     dest = OUT / f"{slug}.webp"
     to_webp(fetch(art), dest)

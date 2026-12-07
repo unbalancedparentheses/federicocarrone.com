@@ -1,6 +1,8 @@
 +++
 title = "Arte"
 template = "art.html"
+# It lived at /art/ for a day; keep that link working.
+aliases = ["/es/art/"]
 description = "Ilustraciones y pinturas que me gustan, de cartas de Magic y Warhammer a todo lo demás."
 [extra]
 source_hash = "01ba4719c80b6fe9"

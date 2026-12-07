@@ -17,12 +17,12 @@
   switches the fixed button and "more" labels; callers pass translated text
   and /es/ hrefs for everything else.
 #}
-{% macro shelf(href, heading, blurb, data, square, backlog, backlog_label, lang="en", first=false) %}
+{% macro shelf(href, heading, blurb, data, square, backlog, backlog_label, lang="en", first=false, button_label="") %}
   {%- set collection = load_data(path = data) -%}
   {%- set_global total = 0 -%}
   {%- set_global covers = [] -%}
   {%- for group in collection.sections -%}
-    {%- for item in group.items -%}
+    {%- for item in group.items | default(value = []) -%}
       {%- set_global total = total + 1 -%}
       {%- if covers | length < 5 and item.image -%}
         {%- set_global covers = covers | concat(with = [item]) -%}
@@ -34,7 +34,7 @@
       <h2><a href="{{ href }}" style="color: inherit">{{ heading }}</a></h2>
       <p>{{ total }} {{ blurb }}</p>
       <div class="shelf-actions">
-        <a href="{{ href }}" class="shelf-button">{% if lang == "es" %}Recomendaciones{% else %}Recommendations{% endif %}</a>
+        <a href="{{ href }}" class="shelf-button">{% if button_label %}{{ button_label }}{% elif lang == "es" %}Recomendaciones{% else %}Recommendations{% endif %}</a>
         {%- if backlog %}
         <a href="{{ backlog }}" class="shelf-button">{{ backlog_label }}</a>
         {%- endif %}
@@ -76,12 +76,12 @@
   {{ self::shelf(href = "/es/games/", heading = "Juegos", blurb = "recomendaciones, ordenadas por puntaje", data = "data/games.toml", square = false, backlog = "/es/games/backlog/", backlog_label = "Para jugar", lang = lang) }}
   {{ self::shelf(href = "/es/reading/", heading = "Lecturas", blurb = "libros por tema", data = "data/reading.toml", square = false, backlog = "/es/reading/backlog/", backlog_label = "Para leer", lang = lang) }}
   {{ self::shelf(href = "/es/music/", heading = "Música", blurb = "discos por género", data = "data/music.toml", square = true, backlog = music_backlog_es, backlog_label = "Para escuchar", lang = lang) }}
+  {{ self::shelf(href = "/es/library/art/", heading = "Arte", blurb = "elegidas: Magic, Warhammer y más", data = "data/art.toml", square = false, backlog = "", backlog_label = "", lang = lang, button_label = "Ver todo") }}
 
   <div class="shelf-links">
     <a href="/es/listening/"><strong>YouTube y podcasts</strong><span>Charlas y podcasts a los que siempre vuelvo, por año.</span></a>
     <a href="/es/sources/"><strong>Fuentes</strong><span>Blogs, newsletters y feeds que sigo.</span></a>
     <a href="/es/quotes/"><strong>Citas</strong><span>Frases a las que vuelvo.</span></a>
-    <a href="/es/art/"><strong>Arte</strong><span>Ilustraciones y pinturas que me gustan: Magic, Warhammer y más.</span></a>
   </div>
   {%- else %}
   <header class="listing-head">
@@ -95,12 +95,12 @@
   {{ self::shelf(href = "/games/", heading = "Games", blurb = "picks, sorted by rating", data = "data/games.toml", square = false, backlog = "/games/backlog/", backlog_label = "Want to Play") }}
   {{ self::shelf(href = "/reading/", heading = "Reading", blurb = "books by theme", data = "data/reading.toml", square = false, backlog = "/reading/backlog/", backlog_label = "Want to Read") }}
   {{ self::shelf(href = "/music/", heading = "Music", blurb = "albums by genre", data = "data/music.toml", square = true, backlog = music_backlog, backlog_label = "Want to Listen") }}
+  {{ self::shelf(href = "/library/art/", heading = "Art", blurb = "picks: Magic, Warhammer and more", data = "data/art.toml", square = false, backlog = "", backlog_label = "", button_label = "View all") }}
 
   <div class="shelf-links">
     <a href="/listening/"><strong>YouTube &amp; Podcasts</strong><span>Talks and podcasts I keep returning to, by year.</span></a>
     <a href="/sources/"><strong>Sources</strong><span>Blogs, newsletters, and feeds I follow.</span></a>
     <a href="/quotes/"><strong>Quotes</strong><span>Lines I keep coming back to.</span></a>
-    <a href="/art/"><strong>Art</strong><span>Illustrations and paintings I like: Magic, Warhammer and more.</span></a>
   </div>
   {%- endif %}
 </section>
