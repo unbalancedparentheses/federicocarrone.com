@@ -2,7 +2,6 @@
 title = "The Unreasonable Effectiveness of Data, and Its Limits"
 slug = "the-unreasonable-effectiveness-of-data-and-its-limits"
 date = 2026-12-07
-draft = true
 description = "In 1960 Wigner wondered at the unreasonable effectiveness of mathematics. In 2009 Google answered with the unreasonable effectiveness of data, and AI has spent the years since proving Google right. Symmetry, conservation laws and composition, from Klein and Noether to category theory, point to AI that looks for the rules of the world the way science does."
 [taxonomies]
 keywords = ["ai", "llm", "category theory", "symmetry", "physics", "philosophy"]
