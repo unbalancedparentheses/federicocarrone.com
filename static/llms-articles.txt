@@ -134,7 +134,7 @@ But models often fail to combine those parts. A model can know that the Eiffel T
 
 There may be a mathematical reason. [Chang, Mucsányi and Oh](https://arxiv.org/abs/2601.21601) studied whether learning a fact propagates to its logical consequences. Under their assumptions, composition reduces to conjunction, any conjunction well defined on linear features has to be bilinear, and bilinearity is incompatible with negation. The result holds in a specific local regime, so it doesn't prove that linear representations can't compose. It does suggest that linear structure on its own runs into a wall.
 
-The obvious answer is chain of thought. Reasoning models write the intermediate step down, "the Eiffel Tower is in Paris, Paris is in France", and then they get it right. Last month I [wrote](@/articles/2026-11-26-the-month-history-sped-up/index.md) about machines producing proofs of century-old problems this way. I don't think this weakens the argument. A model that composes by writing each step out is doing what a student does on paper, and it works. But it means composition lives in the text the model produces, not in its weights, and every step costs tokens and every step can go wrong. That's Chomsky's 2011 objection in a form you can measure. Memorizing that the Eiffel Tower is in France isn't the same as being able to derive it from two facts you already know.
+The obvious answer is chain of thought. Reasoning models write the intermediate step down, "the Eiffel Tower is in Paris, Paris is in France", and then they get it right. A model that composes by writing each step out is doing what a student does on paper, and it works. But then composition lives in the text the model produces rather than in its weights, and every step costs tokens and can go wrong. Memorizing that the Eiffel Tower is in France isn't the same as being able to derive it from two facts you already know. I'll come back to this, because writing the steps down turns out to be where the most interesting answer starts.
 
 ## Methods that look for rules
 
@@ -186,11 +186,25 @@ Chomsky had a point that prediction isn't explanation, even though writing gramm
 
 The Bitter Lesson is about hand-coded knowledge, like chess heuristics written by grandmasters. Methods like SciML don't hard-code answers. What they build in is the search for structure, through symmetry, conservation, composition and abstraction. Neither side in 2009 had this option, which is to use learning to discover the structure instead of replacing it.
 
-Newton didn't beat Ptolemy by adding more circles. He changed the space of hypotheses so that a simple law could be found. I don't think one side will replace the other. Large models are great at generating hypotheses, representations and candidate programs, and structure-first methods can compress those into rules we can check and combine.
+## It's already happening
+
+Last month I [wrote](@/articles/2026-11-26-the-month-history-sped-up/index.md) about the week machines produced proofs of problems mathematicians had been chasing for more than a century. Levent Alpöge, working with Claude, published a proof of the Riemann hypothesis written as about 17 million lines of Lean. The next day the Lean FRO and the Mathlib Initiative confirmed they had verified it with independently developed checkers, and that the theorem matched the statement of the hypothesis that already lived in Mathlib. In September Claude had formalized Fermat's Last Theorem the same way.
+
+When I started writing this essay I treated chain of thought as an objection I had to answer. I now think it's the best evidence for the argument. Look at how those proofs were made. A language model, the most Ptolemaic machine anyone has built, generated millions of candidate steps through the kind of flexible pattern fitting I've been describing. Every step was written down, and every step was checked by Lean's kernel, a small program that knows a handful of rules of logic and nothing else. The model didn't have to compose facts inside its weights, because the composition happened in the proof, where it could be checked.
+
+The kernel has every property from the predator and prey list. It's tiny. It doesn't care what data the model was trained on. It applies the same rules to every step, and a theorem proven once can be used inside every later proof. Mathlib is composition turned into infrastructure, a library where every result can be plugged into any other.
+
+So the third option is already producing results, and it looks like Ptolemy and Newton working together. The model proposes at a scale no person can match, and a small system of rules decides what survives. Last month I put it as generating got cheap and verifying didn't. It's the same division of labor seen from the other side.
+
+It also changes where people are still needed. In [A Proof Is Only as Good as Its Spec](@/articles/2026-06-06-formal-verification-moves-trust/index.md) I argued that formal verification doesn't remove risk. It moves it into the specification. The same thing happens here. Lean can confirm that 17 million lines prove a statement. It can't tell you whether the statement is the one you meant. That's why matching the Mathlib formulation of the Riemann hypothesis mattered, and why the machine-made proofs of VP ≠ VNP are still waiting for someone to confirm they prove Valiant's conjecture and not something close to it. Choosing the right statement is the Newton part of the job, and so far people still do it.
+
+There's one more thing these proofs don't give us, and it's what Wigner cared about. A proof spread across 17 million lines establishes that something is true without helping anyone understand why. Computers verified the Riemann proof before mathematicians had time to read it. We got a law without the understanding that came with Newton's. Extracting the ideas from those proofs is now a research problem of its own, and it's exactly the kind of problem the methods in this essay are for.
+
+## What would change my mind
 
 Three things would change my mind. If structure-first methods keep failing to beat well-tuned standard models at scale over the next few years, I'm wrong about how much they matter. If a larger model, with no changes in architecture or training, reliably chains two facts it learned separately without writing the intermediate step down, I'm wrong about how much structure we need to build in. And if the convergence between models turns out to come from shared training data rather than shared structure in the world, I'm wrong about Wigner.
 
-In 2009 the right bet was more data, and it paid off for seventeen years. It gave us an extraordinary version of Ptolemy's machine. Getting to something closer to Newton means building systems that look for the laws underneath.
+Newton didn't beat Ptolemy by adding more circles. He changed the space of hypotheses so that a simple law could be found. In 2009 the right bet was more data, and it paid off for seventeen years. It gave us an extraordinary version of Ptolemy's machine. Last month we saw what happens when that machine works under rules it has to obey. The part still missing is Wigner's, understanding why the laws it finds are true.
 
 ---
 

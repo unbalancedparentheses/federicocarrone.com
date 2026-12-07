@@ -6,7 +6,7 @@ description = "En 1960 Wigner se asombró ante la irrazonable efectividad de la 
 [taxonomies]
 keywords = ["ai", "llm", "category theory", "symmetry", "physics", "philosophy"]
 [extra]
-source_hash = "03e1772dd3d02bfd"
+source_hash = "eb0eb51dc631e283"
 meta_description = "La matemática de Wigner contra los datos de Google. Qué dicen la simetría, las leyes de conservación y la teoría de categorías sobre una IA que encuentra reglas en vez de ajustar datos."
 author = "Federico Carrone"
 pinned = false
@@ -139,7 +139,7 @@ Pero los modelos muchas veces no logran combinar esas piezas. Un modelo puede sa
 
 Puede haber una razón matemática. [Chang, Mucsányi y Oh](https://arxiv.org/abs/2601.21601) estudiaron si aprender un hecho se propaga a sus consecuencias lógicas. Bajo sus supuestos, la composición se reduce a la conjunción, cualquier conjunción bien definida sobre características lineales tiene que ser bilineal, y la bilinealidad es incompatible con la negación. El resultado vale en un régimen local específico, así que no demuestra que las representaciones lineales no puedan componerse. Sí sugiere que la estructura lineal por sí sola choca contra una pared.
 
-La respuesta obvia es la cadena de razonamiento (*chain of thought*). Los modelos de razonamiento escriben el paso intermedio, "la Torre Eiffel está en París, París está en Francia", y ahí lo resuelven bien. El mes pasado [escribí](https://www.421.news/es/noviembre-de-2026-el-mes-en-que-se-acelero-la-historia/) sobre máquinas que producen así demostraciones de problemas centenarios. No creo que esto debilite el argumento. Un modelo que compone escribiendo cada paso hace lo mismo que un estudiante en un papel, y funciona. Pero significa que la composición vive en el texto que el modelo produce y no en sus pesos, y cada paso cuesta tokens y cada paso puede salir mal. Es la objeción de Chomsky de 2011 en una forma que se puede medir. Memorizar que la Torre Eiffel está en Francia no es lo mismo que poder deducirlo de dos hechos que ya sabés.
+La respuesta obvia es la cadena de razonamiento (*chain of thought*). Los modelos de razonamiento escriben el paso intermedio, "la Torre Eiffel está en París, París está en Francia", y ahí lo resuelven bien. Un modelo que compone escribiendo cada paso hace lo mismo que un estudiante en un papel, y funciona. Pero entonces la composición vive en el texto que el modelo produce y no en sus pesos, y cada paso cuesta tokens y puede salir mal. Memorizar que la Torre Eiffel está en Francia no es lo mismo que poder deducirlo de dos hechos que ya sabés. Voy a volver sobre esto, porque escribir los pasos resulta ser donde empieza la respuesta más interesante.
 
 ## Métodos que buscan reglas
 
@@ -191,8 +191,22 @@ Chomsky tenía razón en que predecir no es explicar, aunque escribir gramática
 
 The Bitter Lesson habla del conocimiento codificado a mano, como las heurísticas de ajedrez escritas por grandes maestros. Métodos como SciML no codifican respuestas a mano. Lo que incorporan es la búsqueda de estructura, a través de la simetría, la conservación, la composición y la abstracción. Ninguno de los dos lados tenía esta opción en 2009, que es usar el aprendizaje para descubrir la estructura en vez de reemplazarla.
 
-Newton no le ganó a Ptolomeo agregando más círculos. Cambió el espacio de hipótesis para que se pudiera encontrar una ley simple. No creo que un lado vaya a reemplazar al otro. Los grandes modelos son muy buenos generando hipótesis, representaciones y programas candidatos, y los métodos que parten de la estructura pueden comprimirlos en reglas que podamos verificar y combinar.
+## Ya está pasando
+
+El mes pasado [escribí](https://www.421.news/es/noviembre-de-2026-el-mes-en-que-se-acelero-la-historia/) sobre la semana en que las máquinas produjeron demostraciones de problemas que los matemáticos venían persiguiendo hacía más de un siglo. Levent Alpöge, trabajando con Claude, publicó una demostración de la hipótesis de Riemann escrita en unos 17 millones de líneas de Lean. Al día siguiente el Lean FRO y la Mathlib Initiative confirmaron que la habían verificado con verificadores desarrollados de forma independiente, y que el teorema coincidía con el enunciado de la hipótesis que ya estaba en Mathlib. En septiembre Claude había formalizado de la misma manera el último teorema de Fermat.
+
+Cuando empecé a escribir este ensayo trataba a la cadena de razonamiento como una objeción que tenía que responder. Ahora creo que es la mejor evidencia a favor del argumento. Fijate cómo se hicieron esas demostraciones. Un modelo de lenguaje, la máquina más ptolemaica que se haya construido, generó millones de pasos candidatos mediante el tipo de ajuste flexible de patrones que vengo describiendo. Cada paso quedó escrito, y cada paso lo verificó el núcleo (*kernel*) de Lean, un programa chico que conoce un puñado de reglas de la lógica y nada más. El modelo no tuvo que componer hechos adentro de sus pesos, porque la composición pasó en la demostración, donde se podía verificar.
+
+El núcleo tiene todas las propiedades de la lista de presas y predadores. Es chico. No le importa con qué datos se entrenó el modelo. Aplica las mismas reglas a cada paso, y un teorema demostrado una vez se puede usar dentro de cualquier demostración posterior. Mathlib es la composición convertida en infraestructura, una biblioteca donde cualquier resultado se puede enchufar en cualquier otro.
+
+Así que la tercera opción ya está dando resultados, y se parece a Ptolomeo y Newton trabajando juntos. El modelo propone a una escala que ninguna persona puede igualar, y un sistema chico de reglas decide qué sobrevive. El mes pasado lo dije como que generar se volvió barato y verificar no. Es la misma división del trabajo vista desde el otro lado.
+
+También cambia dónde todavía hacen falta personas. En [A Proof Is Only as Good as Its Spec](@/articles/2026-06-06-formal-verification-moves-trust/index.es.md) argumenté que la verificación formal no elimina el riesgo. Lo mueve a la especificación. Acá pasa lo mismo. Lean puede confirmar que 17 millones de líneas demuestran un enunciado. No te puede decir si el enunciado es el que querías. Por eso importó que coincidiera con la formulación de la hipótesis de Riemann que estaba en Mathlib, y por eso las demostraciones de VP ≠ VNP hechas por máquinas todavía esperan que alguien confirme que demuestran la conjetura de Valiant y no algo parecido. Elegir el enunciado correcto es la parte de Newton del trabajo, y por ahora la siguen haciendo personas.
+
+Hay algo más que estas demostraciones no nos dan, y es lo que le importaba a Wigner. Una demostración repartida en 17 millones de líneas establece que algo es cierto sin ayudar a nadie a entender por qué. Las computadoras verificaron la demostración de Riemann antes de que los matemáticos tuvieran tiempo de leerla. Obtuvimos una ley sin la comprensión que vino con la de Newton. Extraer las ideas de esas demostraciones es ahora un problema de investigación en sí mismo, y es justo el tipo de problema para el que sirven los métodos de este ensayo.
+
+## Qué me haría cambiar de opinión
 
 Tres cosas me harían cambiar de opinión. Si los métodos que parten de la estructura siguen sin ganarles a modelos estándar bien ajustados a escala en los próximos años, me equivoco sobre cuánto importan. Si un modelo más grande, sin cambios en la arquitectura ni en el entrenamiento, encadena de forma confiable dos hechos que aprendió por separado sin escribir el paso intermedio, me equivoco sobre cuánta estructura hace falta incorporar. Y si la convergencia entre modelos resulta venir de datos de entrenamiento compartidos y no de una estructura compartida del mundo, me equivoco sobre Wigner.
 
-En 2009 la apuesta correcta eran más datos, y rindió durante diecisiete años. Nos dio una versión extraordinaria de la máquina de Ptolomeo. Llegar a algo más parecido a Newton requiere construir sistemas que busquen las leyes que hay debajo.
+Newton no le ganó a Ptolomeo agregando más círculos. Cambió el espacio de hipótesis para que se pudiera encontrar una ley simple. En 2009 la apuesta correcta eran más datos, y rindió durante diecisiete años. Nos dio una versión extraordinaria de la máquina de Ptolomeo. El mes pasado vimos qué pasa cuando esa máquina trabaja bajo reglas que tiene que obedecer. Lo que todavía falta es lo de Wigner, entender por qué son ciertas las leyes que encuentra.
