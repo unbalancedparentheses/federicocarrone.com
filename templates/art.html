@@ -1,0 +1,75 @@
+{% extends "base.html" %}
+{% import "macros/image.html" as image %}
+
+{% block title -%}
+  {{ section.title }} | Federico Carrone
+{%- endblock title %}
+
+{% block long_title -%}
+  {{ section.title }} | Federico Carrone
+{%- endblock long_title %}
+
+{#- Art lives in data/art.toml (add pieces with `make add-art`). Anchor ids
+    come from each entry's `id`, never from the title. Sections without items
+    are skipped. Images keep their own shape: no cropping. -#}
+{% block body %}
+{%- set data = load_data(path = "data/art.toml") %}
+<section class="art full-width content-grid">
+  <header class="listing-head">
+    <h1>{{ section.title }}</h1>
+    {%- if lang == "es" %}
+    <p>Ilustraciones y pinturas que me gustan: cartas de Magic, Warhammer y otras cosas. Cada imagen es de su artista; hacé clic para verla entera.</p>
+    {%- else %}
+    <p>Illustrations and paintings I like: Magic cards, Warhammer and other things. Every image belongs to its artist; click one to see it whole.</p>
+    {%- endif %}
+  </header>
+
+  {%- set_global first_image = true %}
+  {%- for group in data.sections %}
+  {%- if group.items %}
+  <section class="art-group" id="{{ group.title | slugify }}">
+    <h2>{% if lang == "es" %}{{ group.title_es | default(value = group.title) }}{% else %}{{ group.title }}{% endif %}</h2>
+    <ul class="art-grid">
+      {%- for item in group.items %}
+      {%- set source = item.source | default(value = "") -%}
+      {%- set note = item.description | default(value = "") -%}
+      {%- if lang == "es" -%}
+        {%- set source = item.source_es | default(value = source) -%}
+        {%- set note = item.description_es | default(value = note) -%}
+        {%- set alt = item.title ~ ", de " ~ item.artist -%}
+      {%- else -%}
+        {%- set alt = item.title ~ ", by " ~ item.artist -%}
+      {%- endif %}
+      <li id="{{ item.id }}">
+        <figure>
+          <a class="art-image" href="{{ item.image }}">
+            {{ image::img(
+              path = item.image,
+              alt = alt,
+              class = "",
+              sizes = "(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 33vw",
+              widths = [480, 800, 1200],
+              eager = first_image,
+              style = ""
+            ) }}
+          </a>
+          {%- set_global first_image = false %}
+          <figcaption>
+            <span class="art-title">{{ item.title }}</span>
+            <span class="art-credit">{{ item.artist }}{% if item.year %}, {{ item.year }}{% endif %}</span>
+            {%- if source %}
+            <span class="art-source">{% if item.url %}<a href="{{ item.url | safe }}">{{ source }}</a>{% else %}{{ source }}{% endif %}</span>
+            {%- endif %}
+            {%- if note %}
+            <span class="art-note">{{ note }}</span>
+            {%- endif %}
+          </figcaption>
+        </figure>
+      </li>
+      {%- endfor %}
+    </ul>
+  </section>
+  {%- endif %}
+  {%- endfor %}
+</section>
+{% endblock body %}

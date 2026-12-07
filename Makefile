@@ -1,4 +1,4 @@
-.PHONY: uba uba-todo check-translations stamp-translations all build build-css watch check test test-scripts test-site test-built machine-readable check-python check-js check-site check-generated check-links check-ai generate-collections generate-explore-map generate-ideas generate-related generate-search-index new-article new-episode add-video fetch-posters fetch-backlog-posters fetch-backlog-logos optimize-images lighthouse figures
+.PHONY: uba uba-todo check-translations stamp-translations all build build-css watch check test test-scripts test-site test-built machine-readable check-python check-js check-site check-generated check-links check-ai generate-collections generate-explore-map generate-ideas generate-related generate-search-index new-article new-episode add-video add-art fetch-posters fetch-backlog-posters fetch-backlog-logos optimize-images lighthouse figures
 
 NIX_RUN = nix develop --extra-experimental-features 'nix-command flakes' --command
 
@@ -94,6 +94,11 @@ check-ai:
 
 add-video:
 	$(NIX_RUN) python3 scripts/add-video.py "$(URL)"
+
+# A Magic card from Scryfall: make add-art CARD="Force of Will" [SET=all]
+# Any image:                   make add-art URL=https://... ID=my-slug
+add-art:
+	$(NIX_RUN) python3 scripts/add_art.py $(if $(CARD),--card "$(CARD)") $(if $(SET),--set "$(SET)") $(if $(URL),--url "$(URL)") $(if $(ID),--id "$(ID)")
 
 fetch-posters:
 	$(NIX_RUN) python3 scripts/fetch_posters.py

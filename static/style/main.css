@@ -5475,6 +5475,85 @@ main > .search-page > h1 {
   }
 }
 
+/* ---- Art (/art/) --------------------------------------------------------
+   Pieces keep their own shape (card art, covers, paintings): no cropping.
+   A masonry-ish flow via columns, so tall and wide images both sit well. */
+
+.art-group {
+  grid-column: full-width;
+  padding: 3rem var(--gutter) 1rem;
+
+  h2 {
+    margin: 0 0 1.75rem;
+    font-family: var(--font-display);
+    font-size: clamp(1.6rem, 1.2rem + 1.2vw, 2.2rem);
+    font-weight: normal;
+  }
+}
+
+.art-grid {
+  columns: 3 18rem;
+  column-gap: 2rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  > li {
+    break-inside: avoid;
+    margin: 0 0 2.5rem;
+
+    &::before { content: none; }
+  }
+
+  figure { margin: 0; }
+
+  .art-image {
+    display: block;
+
+    img {
+      display: block;
+      width: 100%;
+      height: auto;
+      transition: opacity 0.2s ease;
+    }
+
+    &:hover img, &:focus img { opacity: 0.85; }
+  }
+
+  figcaption {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+    margin-top: 0.9rem;
+    font-family: var(--font-ui);
+    font-size: 0.875rem;
+    color: var(--color-light-darker);
+  }
+
+  .art-title {
+    font-family: var(--font-display);
+    font-size: 1.25rem;
+    color: var(--color-dark);
+  }
+
+  .art-source a {
+    color: inherit;
+    text-decoration: underline;
+    text-decoration-color: var(--color-rule);
+    text-underline-offset: 0.2em;
+
+    &:hover, &:focus { color: var(--color-dark); text-decoration-color: currentColor; }
+  }
+
+  .art-note {
+    margin-top: 0.4rem;
+    font-family: var(--font-text);
+    font-size: 1rem;
+    line-height: 1.5;
+    color: var(--color-dark);
+  }
+}
+
 /* ---- Reading surface: Pagella on white ---------------------------------- */
 /* Modelled on nathan.rs: Pagella (a Palatino clone) at 17px on white, regular-weight serif
    headings, grey dotted links, a 40rem measure. These rules sit last and use
