@@ -57,7 +57,7 @@ def slugify(value: str) -> str:
 
 
 def collection_page_url(spec: dict) -> str:
-    return f"{BASE_URL}/{spec['page']}/"
+    return f"{BASE_URL}/library/{spec['page']}/"
 
 
 def collection_public_url(spec: dict) -> str:
@@ -752,7 +752,7 @@ def main():
     series_list = get_series()
     talks = get_talks()
     about = get_page(CONTENT / "about" / "_index.md", f"{BASE_URL}/about/")
-    sources_page = get_page(CONTENT / "sources" / "_index.md", f"{BASE_URL}/sources/")
+    sources_page = get_page(CONTENT / "library" / "sources" / "_index.md", f"{BASE_URL}/library/sources/")
     curated_collections = [get_curated_collection(spec) for spec in CURATED_COLLECTION_SPECS]
     keywords = generate_keywords_index(articles, series_list)
     updated_date = compute_updated_date(articles, series_list, talks, curated_collections)

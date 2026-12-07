@@ -17,7 +17,7 @@
   switches the fixed button and "more" labels; callers pass translated text
   and /es/ hrefs for everything else.
 #}
-{% macro shelf(href, heading, blurb, data, square, backlog, backlog_label, lang="en", first=false, button_label="") %}
+{% macro shelf(href, heading, blurb, data, square, backlog, backlog_label, lang="en", first=false, button_label="", card=false) %}
   {%- set collection = load_data(path = data) -%}
   {%- set_global total = 0 -%}
   {%- set_global covers = [] -%}
@@ -40,7 +40,7 @@
         {%- endif %}
       </div>
     </div>
-    <div class="shelf-covers{% if square %} is-square{% endif %}">
+    <div class="shelf-covers{% if square %} is-square{% endif %}{% if card %} is-card{% endif %}">
       {%- for item in covers %}
       {%- set alt = item.alt | default(value = item.title) -%}
       {%- if lang == "es" -%}
@@ -62,7 +62,7 @@
 {#- The music page only renders its in-page backlog when it has albums, so the
     button is offered only then; otherwise it would point at a missing anchor. -#}
 {%- set music_backlog_data = load_data(path = "data/music-backlog.toml") -%}
-{%- if music_backlog_data.sections %}{% set music_backlog = "/music/#backlog" %}{% set music_backlog_es = "/es/music/#backlog" %}{% else %}{% set music_backlog = "" %}{% set music_backlog_es = "" %}{% endif %}
+{%- if music_backlog_data.sections %}{% set music_backlog = "/library/music/#backlog" %}{% set music_backlog_es = "/es/library/music/#backlog" %}{% else %}{% set music_backlog = "" %}{% set music_backlog_es = "" %}{% endif %}
 <section class="library full-width content-grid">
   {%- if lang == "es" %}
   <header class="listing-head">
@@ -70,18 +70,18 @@
     <p>Lo que le pasaría a un amigo que me pregunta, y lo que sigue en cada lista. Los puntajes y las fuentes salen de los archivos de datos detrás de cada página.</p>
   </header>
 
-  {{ self::shelf(href = "/es/anime/", heading = "Anime y animación", blurb = "recomendaciones, entre Canon y Vistos", data = "data/anime.toml", square = false, backlog = "/es/anime/backlog/", backlog_label = "Pendientes", lang = lang, first = true) }}
-  {{ self::shelf(href = "/es/movies/", heading = "Películas", blurb = "recomendaciones por género", data = "data/movies.toml", square = false, backlog = "/es/movies/backlog/", backlog_label = "Para ver", lang = lang) }}
-  {{ self::shelf(href = "/es/tv-series/", heading = "Series", blurb = "recomendaciones", data = "data/tv-series.toml", square = false, backlog = "/es/tv-series/backlog/", backlog_label = "Para ver", lang = lang) }}
-  {{ self::shelf(href = "/es/games/", heading = "Juegos", blurb = "recomendaciones, ordenadas por puntaje", data = "data/games.toml", square = false, backlog = "/es/games/backlog/", backlog_label = "Para jugar", lang = lang) }}
-  {{ self::shelf(href = "/es/reading/", heading = "Lecturas", blurb = "libros por tema", data = "data/reading.toml", square = false, backlog = "/es/reading/backlog/", backlog_label = "Para leer", lang = lang) }}
-  {{ self::shelf(href = "/es/music/", heading = "Música", blurb = "discos por género", data = "data/music.toml", square = true, backlog = music_backlog_es, backlog_label = "Para escuchar", lang = lang) }}
-  {{ self::shelf(href = "/es/library/art/", heading = "Arte", blurb = "elegidas: Magic, Warhammer y más", data = "data/art.toml", square = false, backlog = "", backlog_label = "", lang = lang, button_label = "Ver todo") }}
+  {{ self::shelf(href = "/es/library/anime/", heading = "Anime y animación", blurb = "recomendaciones, entre Canon y Vistos", data = "data/anime.toml", square = false, backlog = "/es/library/anime/backlog/", backlog_label = "Pendientes", lang = lang, first = true) }}
+  {{ self::shelf(href = "/es/library/movies/", heading = "Películas", blurb = "recomendaciones por género", data = "data/movies.toml", square = false, backlog = "/es/library/movies/backlog/", backlog_label = "Para ver", lang = lang) }}
+  {{ self::shelf(href = "/es/library/tv-series/", heading = "Series", blurb = "recomendaciones", data = "data/tv-series.toml", square = false, backlog = "/es/library/tv-series/backlog/", backlog_label = "Para ver", lang = lang) }}
+  {{ self::shelf(href = "/es/library/games/", heading = "Juegos", blurb = "recomendaciones, ordenadas por puntaje", data = "data/games.toml", square = false, backlog = "/es/library/games/backlog/", backlog_label = "Para jugar", lang = lang) }}
+  {{ self::shelf(href = "/es/library/reading/", heading = "Lecturas", blurb = "libros por tema", data = "data/reading.toml", square = false, backlog = "/es/library/reading/backlog/", backlog_label = "Para leer", lang = lang) }}
+  {{ self::shelf(href = "/es/library/music/", heading = "Música", blurb = "discos por género", data = "data/music.toml", square = true, backlog = music_backlog_es, backlog_label = "Para escuchar", lang = lang) }}
+  {{ self::shelf(href = "/es/library/art/", heading = "Arte", blurb = "elegidas: Magic, Warhammer y más", data = "data/art.toml", square = false, backlog = "", backlog_label = "", lang = lang, button_label = "Ver todo", card = true) }}
 
   <div class="shelf-links">
-    <a href="/es/listening/"><strong>YouTube y podcasts</strong><span>Charlas y podcasts a los que siempre vuelvo, por año.</span></a>
-    <a href="/es/sources/"><strong>Fuentes</strong><span>Blogs, newsletters y feeds que sigo.</span></a>
-    <a href="/es/quotes/"><strong>Citas</strong><span>Frases a las que vuelvo.</span></a>
+    <a href="/es/library/listening/"><strong>YouTube y podcasts</strong><span>Charlas y podcasts a los que siempre vuelvo, por año.</span></a>
+    <a href="/es/library/sources/"><strong>Fuentes</strong><span>Blogs, newsletters y feeds que sigo.</span></a>
+    <a href="/es/library/quotes/"><strong>Citas</strong><span>Frases a las que vuelvo.</span></a>
   </div>
   {%- else %}
   <header class="listing-head">
@@ -89,18 +89,18 @@
     <p>What I'd hand a friend who asked, and what is next in each queue. Ratings and sources come from the data files behind each page.</p>
   </header>
 
-  {{ self::shelf(href = "/anime/", heading = "Anime & Animation", blurb = "picks, Canon and Watched", data = "data/anime.toml", square = false, backlog = "/anime/backlog/", backlog_label = "Backlog", first = true) }}
-  {{ self::shelf(href = "/movies/", heading = "Movies", blurb = "picks by genre", data = "data/movies.toml", square = false, backlog = "/movies/backlog/", backlog_label = "Want to Watch") }}
-  {{ self::shelf(href = "/tv-series/", heading = "Series", blurb = "picks", data = "data/tv-series.toml", square = false, backlog = "/tv-series/backlog/", backlog_label = "Want to Watch") }}
-  {{ self::shelf(href = "/games/", heading = "Games", blurb = "picks, sorted by rating", data = "data/games.toml", square = false, backlog = "/games/backlog/", backlog_label = "Want to Play") }}
-  {{ self::shelf(href = "/reading/", heading = "Reading", blurb = "books by theme", data = "data/reading.toml", square = false, backlog = "/reading/backlog/", backlog_label = "Want to Read") }}
-  {{ self::shelf(href = "/music/", heading = "Music", blurb = "albums by genre", data = "data/music.toml", square = true, backlog = music_backlog, backlog_label = "Want to Listen") }}
-  {{ self::shelf(href = "/library/art/", heading = "Art", blurb = "picks: Magic, Warhammer and more", data = "data/art.toml", square = false, backlog = "", backlog_label = "", button_label = "View all") }}
+  {{ self::shelf(href = "/library/anime/", heading = "Anime & Animation", blurb = "picks, Canon and Watched", data = "data/anime.toml", square = false, backlog = "/library/anime/backlog/", backlog_label = "Backlog", first = true) }}
+  {{ self::shelf(href = "/library/movies/", heading = "Movies", blurb = "picks by genre", data = "data/movies.toml", square = false, backlog = "/library/movies/backlog/", backlog_label = "Want to Watch") }}
+  {{ self::shelf(href = "/library/tv-series/", heading = "Series", blurb = "picks", data = "data/tv-series.toml", square = false, backlog = "/library/tv-series/backlog/", backlog_label = "Want to Watch") }}
+  {{ self::shelf(href = "/library/games/", heading = "Games", blurb = "picks, sorted by rating", data = "data/games.toml", square = false, backlog = "/library/games/backlog/", backlog_label = "Want to Play") }}
+  {{ self::shelf(href = "/library/reading/", heading = "Reading", blurb = "books by theme", data = "data/reading.toml", square = false, backlog = "/library/reading/backlog/", backlog_label = "Want to Read") }}
+  {{ self::shelf(href = "/library/music/", heading = "Music", blurb = "albums by genre", data = "data/music.toml", square = true, backlog = music_backlog, backlog_label = "Want to Listen") }}
+  {{ self::shelf(href = "/library/art/", heading = "Art", blurb = "picks: Magic, Warhammer and more", data = "data/art.toml", square = false, backlog = "", backlog_label = "", button_label = "View all", card = true) }}
 
   <div class="shelf-links">
-    <a href="/listening/"><strong>YouTube &amp; Podcasts</strong><span>Talks and podcasts I keep returning to, by year.</span></a>
-    <a href="/sources/"><strong>Sources</strong><span>Blogs, newsletters, and feeds I follow.</span></a>
-    <a href="/quotes/"><strong>Quotes</strong><span>Lines I keep coming back to.</span></a>
+    <a href="/library/listening/"><strong>YouTube &amp; Podcasts</strong><span>Talks and podcasts I keep returning to, by year.</span></a>
+    <a href="/library/sources/"><strong>Sources</strong><span>Blogs, newsletters, and feeds I follow.</span></a>
+    <a href="/library/quotes/"><strong>Quotes</strong><span>Lines I keep coming back to.</span></a>
   </div>
   {%- endif %}
 </section>

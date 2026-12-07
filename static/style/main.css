@@ -3703,6 +3703,14 @@ article.series-episode .previous-next-episodes > a {
     height: 12.5rem;
     width: 12.5rem;
   }
+
+  /* Magic cards are 63 x 88 mm: keep the real proportions, never crop. */
+  &.is-card img {
+    height: 15rem;
+    width: auto;
+    aspect-ratio: 63 / 88;
+    object-fit: contain;
+  }
 }
 
 .shelf-more {

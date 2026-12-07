@@ -37,7 +37,7 @@
         <a class="reading-nav-sub" href="#watched-{{ group.title | slugify }}">{% if lang == "es" %}{% if group.title_es is defined %}{{ group.title_es }}{% else %}{{ group.title }}{% endif %}{% else %}{{ group.title }}{% endif %}</a>
       {% endif %}
     {% endfor %}
-    <a href="{% if lang == "es" %}/es/anime/backlog/{% else %}/anime/backlog/{% endif %}">{% if lang == "es" %}Pendientes{% else %}Backlog{% endif %} &rarr;</a>
+    <a href="{% if lang == "es" %}/es/library/anime/backlog/{% else %}/library/anime/backlog/{% endif %}">{% if lang == "es" %}Pendientes{% else %}Backlog{% endif %} &rarr;</a>
   </nav>
 
   <h2 id="canon">Canon</h2>
@@ -91,11 +91,11 @@
     {%- if lang == "es" %}
     <h2>Pendientes</h2>
     <p>Todo lo que quiero ver después está en su propia página.</p>
-    <p><a href="/es/anime/backlog/">Ver todo lo pendiente &rarr;</a></p>
+    <p><a href="/es/library/anime/backlog/">Ver todo lo pendiente &rarr;</a></p>
     {%- else %}
     <h2>Backlog</h2>
     <p>Everything I want to watch next lives on its own page.</p>
-    <p><a href="/anime/backlog/">Browse the anime &amp; animation backlog &rarr;</a></p>
+    <p><a href="/library/anime/backlog/">Browse the anime &amp; animation backlog &rarr;</a></p>
     {%- endif %}
   </aside>
 </article>

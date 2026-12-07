@@ -33,7 +33,7 @@
       {% for group in data.sections %}
         <a href="#{{ group.title | slugify }}">{% if lang == "es" %}{% if group.title_es is defined %}{{ group.title_es }}{% else %}{{ group.title }}{% endif %}{% else %}{{ group.title }}{% endif %}</a>
       {% endfor %}
-      <a href="{% if lang == "es" %}/es/reading/backlog/{% else %}/reading/backlog/{% endif %}">{% if lang == "es" %}Para leer{% else %}Want to Read{% endif %} &rarr;</a>
+      <a href="{% if lang == "es" %}/es/library/reading/backlog/{% else %}/library/reading/backlog/{% endif %}">{% if lang == "es" %}Para leer{% else %}Want to Read{% endif %} &rarr;</a>
     </nav>
   {% endif %}
 
@@ -58,11 +58,11 @@
     {%- if lang == "es" %}
     <h2>Para leer</h2>
     <p>Todo lo que quiero leer después está en su propia página.</p>
-    <p><a href="/es/reading/backlog/">Ver todo lo pendiente &rarr;</a></p>
+    <p><a href="/es/library/reading/backlog/">Ver todo lo pendiente &rarr;</a></p>
     {%- else %}
     <h2>Want to Read</h2>
     <p>Everything I want to read next lives on its own page.</p>
-    <p><a href="/reading/backlog/">Browse the reading backlog &rarr;</a></p>
+    <p><a href="/library/reading/backlog/">Browse the reading backlog &rarr;</a></p>
     {%- endif %}
   </aside>
 </article>

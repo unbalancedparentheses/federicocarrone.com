@@ -48,7 +48,7 @@ def git(*args: str) -> str:
 
 
 def source_paths(path: str) -> list[pathlib.Path]:
-    """Content folder and data files behind a URL path such as /es/movies/."""
+    """Content folder and data files behind a URL path such as /es/library/movies/."""
     parts = [p for p in path.strip("/").split("/") if p]
     if parts and parts[0] == "es":
         parts = parts[1:]
@@ -60,8 +60,9 @@ def source_paths(path: str) -> list[pathlib.Path]:
         stem = folder.parent / folder.name
         return [f for f in (stem.with_suffix(".md"), stem.with_suffix(".es.md")) if f.is_file()]
     paths = [folder]
-    if len(parts) == 1:
-        name = parts[0]
+    # Collections live under /library/<name>/; their data files share the name.
+    name = parts[1] if parts[0] == "library" and len(parts) == 2 else (parts[0] if len(parts) == 1 else "")
+    if name:
         paths += sorted(DATA.glob(f"{name}.*")) + sorted(DATA.glob(f"{name}-*"))
         for pattern in EXTRA_DATA.get(name, []):
             paths += sorted(DATA.glob(pattern))

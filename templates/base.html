@@ -359,7 +359,7 @@
       <li><a href="{{ lp }}/articles/"{% if cp is starting_with("/articles") %} aria-current="page"{% endif %}>{{ trans(key = "nav_articles", lang = lang) }}</a></li>
       <li><a href="{{ lp }}/series/"{% if cp is starting_with("/series") %} aria-current="page"{% endif %}>{{ trans(key = "nav_series", lang = lang) }}</a></li>
       <li><a href="{{ lp }}/talks/"{% if cp is starting_with("/talks") %} aria-current="page"{% endif %}>{{ trans(key = "nav_talks", lang = lang) }}</a></li>
-      <li><a href="{{ lp }}/library/"{% if cp is starting_with("/library") or cp is starting_with("/anime") or cp is starting_with("/movies") or cp is starting_with("/tv-series") or cp is starting_with("/games") or cp is starting_with("/music") or cp is starting_with("/listening") or cp is starting_with("/reading") or cp is starting_with("/sources") or cp is starting_with("/quotes") or cp is starting_with("/art/") %} aria-current="page"{% endif %}>{{ trans(key = "nav_library", lang = lang) }}</a></li>
+      <li><a href="{{ lp }}/library/"{% if cp is starting_with("/library/") or cp == "/library" %} aria-current="page"{% endif %}>{{ trans(key = "nav_library", lang = lang) }}</a></li>
       <li><a href="{{ lp }}/explore/"{% if cp is starting_with("/explore") or cp is starting_with("/data") %} aria-current="page"{% endif %}>{{ trans(key = "nav_explore", lang = lang) }}</a></li>
       <li><a href="{{ lp }}/licenciatura-sistemas-complejos/"{% if cp is starting_with("/licenciatura-sistemas-complejos") %} aria-current="page"{% endif %}>{{ trans(key = "nav_degree", lang = lang) }}</a></li>
       <li><a href="{{ lp }}/search/"{% if cp is starting_with("/search") %} aria-current="page"{% endif %}>{{ trans(key = "nav_search", lang = lang) }}</a></li>
