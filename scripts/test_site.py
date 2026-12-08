@@ -339,6 +339,62 @@ def check_unique_header_images():
             error(f"Duplicate header_image {img} used by: {', '.join(paths)}")
 
 
+
+def image_size(path: Path):
+    """Width and height of a PNG, GIF, JPEG or WebP file, or None."""
+    d = path.read_bytes()
+    if d[:8] == b"\x89PNG\r\n\x1a\n":
+        return int.from_bytes(d[16:20], "big"), int.from_bytes(d[20:24], "big")
+    if d[:6] in (b"GIF87a", b"GIF89a"):
+        return int.from_bytes(d[6:8], "little"), int.from_bytes(d[8:10], "little")
+    if d[:4] == b"RIFF" and d[8:12] == b"WEBP":
+        kind = d[12:16]
+        if kind == b"VP8X":
+            return 1 + int.from_bytes(d[24:27], "little"), 1 + int.from_bytes(d[27:30], "little")
+        if kind == b"VP8 ":
+            return int.from_bytes(d[26:28], "little") & 0x3FFF, int.from_bytes(d[28:30], "little") & 0x3FFF
+        if kind == b"VP8L":
+            b = int.from_bytes(d[21:25], "little")
+            return (b & 0x3FFF) + 1, ((b >> 14) & 0x3FFF) + 1
+    if d[:2] == b"\xff\xd8":
+        i = 2
+        while i + 9 < len(d):
+            if d[i] != 0xFF:
+                return None
+            marker = d[i + 1]
+            if marker in (0xC0, 0xC1, 0xC2, 0xC3, 0xC5, 0xC6, 0xC7, 0xC9, 0xCA, 0xCB, 0xCD, 0xCE, 0xCF):
+                return int.from_bytes(d[i + 7:i + 9], "big"), int.from_bytes(d[i + 5:i + 7], "big")
+            i += 2 + int.from_bytes(d[i + 2:i + 4], "big")
+    return None
+
+
+def check_variant_shapes(public_dir: Path, rel, text, seen):
+    """Every srcset variant must keep the shape the <img> declares.
+
+    Zola names a variant after the source path and the resize settings, not
+    the image contents, so a picture replaced under the same name can keep
+    serving an old variant of a different shape; browsers then draw it
+    squashed (this happened to the Force of Will card in December 2026).
+    """
+    for tag in re.findall(r"<img\b[^>]*>", text):
+        w = re.search(r'\swidth="(\d+)"', tag)
+        h = re.search(r'\sheight="(\d+)"', tag)
+        srcset = re.search(r'\ssrcset="([^"]*)"', tag)
+        if not (w and h and srcset) or int(w.group(1)) == 0:
+            continue
+        ratio = int(h.group(1)) / int(w.group(1))
+        for name in re.findall(r"processed_images/([A-Za-z0-9._-]+)", srcset.group(1)):
+            if name in seen:
+                continue
+            seen.add(name)
+            f = public_dir / "processed_images" / name
+            size = image_size(f) if f.is_file() else None
+            if size and abs(size[1] - size[0] * ratio) > 2:
+                error(f"public/{rel}: processed_images/{name} is {size[0]}x{size[1]}, "
+                      f"but the <img> says {w.group(1)}x{h.group(1)}: a stale variant "
+                      "of a replaced image (delete it from static/processed_images and the deploy cache)")
+
+
 def check_built_site(public_dir: Path):
     """Validate built HTML, JSON-LD, srcset, BibTeX keys, search indexes, and RSS feeds."""
     if not public_dir.is_dir():
@@ -346,12 +402,15 @@ def check_built_site(public_dir: Path):
         return
 
     bibtex_keys = {"en": {}, "es": {}}
+    seen_variants = set()
     for html in sorted(public_dir.rglob("*.html")):
         rel = html.relative_to(public_dir)
         text = html.read_text(encoding="utf-8", errors="ignore")
 
         if 'srcset=""' in text:
             error(f"public/{rel}: contains invalid empty srcset=\"\"")
+
+        check_variant_shapes(public_dir, rel, text, seen_variants)
 
         for idx, m in enumerate(re.finditer(r'<script type="application/ld\+json">(.*?)</script>', text, re.S), 1):
             try:

@@ -26,8 +26,23 @@ jobs:
 
       - name: Restore processed image cache
         run: |
-          mkdir -p static/processed_images "${HOME}/.cache/federicocarrone-processed-images"
-          cp -a "${HOME}/.cache/federicocarrone-processed-images/." static/processed_images/ 2>/dev/null || true
+          cache="${HOME}/.cache/federicocarrone-processed-images"
+          mkdir -p static/processed_images "$cache"
+          cp -a "$cache/." static/processed_images/ 2>/dev/null || true
+          # Zola names a resized variant after the source path and the resize
+          # settings, not the image contents, so an image replaced under the
+          # same name would keep serving its old variants. Drop the variants of
+          # every file changed since the commit the cache was built from; with
+          # no record of that commit, start the cache over.
+          built_from=$(cat "${cache}.commit" 2>/dev/null || true)
+          if [ -n "$built_from" ] && git cat-file -e "${built_from}^{commit}" 2>/dev/null; then
+            git diff --name-only "$built_from" HEAD -- static content | while read -r f; do
+              stem=$(basename "${f%.*}")
+              rm -f static/processed_images/"$stem".*
+            done
+          else
+            find static/processed_images -mindepth 1 -delete
+          fi
 
       - name: Run checks and source validation
         run: |
@@ -44,6 +59,7 @@ jobs:
         run: |
           rm -rf "${HOME}/.cache/federicocarrone-processed-images"
           cp -a static/processed_images "${HOME}/.cache/federicocarrone-processed-images"
+          git rev-parse HEAD > "${HOME}/.cache/federicocarrone-processed-images.commit"
 
       - name: Validate built output
         run: make test-built
