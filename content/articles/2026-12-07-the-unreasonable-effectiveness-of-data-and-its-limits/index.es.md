@@ -6,7 +6,7 @@ description = "En 1960 Wigner se asombró ante la irrazonable efectividad de la 
 [taxonomies]
 keywords = ["ai", "llm", "category theory", "symmetry", "physics", "philosophy"]
 [extra]
-source_hash = "61212edad6cb87c4"
+source_hash = "f52967944580da91"
 meta_description = "La matemática de Wigner contra los datos de Google. Qué dicen la simetría, las leyes de conservación y la teoría de categorías sobre una IA que encuentra reglas en vez de ajustar datos."
 author = "Federico Carrone"
 pinned = false
@@ -27,7 +27,7 @@ En 2009 tres investigadores de Google, Alon Halevy, Peter Norvig y Fernando Pere
 
 Desde entonces, la inteligencia artificial fue una larga demostración de que Google tenía razón. Uso modelos de lenguaje todos los días, armo empresas sobre ellos, y hace un año uno de ellos cambió mi forma de trabajar. No escribo esto como escéptico.
 
-Aun así, creo que Wigner estaba haciendo la pregunta más profunda. Los datos siempre fueron necesarios, pero la ciencia avanzó cuando alguien encontró la regla que había debajo, y las reglas que perduraron tenían algunas cosas en común. Respetaban simetrías, implicaban leyes de conservación y se podían combinar con otras reglas. La matemática de esa búsqueda, que va de Felix Klein y Emmy Noether a la teoría de categorías, está apareciendo ahora dentro del aprendizaje automático. Quiero repasar qué muestra y dónde la evidencia es débil. También creo que la respuesta ya está apareciendo, en un lugar sobre el que escribí el mes pasado, las demostraciones verificadas por máquinas.
+Aun así, creo que Wigner estaba haciendo la pregunta más profunda. Los datos siempre fueron necesarios, pero la ciencia avanzó cuando alguien encontró la regla que había debajo, y las reglas que perduraron tenían algunas cosas en común. Respetaban simetrías, implicaban leyes de conservación y se podían combinar con otras reglas. La matemática de esa búsqueda, que va de Felix Klein y Emmy Noether a la teoría de categorías, está apareciendo ahora dentro del aprendizaje automático. Quiero repasar qué muestra y dónde la evidencia es débil. También creo que las demostraciones verificadas por máquinas sobre las que escribí el mes pasado ya dan parte de la respuesta.
 
 ## Epiciclos
 
@@ -171,13 +171,13 @@ El modelo recuperado es chico, dos términos en vez de miles de pesos. Sigue fun
 
 Los grandes modelos de lenguaje son extraordinarios en amplitud, pero son débiles en la mayoría de esas propiedades, y las fallas más visibles de la IA actual, desde los disparates dichos con seguridad hasta el razonamiento que se rompe cuando reformulás una pregunta, están justo en esos huecos.
 
-No digo que estas propiedades hagan verdadera a una regla. Kuhn lo objetaría, y con razón, porque la ley de Newton las tenía todas y aun así se rompió con Mercurio. En 1977 enumeró lo que los científicos usan de verdad para elegir entre teorías: precisión, consistencia, alcance, simplicidad y fecundidad. La lista de arriba se parece mucho a la suya. Un modelo ajustado ya tiene precisión, así que la afirmación es más modesta de lo que parece. La ciencia siempre prefirió las teorías que tienen las otras cuatro, y un sistema que las busca está haciendo lo que hacen los científicos.
+No digo que estas propiedades hagan verdadera a una regla. Kuhn lo objetaría, y con razón, porque la ley de Newton las tenía todas y aun así no podía explicar un pequeño corrimiento en la órbita de Mercurio. En 1977 enumeró lo que los científicos usan de verdad para elegir entre teorías: precisión, consistencia, alcance, simplicidad y fecundidad. La lista de arriba se parece mucho a la suya. Un modelo ajustado ya tiene precisión, así que la afirmación es más modesta de lo que parece. La ciencia siempre prefirió las teorías que tienen las otras cuatro, y un sistema que las busca está haciendo lo que hacen los científicos.
 
 ## El punto débil del lado de la estructura
 
 El bando de la estructura tiene un problema de credibilidad. Durante décadas publicó definiciones mientras el bando de los datos sacaba sistemas que funcionaban, y eso sigue siendo cierto en parte. En 2025 y 2026 hubo una ola de papers que aplican teoría de categorías a modelos de lenguaje. Sridhar Mahadevan propuso [transformers de extensiones de Kan](https://arxiv.org/abs/2605.27259) que unifican la atención y la difusión en un mismo lenguaje categórico, y otro grupo agregó una [función de pérdida que penaliza a la atención cuando rompe la estructura categórica](https://doi.org/10.1007/978-3-032-18162-6_3) y reportó mejoras en benchmarks chicos de composicionalidad. Muchos de estos papers me parecen interesantes. La mayoría define cosas y pocos las prueban. Los experimentos que existen están a la escala de GPT-2 o de benchmarks chicos como SCAN, y no encontré replicaciones independientes.
 
-Kuhn diría que así se comportan los paradigmas. Anomalías como la maldición de la inversión no tiran abajo a uno. Se las rodea, y la cadena de razonamiento es una muy buena forma de rodearlas. Un paradigma se reemplaza solo cuando un rival puede hacer mejor el trabajo de todos los días, y el lado de la estructura todavía no puede.
+Kuhn diría que así se comportan los paradigmas. Anomalías como la maldición de la inversión no tiran abajo a uno. Se las rodea, y la cadena de razonamiento es una muy buena forma de rodearlas. Un paradigma se reemplaza cuando un rival parece capaz de resolver los problemas que el viejo no resuelve, y el lado de la estructura todavía no convenció a mucha gente de eso.
 
 También hay una objeción más dura. La física tiene leyes de baja dimensión. El lenguaje y la historia están llenos de hechos contingentes que no entran en una servilleta, como quién ganó una elección o qué significa una palabra en Buenos Aires. Quizás no haya una ley compacta del lenguaje para encontrar, y un modelo enorme ajustado a los datos sea la herramienta correcta.
 
@@ -197,7 +197,7 @@ El núcleo tiene la mayoría de las propiedades de la lista de presas y predador
 
 Así que la tercera opción ya está dando resultados, y se parece a Ptolomeo y Newton trabajando juntos. El modelo propone a una escala que ninguna persona puede igualar, y un sistema chico de reglas decide qué sobrevive. El mes pasado lo dije como que generar se volvió barato y verificar no. Es la misma división del trabajo vista desde el otro lado.
 
-Taleb diría que es una estrategia de barra (*barbell*). De un lado hay un generador enorme y barato que se equivoca seguido. Del otro, un verificador chiquito que solo sabe decir que no, construido sobre una lógica que tiene más de dos mil años. No hace falta confiar en el generador, solo en el verificador, y el verificador es lo bastante chico como para auditarlo.
+Taleb diría que es una estrategia de barra (*barbell*). De un lado hay un generador enorme y barato que se equivoca seguido. Del otro, un verificador chiquito que solo sabe decir que no, siguiendo reglas tan simples que entran en unas pocas páginas. No hace falta confiar en el generador, solo en el verificador, y el verificador es lo bastante chico como para auditarlo.
 
 Taleb también diría que la tecnología sale de los que meten mano y prueban, y que la teoría llega después a llevarse el crédito. Creo que tiene bastante razón, y las demostraciones en Lean son justamente eso, prueba y error a una escala enorme, dentro de reglas que deciden qué cuenta.
 

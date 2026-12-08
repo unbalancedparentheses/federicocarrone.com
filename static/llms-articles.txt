@@ -22,7 +22,7 @@ In 2009 three researchers at Google, Alon Halevy, Peter Norvig and Fernando Pere
 
 Since then, artificial intelligence has been one long proof that Google was right. I use language models every day, I build companies on top of them, and a year ago one of them changed the way I work. I'm not writing this as a skeptic.
 
-Still, I think Wigner was asking the deeper question. Data was always necessary, but science advanced when someone found the rule underneath it, and the rules that lasted had a few things in common. They respected symmetries, they implied conservation laws, and they could be combined with other rules. The mathematics of that search, which goes from Felix Klein and Emmy Noether to category theory, is now showing up inside machine learning. I want to go through what it shows and where the evidence is weak. I also think the answer is already showing up, in a place I wrote about last month, the machine-checked proofs.
+Still, I think Wigner was asking the deeper question. Data was always necessary, but science advanced when someone found the rule underneath it, and the rules that lasted had a few things in common. They respected symmetries, they implied conservation laws, and they could be combined with other rules. The mathematics of that search, which goes from Felix Klein and Emmy Noether to category theory, is now showing up inside machine learning. I want to go through what it shows and where the evidence is weak. I also think the machine-checked proofs I wrote about last month already give part of the answer.
 
 ## Epicycles
 
@@ -166,13 +166,13 @@ The recovered model is small, two terms instead of thousands of weights. It keep
 
 Large language models are extraordinary at breadth, but they're weak on most of those properties, and the most visible failures of current AI, from confident nonsense to reasoning that breaks when you rephrase a question, sit in those gaps.
 
-I'm not claiming these properties make a rule true. Kuhn would object, and he'd be right to, since Newton's law had all of them and still broke at Mercury. In 1977 he listed what scientists actually use to choose between theories: accuracy, consistency, scope, simplicity and fruitfulness. The list above is close to his. A fitted model already has accuracy, so the claim is smaller than it sounds. Science has always preferred theories with the other four, and a system that looks for them is doing what scientists do.
+I'm not claiming these properties make a rule true. Kuhn would object, and he'd be right to, since Newton's law had all of them and still couldn't account for a small drift in Mercury's orbit. In 1977 he listed what scientists actually use to choose between theories: accuracy, consistency, scope, simplicity and fruitfulness. The list above is close to his. A fitted model already has accuracy, so the claim is smaller than it sounds. Science has always preferred theories with the other four, and a system that looks for them is doing what scientists do.
 
 ## The weak spot of the structure side
 
 The structure camp has a credibility problem. For decades it published definitions while the data camp shipped working systems, and that's still partly true. In 2025 and 2026 there has been a wave of papers applying category theory to language models. Sridhar Mahadevan has proposed [Kan extension transformers](https://arxiv.org/abs/2605.27259) that unify attention and diffusion in one categorical language, and another group added a [loss that penalizes attention when it breaks categorical structure](https://doi.org/10.1007/978-3-032-18162-6_3) and reported gains on small compositional benchmarks. I find many of these papers interesting. Most define things and few test them. The experiments that exist are at the scale of GPT-2 or small benchmarks like SCAN, and I haven't found independent replications.
 
-Kuhn would say this is how paradigms behave. Anomalies like the reversal curse don't bring one down. They get worked around, and chain of thought is a very good workaround. A paradigm is replaced only when a rival can do the daily work better, and the structure side can't yet.
+Kuhn would say this is how paradigms behave. Anomalies like the reversal curse don't bring one down. They get worked around, and chain of thought is a very good workaround. A paradigm gets replaced when a rival looks like it can solve the problems the old one can't, and the structure side hasn't convinced many people of that yet.
 
 There's also a harder objection. Physics has low-dimensional laws. Language and history are full of contingent facts that don't fit on a napkin, like who won an election or what a word happens to mean in Buenos Aires. Maybe there's no compact law of language to find, and a huge fitted model is the right tool for it.
 
@@ -192,7 +192,7 @@ The kernel has most of the properties from the predator and prey list. It's tiny
 
 So the third option is already producing results, and it looks like Ptolemy and Newton working together. The model proposes at a scale no person can match, and a small system of rules decides what survives. Last month I put it as generating got cheap and verifying didn't. It's the same division of labor seen from the other side.
 
-Taleb would call this a barbell. On one side there's a huge, cheap generator that's wrong often. On the other there's a tiny checker that only knows how to say no, built on logic that's over two thousand years old. You don't have to trust the generator, only the checker, and the checker is small enough to audit.
+Taleb would call this a barbell. On one side there's a huge, cheap generator that's wrong often. On the other there's a tiny checker that only knows how to say no, following rules simple enough to write on a few pages. You don't have to trust the generator, only the checker, and the checker is small enough to audit.
 
 Taleb would also say that technology comes from tinkering, and theory shows up later to take the credit. I think he's mostly right, and the Lean proofs are tinkering at enormous scale, inside rules that decide what counts.
 
