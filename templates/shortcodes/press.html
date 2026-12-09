@@ -1,0 +1,11 @@
+{#- Press coverage from data/press.toml. topic filters by topic; order is "asc" or "desc" by date. -#}
+{%- set press = load_data(path = "data/press.toml") -%}
+{%- set items = press.item | sort(attribute = "date") -%}
+{%- if order is defined and order == "desc" %}{% set items = items | reverse %}{% endif -%}
+<ul class="press-list">
+{%- for it in items %}
+  {%- if topic is not defined or topic in it.topics %}
+  <li><time datetime="{{ it.date }}">{% if lang == "es" %}{{ it.date | date(format = "%-d de %B de %Y", locale = "es_AR") }}{% else %}{{ it.date | date(format = "%B %-d, %Y") }}{% endif %}</time>. <strong>{{ it.outlet }}</strong>: <a href="{{ it.url | safe }}" lang="es">{{ it.title }}</a>{% if it.author %}{% if lang == "es" %}, por {% else %}, by {% endif %}{{ it.author }}{% endif %}.</li>
+  {%- endif %}
+{%- endfor %}
+</ul>
