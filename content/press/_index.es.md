@@ -7,7 +7,7 @@ description = "Notas de prensa sobre los proyectos de Federico Carrone, empezand
 source_hash = "e4bab3b3937c07f8"
 meta_description = "Notas de prensa sobre los proyectos de Federico Carrone, entre ellos la Licenciatura en Sistemas Complejos de la UBA."
 header_image = "/images/photos/lsc-launch-fce-2026.webp"
-header_image_caption = "Presentación de la Licenciatura en Sistemas Complejos en la Facultad de Ciencias Económicas de la UBA, 11 de noviembre de 2026. Foto: Infobae."
+header_image_caption = "Presentación de la Licenciatura en Sistemas Complejos en la Facultad de Ciencias Económicas de la UBA, 11 de noviembre de 2026. Foto: UBA."
 header_image_alt = "Seis personas de pie sobre un escenario frente a una pantalla con el logo de UBA Económicas"
 +++
 

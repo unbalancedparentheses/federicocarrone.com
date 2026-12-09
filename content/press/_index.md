@@ -6,7 +6,7 @@ description = "Press coverage of Federico Carrone's projects, starting with the 
 [extra]
 meta_description = "Press coverage of Federico Carrone's projects, including UBA's Licenciatura en Sistemas Complejos."
 header_image = "/images/photos/lsc-launch-fce-2026.webp"
-header_image_caption = "Launch of the Licenciatura en Sistemas Complejos at UBA's School of Economics, November 11, 2026. Photo: Infobae."
+header_image_caption = "Launch of the Licenciatura en Sistemas Complejos at UBA's School of Economics, November 11, 2026. Photo: UBA."
 header_image_alt = "Six people standing on a stage in front of a screen with the UBA Económicas logo"
 +++
 

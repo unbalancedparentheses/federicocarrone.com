@@ -9,7 +9,7 @@ keywords = ["education", "argentina", "ai", "complex systems"]
 meta_description = "UBA's new Complex Systems degree: from Clementina and the Instituto de Cálculo to AI. What it teaches, why now and how to apply."
 author = "Federico Carrone"
 header_image = "/images/photos/lsc-launch-fce-2026.webp"
-header_image_caption = "Launch of the Licenciatura en Sistemas Complejos at UBA's School of Economics, November 11, 2026. From left to right, Federico Carrone, Daniel Hadad, José Luis Giusti, María Catalina Nosiglia, Raúl Bertero and Juan Ruocco. Photo: Infobae."
+header_image_caption = "Launch of the Licenciatura en Sistemas Complejos at UBA's School of Economics, November 11, 2026. From left to right, Federico Carrone, Daniel Hadad, José Luis Giusti, María Catalina Nosiglia, Raúl Bertero and Juan Ruocco. Photo: UBA."
 header_image_note = "The day the degree was presented in public."
 header_image_alt = "Six people standing on a stage in front of a screen with the UBA Económicas logo, in front of a long table with microphones"
 +++
@@ -24,7 +24,7 @@ That idea, people from different fields sitting in front of the same problem, is
 
 ![Federico Carrone speaking at a lectern with a microphone, in a dark jacket and white shirt, in front of a rust-colored curtain.](/images/photos/lsc-launch-carrone-lectern.webp)
 
-*Presenting the degree at the School of Economics, November 11, 2026. Photo: Infobae.*
+*Presenting the degree at the School of Economics, November 11, 2026. Photo: UBA.*
 
 ## Why now
 

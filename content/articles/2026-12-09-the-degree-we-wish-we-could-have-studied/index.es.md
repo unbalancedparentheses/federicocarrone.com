@@ -6,11 +6,11 @@ description = "El 11 de noviembre presentamos en la UBA la Licenciatura en Siste
 [taxonomies]
 keywords = ["education", "argentina", "ai", "complex systems"]
 [extra]
-source_hash = "e970d4f20cdb326b"
+source_hash = "66e43c06cf829cc0"
 meta_description = "La Licenciatura en Sistemas Complejos de la UBA: de Clementina y el Instituto de Cálculo a la inteligencia artificial. Qué estudia, por qué ahora y cómo anotarse."
 author = "Federico Carrone"
 header_image = "/images/photos/lsc-launch-fce-2026.webp"
-header_image_caption = "Presentación de la Licenciatura en Sistemas Complejos en la Facultad de Ciencias Económicas de la UBA, 11 de noviembre de 2026. De izquierda a derecha, Federico Carrone, Daniel Hadad, José Luis Giusti, María Catalina Nosiglia, Raúl Bertero y Juan Ruocco. Foto: Infobae."
+header_image_caption = "Presentación de la Licenciatura en Sistemas Complejos en la Facultad de Ciencias Económicas de la UBA, 11 de noviembre de 2026. De izquierda a derecha, Federico Carrone, Daniel Hadad, José Luis Giusti, María Catalina Nosiglia, Raúl Bertero y Juan Ruocco. Foto: UBA."
 header_image_note = "El día que la carrera se presentó en público."
 header_image_alt = "Seis personas de pie sobre un escenario frente a una pantalla con el logo de UBA Económicas, delante de una mesa larga con micrófonos"
 +++
@@ -25,7 +25,7 @@ Esa idea, gente de disciplinas distintas sentada frente al mismo problema, es la
 
 ![Federico Carrone habla en un atril con micrófono, de saco oscuro y camisa blanca, delante de un telón color óxido.](/images/photos/lsc-launch-carrone-lectern.webp)
 
-*Presentando la carrera en Económicas, 11 de noviembre de 2026. Foto: Infobae.*
+*Presentando la carrera en Económicas, 11 de noviembre de 2026. Foto: UBA.*
 
 ## Por qué ahora
 
