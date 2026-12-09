@@ -2,16 +2,16 @@
 title = "La carrera que nos hubiera gustado estudiar"
 slug = "the-degree-we-wish-we-could-have-studied"
 date = 2026-12-09
-description = "El 11 de noviembre presentamos en la UBA la Licenciatura en Sistemas Complejos, sesenta años después de que la Noche de los Bastones Largos cortara la experiencia de Clementina y el Instituto de Cálculo. Por qué la diseñamos, qué estudia y qué se dijo en los medios."
+description = "El 11 de noviembre presentamos en la UBA la Licenciatura en Sistemas Complejos, una carrera que retoma la idea de Clementina y el Instituto de Cálculo: juntar disciplinas alrededor de los mismos problemas. Por qué la diseñamos, qué estudia y qué se dijo en los medios."
 [taxonomies]
 keywords = ["education", "argentina", "ai", "complex systems"]
 [extra]
-source_hash = "2151e61e822b0c56"
+source_hash = "fc7ce16765bf1700"
 meta_description = "La Licenciatura en Sistemas Complejos de la UBA: de Clementina y el Instituto de Cálculo a la inteligencia artificial. Qué estudia, por qué ahora y cómo anotarse."
 author = "Federico Carrone"
 header_image = "/images/photos/lsc-launch-fce-2026.webp"
 header_image_caption = "Presentación de la Licenciatura en Sistemas Complejos en la Facultad de Ciencias Económicas de la UBA, 11 de noviembre de 2026. De izquierda a derecha, Federico Carrone, Daniel Hadad, José Luis Giusti, María Catalina Nosiglia, Raúl Bertero y Juan Ruocco. Foto: Infobae."
-header_image_note = "El día que la carrera se presentó en público, sesenta años después de que la Noche de los Bastones Largos cortara la experiencia del Instituto de Cálculo."
+header_image_note = "El día que la carrera se presentó en público."
 header_image_alt = "Seis personas de pie sobre un escenario frente a una pantalla con el logo de UBA Económicas, delante de una mesa larga con micrófonos"
 +++
 
@@ -21,9 +21,7 @@ En 1961 empezó a funcionar en la Facultad de Ciencias Exactas de la UBA una com
 
 *Cecilia Berdichevsky opera Clementina en el Instituto de Cálculo, hacia 1962. Autor desconocido, dominio público en la Argentina, vía Wikimedia Commons.*
 
-Duró cinco años. El 29 de julio de 1966, en la Noche de los Bastones Largos, la policía de Onganía entró a Exactas a los palazos. Renunciaron más de mil docentes y muchos se fueron del país. El Instituto de Cálculo no se recuperó.
-
-Sesenta años después, el 11 de noviembre, presentamos en la Facultad de Ciencias Económicas la Licenciatura en Sistemas Complejos, una carrera de Económicas y de Ingeniería. La diseñé junto con docentes e investigadores de distintas áreas de la UBA, empresarios y especialistas en educación. Para mí es una forma de retomar lo que se cortó en 1966.
+El 11 de noviembre de 2026 presentamos en la Facultad de Ciencias Económicas la Licenciatura en Sistemas Complejos, una carrera de Económicas y de Ingeniería. La diseñé junto con docentes e investigadores de distintas áreas de la UBA, empresarios y especialistas en educación. Para mí es una forma de retomar aquella idea: poner a gente de distintas disciplinas frente a los mismos problemas.
 
 ![Federico Carrone habla en un atril con micrófono, de saco oscuro y camisa blanca, delante de un telón color óxido.](/images/photos/lsc-launch-carrone-lectern.webp)
 
@@ -45,7 +43,11 @@ El modelo más cercano que encontramos afuera es Philosophy, Politics and Econom
 
 ## Qué queremos que pase
 
-Dentro de diez o veinte años quiero ver a graduados de esta carrera dirigiendo empresas tecnológicas, fundando laboratorios, creando industrias nuevas y cambiando organismos públicos. Para eso no alcanza con un buen plan de estudios. Hace falta que los estudiantes conozcan a científicos, emprendedores, artistas e investigadores de todo el mundo, y que en la facultad armen amistades y sociedades que duren décadas. En LambdaClass aprendí que lo más importante que produce una institución es la gente que se forma adentro.
+Quiero que de esta carrera salgan empresas. Dentro de diez o veinte años quiero ver a graduados fundando compañías tecnológicas, creando industrias nuevas y dirigiendo organismos públicos. Para eso no alcanza con un buen plan de estudios. Los estudiantes tienen que conocer a fundadores, científicos, artistas e investigadores de todo el mundo, trabajar sobre problemas reales desde el primer año y armar en la facultad amistades y sociedades que duren décadas. En LambdaClass aprendí que lo más importante que produce una institución es la gente que se forma adentro.
+
+También quiero que salgan investigadores. Muchos de los problemas más interesantes de este siglo, del clima a los mercados, las epidemias y la biología, son sistemas complejos, y la carrera da la base de matemática, física y computación para estudiarlos en serio. Quien quiera seguir un doctorado o sumarse a un laboratorio va a llegar con eso.
+
+Y quiero que todo esto pase en la universidad pública. La UBA es gratuita, tiene escala y tiene algunos de los mejores investigadores del país. Una carrera así en la UBA la puede estudiar cualquiera que tenga ganas, sin importar cuánta plata tenga su familia.
 
 La Argentina produce talento científico y técnico de primer nivel. Lo que nos cuesta es que ese talento construya cosas grandes sin irse del país. En [Una propuesta para la UBA](https://www.421.news/es/una-propuesta-para-la-uba-vaca-muerta-esta-entre-ciudad-universitaria-y-plaza-houssay/) escribí que Vaca Muerta está entre Ciudad Universitaria y Plaza Houssay. Esta carrera es la otra mitad de esa idea, formar a la gente que sepa qué hacer con ese conocimiento.
 
