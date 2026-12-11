@@ -1,0 +1,636 @@
+<!doctype html>
+<html lang="es">
+<head><meta http-equiv="content-type" content="text/html; charset=utf-8" />
+
+  <meta
+  http-equiv="content-security-policy"
+  content="default-src 'self'; img-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self' https://cloud.umami.is; child-src 'self' https://www.youtube-nocookie.com; connect-src 'self' https://api-gateway.umami.dev; form-action 'self' https://buttondown.com"
+  >
+
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="color-scheme" content="dark light" />
+  <meta name="theme-color" content="#0a0a0b" />
+
+  <title>Programar un mini-Lean en el sistema de tipos de Julia</title>
+
+  <link rel="preload" href="/fonts/gloock-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/fonts/pagella-regular-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="https://federicocarrone.com/style/min/main.css?h=001c20b5937f25491547" />
+  
+  <link rel="stylesheet" href="https://federicocarrone.com/giallo.css" />
+
+  <link rel="icon" type="image/svg+xml" href="https://federicocarrone.com/favicon.svg" />
+  <link rel="icon" type="image/png" sizes="48x48" href="https://federicocarrone.com/favicon-48.png" />
+  <link rel="icon" type="image/x-icon" href="https://federicocarrone.com/favicon.ico" />
+  <link rel="apple-touch-icon" sizes="180x180" href="https://federicocarrone.com/apple-touch-icon.png" />
+  <link rel="alternate" type="application/rss+xml" title="RSS (español)" href="https://federicocarrone.com/es/rss.xml" />
+  <link rel="alternate" type="application/atom+xml" title="Atom (español)" href="https://federicocarrone.com/es/atom.xml" />
+  <link rel="alternate" type="text/plain" title="LLM Context" href="https://federicocarrone.com/llms.txt" />
+  <link rel="alternate" type="text/plain" title="LLM Full Context" href="https://federicocarrone.com/llms-full.txt" />
+  <link rel="alternate" type="text/markdown" title="Markdown" href="https://federicocarrone.com/es/series/theorem-proving/programming-a-mini-lean-in-julias-type-system/index.md" />
+
+  <link rel="preconnect" href="https://cloud.umami.is" crossorigin />
+  <link rel="dns-prefetch" href="https://cloud.umami.is" />
+  <link rel="preconnect" href="https://api-gateway.umami.dev" crossorigin />
+  <link rel="dns-prefetch" href="https://api-gateway.umami.dev" />
+
+  <meta name="author" content="Federico Carrone" />
+  <meta name="robots" content="index, follow" />
+  <meta name="description" content="Guillermo Angeris arma un demostrador de teoremas en 61 líneas de Julia, con un kernel de confianza chiquito y seis axiomas. El compilador hace el resto." />
+  <meta property="og:title" content="Programar un mini-Lean en el sistema de tipos de Julia, de la serie Demostración de teoremas" />
+  <meta property="og:description" content="Guillermo Angeris arma un demostrador de teoremas en 61 líneas de Julia, con un kernel de confianza chiquito y seis axiomas. El compilador hace el resto." />
+  <meta property="og:site_name" content="Federico Carrone" />
+  <meta property="og:locale" content="es_AR" />
+  <meta property="article:published_time" content="2026-03-19T12:00:00Z" />
+  <meta property="article:author" content="https://federicocarrone.com/es/about/" />
+  <meta property="article:tag" content="theorem proving" />
+  <meta property="article:tag" content="julia" />
+  <meta property="article:tag" content="lean" />
+  <meta property="article:tag" content="curry-howard" />
+  <meta property="article:tag" content="type systems" />
+  <meta property="article:tag" content="formal verification" /><meta property="og:type" content="article" />
+  <meta property="og:url" content="https://federicocarrone.com/es/series/theorem-proving/programming-a-mini-lean-in-julias-type-system/" />
+  <meta property="og:image" content="https://federicocarrone.com/processed_images/pascaline-1642.b0afbfa97efc28a2.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Una caja de bronce con una fila de seis diales de rayos en el frente y pequeñas ventanas de resultado a lo largo del borde superior" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Programar un mini-Lean en el sistema de tipos de Julia" />
+  <meta name="twitter:description" content="Guillermo Angeris arma un demostrador de teoremas en 61 líneas de Julia, con un kernel de confianza chiquito y seis axiomas. El compilador hace el resto." />
+  <meta name="twitter:image" content="https://federicocarrone.com/processed_images/pascaline-1642.b0afbfa97efc28a2.jpg" />
+  <meta name="twitter:site" content="@federicocarrone" />
+  <meta name="twitter:creator" content="@federicocarrone" />
+  <link rel="alternate" hreflang="en" href="https://federicocarrone.com/series/theorem-proving/programming-a-mini-lean-in-julias-type-system/" />
+  <link rel="alternate" hreflang="x-default" href="https://federicocarrone.com/series/theorem-proving/programming-a-mini-lean-in-julias-type-system/" />
+  <link rel="alternate" hreflang="es" href="https://federicocarrone.com/es/series/theorem-proving/programming-a-mini-lean-in-julias-type-system/" />
+  <link rel="canonical" href="https://federicocarrone.com/es/series/theorem-proving/programming-a-mini-lean-in-julias-type-system/" />
+
+  <script defer src="https://cloud.umami.is/script.js" data-website-id="062ee306-b2e8-479b-80fd-1afeefa0bb29"></script>
+  <script defer src="https://federicocarrone.com/js/code-copy.js?h=92f422011ed543a4a331"></script>
+  <script defer src="https://federicocarrone.com/js/reading-progress.js?h=8ec4e2a70c0de7366ab0"></script>
+  <script defer src="https://federicocarrone.com/js/ui.js?h=b32485c832f619c91c18"></script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "@id": "https://federicocarrone.com/#website",
+    "url": "https://federicocarrone.com/es/",
+    "name": "Federico Carrone",
+    "alternateName": "federicocarrone.com",
+    "publisher": {
+      "@type": "Person",
+      "@id": "https://federicocarrone.com/about/#person",
+      "name": "Federico Carrone",
+      "url": "https://federicocarrone.com/about/"
+    },
+    "inLanguage": "es",
+    "potentialAction": {
+      "@type": "SearchAction",
+      "target": {
+        "@type": "EntryPoint",
+        "urlTemplate": "https://federicocarrone.com/es/search/?q={search_term_string}"
+      },
+      "query-input": "required name=search_term_string"
+    }
+  }
+  </script>
+
+  
+  
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": "Programar un mini-Lean en el sistema de tipos de Julia",
+    "author": [{
+      "@type": "Person",
+      "@id": "https://federicocarrone.com/about/#person",
+      "name": "Federico Carrone",
+      "url": "https://federicocarrone.com/about/",
+      "sameAs": [
+        "https://x.com/federicocarrone",
+        "https://github.com/unbalancedparentheses",
+        "https://www.linkedin.com/in/federicocarrone/",
+        "https://ergodicgroup.com/team/"
+      ]
+    }],
+    "publisher": {
+      "@type": "Person",
+      "@id": "https://federicocarrone.com/about/#person",
+      "name": "Federico Carrone",
+      "url": "https://federicocarrone.com"
+    },
+    "url": "https://federicocarrone.com/es/series/theorem-proving/programming-a-mini-lean-in-julias-type-system/",
+    "isPartOf": [
+      {
+        "@id": "https://federicocarrone.com/#website"
+      },
+      {
+        "@type": "CreativeWorkSeries",
+        "name": "Demostración de teoremas",
+        "url": "https://federicocarrone.com/es/series/theorem-proving/"
+      }
+    ],
+    "inLanguage": "es",
+    "datePublished": "2026-03-19",
+    "image": "https://federicocarrone.com/processed_images/pascaline-1642.b0afbfa97efc28a2.jpg",
+    "description": "Guillermo Angeris arma un demostrador de teoremas que funciona en 61 líneas de Julia. Un kernel de confianza chiquito, seis axiomas, y el compilador hace el resto. Esta es la construcción.",
+    "keywords": "theorem proving, julia, lean, curry-howard, type systems, formal verification",
+    "wordCount": 3995,
+    "timeRequired": "PT20M",
+    "mainEntityOfPage": {
+      "@type": "WebPage",
+      "@id": "https://federicocarrone.com/es/series/theorem-proving/programming-a-mini-lean-in-julias-type-system/"
+    }
+  }
+  </script>
+  
+</head>
+<body class="content-grid has-hero">
+
+<a class="skip-link" href="#main">Ir al contenido</a>
+<div id="reading-progress" class="full-width" aria-hidden="true"></div><header class="site-header full-width">
+  <a class="site-brand" href="&#x2F;es/">Federico Carrone</a>
+  <nav id="menu" aria-label="Navegación principal">
+    <button id="menu-toggle" class="menu-toggle" aria-label="Abrir menú" aria-expanded="false">&#9776;</button>
+    <ul>
+      <li><a href="&#x2F;es/about/">Sobre mí</a></li>
+      <li><a href="&#x2F;es/work/">Trabajo</a></li>
+      <li><a href="&#x2F;es/articles/">Artículos</a></li>
+      <li><a href="&#x2F;es/series/" aria-current="page">Series</a></li>
+      <li><a href="&#x2F;es/talks/">Charlas</a></li>
+      <li><a href="&#x2F;es/press/">Prensa</a></li>
+      <li><a href="&#x2F;es/library/">Biblioteca</a></li>
+      <li><a href="&#x2F;es/explore/">Explorar</a></li>
+      <li><a href="&#x2F;es/licenciatura-sistemas-complejos/">Licenciatura</a></li>
+      <li><a href="&#x2F;es/search/">Buscar</a></li>
+      <li class="lang-switch" aria-label="Idioma">
+        <a href="https://federicocarrone.com/series/theorem-proving/programming-a-mini-lean-in-julias-type-system/" hreflang="en" lang="en" title="Read in English">EN</a><span class="lang-current" aria-current="true" title="Español">ES</span>
+      </li>
+    </ul>
+  </nav>
+</header>
+
+<main id="main" class="full-width content-grid" vocab="https://schema.org">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Inicio",
+        "item": "https://federicocarrone.com/es/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Series",
+        "item": "https://federicocarrone.com/es/series/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "Demostración de teoremas",
+        "item": "https://federicocarrone.com/es/series/theorem-proving/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 4,
+        "name": "Programar un mini-Lean en el sistema de tipos de Julia"
+      }
+    ]
+  }
+  </script>
+
+  <article class="series-episode" typeof="Article">
+    <span property="isPartOf" typeof="CreativeWorkSeries" hidden><span property="name">Demostración de teoremas</span><link property="url" href="https://federicocarrone.com/es/series/theorem-proving/" /></span>
+    <header class="page-hero full-width">
+    <img src="&#x2F;images&#x2F;photos&#x2F;pascaline-1642.webp"
+  srcset="https://federicocarrone.com/processed_images/pascaline-1642.031c5e5f51cfbac4.webp 640w, https://federicocarrone.com/processed_images/pascaline-1642.6d96ae1ac11f65c0.webp 1024w, https://federicocarrone.com/processed_images/pascaline-1642.867c46f4ec1dd3fc.webp 1600w"
+  sizes="100vw"
+  width="2042" height="1119"
+  alt="Una caja de bronce con una fila de seis diales de rayos en el frente y pequeñas ventanas de resultado a lo largo del borde superior" fetchpriority="high" />
+    <div class="page-hero-body">
+      <a class="eyebrow" href="/es/series/theorem-proving/">Series · Demostración de teoremas — De tipos y programas a pruebas verificadas por máquinas</a>
+      <h1 property="name">Programar un mini-Lean en el sistema de tipos de Julia</h1>
+      <p class="page-hero-dek">Guillermo Angeris arma un demostrador de teoremas que funciona en 61 líneas de Julia. Un kernel de confianza chiquito, seis axiomas, y el compilador hace el resto. Esta es la construcción.</p>
+      <div class="page-hero-meta">
+        <time datetime="2026-03-19T12:00:00" property="datePublished">19 de marzo de 2026</time>
+        <span property="timeRequired" content="PT20M">20 min de lectura</span>
+        <span property="keywords" content="theorem proving, julia, lean, curry-howard, type systems, formal verification"><a href="/es/keywords/theorem-proving/">Demostración de teoremas</a> · <a href="/es/keywords/julia/">Julia</a> · <a href="/es/keywords/lean/">Lean</a> · <a href="/es/keywords/curry-howard/">Curry-Howard</a> · <a href="/es/keywords/type-systems/">Sistemas de tipos</a> · <a href="/es/keywords/formal-verification/">Verificación formal</a></span>
+      </div>
+    </div>
+  </header>
+  <p class="hero-caption full-width">
+    <span class="eyebrow">Sobre la imagen</span>
+    <span class="hero-caption-note">La Pascalina suma girando una rueda un paso por vez y llevando a la rueda siguiente, aritmética construida a partir del sucesor. El mini-Lean hace lo mismo con tipos, y saca 1 + 1 = 2 de unas pocas reglas.</span>
+    <span>Una Pascalina, la máquina de calcular que Blaise Pascal construyó y firmó en 1642, Musée des Arts et Métiers, París. Foto: David Monniaux, CC BY-SA 3.0, vía Wikimedia Commons.</span>
+  </p>
+
+
+    <div class="reading paper">
+      <aside class="reading-rail">
+        
+  
+  <nav class="toc" aria-label="Contenido">
+    <h2>Contenido</h2>
+    <ul>
+      <li>
+        <a href="https://federicocarrone.com/es/series/theorem-proving/programming-a-mini-lean-in-julias-type-system/#the-architecture">La arquitectura</a>
+      </li>
+      <li>
+        <a href="https://federicocarrone.com/es/series/theorem-proving/programming-a-mini-lean-in-julias-type-system/#building-the-kernel-peano-arithmetic-in-julia-s-type-system">Construir el kernel: aritmética de Peano en el sistema de tipos de Julia</a>
+        <ul>
+            <li>
+              <a href="https://federicocarrone.com/es/series/theorem-proving/programming-a-mini-lean-in-julias-type-system/#natural-numbers-as-types">Números naturales como tipos</a>
+            </li>
+            <li>
+              <a href="https://federicocarrone.com/es/series/theorem-proving/programming-a-mini-lean-in-julias-type-system/#equality-as-a-type">La igualdad como tipo</a>
+            </li>
+            <li>
+              <a href="https://federicocarrone.com/es/series/theorem-proving/programming-a-mini-lean-in-julias-type-system/#addition-at-the-type-level">La suma a nivel de tipos</a>
+            </li>
+            <li>
+              <a href="https://federicocarrone.com/es/series/theorem-proving/programming-a-mini-lean-in-julias-type-system/#the-six-axioms">Los seis axiomas</a>
+            </li>
+        </ul>
+      </li>
+      <li>
+        <a href="https://federicocarrone.com/es/series/theorem-proving/programming-a-mini-lean-in-julias-type-system/#proving-1-1-2">Demostrar 1 + 1 = 2</a>
+      </li>
+      <li>
+        <a href="https://federicocarrone.com/es/series/theorem-proving/programming-a-mini-lean-in-julias-type-system/#universal-quantification-for-all-n-n-1-succ-n">Cuantificación universal: para todo n, n + 1 = Succ(n)</a>
+        <ul>
+            <li>
+              <a href="https://federicocarrone.com/es/series/theorem-proving/programming-a-mini-lean-in-julias-type-system/#a-small-julia-specific-bonus">Un pequeño bonus propio de Julia</a>
+            </li>
+        </ul>
+      </li>
+      <li>
+        <a href="https://federicocarrone.com/es/series/theorem-proving/programming-a-mini-lean-in-julias-type-system/#proving-negation-zero-does-not-equal-one">Demostrar la negación: cero no es igual a uno</a>
+        <ul>
+            <li>
+              <a href="https://federicocarrone.com/es/series/theorem-proving/programming-a-mini-lean-in-julias-type-system/#false-as-an-uninhabitable-type">Lo falso como tipo inhabitable</a>
+            </li>
+            <li>
+              <a href="https://federicocarrone.com/es/series/theorem-proving/programming-a-mini-lean-in-julias-type-system/#the-last-peano-axiom">El último axioma de Peano</a>
+            </li>
+            <li>
+              <a href="https://federicocarrone.com/es/series/theorem-proving/programming-a-mini-lean-in-julias-type-system/#proving-0-1">Demostrar 0 ≠ 1</a>
+            </li>
+        </ul>
+      </li>
+      <li>
+        <a href="https://federicocarrone.com/es/series/theorem-proving/programming-a-mini-lean-in-julias-type-system/#induction-recursion-as-proof">Inducción: la recursión como demostración</a>
+      </li>
+      <li>
+        <a href="https://federicocarrone.com/es/series/theorem-proving/programming-a-mini-lean-in-julias-type-system/#where-julia-falls-short">Dónde se queda corto Julia</a>
+        <ul>
+            <li>
+              <a href="https://federicocarrone.com/es/series/theorem-proving/programming-a-mini-lean-in-julias-type-system/#no-private-constructors">Sin constructores privados</a>
+            </li>
+            <li>
+              <a href="https://federicocarrone.com/es/series/theorem-proving/programming-a-mini-lean-in-julias-type-system/#no-tactics-only-manual-proofs">Sin tácticas, solo demostraciones a mano</a>
+            </li>
+            <li>
+              <a href="https://federicocarrone.com/es/series/theorem-proving/programming-a-mini-lean-in-julias-type-system/#type-error-messages-are-unhelpful">Los mensajes de error de tipos no ayudan</a>
+            </li>
+        </ul>
+      </li>
+      <li>
+        <a href="https://federicocarrone.com/es/series/theorem-proving/programming-a-mini-lean-in-julias-type-system/#performance-the-generated-trick">Rendimiento: el truco de @generated</a>
+      </li>
+      <li>
+        <a href="https://federicocarrone.com/es/series/theorem-proving/programming-a-mini-lean-in-julias-type-system/#what-production-provers-add">Qué agregan los demostradores de producción</a>
+        <ul>
+            <li>
+              <a href="https://federicocarrone.com/es/series/theorem-proving/programming-a-mini-lean-in-julias-type-system/#the-kernel-is-the-same">El kernel es el mismo</a>
+            </li>
+            <li>
+              <a href="https://federicocarrone.com/es/series/theorem-proving/programming-a-mini-lean-in-julias-type-system/#what-lean-adds-on-top">Qué agrega Lean encima</a>
+            </li>
+            <li>
+              <a href="https://federicocarrone.com/es/series/theorem-proving/programming-a-mini-lean-in-julias-type-system/#the-universe-tower">La torre de universos</a>
+            </li>
+            <li>
+              <a href="https://federicocarrone.com/es/series/theorem-proving/programming-a-mini-lean-in-julias-type-system/#some-host-type-systems-can-do-this-too">Algunos sistemas de tipos anfitriones también pueden hacer esto</a>
+            </li>
+        </ul>
+      </li>
+      <li>
+        <a href="https://federicocarrone.com/es/series/theorem-proving/programming-a-mini-lean-in-julias-type-system/#conclusion">Conclusión</a>
+      </li>
+    </ul>
+  </nav>
+  
+
+      </aside>
+
+      <div class="prose">
+        <p class="mt-notice">Traducción automática del original en inglés, todavía sin revisar. <a href="https://federicocarrone.com/series/theorem-proving/programming-a-mini-lean-in-julias-type-system/" hreflang="en" lang="en">Leer el original</a>.</p>
+        
+
+        <p>Este artículo está basado en la charla de Guillermo Angeris <a rel="noopener external" target="_blank" href="https://youtu.be/Bp3kP6mJNqs">“Programming a (mini-)Lean in Julia’s type system”</a>.</p>
+<p>Un demostrador de teoremas (theorem prover), reducido a su motor, es un kernel de confianza chiquito, un type checker y una frontera entre los dos.</p>
+<p>Guillermo Angeris responde a esto programando en vivo, dentro de Julia, un kernel de juguete para demostrar teoremas que ilustra cómo funciona Lean en términos de arquitectura. El resultado es un kernel chiquito que hace visible la frontera de confianza: si aceptás el kernel, entonces todo lo que se construya encima tiene que pasar por el type checker.</p>
+<p>Este es el tercer artículo de la serie <a href="https://federicocarrone.com/es/series/theorem-proving/">Demostración de teoremas</a>. El <a href="https://federicocarrone.com/es/series/theorem-proving/propositions-are-types-proofs-are-programs/">primer artículo</a> cubre la correspondencia de Curry-Howard. El <a href="https://federicocarrone.com/es/series/theorem-proving/building-a-tiny-theorem-prover-in-python/">segundo</a> implementa un demostrador chiquito de forma explícita en Python. Este artículo mete esas mismas ideas dentro del sistema de tipos de un lenguaje anfitrión.</p>
+<span id="continue-reading"></span><h2 id="the-architecture"><a class="zola-anchor" href="#the-architecture" aria-label="Anchor link for: the-architecture">#</a>La arquitectura</h2>
+<p>Podrías construir un demostrador de teoremas tratando las demostraciones como strings e implementando reglas de reescritura de símbolos encima. Funciona, pero pelea contra el lenguaje anfitrión. Curry-Howard ofrece un camino mejor para los lenguajes de programación: convertir las proposiciones en tipos, las demostraciones en valores, y dejar que el type checker haga cumplir las reglas.</p>
+<p>Todo demostrador de teoremas real tiene la misma estructura básica:</p>
+<ol>
+<li>Un <strong>kernel de confianza chiquito</strong> que define las reglas del juego</li>
+<li><strong>Código de demostración del usuario</strong> que se construye sobre esas reglas</li>
+<li>Un <strong>type checker</strong> que hace cumplir la frontera</li>
+</ol>
+<p>El kernel es el único código en el que tenés que confiar. Todo lo que está afuera, cada demostración, cada teorema, solo puede combinar resultados que produjo el kernel. Si el kernel es correcto, entonces cualquier demostración que pase el chequeo de tipos es correcta, sin importar lo compleja que sea.</p>
+<p>A esto a veces se lo llama el <strong>criterio de de Bruijn</strong>: hacer el kernel lo bastante chico como para que una persona pueda leer cada línea, convencerse de que es correcto y después confiar en todo lo que el sistema deriva. El kernel de Lean tiene unos pocos miles de líneas de C++. El del mini-Lean tiene 61 líneas de Julia.</p>
+<h2 id="building-the-kernel-peano-arithmetic-in-julia-s-type-system"><a class="zola-anchor" href="#building-the-kernel-peano-arithmetic-in-julia-s-type-system" aria-label="Anchor link for: building-the-kernel-peano-arithmetic-in-julia-s-type-system">#</a>Construir el kernel: aritmética de Peano en el sistema de tipos de Julia</h2>
+<p>Angeris codifica la <strong>aritmética de Peano</strong> enteramente dentro del sistema de tipos de Julia. La aritmética de Peano es una forma formal de definir los números naturales (0, 1, 2, 3, …) desde cero usando dos reglas simples.</p>
+<h3 id="natural-numbers-as-types"><a class="zola-anchor" href="#natural-numbers-as-types" aria-label="Anchor link for: natural-numbers-as-types">#</a>Números naturales como tipos</h3>
+<p>Los números naturales se definen con apenas dos reglas:</p>
+<ol>
+<li><strong>Cero</strong> existe y es un número natural.</li>
+<li><strong>Sucesor</strong>: para cualquier número natural <code>n</code>, existe <code>S(n)</code>, que también es un número natural.</li>
+</ol>
+<p>Esto te da: 0 = <code>Zero</code>, 1 = <code>Succ{Zero}</code>, 2 = <code>Succ{Succ{Zero}}</code>, 3 = <code>Succ{Succ{Succ{Zero}}}</code>, y así sucesivamente. Todo número natural es cero o el sucesor de algún otro número natural. No hay tercera opción.</p>
+<p>En Julia, esto se convierte en un tipo abstracto <code>Nat</code> con dos subtipos: <code>Zero &lt;: Nat</code> (un tipo sin datos, que solo representa el concepto de cero) y <code>Succ{N} &lt;: Nat</code> donde <code>N</code> tiene que ser a su vez un <code>Nat</code>. Así que <code>Succ{Zero}</code> es 1, <code>Succ{Succ{Zero}}</code> es 2, y así.</p>
+<p>Estos existen puramente a nivel de tipos. Julia nunca crea valores en tiempo de ejecución para ellos. El type checker hace todo el trabajo durante la compilación.</p>
+<h3 id="equality-as-a-type"><a class="zola-anchor" href="#equality-as-a-type" aria-label="Anchor link for: equality-as-a-type">#</a>La igualdad como tipo</h3>
+<p>La igualdad entre dos números a nivel de tipos es un tipo llamado <code>Eq{A, B}</code>. Los dos parámetros de tipo son los dos lados de la ecuación. Entonces la proposición “1 + 1 = 2” es el tipo <code>Eq{Add{Succ{Zero}, Succ{Zero}}, Succ{Succ{Zero}}}</code>. Parece ruidoso, pero lo único que dice es “la suma de 1 y 1 es igual a 2”.</p>
+<p>Acá está el truco crucial: el constructor de <code>Eq</code> <em>no</em> se exporta a los usuarios. Podés escribir el tipo <code>Eq{A, B}</code> (podés <em>enunciar</em> una proposición), pero no podés crear un valor de ese tipo directamente (no podés <em>fabricar</em> una demostración). La única forma de obtener un valor <code>Eq</code> es a través de las funciones de axioma que provee el kernel.</p>
+<h3 id="addition-at-the-type-level"><a class="zola-anchor" href="#addition-at-the-type-level" aria-label="Anchor link for: addition-at-the-type-level">#</a>La suma a nivel de tipos</h3>
+<p>La suma se define de forma recursiva, de la misma manera en que le enseñarías a un chico a sumar contando para arriba:</p>
+<ul>
+<li><code>Add{Zero, N}</code> se reduce a <code>N</code>. Sumarle cero a cualquier cosa te devuelve esa misma cosa. (0 + 5 = 5.)</li>
+<li><code>Add{Succ{M}, N}</code> se reduce a <code>Succ{Add{M, N}}</code>. Para sumar un número distinto de cero, le sacás uno, sumás lo que queda y después volvés a poner el uno arriba. (3 + 5 = 1 + (2 + 5) = 1 + (1 + (1 + 5)) = 8.)</li>
+</ul>
+<p>Julia usa <strong>multiple dispatch</strong> para elegir la regla correcta según los tipos. El sistema de tipos evalúa estas reducciones durante la compilación. Para cuando tu código corre (si hay algo para correr), los tipos ya se calcularon por completo.</p>
+<h3 id="the-six-axioms"><a class="zola-anchor" href="#the-six-axioms" aria-label="Anchor link for: the-six-axioms">#</a>Los seis axiomas</h3>
+<p>El kernel exporta exactamente seis funciones de axioma. Son las <em>únicas</em> formas legítimas de construir demostraciones de igualdad:</p>
+<p><strong>1. Reflexividad.</strong> Para cualquier <code>n</code>, podés construir <code>Eq{n, n}</code>. Cualquier cosa es igual a sí misma. Este es el punto de partida, la demostración más simple que existe.</p>
+<p><strong>2. Simetría.</strong> Dado <code>Eq{a, b}</code>, produce <code>Eq{b, a}</code>. La igualdad es una calle de doble mano.</p>
+<p><strong>3. Transitividad.</strong> Dados <code>Eq{a, b}</code> y <code>Eq{b, c}</code>, produce <code>Eq{a, c}</code>. Este es el axioma de encadenamiento crítico. La mayoría de las demostraciones son secuencias de igualdades conectadas por transitividad: “A = B, y B = C, y C = D, por lo tanto A = D.”</p>
+<p><strong>4. Congruencia del sucesor.</strong> Dado <code>Eq{a, b}</code>, produce <code>Eq{Succ{a}, Succ{b}}</code>. Aplicar la misma operación a los dos lados de una igualdad preserva la igualdad. Esto te permite “levantar” una demostración a través de una capa de sucesor.</p>
+<p><strong>5. Caso base de la suma: Zero + n = n.</strong> Produce <code>Eq{Add{Zero, N}, N}</code>. Esto codifica directamente la primera cláusula de la definición recursiva de la suma.</p>
+<p><strong>6. Caso recursivo de la suma: Succ(m) + n = Succ(m + n).</strong> Produce <code>Eq{Add{Succ{M}, N}, Succ{Add{M, N}}}</code>. Esto codifica la segunda cláusula.</p>
+<p>Esa es toda la base. Seis funciones más las definiciones de tipo de <code>Nat</code>, <code>Zero</code>, <code>Succ</code>, <code>Eq</code> y <code>Add</code>. Unas 61 líneas de Julia contando los espacios en blanco.</p>
+<p>Estas seis funciones de axioma son el único código autorizado a crear valores <code>Eq</code> desde cero. Todo lo que está afuera del kernel solo puede combinar valores <code>Eq</code> que produjeron los axiomas. La frontera de confianza de la sección anterior ahora es concreta: las 61 líneas del kernel son el único código que tenés que auditar.</p>
+<h2 id="proving-1-1-2"><a class="zola-anchor" href="#proving-1-1-2" aria-label="Anchor link for: proving-1-1-2">#</a>Demostrar 1 + 1 = 2</h2>
+<p>Con el kernel en su lugar, el primer objetivo es demostrar que 1 + 1 = 2. Formalmente, esto significa construir un valor cuyo tipo sea:</p>
+<pre class="giallo z-code"><code data-lang="plain"><span class="giallo-l"><span>Eq{Add{Succ{Zero}, Succ{Zero}}, Succ{Succ{Zero}}}</span></span></code></pre>
+<p>La demostración es una cadena de aplicaciones de axiomas:</p>
+<p><strong>Paso 1.</strong> Aplicar la regla de suma 2 (el caso recursivo). <code>Succ{Zero} + Succ{Zero}</code> se reduce a <code>Succ{Zero + Succ{Zero}}</code>. Esto nos da un <code>Eq</code> entre <code>Add{Succ{Zero}, Succ{Zero}}</code> y <code>Succ{Add{Zero, Succ{Zero}}}</code>. Le sacamos una capa de sucesor al operando izquierdo.</p>
+<p><strong>Paso 2.</strong> Aplicar la regla de suma 1 (el caso base) al término interno. <code>Zero + Succ{Zero}</code> se reduce a <code>Succ{Zero}</code>. Esto nos da <code>Eq{Add{Zero, Succ{Zero}}, Succ{Zero}}</code>.</p>
+<p><strong>Paso 3.</strong> Aplicar congruencia del sucesor al paso 2. Como <code>Zero + Succ{Zero} = Succ{Zero}</code>, envolver los dos lados en <code>Succ</code> nos da <code>Succ{Zero + Succ{Zero}} = Succ{Succ{Zero}}</code>.</p>
+<p><strong>Paso 4.</strong> Aplicar transitividad para conectar los pasos 1 y 3. El paso 1 dice <code>Succ{Zero} + Succ{Zero} = Succ{Zero + Succ{Zero}}</code>. El paso 3 dice <code>Succ{Zero + Succ{Zero}} = Succ{Succ{Zero}}</code>. La transitividad los encadena: <code>Succ{Zero} + Succ{Zero} = Succ{Succ{Zero}}</code>. Eso es 1 + 1 = 2.</p>
+<p>El valor final tiene exactamente el tipo objetivo. El type checker de Julia verifica cada paso intermedio. Si le pasás el <code>Eq</code> equivocado a la transitividad, o si los tipos de dos igualdades encadenadas no comparten un término del medio en común, la compilación falla.</p>
+<p>La demostración es verbosa y mecánica. Ese es el punto. Cada paso se puede verificar de forma independiente, y el compilador es el árbitro.</p>
+<p>Toda la derivación ocurre durante la compilación, a nivel de tipos. La demostración existe puramente como una cadena de valores <code>Eq</code> cuyos tipos se restringen entre sí hasta formar una derivación válida. Si le errás a cualquier eslabón de la cadena, el código no compila. El sistema de tipos atrapa el error antes de que corra nada, de la misma forma en que te atraparía si quisieras sumarle un string a un entero.</p>
+<h2 id="universal-quantification-for-all-n-n-1-succ-n"><a class="zola-anchor" href="#universal-quantification-for-all-n-n-1-succ-n" aria-label="Anchor link for: universal-quantification-for-all-n-n-1-succ-n">#</a>Cuantificación universal: para todo n, n + 1 = Succ(n)</h2>
+<p>Demostrar algo sobre todos los números naturales requiere otra herramienta: un tipo función.</p>
+<p>El enunciado “para todo n, n + 1 = Succ(n)” significa: no importa qué número elijas, sumarle 1 te da el número siguiente. Bajo Curry-Howard, esto se convierte en un tipo función: dado <em>cualquier</em> tipo de número natural <code>N</code>, devolver un valor de tipo <code>Eq{Add{N, Succ{Zero}}, Succ{N}}</code>.</p>
+<p>Una demostración específica como “1 + 1 = 2” es como probar un input. Una demostración universal como “para todo n, n + 1 = Succ(n)” es como escribir una función que pasa para <em>todos</em> los inputs. No estás testeando, estás demostrando.</p>
+<p>La demostración es una función que toma un parámetro de tipo abstracto <code>N &lt;: Nat</code>, no un número específico sino un lugar para cualquier número. Dentro del cuerpo, Angeris encadena los mismos axiomas que antes, pero ahora operan sobre el <code>N</code> genérico en vez de sobre un <code>Succ{Zero}</code> concreto.</p>
+<p>La idea clave: la función de demostración funciona por recursión estructural sobre <code>N</code>. Para <code>Zero</code>, aplicás el caso base de la suma. Para <code>Succ{M}</code>, usás la regla recursiva de la suma, aplicás la demostración recursivamente para <code>M</code> y después usás congruencia y transitividad para armar el resultado.</p>
+<p><strong>El hecho de que esta función compile es la demostración.</strong> El type checker de Julia verificó que para cualquier <code>N</code> posible, el tipo de retorno es <code>Eq{Add{N, Succ{Zero}}, Succ{N}}</code>. Podés instanciarla: llamar a la función con <code>Succ{Zero}</code> (el número 1) recupera el hecho específico de que 1 + 1 = 2. Llamarla con <code>Succ{Succ{Zero}}</code> te da 2 + 1 = 3. Pero la función en sí, la versión genérica, demuestra el enunciado universal.</p>
+<p>El “para todo” no necesita maquinaria especial. Es simplemente una función genérica, el mismo concepto que ya usás cuando escribís código que funciona sobre “cualquier lista” o “cualquier tipo comparable”.</p>
+<h3 id="a-small-julia-specific-bonus"><a class="zola-anchor" href="#a-small-julia-specific-bonus" aria-label="Anchor link for: a-small-julia-specific-bonus">#</a>Un pequeño bonus propio de Julia</h3>
+<p>Angeris también muestra un truco extra propio de Julia: el retículo de subtipos termina reflejando parte de la relación entre demostraciones genéricas y específicas. Igual, lo importante sigue siendo el kernel, los términos de demostración y la frontera del type checker.</p>
+<h2 id="proving-negation-zero-does-not-equal-one"><a class="zola-anchor" href="#proving-negation-zero-does-not-equal-one" aria-label="Anchor link for: proving-negation-zero-does-not-equal-one">#</a>Demostrar la negación: cero no es igual a uno</h2>
+<p>Hasta ahora, cada demostración fue sobre mostrar que dos cosas son iguales. Pero la matemática también necesita la <em>negación</em>, la capacidad de demostrar que algo es falso. ¿Cómo representás “0 ≠ 1” como tipo?</p>
+<h3 id="false-as-an-uninhabitable-type"><a class="zola-anchor" href="#false-as-an-uninhabitable-type" aria-label="Anchor link for: false-as-an-uninhabitable-type">#</a>Lo falso como tipo inhabitable</h3>
+<p>El truco es elegante. Definí un tipo llamado <code>FalseProp</code> que <em>no tiene constructor público</em>. Es un tipo que nunca puede tener un valor. Podés escribir el tipo (podés enunciar “Falso”), pero nunca podés crear un valor de él (nunca podés demostrar Falso).</p>
+<p>Después definí “no P” como “una función de P a <code>FalseProp</code>”. En otras palabras: si suponer P te permite producir un valor de <code>FalseProp</code>, algo salió mal, porque los valores de <code>FalseProp</code> no pueden existir. Entonces P tiene que ser falso.</p>
+<p>Así funciona la matemática constructiva: “no P” significa “P lleva a una contradicción”.</p>
+<p>Julia no tiene control de acceso de verdad, así que esto es una convención. Los usuarios técnicamente <em>podrían</em> llamar al constructor interno y hacer trampa. (Más sobre esto en la sección de limitaciones.) Pero la versión disciplinada es: el kernel nunca exporta el constructor de <code>FalseProp</code>, así que las demostraciones legítimas nunca pueden producir uno.</p>
+<h3 id="the-last-peano-axiom"><a class="zola-anchor" href="#the-last-peano-axiom" aria-label="Anchor link for: the-last-peano-axiom">#</a>El último axioma de Peano</h3>
+<p>El último axioma de Peano codifica un hecho básico sobre los números naturales: <strong>ningún sucesor es cero.</strong> 1 no es 0. 2 no es 0. 47 no es 0. Siempre podés contar para adelante, pero nunca das la vuelta hasta cero.</p>
+<p>En el kernel, este axioma es una función con tipo <code>Eq{Succ{N}, Zero} → FalseProp</code> para cualquier <code>N</code>. Dice: dame una demostración de que algún sucesor es igual a cero, y te doy una demostración de Falso. Como los valores de <code>FalseProp</code> nunca se pueden crear legítimamente, esto significa que tampoco puede existir ninguna demostración legítima de <code>Succ(n) = 0</code>. La función de axioma tiene permitido usar el constructor interno de <code>FalseProp</code> porque es parte del kernel de confianza.</p>
+<h3 id="proving-0-1"><a class="zola-anchor" href="#proving-0-1" aria-label="Anchor link for: proving-0-1">#</a>Demostrar 0 ≠ 1</h3>
+<p>Para demostrar que <code>Succ{Zero} ≠ Zero</code>, es decir 1 ≠ 0, escribís una función de tipo <code>Eq{Succ{Zero}, Zero} → FalseProp</code>:</p>
+<ol>
+<li>Suponé una “mala suposición”, una demostración hipotética de que <code>Succ{Zero} = Zero</code>.</li>
+<li>Pasale esta suposición al axioma de Peano <code>succ_ne_zero</code>.</li>
+<li>El axioma devuelve <code>FalseProp</code>.</li>
+</ol>
+<p>La función compila y pasa el chequeo de tipos. Su firma de tipo <em>es</em> el enunciado “1 = 0 implica Falso”, que <em>es</em> el enunciado “1 ≠ 0”. Demostración completa.</p>
+<p>Esto es demostración por contradicción, una de las técnicas más viejas de la matemática, codificada como una función. Suponés algo (1 = 0), mostrás que lleva a algún lugar imposible (<code>FalseProp</code>) y concluís que la suposición estaba mal. “Imposible” es un tipo sin valores. “Lleva a lo imposible” es una función que devuelve ese tipo.</p>
+<p>Un sistema completo también necesitaría el <strong>principio de explosión</strong>: “de lo falso se sigue cualquier cosa”. Si de alguna forma tuvieras un valor de <code>FalseProp</code>, podrías producir un valor de <em>cualquier</em> tipo. Suena absurdo, pero es seguro porque los valores de <code>FalseProp</code> nunca pueden existir en primer lugar.</p>
+<h2 id="induction-recursion-as-proof"><a class="zola-anchor" href="#induction-recursion-as-proof" aria-label="Anchor link for: induction-recursion-as-proof">#</a>Inducción: la recursión como demostración</h2>
+<p>La inducción matemática es la forma de demostrar cosas sobre todos los números naturales. La idea: si algo es verdadero para 0, y que sea verdadero para cualquier número implica que también es verdadero para el siguiente, entonces es verdadero para todos los números.</p>
+<p>Bajo Curry-Howard, la inducción no necesita ser una regla aparte. <em>Es</em> programación recursiva. Una demostración por inducción es una función recursiva que:</p>
+<ol>
+<li><strong>Caso base</strong>: dado <code>Zero</code>, devuelve una demostración de P(Zero).</li>
+<li><strong>Paso inductivo</strong>: dado <code>Succ{N}</code> y una demostración de P(N) (obtenida por recursión), construye una demostración de P(Succ{N}).</li>
+</ol>
+<p>Si esta función compila, la inducción es válida. El compilador verifica que cada caso esté cubierto y que cada tipo de retorno coincida con el objetivo.</p>
+<p>La demostración universal de “para todo n, n + 1 = Succ(n)” ya usa este patrón. Hace recursión sobre la estructura de <code>N</code>: resuelve el caso cero, y después resuelve el caso sucesor llamándose a sí misma sobre un número más chico. La inducción es simplemente cómo se ve la recursión cuando tus tipos de retorno llevan contenido lógico.</p>
+<p>Angeris empieza a programar un combinador <code>induction</code> independiente pero se queda corto de tiempo. La idea es una función de orden superior (una función que toma otras funciones como argumentos) que acepta una demostración del caso base y una función de paso, y después las compone recursivamente.</p>
+<p>Acá es donde Julia empieza a crujir. En Lean, los tipos de retorno de una función pueden depender de los <em>valores</em> de los argumentos. Eso es lo que significa “tipos dependientes”: el tipo de la salida cambia según la entrada. En Julia, podés simular esto con tipos paramétricos y multiple dispatch, pero es indirecto. El sistema de tipos es lo bastante poderoso como para codificar las demostraciones, pero la ergonomía no está pensada para eso.</p>
+<h2 id="where-julia-falls-short"><a class="zola-anchor" href="#where-julia-falls-short" aria-label="Anchor link for: where-julia-falls-short">#</a>Dónde se queda corto Julia</h2>
+<p>El mini-Lean funciona, pero Julia no fue diseñado para esto, y se nota.</p>
+<h3 id="no-private-constructors"><a class="zola-anchor" href="#no-private-constructors" aria-label="Anchor link for: no-private-constructors">#</a>Sin constructores privados</h3>
+<p>Julia no tiene campos ni constructores privados. Todo es accesible por nombre. Angeris muestra el problema en vivo escribiendo directamente <code>Eq{Succ{Zero}, Zero}()</code>, fabricando una demostración de que 1 = 0 sin pasar por ningún axioma.</p>
+<p>Una vez que tenés un enunciado falso, podés derivar cualquier cosa. (Es el principio de explosión de antes, solo que ahora juega en tu contra.) Todo el sistema se derrumba si los usuarios hacen trampa. En Lean, el kernel es una frontera de confianza dura con constructores genuinamente privados, así que esto no puede pasar. En Julia, es un sistema basado en la palabra de honor.</p>
+<h3 id="no-tactics-only-manual-proofs"><a class="zola-anchor" href="#no-tactics-only-manual-proofs" aria-label="Anchor link for: no-tactics-only-manual-proofs">#</a>Sin tácticas, solo demostraciones a mano</h3>
+<p>Lean tiene un lenguaje de tácticas (tactics) que automatiza los pasos de demostración rutinarios. <code>ring</code> resuelve igualdades de anillos, <code>simp</code> simplifica expresiones, <code>omega</code> se encarga de la aritmética lineal. Cuando necesitás demostrar 2 + 2 = 4 en Lean, es una línea.</p>
+<p>En el mini-Lean, cada demostración se arma a mano, axioma por axioma. Extender la demostración de 1+1=2 a 2+1=3 implica más desenrollado, más congruencias, más transitividades. Angeris se choca con errores de tipos en vivo y pasa minutos debuggeando, murmurando “I have no idea what the hell is wrong here”. Lo hace andar sin entender del todo qué cambió, se encoge de hombros y sigue.</p>
+<p>Esta es la mejor demostración de lo que te compra la automatización con tácticas. En Lean, escribirías <code>by omega</code> y la demostración estaría lista. El sistema de tácticas sabe resolver igualdades aritméticas automáticamente. Puede verificar 100 + 100 = 200 con la misma facilidad que 1 + 1 = 2, porque tiene algoritmos en vez de desenrollado manual. Lean también tiene <code>simp</code> (simplificar usando hechos conocidos), <code>norm_num</code> (cómputo numérico verificado) y la posibilidad de escribir tácticas propias.</p>
+<p>La distancia entre el mini-Lean y el Lean de producción está casi toda en la automatización, no en las ideas de base. El motor es el mismo. Lean simplemente tiene dirección asistida.</p>
+<h3 id="type-error-messages-are-unhelpful"><a class="zola-anchor" href="#type-error-messages-are-unhelpful" aria-label="Anchor link for: type-error-messages-are-unhelpful">#</a>Los mensajes de error de tipos no ayudan</h3>
+<p>Cuando un paso de demostración falla en Lean, ves tu estado de demostración: qué estás intentando demostrar, qué ya sabés y dónde se rompieron las cosas. En Julia, te sale un error genérico de tipos que no coinciden, sin contexto. Debuggear implica desparramar llamadas a <code>typeof()</code> por todos lados y quedarse mirando valores intermedios. Es debuggear con printf, pero para tipos.</p>
+<h2 id="performance-the-generated-trick"><a class="zola-anchor" href="#performance-the-generated-trick" aria-label="Anchor link for: performance-the-generated-trick">#</a>Rendimiento: el truco de @generated</h2>
+<p>Una nota práctica: por defecto, Julia recalcula las operaciones a nivel de tipos en cada llamada. Para demostraciones con tipos muy anidados (imaginate demostrar algo sobre el número 100, que es <code>Succ</code> envuelto 100 veces), esto se vuelve lento. Las funciones <code>@generated</code> de Julia pueden cachear los cálculos a nivel de tipos para que la verificación de la demostración ocurra una sola vez por cada conjunto único de parámetros de tipo.</p>
+<h2 id="what-production-provers-add"><a class="zola-anchor" href="#what-production-provers-add" aria-label="Anchor link for: what-production-provers-add">#</a>Qué agregan los demostradores de producción</h2>
+<p>Este ejercicio muestra qué son los demostradores de teoremas a nivel del kernel, y qué te compran las capas de arriba.</p>
+<h3 id="the-kernel-is-the-same"><a class="zola-anchor" href="#the-kernel-is-the-same" aria-label="Anchor link for: the-kernel-is-the-same">#</a>El kernel es el mismo</h3>
+<p>Lean, en su núcleo, funciona exactamente como este mini-Lean. Kernel de confianza chiquito, código de demostración no confiable encima, type checker haciendo cumplir la frontera. La diferencia es de escala y alcance: el kernel de Lean maneja tipos dependientes, polimorfismo de universos y tipos inductivos. El mini-Lean maneja aritmética de Peano. Pero la arquitectura es la misma.</p>
+<p>Toda la enorme biblioteca matemática verificada de Lean se reduce a chequeos contra un kernel de unos pocos miles de líneas de C++.</p>
+<h3 id="what-lean-adds-on-top"><a class="zola-anchor" href="#what-lean-adds-on-top" aria-label="Anchor link for: what-lean-adds-on-top">#</a>Qué agrega Lean encima</h3>
+<table><thead><tr><th>Capa</th><th>Mini-Lean</th><th>Lean</th></tr></thead><tbody>
+<tr><td><strong>Kernel</strong></td><td>61 líneas, aritmética de Peano</td><td>~4.000 líneas de C++, teoría de tipos dependientes</td></tr>
+<tr><td><strong>Frontera de confianza</strong></td><td>Convención (palabra de honor)</td><td>Garantizada (constructores privados)</td></tr>
+<tr><td><strong>Estilo de demostración</strong></td><td>Encadenamiento manual de axiomas</td><td>Tácticas (<code>simp</code>, <code>omega</code>, <code>ring</code>, <code>rw</code>)</td></tr>
+<tr><td><strong>Automatización</strong></td><td>Ninguna</td><td>Procedimientos de decisión, simplificador, tácticas propias</td></tr>
+<tr><td><strong>Mensajes de error</strong></td><td>Tipos que no coinciden, genérico</td><td>Estado de demostración: objetivos, hipótesis, contexto</td></tr>
+<tr><td><strong>Expresividad</strong></td><td>Números naturales, igualdad</td><td>Matemática arbitraria</td></tr>
+<tr><td><strong>Biblioteca</strong></td><td>Ninguna</td><td>mathlib (gran biblioteca estándar)</td></tr>
+<tr><td><strong>Herramientas</strong></td><td>REPL de Julia</td><td>VS Code, LSP, widgets, documentación</td></tr>
+</tbody></table>
+<p>La capa de automatización es la diferencia más grande. Las tácticas te permiten trabajar al nivel del razonamiento matemático en vez de encadenar axiomas mecánicamente. <code>by omega</code> reemplaza veinte líneas de desenrollado manual. <code>simp [lemma1, lemma2]</code> reemplaza largas cadenas de reescrituras. Las tácticas propias les permiten a los autores de bibliotecas empaquetar estrategias de demostración para que los usuarios no tengan que reinventarlas.</p>
+<h3 id="the-universe-tower"><a class="zola-anchor" href="#the-universe-tower" aria-label="Anchor link for: the-universe-tower">#</a>La torre de universos</h3>
+<p>Angeris deja entrever posibilidades más profundas. Julia tiene un tipo <code>Type</code>, el tipo de los tipos. Y <code>Type</code> a su vez tiene un tipo (<code>Type{Type}</code>), y así sucesivamente. Esto crea una jerarquía que los teóricos de tipos llaman <strong>torre de universos</strong>, donde cada nivel puede hablar de cosas del nivel de abajo.</p>
+<p>¿Por qué importa? Sin ella, podés crear paradojas. Si permitís un “conjunto de todos los conjuntos”, aparece la paradoja de Russell: ¿el conjunto de todos los conjuntos que no se contienen a sí mismos se contiene a sí mismo? (Si se contiene, no se contiene. Si no se contiene, se contiene.) La torre de universos lo evita diciendo: los tipos del nivel 1 solo pueden hablar de tipos del nivel 0, los tipos del nivel 2 solo pueden hablar de tipos del nivel 1, y así. Ningún nivel puede hablar de sí mismo.</p>
+<p>En Lean, esta jerarquía está diseñada con cuidado. <code>Prop</code> (las proposiciones) vive en un nivel. <code>Type</code> (los tipos de datos) vive en otro. <code>Type 1</code> (el universo que contiene a <code>Type</code>) vive arriba de ese. Julia tiene indicios de la misma estructura, podés escribir <code>Type{Type}</code> y es una expresión válida, pero es más un accidente de la implementación que un marco lógico deliberado.</p>
+<h3 id="some-host-type-systems-can-do-this-too"><a class="zola-anchor" href="#some-host-type-systems-can-do-this-too" aria-label="Anchor link for: some-host-type-systems-can-do-this-too">#</a>Algunos sistemas de tipos anfitriones también pueden hacer esto</h3>
+<p>Esto funciona en Julia porque su sistema de tipos es inusualmente rico en los aspectos justos: tipos paramétricos, supertipos abstractos y multiple dispatch capaz de impulsar la reducción a nivel de tipos. Algunos otros lenguajes también pueden alojar fragmentos de la misma idea. Haskell con GADTs puede acercarse. TypeScript puede codificar partes sorprendentes. Pero no es algo que obtenés automáticamente por “tener generics”.</p>
+<p>La lección es específica: una vez que un sistema de tipos anfitrión es lo bastante expresivo, podés empezar a meterle razonamiento lógico de contrabando. Julia resulta ser apenas lo bastante fuerte como para hacer visible la arquitectura.</p>
+<h2 id="conclusion"><a class="zola-anchor" href="#conclusion" aria-label="Anchor link for: conclusion">#</a>Conclusión</h2>
+<p>Desde cero, sin macros ni dependencias, Angeris arma un demostrador de teoremas que funciona en 61 líneas de Julia. El kernel define los números naturales, la igualdad, la suma y seis axiomas. Solo a partir de estas primitivas, demuestra 1+1=2, demuestra n+1=Succ(n) para todo n, y demuestra 0≠1.</p>
+<p>La construcción hace visible lo que normalmente queda oculto: los demostradores de teoremas no son magia. Son un kernel de confianza chiquito, un type checker y una frontera nítida entre los dos. Todo lo demás, las tácticas, las bibliotecas, las herramientas, es ingeniería construida sobre esa base.</p>
+<p>El <a href="https://federicocarrone.com/es/series/theorem-proving/writing-your-first-proofs-in-lean/">próximo artículo</a> de esta serie pone ese motor a trabajar: escribir demostraciones reales en Lean, con toda la automatización que le falta al mini-Lean.</p>
+
+
+        <div class="end-matter">
+          <nav class="previous-next-episodes" aria-label="Navegación de la serie"><a href="https:&#x2F;&#x2F;federicocarrone.com&#x2F;es&#x2F;series&#x2F;theorem-proving&#x2F;building-a-tiny-theorem-prover-in-python&#x2F;" class="button text-align-start" rel="prev">
+                <span class="episode-nav-label">Episodio anterior</span>
+                <span class="episode-nav-title">Construyendo un pequeño demostrador de teoremas en Python</span>
+              </a><a href="https:&#x2F;&#x2F;federicocarrone.com&#x2F;es&#x2F;series&#x2F;theorem-proving&#x2F;writing-your-first-proofs-in-lean&#x2F;" class="button text-align-end" rel="next">
+                <span class="episode-nav-label">Episodio siguiente</span>
+                <span class="episode-nav-title">Tus primeras demostraciones en Lean</span>
+              </a></nav>
+
+          <p class="series-backlink">De la serie <a href="/es/series/theorem-proving/">Demostración de teoremas</a>.</p>
+
+          <section class="cite" aria-label="Cómo citar">
+    <p class="cite-label eyebrow">Citá este texto</p><p class="cite-plain">Carrone, Federico. “Programar un mini-Lean en el sistema de tipos de Julia.” De la serie <em>Demostración de teoremas</em>. federicocarrone.com (marzo de 2026). https:&#x2F;&#x2F;federicocarrone.com&#x2F;es&#x2F;series&#x2F;theorem-proving&#x2F;programming-a-mini-lean-in-julias-type-system.</p>
+<pre class="cite-bibtex"><code>@misc{carrone2026programmingmini,
+  title        = {Programar un mini-Lean en el sistema de tipos de Julia},
+  author       = {Carrone, Federico},
+  series       = {Demostración de teoremas},
+  howpublished = {federicocarrone.com},
+  year         = {2026},
+  month        = mar,
+  url          = {https:&#x2F;&#x2F;federicocarrone.com&#x2F;es&#x2F;series&#x2F;theorem-proving&#x2F;programming-a-mini-lean-in-julias-type-system}
+}</code></pre>
+  </section>
+
+
+          
+<p class="ai-colophon">Escrito con un LLM, como todo lo de este sitio. Las ideas y los errores son míos. <a href="/es/about/#how-i-write">Cómo escribo</a>.</p>
+
+
+          
+          <ul class="tag-list" aria-label="Temas">
+            <li><a href="/es/keywords/theorem-proving/">Demostración de teoremas</a></li>
+            <li><a href="/es/keywords/julia/">Julia</a></li>
+            <li><a href="/es/keywords/lean/">Lean</a></li>
+            <li><a href="/es/keywords/curry-howard/">Curry-Howard</a></li>
+            <li><a href="/es/keywords/type-systems/">Sistemas de tipos</a></li>
+            <li><a href="/es/keywords/formal-verification/">Verificación formal</a></li>
+          </ul>
+          
+
+          
+  <nav class="ideas-in" aria-label="Ideas en este texto">
+    <span class="ideas-in-label">Ideas en este texto</span>
+    <a class="ideas-in-chip ideas-in-chip--systems" href="/es/explore/#idea=proof">Demostración</a>
+    <a class="ideas-in-chip ideas-in-chip--systems" href="/es/explore/#idea=types">Tipos</a>
+    <a class="ideas-in-chip ideas-in-chip--systems" href="/es/explore/#idea=compilers">Compiladores</a>
+    <a class="ideas-in-chip ideas-in-chip--systems" href="/es/explore/#idea=trust">Confianza</a>
+  </nav>
+
+
+
+          
+          
+          <nav class="share-bar" aria-label="Compartir este artículo">
+            <span class="share-label">Compartir</span>
+            <a href="https://x.com/intent/tweet?url=https%3A%2F%2Ffedericocarrone%2Ecom%2Fes%2Fseries%2Ftheorem%2Dproving%2Fprogramming%2Da%2Dmini%2Dlean%2Din%2Djulias%2Dtype%2Dsystem%2F&text=Programar%20un%20mini%2DLean%20en%20el%20sistema%20de%20tipos%20de%20Julia" target="_blank" rel="noopener noreferrer" title="Compartir en X">X</a>
+            <a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Ffedericocarrone%2Ecom%2Fes%2Fseries%2Ftheorem%2Dproving%2Fprogramming%2Da%2Dmini%2Dlean%2Din%2Djulias%2Dtype%2Dsystem%2F" target="_blank" rel="noopener noreferrer" title="Compartir en LinkedIn">LinkedIn</a>
+            <a href="mailto:?subject=Programar%20un%20mini%2DLean%20en%20el%20sistema%20de%20tipos%20de%20Julia&body=https%3A%2F%2Ffedericocarrone%2Ecom%2Fes%2Fseries%2Ftheorem%2Dproving%2Fprogramming%2Da%2Dmini%2Dlean%2Din%2Djulias%2Dtype%2Dsystem%2F" title="Compartir por mail">Email</a>
+            <button class="share-copy" data-url="https:&#x2F;&#x2F;federicocarrone.com&#x2F;es&#x2F;series&#x2F;theorem-proving&#x2F;programming-a-mini-lean-in-julias-type-system&#x2F;" title="Copiar enlace">Copiar enlace</button>
+          </nav>
+
+          <aside class="newsletter">
+  <p class="newsletter-cta">¿Te gustó? Suscribite para recibir nuevos ensayos por mail.</p>
+  <form action="https://buttondown.com/api/emails/embed-subscribe/federicocarrone" method="post" class="newsletter-form">
+    <input type="hidden" name="tag" value="federicocarrone.com" />
+    <input type="email" name="email" placeholder="tu@email.com" required aria-label="Dirección de email" autocomplete="email" />
+    <button type="submit">Suscribirme</button>
+  </form>
+</aside>
+
+        </div>
+      </div>
+    </div>
+
+    
+  <nav class="read-next" aria-label="Seguí leyendo">
+    <div class="section-head"><h2>Seguí leyendo</h2></div>
+    <ul class="card-grid">
+      <li>
+        <a class="card" href="https://federicocarrone.com/es/series/concrete/proving-systems-code-in-lean/">
+          <img src="&#x2F;images&#x2F;photos&#x2F;gotthard-bridge-load-test.webp" class="card-image"
+  srcset="https://federicocarrone.com/processed_images/gotthard-bridge-load-test.e68c676c093f245d.webp 480w, https://federicocarrone.com/processed_images/gotthard-bridge-load-test.2c721aeec530db80.webp 800w, https://federicocarrone.com/processed_images/gotthard-bridge-load-test.0b77ed53c6cadf4c.webp 1200w"
+  sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 30vw"
+  width="2400" height="1350"
+  alt="Cinco locomotoras de vapor en fila sobre un puente ferroviario de celosía de hierro apoyado en altas pilas de piedra sobre una garganta alpina con neblina" style="object-position:center" loading="lazy" decoding="async" />
+          <span class="card-title">¿Puedo probar programas de Concrete en Lean?</span>
+          <span class="card-dek">La hoja de ruta original para probar programas de Concrete en Lean, actualizada ahora que parte de ese puente existe: contratos en el código fuente, obligaciones de prueba, evidencia verificada por Lean, detección de pruebas desactualizadas y una base trusted explícita.</span>
+        </a>
+      </li>
+      <li>
+        <a class="card" href="https://federicocarrone.com/es/series/concrete/the-concrete-programming-language-systems-programming-for-formal-reasoning/">
+          <img src="&#x2F;images&#x2F;photos&#x2F;hoover-dam-tunnel-lining.webp" class="card-image"
+  srcset="https://federicocarrone.com/processed_images/hoover-dam-tunnel-lining.4982f2f39a76ba87.webp 480w, https://federicocarrone.com/processed_images/hoover-dam-tunnel-lining.2eebbf89123fbfc4.webp 800w, https://federicocarrone.com/processed_images/hoover-dam-tunnel-lining.b0e88a17b2cb634e.webp 1200w"
+  sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 30vw"
+  width="2400" height="1696"
+  alt="Dentro de un enorme túnel circular, un carro de encofrado de acero iluminado está entre una pared áspera de roca dinamitada y un revestimiento curvo y liso de hormigón, con obreros y un camión sobre el piso mojado" style="object-position:center" loading="lazy" decoding="async" />
+          <span class="card-title">Por qué existe Concrete</span>
+          <span class="card-dek">Concrete es un lenguaje de sistemas diseñado para que el compilador pueda razonar sobre lo que hace el código: autoridad, asignación de memoria, lifetimes de recursos y superficie de prueba.</span>
+        </a>
+      </li>
+      <li>
+        <a class="card" href="https://federicocarrone.com/es/articles/formal-verification-moves-trust/">
+          <img src="&#x2F;images&#x2F;photos&#x2F;difference-engine.webp" class="card-image"
+  srcset="https://federicocarrone.com/processed_images/difference-engine.4b2a06aa0e699d8b.webp 480w, https://federicocarrone.com/processed_images/difference-engine.8a58e1aaa44df9db.webp 800w, https://federicocarrone.com/processed_images/difference-engine.acac159c7496da1c.webp 1200w"
+  sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 30vw"
+  width="2400" height="1983"
+  alt="Columnas de bronce con ruedas dentadas numeradas en una Máquina Diferencial de Babbage en funcionamiento" style="object-position:center" loading="lazy" decoding="async" />
+          <span class="card-title">Una prueba vale lo que vale su spec</span>
+          <span class="card-dek">La verificación formal no elimina el riesgo. Lo traslada a la spec, al modelo y a la trusted base. Cinco pruebas ejecutables en Lean 4 que compilan sin errores y aun así esconden bugs reales.</span>
+        </a>
+      </li>
+      
+    </ul>
+  </nav>
+  
+
+  </article>
+
+</main>
+
+<footer class="full-width content-grid">
+  <div class="footer">
+    <div class="footer-brand">
+      <a class="site-brand" href="&#x2F;es/">Federico Carrone</a>
+      <p>Buenos Aires. Escribo sobre lo que se compone con el tiempo.</p>
+    </div>
+    <div>
+      <h2>Contacto</h2>
+
+      <ul>
+        <li><a href="mailto:mail@fcarrone.com" title="Email">mail@fcarrone.com</a></li>
+        <li><a href="https://x.com/federicocarrone" title="Saludame en X" rel="me">X</a></li>
+        <li><a href="https://github.com/unbalancedparentheses" title="Saludame en GitHub">GitHub</a></li>
+        <li><a href="https://www.linkedin.com/in/federicocarrone/" title="Conectemos en LinkedIn" rel="me">LinkedIn</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>Empresas</h2>
+
+      <ul>
+        <li><a href="https://ergodicgroup.com">ergodicgroup.com</a></li>
+        <li><a href="https://lambdaclass.com/">lambdaclass.com</a></li>
+      </ul>
+    </div>
+
+    <div>
+      <h2>Explorar</h2>
+
+      <ul>
+        <li><a href="&#x2F;es/keywords/">Temas</a></li>
+        <li><a href="https://federicocarrone.com/es/rss.xml">RSS</a></li>
+        <li><a href="https://federicocarrone.com/es/atom.xml">Atom</a></li>
+      </ul>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

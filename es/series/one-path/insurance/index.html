@@ -1,0 +1,469 @@
+<!doctype html>
+<html lang="es">
+<head><meta http-equiv="content-type" content="text/html; charset=utf-8" />
+
+  <meta
+  http-equiv="content-security-policy"
+  content="default-src 'self'; img-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self' https://cloud.umami.is; child-src 'self' https://www.youtube-nocookie.com; connect-src 'self' https://api-gateway.umami.dev; form-action 'self' https://buttondown.com"
+  >
+
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="color-scheme" content="dark light" />
+  <meta name="theme-color" content="#0a0a0b" />
+
+  <title>Por qué el seguro hace más ricas a las dos partes</title>
+
+  <link rel="preload" href="/fonts/gloock-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/fonts/pagella-regular-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="https://federicocarrone.com/style/min/main.css?h=001c20b5937f25491547" />
+  
+  <link rel="stylesheet" href="https://federicocarrone.com/giallo.css" />
+
+  <link rel="icon" type="image/svg+xml" href="https://federicocarrone.com/favicon.svg" />
+  <link rel="icon" type="image/png" sizes="48x48" href="https://federicocarrone.com/favicon-48.png" />
+  <link rel="icon" type="image/x-icon" href="https://federicocarrone.com/favicon.ico" />
+  <link rel="apple-touch-icon" sizes="180x180" href="https://federicocarrone.com/apple-touch-icon.png" />
+  <link rel="alternate" type="application/rss+xml" title="RSS (español)" href="https://federicocarrone.com/es/rss.xml" />
+  <link rel="alternate" type="application/atom+xml" title="Atom (español)" href="https://federicocarrone.com/es/atom.xml" />
+  <link rel="alternate" type="text/plain" title="LLM Context" href="https://federicocarrone.com/llms.txt" />
+  <link rel="alternate" type="text/plain" title="LLM Full Context" href="https://federicocarrone.com/llms-full.txt" />
+  <link rel="alternate" type="text/markdown" title="Markdown" href="https://federicocarrone.com/es/series/one-path/insurance/index.md" />
+
+  <link rel="preconnect" href="https://cloud.umami.is" crossorigin />
+  <link rel="dns-prefetch" href="https://cloud.umami.is" />
+  <link rel="preconnect" href="https://api-gateway.umami.dev" crossorigin />
+  <link rel="dns-prefetch" href="https://api-gateway.umami.dev" />
+
+  <meta name="author" content="Federico Carrone" />
+  <meta name="robots" content="index, follow" />
+  <meta name="description" content="El seguro es de suma cero en riqueza esperada, pero hay primas que hacen crecer más rápido a asegurado y aseguradora. Por qué, con números y una prueba en Lean." />
+  <meta property="og:title" content="Por qué el seguro hace más ricas a las dos partes, de la serie Una sola trayectoria" />
+  <meta property="og:description" content="El seguro es de suma cero en riqueza esperada, pero hay primas que hacen crecer más rápido a asegurado y aseguradora. Por qué, con números y una prueba en Lean." />
+  <meta property="og:site_name" content="Federico Carrone" />
+  <meta property="og:locale" content="es_AR" />
+  <meta property="article:published_time" content="2026-10-22T00:00:00Z" />
+  <meta property="article:author" content="https://federicocarrone.com/es/about/" />
+  <meta property="article:tag" content="ergodicity" />
+  <meta property="article:tag" content="ergodicity economics" />
+  <meta property="article:tag" content="volatility" /><meta property="og:type" content="article" />
+  <meta property="og:url" content="https://federicocarrone.com/es/series/one-path/insurance/" />
+  <meta property="og:image" content="https://federicocarrone.com/processed_images/rogue-wave-tanker-1993.c1d4029392e3dde3.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Agua blanca de una ola enorme que cae sobre la cubierta llena de caños de un petrolero, con un mar azul revuelto detrás" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Por qué el seguro hace más ricas a las dos partes" />
+  <meta name="twitter:description" content="El seguro es de suma cero en riqueza esperada, pero hay primas que hacen crecer más rápido a asegurado y aseguradora. Por qué, con números y una prueba en Lean." />
+  <meta name="twitter:image" content="https://federicocarrone.com/processed_images/rogue-wave-tanker-1993.c1d4029392e3dde3.jpg" />
+  <meta name="twitter:site" content="@federicocarrone" />
+  <meta name="twitter:creator" content="@federicocarrone" />
+  <link rel="alternate" hreflang="en" href="https://federicocarrone.com/series/one-path/insurance/" />
+  <link rel="alternate" hreflang="x-default" href="https://federicocarrone.com/series/one-path/insurance/" />
+  <link rel="alternate" hreflang="es" href="https://federicocarrone.com/es/series/one-path/insurance/" />
+  <link rel="canonical" href="https://federicocarrone.com/es/series/one-path/insurance/" />
+
+  <script defer src="https://cloud.umami.is/script.js" data-website-id="062ee306-b2e8-479b-80fd-1afeefa0bb29"></script>
+  <script defer src="https://federicocarrone.com/js/code-copy.js?h=92f422011ed543a4a331"></script>
+  <script defer src="https://federicocarrone.com/js/reading-progress.js?h=8ec4e2a70c0de7366ab0"></script>
+  <script defer src="https://federicocarrone.com/js/ui.js?h=b32485c832f619c91c18"></script>
+  <link rel="stylesheet" href="https://federicocarrone.com/vendor/katex/katex.min.css" />
+  <script defer src="https://federicocarrone.com/vendor/katex/katex.min.js"></script>
+  <script defer src="https://federicocarrone.com/vendor/katex/auto-render.min.js"></script>
+  <script defer src="https://federicocarrone.com/js/katex-init.js?h=44c2f3024d1731718ea5"></script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "@id": "https://federicocarrone.com/#website",
+    "url": "https://federicocarrone.com/es/",
+    "name": "Federico Carrone",
+    "alternateName": "federicocarrone.com",
+    "publisher": {
+      "@type": "Person",
+      "@id": "https://federicocarrone.com/about/#person",
+      "name": "Federico Carrone",
+      "url": "https://federicocarrone.com/about/"
+    },
+    "inLanguage": "es",
+    "potentialAction": {
+      "@type": "SearchAction",
+      "target": {
+        "@type": "EntryPoint",
+        "urlTemplate": "https://federicocarrone.com/es/search/?q={search_term_string}"
+      },
+      "query-input": "required name=search_term_string"
+    }
+  }
+  </script>
+
+  
+  
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": "Por qué el seguro hace más ricas a las dos partes",
+    "author": [{
+      "@type": "Person",
+      "@id": "https://federicocarrone.com/about/#person",
+      "name": "Federico Carrone",
+      "url": "https://federicocarrone.com/about/",
+      "sameAs": [
+        "https://x.com/federicocarrone",
+        "https://github.com/unbalancedparentheses",
+        "https://www.linkedin.com/in/federicocarrone/",
+        "https://ergodicgroup.com/team/"
+      ]
+    }],
+    "publisher": {
+      "@type": "Person",
+      "@id": "https://federicocarrone.com/about/#person",
+      "name": "Federico Carrone",
+      "url": "https://federicocarrone.com"
+    },
+    "url": "https://federicocarrone.com/es/series/one-path/insurance/",
+    "isPartOf": [
+      {
+        "@id": "https://federicocarrone.com/#website"
+      },
+      {
+        "@type": "CreativeWorkSeries",
+        "name": "Una sola trayectoria",
+        "url": "https://federicocarrone.com/es/series/one-path/"
+      }
+    ],
+    "inLanguage": "es",
+    "datePublished": "2026-10-22",
+    "image": "https://federicocarrone.com/processed_images/rogue-wave-tanker-1993.c1d4029392e3dde3.jpg",
+    "description": "En riqueza esperada, el seguro es de suma cero: el asegurado paga más que la pérdida esperada y la aseguradora se queda con la diferencia. En la tasa de crecimiento que vive cada parte, hay un rango de primas en el que las dos salen ganando.",
+    "keywords": "ergodicity, ergodicity economics, volatility",
+    "wordCount": 1259,
+    "timeRequired": "PT7M",
+    "mainEntityOfPage": {
+      "@type": "WebPage",
+      "@id": "https://federicocarrone.com/es/series/one-path/insurance/"
+    }
+  }
+  </script>
+  
+</head>
+<body class="content-grid has-hero">
+
+<a class="skip-link" href="#main">Ir al contenido</a>
+<div id="reading-progress" class="full-width" aria-hidden="true"></div><header class="site-header full-width">
+  <a class="site-brand" href="&#x2F;es/">Federico Carrone</a>
+  <nav id="menu" aria-label="Navegación principal">
+    <button id="menu-toggle" class="menu-toggle" aria-label="Abrir menú" aria-expanded="false">&#9776;</button>
+    <ul>
+      <li><a href="&#x2F;es/about/">Sobre mí</a></li>
+      <li><a href="&#x2F;es/work/">Trabajo</a></li>
+      <li><a href="&#x2F;es/articles/">Artículos</a></li>
+      <li><a href="&#x2F;es/series/" aria-current="page">Series</a></li>
+      <li><a href="&#x2F;es/talks/">Charlas</a></li>
+      <li><a href="&#x2F;es/press/">Prensa</a></li>
+      <li><a href="&#x2F;es/library/">Biblioteca</a></li>
+      <li><a href="&#x2F;es/explore/">Explorar</a></li>
+      <li><a href="&#x2F;es/licenciatura-sistemas-complejos/">Licenciatura</a></li>
+      <li><a href="&#x2F;es/search/">Buscar</a></li>
+      <li class="lang-switch" aria-label="Idioma">
+        <a href="https://federicocarrone.com/series/one-path/insurance/" hreflang="en" lang="en" title="Read in English">EN</a><span class="lang-current" aria-current="true" title="Español">ES</span>
+      </li>
+    </ul>
+  </nav>
+</header>
+
+<main id="main" class="full-width content-grid" vocab="https://schema.org">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Inicio",
+        "item": "https://federicocarrone.com/es/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Series",
+        "item": "https://federicocarrone.com/es/series/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "Una sola trayectoria",
+        "item": "https://federicocarrone.com/es/series/one-path/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 4,
+        "name": "Por qué el seguro hace más ricas a las dos partes"
+      }
+    ]
+  }
+  </script>
+
+  <article class="series-episode" typeof="Article">
+    <span property="isPartOf" typeof="CreativeWorkSeries" hidden><span property="name">Una sola trayectoria</span><link property="url" href="https://federicocarrone.com/es/series/one-path/" /></span>
+    <header class="page-hero full-width">
+    <img src="&#x2F;images&#x2F;photos&#x2F;rogue-wave-tanker-1993.webp"
+  srcset="https://federicocarrone.com/processed_images/rogue-wave-tanker-1993.f6d13ae5ae078098.webp 640w, https://federicocarrone.com/processed_images/rogue-wave-tanker-1993.f570bd60e2388d9d.webp 1024w, https://federicocarrone.com/processed_images/rogue-wave-tanker-1993.9310359a8aa736ed.webp 1600w, https://federicocarrone.com/processed_images/rogue-wave-tanker-1993.e4e40ab28da57e6e.webp 2400w"
+  sizes="100vw"
+  width="2400" height="1585"
+  alt="Agua blanca de una ola enorme que cae sobre la cubierta llena de caños de un petrolero, con un mar azul revuelto detrás" fetchpriority="high" />
+    <div class="page-hero-body">
+      <a class="eyebrow" href="/es/series/one-path/">Series · Una sola trayectoria — Ergodicidad, crecimiento compuesto y supervivencia</a>
+      <h1 property="name">Por qué el seguro hace más ricas a las dos partes</h1>
+      <p class="page-hero-dek">En riqueza esperada, el seguro es de suma cero: el asegurado paga más que la pérdida esperada y la aseguradora se queda con la diferencia. En la tasa de crecimiento que vive cada parte, hay un rango de primas en el que las dos salen ganando.</p>
+      <div class="page-hero-meta">
+        <time datetime="2026-10-22" property="datePublished">22 de octubre de 2026</time>
+        <span property="timeRequired" content="PT7M">7 min de lectura</span>
+        <span property="keywords" content="ergodicity, ergodicity economics, volatility"><a href="/es/keywords/ergodicity/">Ergodicidad</a> · <a href="/es/keywords/ergodicity-economics/">Economía de la ergodicidad</a> · <a href="/es/keywords/volatility/">Volatilidad</a></span>
+      </div>
+    </div>
+  </header>
+  <p class="hero-caption full-width">
+    <span class="eyebrow">Sobre la imagen</span>
+    <span class="hero-caption-note">Una sola ola en todo un viaje hace el daño. Para el dueño del barco puede ser la ruina; repartida en los libros de una aseguradora es un siniestro entre muchos, y esa diferencia de escala es lo que hace que valga la pena comprar y vender seguros.</span>
+    <span>Una ola de más de 18 metros rompe sobre la cubierta de un petrolero que navegaba hacia el sur desde Valdez, Alaska, en febrero de 1993. Foto: capitán Roger Wilson, NOAA Photo Library, dominio público.</span>
+  </p>
+
+
+    <div class="reading paper">
+      <aside class="reading-rail">
+        
+  
+  <nav class="toc" aria-label="Contenido">
+    <h2>Contenido</h2>
+    <ul>
+      <li>
+        <a href="https://federicocarrone.com/es/series/one-path/insurance/#el-enigma">El enigma</a>
+      </li>
+      <li>
+        <a href="https://federicocarrone.com/es/series/one-path/insurance/#un-armador-y-una-aseguradora">Un armador y una aseguradora</a>
+      </li>
+      <li>
+        <a href="https://federicocarrone.com/es/series/one-path/insurance/#el-rango-de-primas">El rango de primas</a>
+      </li>
+      <li>
+        <a href="https://federicocarrone.com/es/series/one-path/insurance/#por-que-pueden-ganar-los-dos">Por qué pueden ganar los dos</a>
+      </li>
+      <li>
+        <a href="https://federicocarrone.com/es/series/one-path/insurance/#verificado-en-lean">Verificado en Lean</a>
+      </li>
+      <li>
+        <a href="https://federicocarrone.com/es/series/one-path/insurance/#los-limites">Los límites</a>
+      </li>
+      <li>
+        <a href="https://federicocarrone.com/es/series/one-path/insurance/#para-seguir-leyendo">Para seguir leyendo</a>
+      </li>
+    </ul>
+  </nav>
+  
+
+      </aside>
+
+      <div class="prose">
+        <p class="mt-notice">Traducción automática del original en inglés, todavía sin revisar. <a href="https://federicocarrone.com/series/one-path/insurance/" hreflang="en" lang="en">Leer el original</a>.</p>
+        
+
+        <p>Medido en riqueza esperada, el seguro es de <strong>suma cero</strong>. El asegurado paga una prima mayor que la pérdida esperada, la aseguradora se queda con la diferencia, y lo que una parte gana en promedio la otra lo pierde. Medido en la tasa de crecimiento que cada parte vive de verdad a lo largo del tiempo, no lo es. Hay un rango de primas en el que <strong>el asegurado y la aseguradora crecen más rápido</strong> de lo que crecerían sin el contrato.</p>
+<span id="continue-reading"></span>
+<p>Este es el cuarto texto de una serie. Usa la idea del <a href="/es/series/one-path/ergodicity-explained/">primero</a>, que el promedio entre resultados posibles no es el resultado que vivís, y el costo del <a href="/es/series/one-path/volatility-drag/">segundo</a>, que la volatilidad arrastra hacia abajo el crecimiento compuesto. El argumento es del paper de Ole Peters y Alexander Adamou “Insurance makes wealth grow faster”.</p>
+<h2 id="el-enigma"><a class="zola-anchor" href="#el-enigma" aria-label="Anchor link for: el-enigma">#</a>El enigma</h2>
+<p>Si el seguro solo tuviera sentido en riqueza esperada, sería difícil explicar por qué alguien lo compra. Las aseguradoras son rentables, así que en promedio los asegurados pagan más de lo que reciben. La respuesta de manual es la aversión al riesgo: a la gente no le gusta la incertidumbre y paga para sacársela de encima. Eso explica al comprador dándole un gusto particular. No explica por qué un contrato que una de las partes pierde en promedio es tan común, ni por qué las aseguradoras, que también enfrentan riesgo, lo toman con gusto.</p>
+<h2 id="un-armador-y-una-aseguradora"><a class="zola-anchor" href="#un-armador-y-una-aseguradora" aria-label="Anchor link for: un-armador-y-una-aseguradora">#</a>Un armador y una aseguradora</h2>
+<p>Esta es la versión más chica del argumento. Un armador tiene 200.000 dólares y está por mandar carga en un viaje. Con probabilidad un medio la carga se pierde, y el armador pierde 100.000. Una aseguradora con 1.000.000 le ofrece cubrir la pérdida a cambio de una prima.</p>
+<p>Empezá por la riqueza esperada. Sin seguro, el armador termina con 200.000 o con 100.000, un esperado de 150.000. La pérdida esperada es 50.000, así que cualquier prima por encima de 50.000 deja al armador más pobre en promedio y a la aseguradora más rica exactamente en la misma cantidad. En riqueza esperada, el contrato solo puede ayudar a una de las partes.</p>
+<p>Ahora mirá a qué tasa se compone cada uno. El número que importa para viajes repetidos es el promedio del logaritmo de la riqueza, o lo que es lo mismo, el promedio geométrico de los resultados. Sin seguro, el promedio geométrico del armador es $\sqrt{200.000 \times 100.000} \approx 141.421$ dólares. Asegurado con una prima de 55.000, el armador termina con 145.000 seguro. Es más, aunque el armador pagó 5.000 por encima de la pérdida esperada.</p>
+<p>La aseguradora, con la misma prima, termina con 1.055.000 o con 955.000. Su promedio geométrico es $\sqrt{1.055.000 \times 955.000} \approx 1.003.755$, por encima del 1.000.000 con el que empezó. Las dos partes crecen más rápido.</p>
+<h2 id="el-rango-de-primas"><a class="zola-anchor" href="#el-rango-de-primas" aria-label="Anchor link for: el-rango-de-primas">#</a>El rango de primas</h2>
+<p>Con una prima de 55.000 ganan los dos, pero el trato funciona en un rango. El armador gana con cualquier prima por debajo de $200.000 - \sqrt{2} \times 100.000 \approx 58.579$. La aseguradora gana con cualquier prima por encima de alrededor de 51.249. Cada prima en el medio deja mejor a las dos partes en crecimiento, y todas están por encima de la pérdida esperada de 50.000, así que la aseguradora también gana plata en promedio.</p>
+<p>La simulación de abajo te deja cambiar la riqueza de la aseguradora. La curva azul es el cambio en la tasa de crecimiento del armador, la roja el de la aseguradora, y la franja verde las primas en las que las dos son positivas.</p>
+<figure class="fixed-point-sim-fig">
+  <div class="fixed-point-sim" data-sim="insurance">
+    <noscript>Esta simulación interactiva necesita JavaScript.</noscript>
+  </div>
+  
+  <figcaption>Cambio en la tasa de crecimiento del armador y de la aseguradora según la prima. La franja verde es el conjunto de primas que hacen crecer más rápido a los dos. Se ensancha cuando la aseguradora es más rica y se cierra cuando tiene menos de unas tres cuartas partes de lo que tiene el armador.</figcaption>
+  
+</figure>
+<script defer src="https://federicocarrone.com/js/fixed-point-sims.js?h=1f2b59e5e6552282dc04"></script>
+<p class="explore-backlink"><a href="/es/explore/tails-and-uncertainty/#insurance">Abrí esta simulación en Explorar &rarr;</a></p>
+<p>Subí la riqueza de la aseguradora y la franja se ensancha hacia la pérdida esperada: una aseguradora muy grande toma el riesgo por apenas más de 50.000. Bajala y la franja se achica. Sobrevive incluso cuando la aseguradora es exactamente tan rica como el armador, porque la aseguradora arranca sin ningún riesgo, y solo se cierra cuando tiene menos de unas tres cuartas partes de lo que tiene el armador.</p>
+<h2 id="por-que-pueden-ganar-los-dos"><a class="zola-anchor" href="#por-que-pueden-ganar-los-dos" aria-label="Anchor link for: por-que-pueden-ganar-los-dos">#</a>Por qué pueden ganar los dos</h2>
+<p>El excedente sale del arrastre de la volatilidad. Una pérdida de 100.000 es la mitad de la riqueza del armador, una oscilación enorme, y el arrastre sobre el crecimiento crece con el cuadrado de la oscilación. La misma pérdida es un décimo de la riqueza de la aseguradora, una oscilación chica con un arrastre chico. Pasar el riesgo de donde es grande en relación con la riqueza a donde es chico elimina la mayor parte del arrastre. Ese arrastre eliminado es crecimiento real, y la prima lo reparte entre las dos partes.</p>
+<p>La riqueza esperada no puede ver nada de esto, porque ignora el tamaño de la oscilación en relación con la riqueza que tiene que absorberla. Trata igual una pérdida de 100.000 dólares le pase a alguien con 200.000 o con 1.000.000. Quien tiene que vivir la pérdida no.</p>
+<p>La misma lógica explica por qué funciona compartir riesgos. Peters y Adamou muestran que las personas que comparten sus riesgos, juntando y redistribuyendo su riqueza en cada período, crecen más rápido que cualquiera de ellas sola, con un arrastre que cae a medida que el grupo crece. Una aseguradora es un grupo así con un balance.</p>
+<h2 id="verificado-en-lean"><a class="zola-anchor" href="#verificado-en-lean" aria-label="Anchor link for: verificado-en-lean">#</a>Verificado en Lean</h2>
+<p>El ejemplo está demostrado en <a rel="noopener external" target="_blank" href="https://github.com/unbalancedparentheses/lean-ergodicity">lean-ergodicity</a>, en unidades de 100.000: un armador con 2 que puede perder 1 y una aseguradora con 10. Cada prima entre 0,513 y 0,585 sube la tasa de crecimiento de los dos.</p>
+<pre class="giallo z-code"><code data-lang="lean"><span class="giallo-l"><span class="z-keyword">theorem</span><span class="z-entity z-name"> insurance_win_win</span><span> {F : ℝ} (hlo : </span><span class="z-constant">513</span><span> / </span><span class="z-constant">1000</span><span> ≤ F) (hhi : F ≤ </span><span class="z-constant">585</span><span> / </span><span class="z-constant">1000</span><span>) :</span></span>
+<span class="giallo-l"><span>    ownerUninsured &lt; ownerInsured F ∧ insurerUninsured &lt; insurerInsured F</span></span></code></pre>
+<p>El mismo archivo demuestra que en riqueza esperada los cambios de las dos partes suman cero para cualquier prima, así que ninguna prima ayuda a los dos, y da la condición exacta bajo la que gana cada parte.</p>
+<h2 id="los-limites"><a class="zola-anchor" href="#los-limites" aria-label="Anchor link for: los-limites">#</a>Los límites</h2>
+<p>El ejemplo tiene un solo viaje, una pérdida que se decide con una moneda y una aseguradora con una sola póliza. Las aseguradoras reales tienen muchas pólizas independientes, lo que achica todavía más el riesgo que cargan y hace más fuerte el argumento a favor del seguro. Los compradores reales además calculan mal las probabilidades, las aseguradoras enfrentan catástrofes correlacionadas, y la gente asegurada puede tomar más riesgo. Nada de eso cambia el punto central: un contrato que una de las partes pierde en promedio puede igual hacer crecer más rápido a las dos.</p>
+<p>Los críticos de la economía de la ergodicidad señalan que el mismo resultado sale de la utilidad esperada con utilidad logarítmica, así que nada de esto obliga a abandonar la teoría estándar. Es cierto. Lo que agrega el enfoque del crecimiento es una razón para el logaritmo que sale de cómo se compone la riqueza, y no de un supuesto sobre cómo se siente la gente frente al riesgo.</p>
+<h2 id="para-seguir-leyendo"><a class="zola-anchor" href="#para-seguir-leyendo" aria-label="Anchor link for: para-seguir-leyendo">#</a>Para seguir leyendo</h2>
+<ul>
+<li><a href="/es/series/one-path/ergodicity-explained/">La ergodicidad, explicada</a>: por qué el resultado promedio no es el tuyo.</li>
+<li><a href="/es/series/one-path/volatility-drag/">El arrastre de la volatilidad</a>: por qué las oscilaciones cuestan crecimiento, y cuánto.</li>
+<li><a href="/es/series/one-path/kelly-criterion/">El criterio de Kelly</a>: cuánto apostar cuando sí tenés ventaja.</li>
+<li>Ole Peters y Alexander Adamou (2015). “Insurance makes wealth grow faster.” arXiv.</li>
+<li>Ole Peters y Alexander Adamou (2015). “An evolutionary advantage of cooperation.” arXiv.</li>
+</ul>
+
+
+        <div class="end-matter">
+          <nav class="previous-next-episodes" aria-label="Navegación de la serie"><a href="https:&#x2F;&#x2F;federicocarrone.com&#x2F;es&#x2F;series&#x2F;one-path&#x2F;kelly-criterion&#x2F;" class="button text-align-end" rel="next">
+                <span class="episode-nav-label">Episodio siguiente</span>
+                <span class="episode-nav-title">El criterio de Kelly: cuánto apostar cuando tenés ventaja</span>
+              </a></nav>
+
+          <p class="series-backlink">De la serie <a href="/es/series/one-path/">Una sola trayectoria</a>.</p>
+
+          <section class="cite" aria-label="Cómo citar">
+    <p class="cite-label eyebrow">Citá este texto</p><p class="cite-plain">Carrone, Federico. “Por qué el seguro hace más ricas a las dos partes.” De la serie <em>Una sola trayectoria</em>. federicocarrone.com (octubre de 2026). https:&#x2F;&#x2F;federicocarrone.com&#x2F;es&#x2F;series&#x2F;one-path&#x2F;insurance.</p>
+<pre class="cite-bibtex"><code>@misc{carrone2026insurance,
+  title        = {Por qué el seguro hace más ricas a las dos partes},
+  author       = {Carrone, Federico},
+  series       = {Una sola trayectoria},
+  howpublished = {federicocarrone.com},
+  year         = {2026},
+  month        = oct,
+  url          = {https:&#x2F;&#x2F;federicocarrone.com&#x2F;es&#x2F;series&#x2F;one-path&#x2F;insurance}
+}</code></pre>
+  </section>
+
+
+          
+<p class="ai-colophon">Escrito con un LLM, como todo lo de este sitio. Las ideas y los errores son míos. <a href="/es/about/#how-i-write">Cómo escribo</a>.</p>
+
+
+          
+          <ul class="tag-list" aria-label="Temas">
+            <li><a href="/es/keywords/ergodicity/">Ergodicidad</a></li>
+            <li><a href="/es/keywords/ergodicity-economics/">Economía de la ergodicidad</a></li>
+            <li><a href="/es/keywords/volatility/">Volatilidad</a></li>
+          </ul>
+          
+
+          
+  <nav class="ideas-in" aria-label="Ideas en este texto">
+    <span class="ideas-in-label">Ideas en este texto</span>
+    <a class="ideas-in-chip ideas-in-chip--markets" href="/es/explore/#idea=compounding">Interés compuesto</a>
+  </nav>
+
+
+
+          
+          
+          <nav class="share-bar" aria-label="Compartir este artículo">
+            <span class="share-label">Compartir</span>
+            <a href="https://x.com/intent/tweet?url=https%3A%2F%2Ffedericocarrone%2Ecom%2Fes%2Fseries%2Fone%2Dpath%2Finsurance%2F&text=Por%20qu%C3%A9%20el%20seguro%20hace%20m%C3%A1s%20ricas%20a%20las%20dos%20partes" target="_blank" rel="noopener noreferrer" title="Compartir en X">X</a>
+            <a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Ffedericocarrone%2Ecom%2Fes%2Fseries%2Fone%2Dpath%2Finsurance%2F" target="_blank" rel="noopener noreferrer" title="Compartir en LinkedIn">LinkedIn</a>
+            <a href="mailto:?subject=Por%20qu%C3%A9%20el%20seguro%20hace%20m%C3%A1s%20ricas%20a%20las%20dos%20partes&body=https%3A%2F%2Ffedericocarrone%2Ecom%2Fes%2Fseries%2Fone%2Dpath%2Finsurance%2F" title="Compartir por mail">Email</a>
+            <button class="share-copy" data-url="https:&#x2F;&#x2F;federicocarrone.com&#x2F;es&#x2F;series&#x2F;one-path&#x2F;insurance&#x2F;" title="Copiar enlace">Copiar enlace</button>
+          </nav>
+
+          <aside class="newsletter">
+  <p class="newsletter-cta">¿Te gustó? Suscribite para recibir nuevos ensayos por mail.</p>
+  <form action="https://buttondown.com/api/emails/embed-subscribe/federicocarrone" method="post" class="newsletter-form">
+    <input type="hidden" name="tag" value="federicocarrone.com" />
+    <input type="email" name="email" placeholder="tu@email.com" required aria-label="Dirección de email" autocomplete="email" />
+    <button type="submit">Suscribirme</button>
+  </form>
+</aside>
+
+        </div>
+      </div>
+    </div>
+
+    
+  <nav class="read-next" aria-label="Seguí leyendo">
+    <div class="section-head"><h2>Seguí leyendo</h2></div>
+    <ul class="card-grid">
+      <li>
+        <a class="card" href="https://federicocarrone.com/es/series/one-path/ergodicity-explained/">
+          <img src="&#x2F;images&#x2F;photos&#x2F;boltzmann-1902.webp" class="card-image"
+  srcset="https://federicocarrone.com/processed_images/boltzmann-1902.5c617dc8d0e7b1a8.webp 480w, https://federicocarrone.com/processed_images/boltzmann-1902.06c7c5d39d1e6582.webp 800w, https://federicocarrone.com/processed_images/boltzmann-1902.25e36c5642233f2b.webp 1200w"
+  sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 30vw"
+  width="1632" height="2048"
+  alt="Retrato grabado de un hombre con barba, anteojos redondos y saco oscuro, con una firma manuscrita debajo" style="object-position:center" loading="lazy" decoding="async" />
+          <span class="card-title">La ergodicidad, explicada: por qué el resultado promedio no es tu resultado</span>
+          <span class="card-dek">Un proceso es ergódico cuando el promedio en el tiempo es igual al promedio entre personas. La riqueza no es ergódica, y eso cambia cómo conviene apostar, invertir y medir el riesgo.</span>
+        </a>
+      </li>
+      <li>
+        <a class="card" href="https://federicocarrone.com/es/series/leptokurtic/at-the-core-of-finance-lies-geometry-in-the-end-its-all-jensens-inequality/">
+          <img src="&#x2F;images&#x2F;photos&#x2F;nautilus-cutaway.webp" class="card-image"
+  srcset="https://federicocarrone.com/processed_images/nautilus-cutaway.8b4abb15a914861d.webp 480w, https://federicocarrone.com/processed_images/nautilus-cutaway.b40b22cf0d3dc4a7.webp 800w, https://federicocarrone.com/processed_images/nautilus-cutaway.e82ad15788e7070b.webp 1200w"
+  sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 30vw"
+  width="2240" height="1693"
+  alt="Una concha de nautilus seccionada sobre una superficie de piedra, con sus cámaras nacaradas enroscándose hacia adentro en una espiral cada vez más cerrada hasta un pequeño centro oscuro" style="object-position:center" loading="lazy" decoding="async" />
+          <span class="card-title">Las finanzas son geometría, y todo vuelve a la desigualdad de Jensen</span>
+          <span class="card-dek">Los logaritmos, Kelly, la ergodicidad y el riesgo de cola se encuentran en la misma geometría: la riqueza se capitaliza de forma multiplicativa, el logaritmo es cóncavo y la desigualdad de Jensen mide el costo de la variabilidad.</span>
+        </a>
+      </li>
+      <li>
+        <a class="card" href="https://federicocarrone.com/es/series/leptokurtic/the-tail-hedge-debate-spitznagel-is-right/">
+          <img src="&#x2F;images&#x2F;photos&#x2F;galveston-seawall-1905.webp" class="card-image"
+  srcset="https://federicocarrone.com/processed_images/galveston-seawall-1905.5eaf33f7253fc449.webp 480w, https://federicocarrone.com/processed_images/galveston-seawall-1905.88ceaf6662894f25.webp 800w, https://federicocarrone.com/processed_images/galveston-seawall-1905.13be20892f0e8307.webp 1200w"
+  sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 30vw"
+  width="2400" height="1921"
+  alt="Una fotografía en blanco y negro de un malecón de hormigón nuevo y curvo que se aleja de la cámara, con la cara hacia el mar inclinada y protegida con piedra partida, un trípode de agrimensor encima y vías de tren detrás" style="object-position:center" loading="lazy" decoding="async" />
+          <span class="card-title">El debate sobre la cobertura de colas: Spitznagel tiene razón, AQR responde la pregunta equivocada</span>
+          <span class="card-dek">Pusimos a prueba la estrategia de cobertura de colas de Spitznagel y la crítica de AQR con 17 años de datos reales de opciones sobre SPY. En el enfoque que reduce la asignación que usa AQR, vendiendo SPY para financiar los puts, los puts muy fuera del dinero pierden con cualquier presupuesto. En el overlay financiado externamente que Spitznagel realmente propone (100% SPY más un presupuesto de puts encima), la estrategia muestra una brecha bruta positiva contra SPY solo cuando la banda OTM se define por strike (no por delta), los puts se mantienen más tiempo del que decía la primera versión publicada del artículo y la prueba se hace en ventanas móviles que incluyen un crash. La ventaja depende del régimen: paga en 6 de 13 ventanas móviles de 5 años (todas las ventanas que contienen un drawdown de SPY de 25% o más) y resta 2-3pp&#x2F;año en las ventanas que no lo tienen.</span>
+        </a>
+      </li>
+      
+    </ul>
+  </nav>
+  
+
+  </article>
+
+</main>
+
+<footer class="full-width content-grid">
+  <div class="footer">
+    <div class="footer-brand">
+      <a class="site-brand" href="&#x2F;es/">Federico Carrone</a>
+      <p>Buenos Aires. Escribo sobre lo que se compone con el tiempo.</p>
+    </div>
+    <div>
+      <h2>Contacto</h2>
+
+      <ul>
+        <li><a href="mailto:mail@fcarrone.com" title="Email">mail@fcarrone.com</a></li>
+        <li><a href="https://x.com/federicocarrone" title="Saludame en X" rel="me">X</a></li>
+        <li><a href="https://github.com/unbalancedparentheses" title="Saludame en GitHub">GitHub</a></li>
+        <li><a href="https://www.linkedin.com/in/federicocarrone/" title="Conectemos en LinkedIn" rel="me">LinkedIn</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>Empresas</h2>
+
+      <ul>
+        <li><a href="https://ergodicgroup.com">ergodicgroup.com</a></li>
+        <li><a href="https://lambdaclass.com/">lambdaclass.com</a></li>
+      </ul>
+    </div>
+
+    <div>
+      <h2>Explorar</h2>
+
+      <ul>
+        <li><a href="&#x2F;es/keywords/">Temas</a></li>
+        <li><a href="https://federicocarrone.com/es/rss.xml">RSS</a></li>
+        <li><a href="https://federicocarrone.com/es/atom.xml">Atom</a></li>
+      </ul>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

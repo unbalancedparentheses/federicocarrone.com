@@ -1,0 +1,592 @@
+<!doctype html>
+<html lang="en">
+<head><meta http-equiv="content-type" content="text/html; charset=utf-8" />
+
+  <meta
+  http-equiv="content-security-policy"
+  content="default-src 'self'; img-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self' https://cloud.umami.is; child-src 'self' https://www.youtube-nocookie.com; connect-src 'self' https://api-gateway.umami.dev; form-action 'self' https://buttondown.com"
+  >
+
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="color-scheme" content="dark light" />
+  <meta name="theme-color" content="#0a0a0b" />
+
+  <title>Self-Replicating Programs Emerge from Random Noise</title>
+
+  <link rel="preload" href="/fonts/gloock-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/fonts/pagella-regular-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="https://federicocarrone.com/style/min/main.css?h=001c20b5937f25491547" />
+  
+  <link rel="stylesheet" href="https://federicocarrone.com/giallo.css" />
+
+  <link rel="icon" type="image/svg+xml" href="https://federicocarrone.com/favicon.svg" />
+  <link rel="icon" type="image/png" sizes="48x48" href="https://federicocarrone.com/favicon-48.png" />
+  <link rel="icon" type="image/x-icon" href="https://federicocarrone.com/favicon.ico" />
+  <link rel="apple-touch-icon" sizes="180x180" href="https://federicocarrone.com/apple-touch-icon.png" />
+  <link rel="alternate" type="application/rss+xml" title="RSS Feed" href="https://federicocarrone.com/rss.xml" />
+  <link rel="alternate" type="application/atom+xml" title="Atom Feed" href="https://federicocarrone.com/atom.xml" />
+  <link rel="alternate" type="text/plain" title="LLM Context" href="https://federicocarrone.com/llms.txt" />
+  <link rel="alternate" type="text/plain" title="LLM Full Context" href="https://federicocarrone.com/llms-full.txt" />
+  <link rel="alternate" type="text/markdown" title="Markdown" href="https://federicocarrone.com/articles/computational-life/index.md" />
+
+  <link rel="preconnect" href="https://cloud.umami.is" crossorigin />
+  <link rel="dns-prefetch" href="https://cloud.umami.is" />
+  <link rel="preconnect" href="https://api-gateway.umami.dev" crossorigin />
+  <link rel="dns-prefetch" href="https://api-gateway.umami.dev" />
+
+  <meta name="author" content="Federico Carrone" />
+  <meta name="robots" content="index, follow" />
+  <meta name="description" content="Self-replicating programs emerge on their own from soups of random code, no design needed. Self-replication turns out to be a very shallow pit." />
+  <meta property="og:title" content="Self-Replicating Programs Emerge from Random Noise" />
+  <meta property="og:description" content="Self-replicating programs emerge on their own from soups of random code, no design needed. Self-replication turns out to be a very shallow pit." />
+  <meta property="og:site_name" content="Federico Carrone" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="article:published_time" content="2026-03-18T00:00:00Z" />
+  <meta property="article:author" content="https://federicocarrone.com/about/" />
+  <meta property="article:tag" content="artificial life" />
+  <meta property="article:tag" content="self-replication" />
+  <meta property="article:tag" content="emergence" />
+  <meta property="article:tag" content="turing completeness" />
+  <meta property="article:tag" content="computational biology" /><meta property="og:type" content="article" />
+  <meta property="og:url" content="https://federicocarrone.com/articles/computational-life/" />
+  <meta property="og:image" content="https://federicocarrone.com/processed_images/pillars-of-creation.763bcbe3a125745a.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Towering columns of dark gas and dust lit from above against a glowing blue-green nebula" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Self-Replicating Programs Emerge from Random Noise" />
+  <meta name="twitter:description" content="Self-replicating programs emerge on their own from soups of random code, no design needed. Self-replication turns out to be a very shallow pit." />
+  <meta name="twitter:image" content="https://federicocarrone.com/processed_images/pillars-of-creation.763bcbe3a125745a.jpg" />
+  <meta name="twitter:site" content="@federicocarrone" />
+  <meta name="twitter:creator" content="@federicocarrone" />
+  <link rel="alternate" hreflang="en" href="https://federicocarrone.com/articles/computational-life/" />
+  <link rel="alternate" hreflang="x-default" href="https://federicocarrone.com/articles/computational-life/" />
+  <link rel="alternate" hreflang="es" href="https://federicocarrone.com/es/articles/computational-life/" />
+  <link rel="canonical" href="https://federicocarrone.com/articles/computational-life/" />
+
+  <script defer src="https://cloud.umami.is/script.js" data-website-id="062ee306-b2e8-479b-80fd-1afeefa0bb29"></script>
+  <script defer src="https://federicocarrone.com/js/code-copy.js?h=92f422011ed543a4a331"></script>
+  <script defer src="https://federicocarrone.com/js/reading-progress.js?h=8ec4e2a70c0de7366ab0"></script>
+  <script defer src="https://federicocarrone.com/js/ui.js?h=b32485c832f619c91c18"></script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "@id": "https://federicocarrone.com/#website",
+    "url": "https://federicocarrone.com/",
+    "name": "Federico Carrone",
+    "alternateName": "federicocarrone.com",
+    "publisher": {
+      "@type": "Person",
+      "@id": "https://federicocarrone.com/about/#person",
+      "name": "Federico Carrone",
+      "url": "https://federicocarrone.com/about/"
+    },
+    "inLanguage": "en",
+    "potentialAction": {
+      "@type": "SearchAction",
+      "target": {
+        "@type": "EntryPoint",
+        "urlTemplate": "https://federicocarrone.com/search/?q={search_term_string}"
+      },
+      "query-input": "required name=search_term_string"
+    }
+  }
+  </script>
+
+  
+  
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": "Self-Replicating Programs Emerge from Random Noise",
+    "author": [{
+      "@type": "Person",
+      "@id": "https://federicocarrone.com/about/#person",
+      "name": "Federico Carrone",
+      "url": "https://federicocarrone.com/about/",
+      "sameAs": [
+        "https://x.com/federicocarrone",
+        "https://github.com/unbalancedparentheses",
+        "https://www.linkedin.com/in/federicocarrone/",
+        "https://ergodicgroup.com/team/"
+      ]
+    }],
+    "publisher": {
+      "@type": "Person",
+      "@id": "https://federicocarrone.com/about/#person",
+      "name": "Federico Carrone",
+      "url": "https://federicocarrone.com"
+    },
+    "url": "https://federicocarrone.com/articles/computational-life/",
+    "isPartOf": {
+      "@id": "https://federicocarrone.com/#website"
+    },
+    "inLanguage": "en",
+    "datePublished": "2026-03-18",
+    "image": "https://federicocarrone.com/processed_images/pillars-of-creation.763bcbe3a125745a.jpg",
+    "description": "Turing completeness is a shallow pit you fall into. Self-replication is an even shallower one. A recent paper shows that self-replicating programs spontaneously emerge from soups of random code, no design required.",
+    "keywords": "artificial life, self-replication, emergence, turing completeness, computational biology",
+    "wordCount": 3204,
+    "timeRequired": "PT17M",
+    "mainEntityOfPage": {
+      "@type": "WebPage",
+      "@id": "https://federicocarrone.com/articles/computational-life/"
+    }
+  }
+  </script>
+  
+</head>
+<body class="content-grid has-hero">
+
+<a class="skip-link" href="#main">Skip to content</a>
+<div id="reading-progress" class="full-width" aria-hidden="true"></div><header class="site-header full-width">
+  <a class="site-brand" href="/">Federico Carrone</a>
+  <nav id="menu" aria-label="Main navigation">
+    <button id="menu-toggle" class="menu-toggle" aria-label="Toggle menu" aria-expanded="false">&#9776;</button>
+    <ul>
+      <li><a href="/about/">About</a></li>
+      <li><a href="/work/">Work</a></li>
+      <li><a href="/articles/" aria-current="page">Articles</a></li>
+      <li><a href="/series/">Series</a></li>
+      <li><a href="/talks/">Talks</a></li>
+      <li><a href="/press/">Press</a></li>
+      <li><a href="/library/">Library</a></li>
+      <li><a href="/explore/">Explore</a></li>
+      <li><a href="/licenciatura-sistemas-complejos/">Complex Systems</a></li>
+      <li><a href="/search/">Search</a></li>
+      <li class="lang-switch" aria-label="Language">
+        <span class="lang-current" aria-current="true" title="English">EN</span><a href="https://federicocarrone.com/es/articles/computational-life/" hreflang="es" lang="es" title="Leer en español">ES</a>
+      </li>
+    </ul>
+  </nav>
+</header>
+
+<main id="main" class="full-width content-grid" vocab="https://schema.org">
+<script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Home",
+        "item": "https://federicocarrone.com/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Articles",
+        "item": "https://federicocarrone.com/articles/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "Self-Replicating Programs Emerge from Random Noise"
+      }
+    ]
+  }
+  </script>
+
+  <article class="article" typeof="Article">
+    <header class="page-hero full-width" style="--header-image-position:center 35%;">
+    <img src="&#x2F;images&#x2F;photos&#x2F;pillars-of-creation.webp"
+  srcset="https://federicocarrone.com/processed_images/pillars-of-creation.337f12dd1cfb3879.webp 640w, https://federicocarrone.com/processed_images/pillars-of-creation.91a9c1311a853eee.webp 1024w, https://federicocarrone.com/processed_images/pillars-of-creation.79d883ccc76a9f6d.webp 1600w, https://federicocarrone.com/processed_images/pillars-of-creation.8ed6ae99de0ba05e.webp 2400w"
+  sizes="100vw"
+  width="2400" height="2504"
+  alt="Towering columns of dark gas and dust lit from above against a glowing blue-green nebula" fetchpriority="high" />
+    <div class="page-hero-body">
+      <a class="eyebrow" href="/articles/">Essay</a>
+      <h1 property="name">Self-Replicating Programs Emerge from Random Noise</h1>
+      <p class="page-hero-dek">Turing completeness is a shallow pit you fall into. Self-replication is an even shallower one. A recent paper shows that self-replicating programs spontaneously emerge from soups of random code, no design required.</p>
+      <div class="page-hero-meta">
+        <time datetime="2026-03-18" property="datePublished">March 18, 2026</time>
+        <span property="timeRequired" content="PT17M">17 min read</span>
+        <span property="keywords" content="artificial life, self-replication, emergence, turing completeness, computational biology"><a href="/keywords/artificial-life/">artificial life</a> · <a href="/keywords/self-replication/">self-replication</a> · <a href="/keywords/emergence/">emergence</a> · <a href="/keywords/turing-completeness/">Turing completeness</a> · <a href="/keywords/computational-biology/">computational biology</a></span>
+      </div>
+    </div>
+  </header>
+  <p class="hero-caption full-width">
+    <span class="eyebrow">On the image</span>
+    <span class="hero-caption-note">Stars condense out of cold gas and dust with nobody arranging them. The self-replicating programs in this essay condense out of random code the same way.</span>
+    <span>The Pillars of Creation in the Eagle Nebula, Hubble Space Telescope, 2014. Image: NASA, ESA and the Hubble Heritage Team (STScI/AURA), public domain.</span>
+  </p>
+
+
+    <div class="reading paper">
+      <aside class="reading-rail">
+        
+  
+  <nav class="toc" aria-label="Table of contents">
+    <h2>Table of contents</h2>
+    <ul>
+      <li>
+        <a href="https://federicocarrone.com/articles/computational-life/#what-is-turing-completeness">What Is Turing Completeness</a>
+      </li>
+      <li>
+        <a href="https://federicocarrone.com/articles/computational-life/#the-bar-is-absurdly-low">The Bar Is Absurdly Low</a>
+      </li>
+      <li>
+        <a href="https://federicocarrone.com/articles/computational-life/#the-halting-problem-as-a-tell">The Halting Problem as a Tell</a>
+      </li>
+      <li>
+        <a href="https://federicocarrone.com/articles/computational-life/#what-is-self-replication">What Is Self-Replication</a>
+      </li>
+      <li>
+        <a href="https://federicocarrone.com/articles/computational-life/#quines-are-not-what-we-mean">Quines Are Not What We Mean</a>
+      </li>
+      <li>
+        <a href="https://federicocarrone.com/articles/computational-life/#self-replication-is-a-lower-bar-than-turing-completeness">Self-Replication Is a Lower Bar Than Turing Completeness</a>
+      </li>
+      <li>
+        <a href="https://federicocarrone.com/articles/computational-life/#previous-work-tierra-and-avida">Previous Work: Tierra and Avida</a>
+      </li>
+      <li>
+        <a href="https://federicocarrone.com/articles/computational-life/#the-paper">The Paper</a>
+      </li>
+      <li>
+        <a href="https://federicocarrone.com/articles/computational-life/#why-self-modification-is-the-key-ingredient">Why Self-Modification Is the Key Ingredient</a>
+      </li>
+      <li>
+        <a href="https://federicocarrone.com/articles/computational-life/#how-the-experiment-works">How the Experiment Works</a>
+      </li>
+      <li>
+        <a href="https://federicocarrone.com/articles/computational-life/#what-emergence-looks-like">What Emergence Looks Like</a>
+      </li>
+      <li>
+        <a href="https://federicocarrone.com/articles/computational-life/#it-is-not-just-random-initialization">It Is Not Just Random Initialization</a>
+      </li>
+      <li>
+        <a href="https://federicocarrone.com/articles/computational-life/#replicator-generations">Replicator Generations</a>
+      </li>
+      <li>
+        <a href="https://federicocarrone.com/articles/computational-life/#the-2d-grid">The 2D Grid</a>
+      </li>
+      <li>
+        <a href="https://federicocarrone.com/articles/computational-life/#beyond-bff">Beyond BFF</a>
+      </li>
+      <li>
+        <a href="https://federicocarrone.com/articles/computational-life/#what-determines-fertility">What Determines Fertility</a>
+      </li>
+      <li>
+        <a href="https://federicocarrone.com/articles/computational-life/#my-reproduction">My Reproduction</a>
+      </li>
+      <li>
+        <a href="https://federicocarrone.com/articles/computational-life/#open-questions">Open Questions</a>
+      </li>
+      <li>
+        <a href="https://federicocarrone.com/articles/computational-life/#structure-without-design">Structure Without Design</a>
+      </li>
+      <li>
+        <a href="https://federicocarrone.com/articles/computational-life/#further-reading">Further Reading</a>
+      </li>
+    </ul>
+  </nav>
+  
+
+      </aside>
+
+      <div class="prose">
+        
+
+        <p>Most programmers think Turing completeness is the interesting threshold for a computational system. It gets all the attention. But a lower, stranger threshold matters more for the origin of complex behavior: self-replication.</p>
+<p>A <a rel="noopener external" target="_blank" href="https://arxiv.org/abs/2406.19108">recent paper</a> by Agüera y Arcas et al. shows that self-replicating programs spontaneously emerge from soups of random code. No one designs them. No fitness function selects for them. They assemble themselves from noise, take over the soup, and keep evolving. I reproduced the core result in about 300 lines of code.</p>
+<span id="continue-reading"></span><aside class="toolkit">
+  <p class="toolkit-label">Key takeaways</p>
+  <ul>
+<li>Turing completeness is treated as the interesting threshold, but it is a low bar that almost any flexible system falls into by accident. Self-replication is a lower and stranger threshold, and it matters more for the origin of complex behavior.</li>
+<li>Self-replication is not the same as a quine. It needs self-modification: programs that rewrite their own code as they run.</li>
+<li>In Agüera y Arcas et al., self-replicators emerge spontaneously from a soup of random code, with no designer and no fitness function. They assemble from noise, take over the soup, and keep evolving.</li>
+<li>The emergence is real, not an artifact of initialization: seeded random soups still cross from no replicators to replicators dominating.</li>
+<li>The core result is simple enough to reproduce in about 300 lines.</li>
+</ul>
+
+</aside>
+<h2 id="what-is-turing-completeness"><a class="zola-anchor" href="#what-is-turing-completeness" aria-label="Anchor link for: what-is-turing-completeness">#</a>What Is Turing Completeness</h2>
+<p>In the 1930s, three people independently formalized what “computation” means:</p>
+<ul>
+<li><strong>Alan Turing</strong> defined the Turing machine: a tape, a head, and a set of rules for moving and writing</li>
+<li><strong>Alonzo Church</strong> defined the lambda calculus: a tiny language where everything is a function</li>
+<li><strong>Kurt Gödel</strong> defined recursive functions: a way to build computable functions from a few basic operations</li>
+</ul>
+<p>All three systems turned out to define exactly the same class of computable functions. This equivalence is a proven theorem. The Church-Turing thesis goes further: it conjectures that these formalisms capture <em>all</em> of what is effectively computable, not just that they agree with each other.</p>
+<p>A system is <strong>Turing-complete</strong> if it can simulate a Turing machine. This sounds like a high bar; it is not.</p>
+<h2 id="the-bar-is-absurdly-low"><a class="zola-anchor" href="#the-bar-is-absurdly-low" aria-label="Anchor link for: the-bar-is-absurdly-low">#</a>The Bar Is Absurdly Low</h2>
+<p>You need exactly two things for Turing completeness:</p>
+<ul>
+<li><strong>A way to branch.</strong> If/else, any conditional, any mechanism that chooses between two paths based on some state.</li>
+<li><strong>A way to loop with unbounded state.</strong> Recursion, a counter that can grow without limit, an infinite tape, any form of open-ended repetition with memory.</li>
+</ul>
+<p>Any system with both is Turing-complete.</p>
+<p>The problem is that both of these show up naturally in almost any system designed to be even slightly flexible. You add conditionals because users want “if this then that.” You add repetition because users want to do things more than once. You add variables or cells or registers because users want to store intermediate results. At some point, without anyone planning it, those features combine into a general-purpose computer.</p>
+<p>Turing completeness keeps appearing in systems never intended for general computation:</p>
+<ul>
+<li><strong>CSS</strong> (animations + selectors + calc; debated, depends on the interaction model)</li>
+<li><strong>Excel</strong> (formulas + circular references or LAMBDA)</li>
+<li><strong>PowerPoint</strong> (animations with conditional triggers)</li>
+<li><strong>Magic: The Gathering</strong> (card interactions form a Turing machine)</li>
+<li><strong>Conway’s Game of Life</strong> (gliders and logic gates)</li>
+<li><strong>SQL</strong> (recursive CTEs)</li>
+<li><strong>The C preprocessor</strong> (macro expansion with recursion tricks)</li>
+<li><strong>TypeScript’s type system</strong> (conditional types + recursion)</li>
+<li><strong>Minecraft redstone</strong> (logic gates + repeaters)</li>
+</ul>
+<p>Nobody sat down and said “let’s make CSS Turing-complete.” They added features for styling, and those features accidentally crossed the threshold. Turing completeness is not a high peak you climb but a shallow pit you fall into.</p>
+<h2 id="the-halting-problem-as-a-tell"><a class="zola-anchor" href="#the-halting-problem-as-a-tell" aria-label="Anchor link for: the-halting-problem-as-a-tell">#</a>The Halting Problem as a Tell</h2>
+<p>There is an ironic way people sometimes discover accidental Turing completeness. Someone notices that a certain class of configurations can loop forever and there is no general way to predict which ones will terminate.</p>
+<p>That is the halting problem. Alan Turing proved in 1936 that no algorithm can decide, for every possible program, whether it halts or runs forever. This is not a practical limitation but a mathematical impossibility.</p>
+<p>Once a system is Turing-complete, the halting problem applies to it. If you discover that your type checker, your template engine, or your build system can loop forever in ways you cannot predict, you have probably built a Turing-complete system by accident.</p>
+<h2 id="what-is-self-replication"><a class="zola-anchor" href="#what-is-self-replication" aria-label="Anchor link for: what-is-self-replication">#</a>What Is Self-Replication</h2>
+<p>Self-replication is a different kind of threshold entirely. A self-replicating program is one that produces a copy of itself somewhere.</p>
+<p>John von Neumann studied this in the 1940s using cellular automata. He wanted to understand the minimum requirements for a machine that could build a copy of itself. His self-replicating automaton was enormously complex, involving hundreds of thousands of cells. But the concept was clear: a system that reads its own description and writes that description into a new location.</p>
+<p>The requirements for self-replication are more minimal than for Turing completeness. You do not need conditionals, arithmetic, or unbounded memory. You need:</p>
+<ul>
+<li>A way to <strong>read your own code</strong></li>
+<li>A way to <strong>write it somewhere else</strong></li>
+<li>A way to <strong>repeat</strong> until the copy is complete</li>
+</ul>
+<p>A copy loop is sufficient.</p>
+<h2 id="quines-are-not-what-we-mean"><a class="zola-anchor" href="#quines-are-not-what-we-mean" aria-label="Anchor link for: quines-are-not-what-we-mean">#</a>Quines Are Not What We Mean</h2>
+<p>A quine is a program that outputs its own source code. It is a self-description trick and a beloved puzzle in programming culture. But quines are not the kind of self-replication that matters here.</p>
+<p>A quine runs once, prints itself to stdout, and stops. It does not spread. It does not compete. It does not modify its environment.</p>
+<p>The replicators in the paper we are about to discuss do something different. They overwrite their neighbors. When program A executes alongside program B, A writes its own bytes over B’s bytes. Now there are two copies of A. Next epoch, both copies can overwrite two more neighbors. The difference is between self-description and self-propagation: quines describe themselves, replicators spread.</p>
+<h2 id="self-replication-is-a-lower-bar-than-turing-completeness"><a class="zola-anchor" href="#self-replication-is-a-lower-bar-than-turing-completeness" aria-label="Anchor link for: self-replication-is-a-lower-bar-than-turing-completeness">#</a>Self-Replication Is a Lower Bar Than Turing Completeness</h2>
+<p>Self-replication requires less than Turing completeness.</p>
+<p>Turing completeness requires conditionals and unbounded state. Self-replication requires only a copy loop. In the Forth variant studied in the paper, a 6-byte program is a complete self-replicator. In certain conditions, a single byte (<code>0C</code>) copies itself onto the neighbor’s tape. One byte.</p>
+<p>If systems as narrow as CSS and Magic: The Gathering accidentally cross the Turing completeness threshold, then self-replication, a strictly easier feat, should be even harder to avoid. Any substrate where programs can read and write their own code is a candidate for spontaneous self-replication.</p>
+<p>The paper puts this to the test.</p>
+<h2 id="previous-work-tierra-and-avida"><a class="zola-anchor" href="#previous-work-tierra-and-avida" aria-label="Anchor link for: previous-work-tierra-and-avida">#</a>Previous Work: Tierra and Avida</h2>
+<p>Artificial life researchers have studied self-replicating programs since the early 1990s.</p>
+<p>Tom Ray’s <strong>Tierra</strong> (1991) created a virtual machine populated with self-replicating programs. The programs competed for CPU time and memory. Over time, they evolved: parasites appeared that hijacked other programs’ replication machinery, then hyper-parasites that resisted parasites, then an entire ecosystem of strategies. It was a landmark result.</p>
+<p>Charles Ofria’s <strong>Avida</strong> (2004) extended the idea into a full research platform. Programs could evolve to perform computational tasks in exchange for faster replication. Avida demonstrated the evolution of complex behaviors from simple replicators.</p>
+<p>Both started with hand-crafted self-replicators. Neither asked whether one could assemble from nothing.</p>
+<h2 id="the-paper"><a class="zola-anchor" href="#the-paper" aria-label="Anchor link for: the-paper">#</a>The Paper</h2>
+<p><a rel="noopener external" target="_blank" href="https://arxiv.org/abs/2406.19108">“Computational Life: How Well-formed, Self-replicating Programs Emerge from Simple Interaction”</a> by Blaise Agüera y Arcas, Jyrki Alakuijala, James Evans, Ben Laurie, Alexander Mordvintsev, Eyvind Niklasson, Ettore Randazzo, and Luca Versari answers that question. Yes. Self-replicators emerge spontaneously from random noise.</p>
+<p>The paper uses a language called BFF, an extension of Brainfuck. BFF has 10 instructions and operates on a tape with two heads: one for reading, one for writing. The key property is that the program itself lives on the tape. There is no separation between code and data. Programs are self-modifying.</p>
+<h2 id="why-self-modification-is-the-key-ingredient"><a class="zola-anchor" href="#why-self-modification-is-the-key-ingredient" aria-label="Anchor link for: why-self-modification-is-the-key-ingredient">#</a>Why Self-Modification Is the Key Ingredient</h2>
+<p>The experimental setup is not just “run random programs.” It is “concatenate two programs onto a shared tape and run them together.” This means program A’s instructions can write over program B’s bytes.</p>
+<p>This is essential. Without it, programs would execute in isolation and nothing would change. Each program would do its thing, produce no lasting effect on any other program, and the soup would stay random forever.</p>
+<p>The shared tape is the analog of chemistry. Molecules do not just exist side by side. They react. They break and form bonds. They change each other’s structure. In the same way, programs on a shared tape change each other’s code. That is where the dynamics come from.</p>
+<h2 id="how-the-experiment-works"><a class="zola-anchor" href="#how-the-experiment-works" aria-label="Anchor link for: how-the-experiment-works">#</a>How the Experiment Works</h2>
+<p>The “primordial soup” algorithm:</p>
+<ol>
+<li>Create a pool of 2^17 programs, each 64 bytes long, initialized with random bytes</li>
+<li>Each epoch, randomly pair programs up</li>
+<li>For each pair, concatenate them into a single 128-byte tape and execute for up to 2^13 steps</li>
+<li>After execution, split the tape back into two 64-byte halves</li>
+<li>The modified halves replace the original programs</li>
+<li>Apply a small background mutation rate (0.024%, random bit flips)</li>
+<li>Repeat</li>
+</ol>
+<p>There is no selection pressure. There is no reward signal. There is no fitness function. Programs just run, modify each other’s tapes, and get put back into the pool.</p>
+<h2 id="what-emergence-looks-like"><a class="zola-anchor" href="#what-emergence-looks-like" aria-label="Anchor link for: what-emergence-looks-like">#</a>What Emergence Looks Like</h2>
+<p>For the first few thousand epochs, the soup looks like noise. Complexity, measured by high-order entropy approximated via brotli compression, stays low. Programs modify each other randomly and the distribution of bytes drifts toward a stationary state biased by the BFF instruction set.</p>
+<p>Then, suddenly, something changes. The paper calls it a “state transition.” Complexity spikes. The number of unique programs in the soup drops sharply. A self-replicator has emerged.</p>
+<p>The self-replicator is a program that, when concatenated with any other program, copies itself over the other program’s half of the tape. Once one appears, it spreads exponentially. Within a few hundred epochs after the transition, most of the soup is copies of the replicator or close variants.</p>
+<p>The paper traces the exact moment of emergence. In one case study, the first replicator appears at epoch 2355. Before that, there is a “pre-replicator” loop that copies bytes but is not yet a complete copier. Through a specific sequence of interactions with neighboring programs, the loop acquires the right structure to become a full self-replicator.</p>
+<h2 id="it-is-not-just-random-initialization"><a class="zola-anchor" href="#it-is-not-just-random-initialization" aria-label="Anchor link for: it-is-not-just-random-initialization">#</a>It Is Not Just Random Initialization</h2>
+<p>A natural objection: maybe the self-replicators were already present in the random initial soup and just needed time to take over.</p>
+<p>The paper rules this out carefully. They compare four experimental conditions across 1,000 runs each:</p>
+<ul>
+<li><strong>Short runs</strong> (128 epochs, random init): self-replicators appear only 3 times out of 1,000</li>
+<li><strong>Long runs</strong> (16k epochs, random init): self-replicators appear about 40% of the time</li>
+<li><strong>No-noise runs</strong> (16k epochs, zero mutation, fixed shuffle): self-replicators appear about 50% of the time</li>
+<li><strong>Seeded runs</strong> (128 epochs, one hand-crafted replicator injected): self-replicators take over about 22% of the time</li>
+</ul>
+<p>The short vs. long comparison shows that self-replicators are being <em>created</em> by the dynamics, not just discovered in the initial noise. The no-noise variant is particularly striking: even with zero background mutation and deterministic pairing, self-replicators still emerge at a similar rate. The main driver is self-modification through program interaction, not random noise.</p>
+<h2 id="replicator-generations"><a class="zola-anchor" href="#replicator-generations" aria-label="Anchor link for: replicator-generations">#</a>Replicator Generations</h2>
+<p>The first replicator to emerge is often fragile. In the case study, the initial self-replicator is a palindrome that copies itself in reverse. The reversed copy then copies itself back in the original direction. This works, but it has a flaw: it cannot handle zeros well. When the replicator encounters programs full of zero bytes, it floods the soup with zeros, a “zero-poisoning” phase where complexity stagnates and degrades.</p>
+<p>Then something happens again. A more robust replicator appears somewhere in the soup. This one has a <code>|{&lt;,}|</code> structure that can overwrite zeros. It overtakes the first replicator and its zero-poisoned debris, and complexity starts climbing again.</p>
+<p>There are generations of replicators. The first one is not the last. They compete, and more robust variants replace fragile ones. Programs that copy themselves more reliably spread faster, a form of differential survival without an explicit fitness function.</p>
+<h2 id="the-2d-grid"><a class="zola-anchor" href="#the-2d-grid" aria-label="Anchor link for: the-2d-grid">#</a>The 2D Grid</h2>
+<p>The paper also runs simulations on a 2D grid of 240 x 135 programs, where each program can only interact with neighbors within distance 2. Self-replicators still emerge, but now you can watch them spread spatially. A replicator appears somewhere on the grid and expands outward like a wave, overwriting the random pre-life soup.</p>
+<p>The difference from the well-mixed soup is propagation speed. In the 0D soup, a replicator takes over in O(log n) epochs. On a 2D grid, it takes O(sqrt(n)) epochs because it spreads by contact with neighbors. The 2D setting also provides fertile ground for multiple replicator variants to coexist and compete, since spatial separation allows different lineages to persist.</p>
+<h2 id="beyond-bff"><a class="zola-anchor" href="#beyond-bff" aria-label="Anchor link for: beyond-bff">#</a>Beyond BFF</h2>
+<p>The paper tests the same primordial soup setup with other computational substrates:</p>
+<p><strong>Forth.</strong> A stack-based language with a restricted instruction set. Self-replicators emerge even faster and more consistently than in BFF. Almost all 1,000 runs show a state transition within 1,000 epochs (compared to 40% within 16,000 for BFF). The relative simplicity of self-replication in Forth explains this: a complete self-replicator can be just 6 bytes. In certain conditions, a single byte (<code>0C</code>) executing on an empty stack copies itself over.</p>
+<p><strong>Z80 CPU emulation.</strong> A 2D grid of 16-byte programs executed on an emulated real-world Z80 processor. Self-replicators emerge here too, but the dynamics are richer. First, a wave of stack-based replicators sweeps the grid, using the fact that PUSH instructions write to memory via the stack pointer. These form a coexisting ecosystem. Then a second wave appears: replicators that exploit the Z80’s LDIR and LDDR instructions, which are dedicated block-copy operations. These are more efficient and overtake the stack-based variants. Multiple generations of increasingly capable replicators, on a real CPU architecture.</p>
+<p><strong>Intel 8080.</strong> Produces simple two-byte non-looping replicators in long-tape settings.</p>
+<p><strong>SUBLEQ.</strong> The counterexample. SUBLEQ is one of the simplest Turing-complete languages, with just a single instruction. Despite being Turing-complete, self-replicators never spontaneously emerged in SUBLEQ soups, even after billions of iterations. The shortest known SUBLEQ self-replicator is 60 bytes (25 bytes in a 4-operand variant called RSUBLEQ4). Too long to assemble by accident from random interactions.</p>
+<h2 id="what-determines-fertility"><a class="zola-anchor" href="#what-determines-fertility" aria-label="Anchor link for: what-determines-fertility">#</a>What Determines Fertility</h2>
+<p>The SUBLEQ counterexample is the sharpest result in the paper. It shows that Turing completeness is not what matters: SUBLEQ can compute anything, yet it cannot spontaneously produce self-replicators, because the shortest one is too long.</p>
+<p>What determines whether a computational substrate will spontaneously generate life is not its theoretical power. It is the <strong>length of the shortest self-replicator</strong> the language admits. Short replicators mean a short distance from random noise to a functioning copier. Long replicators mean the soup stays dead forever.</p>
+<p>BFF: short replicators, fertile. Forth: even shorter replicators, even more fertile. Z80: medium-length replicators, fertile but slower. SUBLEQ: long replicators, barren.</p>
+<p>This is a concrete, measurable property of a computational substrate. It is not about expressiveness or elegance or mathematical power. It is about how easy it is to accidentally build a copier.</p>
+<h2 id="my-reproduction"><a class="zola-anchor" href="#my-reproduction" aria-label="Anchor link for: my-reproduction">#</a>My Reproduction</h2>
+<p>I reproduced the 2D BFF soup in about 300 lines of code. The setup is a 240 x 135 grid of 64-instruction BFF programs with a maximum of 2^13 execution steps per interaction. Each program is visualized as an 8x8 pixel square, colored by its content.</p>
+<p>The BFF interpreter is the bulk of the code. The rest is the soup logic (random pairing within a radius-2 neighborhood, execution, splitting, mutation) and visualization.</p>
+<p>What you see when you run it: a grid of colored static. For a while, nothing seems to happen. The colors shift slowly as programs modify each other. Then, somewhere on the grid, a patch of uniform color appears. It grows. Within a few hundred more epochs, the entire grid is dominated by one or two colors, with small patches of variation at the boundaries where different replicator lineages meet.</p>
+<p>That is a self-replicator taking over. No one wrote it. No one selected for it. It assembled itself from random interactions and then outcompeted everything else by the simple fact that it copies itself.</p>
+<h2 id="open-questions"><a class="zola-anchor" href="#open-questions" aria-label="Anchor link for: open-questions">#</a>Open Questions</h2>
+<p>Self-replication is just the first step. In biology, replication was the spark, but evolution was the fire. Once replicators compete for resources, selection pressure creates increasingly complex strategies: metabolism, signaling, cooperation, parasitism, immune systems.</p>
+<p>Can any of that happen in these computational soups? The Z80 experiments hint at it: different replicator families coexist and compete, using different instruction strategies. But nothing remotely like metabolism or cooperation has been observed yet.</p>
+<p>What would a substrate need to support behaviors beyond replication? The paper does not answer this, but it frames the question precisely. We now know that self-replication is easy. The hard question is: what comes after?</p>
+<h2 id="structure-without-design"><a class="zola-anchor" href="#structure-without-design" aria-label="Anchor link for: structure-without-design">#</a>Structure Without Design</h2>
+<p>The other things I have been writing about run in the opposite direction.</p>
+<p>In the <a href="https://federicocarrone.com/articles/type-systems/">type systems article</a>, the whole point is that humans design constraints and the compiler enforces them. Types are structure we impose on programs to prevent mistakes. In the <a href="https://federicocarrone.com/series/theorem-proving/">theorem proving series</a>, we go further: types become logical propositions, and the compiler verifies mathematical truth. Both are stories about humans carefully building formal structure and machines checking it.</p>
+<p>This paper is the opposite. Nobody designed the self-replicators. Nobody wrote a type system or a proof checker. The structure emerged from noise through simple interaction rules. The programs in the soup have no types, no correctness properties, no formal guarantees. They just copy and mutate and compete.</p>
+<p>And yet the result is recognizably structured. The replicators have internal logic. They use loops, conditionals, pointer arithmetic. Later generations are more robust than earlier ones. On the Z80, successive waves exploit increasingly powerful instructions. Something that looks like engineering appears without an engineer.</p>
+<p>The type systems article and the theorem proving series are about what happens when you start with structure and push it as far as it can go. This paper is about what happens when you start with nothing and structure shows up anyway. Both directions are worth understanding. Formal verification and spontaneous emergence both deal in programs, types, and computational substrates. They are the same landscape seen from opposite ends.</p>
+<h2 id="further-reading"><a class="zola-anchor" href="#further-reading" aria-label="Anchor link for: further-reading">#</a>Further Reading</h2>
+<ul>
+<li><a rel="noopener external" target="_blank" href="https://arxiv.org/abs/2406.19108">The paper</a> (Agüera y Arcas et al., 2024)</li>
+<li><a rel="noopener external" target="_blank" href="https://github.com/paradigms-of-intelligence/cubff">Official code repository (cubff)</a>, with CUDA and CPU implementations</li>
+<li><a rel="noopener external" target="_blank" href="https://github.com/znah/zff">Z80 self-replicator explorer</a> by Alexander Mordvintsev</li>
+<li><a rel="noopener external" target="_blank" href="https://en.wikipedia.org/wiki/Tierra_(computer_simulation)">Tom Ray’s Tierra</a> (1991), the classic predecessor with hand-crafted initial replicators</li>
+<li><a rel="noopener external" target="_blank" href="https://en.wikipedia.org/wiki/Avida">Avida</a> (Ofria and Wilke, 2004), artificial life platform for studying evolution of computational organisms</li>
+<li><a rel="noopener external" target="_blank" href="https://en.wikipedia.org/wiki/Von_Neumann_universal_constructor">Von Neumann’s self-reproducing automata</a> (1966), the theoretical foundation</li>
+</ul>
+
+
+        <div class="end-matter">
+          <section class="cite" aria-label="How to cite">
+    <p class="cite-label eyebrow">Cite this</p><p class="cite-plain">Carrone, Federico. “Self-Replicating Programs Emerge from Random Noise.” federicocarrone.com (March 2026). https:&#x2F;&#x2F;federicocarrone.com&#x2F;articles&#x2F;computational-life.</p>
+<pre class="cite-bibtex"><code>@misc{carrone2026computationallife,
+  title        = {Self-Replicating Programs Emerge from Random Noise},
+  author       = {Carrone, Federico},
+  howpublished = {federicocarrone.com},
+  year         = {2026},
+  month        = mar,
+  url          = {https:&#x2F;&#x2F;federicocarrone.com&#x2F;articles&#x2F;computational-life}
+}</code></pre>
+  </section>
+
+
+          
+<p class="ai-colophon">Written with an LLM in the loop, like everything here. The ideas and the mistakes are mine. <a href="/about/#how-i-write">More on how I write</a>.</p>
+
+
+          
+          <ul class="tag-list" aria-label="Keywords">
+            <li><a href="/keywords/artificial-life/">artificial life</a></li>
+            <li><a href="/keywords/self-replication/">self-replication</a></li>
+            <li><a href="/keywords/emergence/">emergence</a></li>
+            <li><a href="/keywords/turing-completeness/">Turing completeness</a></li>
+            <li><a href="/keywords/computational-biology/">computational biology</a></li>
+          </ul>
+          
+
+          
+  <nav class="ideas-in" aria-label="Ideas in this piece">
+    <span class="ideas-in-label">Ideas in this piece</span>
+    <a class="ideas-in-chip ideas-in-chip--systems" href="/explore/#idea=self-reference">Self-reference</a>
+    <a class="ideas-in-chip ideas-in-chip--systems" href="/explore/#idea=types">Types</a>
+    <a class="ideas-in-chip ideas-in-chip--systems" href="/explore/#idea=compilers">Compilers</a>
+    <a class="ideas-in-chip ideas-in-chip--systems" href="/explore/#idea=computation">Computation</a>
+    <a class="ideas-in-chip ideas-in-chip--culture" href="/explore/#idea=tacit-knowledge">Tacit knowledge</a>
+    <a class="ideas-in-chip ideas-in-chip--culture" href="/explore/#idea=life">Living systems</a>
+  </nav>
+
+
+
+          
+          
+          <nav class="share-bar" aria-label="Share this article">
+            <span class="share-label">Share</span>
+            <a href="https://x.com/intent/tweet?url=https%3A%2F%2Ffedericocarrone%2Ecom%2Farticles%2Fcomputational%2Dlife%2F&text=Self%2DReplicating%20Programs%20Emerge%20from%20Random%20Noise" target="_blank" rel="noopener noreferrer" title="Share on X">X</a>
+            <a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Ffedericocarrone%2Ecom%2Farticles%2Fcomputational%2Dlife%2F" target="_blank" rel="noopener noreferrer" title="Share on LinkedIn">LinkedIn</a>
+            <a href="mailto:?subject=Self%2DReplicating%20Programs%20Emerge%20from%20Random%20Noise&body=https%3A%2F%2Ffedericocarrone%2Ecom%2Farticles%2Fcomputational%2Dlife%2F" title="Share via email">Email</a>
+            <button class="share-copy" data-url="https:&#x2F;&#x2F;federicocarrone.com&#x2F;articles&#x2F;computational-life&#x2F;" title="Copy link">Copy link</button>
+          </nav>
+
+          <aside class="newsletter">
+  <p class="newsletter-cta">Enjoyed this? Subscribe to get new essays by email.</p>
+  <form action="https://buttondown.com/api/emails/embed-subscribe/federicocarrone" method="post" class="newsletter-form">
+    <input type="hidden" name="tag" value="federicocarrone.com" />
+    <input type="email" name="email" placeholder="your@email.com" required aria-label="Email address" autocomplete="email" />
+    <button type="submit">Subscribe</button>
+  </form>
+</aside>
+
+        </div>
+      </div>
+    </div>
+
+    
+  <nav class="read-next" aria-label="Read next">
+    <div class="section-head"><h2>Read next</h2></div>
+    <ul class="card-grid">
+      <li>
+        <a class="card" href="https://federicocarrone.com/series/fixed-point-ladder/life-as-a-double-fixed-point/">
+          <img src="&#x2F;images&#x2F;photos&#x2F;volvox-daughter-colonies.webp" class="card-image"
+  srcset="https://federicocarrone.com/processed_images/volvox-daughter-colonies.903e3d3f47215aad.webp 480w, https://federicocarrone.com/processed_images/volvox-daughter-colonies.6751f80e8208e8fe.webp 800w, https://federicocarrone.com/processed_images/volvox-daughter-colonies.288e864c42954ca6.webp 1200w"
+  sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 30vw"
+  width="2400" height="1537"
+  alt="Two glowing spheres made of hundreds of tiny cells against a black background, each sphere holding several golden daughter colonies inside it, with a scale bar reading 0.1 mm" style="object-position:center" loading="lazy" decoding="async" />
+          <span class="card-title">Life as a Double Fixed Point</span>
+          <span class="card-dek">Living systems are not fixed points in the naive sense but robust attractors and self-reproducing machines, whose encoded description takes part in their own continuation.</span>
+        </a>
+      </li>
+      <li>
+        <a class="card" href="https://federicocarrone.com/series/fixed-point-ladder/logic-self-reference-and-category-theory/">
+          <img src="&#x2F;images&#x2F;photos&#x2F;voyager-golden-record-cover.webp" class="card-image"
+  srcset="https://federicocarrone.com/processed_images/voyager-golden-record-cover.9324778fc3f313e4.webp 480w, https://federicocarrone.com/processed_images/voyager-golden-record-cover.48560198daf1bb98.webp 800w, https://federicocarrone.com/processed_images/voyager-golden-record-cover.81881f82fa03823c.webp 1200w"
+  sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 30vw"
+  width="2215" height="2215"
+  alt="A round gold disc engraved with line diagrams: a record and stylus seen from above and from the side, binary-coded timing marks, a waveform, a rectangle containing a circle, a starburst of lines and two small linked circles" style="object-position:center" loading="lazy" decoding="async" />
+          <span class="card-title">Logic, Self-Reference, and Category Theory</span>
+          <span class="card-dek">Once arithmetic can encode syntax, a system can act on descriptions of itself. That second engine produces Gödel sentences, quines, the Y combinator, recursive types, and Lawvere&#x27;s fixed point theorem.</span>
+        </a>
+      </li>
+      <li>
+        <a class="card" href="https://federicocarrone.com/series/theorem-proving/propositions-are-types-proofs-are-programs/">
+          <img src="&#x2F;images&#x2F;photos&#x2F;rosetta-stone.webp" class="card-image"
+  srcset="https://federicocarrone.com/processed_images/rosetta-stone.4c3118d2cdf0bcf6.webp 480w, https://federicocarrone.com/processed_images/rosetta-stone.75e8bd87354d5904.webp 800w, https://federicocarrone.com/processed_images/rosetta-stone.a925add641e2581e.webp 1200w"
+  sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 30vw"
+  width="1800" height="2106"
+  alt="A dark grey granodiorite slab with a broken top edge, its face covered in three bands of inscriptions in hieroglyphic, Demotic and Greek scripts" style="object-position:center" loading="lazy" decoding="async" />
+          <span class="card-title">Propositions Are Types, Proofs Are Programs</span>
+          <span class="card-dek">The Curry-Howard correspondence says that types and logical propositions are the same thing. Understanding why changes how you think about both programming and mathematics.</span>
+        </a>
+      </li>
+      
+    </ul>
+  </nav>
+  
+
+  </article>
+
+</main>
+
+<footer class="full-width content-grid">
+  <div class="footer">
+    <div class="footer-brand">
+      <a class="site-brand" href="/">Federico Carrone</a>
+      <p>Buenos Aires. Writing on what compounds over time.</p>
+    </div>
+    <div>
+      <h2>Contact me</h2>
+
+      <ul>
+        <li><a href="mailto:mail@fcarrone.com" title="Email">mail@fcarrone.com</a></li>
+        <li><a href="https://x.com/federicocarrone" title="Say hi on X" rel="me">X</a></li>
+        <li><a href="https://github.com/unbalancedparentheses" title="Say hi on GitHub">GitHub</a></li>
+        <li><a href="https://www.linkedin.com/in/federicocarrone/" title="Connect on LinkedIn" rel="me">LinkedIn</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>Companies</h2>
+
+      <ul>
+        <li><a href="https://ergodicgroup.com">ergodicgroup.com</a></li>
+        <li><a href="https://lambdaclass.com/">lambdaclass.com</a></li>
+      </ul>
+    </div>
+
+    <div>
+      <h2>Browse</h2>
+
+      <ul>
+        <li><a href="/keywords/">Topics</a></li>
+        <li><a href="https://federicocarrone.com/rss.xml">RSS</a></li>
+        <li><a href="https://federicocarrone.com/atom.xml">Atom</a></li>
+      </ul>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

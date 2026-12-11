@@ -1,0 +1,541 @@
+<!doctype html>
+<html lang="es">
+<head><meta http-equiv="content-type" content="text/html; charset=utf-8" />
+
+  <meta
+  http-equiv="content-security-policy"
+  content="default-src 'self'; img-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self' https://cloud.umami.is; child-src 'self' https://www.youtube-nocookie.com; connect-src 'self' https://api-gateway.umami.dev; form-action 'self' https://buttondown.com"
+  >
+
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="color-scheme" content="dark light" />
+  <meta name="theme-color" content="#0a0a0b" />
+
+  <title>Qué mueve realmente los precios | Federico Carrone</title>
+
+  <link rel="preload" href="/fonts/gloock-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/fonts/pagella-regular-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="https://federicocarrone.com/style/min/main.css?h=001c20b5937f25491547" />
+  
+  <link rel="stylesheet" href="https://federicocarrone.com/giallo.css" />
+
+  <link rel="icon" type="image/svg+xml" href="https://federicocarrone.com/favicon.svg" />
+  <link rel="icon" type="image/png" sizes="48x48" href="https://federicocarrone.com/favicon-48.png" />
+  <link rel="icon" type="image/x-icon" href="https://federicocarrone.com/favicon.ico" />
+  <link rel="apple-touch-icon" sizes="180x180" href="https://federicocarrone.com/apple-touch-icon.png" />
+  <link rel="alternate" type="application/rss+xml" title="RSS (español)" href="https://federicocarrone.com/es/rss.xml" />
+  <link rel="alternate" type="application/atom+xml" title="Atom (español)" href="https://federicocarrone.com/es/atom.xml" />
+  <link rel="alternate" type="text/plain" title="LLM Context" href="https://federicocarrone.com/llms.txt" />
+  <link rel="alternate" type="text/plain" title="LLM Full Context" href="https://federicocarrone.com/llms-full.txt" />
+  <link rel="alternate" type="text/markdown" title="Markdown" href="https://federicocarrone.com/es/series/edge-of-chaos/what-actually-moves-prices/index.md" />
+
+  <link rel="preconnect" href="https://cloud.umami.is" crossorigin />
+  <link rel="dns-prefetch" href="https://cloud.umami.is" />
+  <link rel="preconnect" href="https://api-gateway.umami.dev" crossorigin />
+  <link rel="dns-prefetch" href="https://api-gateway.umami.dev" />
+
+  <meta name="author" content="Federico Carrone" />
+  <meta name="robots" content="index, follow" />
+  <meta name="description" content="Un dólar que entra a la bolsa sube su valor unos cinco, según la hipótesis de mercados inelásticos de Gabaix y Koijen. Los precios son flujos visibles." />
+  <meta property="og:title" content="Qué mueve realmente los precios, de la serie Al borde del caos" />
+  <meta property="og:description" content="Un dólar que entra a la bolsa sube su valor unos cinco, según la hipótesis de mercados inelásticos de Gabaix y Koijen. Los precios son flujos visibles." />
+  <meta property="og:site_name" content="Federico Carrone" />
+  <meta property="og:locale" content="es_AR" />
+  <meta property="article:published_time" content="2025-06-03T00:00:00Z" />
+  <meta property="article:author" content="https://federicocarrone.com/es/about/" />
+  <meta property="article:tag" content="inelastic markets" />
+  <meta property="article:tag" content="Gabaix" />
+  <meta property="article:tag" content="Koijen" />
+  <meta property="article:tag" content="Bouchaud" />
+  <meta property="article:tag" content="price impact" />
+  <meta property="article:tag" content="flows" />
+  <meta property="article:tag" content="latent liquidity" />
+  <meta property="article:tag" content="market microstructure" />
+  <meta property="article:tag" content="square-root law" />
+  <meta property="article:tag" content="endogenous markets" /><meta property="og:type" content="article" />
+  <meta property="og:url" content="https://federicocarrone.com/es/series/edge-of-chaos/what-actually-moves-prices/" />
+  <meta property="og:image" content="https://federicocarrone.com/processed_images/chicago-board-of-trade-1949.81ff82d12b805e92.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Foto en blanco y negro de hombres de camisa y corbata parados en el piso escalonado de un recinto de operaciones, algunos con los brazos levantados haciendo señas, otros mirando con atención, uno en primer plano con una mano sobre la boca" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Qué mueve realmente los precios" />
+  <meta name="twitter:description" content="Un dólar que entra a la bolsa sube su valor unos cinco, según la hipótesis de mercados inelásticos de Gabaix y Koijen. Los precios son flujos visibles." />
+  <meta name="twitter:image" content="https://federicocarrone.com/processed_images/chicago-board-of-trade-1949.81ff82d12b805e92.jpg" />
+  <meta name="twitter:site" content="@federicocarrone" />
+  <meta name="twitter:creator" content="@federicocarrone" />
+  <link rel="alternate" hreflang="en" href="https://federicocarrone.com/series/edge-of-chaos/what-actually-moves-prices/" />
+  <link rel="alternate" hreflang="x-default" href="https://federicocarrone.com/series/edge-of-chaos/what-actually-moves-prices/" />
+  <link rel="alternate" hreflang="es" href="https://federicocarrone.com/es/series/edge-of-chaos/what-actually-moves-prices/" />
+  <link rel="canonical" href="https://federicocarrone.com/es/series/edge-of-chaos/what-actually-moves-prices/" />
+
+  <script defer src="https://cloud.umami.is/script.js" data-website-id="062ee306-b2e8-479b-80fd-1afeefa0bb29"></script>
+  <script defer src="https://federicocarrone.com/js/code-copy.js?h=92f422011ed543a4a331"></script>
+  <script defer src="https://federicocarrone.com/js/reading-progress.js?h=8ec4e2a70c0de7366ab0"></script>
+  <script defer src="https://federicocarrone.com/js/ui.js?h=b32485c832f619c91c18"></script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "@id": "https://federicocarrone.com/#website",
+    "url": "https://federicocarrone.com/es/",
+    "name": "Federico Carrone",
+    "alternateName": "federicocarrone.com",
+    "publisher": {
+      "@type": "Person",
+      "@id": "https://federicocarrone.com/about/#person",
+      "name": "Federico Carrone",
+      "url": "https://federicocarrone.com/about/"
+    },
+    "inLanguage": "es",
+    "potentialAction": {
+      "@type": "SearchAction",
+      "target": {
+        "@type": "EntryPoint",
+        "urlTemplate": "https://federicocarrone.com/es/search/?q={search_term_string}"
+      },
+      "query-input": "required name=search_term_string"
+    }
+  }
+  </script>
+
+  
+  
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": "Qué mueve realmente los precios",
+    "author": [{
+      "@type": "Person",
+      "@id": "https://federicocarrone.com/about/#person",
+      "name": "Federico Carrone",
+      "url": "https://federicocarrone.com/about/",
+      "sameAs": [
+        "https://x.com/federicocarrone",
+        "https://github.com/unbalancedparentheses",
+        "https://www.linkedin.com/in/federicocarrone/",
+        "https://ergodicgroup.com/team/"
+      ]
+    }],
+    "publisher": {
+      "@type": "Person",
+      "@id": "https://federicocarrone.com/about/#person",
+      "name": "Federico Carrone",
+      "url": "https://federicocarrone.com"
+    },
+    "url": "https://federicocarrone.com/es/series/edge-of-chaos/what-actually-moves-prices/",
+    "isPartOf": [
+      {
+        "@id": "https://federicocarrone.com/#website"
+      },
+      {
+        "@type": "CreativeWorkSeries",
+        "name": "Al borde del caos",
+        "url": "https://federicocarrone.com/es/series/edge-of-chaos/"
+      }
+    ],
+    "inLanguage": "es",
+    "datePublished": "2025-06-03",
+    "image": "https://federicocarrone.com/processed_images/chicago-board-of-trade-1949.81ff82d12b805e92.jpg",
+    "description": "La serie viene argumentando que los mercados se mueven a sí mismos, pero ahora hay un número limpio y aceptado por la corriente principal para esa afirmación. Gabaix y Koijen estiman que un dólar que entra al mercado accionario sube el valor agregado del mercado en unos cinco dólares. Bouchaud vincula el mismo resultado con la microestructura y la liquidez latente. Los precios son noticias, flujos e inelasticidad del mercado hechos visibles.",
+    "keywords": "inelastic markets, Gabaix, Koijen, Bouchaud, price impact, flows, latent liquidity, market microstructure, square-root law, endogenous markets",
+    "wordCount": 2398,
+    "timeRequired": "PT12M",
+    "mainEntityOfPage": {
+      "@type": "WebPage",
+      "@id": "https://federicocarrone.com/es/series/edge-of-chaos/what-actually-moves-prices/"
+    }
+  }
+  </script>
+  
+</head>
+<body class="content-grid has-hero">
+
+<a class="skip-link" href="#main">Ir al contenido</a>
+<div id="reading-progress" class="full-width" aria-hidden="true"></div><header class="site-header full-width">
+  <a class="site-brand" href="&#x2F;es/">Federico Carrone</a>
+  <nav id="menu" aria-label="Navegación principal">
+    <button id="menu-toggle" class="menu-toggle" aria-label="Abrir menú" aria-expanded="false">&#9776;</button>
+    <ul>
+      <li><a href="&#x2F;es/about/">Sobre mí</a></li>
+      <li><a href="&#x2F;es/work/">Trabajo</a></li>
+      <li><a href="&#x2F;es/articles/">Artículos</a></li>
+      <li><a href="&#x2F;es/series/" aria-current="page">Series</a></li>
+      <li><a href="&#x2F;es/talks/">Charlas</a></li>
+      <li><a href="&#x2F;es/press/">Prensa</a></li>
+      <li><a href="&#x2F;es/library/">Biblioteca</a></li>
+      <li><a href="&#x2F;es/explore/">Explorar</a></li>
+      <li><a href="&#x2F;es/licenciatura-sistemas-complejos/">Licenciatura</a></li>
+      <li><a href="&#x2F;es/search/">Buscar</a></li>
+      <li class="lang-switch" aria-label="Idioma">
+        <a href="https://federicocarrone.com/series/edge-of-chaos/what-actually-moves-prices/" hreflang="en" lang="en" title="Read in English">EN</a><span class="lang-current" aria-current="true" title="Español">ES</span>
+      </li>
+    </ul>
+  </nav>
+</header>
+
+<main id="main" class="full-width content-grid" vocab="https://schema.org">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Inicio",
+        "item": "https://federicocarrone.com/es/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Series",
+        "item": "https://federicocarrone.com/es/series/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "Al borde del caos",
+        "item": "https://federicocarrone.com/es/series/edge-of-chaos/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 4,
+        "name": "Qué mueve realmente los precios"
+      }
+    ]
+  }
+  </script>
+
+  <article class="series-episode" typeof="Article">
+    <span property="isPartOf" typeof="CreativeWorkSeries" hidden><span property="name">Al borde del caos</span><link property="url" href="https://federicocarrone.com/es/series/edge-of-chaos/" /></span>
+    <header class="page-hero full-width">
+    <img src="&#x2F;images&#x2F;photos&#x2F;chicago-board-of-trade-1949.webp"
+  srcset="https://federicocarrone.com/processed_images/chicago-board-of-trade-1949.735d4a638dbc9f6b.webp 640w, https://federicocarrone.com/processed_images/chicago-board-of-trade-1949.e54d2bf2ab373be2.webp 1024w, https://federicocarrone.com/processed_images/chicago-board-of-trade-1949.8ee2fdf9ca894522.webp 1600w, https://federicocarrone.com/processed_images/chicago-board-of-trade-1949.f0df434f741fb354.webp 2400w"
+  sizes="100vw"
+  width="2400" height="1538"
+  alt="Foto en blanco y negro de hombres de camisa y corbata parados en el piso escalonado de un recinto de operaciones, algunos con los brazos levantados haciendo señas, otros mirando con atención, uno en primer plano con una mano sobre la boca" fetchpriority="high" />
+    <div class="page-hero-body">
+      <a class="eyebrow" href="/es/series/edge-of-chaos/">Series · Al borde del caos — Retroalimentación, crisis de mercado y límites de la predicción</a>
+      <h1 property="name">Qué mueve realmente los precios</h1>
+      <p class="page-hero-dek">La serie viene argumentando que los mercados se mueven a sí mismos, pero ahora hay un número limpio y aceptado por la corriente principal para esa afirmación. Gabaix y Koijen estiman que un dólar que entra al mercado accionario sube el valor agregado del mercado en unos cinco dólares. Bouchaud vincula el mismo resultado con la microestructura y la liquidez latente. Los precios son noticias, flujos e inelasticidad del mercado hechos visibles.</p>
+      <div class="page-hero-meta">
+        <time datetime="2025-06-03" property="datePublished">3 de junio de 2025</time>
+        <span property="timeRequired" content="PT12M">12 min de lectura</span>
+        <span property="keywords" content="inelastic markets, Gabaix, Koijen, Bouchaud, price impact, flows, latent liquidity, market microstructure, square-root law, endogenous markets"><a href="/es/keywords/inelastic-markets/">Mercados inelásticos</a> · <a href="/es/keywords/gabaix/">Gabaix</a> · <a href="/es/keywords/koijen/">Koijen</a> · <a href="/es/keywords/bouchaud/">Bouchaud</a> · <a href="/es/keywords/price-impact/">Impacto en precio</a> · <a href="/es/keywords/flows/">Flujos</a> · <a href="/es/keywords/latent-liquidity/">Liquidez latente</a> · <a href="/es/keywords/market-microstructure/">Microestructura de mercado</a> · <a href="/es/keywords/square-root-law/">Ley de la raíz cuadrada</a> · <a href="/es/keywords/endogenous-markets/">Mercados endógenos</a></span>
+      </div>
+    </div>
+  </header>
+  <p class="hero-caption full-width">
+    <span class="eyebrow">Sobre la imagen</span>
+    <span class="hero-caption-note">Los precios los hacen personas como estas, absorbiendo órdenes que alguien tiene que completar. Cuando el grupo de contrapartes dispuestas es poco profundo, como encuentran Gabaix y Koijen para todo el mercado accionario, cada dólar de flujo mueve el precio en varios.</span>
+    <span>Operadores en el recinto de la Chicago Board of Trade, 1949. Foto: Stanley Kubrick para la revista <em>Look</em>, Library of Congress (dominio público), vía Wikimedia Commons.</span>
+  </p>
+
+
+    <div class="reading paper">
+      <aside class="reading-rail">
+        
+  
+  <nav class="toc" aria-label="Contenido">
+    <h2>Contenido</h2>
+    <ul>
+      <li>
+        <a href="https://federicocarrone.com/es/series/edge-of-chaos/what-actually-moves-prices/#i-the-missing-lever">I. La palanca que faltaba</a>
+      </li>
+      <li>
+        <a href="https://federicocarrone.com/es/series/edge-of-chaos/what-actually-moves-prices/#ii-why-this-is-bigger-than-money-moves-markets">II. Por qué esto es más grande que “la plata mueve los mercados”</a>
+      </li>
+      <li>
+        <a href="https://federicocarrone.com/es/series/edge-of-chaos/what-actually-moves-prices/#iii-bouchaud-connects-the-scales">III. Bouchaud conecta las escalas</a>
+      </li>
+      <li>
+        <a href="https://federicocarrone.com/es/series/edge-of-chaos/what-actually-moves-prices/#iv-what-this-adds-to-reflexivity">IV. Qué le agrega esto a la reflexividad</a>
+      </li>
+      <li>
+        <a href="https://federicocarrone.com/es/series/edge-of-chaos/what-actually-moves-prices/#v-the-practical-consequence">V. La consecuencia práctica</a>
+      </li>
+      <li>
+        <a href="https://federicocarrone.com/es/series/edge-of-chaos/what-actually-moves-prices/#vi-the-new-center-of-gravity">VI. El nuevo centro de gravedad</a>
+      </li>
+      <li>
+        <a href="https://federicocarrone.com/es/series/edge-of-chaos/what-actually-moves-prices/#further-reading">Lecturas recomendadas</a>
+      </li>
+    </ul>
+  </nav>
+  
+
+      </aside>
+
+      <div class="prose">
+        <p class="mt-notice">Traducción automática del original en inglés, todavía sin revisar. <a href="https://federicocarrone.com/series/edge-of-chaos/what-actually-moves-prices/" hreflang="en" lang="en">Leer el original</a>.</p>
+        
+
+        <p>El ensayo anterior le puso un número a la reflexividad. Una razón de ramificación cercana a uno dice que el mercado pasa la mayor parte del tiempo reaccionando a sí mismo, con una operación que dispara la siguiente. Eso ya es un golpe duro para la imagen prolija en la que los precios mayormente digieren noticias de afuera.</p>
+<p>Pero hay un número todavía más limpio, y viene de la economía de la corriente principal y no de la econofísica. Xavier Gabaix y Ralph Koijen hicieron una pregunta directa: si un dólar entra al mercado accionario agregado, ¿cuánto sube el valor total del mercado?</p>
+<p>La intuición vieja dice que la respuesta debería estar cerca de un dólar, o quizás menos. Un mercado profundo debería absorber los flujos. Los precios deberían moverse sobre todo porque cambiaron los flujos de caja esperados, las tasas de descuento o las primas de riesgo. La presión compradora debería ser un detalle secundario.</p>
+<p>Su estimación es de unos cinco dólares.</p>
+<p>Ese es el puente reciente más importante hacia toda la historia de Al borde del caos. El mercado es un objeto inelástico, muy lejos del océano inmenso de la intuición vieja. Empujalo con flujos y se mueve todo el nivel.</p>
+<p><img width="3804" height="1654" src="/images/charts/inelastic-1-flow-impact.png" alt="Dos paneles. A la izquierda, un gráfico de barras que compara la intuición del mercado profundo, donde un dólar de flujo crea un dólar de valor de mercado, con la estimación del mercado inelástico, donde un dólar crea unos cinco dólares. A la derecha, una curva que muestra el impacto en precio de raíz cuadrada, que sube rápido al principio y después se aplana a medida que crece el tamaño de la orden." /></p>
+<p><em>El número macro nuevo y la ley de microestructura más vieja cuentan la misma historia. A nivel agregado, los flujos tienen un multiplicador. A nivel de cada operación, la liquidez latente hace que el impacto sea no lineal en vez de inofensivo.</em></p>
+<span id="continue-reading"></span><h2 id="i-the-missing-lever"><a class="zola-anchor" href="#i-the-missing-lever" aria-label="Anchor link for: i-the-missing-lever">#</a>I. La palanca que faltaba</h2>
+<p>Las finanzas estándar arrancan con una imagen reconfortante. Los precios se mueven porque llega información. Una empresa reporta ganancias, cambian las tasas, la inflación sorprende, empieza una guerra, mejora una tecnología. Los inversores actualizan sus creencias y los precios se ajustan.</p>
+<p>Esa imagen tiene un problema. Los movimientos de precio más grandes muchas veces no tienen una noticia lo bastante grande para explicarlos. Arrancamos la serie ahí, con 1987. Si los precios solo reflejan fundamentos, un crash sin un titular a la altura es una vergüenza.</p>
+<p>La hipótesis de mercados inelásticos (inelastic markets hypothesis) cambia la pregunta. Quizás la palanca que falta es el flujo y no una noticia oculta.</p>
+<p>El argumento de Gabaix y Koijen arranca de quién tiene realmente el mercado. Una gran parte de las acciones está en manos de instituciones con mandatos: fondos indexados, fondos de pensión, aseguradoras, fondos con fecha objetivo, fondos balanceados y otros asignadores cuya proporción en acciones no oscila libremente con cada cambio de precio. No se comportan como inversores de valor infinitamente elásticos que esperan absorber cualquier flujo a casi el mismo precio. Muchos están restringidos, atados a un benchmark, sujetos a reglas o son lentos.</p>
+<p>Si los tenedores marginales son inelásticos, entonces un flujo hacia las acciones no se absorbe en silencio. Los precios tienen que moverse mucho para que el mercado se equilibre.</p>
+<p>Ese es el resultado en una línea: en el agregado, un dólar de compras puede subir el valor del mercado en unos cinco dólares, con estimaciones que van más o menos de tres a ocho según el método. El centro de gravedad es el mismo. Los flujos tienen un multiplicador.</p>
+<h2 id="ii-why-this-is-bigger-than-money-moves-markets"><a class="zola-anchor" href="#ii-why-this-is-bigger-than-money-moves-markets" aria-label="Anchor link for: ii-why-this-is-bigger-than-money-moves-markets">#</a>II. Por qué esto es más grande que “la plata mueve los mercados”</h2>
+<p>Todo operador ya sabe que los flujos importan. Gabaix y Koijen convirtieron esa intuición en un objeto de la macrofinanzas. Usaron variables instrumentales granulares, aprovechando que las instituciones grandes reciben flujos por razones que en parte son idiosincráticas de la institución y no de todo el mercado. Esos shocks de flujo les permitieron estimar cuánto se mueve el mercado agregado cuando entra o sale plata.</p>
+<p>Eso importa porque convierte un eslogan de mesa de operaciones en un parámetro. La curva de demanda del mercado tiene pendiente. Su elasticidad es baja. Los precios agregados son sensibles a quién tiene que comprar, quién tiene que vender y qué dicen las noticias.</p>
+<p><img width="2964" height="1774" src="/images/charts/inelastic-2-demand-curve.png" alt="Un gráfico de precio contra flujo neto de compras con dos líneas que suben desde el origen. Una línea punteada con poca pendiente es la intuición elástica vieja, donde un flujo dado apenas mueve el precio. Una línea azul empinada es la estimación inelástica, donde el mismo flujo produce un movimiento de precio grande. Un marcador vertical muestra un tamaño de flujo que toca las dos líneas, y una flecha doble marca el movimiento de precio extra que agrega la pendiente." /></p>
+<p><em>Baja elasticidad es simplemente una curva de demanda empinada. El mismo dólar de flujo que apenas mueve un mercado profundo mueve a uno inelástico en un múltiplo, porque no hay suficientes contrapartes dispuestas a absorberlo cerca del precio actual.</em></p>
+<p>Mové la misma idea directamente. Dejá fijo el flujo y hacé más empinado el mercado, o dejá fijo el mercado y empujá más flujo a través de él.</p>
+<figure class="inelastic-fig">
+  <div class="inelastic-sim">
+    <noscript>Esta simulación interactiva necesita JavaScript.</noscript>
+  </div>
+  <figcaption>Cambiá el flujo y la elasticidad del mercado. El mismo flujo apenas mueve un mercado profundo y mueve un mercado inelástico varias veces más. La línea gris es la vieja intuición del mercado profundo; la línea azul empinada es la estimación inelástica; la brecha roja es el movimiento extra que suma el multiplicador.</figcaption>
+</figure>
+<script defer src="https://federicocarrone.com/js/inelastic.js?h=21bfac17aefa0dad7fc4"></script>
+<style>
+.inelastic-fig { margin: 2rem 0 3rem; text-align: center; }
+.inelastic-fig :not(figcaption) { max-height: none; }
+.inelastic-sim { display: flex; flex-direction: column; gap: .75rem; max-width: 560px; width: 100%; margin: 0 auto; }
+.inelastic-canvas { width: 100%; height: auto; border-radius: 6px; border: 1px solid rgba(128,128,128,.35); background: #fff; }
+.inelastic-controls { display: flex; flex-direction: column; gap: .65rem; font-size: .85rem; width: 100%; }
+.inelastic-row { display: flex; flex-direction: column; gap: .15rem; text-align: left; }
+.inelastic-row input[type=range] { width: 100%; }
+.inelastic-label { opacity: .85; font-variant-numeric: tabular-nums; }
+.inelastic-fig figcaption { font-size: .85rem; opacity: .8; margin-top: 1rem; max-width: 620px; margin-left: auto; margin-right: auto; }
+</style>
+
+<p class="explore-backlink"><a href="/es/explore/feedback-and-cascades/#inelastic">Abrí esta simulación en Explorar &rarr;</a></p>
+<p>Por eso el resultado es más grande que un paper empírico ingenioso. Cambia la ontología del precio. Un precio no es simplemente la mejor estimación del mercado de los fundamentos descontados. También es el punto donde se encuentran balances restringidos, mandatos, flujos y liquidez.</p>
+<p>En ese mundo, un precio puede moverse porque se movió la plata.</p>
+<h2 id="iii-bouchaud-connects-the-scales"><a class="zola-anchor" href="#iii-bouchaud-connects-the-scales" aria-label="Anchor link for: iii-bouchaud-connects-the-scales">#</a>III. Bouchaud conecta las escalas</h2>
+<p>Jean-Philippe Bouchaud reconoció de inmediato la forma del resultado, porque es la versión macro de lo que la microestructura de mercado venía midiendo hacía años.</p>
+<p><em>Adiviná primero: duplicá el tamaño de una orden grande. ¿Se duplica su impacto en el precio?</em></p>
+<p>A nivel de cada operación, las órdenes grandes mueven los precios con un patrón cóncavo que no se puede reducir a información. Una metaorden, una orden madre grande partida en muchas operaciones más chicas, tiende a seguir la ley de la raíz cuadrada del impacto en precio: el movimiento del precio crece más o menos con la raíz cuadrada del tamaño de la orden en relación con el volumen del mercado. Duplicás la orden y el impacto sube, pero menos que el doble.</p>
+<p>La imagen de liquidez latente de Bouchaud explica por qué. El libro de órdenes visible es delgado, pero el mercado más profundo contiene intenciones ocultas: gente dispuesta a comprar más abajo, vender más arriba o cambiar de idea a medida que se mueve el precio. La liquidez es latente, adaptativa y frágil, no una pila fija que está ahí esperando.</p>
+<p>Su respuesta a Gabaix y Koijen dice que el multiplicador macro y la ley de impacto micro no son hechos separados. Son la misma inelasticidad vista desde distancias distintas. A escala chica, una orden recorre la liquidez latente y mueve el precio. A escala grande, los flujos institucionales empujan contra un mercado cuya demanda no es lo bastante elástica para absorberlos.</p>
+<p>El puente importa. Significa que los dos lenguajes de la serie, la física de agentes que interactúan y la economía de los mercados agregados, describen el mismo objeto.</p>
+<h2 id="iv-what-this-adds-to-reflexivity"><a class="zola-anchor" href="#iv-what-this-adds-to-reflexivity" aria-label="Anchor link for: iv-what-this-adds-to-reflexivity">#</a>IV. Qué le agrega esto a la reflexividad</h2>
+<p>El ensayo sobre el proceso de Hawkes midió cuánto se disparan los mercados a sí mismos a lo largo del tiempo. Un evento engendra otro. La actividad se agrupa. La razón de ramificación se ubica cerca del punto de desborde.</p>
+<p>Los mercados inelásticos miden otro eje: cuánto se mueven los precios cuando llega flujo. Hawkes te da la reacción en cadena. La inelasticidad te da la palanca de cada eslabón de la cadena.</p>
+<p>Juntalos y el mecanismo queda claro. Una operación dispara más operaciones. Esas operaciones pegan contra un mercado inelástico. Como el mercado es inelástico, el precio se mueve más de lo que predeciría una historia de mercado profundo. Ese movimiento de precio cambia el apalancamiento, dispara rebalanceos mecánicos y modifica lo que otras estrategias están por hacer, lo que manda flujo nuevo de vuelta al mercado.</p>
+<p>Esto es el mercado trabajando sobre sí mismo. El último ensayo de la serie sigue una versión filosa de este bucle, donde lo que lo cierra no es el flujo sino un modelo de riesgo que todos están mirando al mismo tiempo.</p>
+<p>También aclara por qué el capital pasivo y atado a benchmarks puede tener efectos raros sobre el sistema. Indexar puede ser barato y racional para el inversor individual, pero a nivel del sistema puede achicar el grupo de inversores dispuestos a plantarse con fuerza contra los flujos. Si más plata se administra con reglas que asignan mecánicamente en vez de absorber activamente las dislocaciones, la curva de demanda agregada puede volverse más empinada. El mercado se vuelve más fácil de empujar.</p>
+<p>Eso no hace que indexar sea malo. Significa que la estructura del mercado cambió, y el impacto de los flujos en el precio pasa a ser un objeto de primer orden.</p>
+<h2 id="v-the-practical-consequence"><a class="zola-anchor" href="#v-the-practical-consequence" aria-label="Anchor link for: v-the-practical-consequence">#</a>V. La consecuencia práctica</h2>
+<p>La lección práctica deja a los fundamentos dentro de la imagen.</p>
+<p>La lección es que los fundamentos comparten el trabajo con los flujos, los mandatos, las reglas de rebalanceo, las restricciones de apalancamiento, los balances de los dealers y la liquidez. A veces esas fuerzas entran en silencio. A veces dominan.</p>
+<p>Eso explica por qué la misma noticia puede producir un movimiento chico en un régimen y uno enorme en otro. La noticia no es toda la causa. Es el grano. La pendiente es la inelasticidad del mercado, el amontonamiento en las mismas posiciones, el apalancamiento y la retroalimentación.</p>
+<p>También explica por qué “sin noticias” no es lo mismo que “sin causa”. Un rebalanceo de un fondo de pensión, un fondo de control de volatilidad que recorta exposición, un dealer cubriendo opciones, un fondo atendiendo rescates, una inclusión en un índice, un llamado de margen, una creación o un rescate de un ETF: no son titulares sobre flujos de caja futuros, pero son fuerzas mecánicas reales sobre el precio.</p>
+<p>Si suficientes de ellas apuntan para el mismo lado, el mercado se mueve.</p>
+<h2 id="vi-the-new-center-of-gravity"><a class="zola-anchor" href="#vi-the-new-center-of-gravity" aria-label="Anchor link for: vi-the-new-center-of-gravity">#</a>VI. El nuevo centro de gravedad</h2>
+<p>Por eso los mercados inelásticos merecen un lugar en esta serie. La vieja afirmación heterodoxa era que los precios y la volatilidad se generan mayormente desde adentro del mercado. Durante años eso sonó a envidia de la física o a folclore de operadores. Gabaix y Koijen le dieron un número macro de la corriente principal. Bouchaud conectó ese número con la microestructura.</p>
+<p>Esa convergencia es nueva e importante.</p>
+<p>La serie empezó con crashes sin causa. Después armó modelos donde las multitudes se dan vuelta, las pilas de arena se desmoronan en avalanchas, las burbujas se aceleran y las operaciones disparan operaciones. Los mercados inelásticos agregan el puente empírico que faltaba: cuando los flujos pegan contra el mercado agregado, los precios se mueven en un múltiplo del flujo. El borde es en parte una afirmación sobre un mercado cuya curva de demanda es más empinada de lo que permitía la teoría vieja.</p>
+<p>Así que la pregunta ya no es “¿qué noticia movió el mercado?”.</p>
+<p>La mejor pregunta es: ¿qué flujo pegó contra qué liquidez, en qué régimen, con qué retroalimentación esperando detrás?</p>
+<aside class="toolkit">
+  <p class="toolkit-label">Caja de herramientas</p>
+  <p>Lo que este ensayo agregó al tablero de instrumentos de la serie.</p>
+<ul>
+<li><strong>El multiplicador de flujos</strong>: un dólar que entra al mercado accionario agregado sube el valor total del mercado en unos cinco dólares, con estimaciones que van más o menos de tres a ocho. La curva de demanda del mercado es empinada, no profunda.</li>
+<li><strong>La ley de la raíz cuadrada</strong>: el impacto en precio de una orden grande crece como la raíz cuadrada de su tamaño en relación con el volumen del mercado. Duplicás la orden y el impacto sube, pero menos que el doble.</li>
+<li><strong>Liquidez latente</strong>: la profundidad del mercado no es una pila de órdenes en espera sino intenciones ocultas y adaptativas, y por eso el impacto es cóncavo y la liquidez es frágil.</li>
+<li><strong>El puente</strong>: el multiplicador macro y la ley de impacto micro son la misma inelasticidad vista desde distancias distintas.</li>
+</ul>
+<p>Lo que sigue: Hawkes dio la reacción en cadena; el multiplicador da la palanca de cada eslabón. Flujo por inelasticidad es la forma en que un disparador chico se convierte en un movimiento grande.</p>
+
+</aside>
+<h2 id="further-reading"><a class="zola-anchor" href="#further-reading" aria-label="Anchor link for: further-reading">#</a>Lecturas recomendadas</h2>
+<p>El resultado macro:</p>
+<ul>
+<li>Gabaix, X., and Koijen, R. S. J. (2021). <a rel="noopener external" target="_blank" href="https://www.nber.org/papers/w28967"><em>In Search of the Origins of Financial Fluctuations: The Inelastic Markets Hypothesis</em></a>. NBER Working Paper No. 28967.</li>
+<li>Gabaix, X., and Koijen, R. S. J. (2024). <a rel="noopener external" target="_blank" href="https://doi.org/10.1086/728743"><em>Granular Instrumental Variables</em></a>. Journal of Political Economy, 132(7). El método de estimación detrás del multiplicador.</li>
+</ul>
+<p>La interpretación desde la microestructura:</p>
+<ul>
+<li>Bouchaud, J.-P. (2022). <a rel="noopener external" target="_blank" href="https://arxiv.org/abs/2108.00242"><em>The Inelastic Market Hypothesis: A Microstructural Interpretation</em></a>. Quantitative Finance, 22(10).</li>
+</ul>
+<p>Los antecedentes de la ley de impacto:</p>
+<ul>
+<li>Toth, B., Lempérière, Y., Deremble, C., de Lataillade, J., Kockelkoren, J., and Bouchaud, J.-P. (2011). <a rel="noopener external" target="_blank" href="https://arxiv.org/abs/1105.1694"><em>Anomalous Price Impact and the Critical Nature of Liquidity in Financial Markets</em></a>. Physical Review X, 1.</li>
+<li>Bouchaud, J.-P., Farmer, J. D., and Lillo, F. (2009). <a rel="noopener external" target="_blank" href="https://arxiv.org/abs/0809.0822"><em>How Markets Slowly Digest Changes in Supply and Demand</em></a>. En <em>Handbook of Financial Markets: Dynamics and Evolution</em>, Elsevier. La revisión canónica sobre impacto y liquidez latente.</li>
+<li>Bouchaud, J.-P., Bonart, J., Donier, J., and Gould, M. (2018). <a rel="noopener external" target="_blank" href="https://doi.org/10.1017/9781316659335"><em>Trades, Quotes and Prices: Financial Markets Under the Microscope</em></a>. Cambridge University Press. El tratamiento en forma de libro del impacto y la liquidez latente.</li>
+<li>Maitrier, G., Loeper, G., Kanazawa, K., and Bouchaud, J.-P. (2025). <a rel="noopener external" target="_blank" href="https://arxiv.org/abs/2502.16246"><em>The “Double” Square-Root Law: Evidence for the Mechanical Origin of Market Impact</em></a>. arXiv:2502.16246. Datos de la Bolsa de Tokio que muestran que el impacto es mecánico, no informativo.</li>
+</ul>
+<p>Por qué el arbitraje no aplana la curva de demanda:</p>
+<ul>
+<li>Shleifer, A., and Vishny, R. W. (1997). <a rel="noopener external" target="_blank" href="https://doi.org/10.1111/j.1540-6261.1997.tb03807.x"><em>The Limits of Arbitrage</em></a>. Journal of Finance, 52(1).</li>
+</ul>
+
+
+        <div class="end-matter">
+          <nav class="previous-next-episodes" aria-label="Navegación de la serie"><a href="https:&#x2F;&#x2F;federicocarrone.com&#x2F;es&#x2F;series&#x2F;edge-of-chaos&#x2F;reflexivity-by-the-numbers&#x2F;" class="button text-align-start" rel="prev">
+                <span class="episode-nav-label">Episodio anterior</span>
+                <span class="episode-nav-title">La reflexividad en números</span>
+              </a><a href="https:&#x2F;&#x2F;federicocarrone.com&#x2F;es&#x2F;series&#x2F;edge-of-chaos&#x2F;why-the-calm-is-dangerous&#x2F;" class="button text-align-end" rel="next">
+                <span class="episode-nav-label">Episodio siguiente</span>
+                <span class="episode-nav-title">Por qué la calma es peligrosa</span>
+              </a></nav>
+
+          <p class="series-backlink">De la serie <a href="/es/series/edge-of-chaos/">Al borde del caos</a>.</p>
+
+          <section class="cite" aria-label="Cómo citar">
+    <p class="cite-label eyebrow">Citá este texto</p><p class="cite-plain">Carrone, Federico. “Qué mueve realmente los precios.” De la serie <em>Al borde del caos</em>. federicocarrone.com (junio de 2025). https:&#x2F;&#x2F;federicocarrone.com&#x2F;es&#x2F;series&#x2F;edge-of-chaos&#x2F;what-actually-moves-prices.</p>
+<pre class="cite-bibtex"><code>@misc{carrone2025actuallymoves,
+  title        = {Qué mueve realmente los precios},
+  author       = {Carrone, Federico},
+  series       = {Al borde del caos},
+  howpublished = {federicocarrone.com},
+  year         = {2025},
+  month        = jun,
+  url          = {https:&#x2F;&#x2F;federicocarrone.com&#x2F;es&#x2F;series&#x2F;edge-of-chaos&#x2F;what-actually-moves-prices}
+}</code></pre>
+  </section>
+
+
+          
+<p class="ai-colophon">Escrito con un LLM, como todo lo de este sitio. Las ideas y los errores son míos. <a href="/es/about/#how-i-write">Cómo escribo</a>.</p>
+
+
+          
+          <ul class="tag-list" aria-label="Temas">
+            <li><a href="/es/keywords/inelastic-markets/">Mercados inelásticos</a></li>
+            <li><a href="/es/keywords/gabaix/">Gabaix</a></li>
+            <li><a href="/es/keywords/koijen/">Koijen</a></li>
+            <li><a href="/es/keywords/bouchaud/">Bouchaud</a></li>
+            <li><a href="/es/keywords/price-impact/">Impacto en precio</a></li>
+            <li><a href="/es/keywords/flows/">Flujos</a></li>
+            <li><a href="/es/keywords/latent-liquidity/">Liquidez latente</a></li>
+            <li><a href="/es/keywords/market-microstructure/">Microestructura de mercado</a></li>
+            <li><a href="/es/keywords/square-root-law/">Ley de la raíz cuadrada</a></li>
+            <li><a href="/es/keywords/endogenous-markets/">Mercados endógenos</a></li>
+          </ul>
+          
+
+          
+  <nav class="ideas-in" aria-label="Ideas en este texto">
+    <span class="ideas-in-label">Ideas en este texto</span>
+    <a class="ideas-in-chip ideas-in-chip--markets" href="/es/explore/#idea=leverage">Apalancamiento</a>
+    <a class="ideas-in-chip ideas-in-chip--markets" href="/es/explore/#idea=money">Dinero</a>
+    <a class="ideas-in-chip ideas-in-chip--culture" href="/es/explore/#idea=institutions">Instituciones</a>
+  </nav>
+
+
+
+          
+          
+          <nav class="share-bar" aria-label="Compartir este artículo">
+            <span class="share-label">Compartir</span>
+            <a href="https://x.com/intent/tweet?url=https%3A%2F%2Ffedericocarrone%2Ecom%2Fes%2Fseries%2Fedge%2Dof%2Dchaos%2Fwhat%2Dactually%2Dmoves%2Dprices%2F&text=Qu%C3%A9%20mueve%20realmente%20los%20precios" target="_blank" rel="noopener noreferrer" title="Compartir en X">X</a>
+            <a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Ffedericocarrone%2Ecom%2Fes%2Fseries%2Fedge%2Dof%2Dchaos%2Fwhat%2Dactually%2Dmoves%2Dprices%2F" target="_blank" rel="noopener noreferrer" title="Compartir en LinkedIn">LinkedIn</a>
+            <a href="mailto:?subject=Qu%C3%A9%20mueve%20realmente%20los%20precios&body=https%3A%2F%2Ffedericocarrone%2Ecom%2Fes%2Fseries%2Fedge%2Dof%2Dchaos%2Fwhat%2Dactually%2Dmoves%2Dprices%2F" title="Compartir por mail">Email</a>
+            <button class="share-copy" data-url="https:&#x2F;&#x2F;federicocarrone.com&#x2F;es&#x2F;series&#x2F;edge-of-chaos&#x2F;what-actually-moves-prices&#x2F;" title="Copiar enlace">Copiar enlace</button>
+          </nav>
+
+          <aside class="newsletter">
+  <p class="newsletter-cta">¿Te gustó? Suscribite para recibir nuevos ensayos por mail.</p>
+  <form action="https://buttondown.com/api/emails/embed-subscribe/federicocarrone" method="post" class="newsletter-form">
+    <input type="hidden" name="tag" value="federicocarrone.com" />
+    <input type="email" name="email" placeholder="tu@email.com" required aria-label="Dirección de email" autocomplete="email" />
+    <button type="submit">Suscribirme</button>
+  </form>
+</aside>
+
+        </div>
+      </div>
+    </div>
+
+    
+  <nav class="read-next" aria-label="Seguí leyendo">
+    <div class="section-head"><h2>Seguí leyendo</h2></div>
+    <ul class="card-grid">
+      <li>
+        <a class="card" href="https://federicocarrone.com/es/series/ethereum/the-new-financial-backend-of-the-world/">
+          <img src="&#x2F;images&#x2F;photos&#x2F;yap-rai-stones.webp" class="card-image"
+  srcset="https://federicocarrone.com/processed_images/yap-rai-stones.4371b702907aafb1.webp 480w, https://federicocarrone.com/processed_images/yap-rai-stones.c71f395c1d4a0fe7.webp 800w, https://federicocarrone.com/processed_images/yap-rai-stones.6515a916eb8ecbed.webp 1200w"
+  sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 30vw"
+  width="2400" height="1600"
+  alt="Una fila de grandes discos de piedra tallada con agujeros en el centro, parados a lo largo de un camino de pasto bajo palmeras altas" style="object-position:center" loading="lazy" decoding="async" />
+          <span class="card-title">El nuevo backend financiero del mundo</span>
+          <span class="card-dek">Ethereum está surgiendo como un backend financiero neutral, que baja el costo de los servicios financieros globales al codificar la propiedad y las obligaciones en infraestructura compartida.</span>
+        </a>
+      </li>
+      <li>
+        <a class="card" href="https://federicocarrone.com/es/series/ethereum/the-missing-institution-of-the-internet/">
+          <img src="&#x2F;images&#x2F;photos&#x2F;land-office-line-1893.webp" class="card-image"
+  srcset="https://federicocarrone.com/processed_images/land-office-line-1893.39be5134e0881a4b.webp 480w, https://federicocarrone.com/processed_images/land-office-line-1893.9589f631cd6b18b3.webp 800w, https://federicocarrone.com/processed_images/land-office-line-1893.fe642c3c40dbdea5.webp 1200w"
+  sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 30vw"
+  width="2400" height="1478"
+  alt="Una multitud apretada de hombres con sombrero parados en la calle frente a una oficina de tierras de madera, con un cartel de abogados para impugnaciones en un edificio detrás, y una leyenda escrita a mano a lo largo del borde inferior de la copia" style="object-position:center 35%" loading="lazy" decoding="async" />
+          <span class="card-title">La institución que le falta a internet</span>
+          <span class="card-dek">Internet abarató el movimiento de la información, pero dejó la propiedad en manos de plataformas y jurisdicciones. Ethereum es un intento de arreglar esa capa faltante.</span>
+        </a>
+      </li>
+      <li>
+        <a class="card" href="https://federicocarrone.com/es/series/leptokurtic/the-tail-hedge-debate-spitznagel-is-right/">
+          <img src="&#x2F;images&#x2F;photos&#x2F;galveston-seawall-1905.webp" class="card-image"
+  srcset="https://federicocarrone.com/processed_images/galveston-seawall-1905.5eaf33f7253fc449.webp 480w, https://federicocarrone.com/processed_images/galveston-seawall-1905.88ceaf6662894f25.webp 800w, https://federicocarrone.com/processed_images/galveston-seawall-1905.13be20892f0e8307.webp 1200w"
+  sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 30vw"
+  width="2400" height="1921"
+  alt="Una fotografía en blanco y negro de un malecón de hormigón nuevo y curvo que se aleja de la cámara, con la cara hacia el mar inclinada y protegida con piedra partida, un trípode de agrimensor encima y vías de tren detrás" style="object-position:center" loading="lazy" decoding="async" />
+          <span class="card-title">El debate sobre la cobertura de colas: Spitznagel tiene razón, AQR responde la pregunta equivocada</span>
+          <span class="card-dek">Pusimos a prueba la estrategia de cobertura de colas de Spitznagel y la crítica de AQR con 17 años de datos reales de opciones sobre SPY. En el enfoque que reduce la asignación que usa AQR, vendiendo SPY para financiar los puts, los puts muy fuera del dinero pierden con cualquier presupuesto. En el overlay financiado externamente que Spitznagel realmente propone (100% SPY más un presupuesto de puts encima), la estrategia muestra una brecha bruta positiva contra SPY solo cuando la banda OTM se define por strike (no por delta), los puts se mantienen más tiempo del que decía la primera versión publicada del artículo y la prueba se hace en ventanas móviles que incluyen un crash. La ventaja depende del régimen: paga en 6 de 13 ventanas móviles de 5 años (todas las ventanas que contienen un drawdown de SPY de 25% o más) y resta 2-3pp&#x2F;año en las ventanas que no lo tienen.</span>
+        </a>
+      </li>
+      
+    </ul>
+  </nav>
+  
+
+  </article>
+
+</main>
+
+<footer class="full-width content-grid">
+  <div class="footer">
+    <div class="footer-brand">
+      <a class="site-brand" href="&#x2F;es/">Federico Carrone</a>
+      <p>Buenos Aires. Escribo sobre lo que se compone con el tiempo.</p>
+    </div>
+    <div>
+      <h2>Contacto</h2>
+
+      <ul>
+        <li><a href="mailto:mail@fcarrone.com" title="Email">mail@fcarrone.com</a></li>
+        <li><a href="https://x.com/federicocarrone" title="Saludame en X" rel="me">X</a></li>
+        <li><a href="https://github.com/unbalancedparentheses" title="Saludame en GitHub">GitHub</a></li>
+        <li><a href="https://www.linkedin.com/in/federicocarrone/" title="Conectemos en LinkedIn" rel="me">LinkedIn</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>Empresas</h2>
+
+      <ul>
+        <li><a href="https://ergodicgroup.com">ergodicgroup.com</a></li>
+        <li><a href="https://lambdaclass.com/">lambdaclass.com</a></li>
+      </ul>
+    </div>
+
+    <div>
+      <h2>Explorar</h2>
+
+      <ul>
+        <li><a href="&#x2F;es/keywords/">Temas</a></li>
+        <li><a href="https://federicocarrone.com/es/rss.xml">RSS</a></li>
+        <li><a href="https://federicocarrone.com/es/atom.xml">Atom</a></li>
+      </ul>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,620 @@
+<!doctype html>
+<html lang="en">
+<head><meta http-equiv="content-type" content="text/html; charset=utf-8" />
+
+  <meta
+  http-equiv="content-security-policy"
+  content="default-src 'self'; img-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self' https://cloud.umami.is; child-src 'self' https://www.youtube-nocookie.com; connect-src 'self' https://api-gateway.umami.dev; form-action 'self' https://buttondown.com"
+  >
+
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="color-scheme" content="dark light" />
+  <meta name="theme-color" content="#0a0a0b" />
+
+  <title>Crashes Without a Cause: Markets as Phase Transitions</title>
+
+  <link rel="preload" href="/fonts/gloock-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/fonts/pagella-regular-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="https://federicocarrone.com/style/min/main.css?h=001c20b5937f25491547" />
+  
+  <link rel="stylesheet" href="https://federicocarrone.com/giallo.css" />
+
+  <link rel="icon" type="image/svg+xml" href="https://federicocarrone.com/favicon.svg" />
+  <link rel="icon" type="image/png" sizes="48x48" href="https://federicocarrone.com/favicon-48.png" />
+  <link rel="icon" type="image/x-icon" href="https://federicocarrone.com/favicon.ico" />
+  <link rel="apple-touch-icon" sizes="180x180" href="https://federicocarrone.com/apple-touch-icon.png" />
+  <link rel="alternate" type="application/rss+xml" title="RSS Feed" href="https://federicocarrone.com/rss.xml" />
+  <link rel="alternate" type="application/atom+xml" title="Atom Feed" href="https://federicocarrone.com/atom.xml" />
+  <link rel="alternate" type="text/plain" title="LLM Context" href="https://federicocarrone.com/llms.txt" />
+  <link rel="alternate" type="text/plain" title="LLM Full Context" href="https://federicocarrone.com/llms-full.txt" />
+  <link rel="alternate" type="text/markdown" title="Markdown" href="https://federicocarrone.com/series/edge-of-chaos/crashes-without-a-cause-markets-as-phase-transitions/index.md" />
+
+  <link rel="preconnect" href="https://cloud.umami.is" crossorigin />
+  <link rel="dns-prefetch" href="https://cloud.umami.is" />
+  <link rel="preconnect" href="https://api-gateway.umami.dev" crossorigin />
+  <link rel="dns-prefetch" href="https://api-gateway.umami.dev" />
+
+  <meta name="author" content="Federico Carrone" />
+  <meta name="robots" content="index, follow" />
+  <meta name="description" content="Why markets crash with no news: a century-old model of magnets shows how herding lets a market hold two moods at once and flip on the smallest nudge." />
+  <meta property="og:title" content="Crashes Without a Cause: Markets as Phase Transitions, from the series The Edge of Chaos" />
+  <meta property="og:description" content="Why markets crash with no news: a century-old model of magnets shows how herding lets a market hold two moods at once and flip on the smallest nudge." />
+  <meta property="og:site_name" content="Federico Carrone" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="article:published_time" content="2025-05-30T00:00:00Z" />
+  <meta property="article:author" content="https://federicocarrone.com/about/" />
+  <meta property="article:tag" content="phase transitions" />
+  <meta property="article:tag" content="Ising model" />
+  <meta property="article:tag" content="herding" />
+  <meta property="article:tag" content="discrete choice" />
+  <meta property="article:tag" content="self-organized criticality" />
+  <meta property="article:tag" content="Bouchaud" />
+  <meta property="article:tag" content="crashes" />
+  <meta property="article:tag" content="fat tails" />
+  <meta property="article:tag" content="excess volatility" /><meta property="og:type" content="article" />
+  <meta property="og:url" content="https://federicocarrone.com/series/edge-of-chaos/crashes-without-a-cause-markets-as-phase-transitions/" />
+  <meta property="og:image" content="https://federicocarrone.com/processed_images/magnetic-domains-steel.05383d170020b8c3.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="A grey microscope image of fine parallel stripes grouped into patches, each patch with its own stripe width and angle, separated by ragged boundaries" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Crashes Without a Cause: Markets as Phase Transitions" />
+  <meta name="twitter:description" content="Why markets crash with no news: a century-old model of magnets shows how herding lets a market hold two moods at once and flip on the smallest nudge." />
+  <meta name="twitter:image" content="https://federicocarrone.com/processed_images/magnetic-domains-steel.05383d170020b8c3.jpg" />
+  <meta name="twitter:site" content="@federicocarrone" />
+  <meta name="twitter:creator" content="@federicocarrone" />
+  <link rel="alternate" hreflang="en" href="https://federicocarrone.com/series/edge-of-chaos/crashes-without-a-cause-markets-as-phase-transitions/" />
+  <link rel="alternate" hreflang="x-default" href="https://federicocarrone.com/series/edge-of-chaos/crashes-without-a-cause-markets-as-phase-transitions/" />
+  <link rel="alternate" hreflang="es" href="https://federicocarrone.com/es/series/edge-of-chaos/crashes-without-a-cause-markets-as-phase-transitions/" />
+  <link rel="canonical" href="https://federicocarrone.com/series/edge-of-chaos/crashes-without-a-cause-markets-as-phase-transitions/" />
+
+  <script defer src="https://cloud.umami.is/script.js" data-website-id="062ee306-b2e8-479b-80fd-1afeefa0bb29"></script>
+  <script defer src="https://federicocarrone.com/js/code-copy.js?h=92f422011ed543a4a331"></script>
+  <script defer src="https://federicocarrone.com/js/reading-progress.js?h=8ec4e2a70c0de7366ab0"></script>
+  <script defer src="https://federicocarrone.com/js/ui.js?h=b32485c832f619c91c18"></script>
+  <link rel="stylesheet" href="https://federicocarrone.com/vendor/katex/katex.min.css" />
+  <script defer src="https://federicocarrone.com/vendor/katex/katex.min.js"></script>
+  <script defer src="https://federicocarrone.com/vendor/katex/auto-render.min.js"></script>
+  <script defer src="https://federicocarrone.com/js/katex-init.js?h=44c2f3024d1731718ea5"></script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "@id": "https://federicocarrone.com/#website",
+    "url": "https://federicocarrone.com/",
+    "name": "Federico Carrone",
+    "alternateName": "federicocarrone.com",
+    "publisher": {
+      "@type": "Person",
+      "@id": "https://federicocarrone.com/about/#person",
+      "name": "Federico Carrone",
+      "url": "https://federicocarrone.com/about/"
+    },
+    "inLanguage": "en",
+    "potentialAction": {
+      "@type": "SearchAction",
+      "target": {
+        "@type": "EntryPoint",
+        "urlTemplate": "https://federicocarrone.com/search/?q={search_term_string}"
+      },
+      "query-input": "required name=search_term_string"
+    }
+  }
+  </script>
+
+  
+  
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": "Crashes Without a Cause: Markets as Phase Transitions",
+    "author": [{
+      "@type": "Person",
+      "@id": "https://federicocarrone.com/about/#person",
+      "name": "Federico Carrone",
+      "url": "https://federicocarrone.com/about/",
+      "sameAs": [
+        "https://x.com/federicocarrone",
+        "https://github.com/unbalancedparentheses",
+        "https://www.linkedin.com/in/federicocarrone/",
+        "https://ergodicgroup.com/team/"
+      ]
+    }],
+    "publisher": {
+      "@type": "Person",
+      "@id": "https://federicocarrone.com/about/#person",
+      "name": "Federico Carrone",
+      "url": "https://federicocarrone.com"
+    },
+    "url": "https://federicocarrone.com/series/edge-of-chaos/crashes-without-a-cause-markets-as-phase-transitions/",
+    "isPartOf": [
+      {
+        "@id": "https://federicocarrone.com/#website"
+      },
+      {
+        "@type": "CreativeWorkSeries",
+        "name": "The Edge of Chaos",
+        "url": "https://federicocarrone.com/series/edge-of-chaos/"
+      }
+    ],
+    "inLanguage": "en",
+    "datePublished": "2025-05-30",
+    "image": "https://federicocarrone.com/processed_images/magnetic-domains-steel.05383d170020b8c3.jpg",
+    "description": "Big market moves often show up with no news to explain them. A hundred-year-old model of magnets shows why. When people copy each other strongly enough, a market can hold two moods at once, and the smallest nudge tips it from one to the other. We build the model from scratch, with pictures, then turn it on markets.",
+    "keywords": "phase transitions, Ising model, herding, discrete choice, self-organized criticality, Bouchaud, crashes, fat tails, excess volatility",
+    "wordCount": 4812,
+    "timeRequired": "PT25M",
+    "mainEntityOfPage": {
+      "@type": "WebPage",
+      "@id": "https://federicocarrone.com/series/edge-of-chaos/crashes-without-a-cause-markets-as-phase-transitions/"
+    }
+  }
+  </script>
+  
+</head>
+<body class="content-grid has-hero">
+
+<a class="skip-link" href="#main">Skip to content</a>
+<div id="reading-progress" class="full-width" aria-hidden="true"></div><header class="site-header full-width">
+  <a class="site-brand" href="/">Federico Carrone</a>
+  <nav id="menu" aria-label="Main navigation">
+    <button id="menu-toggle" class="menu-toggle" aria-label="Toggle menu" aria-expanded="false">&#9776;</button>
+    <ul>
+      <li><a href="/about/">About</a></li>
+      <li><a href="/work/">Work</a></li>
+      <li><a href="/articles/">Articles</a></li>
+      <li><a href="/series/" aria-current="page">Series</a></li>
+      <li><a href="/talks/">Talks</a></li>
+      <li><a href="/press/">Press</a></li>
+      <li><a href="/library/">Library</a></li>
+      <li><a href="/explore/">Explore</a></li>
+      <li><a href="/licenciatura-sistemas-complejos/">Complex Systems</a></li>
+      <li><a href="/search/">Search</a></li>
+      <li class="lang-switch" aria-label="Language">
+        <span class="lang-current" aria-current="true" title="English">EN</span><a href="https://federicocarrone.com/es/series/edge-of-chaos/crashes-without-a-cause-markets-as-phase-transitions/" hreflang="es" lang="es" title="Leer en español">ES</a>
+      </li>
+    </ul>
+  </nav>
+</header>
+
+<main id="main" class="full-width content-grid" vocab="https://schema.org">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Home",
+        "item": "https://federicocarrone.com/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Series",
+        "item": "https://federicocarrone.com/series/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "The Edge of Chaos",
+        "item": "https://federicocarrone.com/series/edge-of-chaos/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 4,
+        "name": "Crashes Without a Cause: Markets as Phase Transitions"
+      }
+    ]
+  }
+  </script>
+
+  <article class="series-episode" typeof="Article">
+    <span property="isPartOf" typeof="CreativeWorkSeries" hidden><span property="name">The Edge of Chaos</span><link property="url" href="https://federicocarrone.com/series/edge-of-chaos/" /></span>
+    <header class="page-hero full-width">
+    <img src="&#x2F;images&#x2F;photos&#x2F;magnetic-domains-steel.webp"
+  srcset="https://federicocarrone.com/processed_images/magnetic-domains-steel.291578b5467f08a8.webp 640w, https://federicocarrone.com/processed_images/magnetic-domains-steel.046b1446991d4b63.webp 1024w, https://federicocarrone.com/processed_images/magnetic-domains-steel.ddb1e61d0acf0ad6.webp 1600w"
+  sizes="100vw"
+  width="1945" height="1272"
+  alt="A grey microscope image of fine parallel stripes grouped into patches, each patch with its own stripe width and angle, separated by ragged boundaries" fetchpriority="high" />
+    <div class="page-hero-body">
+      <a class="eyebrow" href="/series/edge-of-chaos/">Series · The Edge of Chaos — Feedback, market crashes, and the limits of prediction</a>
+      <h1 property="name">Crashes Without a Cause: Markets as Phase Transitions</h1>
+      <p class="page-hero-dek">Big market moves often show up with no news to explain them. A hundred-year-old model of magnets shows why. When people copy each other strongly enough, a market can hold two moods at once, and the smallest nudge tips it from one to the other. We build the model from scratch, with pictures, then turn it on markets.</p>
+      <div class="page-hero-meta">
+        <time datetime="2025-05-30" property="datePublished">May 30, 2025</time>
+        <span property="timeRequired" content="PT25M">25 min read</span>
+        <span property="keywords" content="phase transitions, Ising model, herding, discrete choice, self-organized criticality, Bouchaud, crashes, fat tails, excess volatility"><a href="/keywords/phase-transitions/">phase transitions</a> · <a href="/keywords/ising-model/">Ising model</a> · <a href="/keywords/herding/">herding</a> · <a href="/keywords/discrete-choice/">discrete choice</a> · <a href="/keywords/self-organized-criticality/">self-organized criticality</a> · <a href="/keywords/bouchaud/">Bouchaud</a> · <a href="/keywords/crashes/">crashes</a> · <a href="/keywords/fat-tails/">fat tails</a> · <a href="/keywords/excess-volatility/">excess volatility</a></span>
+      </div>
+    </div>
+  </header>
+  <p class="hero-caption full-width">
+    <span class="eyebrow">On the image</span>
+    <span class="hero-caption-note">Each stripe is a region where billions of atomic magnets have lined up with their neighbours, the pattern the Ising model was built to explain. The direction comes from neighbours copying neighbours, and the borders between domains are where a small push can flip a whole region.</span>
+    <span>Magnetic domains in grain-oriented electrical steel, 2012. Photo: Matesy, CC BY-SA 3.0, via Wikimedia Commons.</span>
+  </p>
+
+
+    <div class="reading paper">
+      <aside class="reading-rail">
+        
+  
+  <nav class="toc" aria-label="Table of contents">
+    <h2>Table of contents</h2>
+    <ul>
+      <li>
+        <a href="https://federicocarrone.com/series/edge-of-chaos/crashes-without-a-cause-markets-as-phase-transitions/#i-a-grid-of-people-who-copy-their-neighbors">I. A grid of people who copy their neighbors</a>
+      </li>
+      <li>
+        <a href="https://federicocarrone.com/series/edge-of-chaos/crashes-without-a-cause-markets-as-phase-transitions/#ii-why-the-middle-setting-is-special">II. Why the middle setting is special</a>
+      </li>
+      <li>
+        <a href="https://federicocarrone.com/series/edge-of-chaos/crashes-without-a-cause-markets-as-phase-transitions/#iii-why-a-magnet-model-fits-markets-so-well">III. Why a magnet model fits markets so well</a>
+      </li>
+      <li>
+        <a href="https://federicocarrone.com/series/edge-of-chaos/crashes-without-a-cause-markets-as-phase-transitions/#iv-from-a-board-to-a-market">IV. From a board to a market</a>
+      </li>
+      <li>
+        <a href="https://federicocarrone.com/series/edge-of-chaos/crashes-without-a-cause-markets-as-phase-transitions/#v-two-moods-at-once">V. Two moods at once</a>
+      </li>
+      <li>
+        <a href="https://federicocarrone.com/series/edge-of-chaos/crashes-without-a-cause-markets-as-phase-transitions/#vi-why-regimes-jump-instead-of-slide">VI. Why regimes jump instead of slide</a>
+      </li>
+      <li>
+        <a href="https://federicocarrone.com/series/edge-of-chaos/crashes-without-a-cause-markets-as-phase-transitions/#vii-why-prices-move-more-than-the-news">VII. Why prices move more than the news</a>
+      </li>
+      <li>
+        <a href="https://federicocarrone.com/series/edge-of-chaos/crashes-without-a-cause-markets-as-phase-transitions/#viii-fat-tails-made-from-the-inside">VIII. Fat tails, made from the inside</a>
+      </li>
+      <li>
+        <a href="https://federicocarrone.com/series/edge-of-chaos/crashes-without-a-cause-markets-as-phase-transitions/#ix-why-the-calm-is-the-dangerous-part">IX. Why the calm is the dangerous part</a>
+      </li>
+      <li>
+        <a href="https://federicocarrone.com/series/edge-of-chaos/crashes-without-a-cause-markets-as-phase-transitions/#x-what-this-is-worth-and-what-it-is-not">X. What this is worth, and what it is not</a>
+      </li>
+      <li>
+        <a href="https://federicocarrone.com/series/edge-of-chaos/crashes-without-a-cause-markets-as-phase-transitions/#further-reading">Further reading</a>
+      </li>
+    </ul>
+  </nav>
+  
+
+      </aside>
+
+      <div class="prose">
+        
+
+        <p>On October 19, 1987, the S&amp;P 500 lost more than 20 percent.</p>
+<p>The size of the fall was only part of the strangeness. The usual story never arrived. No bank failed that morning. No war started. No earnings report, rate decision, or political announcement came close to explaining a one-day move of that size. People searched for the cause because markets are supposed to need causes. Black Monday mostly refused to provide one.</p>
+<p>Bouchaud and his collaborators later found the same problem at a smaller scale. Look at large jumps in individual stocks and the matching headline is often missing. The move is real; the news is too small, or absent.</p>
+<p>That leaves an uncomfortable possibility: sometimes prices move because the market has already begun to move.</p>
+<p>The model that makes this feel less mysterious was not built for finance. It was built for magnets. Before turning it into a market, we need to build the magnet first.</p>
+<span id="continue-reading"></span><h2 id="i-a-grid-of-people-who-copy-their-neighbors"><a class="zola-anchor" href="#i-a-grid-of-people-who-copy-their-neighbors" aria-label="Anchor link for: i-a-grid-of-people-who-copy-their-neighbors">#</a>I. A grid of people who copy their neighbors</h2>
+<p>Picture a giant checkerboard. In every square sits one person. Each person holds a simple opinion, yes or no, and you can think of it as a color: red for yes, blue for no. That is the whole cast. The board is the famous Ising model, invented in the 1920s to study magnets, where each square was an atom and the opinion was which way the atom pointed.</p>
+<p>Two forces act on each person.</p>
+<p>The first is <strong>copying</strong>. Everyone looks at their four neighbors, up, down, left, right, and feels a pull to match them. If the people around you are red, you lean red. This is peer pressure, and nothing more.</p>
+<p>The second is <strong>noise</strong>. People are not robots. Now and then someone flips for their own private reasons, ignoring the neighbors entirely. We bundle all of that stubborn independence into one number and call it the temperature. Hot means lots of random flipping. Cold means people mostly do what their neighbors do.</p>
+<p>These two forces pull in opposite directions. Copying drags each person toward their neighbors; temperature scatters them back toward acting on their own. Neither number decides anything by itself, only the balance between them does, and turning copying up has the same effect as cooling the temperature down. So the board really has one knob: how strong the copying is next to the temperature. Turn that knob and watch what the whole board does. There are three things it can do, and the picture below shows all three.</p>
+<p><img width="3771" height="1475" src="/images/charts/ising-0-lattice.png" alt="Three square grids of red and blue cells. Left, almost all blue with a few stray red dots. Middle, large irregular red and blue regions of many different sizes mixed together. Right, a fine red and blue speckle with no large regions." /></p>
+<p><em>The same board of neighbor-copying people at three settings. Cold on the left, the critical point in the middle, hot on the right.</em></p>
+<p><strong>Cold board, on the left.</strong> Copying wins. Almost everyone agrees. One color floods the whole board, with only a few lonely holdouts. The crowd has locked into a single opinion, and it took no leader and no announcement to make that happen. Local copying did it on its own.</p>
+<p><strong>Hot board, on the right.</strong> Noise wins. Everyone is flipping so much that no agreement can form. The board is a fine static of red and blue, like television snow. Ask “what does the crowd think?” and the honest answer is nothing in particular.</p>
+<p><strong>The middle board.</strong> This is the interesting one, and it sits at one exact setting of the knob that physicists call the <strong>critical point</strong>. Here copying and noise are perfectly balanced, and you get neither flood nor static. Instead you get blobs of agreement at every size. Small patches, medium patches, and a few enormous ones, all at once. This is the setting where the board is most alive and most twitchy, and it is where everything interesting happens.</p>
+<p>Better yet, run the board yourself. Drag the temperature down toward a cold, agreeing crowd, up into hot static, and hold it near the critical edge to watch blobs of every size form and break apart. Nudge the news and the whole crowd leans one way.</p>
+<figure class="ising-fig">
+  <div class="ising-sim" data-n="220" data-display="440">
+    <noscript>This interactive simulation needs JavaScript enabled.</noscript>
+  </div>
+  <figcaption>Adjust <strong>copying J</strong>, <strong>temperature T</strong>, and <strong>news h</strong>. High J/T makes one opinion take over; low J/T melts the grid into noise; near <strong>Tc(J)</strong> clusters of every size appear. The landscape below shows the attractors: valleys are stable moods, and the dot is the current net opinion.</figcaption>
+</figure>
+<script defer src="https://federicocarrone.com/js/ising.js?h=e9514ab93abbecbb88ff"></script>
+<style>
+.ising-fig { margin: 2rem 0 3rem; text-align: center; }
+.ising-fig :not(figcaption) { max-height: none; }
+.ising-sim { display: flex; flex-direction: column; gap: .75rem; max-width: 480px; width: 100%; margin-left: auto; margin-right: auto; overflow: visible; }
+.ising-canvas { width: 100%; height: auto; image-rendering: pixelated; border-radius: 6px; border: 1px solid rgba(128,128,128,.35); background: #fff; }
+.ising-attractor { width: 100%; height: auto; border-radius: 6px; border: 1px solid rgba(128,128,128,.25); background: #f1ede5; }
+.ising-controls { display: flex; flex-direction: column; gap: .65rem; font-size: .85rem; width: 100%; }
+.ising-row { display: flex; flex-direction: column; gap: .15rem; text-align: left; }
+.ising-row input[type=range] { width: 100%; }
+.ising-label { opacity: .85; }
+.ising-bar { display: flex; align-items: center; gap: .5rem; flex-wrap: wrap; }
+.ising-bar button { font: inherit; font-size: .85rem; padding: .25rem .6rem; border: 1px solid rgba(128,128,128,.5); border-radius: 5px; background: transparent; color: inherit; cursor: pointer; }
+.ising-bar button:hover { border-color: currentColor; }
+.ising-readout { margin-left: auto; opacity: .85; font-variant-numeric: tabular-nums; }
+.ising-fig figcaption { font-size: .85rem; opacity: .8; margin-top: 1rem; max-width: 540px; margin-left: auto; margin-right: auto; }
+</style>
+
+<p class="explore-backlink"><a href="/explore/feedback-and-cascades/#ising">Open this simulation in Explore &rarr;</a></p><h2 id="ii-why-the-middle-setting-is-special"><a class="zola-anchor" href="#ii-why-the-middle-setting-is-special" aria-label="Anchor link for: ii-why-the-middle-setting-is-special">#</a>II. Why the middle setting is special</h2>
+<p>Forget magnets for a second and think about water. Cool it and nothing dramatic happens for a long time. Then around zero degrees it does something violent and sudden: it turns to ice. A tiny change in temperature can flip the substance into a completely different state. That kind of regime change is called a <strong>phase transition</strong>. Freezing is the abrupt kind, where the substance snaps cleanly from one state to the other. The critical point is the rarer, knife-edge case, where the system is poised exactly between two states instead of snapping between them.</p>
+<p>The Ising board has the same kind of moment. Turn the knob slowly through the critical point and the board stops behaving like a noisy scatter of independent opinions and starts behaving like one collective object. In the ideal infinite model, the shared mood turns on continuously; in a real finite board, the visible change can look abrupt because the whole board has to choose a side. The middle picture above is the board caught at the edge where that choice is most unstable.</p>
+<p>Right at that edge, two odd things become true, and both will matter once we get to markets.</p>
+<p>First, a tiny push can move the whole crowd. Away from the critical point, nudging one person barely matters, because their neighbors hold them in place. At the edge the board is balanced so finely that one flip can flip a neighbor, then another, and the change races across the whole board. Small cause, huge effect.</p>
+<p>Second, big swings need no big trigger. Those large blobs in the middle picture form and break apart on their own, purely from people copying each other. Nothing outside ordered them. The board generates its own large moves.</p>
+<p>Those two facts are the whole reason any of this matters for money.</p>
+<p>For readers who like an equation, the whole model fits on one line. Let $m$ be the crowd’s overall mood, running from $-1$ (everyone blue) through $0$ (an even split) to $+1$ (everyone red). Let $J$ be how strongly people copy their neighbors, $h$ an outside push toward one color, and $T$ the temperature, the amount of random independent flipping, with $\beta = 1/T$.</p>
+<p>Now follow one person. The pull they feel is the copying strength times the crowd’s current mood, plus the outside push: $Jm + h$. They turn that pull into their own leaning through an S-shaped curve called $\tanh$, which has one job: it takes any pull, however large, and squashes it into an answer between $-1$ and $+1$. Nobody can lean more than all the way. Average that response over everyone and you get the mood the crowd produces.</p>
+<p>Here is the twist. The mood people react to is the same mood they create. So the only states that can last are the ones that feed back into themselves:</p>
+<p>$$ m = \tanh!\big(\beta (J m + h)\big). $$</p>
+<p>You do not solve this by plugging in numbers, because $m$ sits on both sides. You look for a mood that, passed back through everyone’s copying, returns itself. Physicists call that a fixed point.</p>
+<p>How many fixed points exist is the whole story, and it turns on one combination, $\beta J$, which is just copying strength divided by temperature, the same balance from before. When copying is weak next to the noise ($\beta J &lt; 1$) there is a single fixed point, and it follows the news $h$ smoothly. When copying is strong ($\beta J &gt; 1$) the same equation has three: two stable crowds, mostly-red and mostly-blue, and an unstable balance point between them. That split is the fold, and it is where crashes and melt-ups come from. The grid pictures keep the literal neighbor-by-neighbor story; this average-crowd shortcut is what lets the next figures draw those folds on one page. The simulation above has these exact controls, temperature $T$, copying $J$, and news $h$, and it shows $J/T$ live, so you can push $\beta J$ past one yourself and watch the single mood split in two. If equations are not your thing, skip it. The pictures carry the argument.</p>
+<h2 id="iii-why-a-magnet-model-fits-markets-so-well"><a class="zola-anchor" href="#iii-why-a-magnet-model-fits-markets-so-well" aria-label="Anchor link for: iii-why-a-magnet-model-fits-markets-so-well">#</a>III. Why a magnet model fits markets so well</h2>
+<p>Now the harder question: why should a toy built for atoms say anything about the stock market? The connection is concrete. The model has become a real tool in quantitative finance, and there are a few solid reasons for that.</p>
+<p>Start with the obvious one. A magnet is many simple parts pulling on each other, and so is a market: millions of traders, each watching the price and each other. Swap the four neighbors for everyone you can see and the copying force turns into the most ordinary thing in finance. Fear and greed are contagious. People buy because others are buying and sell because others are selling.</p>
+<p>Traders are not pure sheep either. They have private information, private models, and their own reasons to bet against the crowd, and all of that independence is the noise. So a market already comes with both forces the board needs, and nothing has to be bolted on.</p>
+<p>The deepest reason is stranger, and physicists call it universality. Near a critical point, systems that look nothing alike up close end up behaving the same way at large scale. Here is the classic example. A magnet losing its magnetism as it heats up, and a liquid boiling into gas, are about as different as two things can be. Yet measured near their critical points, both follow the very same curve, with the very same numbers, and you cannot tell them apart from the shape alone. The small details simply stop mattering. If that is true of markets as well, then you do not need a correct theory of human psychology to say something useful about a market near its tipping point. You only need a big crowd of people who copy each other and sometimes do not, and the crowd supplies the rest.</p>
+<p>The last reason is the one that should win over a skeptic. A model is only worth something if it matches reality, and this one reproduces the facts the bell curve gets wrong: fat tails, long calm spells broken by bursts of violent volatility, bubbles, crashes, and prices that swing far more than the news can justify. The rest of this post walks through those facts, and each one comes straight out of the same simple board.</p>
+<h2 id="iv-from-a-board-to-a-market"><a class="zola-anchor" href="#iv-from-a-board-to-a-market" aria-label="Anchor link for: iv-from-a-board-to-a-market">#</a>IV. From a board to a market</h2>
+<p>Here is the same board with finance labels. The math does not change, only the words.</p>
+<ul>
+<li>Each person is a trader. Red means bullish, betting up. Blue means bearish, betting down.</li>
+<li>The crowd’s mood, $m$, is now net demand. More red than blue means more buyers than sellers, which pushes the price up.</li>
+<li>The copying strength $J$ is herding. How much traders move with the crowd.</li>
+<li>The thumb on the scale $h$ is real news and fundamentals.</li>
+<li>The temperature is the amount of independent, against-the-grain trading that pulls people off the herd.</li>
+</ul>
+<p>With that dictionary, the question from the magnet board becomes a question about markets. Can copying alone, with no news, produce a strong, one-sided mood? We already saw the answer on the cold board. Yes. And we saw on the middle board that when the market sits near its tipping point, small news can move it enormously, and large swings can form with no trigger at all. Both of those are exactly what the model is built to produce.</p>
+<h2 id="v-two-moods-at-once"><a class="zola-anchor" href="#v-two-moods-at-once" aria-label="Anchor link for: v-two-moods-at-once">#</a>V. Two moods at once</h2>
+<p>Turn the copying up past the tipping point and something new appears that has no equivalent in calm markets. For the same piece of news, the market can hold two different moods.</p>
+<p>The picture below plots the crowd’s mood against the news, in the calm case and the herding case.</p>
+<p><img width="3454" height="1424" src="/images/charts/ising-1-tipping.png" alt="Two plots of crowd mood against news. Left, a single smooth S-shaped curve rising from pessimism to optimism. Right, the curve folds back on itself into a sideways S, with a top branch, a bottom branch, and a dashed middle branch connecting them." /></p>
+<p><em>With weak herding (left) there is exactly one mood for each level of news. With strong herding (right) the curve folds over. For the same news the market can sit on the optimistic top branch or the pessimistic bottom branch. The dashed middle is a knife-edge it can never rest on.</em></p>
+<p>On the left, weak herding, life is simple. Better news, slightly more bullish. Worse news, slightly more bearish. One mood per headline. This is the orderly world standard finance assumes, and in this regime that world is correct.</p>
+<p>On the right, strong herding, the curve folds back on itself. Over a whole range of news, there are two stable moods the market could be in, optimistic or pessimistic, with an unstable mood in between that it tips away from. The remarkable part is that none of the news has to be dramatic to create this. The herding did it. Once a crowd copies strongly enough, holding two possible moods is baked into the structure of the crowd, not into the information.</p>
+<h2 id="vi-why-regimes-jump-instead-of-slide"><a class="zola-anchor" href="#vi-why-regimes-jump-instead-of-slide" aria-label="Anchor link for: vi-why-regimes-jump-instead-of-slide">#</a>VI. Why regimes jump instead of slide</h2>
+<p>That fold has a famous side effect. Where the market sits depends on today’s news and on the path it took to get there. Physicists call this hysteresis: where you end up depends on the path you took, not just on today’s news. You already know it from a light switch: it clicks on and off at slightly different pressures, so it tends to stay where it is until you push hard enough.</p>
+<p><em>Before you look at the next picture, make a guess. The market starts in its pessimistic mood and the news slowly, steadily improves. What does the mood do?</em></p>
+<p><img width="2579" height="1704" src="/images/charts/ising-2-hysteresis.png" alt="A loop. As news improves, the market climbs a lower path and then jumps up sharply. As news worsens, it follows an upper path and then drops sharply. The rising and falling paths do not coincide, enclosing a loop, and both transitions are sudden vertical jumps." /></p>
+<p><em>The same small piece of news leaves you in a different market depending on which branch you are riding, and the switch between branches is a jump, not a slide. The crash here is set off by a change in news no bigger than dozens before it that did nothing.</em></p>
+<p>Start pessimistic and let the news slowly improve. The market grinds up the lower branch, reluctant, and it keeps grinding even past the point where a brighter mood becomes possible, because it is sitting in a stable state and small steps cannot dislodge it. Then the lower branch simply ends. There is nowhere left to stand, and the market jumps up to the optimistic branch. A boom.</p>
+<p>Now run it backward. From the optimistic mood, let the news drift down. The market eases along the top branch, comfortable, until that branch runs out and it drops, all at once, to the pessimistic branch. A crash.</p>
+<p>This is worth naming, because the idea runs through the rest of the series. Each stable branch is an <strong>attractor</strong>: leave the mood near it and copying pulls it back, the way a ball rolls back to the bottom of a valley. The dashed middle branch is the opposite, a repeller, and it marks the border between two <strong>basins</strong>, the moods that fall toward optimism and the moods that fall toward pessimism. While copying stays strong the crowd has two attractors at once. A boom or a crash is the moment one of them vanishes: the branch you are riding runs out, its valley flattens away, and the crowd has nowhere to sit but the other attractor. The simulation above draws this landscape live, under the grid: the valleys are the attractors and the dot is the current mood. Drag copying up and watch one valley split into two; tilt the news and watch the dot tip from one into the other.</p>
+<p>This is what the 1987 detectives were missing. The crash did not need a cause its own size. The market had been walking a branch that was quietly about to end, and the last small step had nothing beneath it. The cause was the shape of the ground, not the size of the trigger. The model itself is symmetric, so it can produce jumps in both directions; real markets add leverage, liquidity stress, and forced selling, which is why the downward jump is usually the one people remember.</p>
+<h2 id="vii-why-prices-move-more-than-the-news"><a class="zola-anchor" href="#vii-why-prices-move-more-than-the-news" aria-label="Anchor link for: vii-why-prices-move-more-than-the-news">#</a>VII. Why prices move more than the news</h2>
+<p>The most important setting is the tipping point itself, the same critical point from the magnet board. <em>Guess first: as the market walks toward the edge, what happens to the size of its response to one fixed piece of news?</em></p>
+<p>As the market approaches the critical point, its sensitivity to news runs off toward infinity. A vanishingly small headline moves the whole mood by a lot.</p>
+<p><img width="2579" height="1704" src="/images/charts/ising-3-criticality.png" alt="Two curves plotted against the amount of noise. One curve, the strength of the shared mood, rises smoothly from zero as noise falls below the critical level. The other curve, the market’s sensitivity to news, is flat and low everywhere except for a tall narrow spike right at the critical point." /></p>
+<p><em>A shared mood appears once independent trading drops below the critical level, and the market’s sensitivity to news spikes right at the edge. Tiny shocks turn into big moves exactly where the crowd is balanced between its two moods.</em></p>
+<p>Economists since Robert Shiller have had a name for this: excess volatility. Prices move far more than any honest measure of fundamentals can justify, and for decades that has been treated as a puzzle. In this picture the puzzle has a candidate answer: a market sitting near its tipping point would overreact, because near the edge the size of the move compared to the size of the news blows up.</p>
+<p>So why would a market park itself at this twitchy edge instead of somewhere calm and safe? This is the idea of self-organized criticality, which the next post in this series takes apart on its own. The proposed story is that nothing tunes the market to the edge from outside, it drifts there on its own: competition wears down the independent judgment that keeps traders apart, and the hunt for an edge makes everyone watch everyone else, which turns the copying up and the independence down. That is a plausible mechanism rather than a measured law, so treat it as the hypothesis it is. What has been measured is the symptom. Treating trades as a chain reaction where each trade can set off others, Bouchaud’s group found that the share of trading driven by other trades, rather than by outside information, sits close to the level where the chain reaction would run away, and stays there across samples from 1998 to 2011. As a matter of measurement, markets often operate near that edge.</p>
+<h2 id="viii-fat-tails-made-from-the-inside"><a class="zola-anchor" href="#viii-fat-tails-made-from-the-inside" aria-label="Anchor link for: viii-fat-tails-made-from-the-inside">#</a>VIII. Fat tails, made from the inside</h2>
+<p>Run the model as a real crowd of traders instead of a single average, keep it near the edge, and feed it nothing but small, slow nudges. The result looks a lot like a real market.</p>
+<p><img width="3804" height="1459" src="/images/charts/ising-4-simulation.png" alt="Two panels. Left, a wiggly line showing market sentiment over time. It sits in one mood for long stretches, then flips suddenly to the other, while a faint line showing the news only wiggles gently. Right, a histogram of the day-to-day moves on a logarithmic scale, with the real moves sitting well above a smooth bell curve out at the extreme ends." /></p>
+<p><em>A simulated crowd of traders copying each other near the edge (left), and the spread of its daily moves (right). The big swings come from inside, with no big news to blame, and the extreme moves are far more common than a bell curve would ever allow.</em></p>
+<p>This is the part I care about most. Fat tails fall out of the model on their own. A crowd of ordinary people copying their neighbors, with nothing fat-tailed going in anywhere, manufactures fat tails from the inside. The leptokurtic, heavy shape of real market returns is simply what a near-critical crowd looks like from the outside.</p>
+<p>Those tails matter. Fit a bell curve to the S&amp;P 500’s ordinary day-to-day movement, of about one percent, and then ask it about the real crashes.</p>
+<p><img width="3104" height="1774" src="/images/charts/realdata-1-crashes-vs-gaussian.png" alt="A bell curve on a log scale, calibrated to a one percent daily move. Black Monday 1987 at minus 20.47 percent sits far out in the tail where the curve has effectively reached zero, and the worst days of 2008 and 2020 sit in a band around minus 9 to minus 12 percent." /></p>
+<p><em>Black Monday was a move of about twenty standard deviations. A bell curve says a day that bad should wait far longer than the universe has existed. It happened anyway, and the worst days of 2008 and 2020 sit almost as far out. The model that calls these impossible is the one mainstream finance still runs on.</em></p>
+<h2 id="ix-why-the-calm-is-the-dangerous-part"><a class="zola-anchor" href="#ix-why-the-calm-is-the-dangerous-part" aria-label="Anchor link for: ix-why-the-calm-is-the-dangerous-part">#</a>IX. Why the calm is the dangerous part</h2>
+<p>There is one more twist, and it is the most useful one for anyone with money on the line. A system heading toward a tipping point gives off warning signs, but they look different from what you would guess. The danger rarely announces itself as drama and rising volatility. It often hides inside the calm.</p>
+<p>Far from the edge, poke the system and it springs back fast, because the crowd’s pull holds everyone in place. Close to the edge, that pull weakens, so it drifts back slowly and wanders further. Two things give it away. Recovery slows, so each moment looks more like the one before it, which statisticians measure as rising autocorrelation. And the swings get wider, which shows up as rising variance. Both climb as the system walks toward its edge.</p>
+<p>Slower recovery and wider swings, arriving together, are the fingerprint of a system approaching a transition, and the name for it is critical slowing down. The strange and useful part is that it lives in the quiet, not the storm, which is why a market where everyone agrees and nothing much seems to move can be the most dangerous one of all. A later essay in this series is devoted to this signature, where it comes from, and how far to trust it, so here I will only plant the flag and move on.</p>
+<h2 id="x-what-this-is-worth-and-what-it-is-not"><a class="zola-anchor" href="#x-what-this-is-worth-and-what-it-is-not" aria-label="Anchor link for: x-what-this-is-worth-and-what-it-is-not">#</a>X. What this is worth, and what it is not</h2>
+<p>A model of magnets gives orientation rather than orders. Here is what it actually gives you.</p>
+<p>It takes the embarrassment out of the missing news. You stop hunting for a hidden cause behind every large move, because some large moves genuinely come from inside the crowd, and forcing a story onto them just dresses up noise.</p>
+<p>It moves your attention from the shock to the setting. The useful question shifts from “how big is the news?” to “how close is the market to a tipping point?” A few signs say the crowd is near the edge: correlations rising, opinions bunching together, fewer genuine skeptics left, liquidity thinning. Those tell you more about danger than the headlines do. When everyone is watching everyone else, the market is primed to lurch, and the trigger barely matters.</p>
+<p>Booms and crashes end up under one roof too. They are the same fold crossed in opposite directions, which is why one builds slowly and the other happens fast.</p>
+<p>The model also carries a built-in humility, and the rest of this series leans on it. To use the model you would have to measure how close the market is to its tipping point, and that number is exactly the kind of unstable, tail-sensitive quantity that Nassim Taleb has spent a career warning against trusting. Knowing that crashes are phase transitions does not hand you the date of the next one. It tells you what kind of ground you are standing on, and that it can give way without a push. That alone is reason enough to carry insurance you do not think you need, and to treat a market where everyone agrees as far more fragile than one where people are still arguing.</p>
+<aside class="toolkit">
+  <p class="toolkit-label">Toolkit</p>
+  <p>What this essay added to the series’ instrument panel.</p>
+<ul>
+<li><strong>$m$</strong>: the crowd’s mood, from $-1$ (everyone bearish) to $+1$ (everyone bullish). In market terms, net demand.</li>
+<li><strong>$J$</strong>: copying strength. Herding.</li>
+<li><strong>$T$</strong>: independent flipping, the contrarian noise, with $\beta = 1/T$.</li>
+<li><strong>$h$</strong>: outside news, a thumb on the scale.</li>
+<li><strong>The whole model</strong>: $m = \tanh\big(\beta(Jm + h)\big)$. The only moods that last are the ones that reproduce themselves through everyone’s copying, the fixed points.</li>
+<li><strong>The one dial</strong>: $\beta J$, copying measured against noise. Below one, a single mood that follows the news smoothly. Above one, two stable moods (attractors) with a knife-edge between them, and switching between them is a jump, not a slide. Exactly at one sits the critical point, where sensitivity to news blows up.</li>
+</ul>
+<p>Carried forward: critical point, attractor, fold, hysteresis. The rest of the series keeps asking one question in different ways: how close is the market to that edge?</p>
+
+</aside>
+<h2 id="further-reading"><a class="zola-anchor" href="#further-reading" aria-label="Anchor link for: further-reading">#</a>Further reading</h2>
+<p>On big moves arriving without news:</p>
+<ul>
+<li>Cutler, D. M., Poterba, J. M., and Summers, L. H. (1989). <a rel="noopener external" target="_blank" href="https://www.nber.org/papers/w2538"><em>What Moves Stock Prices?</em></a>. Journal of Portfolio Management, 15(3).</li>
+<li>Joulin, A., Lefèvre, A., Grunberg, D., and Bouchaud, J.-P. (2008). <a rel="noopener external" target="_blank" href="https://arxiv.org/abs/0803.1769"><em>Stock Price Jumps: News and Volume Play a Minor Role</em></a>. arXiv:0803.1769.</li>
+<li>Schwert, G. W. (1990). <a rel="noopener external" target="_blank" href="https://www.nber.org/papers/w2954"><em>Stock Volatility and the Crash of ’87</em></a>. Review of Financial Studies, 3(1).</li>
+<li>Federal Reserve History. <a rel="noopener external" target="_blank" href="https://www.federalreservehistory.org/essays/stock-market-crash-of-1987"><em>Stock Market Crash of 1987</em></a>.</li>
+</ul>
+<p>On excess volatility:</p>
+<ul>
+<li>Shiller, R. J. (1981). <a rel="noopener external" target="_blank" href="https://www.aeaweb.org/aer/top20/71.3.421-436.pdf"><em>Do Stock Prices Move Too Much to be Justified by Subsequent Changes in Dividends?</em></a>. American Economic Review, 71(3).</li>
+</ul>
+<p>On fat tails and the stylized facts of returns:</p>
+<ul>
+<li>Mandelbrot, B. B. (1963). <a rel="noopener external" target="_blank" href="https://doi.org/10.1086/294632"><em>The Variation of Certain Speculative Prices</em></a>. Journal of Business, 36(4). The origin of fat tails in finance.</li>
+<li>Cont, R. (2001). <a rel="noopener external" target="_blank" href="https://doi.org/10.1080/713665670"><em>Empirical Properties of Asset Returns: Stylized Facts and Statistical Issues</em></a>. Quantitative Finance, 1(2).</li>
+</ul>
+<p>On the Ising and discrete-choice models of herding:</p>
+<ul>
+<li>Brock, W. A., and Durlauf, S. N. (2001). <a rel="noopener external" target="_blank" href="https://doi.org/10.1111/1467-937X.00168"><em>Discrete Choice with Social Interactions</em></a>. Review of Economic Studies, 68(2).</li>
+<li>Kirman, A. (1993). <a rel="noopener external" target="_blank" href="https://doi.org/10.2307/2118337"><em>Ants, Rationality, and Recruitment</em></a>. Quarterly Journal of Economics, 108(1).</li>
+<li>Lux, T., and Marchesi, M. (1999). <a rel="noopener external" target="_blank" href="https://doi.org/10.1038/16865"><em>Scaling and Criticality in a Stochastic Multi-Agent Model of a Financial Market</em></a>. Nature, 397.</li>
+<li>Cont, R., and Bouchaud, J.-P. (2000). <a rel="noopener external" target="_blank" href="http://rama.cont.perso.math.cnrs.fr/pdf/herd.pdf"><em>Herd Behavior and Aggregate Fluctuations in Financial Markets</em></a>. Macroeconomic Dynamics, 4(2).</li>
+</ul>
+<p>On crashes, criticality, and reflexivity:</p>
+<ul>
+<li>Johansen, A., Ledoit, O., and Sornette, D. (2000). <a rel="noopener external" target="_blank" href="https://arxiv.org/abs/cond-mat/9810071"><em>Crashes as Critical Points</em></a>. International Journal of Theoretical and Applied Finance, 3(2).</li>
+<li>Hardiman, S. J., Bercot, N., and Bouchaud, J.-P. (2013). <a rel="noopener external" target="_blank" href="https://arxiv.org/abs/1302.1405"><em>Critical Reflexivity in Financial Markets: a Hawkes Process Analysis</em></a>. European Physical Journal B, 86.</li>
+<li>Bouchaud, J.-P. (2024). <a rel="noopener external" target="_blank" href="https://arxiv.org/abs/2407.10284"><em>The Self-Organized Criticality Paradigm in Economics and Finance</em></a>. arXiv:2407.10284.</li>
+</ul>
+<p>On multiple equilibria, attractors, and routes to chaos:</p>
+<ul>
+<li>Brock, W. A., and Hommes, C. H. (1998). <a rel="noopener external" target="_blank" href="https://doi.org/10.1016/S0165-1889(98)00011-6"><em>Heterogeneous Beliefs and Routes to Chaos in a Simple Asset Pricing Model</em></a>. Journal of Economic Dynamics and Control, 22(8-9).</li>
+<li>Gualdi, S., Tarzia, M., Zamponi, F., and Bouchaud, J.-P. (2015). <a rel="noopener external" target="_blank" href="https://arxiv.org/abs/1307.5319"><em>Tipping Points in Macroeconomic Agent-Based Models</em></a>. Journal of Economic Dynamics and Control, 50.</li>
+</ul>
+<p>On phase transitions and universality, for the curious:</p>
+<ul>
+<li>Sethna, J. P. (2006). <a rel="noopener external" target="_blank" href="https://sethna.lassp.cornell.edu/StatMech/"><em>Statistical Mechanics: Entropy, Order Parameters, and Complexity</em></a>. Oxford University Press (freely available online).</li>
+</ul>
+<p>On complexity economics, broadly:</p>
+<ul>
+<li>Arthur, W. B. (2021). <a rel="noopener external" target="_blank" href="https://www.nature.com/articles/s42254-020-00273-3"><em>Foundations of Complexity Economics</em></a>. Nature Reviews Physics, 3(2).</li>
+<li>Farmer, J. D. (2024). <a rel="noopener external" target="_blank" href="https://yalebooks.yale.edu/book/9780300283327/making-sense-of-chaos/"><em>Making Sense of Chaos: A Better Economics for a Better World</em></a>. Yale University Press. The book-length statement of this whole worldview.</li>
+</ul>
+
+
+        <div class="end-matter">
+          <nav class="previous-next-episodes" aria-label="Series navigation"><a href="https:&#x2F;&#x2F;federicocarrone.com&#x2F;series&#x2F;edge-of-chaos&#x2F;sandpiles-and-crashes-how-systems-tune-themselves-to-the-brink&#x2F;" class="button text-align-end" rel="next">
+                <span class="episode-nav-label">Next episode</span>
+                <span class="episode-nav-title">Sandpiles and Crashes: How Systems Tune Themselves to the Brink</span>
+              </a></nav>
+
+          <p class="series-backlink">From the series <a href="/series/edge-of-chaos/">The Edge of Chaos</a>.</p>
+
+          <section class="cite" aria-label="How to cite">
+    <p class="cite-label eyebrow">Cite this</p><p class="cite-plain">Carrone, Federico. “Crashes Without a Cause: Markets as Phase Transitions.” From the series <em>The Edge of Chaos</em>. federicocarrone.com (May 2025). https:&#x2F;&#x2F;federicocarrone.com&#x2F;series&#x2F;edge-of-chaos&#x2F;crashes-without-a-cause-markets-as-phase-transitions.</p>
+<pre class="cite-bibtex"><code>@misc{carrone2025crasheswithout,
+  title        = {Crashes Without a Cause: Markets as Phase Transitions},
+  author       = {Carrone, Federico},
+  series       = {The Edge of Chaos},
+  howpublished = {federicocarrone.com},
+  year         = {2025},
+  month        = may,
+  url          = {https:&#x2F;&#x2F;federicocarrone.com&#x2F;series&#x2F;edge-of-chaos&#x2F;crashes-without-a-cause-markets-as-phase-transitions}
+}</code></pre>
+  </section>
+
+
+          
+<p class="ai-colophon">Written with an LLM in the loop, like everything here. The ideas and the mistakes are mine. <a href="/about/#how-i-write">More on how I write</a>.</p>
+
+
+          
+          <ul class="tag-list" aria-label="Keywords">
+            <li><a href="/keywords/phase-transitions/">phase transitions</a></li>
+            <li><a href="/keywords/ising-model/">Ising model</a></li>
+            <li><a href="/keywords/herding/">herding</a></li>
+            <li><a href="/keywords/discrete-choice/">discrete choice</a></li>
+            <li><a href="/keywords/self-organized-criticality/">self-organized criticality</a></li>
+            <li><a href="/keywords/bouchaud/">Bouchaud</a></li>
+            <li><a href="/keywords/crashes/">crashes</a></li>
+            <li><a href="/keywords/fat-tails/">fat tails</a></li>
+            <li><a href="/keywords/excess-volatility/">excess volatility</a></li>
+          </ul>
+          
+
+          
+  <nav class="ideas-in" aria-label="Ideas in this piece">
+    <span class="ideas-in-label">Ideas in this piece</span>
+    <a class="ideas-in-chip ideas-in-chip--markets" href="/explore/#idea=fat-tails">Fat tails</a>
+    <a class="ideas-in-chip ideas-in-chip--markets" href="/explore/#idea=criticality">Criticality</a>
+    <a class="ideas-in-chip ideas-in-chip--markets" href="/explore/#idea=crashes">Crashes</a>
+    <a class="ideas-in-chip ideas-in-chip--systems" href="/explore/#idea=fixed-points">Fixed points</a>
+  </nav>
+
+
+
+          
+          
+          <nav class="share-bar" aria-label="Share this article">
+            <span class="share-label">Share</span>
+            <a href="https://x.com/intent/tweet?url=https%3A%2F%2Ffedericocarrone%2Ecom%2Fseries%2Fedge%2Dof%2Dchaos%2Fcrashes%2Dwithout%2Da%2Dcause%2Dmarkets%2Das%2Dphase%2Dtransitions%2F&text=Crashes%20Without%20a%20Cause%3A%20Markets%20as%20Phase%20Transitions" target="_blank" rel="noopener noreferrer" title="Share on X">X</a>
+            <a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Ffedericocarrone%2Ecom%2Fseries%2Fedge%2Dof%2Dchaos%2Fcrashes%2Dwithout%2Da%2Dcause%2Dmarkets%2Das%2Dphase%2Dtransitions%2F" target="_blank" rel="noopener noreferrer" title="Share on LinkedIn">LinkedIn</a>
+            <a href="mailto:?subject=Crashes%20Without%20a%20Cause%3A%20Markets%20as%20Phase%20Transitions&body=https%3A%2F%2Ffedericocarrone%2Ecom%2Fseries%2Fedge%2Dof%2Dchaos%2Fcrashes%2Dwithout%2Da%2Dcause%2Dmarkets%2Das%2Dphase%2Dtransitions%2F" title="Share via email">Email</a>
+            <button class="share-copy" data-url="https:&#x2F;&#x2F;federicocarrone.com&#x2F;series&#x2F;edge-of-chaos&#x2F;crashes-without-a-cause-markets-as-phase-transitions&#x2F;" title="Copy link">Copy link</button>
+          </nav>
+
+          <aside class="newsletter">
+  <p class="newsletter-cta">Enjoyed this? Subscribe to get new essays by email.</p>
+  <form action="https://buttondown.com/api/emails/embed-subscribe/federicocarrone" method="post" class="newsletter-form">
+    <input type="hidden" name="tag" value="federicocarrone.com" />
+    <input type="email" name="email" placeholder="your@email.com" required aria-label="Email address" autocomplete="email" />
+    <button type="submit">Subscribe</button>
+  </form>
+</aside>
+
+        </div>
+      </div>
+    </div>
+
+    
+  <nav class="read-next" aria-label="Read next">
+    <div class="section-head"><h2>Read next</h2></div>
+    <ul class="card-grid">
+      <li>
+        <a class="card" href="https://federicocarrone.com/series/fixed-point-ladder/power-laws-extremistan-and-non-ergodicity/">
+          <img src="&#x2F;images&#x2F;photos&#x2F;tunguska-kulik-1929.webp" class="card-image"
+  srcset="https://federicocarrone.com/processed_images/tunguska-kulik-1929.cceabd8701abdb54.webp 480w, https://federicocarrone.com/processed_images/tunguska-kulik-1929.d43606b994ef0276.webp 800w, https://federicocarrone.com/processed_images/tunguska-kulik-1929.abb9d397b9adc4e8.webp 1200w"
+  sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 30vw"
+  width="2400" height="1630"
+  alt="A black-and-white photograph of a Siberian hillside where hundreds of bare tree trunks lie flattened in the same direction, with a few snapped standing poles and patches of snow" style="object-position:center" loading="lazy" decoding="async" />
+          <span class="card-title">Power Laws, Extremistan, and Non-Ergodicity</span>
+          <span class="card-dek">Scale invariance becomes power laws; power laws move importance to extremes; extremes make averages unstable through time.</span>
+        </a>
+      </li>
+      <li>
+        <a class="card" href="https://federicocarrone.com/series/edge-of-chaos/sandpiles-and-crashes-how-systems-tune-themselves-to-the-brink/">
+          <img src="&#x2F;images&#x2F;photos&#x2F;sand-dune-avalanche-slope.webp" class="card-image"
+  srcset="https://federicocarrone.com/processed_images/sand-dune-avalanche-slope.8dfd4f6e13656db5.webp 480w, https://federicocarrone.com/processed_images/sand-dune-avalanche-slope.f6a750d564a63b18.webp 800w, https://federicocarrone.com/processed_images/sand-dune-avalanche-slope.d3aaee5567b87b1f.webp 1200w"
+  sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 30vw"
+  width="2400" height="1800"
+  alt="A steep wall of sand streaked from top to bottom with long avalanche grooves of many widths, one deep chute cutting through the middle, a strip of blue sky above" style="object-position:center" loading="lazy" decoding="async" />
+          <span class="card-title">Sandpiles and Crashes: How Systems Tune Themselves to the Brink</span>
+          <span class="card-dek">The last essay left a loose end. Markets can sit near a critical edge where small shocks cascade, but critical points are usually finely tuned, so who keeps a market balanced there? The answer, found in a pile of sand, is that nobody does. Some systems walk to the brink on their own, and that is where their crashes come from.</span>
+        </a>
+      </li>
+      <li>
+        <a class="card" href="https://federicocarrone.com/series/fixed-point-ladder/markets-as-reflexive-fixed-points/">
+          <img src="&#x2F;images&#x2F;photos&#x2F;american-union-bank-run-1931.webp" class="card-image"
+  srcset="https://federicocarrone.com/processed_images/american-union-bank-run-1931.ae312424faa8f867.webp 480w, https://federicocarrone.com/processed_images/american-union-bank-run-1931.49226e7772dadf9c.webp 800w, https://federicocarrone.com/processed_images/american-union-bank-run-1931.7ed7e8e36d5dec9c.webp 1200w"
+  sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 30vw"
+  width="2400" height="1873"
+  alt="A black-and-white photograph of a dense crowd in hats and suits packed on the pavement outside a corner bank with a large sign reading American Union Bank, a delivery truck in the foreground" style="object-position:center" loading="lazy" decoding="async" />
+          <span class="card-title">Markets as Reflexive Fixed Points</span>
+          <span class="card-dek">Markets are more than noisy aggregators of information: beliefs about prices help determine prices, which makes reflexivity a fixed-point problem with fat tails, non-ergodicity, and hysteresis.</span>
+        </a>
+      </li>
+      
+    </ul>
+  </nav>
+  
+
+  </article>
+
+</main>
+
+<footer class="full-width content-grid">
+  <div class="footer">
+    <div class="footer-brand">
+      <a class="site-brand" href="/">Federico Carrone</a>
+      <p>Buenos Aires. Writing on what compounds over time.</p>
+    </div>
+    <div>
+      <h2>Contact me</h2>
+
+      <ul>
+        <li><a href="mailto:mail@fcarrone.com" title="Email">mail@fcarrone.com</a></li>
+        <li><a href="https://x.com/federicocarrone" title="Say hi on X" rel="me">X</a></li>
+        <li><a href="https://github.com/unbalancedparentheses" title="Say hi on GitHub">GitHub</a></li>
+        <li><a href="https://www.linkedin.com/in/federicocarrone/" title="Connect on LinkedIn" rel="me">LinkedIn</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>Companies</h2>
+
+      <ul>
+        <li><a href="https://ergodicgroup.com">ergodicgroup.com</a></li>
+        <li><a href="https://lambdaclass.com/">lambdaclass.com</a></li>
+      </ul>
+    </div>
+
+    <div>
+      <h2>Browse</h2>
+
+      <ul>
+        <li><a href="/keywords/">Topics</a></li>
+        <li><a href="https://federicocarrone.com/rss.xml">RSS</a></li>
+        <li><a href="https://federicocarrone.com/atom.xml">Atom</a></li>
+      </ul>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

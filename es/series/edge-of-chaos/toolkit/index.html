@@ -1,0 +1,307 @@
+<!doctype html>
+<html lang="es">
+<head><meta http-equiv="content-type" content="text/html; charset=utf-8" />
+
+  <meta
+  http-equiv="content-security-policy"
+  content="default-src 'self'; img-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self' https://cloud.umami.is; child-src 'self' https://www.youtube-nocookie.com; connect-src 'self' https://api-gateway.umami.dev; form-action 'self' https://buttondown.com"
+  >
+
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="color-scheme" content="dark light" />
+  <meta name="theme-color" content="#0a0a0b" />
+
+  <title>Al borde del caos: caja de herramientas | Federico Carrone</title>
+
+  <link rel="preload" href="/fonts/gloock-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/fonts/pagella-regular-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="https://federicocarrone.com/style/min/main.css?h=001c20b5937f25491547" />
+  
+  <link rel="stylesheet" href="https://federicocarrone.com/giallo.css" />
+
+  <link rel="icon" type="image/svg+xml" href="https://federicocarrone.com/favicon.svg" />
+  <link rel="icon" type="image/png" sizes="48x48" href="https://federicocarrone.com/favicon-48.png" />
+  <link rel="icon" type="image/x-icon" href="https://federicocarrone.com/favicon.ico" />
+  <link rel="apple-touch-icon" sizes="180x180" href="https://federicocarrone.com/apple-touch-icon.png" />
+  <link rel="alternate" type="application/rss+xml" title="RSS (español)" href="https://federicocarrone.com/es/rss.xml" />
+  <link rel="alternate" type="application/atom+xml" title="Atom (español)" href="https://federicocarrone.com/es/atom.xml" />
+  <link rel="alternate" type="text/plain" title="LLM Context" href="https://federicocarrone.com/llms.txt" />
+  <link rel="alternate" type="text/plain" title="LLM Full Context" href="https://federicocarrone.com/llms-full.txt" />
+
+  <link rel="preconnect" href="https://cloud.umami.is" crossorigin />
+  <link rel="dns-prefetch" href="https://cloud.umami.is" />
+  <link rel="preconnect" href="https://api-gateway.umami.dev" crossorigin />
+  <link rel="dns-prefetch" href="https://api-gateway.umami.dev" />
+
+  <meta name="author" content="Federico Carrone" />
+  <meta name="robots" content="index, follow" />
+  <meta name="description" content="Cada perilla, fórmula y luz de alerta de Al borde del caos en una página, de la criticidad a las señales de alerta temprana y las cascadas." />
+  <meta property="og:title" content="Al borde del caos: caja de herramientas" />
+  <meta property="og:description" content="Cada perilla, fórmula y luz de alerta de Al borde del caos en una página, de la criticidad a las señales de alerta temprana y las cascadas." />
+  <meta property="og:site_name" content="Federico Carrone" />
+  <meta property="og:locale" content="es_AR" />
+  <meta property="article:author" content="https://federicocarrone.com/es/about/" /><meta property="og:type" content="website" />
+  <meta property="og:url" content="https://federicocarrone.com/es/series/edge-of-chaos/toolkit/" />
+  <meta property="og:image" content="https://federicocarrone.com/images/twitter-card.png" />
+  <meta property="og:image:alt" content="Federico Carrone" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Al borde del caos: caja de herramientas" />
+  <meta name="twitter:description" content="Cada perilla, fórmula y luz de alerta de Al borde del caos en una página, de la criticidad a las señales de alerta temprana y las cascadas." />
+  <meta name="twitter:image" content="https://federicocarrone.com/images/twitter-card.png" />
+  <meta name="twitter:site" content="@federicocarrone" />
+  <meta name="twitter:creator" content="@federicocarrone" />
+  <link rel="alternate" hreflang="en" href="https://federicocarrone.com/series/edge-of-chaos/toolkit/" />
+  <link rel="alternate" hreflang="x-default" href="https://federicocarrone.com/series/edge-of-chaos/toolkit/" />
+  <link rel="alternate" hreflang="es" href="https://federicocarrone.com/es/series/edge-of-chaos/toolkit/" />
+  <link rel="canonical" href="https://federicocarrone.com/es/series/edge-of-chaos/toolkit/" />
+
+  <script defer src="https://cloud.umami.is/script.js" data-website-id="062ee306-b2e8-479b-80fd-1afeefa0bb29"></script>
+  <script defer src="https://federicocarrone.com/js/code-copy.js?h=92f422011ed543a4a331"></script>
+  <script defer src="https://federicocarrone.com/js/reading-progress.js?h=8ec4e2a70c0de7366ab0"></script>
+  <script defer src="https://federicocarrone.com/js/ui.js?h=b32485c832f619c91c18"></script>
+  <link rel="stylesheet" href="https://federicocarrone.com/vendor/katex/katex.min.css" />
+  <script defer src="https://federicocarrone.com/vendor/katex/katex.min.js"></script>
+  <script defer src="https://federicocarrone.com/vendor/katex/auto-render.min.js"></script>
+  <script defer src="https://federicocarrone.com/js/katex-init.js?h=44c2f3024d1731718ea5"></script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "@id": "https://federicocarrone.com/#website",
+    "url": "https://federicocarrone.com/es/",
+    "name": "Federico Carrone",
+    "alternateName": "federicocarrone.com",
+    "publisher": {
+      "@type": "Person",
+      "@id": "https://federicocarrone.com/about/#person",
+      "name": "Federico Carrone",
+      "url": "https://federicocarrone.com/about/"
+    },
+    "inLanguage": "es",
+    "potentialAction": {
+      "@type": "SearchAction",
+      "target": {
+        "@type": "EntryPoint",
+        "urlTemplate": "https://federicocarrone.com/es/search/?q={search_term_string}"
+      },
+      "query-input": "required name=search_term_string"
+    }
+  }
+  </script>
+
+  
+  
+</head>
+<body class="content-grid has-hero">
+
+<a class="skip-link" href="#main">Ir al contenido</a>
+<div id="reading-progress" class="full-width" aria-hidden="true"></div><header class="site-header full-width">
+  <a class="site-brand" href="&#x2F;es/">Federico Carrone</a>
+  <nav id="menu" aria-label="Navegación principal">
+    <button id="menu-toggle" class="menu-toggle" aria-label="Abrir menú" aria-expanded="false">&#9776;</button>
+    <ul>
+      <li><a href="&#x2F;es/about/">Sobre mí</a></li>
+      <li><a href="&#x2F;es/work/">Trabajo</a></li>
+      <li><a href="&#x2F;es/articles/">Artículos</a></li>
+      <li><a href="&#x2F;es/series/" aria-current="page">Series</a></li>
+      <li><a href="&#x2F;es/talks/">Charlas</a></li>
+      <li><a href="&#x2F;es/press/">Prensa</a></li>
+      <li><a href="&#x2F;es/library/">Biblioteca</a></li>
+      <li><a href="&#x2F;es/explore/">Explorar</a></li>
+      <li><a href="&#x2F;es/licenciatura-sistemas-complejos/">Licenciatura</a></li>
+      <li><a href="&#x2F;es/search/">Buscar</a></li>
+      <li class="lang-switch" aria-label="Idioma">
+        <a href="https://federicocarrone.com/series/edge-of-chaos/toolkit/" hreflang="en" lang="en" title="Read in English">EN</a><span class="lang-current" aria-current="true" title="Español">ES</span>
+      </li>
+    </ul>
+  </nav>
+</header>
+
+<main id="main" class="full-width content-grid" vocab="https://schema.org">
+<script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "Al borde del caos: caja de herramientas",
+    "description": "Cada perilla, fórmula y luz de alerta de la serie, en una sola página.",
+    "url": "https://federicocarrone.com/es/series/edge-of-chaos/toolkit/",
+    "inLanguage": "es",
+    "author": { "@id": "https://federicocarrone.com/about/#person" },
+    "isPartOf": { "@id": "https://federicocarrone.com/#website" }
+  }
+  </script>
+
+  <article class="article" typeof="Article">
+    <header class="page-hero full-width no-image">
+      <div class="page-hero-body">
+        <a class="eyebrow" href="https://federicocarrone.com/es/series/edge-of-chaos/">Al borde del caos</a>
+        <h1 property="name">Al borde del caos: caja de herramientas</h1>
+        <p class="page-hero-dek">Cada perilla, fórmula y luz de alerta de la serie, en una sola página.</p>
+      </div>
+    </header>
+
+    <div class="reading paper">
+      <aside class="reading-rail">
+        
+  
+  <nav class="toc" aria-label="Contenido">
+    <h2>Contenido</h2>
+    <ul>
+      <li>
+        <a href="https://federicocarrone.com/es/series/edge-of-chaos/toolkit/#the-mood-equation">La ecuación del ánimo</a>
+      </li>
+      <li>
+        <a href="https://federicocarrone.com/es/series/edge-of-chaos/toolkit/#the-sandpile">La pila de arena</a>
+      </li>
+      <li>
+        <a href="https://federicocarrone.com/es/series/edge-of-chaos/toolkit/#the-bubble-clock">El reloj de la burbuja</a>
+      </li>
+      <li>
+        <a href="https://federicocarrone.com/es/series/edge-of-chaos/toolkit/#the-echo-meter">El medidor de eco</a>
+      </li>
+      <li>
+        <a href="https://federicocarrone.com/es/series/edge-of-chaos/toolkit/#the-flow-multiplier">El multiplicador de flujos</a>
+      </li>
+      <li>
+        <a href="https://federicocarrone.com/es/series/edge-of-chaos/toolkit/#the-warning-lights">Las luces de alerta</a>
+      </li>
+      <li>
+        <a href="https://federicocarrone.com/es/series/edge-of-chaos/toolkit/#the-error-bars">Las barras de error</a>
+      </li>
+      <li>
+        <a href="https://federicocarrone.com/es/series/edge-of-chaos/toolkit/#the-design-rules">Las reglas de diseño</a>
+      </li>
+      <li>
+        <a href="https://federicocarrone.com/es/series/edge-of-chaos/toolkit/#how-the-instruments-compose">Cómo se combinan los instrumentos</a>
+      </li>
+    </ul>
+  </nav>
+  
+
+      </aside>
+      <div class="prose">
+        <p class="mt-notice">Traducción automática del original en inglés, todavía sin revisar. <a href="https://federicocarrone.com/series/edge-of-chaos/toolkit/" hreflang="en" lang="en">Leer el original</a>.</p>
+        <p>Los ensayos de <a href="https://federicocarrone.com/es/series/edge-of-chaos/">Al borde del caos</a> argumentan las ideas. Esta página solo registra los instrumentos: cada símbolo, fórmula y luz de alerta que usa la serie, en el orden en que los presentan los ensayos. Está pensada para releer, no para una primera pasada; las fórmulas dicen poco sin los dibujos y los argumentos que tienen detrás.</p>
+<h2 id="the-mood-equation">La ecuación del ánimo</h2>
+<p>De <a href="https://federicocarrone.com/es/series/edge-of-chaos/crashes-without-a-cause-markets-as-phase-transitions/">Crashes sin causa</a>.</p>
+<table><thead><tr><th>Símbolo</th><th>Significado</th></tr></thead><tbody>
+<tr><td>$m$</td><td>el ánimo de la multitud, de $-1$ (todos bajistas) a $+1$ (todos alcistas); la demanda neta</td></tr>
+<tr><td>$J$</td><td>intensidad de la imitación; comportamiento de manada (herding)</td></tr>
+<tr><td>$T$</td><td>cambios de opinión independientes; ruido contrario, con $\beta = 1/T$</td></tr>
+<tr><td>$h$</td><td>noticias de afuera</td></tr>
+</tbody></table>
+<p>El modelo en una línea, cuyas soluciones son los ánimos que se reproducen a sí mismos:</p>
+<p>$$ m = \tanh!\big(\beta (J m + h)\big) $$</p>
+<p>La única perilla es $\beta J$, la imitación medida contra el ruido:</p>
+<ul>
+<li>$\beta J &lt; 1$: un solo ánimo, que sigue a las noticias sin saltos. El mundo ordenado que suponen las finanzas estándar.</li>
+<li>$\beta J &gt; 1$: dos ánimos estables (atractores) con un filo de navaja entre ellos. La curva en función de las noticias se pliega; cambiar de rama es un salto, no un deslizamiento, y el camino que recorriste importa (histéresis).</li>
+<li>$\beta J = 1$: el punto crítico. La sensibilidad a las noticias se dispara, la multitud forma manchas de acuerdo de todos los tamaños, y los grandes vaivenes no necesitan un gran disparador.</li>
+</ul>
+<h2 id="the-sandpile">La pila de arena</h2>
+<p>De <a href="https://federicocarrone.com/es/series/edge-of-chaos/sandpiles-and-crashes-how-systems-tune-themselves-to-the-brink/">Pilas de arena y crashes</a>.</p>
+<table><thead><tr><th>Símbolo</th><th>Significado</th></tr></thead><tbody>
+<tr><td>$s$</td><td>tamaño de la avalancha: cuántos desmoronamientos desata un grano agregado</td></tr>
+<tr><td>$P(s) \sim s^{-\alpha}$</td><td>la ley de potencias (power law): una línea recta en un gráfico log-log, sin tamaño típico</td></tr>
+</tbody></table>
+<p>La receta de la criticidad autoorganizada (self-organized criticality) es un impulso lento, un umbral y una fuga. Juntos hacen del estado crítico un atractor: el sistema camina solo hasta el borde y se queda ahí. Consecuencias que vale la pena retener:</p>
+<ul>
+<li>Una avalancha gigante es una chica que siguió de largo. El gran evento no tiene una causa especial.</li>
+<li>Una calma larga es carga, no seguridad.</li>
+<li>La eficiencia elimina la holgura que mantiene a un sistema por debajo del borde.</li>
+</ul>
+<h2 id="the-bubble-clock">El reloj de la burbuja</h2>
+<p>De <a href="https://federicocarrone.com/es/series/edge-of-chaos/faster-than-exponential-can-you-see-a-crash-coming/">Más rápido que exponencial</a>.</p>
+<table><thead><tr><th>Símbolo</th><th>Significado</th></tr></thead><tbody>
+<tr><td>$t_c$</td><td>el tiempo crítico: la singularidad en tiempo finito hacia la que corre una tendencia más rápida que exponencial</td></tr>
+</tbody></table>
+<p>La prueba: el interés compuesto constante es una línea recta en escala logarítmica; una burbuja se sigue curvando hacia arriba incluso ahí. El temblor log-periódico, oscilaciones que se van apretando a medida que se acerca $t_c$, es el reloj de Sornette, y la parte más endeble de la historia. Un rey dragón (dragon king) queda por encima de la recta de la ley de potencias, lo produce una retroalimentación desbocada y es en parte previsible; un cisne negro queda sobre la recta y no avisa.</p>
+<h2 id="the-echo-meter">El medidor de eco</h2>
+<p>De <a href="https://federicocarrone.com/es/series/edge-of-chaos/reflexivity-by-the-numbers/">La reflexividad en números</a>.</p>
+<table><thead><tr><th>Símbolo</th><th>Significado</th></tr></thead><tbody>
+<tr><td>$n$</td><td>la razón de ramificación (branching ratio): cuántos eventos más desata directamente, en promedio, cada evento</td></tr>
+<tr><td>$1/(1-n)$</td><td>el tamaño total de la familia que causa una chispa de afuera</td></tr>
+<tr><td>$1 - n$</td><td>aproximadamente, la parte de la actividad que responde al mundo exterior</td></tr>
+</tbody></table>
+<p>Con $n = 0.9$ una chispa causa diez eventos; con $n = 1$ la cadena no termina nunca, la criticidad en forma de eventos. Medido en mercados reales, $n$ ronda $0.9$: alrededor de nueve de cada diez eventos son el mercado respondiéndose a sí mismo. La lectura exacta depende de decisiones de ajuste, y por eso se confía más en el nivel que en la tendencia.</p>
+<h2 id="the-flow-multiplier">El multiplicador de flujos</h2>
+<p>De <a href="https://federicocarrone.com/es/series/edge-of-chaos/what-actually-moves-prices/">Qué mueve realmente los precios</a>.</p>
+<table><thead><tr><th>Magnitud</th><th>Lectura</th></tr></thead><tbody>
+<tr><td>multiplicador de flujos</td><td>un dólar que entra al mercado agregado sube el valor total en unos cinco, con estimaciones de entre tres y ocho, más o menos</td></tr>
+<tr><td>ley de impacto de raíz cuadrada</td><td>el impacto de una orden grande crece como la raíz cuadrada de su tamaño en relación con el volumen</td></tr>
+</tbody></table>
+<p>La liquidez latente, oculta y adaptativa en vez de una pila quieta, es la razón por la que el impacto es cóncavo y frágil. El multiplicador macro y la ley de impacto micro son la misma inelasticidad vista a distintas distancias. Hawkes da la reacción en cadena; el multiplicador da la palanca de cada eslabón.</p>
+<h2 id="the-warning-lights">Las luces de alerta</h2>
+<p>De <a href="https://federicocarrone.com/es/series/edge-of-chaos/why-the-calm-is-dangerous/">Por qué la calma es peligrosa</a>.</p>
+<table><thead><tr><th>Magnitud</th><th>Lectura</th></tr></thead><tbody>
+<tr><td>varianza</td><td>el ancho del deambular; sube a medida que el valle se aplana</td></tr>
+<tr><td>autocorrelación</td><td>cuánto se parece cada momento al anterior; sube a medida que la recuperación se hace más lenta</td></tr>
+</tbody></table>
+<p>Que las dos suban juntas es la desaceleración crítica (critical slowing down), la huella de una transición que se acerca, legible desde afuera sin ningún modelo de las tripas. Mantené los dos relojes separados: en el reloj lento de Minsky, una calma larga acumula apalancamiento; en el reloj rápido de Scheffer, la calma tardía se vuelve lenta y amplia. Calificación: una luz amarilla, no un reloj.</p>
+<h2 id="the-error-bars">Las barras de error</h2>
+<p>De <a href="https://federicocarrone.com/es/series/edge-of-chaos/the-limits-of-knowing/">Los límites del conocimiento</a>.</p>
+<ul>
+<li>Preasintótica: con colas pesadas (fat tails) el promedio acumulado nunca se asienta, y lo peor visto hasta ahora subestima lo peor posible.</li>
+<li>Errores sobre errores: la incertidumbre honesta sobre una cola delgada produce una cola pesada.</li>
+<li>La paradoja del pronóstico: la distribución con la que deberías predecir tiene colas más pesadas que la que ajustás al pasado.</li>
+</ul>
+<p>Cada instrumento de arriba estima la distancia al borde, y esa distancia es justo la magnitud que las colas pesadas mejor esconden. Los instrumentos son detectores de régimen, no pronósticos.</p>
+<h2 id="the-design-rules">Las reglas de diseño</h2>
+<p>De <a href="https://federicocarrone.com/es/series/edge-of-chaos/when-risk-models-create-risk/">Cuando los modelos de riesgo crean riesgo</a>.</p>
+<p>El bucle: una caída del precio sube el riesgo medido, el riesgo medido en alza activa los límites, los límites activados fuerzan ventas, las ventas adelgazan la liquidez, y la liquidez delgada alimenta la próxima caída. Un modelo de riesgo compartido es un mecanismo de sincronización. Las reglas que se desprenden:</p>
+<ol>
+<li>Preservar la diversidad de modelos, restricciones y horizontes.</li>
+<li>Subir los colchones en el auge, cuando el riesgo medido parece más bajo.</li>
+<li>Construir holgura: redundancia, liquidez, interruptores de circuito (circuit breakers), acoplamiento flojo.</li>
+<li>Tratar las salidas de los modelos como señales, no como órdenes.</li>
+</ol>
+<h2 id="how-the-instruments-compose">Cómo se combinan los instrumentos</h2>
+<p>Leída en conjunto, la caja de herramientas entra en una sola oración. La razón de ramificación de Bouchaud y las luces de alerta de Scheffer te dicen en qué régimen estás; el reloj de Sornette te dice cuándo la retroalimentación de una burbuja se volvió unilateral; el multiplicador de Gabaix y Koijen te dice qué tan fuerte va a pegar el próximo flujo; Taleb pone las barras de error sobre los cuatro; y Daníelsson convierte todo en diseño, porque el sistema está mirando los mismos números que vos. Medí lo que puedas, y prepará todo para las cascadas que no vas a ver venir a tiempo.</p>
+
+      </div>
+    </div>
+  </article>
+
+</main>
+
+<footer class="full-width content-grid">
+  <div class="footer">
+    <div class="footer-brand">
+      <a class="site-brand" href="&#x2F;es/">Federico Carrone</a>
+      <p>Buenos Aires. Escribo sobre lo que se compone con el tiempo.</p>
+      <p class="footer-llm">Escrito con un LLM, sobre todo Claude. Las ideas y los errores son míos. <a href="/es/about/#how-i-write">Cómo funciona</a>.</p>
+    </div>
+    <div>
+      <h2>Contacto</h2>
+
+      <ul>
+        <li><a href="mailto:mail@fcarrone.com" title="Email">mail@fcarrone.com</a></li>
+        <li><a href="https://x.com/federicocarrone" title="Saludame en X" rel="me">X</a></li>
+        <li><a href="https://github.com/unbalancedparentheses" title="Saludame en GitHub">GitHub</a></li>
+        <li><a href="https://www.linkedin.com/in/federicocarrone/" title="Conectemos en LinkedIn" rel="me">LinkedIn</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>Empresas</h2>
+
+      <ul>
+        <li><a href="https://ergodicgroup.com">ergodicgroup.com</a></li>
+        <li><a href="https://lambdaclass.com/">lambdaclass.com</a></li>
+      </ul>
+    </div>
+
+    <div>
+      <h2>Explorar</h2>
+
+      <ul>
+        <li><a href="&#x2F;es/keywords/">Temas</a></li>
+        <li><a href="https://federicocarrone.com/es/rss.xml">RSS</a></li>
+        <li><a href="https://federicocarrone.com/es/atom.xml">Atom</a></li>
+      </ul>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

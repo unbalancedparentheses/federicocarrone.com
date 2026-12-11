@@ -1,0 +1,555 @@
+<!doctype html>
+<html lang="es">
+<head><meta http-equiv="content-type" content="text/html; charset=utf-8" />
+
+  <meta
+  http-equiv="content-security-policy"
+  content="default-src 'self'; img-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self' https://cloud.umami.is; child-src 'self' https://www.youtube-nocookie.com; connect-src 'self' https://api-gateway.umami.dev; form-action 'self' https://buttondown.com"
+  >
+
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="color-scheme" content="dark light" />
+  <meta name="theme-color" content="#0a0a0b" />
+
+  <title>Cuando los modelos de riesgo crean riesgo | Federico Carrone</title>
+
+  <link rel="preload" href="/fonts/gloock-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/fonts/pagella-regular-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="https://federicocarrone.com/style/min/main.css?h=001c20b5937f25491547" />
+  
+  <link rel="stylesheet" href="https://federicocarrone.com/giallo.css" />
+
+  <link rel="icon" type="image/svg+xml" href="https://federicocarrone.com/favicon.svg" />
+  <link rel="icon" type="image/png" sizes="48x48" href="https://federicocarrone.com/favicon-48.png" />
+  <link rel="icon" type="image/x-icon" href="https://federicocarrone.com/favicon.ico" />
+  <link rel="apple-touch-icon" sizes="180x180" href="https://federicocarrone.com/apple-touch-icon.png" />
+  <link rel="alternate" type="application/rss+xml" title="RSS (español)" href="https://federicocarrone.com/es/rss.xml" />
+  <link rel="alternate" type="application/atom+xml" title="Atom (español)" href="https://federicocarrone.com/es/atom.xml" />
+  <link rel="alternate" type="text/plain" title="LLM Context" href="https://federicocarrone.com/llms.txt" />
+  <link rel="alternate" type="text/plain" title="LLM Full Context" href="https://federicocarrone.com/llms-full.txt" />
+  <link rel="alternate" type="text/markdown" title="Markdown" href="https://federicocarrone.com/es/series/edge-of-chaos/when-risk-models-create-risk/index.md" />
+
+  <link rel="preconnect" href="https://cloud.umami.is" crossorigin />
+  <link rel="dns-prefetch" href="https://cloud.umami.is" />
+  <link rel="preconnect" href="https://api-gateway.umami.dev" crossorigin />
+  <link rel="dns-prefetch" href="https://api-gateway.umami.dev" />
+
+  <meta name="author" content="Federico Carrone" />
+  <meta name="robots" content="index, follow" />
+  <meta name="description" content="El riesgo endógeno de Jón Daníelsson: cuando todos usan el mismo modelo de riesgo, el modelo sincroniza a todos y crea el crash que debía medir." />
+  <meta property="og:title" content="Cuando los modelos de riesgo crean riesgo, de la serie Al borde del caos" />
+  <meta property="og:description" content="El riesgo endógeno de Jón Daníelsson: cuando todos usan el mismo modelo de riesgo, el modelo sincroniza a todos y crea el crash que debía medir." />
+  <meta property="og:site_name" content="Federico Carrone" />
+  <meta property="og:locale" content="es_AR" />
+  <meta property="article:published_time" content="2025-06-06T00:00:00Z" />
+  <meta property="article:author" content="https://federicocarrone.com/es/about/" />
+  <meta property="article:tag" content="Daníelsson" />
+  <meta property="article:tag" content="endogenous risk" />
+  <meta property="article:tag" content="VaR" />
+  <meta property="article:tag" content="systemic risk" />
+  <meta property="article:tag" content="risk models" />
+  <meta property="article:tag" content="monoculture" />
+  <meta property="article:tag" content="macroprudential regulation" />
+  <meta property="article:tag" content="Taleb" />
+  <meta property="article:tag" content="Minsky" />
+  <meta property="article:tag" content="financial stability" /><meta property="og:type" content="article" />
+  <meta property="og:url" content="https://federicocarrone.com/es/series/edge-of-chaos/when-risk-models-create-risk/" />
+  <meta property="og:image" content="https://federicocarrone.com/processed_images/amsterdam-exchange-1987.4037d7e51571fd20.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Vista en blanco y negro desde un balcón sobre un salón de bolsa abovedado: una estatua de bronce de Mercurio en primer plano, un gran tablero de cotizaciones en la pared del fondo y operadores dispersos sobre el piso de baldosas de abajo" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Cuando los modelos de riesgo crean riesgo" />
+  <meta name="twitter:description" content="El riesgo endógeno de Jón Daníelsson: cuando todos usan el mismo modelo de riesgo, el modelo sincroniza a todos y crea el crash que debía medir." />
+  <meta name="twitter:image" content="https://federicocarrone.com/processed_images/amsterdam-exchange-1987.4037d7e51571fd20.jpg" />
+  <meta name="twitter:site" content="@federicocarrone" />
+  <meta name="twitter:creator" content="@federicocarrone" />
+  <link rel="alternate" hreflang="en" href="https://federicocarrone.com/series/edge-of-chaos/when-risk-models-create-risk/" />
+  <link rel="alternate" hreflang="x-default" href="https://federicocarrone.com/series/edge-of-chaos/when-risk-models-create-risk/" />
+  <link rel="alternate" hreflang="es" href="https://federicocarrone.com/es/series/edge-of-chaos/when-risk-models-create-risk/" />
+  <link rel="canonical" href="https://federicocarrone.com/es/series/edge-of-chaos/when-risk-models-create-risk/" />
+
+  <script defer src="https://cloud.umami.is/script.js" data-website-id="062ee306-b2e8-479b-80fd-1afeefa0bb29"></script>
+  <script defer src="https://federicocarrone.com/js/code-copy.js?h=92f422011ed543a4a331"></script>
+  <script defer src="https://federicocarrone.com/js/reading-progress.js?h=8ec4e2a70c0de7366ab0"></script>
+  <script defer src="https://federicocarrone.com/js/ui.js?h=b32485c832f619c91c18"></script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "@id": "https://federicocarrone.com/#website",
+    "url": "https://federicocarrone.com/es/",
+    "name": "Federico Carrone",
+    "alternateName": "federicocarrone.com",
+    "publisher": {
+      "@type": "Person",
+      "@id": "https://federicocarrone.com/about/#person",
+      "name": "Federico Carrone",
+      "url": "https://federicocarrone.com/about/"
+    },
+    "inLanguage": "es",
+    "potentialAction": {
+      "@type": "SearchAction",
+      "target": {
+        "@type": "EntryPoint",
+        "urlTemplate": "https://federicocarrone.com/es/search/?q={search_term_string}"
+      },
+      "query-input": "required name=search_term_string"
+    }
+  }
+  </script>
+
+  
+  
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": "Cuando los modelos de riesgo crean riesgo",
+    "author": [{
+      "@type": "Person",
+      "@id": "https://federicocarrone.com/about/#person",
+      "name": "Federico Carrone",
+      "url": "https://federicocarrone.com/about/",
+      "sameAs": [
+        "https://x.com/federicocarrone",
+        "https://github.com/unbalancedparentheses",
+        "https://www.linkedin.com/in/federicocarrone/",
+        "https://ergodicgroup.com/team/"
+      ]
+    }],
+    "publisher": {
+      "@type": "Person",
+      "@id": "https://federicocarrone.com/about/#person",
+      "name": "Federico Carrone",
+      "url": "https://federicocarrone.com"
+    },
+    "url": "https://federicocarrone.com/es/series/edge-of-chaos/when-risk-models-create-risk/",
+    "isPartOf": [
+      {
+        "@id": "https://federicocarrone.com/#website"
+      },
+      {
+        "@type": "CreativeWorkSeries",
+        "name": "Al borde del caos",
+        "url": "https://federicocarrone.com/es/series/edge-of-chaos/"
+      }
+    ],
+    "inLanguage": "es",
+    "datePublished": "2025-06-06",
+    "image": "https://federicocarrone.com/processed_images/amsterdam-exchange-1987.4037d7e51571fd20.jpg",
+    "description": "El ensayo anterior dijo que la cola es demasiado difícil de medir. Jón Daníelsson va un paso más allá: en finanzas, la medición misma cambia lo que se mide. Cuando todos usan el mismo modelo de riesgo, el modelo se vuelve un mecanismo de sincronización. La respuesta es un sistema diseñado para sobrevivir sin que todos confíen en el mismo número.",
+    "keywords": "Daníelsson, endogenous risk, VaR, systemic risk, risk models, monoculture, macroprudential regulation, Taleb, Minsky, financial stability",
+    "wordCount": 2635,
+    "timeRequired": "PT14M",
+    "mainEntityOfPage": {
+      "@type": "WebPage",
+      "@id": "https://federicocarrone.com/es/series/edge-of-chaos/when-risk-models-create-risk/"
+    }
+  }
+  </script>
+  
+</head>
+<body class="content-grid has-hero">
+
+<a class="skip-link" href="#main">Ir al contenido</a>
+<div id="reading-progress" class="full-width" aria-hidden="true"></div><header class="site-header full-width">
+  <a class="site-brand" href="&#x2F;es/">Federico Carrone</a>
+  <nav id="menu" aria-label="Navegación principal">
+    <button id="menu-toggle" class="menu-toggle" aria-label="Abrir menú" aria-expanded="false">&#9776;</button>
+    <ul>
+      <li><a href="&#x2F;es/about/">Sobre mí</a></li>
+      <li><a href="&#x2F;es/work/">Trabajo</a></li>
+      <li><a href="&#x2F;es/articles/">Artículos</a></li>
+      <li><a href="&#x2F;es/series/" aria-current="page">Series</a></li>
+      <li><a href="&#x2F;es/talks/">Charlas</a></li>
+      <li><a href="&#x2F;es/press/">Prensa</a></li>
+      <li><a href="&#x2F;es/library/">Biblioteca</a></li>
+      <li><a href="&#x2F;es/explore/">Explorar</a></li>
+      <li><a href="&#x2F;es/licenciatura-sistemas-complejos/">Licenciatura</a></li>
+      <li><a href="&#x2F;es/search/">Buscar</a></li>
+      <li class="lang-switch" aria-label="Idioma">
+        <a href="https://federicocarrone.com/series/edge-of-chaos/when-risk-models-create-risk/" hreflang="en" lang="en" title="Read in English">EN</a><span class="lang-current" aria-current="true" title="Español">ES</span>
+      </li>
+    </ul>
+  </nav>
+</header>
+
+<main id="main" class="full-width content-grid" vocab="https://schema.org">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Inicio",
+        "item": "https://federicocarrone.com/es/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Series",
+        "item": "https://federicocarrone.com/es/series/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "Al borde del caos",
+        "item": "https://federicocarrone.com/es/series/edge-of-chaos/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 4,
+        "name": "Cuando los modelos de riesgo crean riesgo"
+      }
+    ]
+  }
+  </script>
+
+  <article class="series-episode" typeof="Article">
+    <span property="isPartOf" typeof="CreativeWorkSeries" hidden><span property="name">Al borde del caos</span><link property="url" href="https://federicocarrone.com/es/series/edge-of-chaos/" /></span>
+    <header class="page-hero full-width">
+    <img src="&#x2F;images&#x2F;photos&#x2F;amsterdam-exchange-1987.webp"
+  srcset="https://federicocarrone.com/processed_images/amsterdam-exchange-1987.8397cea46067c6d5.webp 640w, https://federicocarrone.com/processed_images/amsterdam-exchange-1987.f0bd43969da23bee.webp 1024w, https://federicocarrone.com/processed_images/amsterdam-exchange-1987.a92c5411fa835022.webp 1600w, https://federicocarrone.com/processed_images/amsterdam-exchange-1987.8f1257b43da81fe2.webp 2400w"
+  sizes="100vw"
+  width="2400" height="1601"
+  alt="Vista en blanco y negro desde un balcón sobre un salón de bolsa abovedado: una estatua de bronce de Mercurio en primer plano, un gran tablero de cotizaciones en la pared del fondo y operadores dispersos sobre el piso de baldosas de abajo" fetchpriority="high" />
+    <div class="page-hero-body">
+      <a class="eyebrow" href="/es/series/edge-of-chaos/">Series · Al borde del caos — Retroalimentación, crisis de mercado y límites de la predicción</a>
+      <h1 property="name">Cuando los modelos de riesgo crean riesgo</h1>
+      <p class="page-hero-dek">El ensayo anterior dijo que la cola es demasiado difícil de medir. Jón Daníelsson va un paso más allá: en finanzas, la medición misma cambia lo que se mide. Cuando todos usan el mismo modelo de riesgo, el modelo se vuelve un mecanismo de sincronización. La respuesta es un sistema diseñado para sobrevivir sin que todos confíen en el mismo número.</p>
+      <div class="page-hero-meta">
+        <time datetime="2025-06-06" property="datePublished">6 de junio de 2025</time>
+        <span property="timeRequired" content="PT14M">14 min de lectura</span>
+        <span property="keywords" content="Daníelsson, endogenous risk, VaR, systemic risk, risk models, monoculture, macroprudential regulation, Taleb, Minsky, financial stability"><a href="/es/keywords/danielsson/">Daníelsson</a> · <a href="/es/keywords/endogenous-risk/">Riesgo endógeno</a> · <a href="/es/keywords/var/">VaR</a> · <a href="/es/keywords/systemic-risk/">Riesgo sistémico</a> · <a href="/es/keywords/risk-models/">Modelos de riesgo</a> · <a href="/es/keywords/monoculture/">Monocultivo</a> · <a href="/es/keywords/macroprudential-regulation/">Regulación macroprudencial</a> · <a href="/es/keywords/taleb/">Taleb</a> · <a href="/es/keywords/minsky/">Minsky</a> · <a href="/es/keywords/financial-stability/">Estabilidad financiera</a></span>
+      </div>
+    </div>
+  </header>
+  <p class="hero-caption full-width">
+    <span class="eyebrow">Sobre la imagen</span>
+    <span class="hero-caption-note">Dos días antes, el seguro de cartera (portfolio insurance), un modelo de riesgo que muchos fondos grandes usaban a la vez, les dijo a todos que vendieran en el mismo mercado en caída, y el crash se extendió desde Nueva York a todas las bolsas. Cuando todos confían en el mismo número, el modelo mismo sincroniza las ventas.</span>
+    <span>El recinto de operaciones de la Bolsa de Ámsterdam después del crash, 21 de octubre de 1987. Foto: Bart Molendijk / Anefo, Nationaal Archief, CC0, vía Wikimedia Commons.</span>
+  </p>
+
+
+    <div class="reading paper">
+      <aside class="reading-rail">
+        
+  
+  <nav class="toc" aria-label="Contenido">
+    <h2>Contenido</h2>
+    <ul>
+      <li>
+        <a href="https://federicocarrone.com/es/series/edge-of-chaos/when-risk-models-create-risk/#i-risk-is-not-weather">I. El riesgo no es el clima</a>
+      </li>
+      <li>
+        <a href="https://federicocarrone.com/es/series/edge-of-chaos/when-risk-models-create-risk/#ii-the-model-works-until-it-matters">II. El modelo funciona hasta que importa</a>
+      </li>
+      <li>
+        <a href="https://federicocarrone.com/es/series/edge-of-chaos/when-risk-models-create-risk/#iii-the-hidden-danger-is-uniformity">III. El peligro oculto es la uniformidad</a>
+      </li>
+      <li>
+        <a href="https://federicocarrone.com/es/series/edge-of-chaos/when-risk-models-create-risk/#iv-microprudential-is-not-macroprudential">IV. Lo microprudencial no es lo macroprudencial</a>
+      </li>
+      <li>
+        <a href="https://federicocarrone.com/es/series/edge-of-chaos/when-risk-models-create-risk/#v-what-a-better-system-looks-like">V. Cómo se ve un sistema mejor</a>
+      </li>
+      <li>
+        <a href="https://federicocarrone.com/es/series/edge-of-chaos/when-risk-models-create-risk/#vi-the-ai-version-of-the-same-problem">VI. La versión IA del mismo problema</a>
+      </li>
+      <li>
+        <a href="https://federicocarrone.com/es/series/edge-of-chaos/when-risk-models-create-risk/#vii-the-final-lesson">VII. La lección final</a>
+      </li>
+      <li>
+        <a href="https://federicocarrone.com/es/series/edge-of-chaos/when-risk-models-create-risk/#further-reading">Lecturas recomendadas</a>
+      </li>
+    </ul>
+  </nav>
+  
+
+      </aside>
+
+      <div class="prose">
+        <p class="mt-notice">Traducción automática del original en inglés, todavía sin revisar. <a href="https://federicocarrone.com/series/edge-of-chaos/when-risk-models-create-risk/" hreflang="en" lang="en">Leer el original</a>.</p>
+        
+
+        <p>El ensayo anterior terminó con la objeción de Taleb. La cola es donde está el riesgo, y la cola es justo la parte de la distribución que los datos se niegan a fijar. Si no podés conocer la probabilidad de la ruina, dejá de hacer como que podés. Cambiá tu exposición.</p>
+<p>Jón Daníelsson suma una versión institucional, más fría, del mismo argumento. Dice algo más fuerte que “los modelos de riesgo son imprecisos”: en finanzas, el acto de medir el riesgo cambia el riesgo. Un modelo funciona menos como un termómetro que se levanta frente al clima y más como una regla que se les entrega a personas que después operan, cubren, desapalancan, reportan y regulan de acuerdo con ella. El número entra en el sistema que intenta describir.</p>
+<p>Ese es el giro final de esta serie. Si todos se copian entre sí, los shocks chicos se propagan en cascada. Si todos usan el mismo modelo de riesgo, el modelo mismo se vuelve una de las cosas que copian.</p>
+<span id="continue-reading"></span><h2 id="i-risk-is-not-weather"><a class="zola-anchor" href="#i-risk-is-not-weather" aria-label="Anchor link for: i-risk-is-not-weather">#</a>I. El riesgo no es el clima</h2>
+<p>La distinción central de Daníelsson es simple. Algunos riesgos son mayormente exógenos. Una tormenta viene la midas o no. Tu pronóstico puede estar mal, pero el pronóstico no suele crear la tormenta.</p>
+<p>El riesgo financiero es distinto. Es endógeno. Lo genera la interacción de personas que miran los mismos precios, usan modelos parecidos, enfrentan restricciones parecidas y reaccionan unas a otras. Un movimiento chico del precio cambia la volatilidad medida. El cambio en la volatilidad medida cambia los límites de riesgo. Los límites de riesgo cambiados fuerzan ventas. Las ventas forzadas mueven los precios. El movimiento de precios confirma la advertencia del modelo y fuerza la venta siguiente.</p>
+<p>El ensayo sobre mercados inelásticos, antes en esta serie, mostró flujos que movían precios contra una curva de demanda empinada. Este bucle tiene otro disparador: el riesgo medido que cada mesa está mirando y sobre el que actúa al mismo tiempo.</p>
+<p><img width="3131" height="2977" src="/images/charts/risk-1-feedback-loop.png" alt="Un diagrama circular de retroalimentación. Una caída del precio sube el riesgo medido, el riesgo medido en alza hace que se activen los límites de riesgo, los límites activados fuerzan ventas, las ventas adelgazan la liquidez, y la liquidez delgada realimenta otra caída del precio." /></p>
+<p><em>El modelo de riesgo está adentro del mercado. Su salida cambia el comportamiento, y ese comportamiento cambia el mercado que el modelo intenta medir.</em></p>
+<p>Hacé correr el bucle directamente. Subí el apalancamiento o el monocultivo de reglas compartidas y el mismo primer shock se convierte en una cascada de ventas forzadas más grande; bajá la liquidez y cada venta le pega más fuerte al precio. Subir el monocultivo al máximo también es la lección del seguro de cartera de 1987: muchos balances siguiendo la misma regla de vender cuando el precio cae.</p>
+<figure class="risk-feedback-fig">
+  <div class="risk-feedback-sim">
+    <noscript>Esta simulación interactiva necesita JavaScript.</noscript>
+  </div>
+  <figcaption>Un shock chico en el precio sube el riesgo medido. Si muchos balances siguen la misma regla, las ventas forzadas empujan el precio para abajo, y eso vuelve a subir el riesgo medido.</figcaption>
+</figure>
+<script defer src="https://federicocarrone.com/js/risk-feedback.js?h=c6d11f8f25c8d8070d76"></script>
+<style>
+.risk-feedback-fig { margin: 2rem 0 3rem; text-align: center; }
+.risk-feedback-fig :not(figcaption) { max-height: none; }
+.risk-feedback-sim { display: flex; flex-direction: column; gap: .75rem; max-width: 560px; width: 100%; margin: 0 auto; }
+.risk-feedback-canvas { width: 100%; height: auto; border-radius: 6px; border: 1px solid rgba(128,128,128,.35); background: #fff; }
+.risk-feedback-readout { font-size: .85rem; line-height: 1.35; opacity: .86; font-variant-numeric: tabular-nums; }
+.risk-feedback-controls { display: flex; flex-direction: column; gap: .65rem; font-size: .85rem; }
+.risk-feedback-row { display: flex; flex-direction: column; gap: .15rem; text-align: left; }
+.risk-feedback-row input[type=range] { width: 100%; }
+.risk-feedback-label { opacity: .85; font-variant-numeric: tabular-nums; }
+.risk-feedback-fig figcaption { font-size: .85rem; opacity: .8; margin-top: 1rem; max-width: 620px; margin-left: auto; margin-right: auto; }
+</style>
+
+<p class="explore-backlink"><a href="/es/explore/feedback-and-cascades/#risk-feedback">Abrí esta simulación en Explorar &rarr;</a></p>
+<p>Esto es el Millennium Bridge en versión mercado. Cuando el puente de Londres se inauguró en 2000, los peatones sintieron un balanceo lateral mínimo y ajustaron sus pasos sin darse cuenta. Esos pasos sincronizados amplificaron el balanceo, que sincronizó todavía más a los peatones, que lo amplificaron otra vez. Nadie planeó el movimiento. Ningún shock externo tuvo que seguir empujando. La multitud y el puente hicieron la inestabilidad juntos.</p>
+<p>Los mercados hacen lo mismo con los balances.</p>
+<h2 id="ii-the-model-works-until-it-matters"><a class="zola-anchor" href="#ii-the-model-works-until-it-matters" aria-label="Anchor link for: ii-the-model-works-until-it-matters">#</a>II. El modelo funciona hasta que importa</h2>
+<p>Por eso el paper de Daníelsson de 2002, “The Emperor has no Clothes”, corta más hondo que una queja común sobre el Valor en Riesgo (VaR).</p>
+<p>La crítica habitual es que el VaR no ve las colas. Es cierto, pero conocido. El punto más filoso de Daníelsson es que los datos usados para estimar el riesgo vienen sobre todo de tiempos normales, cuando el sistema todavía no se está realimentando a sí mismo. En esos tiempos, el riesgo parece medible. La volatilidad es baja. Las correlaciones se portan bien. Las pérdidas históricas parecen acotadas. El modelo pasa sus pruebas.</p>
+<p>Después empieza la crisis, y el objeto que se mide cambia de naturaleza. El riesgo deja de parecer una propiedad de un activo y empieza a parecer una propiedad de una multitud. Gente que estaba diversificada descubre que todos tienen la misma posición. Gente que creía tener límites de riesgo descubre que los límites de riesgo de todos los demás se disparan al mismo tiempo. El modelo que parecía conservador en la calma se vuelve una palanca en el pánico.</p>
+<p>Así que la falla es performativa además de estadística. Un modelo de riesgo compartido puede hacer más frágil al mercado al hacer que todos respondan a la misma señal de la misma manera.</p>
+<h2 id="iii-the-hidden-danger-is-uniformity"><a class="zola-anchor" href="#iii-the-hidden-danger-is-uniformity" aria-label="Anchor link for: iii-the-hidden-danger-is-uniformity">#</a>III. El peligro oculto es la uniformidad</h2>
+<p>Este es el aporte más útil de Daníelsson a la historia. El apalancamiento importa, pero el monocultivo es el peligro más profundo.</p>
+<p>A los reguladores les gustan las reglas comunes porque las reglas comunes parecen justas. Mismos activos, mismas ponderaciones de riesgo, mismas fórmulas de capital, mismas pruebas de estrés (stress tests). Nadie recibe un trato especial. Todos son comparables. El sistema se vuelve legible.</p>
+<p>Pero un sistema legible puede ser un sistema sincronizado. Si cada banco mide el riesgo de la misma manera, cada banco ve caer el riesgo en el auge. Si cada banco ve caer el riesgo, a cada banco se le permite expandirse. Si cada banco se expande, los precios suben, las pérdidas parecen todavía menos probables y el modelo aprueba todavía más crecimiento del balance. Después el signo se da vuelta. El riesgo medido sube, el capital escasea y todos intentan achicarse a la vez.</p>
+<p><em>Antes de mirar: el mismo shock le pega a cien instituciones que usan un único modelo compartido, y después a cien que usan modelos distintos. Dibujá las ventas de todo el sistema en cada mundo.</em></p>
+<p><img width="3104" height="1634" src="/images/charts/risk-2-monoculture.png" alt="Un gráfico de la presión vendedora de todo el sistema a lo largo del tiempo. Un pico rojo muestra el monocultivo, donde las instituciones venden en el mismo momento. Una curva verde, más baja y más ancha, muestra cómo modelos y restricciones diversos reparten la respuesta en el tiempo." /></p>
+<p><em>Un modelo común convierte muchos balances en un solo reflejo. Las reglas heterogéneas reparten el mismo shock en el tiempo y reducen el pico de presión.</em></p>
+<p>Eso es un único error común gigante, copiado entre instituciones.</p>
+<p>Agosto de 2007 es el ejemplo limpio. En la segunda semana del mes, los fondos cuantitativos de acciones que usaban modelos parecidos de arbitraje estadístico se chocaron todos contra la pared a la vez. Cuando un fondo grande se desapalancó, hizo bajar justo las acciones que tenían los otros, cuyos modelos marcaron entonces el mismo riesgo y los obligaron a vender también, un dominó que ninguno podía ver desde adentro. El fondo Global Equity Opportunities de Goldman perdió casi un tercio de su valor, y su director financiero explicó la semana como “movimientos de 25 desvíos estándar, varios días seguidos”, eventos que según los modelos no deberían pasar en toda la vida del universo. No eran sorteos excepcionales. Eran la firma de muchas instituciones usando un mismo tipo de modelo y vendiéndose unas a otras. Amir Khandani y Andrew Lo reconstruyeron después el mecanismo y lo llamaron el desarme (the unwind).</p>
+<p>La lección es incómoda porque va en contra del instinto administrativo. Un sistema financiero hecho de instituciones heterogéneas, con modelos distintos, restricciones distintas, horizontes temporales distintos, maneras distintas de equivocarse, parece desprolijo. Es más difícil de supervisar. Es más difícil de comparar. Pero el desorden está haciendo un trabajo. La diversidad rompe la sincronización. Un mercado donde todos discrepan es molesto. Un mercado donde todos están de acuerdo es peligroso.</p>
+<h2 id="iv-microprudential-is-not-macroprudential"><a class="zola-anchor" href="#iv-microprudential-is-not-macroprudential" aria-label="Anchor link for: iv-microprudential-is-not-macroprudential">#</a>IV. Lo microprudencial no es lo macroprudencial</h2>
+<p>La distinción importa.</p>
+<p>La regulación microprudencial pregunta si cada institución es segura por sí sola. ¿Este banco tiene suficiente capital? ¿Esta cartera está dentro de su límite de VaR? ¿Esta mesa pasó su prueba de estrés?</p>
+<p>La regulación macroprudencial pregunta qué pasa cuando todas esas acciones, sensatas una por una, se toman juntas. Si cada banco vende el activo riesgoso para reducir el riesgo, ¿quién lo compra? Si cada modelo sube los márgenes a la vez, ¿quién pone la liquidez? Si cada institución intenta volverse más segura achicando su balance, ¿el sistema se vuelve más seguro o hunde el precio de lo que todos están vendiendo?</p>
+<p>Esto es Minsky en lenguaje regulatorio. La estabilidad baja el riesgo medido. El riesgo medido bajo invita al apalancamiento. El apalancamiento hace más peligrosa la próxima perturbación. Cuando llega la perturbación, los mismos controles de riesgo que parecían prudentes institución por institución pueden forzar un desapalancamiento colectivo.</p>
+<p>La solución mantiene la medición y la baja de rango. Dejá de confundir la seguridad medida de un banco con la seguridad del sistema. Una regla que hace más segura a una institución puede hacer más frágil al sistema si todos la siguen a la vez.</p>
+<h2 id="v-what-a-better-system-looks-like"><a class="zola-anchor" href="#v-what-a-better-system-looks-like" aria-label="Anchor link for: v-what-a-better-system-looks-like">#</a>V. Cómo se ve un sistema mejor</h2>
+<p>La respuesta de Daníelsson es estructural, no predictiva.</p>
+<p>Primero, preservar la diversidad. No obligar a todas las instituciones a usar el mismo modelo, el mismo horizonte de riesgo, la misma regla de operación, la misma respuesta de capital. Un mercado necesita distintos tipos de balances como un ecosistema necesita distintas especies. La uniformidad es eficiente justo hasta el momento en que se vuelve una cascada.</p>
+<p>Segundo, ir contra la prociclicidad. Si el riesgo medido es más bajo en el auge, ese es justo el momento en que los colchones deberían subir, no bajar. El capital y la liquidez se deberían acumular cuando parecen menos necesarios, porque ahí es cuando el sistema se está cargando en silencio.</p>
+<p>Tercero, construir holgura. La redundancia, la liquidez, los interruptores de circuito (circuit breakers), los bucles de retroalimentación más lentos y los límites al acoplamiento estrecho parecen un desperdicio en los períodos de calma. Por eso importan. La holgura existe para que los tiempos normales no se conviertan en la rampa de lanzamiento de una crisis.</p>
+<p>Cuarto, tratar las salidas de los modelos como señales, no como órdenes. Un número de riesgo debería abrir una conversación, no cerrarla. En el momento en que el número se vuelve una instrucción mecánica, puede volverse un mecanismo de sincronización.</p>
+<h2 id="vi-the-ai-version-of-the-same-problem"><a class="zola-anchor" href="#vi-the-ai-version-of-the-same-problem" aria-label="Anchor link for: vi-the-ai-version-of-the-same-problem">#</a>VI. La versión IA del mismo problema</h2>
+<p>Se está formando una versión nueva de este problema.</p>
+<p>Si cada banco construye su propio modelo chico, se van a equivocar de maneras distintas. Si todos los bancos y los reguladores se apoyan en el mismo puñado de modelos fundacionales (foundation models), los errores pueden quedar correlacionados. El modelo recomienda coberturas parecidas, marca riesgos parecidos, resume noticias parecidas, escribe escenarios de estrés parecidos y empuja decisiones parecidas en instituciones que creen estar actuando de forma independiente.</p>
+<p>Eso es riesgo endógeno con un sistema nervioso más rápido.</p>
+<p>El peligro es la persuasión, la centralización y el uso compartido. Una máquina común puede volverse un reflejo común. Y en un mercado, un reflejo común es la manera en que un movimiento chico se vuelve una estampida.</p>
+<h2 id="vii-the-final-lesson"><a class="zola-anchor" href="#vii-the-final-lesson" aria-label="Anchor link for: vii-the-final-lesson">#</a>VII. La lección final</h2>
+<p>La serie empezó con un crash del mercado que no tenía una causa lo bastante grande para explicarlo. Pasó por imanes, pilas de arena, burbujas, procesos de Hawkes, señales de alerta y la ignorancia de colas pesadas. Daníelsson da la moraleja institucional de todo.</p>
+<p>No construyas un sistema cuya seguridad dependa de que todos confíen en el mismo número frágil.</p>
+<p>El consejo de Taleb es personal: no te pares donde cae la cola. El consejo de Daníelsson es institucional: no hagas que todos se paren en el mismo lugar. El primero protege al individuo de la ruina. El segundo protege al sistema de la ruina sincronizada.</p>
+<p>Medí igual. Ajustá la cola, mirá la razón de ramificación, seguí la burbuja, buscá la recuperación que se hace más lenta, usá cada instrumento que describió esta serie. Solo mantené los instrumentos en su lugar. Existen para ayudarte a construir holgura, diversidad y convexidad antes de que empiece la cascada, no para certificar que la cascada no puede pasar.</p>
+<p>El borde es real. El número es inestable. El sistema está mirando el número. Por eso el diseño importa más que la estimación.</p>
+<aside class="toolkit">
+  <p class="toolkit-label">Caja de herramientas</p>
+  <p>Lo que este ensayo agregó al tablero de instrumentos de la serie.</p>
+<ul>
+<li><strong>Riesgo exógeno contra riesgo endógeno</strong>: la tormenta existe la midas o no; la estampida la hacen las personas que la miden. El riesgo financiero es sobre todo del segundo tipo.</li>
+<li><strong>El bucle</strong>: una caída del precio sube el riesgo medido, el riesgo medido en alza activa los límites, los límites activados fuerzan ventas, las ventas adelgazan la liquidez, y la liquidez delgada alimenta la próxima caída. El modelo está adentro del mercado que mide.</li>
+<li><strong>Monocultivo</strong>: un modelo de riesgo compartido es un mecanismo de sincronización. La diversidad de modelos, restricciones y horizontes rompe la sincronía, y el desorden está haciendo un trabajo.</li>
+<li><strong>Prudencia micro contra macro</strong>: que cada institución sea segura por sí sola no es lo mismo que que el sistema sea seguro. Preguntá quién compra cuando todos los modelos dicen vender.</li>
+<li><strong>Las reglas de diseño</strong>: preservar la diversidad, subir los colchones en el auge, construir holgura y tratar las salidas de los modelos como señales y no como órdenes.</li>
+</ul>
+<p>Lo que sigue: la moraleja institucional de toda la serie. El borde es real, el número es inestable, el sistema está mirando el número, así que el diseño le gana a la estimación.</p>
+
+</aside>
+<h2 id="further-reading"><a class="zola-anchor" href="#further-reading" aria-label="Anchor link for: further-reading">#</a>Lecturas recomendadas</h2>
+<p>Sobre el riesgo endógeno:</p>
+<ul>
+<li>Daníelsson, J., Shin, H. S., and Zigrand, J.-P. (2013). <a rel="noopener external" target="_blank" href="https://www.nber.org/books-and-chapters/quantifying-systemic-risk/endogenous-and-systemic-risk"><em>Endogenous and Systemic Risk</em></a>. En <em>Quantifying Systemic Risk</em>, University of Chicago Press.</li>
+<li>Daníelsson, J. (2002). <a rel="noopener external" target="_blank" href="https://doi.org/10.1016/S0378-4266(02)00263-7"><em>The Emperor has no Clothes: Limits to Risk Modelling</em></a>. Journal of Banking &amp; Finance, 26(7).</li>
+</ul>
+<p>Sobre las espirales de liquidez y el ciclo de apalancamiento:</p>
+<ul>
+<li>Brunnermeier, M. K., and Pedersen, L. H. (2009). <a rel="noopener external" target="_blank" href="https://doi.org/10.1093/rfs/hhn098"><em>Market Liquidity and Funding Liquidity</em></a>. Review of Financial Studies, 22(6). La “espiral de liquidez” que modela la simulación de arriba.</li>
+<li>Adrian, T., and Shin, H. S. (2010). <a rel="noopener external" target="_blank" href="https://doi.org/10.1016/j.jfi.2008.12.002"><em>Liquidity and Leverage</em></a>. Journal of Financial Intermediation, 19(3).</li>
+<li>Aymanns, C., and Farmer, J. D. (2015). <a rel="noopener external" target="_blank" href="https://ideas.repec.org/a/eee/dyncon/v50y2015icp155-179.html"><em>The Dynamics of the Leverage Cycle</em></a>. Journal of Economic Dynamics and Control, 50. Un modelo basado en agentes del ciclo de apalancamiento.</li>
+</ul>
+<p>Sobre el Millennium Bridge:</p>
+<ul>
+<li>Strogatz, S. H., Abrams, D. M., McRobie, A., Eckhardt, B., and Ott, E. (2005). <a rel="noopener external" target="_blank" href="https://www.nature.com/articles/438043a"><em>Crowd Synchrony on the Millennium Bridge</em></a>. Nature, 438(7064).</li>
+</ul>
+<p>Sobre el terremoto quant de 2007:</p>
+<ul>
+<li>Khandani, A. E., and Lo, A. W. (2011). <a rel="noopener external" target="_blank" href="https://web.mit.edu/Alo/www/Papers/august07.pdf"><em>What Happened to the Quants in August 2007? Evidence from Factors and Transactions Data</em></a>. Journal of Financial Markets, 14(1).</li>
+<li>Goldman Sachs. (2007). <a rel="noopener external" target="_blank" href="https://www.goldmansachs.com/pressroom/press-releases/2007/2007-08-13"><em>Goldman Sachs and Various Investors Including C.V. Starr &amp; Co., Inc., Perry Capital LLC and Eli Broad Invest $3 Billion in Global Equity Opportunities Fund</em></a>.</li>
+</ul>
+<p>Sobre el argumento institucional:</p>
+<ul>
+<li>Daníelsson, J. (2022). <a rel="noopener external" target="_blank" href="https://yalebooks.yale.edu/9780300265095/the-illusion-of-control/"><em>The Illusion of Control: Why Financial Crises Happen, and What We Can (and Can’t) Do About It</em></a>. Yale University Press.</li>
+</ul>
+<p>Sobre la IA como el nuevo monocultivo:</p>
+<ul>
+<li>Daníelsson, J., and Uthemann, A. (2023). <a rel="noopener external" target="_blank" href="https://arxiv.org/abs/2310.11293"><em>On the Use of Artificial Intelligence in Financial Regulations and the Impact on Financial Stability</em></a>. arXiv:2310.11293.</li>
+<li>Daníelsson, J., and Uthemann, A. (2025). <a rel="noopener external" target="_blank" href="https://eprints.lse.ac.uk/128657/"><em>Artificial Intelligence and Financial Crises</em></a>. Journal of Financial Stability, 80.</li>
+</ul>
+
+
+        <div class="end-matter">
+          <nav class="previous-next-episodes" aria-label="Navegación de la serie"><a href="https:&#x2F;&#x2F;federicocarrone.com&#x2F;es&#x2F;series&#x2F;edge-of-chaos&#x2F;the-limits-of-knowing&#x2F;" class="button text-align-start" rel="prev">
+                <span class="episode-nav-label">Episodio anterior</span>
+                <span class="episode-nav-title">Los límites del conocimiento</span>
+              </a></nav>
+
+          <p class="series-backlink">De la serie <a href="/es/series/edge-of-chaos/">Al borde del caos</a>.</p>
+
+          <section class="cite" aria-label="Cómo citar">
+    <p class="cite-label eyebrow">Citá este texto</p><p class="cite-plain">Carrone, Federico. “Cuando los modelos de riesgo crean riesgo.” De la serie <em>Al borde del caos</em>. federicocarrone.com (junio de 2025). https:&#x2F;&#x2F;federicocarrone.com&#x2F;es&#x2F;series&#x2F;edge-of-chaos&#x2F;when-risk-models-create-risk.</p>
+<pre class="cite-bibtex"><code>@misc{carrone2025riskmodels,
+  title        = {Cuando los modelos de riesgo crean riesgo},
+  author       = {Carrone, Federico},
+  series       = {Al borde del caos},
+  howpublished = {federicocarrone.com},
+  year         = {2025},
+  month        = jun,
+  url          = {https:&#x2F;&#x2F;federicocarrone.com&#x2F;es&#x2F;series&#x2F;edge-of-chaos&#x2F;when-risk-models-create-risk}
+}</code></pre>
+  </section>
+
+
+          
+<p class="ai-colophon">Escrito con un LLM, como todo lo de este sitio. Las ideas y los errores son míos. <a href="/es/about/#how-i-write">Cómo escribo</a>.</p>
+
+
+          
+          <ul class="tag-list" aria-label="Temas">
+            <li><a href="/es/keywords/danielsson/">Daníelsson</a></li>
+            <li><a href="/es/keywords/endogenous-risk/">Riesgo endógeno</a></li>
+            <li><a href="/es/keywords/var/">VaR</a></li>
+            <li><a href="/es/keywords/systemic-risk/">Riesgo sistémico</a></li>
+            <li><a href="/es/keywords/risk-models/">Modelos de riesgo</a></li>
+            <li><a href="/es/keywords/monoculture/">Monocultivo</a></li>
+            <li><a href="/es/keywords/macroprudential-regulation/">Regulación macroprudencial</a></li>
+            <li><a href="/es/keywords/taleb/">Taleb</a></li>
+            <li><a href="/es/keywords/minsky/">Minsky</a></li>
+            <li><a href="/es/keywords/financial-stability/">Estabilidad financiera</a></li>
+          </ul>
+          
+
+          
+  <nav class="ideas-in" aria-label="Ideas en este texto">
+    <span class="ideas-in-label">Ideas en este texto</span>
+    <a class="ideas-in-chip ideas-in-chip--markets" href="/es/explore/#idea=leverage">Apalancamiento</a>
+    <a class="ideas-in-chip ideas-in-chip--markets" href="/es/explore/#idea=risk-models">Modelos de riesgo</a>
+    <a class="ideas-in-chip ideas-in-chip--systems" href="/es/explore/#idea=ai">IA</a>
+    <a class="ideas-in-chip ideas-in-chip--culture" href="/es/explore/#idea=institutions">Instituciones</a>
+  </nav>
+
+
+
+          
+          
+          <nav class="share-bar" aria-label="Compartir este artículo">
+            <span class="share-label">Compartir</span>
+            <a href="https://x.com/intent/tweet?url=https%3A%2F%2Ffedericocarrone%2Ecom%2Fes%2Fseries%2Fedge%2Dof%2Dchaos%2Fwhen%2Drisk%2Dmodels%2Dcreate%2Drisk%2F&text=Cuando%20los%20modelos%20de%20riesgo%20crean%20riesgo" target="_blank" rel="noopener noreferrer" title="Compartir en X">X</a>
+            <a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Ffedericocarrone%2Ecom%2Fes%2Fseries%2Fedge%2Dof%2Dchaos%2Fwhen%2Drisk%2Dmodels%2Dcreate%2Drisk%2F" target="_blank" rel="noopener noreferrer" title="Compartir en LinkedIn">LinkedIn</a>
+            <a href="mailto:?subject=Cuando%20los%20modelos%20de%20riesgo%20crean%20riesgo&body=https%3A%2F%2Ffedericocarrone%2Ecom%2Fes%2Fseries%2Fedge%2Dof%2Dchaos%2Fwhen%2Drisk%2Dmodels%2Dcreate%2Drisk%2F" title="Compartir por mail">Email</a>
+            <button class="share-copy" data-url="https:&#x2F;&#x2F;federicocarrone.com&#x2F;es&#x2F;series&#x2F;edge-of-chaos&#x2F;when-risk-models-create-risk&#x2F;" title="Copiar enlace">Copiar enlace</button>
+          </nav>
+
+          <aside class="newsletter">
+  <p class="newsletter-cta">¿Te gustó? Suscribite para recibir nuevos ensayos por mail.</p>
+  <form action="https://buttondown.com/api/emails/embed-subscribe/federicocarrone" method="post" class="newsletter-form">
+    <input type="hidden" name="tag" value="federicocarrone.com" />
+    <input type="email" name="email" placeholder="tu@email.com" required aria-label="Dirección de email" autocomplete="email" />
+    <button type="submit">Suscribirme</button>
+  </form>
+</aside>
+
+        </div>
+      </div>
+    </div>
+
+    
+  <nav class="read-next" aria-label="Seguí leyendo">
+    <div class="section-head"><h2>Seguí leyendo</h2></div>
+    <ul class="card-grid">
+      <li>
+        <a class="card" href="https://federicocarrone.com/es/series/fixed-point-ladder/markets-as-reflexive-fixed-points/">
+          <img src="&#x2F;images&#x2F;photos&#x2F;american-union-bank-run-1931.webp" class="card-image"
+  srcset="https://federicocarrone.com/processed_images/american-union-bank-run-1931.ae312424faa8f867.webp 480w, https://federicocarrone.com/processed_images/american-union-bank-run-1931.49226e7772dadf9c.webp 800w, https://federicocarrone.com/processed_images/american-union-bank-run-1931.7ed7e8e36d5dec9c.webp 1200w"
+  sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 30vw"
+  width="2400" height="1873"
+  alt="Una fotografía en blanco y negro de una multitud apretada, con sombreros y trajes, sobre la vereda frente a un banco de esquina con un cartel grande que dice American Union Bank, y un camión de reparto en primer plano" style="object-position:center" loading="lazy" decoding="async" />
+          <span class="card-title">Los mercados como puntos fijos reflexivos</span>
+          <span class="card-dek">Los mercados son más que agregadores ruidosos de información: las creencias sobre los precios ayudan a determinar los precios, y eso convierte a la reflexividad en un problema de punto fijo con colas pesadas, no ergodicidad e histéresis.</span>
+        </a>
+      </li>
+      <li>
+        <a class="card" href="https://federicocarrone.com/es/series/leptokurtic/the-tail-hedge-debate-spitznagel-is-right/">
+          <img src="&#x2F;images&#x2F;photos&#x2F;galveston-seawall-1905.webp" class="card-image"
+  srcset="https://federicocarrone.com/processed_images/galveston-seawall-1905.5eaf33f7253fc449.webp 480w, https://federicocarrone.com/processed_images/galveston-seawall-1905.88ceaf6662894f25.webp 800w, https://federicocarrone.com/processed_images/galveston-seawall-1905.13be20892f0e8307.webp 1200w"
+  sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 30vw"
+  width="2400" height="1921"
+  alt="Una fotografía en blanco y negro de un malecón de hormigón nuevo y curvo que se aleja de la cámara, con la cara hacia el mar inclinada y protegida con piedra partida, un trípode de agrimensor encima y vías de tren detrás" style="object-position:center" loading="lazy" decoding="async" />
+          <span class="card-title">El debate sobre la cobertura de colas: Spitznagel tiene razón, AQR responde la pregunta equivocada</span>
+          <span class="card-dek">Pusimos a prueba la estrategia de cobertura de colas de Spitznagel y la crítica de AQR con 17 años de datos reales de opciones sobre SPY. En el enfoque que reduce la asignación que usa AQR, vendiendo SPY para financiar los puts, los puts muy fuera del dinero pierden con cualquier presupuesto. En el overlay financiado externamente que Spitznagel realmente propone (100% SPY más un presupuesto de puts encima), la estrategia muestra una brecha bruta positiva contra SPY solo cuando la banda OTM se define por strike (no por delta), los puts se mantienen más tiempo del que decía la primera versión publicada del artículo y la prueba se hace en ventanas móviles que incluyen un crash. La ventaja depende del régimen: paga en 6 de 13 ventanas móviles de 5 años (todas las ventanas que contienen un drawdown de SPY de 25% o más) y resta 2-3pp&#x2F;año en las ventanas que no lo tienen.</span>
+        </a>
+      </li>
+      <li>
+        <a class="card" href="https://federicocarrone.com/es/series/ethereum/the-missing-institution-of-the-internet/">
+          <img src="&#x2F;images&#x2F;photos&#x2F;land-office-line-1893.webp" class="card-image"
+  srcset="https://federicocarrone.com/processed_images/land-office-line-1893.39be5134e0881a4b.webp 480w, https://federicocarrone.com/processed_images/land-office-line-1893.9589f631cd6b18b3.webp 800w, https://federicocarrone.com/processed_images/land-office-line-1893.fe642c3c40dbdea5.webp 1200w"
+  sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 30vw"
+  width="2400" height="1478"
+  alt="Una multitud apretada de hombres con sombrero parados en la calle frente a una oficina de tierras de madera, con un cartel de abogados para impugnaciones en un edificio detrás, y una leyenda escrita a mano a lo largo del borde inferior de la copia" style="object-position:center 35%" loading="lazy" decoding="async" />
+          <span class="card-title">La institución que le falta a internet</span>
+          <span class="card-dek">Internet abarató el movimiento de la información, pero dejó la propiedad en manos de plataformas y jurisdicciones. Ethereum es un intento de arreglar esa capa faltante.</span>
+        </a>
+      </li>
+      
+    </ul>
+  </nav>
+  
+
+  </article>
+
+</main>
+
+<footer class="full-width content-grid">
+  <div class="footer">
+    <div class="footer-brand">
+      <a class="site-brand" href="&#x2F;es/">Federico Carrone</a>
+      <p>Buenos Aires. Escribo sobre lo que se compone con el tiempo.</p>
+    </div>
+    <div>
+      <h2>Contacto</h2>
+
+      <ul>
+        <li><a href="mailto:mail@fcarrone.com" title="Email">mail@fcarrone.com</a></li>
+        <li><a href="https://x.com/federicocarrone" title="Saludame en X" rel="me">X</a></li>
+        <li><a href="https://github.com/unbalancedparentheses" title="Saludame en GitHub">GitHub</a></li>
+        <li><a href="https://www.linkedin.com/in/federicocarrone/" title="Conectemos en LinkedIn" rel="me">LinkedIn</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>Empresas</h2>
+
+      <ul>
+        <li><a href="https://ergodicgroup.com">ergodicgroup.com</a></li>
+        <li><a href="https://lambdaclass.com/">lambdaclass.com</a></li>
+      </ul>
+    </div>
+
+    <div>
+      <h2>Explorar</h2>
+
+      <ul>
+        <li><a href="&#x2F;es/keywords/">Temas</a></li>
+        <li><a href="https://federicocarrone.com/es/rss.xml">RSS</a></li>
+        <li><a href="https://federicocarrone.com/es/atom.xml">Atom</a></li>
+      </ul>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,465 @@
+<!doctype html>
+<html lang="en">
+<head><meta http-equiv="content-type" content="text/html; charset=utf-8" />
+
+  <meta
+  http-equiv="content-security-policy"
+  content="default-src 'self'; img-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self' https://cloud.umami.is; child-src 'self' https://www.youtube-nocookie.com; connect-src 'self' https://api-gateway.umami.dev; form-action 'self' https://buttondown.com"
+  >
+
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="color-scheme" content="dark light" />
+  <meta name="theme-color" content="#0a0a0b" />
+
+  <title>Chaos and Fixed Points | Explore | Federico Carrone</title>
+
+  <link rel="preload" href="/fonts/gloock-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/fonts/pagella-regular-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="https://federicocarrone.com/style/min/main.css?h=001c20b5937f25491547" />
+  
+  <link rel="stylesheet" href="https://federicocarrone.com/giallo.css" />
+
+  <link rel="icon" type="image/svg+xml" href="https://federicocarrone.com/favicon.svg" />
+  <link rel="icon" type="image/png" sizes="48x48" href="https://federicocarrone.com/favicon-48.png" />
+  <link rel="icon" type="image/x-icon" href="https://federicocarrone.com/favicon.ico" />
+  <link rel="apple-touch-icon" sizes="180x180" href="https://federicocarrone.com/apple-touch-icon.png" />
+  <link rel="alternate" type="application/rss+xml" title="RSS Feed" href="https://federicocarrone.com/rss.xml" />
+  <link rel="alternate" type="application/atom+xml" title="Atom Feed" href="https://federicocarrone.com/atom.xml" />
+  <link rel="alternate" type="text/plain" title="LLM Context" href="https://federicocarrone.com/llms.txt" />
+  <link rel="alternate" type="text/plain" title="LLM Full Context" href="https://federicocarrone.com/llms-full.txt" />
+  <link rel="alternate" type="text/markdown" title="Markdown" href="https://federicocarrone.com/explore/chaos-and-fixed-points/index.md" />
+
+  <link rel="preconnect" href="https://cloud.umami.is" crossorigin />
+  <link rel="dns-prefetch" href="https://cloud.umami.is" />
+  <link rel="preconnect" href="https://api-gateway.umami.dev" crossorigin />
+  <link rel="dns-prefetch" href="https://api-gateway.umami.dev" />
+
+  <meta name="author" content="Federico Carrone" />
+  <meta name="robots" content="index, follow" />
+  <meta name="description" content="Interactive simulations of iteration: fixed points, cobweb diagrams, the logistic map, Feigenbaum&#x27;s constant, the Cantor set and Lawvere&#x27;s theorem." />
+  <meta property="og:title" content="Chaos and Fixed Points" />
+  <meta property="og:description" content="Interactive simulations of iteration: fixed points, cobweb diagrams, the logistic map, Feigenbaum&#x27;s constant, the Cantor set and Lawvere&#x27;s theorem." />
+  <meta property="og:site_name" content="Federico Carrone" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="article:author" content="https://federicocarrone.com/about/" /><meta property="og:type" content="website" />
+  <meta property="og:url" content="https://federicocarrone.com/explore/chaos-and-fixed-points/" />
+  <meta property="og:image" content="https://federicocarrone.com/images/twitter-card.png" />
+  <meta property="og:image:alt" content="Federico Carrone" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Chaos and Fixed Points" />
+  <meta name="twitter:description" content="Interactive simulations of iteration: fixed points, cobweb diagrams, the logistic map, Feigenbaum&#x27;s constant, the Cantor set and Lawvere&#x27;s theorem." />
+  <meta name="twitter:image" content="https://federicocarrone.com/images/twitter-card.png" />
+  <meta name="twitter:site" content="@federicocarrone" />
+  <meta name="twitter:creator" content="@federicocarrone" />
+  <link rel="alternate" hreflang="en" href="https://federicocarrone.com/explore/chaos-and-fixed-points/" />
+  <link rel="alternate" hreflang="x-default" href="https://federicocarrone.com/explore/chaos-and-fixed-points/" />
+  <link rel="alternate" hreflang="es" href="https://federicocarrone.com/es/explore/chaos-and-fixed-points/" />
+  <link rel="canonical" href="https://federicocarrone.com/explore/chaos-and-fixed-points/" />
+
+  <script defer src="https://cloud.umami.is/script.js" data-website-id="062ee306-b2e8-479b-80fd-1afeefa0bb29"></script>
+  <script defer src="https://federicocarrone.com/js/code-copy.js?h=92f422011ed543a4a331"></script>
+  <script defer src="https://federicocarrone.com/js/reading-progress.js?h=8ec4e2a70c0de7366ab0"></script>
+  <script defer src="https://federicocarrone.com/js/ui.js?h=b32485c832f619c91c18"></script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "@id": "https://federicocarrone.com/#website",
+    "url": "https://federicocarrone.com/",
+    "name": "Federico Carrone",
+    "alternateName": "federicocarrone.com",
+    "publisher": {
+      "@type": "Person",
+      "@id": "https://federicocarrone.com/about/#person",
+      "name": "Federico Carrone",
+      "url": "https://federicocarrone.com/about/"
+    },
+    "inLanguage": "en",
+    "potentialAction": {
+      "@type": "SearchAction",
+      "target": {
+        "@type": "EntryPoint",
+        "urlTemplate": "https://federicocarrone.com/search/?q={search_term_string}"
+      },
+      "query-input": "required name=search_term_string"
+    }
+  }
+  </script>
+
+  
+  
+</head>
+<body class="content-grid has-hero">
+
+<a class="skip-link" href="#main">Skip to content</a>
+<div id="reading-progress" class="full-width" aria-hidden="true"></div><header class="site-header full-width">
+  <a class="site-brand" href="/">Federico Carrone</a>
+  <nav id="menu" aria-label="Main navigation">
+    <button id="menu-toggle" class="menu-toggle" aria-label="Toggle menu" aria-expanded="false">&#9776;</button>
+    <ul>
+      <li><a href="/about/">About</a></li>
+      <li><a href="/work/">Work</a></li>
+      <li><a href="/articles/">Articles</a></li>
+      <li><a href="/series/">Series</a></li>
+      <li><a href="/talks/">Talks</a></li>
+      <li><a href="/press/">Press</a></li>
+      <li><a href="/library/">Library</a></li>
+      <li><a href="/explore/" aria-current="page">Explore</a></li>
+      <li><a href="/licenciatura-sistemas-complejos/">Complex Systems</a></li>
+      <li><a href="/search/">Search</a></li>
+      <li class="lang-switch" aria-label="Language">
+        <span class="lang-current" aria-current="true" title="English">EN</span><a href="https://federicocarrone.com/es/explore/chaos-and-fixed-points/" hreflang="es" lang="es" title="Leer en español">ES</a>
+      </li>
+    </ul>
+  </nav>
+</header>
+
+<main id="main" class="full-width content-grid" vocab="https://schema.org">
+
+<article class="article explore-article">
+  <header class="page-hero full-width no-image">
+    <div class="page-hero-body">
+      <a class="eyebrow" href="/explore/">Explore</a>
+      <h1>Chaos and Fixed Points</h1>
+      <p class="page-hero-dek">What iteration does: contraction to a fixed point, cobweb diagrams, losing stability, the logistic map, Feigenbaum&#x27;s constant, the tent map, the Cantor set, the Waddington landscape, the Gauss map and continued fractions, small divisors, recursive data types, the diagonal argument, and Lawvere&#x27;s fixed-point theorem.</p>
+    </div>
+  </header>
+
+  <div class="reading paper">
+    
+    
+    <aside class="reading-rail">
+      <nav class="toc" aria-label="Simulations on this page">
+        <h2>On this page</h2>
+        <ul>
+          
+          
+          <li><a href="#contraction">Contraction to a fixed point</a></li>
+          
+          
+          <li><a href="#cobweb">Reading iteration off a graph</a></li>
+          
+          
+          <li><a href="#stability">Losing stability</a></li>
+          
+          
+          <li><a href="#logistic">The logistic map</a></li>
+          
+          
+          <li><a href="#feigenbaum">Feigenbaum&#x27;s constant</a></li>
+          
+          
+          <li><a href="#tent">Stretch and fold</a></li>
+          
+          
+          <li><a href="#cantor">The Cantor set</a></li>
+          
+          
+          <li><a href="#waddington-landscape">One basin becomes two</a></li>
+          
+          
+          <li><a href="#gauss-map">Continued fractions as dynamics</a></li>
+          
+          
+          <li><a href="#small-divisors">Small divisors</a></li>
+          
+          
+          <li><a href="#recursive">Data types as fixed points</a></li>
+          
+          
+          <li><a href="#diagonal">The diagonal argument</a></li>
+          
+          
+          <li><a href="#lawvere">Lawvere&#x27;s fixed-point theorem</a></li>
+          
+        </ul>
+      </nav>
+    </aside>
+    
+
+    <div class="prose">
+      <p>Thirteen simulations about what happens when you apply the same rule over and
+over. The first few converge. Then convergence fails in an orderly way, and the
+orderly failure turns out to have universal structure. The last four are the
+same idea in logic and type theory, where a fixed point of self-application is
+what Gödel, Turing, and Cantor all turn on. Everything here is deterministic:
+no randomness is involved anywhere on this page.</p>
+<h2 id="contraction">Contraction to a fixed point</h2>
+<p><strong>What makes a repeated process settle down?</strong></p>
+<figure class="fixed-point-sim-fig">
+  <div class="fixed-point-sim" data-sim="contraction">
+    <noscript>This interactive simulation needs JavaScript enabled.</noscript>
+  </div>
+  
+  <figcaption>Several starting values collapse toward the same fixed point. The distance to x* = 1 halves at every step.</figcaption>
+  
+</figure>
+<script defer src="https://federicocarrone.com/js/fixed-point-sims.js?h=1f2b59e5e6552282dc04"></script>
+<p><em>Try this.</em> Start the runs from wildly different places. They arrive at the same
+point, and the distance falls by the same factor each step regardless of where
+you began.</p>
+<p><em>Assumptions and limits.</em> This is the Banach fixed-point theorem with a
+particular map, and it works because that map is a contraction. Most iterations
+are not, and nothing here tells you whether a given one is.</p>
+<p><a href="/series/fixed-point-ladder/fixed-points-and-attractors/">Essay: Fixed Points and Attractors</a> · <a rel="noopener external" target="_blank" href="https://federicocarrone.com/js/fixed-point-sims.js">Source</a></p>
+<h2 id="cobweb">Reading iteration off a graph</h2>
+<p><strong>How do you see the future of an iteration without computing it?</strong></p>
+<figure class="fixed-point-sim-fig">
+  <div class="fixed-point-sim" data-sim="cobweb">
+    <noscript>This interactive simulation needs JavaScript enabled.</noscript>
+  </div>
+  
+  <figcaption>A cobweb diagram draws iteration directly: move vertically to y = f(x), horizontally to y = x, and repeat.</figcaption>
+  
+</figure>
+<script defer src="https://federicocarrone.com/js/fixed-point-sims.js?h=1f2b59e5e6552282dc04"></script>
+<p><em>Try this.</em> Follow one step at a time and watch the staircase form. Where the
+curve crosses the diagonal shallowly the path spirals in; where it crosses
+steeply it spirals out. The slope at the crossing is the whole story.</p>
+<p><em>Assumptions and limits.</em> Only works for one-dimensional deterministic maps.
+Higher-dimensional systems have no equivalent picture, which is part of why
+they are harder to reason about.</p>
+<p><a href="/series/fixed-point-ladder/fixed-points-and-attractors/">Essay: Fixed Points and Attractors</a> · <a rel="noopener external" target="_blank" href="https://federicocarrone.com/js/fixed-point-sims.js">Source</a></p>
+<h2 id="stability">Losing stability</h2>
+<p><strong>Can a fixed point still exist after it stops mattering?</strong></p>
+<figure class="fixed-point-sim-fig">
+  <div class="fixed-point-sim" data-sim="stability">
+    <noscript>This interactive simulation needs JavaScript enabled.</noscript>
+  </div>
+  
+  <figcaption>Move r. The fixed point still exists after r = 3, but |f&#x27;(x*)| crosses 1 and the point stops attracting nearby states.</figcaption>
+  
+</figure>
+<script defer src="https://federicocarrone.com/js/fixed-point-sims.js?h=1f2b59e5e6552282dc04"></script>
+<p><em>Try this.</em> Move r through 3 slowly. The fixed point does not disappear — it is
+still a solution — but nearby states stop being drawn to it, which makes it
+unobservable in practice.</p>
+<p><em>Assumptions and limits.</em> The derivative test is local. It tells you what
+happens to states already near the fixed point and nothing about behaviour that
+starts far away.</p>
+<p><a href="/series/fixed-point-ladder/fixed-points-and-attractors/">Essay: Fixed Points and Attractors</a> · <a rel="noopener external" target="_blank" href="https://federicocarrone.com/js/fixed-point-sims.js">Source</a></p>
+<h2 id="logistic">The logistic map</h2>
+<p><strong>How does a rule with no randomness in it produce something that looks random?</strong></p>
+<figure class="fixed-point-sim-fig">
+  <div class="fixed-point-sim" data-sim="logistic">
+    <noscript>This interactive simulation needs JavaScript enabled.</noscript>
+  </div>
+  
+  <figcaption>The logistic map&#x27;s long-run states split from one branch to two, four, eight, and then a chaotic cloud with periodic windows.</figcaption>
+  
+</figure>
+<script defer src="https://federicocarrone.com/js/fixed-point-sims.js?h=1f2b59e5e6552282dc04"></script>
+<p><em>Try this.</em> Sweep r upward and count the branches: one, two, four, eight, and
+then a cloud. Then look inside the cloud for the periodic windows, where order
+returns without warning.</p>
+<p><em>Assumptions and limits.</em> Fully deterministic. The irregularity is sensitivity
+to initial conditions, not noise — the same start always gives the same path.
+That distinction matters, because real data has both.</p>
+<p><a href="/series/fixed-point-ladder/chaos-fractals-and-renormalization/">Essay: Chaos, Fractals, and Renormalization</a> · <a rel="noopener external" target="_blank" href="https://federicocarrone.com/js/fixed-point-sims.js">Source</a></p>
+<h2 id="feigenbaum">Feigenbaum’s constant</h2>
+<p><strong>Is the route into chaos the same in systems that have nothing to do with each other?</strong></p>
+<figure class="fixed-point-sim-fig">
+  <div class="fixed-point-sim" data-sim="feigenbaum">
+    <noscript>This interactive simulation needs JavaScript enabled.</noscript>
+  </div>
+  
+  <figcaption>Successive period-doubling intervals shrink toward Feigenbaum&#x27;s universal constant delta ≈ 4.669.</figcaption>
+  
+</figure>
+<script defer src="https://federicocarrone.com/js/fixed-point-sims.js?h=1f2b59e5e6552282dc04"></script>
+<p><em>Try this.</em> Measure the spacing between successive doublings and take the
+ratios. They approach 4.669 — a number that appears in dripping taps and
+convecting fluids as well as in this map.</p>
+<p><em>Assumptions and limits.</em> Universality holds for a class: unimodal maps with a
+quadratic maximum. It is a real theorem about a real class, not a claim that
+every system approaching chaos does this.</p>
+<p><a href="/series/fixed-point-ladder/chaos-fractals-and-renormalization/">Essay: Chaos, Fractals, and Renormalization</a> · <a rel="noopener external" target="_blank" href="https://federicocarrone.com/js/fixed-point-sims.js">Source</a></p>
+<h2 id="tent">Stretch and fold</h2>
+<p><strong>What is chaos, geometrically?</strong></p>
+<figure class="fixed-point-sim-fig">
+  <div class="fixed-point-sim" data-sim="tent">
+    <noscript>This interactive simulation needs JavaScript enabled.</noscript>
+  </div>
+  
+  <figcaption>The tent map stretches nearby points apart and folds them back into the interval. That is the basic geometry of bounded chaos.</figcaption>
+  
+</figure>
+<script defer src="https://federicocarrone.com/js/fixed-point-sims.js?h=1f2b59e5e6552282dc04"></script>
+<p><em>Try this.</em> Start two points a hair apart and step forward. Stretching separates
+them; folding keeps them inside the interval. Divergence without escape is the
+entire mechanism.</p>
+<p><em>Assumptions and limits.</em> Piecewise-linear and idealized, which is what makes
+the mechanism visible. Smooth systems do the same thing less legibly.</p>
+<p><a href="/series/fixed-point-ladder/chaos-fractals-and-renormalization/">Essay: Chaos, Fractals, and Renormalization</a> · <a rel="noopener external" target="_blank" href="https://federicocarrone.com/js/fixed-point-sims.js">Source</a></p>
+<h2 id="cantor">The Cantor set</h2>
+<p><strong>What does structure at every scale actually look like?</strong></p>
+<figure class="fixed-point-sim-fig">
+  <div class="fixed-point-sim" data-sim="cantor">
+    <noscript>This interactive simulation needs JavaScript enabled.</noscript>
+  </div>
+  
+  <figcaption>Move the stage count. The Cantor set is made by repeating the same removal rule, leaving two scaled copies at every stage.</figcaption>
+  
+</figure>
+<script defer src="https://federicocarrone.com/js/fixed-point-sims.js?h=1f2b59e5e6552282dc04"></script>
+<p><em>Try this.</em> Advance the stages one at a time. Each stage is two shrunken copies
+of the previous one — the set is a fixed point of its own construction rule.</p>
+<p><em>Assumptions and limits.</em> The real Cantor set is the limit of infinitely many
+stages. The screen shows a finite approximation, and pixels put a floor on how
+far the self-similarity can be drawn.</p>
+<p><a href="/series/fixed-point-ladder/chaos-fractals-and-renormalization/">Essay: Chaos, Fractals, and Renormalization</a> · <a rel="noopener external" target="_blank" href="https://federicocarrone.com/js/fixed-point-sims.js">Source</a></p>
+<h2 id="waddington-landscape">One basin becomes two</h2>
+<p><strong>How does a system with one stable state end up with two?</strong></p>
+<figure class="fixed-point-sim-fig">
+  <div class="fixed-point-sim" data-sim="waddington-landscape">
+    <noscript>This interactive simulation needs JavaScript enabled.</noscript>
+  </div>
+  
+  <figcaption>Move the developmental parameter. One basin becomes two, which is the simplest mathematical picture of a progenitor state splitting into committed fates.</figcaption>
+  
+</figure>
+<script defer src="https://federicocarrone.com/js/fixed-point-sims.js?h=1f2b59e5e6552282dc04"></script>
+<p><em>Try this.</em> Move the parameter through the split. Before it, there is one place
+to end up and the choice does not exist. After it, the old state is a ridge and
+the outcome depends on which side a small nudge lands.</p>
+<p><em>Assumptions and limits.</em> Waddington’s landscape was a metaphor; this makes it
+concrete as a pitchfork bifurcation in one variable. Real differentiation
+involves many interacting genes and is not one-dimensional.</p>
+<p><a href="/series/fixed-point-ladder/life-as-a-double-fixed-point/">Essay: Life as a Double Fixed Point</a> · <a rel="noopener external" target="_blank" href="https://federicocarrone.com/js/fixed-point-sims.js">Source</a></p>
+<h2 id="gauss-map">Continued fractions as dynamics</h2>
+<p><strong>What does approximating a number have to do with chaos?</strong></p>
+<figure class="fixed-point-sim-fig">
+  <div class="fixed-point-sim" data-sim="gauss-map">
+    <noscript>This interactive simulation needs JavaScript enabled.</noscript>
+  </div>
+  
+  <figcaption>Move the initial number and replay the orbit. The Gauss map G(x) = {1&#x2F;x} generates continued-fraction digits, showing that rational approximation is itself driven by a chaotic dynamical system.</figcaption>
+  
+</figure>
+<script defer src="https://federicocarrone.com/js/fixed-point-sims.js?h=1f2b59e5e6552282dc04"></script>
+<p><em>Try this.</em> Change the starting number slightly and compare the digit sequences.
+They diverge, which is the point: the arithmetic of approximation is a chaotic
+orbit.</p>
+<p><em>Assumptions and limits.</em> Floating point. After enough steps the computed orbit
+has left the true one entirely — an honest demonstration of sensitivity, and a
+reason not to read late digits as exact.</p>
+<p><a href="/series/fixed-point-ladder/number-theory-and-recurrence/">Essay: Number Theory and the Arithmetic of Recurrence</a> · <a rel="noopener external" target="_blank" href="https://federicocarrone.com/js/fixed-point-sims.js">Source</a></p>
+<h2 id="small-divisors">Small divisors</h2>
+<p><strong>Which numbers are hardest to approximate with fractions, and why does it matter?</strong></p>
+<figure class="fixed-point-sim-fig">
+  <div class="fixed-point-sim" data-sim="small-divisors">
+    <noscript>This interactive simulation needs JavaScript enabled.</noscript>
+  </div>
+  
+  <figcaption>Small values of |qω - p| are near-resonances. The golden ratio avoids exceptionally small denominators better than many other irrationals.</figcaption>
+  
+</figure>
+<script defer src="https://federicocarrone.com/js/fixed-point-sims.js?h=1f2b59e5e6552282dc04"></script>
+<p><em>Try this.</em> Compare the golden ratio against a number with a large continued
+fraction coefficient. The near-resonances the second one hits are the small
+divisors that wreck perturbation series.</p>
+<p><em>Assumptions and limits.</em> An illustration of Diophantine approximation over a
+finite range of denominators, not a proof of any result about it.</p>
+<p><a href="/series/fixed-point-ladder/number-theory-and-recurrence/">Essay: Number Theory and the Arithmetic of Recurrence</a> · <a rel="noopener external" target="_blank" href="https://federicocarrone.com/js/fixed-point-sims.js">Source</a></p>
+<h2 id="recursive">Data types as fixed points</h2>
+<p><strong>In what sense is a list a solution to an equation?</strong></p>
+<figure class="fixed-point-sim-fig">
+  <div class="fixed-point-sim" data-sim="recursive">
+    <noscript>This interactive simulation needs JavaScript enabled.</noscript>
+  </div>
+  
+  <figcaption>A finite list is built by repeatedly unfolding List(A) = 1 + A x List(A) until the empty case stops the recursion.</figcaption>
+  
+</figure>
+<script defer src="https://federicocarrone.com/js/fixed-point-sims.js?h=1f2b59e5e6552282dc04"></script>
+<p><em>Try this.</em> Unfold step by step. Each unfolding substitutes the definition into
+itself; the empty case is what makes the process terminate rather than run
+forever.</p>
+<p><em>Assumptions and limits.</em> A schematic of an initial algebra. It ignores
+strictness, laziness, and the question of which such equations have solutions —
+all of which a real type system has to answer.</p>
+<p><a href="/series/fixed-point-ladder/logic-self-reference-and-category-theory/">Essay: Logic, Self-Reference, and Category Theory</a> · <a rel="noopener external" target="_blank" href="https://federicocarrone.com/js/fixed-point-sims.js">Source</a></p>
+<h2 id="diagonal">The diagonal argument</h2>
+<p><strong>Where does self-reference come from?</strong></p>
+<figure class="fixed-point-sim-fig">
+  <div class="fixed-point-sim" data-sim="diagonal">
+    <noscript>This interactive simulation needs JavaScript enabled.</noscript>
+  </div>
+  
+  <figcaption>A self-referential fixed point appears when a representation is fed back into the rule that interprets it.</figcaption>
+  
+</figure>
+<script defer src="https://federicocarrone.com/js/fixed-point-sims.js?h=1f2b59e5e6552282dc04"></script>
+<p><em>Try this.</em> Follow the construction: a representation goes into the rule that
+interprets representations, and the result refers to itself. Nothing is smuggled
+in — the self-reference is produced by the feedback.</p>
+<p><em>Assumptions and limits.</em> The skeleton of the argument, not a formal proof.
+Gödel’s version requires arithmetization, which is the hard part and is not
+shown here.</p>
+<p><a href="/series/fixed-point-ladder/logic-self-reference-and-category-theory/">Essay: Logic, Self-Reference, and Category Theory</a> · <a rel="noopener external" target="_blank" href="https://federicocarrone.com/js/fixed-point-sims.js">Source</a></p>
+<h2 id="lawvere">Lawvere’s fixed-point theorem</h2>
+<p><strong>Is there one theorem underneath Gödel, Turing, and Cantor?</strong></p>
+<figure class="fixed-point-sim-fig">
+  <div class="fixed-point-sim" data-sim="lawvere">
+    <noscript>This interactive simulation needs JavaScript enabled.</noscript>
+  </div>
+  
+  <figcaption>Replay the categorical skeleton: representation gives evaluation, evaluation gives the diagonal, and the diagonal either forces a fixed point or proves that complete self-representation was impossible.</figcaption>
+  
+</figure>
+<script defer src="https://federicocarrone.com/js/fixed-point-sims.js?h=1f2b59e5e6552282dc04"></script>
+<p><em>Try this.</em> Replay the chain and note where it forks. Either every endomap has a
+fixed point, or the representation you assumed cannot exist. The famous
+impossibility results are the second branch.</p>
+<p><em>Assumptions and limits.</em> Assumes a cartesian closed category. Getting from the
+abstract statement to any specific incompleteness theorem takes real work that
+this replay skips.</p>
+<p><a href="/series/fixed-point-ladder/logic-self-reference-and-category-theory/">Essay: Logic, Self-Reference, and Category Theory</a> · <a rel="noopener external" target="_blank" href="https://federicocarrone.com/js/fixed-point-sims.js">Source</a></p>
+
+    </div>
+  </div>
+</article>
+
+</main>
+
+<footer class="full-width content-grid">
+  <div class="footer">
+    <div class="footer-brand">
+      <a class="site-brand" href="/">Federico Carrone</a>
+      <p>Buenos Aires. Writing on what compounds over time.</p>
+      <p class="footer-llm">Written with an LLM, mostly Claude. The ideas and the mistakes are mine. <a href="/about/#how-i-write">How that works</a>.</p>
+    </div>
+    <div>
+      <h2>Contact me</h2>
+
+      <ul>
+        <li><a href="mailto:mail@fcarrone.com" title="Email">mail@fcarrone.com</a></li>
+        <li><a href="https://x.com/federicocarrone" title="Say hi on X" rel="me">X</a></li>
+        <li><a href="https://github.com/unbalancedparentheses" title="Say hi on GitHub">GitHub</a></li>
+        <li><a href="https://www.linkedin.com/in/federicocarrone/" title="Connect on LinkedIn" rel="me">LinkedIn</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>Companies</h2>
+
+      <ul>
+        <li><a href="https://ergodicgroup.com">ergodicgroup.com</a></li>
+        <li><a href="https://lambdaclass.com/">lambdaclass.com</a></li>
+      </ul>
+    </div>
+
+    <div>
+      <h2>Browse</h2>
+
+      <ul>
+        <li><a href="/keywords/">Topics</a></li>
+        <li><a href="https://federicocarrone.com/rss.xml">RSS</a></li>
+        <li><a href="https://federicocarrone.com/atom.xml">Atom</a></li>
+      </ul>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

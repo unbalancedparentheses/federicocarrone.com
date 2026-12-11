@@ -1,0 +1,489 @@
+<!doctype html>
+<html lang="en">
+<head><meta http-equiv="content-type" content="text/html; charset=utf-8" />
+
+  <meta
+  http-equiv="content-security-policy"
+  content="default-src 'self'; img-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self' https://cloud.umami.is; child-src 'self' https://www.youtube-nocookie.com; connect-src 'self' https://api-gateway.umami.dev; form-action 'self' https://buttondown.com"
+  >
+
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="color-scheme" content="dark light" />
+  <meta name="theme-color" content="#0a0a0b" />
+
+  <title>A Fact-Producing Compiler | Federico Carrone</title>
+
+  <link rel="preload" href="/fonts/gloock-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/fonts/pagella-regular-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="https://federicocarrone.com/style/min/main.css?h=001c20b5937f25491547" />
+  
+  <link rel="stylesheet" href="https://federicocarrone.com/giallo.css" />
+
+  <link rel="icon" type="image/svg+xml" href="https://federicocarrone.com/favicon.svg" />
+  <link rel="icon" type="image/png" sizes="48x48" href="https://federicocarrone.com/favicon-48.png" />
+  <link rel="icon" type="image/x-icon" href="https://federicocarrone.com/favicon.ico" />
+  <link rel="apple-touch-icon" sizes="180x180" href="https://federicocarrone.com/apple-touch-icon.png" />
+  <link rel="alternate" type="application/rss+xml" title="RSS Feed" href="https://federicocarrone.com/rss.xml" />
+  <link rel="alternate" type="application/atom+xml" title="Atom Feed" href="https://federicocarrone.com/atom.xml" />
+  <link rel="alternate" type="text/plain" title="LLM Context" href="https://federicocarrone.com/llms.txt" />
+  <link rel="alternate" type="text/plain" title="LLM Full Context" href="https://federicocarrone.com/llms-full.txt" />
+  <link rel="alternate" type="text/markdown" title="Markdown" href="https://federicocarrone.com/series/concrete/a-fact-producing-compiler/index.md" />
+
+  <link rel="preconnect" href="https://cloud.umami.is" crossorigin />
+  <link rel="dns-prefetch" href="https://cloud.umami.is" />
+  <link rel="preconnect" href="https://api-gateway.umami.dev" crossorigin />
+  <link rel="dns-prefetch" href="https://api-gateway.umami.dev" />
+
+  <meta name="author" content="Federico Carrone" />
+  <meta name="robots" content="index, follow" />
+  <meta name="description" content="Concrete knows what a program relies on: authority, allocation, recursion, trust and proofs. The next step is exposing those facts to agents and CI." />
+  <meta property="og:title" content="A Fact-Producing Compiler, from the series Concrete" />
+  <meta property="og:description" content="Concrete knows what a program relies on: authority, allocation, recursion, trust and proofs. The next step is exposing those facts to agents and CI." />
+  <meta property="og:site_name" content="Federico Carrone" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="article:published_time" content="2026-04-09T00:00:00Z" />
+  <meta property="article:modified_time" content="2026-10-04T00:00:00Z" />
+  <meta property="article:author" content="https://federicocarrone.com/about/" />
+  <meta property="article:tag" content="concrete" />
+  <meta property="article:tag" content="compilers" />
+  <meta property="article:tag" content="ai" />
+  <meta property="article:tag" content="llm" />
+  <meta property="article:tag" content="formal-verification" />
+  <meta property="article:tag" content="programming-languages" /><meta property="og:type" content="article" />
+  <meta property="og:url" content="https://federicocarrone.com/series/concrete/a-fact-producing-compiler/" />
+  <meta property="og:image" content="https://federicocarrone.com/processed_images/naca-manometer-board.c923fad9c209a3a9.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Two women sit before a wall of vertical glass manometer tubes labelled with the test and run number; one points to a column with a pencil while the other records readings on a clipboard" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="A Fact-Producing Compiler" />
+  <meta name="twitter:description" content="Concrete knows what a program relies on: authority, allocation, recursion, trust and proofs. The next step is exposing those facts to agents and CI." />
+  <meta name="twitter:image" content="https://federicocarrone.com/processed_images/naca-manometer-board.c923fad9c209a3a9.jpg" />
+  <meta name="twitter:site" content="@federicocarrone" />
+  <meta name="twitter:creator" content="@federicocarrone" />
+  <link rel="alternate" hreflang="en" href="https://federicocarrone.com/series/concrete/a-fact-producing-compiler/" />
+  <link rel="alternate" hreflang="x-default" href="https://federicocarrone.com/series/concrete/a-fact-producing-compiler/" />
+  <link rel="alternate" hreflang="es" href="https://federicocarrone.com/es/series/concrete/a-fact-producing-compiler/" />
+  <link rel="canonical" href="https://federicocarrone.com/series/concrete/a-fact-producing-compiler/" />
+
+  <script defer src="https://cloud.umami.is/script.js" data-website-id="062ee306-b2e8-479b-80fd-1afeefa0bb29"></script>
+  <script defer src="https://federicocarrone.com/js/code-copy.js?h=92f422011ed543a4a331"></script>
+  <script defer src="https://federicocarrone.com/js/reading-progress.js?h=8ec4e2a70c0de7366ab0"></script>
+  <script defer src="https://federicocarrone.com/js/ui.js?h=b32485c832f619c91c18"></script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "@id": "https://federicocarrone.com/#website",
+    "url": "https://federicocarrone.com/",
+    "name": "Federico Carrone",
+    "alternateName": "federicocarrone.com",
+    "publisher": {
+      "@type": "Person",
+      "@id": "https://federicocarrone.com/about/#person",
+      "name": "Federico Carrone",
+      "url": "https://federicocarrone.com/about/"
+    },
+    "inLanguage": "en",
+    "potentialAction": {
+      "@type": "SearchAction",
+      "target": {
+        "@type": "EntryPoint",
+        "urlTemplate": "https://federicocarrone.com/search/?q={search_term_string}"
+      },
+      "query-input": "required name=search_term_string"
+    }
+  }
+  </script>
+
+  
+  
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": "A Fact-Producing Compiler",
+    "author": [{
+      "@type": "Person",
+      "@id": "https://federicocarrone.com/about/#person",
+      "name": "Federico Carrone",
+      "url": "https://federicocarrone.com/about/",
+      "sameAs": [
+        "https://x.com/federicocarrone",
+        "https://github.com/unbalancedparentheses",
+        "https://www.linkedin.com/in/federicocarrone/",
+        "https://ergodicgroup.com/team/"
+      ]
+    }],
+    "publisher": {
+      "@type": "Person",
+      "@id": "https://federicocarrone.com/about/#person",
+      "name": "Federico Carrone",
+      "url": "https://federicocarrone.com"
+    },
+    "url": "https://federicocarrone.com/series/concrete/a-fact-producing-compiler/",
+    "isPartOf": [
+      {
+        "@id": "https://federicocarrone.com/#website"
+      },
+      {
+        "@type": "CreativeWorkSeries",
+        "name": "Concrete",
+        "url": "https://federicocarrone.com/series/concrete/"
+      }
+    ],
+    "inLanguage": "en",
+    "datePublished": "2026-04-09",
+    "dateModified": "2026-10-04",
+    "image": "https://federicocarrone.com/processed_images/naca-manometer-board.c923fad9c209a3a9.jpg",
+    "description": "Concrete already knows a lot about what a program relies on: authority, allocation, recursion, trust, safety obligations, and proof evidence. The next step is making those facts easy for agents, CI, and reviewers to use.",
+    "keywords": "concrete, compilers, ai, llm, formal-verification, programming-languages",
+    "wordCount": 1050,
+    "timeRequired": "PT6M",
+    "mainEntityOfPage": {
+      "@type": "WebPage",
+      "@id": "https://federicocarrone.com/series/concrete/a-fact-producing-compiler/"
+    }
+  }
+  </script>
+  
+</head>
+<body class="content-grid has-hero">
+
+<a class="skip-link" href="#main">Skip to content</a>
+<div id="reading-progress" class="full-width" aria-hidden="true"></div><header class="site-header full-width">
+  <a class="site-brand" href="/">Federico Carrone</a>
+  <nav id="menu" aria-label="Main navigation">
+    <button id="menu-toggle" class="menu-toggle" aria-label="Toggle menu" aria-expanded="false">&#9776;</button>
+    <ul>
+      <li><a href="/about/">About</a></li>
+      <li><a href="/work/">Work</a></li>
+      <li><a href="/articles/">Articles</a></li>
+      <li><a href="/series/" aria-current="page">Series</a></li>
+      <li><a href="/talks/">Talks</a></li>
+      <li><a href="/press/">Press</a></li>
+      <li><a href="/library/">Library</a></li>
+      <li><a href="/explore/">Explore</a></li>
+      <li><a href="/licenciatura-sistemas-complejos/">Complex Systems</a></li>
+      <li><a href="/search/">Search</a></li>
+      <li class="lang-switch" aria-label="Language">
+        <span class="lang-current" aria-current="true" title="English">EN</span><a href="https://federicocarrone.com/es/series/concrete/a-fact-producing-compiler/" hreflang="es" lang="es" title="Leer en español">ES</a>
+      </li>
+    </ul>
+  </nav>
+</header>
+
+<main id="main" class="full-width content-grid" vocab="https://schema.org">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Home",
+        "item": "https://federicocarrone.com/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Series",
+        "item": "https://federicocarrone.com/series/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "Concrete",
+        "item": "https://federicocarrone.com/series/concrete/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 4,
+        "name": "A Fact-Producing Compiler"
+      }
+    ]
+  }
+  </script>
+
+  <article class="series-episode" typeof="Article">
+    <span property="isPartOf" typeof="CreativeWorkSeries" hidden><span property="name">Concrete</span><link property="url" href="https://federicocarrone.com/series/concrete/" /></span>
+    <header class="page-hero full-width">
+    <img src="&#x2F;images&#x2F;photos&#x2F;naca-manometer-board.webp"
+  srcset="https://federicocarrone.com/processed_images/naca-manometer-board.bef87bddc3a2f8fa.webp 640w, https://federicocarrone.com/processed_images/naca-manometer-board.a986db2551ff221a.webp 1024w, https://federicocarrone.com/processed_images/naca-manometer-board.1952a5dfad8cd9ca.webp 1600w, https://federicocarrone.com/processed_images/naca-manometer-board.d11ccfb6d925ae03.webp 2400w"
+  sizes="100vw"
+  width="2400" height="1620"
+  alt="Two women sit before a wall of vertical glass manometer tubes labelled with the test and run number; one points to a column with a pencil while the other records readings on a clipboard" fetchpriority="high" />
+    <div class="page-hero-body">
+      <a class="eyebrow" href="/series/concrete/">Series · Concrete — Systems programming with explicit guarantees</a>
+      <h1 property="name">A Fact-Producing Compiler</h1>
+      <p class="page-hero-dek">Concrete already knows a lot about what a program relies on: authority, allocation, recursion, trust, safety obligations, and proof evidence. The next step is making those facts easy for agents, CI, and reviewers to use.</p>
+      <div class="page-hero-meta">
+        <time datetime="2026-04-09" property="datePublished">April 9, 2026</time>
+        <span property="timeRequired" content="PT6M">6 min read</span>
+        <span property="keywords" content="concrete, compilers, ai, llm, formal-verification, programming-languages"><a href="/keywords/concrete/">Concrete</a> · <a href="/keywords/compilers/">compilers</a> · <a href="/keywords/ai/">AI</a> · <a href="/keywords/llm/">LLMs</a> · <a href="/keywords/formal-verification/">Formal Verification</a> · <a href="/keywords/programming-languages/">Programming Languages</a></span>
+      </div>
+    </div>
+  </header>
+  <p class="hero-caption full-width">
+    <span class="eyebrow">On the image</span>
+    <span class="hero-caption-note">The tunnel turned airflow into a row of labelled columns, test 25, run 31, that anyone could read and write down. A fact-producing compiler does the same for code, putting what a program relies on where reviewers, CI and agents can read it.</span>
+    <span>Computers reading the manometer board of the 16-foot wind tunnel, NACA Ames Aeronautical Laboratory, California, January 1943. Photo: NACA, public domain, via Wikimedia Commons.</span>
+  </p>
+
+
+    <div class="reading paper">
+      <aside class="reading-rail">
+        
+  
+  <nav class="toc" aria-label="Table of contents">
+    <h2>Table of contents</h2>
+    <ul>
+      <li>
+        <a href="https://federicocarrone.com/series/concrete/a-fact-producing-compiler/#from-syntax-to-semantics">From syntax to semantics</a>
+      </li>
+      <li>
+        <a href="https://federicocarrone.com/series/concrete/a-fact-producing-compiler/#what-querying-looks-like">What querying looks like</a>
+      </li>
+      <li>
+        <a href="https://federicocarrone.com/series/concrete/a-fact-producing-compiler/#what-we-are-making-queryable">What we are making queryable</a>
+      </li>
+      <li>
+        <a href="https://federicocarrone.com/series/concrete/a-fact-producing-compiler/#the-compiler-should-say-what-is-true">The compiler should say what is true</a>
+      </li>
+    </ul>
+  </nav>
+  
+
+      </aside>
+
+      <div class="prose">
+        
+
+        <blockquote>
+<p>Series note: this article is part of the Concrete series and responds to Dmitri Sotnikov’s <a rel="noopener external" target="_blank" href="https://yogthos.net/posts/2026-04-08-neurosymbolic-mcp.html">Giving LLMs a Formal Reasoning Engine for Code Analysis</a>.
+Related: <a href="https://federicocarrone.com/series/concrete/when-the-compiler-is-the-oracle/">When the Compiler Is the Oracle</a> and <a href="https://federicocarrone.com/series/concrete/the-concrete-programming-language-systems-programming-for-formal-reasoning/">Why Concrete Exists</a>.</p>
+</blockquote>
+<p>When an AI agent explores a codebase, it usually greps for names, reads a few matches, searches for callers, reads those, and tries to piece together a mental model of the program from text fragments. This works about as well as you would expect. The agent is asking structural questions about a program, things like “can user input reach this SQL query?” or “what changes if I touch this function?”, but the only tool it has is text search.</p>
+<p>Yesterday I read Dmitri Sotnikov’s <a rel="noopener external" target="_blank" href="https://yogthos.net/posts/2026-04-08-neurosymbolic-mcp.html">article</a> about giving LLMs a symbolic reasoning engine for code analysis. His tool, <a rel="noopener external" target="_blank" href="https://github.com/yogthos/chiasmus">Chiasmus</a>, parses source code with tree-sitter (a syntax parser), turns definitions and calls into logic facts, and lets an LLM run graph queries instead of grepping through files. That is a much better interface: the agent asks a structural question and gets a structural answer.</p>
+<p>Reading the post gave me a better phrase for part of what we are building with Concrete: a <strong>fact-producing compiler</strong>.</p>
+<p>Concrete is the systems programming language we are building for programs that need auditability. It compiles code into an executable and into checked statements about what that executable can do.</p>
+<span id="continue-reading"></span><h2 id="from-syntax-to-semantics"><a class="zola-anchor" href="#from-syntax-to-semantics" aria-label="Anchor link for: from-syntax-to-semantics">#</a>From syntax to semantics</h2>
+<p>Chiasmus works by recovering structure from source code after the fact: it parses files, extracts which functions exist and what calls what, and turns that into queryable facts. For existing languages that were never designed to expose this information, that is the practical approach.</p>
+<p>Concrete can go further because the compiler already knows more than syntax. Tree-sitter can see that <code>foo</code> calls <code>bar</code>, but the Concrete compiler also knows that <code>bar</code> requires <code>Network</code> authority, that <code>foo</code> carries that authority in its signature, and that the call chain crosses a trusted FFI boundary.</p>
+<p>By authority I mean what code is allowed to do: allocate memory, read files, touch the network, call unsafe code, cross into foreign code. In Concrete, those permissions are part of the program the compiler checks. They are not comments and they are not recovered later by a scanner.</p>
+<p>Today the compiler exposes this as a human report. An authority report on our JSON parser, from March 2026, shows where allocation comes from:</p>
+<pre class="giallo z-code"><code data-lang="plain"><span class="giallo-l"><span>capability Alloc (13 functions):</span></span>
+<span class="giallo-l"><span>  pub store  &lt;- store -&gt; vec_push</span></span>
+<span class="giallo-l"><span>      parse_string  &lt;- parse_string -&gt; store</span></span>
+<span class="giallo-l"><span>  pub parse_value  &lt;- parse_value -&gt; parse_string</span></span>
+<span class="giallo-l"><span>      parse_array  &lt;- parse_array -&gt; vec_push</span></span></code></pre>
+<p>Read one line like this: <code>parse_value</code> needs allocation because it calls <code>parse_string</code>, which eventually stores bytes in a vector.</p>
+<p>The compiler tracks capabilities (<code>File</code>, <code>Network</code>, <code>Alloc</code>, etc.) in function signatures, enforces them transitively, and can report the path that explains why a function needs some authority. It also tracks execution shape: direct recursion, mutual call cycles, and loop boundedness. The <code>predictable</code> profile is the stricter direction: today Concrete reports and checks parts of bounded execution, while the fully enforced profile is still being tightened.</p>
+<p>For proofs, the same rule applies. A report can say whether a claim was merely reported by the compiler, enforced by a compiler check, proved in Lean (a proof assistant), or accepted because of a trusted assumption. Proof evidence is attached to the function name and body fingerprint, so changed code cannot silently keep stale proofs.</p>
+<p>All of this started as human-readable reports. Since then, the project has moved closer to the thing this article is arguing for: one artifact that review tools, CI, and agents can all read. The reports now have proof bundles, source-contract obligations, VC ledgers, traceability output, audit summaries, and better drift detection. The remaining work is not to invent the facts. It is to make the whole surface pleasant to query.</p>
+<h2 id="what-querying-looks-like"><a class="zola-anchor" href="#what-querying-looks-like" aria-label="Anchor link for: what-querying-looks-like">#</a>What querying looks like</h2>
+<p>Consider a routine scenario. A reviewer opens a PR that bumps a dependency. The new version reads environment variables three layers deep in a helper. In Rust, nothing in the function signatures changes and the reviewer has to diff the dependency source or hope the changelog mentions it. In Concrete, the function that calls into that dependency must have declared <code>Env</code> authority or the build breaks.</p>
+<p>I want the same kind of interface for every compiler fact, capabilities included. A first version of that ships now: an agent or tool asks a question with <code>--query</code>, and the compiler returns a checked answer as JSON:</p>
+<p>“Can the packet parser core touch the network?”</p>
+<pre class="giallo z-code"><code data-lang="json"><span class="giallo-l"><span>{</span></span>
+<span class="giallo-l"><span class="z-support">  &quot;schema_version&quot;</span><span>:</span><span class="z-constant"> 1</span><span>,</span></span>
+<span class="giallo-l"><span class="z-support">  &quot;kind&quot;</span><span>:</span><span class="z-punctuation z-definition z-string z-string"> &quot;query_answer&quot;</span><span>,</span></span>
+<span class="giallo-l"><span class="z-support">  &quot;query&quot;</span><span>:</span><span class="z-punctuation z-definition z-string z-string"> &quot;why-capability:decode_header:Network&quot;</span><span>,</span></span>
+<span class="giallo-l"><span class="z-support">  &quot;function&quot;</span><span>:</span><span class="z-punctuation z-definition z-string z-string"> &quot;decode_header&quot;</span><span>,</span></span>
+<span class="giallo-l"><span class="z-support">  &quot;capability&quot;</span><span>:</span><span class="z-punctuation z-definition z-string z-string"> &quot;Network&quot;</span><span>,</span></span>
+<span class="giallo-l"><span class="z-support">  &quot;answer&quot;</span><span>:</span><span class="z-punctuation z-definition z-string z-string"> &quot;not_required&quot;</span><span>,</span></span>
+<span class="giallo-l"><span class="z-support">  &quot;trace&quot;</span><span>: []</span></span>
+<span class="giallo-l"><span>}</span></span></code></pre>
+<p>“Why is main not predictable?”</p>
+<pre class="giallo z-code"><code data-lang="json"><span class="giallo-l"><span>{</span></span>
+<span class="giallo-l"><span class="z-support">  &quot;schema_version&quot;</span><span>:</span><span class="z-constant"> 1</span><span>,</span></span>
+<span class="giallo-l"><span class="z-support">  &quot;kind&quot;</span><span>:</span><span class="z-punctuation z-definition z-string z-string"> &quot;query_answer&quot;</span><span>,</span></span>
+<span class="giallo-l"><span class="z-support">  &quot;query&quot;</span><span>:</span><span class="z-punctuation z-definition z-string z-string"> &quot;predictable:main&quot;</span><span>,</span></span>
+<span class="giallo-l"><span class="z-support">  &quot;function&quot;</span><span>:</span><span class="z-punctuation z-definition z-string z-string"> &quot;main&quot;</span><span>,</span></span>
+<span class="giallo-l"><span class="z-support">  &quot;answer&quot;</span><span>:</span><span class="z-punctuation z-definition z-string z-string"> &quot;fail&quot;</span><span>,</span></span>
+<span class="giallo-l"><span class="z-support">  &quot;gates_failed&quot;</span><span>:</span><span class="z-constant"> 1</span><span>,</span></span>
+<span class="giallo-l"><span class="z-support">  &quot;violations&quot;</span><span>: [</span></span>
+<span class="giallo-l"><span>    {</span></span>
+<span class="giallo-l"><span class="z-support">      &quot;gate&quot;</span><span>:</span><span class="z-punctuation z-definition z-string z-string"> &quot;may block (File)&quot;</span><span>,</span></span>
+<span class="giallo-l"><span class="z-support">      &quot;hint&quot;</span><span>:</span><span class="z-punctuation z-definition z-string z-string"> &quot;Remove File from with(...) or move I/O to a non-predictable caller.&quot;</span><span>,</span></span>
+<span class="giallo-l"><span class="z-support">      &quot;loc&quot;</span><span>: {</span></span>
+<span class="giallo-l"><span class="z-support">        &quot;file&quot;</span><span>:</span><span class="z-punctuation z-definition z-string z-string"> &quot;main.con&quot;</span><span>,</span></span>
+<span class="giallo-l"><span class="z-support">        &quot;line&quot;</span><span>:</span><span class="z-constant"> 9</span></span>
+<span class="giallo-l"><span>      }</span></span>
+<span class="giallo-l"><span>    }</span></span>
+<span class="giallo-l"><span>  ]</span></span>
+<span class="giallo-l"><span>}</span></span></code></pre>
+<p>“Which dependency widened authority since yesterday?” Because the compiler tracks the authority chain for every function, it can return the path.</p>
+<p>The model can explain the result. The compiler should supply it.</p>
+<h2 id="what-we-are-making-queryable"><a class="zola-anchor" href="#what-we-are-making-queryable" aria-label="Anchor link for: what-we-are-making-queryable">#</a>What we are making queryable</h2>
+<p>First, we should expose the facts Concrete is already built around: which functions can allocate, read files, touch the network, call unsafe code, or cross FFI; why each authority is required; which functions recurse or enter call cycles; which loops are bounded; which runtime-safety obligations exist; which proof claims are current, proved, stale, missing, assumed, enforced, reported, or trusted.</p>
+<p>Then it should answer the questions people ask in review. Did this dependency add a path to <code>File</code>, <code>Network</code>, or <code>Env</code>? Did this module become less predictable? Did a proof go stale? Did a trusted boundary move? Did authority widen between yesterday’s build and today’s?</p>
+<p>The fact artifact comes first. A first JSON query interface already exists (<code>concrete file.con --query why-capability:FN:CAP</code>, <code>--query predictable:FN</code>); MCP, CI checks, review tools, and agent integration should read the same checked facts.</p>
+<h2 id="the-compiler-should-say-what-is-true"><a class="zola-anchor" href="#the-compiler-should-say-what-is-true" aria-label="Anchor link for: the-compiler-should-say-what-is-true">#</a>The compiler should say what is true</h2>
+<p>A compiler should say what is true about the program, beyond “type check passed.” What can this function touch? Is it recursive? Are its loops bounded? Does it cross FFI? Is the proof current? Which path explains the authority?</p>
+<p>Those are program facts. Concrete produces some, enforces some, proves some, and labels the rest. The direction is not just better reports. It is a compiler artifact that other tools can safely build on.</p>
+<p><em>Updated October 2026 to match the current compiler: the JSON query interface (<code>--query</code>) now ships.</em></p>
+
+
+        <div class="end-matter">
+          <nav class="previous-next-episodes" aria-label="Series navigation"><a href="https:&#x2F;&#x2F;federicocarrone.com&#x2F;series&#x2F;concrete&#x2F;what-concrete-makes-worse&#x2F;" class="button text-align-start" rel="prev">
+                <span class="episode-nav-label">Previous episode</span>
+                <span class="episode-nav-title">What Concrete Makes Worse</span>
+              </a><a href="https:&#x2F;&#x2F;federicocarrone.com&#x2F;series&#x2F;concrete&#x2F;nutrition-labels-for-trust&#x2F;" class="button text-align-end" rel="next">
+                <span class="episode-nav-label">Next episode</span>
+                <span class="episode-nav-title">Nutrition Labels for Trust</span>
+              </a></nav>
+
+          <p class="series-backlink">From the series <a href="/series/concrete/">Concrete</a>.</p>
+
+          <section class="cite" aria-label="How to cite">
+    <p class="cite-label eyebrow">Cite this</p><p class="cite-plain">Carrone, Federico. “A Fact-Producing Compiler.” From the series <em>Concrete</em>. federicocarrone.com (April 2026). https:&#x2F;&#x2F;federicocarrone.com&#x2F;series&#x2F;concrete&#x2F;a-fact-producing-compiler.</p>
+<pre class="cite-bibtex"><code>@misc{carrone2026factproducing,
+  title        = {A Fact-Producing Compiler},
+  author       = {Carrone, Federico},
+  series       = {Concrete},
+  howpublished = {federicocarrone.com},
+  year         = {2026},
+  month        = apr,
+  url          = {https:&#x2F;&#x2F;federicocarrone.com&#x2F;series&#x2F;concrete&#x2F;a-fact-producing-compiler}
+}</code></pre>
+  </section>
+
+
+          
+<p class="ai-colophon">Written with an LLM in the loop, like everything here. The ideas and the mistakes are mine. <a href="/about/#how-i-write">More on how I write</a>.</p>
+
+
+          
+          <ul class="tag-list" aria-label="Keywords">
+            <li><a href="/keywords/concrete/">Concrete</a></li>
+            <li><a href="/keywords/compilers/">compilers</a></li>
+            <li><a href="/keywords/ai/">AI</a></li>
+            <li><a href="/keywords/llm/">LLMs</a></li>
+            <li><a href="/keywords/formal-verification/">Formal Verification</a></li>
+            <li><a href="/keywords/programming-languages/">Programming Languages</a></li>
+          </ul>
+          
+
+          
+  <nav class="ideas-in" aria-label="Ideas in this piece">
+    <span class="ideas-in-label">Ideas in this piece</span>
+    <a class="ideas-in-chip ideas-in-chip--systems" href="/explore/#idea=proof">Proof</a>
+    <a class="ideas-in-chip ideas-in-chip--systems" href="/explore/#idea=compilers">Compilers</a>
+    <a class="ideas-in-chip ideas-in-chip--systems" href="/explore/#idea=ai">AI</a>
+    <a class="ideas-in-chip ideas-in-chip--systems" href="/explore/#idea=trust">Trust</a>
+  </nav>
+
+
+
+          
+          
+          <nav class="share-bar" aria-label="Share this article">
+            <span class="share-label">Share</span>
+            <a href="https://x.com/intent/tweet?url=https%3A%2F%2Ffedericocarrone%2Ecom%2Fseries%2Fconcrete%2Fa%2Dfact%2Dproducing%2Dcompiler%2F&text=A%20Fact%2DProducing%20Compiler" target="_blank" rel="noopener noreferrer" title="Share on X">X</a>
+            <a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Ffedericocarrone%2Ecom%2Fseries%2Fconcrete%2Fa%2Dfact%2Dproducing%2Dcompiler%2F" target="_blank" rel="noopener noreferrer" title="Share on LinkedIn">LinkedIn</a>
+            <a href="mailto:?subject=A%20Fact%2DProducing%20Compiler&body=https%3A%2F%2Ffedericocarrone%2Ecom%2Fseries%2Fconcrete%2Fa%2Dfact%2Dproducing%2Dcompiler%2F" title="Share via email">Email</a>
+            <button class="share-copy" data-url="https:&#x2F;&#x2F;federicocarrone.com&#x2F;series&#x2F;concrete&#x2F;a-fact-producing-compiler&#x2F;" title="Copy link">Copy link</button>
+          </nav>
+
+          <aside class="newsletter">
+  <p class="newsletter-cta">Enjoyed this? Subscribe to get new essays by email.</p>
+  <form action="https://buttondown.com/api/emails/embed-subscribe/federicocarrone" method="post" class="newsletter-form">
+    <input type="hidden" name="tag" value="federicocarrone.com" />
+    <input type="email" name="email" placeholder="your@email.com" required aria-label="Email address" autocomplete="email" />
+    <button type="submit">Subscribe</button>
+  </form>
+</aside>
+
+        </div>
+      </div>
+    </div>
+
+    
+  <nav class="read-next" aria-label="Read next">
+    <div class="section-head"><h2>Read next</h2></div>
+    <ul class="card-grid">
+      <li>
+        <a class="card" href="https://federicocarrone.com/series/concrete/when-the-compiler-is-the-oracle/">
+          <img src="&#x2F;images&#x2F;photos&#x2F;tide-predicting-machine.webp" class="card-image"
+  srcset="https://federicocarrone.com/processed_images/tide-predicting-machine.80bb764ec7f4bcc6.webp 480w, https://federicocarrone.com/processed_images/tide-predicting-machine.e4908e785a89c862.webp 800w, https://federicocarrone.com/processed_images/tide-predicting-machine.facd0e804908682f.webp 1200w"
+  sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 30vw"
+  width="2048" height="1428"
+  alt="Rows of brass pulleys, gears and sliding frames on the copper-coloured side of a large mechanical analog computer, with a chain running across the wheels" style="object-position:center" loading="lazy" decoding="async" />
+          <span class="card-title">When the Compiler Is the Oracle</span>
+          <span class="card-dek">I ran an autoresearch-style loop on a Concrete program. The compiler told an agent where authority, allocation, and proof surface could improve and confirmed when those properties changed. No profiler, no benchmark noise. Your compiler can answer questions instead of saying pass&#x2F;fail.</span>
+        </a>
+      </li>
+      <li>
+        <a class="card" href="https://federicocarrone.com/articles/the-unreasonable-effectiveness-of-data-and-its-limits/">
+          <img src="&#x2F;images&#x2F;photos&#x2F;santucci-armillary-sphere.webp" class="card-image"
+  srcset="https://federicocarrone.com/processed_images/santucci-armillary-sphere.643e0105523acf92.webp 480w, https://federicocarrone.com/processed_images/santucci-armillary-sphere.2684831cac5a761d.webp 800w, https://federicocarrone.com/processed_images/santucci-armillary-sphere.bee0a4226f5f2d98.webp 1200w"
+  sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 30vw"
+  width="2400" height="1800"
+  alt="A large gilded armillary sphere of nested rings on a carved golden stand, in a dark museum room with smaller globes in lit display cases behind it" style="object-position:center 40%" loading="lazy" decoding="async" />
+          <span class="card-title">The Unreasonable Effectiveness of Data, and Its Limits</span>
+          <span class="card-dek">In 1960 Wigner wondered at the unreasonable effectiveness of mathematics. In 2009 Google answered with the unreasonable effectiveness of data, and AI has spent the years since proving Google right. Symmetry, conservation laws and composition point to AI that looks for rules the way science does, and the machine-checked proofs of the last few months already show it working, with a language model proposing and a formal system checking.</span>
+        </a>
+      </li>
+      <li>
+        <a class="card" href="https://federicocarrone.com/articles/formal-verification-moves-trust/">
+          <img src="&#x2F;images&#x2F;photos&#x2F;difference-engine.webp" class="card-image"
+  srcset="https://federicocarrone.com/processed_images/difference-engine.4b2a06aa0e699d8b.webp 480w, https://federicocarrone.com/processed_images/difference-engine.8a58e1aaa44df9db.webp 800w, https://federicocarrone.com/processed_images/difference-engine.acac159c7496da1c.webp 1200w"
+  sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 30vw"
+  width="2400" height="1983"
+  alt="Brass columns of numbered gear wheels on a working Babbage Difference Engine" style="object-position:center" loading="lazy" decoding="async" />
+          <span class="card-title">A Proof Is Only as Good as Its Spec</span>
+          <span class="card-dek">Formal verification doesn&#x27;t eliminate risk. It relocates it into the spec, the model, and the trusted base. Five runnable Lean 4 proofs that compile cleanly and still sit on real bugs.</span>
+        </a>
+      </li>
+      
+    </ul>
+  </nav>
+  
+
+  </article>
+
+</main>
+
+<footer class="full-width content-grid">
+  <div class="footer">
+    <div class="footer-brand">
+      <a class="site-brand" href="/">Federico Carrone</a>
+      <p>Buenos Aires. Writing on what compounds over time.</p>
+    </div>
+    <div>
+      <h2>Contact me</h2>
+
+      <ul>
+        <li><a href="mailto:mail@fcarrone.com" title="Email">mail@fcarrone.com</a></li>
+        <li><a href="https://x.com/federicocarrone" title="Say hi on X" rel="me">X</a></li>
+        <li><a href="https://github.com/unbalancedparentheses" title="Say hi on GitHub">GitHub</a></li>
+        <li><a href="https://www.linkedin.com/in/federicocarrone/" title="Connect on LinkedIn" rel="me">LinkedIn</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>Companies</h2>
+
+      <ul>
+        <li><a href="https://ergodicgroup.com">ergodicgroup.com</a></li>
+        <li><a href="https://lambdaclass.com/">lambdaclass.com</a></li>
+      </ul>
+    </div>
+
+    <div>
+      <h2>Browse</h2>
+
+      <ul>
+        <li><a href="/keywords/">Topics</a></li>
+        <li><a href="https://federicocarrone.com/rss.xml">RSS</a></li>
+        <li><a href="https://federicocarrone.com/atom.xml">Atom</a></li>
+      </ul>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

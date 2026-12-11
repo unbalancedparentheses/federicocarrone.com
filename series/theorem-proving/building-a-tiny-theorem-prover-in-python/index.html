@@ -1,0 +1,732 @@
+<!doctype html>
+<html lang="en">
+<head><meta http-equiv="content-type" content="text/html; charset=utf-8" />
+
+  <meta
+  http-equiv="content-security-policy"
+  content="default-src 'self'; img-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self' https://cloud.umami.is; child-src 'self' https://www.youtube-nocookie.com; connect-src 'self' https://api-gateway.umami.dev; form-action 'self' https://buttondown.com"
+  >
+
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="color-scheme" content="dark light" />
+  <meta name="theme-color" content="#0a0a0b" />
+
+  <title>Building a Tiny Theorem Prover in Python | Federico Carrone</title>
+
+  <link rel="preload" href="/fonts/gloock-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/fonts/pagella-regular-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="https://federicocarrone.com/style/min/main.css?h=001c20b5937f25491547" />
+  
+  <link rel="stylesheet" href="https://federicocarrone.com/giallo.css" />
+
+  <link rel="icon" type="image/svg+xml" href="https://federicocarrone.com/favicon.svg" />
+  <link rel="icon" type="image/png" sizes="48x48" href="https://federicocarrone.com/favicon-48.png" />
+  <link rel="icon" type="image/x-icon" href="https://federicocarrone.com/favicon.ico" />
+  <link rel="apple-touch-icon" sizes="180x180" href="https://federicocarrone.com/apple-touch-icon.png" />
+  <link rel="alternate" type="application/rss+xml" title="RSS Feed" href="https://federicocarrone.com/rss.xml" />
+  <link rel="alternate" type="application/atom+xml" title="Atom Feed" href="https://federicocarrone.com/atom.xml" />
+  <link rel="alternate" type="text/plain" title="LLM Context" href="https://federicocarrone.com/llms.txt" />
+  <link rel="alternate" type="text/plain" title="LLM Full Context" href="https://federicocarrone.com/llms-full.txt" />
+  <link rel="alternate" type="text/markdown" title="Markdown" href="https://federicocarrone.com/series/theorem-proving/building-a-tiny-theorem-prover-in-python/index.md" />
+
+  <link rel="preconnect" href="https://cloud.umami.is" crossorigin />
+  <link rel="dns-prefetch" href="https://cloud.umami.is" />
+  <link rel="preconnect" href="https://api-gateway.umami.dev" crossorigin />
+  <link rel="dns-prefetch" href="https://api-gateway.umami.dev" />
+
+  <meta name="author" content="Federico Carrone" />
+  <meta name="robots" content="index, follow" />
+  <meta name="description" content="A tiny theorem prover is just a term language, a checker, and a small trusted kernel. We build one in plain Python to make the architecture explicit." />
+  <meta property="og:title" content="Building a Tiny Theorem Prover in Python, from the series Theorem Proving" />
+  <meta property="og:description" content="A tiny theorem prover is just a term language, a checker, and a small trusted kernel. We build one in plain Python to make the architecture explicit." />
+  <meta property="og:site_name" content="Federico Carrone" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="article:published_time" content="2026-03-19T00:00:00Z" />
+  <meta property="article:author" content="https://federicocarrone.com/about/" />
+  <meta property="article:tag" content="theorem proving" />
+  <meta property="article:tag" content="python" />
+  <meta property="article:tag" content="type theory" />
+  <meta property="article:tag" content="formal verification" />
+  <meta property="article:tag" content="logic" />
+  <meta property="article:tag" content="curry-howard" /><meta property="og:type" content="article" />
+  <meta property="og:url" content="https://federicocarrone.com/series/theorem-proving/building-a-tiny-theorem-prover-in-python/" />
+  <meta property="og:image" content="https://federicocarrone.com/processed_images/kilogram-bell-jar.89a3e9d6fb9912c0.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="A polished metal cylinder under two nested glass bell jars on a round base, lit against a black background" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Building a Tiny Theorem Prover in Python" />
+  <meta name="twitter:description" content="A tiny theorem prover is just a term language, a checker, and a small trusted kernel. We build one in plain Python to make the architecture explicit." />
+  <meta name="twitter:image" content="https://federicocarrone.com/processed_images/kilogram-bell-jar.89a3e9d6fb9912c0.jpg" />
+  <meta name="twitter:site" content="@federicocarrone" />
+  <meta name="twitter:creator" content="@federicocarrone" />
+  <link rel="alternate" hreflang="en" href="https://federicocarrone.com/series/theorem-proving/building-a-tiny-theorem-prover-in-python/" />
+  <link rel="alternate" hreflang="x-default" href="https://federicocarrone.com/series/theorem-proving/building-a-tiny-theorem-prover-in-python/" />
+  <link rel="alternate" hreflang="es" href="https://federicocarrone.com/es/series/theorem-proving/building-a-tiny-theorem-prover-in-python/" />
+  <link rel="canonical" href="https://federicocarrone.com/series/theorem-proving/building-a-tiny-theorem-prover-in-python/" />
+
+  <script defer src="https://cloud.umami.is/script.js" data-website-id="062ee306-b2e8-479b-80fd-1afeefa0bb29"></script>
+  <script defer src="https://federicocarrone.com/js/code-copy.js?h=92f422011ed543a4a331"></script>
+  <script defer src="https://federicocarrone.com/js/reading-progress.js?h=8ec4e2a70c0de7366ab0"></script>
+  <script defer src="https://federicocarrone.com/js/ui.js?h=b32485c832f619c91c18"></script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "@id": "https://federicocarrone.com/#website",
+    "url": "https://federicocarrone.com/",
+    "name": "Federico Carrone",
+    "alternateName": "federicocarrone.com",
+    "publisher": {
+      "@type": "Person",
+      "@id": "https://federicocarrone.com/about/#person",
+      "name": "Federico Carrone",
+      "url": "https://federicocarrone.com/about/"
+    },
+    "inLanguage": "en",
+    "potentialAction": {
+      "@type": "SearchAction",
+      "target": {
+        "@type": "EntryPoint",
+        "urlTemplate": "https://federicocarrone.com/search/?q={search_term_string}"
+      },
+      "query-input": "required name=search_term_string"
+    }
+  }
+  </script>
+
+  
+  
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": "Building a Tiny Theorem Prover in Python",
+    "author": [{
+      "@type": "Person",
+      "@id": "https://federicocarrone.com/about/#person",
+      "name": "Federico Carrone",
+      "url": "https://federicocarrone.com/about/",
+      "sameAs": [
+        "https://x.com/federicocarrone",
+        "https://github.com/unbalancedparentheses",
+        "https://www.linkedin.com/in/federicocarrone/",
+        "https://ergodicgroup.com/team/"
+      ]
+    }],
+    "publisher": {
+      "@type": "Person",
+      "@id": "https://federicocarrone.com/about/#person",
+      "name": "Federico Carrone",
+      "url": "https://federicocarrone.com"
+    },
+    "url": "https://federicocarrone.com/series/theorem-proving/building-a-tiny-theorem-prover-in-python/",
+    "isPartOf": [
+      {
+        "@id": "https://federicocarrone.com/#website"
+      },
+      {
+        "@type": "CreativeWorkSeries",
+        "name": "Theorem Proving",
+        "url": "https://federicocarrone.com/series/theorem-proving/"
+      }
+    ],
+    "inLanguage": "en",
+    "datePublished": "2026-03-19",
+    "image": "https://federicocarrone.com/processed_images/kilogram-bell-jar.89a3e9d6fb9912c0.jpg",
+    "description": "A tiny theorem prover is just a term language, a checker, and a small trusted kernel. We build one in plain Python to make the architecture explicit.",
+    "keywords": "theorem proving, python, type theory, formal verification, logic, curry-howard",
+    "wordCount": 1253,
+    "timeRequired": "PT7M",
+    "mainEntityOfPage": {
+      "@type": "WebPage",
+      "@id": "https://federicocarrone.com/series/theorem-proving/building-a-tiny-theorem-prover-in-python/"
+    }
+  }
+  </script>
+  
+</head>
+<body class="content-grid has-hero">
+
+<a class="skip-link" href="#main">Skip to content</a>
+<div id="reading-progress" class="full-width" aria-hidden="true"></div><header class="site-header full-width">
+  <a class="site-brand" href="/">Federico Carrone</a>
+  <nav id="menu" aria-label="Main navigation">
+    <button id="menu-toggle" class="menu-toggle" aria-label="Toggle menu" aria-expanded="false">&#9776;</button>
+    <ul>
+      <li><a href="/about/">About</a></li>
+      <li><a href="/work/">Work</a></li>
+      <li><a href="/articles/">Articles</a></li>
+      <li><a href="/series/" aria-current="page">Series</a></li>
+      <li><a href="/talks/">Talks</a></li>
+      <li><a href="/press/">Press</a></li>
+      <li><a href="/library/">Library</a></li>
+      <li><a href="/explore/">Explore</a></li>
+      <li><a href="/licenciatura-sistemas-complejos/">Complex Systems</a></li>
+      <li><a href="/search/">Search</a></li>
+      <li class="lang-switch" aria-label="Language">
+        <span class="lang-current" aria-current="true" title="English">EN</span><a href="https://federicocarrone.com/es/series/theorem-proving/building-a-tiny-theorem-prover-in-python/" hreflang="es" lang="es" title="Leer en español">ES</a>
+      </li>
+    </ul>
+  </nav>
+</header>
+
+<main id="main" class="full-width content-grid" vocab="https://schema.org">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Home",
+        "item": "https://federicocarrone.com/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Series",
+        "item": "https://federicocarrone.com/series/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "Theorem Proving",
+        "item": "https://federicocarrone.com/series/theorem-proving/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 4,
+        "name": "Building a Tiny Theorem Prover in Python"
+      }
+    ]
+  }
+  </script>
+
+  <article class="series-episode" typeof="Article">
+    <span property="isPartOf" typeof="CreativeWorkSeries" hidden><span property="name">Theorem Proving</span><link property="url" href="https://federicocarrone.com/series/theorem-proving/" /></span>
+    <header class="page-hero full-width is-uncropped">
+    <img src="&#x2F;images&#x2F;photos&#x2F;kilogram-bell-jar.webp"
+  srcset="https://federicocarrone.com/processed_images/kilogram-bell-jar.661d4e8d520f7afb.webp 480w, https://federicocarrone.com/processed_images/kilogram-bell-jar.67856b0d4176d279.webp 640w, https://federicocarrone.com/processed_images/kilogram-bell-jar.9e875b43aa1bc095.webp 800w, https://federicocarrone.com/processed_images/kilogram-bell-jar.abd6a5f365d2d622.webp 1200w, https://federicocarrone.com/processed_images/kilogram-bell-jar.484d61fb99573eea.webp 1600w"
+  sizes="(max-width: 700px) min(100vw, 75.6vh), min(44vw, 36rem, 90.7vh)"
+  width="2400" height="1905"
+  alt="A polished metal cylinder under two nested glass bell jars on a round base, lit against a black background" fetchpriority="high" />
+    <div class="page-hero-body">
+      <a class="eyebrow" href="/series/theorem-proving/">Series · Theorem Proving — From types and programs to machine-checked proofs</a>
+      <h1 property="name">Building a Tiny Theorem Prover in Python</h1>
+      <p class="page-hero-dek">A tiny theorem prover is just a term language, a checker, and a small trusted kernel. We build one in plain Python to make the architecture explicit.</p>
+      <div class="page-hero-meta">
+        <time datetime="2026-03-19" property="datePublished">March 19, 2026</time>
+        <span property="timeRequired" content="PT7M">7 min read</span>
+        <span property="keywords" content="theorem proving, python, type theory, formal verification, logic, curry-howard"><a href="/keywords/theorem-proving/">theorem proving</a> · <a href="/keywords/python/">Python</a> · <a href="/keywords/type-theory/">type theory</a> · <a href="/keywords/formal-verification/">formal verification</a> · <a href="/keywords/logic/">logic</a> · <a href="/keywords/curry-howard/">Curry–Howard</a></span>
+      </div>
+    </div>
+  </header>
+  <p class="hero-caption full-width">
+    <span class="eyebrow">On the image</span>
+    <span class="hero-caption-note">For more than a century every measurement of mass was checked against one small metal cylinder kept under glass. A proof kernel plays the same role: a small trusted object everything else is checked against.</span>
+    <span>A replica of the prototype kilogram under its double bell jar, National Institute of Standards and Technology. Photo: NIST, public domain, via Wikimedia Commons.</span>
+  </p>
+
+
+    <div class="reading paper">
+      <aside class="reading-rail">
+        
+  
+  <nav class="toc" aria-label="Table of contents">
+    <h2>Table of contents</h2>
+    <ul>
+      <li>
+        <a href="https://federicocarrone.com/series/theorem-proving/building-a-tiny-theorem-prover-in-python/#the-smallest-useful-core">The Smallest Useful Core</a>
+      </li>
+      <li>
+        <a href="https://federicocarrone.com/series/theorem-proving/building-a-tiny-theorem-prover-in-python/#terms-propositions-and-contexts">Terms, Propositions, and Contexts</a>
+      </li>
+      <li>
+        <a href="https://federicocarrone.com/series/theorem-proving/building-a-tiny-theorem-prover-in-python/#the-checker-is-the-kernel">The Checker Is the Kernel</a>
+      </li>
+      <li>
+        <a href="https://federicocarrone.com/series/theorem-proving/building-a-tiny-theorem-prover-in-python/#what-the-rules-mean-logically">What the Rules Mean Logically</a>
+        <ul>
+            <li>
+              <a href="https://federicocarrone.com/series/theorem-proving/building-a-tiny-theorem-prover-in-python/#variables">Variables</a>
+            </li>
+            <li>
+              <a href="https://federicocarrone.com/series/theorem-proving/building-a-tiny-theorem-prover-in-python/#lambdas">Lambdas</a>
+            </li>
+            <li>
+              <a href="https://federicocarrone.com/series/theorem-proving/building-a-tiny-theorem-prover-in-python/#applications">Applications</a>
+            </li>
+        </ul>
+      </li>
+      <li>
+        <a href="https://federicocarrone.com/series/theorem-proving/building-a-tiny-theorem-prover-in-python/#first-proof-a-a">First Proof: A -&gt; A</a>
+      </li>
+      <li>
+        <a href="https://federicocarrone.com/series/theorem-proving/building-a-tiny-theorem-prover-in-python/#a-slightly-less-trivial-proof-a-b-a">A Slightly Less Trivial Proof: A -&gt; B -&gt; A</a>
+      </li>
+      <li>
+        <a href="https://federicocarrone.com/series/theorem-proving/building-a-tiny-theorem-prover-in-python/#composition-a-b-b-c-a-c">Composition: (A -&gt; B) -&gt; (B -&gt; C) -&gt; A -&gt; C</a>
+      </li>
+      <li>
+        <a href="https://federicocarrone.com/series/theorem-proving/building-a-tiny-theorem-prover-in-python/#what-this-tiny-prover-cannot-yet-do">What This Tiny Prover Cannot Yet Do</a>
+      </li>
+      <li>
+        <a href="https://federicocarrone.com/series/theorem-proving/building-a-tiny-theorem-prover-in-python/#the-next-useful-extension-pairs">The Next Useful Extension: Pairs</a>
+      </li>
+      <li>
+        <a href="https://federicocarrone.com/series/theorem-proving/building-a-tiny-theorem-prover-in-python/#what-lean-adds-beyond-this">What Lean Adds Beyond This</a>
+      </li>
+      <li>
+        <a href="https://federicocarrone.com/series/theorem-proving/building-a-tiny-theorem-prover-in-python/#why-python-is-the-right-language-for-this-article">Why Python Is the Right Language for This Article</a>
+      </li>
+      <li>
+        <a href="https://federicocarrone.com/series/theorem-proving/building-a-tiny-theorem-prover-in-python/#the-real-lesson">The Real Lesson</a>
+      </li>
+    </ul>
+  </nav>
+  
+
+      </aside>
+
+      <div class="prose">
+        
+
+        <p>The <a href="https://federicocarrone.com/series/theorem-proving/propositions-are-types-proofs-are-programs/">first article</a> in this series explained the Curry-Howard correspondence: propositions are types, proofs are programs. That tells you <em>why</em> theorem proving fits so naturally with programming languages. It does not yet tell you what the machine looks like.</p>
+<p>A theorem prover, concretely, is smaller than most people expect. A tiny theorem prover is just:</p>
+<ol>
+<li>a language for terms</li>
+<li>a language for types / propositions</li>
+<li>a checker that decides whether a term has a type</li>
+<li>a tiny trusted kernel that defines the legal moves</li>
+</ol>
+<p>This article builds that architecture in plain Python. We are not abusing Python’s own type system. Python is just the implementation language. The prover we build has its <em>own</em> terms, its <em>own</em> propositions, and its <em>own</em> checker.</p>
+<p>That distinction matters. The goal here is not to show off host-language cleverness. I want the moving parts to be impossible to miss.</p>
+<span id="continue-reading"></span><h2 id="the-smallest-useful-core"><a class="zola-anchor" href="#the-smallest-useful-core" aria-label="Anchor link for: the-smallest-useful-core">#</a>The Smallest Useful Core</h2>
+<p>If you strip theorem proving down to the bone, you do not need arithmetic, tactics, automation, or even a parser. You need a handful of term forms and a handful of typing rules.</p>
+<p>For a first prover, the right target is:</p>
+<ul>
+<li>implication</li>
+<li>variables</li>
+<li>function abstraction</li>
+<li>function application</li>
+<li>named assumptions in a context</li>
+</ul>
+<p>This is enough to represent the simply typed lambda calculus, which under Curry-Howard corresponds to intuitionistic propositional logic.</p>
+<p>That means we can already represent and verify proofs of statements like:</p>
+<ul>
+<li><code>A -&gt; A</code></li>
+<li><code>A -&gt; B -&gt; A</code></li>
+<li><code>(A -&gt; B) -&gt; (B -&gt; C) -&gt; A -&gt; C</code></li>
+</ul>
+<p>These are not toy programming examples. They are logical theorems.</p>
+<h2 id="terms-propositions-and-contexts"><a class="zola-anchor" href="#terms-propositions-and-contexts" aria-label="Anchor link for: terms-propositions-and-contexts">#</a>Terms, Propositions, and Contexts</h2>
+<p>We need three datatypes:</p>
+<ul>
+<li><strong>Types</strong>: propositions like <code>A</code>, <code>B</code>, or <code>A -&gt; B</code></li>
+<li><strong>Terms</strong>: proofs/programs like variables, lambdas, and applications</li>
+<li><strong>Contexts</strong>: the assumptions currently in scope</li>
+</ul>
+<p>In Python:</p>
+<pre class="giallo z-code"><code data-lang="python"><span class="giallo-l"><span class="z-keyword">from</span><span> dataclasses</span><span class="z-keyword"> import</span><span> dataclass</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-storage z-type">class</span><span class="z-entity z-name"> Type</span><span>:</span></span>
+<span class="giallo-l"><span class="z-keyword">    pass</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-entity z-name">@dataclass</span><span>(</span><span class="z-variable">frozen</span><span class="z-keyword">=</span><span class="z-constant">True</span><span>)</span></span>
+<span class="giallo-l"><span class="z-storage z-type">class</span><span class="z-entity z-name"> Atom</span><span>(</span><span class="z-entity">Type</span><span>):</span></span>
+<span class="giallo-l"><span>    name:</span><span class="z-support"> str</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-entity z-name">@dataclass</span><span>(</span><span class="z-variable">frozen</span><span class="z-keyword">=</span><span class="z-constant">True</span><span>)</span></span>
+<span class="giallo-l"><span class="z-storage z-type">class</span><span class="z-entity z-name"> Arrow</span><span>(</span><span class="z-entity">Type</span><span>):</span></span>
+<span class="giallo-l"><span>    left: Type</span></span>
+<span class="giallo-l"><span>    right: Type</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-storage z-type">class</span><span class="z-entity z-name"> Term</span><span>:</span></span>
+<span class="giallo-l"><span class="z-keyword">    pass</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-entity z-name">@dataclass</span><span>(</span><span class="z-variable">frozen</span><span class="z-keyword">=</span><span class="z-constant">True</span><span>)</span></span>
+<span class="giallo-l"><span class="z-storage z-type">class</span><span class="z-entity z-name"> Var</span><span>(</span><span class="z-entity">Term</span><span>):</span></span>
+<span class="giallo-l"><span>    name:</span><span class="z-support"> str</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-entity z-name">@dataclass</span><span>(</span><span class="z-variable">frozen</span><span class="z-keyword">=</span><span class="z-constant">True</span><span>)</span></span>
+<span class="giallo-l"><span class="z-storage z-type">class</span><span class="z-entity z-name"> Lam</span><span>(</span><span class="z-entity">Term</span><span>):</span></span>
+<span class="giallo-l"><span>    param:</span><span class="z-support"> str</span></span>
+<span class="giallo-l"><span>    param_type: Type</span></span>
+<span class="giallo-l"><span>    body: Term</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-entity z-name">@dataclass</span><span>(</span><span class="z-variable">frozen</span><span class="z-keyword">=</span><span class="z-constant">True</span><span>)</span></span>
+<span class="giallo-l"><span class="z-storage z-type">class</span><span class="z-entity z-name"> App</span><span>(</span><span class="z-entity">Term</span><span>):</span></span>
+<span class="giallo-l"><span>    fn: Term</span></span>
+<span class="giallo-l"><span>    arg: Term</span></span></code></pre>
+<p>The context is just a mapping from variable names to types:</p>
+<pre class="giallo z-code"><code data-lang="python"><span class="giallo-l"><span>Context</span><span class="z-keyword"> =</span><span> dict[</span><span class="z-support">str</span><span>, Type]</span></span></code></pre>
+<p>That mapping is the whole proof language.</p>
+<p>Why these constructors?</p>
+<ul>
+<li><code>Var(x)</code> means “use the assumption named <code>x</code>”</li>
+<li><code>Lam(x, A, body)</code> means “assume <code>x : A</code>, then prove <code>body</code>”</li>
+<li><code>App(f, a)</code> means “apply a proof of <code>A -&gt; B</code> to a proof of <code>A</code> to get a proof of <code>B</code>”</li>
+</ul>
+<p>That is exactly how implication works in natural deduction.</p>
+<h2 id="the-checker-is-the-kernel"><a class="zola-anchor" href="#the-checker-is-the-kernel" aria-label="Anchor link for: the-checker-is-the-kernel">#</a>The Checker Is the Kernel</h2>
+<p>Now we write the only thing that really matters: the checker.</p>
+<pre class="giallo z-code"><code data-lang="python"><span class="giallo-l"><span class="z-storage z-type">def</span><span class="z-entity z-name"> infer</span><span class="z-variable z-parameter z-function">(ctx: Context, term: Term) -&gt; Type:</span></span>
+<span class="giallo-l"><span class="z-keyword">    if</span><span class="z-support"> isinstance</span><span>(term, Var):</span></span>
+<span class="giallo-l"><span class="z-keyword">        if</span><span> term.name</span><span class="z-keyword"> not in</span><span> ctx:</span></span>
+<span class="giallo-l"><span class="z-keyword">            raise</span><span class="z-support"> TypeError</span><span>(</span><span class="z-storage z-type">f</span><span class="z-string">&quot;unbound variable: </span><span class="z-constant">{</span><span>term.name</span><span class="z-constant">}</span><span class="z-string">&quot;</span><span>)</span></span>
+<span class="giallo-l"><span class="z-keyword">        return</span><span> ctx[term.name]</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-keyword">    if</span><span class="z-support"> isinstance</span><span>(term, Lam):</span></span>
+<span class="giallo-l"><span>        new_ctx</span><span class="z-keyword"> =</span><span class="z-support"> dict</span><span>(ctx)</span></span>
+<span class="giallo-l"><span>        new_ctx[term.param]</span><span class="z-keyword"> =</span><span> term.param_type</span></span>
+<span class="giallo-l"><span>        body_type</span><span class="z-keyword"> =</span><span> infer(new_ctx, term.body)</span></span>
+<span class="giallo-l"><span class="z-keyword">        return</span><span> Arrow(term.param_type, body_type)</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-keyword">    if</span><span class="z-support"> isinstance</span><span>(term, App):</span></span>
+<span class="giallo-l"><span>        fn_type</span><span class="z-keyword"> =</span><span> infer(ctx, term.fn)</span></span>
+<span class="giallo-l"><span>        arg_type</span><span class="z-keyword"> =</span><span> infer(ctx, term.arg)</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-keyword">        if not</span><span class="z-support"> isinstance</span><span>(fn_type, Arrow):</span></span>
+<span class="giallo-l"><span class="z-keyword">            raise</span><span class="z-support"> TypeError</span><span>(</span><span class="z-storage z-type">f</span><span class="z-string">&quot;attempted to apply non-function: </span><span class="z-constant">{</span><span>fn_type</span><span class="z-constant">}</span><span class="z-string">&quot;</span><span>)</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-keyword">        if</span><span> fn_type.left</span><span class="z-keyword"> !=</span><span> arg_type:</span></span>
+<span class="giallo-l"><span class="z-keyword">            raise</span><span class="z-support"> TypeError</span><span>(</span></span>
+<span class="giallo-l"><span class="z-storage z-type">                f</span><span class="z-string">&quot;function expected </span><span class="z-constant">{</span><span>fn_type.left</span><span class="z-constant">}</span><span class="z-string">, got </span><span class="z-constant">{</span><span>arg_type</span><span class="z-constant">}</span><span class="z-string">&quot;</span></span>
+<span class="giallo-l"><span>            )</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-keyword">        return</span><span> fn_type.right</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-keyword">    raise</span><span class="z-support"> TypeError</span><span>(</span><span class="z-storage z-type">f</span><span class="z-string">&quot;unknown term: </span><span class="z-constant">{</span><span>term</span><span class="z-constant">}</span><span class="z-string">&quot;</span><span>)</span></span></code></pre>
+<p>This is the trusted kernel.</p>
+<p>If <code>infer</code> is correct, then any term it accepts is a valid proof of the type it returns. If <code>infer</code> is wrong, the system is unsound. Theorem provers target tiny kernels because every line of this function is code you have to trust.</p>
+<h2 id="what-the-rules-mean-logically"><a class="zola-anchor" href="#what-the-rules-mean-logically" aria-label="Anchor link for: what-the-rules-mean-logically">#</a>What the Rules Mean Logically</h2>
+<p>Each branch of <code>infer</code> is one proof rule.</p>
+<h3 id="variables"><a class="zola-anchor" href="#variables" aria-label="Anchor link for: variables">#</a>Variables</h3>
+<pre class="giallo z-code"><code data-lang="python"><span class="giallo-l"><span>infer(ctx, Var(</span><span class="z-punctuation z-definition z-string z-string">&quot;x&quot;</span><span>))</span><span class="z-keyword"> ==</span><span> ctx[</span><span class="z-punctuation z-definition z-string z-string">&quot;x&quot;</span><span>]</span></span></code></pre>
+<p>Logically, this means:</p>
+<ul>
+<li>if <code>x : A</code> is in your assumptions</li>
+<li>then you may conclude <code>A</code></li>
+</ul>
+<p>That is the rule of assumption.</p>
+<h3 id="lambdas"><a class="zola-anchor" href="#lambdas" aria-label="Anchor link for: lambdas">#</a>Lambdas</h3>
+<pre class="giallo z-code"><code data-lang="python"><span class="giallo-l"><span>infer(ctx, Lam(</span><span class="z-punctuation z-definition z-string z-string">&quot;x&quot;</span><span>, A, body))</span><span class="z-keyword"> ==</span><span> Arrow(A, body_type)</span></span></code></pre>
+<p>Logically:</p>
+<ul>
+<li>assume <code>A</code></li>
+<li>under that assumption, derive <code>B</code></li>
+<li>therefore derive <code>A -&gt; B</code></li>
+</ul>
+<p>That is implication introduction.</p>
+<h3 id="applications"><a class="zola-anchor" href="#applications" aria-label="Anchor link for: applications">#</a>Applications</h3>
+<pre class="giallo z-code"><code data-lang="python"><span class="giallo-l"><span>infer(ctx, App(f, a))</span></span></code></pre>
+<p>Logically:</p>
+<ul>
+<li>if <code>f</code> proves <code>A -&gt; B</code></li>
+<li>and <code>a</code> proves <code>A</code></li>
+<li>then <code>f(a)</code> proves <code>B</code></li>
+</ul>
+<p>That is implication elimination, better known as modus ponens.</p>
+<p>The checker enforces logical inference rules directly.</p>
+<h2 id="first-proof-a-a"><a class="zola-anchor" href="#first-proof-a-a" aria-label="Anchor link for: first-proof-a-a">#</a>First Proof: A -&gt; A</h2>
+<p>The identity function is the simplest proof in the system:</p>
+<pre class="giallo z-code"><code data-lang="python"><span class="giallo-l"><span>A</span><span class="z-keyword"> =</span><span> Atom(</span><span class="z-punctuation z-definition z-string z-string">&quot;A&quot;</span><span>)</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span>identity</span><span class="z-keyword"> =</span><span> Lam(</span><span class="z-punctuation z-definition z-string z-string">&quot;x&quot;</span><span>, A, Var(</span><span class="z-punctuation z-definition z-string z-string">&quot;x&quot;</span><span>))</span></span>
+<span class="giallo-l"><span class="z-support">print</span><span>(infer({}, identity))</span></span></code></pre>
+<p>The inferred type is:</p>
+<pre class="giallo z-code"><code data-lang="python"><span class="giallo-l"><span>Arrow(Atom(</span><span class="z-punctuation z-definition z-string z-string">&quot;A&quot;</span><span>), Atom(</span><span class="z-punctuation z-definition z-string z-string">&quot;A&quot;</span><span>))</span></span></code></pre>
+<p>Under Curry-Howard, that means the term proves <code>A -&gt; A</code>.</p>
+<p><code>fun x =&gt; x</code> is both:</p>
+<ul>
+<li>a program that returns its input</li>
+<li>a proof that if <code>A</code> holds, then <code>A</code> holds</li>
+</ul>
+<p>The same term inhabits both interpretations.</p>
+<h2 id="a-slightly-less-trivial-proof-a-b-a"><a class="zola-anchor" href="#a-slightly-less-trivial-proof-a-b-a" aria-label="Anchor link for: a-slightly-less-trivial-proof-a-b-a">#</a>A Slightly Less Trivial Proof: A -&gt; B -&gt; A</h2>
+<p>Now prove that if <code>A</code> holds and <code>B</code> holds, then <code>A</code> holds.</p>
+<pre class="giallo z-code"><code data-lang="python"><span class="giallo-l"><span>A</span><span class="z-keyword"> =</span><span> Atom(</span><span class="z-punctuation z-definition z-string z-string">&quot;A&quot;</span><span>)</span></span>
+<span class="giallo-l"><span>B</span><span class="z-keyword"> =</span><span> Atom(</span><span class="z-punctuation z-definition z-string z-string">&quot;B&quot;</span><span>)</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span>proof</span><span class="z-keyword"> =</span><span> Lam(</span><span class="z-punctuation z-definition z-string z-string">&quot;x&quot;</span><span>, A, Lam(</span><span class="z-punctuation z-definition z-string z-string">&quot;y&quot;</span><span>, B, Var(</span><span class="z-punctuation z-definition z-string z-string">&quot;x&quot;</span><span>)))</span></span>
+<span class="giallo-l"><span class="z-support">print</span><span>(infer({}, proof))</span></span></code></pre>
+<p>The inferred type is:</p>
+<pre class="giallo z-code"><code data-lang="python"><span class="giallo-l"><span>Arrow(A, Arrow(B, A))</span></span></code></pre>
+<p>Logically, that is:</p>
+<p><code>A -&gt; B -&gt; A</code></p>
+<p>The proof is just “ignore the second assumption and return the first one.”</p>
+<p>Ordinary functional programming and formal proof are the same structure seen two ways.</p>
+<h2 id="composition-a-b-b-c-a-c"><a class="zola-anchor" href="#composition-a-b-b-c-a-c" aria-label="Anchor link for: composition-a-b-b-c-a-c">#</a>Composition: (A -&gt; B) -&gt; (B -&gt; C) -&gt; A -&gt; C</h2>
+<p>Now something that feels like actual reasoning:</p>
+<pre class="giallo z-code"><code data-lang="python"><span class="giallo-l"><span>A</span><span class="z-keyword"> =</span><span> Atom(</span><span class="z-punctuation z-definition z-string z-string">&quot;A&quot;</span><span>)</span></span>
+<span class="giallo-l"><span>B</span><span class="z-keyword"> =</span><span> Atom(</span><span class="z-punctuation z-definition z-string z-string">&quot;B&quot;</span><span>)</span></span>
+<span class="giallo-l"><span>C</span><span class="z-keyword"> =</span><span> Atom(</span><span class="z-punctuation z-definition z-string z-string">&quot;C&quot;</span><span>)</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span>compose</span><span class="z-keyword"> =</span><span> Lam(</span></span>
+<span class="giallo-l"><span class="z-punctuation z-definition z-string z-string">    &quot;f&quot;</span><span>, Arrow(A, B),</span></span>
+<span class="giallo-l"><span>    Lam(</span></span>
+<span class="giallo-l"><span class="z-punctuation z-definition z-string z-string">        &quot;g&quot;</span><span>, Arrow(B, C),</span></span>
+<span class="giallo-l"><span>        Lam(</span></span>
+<span class="giallo-l"><span class="z-punctuation z-definition z-string z-string">            &quot;x&quot;</span><span>, A,</span></span>
+<span class="giallo-l"><span>            App(Var(</span><span class="z-punctuation z-definition z-string z-string">&quot;g&quot;</span><span>), App(Var(</span><span class="z-punctuation z-definition z-string z-string">&quot;f&quot;</span><span>), Var(</span><span class="z-punctuation z-definition z-string z-string">&quot;x&quot;</span><span>)))</span></span>
+<span class="giallo-l"><span>        )</span></span>
+<span class="giallo-l"><span>    )</span></span>
+<span class="giallo-l"><span>)</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-support">print</span><span>(infer({}, compose))</span></span></code></pre>
+<p>The checker returns:</p>
+<pre class="giallo z-code"><code data-lang="python"><span class="giallo-l"><span>Arrow(Arrow(A, B), Arrow(Arrow(B, C), Arrow(A, C)))</span></span></code></pre>
+<p>This is proof as composition of evidence:</p>
+<ul>
+<li><code>f</code> turns evidence of <code>A</code> into evidence of <code>B</code></li>
+<li><code>g</code> turns evidence of <code>B</code> into evidence of <code>C</code></li>
+<li>so together they turn evidence of <code>A</code> into evidence of <code>C</code></li>
+</ul>
+<p>In logic, that is a theorem. In programming, it is function composition.</p>
+<p>The same term carries both readings.</p>
+<h2 id="what-this-tiny-prover-cannot-yet-do"><a class="zola-anchor" href="#what-this-tiny-prover-cannot-yet-do" aria-label="Anchor link for: what-this-tiny-prover-cannot-yet-do">#</a>What This Tiny Prover Cannot Yet Do</h2>
+<p>At this point we have a real prover, but it is extremely small.</p>
+<p>It cannot yet express:</p>
+<ul>
+<li>conjunction (<code>A and B</code>)</li>
+<li>disjunction (<code>A or B</code>)</li>
+<li>quantifiers over values</li>
+<li>equality</li>
+<li>natural numbers</li>
+<li>induction</li>
+<li>computation inside types</li>
+</ul>
+<p>That is fine. The first implementation exists to make the kernel architecture legible.</p>
+<p>Even in this tiny form, you can already see the whole pattern:</p>
+<ul>
+<li>terms are proofs</li>
+<li>types are propositions</li>
+<li>checking is proof verification</li>
+</ul>
+<p>Everything more advanced is an extension of that base.</p>
+<h2 id="the-next-useful-extension-pairs"><a class="zola-anchor" href="#the-next-useful-extension-pairs" aria-label="Anchor link for: the-next-useful-extension-pairs">#</a>The Next Useful Extension: Pairs</h2>
+<p>If you wanted to grow this prover one step, the best next move would be conjunction.</p>
+<p>Add:</p>
+<ul>
+<li>a <code>PairType(A, B)</code></li>
+<li>a <code>PairTerm(a, b)</code></li>
+<li>projections <code>Fst</code> and <code>Snd</code></li>
+</ul>
+<p>Then the checker gets three more rules:</p>
+<ul>
+<li>if <code>a : A</code> and <code>b : B</code>, then <code>(a, b) : A and B</code></li>
+<li>if <code>p : A and B</code>, then <code>fst(p) : A</code></li>
+<li>if <code>p : A and B</code>, then <code>snd(p) : B</code></li>
+</ul>
+<p>That would let you prove statements like:</p>
+<ul>
+<li><code>A -&gt; B -&gt; (A and B)</code></li>
+<li><code>(A and B) -&gt; A</code></li>
+<li><code>(A and B) -&gt; B</code></li>
+</ul>
+<p>The architecture would not change. You would just add more term forms and more rules.</p>
+<p>That is the recurring theme in theorem provers: small, explicit rules compose into powerful systems.</p>
+<h2 id="what-lean-adds-beyond-this"><a class="zola-anchor" href="#what-lean-adds-beyond-this" aria-label="Anchor link for: what-lean-adds-beyond-this">#</a>What Lean Adds Beyond This</h2>
+<p>The toy checker here and Lean are the same kind of machine, but Lean adds several layers you immediately miss once you try to prove anything nontrivial:</p>
+<ul>
+<li><strong>Dependent types</strong>: types can mention values</li>
+<li><strong>Definitional equality</strong>: terms can reduce during checking</li>
+<li><strong>Inductive types</strong>: natural numbers, lists, trees, equality, all built into the core theory</li>
+<li><strong>Elaboration</strong>: Lean fills in omitted arguments, infers implicits, and resolves notation</li>
+<li><strong>Tactics</strong>: you work at the level of proof state instead of raw lambda terms</li>
+<li><strong>Automation</strong>: simplifiers, arithmetic solvers, rewriting, decision procedures</li>
+<li><strong>A real trust boundary</strong>: private constructors, kernel isolation, no honor system</li>
+</ul>
+<p>But none of that changes the central picture. There is still a kernel. There are still terms. There are still types. There is still a checker.</p>
+<p>That is why building even a tiny prover is so clarifying. It separates the parts that make the logic work from the parts that make the system pleasant to use.</p>
+<h2 id="why-python-is-the-right-language-for-this-article"><a class="zola-anchor" href="#why-python-is-the-right-language-for-this-article" aria-label="Anchor link for: why-python-is-the-right-language-for-this-article">#</a>Why Python Is the Right Language for This Article</h2>
+<p>Python’s type system is too weak for the Julia-style trick of making the host language do the proving. That is exactly why it is useful here.</p>
+<p>In this article, the prover is explicit:</p>
+<ul>
+<li>the terms are your dataclasses</li>
+<li>the propositions are your dataclasses</li>
+<li>the checker is your function</li>
+<li>the trust boundary is code you can point at with one finger</li>
+</ul>
+<p>Nothing is hidden in the host language. That makes Python a good teaching language for the architecture, even though it would be a bad language for host-type-system metaprogramming.</p>
+<h2 id="the-real-lesson"><a class="zola-anchor" href="#the-real-lesson" aria-label="Anchor link for: the-real-lesson">#</a>The Real Lesson</h2>
+<p>The distance from ordinary interpreter code to a theorem prover kernel is much smaller than most programmers think. You start with:</p>
+<ul>
+<li>a syntax</li>
+<li>a few inference rules</li>
+<li>a checker that enforces them</li>
+</ul>
+<p>That is enough to get a real notion of proof.</p>
+<p>Lean is the same architecture, pushed further and engineered better.</p>
+<p>The <a href="https://federicocarrone.com/series/theorem-proving/programming-a-mini-lean-in-julias-type-system/">next article</a> shows the complementary perspective: instead of implementing the prover explicitly, it embeds a tiny one inside Julia’s own type system. Same ideas, different lesson.</p>
+
+
+        <div class="end-matter">
+          <nav class="previous-next-episodes" aria-label="Series navigation"><a href="https:&#x2F;&#x2F;federicocarrone.com&#x2F;series&#x2F;theorem-proving&#x2F;propositions-are-types-proofs-are-programs&#x2F;" class="button text-align-start" rel="prev">
+                <span class="episode-nav-label">Previous episode</span>
+                <span class="episode-nav-title">Propositions Are Types, Proofs Are Programs</span>
+              </a><a href="https:&#x2F;&#x2F;federicocarrone.com&#x2F;series&#x2F;theorem-proving&#x2F;programming-a-mini-lean-in-julias-type-system&#x2F;" class="button text-align-end" rel="next">
+                <span class="episode-nav-label">Next episode</span>
+                <span class="episode-nav-title">Programming a Mini-Lean in Julia&#x27;s Type System</span>
+              </a></nav>
+
+          <p class="series-backlink">From the series <a href="/series/theorem-proving/">Theorem Proving</a>.</p>
+
+          <section class="cite" aria-label="How to cite">
+    <p class="cite-label eyebrow">Cite this</p><p class="cite-plain">Carrone, Federico. “Building a Tiny Theorem Prover in Python.” From the series <em>Theorem Proving</em>. federicocarrone.com (March 2026). https:&#x2F;&#x2F;federicocarrone.com&#x2F;series&#x2F;theorem-proving&#x2F;building-a-tiny-theorem-prover-in-python.</p>
+<pre class="cite-bibtex"><code>@misc{carrone2026buildingtiny,
+  title        = {Building a Tiny Theorem Prover in Python},
+  author       = {Carrone, Federico},
+  series       = {Theorem Proving},
+  howpublished = {federicocarrone.com},
+  year         = {2026},
+  month        = mar,
+  url          = {https:&#x2F;&#x2F;federicocarrone.com&#x2F;series&#x2F;theorem-proving&#x2F;building-a-tiny-theorem-prover-in-python}
+}</code></pre>
+  </section>
+
+
+          
+<p class="ai-colophon">Written with an LLM in the loop, like everything here. The ideas and the mistakes are mine. <a href="/about/#how-i-write">More on how I write</a>.</p>
+
+
+          
+          <ul class="tag-list" aria-label="Keywords">
+            <li><a href="/keywords/theorem-proving/">theorem proving</a></li>
+            <li><a href="/keywords/python/">Python</a></li>
+            <li><a href="/keywords/type-theory/">type theory</a></li>
+            <li><a href="/keywords/formal-verification/">formal verification</a></li>
+            <li><a href="/keywords/logic/">logic</a></li>
+            <li><a href="/keywords/curry-howard/">Curry–Howard</a></li>
+          </ul>
+          
+
+          
+  <nav class="ideas-in" aria-label="Ideas in this piece">
+    <span class="ideas-in-label">Ideas in this piece</span>
+    <a class="ideas-in-chip ideas-in-chip--systems" href="/explore/#idea=proof">Proof</a>
+    <a class="ideas-in-chip ideas-in-chip--systems" href="/explore/#idea=types">Types</a>
+    <a class="ideas-in-chip ideas-in-chip--systems" href="/explore/#idea=trust">Trust</a>
+  </nav>
+
+
+
+          
+          
+          <nav class="share-bar" aria-label="Share this article">
+            <span class="share-label">Share</span>
+            <a href="https://x.com/intent/tweet?url=https%3A%2F%2Ffedericocarrone%2Ecom%2Fseries%2Ftheorem%2Dproving%2Fbuilding%2Da%2Dtiny%2Dtheorem%2Dprover%2Din%2Dpython%2F&text=Building%20a%20Tiny%20Theorem%20Prover%20in%20Python" target="_blank" rel="noopener noreferrer" title="Share on X">X</a>
+            <a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Ffedericocarrone%2Ecom%2Fseries%2Ftheorem%2Dproving%2Fbuilding%2Da%2Dtiny%2Dtheorem%2Dprover%2Din%2Dpython%2F" target="_blank" rel="noopener noreferrer" title="Share on LinkedIn">LinkedIn</a>
+            <a href="mailto:?subject=Building%20a%20Tiny%20Theorem%20Prover%20in%20Python&body=https%3A%2F%2Ffedericocarrone%2Ecom%2Fseries%2Ftheorem%2Dproving%2Fbuilding%2Da%2Dtiny%2Dtheorem%2Dprover%2Din%2Dpython%2F" title="Share via email">Email</a>
+            <button class="share-copy" data-url="https:&#x2F;&#x2F;federicocarrone.com&#x2F;series&#x2F;theorem-proving&#x2F;building-a-tiny-theorem-prover-in-python&#x2F;" title="Copy link">Copy link</button>
+          </nav>
+
+          <aside class="newsletter">
+  <p class="newsletter-cta">Enjoyed this? Subscribe to get new essays by email.</p>
+  <form action="https://buttondown.com/api/emails/embed-subscribe/federicocarrone" method="post" class="newsletter-form">
+    <input type="hidden" name="tag" value="federicocarrone.com" />
+    <input type="email" name="email" placeholder="your@email.com" required aria-label="Email address" autocomplete="email" />
+    <button type="submit">Subscribe</button>
+  </form>
+</aside>
+
+        </div>
+      </div>
+    </div>
+
+    
+  <nav class="read-next" aria-label="Read next">
+    <div class="section-head"><h2>Read next</h2></div>
+    <ul class="card-grid">
+      <li>
+        <a class="card" href="https://federicocarrone.com/series/theorem-proving/propositions-are-types-proofs-are-programs/">
+          <img src="&#x2F;images&#x2F;photos&#x2F;rosetta-stone.webp" class="card-image"
+  srcset="https://federicocarrone.com/processed_images/rosetta-stone.4c3118d2cdf0bcf6.webp 480w, https://federicocarrone.com/processed_images/rosetta-stone.75e8bd87354d5904.webp 800w, https://federicocarrone.com/processed_images/rosetta-stone.a925add641e2581e.webp 1200w"
+  sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 30vw"
+  width="1800" height="2106"
+  alt="A dark grey granodiorite slab with a broken top edge, its face covered in three bands of inscriptions in hieroglyphic, Demotic and Greek scripts" style="object-position:center" loading="lazy" decoding="async" />
+          <span class="card-title">Propositions Are Types, Proofs Are Programs</span>
+          <span class="card-dek">The Curry-Howard correspondence says that types and logical propositions are the same thing. Understanding why changes how you think about both programming and mathematics.</span>
+        </a>
+      </li>
+      <li>
+        <a class="card" href="https://federicocarrone.com/series/concrete/proving-systems-code-in-lean/">
+          <img src="&#x2F;images&#x2F;photos&#x2F;gotthard-bridge-load-test.webp" class="card-image"
+  srcset="https://federicocarrone.com/processed_images/gotthard-bridge-load-test.e68c676c093f245d.webp 480w, https://federicocarrone.com/processed_images/gotthard-bridge-load-test.2c721aeec530db80.webp 800w, https://federicocarrone.com/processed_images/gotthard-bridge-load-test.0b77ed53c6cadf4c.webp 1200w"
+  sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 30vw"
+  width="2400" height="1350"
+  alt="Five steam locomotives stand in a row on an iron lattice railway bridge carried on tall stone piers over a misty Alpine gorge" style="object-position:center" loading="lazy" decoding="async" />
+          <span class="card-title">Can I prove Concrete programs in Lean?</span>
+          <span class="card-dek">The original roadmap for proving Concrete programs in Lean, updated now that part of that bridge exists: source contracts, proof obligations, Lean-checked evidence, stale detection, and an explicit trusted base.</span>
+        </a>
+      </li>
+      <li>
+        <a class="card" href="https://federicocarrone.com/series/concrete/when-the-compiler-is-the-oracle/">
+          <img src="&#x2F;images&#x2F;photos&#x2F;tide-predicting-machine.webp" class="card-image"
+  srcset="https://federicocarrone.com/processed_images/tide-predicting-machine.80bb764ec7f4bcc6.webp 480w, https://federicocarrone.com/processed_images/tide-predicting-machine.e4908e785a89c862.webp 800w, https://federicocarrone.com/processed_images/tide-predicting-machine.facd0e804908682f.webp 1200w"
+  sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 30vw"
+  width="2048" height="1428"
+  alt="Rows of brass pulleys, gears and sliding frames on the copper-coloured side of a large mechanical analog computer, with a chain running across the wheels" style="object-position:center" loading="lazy" decoding="async" />
+          <span class="card-title">When the Compiler Is the Oracle</span>
+          <span class="card-dek">I ran an autoresearch-style loop on a Concrete program. The compiler told an agent where authority, allocation, and proof surface could improve and confirmed when those properties changed. No profiler, no benchmark noise. Your compiler can answer questions instead of saying pass&#x2F;fail.</span>
+        </a>
+      </li>
+      
+    </ul>
+  </nav>
+  
+
+  </article>
+
+</main>
+
+<footer class="full-width content-grid">
+  <div class="footer">
+    <div class="footer-brand">
+      <a class="site-brand" href="/">Federico Carrone</a>
+      <p>Buenos Aires. Writing on what compounds over time.</p>
+    </div>
+    <div>
+      <h2>Contact me</h2>
+
+      <ul>
+        <li><a href="mailto:mail@fcarrone.com" title="Email">mail@fcarrone.com</a></li>
+        <li><a href="https://x.com/federicocarrone" title="Say hi on X" rel="me">X</a></li>
+        <li><a href="https://github.com/unbalancedparentheses" title="Say hi on GitHub">GitHub</a></li>
+        <li><a href="https://www.linkedin.com/in/federicocarrone/" title="Connect on LinkedIn" rel="me">LinkedIn</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>Companies</h2>
+
+      <ul>
+        <li><a href="https://ergodicgroup.com">ergodicgroup.com</a></li>
+        <li><a href="https://lambdaclass.com/">lambdaclass.com</a></li>
+      </ul>
+    </div>
+
+    <div>
+      <h2>Browse</h2>
+
+      <ul>
+        <li><a href="/keywords/">Topics</a></li>
+        <li><a href="https://federicocarrone.com/rss.xml">RSS</a></li>
+        <li><a href="https://federicocarrone.com/atom.xml">Atom</a></li>
+      </ul>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

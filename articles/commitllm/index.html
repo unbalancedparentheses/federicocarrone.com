@@ -1,0 +1,458 @@
+<!doctype html>
+<html lang="en">
+<head><meta http-equiv="content-type" content="text/html; charset=utf-8" />
+
+  <meta
+  http-equiv="content-security-policy"
+  content="default-src 'self'; img-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self' https://cloud.umami.is; child-src 'self' https://www.youtube-nocookie.com; connect-src 'self' https://api-gateway.umami.dev; form-action 'self' https://buttondown.com"
+  >
+
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="color-scheme" content="dark light" />
+  <meta name="theme-color" content="#0a0a0b" />
+
+  <title>CommitLLM: How to Verify an LLM Inference | Federico Carrone</title>
+
+  <link rel="preload" href="/fonts/gloock-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/fonts/pagella-regular-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="https://federicocarrone.com/style/min/main.css?h=001c20b5937f25491547" />
+  
+  <link rel="stylesheet" href="https://federicocarrone.com/giallo.css" />
+
+  <link rel="icon" type="image/svg+xml" href="https://federicocarrone.com/favicon.svg" />
+  <link rel="icon" type="image/png" sizes="48x48" href="https://federicocarrone.com/favicon-48.png" />
+  <link rel="icon" type="image/x-icon" href="https://federicocarrone.com/favicon.ico" />
+  <link rel="apple-touch-icon" sizes="180x180" href="https://federicocarrone.com/apple-touch-icon.png" />
+  <link rel="alternate" type="application/rss+xml" title="RSS Feed" href="https://federicocarrone.com/rss.xml" />
+  <link rel="alternate" type="application/atom+xml" title="Atom Feed" href="https://federicocarrone.com/atom.xml" />
+  <link rel="alternate" type="text/plain" title="LLM Context" href="https://federicocarrone.com/llms.txt" />
+  <link rel="alternate" type="text/plain" title="LLM Full Context" href="https://federicocarrone.com/llms-full.txt" />
+  <link rel="alternate" type="text/markdown" title="Markdown" href="https://federicocarrone.com/articles/commitllm/index.md" />
+
+  <link rel="preconnect" href="https://cloud.umami.is" crossorigin />
+  <link rel="dns-prefetch" href="https://cloud.umami.is" />
+  <link rel="preconnect" href="https://api-gateway.umami.dev" crossorigin />
+  <link rel="dns-prefetch" href="https://api-gateway.umami.dev" />
+
+  <meta name="author" content="Federico Carrone" />
+  <meta name="robots" content="index, follow" />
+  <meta name="description" content="LLM APIs ask you to trust they ran the model they advertise. CommitLLM adds cryptographic receipts and audits without zero-knowledge prover costs." />
+  <meta property="og:title" content="CommitLLM: How to Verify an LLM Inference" />
+  <meta property="og:description" content="LLM APIs ask you to trust they ran the model they advertise. CommitLLM adds cryptographic receipts and audits without zero-knowledge prover costs." />
+  <meta property="og:site_name" content="Federico Carrone" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="article:published_time" content="2026-04-02T00:00:00Z" />
+  <meta property="article:author" content="https://federicocarrone.com/about/" />
+  <meta property="article:tag" content="cryptography" />
+  <meta property="article:tag" content="llm" />
+  <meta property="article:tag" content="verification" />
+  <meta property="article:tag" content="inference" /><meta property="og:type" content="article" />
+  <meta property="og:url" content="https://federicocarrone.com/articles/commitllm/" />
+  <meta property="og:image" content="https://federicocarrone.com/processed_images/very-large-array.ebe8aaafb2874fe7.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Aerial view of the Y-shaped Very Large Array spread across a pale desert plain" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="CommitLLM: How to Verify an LLM Inference" />
+  <meta name="twitter:description" content="LLM APIs ask you to trust they ran the model they advertise. CommitLLM adds cryptographic receipts and audits without zero-knowledge prover costs." />
+  <meta name="twitter:image" content="https://federicocarrone.com/processed_images/very-large-array.ebe8aaafb2874fe7.jpg" />
+  <meta name="twitter:site" content="@federicocarrone" />
+  <meta name="twitter:creator" content="@federicocarrone" />
+  <link rel="alternate" hreflang="en" href="https://federicocarrone.com/articles/commitllm/" />
+  <link rel="alternate" hreflang="x-default" href="https://federicocarrone.com/articles/commitllm/" />
+  <link rel="alternate" hreflang="es" href="https://federicocarrone.com/es/articles/commitllm/" />
+  <link rel="canonical" href="https://federicocarrone.com/articles/commitllm/" />
+
+  <script defer src="https://cloud.umami.is/script.js" data-website-id="062ee306-b2e8-479b-80fd-1afeefa0bb29"></script>
+  <script defer src="https://federicocarrone.com/js/code-copy.js?h=92f422011ed543a4a331"></script>
+  <script defer src="https://federicocarrone.com/js/reading-progress.js?h=8ec4e2a70c0de7366ab0"></script>
+  <script defer src="https://federicocarrone.com/js/ui.js?h=b32485c832f619c91c18"></script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "@id": "https://federicocarrone.com/#website",
+    "url": "https://federicocarrone.com/",
+    "name": "Federico Carrone",
+    "alternateName": "federicocarrone.com",
+    "publisher": {
+      "@type": "Person",
+      "@id": "https://federicocarrone.com/about/#person",
+      "name": "Federico Carrone",
+      "url": "https://federicocarrone.com/about/"
+    },
+    "inLanguage": "en",
+    "potentialAction": {
+      "@type": "SearchAction",
+      "target": {
+        "@type": "EntryPoint",
+        "urlTemplate": "https://federicocarrone.com/search/?q={search_term_string}"
+      },
+      "query-input": "required name=search_term_string"
+    }
+  }
+  </script>
+
+  
+  
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": "CommitLLM: How to Verify an LLM Inference",
+    "author": [{
+      "@type": "Person",
+      "@id": "https://federicocarrone.com/about/#person",
+      "name": "Federico Carrone",
+      "url": "https://federicocarrone.com/about/",
+      "sameAs": [
+        "https://x.com/federicocarrone",
+        "https://github.com/unbalancedparentheses",
+        "https://www.linkedin.com/in/federicocarrone/",
+        "https://ergodicgroup.com/team/"
+      ]
+    }],
+    "publisher": {
+      "@type": "Person",
+      "@id": "https://federicocarrone.com/about/#person",
+      "name": "Federico Carrone",
+      "url": "https://federicocarrone.com"
+    },
+    "url": "https://federicocarrone.com/articles/commitllm/",
+    "isPartOf": {
+      "@id": "https://federicocarrone.com/#website"
+    },
+    "inLanguage": "en",
+    "datePublished": "2026-04-02",
+    "image": "https://federicocarrone.com/processed_images/very-large-array.ebe8aaafb2874fe7.jpg",
+    "description": "LLM APIs ask you to trust that the provider ran the model and settings they advertise. CommitLLM adds cryptographic receipts and audits without zero-knowledge prover costs.",
+    "keywords": "cryptography, llm, verification, inference",
+    "wordCount": 1250,
+    "timeRequired": "PT7M",
+    "mainEntityOfPage": {
+      "@type": "WebPage",
+      "@id": "https://federicocarrone.com/articles/commitllm/"
+    }
+  }
+  </script>
+  
+</head>
+<body class="content-grid has-hero">
+
+<a class="skip-link" href="#main">Skip to content</a>
+<div id="reading-progress" class="full-width" aria-hidden="true"></div><header class="site-header full-width">
+  <a class="site-brand" href="/">Federico Carrone</a>
+  <nav id="menu" aria-label="Main navigation">
+    <button id="menu-toggle" class="menu-toggle" aria-label="Toggle menu" aria-expanded="false">&#9776;</button>
+    <ul>
+      <li><a href="/about/">About</a></li>
+      <li><a href="/work/">Work</a></li>
+      <li><a href="/articles/" aria-current="page">Articles</a></li>
+      <li><a href="/series/">Series</a></li>
+      <li><a href="/talks/">Talks</a></li>
+      <li><a href="/press/">Press</a></li>
+      <li><a href="/library/">Library</a></li>
+      <li><a href="/explore/">Explore</a></li>
+      <li><a href="/licenciatura-sistemas-complejos/">Complex Systems</a></li>
+      <li><a href="/search/">Search</a></li>
+      <li class="lang-switch" aria-label="Language">
+        <span class="lang-current" aria-current="true" title="English">EN</span><a href="https://federicocarrone.com/es/articles/commitllm/" hreflang="es" lang="es" title="Leer en español">ES</a>
+      </li>
+    </ul>
+  </nav>
+</header>
+
+<main id="main" class="full-width content-grid" vocab="https://schema.org">
+<script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Home",
+        "item": "https://federicocarrone.com/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Articles",
+        "item": "https://federicocarrone.com/articles/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "CommitLLM: How to Verify an LLM Inference"
+      }
+    ]
+  }
+  </script>
+
+  <article class="article" typeof="Article">
+    <header class="page-hero full-width">
+    <img src="&#x2F;images&#x2F;photos&#x2F;very-large-array.webp"
+  srcset="https://federicocarrone.com/processed_images/very-large-array.2fb3213ca42aa925.webp 640w, https://federicocarrone.com/processed_images/very-large-array.3c177a1f852df272.webp 1024w, https://federicocarrone.com/processed_images/very-large-array.525b369b87df7381.webp 1600w, https://federicocarrone.com/processed_images/very-large-array.7273171629cefb4d.webp 2400w"
+  sizes="100vw"
+  width="2400" height="1600"
+  alt="Aerial view of the Y-shaped Very Large Array spread across a pale desert plain" fetchpriority="high" />
+    <div class="page-hero-body">
+      <a class="eyebrow" href="/articles/">Essay</a>
+      <h1 property="name">CommitLLM: How to Verify an LLM Inference</h1>
+      <p class="page-hero-dek">LLM APIs ask you to trust that the provider ran the model and settings they advertise. CommitLLM adds cryptographic receipts and audits without zero-knowledge prover costs.</p>
+      <div class="page-hero-meta">
+        <time datetime="2026-04-02" property="datePublished">April 2, 2026</time>
+        <span property="timeRequired" content="PT7M">7 min read</span>
+        <span property="keywords" content="cryptography, llm, verification, inference"><a href="/keywords/cryptography/">cryptography</a> · <a href="/keywords/llm/">LLMs</a> · <a href="/keywords/verification/">verification</a> · <a href="/keywords/inference/">inference</a></span>
+      </div>
+    </div>
+  </header>
+  <p class="hero-caption full-width">
+    <span class="eyebrow">On the image</span>
+    <span class="hero-caption-note">Twenty-seven dishes each record the same signal, and the array only trusts what they agree on. CommitLLM asks for the same kind of cross-checkable record from an LLM provider.</span>
+    <span>The Very Large Array radio telescope on the Plains of San Agustin, New Mexico, 2002. Image: Jesse Allen, NASA Earth Observatory, public domain.</span>
+  </p>
+
+
+    <div class="reading paper">
+      <aside class="reading-rail">
+        
+  
+  <nav class="toc" aria-label="Table of contents">
+    <h2>Table of contents</h2>
+    <ul>
+      <li>
+        <a href="https://federicocarrone.com/articles/commitllm/#how-one-audited-response-works">How one audited response works</a>
+      </li>
+      <li>
+        <a href="https://federicocarrone.com/articles/commitllm/#why-this-is-cheap-enough-to-matter">Why this is cheap enough to matter</a>
+      </li>
+      <li>
+        <a href="https://federicocarrone.com/articles/commitllm/#what-the-receipt-binds">What the receipt binds</a>
+      </li>
+      <li>
+        <a href="https://federicocarrone.com/articles/commitllm/#where-the-guarantees-are-exact-and-where-they-are-not">Where the guarantees are exact and where they are not</a>
+      </li>
+      <li>
+        <a href="https://federicocarrone.com/articles/commitllm/#numbers">Numbers</a>
+      </li>
+      <li>
+        <a href="https://federicocarrone.com/articles/commitllm/#why-not-zk">Why not ZK</a>
+      </li>
+      <li>
+        <a href="https://federicocarrone.com/articles/commitllm/#open-work">Open work</a>
+      </li>
+    </ul>
+  </nav>
+  
+
+      </aside>
+
+      <div class="prose">
+        
+
+        <p>You send a prompt to an LLM API. The provider says it ran Llama 70B. Maybe it did. Maybe it served a smaller model to save money, changed the quantization, altered the decode settings, or patched the answer after generation. Today you usually cannot tell. You get text back, an invoice, and a promise.</p>
+<p>For casual use, a promise is often enough. For enterprise procurement, regulated systems, benchmark evaluation, or agent workflows making consequential decisions, it is not. If the model behind the answer matters, “trust us” is not a satisfying interface.</p>
+<span id="continue-reading"></span>
+<p>Today you get two unsatisfying options. Statistical fingerprinting can give you evidence, but not exact per-response verification. Zero-knowledge proofs can give you much stronger guarantees, but the prover cost is still too high for production serving. You either get weak signals or strong proofs you cannot afford.</p>
+<p>We built <a rel="noopener external" target="_blank" href="https://github.com/lambdaclass/commitllm">CommitLLM</a> to sit in that gap. The provider keeps the normal GPU serving path. No proving circuit. No per-response proof generation. The model answers normally, returns a compact receipt, and only opens internal trace data if the client asks for an audit.</p>
+<aside class="toolkit">
+  <p class="toolkit-label">Key takeaways</p>
+  <ul>
+<li>LLM APIs ask you to trust that the provider ran the model and settings it advertised. Today you usually cannot tell, and for procurement, regulated systems, or consequential agents that is not enough.</li>
+<li>CommitLLM binds each response to a committed deployment surface (weights, quantization, tokenizer, chat template, decode policy, post-processing) with a compact receipt, and opens internal trace data only when the client challenges it.</li>
+<li>It is cheap enough to use in production: about 12 to 14 percent generation overhead, CPU-side verification (roughly 1.3 ms per challenged token, 10 ms for a full audit), so the normal serving path stays normal.</li>
+<li>It is honest about guarantee strength: the matmul shell is exact via Freivalds, the attention interior is only approximate and confined to a tight corridor, and anything unreplayable is rejected fail-closed.</li>
+<li>It is not zero-knowledge: an interactive audit with a client-held key, not a transferable succinct proof, but the economics work today where ZK does not.</li>
+</ul>
+
+</aside>
+<h2 id="how-one-audited-response-works"><a class="zola-anchor" href="#how-one-audited-response-works" aria-label="Anchor link for: how-one-audited-response-works">#</a>How one audited response works</h2>
+<p>At a high level, the protocol is simple:</p>
+<ol>
+<li>The provider commits to the deployment surface: model weights, quantization, tokenizer, chat template, decode policy, and post-processing.</li>
+<li>The client sends a prompt and gets back both the model output and a receipt binding that response to the committed deployment.</li>
+<li>Most of the time, that is enough. The normal path stays fast.</li>
+<li>If the response matters, the client challenges specific tokens and internal states.</li>
+<li>The provider opens the requested trace data, and the verifier checks it on CPU against the committed model and configuration.</li>
+</ol>
+<p>The point is not to prove every inference up front. The point is to make cheating risky and cheap to detect without forcing the provider to run a cryptographic proving farm.</p>
+<h2 id="why-this-is-cheap-enough-to-matter"><a class="zola-anchor" href="#why-this-is-cheap-enough-to-matter" aria-label="Anchor link for: why-this-is-cheap-enough-to-matter">#</a>Why this is cheap enough to matter</h2>
+<p>The practical insight is that transformers spend most of their time doing matrix multiplication. If you can check those multiplies cheaply, the rest becomes manageable.</p>
+<p>The trick that makes this work is old. Freivalds published it in 1977. It gives you a way to test whether a matrix multiplication was done correctly without fully recomputing it.</p>
+<p>Suppose the provider claims it computed <code>z = W @ x</code> for some public weight matrix <code>W</code>. Recomputing <code>W @ x</code> directly is expensive. But if the verifier has a secret random vector <code>r</code> and has precomputed <code>v = r^T @ W</code>, then checking whether <code>v . x == r^T . z</code> costs only a dot product. If the provider used the wrong weights or produced the wrong output, the check fails with overwhelming probability.</p>
+<p>That covers the expensive shell of the transformer: <code>W_q</code>, <code>W_k</code>, <code>W_v</code>, <code>W_o</code>, <code>W_gate</code>, <code>W_up</code>, <code>W_down</code>, and <code>LM_head</code>. The remaining operations, RMSNorm, RoPE, SiLU, and the quantization bridges, are small enough to replay exactly.</p>
+<h2 id="what-the-receipt-binds"><a class="zola-anchor" href="#what-the-receipt-binds" aria-label="Anchor link for: what-the-receipt-binds">#</a>What the receipt binds</h2>
+<p>The receipt does not just bind “some model ran.” It binds the full surface that changes what comes out:</p>
+<ul>
+<li>Model identity: a Merkle root over the checkpoint</li>
+<li>Quantization scheme and configuration</li>
+<li>Tokenizer, chat template, preprocessing</li>
+<li>Decode policy: temperature, top-k, top-p, penalties, stop conditions</li>
+<li>Output post-processing</li>
+</ul>
+<p>Change any of these and the receipt changes. The provider commits before learning which tokens and layers the verifier will challenge.</p>
+<h2 id="where-the-guarantees-are-exact-and-where-they-are-not"><a class="zola-anchor" href="#where-the-guarantees-are-exact-and-where-they-are-not" aria-label="Anchor link for: where-the-guarantees-are-exact-and-where-they-are-not">#</a>Where the guarantees are exact and where they are not</h2>
+<p>We are honest about what the protocol can and cannot do.</p>
+<p><strong>Exact.</strong> Shell matmuls (Freivalds), quantization bridges, embedding lookup, the final-token tail from a captured boundary state, LM-head binding, logits, decode replay, output-policy replay. Algebraic verification or canonical recomputation. If it is wrong, the check fails.</p>
+<p><strong>Approximate.</strong> The attention interior. Native FP16/BF16 attention is not bit-reproducible across GPUs. We constrain attention from both sides (shell-verified Q/K/V going in, committed post-attention output coming out) but we do not pretend it is exact.</p>
+<p><strong>Statistical.</strong> Prefix/KV provenance in routine audit mode. The commitment binding is exact, but unopened positions are covered by challenge sampling. Deep audit upgrades this to exact.</p>
+<p><strong>Fail-closed.</strong> Anything the verifier does not know how to replay is rejected. No silent best-effort fallbacks.</p>
+<h2 id="numbers"><a class="zola-anchor" href="#numbers" aria-label="Anchor link for: numbers">#</a>Numbers</h2>
+<p>The prototype adds roughly 12-14% overhead during generation. That is the first important number because it means the normal serving path still looks like normal serving. You are not replacing inference with a proof system. You are adding auditability to it.</p>
+<p>For Llama 70B, routine audit costs about 1.3 ms per challenged token, while a full single-token audit costs about 10 ms. Verification runs on CPU. No client-side GPU is required. That is the second important number: the verifier can be lightweight even when the model is not.</p>
+<p>On the corrected replay path for Qwen2.5-7B-W8A8 and Llama-3.1-8B-W8A8, the attention mismatch beyond 1k tokens is already narrow: worst-case <code>L_inf</code> of 8 and 9, with more than 99.8% of elements staying within one quantization bucket. In plain English, the only part we do not claim as exact is already confined to a tight corridor.</p>
+<h2 id="why-not-zk"><a class="zola-anchor" href="#why-not-zk" aria-label="Anchor link for: why-not-zk">#</a>Why not ZK</h2>
+<p>ZK proofs give you a transferable proof object that anyone can verify. That is a stronger property than what CommitLLM provides. The cost is that ZK prover overhead is still orders of magnitude too high for production LLM serving.</p>
+<p>CommitLLM makes a different bet: interactive audit, client-held verifier key, small normal-path overhead. A fully disclosed audit transcript can be re-checked by third parties, but the receipt itself is not a succinct proof. For enterprise, regulated deployments, and decentralized compute, the interactive model is enough and the economics work today.</p>
+<h2 id="open-work"><a class="zola-anchor" href="#open-work" aria-label="Anchor link for: open-work">#</a>Open work</h2>
+<p>We need more model families beyond Qwen and Llama, tighter analysis of adversarial freedom after the attention corridor, stronger KV provenance, and <a href="https://federicocarrone.com/series/concrete/proving-systems-code-in-lean/">Lean formalization</a> of the core protocol properties.</p>
+<p>LLM infrastructure has made a strange peace with unverifiability. A provider puts a model name on a dashboard and the customer accepts it because there is no practical alternative. I do not think that equilibrium lasts. If model provenance matters, the interface should not be a logo and a promise. It should be a receipt and the ability to audit it.</p>
+<p>The <a rel="noopener external" target="_blank" href="https://github.com/lambdaclass/commitllm/blob/main/paper/main.pdf">paper</a>, <a rel="noopener external" target="_blank" href="https://github.com/lambdaclass/commitllm">code</a>, and <a rel="noopener external" target="_blank" href="https://github.com/lambdaclass/commitllm/blob/main/roadmap.md">roadmap</a> are public.</p>
+
+
+        <div class="end-matter">
+          <section class="cite" aria-label="How to cite">
+    <p class="cite-label eyebrow">Cite this</p><p class="cite-plain">Carrone, Federico. “CommitLLM: How to Verify an LLM Inference.” federicocarrone.com (April 2026). https:&#x2F;&#x2F;federicocarrone.com&#x2F;articles&#x2F;commitllm.</p>
+<pre class="cite-bibtex"><code>@misc{carrone2026commitllm,
+  title        = {CommitLLM: How to Verify an LLM Inference},
+  author       = {Carrone, Federico},
+  howpublished = {federicocarrone.com},
+  year         = {2026},
+  month        = apr,
+  url          = {https:&#x2F;&#x2F;federicocarrone.com&#x2F;articles&#x2F;commitllm}
+}</code></pre>
+  </section>
+
+
+          
+<p class="ai-colophon">Written with an LLM in the loop, like everything here. The ideas and the mistakes are mine. <a href="/about/#how-i-write">More on how I write</a>.</p>
+
+
+          
+          <ul class="tag-list" aria-label="Keywords">
+            <li><a href="/keywords/cryptography/">cryptography</a></li>
+            <li><a href="/keywords/llm/">LLMs</a></li>
+            <li><a href="/keywords/verification/">verification</a></li>
+            <li><a href="/keywords/inference/">inference</a></li>
+          </ul>
+          
+
+          
+  <nav class="ideas-in" aria-label="Ideas in this piece">
+    <span class="ideas-in-label">Ideas in this piece</span>
+    <a class="ideas-in-chip ideas-in-chip--systems" href="/explore/#idea=proof">Proof</a>
+    <a class="ideas-in-chip ideas-in-chip--systems" href="/explore/#idea=ai">AI</a>
+  </nav>
+
+
+
+          
+          
+          <nav class="share-bar" aria-label="Share this article">
+            <span class="share-label">Share</span>
+            <a href="https://x.com/intent/tweet?url=https%3A%2F%2Ffedericocarrone%2Ecom%2Farticles%2Fcommitllm%2F&text=CommitLLM%3A%20How%20to%20Verify%20an%20LLM%20Inference" target="_blank" rel="noopener noreferrer" title="Share on X">X</a>
+            <a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Ffedericocarrone%2Ecom%2Farticles%2Fcommitllm%2F" target="_blank" rel="noopener noreferrer" title="Share on LinkedIn">LinkedIn</a>
+            <a href="mailto:?subject=CommitLLM%3A%20How%20to%20Verify%20an%20LLM%20Inference&body=https%3A%2F%2Ffedericocarrone%2Ecom%2Farticles%2Fcommitllm%2F" title="Share via email">Email</a>
+            <button class="share-copy" data-url="https:&#x2F;&#x2F;federicocarrone.com&#x2F;articles&#x2F;commitllm&#x2F;" title="Copy link">Copy link</button>
+          </nav>
+
+          <aside class="newsletter">
+  <p class="newsletter-cta">Enjoyed this? Subscribe to get new essays by email.</p>
+  <form action="https://buttondown.com/api/emails/embed-subscribe/federicocarrone" method="post" class="newsletter-form">
+    <input type="hidden" name="tag" value="federicocarrone.com" />
+    <input type="email" name="email" placeholder="your@email.com" required aria-label="Email address" autocomplete="email" />
+    <button type="submit">Subscribe</button>
+  </form>
+</aside>
+
+        </div>
+      </div>
+    </div>
+
+    
+  <nav class="read-next" aria-label="Read next">
+    <div class="section-head"><h2>Read next</h2></div>
+    <ul class="card-grid">
+      <li>
+        <a class="card" href="https://federicocarrone.com/articles/the-unreasonable-effectiveness-of-data-and-its-limits/">
+          <img src="&#x2F;images&#x2F;photos&#x2F;santucci-armillary-sphere.webp" class="card-image"
+  srcset="https://federicocarrone.com/processed_images/santucci-armillary-sphere.643e0105523acf92.webp 480w, https://federicocarrone.com/processed_images/santucci-armillary-sphere.2684831cac5a761d.webp 800w, https://federicocarrone.com/processed_images/santucci-armillary-sphere.bee0a4226f5f2d98.webp 1200w"
+  sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 30vw"
+  width="2400" height="1800"
+  alt="A large gilded armillary sphere of nested rings on a carved golden stand, in a dark museum room with smaller globes in lit display cases behind it" style="object-position:center 40%" loading="lazy" decoding="async" />
+          <span class="card-title">The Unreasonable Effectiveness of Data, and Its Limits</span>
+          <span class="card-dek">In 1960 Wigner wondered at the unreasonable effectiveness of mathematics. In 2009 Google answered with the unreasonable effectiveness of data, and AI has spent the years since proving Google right. Symmetry, conservation laws and composition point to AI that looks for rules the way science does, and the machine-checked proofs of the last few months already show it working, with a language model proposing and a formal system checking.</span>
+        </a>
+      </li>
+      <li>
+        <a class="card" href="https://federicocarrone.com/series/concrete/the-ai-training-data-trap-for-programming-languages-has-an-exit/">
+          <img src="&#x2F;images&#x2F;photos&#x2F;jacquard-loom-punchcards.webp" class="card-image"
+  srcset="https://federicocarrone.com/processed_images/jacquard-loom-punchcards.6fe408f4e3536d43.webp 480w, https://federicocarrone.com/processed_images/jacquard-loom-punchcards.802065ac30232dac.webp 800w, https://federicocarrone.com/processed_images/jacquard-loom-punchcards.11013bdf86ad4779.webp 1200w"
+  sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 30vw"
+  width="2400" height="1598"
+  alt="A wooden Jacquard loom with hundreds of taut threads fanning down on the left and a long chain of punched wooden cards hanging on the right" style="object-position:center" loading="lazy" decoding="async" />
+          <span class="card-title">Designing a Programming Language for the AI Era</span>
+          <span class="card-dek">Edgar Luque is right that AI creates a new barrier for programming languages. He is wrong that the barrier is universal. Languages designed for machine generation and machine verification invert the problem entirely.</span>
+        </a>
+      </li>
+      <li>
+        <a class="card" href="https://federicocarrone.com/series/concrete/a-fact-producing-compiler/">
+          <img src="&#x2F;images&#x2F;photos&#x2F;naca-manometer-board.webp" class="card-image"
+  srcset="https://federicocarrone.com/processed_images/naca-manometer-board.cdef070972645233.webp 480w, https://federicocarrone.com/processed_images/naca-manometer-board.fe665f71eff3dd44.webp 800w, https://federicocarrone.com/processed_images/naca-manometer-board.a54d24b2828731c5.webp 1200w"
+  sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 30vw"
+  width="2400" height="1620"
+  alt="Two women sit before a wall of vertical glass manometer tubes labelled with the test and run number; one points to a column with a pencil while the other records readings on a clipboard" style="object-position:center" loading="lazy" decoding="async" />
+          <span class="card-title">A Fact-Producing Compiler</span>
+          <span class="card-dek">Concrete already knows a lot about what a program relies on: authority, allocation, recursion, trust, safety obligations, and proof evidence. The next step is making those facts easy for agents, CI, and reviewers to use.</span>
+        </a>
+      </li>
+      
+    </ul>
+  </nav>
+  
+
+  </article>
+
+</main>
+
+<footer class="full-width content-grid">
+  <div class="footer">
+    <div class="footer-brand">
+      <a class="site-brand" href="/">Federico Carrone</a>
+      <p>Buenos Aires. Writing on what compounds over time.</p>
+    </div>
+    <div>
+      <h2>Contact me</h2>
+
+      <ul>
+        <li><a href="mailto:mail@fcarrone.com" title="Email">mail@fcarrone.com</a></li>
+        <li><a href="https://x.com/federicocarrone" title="Say hi on X" rel="me">X</a></li>
+        <li><a href="https://github.com/unbalancedparentheses" title="Say hi on GitHub">GitHub</a></li>
+        <li><a href="https://www.linkedin.com/in/federicocarrone/" title="Connect on LinkedIn" rel="me">LinkedIn</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>Companies</h2>
+
+      <ul>
+        <li><a href="https://ergodicgroup.com">ergodicgroup.com</a></li>
+        <li><a href="https://lambdaclass.com/">lambdaclass.com</a></li>
+      </ul>
+    </div>
+
+    <div>
+      <h2>Browse</h2>
+
+      <ul>
+        <li><a href="/keywords/">Topics</a></li>
+        <li><a href="https://federicocarrone.com/rss.xml">RSS</a></li>
+        <li><a href="https://federicocarrone.com/atom.xml">Atom</a></li>
+      </ul>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

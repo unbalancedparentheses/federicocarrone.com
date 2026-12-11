@@ -1,0 +1,384 @@
+<!doctype html>
+<html lang="en">
+<head><meta http-equiv="content-type" content="text/html; charset=utf-8" />
+
+  <meta
+  http-equiv="content-security-policy"
+  content="default-src 'self'; img-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self' https://cloud.umami.is; child-src 'self' https://www.youtube-nocookie.com; connect-src 'self' https://api-gateway.umami.dev; form-action 'self' https://buttondown.com"
+  >
+
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="color-scheme" content="dark light" />
+  <meta name="theme-color" content="#0a0a0b" />
+
+  <title>Crypto doctrine | Federico Carrone</title>
+
+  <link rel="preload" href="/fonts/gloock-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/fonts/pagella-regular-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="https://federicocarrone.com/style/min/main.css?h=001c20b5937f25491547" />
+  
+  <link rel="stylesheet" href="https://federicocarrone.com/giallo.css" />
+
+  <link rel="icon" type="image/svg+xml" href="https://federicocarrone.com/favicon.svg" />
+  <link rel="icon" type="image/png" sizes="48x48" href="https://federicocarrone.com/favicon-48.png" />
+  <link rel="icon" type="image/x-icon" href="https://federicocarrone.com/favicon.ico" />
+  <link rel="apple-touch-icon" sizes="180x180" href="https://federicocarrone.com/apple-touch-icon.png" />
+  <link rel="alternate" type="application/rss+xml" title="RSS Feed" href="https://federicocarrone.com/rss.xml" />
+  <link rel="alternate" type="application/atom+xml" title="Atom Feed" href="https://federicocarrone.com/atom.xml" />
+  <link rel="alternate" type="text/plain" title="LLM Context" href="https://federicocarrone.com/llms.txt" />
+  <link rel="alternate" type="text/plain" title="LLM Full Context" href="https://federicocarrone.com/llms-full.txt" />
+  <link rel="alternate" type="text/markdown" title="Markdown" href="https://federicocarrone.com/articles/crypto-doctrine/index.md" />
+
+  <link rel="preconnect" href="https://cloud.umami.is" crossorigin />
+  <link rel="dns-prefetch" href="https://cloud.umami.is" />
+  <link rel="preconnect" href="https://api-gateway.umami.dev" crossorigin />
+  <link rel="dns-prefetch" href="https://api-gateway.umami.dev" />
+
+  <meta name="author" content="Federico Carrone" />
+  <meta name="robots" content="index, follow" />
+  <meta name="description" content="Crypto found product-market fit where trust is weakest: inflationary or censored economies, and online communities that need programmable markets." />
+  <meta property="og:title" content="Crypto doctrine" />
+  <meta property="og:description" content="Crypto found product-market fit where trust is weakest: inflationary or censored economies, and online communities that need programmable markets." />
+  <meta property="og:site_name" content="Federico Carrone" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="article:published_time" content="2025-09-25T00:00:00Z" />
+  <meta property="article:author" content="https://federicocarrone.com/about/" />
+  <meta property="article:tag" content="crypto" />
+  <meta property="article:tag" content="ethereum" />
+  <meta property="article:tag" content="coordination" />
+  <meta property="article:tag" content="culture" /><meta property="og:type" content="article" />
+  <meta property="og:url" content="https://federicocarrone.com/articles/crypto-doctrine/" />
+  <meta property="og:image" content="https://federicocarrone.com/processed_images/berlin-bank-inflation-1923.1cd1812c49ffc973.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="A man in a suit reaches up to a floor-to-ceiling wall of stacked banknote bundles in a bank vault lit by a single hanging lamp" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Crypto doctrine" />
+  <meta name="twitter:description" content="Crypto found product-market fit where trust is weakest: inflationary or censored economies, and online communities that need programmable markets." />
+  <meta name="twitter:image" content="https://federicocarrone.com/processed_images/berlin-bank-inflation-1923.1cd1812c49ffc973.jpg" />
+  <meta name="twitter:site" content="@federicocarrone" />
+  <meta name="twitter:creator" content="@federicocarrone" />
+  <link rel="alternate" hreflang="en" href="https://federicocarrone.com/articles/crypto-doctrine/" />
+  <link rel="alternate" hreflang="x-default" href="https://federicocarrone.com/articles/crypto-doctrine/" />
+  <link rel="alternate" hreflang="es" href="https://federicocarrone.com/es/articles/crypto-doctrine/" />
+  <link rel="canonical" href="https://federicocarrone.com/articles/crypto-doctrine/" />
+
+  <script defer src="https://cloud.umami.is/script.js" data-website-id="062ee306-b2e8-479b-80fd-1afeefa0bb29"></script>
+  <script defer src="https://federicocarrone.com/js/code-copy.js?h=92f422011ed543a4a331"></script>
+  <script defer src="https://federicocarrone.com/js/reading-progress.js?h=8ec4e2a70c0de7366ab0"></script>
+  <script defer src="https://federicocarrone.com/js/ui.js?h=b32485c832f619c91c18"></script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "@id": "https://federicocarrone.com/#website",
+    "url": "https://federicocarrone.com/",
+    "name": "Federico Carrone",
+    "alternateName": "federicocarrone.com",
+    "publisher": {
+      "@type": "Person",
+      "@id": "https://federicocarrone.com/about/#person",
+      "name": "Federico Carrone",
+      "url": "https://federicocarrone.com/about/"
+    },
+    "inLanguage": "en",
+    "potentialAction": {
+      "@type": "SearchAction",
+      "target": {
+        "@type": "EntryPoint",
+        "urlTemplate": "https://federicocarrone.com/search/?q={search_term_string}"
+      },
+      "query-input": "required name=search_term_string"
+    }
+  }
+  </script>
+
+  
+  
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": "Crypto doctrine",
+    "author": [{
+      "@type": "Person",
+      "@id": "https://federicocarrone.com/about/#person",
+      "name": "Federico Carrone",
+      "url": "https://federicocarrone.com/about/",
+      "sameAs": [
+        "https://x.com/federicocarrone",
+        "https://github.com/unbalancedparentheses",
+        "https://www.linkedin.com/in/federicocarrone/",
+        "https://ergodicgroup.com/team/"
+      ]
+    }],
+    "publisher": {
+      "@type": "Person",
+      "@id": "https://federicocarrone.com/about/#person",
+      "name": "Federico Carrone",
+      "url": "https://federicocarrone.com"
+    },
+    "url": "https://federicocarrone.com/articles/crypto-doctrine/",
+    "isPartOf": {
+      "@id": "https://federicocarrone.com/#website"
+    },
+    "inLanguage": "en",
+    "datePublished": "2025-09-25",
+    "image": "https://federicocarrone.com/processed_images/berlin-bank-inflation-1923.1cd1812c49ffc973.jpg",
+    "description": "Crypto found product-market fit where trust is weakest: inflationary or censored economies, and internet-native communities that need programmable coordination and markets.",
+    "keywords": "crypto, ethereum, coordination, culture",
+    "wordCount": 524,
+    "timeRequired": "PT3M",
+    "mainEntityOfPage": {
+      "@type": "WebPage",
+      "@id": "https://federicocarrone.com/articles/crypto-doctrine/"
+    }
+  }
+  </script>
+  
+</head>
+<body class="content-grid has-hero">
+
+<a class="skip-link" href="#main">Skip to content</a>
+<div id="reading-progress" class="full-width" aria-hidden="true"></div><header class="site-header full-width">
+  <a class="site-brand" href="/">Federico Carrone</a>
+  <nav id="menu" aria-label="Main navigation">
+    <button id="menu-toggle" class="menu-toggle" aria-label="Toggle menu" aria-expanded="false">&#9776;</button>
+    <ul>
+      <li><a href="/about/">About</a></li>
+      <li><a href="/work/">Work</a></li>
+      <li><a href="/articles/" aria-current="page">Articles</a></li>
+      <li><a href="/series/">Series</a></li>
+      <li><a href="/talks/">Talks</a></li>
+      <li><a href="/press/">Press</a></li>
+      <li><a href="/library/">Library</a></li>
+      <li><a href="/explore/">Explore</a></li>
+      <li><a href="/licenciatura-sistemas-complejos/">Complex Systems</a></li>
+      <li><a href="/search/">Search</a></li>
+      <li class="lang-switch" aria-label="Language">
+        <span class="lang-current" aria-current="true" title="English">EN</span><a href="https://federicocarrone.com/es/articles/crypto-doctrine/" hreflang="es" lang="es" title="Leer en español">ES</a>
+      </li>
+    </ul>
+  </nav>
+</header>
+
+<main id="main" class="full-width content-grid" vocab="https://schema.org">
+<script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Home",
+        "item": "https://federicocarrone.com/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Articles",
+        "item": "https://federicocarrone.com/articles/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "Crypto doctrine"
+      }
+    ]
+  }
+  </script>
+
+  <article class="article" typeof="Article">
+    <header class="page-hero full-width">
+    <img src="&#x2F;images&#x2F;photos&#x2F;berlin-bank-inflation-1923.webp"
+  srcset="https://federicocarrone.com/processed_images/berlin-bank-inflation-1923.aff098284ebbf33f.webp 640w, https://federicocarrone.com/processed_images/berlin-bank-inflation-1923.a80b3401541feb1c.webp 1024w, https://federicocarrone.com/processed_images/berlin-bank-inflation-1923.74fa735f60ef5b6a.webp 1600w, https://federicocarrone.com/processed_images/berlin-bank-inflation-1923.8280df0763523799.webp 2400w"
+  sizes="100vw"
+  width="2400" height="1722"
+  alt="A man in a suit reaches up to a floor-to-ceiling wall of stacked banknote bundles in a bank vault lit by a single hanging lamp" fetchpriority="high" />
+    <div class="page-hero-body">
+      <a class="eyebrow" href="/articles/">Essay</a>
+      <h1 property="name">Crypto doctrine</h1>
+      <p class="page-hero-dek">Crypto found product-market fit where trust is weakest: inflationary or censored economies, and internet-native communities that need programmable coordination and markets.</p>
+      <div class="page-hero-meta">
+        <time datetime="2025-09-25" property="datePublished">September 25, 2025</time>
+        <span property="timeRequired" content="PT3M">3 min read</span>
+        <span property="keywords" content="crypto, ethereum, coordination, culture"><a href="/keywords/crypto/">crypto</a> · <a href="/keywords/ethereum/">Ethereum</a> · <a href="/keywords/coordination/">coordination</a> · <a href="/keywords/culture/">culture</a></span>
+      </div>
+    </div>
+  </header>
+  <p class="hero-caption full-width">
+    <span class="eyebrow">On the image</span>
+    <span class="hero-caption-note">When a currency collapses, money becomes paper stacked to the ceiling and trust in the institution behind it goes with it. Crypto found its first real users in places where that experience is ordinary.</span>
+    <span><em>In a Berlin Bank</em>: a clerk among walls of banknote bundles during the German hyperinflation, 1923. Photo: Bain News Service, public domain, via Wikimedia Commons (Library of Congress).</span>
+  </p>
+
+
+    <div class="reading paper">
+      
+
+      <div class="prose">
+        
+
+        <h2 id="crypto-and-the-accelerated-and-chaotic-21st-century"><a class="zola-anchor" href="#crypto-and-the-accelerated-and-chaotic-21st-century" aria-label="Anchor link for: crypto-and-the-accelerated-and-chaotic-21st-century">#</a>Crypto and the accelerated and chaotic 21st Century</h2>
+<p>Crypto has been most useful where trust is weakest. In practice, it has found product-market fit in two places:</p>
+<ul>
+<li>In countries where inflation, capital controls, or censorship are ordinary constraints, crypto gives people and companies tools they actually need.</li>
+<li>In internet-native communities, crypto provides a financial layer that lets people coordinate, speculate, and build markets at a scale the web did not support before.</li>
+</ul>
+<p>People that don’t live in a developing country or that didn’t grow up with the internet have enormous difficulties understanding crypto because they don’t have skin in its game. They believe crypto doesn’t have any “real” use case or that is not serious enough. They are right. The thing is that we are living in a world that’s becoming more absurd.</p>
+<p>Memes do not only make you laugh anymore, memes are now winning elections.</p>
+<p>These use cases will grow with time and probably new ones will be found. The world is becoming more chaotic and more divided each day. Crypto benefits from that kind of environment because it reduces the number of places where trust has to be taken on faith.</p>
+<p>One of crypto’s prime advantages is that it <a href="https://federicocarrone.com/series/ethereum/the-missing-institution-of-the-internet/">kills many of the middlemen and allows us to coordinate</a> even in the harshest environments. Trust assumptions fall because more of the system is enforced by incentives, compilers, distributed systems, and cryptography. That does not remove politics or disagreement; it just narrows the set of things people need to argue about.</p>
+<p>Most of us are internet natives. We grew up on IRC, 4chan, Reddit, Hacker News, Twitter, Bitcoin, and Ethereum, and we also have roots in unstable countries. We are the Fremen of crypto, raised in a harsh environment. We know what chaotic societies feel like from the inside, and we know what it takes to build inside them. At the same time, we are builders who like working at the frontier of engineering and scientific change.</p>
+<p>Open source and decentralization are not just philosophical preferences for crypto. They are practical conditions for the ecosystem to work. Building in the open, helping other people onboard, and creating systems larger than the original project are part of how crypto survives long term. This can look irrational if you assume the only goal is short-term extraction. It is more legible if you assume the goal is to help a new financial and coordination layer persist.</p>
+<p>Our main objective is to help these new internet highways get built in sustainable ways. Economic sustainability matters, but so do resilience, openness, and the ability to resist the usual drift toward centralization. Centralization is almost always easier in the short run. If pure money were the only objective, there would be simpler ways to make it. We treat money as a tool, not the final point.</p>
+<p>Whether crypto is useful is already settled. It is, in places most critics never look. The open question is whether the systems being built today will be resilient enough to matter when the next round of chaos arrives.</p>
+
+
+        <div class="end-matter">
+          <section class="cite" aria-label="How to cite">
+    <p class="cite-label eyebrow">Cite this</p><p class="cite-plain">Carrone, Federico. “Crypto doctrine.” federicocarrone.com (September 2025). https:&#x2F;&#x2F;federicocarrone.com&#x2F;articles&#x2F;crypto-doctrine.</p>
+<pre class="cite-bibtex"><code>@misc{carrone2025cryptodoctrine,
+  title        = {Crypto doctrine},
+  author       = {Carrone, Federico},
+  howpublished = {federicocarrone.com},
+  year         = {2025},
+  month        = sep,
+  url          = {https:&#x2F;&#x2F;federicocarrone.com&#x2F;articles&#x2F;crypto-doctrine}
+}</code></pre>
+  </section>
+
+
+          
+<p class="ai-colophon">Written with an LLM in the loop, like everything here. The ideas and the mistakes are mine. <a href="/about/#how-i-write">More on how I write</a>.</p>
+
+
+          
+          <ul class="tag-list" aria-label="Keywords">
+            <li><a href="/keywords/crypto/">crypto</a></li>
+            <li><a href="/keywords/ethereum/">Ethereum</a></li>
+            <li><a href="/keywords/coordination/">coordination</a></li>
+            <li><a href="/keywords/culture/">culture</a></li>
+          </ul>
+          
+
+          
+  <nav class="ideas-in" aria-label="Ideas in this piece">
+    <span class="ideas-in-label">Ideas in this piece</span>
+    <a class="ideas-in-chip ideas-in-chip--markets" href="/explore/#idea=money">Money</a>
+    <a class="ideas-in-chip ideas-in-chip--systems" href="/explore/#idea=ethereum">Ethereum</a>
+    <a class="ideas-in-chip ideas-in-chip--systems" href="/explore/#idea=trust">Trust</a>
+  </nav>
+
+
+
+          
+          
+          <nav class="share-bar" aria-label="Share this article">
+            <span class="share-label">Share</span>
+            <a href="https://x.com/intent/tweet?url=https%3A%2F%2Ffedericocarrone%2Ecom%2Farticles%2Fcrypto%2Ddoctrine%2F&text=Crypto%20doctrine" target="_blank" rel="noopener noreferrer" title="Share on X">X</a>
+            <a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Ffedericocarrone%2Ecom%2Farticles%2Fcrypto%2Ddoctrine%2F" target="_blank" rel="noopener noreferrer" title="Share on LinkedIn">LinkedIn</a>
+            <a href="mailto:?subject=Crypto%20doctrine&body=https%3A%2F%2Ffedericocarrone%2Ecom%2Farticles%2Fcrypto%2Ddoctrine%2F" title="Share via email">Email</a>
+            <button class="share-copy" data-url="https:&#x2F;&#x2F;federicocarrone.com&#x2F;articles&#x2F;crypto-doctrine&#x2F;" title="Copy link">Copy link</button>
+          </nav>
+
+          <aside class="newsletter">
+  <p class="newsletter-cta">Enjoyed this? Subscribe to get new essays by email.</p>
+  <form action="https://buttondown.com/api/emails/embed-subscribe/federicocarrone" method="post" class="newsletter-form">
+    <input type="hidden" name="tag" value="federicocarrone.com" />
+    <input type="email" name="email" placeholder="your@email.com" required aria-label="Email address" autocomplete="email" />
+    <button type="submit">Subscribe</button>
+  </form>
+</aside>
+
+        </div>
+      </div>
+    </div>
+
+    
+  <nav class="read-next" aria-label="Read next">
+    <div class="section-head"><h2>Read next</h2></div>
+    <ul class="card-grid">
+      <li>
+        <a class="card" href="https://federicocarrone.com/series/ethereum/the-new-financial-backend-of-the-world/">
+          <img src="&#x2F;images&#x2F;photos&#x2F;yap-rai-stones.webp" class="card-image"
+  srcset="https://federicocarrone.com/processed_images/yap-rai-stones.4371b702907aafb1.webp 480w, https://federicocarrone.com/processed_images/yap-rai-stones.c71f395c1d4a0fe7.webp 800w, https://federicocarrone.com/processed_images/yap-rai-stones.6515a916eb8ecbed.webp 1200w"
+  sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 30vw"
+  width="2400" height="1600"
+  alt="A row of large carved stone discs with central holes standing upright along a grassy path under tall palm trees" style="object-position:center" loading="lazy" decoding="async" />
+          <span class="card-title">The new financial backend of the world</span>
+          <span class="card-dek">Ethereum is emerging as a neutral financial backend, lowering the cost of global financial services by encoding ownership and obligations in shared infrastructure.</span>
+        </a>
+      </li>
+      <li>
+        <a class="card" href="https://federicocarrone.com/series/ethereum/the-missing-institution-of-the-internet/">
+          <img src="&#x2F;images&#x2F;photos&#x2F;land-office-line-1893.webp" class="card-image"
+  srcset="https://federicocarrone.com/processed_images/land-office-line-1893.39be5134e0881a4b.webp 480w, https://federicocarrone.com/processed_images/land-office-line-1893.9589f631cd6b18b3.webp 800w, https://federicocarrone.com/processed_images/land-office-line-1893.fe642c3c40dbdea5.webp 1200w"
+  sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 30vw"
+  width="2400" height="1478"
+  alt="A dense crowd of men in hats standing in the street outside a wooden clapboard land office, a sign for contesting lawyers on a building behind them, a handwritten caption across the bottom of the print" style="object-position:center 35%" loading="lazy" decoding="async" />
+          <span class="card-title">The missing institution of the Internet</span>
+          <span class="card-dek">The internet made information cheap to move, but it left ownership in the hands of platforms and jurisdictions. Ethereum is one attempt to fix that missing layer.</span>
+        </a>
+      </li>
+      <li>
+        <a class="card" href="https://federicocarrone.com/articles/formal-verification-moves-trust/">
+          <img src="&#x2F;images&#x2F;photos&#x2F;difference-engine.webp" class="card-image"
+  srcset="https://federicocarrone.com/processed_images/difference-engine.4b2a06aa0e699d8b.webp 480w, https://federicocarrone.com/processed_images/difference-engine.8a58e1aaa44df9db.webp 800w, https://federicocarrone.com/processed_images/difference-engine.acac159c7496da1c.webp 1200w"
+  sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 30vw"
+  width="2400" height="1983"
+  alt="Brass columns of numbered gear wheels on a working Babbage Difference Engine" style="object-position:center" loading="lazy" decoding="async" />
+          <span class="card-title">A Proof Is Only as Good as Its Spec</span>
+          <span class="card-dek">Formal verification doesn&#x27;t eliminate risk. It relocates it into the spec, the model, and the trusted base. Five runnable Lean 4 proofs that compile cleanly and still sit on real bugs.</span>
+        </a>
+      </li>
+      
+    </ul>
+  </nav>
+  
+
+  </article>
+
+</main>
+
+<footer class="full-width content-grid">
+  <div class="footer">
+    <div class="footer-brand">
+      <a class="site-brand" href="/">Federico Carrone</a>
+      <p>Buenos Aires. Writing on what compounds over time.</p>
+    </div>
+    <div>
+      <h2>Contact me</h2>
+
+      <ul>
+        <li><a href="mailto:mail@fcarrone.com" title="Email">mail@fcarrone.com</a></li>
+        <li><a href="https://x.com/federicocarrone" title="Say hi on X" rel="me">X</a></li>
+        <li><a href="https://github.com/unbalancedparentheses" title="Say hi on GitHub">GitHub</a></li>
+        <li><a href="https://www.linkedin.com/in/federicocarrone/" title="Connect on LinkedIn" rel="me">LinkedIn</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>Companies</h2>
+
+      <ul>
+        <li><a href="https://ergodicgroup.com">ergodicgroup.com</a></li>
+        <li><a href="https://lambdaclass.com/">lambdaclass.com</a></li>
+      </ul>
+    </div>
+
+    <div>
+      <h2>Browse</h2>
+
+      <ul>
+        <li><a href="/keywords/">Topics</a></li>
+        <li><a href="https://federicocarrone.com/rss.xml">RSS</a></li>
+        <li><a href="https://federicocarrone.com/atom.xml">Atom</a></li>
+      </ul>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

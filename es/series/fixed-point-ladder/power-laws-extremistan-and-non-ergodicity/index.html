@@ -1,0 +1,776 @@
+<!doctype html>
+<html lang="es">
+<head><meta http-equiv="content-type" content="text/html; charset=utf-8" />
+
+  <meta
+  http-equiv="content-security-policy"
+  content="default-src 'self'; img-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self' https://cloud.umami.is; child-src 'self' https://www.youtube-nocookie.com; connect-src 'self' https://api-gateway.umami.dev; form-action 'self' https://buttondown.com"
+  >
+
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="color-scheme" content="dark light" />
+  <meta name="theme-color" content="#0a0a0b" />
+
+  <title>Leyes de potencia, Extremistán y no ergodicidad</title>
+
+  <link rel="preload" href="/fonts/gloock-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/fonts/pagella-regular-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="https://federicocarrone.com/style/min/main.css?h=001c20b5937f25491547" />
+  
+  <link rel="stylesheet" href="https://federicocarrone.com/giallo.css" />
+
+  <link rel="icon" type="image/svg+xml" href="https://federicocarrone.com/favicon.svg" />
+  <link rel="icon" type="image/png" sizes="48x48" href="https://federicocarrone.com/favicon-48.png" />
+  <link rel="icon" type="image/x-icon" href="https://federicocarrone.com/favicon.ico" />
+  <link rel="apple-touch-icon" sizes="180x180" href="https://federicocarrone.com/apple-touch-icon.png" />
+  <link rel="alternate" type="application/rss+xml" title="RSS (español)" href="https://federicocarrone.com/es/rss.xml" />
+  <link rel="alternate" type="application/atom+xml" title="Atom (español)" href="https://federicocarrone.com/es/atom.xml" />
+  <link rel="alternate" type="text/plain" title="LLM Context" href="https://federicocarrone.com/llms.txt" />
+  <link rel="alternate" type="text/plain" title="LLM Full Context" href="https://federicocarrone.com/llms-full.txt" />
+  <link rel="alternate" type="text/markdown" title="Markdown" href="https://federicocarrone.com/es/series/fixed-point-ladder/power-laws-extremistan-and-non-ergodicity/index.md" />
+
+  <link rel="preconnect" href="https://cloud.umami.is" crossorigin />
+  <link rel="dns-prefetch" href="https://cloud.umami.is" />
+  <link rel="preconnect" href="https://api-gateway.umami.dev" crossorigin />
+  <link rel="dns-prefetch" href="https://api-gateway.umami.dev" />
+
+  <meta name="author" content="Federico Carrone" />
+  <meta name="robots" content="index, follow" />
+  <meta name="description" content="La invariancia de escala da leyes de potencia, las leyes de potencia llevan la importancia a los extremos y los extremos rompen los promedios en el tiempo." />
+  <meta property="og:title" content="Leyes de potencia, Extremistán y no ergodicidad, de la serie Cuando las reglas se repiten: la escalera del punto fijo" />
+  <meta property="og:description" content="La invariancia de escala da leyes de potencia, las leyes de potencia llevan la importancia a los extremos y los extremos rompen los promedios en el tiempo." />
+  <meta property="og:site_name" content="Federico Carrone" />
+  <meta property="og:locale" content="es_AR" />
+  <meta property="article:published_time" content="2025-06-10T00:00:00Z" />
+  <meta property="article:author" content="https://federicocarrone.com/es/about/" />
+  <meta property="article:tag" content="power laws" />
+  <meta property="article:tag" content="fat tails" />
+  <meta property="article:tag" content="Extremistan" />
+  <meta property="article:tag" content="non-ergodicity" />
+  <meta property="article:tag" content="Kelly" />
+  <meta property="article:tag" content="central limit theorem" /><meta property="og:type" content="article" />
+  <meta property="og:url" content="https://federicocarrone.com/es/series/fixed-point-ladder/power-laws-extremistan-and-non-ergodicity/" />
+  <meta property="og:image" content="https://federicocarrone.com/processed_images/tunguska-kulik-1929.4c33550858ed6428.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Una fotografía en blanco y negro de una ladera siberiana donde cientos de troncos pelados yacen derribados en la misma dirección, con algunos postes partidos todavía en pie y manchas de nieve" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Leyes de potencia, Extremistán y no ergodicidad" />
+  <meta name="twitter:description" content="La invariancia de escala da leyes de potencia, las leyes de potencia llevan la importancia a los extremos y los extremos rompen los promedios en el tiempo." />
+  <meta name="twitter:image" content="https://federicocarrone.com/processed_images/tunguska-kulik-1929.4c33550858ed6428.jpg" />
+  <meta name="twitter:site" content="@federicocarrone" />
+  <meta name="twitter:creator" content="@federicocarrone" />
+  <link rel="alternate" hreflang="en" href="https://federicocarrone.com/series/fixed-point-ladder/power-laws-extremistan-and-non-ergodicity/" />
+  <link rel="alternate" hreflang="x-default" href="https://federicocarrone.com/series/fixed-point-ladder/power-laws-extremistan-and-non-ergodicity/" />
+  <link rel="alternate" hreflang="es" href="https://federicocarrone.com/es/series/fixed-point-ladder/power-laws-extremistan-and-non-ergodicity/" />
+  <link rel="canonical" href="https://federicocarrone.com/es/series/fixed-point-ladder/power-laws-extremistan-and-non-ergodicity/" />
+
+  <script defer src="https://cloud.umami.is/script.js" data-website-id="062ee306-b2e8-479b-80fd-1afeefa0bb29"></script>
+  <script defer src="https://federicocarrone.com/js/code-copy.js?h=92f422011ed543a4a331"></script>
+  <script defer src="https://federicocarrone.com/js/reading-progress.js?h=8ec4e2a70c0de7366ab0"></script>
+  <script defer src="https://federicocarrone.com/js/ui.js?h=b32485c832f619c91c18"></script>
+  <link rel="stylesheet" href="https://federicocarrone.com/vendor/katex/katex.min.css" />
+  <script defer src="https://federicocarrone.com/vendor/katex/katex.min.js"></script>
+  <script defer src="https://federicocarrone.com/vendor/katex/auto-render.min.js"></script>
+  <script defer src="https://federicocarrone.com/js/katex-init.js?h=44c2f3024d1731718ea5"></script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "@id": "https://federicocarrone.com/#website",
+    "url": "https://federicocarrone.com/es/",
+    "name": "Federico Carrone",
+    "alternateName": "federicocarrone.com",
+    "publisher": {
+      "@type": "Person",
+      "@id": "https://federicocarrone.com/about/#person",
+      "name": "Federico Carrone",
+      "url": "https://federicocarrone.com/about/"
+    },
+    "inLanguage": "es",
+    "potentialAction": {
+      "@type": "SearchAction",
+      "target": {
+        "@type": "EntryPoint",
+        "urlTemplate": "https://federicocarrone.com/es/search/?q={search_term_string}"
+      },
+      "query-input": "required name=search_term_string"
+    }
+  }
+  </script>
+
+  
+  
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": "Leyes de potencia, Extremistán y no ergodicidad",
+    "author": [{
+      "@type": "Person",
+      "@id": "https://federicocarrone.com/about/#person",
+      "name": "Federico Carrone",
+      "url": "https://federicocarrone.com/about/",
+      "sameAs": [
+        "https://x.com/federicocarrone",
+        "https://github.com/unbalancedparentheses",
+        "https://www.linkedin.com/in/federicocarrone/",
+        "https://ergodicgroup.com/team/"
+      ]
+    }],
+    "publisher": {
+      "@type": "Person",
+      "@id": "https://federicocarrone.com/about/#person",
+      "name": "Federico Carrone",
+      "url": "https://federicocarrone.com"
+    },
+    "url": "https://federicocarrone.com/es/series/fixed-point-ladder/power-laws-extremistan-and-non-ergodicity/",
+    "isPartOf": [
+      {
+        "@id": "https://federicocarrone.com/#website"
+      },
+      {
+        "@type": "CreativeWorkSeries",
+        "name": "Cuando las reglas se repiten: la escalera del punto fijo",
+        "url": "https://federicocarrone.com/es/series/fixed-point-ladder/"
+      }
+    ],
+    "inLanguage": "es",
+    "datePublished": "2025-06-10",
+    "image": "https://federicocarrone.com/processed_images/tunguska-kulik-1929.4c33550858ed6428.jpg",
+    "description": "La invariancia de escala se vuelve ley de potencia; las leyes de potencia mueven la importancia hacia los extremos; los extremos vuelven inestables los promedios a lo largo del tiempo.",
+    "keywords": "power laws, fat tails, Extremistan, non-ergodicity, Kelly, central limit theorem",
+    "wordCount": 4707,
+    "timeRequired": "PT24M",
+    "mainEntityOfPage": {
+      "@type": "WebPage",
+      "@id": "https://federicocarrone.com/es/series/fixed-point-ladder/power-laws-extremistan-and-non-ergodicity/"
+    }
+  }
+  </script>
+  
+</head>
+<body class="content-grid has-hero">
+
+<a class="skip-link" href="#main">Ir al contenido</a>
+<div id="reading-progress" class="full-width" aria-hidden="true"></div><header class="site-header full-width">
+  <a class="site-brand" href="&#x2F;es/">Federico Carrone</a>
+  <nav id="menu" aria-label="Navegación principal">
+    <button id="menu-toggle" class="menu-toggle" aria-label="Abrir menú" aria-expanded="false">&#9776;</button>
+    <ul>
+      <li><a href="&#x2F;es/about/">Sobre mí</a></li>
+      <li><a href="&#x2F;es/work/">Trabajo</a></li>
+      <li><a href="&#x2F;es/articles/">Artículos</a></li>
+      <li><a href="&#x2F;es/series/" aria-current="page">Series</a></li>
+      <li><a href="&#x2F;es/talks/">Charlas</a></li>
+      <li><a href="&#x2F;es/press/">Prensa</a></li>
+      <li><a href="&#x2F;es/library/">Biblioteca</a></li>
+      <li><a href="&#x2F;es/explore/">Explorar</a></li>
+      <li><a href="&#x2F;es/licenciatura-sistemas-complejos/">Licenciatura</a></li>
+      <li><a href="&#x2F;es/search/">Buscar</a></li>
+      <li class="lang-switch" aria-label="Idioma">
+        <a href="https://federicocarrone.com/series/fixed-point-ladder/power-laws-extremistan-and-non-ergodicity/" hreflang="en" lang="en" title="Read in English">EN</a><span class="lang-current" aria-current="true" title="Español">ES</span>
+      </li>
+    </ul>
+  </nav>
+</header>
+
+<main id="main" class="full-width content-grid" vocab="https://schema.org">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Inicio",
+        "item": "https://federicocarrone.com/es/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Series",
+        "item": "https://federicocarrone.com/es/series/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "Cuando las reglas se repiten: la escalera del punto fijo",
+        "item": "https://federicocarrone.com/es/series/fixed-point-ladder/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 4,
+        "name": "Leyes de potencia, Extremistán y no ergodicidad"
+      }
+    ]
+  }
+  </script>
+
+  <article class="series-episode" typeof="Article">
+    <span property="isPartOf" typeof="CreativeWorkSeries" hidden><span property="name">Cuando las reglas se repiten: la escalera del punto fijo</span><link property="url" href="https://federicocarrone.com/es/series/fixed-point-ladder/" /></span>
+    <header class="page-hero full-width">
+    <img src="&#x2F;images&#x2F;photos&#x2F;tunguska-kulik-1929.webp"
+  srcset="https://federicocarrone.com/processed_images/tunguska-kulik-1929.845049311a76c778.webp 640w, https://federicocarrone.com/processed_images/tunguska-kulik-1929.c7c244966f8bc474.webp 1024w, https://federicocarrone.com/processed_images/tunguska-kulik-1929.70c4c04578fc92ea.webp 1600w, https://federicocarrone.com/processed_images/tunguska-kulik-1929.cf8aa4bdd11f393f.webp 2400w"
+  sizes="100vw"
+  width="2400" height="1630"
+  alt="Una fotografía en blanco y negro de una ladera siberiana donde cientos de troncos pelados yacen derribados en la misma dirección, con algunos postes partidos todavía en pie y manchas de nieve" fetchpriority="high" />
+    <div class="page-hero-body">
+      <a class="eyebrow" href="/es/series/fixed-point-ladder/">Series · Cuando las reglas se repiten: la escalera del punto fijo — Reglas repetidas, de la estabilidad al caos y la autorreferencia</a>
+      <h1 property="name">Leyes de potencia, Extremistán y no ergodicidad</h1>
+      <p class="page-hero-dek">La invariancia de escala se vuelve ley de potencia; las leyes de potencia mueven la importancia hacia los extremos; los extremos vuelven inestables los promedios a lo largo del tiempo.</p>
+      <div class="page-hero-meta">
+        <time datetime="2025-06-10" property="datePublished">10 de junio de 2025</time>
+        <span property="timeRequired" content="PT24M">24 min de lectura</span>
+        <span property="keywords" content="power laws, fat tails, Extremistan, non-ergodicity, Kelly, central limit theorem"><a href="/es/keywords/power-laws/">Leyes de potencias</a> · <a href="/es/keywords/fat-tails/">Colas pesadas</a> · <a href="/es/keywords/extremistan/">Extremistán</a> · <a href="/es/keywords/non-ergodicity/">No ergodicidad</a> · <a href="/es/keywords/kelly/">Kelly</a> · <a href="/es/keywords/central-limit-theorem/">Teorema central del límite</a></span>
+      </div>
+    </div>
+  </header>
+  <p class="hero-caption full-width">
+    <span class="eyebrow">Sobre la imagen</span>
+    <span class="hero-caption-note">Una sola explosión aérea en 1908 arrasó unos 2.000 kilómetros cuadrados de bosque. Eso es Extremistán: un solo evento pesa más que miles de eventos comunes, y el promedio de todos ellos no te dice casi nada sobre él.</span>
+    <span>Árboles derribados por la explosión de Tunguska de 1908, fotografiados durante la expedición de Leonid Kulik, Siberia, 1929. Foto: expedición de Leonid Kulik, dominio público, vía Wikimedia Commons.</span>
+  </p>
+
+
+    <div class="reading paper">
+      <aside class="reading-rail">
+        
+  
+  <nav class="toc" aria-label="Contenido">
+    <h2>Contenido</h2>
+    <ul>
+      <li>
+        <a href="https://federicocarrone.com/es/series/fixed-point-ladder/power-laws-extremistan-and-non-ergodicity/#the-minimum-vocabulary">El vocabulario mínimo</a>
+      </li>
+      <li>
+        <a href="https://federicocarrone.com/es/series/fixed-point-ladder/power-laws-extremistan-and-non-ergodicity/#from-scale-invariance-to-power-laws">De la invariancia de escala a las leyes de potencia</a>
+        <ul>
+            <li>
+              <a href="https://federicocarrone.com/es/series/fixed-point-ladder/power-laws-extremistan-and-non-ergodicity/#graph-power-law-versus-gaussian">Gráfico: ley de potencia versus gaussiana</a>
+            </li>
+            <li>
+              <a href="https://federicocarrone.com/es/series/fixed-point-ladder/power-laws-extremistan-and-non-ergodicity/#simulation-power-law-sampling">Simulación: muestreo de una ley de potencia</a>
+            </li>
+        </ul>
+      </li>
+      <li>
+        <a href="https://federicocarrone.com/es/series/fixed-point-ladder/power-laws-extremistan-and-non-ergodicity/#power-laws-create-extremistan">Las leyes de potencia crean Extremistán</a>
+      </li>
+      <li>
+        <a href="https://federicocarrone.com/es/series/fixed-point-ladder/power-laws-extremistan-and-non-ergodicity/#extremistan-breaks-ergodicity">Extremistán rompe la ergodicidad</a>
+        <ul>
+            <li>
+              <a href="https://federicocarrone.com/es/series/fixed-point-ladder/power-laws-extremistan-and-non-ergodicity/#simulation-ensemble-versus-time">Simulación: conjunto versus tiempo</a>
+            </li>
+        </ul>
+      </li>
+      <li>
+        <a href="https://federicocarrone.com/es/series/fixed-point-ladder/power-laws-extremistan-and-non-ergodicity/#further-reading">Lecturas recomendadas</a>
+      </li>
+    </ul>
+  </nav>
+  
+
+      </aside>
+
+      <div class="prose">
+        <p class="mt-notice">Traducción automática del original en inglés, todavía sin revisar. <a href="https://federicocarrone.com/series/fixed-point-ladder/power-laws-extremistan-and-non-ergodicity/" hreflang="en" lang="en">Leer el original</a>.</p>
+        
+
+        <p><em>Para una introducción corta y con ejemplos a la ergodicidad, con una simulación, mirá <a href="https://federicocarrone.com/es/series/one-path/ergodicity-explained/">La ergodicidad, explicada</a>.</em></p>
+<p>El <a href="https://federicocarrone.com/es/series/fixed-point-ladder/chaos-fractals-and-renormalization/">ensayo anterior</a> terminó con fractales: objetos cuya estructura sobrevive a hacer zoom una y otra vez. Este ensayo convierte esa afirmación geométrica en una afirmación estadística.</p>
+<p>Si un objeto no tiene una escala de longitud característica, contarlo suele producir una ley de potencia (power law). Si una distribución tiene una cola de ley de potencia, los extremos dejan de ser despreciables. Si los extremos dejan de ser despreciables, los promedios se vuelven inestables. Si el proceso es multiplicativo o tiene estados de ruina absorbentes, el promedio sobre muchos mundos posibles puede volverse irrelevante para la trayectoria que una persona efectivamente vive.</p>
+<p>Ese es el camino:</p>
+<p>$$\text{scale invariance}\to\text{power laws}\to\text{fat tails}\to\text{non-ergodicity}.$$</p>
+<p>Acá es donde Mandelbrot, Taleb, Peters, Kelly, Wilson, Bak y el teorema central del límite empiezan a formar parte de la misma conversación.</p>
+<h2 id="the-minimum-vocabulary"><a class="zola-anchor" href="#the-minimum-vocabulary" aria-label="Anchor link for: the-minimum-vocabulary">#</a>El vocabulario mínimo</h2>
+<p>Una <strong>distribución</strong> te dice qué tan probables son los distintos resultados. Para una variable continua, la densidad $p(x)$ describe la probabilidad por unidad de $x$. La función de supervivencia:</p>
+<p>$$P(X&gt;x)$$</p>
+<p>pregunta por la probabilidad de ver un resultado mayor que $x$.</p>
+<p>Una <strong>cola</strong> es el extremo lejano de una distribución: los valores grandes y raros. Una distribución de <strong>cola liviana</strong> (thin-tailed), como una gaussiana, hace que los eventos muy grandes desaparezcan rapidísimo. Una distribución de <strong>colas pesadas</strong> (fat tails) hace que desaparezcan lo bastante despacio como para que los extremos sigan siendo estructuralmente importantes.</p>
+<p>Una <strong>ley de potencia</strong> es una relación de escala:</p>
+<p>$$P(X&gt;x)\sim Cx^{-\alpha}.$$</p>
+<p>Multiplicar $x$ por una constante multiplica la probabilidad por otra constante. No hay una escala preferida.</p>
+<p>Un <strong>promedio de conjunto</strong> (ensemble average) promedia a través de muchos mundos posibles o de muchas copias paralelas de un proceso. Un <strong>promedio temporal</strong> sigue un solo proceso a lo largo del tiempo y promedia sobre esa única trayectoria.</p>
+<p>Un proceso es <strong>ergódico</strong> cuando el promedio temporal y el promedio de conjunto coinciden en el sentido de largo plazo que importa. Es <strong>no ergódico</strong> cuando no coinciden. La riqueza multiplicativa, la ruina y los sistemas que dependen de la trayectoria suelen ser no ergódicos.</p>
+<h2 id="from-scale-invariance-to-power-laws"><a class="zola-anchor" href="#from-scale-invariance-to-power-laws" aria-label="Anchor link for: from-scale-invariance-to-power-laws">#</a>De la invariancia de escala a las leyes de potencia</h2>
+<p>Ahora hacé zoom sobre un fractal.</p>
+<p>Se ve parecido.</p>
+<p>Zoom otra vez.</p>
+<p>Sigue pareciéndose.</p>
+<p>Otra vez.</p>
+<p>Sigue pareciéndose.</p>
+<p>No hay una escala característica. Eso es la invariancia de escala.</p>
+<p>A veces esta sección se resume como “los fractales crean leyes de potencia”, pero esa frase es demasiado burda. La implicación real es:</p>
+<p>$$\text{scale invariance}\Rightarrow\text{power-law form}.$$</p>
+<p>Los fractales son una fuente geométrica de invariancia de escala. No son la única fuente, y no toda medición de un fractal da una ley de potencia limpia. Los mercados, las ciudades, los terremotos, los idiomas y las redes pueden producir escalamiento a través de mecanismos que no son literalmente geometría fractal: conexión preferencial (preferential attachment), crecimiento multiplicativo, criticidad, mezclas de regímenes y renormalización. El objeto común no es “fractal” sino “sin escala preferida”.</p>
+<p>Una <strong>escala característica</strong> es un tamaño típico. La altura de los humanos adultos tiene una escala característica. Podés hablar de una altura normal. El tamaño de los terremotos, el tamaño de las ciudades, la riqueza, el tamaño de las empresas y los cracks de mercado muchas veces no se comportan así. Hay muchos eventos chicos, menos eventos medianos y eventos enormes y raros, sin ningún tamaño único que organice toda la distribución.</p>
+<p>Una <strong>ley de potencia</strong> es una relación en la que multiplicar la entrada por una cantidad fija multiplica la salida por una cantidad fija. La forma más simple es:</p>
+<p>$$y=Cx^{-\alpha}.$$</p>
+<p>Si duplicás $x$, entonces:</p>
+<p>$$y(2x)=C(2x)^{-\alpha}=2^{-\alpha}Cx^{-\alpha}=2^{-\alpha}y(x).$$</p>
+<p>Así que cada duplicación del tamaño reduce la frecuencia por el mismo factor. Eso es lo que significa en la práctica “sin escala característica”. A la distribución le da lo mismo si pasás de $10$ a $20$, de $100$ a $200$ o de $1000$ a $2000$. La relación multiplicativa es la misma.</p>
+<p>La invariancia de escala tiene una forma matemática simple. Supongamos que una distribución $P(x)$ cumple:</p>
+<p>$$P(\lambda x)=\lambda^{-\alpha}P(x).$$</p>
+<p>Las soluciones son leyes de potencia:</p>
+<p>$$P(x)=Cx^{-\alpha}.$$</p>
+<p>Esta es la derivación más general. La invariancia de escala dice primero que reescalar $x$ cambia $P$ solo por un multiplicador que depende de la escala:</p>
+<p>$$P(\lambda x)=c(\lambda)P(x).$$</p>
+<p>Ahora reescalá dos veces. Escalar por $\mu$ y después por $\lambda$ tiene que dar lo mismo que escalar una sola vez por $\lambda\mu$:</p>
+<p>$$P(\lambda\mu x)=c(\lambda)c(\mu)P(x).$$</p>
+<p>Pero el mismo lado izquierdo también es:</p>
+<p>$$P(\lambda\mu x)=c(\lambda\mu)P(x).$$</p>
+<p>Entonces:</p>
+<p>$$c(\lambda\mu)=c(\lambda)c(\mu).$$</p>
+<p>Las soluciones regulares de esta ecuación multiplicativa son:</p>
+<p>$$c(\lambda)=\lambda^{-\alpha}.$$</p>
+<p>Por lo tanto:</p>
+<p>$$P(\lambda x)=\lambda^{-\alpha}P(x),$$</p>
+<p>y las formas compatibles son leyes de potencia:</p>
+<p>$$P(x)=Cx^{-\alpha}.$$</p>
+<p>Así que la ley de potencia no sale de la rugosidad visual por sí sola. Sale de la consistencia bajo reescalados repetidos.</p>
+<p>Acá estoy usando $P(x)$ de manera informal para una cantidad que depende de la escala. En probabilidad hay que distinguir dos exponentes relacionados. Si la <strong>densidad</strong> se comporta como $p(x)\sim Cx^{-\beta}$, entonces la <strong>función de supervivencia</strong> se comporta como:</p>
+<p>$$P(X&gt;x)\sim C’x^{-(\beta-1)}.$$</p>
+<p>Al exponente de supervivencia se lo suele llamar <strong>índice de cola</strong> (tail index). En la próxima sección, cuando escribo:</p>
+<p>$$P(X&gt;x)\sim x^{-\alpha},$$</p>
+<p>$\alpha$ es el índice de cola, no el exponente de la densidad. Esta convención es común cuando se habla de colas de Pareto, pero vale la pena hacerla explícita porque los dos exponentes difieren en uno.</p>
+<p>Lo podés ver tomando logaritmos. Si:</p>
+<p>$$P(x)=Cx^{-\alpha},$$</p>
+<p>entonces:</p>
+<p>$$\log P(x)=\log C-\alpha \log x.$$</p>
+<p>Así que en ejes log-log la distribución se vuelve una línea recta.</p>
+<p><img src="/images/articles/fixed-point-scale-invariance.svg" alt="Un gráfico log-log que muestra una ley de potencia como una línea recta y una cola gaussiana que se curva hacia abajo" /></p>
+<h3 id="graph-power-law-versus-gaussian"><a class="zola-anchor" href="#graph-power-law-versus-gaussian" aria-label="Anchor link for: graph-power-law-versus-gaussian">#</a>Gráfico: ley de potencia versus gaussiana</h3>
+<figure class="fixed-point-sim-fig">
+  <div class="fixed-point-sim" data-sim="power-law">
+    <noscript>Esta simulación interactiva necesita JavaScript.</noscript>
+  </div>
+  
+  <figcaption>En ejes log-log, una ley de potencia es una línea recta. Las distribuciones de cola liviana se curvan hacia abajo porque sus eventos grandes desaparecen mucho más rápido.</figcaption>
+  
+</figure>
+<script defer src="https://federicocarrone.com/js/fixed-point-sims.js?h=1f2b59e5e6552282dc04"></script>
+<p class="explore-backlink"><a href="/es/explore/tails-and-uncertainty/#power-law">Abrí esta simulación en Explorar &rarr;</a></p><pre class="giallo z-code"><code data-lang="python"><span class="giallo-l"><span class="z-keyword">import</span><span> numpy</span><span class="z-keyword"> as</span><span> np</span></span>
+<span class="giallo-l"><span class="z-keyword">import</span><span> matplotlib.pyplot</span><span class="z-keyword"> as</span><span> plt</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span>x</span><span class="z-keyword"> =</span><span> np.logspace(</span><span class="z-constant">0</span><span>,</span><span class="z-constant"> 3</span><span>,</span><span class="z-constant"> 400</span><span>)</span></span>
+<span class="giallo-l"><span>power</span><span class="z-keyword"> =</span><span> x</span><span class="z-keyword"> ** -</span><span class="z-constant">1.7</span></span>
+<span class="giallo-l"><span>gaussian_tail</span><span class="z-keyword"> =</span><span> np.exp(</span><span class="z-keyword">-</span><span>x</span><span class="z-keyword">**</span><span class="z-constant">2</span><span class="z-keyword"> /</span><span class="z-constant"> 2_000</span><span>)</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span>plt.loglog(x, power,</span><span class="z-variable"> label</span><span class="z-keyword">=</span><span class="z-punctuation z-definition z-string z-string">&quot;power law&quot;</span><span>)</span></span>
+<span class="giallo-l"><span>plt.loglog(x, gaussian_tail,</span><span class="z-variable"> label</span><span class="z-keyword">=</span><span class="z-punctuation z-definition z-string z-string">&quot;Gaussian-like tail&quot;</span><span>)</span></span>
+<span class="giallo-l"><span>plt.legend()</span></span>
+<span class="giallo-l"><span>plt.show()</span></span></code></pre><h3 id="simulation-power-law-sampling"><a class="zola-anchor" href="#simulation-power-law-sampling" aria-label="Anchor link for: simulation-power-law-sampling">#</a>Simulación: muestreo de una ley de potencia</h3>
+<figure class="fixed-point-sim-fig">
+  <div class="fixed-point-sim" data-sim="sampling">
+    <noscript>Esta simulación interactiva necesita JavaScript.</noscript>
+  </div>
+  
+  <figcaption>La media acumulada gaussiana se asienta. La media acumulada de Pareto se sigue reescribiendo con cada extremo nuevo.</figcaption>
+  
+</figure>
+<script defer src="https://federicocarrone.com/js/fixed-point-sims.js?h=1f2b59e5e6552282dc04"></script>
+<p class="explore-backlink"><a href="/es/explore/tails-and-uncertainty/#sampling">Abrí esta simulación en Explorar &rarr;</a></p>
+<p>Compará las medias muestrales acumuladas de extracciones gaussianas y de Pareto.</p>
+<pre class="giallo z-code"><code data-lang="python"><span class="giallo-l"><span class="z-keyword">import</span><span> numpy</span><span class="z-keyword"> as</span><span> np</span></span>
+<span class="giallo-l"><span class="z-keyword">import</span><span> matplotlib.pyplot</span><span class="z-keyword"> as</span><span> plt</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span>rng</span><span class="z-keyword"> =</span><span> np.random.default_rng(</span><span class="z-constant">4</span><span>)</span></span>
+<span class="giallo-l"><span>n</span><span class="z-keyword"> =</span><span class="z-constant"> 50_000</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span>gaussian</span><span class="z-keyword"> =</span><span> rng.normal(</span><span class="z-variable">loc</span><span class="z-keyword">=</span><span class="z-constant">1.0</span><span>,</span><span class="z-variable"> scale</span><span class="z-keyword">=</span><span class="z-constant">1.0</span><span>,</span><span class="z-variable"> size</span><span class="z-keyword">=</span><span>n)</span></span>
+<span class="giallo-l"><span>pareto</span><span class="z-keyword"> =</span><span> rng.pareto(</span><span class="z-variable">a</span><span class="z-keyword">=</span><span class="z-constant">1.4</span><span>,</span><span class="z-variable"> size</span><span class="z-keyword">=</span><span>n)</span><span class="z-keyword"> +</span><span class="z-constant"> 1</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span>gaussian_mean</span><span class="z-keyword"> =</span><span> np.cumsum(gaussian)</span><span class="z-keyword"> /</span><span> np.arange(</span><span class="z-constant">1</span><span>, n</span><span class="z-keyword"> +</span><span class="z-constant"> 1</span><span>)</span></span>
+<span class="giallo-l"><span>pareto_mean</span><span class="z-keyword"> =</span><span> np.cumsum(pareto)</span><span class="z-keyword"> /</span><span> np.arange(</span><span class="z-constant">1</span><span>, n</span><span class="z-keyword"> +</span><span class="z-constant"> 1</span><span>)</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span>plt.plot(gaussian_mean,</span><span class="z-variable"> label</span><span class="z-keyword">=</span><span class="z-punctuation z-definition z-string z-string">&quot;Gaussian running mean&quot;</span><span>)</span></span>
+<span class="giallo-l"><span>plt.plot(pareto_mean,</span><span class="z-variable"> label</span><span class="z-keyword">=</span><span class="z-punctuation z-definition z-string z-string">&quot;Pareto running mean&quot;</span><span>)</span></span>
+<span class="giallo-l"><span>plt.legend()</span></span>
+<span class="giallo-l"><span>plt.show()</span></span></code></pre>
+<p>Lo que tendrías que ver: la media gaussiana se estabiliza. La media de Pareto sigue saltando cada vez que aparece un extremo nuevo. Más datos no hacen necesariamente que un promedio de colas pesadas se calme.</p>
+<p>Los fractales son invariancia de escala geométrica. Las leyes de potencia son invariancia de escala estadística.</p>
+<p>El mismo fenómeno.</p>
+<p>Otro punto de vista.</p>
+<p>La sexta lección:</p>
+<p><strong>Las leyes de potencia son la versión probabilística de la invariancia de escala. Los fractales son un camino geométrico hacia esa invariancia, no toda la historia.</strong></p>
+<p>Hay otra manera de ver por qué la invariancia de escala fuerza leyes de potencia. Sea:</p>
+<p>$$Q(t)=\log P(e^t).$$</p>
+<p>La ley de escala:</p>
+<p>$$P(\lambda x)=\lambda^{-\alpha}P(x)$$</p>
+<p>se convierte, con $\lambda=e^s$ y $x=e^t$, en:</p>
+<p>$$Q(t+s)=Q(t)-\alpha s.$$</p>
+<p>Las únicas soluciones continuas son afines:</p>
+<p>$$Q(t)=C-\alpha t.$$</p>
+<p>Volver a $x=e^t$ da:</p>
+<p>$$P(x)=e^C x^{-\alpha}.$$</p>
+<p>Así que una ley de potencia no es una curva arbitraria. Es la única forma de distribución compatible con la invariancia por traslación en el espacio logarítmico. Hacer zoom se vuelve desplazar. La autosimilitud se vuelve linealidad.</p>
+<p>Hay una derivación más con fundamento, y es la más limpia de todas: la máxima entropía. Fijá una sola cosa de una cantidad positiva, su <em>logaritmo</em> medio $\mathbb{E}[\log x]$. Esa es la restricción natural cuando la cantidad abarca muchos órdenes de magnitud, donde lo que se mantiene estable es la cantidad típica de dígitos y no el valor típico. Entre todas las densidades sobre $x\ge x_{\min}$ que respetan esa restricción, la que no supone nada más es la densidad de máxima entropía: maximizar $-\int p\log p$ sujeto a la normalización y a $\mathbb{E}[\log x]$ fijo. Las condiciones de Lagrange dan</p>
+<p>$$p(x)\propto \exp(-\beta\log x)=x^{-\beta},$$</p>
+<p>una ley de potencia, con $\beta$ el multiplicador que impone la restricción y $\beta&gt;1$ para que la densidad se pueda normalizar por encima de $x_{\min}$. Si en cambio fijás la media de $x$, obtenés una exponencial; si fijás la media de $x^2$ sobre toda la recta real, obtenés una gaussiana. La ley de potencia es simplemente cómo se ve el compromiso mínimo cuando la regla natural es logarítmica. Es la gemela informacional de la imagen de la renormalización: la invariancia de escala fuerza leyes de potencia geométricamente, y una restricción en escala logarítmica las fuerza por entropía.</p>
+<p>La linealidad en el espacio logarítmico es también la razón por la que las leyes de potencia son tan seguido la sombra estadística de la renormalización. Si el sistema se ve igual después de agrupar a escala gruesa (coarse-graining), sus observables suelen volverse autofunciones de un operador de escala. El exponente $\alpha$ es el autovalor escrito en forma estadística.</p>
+<p>Si esa frase te resulta demasiado comprimida, leela así: cuando alejar el zoom deja al sistema con la misma forma, las cantidades que medís tienen que transformarse de manera predecible bajo el zoom. La transformación predecible más simple es multiplicar por una constante. Las leyes de potencia son exactamente las funciones que hacen eso.</p>
+<p>El ejemplo canónico de la física es el grupo de renormalización de Wilson para transiciones de fase de segundo orden. Cerca de un punto crítico, un imán, un fluido o un modelo de red pueden verse estadísticamente parecidos después de agrupar a escala gruesa. Los detalles del sistema microscópico se borran; los exponentes críticos quedan. Es el mismo tipo de universalidad que Feigenbaum encontró en la duplicación de período, ahora apareciendo en la física estadística de equilibrio.</p>
+<p>La criticidad autoorganizada (self-organized criticality) es otro camino. En el modelo de la pila de arena de Bak, Tang y Wiesenfeld, se agregan granos despacio hasta que el sistema se organiza solo cerca de un estado crítico. Aparecen avalanchas de muchos tamaños. El punto no es que toda ley de potencia venga de una pila de arena, sino que reglas locales repetidas pueden crear estadísticas libres de escala sin que un planificador externo ajuste el sistema a mano.</p>
+<p>La conexión preferencial es un tercer camino, y probablemente sea el que los lectores se cruzan más seguido. Si los nuevos enlaces, personas, capital o atención se conectan preferentemente a nodos que ya tienen muchos enlaces, personas, capital o atención, entonces los grandes se agrandan más rápido. Es el mecanismo de Yule-Simon, o el de “el rico se hace más rico”. Aparece en el tamaño de las ciudades, la frecuencia de las palabras, las redes de citas, la distribución de la riqueza, los enlaces de internet y el tamaño de las empresas.</p>
+<p>La regla de juguete es simple. Si el nodo $i$ tiene tamaño $k_i$, entonces la probabilidad de que la próxima unidad se conecte a él es proporcional a $k_i$:</p>
+<p>$$P(i)=\frac{k_i}{\sum_j k_j}.$$</p>
+<p>Esa única regla de refuerzo puede crear una distribución de cola pesada sin recurrir a la geometría fractal ni a una pila de arena. La conexión con la escalera sigue siendo la misma: una transformación local repetida cambia la distribución, y la distribución de largo plazo se acerca a una forma fija libre de escala.</p>
+<p>También hay una versión probabilística directa de la renormalización: el teorema central del límite.</p>
+<p>Tomá dos copias independientes de una variable aleatoria, sumalas y reescalá:</p>
+<p>$$X\mapsto \frac{X_1+X_2}{\sqrt{2}}.$$</p>
+<p>Repetí esta operación. Para distribuciones con varianza finita, la gaussiana es el punto fijo atractor. Por eso las sumas de muchos efectos chicos e independientes se ven normales tan seguido.</p>
+<p>Pero si la varianza es infinita, la gaussiana deja de ser el atractor correcto. Los puntos fijos pasan a ser las leyes estables de Lévy, muchas de las cuales tienen colas de ley de potencia. Las colas pesadas no son simplemente “gaussianas fallidas”. Pertenecen a otra cuenca de atracción en el espacio de distribuciones.</p>
+<p>El exponente de reescalado es lo que las delata. Para mantener fija una suma de varianza finita dividís por $\sqrt{n}=n^{1/2}$; una ley estable con índice de cola $\alpha$ en cambio reescala como $n^{1/\alpha}$. Ese exponente no es nuevo. Es el mismo $n^{1/\alpha}$ que gobierna qué tan rápido crece el máximo en la próxima sección. La forma en que las sumas de colas pesadas se niegan a achicarse y la forma en que los máximos de colas pesadas se niegan a quedarse chicos son un mismo hecho con dos caras.</p>
+<p>Esta es una de las maneras más limpias de entender Extremistán. Un mundo gaussiano y un mundo de leyes de potencia están gobernados por puntos fijos de renormalización distintos.</p>
+<p>El puente de los fractales a las leyes de potencia es la medición.</p>
+<p>Un fractal es invariancia de escala vista como forma. Una ley de potencia es invariancia de escala vista como conteo. Si una costa, una red de ríos, un sistema de fallas, una cascada de mercado o un sistema de ciudades tiene estructura a lo largo de muchas escalas, entonces contar “¿cuántas cosas de tamaño al menos $x$ hay?” suele producir una ley de potencia.</p>
+<p>La conexión importante es que los dos son puntos fijos de una operación de reescalado.</p>
+<p>Para un fractal, reescalás la imagen y la forma es estadísticamente parecida.</p>
+<p>Para una ley de potencia, reescalás la variable y la distribución cambia solo por un factor multiplicativo:</p>
+<p>$$P(\lambda x)=\lambda^{-\alpha}P(x).$$</p>
+<p>Esto no es una metáfora. Es la misma forma matemática: un objeto se transforma al hacer zoom, y su estructura esencial sobrevive. La operación de zoom es la transformación; el fractal o la distribución de ley de potencia es el objeto invariante.</p>
+<p>La geometría y la probabilidad no son misterios separados. Son dos maneras de observar la misma falta de escala característica.</p>
+<h2 id="power-laws-create-extremistan"><a class="zola-anchor" href="#power-laws-create-extremistan" aria-label="Anchor link for: power-laws-create-extremistan">#</a>Las leyes de potencia crean Extremistán</h2>
+<p>Acá es donde entra Taleb.</p>
+<p>En un mundo gaussiano:</p>
+<ol>
+<li>los promedios importan,</li>
+<li>la varianza es finita,</li>
+<li>los eventos grandes son lo bastante raros como para ignorarlos la mayor parte del tiempo.</li>
+</ol>
+<p>En un mundo de leyes de potencia:</p>
+<ol>
+<li>los extremos dominan,</li>
+<li>la varianza puede no existir,</li>
+<li>los promedios pueden seguir siendo inestables durante muchísimo tiempo.</li>
+</ol>
+<p>Para una cola de Pareto:</p>
+<p>$$P(X&gt;x)\sim x^{-\alpha}.$$</p>
+<p>Esto significa: la probabilidad de que $X$ supere $x$ cae como una potencia de $x$. El símbolo $\sim$ significa “asintóticamente proporcional a”. No dice que la igualdad sea exacta en todos los tamaños. Dice que la cola se comporta así para valores grandes.</p>
+<p>La media existe solo cuando:</p>
+<p>$$\alpha&gt;1.$$</p>
+<p>La varianza existe solo cuando:</p>
+<p>$$\alpha&gt;2.$$</p>
+<p>Así que si $1&lt;\alpha\leq 2$, el promedio existe pero la varianza es infinita. Si $\alpha\leq 1$, ni siquiera existe la media. Esto no es un tecnicismo menor. Cambia lo que significa la evidencia.</p>
+<p>En un mundo de colas livianas, más muestras estabilizan tu estimación rápido. En un mundo de colas pesadas, una sola observación nueva puede dominar toda la historia.</p>
+<p>Un terremoto domina un siglo.</p>
+<p>Una empresa domina un mercado.</p>
+<p>Una ciudad domina un país.</p>
+<p>Una idea domina una era.</p>
+<p>La séptima lección:</p>
+<p><strong>Las leyes de potencia mueven la importancia del promedio al extremo.</strong></p>
+<p>La diferencia operativa se ve en el máximo.</p>
+<p>Para $n$ observaciones gaussianas, el máximo crece despacio, más o menos como:</p>
+<p>$$\sqrt{2\log n}.$$</p>
+<p>Para $n$ observaciones de Pareto con índice de cola $\alpha$, el máximo crece como:</p>
+<p>$$n^{1/\alpha}.$$</p>
+<p>Esa es toda la diferencia de Extremistán. En Mediocristán, el máximo crece como la raíz cuadrada de un logaritmo. En Extremistán, crece como una potencia del tamaño de la muestra. Más observaciones no solo refinan el promedio. Abren lugar para un nuevo evento dominante.</p>
+<p>Por eso la media muestral puede verse estable un tiempo y después saltar. No estaba convergiendo como esperaba tu intuición entrenada en gaussianas. Estaba esperando un nuevo máximo.</p>
+<p>El puente de las leyes de potencia a Extremistán es la dominancia.</p>
+<p>En un mundo gaussiano, a ninguna observación individual se le permite importar demasiado. El teorema central del límite es la expresión matemática de esto. Muchas contribuciones chicas e independientes se suman, y el agregado se vuelve estable. Los términos individuales desaparecen en el promedio.</p>
+<p>En un mundo de leyes de potencia, la observación más grande puede ser toda la historia. El agregado no es una suma democrática de piezas comparables. Muchas veces es una aristocracia de extremos.</p>
+<p>Esto cambia lo que significa entender un sistema. En Mediocristán, el caso típico es informativo. Si entendés la altura humana promedio, entendés mucho sobre la altura humana. En Extremistán, el caso típico puede ser casi irrelevante. La startup típica no explica los retornos del venture capital. El terremoto típico no explica el daño geológico. La palabra típica no explica la frecuencia del lenguaje. La ciudad típica no explica la concentración urbana.</p>
+<p>Así que en vez de preguntar cómo se ve el caso común, preguntás:</p>
+<p>$$\frac{\text{largest few observations}}{\text{total mass}}.$$</p>
+<p>Si ese cociente es grande, los promedios se vuelven resúmenes de los extremos, no resúmenes de lo típico.</p>
+<p>Esta es la versión estadística de la historia anterior de los atractores. En dinámica, el atractor organiza las trayectorias. En Extremistán, la cola organiza la muestra. El centro ya no es soberano. El borde sí.</p>
+<h2 id="extremistan-breaks-ergodicity"><a class="zola-anchor" href="#extremistan-breaks-ergodicity" aria-label="Anchor link for: extremistan-breaks-ergodicity">#</a>Extremistán rompe la ergodicidad</h2>
+<p>Ahora metamos el tiempo.</p>
+<p>Un promedio de conjunto pregunta qué pasa a través de muchos mundos paralelos. Un promedio temporal pregunta qué le pasa a un sistema a medida que avanza en el tiempo.</p>
+<p>No son la misma pregunta.</p>
+<p>Un sistema <strong>ergódico</strong> es uno en el que, a grandes rasgos, mirar una trayectoria típica durante mucho tiempo te da las mismas estadísticas que mirar muchas copias del sistema en un mismo momento.</p>
+<p>Una versión matemática limpia es esta. Supongamos que un sistema evoluciona por una transformación $T$, y que $g(x)$ es alguna cantidad que medís en el estado $x$. El promedio temporal a lo largo de una trayectoria es:</p>
+<p>$$\frac{1}{N}\sum_{n=0}^{N-1}g(T^n x).$$</p>
+<p>El promedio de conjunto es:</p>
+<p>$$\int g(x),d\mu(x),$$</p>
+<p>donde $\mu$ es la distribución de probabilidad sobre los estados.</p>
+<p>La ergodicidad dice que, bajo las condiciones adecuadas:</p>
+<p>$$\lim_{N\to\infty}\frac{1}{N}\sum_{n=0}^{N-1}g(T^n x)=\int g(x),d\mu(x).$$</p>
+<p>No te preocupes por los detalles de teoría de la medida. El significado práctico es simple: un camino que dura mucho termina muestreando el espacio de manera justa.</p>
+<p>Este es el contenido del teorema ergódico de Birkhoff. Es uno de los teoremas que vuelven matemáticamente precisa la frase “el promedio temporal es igual al promedio de conjunto”.</p>
+<p>La no ergodicidad significa que esto falla. Un camino a lo largo del tiempo no equivale a muchas muestras paralelas.</p>
+<p>Hay otro objeto de punto fijo cerca. En una cadena de Markov, una distribución estacionaria $\pi$ cumple:</p>
+<p>$$\pi=\pi P,$$</p>
+<p>donde $P$ es la matriz de transición. Así que la distribución de largo plazo es un punto fijo del operador que empuja las distribuciones un paso hacia adelante.</p>
+<p>Para mapas caóticos deterministas, el objeto análogo es una medida invariante. En vez de preguntar adónde va un punto, preguntás cómo se mueve toda una densidad de puntos. El operador de transferencia, o de Perron-Frobenius, manda la densidad de hoy a la densidad de mañana. Una densidad invariante $\rho$ cumple:</p>
+<p>$$\mathcal{P}\rho=\rho.$$</p>
+<p>Para el mapa logístico con $r=4$, la densidad invariante natural es:</p>
+<p>$$\rho(x)=\frac{1}{\pi\sqrt{x(1-x)}}.$$</p>
+<p>Esto conecta el caos de vuelta con la ergodicidad. Un mapa caótico puede ser impredecible punto por punto y aun así tener una distribución estadística estable. La trayectoria del punto es inestable; la medida es el objeto fijo.</p>
+<p>Supongamos que la riqueza evoluciona de manera multiplicativa:</p>
+<p>$$W_{t+1}=W_t(1+R_t).$$</p>
+<p>El objeto de conjunto es:</p>
+<p>$$\mathbb{E}[W_t].$$</p>
+<p>El objeto de crecimiento temporal es:</p>
+<p>$$\lim_{T\to\infty}\frac{1}{T}\log\left(\frac{W_T}{W_0}\right)=\mathbb{E}[\log(1+R)].$$</p>
+<p>El logaritmo aparece porque la multiplicación repetida se vuelve suma repetida en el espacio logarítmico.</p>
+<p>Si el sistema tiene colas pesadas, estados de ruina o eventos raros que dominan, una sola trayectoria no muestrea todas las posibilidades de ninguna manera útil. El promedio de conjunto se vuelve una mala guía para el camino vivido.</p>
+<p>Eso es la no ergodicidad:</p>
+<p>$$\text{time average}\neq \text{ensemble average}.$$</p>
+<p>Por eso a Taleb, a Peters, a Kelly y a la economía de la ergodicidad les importan tanto las colas pesadas. Una estrategia puede verse bien en valor esperado y aun así ser fatal a lo largo del tiempo.</p>
+<h3 id="simulation-ensemble-versus-time"><a class="zola-anchor" href="#simulation-ensemble-versus-time" aria-label="Anchor link for: simulation-ensemble-versus-time">#</a>Simulación: conjunto versus tiempo</h3>
+<figure class="fixed-point-sim-fig">
+  <div class="fixed-point-sim" data-sim="ergodicity">
+    <noscript>Esta simulación interactiva necesita JavaScript.</noscript>
+  </div>
+  
+  <figcaption>La media de conjunto puede subir mientras el camino vivido mediano se estanca. Los promedios temporales y los promedios de conjunto son objetos distintos.</figcaption>
+  
+</figure>
+<script defer src="https://federicocarrone.com/js/fixed-point-sims.js?h=1f2b59e5e6552282dc04"></script>
+<p class="explore-backlink"><a href="/es/explore/tails-and-uncertainty/#ergodicity">Abrí esta simulación en Explorar &rarr;</a></p><pre class="giallo z-code"><code data-lang="python"><span class="giallo-l"><span class="z-keyword">import</span><span> numpy</span><span class="z-keyword"> as</span><span> np</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span>rng</span><span class="z-keyword"> =</span><span> np.random.default_rng(</span><span class="z-constant">7</span><span>)</span></span>
+<span class="giallo-l"><span>n_paths</span><span class="z-keyword"> =</span><span class="z-constant"> 20_000</span></span>
+<span class="giallo-l"><span>n_steps</span><span class="z-keyword"> =</span><span class="z-constant"> 300</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-punctuation z-definition z-comment z-comment"># Mostly small gains, rare large losses.</span></span>
+<span class="giallo-l"><span>returns</span><span class="z-keyword"> =</span><span> np.where(</span></span>
+<span class="giallo-l"><span>    rng.random((n_paths, n_steps))</span><span class="z-keyword"> &lt;</span><span class="z-constant"> 0.01</span><span>,</span></span>
+<span class="giallo-l"><span class="z-keyword">    -</span><span class="z-constant">0.55</span><span>,</span></span>
+<span class="giallo-l"><span class="z-constant">    0.008</span><span>,</span></span>
+<span class="giallo-l"><span>)</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span>wealth</span><span class="z-keyword"> =</span><span> np.cumprod(</span><span class="z-constant">1</span><span class="z-keyword"> +</span><span> returns,</span><span class="z-variable"> axis</span><span class="z-keyword">=</span><span class="z-constant">1</span><span>)</span></span>
+<span class="giallo-l"><span>ensemble_mean</span><span class="z-keyword"> =</span><span> wealth.mean(</span><span class="z-variable">axis</span><span class="z-keyword">=</span><span class="z-constant">0</span><span>)</span></span>
+<span class="giallo-l"><span>median_path</span><span class="z-keyword"> =</span><span> np.median(wealth,</span><span class="z-variable"> axis</span><span class="z-keyword">=</span><span class="z-constant">0</span><span>)</span></span>
+<span class="giallo-l"><span>time_growth</span><span class="z-keyword"> =</span><span> np.log(wealth[:,</span><span class="z-keyword"> -</span><span class="z-constant">1</span><span>]).mean()</span><span class="z-keyword"> /</span><span> n_steps</span></span></code></pre>
+<p>Graficá la media de conjunto y el camino mediano. Se separan. Al promedio lo arrastran los ganadores. El camino típico está gobernado por la supervivencia y la capitalización multiplicativa.</p>
+<p>Para hacer el gráfico explícito:</p>
+<pre class="giallo z-code"><code data-lang="python"><span class="giallo-l"><span class="z-keyword">import</span><span> matplotlib.pyplot</span><span class="z-keyword"> as</span><span> plt</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span>plt.plot(ensemble_mean,</span><span class="z-variable"> label</span><span class="z-keyword">=</span><span class="z-punctuation z-definition z-string z-string">&quot;ensemble mean&quot;</span><span>)</span></span>
+<span class="giallo-l"><span>plt.plot(median_path,</span><span class="z-variable"> label</span><span class="z-keyword">=</span><span class="z-punctuation z-definition z-string z-string">&quot;median path&quot;</span><span>)</span></span>
+<span class="giallo-l"><span>plt.yscale(</span><span class="z-punctuation z-definition z-string z-string">&quot;log&quot;</span><span>)</span></span>
+<span class="giallo-l"><span>plt.xlabel(</span><span class="z-punctuation z-definition z-string z-string">&quot;time&quot;</span><span>)</span></span>
+<span class="giallo-l"><span>plt.ylabel(</span><span class="z-punctuation z-definition z-string z-string">&quot;wealth&quot;</span><span>)</span></span>
+<span class="giallo-l"><span>plt.legend()</span></span>
+<span class="giallo-l"><span>plt.show()</span></span></code></pre>
+<p>Lo que tendrías que ver: la media de conjunto puede subir mientras el camino típico se estanca o muere. En los sistemas multiplicativos, el camino promedio y el camino vivido son objetos matemáticos distintos.</p>
+<p>La octava lección:</p>
+<p><strong>Las leyes de potencia muchas veces vuelven no ergódicos a los sistemas porque los eventos raros dominan los resultados de largo plazo.</strong></p>
+<p>Un ejemplo mínimo con dos resultados hace más nítida la separación entre conjunto y tiempo.</p>
+<p>Supongamos una apuesta que multiplica la riqueza por $1.5$ con probabilidad $1/2$ y por $0.6$ con probabilidad $1/2$.</p>
+<p>El multiplicador promedio de conjunto es:</p>
+<p>$$\mathbb{E}[M]=\frac{1.5+0.6}{2}=1.05.$$</p>
+<p>A través de mundos paralelos, la riqueza promedio sube un 5 por ciento por ronda. Pero la tasa de crecimiento del promedio temporal es:</p>
+<p>$$g=\frac{1}{2}\log(1.5)+\frac{1}{2}\log(0.6)=\log\sqrt{0.9}&lt;0.$$</p>
+<p>Una persona que repite la apuesta se funde exponencialmente casi con seguridad, aunque el promedio de conjunto crezca. El punto fijo se movió otra vez: ahora es la tasa de crecimiento de largo plazo de un proceso multiplicativo repetido, y el logaritmo es el sistema de coordenadas que la revela.</p>
+<p>Por eso la transformación repetida es la primitiva correcta. Una apuesta de una sola vez y una apuesta repetida son objetos matemáticos distintos. El valor esperado responde la primera bastante mal en algunos casos. Responde la segunda de manera catastrófica cuando entran la multiplicación, la ruina y las colas pesadas.</p>
+<p>El puente de Extremistán a la no ergodicidad es el camino único.</p>
+<p>Las leyes de potencia te dicen que los extremos dominan el conjunto. La no ergodicidad pregunta si una trayectoria llega a experimentar el conjunto en las proporciones correctas. Muchas veces no.</p>
+<p>Este es un cambio más profundo de lo que parece al principio. La teoría de la probabilidad muchas veces arranca imaginando muchos resultados posibles uno al lado del otro. Pero la vida no es uno al lado del otro. La vida es secuencial. No podés promediar sobre versiones paralelas de vos mismo después de la ruina. Recorrés un solo camino, en orden.</p>
+<p>Ese orden importa. Los sistemas multiplicativos recuerdan las pérdidas de forma distinta que las ganancias. Una pérdida del 50 por ciento seguida de una ganancia del 50 por ciento no da cero:</p>
+<p>$$1.0 \times 0.5 \times 1.5 = 0.75.$$</p>
+<p>El retorno promedio aritmético es cero, pero el camino perdió un 25 por ciento. El logaritmo lo ve porque los logaritmos convierten la multiplicación en suma:</p>
+<p>$$\log(ab)=\log a+\log b.$$</p>
+<p>Así que el invariante correcto para la dinámica repetida de la riqueza no es el retorno esperado. Es el crecimiento logarítmico esperado, la probabilidad de supervivencia y la estructura de los drawdowns.</p>
+<p>Si el evento raro mata al proceso, el proceso se detiene antes de poder promediar nada. Si el evento raro crea un ganador gigante, la media de conjunto puede estar dominada por caminos que casi con seguridad no vas a vivir. El tiempo no es un mecanismo de muestreo neutral. Tiene orden, supervivencia y dependencia de la trayectoria.</p>
+<p>Esto se conecta de vuelta con los atractores. En un sistema ergódico, una sola trayectoria larga termina explorando el espacio relevante en las proporciones correctas. En un sistema no ergódico, la trayectoria queda atrapada, arruinada, amplificada o dependiente del camino. La cuenca en la que caés importa más que el promedio de conjunto sobre todas las cuencas.</p>
+<p>El resumen invariante de este ensayo es:</p>
+<p>$$
+P(\lambda x)=\lambda^{-\alpha}P(x)
+\quad\Rightarrow\quad
+P(x)\propto x^{-\alpha}.
+$$</p>
+<p>La invariancia de escala no siempre viene de los fractales. Puede venir de la renormalización, el crecimiento multiplicativo, la conexión preferencial, la criticidad o la criticidad autoorganizada. El objeto compartido es la ausencia de una escala característica.</p>
+<p>Una vez que esas distribuciones libres de escala entran en procesos multiplicativos repetidos, el invariante relevante no es la expectativa de conjunto:</p>
+<p>$$
+\mathbb{E}[W_t],
+$$</p>
+<p>sino la tasa de crecimiento del promedio temporal:</p>
+<p>$$
+\lim_{T\to\infty}\frac{1}{T}\log\frac{W_T}{W_0}.
+$$</p>
+<p>El próximo ensayo pregunta por qué la recurrencia y la autorreferencia obligan a la aritmética a entrar en la historia.</p>
+<aside class="toolkit">
+  <p class="toolkit-label">Puntos clave</p>
+  <ul>
+<li><strong>Espacio:</strong> distribuciones de probabilidad, y caminos de riqueza seguidos a lo largo del tiempo.</li>
+<li><strong>Transformación:</strong> reescalar la variable, $x\mapsto\lambda x$; y la multiplicación a lo largo del tiempo.</li>
+<li><strong>Objeto invariante:</strong> una cola invariante de escala, $x^{-\alpha}$; y la tasa de crecimiento del promedio temporal.</li>
+<li><strong>Modo de falla:</strong> promedios inestables, media de conjunto que se aleja del camino vivido, ruina.</li>
+</ul>
+
+</aside>
+<h2 id="further-reading"><a class="zola-anchor" href="#further-reading" aria-label="Anchor link for: further-reading">#</a>Lecturas recomendadas</h2>
+<ol>
+<li>Benoit Mandelbrot, <a rel="noopener external" target="_blank" href="https://en.wikipedia.org/wiki/The_Fractal_Geometry_of_Nature"><em>The Fractal Geometry of Nature</em></a>. La fuente clásica sobre fractales y escalamiento.</li>
+<li>Mark Newman, <a rel="noopener external" target="_blank" href="https://arxiv.org/abs/cond-mat/0412004"><em>Power laws, Pareto distributions and Zipf’s law</em></a> (2005). Un primer paper cuidadoso sobre distribuciones de ley de potencia.</li>
+<li>Aaron Clauset, Cosma Shalizi y Mark Newman, <a rel="noopener external" target="_blank" href="https://arxiv.org/abs/0706.1062"><em>Power-law distributions in empirical data</em></a> (2009). La referencia estadística de advertencia.</li>
+<li>Kenneth Wilson, <a rel="noopener external" target="_blank" href="https://doi.org/10.1103/RevModPhys.55.583"><em>The renormalization group and critical phenomena</em></a> (conferencia Nobel de 1983). La fuente conceptual limpia sobre renormalización y exponentes críticos.</li>
+<li>Edwin Jaynes, <a rel="noopener external" target="_blank" href="https://doi.org/10.1103/PhysRev.106.620"><em>Information theory and statistical mechanics</em></a> (1957). El principio de máxima entropía, detrás de la derivación entrópica de las leyes de potencia.</li>
+<li>Ole Peters, <a rel="noopener external" target="_blank" href="https://doi.org/10.1038/s41567-019-0732-0"><em>The ergodicity problem in economics</em></a> (2019). Un camino directo hacia los promedios temporales, los promedios de conjunto y la riqueza multiplicativa.</li>
+<li>Ole Peters y Murray Gell-Mann, <a rel="noopener external" target="_blank" href="https://doi.org/10.1063/1.4940236"><em>Evaluating gambles using dynamics</em></a> (2016). La formulación individual más nítida del argumento del promedio temporal.</li>
+<li>John Kelly, <a rel="noopener external" target="_blank" href="https://doi.org/10.1002/j.1538-7305.1956.tb03809.x"><em>A new interpretation of information rate</em></a> (1956). El paper original del criterio de Kelly.</li>
+<li>Geoffrey West, <a rel="noopener external" target="_blank" href="https://www.youtube.com/watch?v=jOnWowd-7HQ"><em>Why Cities Keep on Growing, Corporations Always Die, and Life Gets Faster</em></a> (The Long Now Foundation). Una charla sobre las leyes de escala y los exponentes de ley de potencia que atraviesan la biología, las ciudades y las empresas.</li>
+</ol>
+
+
+        <div class="end-matter">
+          <nav class="previous-next-episodes" aria-label="Navegación de la serie"><a href="https:&#x2F;&#x2F;federicocarrone.com&#x2F;es&#x2F;series&#x2F;fixed-point-ladder&#x2F;chaos-fractals-and-renormalization&#x2F;" class="button text-align-start" rel="prev">
+                <span class="episode-nav-label">Episodio anterior</span>
+                <span class="episode-nav-title">Caos, fractales y renormalización</span>
+              </a><a href="https:&#x2F;&#x2F;federicocarrone.com&#x2F;es&#x2F;series&#x2F;fixed-point-ladder&#x2F;number-theory-and-recurrence&#x2F;" class="button text-align-end" rel="next">
+                <span class="episode-nav-label">Episodio siguiente</span>
+                <span class="episode-nav-title">Teoría de números y la aritmética de la recurrencia</span>
+              </a></nav>
+
+          <p class="series-backlink">De la serie <a href="/es/series/fixed-point-ladder/">Cuando las reglas se repiten: la escalera del punto fijo</a>.</p>
+
+          <section class="cite" aria-label="Cómo citar">
+    <p class="cite-label eyebrow">Citá este texto</p><p class="cite-plain">Carrone, Federico. “Leyes de potencia, Extremistán y no ergodicidad.” De la serie <em>Cuando las reglas se repiten: la escalera del punto fijo</em>. federicocarrone.com (junio de 2025). https:&#x2F;&#x2F;federicocarrone.com&#x2F;es&#x2F;series&#x2F;fixed-point-ladder&#x2F;power-laws-extremistan-and-non-ergodicity.</p>
+<pre class="cite-bibtex"><code>@misc{carrone2025powerlaws,
+  title        = {Leyes de potencia, Extremistán y no ergodicidad},
+  author       = {Carrone, Federico},
+  series       = {Cuando las reglas se repiten: la escalera del punto fijo},
+  howpublished = {federicocarrone.com},
+  year         = {2025},
+  month        = jun,
+  url          = {https:&#x2F;&#x2F;federicocarrone.com&#x2F;es&#x2F;series&#x2F;fixed-point-ladder&#x2F;power-laws-extremistan-and-non-ergodicity}
+}</code></pre>
+  </section>
+
+
+          
+<p class="ai-colophon">Escrito con un LLM, como todo lo de este sitio. Las ideas y los errores son míos. <a href="/es/about/#how-i-write">Cómo escribo</a>.</p>
+
+
+          
+          <ul class="tag-list" aria-label="Temas">
+            <li><a href="/es/keywords/power-laws/">Leyes de potencias</a></li>
+            <li><a href="/es/keywords/fat-tails/">Colas pesadas</a></li>
+            <li><a href="/es/keywords/extremistan/">Extremistán</a></li>
+            <li><a href="/es/keywords/non-ergodicity/">No ergodicidad</a></li>
+            <li><a href="/es/keywords/kelly/">Kelly</a></li>
+            <li><a href="/es/keywords/central-limit-theorem/">Teorema central del límite</a></li>
+          </ul>
+          
+
+          
+  <nav class="ideas-in" aria-label="Ideas en este texto">
+    <span class="ideas-in-label">Ideas en este texto</span>
+    <a class="ideas-in-chip ideas-in-chip--markets" href="/es/explore/#idea=ergodicity">Ergodicidad</a>
+    <a class="ideas-in-chip ideas-in-chip--markets" href="/es/explore/#idea=fat-tails">Colas pesadas</a>
+    <a class="ideas-in-chip ideas-in-chip--markets" href="/es/explore/#idea=power-laws">Leyes de potencias</a>
+    <a class="ideas-in-chip ideas-in-chip--markets" href="/es/explore/#idea=criticality">Criticidad</a>
+    <a class="ideas-in-chip ideas-in-chip--markets" href="/es/explore/#idea=convexity">Convexidad</a>
+    <a class="ideas-in-chip ideas-in-chip--markets" href="/es/explore/#idea=compounding">Interés compuesto</a>
+    <a class="ideas-in-chip ideas-in-chip--systems" href="/es/explore/#idea=fixed-points">Puntos fijos</a>
+  </nav>
+
+
+
+          
+          
+          <nav class="share-bar" aria-label="Compartir este artículo">
+            <span class="share-label">Compartir</span>
+            <a href="https://x.com/intent/tweet?url=https%3A%2F%2Ffedericocarrone%2Ecom%2Fes%2Fseries%2Ffixed%2Dpoint%2Dladder%2Fpower%2Dlaws%2Dextremistan%2Dand%2Dnon%2Dergodicity%2F&text=Leyes%20de%20potencia%2C%20Extremist%C3%A1n%20y%20no%20ergodicidad" target="_blank" rel="noopener noreferrer" title="Compartir en X">X</a>
+            <a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Ffedericocarrone%2Ecom%2Fes%2Fseries%2Ffixed%2Dpoint%2Dladder%2Fpower%2Dlaws%2Dextremistan%2Dand%2Dnon%2Dergodicity%2F" target="_blank" rel="noopener noreferrer" title="Compartir en LinkedIn">LinkedIn</a>
+            <a href="mailto:?subject=Leyes%20de%20potencia%2C%20Extremist%C3%A1n%20y%20no%20ergodicidad&body=https%3A%2F%2Ffedericocarrone%2Ecom%2Fes%2Fseries%2Ffixed%2Dpoint%2Dladder%2Fpower%2Dlaws%2Dextremistan%2Dand%2Dnon%2Dergodicity%2F" title="Compartir por mail">Email</a>
+            <button class="share-copy" data-url="https:&#x2F;&#x2F;federicocarrone.com&#x2F;es&#x2F;series&#x2F;fixed-point-ladder&#x2F;power-laws-extremistan-and-non-ergodicity&#x2F;" title="Copiar enlace">Copiar enlace</button>
+          </nav>
+
+          <aside class="newsletter">
+  <p class="newsletter-cta">¿Te gustó? Suscribite para recibir nuevos ensayos por mail.</p>
+  <form action="https://buttondown.com/api/emails/embed-subscribe/federicocarrone" method="post" class="newsletter-form">
+    <input type="hidden" name="tag" value="federicocarrone.com" />
+    <input type="email" name="email" placeholder="tu@email.com" required aria-label="Dirección de email" autocomplete="email" />
+    <button type="submit">Suscribirme</button>
+  </form>
+</aside>
+
+        </div>
+      </div>
+    </div>
+
+    
+  <nav class="read-next" aria-label="Seguí leyendo">
+    <div class="section-head"><h2>Seguí leyendo</h2></div>
+    <ul class="card-grid">
+      <li>
+        <a class="card" href="https://federicocarrone.com/es/series/fixed-point-ladder/markets-as-reflexive-fixed-points/">
+          <img src="&#x2F;images&#x2F;photos&#x2F;american-union-bank-run-1931.webp" class="card-image"
+  srcset="https://federicocarrone.com/processed_images/american-union-bank-run-1931.ae312424faa8f867.webp 480w, https://federicocarrone.com/processed_images/american-union-bank-run-1931.49226e7772dadf9c.webp 800w, https://federicocarrone.com/processed_images/american-union-bank-run-1931.7ed7e8e36d5dec9c.webp 1200w"
+  sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 30vw"
+  width="2400" height="1873"
+  alt="Una fotografía en blanco y negro de una multitud apretada, con sombreros y trajes, sobre la vereda frente a un banco de esquina con un cartel grande que dice American Union Bank, y un camión de reparto en primer plano" style="object-position:center" loading="lazy" decoding="async" />
+          <span class="card-title">Los mercados como puntos fijos reflexivos</span>
+          <span class="card-dek">Los mercados son más que agregadores ruidosos de información: las creencias sobre los precios ayudan a determinar los precios, y eso convierte a la reflexividad en un problema de punto fijo con colas pesadas, no ergodicidad e histéresis.</span>
+        </a>
+      </li>
+      <li>
+        <a class="card" href="https://federicocarrone.com/es/series/one-path/ergodicity-explained/">
+          <img src="&#x2F;images&#x2F;photos&#x2F;boltzmann-1902.webp" class="card-image"
+  srcset="https://federicocarrone.com/processed_images/boltzmann-1902.5c617dc8d0e7b1a8.webp 480w, https://federicocarrone.com/processed_images/boltzmann-1902.06c7c5d39d1e6582.webp 800w, https://federicocarrone.com/processed_images/boltzmann-1902.25e36c5642233f2b.webp 1200w"
+  sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 30vw"
+  width="1632" height="2048"
+  alt="Retrato grabado de un hombre con barba, anteojos redondos y saco oscuro, con una firma manuscrita debajo" style="object-position:center" loading="lazy" decoding="async" />
+          <span class="card-title">La ergodicidad, explicada: por qué el resultado promedio no es tu resultado</span>
+          <span class="card-dek">Un proceso es ergódico cuando el promedio en el tiempo es igual al promedio entre personas. La riqueza no es ergódica, y eso cambia cómo conviene apostar, invertir y medir el riesgo.</span>
+        </a>
+      </li>
+      <li>
+        <a class="card" href="https://federicocarrone.com/es/series/leptokurtic/at-the-core-of-finance-lies-geometry-in-the-end-its-all-jensens-inequality/">
+          <img src="&#x2F;images&#x2F;photos&#x2F;nautilus-cutaway.webp" class="card-image"
+  srcset="https://federicocarrone.com/processed_images/nautilus-cutaway.8b4abb15a914861d.webp 480w, https://federicocarrone.com/processed_images/nautilus-cutaway.b40b22cf0d3dc4a7.webp 800w, https://federicocarrone.com/processed_images/nautilus-cutaway.e82ad15788e7070b.webp 1200w"
+  sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 30vw"
+  width="2240" height="1693"
+  alt="Una concha de nautilus seccionada sobre una superficie de piedra, con sus cámaras nacaradas enroscándose hacia adentro en una espiral cada vez más cerrada hasta un pequeño centro oscuro" style="object-position:center" loading="lazy" decoding="async" />
+          <span class="card-title">Las finanzas son geometría, y todo vuelve a la desigualdad de Jensen</span>
+          <span class="card-dek">Los logaritmos, Kelly, la ergodicidad y el riesgo de cola se encuentran en la misma geometría: la riqueza se capitaliza de forma multiplicativa, el logaritmo es cóncavo y la desigualdad de Jensen mide el costo de la variabilidad.</span>
+        </a>
+      </li>
+      
+    </ul>
+  </nav>
+  
+
+  </article>
+
+</main>
+
+<footer class="full-width content-grid">
+  <div class="footer">
+    <div class="footer-brand">
+      <a class="site-brand" href="&#x2F;es/">Federico Carrone</a>
+      <p>Buenos Aires. Escribo sobre lo que se compone con el tiempo.</p>
+    </div>
+    <div>
+      <h2>Contacto</h2>
+
+      <ul>
+        <li><a href="mailto:mail@fcarrone.com" title="Email">mail@fcarrone.com</a></li>
+        <li><a href="https://x.com/federicocarrone" title="Saludame en X" rel="me">X</a></li>
+        <li><a href="https://github.com/unbalancedparentheses" title="Saludame en GitHub">GitHub</a></li>
+        <li><a href="https://www.linkedin.com/in/federicocarrone/" title="Conectemos en LinkedIn" rel="me">LinkedIn</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>Empresas</h2>
+
+      <ul>
+        <li><a href="https://ergodicgroup.com">ergodicgroup.com</a></li>
+        <li><a href="https://lambdaclass.com/">lambdaclass.com</a></li>
+      </ul>
+    </div>
+
+    <div>
+      <h2>Explorar</h2>
+
+      <ul>
+        <li><a href="&#x2F;es/keywords/">Temas</a></li>
+        <li><a href="https://federicocarrone.com/es/rss.xml">RSS</a></li>
+        <li><a href="https://federicocarrone.com/es/atom.xml">Atom</a></li>
+      </ul>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,593 @@
+<!doctype html>
+<html lang="es">
+<head><meta http-equiv="content-type" content="text/html; charset=utf-8" />
+
+  <meta
+  http-equiv="content-security-policy"
+  content="default-src 'self'; img-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self' https://cloud.umami.is; child-src 'self' https://www.youtube-nocookie.com; connect-src 'self' https://api-gateway.umami.dev; form-action 'self' https://buttondown.com"
+  >
+
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="color-scheme" content="dark light" />
+  <meta name="theme-color" content="#0a0a0b" />
+
+  <title>Programas autorreplicantes que emergen del ruido aleatorio</title>
+
+  <link rel="preload" href="/fonts/gloock-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/fonts/pagella-regular-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="https://federicocarrone.com/style/min/main.css?h=001c20b5937f25491547" />
+  
+  <link rel="stylesheet" href="https://federicocarrone.com/giallo.css" />
+
+  <link rel="icon" type="image/svg+xml" href="https://federicocarrone.com/favicon.svg" />
+  <link rel="icon" type="image/png" sizes="48x48" href="https://federicocarrone.com/favicon-48.png" />
+  <link rel="icon" type="image/x-icon" href="https://federicocarrone.com/favicon.ico" />
+  <link rel="apple-touch-icon" sizes="180x180" href="https://federicocarrone.com/apple-touch-icon.png" />
+  <link rel="alternate" type="application/rss+xml" title="RSS (español)" href="https://federicocarrone.com/es/rss.xml" />
+  <link rel="alternate" type="application/atom+xml" title="Atom (español)" href="https://federicocarrone.com/es/atom.xml" />
+  <link rel="alternate" type="text/plain" title="LLM Context" href="https://federicocarrone.com/llms.txt" />
+  <link rel="alternate" type="text/plain" title="LLM Full Context" href="https://federicocarrone.com/llms-full.txt" />
+  <link rel="alternate" type="text/markdown" title="Markdown" href="https://federicocarrone.com/es/articles/computational-life/index.md" />
+
+  <link rel="preconnect" href="https://cloud.umami.is" crossorigin />
+  <link rel="dns-prefetch" href="https://cloud.umami.is" />
+  <link rel="preconnect" href="https://api-gateway.umami.dev" crossorigin />
+  <link rel="dns-prefetch" href="https://api-gateway.umami.dev" />
+
+  <meta name="author" content="Federico Carrone" />
+  <meta name="robots" content="index, follow" />
+  <meta name="description" content="Programas autorreplicantes surgen solos de sopas de código aleatorio, sin diseño. La autorreplicación resulta ser un pozo muy poco profundo." />
+  <meta property="og:title" content="Programas autorreplicantes que emergen del ruido aleatorio" />
+  <meta property="og:description" content="Programas autorreplicantes surgen solos de sopas de código aleatorio, sin diseño. La autorreplicación resulta ser un pozo muy poco profundo." />
+  <meta property="og:site_name" content="Federico Carrone" />
+  <meta property="og:locale" content="es_AR" />
+  <meta property="article:published_time" content="2026-03-18T00:00:00Z" />
+  <meta property="article:author" content="https://federicocarrone.com/es/about/" />
+  <meta property="article:tag" content="artificial life" />
+  <meta property="article:tag" content="self-replication" />
+  <meta property="article:tag" content="emergence" />
+  <meta property="article:tag" content="turing completeness" />
+  <meta property="article:tag" content="computational biology" /><meta property="og:type" content="article" />
+  <meta property="og:url" content="https://federicocarrone.com/es/articles/computational-life/" />
+  <meta property="og:image" content="https://federicocarrone.com/processed_images/pillars-of-creation.763bcbe3a125745a.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Enormes columnas de gas y polvo oscuros iluminadas desde arriba contra una nebulosa azul verdosa brillante" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Programas autorreplicantes que emergen del ruido aleatorio" />
+  <meta name="twitter:description" content="Programas autorreplicantes surgen solos de sopas de código aleatorio, sin diseño. La autorreplicación resulta ser un pozo muy poco profundo." />
+  <meta name="twitter:image" content="https://federicocarrone.com/processed_images/pillars-of-creation.763bcbe3a125745a.jpg" />
+  <meta name="twitter:site" content="@federicocarrone" />
+  <meta name="twitter:creator" content="@federicocarrone" />
+  <link rel="alternate" hreflang="en" href="https://federicocarrone.com/articles/computational-life/" />
+  <link rel="alternate" hreflang="x-default" href="https://federicocarrone.com/articles/computational-life/" />
+  <link rel="alternate" hreflang="es" href="https://federicocarrone.com/es/articles/computational-life/" />
+  <link rel="canonical" href="https://federicocarrone.com/es/articles/computational-life/" />
+
+  <script defer src="https://cloud.umami.is/script.js" data-website-id="062ee306-b2e8-479b-80fd-1afeefa0bb29"></script>
+  <script defer src="https://federicocarrone.com/js/code-copy.js?h=92f422011ed543a4a331"></script>
+  <script defer src="https://federicocarrone.com/js/reading-progress.js?h=8ec4e2a70c0de7366ab0"></script>
+  <script defer src="https://federicocarrone.com/js/ui.js?h=b32485c832f619c91c18"></script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "@id": "https://federicocarrone.com/#website",
+    "url": "https://federicocarrone.com/es/",
+    "name": "Federico Carrone",
+    "alternateName": "federicocarrone.com",
+    "publisher": {
+      "@type": "Person",
+      "@id": "https://federicocarrone.com/about/#person",
+      "name": "Federico Carrone",
+      "url": "https://federicocarrone.com/about/"
+    },
+    "inLanguage": "es",
+    "potentialAction": {
+      "@type": "SearchAction",
+      "target": {
+        "@type": "EntryPoint",
+        "urlTemplate": "https://federicocarrone.com/es/search/?q={search_term_string}"
+      },
+      "query-input": "required name=search_term_string"
+    }
+  }
+  </script>
+
+  
+  
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": "Programas autorreplicantes que emergen del ruido aleatorio",
+    "author": [{
+      "@type": "Person",
+      "@id": "https://federicocarrone.com/about/#person",
+      "name": "Federico Carrone",
+      "url": "https://federicocarrone.com/about/",
+      "sameAs": [
+        "https://x.com/federicocarrone",
+        "https://github.com/unbalancedparentheses",
+        "https://www.linkedin.com/in/federicocarrone/",
+        "https://ergodicgroup.com/team/"
+      ]
+    }],
+    "publisher": {
+      "@type": "Person",
+      "@id": "https://federicocarrone.com/about/#person",
+      "name": "Federico Carrone",
+      "url": "https://federicocarrone.com"
+    },
+    "url": "https://federicocarrone.com/es/articles/computational-life/",
+    "isPartOf": {
+      "@id": "https://federicocarrone.com/#website"
+    },
+    "inLanguage": "es",
+    "datePublished": "2026-03-18",
+    "image": "https://federicocarrone.com/processed_images/pillars-of-creation.763bcbe3a125745a.jpg",
+    "description": "La Turing completitud es un pozo poco profundo en el que uno cae. La autorreplicación es uno todavía menos profundo. Un paper reciente muestra que los programas autorreplicantes emergen espontáneamente de sopas de código aleatorio, sin que nadie los diseñe.",
+    "keywords": "artificial life, self-replication, emergence, turing completeness, computational biology",
+    "wordCount": 3560,
+    "timeRequired": "PT18M",
+    "mainEntityOfPage": {
+      "@type": "WebPage",
+      "@id": "https://federicocarrone.com/es/articles/computational-life/"
+    }
+  }
+  </script>
+  
+</head>
+<body class="content-grid has-hero">
+
+<a class="skip-link" href="#main">Ir al contenido</a>
+<div id="reading-progress" class="full-width" aria-hidden="true"></div><header class="site-header full-width">
+  <a class="site-brand" href="&#x2F;es/">Federico Carrone</a>
+  <nav id="menu" aria-label="Navegación principal">
+    <button id="menu-toggle" class="menu-toggle" aria-label="Abrir menú" aria-expanded="false">&#9776;</button>
+    <ul>
+      <li><a href="&#x2F;es/about/">Sobre mí</a></li>
+      <li><a href="&#x2F;es/work/">Trabajo</a></li>
+      <li><a href="&#x2F;es/articles/" aria-current="page">Artículos</a></li>
+      <li><a href="&#x2F;es/series/">Series</a></li>
+      <li><a href="&#x2F;es/talks/">Charlas</a></li>
+      <li><a href="&#x2F;es/press/">Prensa</a></li>
+      <li><a href="&#x2F;es/library/">Biblioteca</a></li>
+      <li><a href="&#x2F;es/explore/">Explorar</a></li>
+      <li><a href="&#x2F;es/licenciatura-sistemas-complejos/">Licenciatura</a></li>
+      <li><a href="&#x2F;es/search/">Buscar</a></li>
+      <li class="lang-switch" aria-label="Idioma">
+        <a href="https://federicocarrone.com/articles/computational-life/" hreflang="en" lang="en" title="Read in English">EN</a><span class="lang-current" aria-current="true" title="Español">ES</span>
+      </li>
+    </ul>
+  </nav>
+</header>
+
+<main id="main" class="full-width content-grid" vocab="https://schema.org">
+<script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Inicio",
+        "item": "https://federicocarrone.com/es/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Artículos",
+        "item": "https://federicocarrone.com/es/articles/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "Programas autorreplicantes que emergen del ruido aleatorio"
+      }
+    ]
+  }
+  </script>
+
+  <article class="article" typeof="Article">
+    <header class="page-hero full-width" style="--header-image-position:center 35%;">
+    <img src="&#x2F;images&#x2F;photos&#x2F;pillars-of-creation.webp"
+  srcset="https://federicocarrone.com/processed_images/pillars-of-creation.337f12dd1cfb3879.webp 640w, https://federicocarrone.com/processed_images/pillars-of-creation.91a9c1311a853eee.webp 1024w, https://federicocarrone.com/processed_images/pillars-of-creation.79d883ccc76a9f6d.webp 1600w, https://federicocarrone.com/processed_images/pillars-of-creation.8ed6ae99de0ba05e.webp 2400w"
+  sizes="100vw"
+  width="2400" height="2504"
+  alt="Enormes columnas de gas y polvo oscuros iluminadas desde arriba contra una nebulosa azul verdosa brillante" fetchpriority="high" />
+    <div class="page-hero-body">
+      <a class="eyebrow" href="/es/articles/">Ensayo</a>
+      <h1 property="name">Programas autorreplicantes que emergen del ruido aleatorio</h1>
+      <p class="page-hero-dek">La Turing completitud es un pozo poco profundo en el que uno cae. La autorreplicación es uno todavía menos profundo. Un paper reciente muestra que los programas autorreplicantes emergen espontáneamente de sopas de código aleatorio, sin que nadie los diseñe.</p>
+      <div class="page-hero-meta">
+        <time datetime="2026-03-18" property="datePublished">18 de marzo de 2026</time>
+        <span property="timeRequired" content="PT18M">18 min de lectura</span>
+        <span property="keywords" content="artificial life, self-replication, emergence, turing completeness, computational biology"><a href="/es/keywords/artificial-life/">Vida artificial</a> · <a href="/es/keywords/self-replication/">Autorreplicación</a> · <a href="/es/keywords/emergence/">Emergencia</a> · <a href="/es/keywords/turing-completeness/">Turing completitud</a> · <a href="/es/keywords/computational-biology/">Biología computacional</a></span>
+      </div>
+    </div>
+  </header>
+  <p class="hero-caption full-width">
+    <span class="eyebrow">Sobre la imagen</span>
+    <span class="hero-caption-note">Las estrellas se condensan a partir de gas y polvo fríos sin que nadie las acomode. Los programas autorreplicantes de este ensayo se condensan a partir de código aleatorio de la misma manera.</span>
+    <span>Los Pilares de la Creación en la Nebulosa del Águila, telescopio espacial Hubble, 2014. Imagen: NASA, ESA y el Hubble Heritage Team (STScI/AURA), dominio público.</span>
+  </p>
+
+
+    <div class="reading paper">
+      <aside class="reading-rail">
+        
+  
+  <nav class="toc" aria-label="Contenido">
+    <h2>Contenido</h2>
+    <ul>
+      <li>
+        <a href="https://federicocarrone.com/es/articles/computational-life/#que-es-la-turing-completitud">Qué es la Turing completitud</a>
+      </li>
+      <li>
+        <a href="https://federicocarrone.com/es/articles/computational-life/#la-vara-esta-absurdamente-baja">La vara está absurdamente baja</a>
+      </li>
+      <li>
+        <a href="https://federicocarrone.com/es/articles/computational-life/#el-problema-de-la-parada-como-senal">El problema de la parada como señal</a>
+      </li>
+      <li>
+        <a href="https://federicocarrone.com/es/articles/computational-life/#que-es-la-autorreplicacion">Qué es la autorreplicación</a>
+      </li>
+      <li>
+        <a href="https://federicocarrone.com/es/articles/computational-life/#los-quines-no-son-a-lo-que-nos-referimos">Los quines no son a lo que nos referimos</a>
+      </li>
+      <li>
+        <a href="https://federicocarrone.com/es/articles/computational-life/#la-autorreplicacion-es-una-vara-mas-baja-que-la-turing-completitud">La autorreplicación es una vara más baja que la Turing completitud</a>
+      </li>
+      <li>
+        <a href="https://federicocarrone.com/es/articles/computational-life/#trabajo-previo-tierra-y-avida">Trabajo previo: Tierra y Avida</a>
+      </li>
+      <li>
+        <a href="https://federicocarrone.com/es/articles/computational-life/#el-paper">El paper</a>
+      </li>
+      <li>
+        <a href="https://federicocarrone.com/es/articles/computational-life/#por-que-la-automodificacion-es-el-ingrediente-clave">Por qué la automodificación es el ingrediente clave</a>
+      </li>
+      <li>
+        <a href="https://federicocarrone.com/es/articles/computational-life/#como-funciona-el-experimento">Cómo funciona el experimento</a>
+      </li>
+      <li>
+        <a href="https://federicocarrone.com/es/articles/computational-life/#como-se-ve-la-emergencia">Cómo se ve la emergencia</a>
+      </li>
+      <li>
+        <a href="https://federicocarrone.com/es/articles/computational-life/#no-es-solo-la-inicializacion-aleatoria">No es solo la inicialización aleatoria</a>
+      </li>
+      <li>
+        <a href="https://federicocarrone.com/es/articles/computational-life/#generaciones-de-replicadores">Generaciones de replicadores</a>
+      </li>
+      <li>
+        <a href="https://federicocarrone.com/es/articles/computational-life/#la-grilla-2d">La grilla 2D</a>
+      </li>
+      <li>
+        <a href="https://federicocarrone.com/es/articles/computational-life/#mas-alla-de-bff">Más allá de BFF</a>
+      </li>
+      <li>
+        <a href="https://federicocarrone.com/es/articles/computational-life/#que-determina-la-fertilidad">Qué determina la fertilidad</a>
+      </li>
+      <li>
+        <a href="https://federicocarrone.com/es/articles/computational-life/#mi-reproduccion">Mi reproducción</a>
+      </li>
+      <li>
+        <a href="https://federicocarrone.com/es/articles/computational-life/#preguntas-abiertas">Preguntas abiertas</a>
+      </li>
+      <li>
+        <a href="https://federicocarrone.com/es/articles/computational-life/#estructura-sin-diseno">Estructura sin diseño</a>
+      </li>
+      <li>
+        <a href="https://federicocarrone.com/es/articles/computational-life/#lecturas-recomendadas">Lecturas recomendadas</a>
+      </li>
+    </ul>
+  </nav>
+  
+
+      </aside>
+
+      <div class="prose">
+        <p class="mt-notice">Traducción automática del original en inglés, todavía sin revisar. <a href="https://federicocarrone.com/articles/computational-life/" hreflang="en" lang="en">Leer el original</a>.</p>
+        
+
+        <p>La mayoría de los programadores piensa que la Turing completitud (Turing completeness) es el umbral interesante para un sistema computacional. Se lleva toda la atención. Pero hay un umbral más bajo y más raro que importa más para el origen del comportamiento complejo: la autorreplicación.</p>
+<p>Un <a rel="noopener external" target="_blank" href="https://arxiv.org/abs/2406.19108">paper reciente</a> de Agüera y Arcas et al. muestra que los programas autorreplicantes emergen espontáneamente de sopas de código aleatorio. Nadie los diseña. Ninguna función de fitness los selecciona. Se arman solos a partir del ruido, toman la sopa y siguen evolucionando. Reproduje el resultado central en unas 300 líneas de código.</p>
+<span id="continue-reading"></span><aside class="toolkit">
+  <p class="toolkit-label">Puntos clave</p>
+  <ul>
+<li>La Turing completitud se trata como el umbral interesante, pero es una vara baja en la que casi cualquier sistema flexible cae por accidente. La autorreplicación es un umbral más bajo y más raro, y es más importante para el origen del comportamiento complejo.</li>
+<li>La autorreplicación no es lo mismo que un quine. Necesita automodificación: programas que reescriben su propio código mientras corren.</li>
+<li>En Agüera y Arcas et al., los autorreplicadores emergen espontáneamente de una sopa de código aleatorio, sin diseñador y sin función de fitness. Se arman a partir del ruido, toman la sopa y siguen evolucionando.</li>
+<li>La emergencia es real, no un artefacto de la inicialización: incluso las sopas aleatorias con semilla pasan de no tener replicadores a estar dominadas por replicadores.</li>
+<li>El resultado central es lo suficientemente simple como para reproducirlo en unas 300 líneas.</li>
+</ul>
+
+</aside>
+<h2 id="que-es-la-turing-completitud"><a class="zola-anchor" href="#que-es-la-turing-completitud" aria-label="Anchor link for: que-es-la-turing-completitud">#</a>Qué es la Turing completitud</h2>
+<p>En la década de 1930, tres personas formalizaron de manera independiente qué significa “computación”:</p>
+<ul>
+<li><strong>Alan Turing</strong> definió la máquina de Turing: una cinta, un cabezal y un conjunto de reglas para moverse y escribir</li>
+<li><strong>Alonzo Church</strong> definió el cálculo lambda: un lenguaje diminuto donde todo es una función</li>
+<li><strong>Kurt Gödel</strong> definió las funciones recursivas: una forma de construir funciones computables a partir de unas pocas operaciones básicas</li>
+</ul>
+<p>Los tres sistemas resultaron definir exactamente la misma clase de funciones computables. Esta equivalencia es un teorema demostrado. La tesis de Church-Turing va más allá: conjetura que estos formalismos capturan <em>todo</em> lo que es efectivamente computable, no solo que coinciden entre sí.</p>
+<p>Un sistema es <strong>Turing completo</strong> si puede simular una máquina de Turing. Suena a una vara alta; no lo es.</p>
+<h2 id="la-vara-esta-absurdamente-baja"><a class="zola-anchor" href="#la-vara-esta-absurdamente-baja" aria-label="Anchor link for: la-vara-esta-absurdamente-baja">#</a>La vara está absurdamente baja</h2>
+<p>Para la Turing completitud hacen falta exactamente dos cosas:</p>
+<ul>
+<li><strong>Una forma de ramificar.</strong> If/else, cualquier condicional, cualquier mecanismo que elija entre dos caminos según algún estado.</li>
+<li><strong>Una forma de iterar con estado no acotado.</strong> Recursión, un contador que puede crecer sin límite, una cinta infinita, cualquier forma de repetición abierta con memoria.</li>
+</ul>
+<p>Cualquier sistema que tenga las dos es Turing completo.</p>
+<p>El problema es que las dos aparecen de forma natural en casi cualquier sistema diseñado para ser aunque sea un poco flexible. Agregás condicionales porque los usuarios quieren “si pasa esto, hacé aquello”. Agregás repetición porque los usuarios quieren hacer cosas más de una vez. Agregás variables o celdas o registros porque los usuarios quieren guardar resultados intermedios. En algún momento, sin que nadie lo planee, esas features se combinan en una computadora de propósito general.</p>
+<p>La Turing completitud sigue apareciendo en sistemas que nunca fueron pensados para cómputo general:</p>
+<ul>
+<li><strong>CSS</strong> (animaciones + selectores + calc; discutido, depende del modelo de interacción)</li>
+<li><strong>Excel</strong> (fórmulas + referencias circulares o LAMBDA)</li>
+<li><strong>PowerPoint</strong> (animaciones con disparadores condicionales)</li>
+<li><strong>Magic: The Gathering</strong> (las interacciones entre cartas forman una máquina de Turing)</li>
+<li><strong>El Juego de la Vida de Conway</strong> (gliders y compuertas lógicas)</li>
+<li><strong>SQL</strong> (CTEs recursivas)</li>
+<li><strong>El preprocesador de C</strong> (expansión de macros con trucos de recursión)</li>
+<li><strong>El sistema de tipos de TypeScript</strong> (tipos condicionales + recursión)</li>
+<li><strong>La redstone de Minecraft</strong> (compuertas lógicas + repetidores)</li>
+</ul>
+<p>Nadie se sentó y dijo “hagamos que CSS sea Turing completo”. Agregaron features para dar estilos, y esas features cruzaron el umbral por accidente. La Turing completitud no es una cima alta que escalás, sino un pozo poco profundo en el que caés.</p>
+<h2 id="el-problema-de-la-parada-como-senal"><a class="zola-anchor" href="#el-problema-de-la-parada-como-senal" aria-label="Anchor link for: el-problema-de-la-parada-como-senal">#</a>El problema de la parada como señal</h2>
+<p>Hay una forma irónica en la que a veces la gente descubre una Turing completitud accidental. Alguien nota que cierta clase de configuraciones puede quedar en un loop para siempre y que no hay una forma general de predecir cuáles van a terminar.</p>
+<p>Ese es el problema de la parada (halting problem). Alan Turing demostró en 1936 que ningún algoritmo puede decidir, para todo programa posible, si termina o corre para siempre. No es una limitación práctica sino una imposibilidad matemática.</p>
+<p>Una vez que un sistema es Turing completo, el problema de la parada se le aplica. Si descubrís que tu type checker, tu motor de templates o tu sistema de build puede quedar en un loop para siempre de formas que no podés predecir, probablemente construiste un sistema Turing completo por accidente.</p>
+<h2 id="que-es-la-autorreplicacion"><a class="zola-anchor" href="#que-es-la-autorreplicacion" aria-label="Anchor link for: que-es-la-autorreplicacion">#</a>Qué es la autorreplicación</h2>
+<p>La autorreplicación es un tipo de umbral completamente distinto. Un programa autorreplicante es uno que produce una copia de sí mismo en algún lugar.</p>
+<p>John von Neumann estudió esto en la década de 1940 usando autómatas celulares. Quería entender los requisitos mínimos de una máquina que pudiera construir una copia de sí misma. Su autómata autorreplicante era enormemente complejo, con cientos de miles de celdas. Pero el concepto era claro: un sistema que lee su propia descripción y escribe esa descripción en un lugar nuevo.</p>
+<p>Los requisitos para la autorreplicación son más mínimos que los de la Turing completitud. No hacen falta condicionales, aritmética ni memoria no acotada. Hace falta:</p>
+<ul>
+<li>Una forma de <strong>leer tu propio código</strong></li>
+<li>Una forma de <strong>escribirlo en otro lado</strong></li>
+<li>Una forma de <strong>repetir</strong> hasta que la copia esté completa</li>
+</ul>
+<p>Un loop de copia alcanza.</p>
+<h2 id="los-quines-no-son-a-lo-que-nos-referimos"><a class="zola-anchor" href="#los-quines-no-son-a-lo-que-nos-referimos" aria-label="Anchor link for: los-quines-no-son-a-lo-que-nos-referimos">#</a>Los quines no son a lo que nos referimos</h2>
+<p>Un quine es un programa que imprime su propio código fuente. Es un truco de autodescripción y un acertijo muy querido en la cultura de la programación. Pero los quines no son el tipo de autorreplicación que importa acá.</p>
+<p>Un quine corre una vez, se imprime a sí mismo en stdout y termina. No se propaga. No compite. No modifica su entorno.</p>
+<p>Los replicadores del paper que vamos a ver hacen algo distinto. Sobrescriben a sus vecinos. Cuando el programa A se ejecuta junto al programa B, A escribe sus propios bytes encima de los bytes de B. Ahora hay dos copias de A. En la siguiente época, las dos copias pueden sobrescribir a dos vecinos más. La diferencia es entre autodescripción y autopropagación: los quines se describen a sí mismos, los replicadores se propagan.</p>
+<h2 id="la-autorreplicacion-es-una-vara-mas-baja-que-la-turing-completitud"><a class="zola-anchor" href="#la-autorreplicacion-es-una-vara-mas-baja-que-la-turing-completitud" aria-label="Anchor link for: la-autorreplicacion-es-una-vara-mas-baja-que-la-turing-completitud">#</a>La autorreplicación es una vara más baja que la Turing completitud</h2>
+<p>La autorreplicación requiere menos que la Turing completitud.</p>
+<p>La Turing completitud requiere condicionales y estado no acotado. La autorreplicación requiere solo un loop de copia. En la variante de Forth estudiada en el paper, un programa de 6 bytes es un autorreplicador completo. En ciertas condiciones, un solo byte (<code>0C</code>) se copia a sí mismo en la cinta del vecino. Un byte.</p>
+<p>Si sistemas tan acotados como CSS y Magic: The Gathering cruzan por accidente el umbral de la Turing completitud, entonces la autorreplicación, una hazaña estrictamente más fácil, debería ser todavía más difícil de evitar. Cualquier sustrato en el que los programas puedan leer y escribir su propio código es candidato a la autorreplicación espontánea.</p>
+<p>El paper pone esto a prueba.</p>
+<h2 id="trabajo-previo-tierra-y-avida"><a class="zola-anchor" href="#trabajo-previo-tierra-y-avida" aria-label="Anchor link for: trabajo-previo-tierra-y-avida">#</a>Trabajo previo: Tierra y Avida</h2>
+<p>Los investigadores de vida artificial estudian programas autorreplicantes desde principios de los noventa.</p>
+<p><strong>Tierra</strong> (1991), de Tom Ray, creó una máquina virtual poblada con programas autorreplicantes. Los programas competían por tiempo de CPU y memoria. Con el tiempo, evolucionaron: aparecieron parásitos que secuestraban la maquinaria de replicación de otros programas, después hiperparásitos que resistían a los parásitos, y después todo un ecosistema de estrategias. Fue un resultado histórico.</p>
+<p><strong>Avida</strong> (2004), de Charles Ofria, extendió la idea a una plataforma de investigación completa. Los programas podían evolucionar para realizar tareas computacionales a cambio de replicarse más rápido. Avida demostró la evolución de comportamientos complejos a partir de replicadores simples.</p>
+<p>Los dos arrancaban con autorreplicadores hechos a mano. Ninguno se preguntó si uno podía armarse de la nada.</p>
+<h2 id="el-paper"><a class="zola-anchor" href="#el-paper" aria-label="Anchor link for: el-paper">#</a>El paper</h2>
+<p><a rel="noopener external" target="_blank" href="https://arxiv.org/abs/2406.19108">“Computational Life: How Well-formed, Self-replicating Programs Emerge from Simple Interaction”</a>, de Blaise Agüera y Arcas, Jyrki Alakuijala, James Evans, Ben Laurie, Alexander Mordvintsev, Eyvind Niklasson, Ettore Randazzo y Luca Versari, responde esa pregunta. Sí. Los autorreplicadores emergen espontáneamente del ruido aleatorio.</p>
+<p>El paper usa un lenguaje llamado BFF, una extensión de Brainfuck. BFF tiene 10 instrucciones y opera sobre una cinta con dos cabezales: uno para leer y otro para escribir. La propiedad clave es que el programa mismo vive en la cinta. No hay separación entre código y datos. Los programas se automodifican.</p>
+<h2 id="por-que-la-automodificacion-es-el-ingrediente-clave"><a class="zola-anchor" href="#por-que-la-automodificacion-es-el-ingrediente-clave" aria-label="Anchor link for: por-que-la-automodificacion-es-el-ingrediente-clave">#</a>Por qué la automodificación es el ingrediente clave</h2>
+<p>El diseño experimental no es simplemente “correr programas aleatorios”. Es “concatenar dos programas en una cinta compartida y correrlos juntos”. Esto significa que las instrucciones del programa A pueden escribir encima de los bytes del programa B.</p>
+<p>Esto es esencial. Sin eso, los programas se ejecutarían aislados y nada cambiaría. Cada programa haría lo suyo, no produciría ningún efecto duradero sobre ningún otro programa, y la sopa seguiría siendo aleatoria para siempre.</p>
+<p>La cinta compartida es el análogo de la química. Las moléculas no solo existen una al lado de la otra. Reaccionan. Rompen y forman enlaces. Cambian la estructura de las otras. De la misma manera, los programas en una cinta compartida cambian el código de los otros. De ahí sale la dinámica.</p>
+<h2 id="como-funciona-el-experimento"><a class="zola-anchor" href="#como-funciona-el-experimento" aria-label="Anchor link for: como-funciona-el-experimento">#</a>Cómo funciona el experimento</h2>
+<p>El algoritmo de la “sopa primordial”:</p>
+<ol>
+<li>Crear un pool de 2^17 programas, cada uno de 64 bytes, inicializados con bytes aleatorios</li>
+<li>En cada época, emparejar programas al azar</li>
+<li>Para cada par, concatenarlos en una sola cinta de 128 bytes y ejecutarla durante hasta 2^13 pasos</li>
+<li>Después de la ejecución, dividir la cinta de nuevo en dos mitades de 64 bytes</li>
+<li>Las mitades modificadas reemplazan a los programas originales</li>
+<li>Aplicar una pequeña tasa de mutación de fondo (0,024%, inversiones aleatorias de bits)</li>
+<li>Repetir</li>
+</ol>
+<p>No hay presión de selección. No hay señal de recompensa. No hay función de fitness. Los programas simplemente corren, modifican las cintas de los otros y vuelven al pool.</p>
+<h2 id="como-se-ve-la-emergencia"><a class="zola-anchor" href="#como-se-ve-la-emergencia" aria-label="Anchor link for: como-se-ve-la-emergencia">#</a>Cómo se ve la emergencia</h2>
+<p>Durante las primeras miles de épocas, la sopa parece ruido. La complejidad, medida como entropía de alto orden aproximada mediante compresión con brotli, se mantiene baja. Los programas se modifican entre sí al azar y la distribución de bytes deriva hacia un estado estacionario sesgado por el conjunto de instrucciones de BFF.</p>
+<p>Después, de repente, algo cambia. El paper lo llama una “transición de estado”. La complejidad se dispara. La cantidad de programas únicos en la sopa cae bruscamente. Emergió un autorreplicador.</p>
+<p>El autorreplicador es un programa que, cuando se concatena con cualquier otro programa, se copia a sí mismo encima de la mitad de la cinta del otro programa. Una vez que aparece uno, se propaga exponencialmente. A las pocas centenas de épocas después de la transición, la mayor parte de la sopa son copias del replicador o variantes cercanas.</p>
+<p>El paper rastrea el momento exacto de la emergencia. En un caso de estudio, el primer replicador aparece en la época 2355. Antes de eso hay un loop “pre-replicador” que copia bytes pero que todavía no es un copiador completo. A través de una secuencia específica de interacciones con programas vecinos, el loop adquiere la estructura correcta para convertirse en un autorreplicador completo.</p>
+<h2 id="no-es-solo-la-inicializacion-aleatoria"><a class="zola-anchor" href="#no-es-solo-la-inicializacion-aleatoria" aria-label="Anchor link for: no-es-solo-la-inicializacion-aleatoria">#</a>No es solo la inicialización aleatoria</h2>
+<p>Una objeción natural: tal vez los autorreplicadores ya estaban presentes en la sopa aleatoria inicial y solo necesitaban tiempo para imponerse.</p>
+<p>El paper descarta esto con cuidado. Compara cuatro condiciones experimentales con 1.000 corridas cada una:</p>
+<ul>
+<li><strong>Corridas cortas</strong> (128 épocas, inicialización aleatoria): los autorreplicadores aparecen solo 3 veces de 1.000</li>
+<li><strong>Corridas largas</strong> (16k épocas, inicialización aleatoria): los autorreplicadores aparecen alrededor del 40% de las veces</li>
+<li><strong>Corridas sin ruido</strong> (16k épocas, mutación cero, mezcla fija): los autorreplicadores aparecen alrededor del 50% de las veces</li>
+<li><strong>Corridas con semilla</strong> (128 épocas, se inyecta un replicador hecho a mano): los autorreplicadores se imponen alrededor del 22% de las veces</li>
+</ul>
+<p>La comparación entre corridas cortas y largas muestra que los autorreplicadores están siendo <em>creados</em> por la dinámica, no simplemente descubiertos en el ruido inicial. La variante sin ruido es particularmente llamativa: incluso con mutación de fondo cero y emparejamiento determinístico, los autorreplicadores siguen emergiendo a una tasa similar. El motor principal es la automodificación a través de la interacción entre programas, no el ruido aleatorio.</p>
+<h2 id="generaciones-de-replicadores"><a class="zola-anchor" href="#generaciones-de-replicadores" aria-label="Anchor link for: generaciones-de-replicadores">#</a>Generaciones de replicadores</h2>
+<p>El primer replicador que emerge suele ser frágil. En el caso de estudio, el autorreplicador inicial es un palíndromo que se copia a sí mismo al revés. La copia invertida después se vuelve a copiar en la dirección original. Esto funciona, pero tiene una falla: no maneja bien los ceros. Cuando el replicador se encuentra con programas llenos de bytes en cero, inunda la sopa de ceros, una fase de “envenenamiento por ceros” en la que la complejidad se estanca y se degrada.</p>
+<p>Después vuelve a pasar algo. Aparece en algún lugar de la sopa un replicador más robusto. Este tiene una estructura <code>|{&lt;,}|</code> que puede sobrescribir ceros. Supera al primer replicador y a sus restos envenenados de ceros, y la complejidad vuelve a subir.</p>
+<p>Hay generaciones de replicadores. El primero no es el último. Compiten, y las variantes más robustas reemplazan a las frágiles. Los programas que se copian a sí mismos de forma más confiable se propagan más rápido, una forma de supervivencia diferencial sin una función de fitness explícita.</p>
+<h2 id="la-grilla-2d"><a class="zola-anchor" href="#la-grilla-2d" aria-label="Anchor link for: la-grilla-2d">#</a>La grilla 2D</h2>
+<p>El paper también corre simulaciones en una grilla 2D de 240 x 135 programas, donde cada programa solo puede interactuar con vecinos a distancia 2 como máximo. Los autorreplicadores siguen emergiendo, pero ahora podés ver cómo se propagan en el espacio. Un replicador aparece en algún lugar de la grilla y se expande hacia afuera como una onda, sobrescribiendo la sopa aleatoria previa a la vida.</p>
+<p>La diferencia con la sopa bien mezclada es la velocidad de propagación. En la sopa 0D, un replicador se impone en O(log n) épocas. En una grilla 2D, tarda O(sqrt(n)) épocas porque se propaga por contacto con los vecinos. El escenario 2D también es terreno fértil para que múltiples variantes de replicadores coexistan y compitan, ya que la separación espacial permite que persistan distintos linajes.</p>
+<h2 id="mas-alla-de-bff"><a class="zola-anchor" href="#mas-alla-de-bff" aria-label="Anchor link for: mas-alla-de-bff">#</a>Más allá de BFF</h2>
+<p>El paper prueba el mismo esquema de sopa primordial con otros sustratos computacionales:</p>
+<p><strong>Forth.</strong> Un lenguaje basado en pila con un conjunto de instrucciones restringido. Los autorreplicadores emergen todavía más rápido y de forma más consistente que en BFF. Casi todas las 1.000 corridas muestran una transición de estado dentro de las 1.000 épocas (contra un 40% dentro de las 16.000 para BFF). La relativa simplicidad de la autorreplicación en Forth explica esto: un autorreplicador completo puede tener apenas 6 bytes. En ciertas condiciones, un solo byte (<code>0C</code>) que se ejecuta sobre una pila vacía se copia a sí mismo.</p>
+<p><strong>Emulación de la CPU Z80.</strong> Una grilla 2D de programas de 16 bytes ejecutados en un procesador Z80 real emulado. Acá también emergen autorreplicadores, pero la dinámica es más rica. Primero, una ola de replicadores basados en la pila barre la grilla, aprovechando que las instrucciones PUSH escriben en memoria a través del puntero de pila. Estos forman un ecosistema que coexiste. Después aparece una segunda ola: replicadores que explotan las instrucciones LDIR y LDDR del Z80, que son operaciones dedicadas de copia de bloques. Son más eficientes y superan a las variantes basadas en la pila. Múltiples generaciones de replicadores cada vez más capaces, sobre una arquitectura de CPU real.</p>
+<p><strong>Intel 8080.</strong> Produce replicadores simples de dos bytes, sin loops, en configuraciones de cinta larga.</p>
+<p><strong>SUBLEQ.</strong> El contraejemplo. SUBLEQ es uno de los lenguajes Turing completos más simples, con una sola instrucción. A pesar de ser Turing completo, los autorreplicadores nunca emergieron espontáneamente en sopas de SUBLEQ, ni siquiera después de miles de millones de iteraciones. El autorreplicador de SUBLEQ más corto que se conoce tiene 60 bytes (25 bytes en una variante de 4 operandos llamada RSUBLEQ4). Demasiado largo para armarse por accidente a partir de interacciones aleatorias.</p>
+<h2 id="que-determina-la-fertilidad"><a class="zola-anchor" href="#que-determina-la-fertilidad" aria-label="Anchor link for: que-determina-la-fertilidad">#</a>Qué determina la fertilidad</h2>
+<p>El contraejemplo de SUBLEQ es el resultado más contundente del paper. Muestra que la Turing completitud no es lo que importa: SUBLEQ puede computar cualquier cosa y, sin embargo, no puede producir autorreplicadores espontáneamente, porque el más corto es demasiado largo.</p>
+<p>Lo que determina si un sustrato computacional va a generar vida espontáneamente no es su poder teórico. Es la <strong>longitud del autorreplicador más corto</strong> que admite el lenguaje. Replicadores cortos significan una distancia corta entre el ruido aleatorio y un copiador que funciona. Replicadores largos significan que la sopa queda muerta para siempre.</p>
+<p>BFF: replicadores cortos, fértil. Forth: replicadores todavía más cortos, todavía más fértil. Z80: replicadores de longitud media, fértil pero más lento. SUBLEQ: replicadores largos, estéril.</p>
+<p>Esta es una propiedad concreta y medible de un sustrato computacional. No tiene que ver con la expresividad, la elegancia o el poder matemático. Tiene que ver con qué tan fácil es construir un copiador por accidente.</p>
+<h2 id="mi-reproduccion"><a class="zola-anchor" href="#mi-reproduccion" aria-label="Anchor link for: mi-reproduccion">#</a>Mi reproducción</h2>
+<p>Reproduje la sopa BFF 2D en unas 300 líneas de código. El esquema es una grilla de 240 x 135 programas BFF de 64 instrucciones, con un máximo de 2^13 pasos de ejecución por interacción. Cada programa se visualiza como un cuadrado de 8x8 píxeles, coloreado según su contenido.</p>
+<p>El intérprete de BFF es el grueso del código. El resto es la lógica de la sopa (emparejamiento aleatorio dentro de un vecindario de radio 2, ejecución, división, mutación) y la visualización.</p>
+<p>Lo que ves cuando lo corrés: una grilla de estática de colores. Durante un rato, parece que no pasa nada. Los colores cambian lentamente a medida que los programas se modifican entre sí. Después, en algún lugar de la grilla, aparece una mancha de color uniforme. Crece. En unas pocas centenas de épocas más, toda la grilla está dominada por uno o dos colores, con pequeñas manchas de variación en los bordes donde se encuentran distintos linajes de replicadores.</p>
+<p>Eso es un autorreplicador imponiéndose. Nadie lo escribió. Nadie lo seleccionó. Se armó solo a partir de interacciones aleatorias y después le ganó a todo lo demás por el simple hecho de que se copia a sí mismo.</p>
+<h2 id="preguntas-abiertas"><a class="zola-anchor" href="#preguntas-abiertas" aria-label="Anchor link for: preguntas-abiertas">#</a>Preguntas abiertas</h2>
+<p>La autorreplicación es solo el primer paso. En biología, la replicación fue la chispa, pero la evolución fue el fuego. Una vez que los replicadores compiten por recursos, la presión de selección crea estrategias cada vez más complejas: metabolismo, señalización, cooperación, parasitismo, sistemas inmunes.</p>
+<p>¿Puede pasar algo de eso en estas sopas computacionales? Los experimentos con el Z80 lo insinúan: distintas familias de replicadores coexisten y compiten, usando distintas estrategias de instrucciones. Pero todavía no se observó nada remotamente parecido al metabolismo o la cooperación.</p>
+<p>¿Qué necesitaría un sustrato para soportar comportamientos más allá de la replicación? El paper no responde esto, pero plantea la pregunta con precisión. Ahora sabemos que la autorreplicación es fácil. La pregunta difícil es: ¿qué viene después?</p>
+<h2 id="estructura-sin-diseno"><a class="zola-anchor" href="#estructura-sin-diseno" aria-label="Anchor link for: estructura-sin-diseno">#</a>Estructura sin diseño</h2>
+<p>Las otras cosas sobre las que vengo escribiendo van en la dirección opuesta.</p>
+<p>En el <a href="https://federicocarrone.com/es/articles/type-systems/">artículo sobre sistemas de tipos</a>, la idea central es que los humanos diseñan restricciones y el compilador las hace cumplir. Los tipos son estructura que les imponemos a los programas para prevenir errores. En la <a href="https://federicocarrone.com/es/series/theorem-proving/">serie sobre demostración de teoremas</a>, vamos más lejos: los tipos se vuelven proposiciones lógicas, y el compilador verifica verdades matemáticas. Las dos son historias sobre humanos que construyen con cuidado estructura formal y máquinas que la chequean.</p>
+<p>Este paper es lo opuesto. Nadie diseñó los autorreplicadores. Nadie escribió un sistema de tipos ni un verificador de pruebas. La estructura emergió del ruido a través de reglas de interacción simples. Los programas de la sopa no tienen tipos, ni propiedades de correctitud, ni garantías formales. Solo se copian, mutan y compiten.</p>
+<p>Y sin embargo el resultado tiene una estructura reconocible. Los replicadores tienen lógica interna. Usan loops, condicionales, aritmética de punteros. Las generaciones posteriores son más robustas que las anteriores. En el Z80, las olas sucesivas explotan instrucciones cada vez más poderosas. Algo que parece ingeniería aparece sin un ingeniero.</p>
+<p>El artículo sobre sistemas de tipos y la serie sobre demostración de teoremas tratan sobre qué pasa cuando empezás con estructura y la llevás lo más lejos posible. Este paper trata sobre qué pasa cuando empezás sin nada y la estructura aparece igual. Vale la pena entender las dos direcciones. La verificación formal y la emergencia espontánea tratan con programas, tipos y sustratos computacionales. Son el mismo paisaje visto desde extremos opuestos.</p>
+<h2 id="lecturas-recomendadas"><a class="zola-anchor" href="#lecturas-recomendadas" aria-label="Anchor link for: lecturas-recomendadas">#</a>Lecturas recomendadas</h2>
+<ul>
+<li><a rel="noopener external" target="_blank" href="https://arxiv.org/abs/2406.19108">El paper</a> (Agüera y Arcas et al., 2024)</li>
+<li><a rel="noopener external" target="_blank" href="https://github.com/paradigms-of-intelligence/cubff">Repositorio oficial de código (cubff)</a>, con implementaciones en CUDA y CPU</li>
+<li><a rel="noopener external" target="_blank" href="https://github.com/znah/zff">Explorador de autorreplicadores en Z80</a>, de Alexander Mordvintsev</li>
+<li><a rel="noopener external" target="_blank" href="https://en.wikipedia.org/wiki/Tierra_(computer_simulation)">Tierra de Tom Ray</a> (1991), el predecesor clásico con replicadores iniciales hechos a mano</li>
+<li><a rel="noopener external" target="_blank" href="https://en.wikipedia.org/wiki/Avida">Avida</a> (Ofria y Wilke, 2004), plataforma de vida artificial para estudiar la evolución de organismos computacionales</li>
+<li><a rel="noopener external" target="_blank" href="https://en.wikipedia.org/wiki/Von_Neumann_universal_constructor">Autómatas autorreproductores de von Neumann</a> (1966), la base teórica</li>
+</ul>
+
+
+        <div class="end-matter">
+          <section class="cite" aria-label="Cómo citar">
+    <p class="cite-label eyebrow">Citá este texto</p><p class="cite-plain">Carrone, Federico. “Programas autorreplicantes que emergen del ruido aleatorio.” federicocarrone.com (marzo de 2026). https:&#x2F;&#x2F;federicocarrone.com&#x2F;es&#x2F;articles&#x2F;computational-life.</p>
+<pre class="cite-bibtex"><code>@misc{carrone2026computationallife,
+  title        = {Programas autorreplicantes que emergen del ruido aleatorio},
+  author       = {Carrone, Federico},
+  howpublished = {federicocarrone.com},
+  year         = {2026},
+  month        = mar,
+  url          = {https:&#x2F;&#x2F;federicocarrone.com&#x2F;es&#x2F;articles&#x2F;computational-life}
+}</code></pre>
+  </section>
+
+
+          
+<p class="ai-colophon">Escrito con un LLM, como todo lo de este sitio. Las ideas y los errores son míos. <a href="/es/about/#how-i-write">Cómo escribo</a>.</p>
+
+
+          
+          <ul class="tag-list" aria-label="Temas">
+            <li><a href="/es/keywords/artificial-life/">Vida artificial</a></li>
+            <li><a href="/es/keywords/self-replication/">Autorreplicación</a></li>
+            <li><a href="/es/keywords/emergence/">Emergencia</a></li>
+            <li><a href="/es/keywords/turing-completeness/">Turing completitud</a></li>
+            <li><a href="/es/keywords/computational-biology/">Biología computacional</a></li>
+          </ul>
+          
+
+          
+  <nav class="ideas-in" aria-label="Ideas en este texto">
+    <span class="ideas-in-label">Ideas en este texto</span>
+    <a class="ideas-in-chip ideas-in-chip--systems" href="/es/explore/#idea=self-reference">Autorreferencia</a>
+    <a class="ideas-in-chip ideas-in-chip--systems" href="/es/explore/#idea=types">Tipos</a>
+    <a class="ideas-in-chip ideas-in-chip--systems" href="/es/explore/#idea=compilers">Compiladores</a>
+    <a class="ideas-in-chip ideas-in-chip--systems" href="/es/explore/#idea=computation">Computación</a>
+    <a class="ideas-in-chip ideas-in-chip--culture" href="/es/explore/#idea=tacit-knowledge">Conocimiento tácito</a>
+    <a class="ideas-in-chip ideas-in-chip--culture" href="/es/explore/#idea=life">Sistemas vivos</a>
+  </nav>
+
+
+
+          
+          
+          <nav class="share-bar" aria-label="Compartir este artículo">
+            <span class="share-label">Compartir</span>
+            <a href="https://x.com/intent/tweet?url=https%3A%2F%2Ffedericocarrone%2Ecom%2Fes%2Farticles%2Fcomputational%2Dlife%2F&text=Programas%20autorreplicantes%20que%20emergen%20del%20ruido%20aleatorio" target="_blank" rel="noopener noreferrer" title="Compartir en X">X</a>
+            <a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Ffedericocarrone%2Ecom%2Fes%2Farticles%2Fcomputational%2Dlife%2F" target="_blank" rel="noopener noreferrer" title="Compartir en LinkedIn">LinkedIn</a>
+            <a href="mailto:?subject=Programas%20autorreplicantes%20que%20emergen%20del%20ruido%20aleatorio&body=https%3A%2F%2Ffedericocarrone%2Ecom%2Fes%2Farticles%2Fcomputational%2Dlife%2F" title="Compartir por mail">Email</a>
+            <button class="share-copy" data-url="https:&#x2F;&#x2F;federicocarrone.com&#x2F;es&#x2F;articles&#x2F;computational-life&#x2F;" title="Copiar enlace">Copiar enlace</button>
+          </nav>
+
+          <aside class="newsletter">
+  <p class="newsletter-cta">¿Te gustó? Suscribite para recibir nuevos ensayos por mail.</p>
+  <form action="https://buttondown.com/api/emails/embed-subscribe/federicocarrone" method="post" class="newsletter-form">
+    <input type="hidden" name="tag" value="federicocarrone.com" />
+    <input type="email" name="email" placeholder="tu@email.com" required aria-label="Dirección de email" autocomplete="email" />
+    <button type="submit">Suscribirme</button>
+  </form>
+</aside>
+
+        </div>
+      </div>
+    </div>
+
+    
+  <nav class="read-next" aria-label="Seguí leyendo">
+    <div class="section-head"><h2>Seguí leyendo</h2></div>
+    <ul class="card-grid">
+      <li>
+        <a class="card" href="https://federicocarrone.com/es/series/fixed-point-ladder/life-as-a-double-fixed-point/">
+          <img src="&#x2F;images&#x2F;photos&#x2F;volvox-daughter-colonies.webp" class="card-image"
+  srcset="https://federicocarrone.com/processed_images/volvox-daughter-colonies.903e3d3f47215aad.webp 480w, https://federicocarrone.com/processed_images/volvox-daughter-colonies.6751f80e8208e8fe.webp 800w, https://federicocarrone.com/processed_images/volvox-daughter-colonies.288e864c42954ca6.webp 1200w"
+  sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 30vw"
+  width="2400" height="1537"
+  alt="Dos esferas luminosas hechas de cientos de células diminutas sobre un fondo negro, cada una con varias colonias hijas doradas adentro, con una barra de escala que dice 0.1 mm" style="object-position:center" loading="lazy" decoding="async" />
+          <span class="card-title">La vida como doble punto fijo</span>
+          <span class="card-dek">Los sistemas vivos no son puntos fijos en el sentido ingenuo sino atractores robustos y máquinas que se autorreproducen, cuya descripción codificada participa en su propia continuación.</span>
+        </a>
+      </li>
+      <li>
+        <a class="card" href="https://federicocarrone.com/es/series/fixed-point-ladder/logic-self-reference-and-category-theory/">
+          <img src="&#x2F;images&#x2F;photos&#x2F;voyager-golden-record-cover.webp" class="card-image"
+  srcset="https://federicocarrone.com/processed_images/voyager-golden-record-cover.9324778fc3f313e4.webp 480w, https://federicocarrone.com/processed_images/voyager-golden-record-cover.48560198daf1bb98.webp 800w, https://federicocarrone.com/processed_images/voyager-golden-record-cover.81881f82fa03823c.webp 1200w"
+  sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 30vw"
+  width="2215" height="2215"
+  alt="Un disco dorado redondo grabado con diagramas de líneas: un disco y una púa vistos desde arriba y de costado, marcas de tiempo en código binario, una forma de onda, un rectángulo que contiene un círculo, un estallido de líneas y dos pequeños círculos unidos" style="object-position:center" loading="lazy" decoding="async" />
+          <span class="card-title">Lógica, autorreferencia y teoría de categorías</span>
+          <span class="card-dek">Una vez que la aritmética puede codificar sintaxis, un sistema puede actuar sobre descripciones de sí mismo. Ese segundo motor produce oraciones de Gödel, quines, el combinador Y, tipos recursivos y el teorema del punto fijo de Lawvere.</span>
+        </a>
+      </li>
+      <li>
+        <a class="card" href="https://federicocarrone.com/es/series/theorem-proving/propositions-are-types-proofs-are-programs/">
+          <img src="&#x2F;images&#x2F;photos&#x2F;rosetta-stone.webp" class="card-image"
+  srcset="https://federicocarrone.com/processed_images/rosetta-stone.4c3118d2cdf0bcf6.webp 480w, https://federicocarrone.com/processed_images/rosetta-stone.75e8bd87354d5904.webp 800w, https://federicocarrone.com/processed_images/rosetta-stone.a925add641e2581e.webp 1200w"
+  sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 30vw"
+  width="1800" height="2106"
+  alt="Una losa de granodiorita gris oscura con el borde superior roto, con la cara cubierta por tres franjas de inscripciones en escritura jeroglífica, demótica y griega" style="object-position:center" loading="lazy" decoding="async" />
+          <span class="card-title">Las proposiciones son tipos, las demostraciones son programas</span>
+          <span class="card-dek">La correspondencia de Curry-Howard dice que los tipos y las proposiciones lógicas son lo mismo. Entender por qué cambia cómo pensás tanto la programación como la matemática.</span>
+        </a>
+      </li>
+      
+    </ul>
+  </nav>
+  
+
+  </article>
+
+</main>
+
+<footer class="full-width content-grid">
+  <div class="footer">
+    <div class="footer-brand">
+      <a class="site-brand" href="&#x2F;es/">Federico Carrone</a>
+      <p>Buenos Aires. Escribo sobre lo que se compone con el tiempo.</p>
+    </div>
+    <div>
+      <h2>Contacto</h2>
+
+      <ul>
+        <li><a href="mailto:mail@fcarrone.com" title="Email">mail@fcarrone.com</a></li>
+        <li><a href="https://x.com/federicocarrone" title="Saludame en X" rel="me">X</a></li>
+        <li><a href="https://github.com/unbalancedparentheses" title="Saludame en GitHub">GitHub</a></li>
+        <li><a href="https://www.linkedin.com/in/federicocarrone/" title="Conectemos en LinkedIn" rel="me">LinkedIn</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>Empresas</h2>
+
+      <ul>
+        <li><a href="https://ergodicgroup.com">ergodicgroup.com</a></li>
+        <li><a href="https://lambdaclass.com/">lambdaclass.com</a></li>
+      </ul>
+    </div>
+
+    <div>
+      <h2>Explorar</h2>
+
+      <ul>
+        <li><a href="&#x2F;es/keywords/">Temas</a></li>
+        <li><a href="https://federicocarrone.com/es/rss.xml">RSS</a></li>
+        <li><a href="https://federicocarrone.com/es/atom.xml">Atom</a></li>
+      </ul>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

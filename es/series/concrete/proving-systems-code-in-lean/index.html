@@ -1,0 +1,517 @@
+<!doctype html>
+<html lang="es">
+<head><meta http-equiv="content-type" content="text/html; charset=utf-8" />
+
+  <meta
+  http-equiv="content-security-policy"
+  content="default-src 'self'; img-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self' https://cloud.umami.is; child-src 'self' https://www.youtube-nocookie.com; connect-src 'self' https://api-gateway.umami.dev; form-action 'self' https://buttondown.com"
+  >
+
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="color-scheme" content="dark light" />
+  <meta name="theme-color" content="#0a0a0b" />
+
+  <title>¿Puedo probar programas de Concrete en Lean? | Federico Carrone</title>
+
+  <link rel="preload" href="/fonts/gloock-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/fonts/pagella-regular-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="https://federicocarrone.com/style/min/main.css?h=001c20b5937f25491547" />
+  
+  <link rel="stylesheet" href="https://federicocarrone.com/giallo.css" />
+
+  <link rel="icon" type="image/svg+xml" href="https://federicocarrone.com/favicon.svg" />
+  <link rel="icon" type="image/png" sizes="48x48" href="https://federicocarrone.com/favicon-48.png" />
+  <link rel="icon" type="image/x-icon" href="https://federicocarrone.com/favicon.ico" />
+  <link rel="apple-touch-icon" sizes="180x180" href="https://federicocarrone.com/apple-touch-icon.png" />
+  <link rel="alternate" type="application/rss+xml" title="RSS (español)" href="https://federicocarrone.com/es/rss.xml" />
+  <link rel="alternate" type="application/atom+xml" title="Atom (español)" href="https://federicocarrone.com/es/atom.xml" />
+  <link rel="alternate" type="text/plain" title="LLM Context" href="https://federicocarrone.com/llms.txt" />
+  <link rel="alternate" type="text/plain" title="LLM Full Context" href="https://federicocarrone.com/llms-full.txt" />
+  <link rel="alternate" type="text/markdown" title="Markdown" href="https://federicocarrone.com/es/series/concrete/proving-systems-code-in-lean/index.md" />
+
+  <link rel="preconnect" href="https://cloud.umami.is" crossorigin />
+  <link rel="dns-prefetch" href="https://cloud.umami.is" />
+  <link rel="preconnect" href="https://api-gateway.umami.dev" crossorigin />
+  <link rel="dns-prefetch" href="https://api-gateway.umami.dev" />
+
+  <meta name="author" content="Federico Carrone" />
+  <meta name="robots" content="index, follow" />
+  <meta name="description" content="Cómo se prueban programas de Concrete en Lean: contratos en el código, obligaciones de prueba, evidencia chequeada por Lean y una base confiable explícita." />
+  <meta property="og:title" content="¿Puedo probar programas de Concrete en Lean?, de la serie Concrete" />
+  <meta property="og:description" content="Cómo se prueban programas de Concrete en Lean: contratos en el código, obligaciones de prueba, evidencia chequeada por Lean y una base confiable explícita." />
+  <meta property="og:site_name" content="Federico Carrone" />
+  <meta property="og:locale" content="es_AR" />
+  <meta property="article:published_time" content="2026-03-12T00:00:00Z" />
+  <meta property="article:modified_time" content="2026-10-04T00:00:00Z" />
+  <meta property="article:author" content="https://federicocarrone.com/es/about/" />
+  <meta property="article:tag" content="concrete" />
+  <meta property="article:tag" content="lean" />
+  <meta property="article:tag" content="formal verification" />
+  <meta property="article:tag" content="systems programming" />
+  <meta property="article:tag" content="proofs" /><meta property="og:type" content="article" />
+  <meta property="og:url" content="https://federicocarrone.com/es/series/concrete/proving-systems-code-in-lean/" />
+  <meta property="og:image" content="https://federicocarrone.com/processed_images/gotthard-bridge-load-test.c7a8b3825454df4c.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Cinco locomotoras de vapor en fila sobre un puente ferroviario de celosía de hierro apoyado en altas pilas de piedra sobre una garganta alpina con neblina" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="¿Puedo probar programas de Concrete en Lean?" />
+  <meta name="twitter:description" content="Cómo se prueban programas de Concrete en Lean: contratos en el código, obligaciones de prueba, evidencia chequeada por Lean y una base confiable explícita." />
+  <meta name="twitter:image" content="https://federicocarrone.com/processed_images/gotthard-bridge-load-test.c7a8b3825454df4c.jpg" />
+  <meta name="twitter:site" content="@federicocarrone" />
+  <meta name="twitter:creator" content="@federicocarrone" />
+  <link rel="alternate" hreflang="en" href="https://federicocarrone.com/series/concrete/proving-systems-code-in-lean/" />
+  <link rel="alternate" hreflang="x-default" href="https://federicocarrone.com/series/concrete/proving-systems-code-in-lean/" />
+  <link rel="alternate" hreflang="es" href="https://federicocarrone.com/es/series/concrete/proving-systems-code-in-lean/" />
+  <link rel="canonical" href="https://federicocarrone.com/es/series/concrete/proving-systems-code-in-lean/" />
+
+  <script defer src="https://cloud.umami.is/script.js" data-website-id="062ee306-b2e8-479b-80fd-1afeefa0bb29"></script>
+  <script defer src="https://federicocarrone.com/js/code-copy.js?h=92f422011ed543a4a331"></script>
+  <script defer src="https://federicocarrone.com/js/reading-progress.js?h=8ec4e2a70c0de7366ab0"></script>
+  <script defer src="https://federicocarrone.com/js/ui.js?h=b32485c832f619c91c18"></script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "@id": "https://federicocarrone.com/#website",
+    "url": "https://federicocarrone.com/es/",
+    "name": "Federico Carrone",
+    "alternateName": "federicocarrone.com",
+    "publisher": {
+      "@type": "Person",
+      "@id": "https://federicocarrone.com/about/#person",
+      "name": "Federico Carrone",
+      "url": "https://federicocarrone.com/about/"
+    },
+    "inLanguage": "es",
+    "potentialAction": {
+      "@type": "SearchAction",
+      "target": {
+        "@type": "EntryPoint",
+        "urlTemplate": "https://federicocarrone.com/es/search/?q={search_term_string}"
+      },
+      "query-input": "required name=search_term_string"
+    }
+  }
+  </script>
+
+  
+  
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": "¿Puedo probar programas de Concrete en Lean?",
+    "author": [{
+      "@type": "Person",
+      "@id": "https://federicocarrone.com/about/#person",
+      "name": "Federico Carrone",
+      "url": "https://federicocarrone.com/about/",
+      "sameAs": [
+        "https://x.com/federicocarrone",
+        "https://github.com/unbalancedparentheses",
+        "https://www.linkedin.com/in/federicocarrone/",
+        "https://ergodicgroup.com/team/"
+      ]
+    }],
+    "publisher": {
+      "@type": "Person",
+      "@id": "https://federicocarrone.com/about/#person",
+      "name": "Federico Carrone",
+      "url": "https://federicocarrone.com"
+    },
+    "url": "https://federicocarrone.com/es/series/concrete/proving-systems-code-in-lean/",
+    "isPartOf": [
+      {
+        "@id": "https://federicocarrone.com/#website"
+      },
+      {
+        "@type": "CreativeWorkSeries",
+        "name": "Concrete",
+        "url": "https://federicocarrone.com/es/series/concrete/"
+      }
+    ],
+    "inLanguage": "es",
+    "datePublished": "2026-03-12",
+    "dateModified": "2026-10-04",
+    "image": "https://federicocarrone.com/processed_images/gotthard-bridge-load-test.c7a8b3825454df4c.jpg",
+    "description": "La hoja de ruta original para probar programas de Concrete en Lean, actualizada ahora que parte de ese puente existe: contratos en el código fuente, obligaciones de prueba, evidencia verificada por Lean, detección de pruebas desactualizadas y una base trusted explícita.",
+    "keywords": "concrete, lean, formal verification, systems programming, proofs",
+    "wordCount": 2156,
+    "timeRequired": "PT11M",
+    "mainEntityOfPage": {
+      "@type": "WebPage",
+      "@id": "https://federicocarrone.com/es/series/concrete/proving-systems-code-in-lean/"
+    }
+  }
+  </script>
+  
+</head>
+<body class="content-grid has-hero">
+
+<a class="skip-link" href="#main">Ir al contenido</a>
+<div id="reading-progress" class="full-width" aria-hidden="true"></div><header class="site-header full-width">
+  <a class="site-brand" href="&#x2F;es/">Federico Carrone</a>
+  <nav id="menu" aria-label="Navegación principal">
+    <button id="menu-toggle" class="menu-toggle" aria-label="Abrir menú" aria-expanded="false">&#9776;</button>
+    <ul>
+      <li><a href="&#x2F;es/about/">Sobre mí</a></li>
+      <li><a href="&#x2F;es/work/">Trabajo</a></li>
+      <li><a href="&#x2F;es/articles/">Artículos</a></li>
+      <li><a href="&#x2F;es/series/" aria-current="page">Series</a></li>
+      <li><a href="&#x2F;es/talks/">Charlas</a></li>
+      <li><a href="&#x2F;es/press/">Prensa</a></li>
+      <li><a href="&#x2F;es/library/">Biblioteca</a></li>
+      <li><a href="&#x2F;es/explore/">Explorar</a></li>
+      <li><a href="&#x2F;es/licenciatura-sistemas-complejos/">Licenciatura</a></li>
+      <li><a href="&#x2F;es/search/">Buscar</a></li>
+      <li class="lang-switch" aria-label="Idioma">
+        <a href="https://federicocarrone.com/series/concrete/proving-systems-code-in-lean/" hreflang="en" lang="en" title="Read in English">EN</a><span class="lang-current" aria-current="true" title="Español">ES</span>
+      </li>
+    </ul>
+  </nav>
+</header>
+
+<main id="main" class="full-width content-grid" vocab="https://schema.org">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Inicio",
+        "item": "https://federicocarrone.com/es/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Series",
+        "item": "https://federicocarrone.com/es/series/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "Concrete",
+        "item": "https://federicocarrone.com/es/series/concrete/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 4,
+        "name": "¿Puedo probar programas de Concrete en Lean?"
+      }
+    ]
+  }
+  </script>
+
+  <article class="series-episode" typeof="Article">
+    <span property="isPartOf" typeof="CreativeWorkSeries" hidden><span property="name">Concrete</span><link property="url" href="https://federicocarrone.com/es/series/concrete/" /></span>
+    <header class="page-hero full-width">
+    <img src="&#x2F;images&#x2F;photos&#x2F;gotthard-bridge-load-test.webp"
+  srcset="https://federicocarrone.com/processed_images/gotthard-bridge-load-test.f7be420d51615704.webp 640w, https://federicocarrone.com/processed_images/gotthard-bridge-load-test.c2b2263b551b5487.webp 1024w, https://federicocarrone.com/processed_images/gotthard-bridge-load-test.a3613b57024553f7.webp 1600w, https://federicocarrone.com/processed_images/gotthard-bridge-load-test.0b0d0790af59a895.webp 2400w"
+  sizes="100vw"
+  width="2400" height="1350"
+  alt="Cinco locomotoras de vapor en fila sobre un puente ferroviario de celosía de hierro apoyado en altas pilas de piedra sobre una garganta alpina con neblina" fetchpriority="high" />
+    <div class="page-hero-body">
+      <a class="eyebrow" href="/es/series/concrete/">Series · Concrete — Programación de sistemas con garantías explícitas</a>
+      <h1 property="name">¿Puedo probar programas de Concrete en Lean?</h1>
+      <p class="page-hero-dek">La hoja de ruta original para probar programas de Concrete en Lean, actualizada ahora que parte de ese puente existe: contratos en el código fuente, obligaciones de prueba, evidencia verificada por Lean, detección de pruebas desactualizadas y una base trusted explícita.</p>
+      <div class="page-hero-meta">
+        <time datetime="2026-03-12" property="datePublished">12 de marzo de 2026</time>
+        <span property="timeRequired" content="PT11M">11 min de lectura</span>
+        <span property="keywords" content="concrete, lean, formal verification, systems programming, proofs"><a href="/es/keywords/concrete/">Concrete</a> · <a href="/es/keywords/lean/">Lean</a> · <a href="/es/keywords/formal-verification/">Verificación formal</a> · <a href="/es/keywords/systems-programming/">Programación de sistemas</a> · <a href="/es/keywords/proofs/">Demostraciones</a></span>
+      </div>
+    </div>
+  </header>
+  <p class="hero-caption full-width">
+    <span class="eyebrow">Sobre la imagen</span>
+    <span class="hero-caption-note">Antes de habilitar un puente ferroviario, los ingenieros estacionaban locomotoras encima y comparaban la deflexión medida con la calculada. Una prueba en Lean es ese mismo ensayo hecho sobre la especificación, y como el puente, vale tanto como la carga que elegiste ponerle.</span>
+    <span>Prueba de carga del puente de Chärstelenbach cerca de Amsteg, en el Ferrocarril del Gotardo, con cinco locomotoras sobre el tramo, c. 1882. Foto: Florentin Joseph Charnaux, CC0, vía Wikimedia Commons (SBB Historic).</span>
+  </p>
+
+
+    <div class="reading paper">
+      <aside class="reading-rail">
+        
+  
+  <nav class="toc" aria-label="Contenido">
+    <h2>Contenido</h2>
+    <ul>
+      <li>
+        <a href="https://federicocarrone.com/es/series/concrete/proving-systems-code-in-lean/#why-i-think-there-is-an-opening">Por qué creo que hay una oportunidad</a>
+      </li>
+      <li>
+        <a href="https://federicocarrone.com/es/series/concrete/proving-systems-code-in-lean/#what-the-compiler-already-gives-me">Lo que el compilador ya me da</a>
+      </li>
+      <li>
+        <a href="https://federicocarrone.com/es/series/concrete/proving-systems-code-in-lean/#the-original-idea">La idea original</a>
+      </li>
+      <li>
+        <a href="https://federicocarrone.com/es/series/concrete/proving-systems-code-in-lean/#why-i-think-concrete-s-design-makes-this-feasible">Por qué creo que el diseño de Concrete hace esto viable</a>
+      </li>
+      <li>
+        <a href="https://federicocarrone.com/es/series/concrete/proving-systems-code-in-lean/#how-i-compare-this-to-other-projects">Cómo comparo esto con otros proyectos</a>
+      </li>
+      <li>
+        <a href="https://federicocarrone.com/es/series/concrete/proving-systems-code-in-lean/#what-changed-since-the-roadmap">Qué cambió desde la hoja de ruta</a>
+      </li>
+      <li>
+        <a href="https://federicocarrone.com/es/series/concrete/proving-systems-code-in-lean/#where-i-expect-problems">Dónde espero problemas</a>
+      </li>
+      <li>
+        <a href="https://federicocarrone.com/es/series/concrete/proving-systems-code-in-lean/#what-comes-next">Lo que viene</a>
+      </li>
+    </ul>
+  </nav>
+  
+
+      </aside>
+
+      <div class="prose">
+        <p class="mt-notice">Traducción automática del original en inglés, todavía sin revisar. <a href="https://federicocarrone.com/series/concrete/proving-systems-code-in-lean/" hreflang="en" lang="en">Leer el original</a>.</p>
+        
+
+        <blockquote>
+<p>Nota de la serie: esta es la entrega sobre la hoja de ruta de pruebas en la serie Concrete.
+Para una visión general del lenguaje, empezá por <a href="https://federicocarrone.com/es/series/concrete/the-concrete-programming-language-systems-programming-for-formal-reasoning/">Por qué existe Concrete</a> y la <a href="https://federicocarrone.com/es/series/concrete/spec/">Especificación de Concrete</a>. Para la demo más práctica de los reportes del compilador, leé <a href="https://federicocarrone.com/es/series/concrete/when-the-compiler-is-the-oracle/">Cuando el compilador es el oráculo</a>.</p>
+</blockquote>
+<p>Escribí la primera versión de este ensayo cuando probar programas de <a rel="noopener external" target="_blank" href="https://github.com/unbalancedparentheses/concrete2">Concrete</a> en Lean todavía era sobre todo un plan. La pregunta era simple y un poco arriesgada: ¿podemos tomar una función escrita en Concrete, conectarla con algo dentro del compilador y probar una propiedad real sobre ella en Lean?</p>
+<p>Parte de esa respuesta ya existe. No para todo el lenguaje, y no para el binario final, pero sí para un subconjunto real. Concrete puede tomar un contrato en el código fuente (source contract), convertirlo en una obligación, adjuntarle una prueba verificada por Lean o el resultado de un procedimiento de decisión, y avisarte cuando esa evidencia ya no coincide con el código. Lo importante no es que cada afirmación se ponga en verde. Es que la herramienta se niega a mezclar “probado”, “asumido”, “trusted” y “todavía no hecho”.</p>
+<span id="continue-reading"></span><h2 id="why-i-think-there-is-an-opening"><a class="zola-anchor" href="#why-i-think-there-is-an-opening" aria-label="Anchor link for: why-i-think-there-is-an-opening">#</a>Por qué creo que hay una oportunidad</h2>
+<p>El código de sistemas verificado es caro. Verificar el microkernel seL4 llevó unos 20 años-persona: alrededor de 200.000 líneas de prueba en Isabelle para unas 10.000 líneas de C. Fiat Cryptography genera primitivas verificadas que se usan en navegadores reales. Mathlib formalizó una cantidad enorme de matemática en Lean. Del lado de las pruebas está todo bien. El problema son los lenguajes. Nunca se diseñaron para ser objeto de pruebas, así que la mayor parte del esfuerzo se va en tender un puente entre dos mundos que no tienen nada que ver.</p>
+<p>Ese costo de tender el puente es lo que quiero atacar. Con VST escribís C, una herramienta aparte lo parsea a Coq, y rezás para que el modelo de C de esa herramienta coincida con lo que tu compilador realmente hace. Verus se queda en Rust pero tiene que modelar el código unsafe, el Drop implícito, las coerciones de Deref y todo lo demás que Rust no fue diseñado para hacer verificable. F* y Dafny arrancan desde la verificación e intentan extraer código de sistemas, pero terminás metido en un asistente de pruebas. ATS intentó ser las dos cosas, pero nunca prendió.</p>
+<p>Siempre termina igual: le atornillás verificación a un lenguaje que te pelea, o extraés código de sistemas de un lenguaje que no fue hecho para eso. Creo que Concrete podría estar en una posición distinta por una decisión que tomé al principio: escribir el compilador en Lean 4.</p>
+<h2 id="what-the-compiler-already-gives-me"><a class="zola-anchor" href="#what-the-compiler-already-gives-me" aria-label="Anchor link for: what-the-compiler-already-gives-me">#</a>Lo que el compilador ya me da</h2>
+<p>El compilador de Concrete está escrito en Lean 4. No lo hice porque quisiera probar cosas sobre programas. Lo hice porque Lean es un buen lenguaje. Pero eso creó una oportunidad estructural que al principio no terminé de apreciar.</p>
+<p>Después del parsing y la elaboración, todo programa de Concrete se convierte en Core IR, una representación intermedia chica, explícita y completamente tipada, definida como tipos inductivos de Lean:</p>
+<pre class="giallo z-code"><code data-lang="plain"><span class="giallo-l"><span>inductive CExpr where</span></span>
+<span class="giallo-l"><span>  | intLit (val : Int) (ty : Ty)</span></span>
+<span class="giallo-l"><span>  | boolLit (val : Bool)</span></span>
+<span class="giallo-l"><span>  | binOp (op : BinOp) (lhs rhs : CExpr) (ty : Ty)</span></span>
+<span class="giallo-l"><span>  | call (callee : Callee) (typeArgs : List Ty) (args : List CExpr) (ty : Ty)</span></span>
+<span class="giallo-l"><span>  | match_ (scrutinee : CExpr) (arms : List CMatchArm) (ty : Ty)</span></span>
+<span class="giallo-l"><span>  | borrow (inner : CExpr) (ty : Ty)</span></span>
+<span class="giallo-l"><span>  | borrowMut (inner : CExpr) (ty : Ty)</span></span>
+<span class="giallo-l"><span>  | deref (inner : CExpr) (ty : Ty)</span></span>
+<span class="giallo-l"><span>  -- ... ~40 constructors total across CExpr, CStmt, CMatchArm</span></span></code></pre>
+<p>Son datos nativos de Lean. No un objeto ajeno importado por FFI. No un AST serializado que otra herramienta tiene que parsear. Los mismos tipos que el compilador manipula durante la elaboración, el type checking y el lowering son los tipos sobre los que podría escribir pruebas. No hay traducción entre dos herramientas separadas, aunque sigue habiendo fronteras internas (la elaboración, la conexión de Core con la matemática, el lowering) donde el significado podría desviarse. Esas fronteras viven dentro de una sola base de código y no repartidas entre dos ecosistemas, y eso importa.</p>
+<p>Para cuando el código llega a Core, todo el azúcar sintáctico de superficie desapareció. Las llamadas a métodos se vuelven llamadas a funciones comunes, <code>if let</code> se vuelve un match, y los borrows, los moves y los destroys son operaciones explícitas. (Desde entonces Concrete sacó del lenguaje el <code>?</code> y el <code>-&gt;</code> postfijos.)</p>
+<p>El pipeline del compilador tiene fronteras firmes:</p>
+<pre class="giallo z-code"><code data-lang="plain"><span class="giallo-l"><span>Parse → Resolve → Check → Elab → CoreCanonicalize → CoreCheck → Mono → Lower → SSAVerify → SSACleanup → EmitSSA</span></span></code></pre>
+<p>Core es la autoridad semántica. Todo lo que está antes es comodidad de superficie; todo lo que está después es lowering hacia código de máquina. Cuando empecé a pensar dónde iría una frontera de prueba, Core era la respuesta obvia. Ya estaba ahí.</p>
+<h2 id="the-original-idea"><a class="zola-anchor" href="#the-original-idea" aria-label="Anchor link for: the-original-idea">#</a>La idea original</h2>
+<p>Esto es lo que quiero hacer. Tomar una función de Concrete, por ejemplo una que invierte una lista:</p>
+<pre class="giallo z-code"><code data-lang="plain"><span class="giallo-l"><span>// Sketch: Concrete has no for-in loop or standard List type,</span></span>
+<span class="giallo-l"><span>// so a real version is a while loop over a match</span></span>
+<span class="giallo-l"><span>fn reverse&lt;T&gt;(xs: List&lt;T&gt;) -&gt; List&lt;T&gt; {</span></span>
+<span class="giallo-l"><span>    let mut acc: List&lt;T&gt; = List::Nil</span></span>
+<span class="giallo-l"><span>    for x in xs {</span></span>
+<span class="giallo-l"><span>        acc = List::Cons(x, acc)</span></span>
+<span class="giallo-l"><span>    }</span></span>
+<span class="giallo-l"><span>    return acc</span></span>
+<span class="giallo-l"><span>}</span></span></code></pre>
+<p>El compilador ya elabora esto en un valor <code>CExpr</code> en Lean. Quiero conectar ese <code>CExpr</code> con la biblioteca de listas que Lean ya tiene y probar algo sobre él, por ejemplo que preserva la longitud.</p>
+<p>Cuando escribí esto, pensaba que necesitaba tres piezas que todavía no existían.</p>
+<p><strong>Pieza 1: una semántica de evaluación formal para la representación de pruebas.</strong> Una definición en Lean que diga qué significan las expresiones extraídas:</p>
+<pre class="giallo z-code"><code data-lang="plain"><span class="giallo-l"><span>-- Sketch, not real code yet</span></span>
+<span class="giallo-l"><span>inductive Eval : Env → CExpr → Value → Prop where</span></span>
+<span class="giallo-l"><span>  | intLit : Eval env (.intLit n ty) (.int n)</span></span>
+<span class="giallo-l"><span>  | binOp : Eval env lhs (Value.int a) →</span></span>
+<span class="giallo-l"><span>            Eval env rhs (Value.int b) →</span></span>
+<span class="giallo-l"><span>            Eval env (.binOp .add lhs rhs ty) (.int (a + b))</span></span>
+<span class="giallo-l"><span>  -- ...</span></span></code></pre>
+<p><strong>Pieza 2: una conexión entre el código extraído y la matemática de Lean.</strong> Tengo que mostrar que “este término extraído, cuando se evalúa” significa lo mismo que “esta función de Lean sobre listas de Lean”. Esta es la parte más difícil, porque estás conectando código que corre con la matemática que realmente te importa.</p>
+<p><strong>Pieza 3: la prueba en sí.</strong> Una vez que existen las dos primeras piezas, puedo enunciar y probar:</p>
+<pre class="giallo z-code"><code data-lang="plain"><span class="giallo-l"><span>theorem reverse_length (xs : List α) :</span></span>
+<span class="giallo-l"><span>    length (concreteFn_reverse xs) = length xs := by</span></span>
+<span class="giallo-l"><span>  -- proof using Lean&#39;s standard list lemmas</span></span>
+<span class="giallo-l"><span>  -- concreteFn_reverse is the Lean-level interpretation</span></span>
+<span class="giallo-l"><span>  -- of the Concrete function&#39;s Core representation</span></span></code></pre>
+<p>Esa forma básica sobrevivió, pero la implementación se volvió más honesta. La frontera de prueba no es “ahora todo el compilador es un teorema”. Es una representación de prueba extraída, un teorema vinculado al código fuente, una huella (fingerprint) que ata el teorema al cuerpo actual de la función, y una clase de evidencia que dice exactamente qué se probó y qué sigue siendo trusted.</p>
+<h2 id="why-i-think-concrete-s-design-makes-this-feasible"><a class="zola-anchor" href="#why-i-think-concrete-s-design-makes-this-feasible" aria-label="Anchor link for: why-i-think-concrete-s-design-makes-this-feasible">#</a>Por qué creo que el diseño de Concrete hace esto viable</h2>
+<p>Escribir el compilador en Lean no alcanza por sí solo. Si Concrete tuviera la misma superficie de features que Rust o C++, el Core IR sería enorme y formalizarlo sería igual de doloroso. La razón por la que creo que esto puede funcionar de verdad es que diseñé Concrete para que sea chico, y varias decisiones de diseño que tomé por otros motivos terminan ayudando acá.</p>
+<p>En Rust, razonar sobre ownership exige modelar Drop: destructores implícitos que corren al salir del scope, flujo de control invisible que el programador nunca escribió. En Concrete, los valores con dueño tienen que consumirse exactamente una vez y la limpieza (cleanup) es explícita con <code>destroy</code> y <code>defer</code>. Cuando formalizás Core, lo que ves es lo que se ejecuta.</p>
+<p>Las capabilities (capacidades) hacen visibles los efectos en el sistema de tipos. Si una función no tiene anotaciones de capabilities, es pura; el compilador lo hace cumplir. <code>with(File)</code> significa I/O de archivos. Puedo recortar mecánicamente el fragmento puro de una base de código y razonar sobre él sin arrastrar el sistema operativo a la prueba.</p>
+<p>Las fronteras de confianza (trust boundaries) funcionan también como fronteras de prueba. El código safe lo verifica el compilador. El código <code>trusted</code> esconde una implementación a nivel de punteros detrás de una API segura. <code>Unsafe</code> cubre llamadas a código externo y acceso crudo al sistema. El lenguaje ya marca dónde está cada uno, así que no tengo que averiguar por dónde entra la confianza.</p>
+<p>Nada de sobrecarga de operadores, nada de conversiones implícitas, nada de closures con capturas ocultas, nada de excepciones, nada de trait objects, nada de coerciones de Deref. Originalmente los dejé afuera porque creo que hacen el código más difícil de leer y auditar. Resulta que también hacen más difícil la formalización. No tenerlos mantiene chica la superficie de prueba.</p>
+<h2 id="how-i-compare-this-to-other-projects"><a class="zola-anchor" href="#how-i-compare-this-to-other-projects" aria-label="Anchor link for: how-i-compare-this-to-other-projects">#</a>Cómo comparo esto con otros proyectos</h2>
+<p>Nadie obtiene esto gratis. Verus tiene el ecosistema de Rust pero tiene que modelar un lenguaje que pelea contra la verificación a cada paso. Fiat Cryptography genera código verificado que ningún humano escribió. RefinedC encara todo C, y se nota.</p>
+<p>Lo que yo quiero es otra cosa: escribir código real de bajo nivel en Concrete, con ownership explícito, que compile a ejecutables nativos, y después probar propiedades sobre ese código en Lean usando las bibliotecas que Lean ya tiene. Si el puente funciona, el código que probás sería el código que distribuís, no un modelo que se traduce. Y no necesitarías un ecosistema de verificación hecho a medida, porque Lean ya tiene uno.</p>
+<p>Concrete no tiene el ecosistema de Rust ni la base instalada de C. Estoy apostando a que un lenguaje chico y explícito puede abaratar lo suficiente la parte de las pruebas como para que valga la pena igual.</p>
+<h2 id="what-changed-since-the-roadmap"><a class="zola-anchor" href="#what-changed-since-the-roadmap" aria-label="Anchor link for: what-changed-since-the-roadmap">#</a>Qué cambió desde la hoja de ruta</h2>
+<p>Así están las cosas hoy.</p>
+<p>Lo que existe ahora es la primera versión funcional del puente que imaginaba. Una función de Concrete puede llevar un contrato. El compilador puede convertir ese contrato, o una preocupación de seguridad en tiempo de ejecución como el límite de un array, en una obligación. Una prueba se puede vincular de vuelta con el código fuente. Una huella ata esa prueba al cuerpo actual. Si el cuerpo cambia, la prueba deja de estar vigente en lugar de seguir siendo trusted en silencio.</p>
+<p>Los ejemplos importan porque muestran a la vez la forma de la promesa y su límite. <code>constant_time_tag</code> prueba que el valor es correcto, pero no pretende probar el timing a nivel de máquina. <code>hmac_sha256</code> tiene una historia de refinamiento más profunda. Las obligaciones de límites, división y overflow se pueden descargar con <code>omega</code> o <code>bv_decide</code>. Los ejemplos negativos son igual de importantes: los supuestos siguen siendo supuestos, los nombres de prueba falsos los atrapa <code>concrete prove --check</code>, las pruebas desactualizadas (stale) quedan marcadas como desactualizadas, y los contratos vacuos no pueden disfrazarse de pruebas reales.</p>
+<p>Lo que todavía no existe es igual de importante. No hay una prueba formal de todo el checker. No hay un camino verificado desde Core, pasando por SSA y LLVM, hasta el binario final. No hay una historia de verificación del programa completo. El modelo de prueba es más limpio que la máquina que termina corriendo el código, y esa brecha tiene que seguir siendo visible. Concrete hoy prueba afirmaciones reales seleccionadas, pero no prueba que el programa entero sea correcto de punta a punta.</p>
+<h2 id="where-i-expect-problems"><a class="zola-anchor" href="#where-i-expect-problems" aria-label="Anchor link for: where-i-expect-problems">#</a>Dónde espero problemas</h2>
+<p>Las funciones puras sobre tipos de datos algebraicos son el objetivo de prueba más fácil: aritmética, transformaciones estructurales, parsers sobre entradas acotadas. Las primeras pruebas deberían vivir acá.</p>
+<p>FFI, <code>Unsafe</code> y el código <code>trusted</code> quedan todos fuera de la frontera de prueba. Las funciones externas son cajas negras. El código <code>trusted</code> y <code>Unsafe</code> hace cosas que el sistema de tipos no puede seguir del todo. Modelás sus contratos como axiomas y no pretendés otra cosa. Lo prefiero así: la prueba te dice exactamente dónde estás confiando en algo que no verificaste, en lugar de hacer de cuenta que todo está cubierto.</p>
+<p>El código con heap mutable es donde las cosas vuelven a ponerse caras. La lógica de separación (separation logic) lo puede modelar. Prefiero ganarme el derecho a preocuparme por eso más adelante.</p>
+<p>La concurrencia va última. Las pruebas reales de concurrencia necesitan modelos explícitos de scheduling, orden de memoria y sincronización, y no quiero formalizar nada de eso antes de que los casos más simples funcionen bien. Por esta razón Concrete deja la concurrencia para fases posteriores del lenguaje.</p>
+<p>Hay otro problema que todavía no mencioné: incluso cuando una representación de prueba tiene una semántica de evaluación limpia, esa semántica puede igual divergir de lo que hacen en realidad los pasos de lowering del compilador. Pero esta es una sola frontera dentro de una sola base de código, no dos herramientas separadas que tienen que ponerse de acuerdo sobre qué significa C o Rust. Cerrar esa brecha, probar que el lowering preserva la semántica, sigue siendo un objetivo de prueba bien definido para más adelante.</p>
+<h2 id="what-comes-next"><a class="zola-anchor" href="#what-comes-next" aria-label="Anchor link for: what-comes-next">#</a>Lo que viene</h2>
+<p>El próximo paso ya no es “una prueba de una función real”. Eso ya pasó. El próximo paso es escala y honestidad: hacer crecer el subconjunto probable, mantener separadas las clases de evidencia, hacer que escribir pruebas sea menos doloroso, ajustar la conexión de solidez (soundness) entre los términos de prueba extraídos y el pipeline del compilador, y mantener la base de cómputo trusted lo suficientemente visible para que nadie confunda una prueba local con una garantía universal.</p>
+<p><em>Actualizado en octubre de 2026 para reflejar el compilador actual: el link al repositorio, el constructor <code>call</code> del Core IR, la sintaxis <code>?</code> y <code>-&gt;</code> que se eliminó, el pipeline completo y una aclaración de que el ejemplo <code>reverse</code> es un boceto.</em></p>
+
+
+        <div class="end-matter">
+          <nav class="previous-next-episodes" aria-label="Navegación de la serie"><a href="https:&#x2F;&#x2F;federicocarrone.com&#x2F;es&#x2F;series&#x2F;concrete&#x2F;the-ai-training-data-trap-for-programming-languages-has-an-exit&#x2F;" class="button text-align-start" rel="prev">
+                <span class="episode-nav-label">Episodio anterior</span>
+                <span class="episode-nav-title">Diseñar un lenguaje de programación para la era de la IA</span>
+              </a><a href="https:&#x2F;&#x2F;federicocarrone.com&#x2F;es&#x2F;series&#x2F;concrete&#x2F;when-the-compiler-is-the-oracle&#x2F;" class="button text-align-end" rel="next">
+                <span class="episode-nav-label">Episodio siguiente</span>
+                <span class="episode-nav-title">Cuando el compilador es el oráculo</span>
+              </a></nav>
+
+          <p class="series-backlink">De la serie <a href="/es/series/concrete/">Concrete</a>.</p>
+
+          <section class="cite" aria-label="Cómo citar">
+    <p class="cite-label eyebrow">Citá este texto</p><p class="cite-plain">Carrone, Federico. “¿Puedo probar programas de Concrete en Lean?” De la serie <em>Concrete</em>. federicocarrone.com (marzo de 2026). https:&#x2F;&#x2F;federicocarrone.com&#x2F;es&#x2F;series&#x2F;concrete&#x2F;proving-systems-code-in-lean.</p>
+<pre class="cite-bibtex"><code>@misc{carrone2026provingsystems,
+  title        = {¿Puedo probar programas de Concrete en Lean?},
+  author       = {Carrone, Federico},
+  series       = {Concrete},
+  howpublished = {federicocarrone.com},
+  year         = {2026},
+  month        = mar,
+  url          = {https:&#x2F;&#x2F;federicocarrone.com&#x2F;es&#x2F;series&#x2F;concrete&#x2F;proving-systems-code-in-lean}
+}</code></pre>
+  </section>
+
+
+          
+<p class="ai-colophon">Escrito con un LLM, como todo lo de este sitio. Las ideas y los errores son míos. <a href="/es/about/#how-i-write">Cómo escribo</a>.</p>
+
+
+          
+          <ul class="tag-list" aria-label="Temas">
+            <li><a href="/es/keywords/concrete/">Concrete</a></li>
+            <li><a href="/es/keywords/lean/">Lean</a></li>
+            <li><a href="/es/keywords/formal-verification/">Verificación formal</a></li>
+            <li><a href="/es/keywords/systems-programming/">Programación de sistemas</a></li>
+            <li><a href="/es/keywords/proofs/">Demostraciones</a></li>
+          </ul>
+          
+
+          
+  <nav class="ideas-in" aria-label="Ideas en este texto">
+    <span class="ideas-in-label">Ideas en este texto</span>
+    <a class="ideas-in-chip ideas-in-chip--systems" href="/es/explore/#idea=proof">Demostración</a>
+    <a class="ideas-in-chip ideas-in-chip--systems" href="/es/explore/#idea=types">Tipos</a>
+    <a class="ideas-in-chip ideas-in-chip--systems" href="/es/explore/#idea=compilers">Compiladores</a>
+    <a class="ideas-in-chip ideas-in-chip--systems" href="/es/explore/#idea=trust">Confianza</a>
+  </nav>
+
+
+
+          
+          
+          <nav class="share-bar" aria-label="Compartir este artículo">
+            <span class="share-label">Compartir</span>
+            <a href="https://x.com/intent/tweet?url=https%3A%2F%2Ffedericocarrone%2Ecom%2Fes%2Fseries%2Fconcrete%2Fproving%2Dsystems%2Dcode%2Din%2Dlean%2F&text=%C2%BFPuedo%20probar%20programas%20de%20Concrete%20en%20Lean%3F" target="_blank" rel="noopener noreferrer" title="Compartir en X">X</a>
+            <a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Ffedericocarrone%2Ecom%2Fes%2Fseries%2Fconcrete%2Fproving%2Dsystems%2Dcode%2Din%2Dlean%2F" target="_blank" rel="noopener noreferrer" title="Compartir en LinkedIn">LinkedIn</a>
+            <a href="mailto:?subject=%C2%BFPuedo%20probar%20programas%20de%20Concrete%20en%20Lean%3F&body=https%3A%2F%2Ffedericocarrone%2Ecom%2Fes%2Fseries%2Fconcrete%2Fproving%2Dsystems%2Dcode%2Din%2Dlean%2F" title="Compartir por mail">Email</a>
+            <button class="share-copy" data-url="https:&#x2F;&#x2F;federicocarrone.com&#x2F;es&#x2F;series&#x2F;concrete&#x2F;proving-systems-code-in-lean&#x2F;" title="Copiar enlace">Copiar enlace</button>
+          </nav>
+
+          <aside class="newsletter">
+  <p class="newsletter-cta">¿Te gustó? Suscribite para recibir nuevos ensayos por mail.</p>
+  <form action="https://buttondown.com/api/emails/embed-subscribe/federicocarrone" method="post" class="newsletter-form">
+    <input type="hidden" name="tag" value="federicocarrone.com" />
+    <input type="email" name="email" placeholder="tu@email.com" required aria-label="Dirección de email" autocomplete="email" />
+    <button type="submit">Suscribirme</button>
+  </form>
+</aside>
+
+        </div>
+      </div>
+    </div>
+
+    
+  <nav class="read-next" aria-label="Seguí leyendo">
+    <div class="section-head"><h2>Seguí leyendo</h2></div>
+    <ul class="card-grid">
+      <li>
+        <a class="card" href="https://federicocarrone.com/es/series/theorem-proving/programming-a-mini-lean-in-julias-type-system/">
+          <img src="&#x2F;images&#x2F;photos&#x2F;pascaline-1642.webp" class="card-image"
+  srcset="https://federicocarrone.com/processed_images/pascaline-1642.6d779dd85a1499a8.webp 480w, https://federicocarrone.com/processed_images/pascaline-1642.dc6ad713ff465721.webp 800w, https://federicocarrone.com/processed_images/pascaline-1642.7f184cbf9bd0e426.webp 1200w"
+  sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 30vw"
+  width="2042" height="1119"
+  alt="Una caja de bronce con una fila de seis diales de rayos en el frente y pequeñas ventanas de resultado a lo largo del borde superior" style="object-position:center" loading="lazy" decoding="async" />
+          <span class="card-title">Programar un mini-Lean en el sistema de tipos de Julia</span>
+          <span class="card-dek">Guillermo Angeris arma un demostrador de teoremas que funciona en 61 líneas de Julia. Un kernel de confianza chiquito, seis axiomas, y el compilador hace el resto. Esta es la construcción.</span>
+        </a>
+      </li>
+      <li>
+        <a class="card" href="https://federicocarrone.com/es/articles/formal-verification-moves-trust/">
+          <img src="&#x2F;images&#x2F;photos&#x2F;difference-engine.webp" class="card-image"
+  srcset="https://federicocarrone.com/processed_images/difference-engine.4b2a06aa0e699d8b.webp 480w, https://federicocarrone.com/processed_images/difference-engine.8a58e1aaa44df9db.webp 800w, https://federicocarrone.com/processed_images/difference-engine.acac159c7496da1c.webp 1200w"
+  sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 30vw"
+  width="2400" height="1983"
+  alt="Columnas de bronce con ruedas dentadas numeradas en una Máquina Diferencial de Babbage en funcionamiento" style="object-position:center" loading="lazy" decoding="async" />
+          <span class="card-title">Una prueba vale lo que vale su spec</span>
+          <span class="card-dek">La verificación formal no elimina el riesgo. Lo traslada a la spec, al modelo y a la trusted base. Cinco pruebas ejecutables en Lean 4 que compilan sin errores y aun así esconden bugs reales.</span>
+        </a>
+      </li>
+      <li>
+        <a class="card" href="https://federicocarrone.com/es/series/theorem-proving/building-a-tiny-theorem-prover-in-python/">
+          <img src="&#x2F;images&#x2F;photos&#x2F;kilogram-bell-jar.webp" class="card-image"
+  srcset="https://federicocarrone.com/processed_images/kilogram-bell-jar.661d4e8d520f7afb.webp 480w, https://federicocarrone.com/processed_images/kilogram-bell-jar.9e875b43aa1bc095.webp 800w, https://federicocarrone.com/processed_images/kilogram-bell-jar.abd6a5f365d2d622.webp 1200w"
+  sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 30vw"
+  width="2400" height="1905"
+  alt="Un cilindro de metal pulido bajo dos campanas de vidrio, una dentro de la otra, sobre una base redonda, iluminado contra un fondo negro" style="object-position:center" loading="lazy" decoding="async" />
+          <span class="card-title">Construyendo un pequeño demostrador de teoremas en Python</span>
+          <span class="card-dek">Un pequeño demostrador de teoremas es apenas un lenguaje de términos, un checker y un kernel chico de confianza. Construimos uno en Python puro para dejar la arquitectura a la vista.</span>
+        </a>
+      </li>
+      
+    </ul>
+  </nav>
+  
+
+  </article>
+
+</main>
+
+<footer class="full-width content-grid">
+  <div class="footer">
+    <div class="footer-brand">
+      <a class="site-brand" href="&#x2F;es/">Federico Carrone</a>
+      <p>Buenos Aires. Escribo sobre lo que se compone con el tiempo.</p>
+    </div>
+    <div>
+      <h2>Contacto</h2>
+
+      <ul>
+        <li><a href="mailto:mail@fcarrone.com" title="Email">mail@fcarrone.com</a></li>
+        <li><a href="https://x.com/federicocarrone" title="Saludame en X" rel="me">X</a></li>
+        <li><a href="https://github.com/unbalancedparentheses" title="Saludame en GitHub">GitHub</a></li>
+        <li><a href="https://www.linkedin.com/in/federicocarrone/" title="Conectemos en LinkedIn" rel="me">LinkedIn</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>Empresas</h2>
+
+      <ul>
+        <li><a href="https://ergodicgroup.com">ergodicgroup.com</a></li>
+        <li><a href="https://lambdaclass.com/">lambdaclass.com</a></li>
+      </ul>
+    </div>
+
+    <div>
+      <h2>Explorar</h2>
+
+      <ul>
+        <li><a href="&#x2F;es/keywords/">Temas</a></li>
+        <li><a href="https://federicocarrone.com/es/rss.xml">RSS</a></li>
+        <li><a href="https://federicocarrone.com/es/atom.xml">Atom</a></li>
+      </ul>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

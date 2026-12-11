@@ -1,0 +1,219 @@
+# Federico Carrone
+
+site: https://federicocarrone.com
+updated: 2026-12-09
+scope: index of articles, series, talks, about, keywords, and curated collections
+
+> Personal website of Federico Carrone, who builds and writes at the intersection of technology and culture. Ethereum infrastructure, cryptography, and programming languages through LambdaClass; 421, a magazine about culture and technology; companies in distributed systems, AI, gaming, wine, and culture through Ergodic Group.
+
+Federico Carrone writes about distributed systems, cryptography, formal verification, programming language design, institutional design, and what compounds over time. He writes mostly for himself: fast, messy drafts with bad grammar that an LLM, mostly Claude, organizes and improves. The ideas, positions, and mistakes are his own.
+
+Every article, series episode and talk is also published as Markdown: add index.md to its URL, as in https://federicocarrone.com/articles/commitllm/index.md.
+
+## Articles
+
+- [The Degree We Wish We Could Have Studied](https://federicocarrone.com/articles/the-degree-we-wish-we-could-have-studied/): On November 11 we launched the Complex Systems degree at the University of Buenos Aires, a degree that picks up the idea behind Clementina and the Instituto de Cálculo: bringing disciplines together around the same problems. Why we designed it, what it teaches and what the press said.
+- [The Unreasonable Effectiveness of Data, and Its Limits](https://federicocarrone.com/articles/the-unreasonable-effectiveness-of-data-and-its-limits/): In 1960 Wigner wondered at the unreasonable effectiveness of mathematics. In 2009 Google answered with the unreasonable effectiveness of data, and AI has spent the years since proving Google right. Symmetry, conservation laws and composition point to AI that looks for rules the way science does, and the machine-checked proofs of the last few months already show it working, with a language model proposing and a formal system checking.
+- [The Groundhog Day of the Argentine Economy and the Lorenz Attractor](https://federicocarrone.com/articles/groundhog-day-of-the-argentine-economy/): Peronism shuts down imports and pumps up consumption until inflation eats the raises. The liberal right tightens the belt during a recession and borrows in dollars. When the credit dries up, we start all over again.
+- [November 2026: The Month History Sped Up](https://federicocarrone.com/articles/the-month-history-sped-up/): Machine-made proofs of century-old problems, frontier models on a laptop, a nationwide ground stop and the biggest IPO in history, all in a few days. On civilizational anisochrony: what happens when our technologies evolve far faster than the institutions that have to absorb them.
+- [A Proposal for the UBA. Vaca Muerta Lies Between Ciudad Universitaria and Plaza Houssay](https://federicocarrone.com/articles/a-proposal-for-the-uba/): UBA has piled up decades of first-rate research. With AI agents we can comb through all of it and find technologies and companies we haven't spotted yet, so that some of that value goes back into funding science.
+- [We Won the Elections at the University of Buenos Aires Faculty of Engineering](https://federicocarrone.com/articles/uba-engineering/): A small organization founded by a handful of engineering students now holds a majority of the elected representatives at the University of Buenos Aires' Faculty of Engineering.
+- [When Civilization Escapes the Human](https://federicocarrone.com/articles/when-civilization-escapes-the-human/): Most analyses of how AI will impact society focus on the economy. Why we should focus not only on the economic impact of artificial intelligence, but also on purpose and agency.
+- [Solving Futbol Like Chess](https://federicocarrone.com/articles/solving-futbol-like-chess/): European futbol optimized what is measurable and converged on a monoculture. On variance, the duel, deep blocks, and the danger of optimizing proxies.
+- [A Proof Is Only as Good as Its Spec](https://federicocarrone.com/articles/formal-verification-moves-trust/): Formal verification doesn't eliminate risk. It relocates it into the spec, the model, and the trusted base. Five runnable Lean 4 proofs that compile cleanly and still sit on real bugs.
+- [Discipline Without Love Optimizes for the Wrong Variable](https://federicocarrone.com/articles/discipline-without-love/): On pain, building, capitalism, discipline, and realizing I had treated love as something that came after the work.
+- [CommitLLM: How to Verify an LLM Inference](https://federicocarrone.com/articles/commitllm/): LLM APIs ask you to trust that the provider ran the model and settings they advertise. CommitLLM adds cryptographic receipts and audits without zero-knowledge prover costs.
+- [Self-Replicating Programs Emerge from Random Noise](https://federicocarrone.com/articles/computational-life/): Turing completeness is a shallow pit you fall into. Self-replication is an even shallower one. A recent paper shows that self-replicating programs spontaneously emerge from soups of random code, no design required.
+- [Fede's Guide to a Healthier Life](https://federicocarrone.com/articles/health-guide/): An ordered, evidence-based health guide for nerds who used to think the body didn't matter.
+- [China is trying to commoditize the complement](https://federicocarrone.com/articles/china-commoditizing-the-complement/): What happens to the West's services advantage when strong AI models are free, portable, and running on every laptop?
+- [Fede's Guide to Type Systems: From Generics to Dependent Types](https://federicocarrone.com/articles/type-systems/): A practical guide to type systems, from everyday generics to dependent types that prove correctness, with examples in Rust, Scala, and Idris
+- [Thank You to the Argentine Senate](https://federicocarrone.com/articles/senate-scientific-merit/): The Argentine Senate gave me a Mención de Honor al Valor Científico. Thank you, and a note about who actually earned it.
+- [Crypto doctrine](https://federicocarrone.com/articles/crypto-doctrine/): Crypto found product-market fit where trust is weakest: inflationary or censored economies, and internet-native communities that need programmable coordination and markets.
+
+## Series
+
+### Concrete
+
+Concrete is a systems language built so the compiler can say more than pass or fail. Linear types, explicit capabilities, visible cleanup, source contracts, and Lean-checked proof evidence turn hidden program behavior into facts the compiler can expose.
+
+- [Nutrition Labels for Trust](https://federicocarrone.com/series/concrete/nutrition-labels-for-trust/): Vitalik Buterin wants trust nutrition labels for software. Concrete shows what the machine-and-math half looks like when the compiler produces it instead of a vendor writing prose.
+- [A Fact-Producing Compiler](https://federicocarrone.com/series/concrete/a-fact-producing-compiler/): Concrete already knows a lot about what a program relies on: authority, allocation, recursion, trust, safety obligations, and proof evidence. The next step is making those facts easy for agents, CI, and reviewers to use.
+- [What Concrete Makes Worse](https://federicocarrone.com/series/concrete/what-concrete-makes-worse/): Concrete's constraints have real costs. Linear cleanup is verbose, hidden-capture closures are gone, and the ecosystem is still early. Here is what the language actually makes harder.
+- [When the Compiler Is the Oracle](https://federicocarrone.com/series/concrete/when-the-compiler-is-the-oracle/): I ran an autoresearch-style loop on a Concrete program. The compiler told an agent where authority, allocation, and proof surface could improve and confirmed when those properties changed. No profiler, no benchmark noise. Your compiler can answer questions instead of saying pass/fail.
+- [Can I prove Concrete programs in Lean?](https://federicocarrone.com/series/concrete/proving-systems-code-in-lean/): The original roadmap for proving Concrete programs in Lean, updated now that part of that bridge exists: source contracts, proof obligations, Lean-checked evidence, stale detection, and an explicit trusted base.
+- [Designing a Programming Language for the AI Era](https://federicocarrone.com/series/concrete/ai-wont-save-your-language-unless-you-design-for-it/): Edgar Luque is right that AI creates a new barrier for programming languages. He is wrong that the barrier is universal. Languages designed for machine generation and machine verification invert the problem entirely.
+- [The Rust Effects Debate and Concrete's Case for a Smaller Language](https://federicocarrone.com/series/concrete/rusts-grand-vision-and-concretes-answer/): Wuyts is right about effects and ownership. The Hacker News skeptics are right about complexity. Concrete accepts both and says no to refinement types.
+- [Why Concrete Exists](https://federicocarrone.com/series/concrete/the-concrete-programming-language-systems-programming-for-formal-reasoning/): Concrete is a systems language designed so the compiler can reason about what code does: authority, allocation, resource lifetimes, and proof surface.
+
+### The Edge of Chaos
+
+Complex systems made of many copying, interacting parts can sit near a critical edge, the narrow band between order and chaos. There, small shocks cascade, large events need no large cause, and the calm itself can be a warning. This series builds that idea step by step from simple models, then turns it on markets, flows, and risk management.
+
+- [When Risk Models Create Risk](https://federicocarrone.com/series/edge-of-chaos/when-risk-models-create-risk/): The last essay said the tail is too hard to measure. Jón Daníelsson goes one step further: in finance, the measurement itself changes the thing measured. When everyone uses the same risk model, the model becomes a synchronization device. The answer is a system designed to survive without everyone trusting the same number.
+- [The Limits of Knowing](https://federicocarrone.com/series/edge-of-chaos/the-limits-of-knowing/): Every method in this series rests on one number: how close a system sits to its edge. Nassim Taleb spent a career arguing that this is exactly the number you cannot trust. For fat-tailed systems the data needed to pin down the tail converges too slowly, and being honest about your uncertainty fattens the tail further. This is the counterpunch, and where it leaves us.
+- [Why the Calm Is Dangerous](https://federicocarrone.com/series/edge-of-chaos/why-the-calm-is-dangerous/): A system heading for a tipping point gives off warning signs in unexpected places. The danger rarely arrives as drama and rising volatility. It hides in the calm. Ecologists learned to read it in lakes and climate, and the same signature shows up before some market crises. This is the measurable cousin of everything in this series.
+- [What Actually Moves Prices](https://federicocarrone.com/series/edge-of-chaos/what-actually-moves-prices/): The series has argued that markets move themselves, but there is now a clean mainstream number for that claim. Gabaix and Koijen estimate that one dollar flowing into the stock market raises aggregate market value by about five dollars. Bouchaud ties the same result to microstructure and latent liquidity. Prices are news, flows, and market inelasticity made visible.
+- [Reflexivity by the Numbers](https://federicocarrone.com/series/edge-of-chaos/reflexivity-by-the-numbers/): Everyone agrees markets react to themselves. The question is how much. A statistical tool built for earthquakes turns that vague idea into a single number: the fraction of market activity that is the market reacting to its own moves rather than to outside news. The number turns out to be close to the level where a chain reaction would run away.
+- [Faster Than Exponential: Can You See a Crash Coming?](https://federicocarrone.com/series/edge-of-chaos/faster-than-exponential-can-you-see-a-crash-coming/): The last essay said big cascades are built in and the trigger tells you nothing. Didier Sornette disagrees, at least about the biggest ones. He argues a bubble grows faster than exponentially toward a finite-time singularity, leaves a telltale wobble on the way up, and that this makes some crashes partly foreseeable. This is the optimistic case, and its limits.
+- [Sandpiles and Crashes: How Systems Tune Themselves to the Brink](https://federicocarrone.com/series/edge-of-chaos/sandpiles-and-crashes-how-systems-tune-themselves-to-the-brink/): The last essay left a loose end. Markets can sit near a critical edge where small shocks cascade, but critical points are usually finely tuned, so who keeps a market balanced there? The answer, found in a pile of sand, is that nobody does. Some systems walk to the brink on their own, and that is where their crashes come from.
+- [Crashes Without a Cause: Markets as Phase Transitions](https://federicocarrone.com/series/edge-of-chaos/crashes-without-a-cause-markets-as-phase-transitions/): Big market moves often show up with no news to explain them. A hundred-year-old model of magnets shows why. When people copy each other strongly enough, a market can hold two moods at once, and the smallest nudge tips it from one to the other. We build the model from scratch, with pictures, then turn it on markets.
+
+### Ethereum
+
+The internet moved information freely but never rebuilt the institutions that govern ownership and exchange, so digital economic life grew without durable rights or enforcement. Ethereum addresses this gap by putting institutional functions into software, enforced through economic incentives and cryptographic verification.
+
+- [The new financial backend of the world](https://federicocarrone.com/series/ethereum/the-new-financial-backend-of-the-world/): Ethereum is emerging as a neutral financial backend, lowering the cost of global financial services by encoding ownership and obligations in shared infrastructure.
+- [The missing institution of the Internet](https://federicocarrone.com/series/ethereum/the-missing-institution-of-the-internet/): The internet made information cheap to move, but it left ownership in the hands of platforms and jurisdictions. Ethereum is one attempt to fix that missing layer.
+
+### When Rules Repeat: The Fixed Point Ladder
+
+A seven-part series on repeated rules, fixed points, attractors, chaos, fractals, power laws, non-ergodicity, number theory, self-reference, life, and markets.
+
+- [Markets as Reflexive Fixed Points](https://federicocarrone.com/series/fixed-point-ladder/markets-as-reflexive-fixed-points/): Markets are more than noisy aggregators of information: beliefs about prices help determine prices, which makes reflexivity a fixed-point problem with fat tails, non-ergodicity, and hysteresis.
+- [Life as a Double Fixed Point](https://federicocarrone.com/series/fixed-point-ladder/life-as-a-double-fixed-point/): Living systems are not fixed points in the naive sense but robust attractors and self-reproducing machines, whose encoded description takes part in their own continuation.
+- [Logic, Self-Reference, and Category Theory](https://federicocarrone.com/series/fixed-point-ladder/logic-self-reference-and-category-theory/): Once arithmetic can encode syntax, a system can act on descriptions of itself. That second engine produces Gödel sentences, quines, the Y combinator, recursive types, and Lawvere's fixed point theorem.
+- [Number Theory and the Arithmetic of Recurrence](https://federicocarrone.com/series/fixed-point-ladder/number-theory-and-recurrence/): Once a rule repeats in time, integers appear. Recurrence, resonance, continued fractions, and KAM theory show how arithmetic decides which motions are stable and which fall apart.
+- [Power Laws, Extremistan, and Non-Ergodicity](https://federicocarrone.com/series/fixed-point-ladder/power-laws-extremistan-and-non-ergodicity/): Scale invariance becomes power laws; power laws move importance to extremes; extremes make averages unstable through time.
+- [Chaos, Fractals, and Renormalization](https://federicocarrone.com/series/fixed-point-ladder/chaos-fractals-and-renormalization/): How period-doubling creates chaos, why Feigenbaum universality appears, and how fractals become fixed points of set-valued contraction maps.
+- [Fixed Points and Attractors](https://federicocarrone.com/series/fixed-point-ladder/fixed-points-and-attractors/): The foundation of the ladder: repeated rules, dynamical systems, fixed points, attractors, basins, bifurcations, Newton iteration, and the logistic map.
+
+### Leptokurtic
+
+Financial returns have fat tails. Crashes that Gaussian models call impossible happen regularly. This series assembles twenty centuries of financial data, builds a crash-detection toolkit from 17 methods, tests tail hedging with real options data, and then explains the geometric logic tying the whole picture together.
+
+- [Finance Is Geometry, and It All Comes Back to Jensen’s Inequality](https://federicocarrone.com/series/leptokurtic/at-the-core-of-finance-lies-geometry-in-the-end-its-all-jensens-inequality/): Logarithms, Kelly, ergodicity, and tail risk meet at the same geometry: wealth compounds multiplicatively, the logarithm is concave, and Jensen's inequality measures the cost of variability.
+- [The Tail Hedge Debate: Spitznagel Is Right, AQR Is Answering the Wrong Question](https://federicocarrone.com/series/leptokurtic/the-tail-hedge-debate-spitznagel-is-right/): We tested Spitznagel's tail hedging strategy and AQR's critique with 17 years of real SPY options data. In the allocation-reducing framing AQR uses, selling SPY to fund puts, deep OTM puts lose at every budget. In the externally funded overlay Spitznagel actually proposes (100% SPY + put budget on top), the strategy shows a positive raw gap versus plain SPY only when the OTM band is set by strike (not delta), held for longer than the article first published, and tested across rolling windows that include a crash. The edge is regime-conditional: it pays in 6 of 13 rolling 5-year windows (every window that contains a ≥25% SPY drawdown) and drags by 2-3pp/yr in windows that don't.
+- [Detecting Crashes with Fat-Tail Statistics](https://federicocarrone.com/series/leptokurtic/detecting-crashes-with-fat-tail-statistics/): We built fatcrash, a Rust+Python toolkit with 15 crash detection methods: LPPLS, DFA, EVT, Hill, Kappa, Hurst, GSADF, momentum/reversal, price velocity, and more. Tested on 96 drawdowns across BTC, SPY, Gold, 23 forex pairs, and equity crises with honest precision/recall/F1 metrics. Plus: which methods transfer to revenue and profit data.
+- [Twenty Centuries of Financial Data: What 240 Countries and 2,000 Years Reveal](https://federicocarrone.com/series/leptokurtic/twenty-centuries-of-financial-data/): We assembled forex-centuries, an open dataset of exchange rates, gold, silver, interest rates, commodity prices, GDP, sovereign debt, and more, across 27 sources spanning 1 CE to 2026 and covering 240 countries. Fat tails are universal. Pegged currencies are the most dangerous. Every currency loses against gold.
+
+### Les Circuits Longs
+
+Dissolution runs at computational speed. Construction runs at biological speed. Friction was the governor that kept them in sync. This series traces a single mechanism from several angles: what happens when optimization outpaces formation.
+
+- [Dissolution Without Construction](https://federicocarrone.com/series/les-circuits-longs/dissolution-without-construction/): Every previous coordination technology that dissolved a form of selfhood also cultivated the next one. Current algorithmic systems only dissolve. The problem is the speed mismatch.
+- [Legibility Kills What It Measures](https://federicocarrone.com/series/les-circuits-longs/legibility-kills-what-it-measures/): What happens when AI makes everything legible? The things that worked because they couldn't be seen clearly may stop working once they can.
+- [Friction as Luxury: What We Lose When AI Gives Us What We Want](https://federicocarrone.com/series/les-circuits-longs/friction-as-luxury/): The scarcity that matters most in a post AGI world won't be compute or energy. It will be desire itself.
+- [The Death of the Inner Self](https://federicocarrone.com/series/les-circuits-longs/the-death-of-the-inner-self/): Individuality is a coordination technology. It emerged under specific historical conditions, and those conditions are weakening as computation, capital, and automated feedback loops absorb the functions it once performed.
+- [Notes on permanence, time, and ergodicity](https://federicocarrone.com/series/les-circuits-longs/notes-on-culture-infrastructure-time-and-ergodicity/): Some businesses get better with time. Others lose their nerve, their standards, and their memory. This is about the difference.
+
+### One Path
+
+You live one path through time, not the average across all of them. Short essays on ergodicity, volatility drag and the Kelly criterion, with the mathematics proved in Lean.
+
+- [Ergodicity, Explained: Why the Average Outcome Is Not Your Outcome](https://federicocarrone.com/series/one-path/ergodicity-explained/): A process is ergodic when the average over time equals the average across people. Wealth is not ergodic, and that changes how you should bet, invest and size risk.
+- [Why Insurance Makes Both Sides Richer](https://federicocarrone.com/series/one-path/insurance/): In expected wealth, insurance is zero-sum: the buyer pays more than the expected loss and the insurer pockets the difference. In the growth rate each side lives through, there is a range of fees where both come out ahead.
+- [The Kelly Criterion: How Much to Bet When You Have an Edge](https://federicocarrone.com/series/one-path/kelly-criterion/): The Kelly criterion says how much of your wealth to put on a bet you expect to win: the fraction that maximizes the growth rate you live through over time. Why overbetting is worse than underbetting, and what it means for investors.
+- [Volatility Drag: Why Your Average Return Overstates Your Wealth](https://federicocarrone.com/series/one-path/volatility-drag/): Volatility drag is the gap between an investment's average return and the rate it actually compounds at: roughly half the variance. Where it comes from and what to do about it.
+
+### Theorem Proving
+
+A proof is a program and a theorem is a type. This series builds that idea from Curry-Howard to a tiny Python prover, a mini-Lean in Julia, and real proofs in Lean 4.
+
+- [Writing Your First Proofs in Lean](https://federicocarrone.com/series/theorem-proving/lean-tutorial/): The same three theorems from the Python prover, now in Lean 4.
+- [Programming a Mini-Lean in Julia's Type System](https://federicocarrone.com/series/theorem-proving/mini-lean/): Guillermo Angeris builds a working theorem prover in 61 lines of Julia. A tiny trusted kernel, six axioms, and the compiler does the rest. Here is the construction.
+- [Building a Tiny Theorem Prover in Python](https://federicocarrone.com/series/theorem-proving/tiny-theorem-prover-python/): A tiny theorem prover is just a term language, a checker, and a small trusted kernel. We build one in plain Python to make the architecture explicit.
+- [Propositions Are Types, Proofs Are Programs](https://federicocarrone.com/series/theorem-proving/curry-howard/): The Curry-Howard correspondence says that types and logical propositions are the same thing. Understanding why changes how you think about both programming and mathematics.
+
+## Talks
+
+- [Blockspace Forum Cannes - Fede and Justin Drake](https://federicocarrone.com/talks/blockspace-forum-cannes-fede-and-justin-drake/): Discussion with Justin Drake at Blockspace Forum Cannes
+- [Next 10 Years of Ethereum](https://federicocarrone.com/talks/next-10-years-of-ethereum/): Talk at Devconnect about the next 10 years of Ethereum
+- [Ethereum's Native Rollup Roadmap with Justin Drake](https://federicocarrone.com/talks/2025-podcast-with-justin-drake/): Discussion about Ethereum's native rollup roadmap
+
+## Explore
+
+Interactive simulations from the essays, each addressable on its own anchor.
+
+### Feedback and Cascades
+
+Systems where an event makes the next event more likely: sandpile avalanches, the branching ratio, self-exciting Hawkes events, herding on an Ising lattice, reflexive feedback, volatility clustering, risk models creating risk, leverage cascades, and inelastic markets.
+
+- [Sandpile avalanches](https://federicocarrone.com/explore/feedback-and-cascades/#sandpile)
+- [Branching ratio](https://federicocarrone.com/explore/feedback-and-cascades/#branching-criticality)
+- [Self-exciting events](https://federicocarrone.com/explore/feedback-and-cascades/#hawkes)
+- [Herding on a lattice](https://federicocarrone.com/explore/feedback-and-cascades/#ising)
+- [Reflexive feedback](https://federicocarrone.com/explore/feedback-and-cascades/#market-reflexivity)
+- [Volatility clustering](https://federicocarrone.com/explore/feedback-and-cascades/#volatility-clustering)
+- [Risk models creating risk](https://federicocarrone.com/explore/feedback-and-cascades/#risk-feedback)
+- [Leverage cascade](https://federicocarrone.com/explore/feedback-and-cascades/#leverage-cascade)
+- [Inelastic markets](https://federicocarrone.com/explore/feedback-and-cascades/#inelastic)
+
+### Chaos and Fixed Points
+
+What iteration does: contraction to a fixed point, cobweb diagrams, losing stability, the logistic map, Feigenbaum's constant, the tent map, the Cantor set, the Waddington landscape, the Gauss map and continued fractions, small divisors, recursive data types, the diagonal argument, and Lawvere's fixed-point theorem.
+
+- [Contraction to a fixed point](https://federicocarrone.com/explore/chaos-and-fixed-points/#contraction)
+- [Reading iteration off a graph](https://federicocarrone.com/explore/chaos-and-fixed-points/#cobweb)
+- [Losing stability](https://federicocarrone.com/explore/chaos-and-fixed-points/#stability)
+- [The logistic map](https://federicocarrone.com/explore/chaos-and-fixed-points/#logistic)
+- [Feigenbaum's constant](https://federicocarrone.com/explore/chaos-and-fixed-points/#feigenbaum)
+- [Stretch and fold](https://federicocarrone.com/explore/chaos-and-fixed-points/#tent)
+- [The Cantor set](https://federicocarrone.com/explore/chaos-and-fixed-points/#cantor)
+- [One basin becomes two](https://federicocarrone.com/explore/chaos-and-fixed-points/#waddington-landscape)
+- [Continued fractions as dynamics](https://federicocarrone.com/explore/chaos-and-fixed-points/#gauss-map)
+- [Small divisors](https://federicocarrone.com/explore/chaos-and-fixed-points/#small-divisors)
+- [Data types as fixed points](https://federicocarrone.com/explore/chaos-and-fixed-points/#recursive)
+- [The diagonal argument](https://federicocarrone.com/explore/chaos-and-fixed-points/#diagonal)
+- [Lawvere's fixed-point theorem](https://federicocarrone.com/explore/chaos-and-fixed-points/#lawvere)
+
+### Tails and Uncertainty
+
+What you can and cannot know from data: recognizing power-law tails, when sample averaging stops converging, time versus ensemble averages and ergodicity, the Hill tail-index estimator, critical slowing down, and faster-than-exponential LPPLS bubble shape.
+
+- [Recognizing a fat tail](https://federicocarrone.com/explore/tails-and-uncertainty/#power-law)
+- [When averaging stops working](https://federicocarrone.com/explore/tails-and-uncertainty/#sampling)
+- [Time versus ensemble averages](https://federicocarrone.com/explore/tails-and-uncertainty/#ergodicity)
+- [Volatility drag](https://federicocarrone.com/explore/tails-and-uncertainty/#volatility-drag)
+- [The Kelly criterion](https://federicocarrone.com/explore/tails-and-uncertainty/#kelly-growth)
+- [Insurance as a win-win](https://federicocarrone.com/explore/tails-and-uncertainty/#insurance)
+- [Estimating the tail index](https://federicocarrone.com/explore/tails-and-uncertainty/#tail-estimator)
+- [Critical slowing down](https://federicocarrone.com/explore/tails-and-uncertainty/#slowing)
+- [Faster-than-exponential shape](https://federicocarrone.com/explore/tails-and-uncertainty/#lppls)
+
+## Data
+
+- [forex-centuries](https://federicocarrone.com/data/forex-centuries/): Exchange rates, precious metals, interest rates, commodity prices, inflation, GDP, real wages and sovereign debt, from 1 CE to 2026, assembled from 26 sources into one reproducible build.
+
+## About
+
+- [About](https://federicocarrone.com/about/): Federico Carrone. Building companies, software, and ideas across engineering, finance, and culture.
+
+## Library
+
+Curated recommendations and backlogs. Every item with its note is in https://federicocarrone.com/llms-curated.txt.
+
+- [Anime & Animation](https://federicocarrone.com/library/anime/): Anime and animation recommendations from Federico Carrone
+- [Anime & Animation Backlog](https://federicocarrone.com/library/anime/#backlog): Anime and animation I want to watch
+- [Movies](https://federicocarrone.com/library/movies/): Movie recommendations from Federico Carrone
+- [Movies Backlog](https://federicocarrone.com/library/movies/#backlog): Movies I want to watch
+- [Series](https://federicocarrone.com/library/tv-series/): TV series recommendations from Federico Carrone
+- [Series Backlog](https://federicocarrone.com/library/tv-series/#backlog): TV series I want to watch
+- [Games](https://federicocarrone.com/library/games/): Game recommendations from Federico Carrone
+- [Games Backlog](https://federicocarrone.com/library/games/#backlog): Games I want to play
+- [Music](https://federicocarrone.com/library/music/): Album recommendations from Federico Carrone
+- [Music Backlog](https://federicocarrone.com/library/music/#backlog): Albums I want to listen to
+- [YouTube & Podcasts](https://federicocarrone.com/library/listening/): Podcasts and videos I recommend
+- [Reading](https://federicocarrone.com/library/reading/): Book recommendations from Federico Carrone
+- [Book Backlog](https://federicocarrone.com/library/reading/#want-to-read): Books I want to read next
+- [Sources](https://federicocarrone.com/library/sources/): A tighter list of podcasts, publications, blogs, and reference sites I actually return to
+
+
+## Keywords
+
+- [Keywords index](https://federicocarrone.com/keywords/): 210 tags connecting related articles and series episodes
+
+## Navigation
+
+- [All Articles](https://federicocarrone.com/articles/): Complete list of articles
+- [All Series](https://federicocarrone.com/series/): Complete list of article series
+- [Topics](https://federicocarrone.com/keywords/): Browse articles by keyword
+- [Explore](https://federicocarrone.com/explore/): Interactive simulations from the essays
+- [Data](https://federicocarrone.com/data/): Open datasets with coverage, provenance, and citable snapshots
+- [RSS Feed](https://federicocarrone.com/rss.xml): Full-site RSS export
+- [Atom Feed](https://federicocarrone.com/atom.xml): Zola-generated article/section feed
+- [Full content for LLMs](https://federicocarrone.com/llms-full.txt): Complete text export for articles, series, talks, about, keywords, and curated lists
+- [Keyword index for LLMs](https://federicocarrone.com/llms-keywords.txt): Taxonomy map of keywords to pages
+- [Sources index for LLMs](https://federicocarrone.com/llms-sources.txt): Sources page and followed references
+- [Article corpus for LLMs](https://federicocarrone.com/llms-articles.txt): Articles only
+- [Series corpus for LLMs](https://federicocarrone.com/llms-series.txt): Series episodes only
+- [Curated lists for LLMs](https://federicocarrone.com/llms-curated.txt): Anime, movies, series, games, listening, reading, and sources

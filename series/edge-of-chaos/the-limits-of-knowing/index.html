@@ -1,0 +1,508 @@
+<!doctype html>
+<html lang="en">
+<head><meta http-equiv="content-type" content="text/html; charset=utf-8" />
+
+  <meta
+  http-equiv="content-security-policy"
+  content="default-src 'self'; img-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self' https://cloud.umami.is; child-src 'self' https://www.youtube-nocookie.com; connect-src 'self' https://api-gateway.umami.dev; form-action 'self' https://buttondown.com"
+  >
+
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="color-scheme" content="dark light" />
+  <meta name="theme-color" content="#0a0a0b" />
+
+  <title>The Limits of Knowing | Federico Carrone</title>
+
+  <link rel="preload" href="/fonts/gloock-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/fonts/pagella-regular-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="https://federicocarrone.com/style/min/main.css?h=001c20b5937f25491547" />
+  
+  <link rel="stylesheet" href="https://federicocarrone.com/giallo.css" />
+
+  <link rel="icon" type="image/svg+xml" href="https://federicocarrone.com/favicon.svg" />
+  <link rel="icon" type="image/png" sizes="48x48" href="https://federicocarrone.com/favicon-48.png" />
+  <link rel="icon" type="image/x-icon" href="https://federicocarrone.com/favicon.ico" />
+  <link rel="apple-touch-icon" sizes="180x180" href="https://federicocarrone.com/apple-touch-icon.png" />
+  <link rel="alternate" type="application/rss+xml" title="RSS Feed" href="https://federicocarrone.com/rss.xml" />
+  <link rel="alternate" type="application/atom+xml" title="Atom Feed" href="https://federicocarrone.com/atom.xml" />
+  <link rel="alternate" type="text/plain" title="LLM Context" href="https://federicocarrone.com/llms.txt" />
+  <link rel="alternate" type="text/plain" title="LLM Full Context" href="https://federicocarrone.com/llms-full.txt" />
+  <link rel="alternate" type="text/markdown" title="Markdown" href="https://federicocarrone.com/series/edge-of-chaos/the-limits-of-knowing/index.md" />
+
+  <link rel="preconnect" href="https://cloud.umami.is" crossorigin />
+  <link rel="dns-prefetch" href="https://cloud.umami.is" />
+  <link rel="preconnect" href="https://api-gateway.umami.dev" crossorigin />
+  <link rel="dns-prefetch" href="https://api-gateway.umami.dev" />
+
+  <meta name="author" content="Federico Carrone" />
+  <meta name="robots" content="index, follow" />
+  <meta name="description" content="Taleb&#x27;s counterpunch: with fat tails you cannot trust how close a system is to its edge, because the data converges too slowly. Where that leaves us." />
+  <meta property="og:title" content="The Limits of Knowing, from the series The Edge of Chaos" />
+  <meta property="og:description" content="Taleb&#x27;s counterpunch: with fat tails you cannot trust how close a system is to its edge, because the data converges too slowly. Where that leaves us." />
+  <meta property="og:site_name" content="Federico Carrone" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="article:published_time" content="2025-06-05T00:00:00Z" />
+  <meta property="article:author" content="https://federicocarrone.com/about/" />
+  <meta property="article:tag" content="Taleb" />
+  <meta property="article:tag" content="fat tails" />
+  <meta property="article:tag" content="preasymptotics" />
+  <meta property="article:tag" content="errors on errors" />
+  <meta property="article:tag" content="extreme value theory" />
+  <meta property="article:tag" content="Embrechts" />
+  <meta property="article:tag" content="law of large numbers" />
+  <meta property="article:tag" content="robustness" /><meta property="og:type" content="article" />
+  <meta property="og:url" content="https://federicocarrone.com/series/edge-of-chaos/the-limits-of-knowing/" />
+  <meta property="og:image" content="https://federicocarrone.com/processed_images/flood-marks-dessau.d2c65c435fa81d21.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Three flood-level plaques fixed to a weathered sandstone wall at different heights: a small one near the grass, a rectangular &amp;amp;#x27;Hochwasser August 2002’ plate above it, and an oval &amp;amp;#x27;06. Juni 2013’ plate highest of all" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="The Limits of Knowing" />
+  <meta name="twitter:description" content="Taleb&#x27;s counterpunch: with fat tails you cannot trust how close a system is to its edge, because the data converges too slowly. Where that leaves us." />
+  <meta name="twitter:image" content="https://federicocarrone.com/processed_images/flood-marks-dessau.d2c65c435fa81d21.jpg" />
+  <meta name="twitter:site" content="@federicocarrone" />
+  <meta name="twitter:creator" content="@federicocarrone" />
+  <link rel="alternate" hreflang="en" href="https://federicocarrone.com/series/edge-of-chaos/the-limits-of-knowing/" />
+  <link rel="alternate" hreflang="x-default" href="https://federicocarrone.com/series/edge-of-chaos/the-limits-of-knowing/" />
+  <link rel="alternate" hreflang="es" href="https://federicocarrone.com/es/series/edge-of-chaos/the-limits-of-knowing/" />
+  <link rel="canonical" href="https://federicocarrone.com/series/edge-of-chaos/the-limits-of-knowing/" />
+
+  <script defer src="https://cloud.umami.is/script.js" data-website-id="062ee306-b2e8-479b-80fd-1afeefa0bb29"></script>
+  <script defer src="https://federicocarrone.com/js/code-copy.js?h=92f422011ed543a4a331"></script>
+  <script defer src="https://federicocarrone.com/js/reading-progress.js?h=8ec4e2a70c0de7366ab0"></script>
+  <script defer src="https://federicocarrone.com/js/ui.js?h=b32485c832f619c91c18"></script>
+  <link rel="stylesheet" href="https://federicocarrone.com/vendor/katex/katex.min.css" />
+  <script defer src="https://federicocarrone.com/vendor/katex/katex.min.js"></script>
+  <script defer src="https://federicocarrone.com/vendor/katex/auto-render.min.js"></script>
+  <script defer src="https://federicocarrone.com/js/katex-init.js?h=44c2f3024d1731718ea5"></script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "@id": "https://federicocarrone.com/#website",
+    "url": "https://federicocarrone.com/",
+    "name": "Federico Carrone",
+    "alternateName": "federicocarrone.com",
+    "publisher": {
+      "@type": "Person",
+      "@id": "https://federicocarrone.com/about/#person",
+      "name": "Federico Carrone",
+      "url": "https://federicocarrone.com/about/"
+    },
+    "inLanguage": "en",
+    "potentialAction": {
+      "@type": "SearchAction",
+      "target": {
+        "@type": "EntryPoint",
+        "urlTemplate": "https://federicocarrone.com/search/?q={search_term_string}"
+      },
+      "query-input": "required name=search_term_string"
+    }
+  }
+  </script>
+
+  
+  
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": "The Limits of Knowing",
+    "author": [{
+      "@type": "Person",
+      "@id": "https://federicocarrone.com/about/#person",
+      "name": "Federico Carrone",
+      "url": "https://federicocarrone.com/about/",
+      "sameAs": [
+        "https://x.com/federicocarrone",
+        "https://github.com/unbalancedparentheses",
+        "https://www.linkedin.com/in/federicocarrone/",
+        "https://ergodicgroup.com/team/"
+      ]
+    }],
+    "publisher": {
+      "@type": "Person",
+      "@id": "https://federicocarrone.com/about/#person",
+      "name": "Federico Carrone",
+      "url": "https://federicocarrone.com"
+    },
+    "url": "https://federicocarrone.com/series/edge-of-chaos/the-limits-of-knowing/",
+    "isPartOf": [
+      {
+        "@id": "https://federicocarrone.com/#website"
+      },
+      {
+        "@type": "CreativeWorkSeries",
+        "name": "The Edge of Chaos",
+        "url": "https://federicocarrone.com/series/edge-of-chaos/"
+      }
+    ],
+    "inLanguage": "en",
+    "datePublished": "2025-06-05",
+    "image": "https://federicocarrone.com/processed_images/flood-marks-dessau.d2c65c435fa81d21.jpg",
+    "description": "Every method in this series rests on one number: how close a system sits to its edge. Nassim Taleb spent a career arguing that this is exactly the number you cannot trust. For fat-tailed systems the data needed to pin down the tail converges too slowly, and being honest about your uncertainty fattens the tail further. This is the counterpunch, and where it leaves us.",
+    "keywords": "Taleb, fat tails, preasymptotics, errors on errors, extreme value theory, Embrechts, law of large numbers, robustness",
+    "wordCount": 1977,
+    "timeRequired": "PT10M",
+    "mainEntityOfPage": {
+      "@type": "WebPage",
+      "@id": "https://federicocarrone.com/series/edge-of-chaos/the-limits-of-knowing/"
+    }
+  }
+  </script>
+  
+</head>
+<body class="content-grid has-hero">
+
+<a class="skip-link" href="#main">Skip to content</a>
+<div id="reading-progress" class="full-width" aria-hidden="true"></div><header class="site-header full-width">
+  <a class="site-brand" href="/">Federico Carrone</a>
+  <nav id="menu" aria-label="Main navigation">
+    <button id="menu-toggle" class="menu-toggle" aria-label="Toggle menu" aria-expanded="false">&#9776;</button>
+    <ul>
+      <li><a href="/about/">About</a></li>
+      <li><a href="/work/">Work</a></li>
+      <li><a href="/articles/">Articles</a></li>
+      <li><a href="/series/" aria-current="page">Series</a></li>
+      <li><a href="/talks/">Talks</a></li>
+      <li><a href="/press/">Press</a></li>
+      <li><a href="/library/">Library</a></li>
+      <li><a href="/explore/">Explore</a></li>
+      <li><a href="/licenciatura-sistemas-complejos/">Complex Systems</a></li>
+      <li><a href="/search/">Search</a></li>
+      <li class="lang-switch" aria-label="Language">
+        <span class="lang-current" aria-current="true" title="English">EN</span><a href="https://federicocarrone.com/es/series/edge-of-chaos/the-limits-of-knowing/" hreflang="es" lang="es" title="Leer en español">ES</a>
+      </li>
+    </ul>
+  </nav>
+</header>
+
+<main id="main" class="full-width content-grid" vocab="https://schema.org">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Home",
+        "item": "https://federicocarrone.com/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Series",
+        "item": "https://federicocarrone.com/series/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "The Edge of Chaos",
+        "item": "https://federicocarrone.com/series/edge-of-chaos/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 4,
+        "name": "The Limits of Knowing"
+      }
+    ]
+  }
+  </script>
+
+  <article class="series-episode" typeof="Article">
+    <span property="isPartOf" typeof="CreativeWorkSeries" hidden><span property="name">The Edge of Chaos</span><link property="url" href="https://federicocarrone.com/series/edge-of-chaos/" /></span>
+    <header class="page-hero full-width" style="--header-image-position:center 75%;">
+    <img src="&#x2F;images&#x2F;photos&#x2F;flood-marks-dessau.webp"
+  srcset="https://federicocarrone.com/processed_images/flood-marks-dessau.968040311c01ec32.webp 640w, https://federicocarrone.com/processed_images/flood-marks-dessau.067f548a053f05fd.webp 1024w, https://federicocarrone.com/processed_images/flood-marks-dessau.9b2ae8d421f695ed.webp 1600w, https://federicocarrone.com/processed_images/flood-marks-dessau.72894721c4e8acc5.webp 2400w"
+  sizes="100vw"
+  width="2400" height="1800"
+  alt="Three flood-level plaques fixed to a weathered sandstone wall at different heights: a small one near the grass, a rectangular &#x27;Hochwasser August 2002’ plate above it, and an oval &#x27;06. Juni 2013’ plate highest of all" fetchpriority="high" />
+    <div class="page-hero-body">
+      <a class="eyebrow" href="/series/edge-of-chaos/">Series · The Edge of Chaos — Feedback, market crashes, and the limits of prediction</a>
+      <h1 property="name">The Limits of Knowing</h1>
+      <p class="page-hero-dek">Every method in this series rests on one number: how close a system sits to its edge. Nassim Taleb spent a career arguing that this is exactly the number you cannot trust. For fat-tailed systems the data needed to pin down the tail converges too slowly, and being honest about your uncertainty fattens the tail further. This is the counterpunch, and where it leaves us.</p>
+      <div class="page-hero-meta">
+        <time datetime="2025-06-05" property="datePublished">June 5, 2025</time>
+        <span property="timeRequired" content="PT10M">10 min read</span>
+        <span property="keywords" content="Taleb, fat tails, preasymptotics, errors on errors, extreme value theory, Embrechts, law of large numbers, robustness"><a href="/keywords/taleb/">Taleb</a> · <a href="/keywords/fat-tails/">fat tails</a> · <a href="/keywords/preasymptotics/">preasymptotics</a> · <a href="/keywords/errors-on-errors/">errors on errors</a> · <a href="/keywords/extreme-value-theory/">extreme value theory</a> · <a href="/keywords/embrechts/">Embrechts</a> · <a href="/keywords/law-of-large-numbers/">law of large numbers</a> · <a href="/keywords/robustness/">robustness</a></span>
+      </div>
+    </div>
+  </header>
+  <p class="hero-caption full-width">
+    <span class="eyebrow">On the image</span>
+    <span class="hero-caption-note">Each plaque marked a flood high enough to be worth recording, and each was later overtopped by a worse one. A fat-tailed record works this way: the largest event so far is a poor guide to the largest possible, because the data is always one surprise away from being rewritten.</span>
+    <span>High-water marks for the floods of 1909, August 2002 and June 2013 on a building in Dessau-Roßlau, Germany, 2013. Photo: M_H.DE, CC BY-SA 4.0, via Wikimedia Commons.</span>
+  </p>
+
+
+    <div class="reading paper">
+      <aside class="reading-rail">
+        
+  
+  <nav class="toc" aria-label="Table of contents">
+    <h2>Table of contents</h2>
+    <ul>
+      <li>
+        <a href="https://federicocarrone.com/series/edge-of-chaos/the-limits-of-knowing/#i-where-counting-stops-working">I. Where counting stops working</a>
+      </li>
+      <li>
+        <a href="https://federicocarrone.com/series/edge-of-chaos/the-limits-of-knowing/#ii-honesty-makes-it-worse">II. Honesty makes it worse</a>
+      </li>
+      <li>
+        <a href="https://federicocarrone.com/series/edge-of-chaos/the-limits-of-knowing/#iii-what-this-does-to-the-whole-series">III. What this does to the whole series</a>
+      </li>
+      <li>
+        <a href="https://federicocarrone.com/series/edge-of-chaos/the-limits-of-knowing/#iv-so-what-do-you-actually-do">IV. So what do you actually do</a>
+      </li>
+      <li>
+        <a href="https://federicocarrone.com/series/edge-of-chaos/the-limits-of-knowing/#further-reading">Further reading</a>
+      </li>
+    </ul>
+  </nav>
+  
+
+      </aside>
+
+      <div class="prose">
+        
+
+        <p>Six essays in, we have a toolkit. Bouchaud’s branching ratio, Sornette’s critical time, Gabaix and Koijen’s flow multiplier, Scheffer’s slowing-down: different instruments, all pointed at the same condition, a system loaded near its edge. This essay is about the catch that has been sitting in the room the whole time. That condition, the distance to the edge, is the single hardest thing to pin down on exactly the kind of system where it matters most. Nassim Taleb built a career on this objection, and it is the strongest case against everything that came before.</p>
+<span id="continue-reading"></span><h2 id="i-where-counting-stops-working"><a class="zola-anchor" href="#i-where-counting-stops-working" aria-label="Anchor link for: i-where-counting-stops-working">#</a>I. Where counting stops working</h2>
+<p>Most of statistics rests on a quiet promise: collect enough data and the average settles down to the truth. Flip a coin a thousand times and the fraction of heads sits near one half. Measure a thousand people and the average height barely moves when you add the next. This is the law of large numbers, and in a thin-tailed world it works beautifully.</p>
+<p><em>Guess first: keep adding fat-tailed observations and watch the running average. Does it settle the way an average of heights does?</em></p>
+<p>In a fat-tailed world it barely works at all.</p>
+<p><img width="3797" height="1459" src="/images/charts/limits-1-running-average.png" alt="Two panels, each a running average against the number of observations. Left, thin-tailed data: the line wobbles at first and quickly flattens to a steady value. Right, fat-tailed data: the line keeps lurching upward in steps, jumping each time a new extreme arrives, never settling." /></p>
+<p><em>Left, with thin tails the average settles fast, so a modest sample tells you the truth. Right, with fat tails the average keeps jumping with each new extreme and never settles, so no sample you will ever collect pins it down.</em></p>
+<p>Look at the right panel. When the tail is heavy enough, the running average barely settles. It sits flat for a while, then a single huge observation arrives and yanks it upward, and for the fattest tails this repeats without end. The sample is dominated by its largest member, and the largest member keeps being beaten. For a fat-tailed quantity, the thing you most want to know, the size of the typical large event, is the thing your data refuses to reveal, because the data is always one big surprise away from rewriting it.</p>
+<p>Taleb’s word for this is preasymptotics. The textbook results are about what happens with infinite data. With the finite data you actually have, a fat-tailed world is a place where the worst event so far is never a good estimate of the worst possible, where the mean can be undefined or, when it exists, converge painfully slowly, and where the next observation can dominate everything before it. The tail is where all the risk lives, and the tail is precisely the region you can never sample enough of.</p>
+<h2 id="ii-honesty-makes-it-worse"><a class="zola-anchor" href="#ii-honesty-makes-it-worse" aria-label="Anchor link for: ii-honesty-makes-it-worse">#</a>II. Honesty makes it worse</h2>
+<p>Now suppose you set that aside and insist the world is thin-tailed after all. You fit a nice bell curve. Even then there is a trap, and it is subtle.</p>
+<p>You never know the bell curve’s width exactly. You estimate it from data, and that estimate has error. And the error has its own error, because your method of estimating is itself uncertain, and so on. Taleb and Pasquale Cirillo showed what taking that seriously does. It fattens the tail.</p>
+<p><img width="2754" height="1774" src="/images/charts/limits-2-errors-on-errors.png" alt="A log-scale plot of two curves. One, sure of its spread, is a bell curve that drops away steeply. The other, unsure of its spread, sits above it far out in the tails, so the rare extremes are much more likely." /></p>
+<p><em>Start with a bell curve and admit you are unsure of its width. Average over that uncertainty and the result has heavy tails: the rare extremes become far more likely. Being honest about not knowing the parameter turns a thin tail into a fat one.</em></p>
+<p>The mechanism is clean once you see it. Some of the time the true spread is larger than your best guess, and those wide cases throw out extremes far more often than the narrow cases suppress them, because the extremes scale up faster than they scale down. Mix over your uncertainty and the blend is heavy-tailed even though every ingredient was a bell curve. Taleb and Cirillo call the consequence the forecasting paradox: the distribution you should use to predict is heavier-tailed than the one you fit to the past, so the future is structurally more extreme than the data you trained on. Thin-tailed certainty is unreachable from the inside, because honest uncertainty manufactures fat tails on its own.</p>
+<h2 id="iii-what-this-does-to-the-whole-series"><a class="zola-anchor" href="#iii-what-this-does-to-the-whole-series" aria-label="Anchor link for: iii-what-this-does-to-the-whole-series">#</a>III. What this does to the whole series</h2>
+<p>Hold this up against the previous five essays and it cuts deep.</p>
+<p>Sornette’s critical time is estimated by fitting a shape to a price run. Bouchaud’s branching ratio is estimated by fitting a self-exciting process to trades, and we already saw two careful groups disagree on whether it rises or holds steady. Scheffer’s warning signs are estimated from the variance and autocorrelation of a noisy series. Every one of them is an estimate of how close a system sits to its critical point, and the critical point is exactly where estimates become unstable and sample-hungry, on data that is fat-tailed in the first place. The tools tell you the system is near the edge, and being near the edge is what makes the tools’ own readings shaky. Taleb’s claim, put plainly, is that the number these methods chase is the number their own setting forbids you from trusting.</p>
+<p>There is a worthy opponent here, and it is not Sornette. It is Paul Embrechts, the dean of extreme value theory, whose whole discipline is the rigorous estimation of tails: fit the right curve to the exceedances, estimate the tail index, extrapolate past your largest data point in a principled way. To Embrechts, the tail is hard but tractable, and Taleb’s pessimism throws away a working toolkit. Taleb’s reply is that extreme value theory relocates the problem rather than solving it: now you must estimate the tail index from the few points in the tail, and that estimate is itself unstable and threshold-dependent, which is the errors-on-errors problem wearing a lab coat. That argument is unresolved, and probably unresolvable, because settling it would take exactly the abundant tail data whose absence is the whole point.</p>
+<p>Drag the threshold in the toy below. The Hill estimate uses fewer points as it moves deeper into the tail, and the same sample can wander across very different risk worlds. The estimator is doing exactly what it is supposed to do; the data are what refuse to sit still.</p>
+<figure class="tail-estimator-fig">
+  <div class="tail-estimator-sim">
+    <noscript>This interactive simulation needs JavaScript enabled.</noscript>
+  </div>
+  <figcaption>Move the threshold and watch the Hill tail-index estimate jump. The farther into the tail you go, the fewer observations remain; the estimate gets more relevant and less stable at the same time.</figcaption>
+</figure>
+<script defer src="https://federicocarrone.com/js/tail-estimator.js?h=a258f19ff1d054bf1046"></script>
+<style>
+.tail-estimator-fig { margin: 2rem 0 3rem; text-align: center; }
+.tail-estimator-fig :not(figcaption) { max-height: none; }
+.tail-estimator-sim { display: flex; flex-direction: column; gap: .75rem; max-width: 560px; width: 100%; margin: 0 auto; }
+.tail-estimator-canvas { width: 100%; height: auto; border-radius: 6px; border: 1px solid rgba(128,128,128,.35); background: #fff; }
+.tail-estimator-readout { font-size: .85rem; line-height: 1.35; opacity: .86; font-variant-numeric: tabular-nums; }
+.tail-estimator-controls { display: flex; flex-direction: column; gap: .65rem; font-size: .85rem; }
+.tail-estimator-row { display: flex; flex-direction: column; gap: .15rem; text-align: left; }
+.tail-estimator-row input[type=range] { width: 100%; }
+.tail-estimator-label { opacity: .85; font-variant-numeric: tabular-nums; }
+.tail-estimator-bar { display: flex; justify-content: center; }
+.tail-estimator-bar button { font: inherit; padding: .25rem .75rem; border: 1px solid rgba(112,101,89,.45); border-radius: 5px; background: rgba(247,243,236,.9); color: inherit; cursor: pointer; }
+.tail-estimator-fig figcaption { font-size: .85rem; opacity: .8; margin-top: 1rem; max-width: 620px; margin-left: auto; margin-right: auto; }
+</style>
+
+<p class="explore-backlink"><a href="/explore/tails-and-uncertainty/#tail-estimator">Open this simulation in Explore &rarr;</a></p>
+<p>Long-Term Capital Management is the monument to all this. The fund was run by some of the most capable people in the field, including Myron Scholes and Robert Merton, who had just shared the 1997 Nobel for the mathematics of options. Its models were calibrated on years of data in which the trades it favored had reliably converged. In 1998, after Russia defaulted on its debt, they stopped converging all at once. The fund lost more than half its capital in a matter of weeks, and the Federal Reserve had to organize a 3.6 billion dollar rescue by fourteen banks to keep the unwinding from dragging the system down with it. The models were not sloppy. They were fit to a past that did not contain the event that killed them, which is the preasymptotic trap with a body count.</p>
+<h2 id="iv-so-what-do-you-actually-do"><a class="zola-anchor" href="#iv-so-what-do-you-actually-do" aria-label="Anchor link for: iv-so-what-do-you-actually-do">#</a>IV. So what do you actually do</h2>
+<p>You might expect all this to end in a shrug: nothing can be known, so nothing can be done. It does not. You do not have to measure how close the edge is to keep your distance from it, and that gap is where Taleb’s practical advice lives.</p>
+<p>If you cannot know the probability of the tail, stop trying to forecast it and change your exposure instead. Carry redundancy and slack, the very things the efficiency essay said get optimized away. Cut leverage and tight coupling, because they are what turn a local shock into a cascade. Hold cheap insurance against the moves you cannot rule out, and buy it when it is cheap, which is during the calm. Prefer positions that lose a little if you are wrong and gain a lot if the rare event lands, rather than the reverse. None of this requires knowing when, or how close to the edge, or which grain triggers the slide. It only requires believing that the edge is real and probably nearer than it looks.</p>
+<p>That is the personal resolution. The diagnostics from the earlier essays are not crystal balls and should not be traded as if they were. They are regime detectors, and their honest job is qualitative: to tell you when a market has stopped being an ordinary thin-tailed place and has loaded itself near its critical edge. Sornette’s accelerating climb, Bouchaud’s branching ratio near one, Scheffer’s slowing recovery, all of them are ways of noticing the same condition. And once you have noticed it, you do not try to forecast the crash. You step out of where it would land.</p>
+<p>Blake painted Newton at the bottom of the sea, so absorbed in the diagram under his compass that he never turns to see the dark rock behind him. The figures in this series, Bouchaud, Sornette, Scheffer, are doing real and beautiful work with the compass. Taleb is the one tapping the shoulder, pointing at the dark. You want both. Measure what you can, and build for what you cannot. The final essay turns that same lesson from the individual portfolio to the financial system itself.</p>
+<aside class="toolkit">
+  <p class="toolkit-label">Toolkit</p>
+  <p>This essay does not add an instrument. It adds the error bars on all of them.</p>
+<ul>
+<li><strong>Preasymptotics</strong>: with fat tails, the running average never settles, and the worst event so far is a poor estimate of the worst possible. The tail is where the risk lives, and the tail is the region you can never sample enough of.</li>
+<li><strong>Errors on errors</strong>: admit honest uncertainty about a bell curve’s width and the blend comes out fat-tailed. Thin-tailed certainty is unreachable from the inside.</li>
+<li><strong>The forecasting paradox</strong>: the distribution you should predict with is heavier-tailed than the one you fit to the past.</li>
+<li><strong>The unresolved fight</strong>: Embrechts says the tail is hard but tractable. Taleb says the tail-index estimate is the same instability wearing a lab coat. Settling it would take exactly the tail data that does not exist.</li>
+</ul>
+<p>Carried forward: every reading in this series, the branching ratio, the critical time, the warning signs, is an estimate of distance to the edge, and that distance is the quantity fat tails hide best. Use the instruments as regime detectors, and change your exposure instead of forecasting.</p>
+
+</aside>
+<h2 id="further-reading"><a class="zola-anchor" href="#further-reading" aria-label="Anchor link for: further-reading">#</a>Further reading</h2>
+<p>The statistics of fat tails:</p>
+<ul>
+<li>Taleb, N. N. (2020). <a rel="noopener external" target="_blank" href="https://arxiv.org/abs/2001.10488"><em>Statistical Consequences of Fat Tails</em></a>. STEM Academic Press.</li>
+<li>Embrechts, P., Klüppelberg, C., and Mikosch, T. (1997). <a rel="noopener external" target="_blank" href="https://link.springer.com/book/10.1007/978-3-642-33483-2"><em>Modelling Extremal Events for Insurance and Finance</em></a>. Springer.</li>
+<li>Hill, B. M. (1975). <a rel="noopener external" target="_blank" href="https://doi.org/10.1214/aos/1176343247"><em>A Simple General Approach to Inference About the Tail of a Distribution</em></a>. Annals of Statistics, 3(5). The tail-index estimator behind the simulation above.</li>
+</ul>
+<p>Errors on errors and the forecasting paradox:</p>
+<ul>
+<li>Taleb, N. N., and Cirillo, P. (2019). <a rel="noopener external" target="_blank" href="https://arxiv.org/abs/1912.00277"><em>Branching Epistemic Uncertainty and Thickness of Tails</em></a>. arXiv:1912.00277.</li>
+<li>Taleb, N. N., and Cirillo, P. (2025). <a rel="noopener external" target="_blank" href="https://doi.org/10.3390/risks13120247"><em>The Regress of Uncertainty and the Forecasting Paradox</em></a>. Risks, 13(12).</li>
+</ul>
+<p>When a fitted model met its tail:</p>
+<ul>
+<li>Federal Reserve History. <a rel="noopener external" target="_blank" href="https://www.federalreservehistory.org/essays/ltcm-near-failure"><em>Near Failure of Long-Term Capital Management</em></a>.</li>
+</ul>
+
+
+        <div class="end-matter">
+          <nav class="previous-next-episodes" aria-label="Series navigation"><a href="https:&#x2F;&#x2F;federicocarrone.com&#x2F;series&#x2F;edge-of-chaos&#x2F;why-the-calm-is-dangerous&#x2F;" class="button text-align-start" rel="prev">
+                <span class="episode-nav-label">Previous episode</span>
+                <span class="episode-nav-title">Why the Calm Is Dangerous</span>
+              </a><a href="https:&#x2F;&#x2F;federicocarrone.com&#x2F;series&#x2F;edge-of-chaos&#x2F;when-risk-models-create-risk&#x2F;" class="button text-align-end" rel="next">
+                <span class="episode-nav-label">Next episode</span>
+                <span class="episode-nav-title">When Risk Models Create Risk</span>
+              </a></nav>
+
+          <p class="series-backlink">From the series <a href="/series/edge-of-chaos/">The Edge of Chaos</a>.</p>
+
+          <section class="cite" aria-label="How to cite">
+    <p class="cite-label eyebrow">Cite this</p><p class="cite-plain">Carrone, Federico. “The Limits of Knowing.” From the series <em>The Edge of Chaos</em>. federicocarrone.com (June 2025). https:&#x2F;&#x2F;federicocarrone.com&#x2F;series&#x2F;edge-of-chaos&#x2F;the-limits-of-knowing.</p>
+<pre class="cite-bibtex"><code>@misc{carrone2025limitsknowing,
+  title        = {The Limits of Knowing},
+  author       = {Carrone, Federico},
+  series       = {The Edge of Chaos},
+  howpublished = {federicocarrone.com},
+  year         = {2025},
+  month        = jun,
+  url          = {https:&#x2F;&#x2F;federicocarrone.com&#x2F;series&#x2F;edge-of-chaos&#x2F;the-limits-of-knowing}
+}</code></pre>
+  </section>
+
+
+          
+<p class="ai-colophon">Written with an LLM in the loop, like everything here. The ideas and the mistakes are mine. <a href="/about/#how-i-write">More on how I write</a>.</p>
+
+
+          
+          <ul class="tag-list" aria-label="Keywords">
+            <li><a href="/keywords/taleb/">Taleb</a></li>
+            <li><a href="/keywords/fat-tails/">fat tails</a></li>
+            <li><a href="/keywords/preasymptotics/">preasymptotics</a></li>
+            <li><a href="/keywords/errors-on-errors/">errors on errors</a></li>
+            <li><a href="/keywords/extreme-value-theory/">extreme value theory</a></li>
+            <li><a href="/keywords/embrechts/">Embrechts</a></li>
+            <li><a href="/keywords/law-of-large-numbers/">law of large numbers</a></li>
+            <li><a href="/keywords/robustness/">robustness</a></li>
+          </ul>
+          
+
+          
+  <nav class="ideas-in" aria-label="Ideas in this piece">
+    <span class="ideas-in-label">Ideas in this piece</span>
+    <a class="ideas-in-chip ideas-in-chip--markets" href="/explore/#idea=fat-tails">Fat tails</a>
+  </nav>
+
+
+
+          
+          
+          <nav class="share-bar" aria-label="Share this article">
+            <span class="share-label">Share</span>
+            <a href="https://x.com/intent/tweet?url=https%3A%2F%2Ffedericocarrone%2Ecom%2Fseries%2Fedge%2Dof%2Dchaos%2Fthe%2Dlimits%2Dof%2Dknowing%2F&text=The%20Limits%20of%20Knowing" target="_blank" rel="noopener noreferrer" title="Share on X">X</a>
+            <a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Ffedericocarrone%2Ecom%2Fseries%2Fedge%2Dof%2Dchaos%2Fthe%2Dlimits%2Dof%2Dknowing%2F" target="_blank" rel="noopener noreferrer" title="Share on LinkedIn">LinkedIn</a>
+            <a href="mailto:?subject=The%20Limits%20of%20Knowing&body=https%3A%2F%2Ffedericocarrone%2Ecom%2Fseries%2Fedge%2Dof%2Dchaos%2Fthe%2Dlimits%2Dof%2Dknowing%2F" title="Share via email">Email</a>
+            <button class="share-copy" data-url="https:&#x2F;&#x2F;federicocarrone.com&#x2F;series&#x2F;edge-of-chaos&#x2F;the-limits-of-knowing&#x2F;" title="Copy link">Copy link</button>
+          </nav>
+
+          <aside class="newsletter">
+  <p class="newsletter-cta">Enjoyed this? Subscribe to get new essays by email.</p>
+  <form action="https://buttondown.com/api/emails/embed-subscribe/federicocarrone" method="post" class="newsletter-form">
+    <input type="hidden" name="tag" value="federicocarrone.com" />
+    <input type="email" name="email" placeholder="your@email.com" required aria-label="Email address" autocomplete="email" />
+    <button type="submit">Subscribe</button>
+  </form>
+</aside>
+
+        </div>
+      </div>
+    </div>
+
+    
+  <nav class="read-next" aria-label="Read next">
+    <div class="section-head"><h2>Read next</h2></div>
+    <ul class="card-grid">
+      <li>
+        <a class="card" href="https://federicocarrone.com/series/leptokurtic/detecting-crashes-with-fat-tail-statistics/">
+          <img src="&#x2F;images&#x2F;photos&#x2F;photoelastic-stress-fringes.webp" class="card-image"
+  srcset="https://federicocarrone.com/processed_images/photoelastic-stress-fringes.d332940616d10341.webp 480w, https://federicocarrone.com/processed_images/photoelastic-stress-fringes.9757b7a70c848a4d.webp 800w, https://federicocarrone.com/processed_images/photoelastic-stress-fringes.ac706f5b5cb160b8.webp 1200w"
+  sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 30vw"
+  width="2400" height="1437"
+  alt="Concentric rainbow-coloured bands of red, violet, blue and yellow bunching around the two ends of a thin horizontal white line on a teal and olive field, with a dark ring pattern at its centre" style="object-position:center" loading="lazy" decoding="async" />
+          <span class="card-title">Detecting Crashes with Fat-Tail Statistics</span>
+          <span class="card-dek">We built fatcrash, a Rust+Python toolkit with 15 crash detection methods: LPPLS, DFA, EVT, Hill, Kappa, Hurst, GSADF, momentum&#x2F;reversal, price velocity, and more. Tested on 96 drawdowns across BTC, SPY, Gold, 23 forex pairs, and equity crises with honest precision&#x2F;recall&#x2F;F1 metrics. Plus: which methods transfer to revenue and profit data.</span>
+        </a>
+      </li>
+      <li>
+        <a class="card" href="https://federicocarrone.com/series/leptokurtic/at-the-core-of-finance-lies-geometry-in-the-end-its-all-jensens-inequality/">
+          <img src="&#x2F;images&#x2F;photos&#x2F;nautilus-cutaway.webp" class="card-image"
+  srcset="https://federicocarrone.com/processed_images/nautilus-cutaway.8b4abb15a914861d.webp 480w, https://federicocarrone.com/processed_images/nautilus-cutaway.b40b22cf0d3dc4a7.webp 800w, https://federicocarrone.com/processed_images/nautilus-cutaway.e82ad15788e7070b.webp 1200w"
+  sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 30vw"
+  width="2240" height="1693"
+  alt="A sectioned nautilus shell on a stone surface, its pearly chambers winding inward in a tightening spiral to a small dark centre" style="object-position:center" loading="lazy" decoding="async" />
+          <span class="card-title">Finance Is Geometry, and It All Comes Back to Jensen’s Inequality</span>
+          <span class="card-dek">Logarithms, Kelly, ergodicity, and tail risk meet at the same geometry: wealth compounds multiplicatively, the logarithm is concave, and Jensen&#x27;s inequality measures the cost of variability.</span>
+        </a>
+      </li>
+      <li>
+        <a class="card" href="https://federicocarrone.com/series/fixed-point-ladder/power-laws-extremistan-and-non-ergodicity/">
+          <img src="&#x2F;images&#x2F;photos&#x2F;tunguska-kulik-1929.webp" class="card-image"
+  srcset="https://federicocarrone.com/processed_images/tunguska-kulik-1929.cceabd8701abdb54.webp 480w, https://federicocarrone.com/processed_images/tunguska-kulik-1929.d43606b994ef0276.webp 800w, https://federicocarrone.com/processed_images/tunguska-kulik-1929.abb9d397b9adc4e8.webp 1200w"
+  sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 30vw"
+  width="2400" height="1630"
+  alt="A black-and-white photograph of a Siberian hillside where hundreds of bare tree trunks lie flattened in the same direction, with a few snapped standing poles and patches of snow" style="object-position:center" loading="lazy" decoding="async" />
+          <span class="card-title">Power Laws, Extremistan, and Non-Ergodicity</span>
+          <span class="card-dek">Scale invariance becomes power laws; power laws move importance to extremes; extremes make averages unstable through time.</span>
+        </a>
+      </li>
+      
+    </ul>
+  </nav>
+  
+
+  </article>
+
+</main>
+
+<footer class="full-width content-grid">
+  <div class="footer">
+    <div class="footer-brand">
+      <a class="site-brand" href="/">Federico Carrone</a>
+      <p>Buenos Aires. Writing on what compounds over time.</p>
+    </div>
+    <div>
+      <h2>Contact me</h2>
+
+      <ul>
+        <li><a href="mailto:mail@fcarrone.com" title="Email">mail@fcarrone.com</a></li>
+        <li><a href="https://x.com/federicocarrone" title="Say hi on X" rel="me">X</a></li>
+        <li><a href="https://github.com/unbalancedparentheses" title="Say hi on GitHub">GitHub</a></li>
+        <li><a href="https://www.linkedin.com/in/federicocarrone/" title="Connect on LinkedIn" rel="me">LinkedIn</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>Companies</h2>
+
+      <ul>
+        <li><a href="https://ergodicgroup.com">ergodicgroup.com</a></li>
+        <li><a href="https://lambdaclass.com/">lambdaclass.com</a></li>
+      </ul>
+    </div>
+
+    <div>
+      <h2>Browse</h2>
+
+      <ul>
+        <li><a href="/keywords/">Topics</a></li>
+        <li><a href="https://federicocarrone.com/rss.xml">RSS</a></li>
+        <li><a href="https://federicocarrone.com/atom.xml">Atom</a></li>
+      </ul>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

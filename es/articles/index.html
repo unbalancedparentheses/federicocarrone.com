@@ -1,0 +1,446 @@
+<!doctype html>
+<html lang="es">
+<head><meta http-equiv="content-type" content="text/html; charset=utf-8" />
+
+  <meta
+  http-equiv="content-security-policy"
+  content="default-src 'self'; img-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self' https://cloud.umami.is; child-src 'self' https://www.youtube-nocookie.com; connect-src 'self' https://api-gateway.umami.dev; form-action 'self' https://buttondown.com"
+  >
+
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="color-scheme" content="dark light" />
+  <meta name="theme-color" content="#0a0a0b" />
+
+  <title>Artículos | Federico Carrone</title>
+
+  <link rel="preload" href="/fonts/gloock-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/fonts/pagella-regular-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="https://federicocarrone.com/style/min/main.css?h=001c20b5937f25491547" />
+  
+  <link rel="stylesheet" href="https://federicocarrone.com/giallo.css" />
+
+  <link rel="icon" type="image/svg+xml" href="https://federicocarrone.com/favicon.svg" />
+  <link rel="icon" type="image/png" sizes="48x48" href="https://federicocarrone.com/favicon-48.png" />
+  <link rel="icon" type="image/x-icon" href="https://federicocarrone.com/favicon.ico" />
+  <link rel="apple-touch-icon" sizes="180x180" href="https://federicocarrone.com/apple-touch-icon.png" />
+  <link rel="alternate" type="application/rss+xml" title="RSS (español)" href="https://federicocarrone.com/es/rss.xml" />
+  <link rel="alternate" type="application/atom+xml" title="Atom (español)" href="https://federicocarrone.com/es/atom.xml" />
+  <link rel="alternate" type="text/plain" title="LLM Context" href="https://federicocarrone.com/llms.txt" />
+  <link rel="alternate" type="text/plain" title="LLM Full Context" href="https://federicocarrone.com/llms-full.txt" />
+
+  <link rel="preconnect" href="https://cloud.umami.is" crossorigin />
+  <link rel="dns-prefetch" href="https://cloud.umami.is" />
+  <link rel="preconnect" href="https://api-gateway.umami.dev" crossorigin />
+  <link rel="dns-prefetch" href="https://api-gateway.umami.dev" />
+
+  <meta name="author" content="Federico Carrone" />
+  <meta name="robots" content="index, follow" />
+  <meta name="description" content="Ensayos sobre infraestructura de Ethereum, lenguajes de programación, verificación formal, criptografía y lo que se acumula con el tiempo. Por Federico Carrone." />
+  <meta property="og:title" content="Artículos" />
+  <meta property="og:description" content="Ensayos sobre infraestructura de Ethereum, lenguajes de programación, verificación formal, criptografía y lo que se acumula con el tiempo. Por Federico Carrone." />
+  <meta property="og:site_name" content="Federico Carrone" />
+  <meta property="og:locale" content="es_AR" />
+  <meta property="article:author" content="https://federicocarrone.com/es/about/" /><meta property="og:type" content="website" />
+  <meta property="og:url" content="https://federicocarrone.com/es/articles/" />
+  <meta property="og:image" content="https://federicocarrone.com/images/twitter-card.png" />
+  <meta property="og:image:alt" content="Federico Carrone" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Artículos" />
+  <meta name="twitter:description" content="Ensayos sobre infraestructura de Ethereum, lenguajes de programación, verificación formal, criptografía y lo que se acumula con el tiempo. Por Federico Carrone." />
+  <meta name="twitter:image" content="https://federicocarrone.com/images/twitter-card.png" />
+  <meta name="twitter:site" content="@federicocarrone" />
+  <meta name="twitter:creator" content="@federicocarrone" />
+  <link rel="alternate" hreflang="en" href="https://federicocarrone.com/articles/" />
+  <link rel="alternate" hreflang="x-default" href="https://federicocarrone.com/articles/" />
+  <link rel="alternate" hreflang="es" href="https://federicocarrone.com/es/articles/" />
+  <link rel="canonical" href="https://federicocarrone.com/es/articles/" />
+
+  <script defer src="https://cloud.umami.is/script.js" data-website-id="062ee306-b2e8-479b-80fd-1afeefa0bb29"></script>
+  <script defer src="https://federicocarrone.com/js/code-copy.js?h=92f422011ed543a4a331"></script>
+  <script defer src="https://federicocarrone.com/js/reading-progress.js?h=8ec4e2a70c0de7366ab0"></script>
+  <script defer src="https://federicocarrone.com/js/ui.js?h=b32485c832f619c91c18"></script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "@id": "https://federicocarrone.com/#website",
+    "url": "https://federicocarrone.com/es/",
+    "name": "Federico Carrone",
+    "alternateName": "federicocarrone.com",
+    "publisher": {
+      "@type": "Person",
+      "@id": "https://federicocarrone.com/about/#person",
+      "name": "Federico Carrone",
+      "url": "https://federicocarrone.com/about/"
+    },
+    "inLanguage": "es",
+    "potentialAction": {
+      "@type": "SearchAction",
+      "target": {
+        "@type": "EntryPoint",
+        "urlTemplate": "https://federicocarrone.com/es/search/?q={search_term_string}"
+      },
+      "query-input": "required name=search_term_string"
+    }
+  }
+  </script>
+
+  
+  
+</head>
+<body class="content-grid">
+
+<a class="skip-link" href="#main">Ir al contenido</a>
+<div id="reading-progress" class="full-width" aria-hidden="true"></div><header class="site-header full-width">
+  <a class="site-brand" href="&#x2F;es/">Federico Carrone</a>
+  <nav id="menu" aria-label="Navegación principal">
+    <button id="menu-toggle" class="menu-toggle" aria-label="Abrir menú" aria-expanded="false">&#9776;</button>
+    <ul>
+      <li><a href="&#x2F;es/about/">Sobre mí</a></li>
+      <li><a href="&#x2F;es/work/">Trabajo</a></li>
+      <li><a href="&#x2F;es/articles/" aria-current="page">Artículos</a></li>
+      <li><a href="&#x2F;es/series/">Series</a></li>
+      <li><a href="&#x2F;es/talks/">Charlas</a></li>
+      <li><a href="&#x2F;es/press/">Prensa</a></li>
+      <li><a href="&#x2F;es/library/">Biblioteca</a></li>
+      <li><a href="&#x2F;es/explore/">Explorar</a></li>
+      <li><a href="&#x2F;es/licenciatura-sistemas-complejos/">Licenciatura</a></li>
+      <li><a href="&#x2F;es/search/">Buscar</a></li>
+      <li class="lang-switch" aria-label="Idioma">
+        <a href="https://federicocarrone.com/articles/" hreflang="en" lang="en" title="Read in English">EN</a><span class="lang-current" aria-current="true" title="Español">ES</span>
+      </li>
+    </ul>
+  </nav>
+</header>
+
+<main id="main" class="full-width content-grid" vocab="https://schema.org">
+
+  <section typeof="ItemList" class="full-width content-grid"><header class="listing-head">
+      <div>
+        <h1>Artículos</h1>
+        <p>13 ensayos, cada uno completo en una sola página. Los argumentos más largos viven en las
+        <a href="/es/series/">series</a>.</p>
+      </div>
+    </header>
+
+    
+    <div class="year-group">
+      <h2>2026</h2>
+      <ul class="card-grid">
+      
+        <li><a class="card" href="https://federicocarrone.com/es/articles/the-degree-we-wish-we-could-have-studied/">
+    <img src="&#x2F;images&#x2F;photos&#x2F;lsc-launch-fce-2026.webp" class="card-image"
+  srcset="https://federicocarrone.com/processed_images/lsc-launch-fce-2026.86a23393336a7e7f.webp 480w, https://federicocarrone.com/processed_images/lsc-launch-fce-2026.c1136c8b39f78d66.webp 800w, https://federicocarrone.com/processed_images/lsc-launch-fce-2026.4d7b9ee0f52adf07.webp 1200w"
+  sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 30vw"
+  width="2400" height="1603"
+  alt="Seis personas de pie sobre un escenario frente a una pantalla con el logo de UBA Económicas, delante de una mesa larga con micrófonos" style="object-position:center" loading="lazy" decoding="async" />
+    <span class="card-title">La carrera que nos hubiera gustado estudiar</span>
+    <span class="card-dek">El 11 de noviembre presentamos en la UBA la Licenciatura en Sistemas Complejos, una carrera que retoma la idea de Clementina y el Instituto de Cálculo: juntar disciplinas alrededor de los mismos problemas. Por qué la diseñamos, qué estudia y qué se dijo en los medios.</span>
+    <span class="card-meta"><time datetime="2026-12-09">9 dic 2026</time> · 7 min</span>
+  </a>
+</li>
+      
+        <li><a class="card" href="https://federicocarrone.com/es/articles/the-unreasonable-effectiveness-of-data-and-its-limits/">
+    <img src="&#x2F;images&#x2F;photos&#x2F;santucci-armillary-sphere.webp" class="card-image"
+  srcset="https://federicocarrone.com/processed_images/santucci-armillary-sphere.643e0105523acf92.webp 480w, https://federicocarrone.com/processed_images/santucci-armillary-sphere.2684831cac5a761d.webp 800w, https://federicocarrone.com/processed_images/santucci-armillary-sphere.bee0a4226f5f2d98.webp 1200w"
+  sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 30vw"
+  width="2400" height="1800"
+  alt="Una gran esfera armilar dorada de anillos concéntricos sobre un pie tallado, en una sala de museo oscura con globos más chicos en vitrinas iluminadas detrás" style="object-position:center 40%" loading="lazy" decoding="async" />
+    <span class="card-title">La irrazonable efectividad de los datos, y sus límites</span>
+    <span class="card-dek">En 1960 Wigner se asombró ante la irrazonable efectividad de la matemática. En 2009 Google le respondió con la irrazonable efectividad de los datos, y desde entonces la inteligencia artificial no hizo más que darle la razón a Google. La simetría, las leyes de conservación y la composición, de Klein y Noether a la teoría de categorías, apuntan a una IA que busca reglas como lo hace la ciencia, y las demostraciones verificadas por máquinas de los últimos meses ya la muestran funcionando, con un modelo de lenguaje que propone y un sistema formal que verifica.</span>
+    <span class="card-meta"><time datetime="2026-12-07">7 dic 2026</time> · 33 min</span>
+  </a>
+</li>
+      
+        <li><a class="card" href="https://federicocarrone.com/es/articles/uba-engineering/">
+    <img src="&#x2F;images&#x2F;photos&#x2F;uba-engineering-council-session.webp" class="card-image"
+  srcset="https://federicocarrone.com/processed_images/uba-engineering-council-session.9db69937f2d9185a.webp 480w, https://federicocarrone.com/processed_images/uba-engineering-council-session.886aa9e97b3cbf5c.webp 800w, https://federicocarrone.com/processed_images/uba-engineering-council-session.23a61803a1d15f36.webp 1200w"
+  sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 30vw"
+  width="2048" height="1536"
+  alt="Personas sentadas alrededor de la mesa del consejo y en filas de sillas en un salón con paredes de madera, cortinas azules y alfombra roja" style="object-position:center 65%" loading="lazy" decoding="async" />
+    <span class="card-title">Ganamos las elecciones en la Facultad de Ingeniería de la UBA</span>
+    <span class="card-dek">Una pequeña agrupación fundada por un puñado de estudiantes de ingeniería ahora tiene la mayoría de los representantes electos en la Facultad de Ingeniería de la Universidad de Buenos Aires.</span>
+    <span class="card-meta"><time datetime="2026-10-20">20 oct 2026</time> · 3 min</span>
+  </a>
+</li>
+      
+        <li><a class="card" href="https://federicocarrone.com/es/articles/solving-futbol-like-chess/">
+    <img src="&#x2F;images&#x2F;photos&#x2F;muybridge-horse-in-motion.webp" class="card-image"
+  srcset="https://federicocarrone.com/processed_images/muybridge-horse-in-motion.fda46de4be837482.webp 480w, https://federicocarrone.com/processed_images/muybridge-horse-in-motion.8208a7d68c49afe4.webp 800w, https://federicocarrone.com/processed_images/muybridge-horse-in-motion.4a03e0757ded4ac5.webp 1200w"
+  sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 30vw"
+  width="2400" height="1480"
+  alt="Dieciséis cuadros en silueta de un jockey sobre un caballo al galope, dispuestos en una grilla" style="object-position:center" loading="lazy" decoding="async" />
+    <span class="card-title">Resolver el fútbol como si fuera ajedrez</span>
+    <span class="card-dek">El fútbol europeo optimizó lo medible y convergió en un monocultivo. Sobre la varianza, el uno contra uno, los bloques bajos y el peligro de optimizar indicadores indirectos.</span>
+    <span class="card-meta"><time datetime="2026-07-05">5 jul 2026</time> · 5 min</span>
+  </a>
+</li>
+      
+        <li><a class="card" href="https://federicocarrone.com/es/articles/formal-verification-moves-trust/">
+    <img src="&#x2F;images&#x2F;photos&#x2F;difference-engine.webp" class="card-image"
+  srcset="https://federicocarrone.com/processed_images/difference-engine.4b2a06aa0e699d8b.webp 480w, https://federicocarrone.com/processed_images/difference-engine.8a58e1aaa44df9db.webp 800w, https://federicocarrone.com/processed_images/difference-engine.acac159c7496da1c.webp 1200w"
+  sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 30vw"
+  width="2400" height="1983"
+  alt="Columnas de bronce con ruedas dentadas numeradas en una Máquina Diferencial de Babbage en funcionamiento" style="object-position:center" loading="lazy" decoding="async" />
+    <span class="card-title">Una prueba vale lo que vale su spec</span>
+    <span class="card-dek">La verificación formal no elimina el riesgo. Lo traslada a la spec, al modelo y a la trusted base. Cinco pruebas ejecutables en Lean 4 que compilan sin errores y aun así esconden bugs reales.</span>
+    <span class="card-meta"><time datetime="2026-06-06">6 jun 2026</time> · 19 min</span>
+  </a>
+</li>
+      
+        <li><a class="card" href="https://federicocarrone.com/es/articles/discipline-without-love/">
+    <img src="&#x2F;images&#x2F;photos&#x2F;adams-tetons-snake-river.webp" class="card-image"
+  srcset="https://federicocarrone.com/processed_images/adams-tetons-snake-river.be69b11352dbf144.webp 480w, https://federicocarrone.com/processed_images/adams-tetons-snake-river.d983593db9414e49.webp 800w, https://federicocarrone.com/processed_images/adams-tetons-snake-river.cd04ef7c0261e3fb.webp 1200w"
+  sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 30vw"
+  width="2400" height="1922"
+  alt="Fotografía en blanco y negro del río Snake serpenteando bajo la cordillera dentada de los Teton" style="object-position:center" loading="lazy" decoding="async" />
+    <span class="card-title">La disciplina sin amor optimiza la variable equivocada</span>
+    <span class="card-dek">Sobre el dolor, construir, el capitalismo, la disciplina, y darme cuenta de que había tratado al amor como algo que venía después del trabajo.</span>
+    <span class="card-meta"><time datetime="2026-05-21">21 may 2026</time> · 5 min</span>
+  </a>
+</li>
+      
+        <li><a class="card" href="https://federicocarrone.com/es/articles/commitllm/">
+    <img src="&#x2F;images&#x2F;photos&#x2F;very-large-array.webp" class="card-image"
+  srcset="https://federicocarrone.com/processed_images/very-large-array.a21dbd380668814e.webp 480w, https://federicocarrone.com/processed_images/very-large-array.8a0ff439b4757508.webp 800w, https://federicocarrone.com/processed_images/very-large-array.de5f24cb67f57abb.webp 1200w"
+  sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 30vw"
+  width="2400" height="1600"
+  alt="Vista aérea del Very Large Array en forma de Y desplegado sobre una llanura desértica pálida" style="object-position:center" loading="lazy" decoding="async" />
+    <span class="card-title">CommitLLM: cómo verificar una inferencia de un LLM</span>
+    <span class="card-dek">Las APIs de LLM te piden que confíes en que el proveedor corrió el modelo y la configuración que anuncia. CommitLLM agrega recibos criptográficos y auditorías sin el costo de un prover de conocimiento cero.</span>
+    <span class="card-meta"><time datetime="2026-04-02">2 abr 2026</time> · 8 min</span>
+  </a>
+</li>
+      
+        <li><a class="card" href="https://federicocarrone.com/es/articles/computational-life/">
+    <img src="&#x2F;images&#x2F;photos&#x2F;pillars-of-creation.webp" class="card-image"
+  srcset="https://federicocarrone.com/processed_images/pillars-of-creation.cee4126e96c910cf.webp 480w, https://federicocarrone.com/processed_images/pillars-of-creation.ba9abd875c900142.webp 800w, https://federicocarrone.com/processed_images/pillars-of-creation.d94a1b63ab17dba7.webp 1200w"
+  sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 30vw"
+  width="2400" height="2504"
+  alt="Enormes columnas de gas y polvo oscuros iluminadas desde arriba contra una nebulosa azul verdosa brillante" style="object-position:center 35%" loading="lazy" decoding="async" />
+    <span class="card-title">Programas autorreplicantes que emergen del ruido aleatorio</span>
+    <span class="card-dek">La Turing completitud es un pozo poco profundo en el que uno cae. La autorreplicación es uno todavía menos profundo. Un paper reciente muestra que los programas autorreplicantes emergen espontáneamente de sopas de código aleatorio, sin que nadie los diseñe.</span>
+    <span class="card-meta"><time datetime="2026-03-18">18 mar 2026</time> · 18 min</span>
+  </a>
+</li>
+      
+        <li><a class="card" href="https://federicocarrone.com/es/articles/health-guide/">
+    <img src="&#x2F;images&#x2F;photos&#x2F;vesalius-muscle-man.webp" class="card-image"
+  srcset="https://federicocarrone.com/processed_images/vesalius-muscle-man.8c4e15c542f45879.webp 480w, https://federicocarrone.com/processed_images/vesalius-muscle-man.58d958e6544d84c5.webp 800w"
+  sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 30vw"
+  width="1036" height="1785"
+  alt="Grabado en madera de una figura humana de pie sin piel, que deja ver los músculos, sobre un paisaje" style="object-position:center" loading="lazy" decoding="async" />
+    <span class="card-title">La guía de Fede para una vida más sana</span>
+    <span class="card-dek">Una guía de salud ordenada y basada en evidencia para nerds que alguna vez creyeron que el cuerpo no importaba.</span>
+    <span class="card-meta"><time datetime="2026-03-13">13 mar 2026</time> · 42 min</span>
+  </a>
+</li>
+      
+        <li><a class="card" href="https://federicocarrone.com/es/articles/china-commoditizing-the-complement/">
+    <img src="&#x2F;images&#x2F;photos&#x2F;black-marble-asia.webp" class="card-image"
+  srcset="https://federicocarrone.com/processed_images/black-marble-asia.1fec1508dd1bb8d4.webp 480w, https://federicocarrone.com/processed_images/black-marble-asia.fd3a141e2872061a.webp 800w, https://federicocarrone.com/processed_images/black-marble-asia.e0ce01115421735b.webp 1200w"
+  sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 30vw"
+  width="2400" height="2400"
+  alt="Vista nocturna del globo centrada en Asia, con las luces de India, China, Corea y Japón brillando en dorado" style="object-position:center 40%" loading="lazy" decoding="async" />
+    <span class="card-title">China intenta commoditizar el complemento</span>
+    <span class="card-dek">¿Qué pasa con la ventaja de Occidente en servicios cuando los modelos de IA potentes son gratis, portables y corren en cualquier laptop?</span>
+    <span class="card-meta"><time datetime="2026-01-22">22 ene 2026</time> · 6 min</span>
+  </a>
+</li>
+      
+        <li><a class="card" href="https://federicocarrone.com/es/articles/type-systems/">
+    <img src="&#x2F;images&#x2F;photos&#x2F;eniac-front-panels.webp" class="card-image"
+  srcset="https://federicocarrone.com/processed_images/eniac-front-panels.663da342e2465336.webp 480w, https://federicocarrone.com/processed_images/eniac-front-panels.fe817a9bf458f261.webp 800w, https://federicocarrone.com/processed_images/eniac-front-panels.54f87e8efa4b8932.webp 1200w"
+  sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 30vw"
+  width="2400" height="1924"
+  alt="Una larga fila de paneles de la ENIAC cubiertos de diales, llaves y cables de conexión" style="object-position:center" loading="lazy" decoding="async" />
+    <span class="card-title">La guía de Fede sobre sistemas de tipos: de generics a tipos dependientes</span>
+    <span class="card-dek">Una guía práctica de sistemas de tipos, desde los generics de todos los días hasta los tipos dependientes que prueban corrección, con ejemplos en Rust, Scala e Idris</span>
+    <span class="card-meta"><time datetime="2026-01-01">1 ene 2026</time> · 72 min</span>
+  </a>
+</li>
+      
+      </ul>
+    </div>
+    
+    <div class="year-group">
+      <h2>2025</h2>
+      <ul class="card-grid">
+      
+        <li><a class="card" href="https://federicocarrone.com/es/articles/senate-scientific-merit/">
+    <img src="&#x2F;images&#x2F;photos&#x2F;carrone-senate.webp" class="card-image"
+  srcset="https://federicocarrone.com/processed_images/carrone-senate.5ae8e985bb1e02ad.webp 480w, https://federicocarrone.com/processed_images/carrone-senate.7c1f631eeb76d335.webp 800w"
+  sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 30vw"
+  width="1056" height="806"
+  alt="Cuatro personas de pie frente a un fondo azul de SENADO Argentina, una sostiene en alto el diploma del Senado mientras las demás aplauden" style="object-position:center" loading="lazy" decoding="async" />
+    <span class="card-title">Gracias al Senado de la Nación Argentina</span>
+    <span class="card-dek">El Senado argentino me otorgó una Mención de Honor al Valor Científico. Gracias, y una nota sobre quiénes se la ganaron de verdad.</span>
+    <span class="card-meta"><time datetime="2025-11-12">12 nov 2025</time> · 2 min</span>
+  </a>
+</li>
+      
+        <li><a class="card" href="https://federicocarrone.com/es/articles/crypto-doctrine/">
+    <img src="&#x2F;images&#x2F;photos&#x2F;berlin-bank-inflation-1923.webp" class="card-image"
+  srcset="https://federicocarrone.com/processed_images/berlin-bank-inflation-1923.601f970149ca72f3.webp 480w, https://federicocarrone.com/processed_images/berlin-bank-inflation-1923.4addb26e268093b4.webp 800w, https://federicocarrone.com/processed_images/berlin-bank-inflation-1923.1480e090daeebe12.webp 1200w"
+  sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 30vw"
+  width="2400" height="1722"
+  alt="Un hombre de traje estira el brazo hacia una pared de fajos de billetes apilados del piso al techo, en una bóveda de banco iluminada por una sola lámpara colgante" style="object-position:center" loading="lazy" decoding="async" />
+    <span class="card-title">Doctrina cripto</span>
+    <span class="card-dek">Cripto encontró product-market fit donde la confianza es más débil: economías con inflación o censura, y comunidades nativas de internet que necesitan coordinación y mercados programables.</span>
+    <span class="card-meta"><time datetime="2025-09-25">25 sep 2025</time> · 3 min</span>
+  </a>
+</li>
+      
+      </ul>
+    </div>
+    
+    <section class="title-index" id="index" aria-labelledby="index-heading">
+      <h2 id="index-heading">Índice</h2>
+      <div class="title-index-groups">
+        <section class="title-index-group">
+          <h3 class="eyebrow">Ensayos</h3>
+          <ul>
+            <li><span class="title-index-year">2026</span><a href="https://federicocarrone.com/es/articles/the-degree-we-wish-we-could-have-studied/">La carrera que nos hubiera gustado estudiar</a></li>
+            <li><span class="title-index-year"></span><a href="https://federicocarrone.com/es/articles/the-unreasonable-effectiveness-of-data-and-its-limits/">La irrazonable efectividad de los datos, y sus límites</a></li>
+            <li><span class="title-index-year"></span><a href="https://federicocarrone.com/es/articles/uba-engineering/">Ganamos las elecciones en la Facultad de Ingeniería de la UBA</a></li>
+            <li><span class="title-index-year"></span><a href="https://federicocarrone.com/es/articles/solving-futbol-like-chess/">Resolver el fútbol como si fuera ajedrez</a></li>
+            <li><span class="title-index-year"></span><a href="https://federicocarrone.com/es/articles/formal-verification-moves-trust/">Una prueba vale lo que vale su spec</a></li>
+            <li><span class="title-index-year"></span><a href="https://federicocarrone.com/es/articles/discipline-without-love/">La disciplina sin amor optimiza la variable equivocada</a></li>
+            <li><span class="title-index-year"></span><a href="https://federicocarrone.com/es/articles/commitllm/">CommitLLM: cómo verificar una inferencia de un LLM</a></li>
+            <li><span class="title-index-year"></span><a href="https://federicocarrone.com/es/articles/computational-life/">Programas autorreplicantes que emergen del ruido aleatorio</a></li>
+            <li><span class="title-index-year"></span><a href="https://federicocarrone.com/es/articles/health-guide/">La guía de Fede para una vida más sana</a></li>
+            <li><span class="title-index-year"></span><a href="https://federicocarrone.com/es/articles/china-commoditizing-the-complement/">China intenta commoditizar el complemento</a></li>
+            <li><span class="title-index-year"></span><a href="https://federicocarrone.com/es/articles/type-systems/">La guía de Fede sobre sistemas de tipos: de generics a tipos dependientes</a></li>
+            <li><span class="title-index-year">2025</span><a href="https://federicocarrone.com/es/articles/senate-scientific-merit/">Gracias al Senado de la Nación Argentina</a></li>
+            <li><span class="title-index-year"></span><a href="https://federicocarrone.com/es/articles/crypto-doctrine/">Doctrina cripto</a></li>
+          </ul>
+        </section>
+        <section class="title-index-group">
+          <h3 class="eyebrow"><a href="https://federicocarrone.com/es/series/fixed-point-ladder/">Cuando las reglas se repiten: la escalera del punto fijo</a></h3>
+          <ul>
+            <li><span class="title-index-year">2025</span><a href="https://federicocarrone.com/es/series/fixed-point-ladder/fixed-points-and-attractors/">Puntos fijos y atractores</a></li>
+            <li><span class="title-index-year"></span><a href="https://federicocarrone.com/es/series/fixed-point-ladder/chaos-fractals-and-renormalization/">Caos, fractales y renormalización</a></li>
+            <li><span class="title-index-year"></span><a href="https://federicocarrone.com/es/series/fixed-point-ladder/power-laws-extremistan-and-non-ergodicity/">Leyes de potencia, Extremistán y no ergodicidad</a></li>
+            <li><span class="title-index-year"></span><a href="https://federicocarrone.com/es/series/fixed-point-ladder/number-theory-and-recurrence/">Teoría de números y la aritmética de la recurrencia</a></li>
+            <li><span class="title-index-year"></span><a href="https://federicocarrone.com/es/series/fixed-point-ladder/logic-self-reference-and-category-theory/">Lógica, autorreferencia y teoría de categorías</a></li>
+            <li><span class="title-index-year"></span><a href="https://federicocarrone.com/es/series/fixed-point-ladder/life-as-a-double-fixed-point/">La vida como doble punto fijo</a></li>
+            <li><span class="title-index-year"></span><a href="https://federicocarrone.com/es/series/fixed-point-ladder/markets-as-reflexive-fixed-points/">Los mercados como puntos fijos reflexivos</a></li>
+          </ul>
+        </section>
+        <section class="title-index-group">
+          <h3 class="eyebrow"><a href="https://federicocarrone.com/es/series/edge-of-chaos/">Al borde del caos</a></h3>
+          <ul>
+            <li><span class="title-index-year">2025</span><a href="https://federicocarrone.com/es/series/edge-of-chaos/crashes-without-a-cause-markets-as-phase-transitions/">Crashes sin causa: los mercados como transiciones de fase</a></li>
+            <li><span class="title-index-year"></span><a href="https://federicocarrone.com/es/series/edge-of-chaos/sandpiles-and-crashes-how-systems-tune-themselves-to-the-brink/">Pilas de arena y crashes: cómo los sistemas se afinan solos hasta el borde</a></li>
+            <li><span class="title-index-year"></span><a href="https://federicocarrone.com/es/series/edge-of-chaos/faster-than-exponential-can-you-see-a-crash-coming/">Más rápido que exponencial: ¿se puede ver venir un crash?</a></li>
+            <li><span class="title-index-year"></span><a href="https://federicocarrone.com/es/series/edge-of-chaos/reflexivity-by-the-numbers/">La reflexividad en números</a></li>
+            <li><span class="title-index-year"></span><a href="https://federicocarrone.com/es/series/edge-of-chaos/what-actually-moves-prices/">Qué mueve realmente los precios</a></li>
+            <li><span class="title-index-year"></span><a href="https://federicocarrone.com/es/series/edge-of-chaos/why-the-calm-is-dangerous/">Por qué la calma es peligrosa</a></li>
+            <li><span class="title-index-year"></span><a href="https://federicocarrone.com/es/series/edge-of-chaos/the-limits-of-knowing/">Los límites del conocimiento</a></li>
+            <li><span class="title-index-year"></span><a href="https://federicocarrone.com/es/series/edge-of-chaos/when-risk-models-create-risk/">Cuando los modelos de riesgo crean riesgo</a></li>
+          </ul>
+        </section>
+        <section class="title-index-group">
+          <h3 class="eyebrow"><a href="https://federicocarrone.com/es/series/les-circuits-longs/">Les Circuits Longs</a></h3>
+          <ul>
+            <li><span class="title-index-year">2025</span><a href="https://federicocarrone.com/es/series/les-circuits-longs/notes-on-culture-infrastructure-time-and-ergodicity/">Notas sobre la permanencia, el tiempo y la ergodicidad</a></li>
+            <li><span class="title-index-year"></span><a href="https://federicocarrone.com/es/series/les-circuits-longs/the-death-of-the-inner-self/">La muerte del yo interior</a></li>
+            <li><span class="title-index-year">2026</span><a href="https://federicocarrone.com/es/series/les-circuits-longs/friction-as-luxury/">La fricción como lujo: qué perdemos cuando la IA nos da lo que queremos</a></li>
+            <li><span class="title-index-year"></span><a href="https://federicocarrone.com/es/series/les-circuits-longs/legibility-kills-what-it-measures/">La legibilidad mata lo que mide</a></li>
+            <li><span class="title-index-year"></span><a href="https://federicocarrone.com/es/series/les-circuits-longs/dissolution-without-construction/">Disolución sin construcción</a></li>
+          </ul>
+        </section>
+        <section class="title-index-group">
+          <h3 class="eyebrow"><a href="https://federicocarrone.com/es/series/leptokurtic/">Leptocúrtico</a></h3>
+          <ul>
+            <li><span class="title-index-year">2026</span><a href="https://federicocarrone.com/es/series/leptokurtic/twenty-centuries-of-financial-data/">Veinte siglos de datos financieros: lo que revelan 240 países y 2.000 años</a></li>
+            <li><span class="title-index-year"></span><a href="https://federicocarrone.com/es/series/leptokurtic/detecting-crashes-with-fat-tail-statistics/">Detectar crashes con estadística de colas pesadas</a></li>
+            <li><span class="title-index-year"></span><a href="https://federicocarrone.com/es/series/leptokurtic/the-tail-hedge-debate-spitznagel-is-right/">El debate sobre la cobertura de colas: Spitznagel tiene razón, AQR responde la pregunta equivocada</a></li>
+            <li><span class="title-index-year"></span><a href="https://federicocarrone.com/es/series/leptokurtic/at-the-core-of-finance-lies-geometry-in-the-end-its-all-jensens-inequality/">Las finanzas son geometría, y todo vuelve a la desigualdad de Jensen</a></li>
+          </ul>
+        </section>
+        <section class="title-index-group">
+          <h3 class="eyebrow"><a href="https://federicocarrone.com/es/series/ethereum/">Ethereum</a></h3>
+          <ul>
+            <li><span class="title-index-year">2025</span><a href="https://federicocarrone.com/es/series/ethereum/the-missing-institution-of-the-internet/">La institución que le falta a internet</a></li>
+            <li><span class="title-index-year"></span><a href="https://federicocarrone.com/es/series/ethereum/the-new-financial-backend-of-the-world/">El nuevo backend financiero del mundo</a></li>
+          </ul>
+        </section>
+        <section class="title-index-group">
+          <h3 class="eyebrow"><a href="https://federicocarrone.com/es/series/concrete/">Concrete</a></h3>
+          <ul>
+            <li><span class="title-index-year">2025</span><a href="https://federicocarrone.com/es/series/concrete/the-concrete-programming-language-systems-programming-for-formal-reasoning/">Por qué existe Concrete</a></li>
+            <li><span class="title-index-year">2026</span><a href="https://federicocarrone.com/es/series/concrete/rusts-grand-vision-and-concretes-answer/">El debate sobre efectos en Rust y el argumento de Concrete a favor de un lenguaje más chico</a></li>
+            <li><span class="title-index-year"></span><a href="https://federicocarrone.com/es/series/concrete/the-ai-training-data-trap-for-programming-languages-has-an-exit/">Diseñar un lenguaje de programación para la era de la IA</a></li>
+            <li><span class="title-index-year"></span><a href="https://federicocarrone.com/es/series/concrete/proving-systems-code-in-lean/">¿Puedo probar programas de Concrete en Lean?</a></li>
+            <li><span class="title-index-year"></span><a href="https://federicocarrone.com/es/series/concrete/when-the-compiler-is-the-oracle/">Cuando el compilador es el oráculo</a></li>
+            <li><span class="title-index-year"></span><a href="https://federicocarrone.com/es/series/concrete/what-concrete-makes-worse/">Lo que Concrete empeora</a></li>
+            <li><span class="title-index-year"></span><a href="https://federicocarrone.com/es/series/concrete/a-fact-producing-compiler/">Un compilador que produce hechos</a></li>
+            <li><span class="title-index-year"></span><a href="https://federicocarrone.com/es/series/concrete/nutrition-labels-for-trust/">Etiquetas nutricionales para la confianza</a></li>
+          </ul>
+        </section>
+        <section class="title-index-group">
+          <h3 class="eyebrow"><a href="https://federicocarrone.com/es/series/one-path/">Una sola trayectoria</a></h3>
+          <ul>
+            <li><span class="title-index-year">2026</span><a href="https://federicocarrone.com/es/series/one-path/insurance/">Por qué el seguro hace más ricas a las dos partes</a></li>
+            <li><span class="title-index-year"></span><a href="https://federicocarrone.com/es/series/one-path/kelly-criterion/">El criterio de Kelly: cuánto apostar cuando tenés ventaja</a></li>
+            <li><span class="title-index-year"></span><a href="https://federicocarrone.com/es/series/one-path/volatility-drag/">El arrastre de la volatilidad: por qué tu retorno promedio exagera tu riqueza</a></li>
+            <li><span class="title-index-year"></span><a href="https://federicocarrone.com/es/series/one-path/ergodicity-explained/">La ergodicidad, explicada: por qué el resultado promedio no es tu resultado</a></li>
+          </ul>
+        </section>
+        <section class="title-index-group">
+          <h3 class="eyebrow"><a href="https://federicocarrone.com/es/series/theorem-proving/">Demostración de teoremas</a></h3>
+          <ul>
+            <li><span class="title-index-year">2026</span><a href="https://federicocarrone.com/es/series/theorem-proving/propositions-are-types-proofs-are-programs/">Las proposiciones son tipos, las demostraciones son programas</a></li>
+            <li><span class="title-index-year"></span><a href="https://federicocarrone.com/es/series/theorem-proving/building-a-tiny-theorem-prover-in-python/">Construyendo un pequeño demostrador de teoremas en Python</a></li>
+            <li><span class="title-index-year"></span><a href="https://federicocarrone.com/es/series/theorem-proving/programming-a-mini-lean-in-julias-type-system/">Programar un mini-Lean en el sistema de tipos de Julia</a></li>
+            <li><span class="title-index-year"></span><a href="https://federicocarrone.com/es/series/theorem-proving/writing-your-first-proofs-in-lean/">Tus primeras demostraciones en Lean</a></li>
+          </ul>
+        </section>
+      </div>
+    </section>
+  </section>
+
+</main>
+
+<footer class="full-width content-grid">
+  <div class="footer">
+    <div class="footer-brand">
+      <a class="site-brand" href="&#x2F;es/">Federico Carrone</a>
+      <p>Buenos Aires. Escribo sobre lo que se compone con el tiempo.</p>
+      <p class="footer-llm">Escrito con un LLM, sobre todo Claude. Las ideas y los errores son míos. <a href="/es/about/#how-i-write">Cómo funciona</a>.</p>
+    </div>
+    <div>
+      <h2>Contacto</h2>
+
+      <ul>
+        <li><a href="mailto:mail@fcarrone.com" title="Email">mail@fcarrone.com</a></li>
+        <li><a href="https://x.com/federicocarrone" title="Saludame en X" rel="me">X</a></li>
+        <li><a href="https://github.com/unbalancedparentheses" title="Saludame en GitHub">GitHub</a></li>
+        <li><a href="https://www.linkedin.com/in/federicocarrone/" title="Conectemos en LinkedIn" rel="me">LinkedIn</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>Empresas</h2>
+
+      <ul>
+        <li><a href="https://ergodicgroup.com">ergodicgroup.com</a></li>
+        <li><a href="https://lambdaclass.com/">lambdaclass.com</a></li>
+      </ul>
+    </div>
+
+    <div>
+      <h2>Explorar</h2>
+
+      <ul>
+        <li><a href="&#x2F;es/keywords/">Temas</a></li>
+        <li><a href="https://federicocarrone.com/es/rss.xml">RSS</a></li>
+        <li><a href="https://federicocarrone.com/es/atom.xml">Atom</a></li>
+      </ul>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

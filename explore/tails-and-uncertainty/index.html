@@ -1,0 +1,417 @@
+<!doctype html>
+<html lang="en">
+<head><meta http-equiv="content-type" content="text/html; charset=utf-8" />
+
+  <meta
+  http-equiv="content-security-policy"
+  content="default-src 'self'; img-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self' https://cloud.umami.is; child-src 'self' https://www.youtube-nocookie.com; connect-src 'self' https://api-gateway.umami.dev; form-action 'self' https://buttondown.com"
+  >
+
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="color-scheme" content="dark light" />
+  <meta name="theme-color" content="#0a0a0b" />
+
+  <title>Tails and Uncertainty | Explore | Federico Carrone</title>
+
+  <link rel="preload" href="/fonts/gloock-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/fonts/pagella-regular-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="https://federicocarrone.com/style/min/main.css?h=001c20b5937f25491547" />
+  
+  <link rel="stylesheet" href="https://federicocarrone.com/giallo.css" />
+
+  <link rel="icon" type="image/svg+xml" href="https://federicocarrone.com/favicon.svg" />
+  <link rel="icon" type="image/png" sizes="48x48" href="https://federicocarrone.com/favicon-48.png" />
+  <link rel="icon" type="image/x-icon" href="https://federicocarrone.com/favicon.ico" />
+  <link rel="apple-touch-icon" sizes="180x180" href="https://federicocarrone.com/apple-touch-icon.png" />
+  <link rel="alternate" type="application/rss+xml" title="RSS Feed" href="https://federicocarrone.com/rss.xml" />
+  <link rel="alternate" type="application/atom+xml" title="Atom Feed" href="https://federicocarrone.com/atom.xml" />
+  <link rel="alternate" type="text/plain" title="LLM Context" href="https://federicocarrone.com/llms.txt" />
+  <link rel="alternate" type="text/plain" title="LLM Full Context" href="https://federicocarrone.com/llms-full.txt" />
+  <link rel="alternate" type="text/markdown" title="Markdown" href="https://federicocarrone.com/explore/tails-and-uncertainty/index.md" />
+
+  <link rel="preconnect" href="https://cloud.umami.is" crossorigin />
+  <link rel="dns-prefetch" href="https://cloud.umami.is" />
+  <link rel="preconnect" href="https://api-gateway.umami.dev" crossorigin />
+  <link rel="dns-prefetch" href="https://api-gateway.umami.dev" />
+
+  <meta name="author" content="Federico Carrone" />
+  <meta name="robots" content="index, follow" />
+  <meta name="description" content="Interactive simulations of fat tails and ergodicity: power laws, averages that never converge, time vs ensemble averages, the Hill estimator, LPPLS." />
+  <meta property="og:title" content="Tails and Uncertainty" />
+  <meta property="og:description" content="Interactive simulations of fat tails and ergodicity: power laws, averages that never converge, time vs ensemble averages, the Hill estimator, LPPLS." />
+  <meta property="og:site_name" content="Federico Carrone" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="article:author" content="https://federicocarrone.com/about/" /><meta property="og:type" content="website" />
+  <meta property="og:url" content="https://federicocarrone.com/explore/tails-and-uncertainty/" />
+  <meta property="og:image" content="https://federicocarrone.com/images/twitter-card.png" />
+  <meta property="og:image:alt" content="Federico Carrone" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Tails and Uncertainty" />
+  <meta name="twitter:description" content="Interactive simulations of fat tails and ergodicity: power laws, averages that never converge, time vs ensemble averages, the Hill estimator, LPPLS." />
+  <meta name="twitter:image" content="https://federicocarrone.com/images/twitter-card.png" />
+  <meta name="twitter:site" content="@federicocarrone" />
+  <meta name="twitter:creator" content="@federicocarrone" />
+  <link rel="alternate" hreflang="en" href="https://federicocarrone.com/explore/tails-and-uncertainty/" />
+  <link rel="alternate" hreflang="x-default" href="https://federicocarrone.com/explore/tails-and-uncertainty/" />
+  <link rel="alternate" hreflang="es" href="https://federicocarrone.com/es/explore/tails-and-uncertainty/" />
+  <link rel="canonical" href="https://federicocarrone.com/explore/tails-and-uncertainty/" />
+
+  <script defer src="https://cloud.umami.is/script.js" data-website-id="062ee306-b2e8-479b-80fd-1afeefa0bb29"></script>
+  <script defer src="https://federicocarrone.com/js/code-copy.js?h=92f422011ed543a4a331"></script>
+  <script defer src="https://federicocarrone.com/js/reading-progress.js?h=8ec4e2a70c0de7366ab0"></script>
+  <script defer src="https://federicocarrone.com/js/ui.js?h=b32485c832f619c91c18"></script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "@id": "https://federicocarrone.com/#website",
+    "url": "https://federicocarrone.com/",
+    "name": "Federico Carrone",
+    "alternateName": "federicocarrone.com",
+    "publisher": {
+      "@type": "Person",
+      "@id": "https://federicocarrone.com/about/#person",
+      "name": "Federico Carrone",
+      "url": "https://federicocarrone.com/about/"
+    },
+    "inLanguage": "en",
+    "potentialAction": {
+      "@type": "SearchAction",
+      "target": {
+        "@type": "EntryPoint",
+        "urlTemplate": "https://federicocarrone.com/search/?q={search_term_string}"
+      },
+      "query-input": "required name=search_term_string"
+    }
+  }
+  </script>
+
+  
+  
+</head>
+<body class="content-grid has-hero">
+
+<a class="skip-link" href="#main">Skip to content</a>
+<div id="reading-progress" class="full-width" aria-hidden="true"></div><header class="site-header full-width">
+  <a class="site-brand" href="/">Federico Carrone</a>
+  <nav id="menu" aria-label="Main navigation">
+    <button id="menu-toggle" class="menu-toggle" aria-label="Toggle menu" aria-expanded="false">&#9776;</button>
+    <ul>
+      <li><a href="/about/">About</a></li>
+      <li><a href="/work/">Work</a></li>
+      <li><a href="/articles/">Articles</a></li>
+      <li><a href="/series/">Series</a></li>
+      <li><a href="/talks/">Talks</a></li>
+      <li><a href="/press/">Press</a></li>
+      <li><a href="/library/">Library</a></li>
+      <li><a href="/explore/" aria-current="page">Explore</a></li>
+      <li><a href="/licenciatura-sistemas-complejos/">Complex Systems</a></li>
+      <li><a href="/search/">Search</a></li>
+      <li class="lang-switch" aria-label="Language">
+        <span class="lang-current" aria-current="true" title="English">EN</span><a href="https://federicocarrone.com/es/explore/tails-and-uncertainty/" hreflang="es" lang="es" title="Leer en español">ES</a>
+      </li>
+    </ul>
+  </nav>
+</header>
+
+<main id="main" class="full-width content-grid" vocab="https://schema.org">
+
+<article class="article explore-article">
+  <header class="page-hero full-width no-image">
+    <div class="page-hero-body">
+      <a class="eyebrow" href="/explore/">Explore</a>
+      <h1>Tails and Uncertainty</h1>
+      <p class="page-hero-dek">What you can and cannot know from data: recognizing power-law tails, when sample averaging stops converging, time versus ensemble averages and ergodicity, the Hill tail-index estimator, critical slowing down, and faster-than-exponential LPPLS bubble shape.</p>
+    </div>
+  </header>
+
+  <div class="reading paper">
+    
+    
+    <aside class="reading-rail">
+      <nav class="toc" aria-label="Simulations on this page">
+        <h2>On this page</h2>
+        <ul>
+          
+          
+          <li><a href="#power-law">Recognizing a fat tail</a></li>
+          
+          
+          <li><a href="#sampling">When averaging stops working</a></li>
+          
+          
+          <li><a href="#ergodicity">Time versus ensemble averages</a></li>
+          
+          
+          <li><a href="#volatility-drag">Volatility drag</a></li>
+          
+          
+          <li><a href="#kelly-growth">The Kelly criterion</a></li>
+          
+          
+          <li><a href="#insurance">Insurance as a win-win</a></li>
+          
+          
+          <li><a href="#tail-estimator">Estimating the tail index</a></li>
+          
+          
+          <li><a href="#slowing">Critical slowing down</a></li>
+          
+          
+          <li><a href="#lppls">Faster-than-exponential shape</a></li>
+          
+        </ul>
+      </nav>
+    </aside>
+    
+
+    <div class="prose">
+      <p>Nine simulations about the limits of inference. The first six show what fat
+tails and compounding do to the ordinary tools: the average, the sample, the
+expectation, the growth rate, the size of a bet and the price of insurance. The last three are attempts to detect something before it happens, and each comes
+with a specific reason the detection is harder than it looks.</p>
+<p>Two warnings that apply to this page in particular. The tail estimator generates
+its own synthetic samples and does not accept your data. The last demo draws a
+faster-than-exponential curve from parameters you set and does not fit market
+prices. Neither is a detector, and the second is easy to mistake for one.</p>
+<h2 id="power-law">Recognizing a fat tail</h2>
+<p><strong>How would you know a distribution is fat-tailed by looking at it?</strong></p>
+<figure class="fixed-point-sim-fig">
+  <div class="fixed-point-sim" data-sim="power-law">
+    <noscript>This interactive simulation needs JavaScript enabled.</noscript>
+  </div>
+  
+  <figcaption>On log-log axes, a power law is a straight line. Thin-tailed distributions bend downward because their large events vanish much faster.</figcaption>
+  
+</figure>
+<script defer src="https://federicocarrone.com/js/fixed-point-sims.js?h=1f2b59e5e6552282dc04"></script>
+<p><em>Try this.</em> Switch between the two and watch the right-hand end. Straightness on
+log-log axes is the signature; the downward bend is a thin tail running out of
+large events.</p>
+<p><em>Assumptions and limits.</em> Straight on log-log is suggestive, not conclusive.
+Lognormals look straight over a range, and the tail is exactly where you have
+fewest observations, so the eye is being asked to judge the noisiest part.</p>
+<p><a href="/series/fixed-point-ladder/power-laws-extremistan-and-non-ergodicity/">Essay: Power Laws, Extremistan, and Non-Ergodicity</a> · <a rel="noopener external" target="_blank" href="https://federicocarrone.com/js/fixed-point-sims.js">Source</a></p>
+<h2 id="sampling">When averaging stops working</h2>
+<p><strong>How many observations does it take before the mean means something?</strong></p>
+<figure class="fixed-point-sim-fig">
+  <div class="fixed-point-sim" data-sim="sampling">
+    <noscript>This interactive simulation needs JavaScript enabled.</noscript>
+  </div>
+  
+  <figcaption>The Gaussian running mean settles. The Pareto running mean keeps being rewritten by new extremes.</figcaption>
+  
+</figure>
+<script defer src="https://federicocarrone.com/js/fixed-point-sims.js?h=1f2b59e5e6552282dc04"></script>
+<p><em>Try this.</em> Run both far enough that the Gaussian mean is visibly flat. The
+Pareto mean will still be jumping — and each jump is a single new observation
+rewriting the entire history.</p>
+<p><em>Assumptions and limits.</em> With a tail index below two the variance is infinite
+and the sample mean has no fixed target to converge to. That is a property of
+the generator here; establishing it for real data is the hard problem the next
+demo is about.</p>
+<p><a href="/series/fixed-point-ladder/power-laws-extremistan-and-non-ergodicity/">Essay: Power Laws, Extremistan, and Non-Ergodicity</a> · <a rel="noopener external" target="_blank" href="https://federicocarrone.com/js/fixed-point-sims.js">Source</a></p>
+<h2 id="ergodicity">Time versus ensemble averages</h2>
+<p><strong>Is the average outcome the outcome you should expect?</strong></p>
+<figure class="fixed-point-sim-fig">
+  <div class="fixed-point-sim" data-sim="ergodicity">
+    <noscript>This interactive simulation needs JavaScript enabled.</noscript>
+  </div>
+  
+  <figcaption>The ensemble mean can rise while the median lived path stagnates. Time averages and ensemble averages are different objects.</figcaption>
+  
+</figure>
+<script defer src="https://federicocarrone.com/js/fixed-point-sims.js?h=1f2b59e5e6552282dc04"></script>
+<p><em>Try this.</em> Watch the two lines separate. The ensemble mean climbs on the
+strength of a few paths, while the path a typical participant actually lives
+goes nowhere. Both numbers are correct; they answer different questions.</p>
+<p><em>Assumptions and limits.</em> A specific multiplicative process with no ruin
+barrier. The gap between time and ensemble averages is a property of
+multiplicative dynamics, not a universal fact about averages.</p>
+<p><a href="/series/fixed-point-ladder/power-laws-extremistan-and-non-ergodicity/">Essay: Power Laws, Extremistan, and Non-Ergodicity</a> · <a rel="noopener external" target="_blank" href="https://federicocarrone.com/js/fixed-point-sims.js">Source</a></p>
+<h2 id="volatility-drag">Volatility drag</h2>
+<p><strong>Why does an investment that averages 10% a year compound at less?</strong></p>
+<figure class="fixed-point-sim-fig">
+  <div class="fixed-point-sim" data-sim="volatility-drag">
+    <noscript>This interactive simulation needs JavaScript enabled.</noscript>
+  </div>
+  
+  <figcaption>Four hundred investors with the same average return. Raise the volatility and watch the median investor fall below the average compounded, close to what μ − σ²&#x2F;2 predicts.</figcaption>
+  
+</figure>
+<script defer src="https://federicocarrone.com/js/fixed-point-sims.js?h=1f2b59e5e6552282dc04"></script>
+<p><em>Try this.</em> Leave the average return at 10% and move the volatility from 0% to 40%. At 0% every path is the red line. At 20% the median investor compounds near 8%, at 40% near 2%. The average return never changed.</p>
+<p><em>Assumptions and limits.</em> Yearly returns are drawn from a normal distribution and floored at −95%, independently each year. Real returns have fat tails and skew, which move the drag away from σ²/2 in both directions; the essay checks the formula against forty real currencies.</p>
+<p><a href="/series/one-path/volatility-drag/">Essay: Volatility Drag</a> · <a rel="noopener external" target="_blank" href="https://federicocarrone.com/js/fixed-point-sims.js">Source</a></p>
+<h2 id="kelly-growth">The Kelly criterion</h2>
+<p><strong>How much of your wealth should you bet when the odds are in your favour?</strong></p>
+<figure class="fixed-point-sim-fig">
+  <div class="fixed-point-sim" data-sim="kelly-growth">
+    <noscript>This interactive simulation needs JavaScript enabled.</noscript>
+  </div>
+  
+  <figcaption>Growth per round against the fraction bet on the 1.5 &#x2F; 0.6 coin. The curve peaks at 25%, crosses zero at exactly 50%, and is deeply negative at 100%.</figcaption>
+  
+</figure>
+<script defer src="https://federicocarrone.com/js/fixed-point-sims.js?h=1f2b59e5e6552282dc04"></script>
+<p><em>Try this.</em> Start at 25% and count the players ahead after a hundred rounds. Move to 50%: the growth rate is exactly zero, and the paths spread wide with nothing to show for it. At 100%, almost every player ends far below where they started, on a bet with positive expected value.</p>
+<p><em>Assumptions and limits.</em> One known coin, fair tosses, independent rounds, and no other income. Kelly is optimal only when you know the odds; with an estimated edge, betting a fraction of Kelly is safer than betting more.</p>
+<p><a href="/series/one-path/kelly-criterion/">Essay: The Kelly Criterion</a> · <a rel="noopener external" target="_blank" href="https://federicocarrone.com/js/fixed-point-sims.js">Source</a></p>
+<h2 id="insurance">Insurance as a win-win</h2>
+<p><strong>Can a contract that one side loses on average make both sides richer?</strong></p>
+<figure class="fixed-point-sim-fig">
+  <div class="fixed-point-sim" data-sim="insurance">
+    <noscript>This interactive simulation needs JavaScript enabled.</noscript>
+  </div>
+  
+  <figcaption>Change in growth rate for the owner and the insurer as the fee varies. The green band is the set of fees that make both grow faster. It widens as the insurer gets richer and closes when the insurer is poorer than about three quarters of the owner.</figcaption>
+  
+</figure>
+<script defer src="https://federicocarrone.com/js/fixed-point-sims.js?h=1f2b59e5e6552282dc04"></script>
+<p><em>Try this.</em> Start with the insurer at 10. Every fee in the green band is above the expected loss of 0.5, so the insurer profits on average, and the owner still grows faster. Raise the insurer’s wealth and the band slides toward 0.5. Lower it below about 1.5 and the band disappears.</p>
+<p><em>Assumptions and limits.</em> One owner with wealth 2 facing a loss of 1 with probability one half, one insurer, one policy, one period. Real insurers pool many independent policies, which only widens the band.</p>
+<p><a href="/series/one-path/insurance/">Essay: Why Insurance Makes Both Sides Richer</a> · <a rel="noopener external" target="_blank" href="https://federicocarrone.com/js/fixed-point-sims.js">Source</a></p>
+<h2 id="tail-estimator">Estimating the tail index</h2>
+<p><strong>How precisely can you pin down how fat a tail is?</strong></p>
+<figure class="tail-estimator-fig">
+  <div class="tail-estimator-sim">
+    <noscript>This interactive simulation needs JavaScript enabled.</noscript>
+  </div>
+  <figcaption>Move the threshold and watch the Hill tail-index estimate jump. The farther into the tail you go, the fewer observations remain; the estimate gets more relevant and less stable at the same time.</figcaption>
+</figure>
+<script defer src="https://federicocarrone.com/js/tail-estimator.js?h=a258f19ff1d054bf1046"></script>
+<style>
+.tail-estimator-fig { margin: 2rem 0 3rem; text-align: center; }
+.tail-estimator-fig :not(figcaption) { max-height: none; }
+.tail-estimator-sim { display: flex; flex-direction: column; gap: .75rem; max-width: 560px; width: 100%; margin: 0 auto; }
+.tail-estimator-canvas { width: 100%; height: auto; border-radius: 6px; border: 1px solid rgba(128,128,128,.35); background: #fff; }
+.tail-estimator-readout { font-size: .85rem; line-height: 1.35; opacity: .86; font-variant-numeric: tabular-nums; }
+.tail-estimator-controls { display: flex; flex-direction: column; gap: .65rem; font-size: .85rem; }
+.tail-estimator-row { display: flex; flex-direction: column; gap: .15rem; text-align: left; }
+.tail-estimator-row input[type=range] { width: 100%; }
+.tail-estimator-label { opacity: .85; font-variant-numeric: tabular-nums; }
+.tail-estimator-bar { display: flex; justify-content: center; }
+.tail-estimator-bar button { font: inherit; padding: .25rem .75rem; border: 1px solid rgba(112,101,89,.45); border-radius: 5px; background: rgba(247,243,236,.9); color: inherit; cursor: pointer; }
+.tail-estimator-fig figcaption { font-size: .85rem; opacity: .8; margin-top: 1rem; max-width: 620px; margin-left: auto; margin-right: auto; }
+</style>
+
+<p><em>Try this.</em> Move the threshold across its whole range and watch the estimate
+move with it. There is no threshold at which the answer stops depending on the
+threshold — that is the finding, not a flaw in the demo.</p>
+<p><em>Assumptions and limits.</em> <strong>This generates 500 synthetic Pareto draws with a
+known tail index; it does not read data you supply.</strong> The Hill estimator assumes
+the tail is exactly Pareto above the cutoff, and trades bias against variance:
+a low threshold contaminates the estimate with the body, a high one leaves too
+few points. Here the true answer is known, which is the one luxury real data
+never gives you.</p>
+<p><a href="/series/edge-of-chaos/the-limits-of-knowing/">Essay: The Limits of Knowing</a> · <a rel="noopener external" target="_blank" href="https://federicocarrone.com/js/tail-estimator.js">Source</a></p>
+<h2 id="slowing">Critical slowing down</h2>
+<p><strong>Does a system warn you before it tips?</strong></p>
+<figure class="slowing-fig">
+  <div class="slowing-sim">
+    <noscript>This interactive simulation needs JavaScript enabled.</noscript>
+  </div>
+  <figcaption>Flatten the valley and the same random knocks produce slower recovery, wider wandering, and higher autocorrelation. That is critical slowing down.</figcaption>
+</figure>
+<script defer src="https://federicocarrone.com/js/slowing.js?h=e6627aa994b7cef41879"></script>
+<style>
+.slowing-fig { margin: 2rem 0 3rem; text-align: center; }
+.slowing-fig :not(figcaption) { max-height: none; }
+.slowing-sim { display: flex; flex-direction: column; gap: .75rem; max-width: 560px; width: 100%; margin: 0 auto; }
+.slowing-canvas { width: 100%; height: auto; border-radius: 6px; border: 1px solid rgba(128,128,128,.35); background: #fff; }
+.slowing-controls { display: flex; flex-direction: column; gap: .65rem; font-size: .85rem; width: 100%; }
+.slowing-row { display: flex; flex-direction: column; gap: .15rem; text-align: left; }
+.slowing-row input[type=range] { width: 100%; }
+.slowing-label, .slowing-readout { opacity: .85; font-variant-numeric: tabular-nums; }
+.slowing-fig figcaption { font-size: .85rem; opacity: .8; margin-top: 1rem; max-width: 620px; margin-left: auto; margin-right: auto; }
+</style>
+
+<p><em>Try this.</em> Flatten the valley in stages. The disturbances are unchanged
+throughout; what changes is how long recovery takes, how far the state wanders,
+and how strongly each moment resembles the last.</p>
+<p><em>Assumptions and limits.</em> Critical slowing down is a real signature of
+approaching a bifurcation, and a weak detector in practice. It also appears
+without any transition following, it needs long clean records to measure, and a
+system can tip from a shock large enough not to care how stable the valley was.</p>
+<p><a href="/series/edge-of-chaos/why-the-calm-is-dangerous/">Essay: Why the Calm Is Dangerous</a> · <a rel="noopener external" target="_blank" href="https://federicocarrone.com/js/slowing.js">Source</a></p>
+<h2 id="lppls">Faster-than-exponential shape</h2>
+<p><strong>What does a bubble look like, and is the shape enough to act on?</strong></p>
+<figure class="lppls-fig">
+  <div class="lppls-sim">
+    <noscript>This interactive simulation needs JavaScript enabled.</noscript>
+  </div>
+  <figcaption>Move the growth, feedback, wobble, and critical-time controls. The path bends upward faster than exponential growth, while the oscillations compress as the critical time approaches.</figcaption>
+</figure>
+<script defer src="https://federicocarrone.com/js/lppls.js?h=d1159fe691d17ac5484b"></script>
+<style>
+.lppls-fig { margin: 2rem 0 3rem; text-align: center; }
+.lppls-fig :not(figcaption) { max-height: none; }
+.lppls-sim { display: flex; flex-direction: column; gap: .75rem; max-width: 560px; width: 100%; margin: 0 auto; }
+.lppls-canvas { width: 100%; height: auto; border-radius: 6px; border: 1px solid rgba(128,128,128,.35); background: #fff; }
+.lppls-readout { font-size: .85rem; line-height: 1.35; opacity: .86; font-variant-numeric: tabular-nums; }
+.lppls-controls { display: flex; flex-direction: column; gap: .65rem; font-size: .85rem; }
+.lppls-row { display: flex; flex-direction: column; gap: .15rem; text-align: left; }
+.lppls-row input[type=range] { width: 100%; }
+.lppls-label { opacity: .85; font-variant-numeric: tabular-nums; }
+.lppls-fig figcaption { font-size: .85rem; opacity: .8; margin-top: 1rem; max-width: 620px; margin-left: auto; margin-right: auto; }
+</style>
+
+<p><em>Try this.</em> Raise the feedback exponent until growth outpaces exponential, then
+watch the oscillations compress toward the critical time. Now move the critical
+time itself: the curve accommodates almost any value you choose, which is the
+weakness of the whole approach.</p>
+<p><em>Assumptions and limits.</em> <strong>This draws a curve from parameters you set. It does
+not fit market data.</strong> In the words of the source file: the critical-time marker
+is a fragile model parameter, not a claim that real crashes can be timed from
+the curve. Fitted on real prices, LPPLS critical times are notoriously unstable
+across windows — refits move the predicted date, and a moving prediction is not
+a prediction.</p>
+<p><a href="/series/edge-of-chaos/faster-than-exponential-can-you-see-a-crash-coming/">Essay: Faster Than Exponential</a> · <a rel="noopener external" target="_blank" href="https://federicocarrone.com/js/lppls.js">Source</a></p>
+
+    </div>
+  </div>
+</article>
+
+</main>
+
+<footer class="full-width content-grid">
+  <div class="footer">
+    <div class="footer-brand">
+      <a class="site-brand" href="/">Federico Carrone</a>
+      <p>Buenos Aires. Writing on what compounds over time.</p>
+      <p class="footer-llm">Written with an LLM, mostly Claude. The ideas and the mistakes are mine. <a href="/about/#how-i-write">How that works</a>.</p>
+    </div>
+    <div>
+      <h2>Contact me</h2>
+
+      <ul>
+        <li><a href="mailto:mail@fcarrone.com" title="Email">mail@fcarrone.com</a></li>
+        <li><a href="https://x.com/federicocarrone" title="Say hi on X" rel="me">X</a></li>
+        <li><a href="https://github.com/unbalancedparentheses" title="Say hi on GitHub">GitHub</a></li>
+        <li><a href="https://www.linkedin.com/in/federicocarrone/" title="Connect on LinkedIn" rel="me">LinkedIn</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>Companies</h2>
+
+      <ul>
+        <li><a href="https://ergodicgroup.com">ergodicgroup.com</a></li>
+        <li><a href="https://lambdaclass.com/">lambdaclass.com</a></li>
+      </ul>
+    </div>
+
+    <div>
+      <h2>Browse</h2>
+
+      <ul>
+        <li><a href="/keywords/">Topics</a></li>
+        <li><a href="https://federicocarrone.com/rss.xml">RSS</a></li>
+        <li><a href="https://federicocarrone.com/atom.xml">Atom</a></li>
+      </ul>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

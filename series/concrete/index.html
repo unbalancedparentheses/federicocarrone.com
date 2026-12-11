@@ -1,0 +1,659 @@
+<!doctype html>
+<html lang="en">
+<head><meta http-equiv="content-type" content="text/html; charset=utf-8" />
+
+  <meta
+  http-equiv="content-security-policy"
+  content="default-src 'self'; img-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self' https://cloud.umami.is; child-src 'self' https://www.youtube-nocookie.com; connect-src 'self' https://api-gateway.umami.dev; form-action 'self' https://buttondown.com"
+  >
+
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="color-scheme" content="dark light" />
+  <meta name="theme-color" content="#0a0a0b" />
+
+  <title>Concrete: Systems programming with explicit guarantees</title>
+
+  <link rel="preload" href="/fonts/gloock-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/fonts/pagella-regular-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="https://federicocarrone.com/style/min/main.css?h=001c20b5937f25491547" />
+  
+  <link rel="stylesheet" href="https://federicocarrone.com/giallo.css" />
+
+  <link rel="icon" type="image/svg+xml" href="https://federicocarrone.com/favicon.svg" />
+  <link rel="icon" type="image/png" sizes="48x48" href="https://federicocarrone.com/favicon-48.png" />
+  <link rel="icon" type="image/x-icon" href="https://federicocarrone.com/favicon.ico" />
+  <link rel="apple-touch-icon" sizes="180x180" href="https://federicocarrone.com/apple-touch-icon.png" />
+  <link rel="alternate" type="application/rss+xml" title="RSS Feed" href="https://federicocarrone.com/rss.xml" />
+  <link rel="alternate" type="application/atom+xml" title="Atom Feed" href="https://federicocarrone.com/atom.xml" />
+  <link rel="alternate" type="text/plain" title="LLM Context" href="https://federicocarrone.com/llms.txt" />
+  <link rel="alternate" type="text/plain" title="LLM Full Context" href="https://federicocarrone.com/llms-full.txt" />
+
+  <link rel="preconnect" href="https://cloud.umami.is" crossorigin />
+  <link rel="dns-prefetch" href="https://cloud.umami.is" />
+  <link rel="preconnect" href="https://api-gateway.umami.dev" crossorigin />
+  <link rel="dns-prefetch" href="https://api-gateway.umami.dev" />
+
+  <meta name="author" content="Federico Carrone" />
+  <meta name="robots" content="index, follow" />
+  <meta name="description" content="Concrete is a systems programming language whose compiler reports facts, not just pass or fail: linear types, capabilities, contracts, Lean proofs." />
+  <meta property="og:title" content="Concrete" />
+  <meta property="og:description" content="Concrete is a systems programming language whose compiler reports facts, not just pass or fail: linear types, capabilities, contracts, Lean proofs." />
+  <meta property="og:site_name" content="Federico Carrone" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="article:author" content="https://federicocarrone.com/about/" /><meta property="og:type" content="website" />
+  <meta property="og:url" content="https://federicocarrone.com/series/concrete/" />
+  <meta property="og:image" content="https://federicocarrone.com/processed_images/pantheon-oculus.7c606cb98ba65abb.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Looking straight up into a grey coffered concrete dome with a bright circular opening of sky at its centre" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Concrete" />
+  <meta name="twitter:description" content="Concrete is a systems programming language whose compiler reports facts, not just pass or fail: linear types, capabilities, contracts, Lean proofs." />
+  <meta name="twitter:image" content="https://federicocarrone.com/processed_images/pantheon-oculus.7c606cb98ba65abb.jpg" />
+  <meta name="twitter:site" content="@federicocarrone" />
+  <meta name="twitter:creator" content="@federicocarrone" />
+  <link rel="alternate" hreflang="en" href="https://federicocarrone.com/series/concrete/" />
+  <link rel="alternate" hreflang="x-default" href="https://federicocarrone.com/series/concrete/" />
+  <link rel="alternate" hreflang="es" href="https://federicocarrone.com/es/series/concrete/" />
+  <link rel="canonical" href="https://federicocarrone.com/series/concrete/" />
+
+  <script defer src="https://cloud.umami.is/script.js" data-website-id="062ee306-b2e8-479b-80fd-1afeefa0bb29"></script>
+  <script defer src="https://federicocarrone.com/js/code-copy.js?h=92f422011ed543a4a331"></script>
+  <script defer src="https://federicocarrone.com/js/reading-progress.js?h=8ec4e2a70c0de7366ab0"></script>
+  <script defer src="https://federicocarrone.com/js/ui.js?h=b32485c832f619c91c18"></script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "@id": "https://federicocarrone.com/#website",
+    "url": "https://federicocarrone.com/",
+    "name": "Federico Carrone",
+    "alternateName": "federicocarrone.com",
+    "publisher": {
+      "@type": "Person",
+      "@id": "https://federicocarrone.com/about/#person",
+      "name": "Federico Carrone",
+      "url": "https://federicocarrone.com/about/"
+    },
+    "inLanguage": "en",
+    "potentialAction": {
+      "@type": "SearchAction",
+      "target": {
+        "@type": "EntryPoint",
+        "urlTemplate": "https://federicocarrone.com/search/?q={search_term_string}"
+      },
+      "query-input": "required name=search_term_string"
+    }
+  }
+  </script>
+
+  
+  
+</head>
+<body class="content-grid has-hero">
+
+<a class="skip-link" href="#main">Skip to content</a>
+<div id="reading-progress" class="full-width" aria-hidden="true"></div><header class="site-header full-width">
+  <a class="site-brand" href="/">Federico Carrone</a>
+  <nav id="menu" aria-label="Main navigation">
+    <button id="menu-toggle" class="menu-toggle" aria-label="Toggle menu" aria-expanded="false">&#9776;</button>
+    <ul>
+      <li><a href="/about/">About</a></li>
+      <li><a href="/work/">Work</a></li>
+      <li><a href="/articles/">Articles</a></li>
+      <li><a href="/series/" aria-current="page">Series</a></li>
+      <li><a href="/talks/">Talks</a></li>
+      <li><a href="/press/">Press</a></li>
+      <li><a href="/library/">Library</a></li>
+      <li><a href="/explore/">Explore</a></li>
+      <li><a href="/licenciatura-sistemas-complejos/">Complex Systems</a></li>
+      <li><a href="/search/">Search</a></li>
+      <li class="lang-switch" aria-label="Language">
+        <span class="lang-current" aria-current="true" title="English">EN</span><a href="https://federicocarrone.com/es/series/concrete/" hreflang="es" lang="es" title="Leer en español">ES</a>
+      </li>
+    </ul>
+  </nav>
+</header>
+
+<main id="main" class="full-width content-grid" vocab="https://schema.org">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "CreativeWorkSeries",
+    "@id": "https://federicocarrone.com/series/concrete/#series",
+    "url": "https://federicocarrone.com/series/concrete/",
+    "name": "Concrete",
+    "description": "Concrete is a systems language built so the compiler can say more than pass or fail. Linear types, explicit capabilities, visible cleanup, source contracts, and Lean-checked proof evidence turn hidden program behavior into facts the compiler can expose.",
+    "inLanguage": "en",
+    "isPartOf": {
+      "@id": "https://federicocarrone.com/#website"
+    },
+    "author": {
+      "@id": "https://federicocarrone.com/about/#person"
+    },
+    "creator": {
+      "@id": "https://federicocarrone.com/about/#person"
+    },
+    "publisher": {
+      "@id": "https://federicocarrone.com/about/#person"
+    },
+    "hasPart": [
+      {
+        "@type": "BlogPosting",
+        "url": "https://federicocarrone.com/series/concrete/nutrition-labels-for-trust/",
+        "headline": "Nutrition Labels for Trust",
+        "datePublished": "2026-06-13",
+        "description": "Vitalik Buterin wants trust nutrition labels for software. Concrete shows what the machine-and-math half looks like when the compiler produces it instead of a vendor writing prose."
+      },
+      {
+        "@type": "BlogPosting",
+        "url": "https://federicocarrone.com/series/concrete/a-fact-producing-compiler/",
+        "headline": "A Fact-Producing Compiler",
+        "datePublished": "2026-04-09",
+        "description": "Concrete already knows a lot about what a program relies on: authority, allocation, recursion, trust, safety obligations, and proof evidence. The next step is making those facts easy for agents, CI, and reviewers to use."
+      },
+      {
+        "@type": "BlogPosting",
+        "url": "https://federicocarrone.com/series/concrete/what-concrete-makes-worse/",
+        "headline": "What Concrete Makes Worse",
+        "datePublished": "2026-03-24",
+        "description": "Concrete's constraints have real costs. Linear cleanup is verbose, hidden-capture closures are gone, and the ecosystem is still early. Here is what the language actually makes harder."
+      },
+      {
+        "@type": "BlogPosting",
+        "url": "https://federicocarrone.com/series/concrete/when-the-compiler-is-the-oracle/",
+        "headline": "When the Compiler Is the Oracle",
+        "datePublished": "2026-03-20",
+        "description": "I ran an autoresearch-style loop on a Concrete program. The compiler told an agent where authority, allocation, and proof surface could improve and confirmed when those properties changed. No profiler, no benchmark noise. Your compiler can answer questions instead of saying pass/fail."
+      },
+      {
+        "@type": "BlogPosting",
+        "url": "https://federicocarrone.com/series/concrete/proving-systems-code-in-lean/",
+        "headline": "Can I prove Concrete programs in Lean?",
+        "datePublished": "2026-03-12",
+        "description": "The original roadmap for proving Concrete programs in Lean, updated now that part of that bridge exists: source contracts, proof obligations, Lean-checked evidence, stale detection, and an explicit trusted base."
+      },
+      {
+        "@type": "BlogPosting",
+        "url": "https://federicocarrone.com/series/concrete/the-ai-training-data-trap-for-programming-languages-has-an-exit/",
+        "headline": "Designing a Programming Language for the AI Era",
+        "datePublished": "2026-03-11",
+        "description": "Edgar Luque is right that AI creates a new barrier for programming languages. He is wrong that the barrier is universal. Languages designed for machine generation and machine verification invert the problem entirely."
+      },
+      {
+        "@type": "BlogPosting",
+        "url": "https://federicocarrone.com/series/concrete/rusts-grand-vision-and-concretes-answer/",
+        "headline": "The Rust Effects Debate and Concrete's Case for a Smaller Language",
+        "datePublished": "2026-03-09",
+        "description": "Wuyts is right about effects and ownership. The Hacker News skeptics are right about complexity. Concrete accepts both and says no to refinement types."
+      },
+      {
+        "@type": "BlogPosting",
+        "url": "https://federicocarrone.com/series/concrete/the-concrete-programming-language-systems-programming-for-formal-reasoning/",
+        "headline": "Why Concrete Exists",
+        "datePublished": "2025-12-26",
+        "description": "Concrete is a systems language designed so the compiler can reason about what code does: authority, allocation, resource lifetimes, and proof surface."
+      }
+    ]
+  }
+  </script><section typeof="CreativeWorkSeries" class="full-width content-grid">
+    <header class="page-hero full-width" style="--header-image-position:center 40%;">
+    <img src="&#x2F;images&#x2F;photos&#x2F;pantheon-oculus.webp"
+  srcset="https://federicocarrone.com/processed_images/pantheon-oculus.c45321dd63757876.webp 640w, https://federicocarrone.com/processed_images/pantheon-oculus.be3af6b71f052a54.webp 1024w, https://federicocarrone.com/processed_images/pantheon-oculus.078b71936c9621a2.webp 1600w, https://federicocarrone.com/processed_images/pantheon-oculus.b44a444a6502a222.webp 2400w"
+  sizes="100vw"
+  width="2400" height="1351"
+  alt="Looking straight up into a grey coffered concrete dome with a bright circular opening of sky at its centre" fetchpriority="high" />
+    <div class="page-hero-body">
+      <a class="eyebrow" href="/series/">Series</a>
+      <h1 property="name">Concrete</h1><p class="series-subtitle">Systems programming with explicit guarantees</p>
+      <p class="page-hero-dek">Concrete is a systems language built so the compiler can say more than pass or fail. Linear types, explicit capabilities, visible cleanup, source contracts, and Lean-checked proof evidence turn hidden program behavior into facts the compiler can expose.</p>
+    </div>
+  </header>
+  <p class="hero-caption full-width">
+    <span class="eyebrow">On the image</span>
+    <span class="hero-caption-note">Roman builders worked within the limits of unreinforced concrete, thinning the dome as it rises and lightening it with coffers. Nineteen centuries later it is still the largest unreinforced concrete dome, because its constraints were designed in.</span>
+    <span>The coffered dome and oculus of the Pantheon, Rome, completed around 125 AD. Photo: T. Le Berre, CC BY-SA 4.0, via Wikimedia Commons.</span>
+  </p>
+
+
+    <div class="reading paper series-reading full-width">
+      <div class="prose">
+    <div class="series-summary series-shape">
+      <span class="series-dots" aria-hidden="true"><span class="series-dot"></span><span class="series-dot"></span><span class="series-dot"></span><span class="series-dot"></span><span class="series-dot"></span><span class="series-dot"></span><span class="series-dot"></span><span class="series-dot"></span><span class="series-dot series-dot--open"></span></span>
+      <span>8 episodes</span>
+      <span>·</span>
+      <span>87 min in total</span>
+      <span>·</span>
+      <span class="label">In progress</span>
+    </div>
+
+    <p>Mainstream systems languages have grown enormous, but the compiler still mostly says one of two things: it compiles, or it does not. Allocation paths, authority, cleanup, lifetimes, trust boundaries: most of what the program actually does sits just outside what the compiler is allowed to tell you.</p>
+<p>Concrete is built the other way around. A smaller surface language. Linear types. Region-scoped borrowing. Explicit capabilities. Visible cleanup. Source contracts and Lean-checked evidence. Each constraint is there to make something visible, so the compiler can answer questions other compilers usually leave to code review.</p>
+<p>The series is the case for that bet. Eight essays, each attacking it from a different angle:</p>
+<ol>
+<li><a href="https://federicocarrone.com/series/concrete/the-concrete-programming-language-systems-programming-for-formal-reasoning/"><strong>Why Concrete exists.</strong></a> What is missing from the languages we already have, and why making one smaller is the move.</li>
+<li><a href="https://federicocarrone.com/series/concrete/rusts-grand-vision-and-concretes-answer/"><strong>Rust’s grand vision, Concrete’s answer.</strong></a> What the Rust effects debate gets right, and where a smaller language ends up with cleaner answers.</li>
+<li><a href="https://federicocarrone.com/series/concrete/the-ai-training-data-trap-for-programming-languages-has-an-exit/"><strong>The AI training-data trap.</strong></a> Why language ecosystems are getting locked in by the data they leave behind, and how Concrete is designed to escape that.</li>
+<li><a href="https://federicocarrone.com/series/concrete/proving-systems-code-in-lean/"><strong>Proving Concrete programs in Lean.</strong></a> The original proof-roadmap entry, now updated with what landed: source contracts, proof status, stale detection, and Lean-checked examples.</li>
+<li><a href="https://federicocarrone.com/series/concrete/when-the-compiler-is-the-oracle/"><strong>When the compiler is the oracle.</strong></a> The most direct demonstration in the series: a compiler that answers semantic questions, not just syntactic ones.</li>
+<li><a href="https://federicocarrone.com/series/concrete/what-concrete-makes-worse/"><strong>What Concrete makes worse.</strong></a> The honest list of trade-offs. Smaller languages cost something.</li>
+<li><a href="https://federicocarrone.com/series/concrete/a-fact-producing-compiler/"><strong>A fact-producing compiler.</strong></a> Where this is going: compilers that emit machine-readable facts about authority, proof evidence, trust, and runtime risk, not just binaries.</li>
+<li><a href="https://federicocarrone.com/series/concrete/nutrition-labels-for-trust/"><strong>Nutrition labels for trust.</strong></a> Vitalik Buterin wants software to ship a list of its trust dependencies; this is how a fact-producing compiler already builds the machine-and-math half of that label.</li>
+</ol>
+<p>If you want the thesis, start with one. If you want the bet made concrete, jump to five and circle back: the compiler-as-oracle essay is where the whole thing becomes legible at once.</p>
+
+
+    
+    <div class="series-intro">
+      
+      <div class="series-intro-section">
+        <h3>The Problem</h3>
+        <p>Systems languages can enforce safety while still hiding too much of what code actually does. Allocation, authority, cleanup, and trust boundaries often remain scattered across implementation details, conventions, and tooling.</p>
+      </div>
+      
+      
+      <div class="series-intro-section">
+        <h3>Why Existing Approaches Fail</h3>
+        <p>Mainstream languages usually solve this by adding more machinery or by relying on ecosystem norms. That helps in some dimensions and hurts in others: more hidden behavior, more feature interaction, and less compiler-legible structure.</p>
+      </div>
+      
+      
+      <div class="series-intro-section">
+        <h3>Our Approach</h3>
+        <p>Concrete takes the opposite path: a smaller language with explicit capabilities, linear ownership, visible cleanup, and a compiler designed to expose semantic facts directly enough for auditing, proof, and automated improvement.</p>
+      </div>
+      
+    </div>
+    
+
+    
+    <h2>Reference</h2>
+
+    <div role="list">
+    
+      
+      <div role="listitem" class="article-poster">
+        <a href="https://federicocarrone.com/series/concrete/spec/" class="h3">Concrete Spec</a>
+        
+        <p>Living language overview and design reference for Concrete.</p>
+        
+      </div>
+    
+    </div>
+    
+
+    <h2>Episodes</h2>
+
+    <ol class="episode-list">
+    
+      <li class="episode-row" property="hasPart" typeof="Article">
+        <span class="episode-num" aria-hidden="true">1</span>
+        
+        <a href="https://federicocarrone.com/series/concrete/the-concrete-programming-language-systems-programming-for-formal-reasoning/">
+          <img src="&#x2F;images&#x2F;photos&#x2F;hoover-dam-tunnel-lining.webp" class="episode-thumb"
+  srcset="https://federicocarrone.com/processed_images/hoover-dam-tunnel-lining.346ec87d5dc5e9ac.webp 240w, https://federicocarrone.com/processed_images/hoover-dam-tunnel-lining.4982f2f39a76ba87.webp 480w"
+  sizes="(max-width: 600px) 96px, 208px"
+  width="2400" height="1696"
+  alt="Why Concrete Exists" loading="lazy" decoding="async" />
+        </a>
+        
+        <div class="episode-body">
+          <h3><a href="https://federicocarrone.com/series/concrete/the-concrete-programming-language-systems-programming-for-formal-reasoning/" property="url"><span class="visually-hidden">Episode 1: </span><span property="name">Why Concrete Exists</span></a></h3>
+          <p class="episode-meta"><time datetime="2025-12-26" property="datePublished">December 26, 2025</time> · 8 min read</p>
+          
+          <div property="description">
+          <p>Concrete is a systems language designed so the compiler can reason about what code does: authority, allocation, resource lifetimes, and proof surface.</p>
+
+          </div>
+          
+        </div>
+      </li>
+    
+      <li class="episode-row" property="hasPart" typeof="Article">
+        <span class="episode-num" aria-hidden="true">2</span>
+        
+        <a href="https://federicocarrone.com/series/concrete/rusts-grand-vision-and-concretes-answer/">
+          <img src="&#x2F;images&#x2F;photos&#x2F;forth-bridge-human-cantilever.webp" class="episode-thumb"
+  srcset="https://federicocarrone.com/processed_images/forth-bridge-human-cantilever.f039b43fe7e55b94.webp 240w, https://federicocarrone.com/processed_images/forth-bridge-human-cantilever.5352514cf85b787c.webp 480w"
+  sizes="(max-width: 600px) 96px, 208px"
+  width="2352" height="1800"
+  alt="The Rust Effects Debate and Concrete&#x27;s Case for a Smaller Language" loading="lazy" decoding="async" />
+        </a>
+        
+        <div class="episode-body">
+          <h3><a href="https://federicocarrone.com/series/concrete/rusts-grand-vision-and-concretes-answer/" property="url"><span class="visually-hidden">Episode 2: </span><span property="name">The Rust Effects Debate and Concrete’s Case for a Smaller Language</span></a></h3>
+          <p class="episode-meta"><time datetime="2026-03-09" property="datePublished">March 9, 2026</time> · 9 min read</p>
+          
+          <div property="description">
+          <p>Wuyts is right about effects and ownership. The Hacker News skeptics are right about complexity. Concrete accepts both and says no to refinement types.</p>
+
+          </div>
+          
+        </div>
+      </li>
+    
+      <li class="episode-row" property="hasPart" typeof="Article">
+        <span class="episode-num" aria-hidden="true">3</span>
+        
+        <a href="https://federicocarrone.com/series/concrete/the-ai-training-data-trap-for-programming-languages-has-an-exit/">
+          <img src="&#x2F;images&#x2F;photos&#x2F;jacquard-loom-punchcards.webp" class="episode-thumb"
+  srcset="https://federicocarrone.com/processed_images/jacquard-loom-punchcards.0d7327fd7c0e92ea.webp 240w, https://federicocarrone.com/processed_images/jacquard-loom-punchcards.6fe408f4e3536d43.webp 480w"
+  sizes="(max-width: 600px) 96px, 208px"
+  width="2400" height="1598"
+  alt="Designing a Programming Language for the AI Era" loading="lazy" decoding="async" />
+        </a>
+        
+        <div class="episode-body">
+          <h3><a href="https://federicocarrone.com/series/concrete/the-ai-training-data-trap-for-programming-languages-has-an-exit/" property="url"><span class="visually-hidden">Episode 3: </span><span property="name">Designing a Programming Language for the AI Era</span></a></h3>
+          <p class="episode-meta"><time datetime="2026-03-11" property="datePublished">March 11, 2026</time> · 8 min read</p>
+          
+          <div property="description">
+          <p>Edgar Luque is right that AI creates a new barrier for programming languages. He is wrong that the barrier is universal. Languages designed for machine generation and machine verification invert the problem entirely.</p>
+
+          </div>
+          
+        </div>
+      </li>
+    
+      <li class="episode-row" property="hasPart" typeof="Article">
+        <span class="episode-num" aria-hidden="true">4</span>
+        
+        <a href="https://federicocarrone.com/series/concrete/proving-systems-code-in-lean/">
+          <img src="&#x2F;images&#x2F;photos&#x2F;gotthard-bridge-load-test.webp" class="episode-thumb"
+  srcset="https://federicocarrone.com/processed_images/gotthard-bridge-load-test.cacb99b3cce0c8d0.webp 240w, https://federicocarrone.com/processed_images/gotthard-bridge-load-test.e68c676c093f245d.webp 480w"
+  sizes="(max-width: 600px) 96px, 208px"
+  width="2400" height="1350"
+  alt="Can I prove Concrete programs in Lean?" loading="lazy" decoding="async" />
+        </a>
+        
+        <div class="episode-body">
+          <h3><a href="https://federicocarrone.com/series/concrete/proving-systems-code-in-lean/" property="url"><span class="visually-hidden">Episode 4: </span><span property="name">Can I prove Concrete programs in Lean?</span></a></h3>
+          <p class="episode-meta"><time datetime="2026-03-12" property="datePublished">March 12, 2026</time> · 10 min read</p>
+          
+          <div property="description">
+          <p>The original roadmap for proving Concrete programs in Lean, updated now that part of that bridge exists: source contracts, proof obligations, Lean-checked evidence, stale detection, and an explicit trusted base.</p>
+
+          </div>
+          
+        </div>
+      </li>
+    
+      <li class="episode-row" property="hasPart" typeof="Article">
+        <span class="episode-num" aria-hidden="true">5</span>
+        
+        <a href="https://federicocarrone.com/series/concrete/when-the-compiler-is-the-oracle/">
+          <img src="&#x2F;images&#x2F;photos&#x2F;tide-predicting-machine.webp" class="episode-thumb"
+  srcset="https://federicocarrone.com/processed_images/tide-predicting-machine.5102cedab366f9f6.webp 240w, https://federicocarrone.com/processed_images/tide-predicting-machine.80bb764ec7f4bcc6.webp 480w"
+  sizes="(max-width: 600px) 96px, 208px"
+  width="2048" height="1428"
+  alt="When the Compiler Is the Oracle" loading="lazy" decoding="async" />
+        </a>
+        
+        <div class="episode-body">
+          <h3><a href="https://federicocarrone.com/series/concrete/when-the-compiler-is-the-oracle/" property="url"><span class="visually-hidden">Episode 5: </span><span property="name">When the Compiler Is the Oracle</span></a></h3>
+          <p class="episode-meta"><time datetime="2026-03-20" property="datePublished">March 20, 2026</time> · 21 min read</p>
+          
+          <div property="description">
+          <p>I ran an autoresearch-style loop on a Concrete program. The compiler told an agent where authority, allocation, and proof surface could improve and confirmed when those properties changed. No profiler, no benchmark noise. Your compiler can answer questions instead of saying pass/fail.</p>
+
+          </div>
+          
+        </div>
+      </li>
+    
+      <li class="episode-row" property="hasPart" typeof="Article">
+        <span class="episode-num" aria-hidden="true">6</span>
+        
+        <a href="https://federicocarrone.com/series/concrete/what-concrete-makes-worse/">
+          <img src="&#x2F;images&#x2F;photos&#x2F;hoover-dam-formwork-blocks.webp" class="episode-thumb"
+  srcset="https://federicocarrone.com/processed_images/hoover-dam-formwork-blocks.02dd31de5126e894.webp 240w, https://federicocarrone.com/processed_images/hoover-dam-formwork-blocks.7bd423d200a5b0af.webp 480w"
+  sizes="(max-width: 600px) 96px, 208px"
+  width="2400" height="1696"
+  alt="What Concrete Makes Worse" loading="lazy" decoding="async" />
+        </a>
+        
+        <div class="episode-body">
+          <h3><a href="https://federicocarrone.com/series/concrete/what-concrete-makes-worse/" property="url"><span class="visually-hidden">Episode 6: </span><span property="name">What Concrete Makes Worse</span></a></h3>
+          <p class="episode-meta"><time datetime="2026-03-24" property="datePublished">March 24, 2026</time> · 8 min read</p>
+          
+          <div property="description">
+          <p>Concrete’s constraints have real costs. Linear cleanup is verbose, hidden-capture closures are gone, and the ecosystem is still early. Here is what the language actually makes harder.</p>
+
+          </div>
+          
+        </div>
+      </li>
+    
+      <li class="episode-row" property="hasPart" typeof="Article">
+        <span class="episode-num" aria-hidden="true">7</span>
+        
+        <a href="https://federicocarrone.com/series/concrete/a-fact-producing-compiler/">
+          <img src="&#x2F;images&#x2F;photos&#x2F;naca-manometer-board.webp" class="episode-thumb"
+  srcset="https://federicocarrone.com/processed_images/naca-manometer-board.ef5b5abbcd5aa96d.webp 240w, https://federicocarrone.com/processed_images/naca-manometer-board.cdef070972645233.webp 480w"
+  sizes="(max-width: 600px) 96px, 208px"
+  width="2400" height="1620"
+  alt="A Fact-Producing Compiler" loading="lazy" decoding="async" />
+        </a>
+        
+        <div class="episode-body">
+          <h3><a href="https://federicocarrone.com/series/concrete/a-fact-producing-compiler/" property="url"><span class="visually-hidden">Episode 7: </span><span property="name">A Fact-Producing Compiler</span></a></h3>
+          <p class="episode-meta"><time datetime="2026-04-09" property="datePublished">April 9, 2026</time> · 6 min read</p>
+          
+          <div property="description">
+          <p>Concrete already knows a lot about what a program relies on: authority, allocation, recursion, trust, safety obligations, and proof evidence. The next step is making those facts easy for agents, CI, and reviewers to use.</p>
+
+          </div>
+          
+        </div>
+      </li>
+    
+      <li class="episode-row" property="hasPart" typeof="Article">
+        <span class="episode-num" aria-hidden="true">8</span>
+        
+        <a href="https://federicocarrone.com/series/concrete/nutrition-labels-for-trust/">
+          <img src="&#x2F;images&#x2F;photos&#x2F;seattle-scale-inspector.webp" class="episode-thumb"
+  srcset="https://federicocarrone.com/processed_images/seattle-scale-inspector.5060e4ec7cafdcb5.webp 240w, https://federicocarrone.com/processed_images/seattle-scale-inspector.fc4a0e34719399e6.webp 480w"
+  sizes="(max-width: 600px) 96px, 208px"
+  width="2400" height="1452"
+  alt="Nutrition Labels for Trust" loading="lazy" decoding="async" />
+        </a>
+        
+        <div class="episode-body">
+          <h3><a href="https://federicocarrone.com/series/concrete/nutrition-labels-for-trust/" property="url"><span class="visually-hidden">Episode 8: </span><span property="name">Nutrition Labels for Trust</span></a></h3>
+          <p class="episode-meta"><time datetime="2026-06-13" property="datePublished">June 13, 2026</time> · 17 min read</p>
+          
+          <div property="description">
+          <p>Vitalik Buterin wants trust nutrition labels for software. Concrete shows what the machine-and-math half looks like when the compiler produces it instead of a vendor writing prose.</p>
+
+          </div>
+          
+        </div>
+      </li>
+    
+    </ol>
+
+    
+    <p class="series-status">This series is in progress. More episodes are coming.</p>
+    
+
+      </div>
+    </div>
+
+    
+    
+    
+    <nav aria-label="Other series" class="other-series">
+      <div class="section-head"><h2>Other series</h2><a href="/series/">All series</a></div>
+      <ul class="tile-grid">
+        
+          
+          
+          <li property="itemListElement" typeof="CreativeWorkSeries">
+    <a class="tile" href="https://federicocarrone.com/series/one-path/" property="url">
+      <img src="&#x2F;images&#x2F;photos&#x2F;perseverance-tracks-2022.webp"
+  srcset="https://federicocarrone.com/processed_images/perseverance-tracks-2022.f786dd2542d5fe16.webp 480w, https://federicocarrone.com/processed_images/perseverance-tracks-2022.2ddd1c82eb118a5e.webp 800w, https://federicocarrone.com/processed_images/perseverance-tracks-2022.ac6246ba66ffab45.webp 1200w"
+  sizes="(max-width: 700px) 100vw, 25vw"
+  width="2400" height="900"
+  alt="" style="object-position:center 55%" loading="lazy" decoding="async" />
+      <span class="tile-title" property="name">One Path</span>
+      <span class="tile-subtitle">Ergodicity, compounding, and survival</span>
+      <span class="tile-meta">4 episodes · in progress</span>
+    </a>
+  </li>
+
+          
+        
+          
+          
+          <li property="itemListElement" typeof="CreativeWorkSeries">
+    <a class="tile" href="https://federicocarrone.com/series/theorem-proving/" property="url">
+      <img src="&#x2F;images&#x2F;photos&#x2F;bombe-rebuild-bletchley.webp"
+  srcset="https://federicocarrone.com/processed_images/bombe-rebuild-bletchley.709d7590bb83820d.webp 480w, https://federicocarrone.com/processed_images/bombe-rebuild-bletchley.f91eff46a32b640b.webp 800w, https://federicocarrone.com/processed_images/bombe-rebuild-bletchley.59849c485b975864.webp 1200w"
+  sizes="(max-width: 700px) 100vw, 25vw"
+  width="2560" height="1920"
+  alt="" style="object-position:center 40%" loading="lazy" decoding="async" />
+      <span class="tile-title" property="name">Theorem Proving</span>
+      <span class="tile-subtitle">From types and programs to machine-checked proofs</span>
+      <span class="tile-meta">4 episodes · complete</span>
+    </a>
+  </li>
+
+          
+        
+          
+          
+        
+          
+          
+          <li property="itemListElement" typeof="CreativeWorkSeries">
+    <a class="tile" href="https://federicocarrone.com/series/ethereum/" property="url">
+      <img src="&#x2F;images&#x2F;photos&#x2F;apollo-11-launch.webp"
+  srcset="https://federicocarrone.com/processed_images/apollo-11-launch.ca880d3007dd83e8.webp 480w, https://federicocarrone.com/processed_images/apollo-11-launch.77f7e012e0ae5a46.webp 800w, https://federicocarrone.com/processed_images/apollo-11-launch.92d6a6a8609a7ac3.webp 1200w"
+  sizes="(max-width: 700px) 100vw, 25vw"
+  width="2400" height="3000"
+  alt="" style="object-position:center 40%" loading="lazy" decoding="async" />
+      <span class="tile-title" property="name">Ethereum</span>
+      <span class="tile-subtitle">Institutions and ownership on the internet</span>
+      <span class="tile-meta">2 episodes · in progress</span>
+    </a>
+  </li>
+
+          
+        
+          
+          
+          <li property="itemListElement" typeof="CreativeWorkSeries">
+    <a class="tile" href="https://federicocarrone.com/series/leptokurtic/" property="url">
+      <img src="&#x2F;images&#x2F;photos&#x2F;galton-board-matemateca.webp"
+  srcset="https://federicocarrone.com/processed_images/galton-board-matemateca.30a3cc85916570c4.webp 480w, https://federicocarrone.com/processed_images/galton-board-matemateca.2b5f20453ed24f44.webp 800w, https://federicocarrone.com/processed_images/galton-board-matemateca.96f102121bd45c52.webp 1200w"
+  sizes="(max-width: 700px) 100vw, 25vw"
+  width="2400" height="1996"
+  alt="" style="object-position:center 40%" loading="lazy" decoding="async" />
+      <span class="tile-title" property="name">Leptokurtic</span>
+      <span class="tile-subtitle">Fat tails, convexity, and financial risk</span>
+      <span class="tile-meta">4 episodes · in progress</span>
+    </a>
+  </li>
+
+          
+        
+          
+          
+          <li property="itemListElement" typeof="CreativeWorkSeries">
+    <a class="tile" href="https://federicocarrone.com/series/les-circuits-longs/" property="url">
+      <img src="&#x2F;images&#x2F;photos&#x2F;cologne-cathedral-crane-1858.webp"
+  srcset="https://federicocarrone.com/processed_images/cologne-cathedral-crane-1858.a74646f6eb86b6c7.webp 480w, https://federicocarrone.com/processed_images/cologne-cathedral-crane-1858.1baf0ec9a93f1414.webp 800w, https://federicocarrone.com/processed_images/cologne-cathedral-crane-1858.2040da9101c205a4.webp 1200w"
+  sizes="(max-width: 700px) 100vw, 25vw"
+  width="2400" height="1362"
+  alt="" style="object-position:center 40%" loading="lazy" decoding="async" />
+      <span class="tile-title" property="name">Les Circuits Longs</span>
+      <span class="tile-subtitle">Culture, institutions, and time</span>
+      <span class="tile-meta">5 episodes · in progress</span>
+    </a>
+  </li>
+
+          
+        
+          
+          
+          <li property="itemListElement" typeof="CreativeWorkSeries">
+    <a class="tile" href="https://federicocarrone.com/series/edge-of-chaos/" property="url">
+      <img src="&#x2F;images&#x2F;photos&#x2F;kilauea-lava-fountain-1983.webp"
+  srcset="https://federicocarrone.com/processed_images/kilauea-lava-fountain-1983.374749c3d2434496.webp 480w, https://federicocarrone.com/processed_images/kilauea-lava-fountain-1983.511a0deb863cd56e.webp 800w, https://federicocarrone.com/processed_images/kilauea-lava-fountain-1983.60ad5bc2ae87fb0c.webp 1200w"
+  sizes="(max-width: 700px) 100vw, 25vw"
+  width="2400" height="1600"
+  alt="" style="object-position:center 40%" loading="lazy" decoding="async" />
+      <span class="tile-title" property="name">The Edge of Chaos</span>
+      <span class="tile-subtitle">Feedback, market crashes, and the limits of prediction</span>
+      <span class="tile-meta">8 episodes · in progress</span>
+    </a>
+  </li>
+
+          
+        
+          
+          
+          <li property="itemListElement" typeof="CreativeWorkSeries">
+    <a class="tile" href="https://federicocarrone.com/series/fixed-point-ladder/" property="url">
+      <img src="&#x2F;images&#x2F;photos&#x2F;romanesco-broccoli.webp"
+  srcset="https://federicocarrone.com/processed_images/romanesco-broccoli.f3439a008e60b450.webp 480w, https://federicocarrone.com/processed_images/romanesco-broccoli.7205684ce4a8a538.webp 800w, https://federicocarrone.com/processed_images/romanesco-broccoli.fea1dab88e6858e5.webp 1200w"
+  sizes="(max-width: 700px) 100vw, 25vw"
+  width="2400" height="1920"
+  alt="" style="object-position:center 40%" loading="lazy" decoding="async" />
+      <span class="tile-title" property="name">When Rules Repeat: The Fixed Point Ladder</span>
+      <span class="tile-subtitle">Repeated rules, from stability to chaos and self-reference</span>
+      <span class="tile-meta">7 episodes · complete</span>
+    </a>
+  </li>
+
+          
+        
+      </ul>
+    </nav>
+    
+  </section>
+
+</main>
+
+<footer class="full-width content-grid">
+  <div class="footer">
+    <div class="footer-brand">
+      <a class="site-brand" href="/">Federico Carrone</a>
+      <p>Buenos Aires. Writing on what compounds over time.</p>
+      <p class="footer-llm">Written with an LLM, mostly Claude. The ideas and the mistakes are mine. <a href="/about/#how-i-write">How that works</a>.</p>
+    </div>
+    <div>
+      <h2>Contact me</h2>
+
+      <ul>
+        <li><a href="mailto:mail@fcarrone.com" title="Email">mail@fcarrone.com</a></li>
+        <li><a href="https://x.com/federicocarrone" title="Say hi on X" rel="me">X</a></li>
+        <li><a href="https://github.com/unbalancedparentheses" title="Say hi on GitHub">GitHub</a></li>
+        <li><a href="https://www.linkedin.com/in/federicocarrone/" title="Connect on LinkedIn" rel="me">LinkedIn</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>Companies</h2>
+
+      <ul>
+        <li><a href="https://ergodicgroup.com">ergodicgroup.com</a></li>
+        <li><a href="https://lambdaclass.com/">lambdaclass.com</a></li>
+      </ul>
+    </div>
+
+    <div>
+      <h2>Browse</h2>
+
+      <ul>
+        <li><a href="/keywords/">Topics</a></li>
+        <li><a href="https://federicocarrone.com/rss.xml">RSS</a></li>
+        <li><a href="https://federicocarrone.com/atom.xml">Atom</a></li>
+      </ul>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

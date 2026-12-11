@@ -1,0 +1,509 @@
+<!doctype html>
+<html lang="es">
+<head><meta http-equiv="content-type" content="text/html; charset=utf-8" />
+
+  <meta
+  http-equiv="content-security-policy"
+  content="default-src 'self'; img-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self' https://cloud.umami.is; child-src 'self' https://www.youtube-nocookie.com; connect-src 'self' https://api-gateway.umami.dev; form-action 'self' https://buttondown.com"
+  >
+
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="color-scheme" content="dark light" />
+  <meta name="theme-color" content="#0a0a0b" />
+
+  <title>Los límites del conocimiento | Federico Carrone</title>
+
+  <link rel="preload" href="/fonts/gloock-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/fonts/pagella-regular-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="https://federicocarrone.com/style/min/main.css?h=001c20b5937f25491547" />
+  
+  <link rel="stylesheet" href="https://federicocarrone.com/giallo.css" />
+
+  <link rel="icon" type="image/svg+xml" href="https://federicocarrone.com/favicon.svg" />
+  <link rel="icon" type="image/png" sizes="48x48" href="https://federicocarrone.com/favicon-48.png" />
+  <link rel="icon" type="image/x-icon" href="https://federicocarrone.com/favicon.ico" />
+  <link rel="apple-touch-icon" sizes="180x180" href="https://federicocarrone.com/apple-touch-icon.png" />
+  <link rel="alternate" type="application/rss+xml" title="RSS (español)" href="https://federicocarrone.com/es/rss.xml" />
+  <link rel="alternate" type="application/atom+xml" title="Atom (español)" href="https://federicocarrone.com/es/atom.xml" />
+  <link rel="alternate" type="text/plain" title="LLM Context" href="https://federicocarrone.com/llms.txt" />
+  <link rel="alternate" type="text/plain" title="LLM Full Context" href="https://federicocarrone.com/llms-full.txt" />
+  <link rel="alternate" type="text/markdown" title="Markdown" href="https://federicocarrone.com/es/series/edge-of-chaos/the-limits-of-knowing/index.md" />
+
+  <link rel="preconnect" href="https://cloud.umami.is" crossorigin />
+  <link rel="dns-prefetch" href="https://cloud.umami.is" />
+  <link rel="preconnect" href="https://api-gateway.umami.dev" crossorigin />
+  <link rel="dns-prefetch" href="https://api-gateway.umami.dev" />
+
+  <meta name="author" content="Federico Carrone" />
+  <meta name="robots" content="index, follow" />
+  <meta name="description" content="El contragolpe de Taleb: con colas pesadas no podés confiar en cuán cerca del borde está un sistema, porque los datos convergen demasiado lento." />
+  <meta property="og:title" content="Los límites del conocimiento, de la serie Al borde del caos" />
+  <meta property="og:description" content="El contragolpe de Taleb: con colas pesadas no podés confiar en cuán cerca del borde está un sistema, porque los datos convergen demasiado lento." />
+  <meta property="og:site_name" content="Federico Carrone" />
+  <meta property="og:locale" content="es_AR" />
+  <meta property="article:published_time" content="2025-06-05T00:00:00Z" />
+  <meta property="article:author" content="https://federicocarrone.com/es/about/" />
+  <meta property="article:tag" content="Taleb" />
+  <meta property="article:tag" content="fat tails" />
+  <meta property="article:tag" content="preasymptotics" />
+  <meta property="article:tag" content="errors on errors" />
+  <meta property="article:tag" content="extreme value theory" />
+  <meta property="article:tag" content="Embrechts" />
+  <meta property="article:tag" content="law of large numbers" />
+  <meta property="article:tag" content="robustness" /><meta property="og:type" content="article" />
+  <meta property="og:url" content="https://federicocarrone.com/es/series/edge-of-chaos/the-limits-of-knowing/" />
+  <meta property="og:image" content="https://federicocarrone.com/processed_images/flood-marks-dessau.d2c65c435fa81d21.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Tres placas de nivel de inundación fijadas a distintas alturas en una pared de arenisca gastada: una chica cerca del pasto, una placa rectangular &amp;amp;#x27;Hochwasser August 2002’ arriba de ella, y una placa ovalada &amp;amp;#x27;06. Juni 2013’ más arriba que todas" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Los límites del conocimiento" />
+  <meta name="twitter:description" content="El contragolpe de Taleb: con colas pesadas no podés confiar en cuán cerca del borde está un sistema, porque los datos convergen demasiado lento." />
+  <meta name="twitter:image" content="https://federicocarrone.com/processed_images/flood-marks-dessau.d2c65c435fa81d21.jpg" />
+  <meta name="twitter:site" content="@federicocarrone" />
+  <meta name="twitter:creator" content="@federicocarrone" />
+  <link rel="alternate" hreflang="en" href="https://federicocarrone.com/series/edge-of-chaos/the-limits-of-knowing/" />
+  <link rel="alternate" hreflang="x-default" href="https://federicocarrone.com/series/edge-of-chaos/the-limits-of-knowing/" />
+  <link rel="alternate" hreflang="es" href="https://federicocarrone.com/es/series/edge-of-chaos/the-limits-of-knowing/" />
+  <link rel="canonical" href="https://federicocarrone.com/es/series/edge-of-chaos/the-limits-of-knowing/" />
+
+  <script defer src="https://cloud.umami.is/script.js" data-website-id="062ee306-b2e8-479b-80fd-1afeefa0bb29"></script>
+  <script defer src="https://federicocarrone.com/js/code-copy.js?h=92f422011ed543a4a331"></script>
+  <script defer src="https://federicocarrone.com/js/reading-progress.js?h=8ec4e2a70c0de7366ab0"></script>
+  <script defer src="https://federicocarrone.com/js/ui.js?h=b32485c832f619c91c18"></script>
+  <link rel="stylesheet" href="https://federicocarrone.com/vendor/katex/katex.min.css" />
+  <script defer src="https://federicocarrone.com/vendor/katex/katex.min.js"></script>
+  <script defer src="https://federicocarrone.com/vendor/katex/auto-render.min.js"></script>
+  <script defer src="https://federicocarrone.com/js/katex-init.js?h=44c2f3024d1731718ea5"></script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "@id": "https://federicocarrone.com/#website",
+    "url": "https://federicocarrone.com/es/",
+    "name": "Federico Carrone",
+    "alternateName": "federicocarrone.com",
+    "publisher": {
+      "@type": "Person",
+      "@id": "https://federicocarrone.com/about/#person",
+      "name": "Federico Carrone",
+      "url": "https://federicocarrone.com/about/"
+    },
+    "inLanguage": "es",
+    "potentialAction": {
+      "@type": "SearchAction",
+      "target": {
+        "@type": "EntryPoint",
+        "urlTemplate": "https://federicocarrone.com/es/search/?q={search_term_string}"
+      },
+      "query-input": "required name=search_term_string"
+    }
+  }
+  </script>
+
+  
+  
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": "Los límites del conocimiento",
+    "author": [{
+      "@type": "Person",
+      "@id": "https://federicocarrone.com/about/#person",
+      "name": "Federico Carrone",
+      "url": "https://federicocarrone.com/about/",
+      "sameAs": [
+        "https://x.com/federicocarrone",
+        "https://github.com/unbalancedparentheses",
+        "https://www.linkedin.com/in/federicocarrone/",
+        "https://ergodicgroup.com/team/"
+      ]
+    }],
+    "publisher": {
+      "@type": "Person",
+      "@id": "https://federicocarrone.com/about/#person",
+      "name": "Federico Carrone",
+      "url": "https://federicocarrone.com"
+    },
+    "url": "https://federicocarrone.com/es/series/edge-of-chaos/the-limits-of-knowing/",
+    "isPartOf": [
+      {
+        "@id": "https://federicocarrone.com/#website"
+      },
+      {
+        "@type": "CreativeWorkSeries",
+        "name": "Al borde del caos",
+        "url": "https://federicocarrone.com/es/series/edge-of-chaos/"
+      }
+    ],
+    "inLanguage": "es",
+    "datePublished": "2025-06-05",
+    "image": "https://federicocarrone.com/processed_images/flood-marks-dessau.d2c65c435fa81d21.jpg",
+    "description": "Todos los métodos de esta serie se apoyan en un número: qué tan cerca de su borde está un sistema. Nassim Taleb pasó una carrera entera argumentando que ese es justo el número en el que no podés confiar. En los sistemas de colas pesadas, los datos necesarios para fijar la cola convergen demasiado lento, y ser honesto sobre tu incertidumbre engorda la cola todavía más. Este es el contragolpe, y el lugar donde nos deja.",
+    "keywords": "Taleb, fat tails, preasymptotics, errors on errors, extreme value theory, Embrechts, law of large numbers, robustness",
+    "wordCount": 2191,
+    "timeRequired": "PT11M",
+    "mainEntityOfPage": {
+      "@type": "WebPage",
+      "@id": "https://federicocarrone.com/es/series/edge-of-chaos/the-limits-of-knowing/"
+    }
+  }
+  </script>
+  
+</head>
+<body class="content-grid has-hero">
+
+<a class="skip-link" href="#main">Ir al contenido</a>
+<div id="reading-progress" class="full-width" aria-hidden="true"></div><header class="site-header full-width">
+  <a class="site-brand" href="&#x2F;es/">Federico Carrone</a>
+  <nav id="menu" aria-label="Navegación principal">
+    <button id="menu-toggle" class="menu-toggle" aria-label="Abrir menú" aria-expanded="false">&#9776;</button>
+    <ul>
+      <li><a href="&#x2F;es/about/">Sobre mí</a></li>
+      <li><a href="&#x2F;es/work/">Trabajo</a></li>
+      <li><a href="&#x2F;es/articles/">Artículos</a></li>
+      <li><a href="&#x2F;es/series/" aria-current="page">Series</a></li>
+      <li><a href="&#x2F;es/talks/">Charlas</a></li>
+      <li><a href="&#x2F;es/press/">Prensa</a></li>
+      <li><a href="&#x2F;es/library/">Biblioteca</a></li>
+      <li><a href="&#x2F;es/explore/">Explorar</a></li>
+      <li><a href="&#x2F;es/licenciatura-sistemas-complejos/">Licenciatura</a></li>
+      <li><a href="&#x2F;es/search/">Buscar</a></li>
+      <li class="lang-switch" aria-label="Idioma">
+        <a href="https://federicocarrone.com/series/edge-of-chaos/the-limits-of-knowing/" hreflang="en" lang="en" title="Read in English">EN</a><span class="lang-current" aria-current="true" title="Español">ES</span>
+      </li>
+    </ul>
+  </nav>
+</header>
+
+<main id="main" class="full-width content-grid" vocab="https://schema.org">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Inicio",
+        "item": "https://federicocarrone.com/es/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Series",
+        "item": "https://federicocarrone.com/es/series/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "Al borde del caos",
+        "item": "https://federicocarrone.com/es/series/edge-of-chaos/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 4,
+        "name": "Los límites del conocimiento"
+      }
+    ]
+  }
+  </script>
+
+  <article class="series-episode" typeof="Article">
+    <span property="isPartOf" typeof="CreativeWorkSeries" hidden><span property="name">Al borde del caos</span><link property="url" href="https://federicocarrone.com/es/series/edge-of-chaos/" /></span>
+    <header class="page-hero full-width" style="--header-image-position:center 75%;">
+    <img src="&#x2F;images&#x2F;photos&#x2F;flood-marks-dessau.webp"
+  srcset="https://federicocarrone.com/processed_images/flood-marks-dessau.968040311c01ec32.webp 640w, https://federicocarrone.com/processed_images/flood-marks-dessau.067f548a053f05fd.webp 1024w, https://federicocarrone.com/processed_images/flood-marks-dessau.9b2ae8d421f695ed.webp 1600w, https://federicocarrone.com/processed_images/flood-marks-dessau.72894721c4e8acc5.webp 2400w"
+  sizes="100vw"
+  width="2400" height="1800"
+  alt="Tres placas de nivel de inundación fijadas a distintas alturas en una pared de arenisca gastada: una chica cerca del pasto, una placa rectangular &#x27;Hochwasser August 2002’ arriba de ella, y una placa ovalada &#x27;06. Juni 2013’ más arriba que todas" fetchpriority="high" />
+    <div class="page-hero-body">
+      <a class="eyebrow" href="/es/series/edge-of-chaos/">Series · Al borde del caos — Retroalimentación, crisis de mercado y límites de la predicción</a>
+      <h1 property="name">Los límites del conocimiento</h1>
+      <p class="page-hero-dek">Todos los métodos de esta serie se apoyan en un número: qué tan cerca de su borde está un sistema. Nassim Taleb pasó una carrera entera argumentando que ese es justo el número en el que no podés confiar. En los sistemas de colas pesadas, los datos necesarios para fijar la cola convergen demasiado lento, y ser honesto sobre tu incertidumbre engorda la cola todavía más. Este es el contragolpe, y el lugar donde nos deja.</p>
+      <div class="page-hero-meta">
+        <time datetime="2025-06-05" property="datePublished">5 de junio de 2025</time>
+        <span property="timeRequired" content="PT11M">11 min de lectura</span>
+        <span property="keywords" content="Taleb, fat tails, preasymptotics, errors on errors, extreme value theory, Embrechts, law of large numbers, robustness"><a href="/es/keywords/taleb/">Taleb</a> · <a href="/es/keywords/fat-tails/">Colas pesadas</a> · <a href="/es/keywords/preasymptotics/">Preasintótica</a> · <a href="/es/keywords/errors-on-errors/">Errores sobre errores</a> · <a href="/es/keywords/extreme-value-theory/">Teoría de valores extremos</a> · <a href="/es/keywords/embrechts/">Embrechts</a> · <a href="/es/keywords/law-of-large-numbers/">Ley de los grandes números</a> · <a href="/es/keywords/robustness/">Robustez</a></span>
+      </div>
+    </div>
+  </header>
+  <p class="hero-caption full-width">
+    <span class="eyebrow">Sobre la imagen</span>
+    <span class="hero-caption-note">Cada placa marcó una inundación lo bastante alta como para que valiera la pena registrarla, y cada una fue superada después por otra peor. Un registro de colas pesadas funciona así: el evento más grande hasta ahora es una mala guía del más grande posible, porque los datos siempre están a una sorpresa de ser reescritos.</span>
+    <span>Marcas de crecida de las inundaciones de 1909, agosto de 2002 y junio de 2013 en un edificio de Dessau-Roßlau, Alemania, 2013. Foto: M_H.DE, CC BY-SA 4.0, vía Wikimedia Commons.</span>
+  </p>
+
+
+    <div class="reading paper">
+      <aside class="reading-rail">
+        
+  
+  <nav class="toc" aria-label="Contenido">
+    <h2>Contenido</h2>
+    <ul>
+      <li>
+        <a href="https://federicocarrone.com/es/series/edge-of-chaos/the-limits-of-knowing/#i-where-counting-stops-working">I. Donde contar deja de funcionar</a>
+      </li>
+      <li>
+        <a href="https://federicocarrone.com/es/series/edge-of-chaos/the-limits-of-knowing/#ii-honesty-makes-it-worse">II. La honestidad lo empeora</a>
+      </li>
+      <li>
+        <a href="https://federicocarrone.com/es/series/edge-of-chaos/the-limits-of-knowing/#iii-what-this-does-to-the-whole-series">III. Lo que esto le hace a toda la serie</a>
+      </li>
+      <li>
+        <a href="https://federicocarrone.com/es/series/edge-of-chaos/the-limits-of-knowing/#iv-so-what-do-you-actually-do">IV. Entonces, ¿qué hacés?</a>
+      </li>
+      <li>
+        <a href="https://federicocarrone.com/es/series/edge-of-chaos/the-limits-of-knowing/#further-reading">Lecturas recomendadas</a>
+      </li>
+    </ul>
+  </nav>
+  
+
+      </aside>
+
+      <div class="prose">
+        <p class="mt-notice">Traducción automática del original en inglés, todavía sin revisar. <a href="https://federicocarrone.com/series/edge-of-chaos/the-limits-of-knowing/" hreflang="en" lang="en">Leer el original</a>.</p>
+        
+
+        <p>Seis ensayos después, tenemos una caja de herramientas. La razón de ramificación de Bouchaud, el tiempo crítico de Sornette, el multiplicador de flujos de Gabaix y Koijen, la desaceleración de Scheffer: instrumentos distintos, todos apuntados a la misma condición, un sistema cargado cerca de su borde. Este ensayo trata sobre la trampa que estuvo sentada en la sala todo este tiempo. Esa condición, la distancia al borde, es lo más difícil de fijar justo en el tipo de sistema donde más importa. Nassim Taleb construyó una carrera sobre esta objeción, y es el argumento más fuerte contra todo lo anterior.</p>
+<span id="continue-reading"></span><h2 id="i-where-counting-stops-working"><a class="zola-anchor" href="#i-where-counting-stops-working" aria-label="Anchor link for: i-where-counting-stops-working">#</a>I. Donde contar deja de funcionar</h2>
+<p>Casi toda la estadística descansa en una promesa silenciosa: juntá suficientes datos y el promedio se asienta en la verdad. Tirá una moneda mil veces y la fracción de caras queda cerca de un medio. Medí a mil personas y la altura promedio apenas se mueve cuando sumás a la siguiente. Esta es la ley de los grandes números, y en un mundo de colas delgadas funciona de maravilla.</p>
+<p><em>Adiviná primero: seguí sumando observaciones de colas pesadas y mirá el promedio acumulado. ¿Se asienta como el promedio de las alturas?</em></p>
+<p>En un mundo de colas pesadas (fat tails) casi no funciona.</p>
+<p><img width="3797" height="1459" src="/images/charts/limits-1-running-average.png" alt="Dos paneles, cada uno con un promedio acumulado en función de la cantidad de observaciones. A la izquierda, datos de colas delgadas: la línea oscila al principio y enseguida se aplana en un valor estable. A la derecha, datos de colas pesadas: la línea sigue dando sacudones hacia arriba en escalones, saltando cada vez que llega un nuevo extremo, sin asentarse nunca." /></p>
+<p><em>A la izquierda, con colas delgadas el promedio se asienta rápido, así que una muestra modesta te dice la verdad. A la derecha, con colas pesadas el promedio sigue saltando con cada nuevo extremo y no se asienta nunca, así que ninguna muestra que vayas a juntar lo fija.</em></p>
+<p>Mirá el panel de la derecha. Cuando la cola es lo bastante pesada, el promedio acumulado casi no se asienta. Se queda plano un rato, después llega una sola observación enorme y lo tira para arriba, y en las colas más pesadas esto se repite sin fin. La muestra está dominada por su miembro más grande, y al miembro más grande lo siguen superando. Para una magnitud de colas pesadas, lo que más querés saber, el tamaño del evento grande típico, es justo lo que tus datos se niegan a revelar, porque los datos siempre están a una gran sorpresa de reescribirlo.</p>
+<p>La palabra de Taleb para esto es preasintótica (preasymptotics). Los resultados de los libros de texto tratan sobre lo que pasa con datos infinitos. Con los datos finitos que tenés en la práctica, un mundo de colas pesadas es un lugar donde el peor evento hasta ahora nunca es una buena estimación del peor posible, donde la media puede no estar definida o, cuando existe, converger de forma penosamente lenta, y donde la próxima observación puede dominar todo lo anterior. La cola es donde vive todo el riesgo, y la cola es precisamente la región de la que nunca podés tener suficientes muestras.</p>
+<h2 id="ii-honesty-makes-it-worse"><a class="zola-anchor" href="#ii-honesty-makes-it-worse" aria-label="Anchor link for: ii-honesty-makes-it-worse">#</a>II. La honestidad lo empeora</h2>
+<p>Ahora supongamos que dejás eso de lado e insistís en que el mundo, después de todo, es de colas delgadas. Ajustás una linda campana de Gauss. Incluso así hay una trampa, y es sutil.</p>
+<p>Nunca sabés exactamente el ancho de la campana. Lo estimás a partir de los datos, y esa estimación tiene error. Y el error tiene su propio error, porque tu método de estimación es a su vez incierto, y así sucesivamente. Taleb y Pasquale Cirillo mostraron qué pasa cuando te tomás eso en serio. La cola engorda.</p>
+<p><img width="2754" height="1774" src="/images/charts/limits-2-errors-on-errors.png" alt="Un gráfico en escala logarítmica con dos curvas. Una, segura de su dispersión, es una campana de Gauss que cae en picada. La otra, insegura de su dispersión, queda por encima de la primera lejos en las colas, así que los extremos raros son mucho más probables." /></p>
+<p><em>Empezá con una campana de Gauss y admití que no estás seguro de su ancho. Promediá sobre esa incertidumbre y el resultado tiene colas pesadas: los extremos raros se vuelven mucho más probables. Ser honesto sobre no conocer el parámetro convierte una cola delgada en una pesada.</em></p>
+<p>El mecanismo es limpio una vez que lo ves. Parte del tiempo la dispersión verdadera es más grande que tu mejor estimación, y esos casos anchos tiran extremos mucho más seguido de lo que los casos angostos los suprimen, porque los extremos crecen más rápido de lo que se achican. Mezclá sobre tu incertidumbre y la mezcla tiene colas pesadas aunque cada ingrediente fuera una campana de Gauss. Taleb y Cirillo llaman a la consecuencia la paradoja del pronóstico (forecasting paradox): la distribución que deberías usar para predecir tiene colas más pesadas que la que ajustás al pasado, así que el futuro es estructuralmente más extremo que los datos con los que entrenaste. La certeza de colas delgadas es inalcanzable desde adentro, porque la incertidumbre honesta fabrica colas pesadas por sí sola.</p>
+<h2 id="iii-what-this-does-to-the-whole-series"><a class="zola-anchor" href="#iii-what-this-does-to-the-whole-series" aria-label="Anchor link for: iii-what-this-does-to-the-whole-series">#</a>III. Lo que esto le hace a toda la serie</h2>
+<p>Poné esto al lado de los cinco ensayos anteriores y corta hondo.</p>
+<p>El tiempo crítico de Sornette se estima ajustando una forma a una racha de precios. La razón de ramificación de Bouchaud se estima ajustando un proceso autoexcitado a las operaciones, y ya vimos a dos grupos cuidadosos discrepar sobre si sube o se mantiene estable. Las señales de alerta de Scheffer se estiman a partir de la varianza y la autocorrelación de una serie ruidosa. Cada una de ellas es una estimación de qué tan cerca de su punto crítico está un sistema, y el punto crítico es justo donde las estimaciones se vuelven inestables y hambrientas de muestras, sobre datos que ya de entrada tienen colas pesadas. Las herramientas te dicen que el sistema está cerca del borde, y estar cerca del borde es lo que hace temblorosas las propias lecturas de las herramientas. El planteo de Taleb, dicho sin vueltas, es que el número que persiguen estos métodos es el número en el que su propio contexto te prohíbe confiar.</p>
+<p>Acá hay un rival digno, y no es Sornette. Es Paul Embrechts, el decano de la teoría de valores extremos, cuya disciplina entera es la estimación rigurosa de colas: ajustar la curva correcta a los excesos, estimar el índice de cola, extrapolar más allá de tu dato más grande de forma fundamentada. Para Embrechts, la cola es difícil pero tratable, y el pesimismo de Taleb tira a la basura una caja de herramientas que funciona. La respuesta de Taleb es que la teoría de valores extremos muda el problema en vez de resolverlo: ahora tenés que estimar el índice de cola a partir de los pocos puntos que hay en la cola, y esa estimación es a su vez inestable y depende del umbral, que es el problema de los errores sobre errores con guardapolvo de laboratorio. Esa discusión no está resuelta, y probablemente no tenga solución, porque zanjarla requeriría justamente los abundantes datos de cola cuya ausencia es todo el punto.</p>
+<p>Arrastrá el umbral en el juguete de abajo. La estimación de Hill usa menos puntos a medida que se mete más hondo en la cola, y la misma muestra puede pasearse por mundos de riesgo muy distintos. El estimador está haciendo exactamente lo que tiene que hacer; son los datos los que se niegan a quedarse quietos.</p>
+<figure class="tail-estimator-fig">
+  <div class="tail-estimator-sim">
+    <noscript>Esta simulación interactiva necesita JavaScript.</noscript>
+  </div>
+  <figcaption>Mové el umbral y mirá cómo salta la estimación de Hill del índice de cola. Cuanto más te metés en la cola, menos observaciones quedan; la estimación se vuelve más relevante y menos estable al mismo tiempo.</figcaption>
+</figure>
+<script defer src="https://federicocarrone.com/js/tail-estimator.js?h=a258f19ff1d054bf1046"></script>
+<style>
+.tail-estimator-fig { margin: 2rem 0 3rem; text-align: center; }
+.tail-estimator-fig :not(figcaption) { max-height: none; }
+.tail-estimator-sim { display: flex; flex-direction: column; gap: .75rem; max-width: 560px; width: 100%; margin: 0 auto; }
+.tail-estimator-canvas { width: 100%; height: auto; border-radius: 6px; border: 1px solid rgba(128,128,128,.35); background: #fff; }
+.tail-estimator-readout { font-size: .85rem; line-height: 1.35; opacity: .86; font-variant-numeric: tabular-nums; }
+.tail-estimator-controls { display: flex; flex-direction: column; gap: .65rem; font-size: .85rem; }
+.tail-estimator-row { display: flex; flex-direction: column; gap: .15rem; text-align: left; }
+.tail-estimator-row input[type=range] { width: 100%; }
+.tail-estimator-label { opacity: .85; font-variant-numeric: tabular-nums; }
+.tail-estimator-bar { display: flex; justify-content: center; }
+.tail-estimator-bar button { font: inherit; padding: .25rem .75rem; border: 1px solid rgba(112,101,89,.45); border-radius: 5px; background: rgba(247,243,236,.9); color: inherit; cursor: pointer; }
+.tail-estimator-fig figcaption { font-size: .85rem; opacity: .8; margin-top: 1rem; max-width: 620px; margin-left: auto; margin-right: auto; }
+</style>
+
+<p class="explore-backlink"><a href="/es/explore/tails-and-uncertainty/#tail-estimator">Abrí esta simulación en Explorar &rarr;</a></p>
+<p>Long-Term Capital Management es el monumento a todo esto. El fondo lo manejaban algunas de las personas más capaces del área, entre ellas Myron Scholes y Robert Merton, que acababan de compartir el Nobel de 1997 por la matemática de las opciones. Sus modelos estaban calibrados con años de datos en los que las operaciones que favorecía habían convergido de forma confiable. En 1998, después de que Rusia defaulteara su deuda, dejaron de converger todas a la vez. El fondo perdió más de la mitad de su capital en cuestión de semanas, y la Reserva Federal tuvo que organizar un rescate de 3.600 millones de dólares por parte de catorce bancos para evitar que el desarme arrastrara al sistema con él. Los modelos no eran descuidados. Estaban ajustados a un pasado que no contenía el evento que los mató, que es la trampa preasintótica con muertos encima.</p>
+<h2 id="iv-so-what-do-you-actually-do"><a class="zola-anchor" href="#iv-so-what-do-you-actually-do" aria-label="Anchor link for: iv-so-what-do-you-actually-do">#</a>IV. Entonces, ¿qué hacés?</h2>
+<p>Podrías esperar que todo esto termine en un encogimiento de hombros: no se puede saber nada, así que no se puede hacer nada. No es así. No necesitás medir qué tan cerca está el borde para mantener la distancia, y en esa brecha vive el consejo práctico de Taleb.</p>
+<p>Si no podés conocer la probabilidad de la cola, dejá de intentar pronosticarla y cambiá tu exposición. Tené redundancia y holgura, justo lo que el ensayo sobre la eficiencia decía que se termina optimizando hasta desaparecer. Cortá el apalancamiento y el acoplamiento estrecho, porque son lo que convierte un shock local en una cascada. Tené un seguro barato contra los movimientos que no podés descartar, y compralo cuando está barato, que es durante la calma. Preferí posiciones que pierden un poco si te equivocás y ganan mucho si llega el evento raro, y no al revés. Nada de esto requiere saber cuándo, ni qué tan cerca del borde, ni qué grano dispara el derrumbe. Solo requiere creer que el borde es real y que probablemente esté más cerca de lo que parece.</p>
+<p>Esa es la resolución personal. Los diagnósticos de los ensayos anteriores no son bolas de cristal y no hay que operar con ellos como si lo fueran. Son detectores de régimen, y su trabajo honesto es cualitativo: avisarte cuando un mercado dejó de ser un lugar común de colas delgadas y se cargó cerca de su borde crítico. La subida acelerada de Sornette, la razón de ramificación de Bouchaud cerca de uno, la recuperación cada vez más lenta de Scheffer: todas son maneras de notar la misma condición. Y una vez que la notaste, no intentás pronosticar el crash. Te corrés de donde caería.</p>
+<p>Blake pintó a Newton en el fondo del mar, tan absorto en el diagrama bajo su compás que nunca se da vuelta para ver la roca oscura que tiene detrás. Las figuras de esta serie, Bouchaud, Sornette, Scheffer, están haciendo un trabajo real y hermoso con el compás. Taleb es el que te toca el hombro y señala la oscuridad. Querés a los dos. Medí lo que puedas, y prepará todo para lo que no podés medir. El último ensayo lleva esa misma lección de la cartera individual al sistema financiero en sí.</p>
+<aside class="toolkit">
+  <p class="toolkit-label">Caja de herramientas</p>
+  <p>Este ensayo no agrega un instrumento. Agrega las barras de error sobre todos ellos.</p>
+<ul>
+<li><strong>Preasintótica</strong>: con colas pesadas, el promedio acumulado nunca se asienta, y el peor evento hasta ahora es una mala estimación del peor posible. La cola es donde vive el riesgo, y la cola es la región de la que nunca podés tener suficientes muestras.</li>
+<li><strong>Errores sobre errores</strong>: admití una incertidumbre honesta sobre el ancho de una campana de Gauss y la mezcla sale con colas pesadas. La certeza de colas delgadas es inalcanzable desde adentro.</li>
+<li><strong>La paradoja del pronóstico</strong>: la distribución con la que deberías predecir tiene colas más pesadas que la que ajustás al pasado.</li>
+<li><strong>La pelea sin resolver</strong>: Embrechts dice que la cola es difícil pero tratable. Taleb dice que la estimación del índice de cola es la misma inestabilidad con guardapolvo de laboratorio. Zanjarla requeriría justamente los datos de cola que no existen.</li>
+</ul>
+<p>Lo que sigue: cada lectura de esta serie, la razón de ramificación, el tiempo crítico, las señales de alerta, es una estimación de la distancia al borde, y esa distancia es la magnitud que las colas pesadas mejor esconden. Usá los instrumentos como detectores de régimen, y cambiá tu exposición en vez de pronosticar.</p>
+
+</aside>
+<h2 id="further-reading"><a class="zola-anchor" href="#further-reading" aria-label="Anchor link for: further-reading">#</a>Lecturas recomendadas</h2>
+<p>La estadística de las colas pesadas:</p>
+<ul>
+<li>Taleb, N. N. (2020). <a rel="noopener external" target="_blank" href="https://arxiv.org/abs/2001.10488"><em>Statistical Consequences of Fat Tails</em></a>. STEM Academic Press.</li>
+<li>Embrechts, P., Klüppelberg, C., and Mikosch, T. (1997). <a rel="noopener external" target="_blank" href="https://link.springer.com/book/10.1007/978-3-642-33483-2"><em>Modelling Extremal Events for Insurance and Finance</em></a>. Springer.</li>
+<li>Hill, B. M. (1975). <a rel="noopener external" target="_blank" href="https://doi.org/10.1214/aos/1176343247"><em>A Simple General Approach to Inference About the Tail of a Distribution</em></a>. Annals of Statistics, 3(5). El estimador del índice de cola detrás de la simulación de arriba.</li>
+</ul>
+<p>Errores sobre errores y la paradoja del pronóstico:</p>
+<ul>
+<li>Taleb, N. N., and Cirillo, P. (2019). <a rel="noopener external" target="_blank" href="https://arxiv.org/abs/1912.00277"><em>Branching Epistemic Uncertainty and Thickness of Tails</em></a>. arXiv:1912.00277.</li>
+<li>Taleb, N. N., and Cirillo, P. (2025). <a rel="noopener external" target="_blank" href="https://doi.org/10.3390/risks13120247"><em>The Regress of Uncertainty and the Forecasting Paradox</em></a>. Risks, 13(12).</li>
+</ul>
+<p>Cuando un modelo ajustado se encontró con su cola:</p>
+<ul>
+<li>Federal Reserve History. <a rel="noopener external" target="_blank" href="https://www.federalreservehistory.org/essays/ltcm-near-failure"><em>Near Failure of Long-Term Capital Management</em></a>.</li>
+</ul>
+
+
+        <div class="end-matter">
+          <nav class="previous-next-episodes" aria-label="Navegación de la serie"><a href="https:&#x2F;&#x2F;federicocarrone.com&#x2F;es&#x2F;series&#x2F;edge-of-chaos&#x2F;why-the-calm-is-dangerous&#x2F;" class="button text-align-start" rel="prev">
+                <span class="episode-nav-label">Episodio anterior</span>
+                <span class="episode-nav-title">Por qué la calma es peligrosa</span>
+              </a><a href="https:&#x2F;&#x2F;federicocarrone.com&#x2F;es&#x2F;series&#x2F;edge-of-chaos&#x2F;when-risk-models-create-risk&#x2F;" class="button text-align-end" rel="next">
+                <span class="episode-nav-label">Episodio siguiente</span>
+                <span class="episode-nav-title">Cuando los modelos de riesgo crean riesgo</span>
+              </a></nav>
+
+          <p class="series-backlink">De la serie <a href="/es/series/edge-of-chaos/">Al borde del caos</a>.</p>
+
+          <section class="cite" aria-label="Cómo citar">
+    <p class="cite-label eyebrow">Citá este texto</p><p class="cite-plain">Carrone, Federico. “Los límites del conocimiento.” De la serie <em>Al borde del caos</em>. federicocarrone.com (junio de 2025). https:&#x2F;&#x2F;federicocarrone.com&#x2F;es&#x2F;series&#x2F;edge-of-chaos&#x2F;the-limits-of-knowing.</p>
+<pre class="cite-bibtex"><code>@misc{carrone2025limitsknowing,
+  title        = {Los límites del conocimiento},
+  author       = {Carrone, Federico},
+  series       = {Al borde del caos},
+  howpublished = {federicocarrone.com},
+  year         = {2025},
+  month        = jun,
+  url          = {https:&#x2F;&#x2F;federicocarrone.com&#x2F;es&#x2F;series&#x2F;edge-of-chaos&#x2F;the-limits-of-knowing}
+}</code></pre>
+  </section>
+
+
+          
+<p class="ai-colophon">Escrito con un LLM, como todo lo de este sitio. Las ideas y los errores son míos. <a href="/es/about/#how-i-write">Cómo escribo</a>.</p>
+
+
+          
+          <ul class="tag-list" aria-label="Temas">
+            <li><a href="/es/keywords/taleb/">Taleb</a></li>
+            <li><a href="/es/keywords/fat-tails/">Colas pesadas</a></li>
+            <li><a href="/es/keywords/preasymptotics/">Preasintótica</a></li>
+            <li><a href="/es/keywords/errors-on-errors/">Errores sobre errores</a></li>
+            <li><a href="/es/keywords/extreme-value-theory/">Teoría de valores extremos</a></li>
+            <li><a href="/es/keywords/embrechts/">Embrechts</a></li>
+            <li><a href="/es/keywords/law-of-large-numbers/">Ley de los grandes números</a></li>
+            <li><a href="/es/keywords/robustness/">Robustez</a></li>
+          </ul>
+          
+
+          
+  <nav class="ideas-in" aria-label="Ideas en este texto">
+    <span class="ideas-in-label">Ideas en este texto</span>
+    <a class="ideas-in-chip ideas-in-chip--markets" href="/es/explore/#idea=fat-tails">Colas pesadas</a>
+  </nav>
+
+
+
+          
+          
+          <nav class="share-bar" aria-label="Compartir este artículo">
+            <span class="share-label">Compartir</span>
+            <a href="https://x.com/intent/tweet?url=https%3A%2F%2Ffedericocarrone%2Ecom%2Fes%2Fseries%2Fedge%2Dof%2Dchaos%2Fthe%2Dlimits%2Dof%2Dknowing%2F&text=Los%20l%C3%ADmites%20del%20conocimiento" target="_blank" rel="noopener noreferrer" title="Compartir en X">X</a>
+            <a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Ffedericocarrone%2Ecom%2Fes%2Fseries%2Fedge%2Dof%2Dchaos%2Fthe%2Dlimits%2Dof%2Dknowing%2F" target="_blank" rel="noopener noreferrer" title="Compartir en LinkedIn">LinkedIn</a>
+            <a href="mailto:?subject=Los%20l%C3%ADmites%20del%20conocimiento&body=https%3A%2F%2Ffedericocarrone%2Ecom%2Fes%2Fseries%2Fedge%2Dof%2Dchaos%2Fthe%2Dlimits%2Dof%2Dknowing%2F" title="Compartir por mail">Email</a>
+            <button class="share-copy" data-url="https:&#x2F;&#x2F;federicocarrone.com&#x2F;es&#x2F;series&#x2F;edge-of-chaos&#x2F;the-limits-of-knowing&#x2F;" title="Copiar enlace">Copiar enlace</button>
+          </nav>
+
+          <aside class="newsletter">
+  <p class="newsletter-cta">¿Te gustó? Suscribite para recibir nuevos ensayos por mail.</p>
+  <form action="https://buttondown.com/api/emails/embed-subscribe/federicocarrone" method="post" class="newsletter-form">
+    <input type="hidden" name="tag" value="federicocarrone.com" />
+    <input type="email" name="email" placeholder="tu@email.com" required aria-label="Dirección de email" autocomplete="email" />
+    <button type="submit">Suscribirme</button>
+  </form>
+</aside>
+
+        </div>
+      </div>
+    </div>
+
+    
+  <nav class="read-next" aria-label="Seguí leyendo">
+    <div class="section-head"><h2>Seguí leyendo</h2></div>
+    <ul class="card-grid">
+      <li>
+        <a class="card" href="https://federicocarrone.com/es/series/leptokurtic/detecting-crashes-with-fat-tail-statistics/">
+          <img src="&#x2F;images&#x2F;photos&#x2F;photoelastic-stress-fringes.webp" class="card-image"
+  srcset="https://federicocarrone.com/processed_images/photoelastic-stress-fringes.d332940616d10341.webp 480w, https://federicocarrone.com/processed_images/photoelastic-stress-fringes.9757b7a70c848a4d.webp 800w, https://federicocarrone.com/processed_images/photoelastic-stress-fringes.ac706f5b5cb160b8.webp 1200w"
+  sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 30vw"
+  width="2400" height="1437"
+  alt="Bandas concéntricas de colores del arcoíris, rojas, violetas, azules y amarillas, que se amontonan alrededor de los dos extremos de una fina línea blanca horizontal sobre un fondo verde azulado y oliva, con un patrón de anillos oscuros en el centro" style="object-position:center" loading="lazy" decoding="async" />
+          <span class="card-title">Detectar crashes con estadística de colas pesadas</span>
+          <span class="card-dek">Armamos fatcrash, un toolkit en Rust+Python con 15 métodos de detección de crashes: LPPLS, DFA, EVT, Hill, Kappa, Hurst, GSADF, momentum&#x2F;reversión, velocidad de precios y más. Lo probamos sobre 96 drawdowns en BTC, SPY, oro, 23 pares de divisas y crisis de acciones, con métricas honestas de precisión&#x2F;recall&#x2F;F1. Además: qué métodos se trasladan a datos de facturación y ganancias.</span>
+        </a>
+      </li>
+      <li>
+        <a class="card" href="https://federicocarrone.com/es/series/leptokurtic/at-the-core-of-finance-lies-geometry-in-the-end-its-all-jensens-inequality/">
+          <img src="&#x2F;images&#x2F;photos&#x2F;nautilus-cutaway.webp" class="card-image"
+  srcset="https://federicocarrone.com/processed_images/nautilus-cutaway.8b4abb15a914861d.webp 480w, https://federicocarrone.com/processed_images/nautilus-cutaway.b40b22cf0d3dc4a7.webp 800w, https://federicocarrone.com/processed_images/nautilus-cutaway.e82ad15788e7070b.webp 1200w"
+  sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 30vw"
+  width="2240" height="1693"
+  alt="Una concha de nautilus seccionada sobre una superficie de piedra, con sus cámaras nacaradas enroscándose hacia adentro en una espiral cada vez más cerrada hasta un pequeño centro oscuro" style="object-position:center" loading="lazy" decoding="async" />
+          <span class="card-title">Las finanzas son geometría, y todo vuelve a la desigualdad de Jensen</span>
+          <span class="card-dek">Los logaritmos, Kelly, la ergodicidad y el riesgo de cola se encuentran en la misma geometría: la riqueza se capitaliza de forma multiplicativa, el logaritmo es cóncavo y la desigualdad de Jensen mide el costo de la variabilidad.</span>
+        </a>
+      </li>
+      <li>
+        <a class="card" href="https://federicocarrone.com/es/series/fixed-point-ladder/power-laws-extremistan-and-non-ergodicity/">
+          <img src="&#x2F;images&#x2F;photos&#x2F;tunguska-kulik-1929.webp" class="card-image"
+  srcset="https://federicocarrone.com/processed_images/tunguska-kulik-1929.cceabd8701abdb54.webp 480w, https://federicocarrone.com/processed_images/tunguska-kulik-1929.d43606b994ef0276.webp 800w, https://federicocarrone.com/processed_images/tunguska-kulik-1929.abb9d397b9adc4e8.webp 1200w"
+  sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 30vw"
+  width="2400" height="1630"
+  alt="Una fotografía en blanco y negro de una ladera siberiana donde cientos de troncos pelados yacen derribados en la misma dirección, con algunos postes partidos todavía en pie y manchas de nieve" style="object-position:center" loading="lazy" decoding="async" />
+          <span class="card-title">Leyes de potencia, Extremistán y no ergodicidad</span>
+          <span class="card-dek">La invariancia de escala se vuelve ley de potencia; las leyes de potencia mueven la importancia hacia los extremos; los extremos vuelven inestables los promedios a lo largo del tiempo.</span>
+        </a>
+      </li>
+      
+    </ul>
+  </nav>
+  
+
+  </article>
+
+</main>
+
+<footer class="full-width content-grid">
+  <div class="footer">
+    <div class="footer-brand">
+      <a class="site-brand" href="&#x2F;es/">Federico Carrone</a>
+      <p>Buenos Aires. Escribo sobre lo que se compone con el tiempo.</p>
+    </div>
+    <div>
+      <h2>Contacto</h2>
+
+      <ul>
+        <li><a href="mailto:mail@fcarrone.com" title="Email">mail@fcarrone.com</a></li>
+        <li><a href="https://x.com/federicocarrone" title="Saludame en X" rel="me">X</a></li>
+        <li><a href="https://github.com/unbalancedparentheses" title="Saludame en GitHub">GitHub</a></li>
+        <li><a href="https://www.linkedin.com/in/federicocarrone/" title="Conectemos en LinkedIn" rel="me">LinkedIn</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>Empresas</h2>
+
+      <ul>
+        <li><a href="https://ergodicgroup.com">ergodicgroup.com</a></li>
+        <li><a href="https://lambdaclass.com/">lambdaclass.com</a></li>
+      </ul>
+    </div>
+
+    <div>
+      <h2>Explorar</h2>
+
+      <ul>
+        <li><a href="&#x2F;es/keywords/">Temas</a></li>
+        <li><a href="https://federicocarrone.com/es/rss.xml">RSS</a></li>
+        <li><a href="https://federicocarrone.com/es/atom.xml">Atom</a></li>
+      </ul>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

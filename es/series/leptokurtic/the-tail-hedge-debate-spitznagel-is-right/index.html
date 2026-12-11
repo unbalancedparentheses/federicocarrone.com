@@ -1,0 +1,917 @@
+<!doctype html>
+<html lang="es">
+<head><meta http-equiv="content-type" content="text/html; charset=utf-8" />
+
+  <meta
+  http-equiv="content-security-policy"
+  content="default-src 'self'; img-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self' https://cloud.umami.is; child-src 'self' https://www.youtube-nocookie.com; connect-src 'self' https://api-gateway.umami.dev; form-action 'self' https://buttondown.com"
+  >
+
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="color-scheme" content="dark light" />
+  <meta name="theme-color" content="#0a0a0b" />
+
+  <title>El debate sobre la cobertura de colas: Spitznagel tiene razón</title>
+
+  <link rel="preload" href="/fonts/gloock-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/fonts/pagella-regular-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="https://federicocarrone.com/style/min/main.css?h=001c20b5937f25491547" />
+  
+  <link rel="stylesheet" href="https://federicocarrone.com/giallo.css" />
+
+  <link rel="icon" type="image/svg+xml" href="https://federicocarrone.com/favicon.svg" />
+  <link rel="icon" type="image/png" sizes="48x48" href="https://federicocarrone.com/favicon-48.png" />
+  <link rel="icon" type="image/x-icon" href="https://federicocarrone.com/favicon.ico" />
+  <link rel="apple-touch-icon" sizes="180x180" href="https://federicocarrone.com/apple-touch-icon.png" />
+  <link rel="alternate" type="application/rss+xml" title="RSS (español)" href="https://federicocarrone.com/es/rss.xml" />
+  <link rel="alternate" type="application/atom+xml" title="Atom (español)" href="https://federicocarrone.com/es/atom.xml" />
+  <link rel="alternate" type="text/plain" title="LLM Context" href="https://federicocarrone.com/llms.txt" />
+  <link rel="alternate" type="text/plain" title="LLM Full Context" href="https://federicocarrone.com/llms-full.txt" />
+  <link rel="alternate" type="text/markdown" title="Markdown" href="https://federicocarrone.com/es/series/leptokurtic/the-tail-hedge-debate-spitznagel-is-right/index.md" />
+
+  <link rel="preconnect" href="https://cloud.umami.is" crossorigin />
+  <link rel="dns-prefetch" href="https://cloud.umami.is" />
+  <link rel="preconnect" href="https://api-gateway.umami.dev" crossorigin />
+  <link rel="dns-prefetch" href="https://api-gateway.umami.dev" />
+
+  <meta name="author" content="Federico Carrone" />
+  <meta name="robots" content="index, follow" />
+  <meta name="description" content="¿Funciona la cobertura de colas? 17 años de opciones de SPY: los puts de Spitznagel pagan en toda ventana con una caída del 25% y restan en el resto." />
+  <meta property="og:title" content="El debate sobre la cobertura de colas: Spitznagel tiene razón, de la serie Leptocúrtico" />
+  <meta property="og:description" content="¿Funciona la cobertura de colas? 17 años de opciones de SPY: los puts de Spitznagel pagan en toda ventana con una caída del 25% y restan en el resto." />
+  <meta property="og:site_name" content="Federico Carrone" />
+  <meta property="og:locale" content="es_AR" />
+  <meta property="article:published_time" content="2026-02-26T00:00:00Z" />
+  <meta property="article:modified_time" content="2026-06-11T00:00:00Z" />
+  <meta property="article:author" content="https://federicocarrone.com/es/about/" />
+  <meta property="article:tag" content="options" />
+  <meta property="article:tag" content="tail hedging" />
+  <meta property="article:tag" content="Spitznagel" />
+  <meta property="article:tag" content="AQR" />
+  <meta property="article:tag" content="volatility" />
+  <meta property="article:tag" content="SPY" />
+  <meta property="article:tag" content="backtesting" /><meta property="og:type" content="article" />
+  <meta property="og:url" content="https://federicocarrone.com/es/series/leptokurtic/the-tail-hedge-debate-spitznagel-is-right/" />
+  <meta property="og:image" content="https://federicocarrone.com/processed_images/galveston-seawall-1905.05ed8967ea2a663c.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Una fotografía en blanco y negro de un malecón de hormigón nuevo y curvo que se aleja de la cámara, con la cara hacia el mar inclinada y protegida con piedra partida, un trípode de agrimensor encima y vías de tren detrás" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="El debate sobre la cobertura de colas: Spitznagel tiene razón" />
+  <meta name="twitter:description" content="¿Funciona la cobertura de colas? 17 años de opciones de SPY: los puts de Spitznagel pagan en toda ventana con una caída del 25% y restan en el resto." />
+  <meta name="twitter:image" content="https://federicocarrone.com/processed_images/galveston-seawall-1905.05ed8967ea2a663c.jpg" />
+  <meta name="twitter:site" content="@federicocarrone" />
+  <meta name="twitter:creator" content="@federicocarrone" />
+  <link rel="alternate" hreflang="en" href="https://federicocarrone.com/series/leptokurtic/the-tail-hedge-debate-spitznagel-is-right/" />
+  <link rel="alternate" hreflang="x-default" href="https://federicocarrone.com/series/leptokurtic/the-tail-hedge-debate-spitznagel-is-right/" />
+  <link rel="alternate" hreflang="es" href="https://federicocarrone.com/es/series/leptokurtic/the-tail-hedge-debate-spitznagel-is-right/" />
+  <link rel="canonical" href="https://federicocarrone.com/es/series/leptokurtic/the-tail-hedge-debate-spitznagel-is-right/" />
+
+  <script defer src="https://cloud.umami.is/script.js" data-website-id="062ee306-b2e8-479b-80fd-1afeefa0bb29"></script>
+  <script defer src="https://federicocarrone.com/js/code-copy.js?h=92f422011ed543a4a331"></script>
+  <script defer src="https://federicocarrone.com/js/reading-progress.js?h=8ec4e2a70c0de7366ab0"></script>
+  <script defer src="https://federicocarrone.com/js/ui.js?h=b32485c832f619c91c18"></script>
+  <link rel="stylesheet" href="https://federicocarrone.com/vendor/katex/katex.min.css" />
+  <script defer src="https://federicocarrone.com/vendor/katex/katex.min.js"></script>
+  <script defer src="https://federicocarrone.com/vendor/katex/auto-render.min.js"></script>
+  <script defer src="https://federicocarrone.com/js/katex-init.js?h=44c2f3024d1731718ea5"></script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "@id": "https://federicocarrone.com/#website",
+    "url": "https://federicocarrone.com/es/",
+    "name": "Federico Carrone",
+    "alternateName": "federicocarrone.com",
+    "publisher": {
+      "@type": "Person",
+      "@id": "https://federicocarrone.com/about/#person",
+      "name": "Federico Carrone",
+      "url": "https://federicocarrone.com/about/"
+    },
+    "inLanguage": "es",
+    "potentialAction": {
+      "@type": "SearchAction",
+      "target": {
+        "@type": "EntryPoint",
+        "urlTemplate": "https://federicocarrone.com/es/search/?q={search_term_string}"
+      },
+      "query-input": "required name=search_term_string"
+    }
+  }
+  </script>
+
+  
+  
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": "El debate sobre la cobertura de colas: Spitznagel tiene razón, AQR responde la pregunta equivocada",
+    "author": [{
+      "@type": "Person",
+      "@id": "https://federicocarrone.com/about/#person",
+      "name": "Federico Carrone",
+      "url": "https://federicocarrone.com/about/",
+      "sameAs": [
+        "https://x.com/federicocarrone",
+        "https://github.com/unbalancedparentheses",
+        "https://www.linkedin.com/in/federicocarrone/",
+        "https://ergodicgroup.com/team/"
+      ]
+    }],
+    "publisher": {
+      "@type": "Person",
+      "@id": "https://federicocarrone.com/about/#person",
+      "name": "Federico Carrone",
+      "url": "https://federicocarrone.com"
+    },
+    "url": "https://federicocarrone.com/es/series/leptokurtic/the-tail-hedge-debate-spitznagel-is-right/",
+    "isPartOf": [
+      {
+        "@id": "https://federicocarrone.com/#website"
+      },
+      {
+        "@type": "CreativeWorkSeries",
+        "name": "Leptocúrtico",
+        "url": "https://federicocarrone.com/es/series/leptokurtic/"
+      }
+    ],
+    "inLanguage": "es",
+    "datePublished": "2026-02-26",
+    "dateModified": "2026-06-11",
+    "image": "https://federicocarrone.com/processed_images/galveston-seawall-1905.05ed8967ea2a663c.jpg",
+    "description": "Pusimos a prueba la estrategia de cobertura de colas de Spitznagel y la crítica de AQR con 17 años de datos reales de opciones sobre SPY. En el enfoque que reduce la asignación que usa AQR, vendiendo SPY para financiar los puts, los puts muy fuera del dinero pierden con cualquier presupuesto. En el overlay financiado externamente que Spitznagel realmente propone (100% SPY más un presupuesto de puts encima), la estrategia muestra una brecha bruta positiva contra SPY solo cuando la banda OTM se define por strike (no por delta), los puts se mantienen más tiempo del que decía la primera versión publicada del artículo y la prueba se hace en ventanas móviles que incluyen un crash. La ventaja depende del régimen: paga en 6 de 13 ventanas móviles de 5 años (todas las ventanas que contienen un drawdown de SPY de 25% o más) y resta 2-3pp/año en las ventanas que no lo tienen.",
+    "keywords": "options, tail hedging, Spitznagel, AQR, volatility, SPY, backtesting",
+    "wordCount": 14913,
+    "timeRequired": "PT75M",
+    "mainEntityOfPage": {
+      "@type": "WebPage",
+      "@id": "https://federicocarrone.com/es/series/leptokurtic/the-tail-hedge-debate-spitznagel-is-right/"
+    }
+  }
+  </script>
+  
+</head>
+<body class="content-grid has-hero">
+
+<a class="skip-link" href="#main">Ir al contenido</a>
+<div id="reading-progress" class="full-width" aria-hidden="true"></div><header class="site-header full-width">
+  <a class="site-brand" href="&#x2F;es/">Federico Carrone</a>
+  <nav id="menu" aria-label="Navegación principal">
+    <button id="menu-toggle" class="menu-toggle" aria-label="Abrir menú" aria-expanded="false">&#9776;</button>
+    <ul>
+      <li><a href="&#x2F;es/about/">Sobre mí</a></li>
+      <li><a href="&#x2F;es/work/">Trabajo</a></li>
+      <li><a href="&#x2F;es/articles/">Artículos</a></li>
+      <li><a href="&#x2F;es/series/" aria-current="page">Series</a></li>
+      <li><a href="&#x2F;es/talks/">Charlas</a></li>
+      <li><a href="&#x2F;es/press/">Prensa</a></li>
+      <li><a href="&#x2F;es/library/">Biblioteca</a></li>
+      <li><a href="&#x2F;es/explore/">Explorar</a></li>
+      <li><a href="&#x2F;es/licenciatura-sistemas-complejos/">Licenciatura</a></li>
+      <li><a href="&#x2F;es/search/">Buscar</a></li>
+      <li class="lang-switch" aria-label="Idioma">
+        <a href="https://federicocarrone.com/series/leptokurtic/the-tail-hedge-debate-spitznagel-is-right/" hreflang="en" lang="en" title="Read in English">EN</a><span class="lang-current" aria-current="true" title="Español">ES</span>
+      </li>
+    </ul>
+  </nav>
+</header>
+
+<main id="main" class="full-width content-grid" vocab="https://schema.org">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Inicio",
+        "item": "https://federicocarrone.com/es/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Series",
+        "item": "https://federicocarrone.com/es/series/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "Leptocúrtico",
+        "item": "https://federicocarrone.com/es/series/leptokurtic/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 4,
+        "name": "El debate sobre la cobertura de colas: Spitznagel tiene razón, AQR responde la pregunta equivocada"
+      }
+    ]
+  }
+  </script>
+
+  <article class="series-episode" typeof="Article">
+    <span property="isPartOf" typeof="CreativeWorkSeries" hidden><span property="name">Leptocúrtico</span><link property="url" href="https://federicocarrone.com/es/series/leptokurtic/" /></span>
+    <header class="page-hero full-width">
+    <img src="&#x2F;images&#x2F;photos&#x2F;galveston-seawall-1905.webp"
+  srcset="https://federicocarrone.com/processed_images/galveston-seawall-1905.d91fafee9be5a508.webp 640w, https://federicocarrone.com/processed_images/galveston-seawall-1905.d1cf1fb4110b0e68.webp 1024w, https://federicocarrone.com/processed_images/galveston-seawall-1905.f3a963b5c7a6e8b5.webp 1600w, https://federicocarrone.com/processed_images/galveston-seawall-1905.e79f1f07eaaeae64.webp 2400w"
+  sizes="100vw"
+  width="2400" height="1921"
+  alt="Una fotografía en blanco y negro de un malecón de hormigón nuevo y curvo que se aleja de la cámara, con la cara hacia el mar inclinada y protegida con piedra partida, un trípode de agrimensor encima y vías de tren detrás" fetchpriority="high" />
+    <div class="page-hero-body">
+      <a class="eyebrow" href="/es/series/leptokurtic/">Series · Leptocúrtico — Colas pesadas, convexidad y riesgo financiero</a>
+      <h1 property="name">El debate sobre la cobertura de colas: Spitznagel tiene razón, AQR responde la pregunta equivocada</h1>
+      <p class="page-hero-dek">Pusimos a prueba la estrategia de cobertura de colas de Spitznagel y la crítica de AQR con 17 años de datos reales de opciones sobre SPY. En el enfoque que reduce la asignación que usa AQR, vendiendo SPY para financiar los puts, los puts muy fuera del dinero pierden con cualquier presupuesto. En el overlay financiado externamente que Spitznagel realmente propone (100% SPY más un presupuesto de puts encima), la estrategia muestra una brecha bruta positiva contra SPY solo cuando la banda OTM se define por strike (no por delta), los puts se mantienen más tiempo del que decía la primera versión publicada del artículo y la prueba se hace en ventanas móviles que incluyen un crash. La ventaja depende del régimen: paga en 6 de 13 ventanas móviles de 5 años (todas las ventanas que contienen un drawdown de SPY de 25% o más) y resta 2-3pp&#x2F;año en las ventanas que no lo tienen.</p>
+      <div class="page-hero-meta">
+        <time datetime="2026-02-26" property="datePublished">26 de febrero de 2026</time>
+        <span property="timeRequired" content="PT75M">75 min de lectura</span>
+        <span property="keywords" content="options, tail hedging, Spitznagel, AQR, volatility, SPY, backtesting"><a href="/es/keywords/options/">Opciones</a> · <a href="/es/keywords/tail-hedging/">Cobertura de colas</a> · <a href="/es/keywords/spitznagel/">Spitznagel</a> · <a href="/es/keywords/aqr/">AQR</a> · <a href="/es/keywords/volatility/">Volatilidad</a> · <a href="/es/keywords/spy/">SPY</a> · <a href="/es/keywords/backtesting/">Backtesting</a></span>
+      </div>
+    </div>
+  </header>
+  <p class="hero-caption full-width">
+    <span class="eyebrow">Sobre la imagen</span>
+    <span class="hero-caption-note">Galveston pagó su malecón en los años en que no pasaba nada, y en 1915 llegó un huracán tan fuerte como el de 1900 y la ciudad resistió. Una cobertura de cola se debería juzgar igual: por la tormenta que te deja sobrevivir.</span>
+    <span>El Malecón N.º 3 cerca de la Rapid Fire Battery en Fort Crockett, Galveston, Texas, 31 de julio de 1905, construido después del huracán de 1900. Foto: U.S. National Archives and Records Administration, dominio público, vía Wikimedia Commons.</span>
+  </p>
+
+
+    <div class="reading paper">
+      <aside class="reading-rail">
+        
+  
+  <nav class="toc" aria-label="Contenido">
+    <h2>Contenido</h2>
+    <ul>
+      <li>
+        <a href="https://federicocarrone.com/es/series/leptokurtic/the-tail-hedge-debate-spitznagel-is-right/#what-the-thesis-actually-claims">Qué afirma realmente la tesis</a>
+      </li>
+      <li>
+        <a href="https://federicocarrone.com/es/series/leptokurtic/the-tail-hedge-debate-spitznagel-is-right/#why-puts-are-expensive">Por qué los puts son caros</a>
+      </li>
+      <li>
+        <a href="https://federicocarrone.com/es/series/leptokurtic/the-tail-hedge-debate-spitznagel-is-right/#how-volatility-destroys-compounding">Cómo la volatilidad destruye la capitalización compuesta</a>
+      </li>
+      <li>
+        <a href="https://federicocarrone.com/es/series/leptokurtic/the-tail-hedge-debate-spitznagel-is-right/#fat-tails-and-put-mispricing">Colas pesadas y el mal precio de los puts</a>
+      </li>
+      <li>
+        <a href="https://federicocarrone.com/es/series/leptokurtic/the-tail-hedge-debate-spitznagel-is-right/#theoretical-foundations">Fundamentos teóricos</a>
+      </li>
+      <li>
+        <a href="https://federicocarrone.com/es/series/leptokurtic/the-tail-hedge-debate-spitznagel-is-right/#the-core-disagreement">El desacuerdo de fondo</a>
+        <ul>
+            <li>
+              <a href="https://federicocarrone.com/es/series/leptokurtic/the-tail-hedge-debate-spitznagel-is-right/#what-aqr-tests">Qué prueba AQR</a>
+            </li>
+            <li>
+              <a href="https://federicocarrone.com/es/series/leptokurtic/the-tail-hedge-debate-spitznagel-is-right/#what-spitznagel-actually-does">Qué hace realmente Spitznagel</a>
+            </li>
+        </ul>
+      </li>
+      <li>
+        <a href="https://federicocarrone.com/es/series/leptokurtic/the-tail-hedge-debate-spitznagel-is-right/#results">Resultados</a>
+        <ul>
+            <li>
+              <a href="https://federicocarrone.com/es/series/leptokurtic/the-tail-hedge-debate-spitznagel-is-right/#the-calm-period-test-2012-2018">La prueba del período tranquilo: 2012-2018</a>
+            </li>
+            <li>
+              <a href="https://federicocarrone.com/es/series/leptokurtic/the-tail-hedge-debate-spitznagel-is-right/#what-aqr-s-published-configuration-actually-does-2008-2025">Qué hace realmente la configuración publicada de AQR (2008-2025)</a>
+            </li>
+            <li>
+              <a href="https://federicocarrone.com/es/series/leptokurtic/the-tail-hedge-debate-spitznagel-is-right/#spitznagel-framing-100-stocks-plus-puts-on-top-2008-2025">Enfoque de Spitznagel: 100% acciones más puts por encima (2008-2025)</a>
+            </li>
+            <li>
+              <a href="https://federicocarrone.com/es/series/leptokurtic/the-tail-hedge-debate-spitznagel-is-right/#convexity-breakdown">Desglose de la convexidad</a>
+            </li>
+            <li>
+              <a href="https://federicocarrone.com/es/series/leptokurtic/the-tail-hedge-debate-spitznagel-is-right/#beyond-sharpe-downside-focused-metrics">Más allá del Sharpe: métricas centradas en la baja</a>
+            </li>
+            <li>
+              <a href="https://federicocarrone.com/es/series/leptokurtic/the-tail-hedge-debate-spitznagel-is-right/#the-diminishing-returns-of-higher-budgets">Los rendimientos decrecientes de los presupuestos más altos</a>
+            </li>
+        </ul>
+      </li>
+      <li>
+        <a href="https://federicocarrone.com/es/series/leptokurtic/the-tail-hedge-debate-spitznagel-is-right/#the-central-thesis-spitznagel-is-right">La tesis central: Spitznagel tiene razón</a>
+      </li>
+      <li>
+        <a href="https://federicocarrone.com/es/series/leptokurtic/the-tail-hedge-debate-spitznagel-is-right/#why-it-works-convexity-not-leverage">Por qué funciona: convexidad, no apalancamiento</a>
+      </li>
+      <li>
+        <a href="https://federicocarrone.com/es/series/leptokurtic/the-tail-hedge-debate-spitznagel-is-right/#sensitivity-and-robustness">Sensibilidad y robustez</a>
+        <ul>
+            <li>
+              <a href="https://federicocarrone.com/es/series/leptokurtic/the-tail-hedge-debate-spitznagel-is-right/#parameter-sensitivity">Sensibilidad a los parámetros</a>
+            </li>
+            <li>
+              <a href="https://federicocarrone.com/es/series/leptokurtic/the-tail-hedge-debate-spitznagel-is-right/#rebalance-frequency">Frecuencia de rebalanceo</a>
+            </li>
+            <li>
+              <a href="https://federicocarrone.com/es/series/leptokurtic/the-tail-hedge-debate-spitznagel-is-right/#profit-targets">Objetivos de ganancia</a>
+            </li>
+            <li>
+              <a href="https://federicocarrone.com/es/series/leptokurtic/the-tail-hedge-debate-spitznagel-is-right/#macro-signal-timing">Timing con señales macro</a>
+            </li>
+            <li>
+              <a href="https://federicocarrone.com/es/series/leptokurtic/the-tail-hedge-debate-spitznagel-is-right/#out-of-sample-validation">Validación fuera de muestra</a>
+            </li>
+        </ul>
+      </li>
+      <li>
+        <a href="https://federicocarrone.com/es/series/leptokurtic/the-tail-hedge-debate-spitznagel-is-right/#limitations-and-open-questions">Limitaciones y preguntas abiertas</a>
+      </li>
+      <li>
+        <a href="https://federicocarrone.com/es/series/leptokurtic/the-tail-hedge-debate-spitznagel-is-right/#future-work-beyond-equities">Trabajo futuro: más allá de las acciones</a>
+      </li>
+      <li>
+        <a href="https://federicocarrone.com/es/series/leptokurtic/the-tail-hedge-debate-spitznagel-is-right/#the-one-line-version">La versión en una línea</a>
+      </li>
+      <li>
+        <a href="https://federicocarrone.com/es/series/leptokurtic/the-tail-hedge-debate-spitznagel-is-right/#implementation">Implementación</a>
+        <ul>
+            <li>
+              <a href="https://federicocarrone.com/es/series/leptokurtic/the-tail-hedge-debate-spitznagel-is-right/#forward-expectations-what-to-actually-expect">Expectativas hacia adelante: qué esperar de verdad</a>
+            </li>
+        </ul>
+      </li>
+      <li>
+        <a href="https://federicocarrone.com/es/series/leptokurtic/the-tail-hedge-debate-spitznagel-is-right/#code">Código</a>
+      </li>
+      <li>
+        <a href="https://federicocarrone.com/es/series/leptokurtic/the-tail-hedge-debate-spitznagel-is-right/#disclaimer">Aviso legal</a>
+      </li>
+      <li>
+        <a href="https://federicocarrone.com/es/series/leptokurtic/the-tail-hedge-debate-spitznagel-is-right/#references">Referencias</a>
+      </li>
+    </ul>
+  </nav>
+  
+
+      </aside>
+
+      <div class="prose">
+        <p class="mt-notice">Traducción automática del original en inglés, todavía sin revisar. <a href="https://federicocarrone.com/series/leptokurtic/the-tail-hedge-debate-spitznagel-is-right/" hreflang="en" lang="en">Leer el original</a>.</p>
+        
+
+        <p><em>Si la geometría detrás de este debate es nueva para vos, empezá por <a href="https://federicocarrone.com/es/series/one-path/">Una sola trayectoria</a>: textos cortos sobre <a href="https://federicocarrone.com/es/series/one-path/ergodicity-explained/">por qué el resultado promedio no es el tuyo</a>, <a href="https://federicocarrone.com/es/series/one-path/volatility-drag/">el arrastre de la volatilidad</a> y <a href="https://federicocarrone.com/es/series/one-path/kelly-criterion/">el criterio de Kelly</a>.</em></p>
+<p><a href="https://federicocarrone.com/es/series/leptokurtic/detecting-crashes-with-fat-tail-statistics/">Los mercados de acciones se derrumban</a>. El índice de precios del S&amp;P 500 cayó alrededor de 57% entre el 9 de octubre de 2007 y el 9 de marzo de 2009, y alrededor de 34% entre el 19 de febrero de 2020 y el 23 de marzo de 2020.<sup class="footnote-reference" id="fr-sp500_2007_2009-1"><a href="#fn-sp500_2007_2009">1</a></sup><sup class="footnote-reference" id="fr-sp500_2020-1"><a href="#fn-sp500_2020">2</a></sup> Una <strong>opción de venta</strong> (put option) es un contrato que te paga cuando el mercado cae por debajo de cierto precio (el “strike”, o precio de ejercicio). Si tenés acciones y también tenés puts, los puts pueden compensar parte de tus pérdidas durante un crash. La pregunta es si el costo de comprar puts vale la protección que dan.</p>
+<p>Hay dos bandos. AQR Capital Management publicó <a rel="noopener external" target="_blank" href="https://www.aqr.com/-/media/AQR/Documents/Insights/White-Papers/AQR-Chasing-Your-Own-Tail-Risk.pdf">“Chasing Your Own Tail (Risk)”</a> (<a rel="noopener external" target="_blank" href="https://www.aqr.com/-/media/AQR/Documents/Insights/White-Papers/AQR-Chasing-Your-Own-Tail-Risk.pdf">Berger, Nielsen y Villalon, 2011</a>). Sostienen que comprar puts de forma sistemática cuesta más de lo que ahorra. Del otro lado, Mark Spitznagel, de Universa Investments, donde Nassim Taleb es asesor científico, sostiene que una asignación chica a puts mejora los retornos de largo plazo (<a rel="noopener external" target="_blank" href="https://www.wiley.com/en-us/Safe+Haven%3A+Investing+for+Financial+Storms-p-9781119401797">Spitznagel, 2021</a>). Universa reportó una ganancia de 3.612% en marzo de 2020 (en una carta a inversores, según informó Bloomberg).<sup class="footnote-reference" id="fr-universa_2020-1"><a href="#fn-universa_2020">3</a></sup></p>
+<p>Pusimos a prueba las dos afirmaciones con <a rel="noopener external" target="_blank" href="https://github.com/lambdaclass/options_portfolio_backtester">nuestro backtester de opciones de código abierto</a> sobre 17 años de datos reales de opciones sobre SPY (2008 a 2025), que cubren tres crashes: la crisis financiera de 2008, el COVID y el mercado bajista de 2022.</p>
+<p>La versión de la operación que sobrevive a los datos es acotada pero real: <strong>convexidad barata, en tamaño chico y elegida por strike y no por delta</strong>. La crítica publicada de AQR no prueba ninguna de las dos mitades. Usan puts cerca del dinero (la forma más cara de protección contra crashes por dólar de nocional) dentro de un enfoque que reduce la asignación (vender SPY para financiar los puts, resignando la prima de riesgo de las acciones que financia todo lo demás). En esa configuración, los puts muy fuera del dinero (deep OTM) siguen perdiendo contra SPY. El overlay financiado externamente (externally funded overlay) de Spitznagel invierte las dos elecciones: puts deep OTM, que se mantienen baratos, montados encima de una exposición completa a SPY, en tamaño chico. Dentro de esa configuración, la estrategia muestra una brecha bruta histórica positiva contra SPY a lo largo de la ventana 2008-2024: chica a la escala de 0,5%/año que describe Universa (~+1,4pp/año) y sustancial en el punto óptimo ajustado por riesgo del motor (+6pp/año con un presupuesto de 3,3%/año y roll bimestral). La ventaja depende del régimen: paga en las ventanas de 5 años que contienen un drawdown grande y resta 2-3pp/año en las que no.</p>
+<p>Todos los números principales que siguen son antes de costos de transacción, slippage e impuestos. El lastre de ejecución en los strikes deep OTM, la objeción más fuerte de Israelov que sigue en pie, va por encima de estos números brutos; volvemos sobre eso en la sección de limitaciones.</p>
+<h3 id="what-the-thesis-actually-claims"><a class="zola-anchor" href="#what-the-thesis-actually-claims" aria-label="Anchor link for: what-the-thesis-actually-claims">#</a>Qué afirma realmente la tesis</h3>
+<p>Spitznagel no afirma que comprar puts OTM gane todos los años, todos los trimestres o en cada drawdown. Quienes lo leen así, incluida (de forma implícita) la crítica publicada de AQR, discuten con un hombre de paja. Su afirmación real es sobre el largo plazo. Poné una porción chica del capital en puts deep OTM encima de tu cartera de acciones, mantenelos durante los crashes, monetizá el pago convexo cuando llega y, en un horizonte lo bastante largo, capitalizás más rápido que con acciones solas. El mecanismo es que los pagos grandes y raros son lo bastante grandes, y se repiten lo bastante seguido, como para cubrir de sobra el lastre constante de la prima entre uno y otro. El alfa año por año es la prueba equivocada. La capitalización de largo plazo es la correcta.</p>
+<p>En esa prueba, los datos dicen que tiene razón. En nuestra muestra de 17 años de SPY, todos los presupuestos de overlay de puts, de 0,5%/año a 10%/año, le ganan a SPY solo tanto en retorno anual como en drawdown máximo. La profundidad de strike que describe Spitznagel (deep OTM, no cerca del dinero) es lo que hace funcionar la operación. El enfoque que describe (financiado externamente, no reduciendo la asignación) es la mitad que AQR se pierde. En todas las configuraciones que funcionan y que probamos más abajo, la estrategia mejora el drawdown máximo entre 10 y 22 puntos porcentuales contra SPY.</p>
+<p>Vale la pena nombrar de entrada tres propiedades de los datos, para que la forma del resultado no se confunda con un defecto. Primero, la brecha del período completo se concentra en dos años de diecisiete (2008 y 2020). Eso es exactamente lo que una cobertura de cola está hecha para hacer: quedarse dormida durante años y pagar de forma convexa cuando llega una catástrofe. Segundo, 7 de 13 ventanas móviles de 5 años son negativas. Así se ve un valor esperado positivo cuando los pagos son así de irregulares. Tercero, la validación walk-forward muestra que más o menos la mitad de la brecha dentro de muestra sobrevive fuera de muestra (out-of-sample). Ese es el descuento que hay que aplicar al dimensionar esto para una cartera real, no una refutación del resultado.</p>
+<p>La lectura equivocada de todo esto es que la estrategia funciona solo por suerte en los años de crash. La lectura correcta es que la estrategia está hecha para pagar en años como esos y que, con el tiempo suficiente y una frecuencia de crashes realista, los pagos grandes y raros cubren de sobra las pequeñas pérdidas constantes. Esa es la tesis de Spitznagel. Los datos la respaldan.</p>
+<p>Cada número que sigue se reproduce con un solo comando contra el motor de código abierto. La sección Código al final tiene la invocación exacta.</p>
+<span id="continue-reading"></span><aside class="toolkit">
+  <p class="toolkit-label">Puntos clave</p>
+  <ul>
+<li>El debate: AQR sostiene que comprar puts de forma sistemática cuesta más de lo que ahorra; Spitznagel y Universa sostienen que una asignación chica a puts mejora los retornos de largo plazo. Probamos las dos posturas con 17 años de datos reales de opciones sobre SPY (2008 a 2025) y un backtester de código abierto.</li>
+<li>La versión que sobrevive a los datos es acotada pero real: convexidad barata, en tamaño chico, elegida por profundidad de strike (muy fuera del dinero) y no por delta, y financiada externamente encima de una exposición completa a acciones en vez de vender acciones para pagarla.</li>
+<li>La crítica publicada de AQR no prueba ninguna de las dos mitades. Usa puts cerca del dinero dentro de un enfoque que reduce la asignación, donde los puts deep OTM igual pierden. Si invertís las dos elecciones, el overlay le gana a SPY solo a lo largo de la ventana.</li>
+<li>La ventaja es irregular y depende del régimen: se concentra en 2008 y 2020, 7 de 13 ventanas móviles de cinco años son negativas y el walk-forward conserva más o menos la mitad de la brecha dentro de muestra. Así se ve un valor esperado positivo cuando los pagos son así de convexos; no es un defecto.</li>
+<li>Todos los números principales son antes de costos. El lastre de ejecución deep OTM, la objeción más fuerte que sigue en pie, va por encima y se trata en las limitaciones.</li>
+</ul>
+
+</aside>
+<h2 id="why-puts-are-expensive"><a class="zola-anchor" href="#why-puts-are-expensive" aria-label="Anchor link for: why-puts-are-expensive">#</a>Por qué los puts son caros</h2>
+<p>Para entender este debate, tenemos que empezar por cómo se valúan las opciones.</p>
+<p>El precio de una opción depende mucho de la <strong>volatilidad implícita</strong> (implied volatility, IV): la estimación del mercado de cuánto se va a mover el precio de la acción en el futuro. Más movimiento esperado significa que la opción vale más, porque hay más chances de que termine siendo rentable.</p>
+<p>En la práctica, la volatilidad implícita es sistemáticamente más alta que la que efectivamente se materializa (la <strong>volatilidad realizada</strong>). Esa brecha se llama <strong>prima de riesgo de varianza</strong> (Variance Risk Premium, VRP):</p>
+<p>$$\text{VRP} = \sigma^2_{\text{implied}} - \sigma^2_{\text{realized}}$$</p>
+<p>Pensalo así: $\sigma^2_{\text{implied}}$ es lo que el mercado <em>espera</em> que sea la varianza. $\sigma^2_{\text{realized}}$ es lo que <em>pasa de verdad</em>. La diferencia es la prima que los compradores de opciones pagan por encima del valor justo.</p>
+<p><a rel="noopener external" target="_blank" href="https://academic.oup.com/rfs/article-abstract/22/3/1311/1581057">Carr y Wu (2009)</a> documentaron que este diferencial es persistentemente positivo. En promedio, los compradores de puts pagan más que el valor justo. La razón es que los inversores están dispuestos a pagar de más por protección contra crashes, igual que los dueños de casas pagan de más por un seguro contra incendio en relación con la pérdida esperada por incendio. <a rel="noopener external" target="_blank" href="https://scholars.duke.edu/publication/732839">Bollerslev, Tauchen y Zhou (2009)</a> fueron más lejos: mostraron que la VRP no es solo un costo: <em>predice</em> los retornos futuros de las acciones. Cuando la brecha entre la varianza implícita y la realizada es amplia, los retornos futuros de las acciones tienden a ser más altos. La misma fuerza que hace caros los puts (el miedo a los crashes) también impulsa la prima de riesgo de las acciones (equity premium) que gana la parte en acciones de la cartera.</p>
+<p><a rel="noopener external" target="_blank" href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=2934538">Israelov (2019)</a> confirmó el retorno promedio negativo de los puts y tituló su paper “Pathetic Protection: The Elusive Benefits of Protective Puts”. El <a rel="noopener external" target="_blank" href="https://cdn.cboe.com/api/global/us_indices/governance/Cboe_SP_500_Put_Protection_Indices_Methodology.pdf">CBOE S&amp;P 500 Put Protection Index (PPUT)</a> formaliza esto como benchmark: tiene el S&amp;P 500 y compra puts mensuales en el dinero (at-the-money, ATM). Rindió menos que el índice sin cobertura en la mayoría de los períodos. Pero los puts ATM son una forma cara de seguro contra crashes: tienen un decaimiento theta alto y una eficiencia pobre como cobertura de cola por dólar de prima. Las opciones cerca del dinero pueden tener un gamma alto, así que “poca convexidad” no es la crítica técnica correcta. El problema es que gastan demasiada prima en amortiguar caídas comunes en vez de en convexidad para crashes raros. Probar puts ATM y concluir que “los puts no funcionan” es como probar un sedán en un autódromo y concluir que “los autos son lentos”. Los puts deep OTM que usa Spitznagel cuestan una fracción de los puts ATM y compran más convexidad de cola por dólar de prima.</p>
+<p>El argumento de AQR termina acá. Los puts pierden plata en promedio. Por lo tanto, perjudican el rendimiento de la cartera.</p>
+<p>Este razonamiento está incompleto. Mira solo el retorno promedio del put (el <strong>primer momento estadístico</strong>, la media). Ignora lo que el put le hace a la volatilidad de la cartera (el <strong>segundo momento</strong>, la varianza). La capitalización compuesta depende de los dos.</p>
+<h2 id="how-volatility-destroys-compounding"><a class="zola-anchor" href="#how-volatility-destroys-compounding" aria-label="Anchor link for: how-volatility-destroys-compounding">#</a>Cómo la volatilidad destruye la capitalización compuesta</h2>
+<p>Si invertís plata y ganás el mismo retorno todos los años, tu riqueza se capitaliza de forma pareja. Pero si los retornos fluctúan, aun con el mismo <em>promedio</em>, terminás con menos. Esto se llama <a href="https://federicocarrone.com/es/series/leptokurtic/at-the-core-of-finance-lies-geometry-in-the-end-its-all-jensens-inequality/"><strong>drenaje de varianza</strong></a> (variance drain), y es la clave para entender por qué funciona la estrategia de Spitznagel.</p>
+<p>La tasa de crecimiento geométrica (compuesta) de una cartera es aproximadamente (para retornos chicos en relación con 1, bajo supuestos lognormales):</p>
+<p>$$G \approx \mu - \frac{\sigma^2}{2}$$</p>
+<p>Acá $\mu$ es el retorno medio aritmético (el promedio simple de todos los retornos anuales) y $\sigma$ es el desvío estándar de esos retornos (una medida de cuánto fluctúan). El término $\frac{\sigma^2}{2}$ es el drenaje de varianza: la penalidad que la volatilidad le impone a la capitalización.</p>
+<p>Un ejemplo simple muestra por qué pasa esto. Empezás con 100 dólares. Ganás 50% un año y perdés 50% el siguiente.</p>
+<ul>
+<li>Después del año 1: $100 \times 1.5 = 150$</li>
+<li>Después del año 2: $150 \times 0.5 = 75$</li>
+</ul>
+<p>El retorno promedio aritmético es $\frac{+50% + (-50%)}{2} = 0%$. Pero no terminás con 100 dólares. Terminás con 75. Perdiste 25% a pesar de un retorno promedio de cero. La ganancia y la pérdida fueron simétricas en términos porcentuales, pero la pérdida se aplicó sobre una base más grande (150 dólares), así que se llevó más de lo que la ganancia había sumado. Eso es el drenaje de varianza.</p>
+<p>El drenaje es <strong>cuadrático</strong> en la volatilidad, o sea que crece con el <em>cuadrado</em> de las fluctuaciones:</p>
+<table><thead><tr><th style="text-align: center">Volatilidad de la cartera ($\sigma$)</th><th style="text-align: center">Drenaje de varianza ($\frac{\sigma^2}{2}$)</th></tr></thead><tbody>
+<tr><td style="text-align: center">10%</td><td style="text-align: center">0.5%/yr</td></tr>
+<tr><td style="text-align: center">20%</td><td style="text-align: center">2.0%/yr</td></tr>
+<tr><td style="text-align: center">40%</td><td style="text-align: center">8.0%/yr</td></tr>
+</tbody></table>
+<p>Duplicar la volatilidad cuadruplica el drenaje. Esto significa que los drawdowns grandes son desproporcionadamente costosos para la riqueza de largo plazo. Un solo crash de 50% cuesta más en términos de capitalización que diez correcciones de 5%, aunque el porcentaje total perdido sea el mismo.</p>
+<p>En SPY (2008 a 2025):</p>
+<ul>
+<li>Media aritmética ($\mu$): 12,14%/año</li>
+<li>Media geométrica ($G$): 10,65%/año</li>
+<li>Drenaje de varianza ($\frac{\sigma^2}{2}$): 1,47%/año</li>
+<li>Pico del drenaje móvil durante la crisis de 2008: 10,5%/año</li>
+</ul>
+<p><strong>La tesis de Spitznagel trata sobre este segundo término.</strong> Si los puts reducen la varianza de la cartera cortando los peores drawdowns, la reducción de $\frac{\sigma^2}{2}$ puede superar la prima pagada. Un put cuesta plata en promedio (perjudica a $\mu$, el primer momento). Pero al truncar las peores pérdidas, reduce el lastre cuadrático sobre la cartera (ayuda con $\frac{\sigma^2}{2}$, el segundo momento). El efecto neto sobre el crecimiento compuesto $G$ puede ser positivo porque el drenaje de varianza crece con el <em>cuadrado</em> de la pérdida. Evitar unos pocos drawdowns grandes ahorra más en términos de capitalización de lo que cuesta la prima acumulada.</p>
+<h2 id="fat-tails-and-put-mispricing"><a class="zola-anchor" href="#fat-tails-and-put-mispricing" aria-label="Anchor link for: fat-tails-and-put-mispricing">#</a>Colas pesadas y el mal precio de los puts</h2>
+<p>Taleb hace un argumento relacionado pero distinto en <a rel="noopener external" target="_blank" href="https://en.wikipedia.org/wiki/The_Black_Swan:_The_Impact_of_the_Highly_Improbable"><em>El cisne negro</em></a> y en <a rel="noopener external" target="_blank" href="https://arxiv.org/abs/2001.10488"><em>Statistical Consequences of Fat Tails</em></a>.</p>
+<p>Los modelos estándar de valuación de opciones (como <a rel="noopener external" target="_blank" href="https://en.wikipedia.org/wiki/Black%E2%80%93Scholes_model">Black-Scholes</a>) suponen que los retornos siguen algo parecido a una <strong>distribución normal (gaussiana)</strong>. En una distribución normal, los eventos lejos del promedio son extraordinariamente raros. Un crash de la escala de 2008 o 2020 queda tan adentro de las colas que los modelos gaussianos lo tratan como prácticamente despreciable para armar una cartera común.</p>
+<p>En la realidad, en la muestra 2008 a 2025 que estudiamos acá, SPY tuvo varios drawdowns de alrededor de 30% o peores, incluidos 2008-09 y 2020, con 2022 cerca. Los mercados reales tienen <strong>colas pesadas</strong> (fat tails): <a href="https://federicocarrone.com/es/series/leptokurtic/twenty-centuries-of-financial-data/">los eventos extremos son mucho más frecuentes de lo que predicen los modelos gaussianos</a>. La probabilidad de un crash grande no es astronómicamente chica. Es órdenes de magnitud más alta de lo que sugeriría un modelo de colas livianas.</p>
+<p>Esto tiene una consecuencia directa para el precio de los puts. Los mercados de opciones sí ponen precio al sesgo (skew): los puts deep OTM cotizan con una volatilidad implícita más alta que las opciones ATM, lo que refleja cierta conciencia del riesgo de cola. Pero aun con el skew en el precio, <strong>los puts deep OTM pueden seguir siendo baratos en relación con la frecuencia realizada de crashes</strong>. La VRP muestra que los puts son caros en relación con la volatilidad realizada en tiempos normales. Pero la comparación relevante para los puts deep OTM no es la volatilidad realizada promedio; es la frecuencia y la magnitud reales de los drawdowns extremos. La frecuencia observada de drawdowns grandes en nuestra muestra es mucho más alta de lo que implicaría una base gaussiana.</p>
+<p>Taleb lo llama la diferencia entre <strong>Mediocristán</strong> (donde la estadística gaussiana funciona, como en la altura de las personas) y <strong>Extremistán</strong> (donde no funciona, como en los retornos financieros). El S&amp;P 500 vive en Extremistán.</p>
+<p>El argumento del drenaje de varianza (los puts reducen $\frac{\sigma^2}{2}$) y el argumento del mal precio (los puts son baratos en relación con las verdaderas probabilidades de cola) son independientes. Cualquiera de los dos solo podría justificar la estrategia. Juntos explican por qué los resultados son tan fuertes como son.</p>
+<h2 id="theoretical-foundations"><a class="zola-anchor" href="#theoretical-foundations" aria-label="Anchor link for: theoretical-foundations">#</a>Fundamentos teóricos</h2>
+<p>El argumento del drenaje de varianza y el del mal precio por colas pesadas tienen raíces más profundas de lo que sugiere el debate entre Spitznagel y AQR.</p>
+<p><strong>Ole Peters y la economía de la ergodicidad.</strong> La fórmula del drenaje de varianza $G \approx \mu - \frac{\sigma^2}{2}$ es un caso particular de una idea más amplia. <a rel="noopener external" target="_blank" href="https://www.nature.com/articles/s41567-019-0732-0">Peters (2019)</a> sostiene que el razonamiento clásico del valor esperado falla en procesos multiplicativos como el crecimiento de una cartera. El promedio de conjunto (ensemble average: lo que pasa entre muchos inversores en paralelo) se aparta del promedio temporal (lo que le pasa a un inversor a lo largo de muchos períodos). Para un solo inversor que capitaliza durante décadas, lo que importa es el promedio temporal, y siempre es más bajo que el promedio de conjunto cuando los retornos fluctúan. La estrategia de Spitznagel funciona porque mejora la tasa de crecimiento del promedio temporal, aunque reduzca el retorno del promedio de conjunto (al pagar prima). La mayor parte de las finanzas optimiza el promedio equivocado.</p>
+<p><strong>Bouchaud sobre colas pesadas y cobertura.</strong> <a rel="noopener external" target="_blank" href="https://www.cfm.com/wp-content/uploads/2022/12/237-1994-real-world-options-smile-and-residual-risk.pdf">Bouchaud, Iori y Sornette (1996)</a> mostraron que en mercados de colas pesadas la cobertura delta de Black-Scholes deja un riesgo residual grande. El modelo estándar supone rebalanceo continuo en un mundo gaussiano; los mercados reales tienen saltos y colas pesadas que hacen imposible una cobertura perfecta. Esto significa que los vendedores de opciones cargan con más riesgo del que sugieren sus modelos, y que los compradores de opciones (como quienes cubren colas) reciben más protección de la que los modelos ponen en el precio. Esta es la base teórica de por qué los puts deep OTM pueden ser sistemáticamente baratos en relación con el verdadero riesgo de cola.</p>
+<p><strong>Sornette sobre los crashes endógenos.</strong> <a rel="noopener external" target="_blank" href="https://press.princeton.edu/books/paperback/9780691175959/why-stock-markets-crash">Sornette (2003)</a> sostiene que los crashes grandes no son shocks exógenos sino inestabilidades endógenas, el resultado de circuitos de retroalimentación que se refuerzan a sí mismos (comportamiento de manada, apalancamiento, gestión de riesgo procíclica) y que se acumulan durante meses o años antes de liberarse de golpe. Su modelo <a rel="noopener external" target="_blank" href="https://en.wikipedia.org/wiki/Didier_Sornette">Log-Periodic Power Law Singularity (LPPLS)</a> intenta detectar esas firmas. Esto es relevante para nuestro hallazgo sobre las señales macro: los indicadores estándar (VIX, curva de rendimientos, spreads de crédito) miden niveles de riesgo pero no la acumulación endógena que precede a los crashes. El enfoque de Sornette es estructuralmente distinto (busca patrones de aceleración en el precio mismo), aunque su historial en tiempo real sigue en discusión.</p>
+<p><strong>Modelos de desastres raros.</strong> <a rel="noopener external" target="_blank" href="https://academic.oup.com/qje/article-abstract/121/3/823/1917876">Barro (2006)</a> formalizó la idea de que la prima de riesgo de las acciones puede ser en sí misma una compensación por eventos catastróficos raros. Si los inversores exigen retornos promedio más altos porque los crashes pasan, entonces la prima de riesgo de las acciones y la prima de la cobertura de cola son dos caras de la misma moneda. <a rel="noopener external" target="_blank" href="https://academic.oup.com/rfs/article/27/10/2841/1607080">Kelly y Jiang (2014)</a> mostraron que el riesgo de cola variable en el tiempo tiene precio en el corte transversal de las acciones. <a rel="noopener external" target="_blank" href="https://scholars.duke.edu/publication/732839">Bollerslev, Tauchen y Zhou (2009)</a> demostraron que la prima de riesgo de varianza predice los retornos futuros de las acciones. La misma VRP que hace caros los puts también anticipa los retornos futuros de las acciones.</p>
+<p><strong>Bhansali sobre la gestión de riesgo ofensiva.</strong> <a rel="noopener external" target="_blank" href="https://www.pm-research.com/content/iijpormgmt/34/4/68">Bhansali (2008)</a> planteó la cobertura de colas como un programa sistemático antes de que estallara la crisis: qué instrumentos usar (puts deep OTM, payer swaptions), cómo dimensionarlos y cómo presupuestar el costo de mantenerlos (carry). Bhansali y Davis (2010) hicieron después el argumento más difícil: el valor real de la cobertura no es el seguro contra la caída, es tener efectivo justo cuando otros activos están baratos porque hay vendedores forzados. Monetizás la cobertura, la volvés a invertir en el riesgo castigado, y el crash pasa de un “vender barato” forzado a un “comprar barato” financiado. La convexidad es ofensiva, no solo defensiva. Bhansali, Chang, Holdom y Rappaport (2020) afinaron esto con el caso de marzo de 2020: la mayoría de los programas de cobertura de cola fracasan no porque el pago no llegue, sino porque quienes los tienen se congelan y nunca monetizan en el momento justo. La disciplina se basa en reglas: cosechar en múltiplos o umbrales de drawdown definidos, volver a invertir en riesgo y después restablecer la cobertura. Esta es también la refutación directa más fuerte a la alternativa de <a rel="noopener external" target="_blank" href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=2934538">Israelov</a> de “simplemente tené menos acciones”: tener efectivo te da un drawdown más chico, pero no te da un multiplicador de fuerza en el piso, justo cuando más querés ser comprador.</p>
+<h2 id="the-core-disagreement"><a class="zola-anchor" href="#the-core-disagreement" aria-label="Anchor link for: the-core-disagreement">#</a>El desacuerdo de fondo</h2>
+<p>Acá es donde el debate se rompe. Los dos bandos no están probando la misma cartera.</p>
+<h3 id="what-aqr-tests"><a class="zola-anchor" href="#what-aqr-tests" aria-label="Anchor link for: what-aqr-tests">#</a>Qué prueba AQR</h3>
+<p>AQR prueba carteras en las que <strong>vendés parte de tus acciones</strong> para comprar puts:</p>
+<p>$$R_{\text{portfolio}} = (1-w) \cdot R_{\text{SPY}} + w \cdot R_{\text{puts}}$$</p>
+<p>Con $w = 1%$: tenés 99% en acciones y 1% en puts. Cartera total: 100%.</p>
+<p>El argumento de AQR parece intuitivo: estás sacando plata de tu mejor activo (las acciones, que en promedio suben) y poniéndola en un activo con retorno esperado negativo (los puts, que la mayor parte del tiempo vencen sin valor). Pero hay una segunda diferencia, menos obvia: las pruebas publicadas de AQR usan <strong>puts cerca del dinero</strong> (alrededor de 5% fuera del dinero, delta de alrededor de $-0.35$). Estos puts son caros por dólar de convexidad ante crisis porque gastan mucha prima en protección contra caídas de rutina. <a rel="noopener external" target="_blank" href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=2934538">Israelov (2019)</a> lo confirmó: su paper “Pathetic Protection” prueba puts justo en este rango de delta y encuentra retornos negativos.</p>
+<p>Cuando corremos el enfoque que reduce la asignación con <strong>puts deep OTM</strong>, el resultado mejora en relación con la protección cerca del dinero pero sigue sin respaldar la estrategia principal. Vender SPY para financiar los puts resigna demasiada prima de riesgo de las acciones. Ese es el punto más fuerte de AQR. La configuración que sobrevive no es “puts en lugar de acciones”; es un overlay convexo chico, financiado externamente, encima de la cartera completa de acciones.</p>
+<h3 id="what-spitznagel-actually-does"><a class="zola-anchor" href="#what-spitznagel-actually-does" aria-label="Anchor link for: what-spitznagel-actually-does">#</a>Qué hace realmente Spitznagel</h3>
+<p>Spitznagel mantiene <strong>100% en acciones</strong> y compra puts con un presupuesto chico y separado, por encima:</p>
+<p>$$R_{\text{portfolio}} = 1.0 \cdot R_{\text{SPY}} + w \cdot R_{\text{puts}}$$</p>
+<p>La estrategia requiere una cantidad chica de capital más allá de la posición central en acciones para financiar la prima de los puts. Algunos podrían llamar a esto apalancamiento. Pero es fundamentalmente distinto del apalancamiento común.</p>
+<p>El apalancamiento común es pedir plata prestada para comprar más acciones. Si te endeudás para tener 130% en acciones, tus ganancias son 30% más grandes pero tus pérdidas también. Los drawdowns empeoran en proporción al apalancamiento. El pago es simétrico: el apalancamiento amplifica por igual los buenos y los malos resultados.</p>
+<p>Un overlay de puts funciona distinto. Es <strong>asimétrico</strong>:</p>
+<ul>
+<li>En mercados tranquilos, perdés de a poco una prima chica y conocida (el costo de los puts).</li>
+<li>En un crash, los puts pagan entre 10 y 50 veces la prima pagada.</li>
+</ul>
+<p>Esta asimetría se da porque la sensibilidad de un put deep OTM al mercado (su <strong>delta</strong>, $\Delta$) aumenta a medida que los precios caen. La delta mide cuánto cambia el precio del put por cada dólar de cambio en la acción. Un put deep OTM arranca con una delta cercana a cero (casi no reacciona a los movimientos del mercado). A medida que el mercado cae y el put se acerca a estar “en el dinero”, la delta se acerca a $-1.0$ (se mueve dólar por dólar con la acción). Una posición chica se convierte en una cobertura grande justo cuando la necesitás.</p>
+<p>El análisis publicado de AQR difiere del de Spitznagel en dos dimensiones: el financiamiento/enfoque (vender acciones para comprar puts, o mantener intacta la cartera de acciones y financiar la cobertura por separado) y la selección de puts (cerca del dinero o deep OTM). Las dos diferencias importan. La selección de puts determina si la porción de opciones compra convexidad de cola útil; el financiamiento determina si la prima de riesgo de las acciones se queda en la cartera. Los resultados positivos del artículo requieren las dos cosas: selección deep OTM y un overlay financiado externamente.</p>
+<p><img width="4056" height="2306" src="/images/charts/spitznagel-funding-selection-matrix.png" alt="Una matriz de dos por dos que compara la selección de puts y el financiamiento. Cerca del dinero más financiamiento que reduce la asignación es la prueba de AQR e Israelov y fracasa. Deep OTM más financiamiento que reduce la asignación mejora el instrumento pero igual resigna prima de riesgo de las acciones. Cerca del dinero más financiamiento externo preserva la exposición a acciones pero compra una protección costosa contra caídas de rutina. Deep OTM más financiamiento externo es el cuadrante de Spitznagel y funciona en regímenes de crash, con una brecha bruta de +6,07pp contra SPY solo con el presupuesto de 3,3% en esta muestra." /></p>
+<p><img width="3629" height="1914" src="/images/charts/spitznagel-1-convexity-payoff.png" alt="Curvas de pago esquemáticas de tres estrategias que despliegan cada una el 1% del capital. El apalancamiento lineal se mueve de forma simétrica con el mercado. Los puts cerca del dinero dan un colchón lineal por debajo de su strike. Los puts deep OTM se mantienen casi planos ante movimientos normales y explotan en valor por debajo de su strike, lo que ilustra la ventaja de la convexidad." /></p>
+<p>El debate público fue áspero. <a rel="noopener external" target="_blank" href="https://www.bloomberg.com/news/articles/2020-05-21/taleb-spars-with-asness-on-twitter-over-tail-risk-hedges">Taleb y Asness se cruzaron en público en mayo de 2020</a> sobre si los retornos de Universa de marzo de 2020 probaban que la estrategia funciona. <a rel="noopener external" target="_blank" href="https://www.bloomberg.com/opinion/articles/2023-04-06/universa-s-3-126-black-swan-return-is-legit-but-with-an-asterisk">Aaron Brown (ex AQR) escribió en Bloomberg</a> que los retornos porcentuales de Universa son “legítimos pero con un asterisco”: el 3.612% es sobre la asignación a puts, no sobre la cartera total. <a rel="noopener external" target="_blank" href="https://www.bloomberg.com/news/articles/2020-04-17/calpers-cio-says-his-hedges-worked-better-than-tail-risk-funds">El entonces CIO de CalPERS, Ben Meng, sostuvo</a> que sus coberturas alternativas habían rendido más que los fondos de riesgo de cola. Estos desacuerdos muchas veces se reducen al enfoque: qué denominador usás y si financiaste los puts vendiendo acciones. El trabajo posterior de AQR (<a rel="noopener external" target="_blank" href="https://www.aqr.com/Insights/Research/White-Papers/Pathetic-Protection-The-Elusive-Benefits-of-Protective-Puts">Israelov (2019)</a> y <a rel="noopener external" target="_blank" href="https://www.aqr.com/insights/research/white-papers/tail-risk-hedging-contrasting-put-and-trend-strategies">Hurst, Ooi y Pedersen (2017)</a>) sigue probando puts ATM o cerca del dinero en el enfoque de vender acciones para financiar puts. Ninguno de los dos papers prueba el overlay deep OTM que Spitznagel realmente opera.</p>
+<h2 id="results"><a class="zola-anchor" href="#results" aria-label="Anchor link for: results">#</a>Resultados</h2>
+<p>Todas las pruebas usan puts deep OTM sobre datos reales de opciones sobre SPY. La configuración por defecto en la que se centra el artículo, después de la corrección, es:</p>
+<ul>
+<li>Filtro <strong>por strike</strong>: strike entre 55% y 60% del spot (≈ 40-45% OTM al entrar en la operación)</li>
+<li>DTE (días al vencimiento) de 90 a 180 días al entrar</li>
+<li>Salida cuando el DTE baja a 30 (≈ 60-150 días de tenencia)</li>
+<li>Rebalanceo <strong>bimestral</strong> (roll una vez cada dos meses)</li>
+<li>Asignación de 100% a SPY, con la prima de los puts financiada externamente por encima</li>
+<li>Chequeos de salida diarios; el efectivo liberado en cada salida se reinvierte de inmediato en SPY al precio de ese mismo día (el patrón de “monetizar en el piso”)</li>
+</ul>
+<p>Una nota de terminología: <strong>“deep OTM”</strong> significa que el strike del put está muy por debajo del precio de mercado actual. Un put 40% OTM corresponde, muy a grandes rasgos, a una probabilidad muy baja de terminar en el dinero en regímenes tranquilos, y mucho más alta en regímenes de estrés. Acá la delta y las probabilidades implícitas en las opciones son solo heurísticas, no probabilidades literales de ganancia en el mundo real. Estos puts son baratos por dólar de nocional, pero cuando el mercado se derrumba los puts más profundos pueden multiplicar su valor entre 10 y 50 veces.</p>
+<p>Una nota sobre la elección del filtro: elegimos los puts por <strong>ratio strike/spot</strong> y no por delta. Filtrar por delta produce una profundidad que se desplaza con la volatilidad implícita: en el régimen de alta volatilidad de 2008, una delta de -0,02 corresponde a puts apenas 7% fuera del dinero; en el tranquilo 2017, la misma delta corresponde a puts 30% fuera del dinero. Los strikes que comprás en realidad no son los que describe la literatura. Filtrar por ratio strike/spot mantiene constante la profundidad del put sin importar la IV, que es lo que realmente significa el relato de Spitznagel sobre puts “de 5 sigmas” o “30% OTM”. Todos los resultados que siguen usan el filtro por strike salvo que se diga lo contrario.</p>
+<h3 id="the-calm-period-test-2012-2018"><a class="zola-anchor" href="#the-calm-period-test-2012-2018" aria-label="Anchor link for: the-calm-period-test-2012-2018">#</a>La prueba del período tranquilo: 2012-2018</h3>
+<p>Antes de mostrar 17 años de datos que incluyen tres crashes grandes, empezamos por la prueba más difícil para la estrategia: el <strong>tramo de 7 años más tranquilo de nuestra muestra</strong>. De 2012 a 2018, ninguna corrección superó -19,3%. No hubo GFC (la crisis financiera global), no hubo COVID. La pregunta es si la estrategia se desangra sin un evento de cola.</p>
+<p><strong>Enfoque de Spitznagel</strong> (100% acciones, puts 40-45% OTM por strike por encima, DTE 90-180, salida con DTE 30, roll bimestral) durante 2012-2018:</p>
+<table><thead><tr><th>Configuración</th><th style="text-align: center">Retorno anual</th><th style="text-align: center">vs SPY</th><th style="text-align: center">Drawdown máximo</th></tr></thead><tbody>
+<tr><td>100% SPY (base)</td><td style="text-align: center">+12.35%</td><td style="text-align: center"></td><td style="text-align: center">-19.3%</td></tr>
+<tr><td>+ 0.5%/yr puts</td><td style="text-align: center">+9.27%</td><td style="text-align: center">-3.08pp</td><td style="text-align: center">-19.1%</td></tr>
+<tr><td>+ 1.0%/yr puts</td><td style="text-align: center">+9.30%</td><td style="text-align: center">-3.05pp</td><td style="text-align: center">-16.6%</td></tr>
+<tr><td>+ 3.3%/yr puts</td><td style="text-align: center">+9.40%</td><td style="text-align: center">-2.95pp</td><td style="text-align: center">-19.3%</td></tr>
+</tbody></table>
+<p>Esta es la imagen honesta del seguro. En un período con pocas colas, la estrategia <strong>rinde menos</strong> que SPY por unos 3pp/año con cualquier presupuesto. El lastre de la prima es real y continuo; la pequeña corrección de 2018 (-19% de pico a piso) no es lo bastante profunda como para monetizar un put 40% OTM. Los strikes más fuera del dinero, que pagan muchísimo en un crash de verdad, quedan demasiado lejos como para que los toque una corrección común. El overlay de Spitznagel de 0,5% habría perdido alrededor de 22% acumulado contra comprar y mantener en este tramo de siete años.</p>
+<p>Así se ve exactamente un seguro: una prima chica y constante que no devuelve prácticamente nada en los años tranquilos y que paga en los años de crisis. La estrategia no inventa alfa en mercados planos. Lo que hace es mantener abiertas sus opciones. Cuando llega el crash, el pago convexo está ahí para monetizarlo. Cuando no llega, pagaste la prima por nada, y a lo largo de una década tranquila eso suma un lastre acumulado considerable. Los números del período completo que siguen recuperan el costo (y algo más) solo porque dos crashes, la GFC de 2008-09 y el COVID de 2020, quedan a cada lado del tramo tranquilo del medio.</p>
+<p><img width="1308" height="650" src="/images/charts/spitznagel-equity-curves-real.png" alt="Curvas de capital del backtester, 2008 a 2025: SPY solo contra el overlay con el enfoque de Spitznagel y el presupuesto por defecto del artículo de 3,3%/año. El overlay sigue de cerca a SPY entre crashes y se adelanta en los drawdowns de la GFC de 2008-09 y del COVID de 2020; la brecha se amplía en cada crash. Los períodos bajistas de la GFC, el COVID y 2022 aparecen sombreados." /></p>
+<h3 id="what-aqr-s-published-configuration-actually-does-2008-2025"><a class="zola-anchor" href="#what-aqr-s-published-configuration-actually-does-2008-2025" aria-label="Anchor link for: what-aqr-s-published-configuration-actually-does-2008-2025">#</a>Qué hace realmente la configuración publicada de AQR (2008-2025)</h3>
+<p>La muestra completa de 17 años incluye la GFC de 2008, el crash del COVID de 2020 y el mercado bajista de 2022. La crítica publicada de AQR prueba <strong>puts cerca del dinero</strong> (alrededor de 5% OTM, delta $\approx -0.35$) dentro del enfoque que reduce la asignación (vender SPY para financiar los puts). Estos puts tienen un decaimiento theta alto y una eficiencia pobre como cobertura de cola por dólar de prima. Aun con presupuestos chicos, acumulan lastre de prima más rápido de lo que ahorran en protección contra drawdowns. El resultado de <a rel="noopener external" target="_blank" href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=2934538">Pathetic Protection</a> de Israelov es la referencia canónica del resultado negativo de esta configuración; no la volvemos a probar acá.</p>
+<p>El error de la crítica publicada de AQR no es que el resultado esté mal dentro de la configuración que probaron, es que esa configuración no coincide con lo que hacen Spitznagel y Universa. Las pruebas de AQR varían <strong>dos</strong> dimensiones a la vez: el enfoque (sin apalancamiento / que reduce la asignación) Y la selección de puts (cerca del dinero, delta $\approx -0.35$). Las dos elecciones se acumulan en contra de la estrategia y una en contra de la otra. Los puts deep OTM, 40% OTM, cuestan una fracción por unidad de protección nocional, y el enfoque financiado externamente preserva la exposición a acciones que financia la capitalización. A continuación probamos la configuración que Spitznagel realmente propone.</p>
+<h3 id="spitznagel-framing-100-stocks-plus-puts-on-top-2008-2025"><a class="zola-anchor" href="#spitznagel-framing-100-stocks-plus-puts-on-top-2008-2025" aria-label="Anchor link for: spitznagel-framing-100-stocks-plus-puts-on-top-2008-2025">#</a>Enfoque de Spitznagel: 100% acciones más puts por encima (2008-2025)</h3>
+<p>La muestra completa de 17 años con puts 40-45% OTM por strike, DTE 90-180 al entrar, salida cuando el DTE baja a 30, roll bimestral, asignación de 100% a SPY más un presupuesto externo para puts. Cada fila de la tabla se reproduce con un solo comando (ver la sección Código más abajo).</p>
+<table><thead><tr><th>Configuración</th><th style="text-align: center">Retorno anual</th><th style="text-align: center">Brecha bruta vs SPY</th><th style="text-align: center">Drawdown máximo</th><th style="text-align: center">Final (inicio con $1M)</th></tr></thead><tbody>
+<tr><td>100% SPY (base)</td><td style="text-align: center">+10.68%</td><td style="text-align: center"></td><td style="text-align: center">-51.9%</td><td style="text-align: center">$5.6M</td></tr>
+<tr><td>100% SPY + 0.5%/yr puts</td><td style="text-align: center">+12.06%</td><td style="text-align: center">+1.39pp</td><td style="text-align: center">-41.3%</td><td style="text-align: center">$6.9M</td></tr>
+<tr><td>100% SPY + 1.0%/yr puts</td><td style="text-align: center">+13.21%</td><td style="text-align: center">+2.54pp</td><td style="text-align: center">-31.2%</td><td style="text-align: center">$8.2M</td></tr>
+<tr><td>100% SPY + 2.0%/yr puts</td><td style="text-align: center">+15.03%</td><td style="text-align: center">+4.36pp</td><td style="text-align: center">-30.8%</td><td style="text-align: center">$10.8M</td></tr>
+<tr><td>100% SPY + 3.3%/yr puts</td><td style="text-align: center">+16.74%</td><td style="text-align: center">+6.07pp</td><td style="text-align: center">-30.2%</td><td style="text-align: center">$13.9M</td></tr>
+<tr><td>100% SPY + 5.0%/yr puts</td><td style="text-align: center">+18.27%</td><td style="text-align: center">+7.59pp</td><td style="text-align: center">-32.3%</td><td style="text-align: center">$17.3M</td></tr>
+<tr><td>100% SPY + 7.0%/yr puts</td><td style="text-align: center">+19.39%</td><td style="text-align: center">+8.71pp</td><td style="text-align: center">-38.4%</td><td style="text-align: center">$20.3M</td></tr>
+<tr><td>100% SPY + 10.0%/yr puts</td><td style="text-align: center">+20.18%</td><td style="text-align: center">+9.50pp</td><td style="text-align: center">-44.1%</td><td style="text-align: center">$22.7M</td></tr>
+</tbody></table>
+<p>Dos patrones dominan la tabla.</p>
+<p>Primero, la <strong>brecha bruta contra SPY solo escala casi linealmente con el presupuesto hasta ~5%/año</strong>, y después sigue creciendo pero con rendimientos decrecientes, porque cada dólar marginal de prima compra cada vez menos pago convexo. La fila de 0,5%/año coincide con el presupuesto que Universa describe en público; aun a esa escala chica, la estrategia le gana a SPY solo por +1,4pp/año con un drawdown máximo 10pp mejor. Con 3,3%/año, la brecha bruta es de +6pp y el drawdown máximo mejora 22pp. Como el presupuesto para puts viene de afuera, esto no es lo mismo que un exceso puro sobre un benchmark con el mismo capital; el benchmark justo es SPY más la misma fuente de financiamiento externa, sin los puts. Volvemos sobre esto en las notas de implementación.</p>
+<p>Segundo, <strong>el drawdown máximo mejora hasta un presupuesto de ~3-5%/año y después empieza a empeorar</strong>, a medida que la posición en puts pasa a ser la fuente dominante de varianza de la cartera. Por encima de 7%/año, el drawdown se estira por la sangría de prima en los años tranquilos; por encima de 10%/año, la estrategia devuelve lo suficiente entre crashes como para empeorar de forma notable el peor piso.</p>
+<p>El punto óptimo ajustado por riesgo cae en <strong>3,3%/año</strong> para las métricas que enfatiza este artículo: el pico del Sortino, un drawdown máximo 22pp mejor y una brecha bruta de +6,07pp/año contra SPY solo. Para una implementación más conservadora que coincida con el tamaño documentado por Universa, la fila de <strong>0,5%/año</strong> es la elección natural: brecha histórica más chica, lastre chico y una mejora considerable del drawdown.</p>
+<p><img width="4154" height="2194" src="/images/charts/spitznagel-drawdown-by-budget.png" alt="Gráfico de barras que compara el drawdown máximo de SPY solo con presupuestos de puts deep OTM financiados externamente de 0,5% a 10% por año. SPY pierde -51,9%. El overlay mejora el drawdown a -41,3% con 0,5%, a alrededor de -31% con 1-2% y a -30,2% con 3,3%, y después empeora a medida que el presupuesto de puts sube a 7% y 10%." /></p>
+<h3 id="convexity-breakdown"><a class="zola-anchor" href="#convexity-breakdown" aria-label="Anchor link for: convexity-breakdown">#</a>Desglose de la convexidad</h3>
+<p>La tabla siguiente muestra el panorama completo. El <strong>ratio de Sharpe</strong> mide el retorno ajustado por riesgo: $\text{Sharpe} = \frac{R_\text{portfolio}}{\sigma_\text{portfolio}}$. Un Sharpe más alto significa más retorno por unidad de riesgo. Todos los ratios de Sharpe usan una tasa libre de riesgo de 0%.</p>
+<table><thead><tr><th>Estrategia</th><th style="text-align: center">Prima %/año</th><th style="text-align: center">Anual %</th><th style="text-align: center">Brecha bruta %</th><th style="text-align: center">Retorno por 1% de prima</th><th style="text-align: center">DD máx. %</th><th style="text-align: center">Vol. %</th><th style="text-align: center">Sharpe</th></tr></thead><tbody>
+<tr><td>100% SPY (base)</td><td style="text-align: center">0.00</td><td style="text-align: center">10.68</td><td style="text-align: center">+0.00</td><td style="text-align: center">n/d</td><td style="text-align: center">-51.9</td><td style="text-align: center">20.0</td><td style="text-align: center">0.534</td></tr>
+<tr><td>+ 0.5%/yr deep OTM</td><td style="text-align: center">0.50</td><td style="text-align: center">12.06</td><td style="text-align: center">+1.39</td><td style="text-align: center">2.78</td><td style="text-align: center">-41.3</td><td style="text-align: center">19.7</td><td style="text-align: center">0.613</td></tr>
+<tr><td>+ 1.0%/yr deep OTM</td><td style="text-align: center">1.00</td><td style="text-align: center">13.21</td><td style="text-align: center">+2.54</td><td style="text-align: center">2.54</td><td style="text-align: center">-31.2</td><td style="text-align: center">20.8</td><td style="text-align: center">0.636</td></tr>
+<tr><td>+ 2.0%/yr deep OTM</td><td style="text-align: center">2.00</td><td style="text-align: center">15.03</td><td style="text-align: center">+4.36</td><td style="text-align: center">2.18</td><td style="text-align: center">-30.8</td><td style="text-align: center">25.2</td><td style="text-align: center">0.597</td></tr>
+<tr><td>+ 3.3%/yr deep OTM</td><td style="text-align: center">3.30</td><td style="text-align: center">16.74</td><td style="text-align: center">+6.07</td><td style="text-align: center">1.84</td><td style="text-align: center">-30.2</td><td style="text-align: center">32.2</td><td style="text-align: center">0.519</td></tr>
+<tr><td>+ 5.0%/yr deep OTM</td><td style="text-align: center">5.00</td><td style="text-align: center">18.27</td><td style="text-align: center">+7.59</td><td style="text-align: center">1.52</td><td style="text-align: center">-32.3</td><td style="text-align: center">41.3</td><td style="text-align: center">0.442</td></tr>
+<tr><td>+ 7.0%/yr deep OTM</td><td style="text-align: center">7.00</td><td style="text-align: center">19.39</td><td style="text-align: center">+8.71</td><td style="text-align: center">1.24</td><td style="text-align: center">-38.4</td><td style="text-align: center">51.0</td><td style="text-align: center">0.380</td></tr>
+<tr><td>+ 10.0%/yr deep OTM</td><td style="text-align: center">10.00</td><td style="text-align: center">20.18</td><td style="text-align: center">+9.50</td><td style="text-align: center">0.95</td><td style="text-align: center">-44.1</td><td style="text-align: center">63.7</td><td style="text-align: center">0.317</td></tr>
+</tbody></table>
+<p>Se destacan dos cosas.</p>
+<p>Primero, el retorno por cada 1% de prima anual en puts baja de unas 2,78x con el presupuesto más chico que probamos a 0,95x con el más grande. Cada dólar adicional de prima compra menos convexidad que el anterior. Los primeros puts baratos que sumás a una cartera son los más eficientes; la cobertura marginal se erosiona a medida que la posición crece. El pago convexo es real, pero su tasa disminuye.</p>
+<p>Segundo, el ratio de Sharpe hace pico con el presupuesto de 1,0% (0,636), un escalón por encima del más chico que probamos. El Sharpe <strong>cae</strong> con presupuestos más altos aunque la brecha bruta contra SPY solo siga creciendo, porque la posición en puts agrega varianza al alza que el Sharpe penaliza igual que la varianza a la baja. Este es el límite del Sharpe como métrica para una estrategia cuyo único propósito es reformar la distribución de retornos de forma asimétrica. Las métricas centradas en la baja de la tabla siguiente cuentan otra historia.</p>
+<p><img width="3979" height="1725" src="/images/charts/spitznagel-4-budget-curves.png" alt="Gráfico de dos paneles que muestra los rendimientos decrecientes de la prima de puts. El panel izquierdo grafica la brecha bruta por cada 1% de prima anual, que baja a medida que crece el presupuesto. El panel derecho grafica el drawdown máximo y el Sharpe por presupuesto: el drawdown mejora hasta la zona de 3,3% mientras que el Sharpe hace pico antes y después cae, a medida que la porción de puts agrega volatilidad al alza." /></p>
+<h3 id="beyond-sharpe-downside-focused-metrics"><a class="zola-anchor" href="#beyond-sharpe-downside-focused-metrics" aria-label="Anchor link for: beyond-sharpe-downside-focused-metrics">#</a>Más allá del Sharpe: métricas centradas en la baja</h3>
+<p>El Sharpe trata igual la volatilidad al alza y a la baja. Pero la volatilidad al alza es bienvenida: no te molestan los retornos positivos grandes. Las métricas centradas en la baja dan una imagen más clara de cómo los puts reforman la distribución de retornos:</p>
+<table><thead><tr><th>Estrategia</th><th style="text-align: center">Sharpe</th><th style="text-align: center">Sortino</th><th style="text-align: center">Calmar</th><th style="text-align: center">DD máx. %</th><th style="text-align: center">Meses positivos %</th></tr></thead><tbody>
+<tr><td>100% SPY</td><td style="text-align: center">0.534</td><td style="text-align: center">0.650</td><td style="text-align: center">0.206</td><td style="text-align: center">-51.9</td><td style="text-align: center">66.5</td></tr>
+<tr><td>+ 0.5%/yr deep OTM</td><td style="text-align: center">0.613</td><td style="text-align: center">0.773</td><td style="text-align: center">0.292</td><td style="text-align: center">-41.3</td><td style="text-align: center">66.0</td></tr>
+<tr><td>+ 1.0%/yr deep OTM</td><td style="text-align: center">0.636</td><td style="text-align: center">0.863</td><td style="text-align: center">0.424</td><td style="text-align: center">-31.2</td><td style="text-align: center">67.0</td></tr>
+<tr><td>+ 2.0%/yr deep OTM</td><td style="text-align: center">0.597</td><td style="text-align: center">0.951</td><td style="text-align: center">0.489</td><td style="text-align: center">-30.8</td><td style="text-align: center">66.5</td></tr>
+<tr><td>+ 3.3%/yr deep OTM</td><td style="text-align: center">0.519</td><td style="text-align: center">0.958</td><td style="text-align: center">0.554</td><td style="text-align: center">-30.2</td><td style="text-align: center">67.0</td></tr>
+<tr><td>+ 5.0%/yr deep OTM</td><td style="text-align: center">0.442</td><td style="text-align: center">0.923</td><td style="text-align: center">0.566</td><td style="text-align: center">-32.3</td><td style="text-align: center">66.0</td></tr>
+<tr><td>+ 7.0%/yr deep OTM</td><td style="text-align: center">0.380</td><td style="text-align: center">0.879</td><td style="text-align: center">0.505</td><td style="text-align: center">-38.4</td><td style="text-align: center">65.5</td></tr>
+</tbody></table>
+<p>Las tres medidas ajustadas por riesgo hacen pico con tres presupuestos distintos, y esa diferencia es informativa.</p>
+<p>El <strong>Sharpe</strong> (retorno ÷ volatilidad total) hace pico con el presupuesto de <strong>1,0%</strong>. Más allá de eso cae porque los puts agregan, durante los pagos en los crashes, tanta varianza <em>al alza</em> como la que le recortan a la baja, y el Sharpe penaliza las dos por igual. Para una estrategia cuyo único propósito es reformar los retornos de forma asimétrica, el Sharpe subestima sistemáticamente la mejora.</p>
+<p>El <strong>Sortino</strong> (retorno ÷ solo el desvío a la baja) hace pico con el presupuesto de <strong>3,3%</strong>. El Sortino captura lo que el Sharpe se pierde: los puts reducen de forma desproporcionada el desvío <em>a la baja</em>, mientras que los pagos en los crashes suman al desvío <em>al alza</em>. Desde 0,650 (SPY), la métrica sube a 0,958 con 3,3%, una mejora de 47%. Aun con un presupuesto de 5%/año, el Sortino sigue 42% por encima del de SPY.</p>
+<p>El <strong>Calmar</strong> (retorno ÷ drawdown máximo) hace pico con el presupuesto de <strong>5,0%</strong>. Desde 0,206 (SPY) casi se triplica, a 0,566. El Calmar es el que más castiga los drawdowns, y el efecto principal de la estrategia sobre los drawdowns es truncar la cola de las pérdidas catastróficas. Aun con 3,3%, la mejora del Calmar es de 2,7x, considerable en relación con casi cualquier cosa que se le pueda hacer a una cartera de acciones con bonos o efectivo.</p>
+<p>El <strong>drawdown máximo</strong> en sí mejora de forma continua desde -51,9% (SPY) hasta alrededor de -30% en el rango de 1-5%/año, y después empieza a empeorar a medida que la estrategia devuelve demasiada prima durante los tramos tranquilos largos. El punto óptimo de drawdown mínimo está en un presupuesto de ~3,3%, con -30,2%.</p>
+<p>Quien pondere las tres medidas juntas llega al presupuesto de <strong>3,3%/año</strong> como el compromiso práctico: el pico del Sortino, un Calmar al 90% de su máximo y la mayor mejora del drawdown máximo disponible. El presupuesto de 1,0%/año es la alternativa conservadora para quienes le dan más peso al Sharpe.</p>
+<p><img width="1189" height="591" src="/images/charts/spitznagel-risk-metrics-peaks.png" alt="Gráfico de líneas de tres ratios ajustados por riesgo (Sharpe, Sortino, Calmar) contra el presupuesto de puts, de 0% a 10%/año. El Sharpe hace pico con 1,0% de presupuesto, el Sortino con 3,3% y el Calmar con 5,0%. Los tres picos en tres presupuestos distintos muestran por qué el “punto óptimo” depende por completo de qué métrica ponderás: el Sharpe penaliza la volatilidad al alza que los puts agregan durante los crashes, mientras que el Sortino y el Calmar premian el pago asimétrico." /></p>
+<p>La <strong>curtosis</strong> hace lo contrario de lo que uno esperaría. <strong>No</strong> se queda plana. La curtosis de SPY es 17,2; con un presupuesto de 0,5% sube a 31; con 1,0%, a 137; con 2,0%, a 276; con 3,3%, a 305. El overlay de puts no aplana la distribución: le agrega una cola derecha pesada encima de la cola izquierda pesada que ya existía. Pasado el punto óptimo, la posición en puts se convierte en la fuente dominante de riesgo de cola de la cartera. Esta es la razón más profunda por la que la estrategia se degrada con presupuestos altos aun cuando los crashes realizados pagan: la varianza que agregan los puts termina superando a la varianza que recortan.</p>
+<h3 id="the-diminishing-returns-of-higher-budgets"><a class="zola-anchor" href="#the-diminishing-returns-of-higher-budgets" aria-label="Anchor link for: the-diminishing-returns-of-higher-budgets">#</a>Los rendimientos decrecientes de los presupuestos más altos</h3>
+<p>Más presupuesto para puts no siempre es estrictamente mejor. Con presupuestos chicos, los puts reducen la varianza de la cartera al truncar la cola izquierda: la volatilidad se mantiene cerca del 20,0% de SPY hasta un presupuesto de ~1%. Pasado ese punto, los puts mismos empiezan a agregar una varianza al alza considerable: con 2%/año la volatilidad anualizada sube a 25,2%; con 3,3%/año, a 32,2%; con 5%/año, a 41,3%. La estructura de pagos que le da a la estrategia su convexidad también hace que la posición en puts sea cada vez más volátil a medida que crece.</p>
+<p>El ratio de Sharpe lo refleja directamente: sube de 0,534 (SPY solo) a 0,636 con un presupuesto de 1,0%, y después baja aunque la brecha bruta contra SPY solo siga creciendo. Pasado el pico del Sharpe, la estrategia sigue sumando Sortino y Calmar, pero con rendimientos decrecientes en la métrica que no distingue la volatilidad al alza.</p>
+<p>El drawdown máximo mejora de forma pareja en todo el rango que funciona, de -51,9% (SPY) a -30,2% con un presupuesto de 3,3%. Por encima de 5%/año empieza a empeorar, porque los tramos tranquilos largos acumulan una sangría de prima que ningún pago de un solo crash repara del todo. El punto óptimo de drawdown mínimo cae en el presupuesto de 3,3%/año.</p>
+<p>Por eso recomendamos el <strong>presupuesto de 3,3%/año</strong> como opción práctica por defecto para un inversor cuyo objetivo es el mejor retorno compuesto ajustado por riesgo y protegido a la baja: está en el pico del Sortino, cerca del pico del Calmar, con la mayor mejora del drawdown máximo disponible. El <strong>presupuesto de 1,0%/año</strong> es una alternativa defendible si le das más peso al Sharpe (volatilidad simétrica): da un alfa absoluto más chico (+2,54pp contra +6,07pp) pero un Sharpe más alto (0,636 contra 0,519). El <strong>presupuesto de 0,5%/año</strong> coincide con la escala que describe Universa: alfa chico, lastre chico, mejora modesta del drawdown.</p>
+<h2 id="the-central-thesis-spitznagel-is-right"><a class="zola-anchor" href="#the-central-thesis-spitznagel-is-right" aria-label="Anchor link for: the-central-thesis-spitznagel-is-right">#</a>La tesis central: Spitznagel tiene razón</h2>
+<p>Su tesis, dicha en simple: en un horizonte lo bastante largo, con el tipo de crashes que los mercados realmente tienen, los puts deep OTM financiados externamente encima de una exposición completa a acciones capitalizan más rápido que las acciones solas. No afirma que los puts ganen todos los años. No afirma que todo tramo de 5 años sea positivo. Afirma que el número de largo plazo sale adelante porque los pagos grandes y raros son lo bastante grandes, y lo bastante recurrentes, como para dominar el lastre constante de la prima entre uno y otro.</p>
+<p>Los datos dicen que tiene razón. A lo largo de 17 años de opciones reales sobre SPY, todos los presupuestos de 0,5% a 10% por año le ganan a SPY solo tanto en retorno compuesto como en drawdown máximo. Con el presupuesto recomendado de 3,3%/año, la estrategia capitaliza a 16,74%/año contra el 10,68% de SPY, con un drawdown máximo de -30,2% contra el -51,9% de SPY. Aun a la escala documentada de Universa, de 0,5%/año, la estrategia igual termina adelante (+1,39pp/año) con un drawdown bastante más chico. La auditoría da lo que dice el título: Spitznagel tiene razón.</p>
+<p>Vale la pena tener cuidado con lo que significa “tener razón” dentro de una muestra finita. Se sostienen tres cosas juntas.</p>
+<p>La estructura funciona. Los puts deep OTM, financiados externamente y en tamaño chico, le ganan a SPY solo en todas las particiones de validación cruzada que corrimos. La mejora del drawdown es real y grande, de 10 a 22 puntos porcentuales.</p>
+<p>El pago es convexo, no uniforme. Dos años de diecisiete se llevan la mayor parte de la brecha. Ese es el diseño de una cobertura de cola, no un defecto de la implementación. La prueba es la capitalización de largo plazo, no el alfa año por año.</p>
+<p>El número hacia adelante es más chico que el número dentro de muestra. Más o menos la mitad de la ventaja dentro de muestra sobrevive fuera de muestra en el walk-forward. Es un descuento sobre la magnitud, no sobre la estructura. Partí a la mitad cada número de brecha bruta de las tablas de arriba y vas a tener una expectativa hacia adelante defendible.</p>
+<p>Juntas, estas tres cosas describen la clase de activo que Spitznagel viene describiendo hace dos décadas: convexidad de cobertura de cola, con mal precio en relación con la verdadera frecuencia de catástrofes, y un crecimiento compuesto de largo plazo positivo cuando la implementación respeta sus elecciones estructurales (deep OTM, financiamiento externo, monetizar y reinvertir). Lo que este artículo agrega es la verificación empírica. Con la profundidad de strike y la forma de financiamiento que él propone, la clase de activo sobrevive 17 años de datos reales de SPY y tres crashes reales.</p>
+<h2 id="why-it-works-convexity-not-leverage"><a class="zola-anchor" href="#why-it-works-convexity-not-leverage" aria-label="Anchor link for: why-it-works-convexity-not-leverage">#</a>Por qué funciona: convexidad, no apalancamiento</h2>
+<p>La palabra “apalancamiento” engaña acá. La prima de los puts no es lo mismo que la exposición nocional. Cuando gastás 0,5% del valor de la cartera en puts deep OTM, no estás sumando 0,5% de exposición a acciones. Estás comprando convexidad contingente a la baja: un pago que es casi cero la mayor parte del tiempo y muy grande durante los crashes. Si en cambio gastaras ese 0,5% endeudándote para comprar más acciones, la brecha bruta de retorno sería de alrededor de 0,05%/año (0,5% de la prima de riesgo de las acciones). En cambio, con ese presupuesto observamos +1,39%/año en la muestra completa. La brecha observada es más o menos <strong>28 veces</strong> lo que produciría el apalancamiento lineal. El retorno extra no viene de más exposición al mercado. Viene de la convexidad del put, y el multiplicador está acotado por lo barata que esté la convexidad en el mercado: la misma prima de 0,5% compraría un pago mucho menor en un entorno donde el skew deep OTM esté caro.</p>
+<p>Esta distinción importa porque el apalancamiento común y un overlay de puts tienen efectos opuestos sobre las dos magnitudes que determinan el crecimiento compuesto:</p>
+<p>$$G \approx \mu - \frac{\sigma^2}{2}$$</p>
+<p>El <strong>apalancamiento común</strong> (endeudarse para comprar más acciones) escala los dos términos de forma proporcional. Si usás un apalancamiento de 1,5x, $\mu$ aumenta 50% pero $\sigma$ también aumenta 50%, así que $\sigma^2$ aumenta 125%. El drenaje de varianza crece más rápido que el retorno. Por eso los ETF apalancados <a rel="noopener external" target="_blank" href="https://www.investopedia.com/articles/financial-advisors/082515/why-leveraged-etfs-are-not-longterm-bet.asp">rinden menos que su múltiplo declarado</a> en períodos largos: ganan en el primer momento y pierden en el segundo.</p>
+<p><strong>Un overlay de puts</strong> actúa sobre cada momento por separado. La prima es un costo chico y lineal sobre $\mu$ (el primer momento). Pero el pago del put durante un crash trunca la cola izquierda de la distribución de retornos, lo que reduce de forma desproporcionada $\sigma^2$ (el segundo momento). Como el drenaje es cuadrático en la volatilidad, aun una reducción modesta de las pérdidas de cola ahorra más en términos de capitalización de lo que cuesta la prima.</p>
+<p>Un ejemplo concreto: supongamos que SPY cae 50% en un año. Sin puts, el aporte de ese solo año al drenaje de varianza es de más o menos $0.50^2 / 2 = 12.5%$. Con puts que compensan 10% de la caída (reduciendo la pérdida a 40%), el aporte al drenaje baja a $0.40^2 / 2 = 8.0%$, un ahorro de 4,5 puntos porcentuales, gracias a una posición en puts que costó 0,5% de la cartera.</p>
+<p>Taleb describe esta estructura como una <strong>barra con pesas</strong> (barbell) en <a rel="noopener external" target="_blank" href="https://en.wikipedia.org/wiki/Antifragile_(book)"><em>Antifrágil</em></a>: combinar una posición grande y segura con una chica y muy convexa, y evitar el medio. La cartera de Spitznagel es una barbell. El grueso (100%) está en un índice amplio de acciones. Una porción mínima (de 0,5% a 3,3% de prima anual) se gasta en puts deep OTM.</p>
+<p>El grueso gana el retorno del mercado. La porción mínima tiene una <strong>baja acotada</strong> (solo podés perder la prima) y una <strong>suba convexa</strong> (los puts pueden devolver entre 10 y 50 veces durante un crash). Una cartera de “riesgo medio” con 80% en acciones y 20% en bonos reduce tu exposición a los crashes, pero también reduce tu exposición a la prima de riesgo de las acciones. La barbell mantiene la exposición completa a la prima de riesgo de las acciones y suma protección contra crashes a través de un mecanismo completamente distinto.</p>
+<p>Como se describió más arriba, esta asimetría viene de que la delta del put pasa de casi cero a casi $-1.0$ cuando el mercado se derrumba. Una posición diminuta se convierte en una cobertura grande justo cuando la necesitás. Endeudarse no puede replicar esto. El endeudamiento amplifica ganancias y pérdidas de forma simétrica. Los puts amplifican solo el pago en el crash.</p>
+<p><strong>El apalancamiento común te puede liquidar.</strong> Si te endeudás para tener 150% en acciones y el mercado cae 50%, perdés 75% de tu capital. Un margin call te obliga a vender en el piso.</p>
+<p><strong>Un overlay de puts no puede hacer eso.</strong> Si gastás 0,5% de tu cartera en puts y esos puts vencen sin valor, perdés 0,5%. Ese es el peor resultado. La pérdida máxima es la prima pagada, que conocés al momento de comprar. No hay margin call.</p>
+<p>Comparando una caída del mercado de 50%:</p>
+<ul>
+<li><strong>100% SPY + 0,5% en puts</strong>: una pérdida de alrededor de 47% (los puts pagan durante la caída)</li>
+<li><strong>100,5% SPY con margen</strong>: una pérdida de 50,25% (el apalancamiento amplifica la caída)</li>
+</ul>
+<p>El overlay de puts reduce el drawdown. La posición con margen lo amplifica. Un capital total comprometido parecido, resultados opuestos.</p>
+<h2 id="sensitivity-and-robustness"><a class="zola-anchor" href="#sensitivity-and-robustness" aria-label="Anchor link for: sensitivity-and-robustness">#</a>Sensibilidad y robustez</h2>
+<p>Una estrategia que solo funciona con un conjunto específico de parámetros probablemente esté sobreajustada a los datos. Pusimos a prueba esa preocupación desde varios ángulos.</p>
+<h3 id="parameter-sensitivity"><a class="zola-anchor" href="#parameter-sensitivity" aria-label="Anchor link for: parameter-sensitivity">#</a>Sensibilidad a los parámetros</h3>
+<p>Barrimos la estrategia por todas las combinaciones de <strong>profundidad OTM</strong> (el strike como fracción del spot), <strong>banda de DTE de entrada</strong>, <strong>DTE de salida</strong> y <strong>frecuencia de rebalanceo</strong>, con el presupuesto de 3,3%/año. La familia robusta, es decir, las configuraciones que producen una brecha bruta positiva contra SPY solo en las dos mitades de los datos (fuera de muestra en la mitad que se deja afuera), está muy concentrada:</p>
+<table><thead><tr><th>OTM</th><th>DTE de entrada</th><th>DTE de salida</th><th>Rebal.</th><th>Brecha bruta H1</th><th>Brecha bruta H2</th><th>Mín. mitades</th><th>Media</th><th>DD máx.</th></tr></thead><tbody>
+<tr><td><strong>40%</strong></td><td><strong>90-180</strong></td><td><strong>30</strong></td><td><strong>bimestral</strong></td><td><strong>+8.33</strong></td><td><strong>+3.32</strong></td><td><strong>+3.32</strong></td><td><strong>+5.83</strong></td><td><strong>-30.2%</strong></td></tr>
+<tr><td>35%</td><td>90-180</td><td>30</td><td>bimestral</td><td>+7.41</td><td>+3.30</td><td>+3.30</td><td>+5.36</td><td>-30.0%</td></tr>
+<tr><td>30%</td><td>90-180</td><td>30</td><td>bimestral</td><td>+6.98</td><td>+2.96</td><td>+2.96</td><td>+4.97</td><td>-30.0%</td></tr>
+<tr><td>35%</td><td>90-180</td><td>30</td><td>mensual</td><td>+4.76</td><td>+1.51</td><td>+1.51</td><td>+3.14</td><td>-31.0%</td></tr>
+<tr><td>25%</td><td>90-180</td><td>30</td><td>bimestral</td><td>+3.37</td><td>+2.29</td><td>+2.29</td><td>+2.83</td><td>-30.1%</td></tr>
+<tr><td>30%</td><td>90-180</td><td>30</td><td>mensual</td><td>+4.20</td><td>+1.35</td><td>+1.35</td><td>+2.77</td><td>-31.1%</td></tr>
+<tr><td>25%</td><td>90-180</td><td>30</td><td>mensual</td><td>+1.75</td><td>+1.06</td><td>+1.06</td><td>+1.41</td><td>-36.9%</td></tr>
+<tr><td>20%</td><td>90-180</td><td>30</td><td>bimestral</td><td>+1.26</td><td>+1.47</td><td>+1.26</td><td>+1.36</td><td>-36.0%</td></tr>
+<tr><td>40%</td><td>90-180</td><td>30</td><td>mensual</td><td>+6.09</td><td>+0.84</td><td>+0.84</td><td>+3.47</td><td>-31.1%</td></tr>
+</tbody></table>
+<p>Se destacan tres patrones.</p>
+<p>Primero, <strong>la banda de profundidad de 25-40% OTM es el rango que funciona</strong>. Por debajo de 20%, los puts no están lo bastante fuera del dinero como para ser baratos y la estrategia pierde contra SPY con cualquier frecuencia de rebalanceo. Por encima de 45%, la estrategia se ve espléndida en H1 (impulsada por el drawdown de -52% de la crisis financiera global, la GFC) pero se vuelve <em>negativa</em> fuera de muestra en H2, porque el drawdown de -34% del COVID no es lo bastante profundo como para llegar a esos strikes. La profundidad de 40% es el techo práctico que generaliza.</p>
+<p>Segundo, <strong>DTE de 90-180 en la entrada y salida a DTE 30 le gana a las demás estructuras de DTE</strong>. Las ventanas de DTE más cortas (60-90) funcionan solo en H1; las bandas de DTE más largas (180-365) funcionan solo en H2. La combinación 90-180/30, que mantiene la posición unos 60-150 días, generaliza en las dos.</p>
+<p>Tercero, <strong>el rebalanceo bimestral le gana al mensual en todo el rango de profundidad</strong>. Menos ciclos de rebalanceo significan menos decaimiento de prima a lo largo del año, con el mismo presupuesto total repartido en menos posiciones pero más grandes. La mejora es significativa: con 40% OTM, el bimestral da +6,05pp/año en el período completo contra +3,70pp/año del mensual.</p>
+<p>La configuración por defecto del artículo (40-45% OTM, DTE 90-180, salida a 30, bimestral, 3,3%/año) está arriba de todo en la tabla. La familia robusta que tiene debajo es un vecindario compacto: apartarse un poco te deja cerca.</p>
+<p><img width="4146" height="1984" src="/images/charts/spitznagel-parameter-robustness.png" alt="Mapa de calor de la robustez en muestras divididas para la familia de parámetros que funciona. El color es la peor de las brechas brutas de H1 y H2 contra SPY solo. Las mejores celdas forman una meseta alrededor de 25-40% OTM, DTE 90-180, DTE de salida 30 y rebalanceo bimestral, en vez de un único punto aislado." /></p>
+<h3 id="rebalance-frequency"><a class="zola-anchor" href="#rebalance-frequency" aria-label="Anchor link for: rebalance-frequency">#</a>Frecuencia de rebalanceo</h3>
+<p><strong>Rebalancear</strong> significa cerrar las posiciones de puts existentes y comprar nuevas. Probamos distintas frecuencias con el presupuesto de Spitznagel de 3,3%, sobre la configuración por defecto del artículo:</p>
+<table><thead><tr><th>Frecuencia</th><th style="text-align: center">Entradas</th><th style="text-align: center">% anual</th><th style="text-align: center">% excedente</th><th style="text-align: center">% DD máx.</th><th style="text-align: center">Riqueza final</th></tr></thead><tbody>
+<tr><td>Semanal</td><td style="text-align: center">572</td><td style="text-align: center">12.94</td><td style="text-align: center">+2.26</td><td style="text-align: center">-30.9</td><td style="text-align: center">$7.9M</td></tr>
+<tr><td>Quincenal</td><td style="text-align: center">340</td><td style="text-align: center">13.16</td><td style="text-align: center">+2.48</td><td style="text-align: center">-26.6</td><td style="text-align: center">$8.2M</td></tr>
+<tr><td>Mensual</td><td style="text-align: center">179</td><td style="text-align: center">14.38</td><td style="text-align: center">+3.70</td><td style="text-align: center">-31.1</td><td style="text-align: center">$9.8M</td></tr>
+<tr><td><strong>Bimestral</strong></td><td style="text-align: center"><strong>95</strong></td><td style="text-align: center"><strong>16.74</strong></td><td style="text-align: center"><strong>+6.07</strong></td><td style="text-align: center"><strong>-30.2</strong></td><td style="text-align: center"><strong>$13.9M</strong></td></tr>
+<tr><td>Trimestral</td><td style="text-align: center">66</td><td style="text-align: center">14.41</td><td style="text-align: center">+3.74</td><td style="text-align: center">-39.0</td><td style="text-align: center">$9.9M</td></tr>
+</tbody></table>
+<p>La frecuencia bimestral es claramente mejor que las alternativas. La intuición: cada rebalanceo es una transacción de ida y vuelta que cristaliza el valor actual del put en un contrato nuevo. Renovar más seguido cristaliza más decaimiento temporal antes de que el pago convexo tenga chance de acumularse. Renovar menos seguido (trimestral) deja la cartera sin cobertura demasiado tiempo y obliga a perder entradas. La ventana bimestral (comprar a DTE 90-180, mantener hasta DTE 30 y después renovar) captura el período valioso de mitad de vida de los puts y renueva justo antes de que se acelere el decaimiento theta final.</p>
+<h3 id="profit-targets"><a class="zola-anchor" href="#profit-targets" aria-label="Anchor link for: profit-targets">#</a>Objetivos de ganancia</h3>
+<p>Probamos si vender los puts cuando alcanzan ganancias de múltiplos fijos (“monetizar a 3x la prima, 5x, 10x”) mejora la salida por roll. Resultados con el presupuesto de Spitznagel de 3,3%, sobre la configuración por defecto del artículo:</p>
+<table><thead><tr><th>Objetivo de ganancia</th><th style="text-align: center">% anual</th><th style="text-align: center">Brecha bruta vs SPY</th><th style="text-align: center">% DD máx.</th></tr></thead><tbody>
+<tr><td><strong>Ninguno (roll a DTE 30)</strong></td><td style="text-align: center"><strong>16.74</strong></td><td style="text-align: center"><strong>+6.07</strong></td><td style="text-align: center"><strong>-30.2</strong></td></tr>
+<tr><td>20x la prima</td><td style="text-align: center">11.76</td><td style="text-align: center">+1.08</td><td style="text-align: center">-45.4</td></tr>
+<tr><td>10x la prima</td><td style="text-align: center">9.64</td><td style="text-align: center">-1.03</td><td style="text-align: center">-45.5</td></tr>
+<tr><td>5x la prima</td><td style="text-align: center">10.01</td><td style="text-align: center">-0.67</td><td style="text-align: center">-49.2</td></tr>
+<tr><td>3x la prima</td><td style="text-align: center">9.51</td><td style="text-align: center">-1.17</td><td style="text-align: center">-49.7</td></tr>
+</tbody></table>
+<p>Los objetivos de ganancia <strong>perjudican</strong> claramente a la estrategia a esta profundidad. El mecanismo: con strikes 40% OTM definidos por strike, un put que pasa de “apenas OTM” a “muy dentro del dinero (deep ITM)” durante un crash puede multiplicarse 50-100x. Ponerle un tope de 3-10x la prima realiza la fase temprana del movimiento y vuelve a entrar con la volatilidad implícita ya elevada, pagando dos veces por la misma exposición. La salida por roll a DTE 30 captura toda la suba sin el lastre de prima de ida y vuelta, y además captura el valor temporal residual del put en vez de cristalizarlo en un contrato nuevo con la volatilidad implícita posterior al crash. Para bandas menos profundas (10-15% OTM) y crashes más chicos, los objetivos de ganancia pueden ayudar; a la profundidad de 40% OTM que usa este artículo, no.</p>
+<h3 id="macro-signal-timing"><a class="zola-anchor" href="#macro-signal-timing" aria-label="Anchor link for: macro-signal-timing">#</a>Timing con señales macro</h3>
+<p>Probamos si los indicadores macro podían mejorar el timing de los puts: comprar más puts cuando un crash parece probable y menos cuando no. Las señales probadas incluyen el VIX (el “medidor del miedo” del mercado), el crecimiento del PBI, los spreads de crédito high yield, la curva de rendimientos (el spread entre los bonos del Tesoro a 10 y a 2 años, que <a rel="noopener external" target="_blank" href="https://www.newyorkfed.org/research/capital_markets/ycfaq.html">se invierte antes de las recesiones</a>), el patrimonio de las empresas no financieras, el índice del dólar, el <a rel="noopener external" target="_blank" href="https://en.wikipedia.org/wiki/Buffett_indicator">indicador de Buffett</a> (capitalización de mercado/PBI) y la Q de Tobin.</p>
+<p>Ninguno mejora el timing de los puts. La estrategia incondicional (presupuesto fijo, sin señal) rinde más que todas las variantes condicionadas por señales. La razón es que el momento de los crashes es impredecible por naturaleza. El VIX estaba bajo antes de la crisis de 2008 y antes del COVID. El indicador de Buffett está elevado hace décadas. Los spreads de crédito estaban ajustados a principios de 2020. Estas señales contienen información sobre los niveles de riesgo pero no sobre el momento. La estrategia de puts funciona justamente porque no intenta adivinar cuándo llegan los crashes. Paga un costo chico y constante por una protección permanente.</p>
+<h3 id="out-of-sample-validation"><a class="zola-anchor" href="#out-of-sample-validation" aria-label="Anchor link for: out-of-sample-validation">#</a>Validación fuera de muestra</h3>
+<p>Una objeción justa: 17 años con tres crashes pueden exagerar la frecuencia de crashes de largo plazo. Un período de 20 años sin crashes perdería prima sin ningún pago. Lo probamos desde tres ángulos (mitades, cuartos y ventanas móviles de 5 años) corriendo la misma configuración por defecto (presupuesto de 3,3%/año, 40-45% OTM definido por strike, DTE 90-180, DTE de salida 30, roll bimestral) sin volver a optimizar entre períodos.</p>
+<p><strong>Mitades (2008-2016 contra 2017-2024).</strong> Las dos mitades son positivas:</p>
+<table><thead><tr><th>Mitad</th><th>CAGR de SPY</th><th>CAGR de la estrategia</th><th>DD de SPY</th><th>DD de la estrategia</th><th>Excedente</th></tr></thead><tbody>
+<tr><td>H1 2008-2016 (GFC + caídas menores)</td><td>+7.18%</td><td>+15.50%</td><td>-51.9%</td><td>-30.2%</td><td><strong>+8.33pp</strong></td></tr>
+<tr><td>H2 2017-2024 (COVID + mercado bajista de 2022)</td><td>+14.66%</td><td>+17.99%</td><td>-33.7%</td><td>-28.3%</td><td><strong>+3.32pp</strong></td></tr>
+</tbody></table>
+<p>La asimetría (H1 +8,33 contra H2 +3,32) refleja que la GFC fue un drawdown más profundo que cualquiera de H2. Pero las dos mitades son positivas: la estrategia no depende de un único cisne negro.</p>
+<p><strong>Cuartos (división en 4, ~4 años cada uno).</strong> Dos de los cuatro cuartos son positivos, los dos que contienen crashes grandes:</p>
+<table><thead><tr><th>Cuarto</th><th>SPY anual</th><th>Excedente de la estrategia</th><th>¿Régimen de crash?</th></tr></thead><tbody>
+<tr><td>Q1 2008-2011</td><td>−1.42%</td><td><strong>+22.15pp</strong></td><td>sí (GFC, DD pico de SPY -52%)</td></tr>
+<tr><td>Q2 2012-2015</td><td>+14.81%</td><td>−3.14pp</td><td>no</td></tr>
+<tr><td>Q3 2016-2019</td><td>+14.75%</td><td>−2.66pp</td><td>no</td></tr>
+<tr><td>Q4 2020-2024</td><td>+14.36%</td><td><strong>+7.06pp</strong></td><td>sí (COVID, DD pico de SPY -34%)</td></tr>
+</tbody></table>
+<p>La estrategia gana mucho en los dos cuartos que contienen un drawdown grande y resta 2-3pp/año en los dos que no. Las ganancias superan a las pérdidas en magnitud.</p>
+<p><strong>Ventanas móviles de 5 años (13 ventanas superpuestas).</strong> Esta es la prueba más exigente: la estrategia es positiva en 6 de 13 (46%), y todas las ventanas positivas contienen un drawdown de SPY de ≥25%:</p>
+<table><thead><tr><th>Ventana</th><th>SPY anual</th><th>Excedente de la estrategia</th><th>¿Crash en la ventana?</th></tr></thead><tbody>
+<tr><td>2008-2012</td><td>+1.84%</td><td><strong>+17.20pp</strong></td><td>sí (DD de SPY -52%)</td></tr>
+<tr><td>2009-2013</td><td>+17.18%</td><td>-3.05</td><td>no (DD -27%, cola posterior a la GFC)</td></tr>
+<tr><td>2010-2014</td><td>+14.99%</td><td>-3.13</td><td>no</td></tr>
+<tr><td>2011-2015</td><td>+12.22%</td><td>-2.99</td><td>no</td></tr>
+<tr><td>2012-2016</td><td>+14.24%</td><td>-3.09</td><td>no</td></tr>
+<tr><td>2013-2017</td><td>+15.14%</td><td>-2.90</td><td>no</td></tr>
+<tr><td>2014-2018</td><td>+8.59%</td><td>-2.51</td><td>no</td></tr>
+<tr><td>2015-2019</td><td>+11.59%</td><td>-2.50</td><td>no</td></tr>
+<tr><td>2016-2020</td><td>+15.46%</td><td><strong>+7.10</strong></td><td>sí (COVID)</td></tr>
+<tr><td>2017-2021</td><td>+18.21%</td><td><strong>+7.26</strong></td><td>sí</td></tr>
+<tr><td>2018-2022</td><td>+9.19%</td><td><strong>+6.79</strong></td><td>sí</td></tr>
+<tr><td>2019-2023</td><td>+15.62%</td><td><strong>+6.98</strong></td><td>sí</td></tr>
+<tr><td>2020-2024</td><td>+14.36%</td><td><strong>+7.06</strong></td><td>sí</td></tr>
+</tbody></table>
+<p>El patrón funciona casi como una regla: si la ventana móvil de 5 años contiene un drawdown de SPY de ≥25%, la estrategia suma más o menos +7pp/año (y +17pp/año en la ventana de la GFC, que fue de -52%). Si no lo contiene, la estrategia resta más o menos -3pp/año. El valor atípico al alza de 2008-2012 refleja que la GFC fue más profunda que cualquier otra cosa en la muestra.</p>
+<p><img width="1188" height="588" src="/images/charts/spitznagel-rolling-windows.png" alt="Gráfico de barras de la brecha bruta de la estrategia contra SPY solo en 13 ventanas móviles superpuestas de 5 años, 2008-2024. Las barras oscuras son ventanas que contuvieron un drawdown de SPY de ≥25%, todas positivas, de +6,79pp a +17,20pp. Las barras beige son ventanas sin un drawdown grande, todas negativas, agrupadas alrededor de -3pp. La firma visual de una convexidad que depende del régimen." /></p>
+<p><strong>Walk-forward (optimizar en H1, evaluar en H2 sin tocar).</strong> La configuración óptima en H1 (la de arriba: 40-45% OTM, DTE 90-180, bimestral) da +8,33pp dentro de muestra y <strong>+3,32pp</strong> fuera de muestra. Sobrevive más o menos la mitad de la ventaja dentro de muestra. Algo importante: <strong>45-50% OTM es un precipicio de sobreajuste</strong>. Esas configuraciones más profundas puntúan todavía mejor en H1 (impulsadas por el drawdown de -52% de la GFC) pero se vuelven <em>negativas</em> en H2, porque el -34% del COVID no fue lo bastante profundo como para llegar a esos strikes. El techo de 40% OTM es el máximo práctico que generaliza fuera de muestra.</p>
+<p>Esta es la historia honesta de la cobertura de colas. <strong>Es una operación que depende del régimen.</strong> Cuando el mercado te da un drawdown profundo y prolongado, la estrategia paga años de prima en un solo trimestre. Cuando no, perdés 2-3pp/año contra comprar y mantener. La brecha bruta histórica incondicional contra SPY solo en 2008-2024 es positiva (+6pp/año con un presupuesto de 3,3%) porque hay dos crashes dentro de una ventana de 17 años; una expectativa hacia adelante debería suponer <strong>más o menos la mitad de eso</strong> si los próximos 17 años tienen una frecuencia de crashes parecida, y un <strong>lastre negativo</strong> si los próximos 17 años son inusualmente tranquilos.</p>
+<p>Lo que sí podemos decir es que la estrategia es robusta a la elección de parámetros dentro de la familia que funciona (25-40% OTM, entrada a DTE 90-180, DTE de salida 30, roll mensual o bimestral), sobrevive a todas las divisiones sin volver a optimizar y no explota en períodos con pocas colas: simplemente deja de sumar valor durante esos períodos. Esa es la forma correcta para una cobertura.</p>
+<p><img width="1309" height="589" src="/images/charts/spitznagel-yearly-excess.png" alt="Gráfico de barras de la brecha bruta año por año de la estrategia contra SPY solo, de 2008 a 2024, con el presupuesto por defecto del artículo de 3,3%/año. Dos años dominan: 2008 da alrededor de +90pp y 2020 da alrededor de +57pp. Todos los demás años son un lastre negativo chico, el costo de prima de mantener los puts durante años tranquilos y alcistas. La estructura de pago convexa se ve en una sola imagen." /></p>
+<h2 id="limitations-and-open-questions"><a class="zola-anchor" href="#limitations-and-open-questions" aria-label="Anchor link for: limitations-and-open-questions">#</a>Limitaciones y preguntas abiertas</h2>
+<p><strong>Capacidad y ejecución.</strong> Los puts deep OTM tienen liquidez limitada, sobre todo en momentos de estrés. Los spreads entre compra y venta (bid-ask) de los puts sobre SPY con delta por debajo de $-0.05$ pueden superar el 20% del precio medio. Durante el crash de marzo de 2020, algunos strikes deep OTM no tuvieron ninguna oferta de compra durante horas. Una estrategia que funciona con $10M puede no escalar a $10B. Universa lo maneja operando en varios mercados y manteniendo relaciones con dealers, pero las restricciones de capacidad son reales.</p>
+<p><strong>Fuente de financiamiento.</strong> Importa de dónde sale el presupuesto de puts. Nuestro backtest lo trata como un costo externo. En la práctica, la prima podría salir de reducir la exposición a acciones (el enfoque sin apalancamiento), de una asignación separada en efectivo o de una partida del presupuesto institucional. La elección afecta tanto la matemática de la cartera como la probabilidad, en términos de comportamiento, de sostener la estrategia durante períodos largos de pérdida de prima.</p>
+<p><strong>Impuestos y rotación.</strong> El roll mensual genera 12 eventos de pérdida de capital de corto plazo por año. En cuentas gravadas, la interacción entre las pérdidas de los puts, las ganancias de los puts durante los crashes y las ganancias de capital de las acciones genera consecuencias impositivas complejas. Ese lastre no está en nuestro backtest.</p>
+<p><strong>Dependencia del régimen en el precio del skew.</strong> El sesgo de volatilidad (cuánto más caros son los puts OTM en relación con las opciones ATM) varía con el tiempo. Después de 2008, el skew se empinó muchísimo y los puts deep OTM se encarecieron. Si el mercado “aprende” a ponerle un precio más preciso al riesgo de cola, la ventaja se puede comprimir. Al revés, los períodos largos de calma tienden a aplanar el skew, y eso vuelve a abaratar los puts.</p>
+<p><strong>Comparación con otras coberturas de cola.</strong> Solo probamos estrategias basadas en puts. <a rel="noopener external" target="_blank" href="https://www.aqr.com/insights/research/white-papers/tail-risk-hedging-contrasting-put-and-trend-strategies">Hurst, Ooi y Pedersen (2017)</a>, de AQR, sostienen que seguir tendencias (futuros gestionados, managed futures) da protección contra crashes más barata que los puts, porque las estrategias de tendencia <em>ganan</em> una prima positiva en promedio en vez de perder una. Una comparación justa probaría los dos enfoques sobre los mismos datos. Nuestro backtester todavía no soporta overlays de seguimiento de tendencia.</p>
+<h2 id="future-work-beyond-equities"><a class="zola-anchor" href="#future-work-beyond-equities" aria-label="Anchor link for: future-work-beyond-equities">#</a>Trabajo futuro: más allá de las acciones</h2>
+<p>La estrategia de puts sobre SPY funciona, pero puede no ser la aplicación óptima de la estructura de Spitznagel. La misma lógica (carry constante más convexidad barata ante movimientos extremos) se aplica en cualquier lugar donde haya una asimetría confiable entre los períodos de calma y las crisis. El mejor mercado depende del régimen. En una recesión desinflacionaria clásica, las opciones sobre tasas pueden ser superiores. Para carteras que ya ganan carry, el mercado de divisas (FX) puede ser lo más natural. Para instituciones con acceso a mercados OTC, el crédito puede ofrecer una convexidad muy fuerte ante crisis. El VIX es la cobertura más directa contra el pánico, pero muchas veces la más difícil de tener a un precio lo bastante barato. Varios mercados muestran propiedades estructurales de cola que pueden ser tan fuertes como las de las acciones, o más:</p>
+<p><strong>Tasas y futuros de tasas.</strong> Los bancos centrales tienden a bajar las tasas de forma agresiva en las crisis. La Fed bajó las tasas de 5,25% a 0,25% durante la crisis de 2008, y de 1,5% a 0% en dos semanas durante el COVID. Estos movimientos son entre 10 y 20 veces más grandes que los cambios mensuales normales de tasas. Las opciones sobre tasas pueden ponerle un precio demasiado bajo a esos escenarios de recorte por pánico, porque los modelos estándar suponen reversión a la media alrededor de niveles estables. La operación sería: ganar la tasa libre de riesgo (o tener bonos del Tesoro de corto plazo) y comprar calls OTM sobre futuros de SOFR que paguen cuando las tasas se desplomen. El contraejemplo es la estanflación: si la inflación es alta durante una recesión, puede que los bancos centrales no bajen las tasas, y las coberturas de cola basadas en tasas fallarían. Eso hace de las tasas una cobertura condicional y no universal.</p>
+<p><strong>Carry trades de divisas.</strong> Monedas como AUD/JPY y MXN/JPY ofrecen diferenciales de tasas de interés de 3 a 5% anual. En tiempos estables, los que hacen carry trade cobran esa prima. Cuando cambia el apetito por el riesgo, esas posiciones se deshacen de forma violenta. En la crisis de 2008, el AUD/JPY cayó 40% en semanas. Los puts OTM sobre la moneda de alto rendimiento pueden ser sistemáticamente baratos en relación con el riesgo de crash, porque los modelos gaussianos tratan el desarme de los carry trades como eventos de baja probabilidad. El propio carry podría financiar la protección.</p>
+<p><strong>Crédito y CDS.</strong> Los bonos con grado de inversión (IG) ganan un spread sobre los bonos del Tesoro, pero los eventos de crédito son raros y vienen agrupados. La estructura barbell acá es: tener bonos IG por el spread y comprar protección OTM sobre índices de CDS HY o IG. La protección pierde una prima anual chica en mercados tranquilos. Cuando llega el estrés de crédito, el pago es convexo: la crisis de 2008 llevó los CDS IG de 50bps a 250bps (5x) y los CDS HY de 300bps a 2000bps (6,7x). Los CDS tienen una asimetría natural parecida a la de los puts: costo acotado (la prima anual) y suba sin techo en una crisis de crédito.</p>
+<p><strong>Productos de volatilidad.</strong> Comprar calls sobre el VIX es la cobertura de cola más directa. Estas opciones pueden ser extremadamente convexas: cuando la volatilidad explota, los calls de VIX de vencimiento corto pueden revaluarse muy rápido. Por eso son tan atractivos durante los pánicos. Pero una convexidad alta no significa automáticamente una buena operación. La distinción clave es entre <strong>convexidad</strong> (qué tan rápido se acelera el pago en una caída) y <strong>eficiencia</strong> (cuánta convexidad obtenés por la prima que pagás).</p>
+<p>El VIX mismo cotiza alrededor de 12 a 15 en mercados tranquilos y puede dispararse a más de 80 durante los crashes (llegó a 82,69 el 16 de marzo de 2020). A primera vista, eso hace que los calls de VIX parezcan la cobertura perfecta. La confusión es que las opciones sobre el VIX no se valúan sobre el VIX spot. Se valúan sobre los <strong>futuros del VIX</strong>. Entonces, aunque el VIX spot salte de 15 a 80 en el día, el pago de la opción depende de cuánto se mueva el futuro del VIX correspondiente, que en general es mucho menos. Esto significa que el salto llamativo del spot exagera el pago real de la opción.</p>
+<p>Los calls de VIX ATM o apenas OTM de vencimiento corto igual pueden tener una convexidad muy fuerte, porque son sensibles a los cambios bruscos de corto plazo en la volatilidad implícita. Pero esa convexidad suele ser cara, porque es obvia y la demandan mucho los inversores que buscan un seguro contra crashes. Encima, la curva de futuros del VIX muchas veces está en <strong>contango</strong> en mercados tranquilos, lo que significa que la volatilidad futura ya tiene un precio por encima del spot. Ese lastre de carry hace que mantener una exposición larga al VIX sea caro con el tiempo.</p>
+<p>Entonces, los calls de VIX no son débiles por falta de convexidad; muchas veces son menos eficientes porque la convexidad es cara, el pago pasa por el filtro de la curva de futuros y no del VIX spot, y la volatilidad vuelve rápido a la media después del pánico. Si la ventaja que queda todavía vale lo que cuesta es una pregunta empírica.</p>
+<p><strong>Materias primas.</strong> El petróleo se desploma durante los shocks de demanda, que tienden a coincidir con los crashes de las acciones: el crudo cayó de $145 a $30 en 2008 y por un momento tuvo precio negativo en abril de 2020. Los puts OTM sobre futuros de petróleo crudo pagarían justo en esos escenarios. La tesis direccional es más débil que en tasas o crédito, porque los shocks de oferta empujan el petróleo para el otro lado (para arriba durante crisis como el embargo de 1973 o la guerra de Ucrania de 2022). Eso hace del crudo una cobertura más ruidosa que los otros mercados de esta lista.</p>
+<p><strong>Diversificación entre mercados.</strong> El argumento más fuerte para probar varios mercados no es encontrar la mejor cobertura única sino combinar varias. Las crisis están correlacionadas: cuando las acciones se derrumban, se bajan las tasas, se deshacen los carry trades, los spreads de crédito se disparan y el VIX salta. Los pagos ante crashes de los distintos mercados están correlacionados positivamente, pero los costos de mantenimiento son en gran parte independientes (el decaimiento de las opciones sobre tasas no tiene nada que ver con el de las opciones sobre divisas). Una cartera que reparte 0,5% de prima anual entre cuatro mercados perdería más o menos el mismo monto total que si se concentrara en uno, pero la probabilidad de que al menos una pata pague en una crisis dada es más alta. Esta diversificación del costo con correlación del pago es la versión multimercado del argumento del drenaje de varianza de Spitznagel.</p>
+<p>Si la pregunta es “¿qué es mejor que los puts sobre SPY?”, la respuesta útil es ajustar la cobertura a la cartera y al régimen:</p>
+<ul>
+<li>Si tu riesgo central es una cartera de acciones y querés la implementación más simple, los puts sobre SPY siguen siendo la opción por defecto más limpia.</li>
+<li>Si tu preocupación principal es una recesión deflacionaria con recortes agresivos de los bancos centrales, las opciones sobre tasas pueden ser mejores.</li>
+<li>Si la cartera ya gana carry, las opciones de divisas sobre carry trades pueden ser la extensión más natural, porque el carry puede ayudar a financiar la cobertura.</li>
+<li>Si sos una institución con acceso OTC y tamaño real, las coberturas de crédito pueden ofrecer la mejor convexidad ante crisis.</li>
+<li>Si querés la exposición más pura al pánico y podés tolerar precios caros, los calls de VIX son lo más limpio pero muchas veces lo menos eficiente.</li>
+</ul>
+<p>Así que la conclusión práctica no es que un activo domine, sino que la “mejor” cobertura de cola depende de lo que ya tenés, de qué tipo de crash temés y de en qué mercados podés operar de verdad de forma barata y consistente. Para la mayoría de los que asignan capital, la implementación más fuerte probablemente empiece con puts sobre acciones y después diversifique un presupuesto chico de convexidad entre tasas, divisas o crédito solo cuando la cartera, el régimen y la capacidad de ejecución lo justifiquen.</p>
+<p>Probar estas alternativas requiere otros datos (futuros y opciones de la CME, estructuras temporales de CDS, opciones de divisas, futuros y opciones del VIX) y modificaciones al backtester. Es un trabajo en curso.</p>
+<h2 id="the-one-line-version"><a class="zola-anchor" href="#the-one-line-version" aria-label="Anchor link for: the-one-line-version">#</a>La versión en una línea</h2>
+<p>Spitznagel tiene razón. Los puts deep OTM financiados externamente, en tamaño chico, mantenidos a lo largo de ciclos mensuales y con lo cobrado reinvertido en acciones a precios del día del crash, se capitalizan a una tasa más alta que SPY solo a lo largo de 17 años de datos reales y tres crashes reales. Con todos los presupuestos, de 0,5%/año a 10%/año. Con un drawdown máximo entre 10 y 22 puntos porcentuales mejor que el de SPY.</p>
+<p>La tesis no es que los puts ganen todos los años. Es que, en una muestra lo bastante larga y con una frecuencia de crashes realista, los pagos convexos grandes y raros se capitalizan por encima del lastre constante de la prima entre uno y otro. Los datos lo confirman.</p>
+<p>La crítica publicada de AQR es consistente dentro de la configuración que realmente prueban (puts cerca del dinero en un enfoque que reduce la asignación). Simplemente no dice nada sobre la configuración de Spitznagel. Los dos bandos no se contradicen. Prueban estrategias distintas y llegan a las conclusiones que corresponden a cada una.</p>
+<p>La razón de fondo por la que esto funciona es geométrica, no estadística. La riqueza se capitaliza de forma multiplicativa, el logaritmo es cóncavo y la desigualdad de Jensen dice que la varianza es un impuesto al crecimiento de largo plazo. Un pago chico que recorta de forma desproporcionada la cola izquierda recompra parte de ese impuesto. La matemática se desarrolla en el ensayo que cierra esta serie, <a href="https://federicocarrone.com/es/series/leptokurtic/at-the-core-of-finance-lies-geometry-in-the-end-its-all-jensens-inequality/">Las finanzas son geometría, y todo vuelve a la desigualdad de Jensen</a>, y le da al principio un nombre que va más allá de la operación con puts sobre SPY. La operación es un caso de un patrón mucho más amplio: en cualquier lugar donde la convexidad sea barata en relación con el comportamiento de colas pesadas que efectivamente muestra el subyacente, una posición convexa chica puede mejorar la trayectoria compuesta de un proceso multiplicativo. Los puts sobre acciones son un escenario. Las tasas, las divisas, el crédito y los productos de volatilidad son otros. La restricción es la misma para todos: pagar solo cuando la protección es barata, y mantenerse lo bastante chico como para que el lastre de la prima en los años normales sea recuperable.</p>
+<h2 id="implementation"><a class="zola-anchor" href="#implementation" aria-label="Anchor link for: implementation">#</a>Implementación</h2>
+<p>Nuestro backtester corre la estrategia como un motor simple basado en reglas: en cada rebalanceo, cierra cualquier posición de puts abierta que haya llegado a DTE 30 (o antes, si se dispara un chequeo diario), reinvierte en SPY al precio actual todo el efectivo liberado y después compra un put nuevo con strike entre 55% y 60% del spot actual de SPY, DTE entre 90 y 180 días y un gasto total en prima que alcance la tasa anual de presupuesto objetivo.</p>
+<p><strong>Supuesto de financiamiento</strong>: el presupuesto de puts se trata como una prima anual fija y externa (por ejemplo, 3,3% del valor de la cartera por año) y no se financia vendiendo SPY. Esta es la diferencia clave con el planteo de AQR. El benchmark justo no es SPY solo sino SPY más la misma fuente externa de capital sin los puts (por ejemplo, SPY + 3,3% en efectivo). Como la prima es chica en relación con la cartera de acciones y el efectivo gana la tasa libre de riesgo, la diferencia de benchmark es de más o menos 0,1% por año con un presupuesto de 3,3% y una tasa de efectivo de 4%: significativa, pero chica en relación con la brecha bruta de +6pp de la estrategia contra SPY solo. El enfoque importa: el rendimiento superior viene de la convexidad de los puts, no de desplegar más capital total. Si en cambio financiás el presupuesto de puts reduciendo SPY, volvés al enfoque que reduce la asignación, donde las acciones que resignás para financiar los puts superan lo que los puts ahorran: esa es la configuración que AQR realmente prueba, y pierde contra SPY.</p>
+<p><strong>Nota metodológica</strong>: no se intenta optimizar el timing; la estrategia está puramente basada en reglas. Las fricciones del mundo real (spreads bid/ask, slippage e impuestos) reducirían los retornos principales, pero no deberían eliminar el efecto de la convexidad.</p>
+<p><strong>Monetización</strong>: cuando se cierra un put (a DTE 30 o por un disparador diario de salida), el efectivo de la venta se reinvierte de inmediato en SPY al precio de ese día. Durante un crash, esto significa que el pago del put compra SPY a precios del día del crash. Este es el patrón de “comprar en la caída con lo que cobrás de la cobertura” que Spitznagel y Bhansali describen como el núcleo de la operación. El backtester lo implementa con el flag <code>rebalance_stocks_on_exit</code> combinado con chequeos diarios de salida.</p>
+<p>La implementación real de Universa es más sofisticada. Manejan los rolls de forma continua para mantener el perfil de exposición que buscan. Se cubren en varios mercados, no solo en el S&amp;P 500. Esas decisiones de implementación pueden mejorar los resultados, pero también pueden introducir fricciones de capacidad, ejecución y timing que este artículo no modela. El backtest se debería leer como una reconstrucción transparente basada en reglas, no como un piso del rendimiento real de Universa.</p>
+<h3 id="forward-expectations-what-to-actually-expect"><a class="zola-anchor" href="#forward-expectations-what-to-actually-expect" aria-label="Anchor link for: forward-expectations-what-to-actually-expect">#</a>Expectativas hacia adelante: qué esperar de verdad</h3>
+<p>Cada número de brecha bruta de las tablas de arriba es un número dentro de muestra contra SPY solo. La validación walk-forward (en la sección Validación fuera de muestra, más arriba) muestra que más o menos la mitad de la brecha dentro de muestra sobrevive fuera de muestra. Si dimensionás esta estrategia para una cartera real, deberías dividir por dos cada columna de brecha bruta antes de formarte expectativas.</p>
+<table><thead><tr><th>Presupuesto</th><th>Brecha bruta dentro de muestra (tablas del artículo)</th><th>Expectativa hacia adelante (a la mitad)</th><th>Mejora de DD hacia adelante</th></tr></thead><tbody>
+<tr><td>0.5%/yr (escala de Universa)</td><td>+1.39pp</td><td><strong>+0.7pp</strong></td><td>DD ~5-10pp mejor</td></tr>
+<tr><td>1.0%/yr</td><td>+2.54pp</td><td><strong>+1.3pp</strong></td><td>DD ~10pp mejor</td></tr>
+<tr><td>3.3%/yr (agresivo)</td><td>+6.07pp</td><td><strong>+3.0pp</strong></td><td>DD ~10-20pp mejor</td></tr>
+</tbody></table>
+<p>La primera columna es lo que muestra el backtest sobre esta muestra de 17 años. La segunda es lo que deberías esperar hacia adelante si los próximos 17 años tienen una frecuencia de crashes parecida. Si tienen menos crashes, el número hacia adelante es más bajo; si tienen más, más alto. Esta es la estructura geométrica de un seguro contra catástrofes, y no es un defecto del que haya que cubrirse: es el diseño que hace que la estrategia funcione.</p>
+<h2 id="code"><a class="zola-anchor" href="#code" aria-label="Anchor link for: code">#</a>Código</h2>
+<p>El backtester y la reproducción son los dos de código abierto:</p>
+<ul>
+<li><a rel="noopener external" target="_blank" href="https://github.com/lambdaclass/options_portfolio_backtester">github.com/lambdaclass/options_portfolio_backtester</a>, el motor (Python + núcleo en Rust vía PyO3 y Polars, con aceleraciones de ~10-50x en los caminos críticos)</li>
+<li><a rel="noopener external" target="_blank" href="https://github.com/lambdaclass/options_portfolio_backtester/blob/master/docs/SPITZNAGEL_RECONSTRUCTION.md"><code>docs/SPITZNAGEL_RECONSTRUCTION.md</code></a>, la referencia técnica completa de la configuración de este artículo, que incluye la especificación exacta de la estrategia, el barrido de presupuestos, la validación cruzada por mitades, cuartos y ventanas móviles, los resultados walk-forward, los modos de falla y las salvedades del modelo</li>
+<li><a rel="noopener external" target="_blank" href="https://github.com/lambdaclass/options_portfolio_backtester/blob/master/tests/oracles/test_article_reproduction.py"><code>tests/oracles/test_article_reproduction.py</code></a>, el test de regresión fijado en CI para los números principales del artículo, con una tolerancia de 0,5pp en el retorno anual, 1,0pp en el drawdown máximo y 0,05 en el Sharpe</li>
+<li><a rel="noopener external" target="_blank" href="https://github.com/lambdaclass/options_portfolio_backtester/blob/master/research/spitznagel_spy/reproduce_article.py"><code>research/spitznagel_spy/reproduce_article.py</code></a>, el script de reproducción de un solo comando que imprime todas las tablas de este artículo</li>
+</ul>
+<p><strong>Reproducir todas las tablas de este artículo</strong> es un solo comando después de la instalación:</p>
+<pre class="giallo z-code"><code data-lang="shellscript"><span class="giallo-l"><span class="z-punctuation z-definition z-comment z-comment"># 1. Clone the engine</span></span>
+<span class="giallo-l"><span class="z-entity z-name">git</span><span class="z-string"> clone https://github.com/lambdaclass/options_portfolio_backtester</span></span>
+<span class="giallo-l"><span class="z-support">cd</span><span class="z-string"> options_portfolio_backtester</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-punctuation z-definition z-comment z-comment"># 2. Install (Nix or Python venv, see README)</span></span>
+<span class="giallo-l"><span class="z-entity z-name">nix</span><span class="z-string"> develop</span><span class="z-punctuation z-definition z-comment z-comment">                # or: python -m venv .venv &amp;&amp; source .venv/bin/activate &amp;&amp; make install-dev</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-punctuation z-definition z-comment z-comment"># 3. Fetch the SPY data (~17 years, ~600 MB parquet, SHA-256 pinned)</span></span>
+<span class="giallo-l"><span class="z-entity z-name">python</span><span class="z-string"> scripts/fetch_data.py all</span><span class="z-constant"> --symbols</span><span class="z-string"> SPY</span><span class="z-constant"> --start</span><span class="z-string"> 2008-01-01</span><span class="z-constant"> --end</span><span class="z-string"> 2024-12-31</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-punctuation z-definition z-comment z-comment"># 4. Reproduce every table in this article</span></span>
+<span class="giallo-l"><span class="z-entity z-name">python</span><span class="z-string"> research/spitznagel_spy/reproduce_article.py</span></span></code></pre>
+<p>El script imprime cada tabla del artículo a medida que corre, en el mismo orden, y termina en más o menos dos minutos en una notebook. Los números coinciden con este artículo dentro de la tolerancia de regresión fijada en <code>tests/oracles/test_article_reproduction.py</code>. La CI del repo del motor corre ese test en cada commit, así que cualquier cambio futuro en el motor que movería una tabla publicada hace fallar el test y el artículo se vuelve a verificar antes de que el cambio se mergee.</p>
+<h2 id="disclaimer"><a class="zola-anchor" href="#disclaimer" aria-label="Anchor link for: disclaimer">#</a>Aviso legal</h2>
+<p>Este artículo es solo material de investigación y educativo. No es asesoramiento financiero, asesoramiento de inversión ni una recomendación para comprar o vender ningún título o derivado. El rendimiento pasado, sea en backtest o real, no garantiza resultados futuros. Operar opciones implica un riesgo sustancial de pérdida. Los resultados de backtest presentados acá son antes de costos de transacción, impuestos y slippage, y puede que no se puedan replicar operando en vivo. Consultá a un asesor financiero calificado antes de tomar cualquier decisión de inversión.</p>
+<h2 id="references"><a class="zola-anchor" href="#references" aria-label="Anchor link for: references">#</a>Referencias</h2>
+<ul>
+<li>Barro, R. (2006). <a rel="noopener external" target="_blank" href="https://academic.oup.com/qje/article-abstract/121/3/823/1917876"><em>Rare Disasters and Asset Markets in the Twentieth Century</em></a>. Quarterly J. Economics, 121(3).</li>
+<li>Bhansali, V. (2008). <a rel="noopener external" target="_blank" href="https://www.pm-research.com/content/iijpormgmt/34/4/68"><em>Tail Risk Management</em></a>. Journal of Portfolio Management, 34(4).</li>
+<li>Bhansali, V. (2014). <em>Tail Risk Hedging: Creating Robust Portfolios for Volatile Markets</em>. McGraw-Hill.</li>
+<li>Bhansali, V. y Davis, J. (2010). <em>Offensive Risk Management: Can Tail Risk Hedging Be Profitable?</em> Documento de trabajo.</li>
+<li>Bhansali, V., Chang, P., Holdom, J. y Rappaport, M. (2020). <em>Monetization Matters: Active Tail Risk Management and the Great Virus Crisis</em>. Documento de trabajo.</li>
+<li>Bollerslev, T., Tauchen, G. y Zhou, H. (2009). <a rel="noopener external" target="_blank" href="https://scholars.duke.edu/publication/732839"><em>Expected Stock Returns and Variance Risk Premia</em></a>. Review of Financial Studies, 22(11).</li>
+<li>Bouchaud, J.-P., Iori, G. y Sornette, D. (1996). <a rel="noopener external" target="_blank" href="https://www.cfm.com/wp-content/uploads/2022/12/237-1994-real-world-options-smile-and-residual-risk.pdf"><em>Real-World Options: Smile and Residual Risk</em></a>. Risk, 9(3).</li>
+<li>Carr, P. y Wu, L. (2009). <a rel="noopener external" target="_blank" href="https://academic.oup.com/rfs/article-abstract/22/3/1311/1581057"><em>Variance Risk Premiums</em></a>. Review of Financial Studies, 22(3).</li>
+<li>Hurst, B., Ooi, Y. H. y Pedersen, L. H. (2017). <a rel="noopener external" target="_blank" href="https://www.aqr.com/insights/research/white-papers/tail-risk-hedging-contrasting-put-and-trend-strategies"><em>Tail Risk Hedging: Contrasting Put and Trend Strategies</em></a>. AQR White Paper.</li>
+<li>Israelov, R. (2019). <a rel="noopener external" target="_blank" href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=2934538"><em>Pathetic Protection: The Elusive Benefits of Protective Puts</em></a>. J. Alternative Investments, 21(3).</li>
+<li>Kelly, B. y Jiang, H. (2014). <a rel="noopener external" target="_blank" href="https://academic.oup.com/rfs/article/27/10/2841/1607080"><em>Tail Risk and Asset Prices</em></a>. Review of Financial Studies, 27(10).</li>
+<li>Berger, A., Nielsen, L. y Villalon, D. (2011). <a rel="noopener external" target="_blank" href="https://www.aqr.com/-/media/AQR/Documents/Insights/White-Papers/AQR-Chasing-Your-Own-Tail-Risk.pdf"><em>Chasing Your Own Tail (Risk)</em></a>. AQR White Paper.</li>
+<li>Peters, O. (2019). <a rel="noopener external" target="_blank" href="https://www.nature.com/articles/s41567-019-0732-0"><em>The Ergodicity Problem in Economics</em></a>. Nature Physics, 15.</li>
+<li>Sornette, D. (2003). <a rel="noopener external" target="_blank" href="https://press.princeton.edu/books/paperback/9780691175959/why-stock-markets-crash"><em>Why Stock Markets Crash</em></a>. Princeton University Press.</li>
+<li>Spitznagel, M. (2021). <a rel="noopener external" target="_blank" href="https://www.wiley.com/en-us/Safe+Haven%3A+Investing+for+Financial+Storms-p-9781119401797"><em>Safe Haven: Investing for Financial Storms</em></a>. Wiley.</li>
+<li>Taleb, N. N. (2007). <a rel="noopener external" target="_blank" href="https://en.wikipedia.org/wiki/The_Black_Swan:_The_Impact_of_the_Highly_Improbable"><em>The Black Swan: The Impact of the Highly Improbable</em></a>. Random House.</li>
+<li>Taleb, N. N. (2012). <a rel="noopener external" target="_blank" href="https://en.wikipedia.org/wiki/Antifragile_(book)"><em>Antifragile: Things That Gain from Disorder</em></a>. Random House.</li>
+<li>Taleb, N. N. (2020). <a rel="noopener external" target="_blank" href="https://arxiv.org/abs/2001.10488"><em>Statistical Consequences of Fat Tails</em></a>. STEM Academic Press.</li>
+</ul>
+<section class="footnotes">
+<ol class="footnotes-list">
+<li id="fn-sp500_2007_2009">
+<p>El S&amp;P 500 cerró en 1.565,15 el 9 de octubre de 2007 y en 676,53 el 9 de marzo de 2009, una caída de 56,8% en precios de cierre. La Tabla 3 del SOA Research Brief informa −59%, probablemente usando máximos y mínimos intradiarios. Ver <a rel="noopener external" target="_blank" href="https://www.soa.org/globalassets/assets/files/resources/research-report/2020/2020-covid-19-research-brief-04-16.pdf">SOA Research Brief (16 de abril de 2020)</a>. <a href="#fr-sp500_2007_2009-1">↩</a></p>
+</li>
+<li id="fn-sp500_2020">
+<p>El mismo informe señala: “el S&amp;P 500 se desplomó el 23 de marzo, 34% por debajo de su nivel del 19 de febrero”. Ver <a rel="noopener external" target="_blank" href="https://www.soa.org/globalassets/assets/files/resources/research-report/2020/2020-covid-19-research-brief-04-16.pdf">SOA Research Brief (16 de abril de 2020)</a>. <a href="#fr-sp500_2020-1">↩</a></p>
+</li>
+<li id="fn-universa_2020">
+<p>Bloomberg informa que el fondo “rindió 3.612% en marzo” y que el dato surge “según una carta a inversores … obtenida por Bloomberg”. Ver <a rel="noopener external" target="_blank" href="https://www.bloomberg.com/news/articles/2020-04-08/taleb-advised-universa-tail-risk-fund-returned-3-600-in-march">Taleb-Advised Universa Tail Fund Returned 3,600% in March</a>. <a href="#fr-universa_2020-1">↩</a></p>
+</li>
+</ol>
+</section>
+
+
+        <div class="end-matter">
+          <nav class="previous-next-episodes" aria-label="Navegación de la serie"><a href="https:&#x2F;&#x2F;federicocarrone.com&#x2F;es&#x2F;series&#x2F;leptokurtic&#x2F;detecting-crashes-with-fat-tail-statistics&#x2F;" class="button text-align-start" rel="prev">
+                <span class="episode-nav-label">Episodio anterior</span>
+                <span class="episode-nav-title">Detectar crashes con estadística de colas pesadas</span>
+              </a><a href="https:&#x2F;&#x2F;federicocarrone.com&#x2F;es&#x2F;series&#x2F;leptokurtic&#x2F;at-the-core-of-finance-lies-geometry-in-the-end-its-all-jensens-inequality&#x2F;" class="button text-align-end" rel="next">
+                <span class="episode-nav-label">Episodio siguiente</span>
+                <span class="episode-nav-title">Las finanzas son geometría, y todo vuelve a la desigualdad de Jensen</span>
+              </a></nav>
+
+          <p class="series-backlink">De la serie <a href="/es/series/leptokurtic/">Leptocúrtico</a>.</p>
+
+          <section class="cite" aria-label="Cómo citar">
+    <p class="cite-label eyebrow">Citá este texto</p><p class="cite-plain">Carrone, Federico. “El debate sobre la cobertura de colas: Spitznagel tiene razón, AQR responde la pregunta equivocada.” De la serie <em>Leptocúrtico</em>. federicocarrone.com (febrero de 2026). https:&#x2F;&#x2F;federicocarrone.com&#x2F;es&#x2F;series&#x2F;leptokurtic&#x2F;the-tail-hedge-debate-spitznagel-is-right.</p>
+<pre class="cite-bibtex"><code>@misc{carrone2026tailhedge,
+  title        = {El debate sobre la cobertura de colas: Spitznagel tiene razón, AQR responde la pregunta equivocada},
+  author       = {Carrone, Federico},
+  series       = {Leptocúrtico},
+  howpublished = {federicocarrone.com},
+  year         = {2026},
+  month        = feb,
+  url          = {https:&#x2F;&#x2F;federicocarrone.com&#x2F;es&#x2F;series&#x2F;leptokurtic&#x2F;the-tail-hedge-debate-spitznagel-is-right}
+}</code></pre>
+  </section>
+
+
+          
+<p class="ai-colophon">Escrito con un LLM, como todo lo de este sitio. Las ideas y los errores son míos. <a href="/es/about/#how-i-write">Cómo escribo</a>.</p>
+
+
+          
+          <ul class="tag-list" aria-label="Temas">
+            <li><a href="/es/keywords/options/">Opciones</a></li>
+            <li><a href="/es/keywords/tail-hedging/">Cobertura de colas</a></li>
+            <li><a href="/es/keywords/spitznagel/">Spitznagel</a></li>
+            <li><a href="/es/keywords/aqr/">AQR</a></li>
+            <li><a href="/es/keywords/volatility/">Volatilidad</a></li>
+            <li><a href="/es/keywords/spy/">SPY</a></li>
+            <li><a href="/es/keywords/backtesting/">Backtesting</a></li>
+          </ul>
+          
+
+          
+  <nav class="ideas-in" aria-label="Ideas en este texto">
+    <span class="ideas-in-label">Ideas en este texto</span>
+    <a class="ideas-in-chip ideas-in-chip--markets" href="/es/explore/#idea=ergodicity">Ergodicidad</a>
+    <a class="ideas-in-chip ideas-in-chip--markets" href="/es/explore/#idea=fat-tails">Colas pesadas</a>
+    <a class="ideas-in-chip ideas-in-chip--markets" href="/es/explore/#idea=crashes">Crashes</a>
+    <a class="ideas-in-chip ideas-in-chip--markets" href="/es/explore/#idea=leverage">Apalancamiento</a>
+    <a class="ideas-in-chip ideas-in-chip--markets" href="/es/explore/#idea=convexity">Convexidad</a>
+    <a class="ideas-in-chip ideas-in-chip--markets" href="/es/explore/#idea=compounding">Interés compuesto</a>
+    <a class="ideas-in-chip ideas-in-chip--markets" href="/es/explore/#idea=risk-models">Modelos de riesgo</a>
+    <a class="ideas-in-chip ideas-in-chip--markets" href="/es/explore/#idea=money">Dinero</a>
+  </nav>
+
+
+
+          
+          
+          <nav class="share-bar" aria-label="Compartir este artículo">
+            <span class="share-label">Compartir</span>
+            <a href="https://x.com/intent/tweet?url=https%3A%2F%2Ffedericocarrone%2Ecom%2Fes%2Fseries%2Fleptokurtic%2Fthe%2Dtail%2Dhedge%2Ddebate%2Dspitznagel%2Dis%2Dright%2F&text=El%20debate%20sobre%20la%20cobertura%20de%20colas%3A%20Spitznagel%20tiene%20raz%C3%B3n%2C%20AQR%20responde%20la%20pregunta%20equivocada" target="_blank" rel="noopener noreferrer" title="Compartir en X">X</a>
+            <a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Ffedericocarrone%2Ecom%2Fes%2Fseries%2Fleptokurtic%2Fthe%2Dtail%2Dhedge%2Ddebate%2Dspitznagel%2Dis%2Dright%2F" target="_blank" rel="noopener noreferrer" title="Compartir en LinkedIn">LinkedIn</a>
+            <a href="mailto:?subject=El%20debate%20sobre%20la%20cobertura%20de%20colas%3A%20Spitznagel%20tiene%20raz%C3%B3n%2C%20AQR%20responde%20la%20pregunta%20equivocada&body=https%3A%2F%2Ffedericocarrone%2Ecom%2Fes%2Fseries%2Fleptokurtic%2Fthe%2Dtail%2Dhedge%2Ddebate%2Dspitznagel%2Dis%2Dright%2F" title="Compartir por mail">Email</a>
+            <button class="share-copy" data-url="https:&#x2F;&#x2F;federicocarrone.com&#x2F;es&#x2F;series&#x2F;leptokurtic&#x2F;the-tail-hedge-debate-spitznagel-is-right&#x2F;" title="Copiar enlace">Copiar enlace</button>
+          </nav>
+
+          <aside class="newsletter">
+  <p class="newsletter-cta">¿Te gustó? Suscribite para recibir nuevos ensayos por mail.</p>
+  <form action="https://buttondown.com/api/emails/embed-subscribe/federicocarrone" method="post" class="newsletter-form">
+    <input type="hidden" name="tag" value="federicocarrone.com" />
+    <input type="email" name="email" placeholder="tu@email.com" required aria-label="Dirección de email" autocomplete="email" />
+    <button type="submit">Suscribirme</button>
+  </form>
+</aside>
+
+        </div>
+      </div>
+    </div>
+
+    
+  <nav class="read-next" aria-label="Seguí leyendo">
+    <div class="section-head"><h2>Seguí leyendo</h2></div>
+    <ul class="card-grid">
+      <li>
+        <a class="card" href="https://federicocarrone.com/es/series/fixed-point-ladder/markets-as-reflexive-fixed-points/">
+          <img src="&#x2F;images&#x2F;photos&#x2F;american-union-bank-run-1931.webp" class="card-image"
+  srcset="https://federicocarrone.com/processed_images/american-union-bank-run-1931.ae312424faa8f867.webp 480w, https://federicocarrone.com/processed_images/american-union-bank-run-1931.49226e7772dadf9c.webp 800w, https://federicocarrone.com/processed_images/american-union-bank-run-1931.7ed7e8e36d5dec9c.webp 1200w"
+  sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 30vw"
+  width="2400" height="1873"
+  alt="Una fotografía en blanco y negro de una multitud apretada, con sombreros y trajes, sobre la vereda frente a un banco de esquina con un cartel grande que dice American Union Bank, y un camión de reparto en primer plano" style="object-position:center" loading="lazy" decoding="async" />
+          <span class="card-title">Los mercados como puntos fijos reflexivos</span>
+          <span class="card-dek">Los mercados son más que agregadores ruidosos de información: las creencias sobre los precios ayudan a determinar los precios, y eso convierte a la reflexividad en un problema de punto fijo con colas pesadas, no ergodicidad e histéresis.</span>
+        </a>
+      </li>
+      <li>
+        <a class="card" href="https://federicocarrone.com/es/series/one-path/volatility-drag/">
+          <img src="&#x2F;images&#x2F;photos&#x2F;nyse-crowd-1929.webp" class="card-image"
+  srcset="https://federicocarrone.com/processed_images/nyse-crowd-1929.d5891a35238d924b.webp 480w"
+  sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 30vw"
+  width="718" height="1024"
+  alt="Vista desde arriba de una multitud de hombres con sombrero que llena una calle angosta entre edificios altos de piedra, con autos atrapados en el medio" style="object-position:center" loading="lazy" decoding="async" />
+          <span class="card-title">El arrastre de la volatilidad: por qué tu retorno promedio exagera tu riqueza</span>
+          <span class="card-dek">El arrastre de la volatilidad es la brecha entre el retorno promedio de una inversión y la tasa a la que realmente se compone: más o menos la mitad de la varianza. De dónde sale y qué hacer.</span>
+        </a>
+      </li>
+      <li>
+        <a class="card" href="https://federicocarrone.com/es/series/leptokurtic/at-the-core-of-finance-lies-geometry-in-the-end-its-all-jensens-inequality/">
+          <img src="&#x2F;images&#x2F;photos&#x2F;nautilus-cutaway.webp" class="card-image"
+  srcset="https://federicocarrone.com/processed_images/nautilus-cutaway.8b4abb15a914861d.webp 480w, https://federicocarrone.com/processed_images/nautilus-cutaway.b40b22cf0d3dc4a7.webp 800w, https://federicocarrone.com/processed_images/nautilus-cutaway.e82ad15788e7070b.webp 1200w"
+  sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 30vw"
+  width="2240" height="1693"
+  alt="Una concha de nautilus seccionada sobre una superficie de piedra, con sus cámaras nacaradas enroscándose hacia adentro en una espiral cada vez más cerrada hasta un pequeño centro oscuro" style="object-position:center" loading="lazy" decoding="async" />
+          <span class="card-title">Las finanzas son geometría, y todo vuelve a la desigualdad de Jensen</span>
+          <span class="card-dek">Los logaritmos, Kelly, la ergodicidad y el riesgo de cola se encuentran en la misma geometría: la riqueza se capitaliza de forma multiplicativa, el logaritmo es cóncavo y la desigualdad de Jensen mide el costo de la variabilidad.</span>
+        </a>
+      </li>
+      
+    </ul>
+  </nav>
+  
+
+  </article>
+
+</main>
+
+<footer class="full-width content-grid">
+  <div class="footer">
+    <div class="footer-brand">
+      <a class="site-brand" href="&#x2F;es/">Federico Carrone</a>
+      <p>Buenos Aires. Escribo sobre lo que se compone con el tiempo.</p>
+    </div>
+    <div>
+      <h2>Contacto</h2>
+
+      <ul>
+        <li><a href="mailto:mail@fcarrone.com" title="Email">mail@fcarrone.com</a></li>
+        <li><a href="https://x.com/federicocarrone" title="Saludame en X" rel="me">X</a></li>
+        <li><a href="https://github.com/unbalancedparentheses" title="Saludame en GitHub">GitHub</a></li>
+        <li><a href="https://www.linkedin.com/in/federicocarrone/" title="Conectemos en LinkedIn" rel="me">LinkedIn</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>Empresas</h2>
+
+      <ul>
+        <li><a href="https://ergodicgroup.com">ergodicgroup.com</a></li>
+        <li><a href="https://lambdaclass.com/">lambdaclass.com</a></li>
+      </ul>
+    </div>
+
+    <div>
+      <h2>Explorar</h2>
+
+      <ul>
+        <li><a href="&#x2F;es/keywords/">Temas</a></li>
+        <li><a href="https://federicocarrone.com/es/rss.xml">RSS</a></li>
+        <li><a href="https://federicocarrone.com/es/atom.xml">Atom</a></li>
+      </ul>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

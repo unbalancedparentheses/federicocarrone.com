@@ -1,0 +1,385 @@
+<!doctype html>
+<html lang="es">
+<head><meta http-equiv="content-type" content="text/html; charset=utf-8" />
+
+  <meta
+  http-equiv="content-security-policy"
+  content="default-src 'self'; img-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self' https://cloud.umami.is; child-src 'self' https://www.youtube-nocookie.com; connect-src 'self' https://api-gateway.umami.dev; form-action 'self' https://buttondown.com"
+  >
+
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="color-scheme" content="dark light" />
+  <meta name="theme-color" content="#0a0a0b" />
+
+  <title>Doctrina cripto | Federico Carrone</title>
+
+  <link rel="preload" href="/fonts/gloock-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/fonts/pagella-regular-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="https://federicocarrone.com/style/min/main.css?h=001c20b5937f25491547" />
+  
+  <link rel="stylesheet" href="https://federicocarrone.com/giallo.css" />
+
+  <link rel="icon" type="image/svg+xml" href="https://federicocarrone.com/favicon.svg" />
+  <link rel="icon" type="image/png" sizes="48x48" href="https://federicocarrone.com/favicon-48.png" />
+  <link rel="icon" type="image/x-icon" href="https://federicocarrone.com/favicon.ico" />
+  <link rel="apple-touch-icon" sizes="180x180" href="https://federicocarrone.com/apple-touch-icon.png" />
+  <link rel="alternate" type="application/rss+xml" title="RSS (español)" href="https://federicocarrone.com/es/rss.xml" />
+  <link rel="alternate" type="application/atom+xml" title="Atom (español)" href="https://federicocarrone.com/es/atom.xml" />
+  <link rel="alternate" type="text/plain" title="LLM Context" href="https://federicocarrone.com/llms.txt" />
+  <link rel="alternate" type="text/plain" title="LLM Full Context" href="https://federicocarrone.com/llms-full.txt" />
+  <link rel="alternate" type="text/markdown" title="Markdown" href="https://federicocarrone.com/es/articles/crypto-doctrine/index.md" />
+
+  <link rel="preconnect" href="https://cloud.umami.is" crossorigin />
+  <link rel="dns-prefetch" href="https://cloud.umami.is" />
+  <link rel="preconnect" href="https://api-gateway.umami.dev" crossorigin />
+  <link rel="dns-prefetch" href="https://api-gateway.umami.dev" />
+
+  <meta name="author" content="Federico Carrone" />
+  <meta name="robots" content="index, follow" />
+  <meta name="description" content="Cripto encontró product-market fit donde la confianza es más débil: economías con inflación o censura y comunidades online que piden mercados programables." />
+  <meta property="og:title" content="Doctrina cripto" />
+  <meta property="og:description" content="Cripto encontró product-market fit donde la confianza es más débil: economías con inflación o censura y comunidades online que piden mercados programables." />
+  <meta property="og:site_name" content="Federico Carrone" />
+  <meta property="og:locale" content="es_AR" />
+  <meta property="article:published_time" content="2025-09-25T00:00:00Z" />
+  <meta property="article:author" content="https://federicocarrone.com/es/about/" />
+  <meta property="article:tag" content="crypto" />
+  <meta property="article:tag" content="ethereum" />
+  <meta property="article:tag" content="coordination" />
+  <meta property="article:tag" content="culture" /><meta property="og:type" content="article" />
+  <meta property="og:url" content="https://federicocarrone.com/es/articles/crypto-doctrine/" />
+  <meta property="og:image" content="https://federicocarrone.com/processed_images/berlin-bank-inflation-1923.1cd1812c49ffc973.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Un hombre de traje estira el brazo hacia una pared de fajos de billetes apilados del piso al techo, en una bóveda de banco iluminada por una sola lámpara colgante" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Doctrina cripto" />
+  <meta name="twitter:description" content="Cripto encontró product-market fit donde la confianza es más débil: economías con inflación o censura y comunidades online que piden mercados programables." />
+  <meta name="twitter:image" content="https://federicocarrone.com/processed_images/berlin-bank-inflation-1923.1cd1812c49ffc973.jpg" />
+  <meta name="twitter:site" content="@federicocarrone" />
+  <meta name="twitter:creator" content="@federicocarrone" />
+  <link rel="alternate" hreflang="en" href="https://federicocarrone.com/articles/crypto-doctrine/" />
+  <link rel="alternate" hreflang="x-default" href="https://federicocarrone.com/articles/crypto-doctrine/" />
+  <link rel="alternate" hreflang="es" href="https://federicocarrone.com/es/articles/crypto-doctrine/" />
+  <link rel="canonical" href="https://federicocarrone.com/es/articles/crypto-doctrine/" />
+
+  <script defer src="https://cloud.umami.is/script.js" data-website-id="062ee306-b2e8-479b-80fd-1afeefa0bb29"></script>
+  <script defer src="https://federicocarrone.com/js/code-copy.js?h=92f422011ed543a4a331"></script>
+  <script defer src="https://federicocarrone.com/js/reading-progress.js?h=8ec4e2a70c0de7366ab0"></script>
+  <script defer src="https://federicocarrone.com/js/ui.js?h=b32485c832f619c91c18"></script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "@id": "https://federicocarrone.com/#website",
+    "url": "https://federicocarrone.com/es/",
+    "name": "Federico Carrone",
+    "alternateName": "federicocarrone.com",
+    "publisher": {
+      "@type": "Person",
+      "@id": "https://federicocarrone.com/about/#person",
+      "name": "Federico Carrone",
+      "url": "https://federicocarrone.com/about/"
+    },
+    "inLanguage": "es",
+    "potentialAction": {
+      "@type": "SearchAction",
+      "target": {
+        "@type": "EntryPoint",
+        "urlTemplate": "https://federicocarrone.com/es/search/?q={search_term_string}"
+      },
+      "query-input": "required name=search_term_string"
+    }
+  }
+  </script>
+
+  
+  
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": "Doctrina cripto",
+    "author": [{
+      "@type": "Person",
+      "@id": "https://federicocarrone.com/about/#person",
+      "name": "Federico Carrone",
+      "url": "https://federicocarrone.com/about/",
+      "sameAs": [
+        "https://x.com/federicocarrone",
+        "https://github.com/unbalancedparentheses",
+        "https://www.linkedin.com/in/federicocarrone/",
+        "https://ergodicgroup.com/team/"
+      ]
+    }],
+    "publisher": {
+      "@type": "Person",
+      "@id": "https://federicocarrone.com/about/#person",
+      "name": "Federico Carrone",
+      "url": "https://federicocarrone.com"
+    },
+    "url": "https://federicocarrone.com/es/articles/crypto-doctrine/",
+    "isPartOf": {
+      "@id": "https://federicocarrone.com/#website"
+    },
+    "inLanguage": "es",
+    "datePublished": "2025-09-25",
+    "image": "https://federicocarrone.com/processed_images/berlin-bank-inflation-1923.1cd1812c49ffc973.jpg",
+    "description": "Cripto encontró product-market fit donde la confianza es más débil: economías con inflación o censura, y comunidades nativas de internet que necesitan coordinación y mercados programables.",
+    "keywords": "crypto, ethereum, coordination, culture",
+    "wordCount": 579,
+    "timeRequired": "PT3M",
+    "mainEntityOfPage": {
+      "@type": "WebPage",
+      "@id": "https://federicocarrone.com/es/articles/crypto-doctrine/"
+    }
+  }
+  </script>
+  
+</head>
+<body class="content-grid has-hero">
+
+<a class="skip-link" href="#main">Ir al contenido</a>
+<div id="reading-progress" class="full-width" aria-hidden="true"></div><header class="site-header full-width">
+  <a class="site-brand" href="&#x2F;es/">Federico Carrone</a>
+  <nav id="menu" aria-label="Navegación principal">
+    <button id="menu-toggle" class="menu-toggle" aria-label="Abrir menú" aria-expanded="false">&#9776;</button>
+    <ul>
+      <li><a href="&#x2F;es/about/">Sobre mí</a></li>
+      <li><a href="&#x2F;es/work/">Trabajo</a></li>
+      <li><a href="&#x2F;es/articles/" aria-current="page">Artículos</a></li>
+      <li><a href="&#x2F;es/series/">Series</a></li>
+      <li><a href="&#x2F;es/talks/">Charlas</a></li>
+      <li><a href="&#x2F;es/press/">Prensa</a></li>
+      <li><a href="&#x2F;es/library/">Biblioteca</a></li>
+      <li><a href="&#x2F;es/explore/">Explorar</a></li>
+      <li><a href="&#x2F;es/licenciatura-sistemas-complejos/">Licenciatura</a></li>
+      <li><a href="&#x2F;es/search/">Buscar</a></li>
+      <li class="lang-switch" aria-label="Idioma">
+        <a href="https://federicocarrone.com/articles/crypto-doctrine/" hreflang="en" lang="en" title="Read in English">EN</a><span class="lang-current" aria-current="true" title="Español">ES</span>
+      </li>
+    </ul>
+  </nav>
+</header>
+
+<main id="main" class="full-width content-grid" vocab="https://schema.org">
+<script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Inicio",
+        "item": "https://federicocarrone.com/es/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Artículos",
+        "item": "https://federicocarrone.com/es/articles/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "Doctrina cripto"
+      }
+    ]
+  }
+  </script>
+
+  <article class="article" typeof="Article">
+    <header class="page-hero full-width">
+    <img src="&#x2F;images&#x2F;photos&#x2F;berlin-bank-inflation-1923.webp"
+  srcset="https://federicocarrone.com/processed_images/berlin-bank-inflation-1923.aff098284ebbf33f.webp 640w, https://federicocarrone.com/processed_images/berlin-bank-inflation-1923.a80b3401541feb1c.webp 1024w, https://federicocarrone.com/processed_images/berlin-bank-inflation-1923.74fa735f60ef5b6a.webp 1600w, https://federicocarrone.com/processed_images/berlin-bank-inflation-1923.8280df0763523799.webp 2400w"
+  sizes="100vw"
+  width="2400" height="1722"
+  alt="Un hombre de traje estira el brazo hacia una pared de fajos de billetes apilados del piso al techo, en una bóveda de banco iluminada por una sola lámpara colgante" fetchpriority="high" />
+    <div class="page-hero-body">
+      <a class="eyebrow" href="/es/articles/">Ensayo</a>
+      <h1 property="name">Doctrina cripto</h1>
+      <p class="page-hero-dek">Cripto encontró product-market fit donde la confianza es más débil: economías con inflación o censura, y comunidades nativas de internet que necesitan coordinación y mercados programables.</p>
+      <div class="page-hero-meta">
+        <time datetime="2025-09-25" property="datePublished">25 de septiembre de 2025</time>
+        <span property="timeRequired" content="PT3M">3 min de lectura</span>
+        <span property="keywords" content="crypto, ethereum, coordination, culture"><a href="/es/keywords/crypto/">Cripto</a> · <a href="/es/keywords/ethereum/">Ethereum</a> · <a href="/es/keywords/coordination/">Coordinación</a> · <a href="/es/keywords/culture/">Cultura</a></span>
+      </div>
+    </div>
+  </header>
+  <p class="hero-caption full-width">
+    <span class="eyebrow">Sobre la imagen</span>
+    <span class="hero-caption-note">Cuando una moneda colapsa, el dinero se vuelve papel apilado hasta el techo y con él se va la confianza en la institución que lo respalda. Cripto encontró sus primeros usuarios reales en lugares donde esa experiencia es algo común.</span>
+    <span><em>In a Berlin Bank</em> (En un banco de Berlín): un empleado entre paredes de fajos de billetes durante la hiperinflación alemana, 1923. Foto: Bain News Service, dominio público, vía Wikimedia Commons (Library of Congress).</span>
+  </p>
+
+
+    <div class="reading paper">
+      
+
+      <div class="prose">
+        <p class="mt-notice">Traducción automática del original en inglés, todavía sin revisar. <a href="https://federicocarrone.com/articles/crypto-doctrine/" hreflang="en" lang="en">Leer el original</a>.</p>
+        
+
+        <h2 id="cripto-y-el-siglo-xxi-acelerado-y-caotico"><a class="zola-anchor" href="#cripto-y-el-siglo-xxi-acelerado-y-caotico" aria-label="Anchor link for: cripto-y-el-siglo-xxi-acelerado-y-caotico">#</a>Cripto y el siglo XXI acelerado y caótico</h2>
+<p>Cripto fue más útil donde la confianza es más débil. En la práctica, encontró product-market fit en dos lugares:</p>
+<ul>
+<li>En países donde la inflación, los controles de capital o la censura son restricciones de todos los días, cripto les da a las personas y a las empresas herramientas que realmente necesitan.</li>
+<li>En comunidades nativas de internet, cripto ofrece una capa financiera que permite coordinar, especular y construir mercados a una escala que la web no soportaba antes.</li>
+</ul>
+<p>A la gente que no vive en un país en desarrollo o que no creció con internet le cuesta muchísimo entender cripto porque no tiene skin in the game. Cree que cripto no tiene ningún caso de uso “real” o que no es lo suficientemente serio. Tiene razón. El tema es que estamos viviendo en un mundo que se vuelve cada vez más absurdo.</p>
+<p>Los memes ya no solo te hacen reír: ahora los memes ganan elecciones.</p>
+<p>Estos casos de uso van a crecer con el tiempo y probablemente se encuentren otros nuevos. El mundo se vuelve más caótico y más dividido cada día. Cripto se beneficia de ese tipo de entorno porque reduce la cantidad de lugares donde la confianza se tiene que aceptar por fe.</p>
+<p>Una de las principales ventajas de cripto es que <a href="https://federicocarrone.com/es/series/ethereum/the-missing-institution-of-the-internet/">elimina a muchos de los intermediarios y nos permite coordinarnos</a> incluso en los entornos más hostiles. Los supuestos de confianza bajan porque una parte mayor del sistema la hacen cumplir los incentivos, los compiladores, los sistemas distribuidos y la criptografía. Eso no elimina la política ni los desacuerdos; solo achica el conjunto de cosas sobre las que la gente tiene que discutir.</p>
+<p>La mayoría de nosotros somos nativos de internet. Crecimos en IRC, 4chan, Reddit, Hacker News, Twitter, Bitcoin y Ethereum, y además tenemos raíces en países inestables. Somos los Fremen de cripto, criados en un entorno hostil. Sabemos cómo se sienten desde adentro las sociedades caóticas, y sabemos lo que hace falta para construir dentro de ellas. Al mismo tiempo, somos constructores a los que nos gusta trabajar en la frontera del cambio científico y de ingeniería.</p>
+<p>El open source y la descentralización no son solo preferencias filosóficas para cripto. Son condiciones prácticas para que el ecosistema funcione. Construir en abierto, ayudar a que otros se sumen y crear sistemas más grandes que el proyecto original son parte de cómo cripto sobrevive a largo plazo. Esto puede parecer irracional si asumís que el único objetivo es la extracción de corto plazo. Se entiende mejor si asumís que el objetivo es ayudar a que persista una nueva capa financiera y de coordinación.</p>
+<p>Nuestro objetivo principal es ayudar a que estas nuevas autopistas de internet se construyan de manera sostenible. La sostenibilidad económica importa, pero también la resiliencia, la apertura y la capacidad de resistir la deriva habitual hacia la centralización. La centralización casi siempre es más fácil en el corto plazo. Si el dinero puro fuera el único objetivo, habría formas más simples de ganarlo. Tratamos al dinero como una herramienta, no como el fin último.</p>
+<p>Si cripto es útil o no ya está resuelto. Lo es, en lugares donde la mayoría de los críticos nunca mira. La pregunta abierta es si los sistemas que se están construyendo hoy van a ser lo suficientemente resilientes como para importar cuando llegue la próxima ronda de caos.</p>
+
+
+        <div class="end-matter">
+          <section class="cite" aria-label="Cómo citar">
+    <p class="cite-label eyebrow">Citá este texto</p><p class="cite-plain">Carrone, Federico. “Doctrina cripto.” federicocarrone.com (septiembre de 2025). https:&#x2F;&#x2F;federicocarrone.com&#x2F;es&#x2F;articles&#x2F;crypto-doctrine.</p>
+<pre class="cite-bibtex"><code>@misc{carrone2025cryptodoctrine,
+  title        = {Doctrina cripto},
+  author       = {Carrone, Federico},
+  howpublished = {federicocarrone.com},
+  year         = {2025},
+  month        = sep,
+  url          = {https:&#x2F;&#x2F;federicocarrone.com&#x2F;es&#x2F;articles&#x2F;crypto-doctrine}
+}</code></pre>
+  </section>
+
+
+          
+<p class="ai-colophon">Escrito con un LLM, como todo lo de este sitio. Las ideas y los errores son míos. <a href="/es/about/#how-i-write">Cómo escribo</a>.</p>
+
+
+          
+          <ul class="tag-list" aria-label="Temas">
+            <li><a href="/es/keywords/crypto/">Cripto</a></li>
+            <li><a href="/es/keywords/ethereum/">Ethereum</a></li>
+            <li><a href="/es/keywords/coordination/">Coordinación</a></li>
+            <li><a href="/es/keywords/culture/">Cultura</a></li>
+          </ul>
+          
+
+          
+  <nav class="ideas-in" aria-label="Ideas en este texto">
+    <span class="ideas-in-label">Ideas en este texto</span>
+    <a class="ideas-in-chip ideas-in-chip--markets" href="/es/explore/#idea=money">Dinero</a>
+    <a class="ideas-in-chip ideas-in-chip--systems" href="/es/explore/#idea=ethereum">Ethereum</a>
+    <a class="ideas-in-chip ideas-in-chip--systems" href="/es/explore/#idea=trust">Confianza</a>
+  </nav>
+
+
+
+          
+          
+          <nav class="share-bar" aria-label="Compartir este artículo">
+            <span class="share-label">Compartir</span>
+            <a href="https://x.com/intent/tweet?url=https%3A%2F%2Ffedericocarrone%2Ecom%2Fes%2Farticles%2Fcrypto%2Ddoctrine%2F&text=Doctrina%20cripto" target="_blank" rel="noopener noreferrer" title="Compartir en X">X</a>
+            <a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Ffedericocarrone%2Ecom%2Fes%2Farticles%2Fcrypto%2Ddoctrine%2F" target="_blank" rel="noopener noreferrer" title="Compartir en LinkedIn">LinkedIn</a>
+            <a href="mailto:?subject=Doctrina%20cripto&body=https%3A%2F%2Ffedericocarrone%2Ecom%2Fes%2Farticles%2Fcrypto%2Ddoctrine%2F" title="Compartir por mail">Email</a>
+            <button class="share-copy" data-url="https:&#x2F;&#x2F;federicocarrone.com&#x2F;es&#x2F;articles&#x2F;crypto-doctrine&#x2F;" title="Copiar enlace">Copiar enlace</button>
+          </nav>
+
+          <aside class="newsletter">
+  <p class="newsletter-cta">¿Te gustó? Suscribite para recibir nuevos ensayos por mail.</p>
+  <form action="https://buttondown.com/api/emails/embed-subscribe/federicocarrone" method="post" class="newsletter-form">
+    <input type="hidden" name="tag" value="federicocarrone.com" />
+    <input type="email" name="email" placeholder="tu@email.com" required aria-label="Dirección de email" autocomplete="email" />
+    <button type="submit">Suscribirme</button>
+  </form>
+</aside>
+
+        </div>
+      </div>
+    </div>
+
+    
+  <nav class="read-next" aria-label="Seguí leyendo">
+    <div class="section-head"><h2>Seguí leyendo</h2></div>
+    <ul class="card-grid">
+      <li>
+        <a class="card" href="https://federicocarrone.com/es/series/ethereum/the-new-financial-backend-of-the-world/">
+          <img src="&#x2F;images&#x2F;photos&#x2F;yap-rai-stones.webp" class="card-image"
+  srcset="https://federicocarrone.com/processed_images/yap-rai-stones.4371b702907aafb1.webp 480w, https://federicocarrone.com/processed_images/yap-rai-stones.c71f395c1d4a0fe7.webp 800w, https://federicocarrone.com/processed_images/yap-rai-stones.6515a916eb8ecbed.webp 1200w"
+  sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 30vw"
+  width="2400" height="1600"
+  alt="Una fila de grandes discos de piedra tallada con agujeros en el centro, parados a lo largo de un camino de pasto bajo palmeras altas" style="object-position:center" loading="lazy" decoding="async" />
+          <span class="card-title">El nuevo backend financiero del mundo</span>
+          <span class="card-dek">Ethereum está surgiendo como un backend financiero neutral, que baja el costo de los servicios financieros globales al codificar la propiedad y las obligaciones en infraestructura compartida.</span>
+        </a>
+      </li>
+      <li>
+        <a class="card" href="https://federicocarrone.com/es/series/ethereum/the-missing-institution-of-the-internet/">
+          <img src="&#x2F;images&#x2F;photos&#x2F;land-office-line-1893.webp" class="card-image"
+  srcset="https://federicocarrone.com/processed_images/land-office-line-1893.39be5134e0881a4b.webp 480w, https://federicocarrone.com/processed_images/land-office-line-1893.9589f631cd6b18b3.webp 800w, https://federicocarrone.com/processed_images/land-office-line-1893.fe642c3c40dbdea5.webp 1200w"
+  sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 30vw"
+  width="2400" height="1478"
+  alt="Una multitud apretada de hombres con sombrero parados en la calle frente a una oficina de tierras de madera, con un cartel de abogados para impugnaciones en un edificio detrás, y una leyenda escrita a mano a lo largo del borde inferior de la copia" style="object-position:center 35%" loading="lazy" decoding="async" />
+          <span class="card-title">La institución que le falta a internet</span>
+          <span class="card-dek">Internet abarató el movimiento de la información, pero dejó la propiedad en manos de plataformas y jurisdicciones. Ethereum es un intento de arreglar esa capa faltante.</span>
+        </a>
+      </li>
+      <li>
+        <a class="card" href="https://federicocarrone.com/es/articles/formal-verification-moves-trust/">
+          <img src="&#x2F;images&#x2F;photos&#x2F;difference-engine.webp" class="card-image"
+  srcset="https://federicocarrone.com/processed_images/difference-engine.4b2a06aa0e699d8b.webp 480w, https://federicocarrone.com/processed_images/difference-engine.8a58e1aaa44df9db.webp 800w, https://federicocarrone.com/processed_images/difference-engine.acac159c7496da1c.webp 1200w"
+  sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 30vw"
+  width="2400" height="1983"
+  alt="Columnas de bronce con ruedas dentadas numeradas en una Máquina Diferencial de Babbage en funcionamiento" style="object-position:center" loading="lazy" decoding="async" />
+          <span class="card-title">Una prueba vale lo que vale su spec</span>
+          <span class="card-dek">La verificación formal no elimina el riesgo. Lo traslada a la spec, al modelo y a la trusted base. Cinco pruebas ejecutables en Lean 4 que compilan sin errores y aun así esconden bugs reales.</span>
+        </a>
+      </li>
+      
+    </ul>
+  </nav>
+  
+
+  </article>
+
+</main>
+
+<footer class="full-width content-grid">
+  <div class="footer">
+    <div class="footer-brand">
+      <a class="site-brand" href="&#x2F;es/">Federico Carrone</a>
+      <p>Buenos Aires. Escribo sobre lo que se compone con el tiempo.</p>
+    </div>
+    <div>
+      <h2>Contacto</h2>
+
+      <ul>
+        <li><a href="mailto:mail@fcarrone.com" title="Email">mail@fcarrone.com</a></li>
+        <li><a href="https://x.com/federicocarrone" title="Saludame en X" rel="me">X</a></li>
+        <li><a href="https://github.com/unbalancedparentheses" title="Saludame en GitHub">GitHub</a></li>
+        <li><a href="https://www.linkedin.com/in/federicocarrone/" title="Conectemos en LinkedIn" rel="me">LinkedIn</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>Empresas</h2>
+
+      <ul>
+        <li><a href="https://ergodicgroup.com">ergodicgroup.com</a></li>
+        <li><a href="https://lambdaclass.com/">lambdaclass.com</a></li>
+      </ul>
+    </div>
+
+    <div>
+      <h2>Explorar</h2>
+
+      <ul>
+        <li><a href="&#x2F;es/keywords/">Temas</a></li>
+        <li><a href="https://federicocarrone.com/es/rss.xml">RSS</a></li>
+        <li><a href="https://federicocarrone.com/es/atom.xml">Atom</a></li>
+      </ul>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

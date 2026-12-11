@@ -1,0 +1,458 @@
+<!doctype html>
+<html lang="en">
+<head><meta http-equiv="content-type" content="text/html; charset=utf-8" />
+
+  <meta
+  http-equiv="content-security-policy"
+  content="default-src 'self'; img-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self' https://cloud.umami.is; child-src 'self' https://www.youtube-nocookie.com; connect-src 'self' https://api-gateway.umami.dev; form-action 'self' https://buttondown.com"
+  >
+
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="color-scheme" content="dark light" />
+  <meta name="theme-color" content="#0a0a0b" />
+
+  <title>Designing a Programming Language for the AI Era</title>
+
+  <link rel="preload" href="/fonts/gloock-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/fonts/pagella-regular-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="https://federicocarrone.com/style/min/main.css?h=001c20b5937f25491547" />
+  
+  <link rel="stylesheet" href="https://federicocarrone.com/giallo.css" />
+
+  <link rel="icon" type="image/svg+xml" href="https://federicocarrone.com/favicon.svg" />
+  <link rel="icon" type="image/png" sizes="48x48" href="https://federicocarrone.com/favicon-48.png" />
+  <link rel="icon" type="image/x-icon" href="https://federicocarrone.com/favicon.ico" />
+  <link rel="apple-touch-icon" sizes="180x180" href="https://federicocarrone.com/apple-touch-icon.png" />
+  <link rel="alternate" type="application/rss+xml" title="RSS Feed" href="https://federicocarrone.com/rss.xml" />
+  <link rel="alternate" type="application/atom+xml" title="Atom Feed" href="https://federicocarrone.com/atom.xml" />
+  <link rel="alternate" type="text/plain" title="LLM Context" href="https://federicocarrone.com/llms.txt" />
+  <link rel="alternate" type="text/plain" title="LLM Full Context" href="https://federicocarrone.com/llms-full.txt" />
+  <link rel="alternate" type="text/markdown" title="Markdown" href="https://federicocarrone.com/series/concrete/the-ai-training-data-trap-for-programming-languages-has-an-exit/index.md" />
+
+  <link rel="preconnect" href="https://cloud.umami.is" crossorigin />
+  <link rel="dns-prefetch" href="https://cloud.umami.is" />
+  <link rel="preconnect" href="https://api-gateway.umami.dev" crossorigin />
+  <link rel="dns-prefetch" href="https://api-gateway.umami.dev" />
+
+  <meta name="author" content="Federico Carrone" />
+  <meta name="robots" content="index, follow" />
+  <meta name="description" content="AI raises a new barrier for new programming languages, but not for all of them. Languages designed for machine generation and verification flip it." />
+  <meta property="og:title" content="Designing a Programming Language for the AI Era, from the series Concrete" />
+  <meta property="og:description" content="AI raises a new barrier for new programming languages, but not for all of them. Languages designed for machine generation and verification flip it." />
+  <meta property="og:site_name" content="Federico Carrone" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="article:published_time" content="2026-03-11T00:00:00Z" />
+  <meta property="article:modified_time" content="2026-10-04T00:00:00Z" />
+  <meta property="article:author" content="https://federicocarrone.com/about/" />
+  <meta property="article:tag" content="programming-languages" />
+  <meta property="article:tag" content="ai" />
+  <meta property="article:tag" content="llm" />
+  <meta property="article:tag" content="concrete" /><meta property="og:type" content="article" />
+  <meta property="og:url" content="https://federicocarrone.com/series/concrete/the-ai-training-data-trap-for-programming-languages-has-an-exit/" />
+  <meta property="og:image" content="https://federicocarrone.com/processed_images/jacquard-loom-punchcards.5daa900fe518255f.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="A wooden Jacquard loom with hundreds of taut threads fanning down on the left and a long chain of punched wooden cards hanging on the right" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Designing a Programming Language for the AI Era" />
+  <meta name="twitter:description" content="AI raises a new barrier for new programming languages, but not for all of them. Languages designed for machine generation and verification flip it." />
+  <meta name="twitter:image" content="https://federicocarrone.com/processed_images/jacquard-loom-punchcards.5daa900fe518255f.jpg" />
+  <meta name="twitter:site" content="@federicocarrone" />
+  <meta name="twitter:creator" content="@federicocarrone" />
+  <link rel="alternate" hreflang="en" href="https://federicocarrone.com/series/concrete/the-ai-training-data-trap-for-programming-languages-has-an-exit/" />
+  <link rel="alternate" hreflang="x-default" href="https://federicocarrone.com/series/concrete/the-ai-training-data-trap-for-programming-languages-has-an-exit/" />
+  <link rel="alternate" hreflang="es" href="https://federicocarrone.com/es/series/concrete/the-ai-training-data-trap-for-programming-languages-has-an-exit/" />
+  <link rel="canonical" href="https://federicocarrone.com/series/concrete/the-ai-training-data-trap-for-programming-languages-has-an-exit/" />
+
+  <script defer src="https://cloud.umami.is/script.js" data-website-id="062ee306-b2e8-479b-80fd-1afeefa0bb29"></script>
+  <script defer src="https://federicocarrone.com/js/code-copy.js?h=92f422011ed543a4a331"></script>
+  <script defer src="https://federicocarrone.com/js/reading-progress.js?h=8ec4e2a70c0de7366ab0"></script>
+  <script defer src="https://federicocarrone.com/js/ui.js?h=b32485c832f619c91c18"></script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "@id": "https://federicocarrone.com/#website",
+    "url": "https://federicocarrone.com/",
+    "name": "Federico Carrone",
+    "alternateName": "federicocarrone.com",
+    "publisher": {
+      "@type": "Person",
+      "@id": "https://federicocarrone.com/about/#person",
+      "name": "Federico Carrone",
+      "url": "https://federicocarrone.com/about/"
+    },
+    "inLanguage": "en",
+    "potentialAction": {
+      "@type": "SearchAction",
+      "target": {
+        "@type": "EntryPoint",
+        "urlTemplate": "https://federicocarrone.com/search/?q={search_term_string}"
+      },
+      "query-input": "required name=search_term_string"
+    }
+  }
+  </script>
+
+  
+  
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": "Designing a Programming Language for the AI Era",
+    "author": [{
+      "@type": "Person",
+      "@id": "https://federicocarrone.com/about/#person",
+      "name": "Federico Carrone",
+      "url": "https://federicocarrone.com/about/",
+      "sameAs": [
+        "https://x.com/federicocarrone",
+        "https://github.com/unbalancedparentheses",
+        "https://www.linkedin.com/in/federicocarrone/",
+        "https://ergodicgroup.com/team/"
+      ]
+    }],
+    "publisher": {
+      "@type": "Person",
+      "@id": "https://federicocarrone.com/about/#person",
+      "name": "Federico Carrone",
+      "url": "https://federicocarrone.com"
+    },
+    "url": "https://federicocarrone.com/series/concrete/the-ai-training-data-trap-for-programming-languages-has-an-exit/",
+    "isPartOf": [
+      {
+        "@id": "https://federicocarrone.com/#website"
+      },
+      {
+        "@type": "CreativeWorkSeries",
+        "name": "Concrete",
+        "url": "https://federicocarrone.com/series/concrete/"
+      }
+    ],
+    "inLanguage": "en",
+    "datePublished": "2026-03-11",
+    "dateModified": "2026-10-04",
+    "image": "https://federicocarrone.com/processed_images/jacquard-loom-punchcards.5daa900fe518255f.jpg",
+    "description": "Edgar Luque is right that AI creates a new barrier for programming languages. He is wrong that the barrier is universal. Languages designed for machine generation and machine verification invert the problem entirely.",
+    "keywords": "programming-languages, ai, llm, concrete",
+    "wordCount": 1455,
+    "timeRequired": "PT8M",
+    "mainEntityOfPage": {
+      "@type": "WebPage",
+      "@id": "https://federicocarrone.com/series/concrete/the-ai-training-data-trap-for-programming-languages-has-an-exit/"
+    }
+  }
+  </script>
+  
+</head>
+<body class="content-grid has-hero">
+
+<a class="skip-link" href="#main">Skip to content</a>
+<div id="reading-progress" class="full-width" aria-hidden="true"></div><header class="site-header full-width">
+  <a class="site-brand" href="/">Federico Carrone</a>
+  <nav id="menu" aria-label="Main navigation">
+    <button id="menu-toggle" class="menu-toggle" aria-label="Toggle menu" aria-expanded="false">&#9776;</button>
+    <ul>
+      <li><a href="/about/">About</a></li>
+      <li><a href="/work/">Work</a></li>
+      <li><a href="/articles/">Articles</a></li>
+      <li><a href="/series/" aria-current="page">Series</a></li>
+      <li><a href="/talks/">Talks</a></li>
+      <li><a href="/press/">Press</a></li>
+      <li><a href="/library/">Library</a></li>
+      <li><a href="/explore/">Explore</a></li>
+      <li><a href="/licenciatura-sistemas-complejos/">Complex Systems</a></li>
+      <li><a href="/search/">Search</a></li>
+      <li class="lang-switch" aria-label="Language">
+        <span class="lang-current" aria-current="true" title="English">EN</span><a href="https://federicocarrone.com/es/series/concrete/the-ai-training-data-trap-for-programming-languages-has-an-exit/" hreflang="es" lang="es" title="Leer en español">ES</a>
+      </li>
+    </ul>
+  </nav>
+</header>
+
+<main id="main" class="full-width content-grid" vocab="https://schema.org">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Home",
+        "item": "https://federicocarrone.com/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Series",
+        "item": "https://federicocarrone.com/series/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "Concrete",
+        "item": "https://federicocarrone.com/series/concrete/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 4,
+        "name": "Designing a Programming Language for the AI Era"
+      }
+    ]
+  }
+  </script>
+
+  <article class="series-episode" typeof="Article">
+    <span property="isPartOf" typeof="CreativeWorkSeries" hidden><span property="name">Concrete</span><link property="url" href="https://federicocarrone.com/series/concrete/" /></span>
+    <header class="page-hero full-width">
+    <img src="&#x2F;images&#x2F;photos&#x2F;jacquard-loom-punchcards.webp"
+  srcset="https://federicocarrone.com/processed_images/jacquard-loom-punchcards.1d82cc4f7eb13297.webp 640w, https://federicocarrone.com/processed_images/jacquard-loom-punchcards.f19405fd0212c254.webp 1024w, https://federicocarrone.com/processed_images/jacquard-loom-punchcards.0114fd8bea2976de.webp 1600w, https://federicocarrone.com/processed_images/jacquard-loom-punchcards.37ae76048dbc7b14.webp 2400w"
+  sizes="100vw"
+  width="2400" height="1598"
+  alt="A wooden Jacquard loom with hundreds of taut threads fanning down on the left and a long chain of punched wooden cards hanging on the right" fetchpriority="high" />
+    <div class="page-hero-body">
+      <a class="eyebrow" href="/series/concrete/">Series · Concrete — Systems programming with explicit guarantees</a>
+      <h1 property="name">Designing a Programming Language for the AI Era</h1>
+      <p class="page-hero-dek">Edgar Luque is right that AI creates a new barrier for programming languages. He is wrong that the barrier is universal. Languages designed for machine generation and machine verification invert the problem entirely.</p>
+      <div class="page-hero-meta">
+        <time datetime="2026-03-11" property="datePublished">March 11, 2026</time>
+        <span property="timeRequired" content="PT8M">8 min read</span>
+        <span property="keywords" content="programming-languages, ai, llm, concrete"><a href="/keywords/programming-languages/">Programming Languages</a> · <a href="/keywords/ai/">AI</a> · <a href="/keywords/llm/">LLMs</a> · <a href="/keywords/concrete/">Concrete</a></span>
+      </div>
+    </div>
+  </header>
+  <p class="hero-caption full-width">
+    <span class="eyebrow">On the image</span>
+    <span class="hero-caption-note">The Jacquard cards were a language written for a machine to read, and the weave checked every card against the pattern as it ran. A language designed for machine generation and machine verification starts from the same premise.</span>
+    <span>A Jacquard loom with its chain of punched pattern cards, National Museum of Scotland, Edinburgh, 2019. Photo: Stephencdickson, CC BY-SA 4.0, via Wikimedia Commons.</span>
+  </p>
+
+
+    <div class="reading paper">
+      <aside class="reading-rail">
+        
+  
+  <nav class="toc" aria-label="Table of contents">
+    <h2>Table of contents</h2>
+    <ul>
+      <li>
+        <a href="https://federicocarrone.com/series/concrete/the-ai-training-data-trap-for-programming-languages-has-an-exit/#where-i-think-luque-is-wrong">Where I Think Luque Is Wrong</a>
+      </li>
+      <li>
+        <a href="https://federicocarrone.com/series/concrete/the-ai-training-data-trap-for-programming-languages-has-an-exit/#what-concrete-does-differently">What Concrete Does Differently</a>
+      </li>
+      <li>
+        <a href="https://federicocarrone.com/series/concrete/the-ai-training-data-trap-for-programming-languages-has-an-exit/#why-this-changes-the-ai-problem">Why This Changes the AI Problem</a>
+      </li>
+      <li>
+        <a href="https://federicocarrone.com/series/concrete/the-ai-training-data-trap-for-programming-languages-has-an-exit/#errors-have-to-be-legible">Errors Have To Be Legible</a>
+      </li>
+      <li>
+        <a href="https://federicocarrone.com/series/concrete/the-ai-training-data-trap-for-programming-languages-has-an-exit/#what-follows-from-this">What Follows From This</a>
+      </li>
+    </ul>
+  </nav>
+  
+
+      </aside>
+
+      <div class="prose">
+        
+
+        <blockquote>
+<p>Series note: this article assumes the basic Concrete frame is already in place and asks a narrower question about AI-era language adoption.
+For the series foundation, read <a href="https://federicocarrone.com/series/concrete/the-concrete-programming-language-systems-programming-for-formal-reasoning/">Why Concrete Exists</a>. For the main Rust comparison, read <a href="https://federicocarrone.com/series/concrete/rusts-grand-vision-and-concretes-answer/">The Rust Effects Debate and Concrete’s Case for a Smaller Language</a>.</p>
+</blockquote>
+<p>Edgar Luque recently wrote about how <a rel="noopener external" target="_blank" href="https://edgl.dev/blog/ai-language-adoption/">AI creates a new adoption barrier for programming languages</a>. His claim is that AI coding assistants need training data, training data only exists for popular languages, and so new languages get bad AI support, which prevents adoption, which in turn prevents training data from accumulating. A self-reinforcing loop that locks in whatever is already dominant.</p>
+<p>If you are building a new general-purpose language that competes with Python, Go, or Rust on roughly the same terms, Luque’s analysis is devastating. What makes it worse than previous adoption barriers is that you cannot community-effort your way out of it. The AI training pipelines belong to a handful of companies, and those companies will always prioritize the languages where the most data already exists.</p>
+<p>But there is a blind spot in the argument.</p>
+<span id="continue-reading"></span><h2 id="where-i-think-luque-is-wrong"><a class="zola-anchor" href="#where-i-think-luque-is-wrong" aria-label="Anchor link for: where-i-think-luque-is-wrong">#</a>Where I Think Luque Is Wrong</h2>
+<p>Luque assumes that languages are passive consumers of AI support. But what if a language is designed so that machines can reason about it <em>better</em> than they reason about established languages, because it is simple and explicit enough that an LLM can work largely from the specification?</p>
+<p>Established languages carry enormous amounts of tacit knowledge: idioms, conventions, workarounds, and unwritten rules that live only in the collective practice of millions of developers. Think about Python’s <code>for/else</code> and the fact that most experienced developers avoid it entirely, or Go’s error handling conventions that are nowhere in the language spec, or the subtle difference in Rust between when you should use <code>unwrap</code> and when you should propagate with <code>?</code>. An LLM needs a massive corpus precisely because it needs to soak up all of this unwritten knowledge through sheer exposure. As I wrote in <a href="https://federicocarrone.com/series/les-circuits-longs/legibility-kills-what-it-measures/">Legibility Kills What It Measures</a>, Michael Polanyi called this the tacit dimension: “we know more than we can tell.” The bigger a language’s tacit dimension, the more training data you need before an AI can navigate it.</p>
+<p>A language that strips out enough tacit knowledge changes the loop. When more of what matters is already in the grammar, the types, and the capability annotations, the specification carries much more of the burden. <a rel="noopener external" target="_blank" href="https://github.com/unbalancedparentheses/concrete2">Concrete</a> is designed around this principle.</p>
+<h2 id="what-concrete-does-differently"><a class="zola-anchor" href="#what-concrete-does-differently" aria-label="Anchor link for: what-concrete-does-differently">#</a>What Concrete Does Differently</h2>
+<p>Every design choice points in the same direction: minimize ambiguity, maximize what a tool can figure out just by reading the code.</p>
+<p><strong>LL(1) grammar.</strong> The grammar is LL(1), checked in CI by three independent checkers. Almost every parse decision takes one token of lookahead, with no backtracking and no ambiguous constructs. The syntactic surface is genuinely small.</p>
+<p><strong>Explicit control flow.</strong> What you read is what executes. No implicit destructors at scope exit, no exception unwinding through invisible paths, no operator overloading quietly changing what <code>+</code> does.</p>
+<p><strong>Explicit capabilities.</strong> If a function reads a file, allocates memory, or touches the network, the signature says so: <code>with(File)</code>, <code>with(Network)</code>, <code>with(Alloc)</code>. You do not need to trace the call graph to know what a function might do.</p>
+<p><strong>Linear types.</strong> Owned values must be consumed exactly once. The compiler rejects code that forgets to clean up a resource or uses one after it was moved. This is the kind of bug that LLMs are particularly bad at catching, because it requires tracking state across an entire function body.</p>
+<p><strong>One way to do things.</strong> No closures and lambdas with hidden captures, no exceptions and result types overlapping, no five different iteration styles. Concrete has been growing explicit callbacks, but they are deliberately plain: the function, the context, and the capabilities are visible. Less surface area means fewer opportunities to pick the wrong approach.</p>
+<p>Rust is the closest existing language to this list, which is exactly why it is the right comparison. But Rust still carries a large tacit layer around the core language: implicit destructors via <code>Drop</code> that run at scope exit, no capability system, operator overloading through traits, lifetime elision rules, <code>Deref</code> coercions, macro-heavy APIs, and ecosystem conventions around async, error handling, and trait patterns. Rust reduced tacit knowledge compared to C++, but a substantial amount still lives in practice rather than in the spec. Concrete pushes further in the same direction.</p>
+<p>None of these features were designed for AI. I designed them because I think they make a better language for humans. They make behavior easier to see, APIs easier to review, and bugs easier to catch before runtime. Those same properties also make the language easier for a machine to generate correctly.</p>
+<h2 id="why-this-changes-the-ai-problem"><a class="zola-anchor" href="#why-this-changes-the-ai-problem" aria-label="Anchor link for: why-this-changes-the-ai-problem">#</a>Why This Changes the AI Problem</h2>
+<p>When an LLM generates Python, it leans heavily on patterns absorbed from millions of files. It has to, because no specification captures how experienced Python developers actually write Python. A language whose grammar fits in a few pages and whose type and capability system encodes most of the rules changes the economics. You can paste the entire language spec into a context window. The model does not need to have seen a million Concrete programs to know what is legal; it can read the rules and apply them.</p>
+<p>That matters more now than it would have three years ago. Context windows are long enough to hold a full language spec alongside the code being generated. Tool use lets the model call the compiler mid-generation and read the errors back. Iterative repair workflows are standard. All of these trends help every language, but they help a small, explicit language disproportionately, because the spec fits in context and the compiler errors are precise enough to actually drive the fix loop.</p>
+<p>The bottleneck shifts from “how much code exists in this language” to “how much of the language can be recovered from the spec and the compiler.” New languages will lose if the contest is raw corpus size. They can still compete if the contest is whether a model can generate valid code from explicit rules.</p>
+<h2 id="errors-have-to-be-legible"><a class="zola-anchor" href="#errors-have-to-be-legible" aria-label="Anchor link for: errors-have-to-be-legible">#</a>Errors Have To Be Legible</h2>
+<p>In Python or JavaScript, many wrong programs still make it past generation and into execution. The LLM generates a function that forgets to close a file handle, or swallows an exception, or mutates shared state in a way that only breaks under concurrency. The bug surfaces later, often outside the moment when the code was written.</p>
+<p>In Concrete, the compiler catches it. Forgot to consume a linear value? Compile error. Called a function that does I/O without the right capability? Compile error. Used a value after it was moved? Compile error. The error messages tell the LLM exactly what to fix.</p>
+<p>The useful question is whether the generate-check-fix loop converges quickly. First attempts matter less than repair speed. Precise compiler errors help. Silent runtime failures do not.</p>
+<p>Concrete goes further. It is written in Lean 4, and the proof path is now real rather than merely aspirational. You can put a contract next to a function, turn that contract into obligations, and attach evidence to the result. Sometimes that evidence is a Lean theorem. Sometimes it is a decision procedure. Sometimes it is only an assumption or an unfinished proof, and the report says so. That is not a proof of the whole compiler, and it is not end-to-end binary verification. It is the useful beginning of a proof-backed toolchain. As the volume of machine-generated code grows, tests and human review will fall further behind. If you want strong correctness guarantees at that scale, formal verification is the endgame.</p>
+<h2 id="what-follows-from-this"><a class="zola-anchor" href="#what-follows-from-this" aria-label="Anchor link for: what-follows-from-this">#</a>What Follows From This</h2>
+<p>Luque suggests that new languages can survive by retreating to niches where AI matters less. Concrete’s position is the opposite: target a world where AI matters <em>more</em>, where most code is machine-generated, and build the language so it works with that reality instead of hiding from it.</p>
+<p>The AI adoption barrier is real. For most new languages, it makes adoption harder in a way they cannot easily fix. My view is that languages designed for machine generation and machine verification can compete on a different axis entirely. That is the case I am making for Concrete.</p>
+<p><em>Updated October 2026 to match the current compiler: the repository link and a more precise description of the LL(1) grammar.</em></p>
+
+
+        <div class="end-matter">
+          <nav class="previous-next-episodes" aria-label="Series navigation"><a href="https:&#x2F;&#x2F;federicocarrone.com&#x2F;series&#x2F;concrete&#x2F;rusts-grand-vision-and-concretes-answer&#x2F;" class="button text-align-start" rel="prev">
+                <span class="episode-nav-label">Previous episode</span>
+                <span class="episode-nav-title">The Rust Effects Debate and Concrete&#x27;s Case for a Smaller Language</span>
+              </a><a href="https:&#x2F;&#x2F;federicocarrone.com&#x2F;series&#x2F;concrete&#x2F;proving-systems-code-in-lean&#x2F;" class="button text-align-end" rel="next">
+                <span class="episode-nav-label">Next episode</span>
+                <span class="episode-nav-title">Can I prove Concrete programs in Lean?</span>
+              </a></nav>
+
+          <p class="series-backlink">From the series <a href="/series/concrete/">Concrete</a>.</p>
+
+          <section class="cite" aria-label="How to cite">
+    <p class="cite-label eyebrow">Cite this</p><p class="cite-plain">Carrone, Federico. “Designing a Programming Language for the AI Era.” From the series <em>Concrete</em>. federicocarrone.com (March 2026). https:&#x2F;&#x2F;federicocarrone.com&#x2F;series&#x2F;concrete&#x2F;the-ai-training-data-trap-for-programming-languages-has-an-exit.</p>
+<pre class="cite-bibtex"><code>@misc{carrone2026aitraining,
+  title        = {Designing a Programming Language for the AI Era},
+  author       = {Carrone, Federico},
+  series       = {Concrete},
+  howpublished = {federicocarrone.com},
+  year         = {2026},
+  month        = mar,
+  url          = {https:&#x2F;&#x2F;federicocarrone.com&#x2F;series&#x2F;concrete&#x2F;the-ai-training-data-trap-for-programming-languages-has-an-exit}
+}</code></pre>
+  </section>
+
+
+          
+<p class="ai-colophon">Written with an LLM in the loop, like everything here. The ideas and the mistakes are mine. <a href="/about/#how-i-write">More on how I write</a>.</p>
+
+
+          
+          <ul class="tag-list" aria-label="Keywords">
+            <li><a href="/keywords/programming-languages/">Programming Languages</a></li>
+            <li><a href="/keywords/ai/">AI</a></li>
+            <li><a href="/keywords/llm/">LLMs</a></li>
+            <li><a href="/keywords/concrete/">Concrete</a></li>
+          </ul>
+          
+
+          
+  <nav class="ideas-in" aria-label="Ideas in this piece">
+    <span class="ideas-in-label">Ideas in this piece</span>
+    <a class="ideas-in-chip ideas-in-chip--systems" href="/explore/#idea=proof">Proof</a>
+    <a class="ideas-in-chip ideas-in-chip--systems" href="/explore/#idea=capabilities">Capabilities</a>
+    <a class="ideas-in-chip ideas-in-chip--systems" href="/explore/#idea=compilers">Compilers</a>
+    <a class="ideas-in-chip ideas-in-chip--systems" href="/explore/#idea=ai">AI</a>
+    <a class="ideas-in-chip ideas-in-chip--culture" href="/explore/#idea=tacit-knowledge">Tacit knowledge</a>
+  </nav>
+
+
+
+          
+          
+          <nav class="share-bar" aria-label="Share this article">
+            <span class="share-label">Share</span>
+            <a href="https://x.com/intent/tweet?url=https%3A%2F%2Ffedericocarrone%2Ecom%2Fseries%2Fconcrete%2Fthe%2Dai%2Dtraining%2Ddata%2Dtrap%2Dfor%2Dprogramming%2Dlanguages%2Dhas%2Dan%2Dexit%2F&text=Designing%20a%20Programming%20Language%20for%20the%20AI%20Era" target="_blank" rel="noopener noreferrer" title="Share on X">X</a>
+            <a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Ffedericocarrone%2Ecom%2Fseries%2Fconcrete%2Fthe%2Dai%2Dtraining%2Ddata%2Dtrap%2Dfor%2Dprogramming%2Dlanguages%2Dhas%2Dan%2Dexit%2F" target="_blank" rel="noopener noreferrer" title="Share on LinkedIn">LinkedIn</a>
+            <a href="mailto:?subject=Designing%20a%20Programming%20Language%20for%20the%20AI%20Era&body=https%3A%2F%2Ffedericocarrone%2Ecom%2Fseries%2Fconcrete%2Fthe%2Dai%2Dtraining%2Ddata%2Dtrap%2Dfor%2Dprogramming%2Dlanguages%2Dhas%2Dan%2Dexit%2F" title="Share via email">Email</a>
+            <button class="share-copy" data-url="https:&#x2F;&#x2F;federicocarrone.com&#x2F;series&#x2F;concrete&#x2F;the-ai-training-data-trap-for-programming-languages-has-an-exit&#x2F;" title="Copy link">Copy link</button>
+          </nav>
+
+          <aside class="newsletter">
+  <p class="newsletter-cta">Enjoyed this? Subscribe to get new essays by email.</p>
+  <form action="https://buttondown.com/api/emails/embed-subscribe/federicocarrone" method="post" class="newsletter-form">
+    <input type="hidden" name="tag" value="federicocarrone.com" />
+    <input type="email" name="email" placeholder="your@email.com" required aria-label="Email address" autocomplete="email" />
+    <button type="submit">Subscribe</button>
+  </form>
+</aside>
+
+        </div>
+      </div>
+    </div>
+
+    
+  <nav class="read-next" aria-label="Read next">
+    <div class="section-head"><h2>Read next</h2></div>
+    <ul class="card-grid">
+      <li>
+        <a class="card" href="https://federicocarrone.com/series/concrete/when-the-compiler-is-the-oracle/">
+          <img src="&#x2F;images&#x2F;photos&#x2F;tide-predicting-machine.webp" class="card-image"
+  srcset="https://federicocarrone.com/processed_images/tide-predicting-machine.80bb764ec7f4bcc6.webp 480w, https://federicocarrone.com/processed_images/tide-predicting-machine.e4908e785a89c862.webp 800w, https://federicocarrone.com/processed_images/tide-predicting-machine.facd0e804908682f.webp 1200w"
+  sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 30vw"
+  width="2048" height="1428"
+  alt="Rows of brass pulleys, gears and sliding frames on the copper-coloured side of a large mechanical analog computer, with a chain running across the wheels" style="object-position:center" loading="lazy" decoding="async" />
+          <span class="card-title">When the Compiler Is the Oracle</span>
+          <span class="card-dek">I ran an autoresearch-style loop on a Concrete program. The compiler told an agent where authority, allocation, and proof surface could improve and confirmed when those properties changed. No profiler, no benchmark noise. Your compiler can answer questions instead of saying pass&#x2F;fail.</span>
+        </a>
+      </li>
+      <li>
+        <a class="card" href="https://federicocarrone.com/articles/the-unreasonable-effectiveness-of-data-and-its-limits/">
+          <img src="&#x2F;images&#x2F;photos&#x2F;santucci-armillary-sphere.webp" class="card-image"
+  srcset="https://federicocarrone.com/processed_images/santucci-armillary-sphere.643e0105523acf92.webp 480w, https://federicocarrone.com/processed_images/santucci-armillary-sphere.2684831cac5a761d.webp 800w, https://federicocarrone.com/processed_images/santucci-armillary-sphere.bee0a4226f5f2d98.webp 1200w"
+  sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 30vw"
+  width="2400" height="1800"
+  alt="A large gilded armillary sphere of nested rings on a carved golden stand, in a dark museum room with smaller globes in lit display cases behind it" style="object-position:center 40%" loading="lazy" decoding="async" />
+          <span class="card-title">The Unreasonable Effectiveness of Data, and Its Limits</span>
+          <span class="card-dek">In 1960 Wigner wondered at the unreasonable effectiveness of mathematics. In 2009 Google answered with the unreasonable effectiveness of data, and AI has spent the years since proving Google right. Symmetry, conservation laws and composition point to AI that looks for rules the way science does, and the machine-checked proofs of the last few months already show it working, with a language model proposing and a formal system checking.</span>
+        </a>
+      </li>
+      <li>
+        <a class="card" href="https://federicocarrone.com/articles/the-month-history-sped-up/">
+          <img src="&#x2F;images&#x2F;photos&#x2F;container-port-aerial.webp" class="card-image"
+  srcset="https://federicocarrone.com/processed_images/container-port-aerial.da4b64b9271dc5ed.webp 480w, https://federicocarrone.com/processed_images/container-port-aerial.b6401bd6ae16af2f.webp 800w, https://federicocarrone.com/processed_images/container-port-aerial.ccabf34d27601c01.webp 1200w"
+  sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 30vw"
+  width="2000" height="1125"
+  alt="Aerial photograph of a long container terminal along a wide river, with large ships docked under yellow and red cranes, stacked containers, rail yards and wind turbines in the flat land behind" style="object-position:center" loading="lazy" decoding="async" />
+          <span class="card-title">November 2026: The Month History Sped Up</span>
+          <span class="card-dek">Machine-made proofs of century-old problems, frontier models on a laptop, a nationwide ground stop and the biggest IPO in history, all in a few days. On civilizational anisochrony: what happens when our technologies evolve far faster than the institutions that have to absorb them.</span>
+        </a>
+      </li>
+      
+    </ul>
+  </nav>
+  
+
+  </article>
+
+</main>
+
+<footer class="full-width content-grid">
+  <div class="footer">
+    <div class="footer-brand">
+      <a class="site-brand" href="/">Federico Carrone</a>
+      <p>Buenos Aires. Writing on what compounds over time.</p>
+    </div>
+    <div>
+      <h2>Contact me</h2>
+
+      <ul>
+        <li><a href="mailto:mail@fcarrone.com" title="Email">mail@fcarrone.com</a></li>
+        <li><a href="https://x.com/federicocarrone" title="Say hi on X" rel="me">X</a></li>
+        <li><a href="https://github.com/unbalancedparentheses" title="Say hi on GitHub">GitHub</a></li>
+        <li><a href="https://www.linkedin.com/in/federicocarrone/" title="Connect on LinkedIn" rel="me">LinkedIn</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>Companies</h2>
+
+      <ul>
+        <li><a href="https://ergodicgroup.com">ergodicgroup.com</a></li>
+        <li><a href="https://lambdaclass.com/">lambdaclass.com</a></li>
+      </ul>
+    </div>
+
+    <div>
+      <h2>Browse</h2>
+
+      <ul>
+        <li><a href="/keywords/">Topics</a></li>
+        <li><a href="https://federicocarrone.com/rss.xml">RSS</a></li>
+        <li><a href="https://federicocarrone.com/atom.xml">Atom</a></li>
+      </ul>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

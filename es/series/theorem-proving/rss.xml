@@ -1,0 +1,711 @@
+<?xml version="1.0" encoding="UTF-8"?><rss xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/" version="2.0">
+    <channel>
+      <title>Federico Carrone</title>
+      <link>https://federicocarrone.com/es/</link>
+      <description>Federico Carrone. Construyo y escribo en la intersección entre tecnología y cultura.</description>
+      <generator>Zola</generator>
+      <language>es-AR</language>
+      <atom:link href="https://federicocarrone.com/es/series/theorem-proving/rss.xml" rel="self" type="application/rss+xml"/>
+      <lastBuildDate>Fri, 20 Mar 2026 00:00:00 +0000</lastBuildDate>
+      <item>
+          <title>Tus primeras demostraciones en Lean</title>
+          <pubDate>Fri, 20 Mar 2026 00:00:00 +0000</pubDate>
+          <author>mail@fcarrone.com (Federico Carrone)</author>
+          <link>https://federicocarrone.com/es/series/theorem-proving/writing-your-first-proofs-in-lean/</link>
+          <guid>https://federicocarrone.com/es/series/theorem-proving/writing-your-first-proofs-in-lean/</guid>
+          <description xml:base="https://federicocarrone.com/es/series/theorem-proving/writing-your-first-proofs-in-lean/">&lt;p&gt;El &lt;a href=&quot;https:&#x2F;&#x2F;federicocarrone.com&#x2F;es&#x2F;series&#x2F;theorem-proving&#x2F;propositions-are-types-proofs-are-programs&#x2F;&quot;&gt;primer artículo&lt;&#x2F;a&gt; de esta serie explicó la correspondencia de Curry-Howard: las proposiciones son tipos, las demostraciones son programas. El &lt;a href=&quot;https:&#x2F;&#x2F;federicocarrone.com&#x2F;es&#x2F;series&#x2F;theorem-proving&#x2F;building-a-tiny-theorem-prover-in-python&#x2F;&quot;&gt;segundo&lt;&#x2F;a&gt; construyó un demostrador de teoremas (theorem prover) diminuto desde cero en Python. El &lt;a href=&quot;https:&#x2F;&#x2F;federicocarrone.com&#x2F;es&#x2F;series&#x2F;theorem-proving&#x2F;programming-a-mini-lean-in-julias-type-system&#x2F;&quot;&gt;tercero&lt;&#x2F;a&gt; metió las mismas ideas dentro del sistema de tipos de Julia.&lt;&#x2F;p&gt;
+&lt;p&gt;Ahora usamos la herramienta de verdad. Este artículo toma exactamente los mismos teoremas que demostraste a mano en Python y los muestra en Lean 4. Vas a ver qué cambia y qué queda igual: la sintaxis se mueve, la lógica no.&lt;&#x2F;p&gt;</description>
+          <content:encoded><![CDATA[<p>El <a href="https://federicocarrone.com/es/series/theorem-proving/propositions-are-types-proofs-are-programs/">primer artículo</a> de esta serie explicó la correspondencia de Curry-Howard: las proposiciones son tipos, las demostraciones son programas. El <a href="https://federicocarrone.com/es/series/theorem-proving/building-a-tiny-theorem-prover-in-python/">segundo</a> construyó un demostrador de teoremas (theorem prover) diminuto desde cero en Python. El <a href="https://federicocarrone.com/es/series/theorem-proving/programming-a-mini-lean-in-julias-type-system/">tercero</a> metió las mismas ideas dentro del sistema de tipos de Julia.</p>
+<p>Ahora usamos la herramienta de verdad. Este artículo toma exactamente los mismos teoremas que demostraste a mano en Python y los muestra en Lean 4. Vas a ver qué cambia y qué queda igual: la sintaxis se mueve, la lógica no.</p>
+<span id="continue-reading"></span><h2 id="the-same-three-theorems"><a class="zola-anchor" href="#the-same-three-theorems" aria-label="Anchor link for: the-same-three-theorems">#</a>Los mismos tres teoremas</h2>
+<p>En el artículo de Python demostramos tres cosas:</p>
+<ol>
+<li><code>A -&gt; A</code> (si A, entonces A)</li>
+<li><code>A -&gt; B -&gt; A</code> (si A y B, entonces A)</li>
+<li><code>(A -&gt; B) -&gt; (B -&gt; C) -&gt; A -&gt; C</code> (composición de implicaciones)</li>
+</ol>
+<p>Armamos cada demostración como un término lambda y se lo pasamos a un type checker de 30 líneas. Si el checker aceptaba el término, la demostración era válida.</p>
+<p>Lean funciona igual. La diferencia es que el kernel de Lean es mucho más potente, y encima tiene capas de automatización. Pero por debajo sigue siendo lo mismo: construir un término, verificar su tipo.</p>
+<h2 id="proof-1-a-a"><a class="zola-anchor" href="#proof-1-a-a" aria-label="Anchor link for: proof-1-a-a">#</a>Demostración 1: A -&gt; A</h2>
+<p>En Python, la demostración era:</p>
+<pre class="giallo z-code"><code data-lang="python"><span class="giallo-l"><span>identity</span><span class="z-keyword"> =</span><span> Lam(</span><span class="z-punctuation z-definition z-string z-string">&quot;x&quot;</span><span>, A, Var(</span><span class="z-punctuation z-definition z-string z-string">&quot;x&quot;</span><span>))</span></span>
+<span class="giallo-l"><span class="z-punctuation z-definition z-comment z-comment"># inferred type: Arrow(Atom(&quot;A&quot;), Atom(&quot;A&quot;))</span></span></code></pre>
+<p>En Lean:</p>
+<pre class="giallo z-code"><code data-lang="plain"><span class="giallo-l"><span>theorem identity (A : Prop) : A -&gt; A :=</span></span>
+<span class="giallo-l"><span>  fun hA =&gt; hA</span></span></code></pre>
+<p>Misma estructura. <code>fun hA =&gt; hA</code> es una lambda que toma evidencia de <code>A</code> y la devuelve. El tipo <code>A -&gt; A</code> es a la vez la firma de la función y la afirmación lógica. El término es a la vez el programa y la demostración.</p>
+<p>En el demostrador de Python teníamos que llamar a <code>infer({}, identity)</code> para verificar la demostración. En Lean, escribir <code>theorem</code> dispara el type checker automáticamente. Si el término no habita el tipo afirmado, el archivo no compila.</p>
+<h2 id="proof-2-a-b-a"><a class="zola-anchor" href="#proof-2-a-b-a" aria-label="Anchor link for: proof-2-a-b-a">#</a>Demostración 2: A -&gt; B -&gt; A</h2>
+<p>En Python:</p>
+<pre class="giallo z-code"><code data-lang="python"><span class="giallo-l"><span>proof</span><span class="z-keyword"> =</span><span> Lam(</span><span class="z-punctuation z-definition z-string z-string">&quot;x&quot;</span><span>, A, Lam(</span><span class="z-punctuation z-definition z-string z-string">&quot;y&quot;</span><span>, B, Var(</span><span class="z-punctuation z-definition z-string z-string">&quot;x&quot;</span><span>)))</span></span>
+<span class="giallo-l"><span class="z-punctuation z-definition z-comment z-comment"># inferred type: Arrow(A, Arrow(B, A))</span></span></code></pre>
+<p>En Lean:</p>
+<pre class="giallo z-code"><code data-lang="plain"><span class="giallo-l"><span>theorem keep_first (A B : Prop) : A -&gt; B -&gt; A :=</span></span>
+<span class="giallo-l"><span>  fun hA _hB =&gt; hA</span></span></code></pre>
+<p>Ignorá la segunda hipótesis y devolvé la primera. El término de prueba tiene exactamente la misma estructura que la versión en Python. La única diferencia es la sintaxis: <code>fun</code> en lugar de <code>Lam</code>, <code>=&gt;</code> en lugar de una coma, guiones bajos para las variables que no se usan.</p>
+<p>La misma demostración como <strong>demostración con tácticas</strong> (tactic proof):</p>
+<pre class="giallo z-code"><code data-lang="plain"><span class="giallo-l"><span>theorem keep_first_tac (A B : Prop) : A -&gt; B -&gt; A := by</span></span>
+<span class="giallo-l"><span>  intro hA</span></span>
+<span class="giallo-l"><span>  intro _hB</span></span>
+<span class="giallo-l"><span>  exact hA</span></span></code></pre>
+<ul>
+<li><code>intro hA</code> mueve la primera hipótesis del objetivo (goal) al contexto local</li>
+<li><code>intro _hB</code> mueve la segunda</li>
+<li><code>exact hA</code> cierra el objetivo con un término que ya está en el contexto</li>
+</ul>
+<p>El demostrador de Python no tiene sistema de tácticas. O escribís el término de prueba o no escribís nada. Lean te da las dos opciones: escribir el término directamente, o usar tácticas para construirlo paso a paso. Las tácticas escalan a demostraciones largas de una forma en que la construcción de términos no escala.</p>
+<h2 id="proof-3-a-b-b-c-a-c"><a class="zola-anchor" href="#proof-3-a-b-b-c-a-c" aria-label="Anchor link for: proof-3-a-b-b-c-a-c">#</a>Demostración 3: (A -&gt; B) -&gt; (B -&gt; C) -&gt; A -&gt; C</h2>
+<p>Esta era la demostración más compleja del artículo de Python:</p>
+<pre class="giallo z-code"><code data-lang="python"><span class="giallo-l"><span>compose</span><span class="z-keyword"> =</span><span> Lam(</span></span>
+<span class="giallo-l"><span class="z-punctuation z-definition z-string z-string">    &quot;f&quot;</span><span>, Arrow(A, B),</span></span>
+<span class="giallo-l"><span>    Lam(</span></span>
+<span class="giallo-l"><span class="z-punctuation z-definition z-string z-string">        &quot;g&quot;</span><span>, Arrow(B, C),</span></span>
+<span class="giallo-l"><span>        Lam(</span></span>
+<span class="giallo-l"><span class="z-punctuation z-definition z-string z-string">            &quot;x&quot;</span><span>, A,</span></span>
+<span class="giallo-l"><span>            App(Var(</span><span class="z-punctuation z-definition z-string z-string">&quot;g&quot;</span><span>), App(Var(</span><span class="z-punctuation z-definition z-string z-string">&quot;f&quot;</span><span>), Var(</span><span class="z-punctuation z-definition z-string z-string">&quot;x&quot;</span><span>)))</span></span>
+<span class="giallo-l"><span>        )</span></span>
+<span class="giallo-l"><span>    )</span></span>
+<span class="giallo-l"><span>)</span></span></code></pre>
+<p>En Lean:</p>
+<pre class="giallo z-code"><code data-lang="plain"><span class="giallo-l"><span>theorem compose (A B C : Prop) : (A -&gt; B) -&gt; (B -&gt; C) -&gt; A -&gt; C :=</span></span>
+<span class="giallo-l"><span>  fun hAB hBC hA =&gt; hBC (hAB hA)</span></span></code></pre>
+<p>En Lean, la aplicación de funciones es simplemente yuxtaposición: <code>hAB hA</code> aplica <code>hAB</code> a <code>hA</code>. No hace falta el envoltorio <code>App(Var("f"), Var("x"))</code>. La demostración entra en una línea en lugar de ser un árbol anidado.</p>
+<p>La versión con tácticas:</p>
+<pre class="giallo z-code"><code data-lang="plain"><span class="giallo-l"><span>theorem compose_tac (A B C : Prop) : (A -&gt; B) -&gt; (B -&gt; C) -&gt; A -&gt; C := by</span></span>
+<span class="giallo-l"><span>  intro hAB hBC hA</span></span>
+<span class="giallo-l"><span>  apply hBC</span></span>
+<span class="giallo-l"><span>  apply hAB</span></span>
+<span class="giallo-l"><span>  exact hA</span></span></code></pre>
+<p>Acá <code>apply</code> trabaja hacia atrás desde el objetivo. El objetivo es <code>C</code>. <code>apply hBC</code> dice “tengo <code>B -&gt; C</code>, así que si puedo demostrar <code>B</code>, terminé”. Ahora el objetivo pasa a ser <code>B</code>. <code>apply hAB</code> dice “tengo <code>A -&gt; B</code>, así que si puedo demostrar <code>A</code>, terminé”. Ahora el objetivo pasa a ser <code>A</code>. <code>exact hA</code> lo cierra.</p>
+<p>Trabajar hacia atrás desde el objetivo es un modismo de las tácticas que no tiene equivalente en el demostrador de Python. Es una de las cosas que hacen que las demostraciones en Lean sean más naturales que construir términos a mano.</p>
+<h2 id="what-you-just-saw"><a class="zola-anchor" href="#what-you-just-saw" aria-label="Anchor link for: what-you-just-saw">#</a>Lo que acabás de ver</h2>
+<p>Demostraste tres teoremas en dos sistemas. La lógica es la misma. El checker es el mismo tipo de máquina. Pero Lean te da:</p>
+<ul>
+<li><strong>Una sintaxis más limpia.</strong> <code>fun hA =&gt; hA</code> en lugar de <code>Lam("x", A, Var("x"))</code>.</li>
+<li><strong>Tácticas.</strong> <code>intro</code>, <code>exact</code> y <code>apply</code> te dejan construir demostraciones paso a paso en lugar de escribir el término entero de una.</li>
+<li><strong>Razonamiento hacia atrás.</strong> <code>apply</code> te deja trabajar desde el objetivo hacia las hipótesis, que muchas veces es más natural que la construcción hacia adelante.</li>
+</ul>
+<h2 id="beyond-implication-equality-and-computation"><a class="zola-anchor" href="#beyond-implication-equality-and-computation" aria-label="Anchor link for: beyond-implication-equality-and-computation">#</a>Más allá de la implicación: igualdad y cómputo</h2>
+<p>El demostrador de Python maneja solamente la implicación. No puede hablar de igualdad, de números ni de cómputo dentro de los tipos. Lean sí.</p>
+<pre class="giallo z-code"><code data-lang="plain"><span class="giallo-l"><span>theorem one_plus_one : 1 + 1 = 2 := by</span></span>
+<span class="giallo-l"><span>  rfl</span></span></code></pre>
+<p><code>rfl</code> significa reflexividad: los dos lados se reducen a la misma forma normal, así que la igualdad vale por cómputo. Lean evalúa <code>1 + 1</code> a <code>2</code>, ve que los dos lados son idénticos y cierra el objetivo.</p>
+<p>Esta es una de las ideas más importantes de Lean. Gran parte de demostrar no es razonamiento profundo sino llevar los dos lados de un enunciado a formas que la maquinaria de reducción de Lean pueda reconocer como iguales. En el artículo de Julia, demostrar 1 + 1 = 2 llevó cuatro pasos de encadenar axiomas a mano. En Lean, <code>rfl</code> dispara la reducción del kernel y cierra el objetivo.</p>
+<h2 id="rewriting"><a class="zola-anchor" href="#rewriting" aria-label="Anchor link for: rewriting">#</a>Reescritura</h2>
+<p>Cuando <code>rfl</code> no alcanza, podés reescribir una igualdad en otra.</p>
+<pre class="giallo z-code"><code data-lang="plain"><span class="giallo-l"><span>theorem add_zero_twice (n : Nat) : (n + 0) + 0 = n := by</span></span>
+<span class="giallo-l"><span>  rw [Nat.add_zero]</span></span></code></pre>
+<p><code>rw</code> significa: usar una igualdad como regla de reescritura. <code>Nat.add_zero</code> es el lema que dice que <code>n + 0 = n</code>. Lean lo aplica a todos los subtérminos del objetivo que coinciden y lo cierra en un solo paso.</p>
+<p>Acá es donde Lean empieza a sentirse menos como programar y más como transformación simbólica. Aplicás igualdades ya demostradas para transformar el objetivo.</p>
+<h2 id="simplification"><a class="zola-anchor" href="#simplification" aria-label="Anchor link for: simplification">#</a>Simplificación</h2>
+<p>Reescribir una y otra vez se vuelve tedioso. <code>simp</code> es el simplificador de propósito general de Lean.</p>
+<pre class="giallo z-code"><code data-lang="plain"><span class="giallo-l"><span>theorem add_zero_twice_simp (n : Nat) : (n + 0) + 0 = n := by</span></span>
+<span class="giallo-l"><span>  simp</span></span></code></pre>
+<p><code>simp</code> aplica automáticamente una gran colección de lemas de simplificación conocidos. Este es el primer punto donde la distancia entre un demostrador de juguete y Lean se vuelve inconfundible. En el demostrador de Python hacés todo a mano. En el artículo de Julia, cada paso es una cadena de axiomas manual. En Lean, <code>simp</code> se encarga del laburo rutinario.</p>
+<h2 id="induction"><a class="zola-anchor" href="#induction" aria-label="Anchor link for: induction">#</a>Inducción</h2>
+<p>Para propiedades que valen para todos los números naturales, necesitás inducción.</p>
+<pre class="giallo z-code"><code data-lang="plain"><span class="giallo-l"><span>theorem add_zero (n : Nat) : n + 0 = n := by</span></span>
+<span class="giallo-l"><span>  induction n with</span></span>
+<span class="giallo-l"><span>  | zero =&gt;</span></span>
+<span class="giallo-l"><span>      rfl</span></span>
+<span class="giallo-l"><span>  | succ n ih =&gt;</span></span>
+<span class="giallo-l"><span>      simp</span></span></code></pre>
+<p><code>induction n with</code> divide la demostración en:</p>
+<ul>
+<li>el caso <code>zero</code></li>
+<li>el caso <code>succ</code>, donde obtenés una hipótesis inductiva <code>ih</code></li>
+</ul>
+<p>Eso es inducción matemática en forma ejecutable: caso base, después paso inductivo.</p>
+<p>Este es el momento en que los artículos anteriores deberían encajar:</p>
+<ul>
+<li>En el artículo de Python no podíamos hacer inducción para nada. El demostrador solo manejaba lógica proposicional.</li>
+<li>En el artículo de Julia, la inducción se veía como recursión sobre tipos <code>Nat</code>, y cada paso era una cadena de axiomas manual.</li>
+<li>En Lean, <code>induction</code> es una táctica incorporada, y <code>simp</code> se encarga de los casos rutinarios. La misma idea, pero sin el trabajo mecánico pesado.</li>
+</ul>
+<h2 id="what-makes-lean-feel-different-from-programming"><a class="zola-anchor" href="#what-makes-lean-feel-different-from-programming" aria-label="Anchor link for: what-makes-lean-feel-different-from-programming">#</a>Qué hace que Lean se sienta distinto a programar</h2>
+<p>Trabajar en Lean se parece menos a escribir código y más a ir dirigiéndote hacia un blanco que la herramienta te mantiene adelante. El objetivo siempre está a la vista: estás tratando de habitar un tipo específico, y en cada paso Lean te muestra lo que falta demostrar. Las hipótesis que tenés en el contexto suelen importar más que el orden de los comandos que escribiste. Y las tácticas de alto nivel, <code>rfl</code>, <code>rw</code>, <code>simp</code>, <code>induction</code>, terminan todas en un término de prueba verificado contra un kernel chico, la misma arquitectura que los demostradores de Python y Julia de antes en esta serie, con herramientas mucho mejores encima. El cambio mental es pasar de seguir cómo corre el código a preguntarte qué contaría como evidencia de que un enunciado vale.</p>
+<h2 id="a-good-way-to-learn"><a class="zola-anchor" href="#a-good-way-to-learn" aria-label="Anchor link for: a-good-way-to-learn">#</a>Una buena forma de aprender</h2>
+<p>Aprendé Lean leyendo objetivos, no memorizando tácticas.</p>
+<ol>
+<li>Mirá el objetivo.</li>
+<li>Preguntate qué forma de término lo habitaría.</li>
+<li>Usá las tácticas solo para ayudarte a construir ese término.</li>
+</ol>
+<p>Entonces, cuando ves:</p>
+<pre class="giallo z-code"><code data-lang="plain"><span class="giallo-l"><span>⊢ A -&gt; B -&gt; A</span></span></code></pre>
+<p>tendrías que pensar:</p>
+<ul>
+<li>Esto es una implicación, así que probablemente necesito <code>intro</code></li>
+<li>Después de dos <code>intro</code>, debería tener <code>A</code> en el contexto</li>
+<li>Después, <code>exact</code> con esa hipótesis</li>
+</ul>
+<p>Esto ya lo sabés por el artículo de Python. El término de prueba es <code>fun hA _hB =&gt; hA</code>. Las tácticas son solo una interfaz para construir ese mismo término de a poco.</p>
+<h2 id="where-to-go-next"><a class="zola-anchor" href="#where-to-go-next" aria-label="Anchor link for: where-to-go-next">#</a>Por dónde seguir</h2>
+<p>Después de estas primeras demostraciones, lo siguiente que vale la pena aprender es:</p>
+<ul>
+<li><code>cases</code> para separar en casos sobre datos inductivos</li>
+<li><code>constructor</code> para construir demostraciones estructuradas</li>
+<li><code>have</code> para introducir lemas intermedios</li>
+<li><code>apply</code> para trabajar hacia atrás desde el objetivo</li>
+<li><code>omega</code> para resolver aritmética lineal automáticamente</li>
+<li><code>simp</code> y <code>rw</code>, lo suficientemente bien como para que las demostraciones aritméticas dejen de sentirse manuales</li>
+</ul>
+<p>A esa altura Lean se vuelve agradable de usar.</p>
+<p>Una vez que ves las demostraciones como construcciones tipadas y no como ceremonia, las tácticas de Lean se vuelven predecibles. Y si seguiste esta serie desde el principio, ya tenés ese modelo mental. El demostrador de Python te dio la arquitectura. El demostrador de Julia te dio la frontera de confianza. Lean te da la automatización para trabajar a escala.</p>
+<p>La dificultad es la misma que la de programar: los detalles exigen precisión.</p>
+]]></content:encoded>
+      </item>
+      <item>
+          <title>Programar un mini-Lean en el sistema de tipos de Julia</title>
+          <pubDate>Thu, 19 Mar 2026 12:00:00 +0000</pubDate>
+          <author>mail@fcarrone.com (Federico Carrone)</author>
+          <link>https://federicocarrone.com/es/series/theorem-proving/programming-a-mini-lean-in-julias-type-system/</link>
+          <guid>https://federicocarrone.com/es/series/theorem-proving/programming-a-mini-lean-in-julias-type-system/</guid>
+          <description xml:base="https://federicocarrone.com/es/series/theorem-proving/programming-a-mini-lean-in-julias-type-system/">&lt;p&gt;Este artículo está basado en la charla de Guillermo Angeris &lt;a rel=&quot;noopener external&quot; target=&quot;_blank&quot; href=&quot;https:&#x2F;&#x2F;youtu.be&#x2F;Bp3kP6mJNqs&quot;&gt;“Programming a (mini-)Lean in Julia’s type system”&lt;&#x2F;a&gt;.&lt;&#x2F;p&gt;
+&lt;p&gt;Un demostrador de teoremas (theorem prover), reducido a su motor, es un kernel de confianza chiquito, un type checker y una frontera entre los dos.&lt;&#x2F;p&gt;
+&lt;p&gt;Guillermo Angeris responde a esto programando en vivo, dentro de Julia, un kernel de juguete para demostrar teoremas que ilustra cómo funciona Lean en términos de arquitectura. El resultado es un kernel chiquito que hace visible la frontera de confianza: si aceptás el kernel, entonces todo lo que se construya encima tiene que pasar por el type checker.&lt;&#x2F;p&gt;
+&lt;p&gt;Este es el tercer artículo de la serie &lt;a href=&quot;https:&#x2F;&#x2F;federicocarrone.com&#x2F;es&#x2F;series&#x2F;theorem-proving&#x2F;&quot;&gt;Demostración de teoremas&lt;&#x2F;a&gt;. El &lt;a href=&quot;https:&#x2F;&#x2F;federicocarrone.com&#x2F;es&#x2F;series&#x2F;theorem-proving&#x2F;propositions-are-types-proofs-are-programs&#x2F;&quot;&gt;primer artículo&lt;&#x2F;a&gt; cubre la correspondencia de Curry-Howard. El &lt;a href=&quot;https:&#x2F;&#x2F;federicocarrone.com&#x2F;es&#x2F;series&#x2F;theorem-proving&#x2F;building-a-tiny-theorem-prover-in-python&#x2F;&quot;&gt;segundo&lt;&#x2F;a&gt; implementa un demostrador chiquito de forma explícita en Python. Este artículo mete esas mismas ideas dentro del sistema de tipos de un lenguaje anfitrión.&lt;&#x2F;p&gt;</description>
+          <content:encoded><![CDATA[<p>Este artículo está basado en la charla de Guillermo Angeris <a rel="noopener external" target="_blank" href="https://youtu.be/Bp3kP6mJNqs">“Programming a (mini-)Lean in Julia’s type system”</a>.</p>
+<p>Un demostrador de teoremas (theorem prover), reducido a su motor, es un kernel de confianza chiquito, un type checker y una frontera entre los dos.</p>
+<p>Guillermo Angeris responde a esto programando en vivo, dentro de Julia, un kernel de juguete para demostrar teoremas que ilustra cómo funciona Lean en términos de arquitectura. El resultado es un kernel chiquito que hace visible la frontera de confianza: si aceptás el kernel, entonces todo lo que se construya encima tiene que pasar por el type checker.</p>
+<p>Este es el tercer artículo de la serie <a href="https://federicocarrone.com/es/series/theorem-proving/">Demostración de teoremas</a>. El <a href="https://federicocarrone.com/es/series/theorem-proving/propositions-are-types-proofs-are-programs/">primer artículo</a> cubre la correspondencia de Curry-Howard. El <a href="https://federicocarrone.com/es/series/theorem-proving/building-a-tiny-theorem-prover-in-python/">segundo</a> implementa un demostrador chiquito de forma explícita en Python. Este artículo mete esas mismas ideas dentro del sistema de tipos de un lenguaje anfitrión.</p>
+<span id="continue-reading"></span><h2 id="the-architecture"><a class="zola-anchor" href="#the-architecture" aria-label="Anchor link for: the-architecture">#</a>La arquitectura</h2>
+<p>Podrías construir un demostrador de teoremas tratando las demostraciones como strings e implementando reglas de reescritura de símbolos encima. Funciona, pero pelea contra el lenguaje anfitrión. Curry-Howard ofrece un camino mejor para los lenguajes de programación: convertir las proposiciones en tipos, las demostraciones en valores, y dejar que el type checker haga cumplir las reglas.</p>
+<p>Todo demostrador de teoremas real tiene la misma estructura básica:</p>
+<ol>
+<li>Un <strong>kernel de confianza chiquito</strong> que define las reglas del juego</li>
+<li><strong>Código de demostración del usuario</strong> que se construye sobre esas reglas</li>
+<li>Un <strong>type checker</strong> que hace cumplir la frontera</li>
+</ol>
+<p>El kernel es el único código en el que tenés que confiar. Todo lo que está afuera, cada demostración, cada teorema, solo puede combinar resultados que produjo el kernel. Si el kernel es correcto, entonces cualquier demostración que pase el chequeo de tipos es correcta, sin importar lo compleja que sea.</p>
+<p>A esto a veces se lo llama el <strong>criterio de de Bruijn</strong>: hacer el kernel lo bastante chico como para que una persona pueda leer cada línea, convencerse de que es correcto y después confiar en todo lo que el sistema deriva. El kernel de Lean tiene unos pocos miles de líneas de C++. El del mini-Lean tiene 61 líneas de Julia.</p>
+<h2 id="building-the-kernel-peano-arithmetic-in-julia-s-type-system"><a class="zola-anchor" href="#building-the-kernel-peano-arithmetic-in-julia-s-type-system" aria-label="Anchor link for: building-the-kernel-peano-arithmetic-in-julia-s-type-system">#</a>Construir el kernel: aritmética de Peano en el sistema de tipos de Julia</h2>
+<p>Angeris codifica la <strong>aritmética de Peano</strong> enteramente dentro del sistema de tipos de Julia. La aritmética de Peano es una forma formal de definir los números naturales (0, 1, 2, 3, …) desde cero usando dos reglas simples.</p>
+<h3 id="natural-numbers-as-types"><a class="zola-anchor" href="#natural-numbers-as-types" aria-label="Anchor link for: natural-numbers-as-types">#</a>Números naturales como tipos</h3>
+<p>Los números naturales se definen con apenas dos reglas:</p>
+<ol>
+<li><strong>Cero</strong> existe y es un número natural.</li>
+<li><strong>Sucesor</strong>: para cualquier número natural <code>n</code>, existe <code>S(n)</code>, que también es un número natural.</li>
+</ol>
+<p>Esto te da: 0 = <code>Zero</code>, 1 = <code>Succ{Zero}</code>, 2 = <code>Succ{Succ{Zero}}</code>, 3 = <code>Succ{Succ{Succ{Zero}}}</code>, y así sucesivamente. Todo número natural es cero o el sucesor de algún otro número natural. No hay tercera opción.</p>
+<p>En Julia, esto se convierte en un tipo abstracto <code>Nat</code> con dos subtipos: <code>Zero &lt;: Nat</code> (un tipo sin datos, que solo representa el concepto de cero) y <code>Succ{N} &lt;: Nat</code> donde <code>N</code> tiene que ser a su vez un <code>Nat</code>. Así que <code>Succ{Zero}</code> es 1, <code>Succ{Succ{Zero}}</code> es 2, y así.</p>
+<p>Estos existen puramente a nivel de tipos. Julia nunca crea valores en tiempo de ejecución para ellos. El type checker hace todo el trabajo durante la compilación.</p>
+<h3 id="equality-as-a-type"><a class="zola-anchor" href="#equality-as-a-type" aria-label="Anchor link for: equality-as-a-type">#</a>La igualdad como tipo</h3>
+<p>La igualdad entre dos números a nivel de tipos es un tipo llamado <code>Eq{A, B}</code>. Los dos parámetros de tipo son los dos lados de la ecuación. Entonces la proposición “1 + 1 = 2” es el tipo <code>Eq{Add{Succ{Zero}, Succ{Zero}}, Succ{Succ{Zero}}}</code>. Parece ruidoso, pero lo único que dice es “la suma de 1 y 1 es igual a 2”.</p>
+<p>Acá está el truco crucial: el constructor de <code>Eq</code> <em>no</em> se exporta a los usuarios. Podés escribir el tipo <code>Eq{A, B}</code> (podés <em>enunciar</em> una proposición), pero no podés crear un valor de ese tipo directamente (no podés <em>fabricar</em> una demostración). La única forma de obtener un valor <code>Eq</code> es a través de las funciones de axioma que provee el kernel.</p>
+<h3 id="addition-at-the-type-level"><a class="zola-anchor" href="#addition-at-the-type-level" aria-label="Anchor link for: addition-at-the-type-level">#</a>La suma a nivel de tipos</h3>
+<p>La suma se define de forma recursiva, de la misma manera en que le enseñarías a un chico a sumar contando para arriba:</p>
+<ul>
+<li><code>Add{Zero, N}</code> se reduce a <code>N</code>. Sumarle cero a cualquier cosa te devuelve esa misma cosa. (0 + 5 = 5.)</li>
+<li><code>Add{Succ{M}, N}</code> se reduce a <code>Succ{Add{M, N}}</code>. Para sumar un número distinto de cero, le sacás uno, sumás lo que queda y después volvés a poner el uno arriba. (3 + 5 = 1 + (2 + 5) = 1 + (1 + (1 + 5)) = 8.)</li>
+</ul>
+<p>Julia usa <strong>multiple dispatch</strong> para elegir la regla correcta según los tipos. El sistema de tipos evalúa estas reducciones durante la compilación. Para cuando tu código corre (si hay algo para correr), los tipos ya se calcularon por completo.</p>
+<h3 id="the-six-axioms"><a class="zola-anchor" href="#the-six-axioms" aria-label="Anchor link for: the-six-axioms">#</a>Los seis axiomas</h3>
+<p>El kernel exporta exactamente seis funciones de axioma. Son las <em>únicas</em> formas legítimas de construir demostraciones de igualdad:</p>
+<p><strong>1. Reflexividad.</strong> Para cualquier <code>n</code>, podés construir <code>Eq{n, n}</code>. Cualquier cosa es igual a sí misma. Este es el punto de partida, la demostración más simple que existe.</p>
+<p><strong>2. Simetría.</strong> Dado <code>Eq{a, b}</code>, produce <code>Eq{b, a}</code>. La igualdad es una calle de doble mano.</p>
+<p><strong>3. Transitividad.</strong> Dados <code>Eq{a, b}</code> y <code>Eq{b, c}</code>, produce <code>Eq{a, c}</code>. Este es el axioma de encadenamiento crítico. La mayoría de las demostraciones son secuencias de igualdades conectadas por transitividad: “A = B, y B = C, y C = D, por lo tanto A = D.”</p>
+<p><strong>4. Congruencia del sucesor.</strong> Dado <code>Eq{a, b}</code>, produce <code>Eq{Succ{a}, Succ{b}}</code>. Aplicar la misma operación a los dos lados de una igualdad preserva la igualdad. Esto te permite “levantar” una demostración a través de una capa de sucesor.</p>
+<p><strong>5. Caso base de la suma: Zero + n = n.</strong> Produce <code>Eq{Add{Zero, N}, N}</code>. Esto codifica directamente la primera cláusula de la definición recursiva de la suma.</p>
+<p><strong>6. Caso recursivo de la suma: Succ(m) + n = Succ(m + n).</strong> Produce <code>Eq{Add{Succ{M}, N}, Succ{Add{M, N}}}</code>. Esto codifica la segunda cláusula.</p>
+<p>Esa es toda la base. Seis funciones más las definiciones de tipo de <code>Nat</code>, <code>Zero</code>, <code>Succ</code>, <code>Eq</code> y <code>Add</code>. Unas 61 líneas de Julia contando los espacios en blanco.</p>
+<p>Estas seis funciones de axioma son el único código autorizado a crear valores <code>Eq</code> desde cero. Todo lo que está afuera del kernel solo puede combinar valores <code>Eq</code> que produjeron los axiomas. La frontera de confianza de la sección anterior ahora es concreta: las 61 líneas del kernel son el único código que tenés que auditar.</p>
+<h2 id="proving-1-1-2"><a class="zola-anchor" href="#proving-1-1-2" aria-label="Anchor link for: proving-1-1-2">#</a>Demostrar 1 + 1 = 2</h2>
+<p>Con el kernel en su lugar, el primer objetivo es demostrar que 1 + 1 = 2. Formalmente, esto significa construir un valor cuyo tipo sea:</p>
+<pre class="giallo z-code"><code data-lang="plain"><span class="giallo-l"><span>Eq{Add{Succ{Zero}, Succ{Zero}}, Succ{Succ{Zero}}}</span></span></code></pre>
+<p>La demostración es una cadena de aplicaciones de axiomas:</p>
+<p><strong>Paso 1.</strong> Aplicar la regla de suma 2 (el caso recursivo). <code>Succ{Zero} + Succ{Zero}</code> se reduce a <code>Succ{Zero + Succ{Zero}}</code>. Esto nos da un <code>Eq</code> entre <code>Add{Succ{Zero}, Succ{Zero}}</code> y <code>Succ{Add{Zero, Succ{Zero}}}</code>. Le sacamos una capa de sucesor al operando izquierdo.</p>
+<p><strong>Paso 2.</strong> Aplicar la regla de suma 1 (el caso base) al término interno. <code>Zero + Succ{Zero}</code> se reduce a <code>Succ{Zero}</code>. Esto nos da <code>Eq{Add{Zero, Succ{Zero}}, Succ{Zero}}</code>.</p>
+<p><strong>Paso 3.</strong> Aplicar congruencia del sucesor al paso 2. Como <code>Zero + Succ{Zero} = Succ{Zero}</code>, envolver los dos lados en <code>Succ</code> nos da <code>Succ{Zero + Succ{Zero}} = Succ{Succ{Zero}}</code>.</p>
+<p><strong>Paso 4.</strong> Aplicar transitividad para conectar los pasos 1 y 3. El paso 1 dice <code>Succ{Zero} + Succ{Zero} = Succ{Zero + Succ{Zero}}</code>. El paso 3 dice <code>Succ{Zero + Succ{Zero}} = Succ{Succ{Zero}}</code>. La transitividad los encadena: <code>Succ{Zero} + Succ{Zero} = Succ{Succ{Zero}}</code>. Eso es 1 + 1 = 2.</p>
+<p>El valor final tiene exactamente el tipo objetivo. El type checker de Julia verifica cada paso intermedio. Si le pasás el <code>Eq</code> equivocado a la transitividad, o si los tipos de dos igualdades encadenadas no comparten un término del medio en común, la compilación falla.</p>
+<p>La demostración es verbosa y mecánica. Ese es el punto. Cada paso se puede verificar de forma independiente, y el compilador es el árbitro.</p>
+<p>Toda la derivación ocurre durante la compilación, a nivel de tipos. La demostración existe puramente como una cadena de valores <code>Eq</code> cuyos tipos se restringen entre sí hasta formar una derivación válida. Si le errás a cualquier eslabón de la cadena, el código no compila. El sistema de tipos atrapa el error antes de que corra nada, de la misma forma en que te atraparía si quisieras sumarle un string a un entero.</p>
+<h2 id="universal-quantification-for-all-n-n-1-succ-n"><a class="zola-anchor" href="#universal-quantification-for-all-n-n-1-succ-n" aria-label="Anchor link for: universal-quantification-for-all-n-n-1-succ-n">#</a>Cuantificación universal: para todo n, n + 1 = Succ(n)</h2>
+<p>Demostrar algo sobre todos los números naturales requiere otra herramienta: un tipo función.</p>
+<p>El enunciado “para todo n, n + 1 = Succ(n)” significa: no importa qué número elijas, sumarle 1 te da el número siguiente. Bajo Curry-Howard, esto se convierte en un tipo función: dado <em>cualquier</em> tipo de número natural <code>N</code>, devolver un valor de tipo <code>Eq{Add{N, Succ{Zero}}, Succ{N}}</code>.</p>
+<p>Una demostración específica como “1 + 1 = 2” es como probar un input. Una demostración universal como “para todo n, n + 1 = Succ(n)” es como escribir una función que pasa para <em>todos</em> los inputs. No estás testeando, estás demostrando.</p>
+<p>La demostración es una función que toma un parámetro de tipo abstracto <code>N &lt;: Nat</code>, no un número específico sino un lugar para cualquier número. Dentro del cuerpo, Angeris encadena los mismos axiomas que antes, pero ahora operan sobre el <code>N</code> genérico en vez de sobre un <code>Succ{Zero}</code> concreto.</p>
+<p>La idea clave: la función de demostración funciona por recursión estructural sobre <code>N</code>. Para <code>Zero</code>, aplicás el caso base de la suma. Para <code>Succ{M}</code>, usás la regla recursiva de la suma, aplicás la demostración recursivamente para <code>M</code> y después usás congruencia y transitividad para armar el resultado.</p>
+<p><strong>El hecho de que esta función compile es la demostración.</strong> El type checker de Julia verificó que para cualquier <code>N</code> posible, el tipo de retorno es <code>Eq{Add{N, Succ{Zero}}, Succ{N}}</code>. Podés instanciarla: llamar a la función con <code>Succ{Zero}</code> (el número 1) recupera el hecho específico de que 1 + 1 = 2. Llamarla con <code>Succ{Succ{Zero}}</code> te da 2 + 1 = 3. Pero la función en sí, la versión genérica, demuestra el enunciado universal.</p>
+<p>El “para todo” no necesita maquinaria especial. Es simplemente una función genérica, el mismo concepto que ya usás cuando escribís código que funciona sobre “cualquier lista” o “cualquier tipo comparable”.</p>
+<h3 id="a-small-julia-specific-bonus"><a class="zola-anchor" href="#a-small-julia-specific-bonus" aria-label="Anchor link for: a-small-julia-specific-bonus">#</a>Un pequeño bonus propio de Julia</h3>
+<p>Angeris también muestra un truco extra propio de Julia: el retículo de subtipos termina reflejando parte de la relación entre demostraciones genéricas y específicas. Igual, lo importante sigue siendo el kernel, los términos de demostración y la frontera del type checker.</p>
+<h2 id="proving-negation-zero-does-not-equal-one"><a class="zola-anchor" href="#proving-negation-zero-does-not-equal-one" aria-label="Anchor link for: proving-negation-zero-does-not-equal-one">#</a>Demostrar la negación: cero no es igual a uno</h2>
+<p>Hasta ahora, cada demostración fue sobre mostrar que dos cosas son iguales. Pero la matemática también necesita la <em>negación</em>, la capacidad de demostrar que algo es falso. ¿Cómo representás “0 ≠ 1” como tipo?</p>
+<h3 id="false-as-an-uninhabitable-type"><a class="zola-anchor" href="#false-as-an-uninhabitable-type" aria-label="Anchor link for: false-as-an-uninhabitable-type">#</a>Lo falso como tipo inhabitable</h3>
+<p>El truco es elegante. Definí un tipo llamado <code>FalseProp</code> que <em>no tiene constructor público</em>. Es un tipo que nunca puede tener un valor. Podés escribir el tipo (podés enunciar “Falso”), pero nunca podés crear un valor de él (nunca podés demostrar Falso).</p>
+<p>Después definí “no P” como “una función de P a <code>FalseProp</code>”. En otras palabras: si suponer P te permite producir un valor de <code>FalseProp</code>, algo salió mal, porque los valores de <code>FalseProp</code> no pueden existir. Entonces P tiene que ser falso.</p>
+<p>Así funciona la matemática constructiva: “no P” significa “P lleva a una contradicción”.</p>
+<p>Julia no tiene control de acceso de verdad, así que esto es una convención. Los usuarios técnicamente <em>podrían</em> llamar al constructor interno y hacer trampa. (Más sobre esto en la sección de limitaciones.) Pero la versión disciplinada es: el kernel nunca exporta el constructor de <code>FalseProp</code>, así que las demostraciones legítimas nunca pueden producir uno.</p>
+<h3 id="the-last-peano-axiom"><a class="zola-anchor" href="#the-last-peano-axiom" aria-label="Anchor link for: the-last-peano-axiom">#</a>El último axioma de Peano</h3>
+<p>El último axioma de Peano codifica un hecho básico sobre los números naturales: <strong>ningún sucesor es cero.</strong> 1 no es 0. 2 no es 0. 47 no es 0. Siempre podés contar para adelante, pero nunca das la vuelta hasta cero.</p>
+<p>En el kernel, este axioma es una función con tipo <code>Eq{Succ{N}, Zero} → FalseProp</code> para cualquier <code>N</code>. Dice: dame una demostración de que algún sucesor es igual a cero, y te doy una demostración de Falso. Como los valores de <code>FalseProp</code> nunca se pueden crear legítimamente, esto significa que tampoco puede existir ninguna demostración legítima de <code>Succ(n) = 0</code>. La función de axioma tiene permitido usar el constructor interno de <code>FalseProp</code> porque es parte del kernel de confianza.</p>
+<h3 id="proving-0-1"><a class="zola-anchor" href="#proving-0-1" aria-label="Anchor link for: proving-0-1">#</a>Demostrar 0 ≠ 1</h3>
+<p>Para demostrar que <code>Succ{Zero} ≠ Zero</code>, es decir 1 ≠ 0, escribís una función de tipo <code>Eq{Succ{Zero}, Zero} → FalseProp</code>:</p>
+<ol>
+<li>Suponé una “mala suposición”, una demostración hipotética de que <code>Succ{Zero} = Zero</code>.</li>
+<li>Pasale esta suposición al axioma de Peano <code>succ_ne_zero</code>.</li>
+<li>El axioma devuelve <code>FalseProp</code>.</li>
+</ol>
+<p>La función compila y pasa el chequeo de tipos. Su firma de tipo <em>es</em> el enunciado “1 = 0 implica Falso”, que <em>es</em> el enunciado “1 ≠ 0”. Demostración completa.</p>
+<p>Esto es demostración por contradicción, una de las técnicas más viejas de la matemática, codificada como una función. Suponés algo (1 = 0), mostrás que lleva a algún lugar imposible (<code>FalseProp</code>) y concluís que la suposición estaba mal. “Imposible” es un tipo sin valores. “Lleva a lo imposible” es una función que devuelve ese tipo.</p>
+<p>Un sistema completo también necesitaría el <strong>principio de explosión</strong>: “de lo falso se sigue cualquier cosa”. Si de alguna forma tuvieras un valor de <code>FalseProp</code>, podrías producir un valor de <em>cualquier</em> tipo. Suena absurdo, pero es seguro porque los valores de <code>FalseProp</code> nunca pueden existir en primer lugar.</p>
+<h2 id="induction-recursion-as-proof"><a class="zola-anchor" href="#induction-recursion-as-proof" aria-label="Anchor link for: induction-recursion-as-proof">#</a>Inducción: la recursión como demostración</h2>
+<p>La inducción matemática es la forma de demostrar cosas sobre todos los números naturales. La idea: si algo es verdadero para 0, y que sea verdadero para cualquier número implica que también es verdadero para el siguiente, entonces es verdadero para todos los números.</p>
+<p>Bajo Curry-Howard, la inducción no necesita ser una regla aparte. <em>Es</em> programación recursiva. Una demostración por inducción es una función recursiva que:</p>
+<ol>
+<li><strong>Caso base</strong>: dado <code>Zero</code>, devuelve una demostración de P(Zero).</li>
+<li><strong>Paso inductivo</strong>: dado <code>Succ{N}</code> y una demostración de P(N) (obtenida por recursión), construye una demostración de P(Succ{N}).</li>
+</ol>
+<p>Si esta función compila, la inducción es válida. El compilador verifica que cada caso esté cubierto y que cada tipo de retorno coincida con el objetivo.</p>
+<p>La demostración universal de “para todo n, n + 1 = Succ(n)” ya usa este patrón. Hace recursión sobre la estructura de <code>N</code>: resuelve el caso cero, y después resuelve el caso sucesor llamándose a sí misma sobre un número más chico. La inducción es simplemente cómo se ve la recursión cuando tus tipos de retorno llevan contenido lógico.</p>
+<p>Angeris empieza a programar un combinador <code>induction</code> independiente pero se queda corto de tiempo. La idea es una función de orden superior (una función que toma otras funciones como argumentos) que acepta una demostración del caso base y una función de paso, y después las compone recursivamente.</p>
+<p>Acá es donde Julia empieza a crujir. En Lean, los tipos de retorno de una función pueden depender de los <em>valores</em> de los argumentos. Eso es lo que significa “tipos dependientes”: el tipo de la salida cambia según la entrada. En Julia, podés simular esto con tipos paramétricos y multiple dispatch, pero es indirecto. El sistema de tipos es lo bastante poderoso como para codificar las demostraciones, pero la ergonomía no está pensada para eso.</p>
+<h2 id="where-julia-falls-short"><a class="zola-anchor" href="#where-julia-falls-short" aria-label="Anchor link for: where-julia-falls-short">#</a>Dónde se queda corto Julia</h2>
+<p>El mini-Lean funciona, pero Julia no fue diseñado para esto, y se nota.</p>
+<h3 id="no-private-constructors"><a class="zola-anchor" href="#no-private-constructors" aria-label="Anchor link for: no-private-constructors">#</a>Sin constructores privados</h3>
+<p>Julia no tiene campos ni constructores privados. Todo es accesible por nombre. Angeris muestra el problema en vivo escribiendo directamente <code>Eq{Succ{Zero}, Zero}()</code>, fabricando una demostración de que 1 = 0 sin pasar por ningún axioma.</p>
+<p>Una vez que tenés un enunciado falso, podés derivar cualquier cosa. (Es el principio de explosión de antes, solo que ahora juega en tu contra.) Todo el sistema se derrumba si los usuarios hacen trampa. En Lean, el kernel es una frontera de confianza dura con constructores genuinamente privados, así que esto no puede pasar. En Julia, es un sistema basado en la palabra de honor.</p>
+<h3 id="no-tactics-only-manual-proofs"><a class="zola-anchor" href="#no-tactics-only-manual-proofs" aria-label="Anchor link for: no-tactics-only-manual-proofs">#</a>Sin tácticas, solo demostraciones a mano</h3>
+<p>Lean tiene un lenguaje de tácticas (tactics) que automatiza los pasos de demostración rutinarios. <code>ring</code> resuelve igualdades de anillos, <code>simp</code> simplifica expresiones, <code>omega</code> se encarga de la aritmética lineal. Cuando necesitás demostrar 2 + 2 = 4 en Lean, es una línea.</p>
+<p>En el mini-Lean, cada demostración se arma a mano, axioma por axioma. Extender la demostración de 1+1=2 a 2+1=3 implica más desenrollado, más congruencias, más transitividades. Angeris se choca con errores de tipos en vivo y pasa minutos debuggeando, murmurando “I have no idea what the hell is wrong here”. Lo hace andar sin entender del todo qué cambió, se encoge de hombros y sigue.</p>
+<p>Esta es la mejor demostración de lo que te compra la automatización con tácticas. En Lean, escribirías <code>by omega</code> y la demostración estaría lista. El sistema de tácticas sabe resolver igualdades aritméticas automáticamente. Puede verificar 100 + 100 = 200 con la misma facilidad que 1 + 1 = 2, porque tiene algoritmos en vez de desenrollado manual. Lean también tiene <code>simp</code> (simplificar usando hechos conocidos), <code>norm_num</code> (cómputo numérico verificado) y la posibilidad de escribir tácticas propias.</p>
+<p>La distancia entre el mini-Lean y el Lean de producción está casi toda en la automatización, no en las ideas de base. El motor es el mismo. Lean simplemente tiene dirección asistida.</p>
+<h3 id="type-error-messages-are-unhelpful"><a class="zola-anchor" href="#type-error-messages-are-unhelpful" aria-label="Anchor link for: type-error-messages-are-unhelpful">#</a>Los mensajes de error de tipos no ayudan</h3>
+<p>Cuando un paso de demostración falla en Lean, ves tu estado de demostración: qué estás intentando demostrar, qué ya sabés y dónde se rompieron las cosas. En Julia, te sale un error genérico de tipos que no coinciden, sin contexto. Debuggear implica desparramar llamadas a <code>typeof()</code> por todos lados y quedarse mirando valores intermedios. Es debuggear con printf, pero para tipos.</p>
+<h2 id="performance-the-generated-trick"><a class="zola-anchor" href="#performance-the-generated-trick" aria-label="Anchor link for: performance-the-generated-trick">#</a>Rendimiento: el truco de @generated</h2>
+<p>Una nota práctica: por defecto, Julia recalcula las operaciones a nivel de tipos en cada llamada. Para demostraciones con tipos muy anidados (imaginate demostrar algo sobre el número 100, que es <code>Succ</code> envuelto 100 veces), esto se vuelve lento. Las funciones <code>@generated</code> de Julia pueden cachear los cálculos a nivel de tipos para que la verificación de la demostración ocurra una sola vez por cada conjunto único de parámetros de tipo.</p>
+<h2 id="what-production-provers-add"><a class="zola-anchor" href="#what-production-provers-add" aria-label="Anchor link for: what-production-provers-add">#</a>Qué agregan los demostradores de producción</h2>
+<p>Este ejercicio muestra qué son los demostradores de teoremas a nivel del kernel, y qué te compran las capas de arriba.</p>
+<h3 id="the-kernel-is-the-same"><a class="zola-anchor" href="#the-kernel-is-the-same" aria-label="Anchor link for: the-kernel-is-the-same">#</a>El kernel es el mismo</h3>
+<p>Lean, en su núcleo, funciona exactamente como este mini-Lean. Kernel de confianza chiquito, código de demostración no confiable encima, type checker haciendo cumplir la frontera. La diferencia es de escala y alcance: el kernel de Lean maneja tipos dependientes, polimorfismo de universos y tipos inductivos. El mini-Lean maneja aritmética de Peano. Pero la arquitectura es la misma.</p>
+<p>Toda la enorme biblioteca matemática verificada de Lean se reduce a chequeos contra un kernel de unos pocos miles de líneas de C++.</p>
+<h3 id="what-lean-adds-on-top"><a class="zola-anchor" href="#what-lean-adds-on-top" aria-label="Anchor link for: what-lean-adds-on-top">#</a>Qué agrega Lean encima</h3>
+<table><thead><tr><th>Capa</th><th>Mini-Lean</th><th>Lean</th></tr></thead><tbody>
+<tr><td><strong>Kernel</strong></td><td>61 líneas, aritmética de Peano</td><td>~4.000 líneas de C++, teoría de tipos dependientes</td></tr>
+<tr><td><strong>Frontera de confianza</strong></td><td>Convención (palabra de honor)</td><td>Garantizada (constructores privados)</td></tr>
+<tr><td><strong>Estilo de demostración</strong></td><td>Encadenamiento manual de axiomas</td><td>Tácticas (<code>simp</code>, <code>omega</code>, <code>ring</code>, <code>rw</code>)</td></tr>
+<tr><td><strong>Automatización</strong></td><td>Ninguna</td><td>Procedimientos de decisión, simplificador, tácticas propias</td></tr>
+<tr><td><strong>Mensajes de error</strong></td><td>Tipos que no coinciden, genérico</td><td>Estado de demostración: objetivos, hipótesis, contexto</td></tr>
+<tr><td><strong>Expresividad</strong></td><td>Números naturales, igualdad</td><td>Matemática arbitraria</td></tr>
+<tr><td><strong>Biblioteca</strong></td><td>Ninguna</td><td>mathlib (gran biblioteca estándar)</td></tr>
+<tr><td><strong>Herramientas</strong></td><td>REPL de Julia</td><td>VS Code, LSP, widgets, documentación</td></tr>
+</tbody></table>
+<p>La capa de automatización es la diferencia más grande. Las tácticas te permiten trabajar al nivel del razonamiento matemático en vez de encadenar axiomas mecánicamente. <code>by omega</code> reemplaza veinte líneas de desenrollado manual. <code>simp [lemma1, lemma2]</code> reemplaza largas cadenas de reescrituras. Las tácticas propias les permiten a los autores de bibliotecas empaquetar estrategias de demostración para que los usuarios no tengan que reinventarlas.</p>
+<h3 id="the-universe-tower"><a class="zola-anchor" href="#the-universe-tower" aria-label="Anchor link for: the-universe-tower">#</a>La torre de universos</h3>
+<p>Angeris deja entrever posibilidades más profundas. Julia tiene un tipo <code>Type</code>, el tipo de los tipos. Y <code>Type</code> a su vez tiene un tipo (<code>Type{Type}</code>), y así sucesivamente. Esto crea una jerarquía que los teóricos de tipos llaman <strong>torre de universos</strong>, donde cada nivel puede hablar de cosas del nivel de abajo.</p>
+<p>¿Por qué importa? Sin ella, podés crear paradojas. Si permitís un “conjunto de todos los conjuntos”, aparece la paradoja de Russell: ¿el conjunto de todos los conjuntos que no se contienen a sí mismos se contiene a sí mismo? (Si se contiene, no se contiene. Si no se contiene, se contiene.) La torre de universos lo evita diciendo: los tipos del nivel 1 solo pueden hablar de tipos del nivel 0, los tipos del nivel 2 solo pueden hablar de tipos del nivel 1, y así. Ningún nivel puede hablar de sí mismo.</p>
+<p>En Lean, esta jerarquía está diseñada con cuidado. <code>Prop</code> (las proposiciones) vive en un nivel. <code>Type</code> (los tipos de datos) vive en otro. <code>Type 1</code> (el universo que contiene a <code>Type</code>) vive arriba de ese. Julia tiene indicios de la misma estructura, podés escribir <code>Type{Type}</code> y es una expresión válida, pero es más un accidente de la implementación que un marco lógico deliberado.</p>
+<h3 id="some-host-type-systems-can-do-this-too"><a class="zola-anchor" href="#some-host-type-systems-can-do-this-too" aria-label="Anchor link for: some-host-type-systems-can-do-this-too">#</a>Algunos sistemas de tipos anfitriones también pueden hacer esto</h3>
+<p>Esto funciona en Julia porque su sistema de tipos es inusualmente rico en los aspectos justos: tipos paramétricos, supertipos abstractos y multiple dispatch capaz de impulsar la reducción a nivel de tipos. Algunos otros lenguajes también pueden alojar fragmentos de la misma idea. Haskell con GADTs puede acercarse. TypeScript puede codificar partes sorprendentes. Pero no es algo que obtenés automáticamente por “tener generics”.</p>
+<p>La lección es específica: una vez que un sistema de tipos anfitrión es lo bastante expresivo, podés empezar a meterle razonamiento lógico de contrabando. Julia resulta ser apenas lo bastante fuerte como para hacer visible la arquitectura.</p>
+<h2 id="conclusion"><a class="zola-anchor" href="#conclusion" aria-label="Anchor link for: conclusion">#</a>Conclusión</h2>
+<p>Desde cero, sin macros ni dependencias, Angeris arma un demostrador de teoremas que funciona en 61 líneas de Julia. El kernel define los números naturales, la igualdad, la suma y seis axiomas. Solo a partir de estas primitivas, demuestra 1+1=2, demuestra n+1=Succ(n) para todo n, y demuestra 0≠1.</p>
+<p>La construcción hace visible lo que normalmente queda oculto: los demostradores de teoremas no son magia. Son un kernel de confianza chiquito, un type checker y una frontera nítida entre los dos. Todo lo demás, las tácticas, las bibliotecas, las herramientas, es ingeniería construida sobre esa base.</p>
+<p>El <a href="https://federicocarrone.com/es/series/theorem-proving/writing-your-first-proofs-in-lean/">próximo artículo</a> de esta serie pone ese motor a trabajar: escribir demostraciones reales en Lean, con toda la automatización que le falta al mini-Lean.</p>
+]]></content:encoded>
+      </item>
+      <item>
+          <title>Construyendo un pequeño demostrador de teoremas en Python</title>
+          <pubDate>Thu, 19 Mar 2026 00:00:00 +0000</pubDate>
+          <author>mail@fcarrone.com (Federico Carrone)</author>
+          <link>https://federicocarrone.com/es/series/theorem-proving/building-a-tiny-theorem-prover-in-python/</link>
+          <guid>https://federicocarrone.com/es/series/theorem-proving/building-a-tiny-theorem-prover-in-python/</guid>
+          <description xml:base="https://federicocarrone.com/es/series/theorem-proving/building-a-tiny-theorem-prover-in-python/">&lt;p&gt;El &lt;a href=&quot;https:&#x2F;&#x2F;federicocarrone.com&#x2F;es&#x2F;series&#x2F;theorem-proving&#x2F;propositions-are-types-proofs-are-programs&#x2F;&quot;&gt;primer artículo&lt;&#x2F;a&gt; de esta serie explicó la correspondencia de Curry-Howard: las proposiciones son tipos, las demostraciones son programas. Eso te dice &lt;em&gt;por qué&lt;&#x2F;em&gt; la demostración de teoremas encaja tan naturalmente con los lenguajes de programación. Todavía no te dice cómo es la máquina.&lt;&#x2F;p&gt;
+&lt;p&gt;Un demostrador de teoremas (theorem prover), en concreto, es más chico de lo que la mayoría espera. Un pequeño demostrador de teoremas es apenas:&lt;&#x2F;p&gt;
+&lt;ol&gt;
+&lt;li&gt;un lenguaje para términos&lt;&#x2F;li&gt;
+&lt;li&gt;un lenguaje para tipos &#x2F; proposiciones&lt;&#x2F;li&gt;
+&lt;li&gt;un checker que decide si un término tiene un tipo&lt;&#x2F;li&gt;
+&lt;li&gt;un kernel de confianza, chiquito, que define las jugadas legales&lt;&#x2F;li&gt;
+&lt;&#x2F;ol&gt;
+&lt;p&gt;Este artículo construye esa arquitectura en Python puro. No estamos abusando del propio sistema de tipos de Python. Python es solo el lenguaje de implementación. El demostrador que construimos tiene sus &lt;em&gt;propios&lt;&#x2F;em&gt; términos, sus &lt;em&gt;propias&lt;&#x2F;em&gt; proposiciones y su &lt;em&gt;propio&lt;&#x2F;em&gt; checker.&lt;&#x2F;p&gt;
+&lt;p&gt;Esa distinción importa. El objetivo acá no es lucirse con trucos del lenguaje anfitrión. Quiero que las piezas móviles sean imposibles de pasar por alto.&lt;&#x2F;p&gt;</description>
+          <content:encoded><![CDATA[<p>El <a href="https://federicocarrone.com/es/series/theorem-proving/propositions-are-types-proofs-are-programs/">primer artículo</a> de esta serie explicó la correspondencia de Curry-Howard: las proposiciones son tipos, las demostraciones son programas. Eso te dice <em>por qué</em> la demostración de teoremas encaja tan naturalmente con los lenguajes de programación. Todavía no te dice cómo es la máquina.</p>
+<p>Un demostrador de teoremas (theorem prover), en concreto, es más chico de lo que la mayoría espera. Un pequeño demostrador de teoremas es apenas:</p>
+<ol>
+<li>un lenguaje para términos</li>
+<li>un lenguaje para tipos / proposiciones</li>
+<li>un checker que decide si un término tiene un tipo</li>
+<li>un kernel de confianza, chiquito, que define las jugadas legales</li>
+</ol>
+<p>Este artículo construye esa arquitectura en Python puro. No estamos abusando del propio sistema de tipos de Python. Python es solo el lenguaje de implementación. El demostrador que construimos tiene sus <em>propios</em> términos, sus <em>propias</em> proposiciones y su <em>propio</em> checker.</p>
+<p>Esa distinción importa. El objetivo acá no es lucirse con trucos del lenguaje anfitrión. Quiero que las piezas móviles sean imposibles de pasar por alto.</p>
+<span id="continue-reading"></span><h2 id="the-smallest-useful-core"><a class="zola-anchor" href="#the-smallest-useful-core" aria-label="Anchor link for: the-smallest-useful-core">#</a>El núcleo útil más chico</h2>
+<p>Si reducís la demostración de teoremas al hueso, no necesitás aritmética, tácticas, automatización, ni siquiera un parser. Necesitás un puñado de formas de términos y un puñado de reglas de tipado.</p>
+<p>Para un primer demostrador, el objetivo correcto es:</p>
+<ul>
+<li>implicación</li>
+<li>variables</li>
+<li>abstracción de funciones</li>
+<li>aplicación de funciones</li>
+<li>supuestos con nombre en un contexto</li>
+</ul>
+<p>Esto alcanza para representar el cálculo lambda simplemente tipado, que bajo Curry-Howard corresponde a la lógica proposicional intuicionista.</p>
+<p>Eso significa que ya podemos representar y verificar demostraciones de enunciados como:</p>
+<ul>
+<li><code>A -&gt; A</code></li>
+<li><code>A -&gt; B -&gt; A</code></li>
+<li><code>(A -&gt; B) -&gt; (B -&gt; C) -&gt; A -&gt; C</code></li>
+</ul>
+<p>No son ejemplos de juguete de programación. Son teoremas lógicos.</p>
+<h2 id="terms-propositions-and-contexts"><a class="zola-anchor" href="#terms-propositions-and-contexts" aria-label="Anchor link for: terms-propositions-and-contexts">#</a>Términos, proposiciones y contextos</h2>
+<p>Necesitamos tres tipos de datos:</p>
+<ul>
+<li><strong>Tipos</strong>: proposiciones como <code>A</code>, <code>B</code> o <code>A -&gt; B</code></li>
+<li><strong>Términos</strong>: demostraciones/programas como variables, lambdas y aplicaciones</li>
+<li><strong>Contextos</strong>: los supuestos que están en alcance en este momento</li>
+</ul>
+<p>En Python:</p>
+<pre class="giallo z-code"><code data-lang="python"><span class="giallo-l"><span class="z-keyword">from</span><span> dataclasses</span><span class="z-keyword"> import</span><span> dataclass</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-storage z-type">class</span><span class="z-entity z-name"> Type</span><span>:</span></span>
+<span class="giallo-l"><span class="z-keyword">    pass</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-entity z-name">@dataclass</span><span>(</span><span class="z-variable">frozen</span><span class="z-keyword">=</span><span class="z-constant">True</span><span>)</span></span>
+<span class="giallo-l"><span class="z-storage z-type">class</span><span class="z-entity z-name"> Atom</span><span>(</span><span class="z-entity">Type</span><span>):</span></span>
+<span class="giallo-l"><span>    name:</span><span class="z-support"> str</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-entity z-name">@dataclass</span><span>(</span><span class="z-variable">frozen</span><span class="z-keyword">=</span><span class="z-constant">True</span><span>)</span></span>
+<span class="giallo-l"><span class="z-storage z-type">class</span><span class="z-entity z-name"> Arrow</span><span>(</span><span class="z-entity">Type</span><span>):</span></span>
+<span class="giallo-l"><span>    left: Type</span></span>
+<span class="giallo-l"><span>    right: Type</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-storage z-type">class</span><span class="z-entity z-name"> Term</span><span>:</span></span>
+<span class="giallo-l"><span class="z-keyword">    pass</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-entity z-name">@dataclass</span><span>(</span><span class="z-variable">frozen</span><span class="z-keyword">=</span><span class="z-constant">True</span><span>)</span></span>
+<span class="giallo-l"><span class="z-storage z-type">class</span><span class="z-entity z-name"> Var</span><span>(</span><span class="z-entity">Term</span><span>):</span></span>
+<span class="giallo-l"><span>    name:</span><span class="z-support"> str</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-entity z-name">@dataclass</span><span>(</span><span class="z-variable">frozen</span><span class="z-keyword">=</span><span class="z-constant">True</span><span>)</span></span>
+<span class="giallo-l"><span class="z-storage z-type">class</span><span class="z-entity z-name"> Lam</span><span>(</span><span class="z-entity">Term</span><span>):</span></span>
+<span class="giallo-l"><span>    param:</span><span class="z-support"> str</span></span>
+<span class="giallo-l"><span>    param_type: Type</span></span>
+<span class="giallo-l"><span>    body: Term</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-entity z-name">@dataclass</span><span>(</span><span class="z-variable">frozen</span><span class="z-keyword">=</span><span class="z-constant">True</span><span>)</span></span>
+<span class="giallo-l"><span class="z-storage z-type">class</span><span class="z-entity z-name"> App</span><span>(</span><span class="z-entity">Term</span><span>):</span></span>
+<span class="giallo-l"><span>    fn: Term</span></span>
+<span class="giallo-l"><span>    arg: Term</span></span></code></pre>
+<p>El contexto es simplemente un mapeo de nombres de variables a tipos:</p>
+<pre class="giallo z-code"><code data-lang="python"><span class="giallo-l"><span>Context</span><span class="z-keyword"> =</span><span> dict[</span><span class="z-support">str</span><span>, Type]</span></span></code></pre>
+<p>Ese mapeo es todo el lenguaje de demostraciones.</p>
+<p>¿Por qué estos constructores?</p>
+<ul>
+<li><code>Var(x)</code> significa “usá el supuesto llamado <code>x</code>”</li>
+<li><code>Lam(x, A, body)</code> significa “suponé <code>x : A</code>, y después demostrá <code>body</code>”</li>
+<li><code>App(f, a)</code> significa “aplicá una demostración de <code>A -&gt; B</code> a una demostración de <code>A</code> para obtener una demostración de <code>B</code>”</li>
+</ul>
+<p>Así es exactamente como funciona la implicación en deducción natural.</p>
+<h2 id="the-checker-is-the-kernel"><a class="zola-anchor" href="#the-checker-is-the-kernel" aria-label="Anchor link for: the-checker-is-the-kernel">#</a>El checker es el kernel</h2>
+<p>Ahora escribimos lo único que realmente importa: el checker.</p>
+<pre class="giallo z-code"><code data-lang="python"><span class="giallo-l"><span class="z-storage z-type">def</span><span class="z-entity z-name"> infer</span><span class="z-variable z-parameter z-function">(ctx: Context, term: Term) -&gt; Type:</span></span>
+<span class="giallo-l"><span class="z-keyword">    if</span><span class="z-support"> isinstance</span><span>(term, Var):</span></span>
+<span class="giallo-l"><span class="z-keyword">        if</span><span> term.name</span><span class="z-keyword"> not in</span><span> ctx:</span></span>
+<span class="giallo-l"><span class="z-keyword">            raise</span><span class="z-support"> TypeError</span><span>(</span><span class="z-storage z-type">f</span><span class="z-string">&quot;unbound variable: </span><span class="z-constant">{</span><span>term.name</span><span class="z-constant">}</span><span class="z-string">&quot;</span><span>)</span></span>
+<span class="giallo-l"><span class="z-keyword">        return</span><span> ctx[term.name]</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-keyword">    if</span><span class="z-support"> isinstance</span><span>(term, Lam):</span></span>
+<span class="giallo-l"><span>        new_ctx</span><span class="z-keyword"> =</span><span class="z-support"> dict</span><span>(ctx)</span></span>
+<span class="giallo-l"><span>        new_ctx[term.param]</span><span class="z-keyword"> =</span><span> term.param_type</span></span>
+<span class="giallo-l"><span>        body_type</span><span class="z-keyword"> =</span><span> infer(new_ctx, term.body)</span></span>
+<span class="giallo-l"><span class="z-keyword">        return</span><span> Arrow(term.param_type, body_type)</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-keyword">    if</span><span class="z-support"> isinstance</span><span>(term, App):</span></span>
+<span class="giallo-l"><span>        fn_type</span><span class="z-keyword"> =</span><span> infer(ctx, term.fn)</span></span>
+<span class="giallo-l"><span>        arg_type</span><span class="z-keyword"> =</span><span> infer(ctx, term.arg)</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-keyword">        if not</span><span class="z-support"> isinstance</span><span>(fn_type, Arrow):</span></span>
+<span class="giallo-l"><span class="z-keyword">            raise</span><span class="z-support"> TypeError</span><span>(</span><span class="z-storage z-type">f</span><span class="z-string">&quot;attempted to apply non-function: </span><span class="z-constant">{</span><span>fn_type</span><span class="z-constant">}</span><span class="z-string">&quot;</span><span>)</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-keyword">        if</span><span> fn_type.left</span><span class="z-keyword"> !=</span><span> arg_type:</span></span>
+<span class="giallo-l"><span class="z-keyword">            raise</span><span class="z-support"> TypeError</span><span>(</span></span>
+<span class="giallo-l"><span class="z-storage z-type">                f</span><span class="z-string">&quot;function expected </span><span class="z-constant">{</span><span>fn_type.left</span><span class="z-constant">}</span><span class="z-string">, got </span><span class="z-constant">{</span><span>arg_type</span><span class="z-constant">}</span><span class="z-string">&quot;</span></span>
+<span class="giallo-l"><span>            )</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-keyword">        return</span><span> fn_type.right</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-keyword">    raise</span><span class="z-support"> TypeError</span><span>(</span><span class="z-storage z-type">f</span><span class="z-string">&quot;unknown term: </span><span class="z-constant">{</span><span>term</span><span class="z-constant">}</span><span class="z-string">&quot;</span><span>)</span></span></code></pre>
+<p>Este es el kernel de confianza.</p>
+<p>Si <code>infer</code> es correcta, entonces cualquier término que acepte es una demostración válida del tipo que devuelve. Si <code>infer</code> está mal, el sistema es inconsistente (unsound). Los demostradores de teoremas apuntan a kernels chiquitos porque cada línea de esta función es código en el que tenés que confiar.</p>
+<h2 id="what-the-rules-mean-logically"><a class="zola-anchor" href="#what-the-rules-mean-logically" aria-label="Anchor link for: what-the-rules-mean-logically">#</a>Qué significan las reglas en términos lógicos</h2>
+<p>Cada rama de <code>infer</code> es una regla de demostración.</p>
+<h3 id="variables"><a class="zola-anchor" href="#variables" aria-label="Anchor link for: variables">#</a>Variables</h3>
+<pre class="giallo z-code"><code data-lang="python"><span class="giallo-l"><span>infer(ctx, Var(</span><span class="z-punctuation z-definition z-string z-string">&quot;x&quot;</span><span>))</span><span class="z-keyword"> ==</span><span> ctx[</span><span class="z-punctuation z-definition z-string z-string">&quot;x&quot;</span><span>]</span></span></code></pre>
+<p>En términos lógicos, esto significa:</p>
+<ul>
+<li>si <code>x : A</code> está entre tus supuestos</li>
+<li>entonces podés concluir <code>A</code></li>
+</ul>
+<p>Esa es la regla del supuesto.</p>
+<h3 id="lambdas"><a class="zola-anchor" href="#lambdas" aria-label="Anchor link for: lambdas">#</a>Lambdas</h3>
+<pre class="giallo z-code"><code data-lang="python"><span class="giallo-l"><span>infer(ctx, Lam(</span><span class="z-punctuation z-definition z-string z-string">&quot;x&quot;</span><span>, A, body))</span><span class="z-keyword"> ==</span><span> Arrow(A, body_type)</span></span></code></pre>
+<p>En términos lógicos:</p>
+<ul>
+<li>suponé <code>A</code></li>
+<li>bajo ese supuesto, derivá <code>B</code></li>
+<li>por lo tanto, derivá <code>A -&gt; B</code></li>
+</ul>
+<p>Esa es la introducción de la implicación.</p>
+<h3 id="applications"><a class="zola-anchor" href="#applications" aria-label="Anchor link for: applications">#</a>Aplicaciones</h3>
+<pre class="giallo z-code"><code data-lang="python"><span class="giallo-l"><span>infer(ctx, App(f, a))</span></span></code></pre>
+<p>En términos lógicos:</p>
+<ul>
+<li>si <code>f</code> demuestra <code>A -&gt; B</code></li>
+<li>y <code>a</code> demuestra <code>A</code></li>
+<li>entonces <code>f(a)</code> demuestra <code>B</code></li>
+</ul>
+<p>Esa es la eliminación de la implicación, más conocida como modus ponens.</p>
+<p>El checker aplica las reglas de inferencia lógica directamente.</p>
+<h2 id="first-proof-a-a"><a class="zola-anchor" href="#first-proof-a-a" aria-label="Anchor link for: first-proof-a-a">#</a>Primera demostración: A -&gt; A</h2>
+<p>La función identidad es la demostración más simple del sistema:</p>
+<pre class="giallo z-code"><code data-lang="python"><span class="giallo-l"><span>A</span><span class="z-keyword"> =</span><span> Atom(</span><span class="z-punctuation z-definition z-string z-string">&quot;A&quot;</span><span>)</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span>identity</span><span class="z-keyword"> =</span><span> Lam(</span><span class="z-punctuation z-definition z-string z-string">&quot;x&quot;</span><span>, A, Var(</span><span class="z-punctuation z-definition z-string z-string">&quot;x&quot;</span><span>))</span></span>
+<span class="giallo-l"><span class="z-support">print</span><span>(infer({}, identity))</span></span></code></pre>
+<p>El tipo inferido es:</p>
+<pre class="giallo z-code"><code data-lang="python"><span class="giallo-l"><span>Arrow(Atom(</span><span class="z-punctuation z-definition z-string z-string">&quot;A&quot;</span><span>), Atom(</span><span class="z-punctuation z-definition z-string z-string">&quot;A&quot;</span><span>))</span></span></code></pre>
+<p>Bajo Curry-Howard, eso significa que el término demuestra <code>A -&gt; A</code>.</p>
+<p><code>fun x =&gt; x</code> es a la vez:</p>
+<ul>
+<li>un programa que devuelve su entrada</li>
+<li>una demostración de que si vale <code>A</code>, entonces vale <code>A</code></li>
+</ul>
+<p>El mismo término habita las dos interpretaciones.</p>
+<h2 id="a-slightly-less-trivial-proof-a-b-a"><a class="zola-anchor" href="#a-slightly-less-trivial-proof-a-b-a" aria-label="Anchor link for: a-slightly-less-trivial-proof-a-b-a">#</a>Una demostración un poco menos trivial: A -&gt; B -&gt; A</h2>
+<p>Ahora demostremos que si vale <code>A</code> y vale <code>B</code>, entonces vale <code>A</code>.</p>
+<pre class="giallo z-code"><code data-lang="python"><span class="giallo-l"><span>A</span><span class="z-keyword"> =</span><span> Atom(</span><span class="z-punctuation z-definition z-string z-string">&quot;A&quot;</span><span>)</span></span>
+<span class="giallo-l"><span>B</span><span class="z-keyword"> =</span><span> Atom(</span><span class="z-punctuation z-definition z-string z-string">&quot;B&quot;</span><span>)</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span>proof</span><span class="z-keyword"> =</span><span> Lam(</span><span class="z-punctuation z-definition z-string z-string">&quot;x&quot;</span><span>, A, Lam(</span><span class="z-punctuation z-definition z-string z-string">&quot;y&quot;</span><span>, B, Var(</span><span class="z-punctuation z-definition z-string z-string">&quot;x&quot;</span><span>)))</span></span>
+<span class="giallo-l"><span class="z-support">print</span><span>(infer({}, proof))</span></span></code></pre>
+<p>El tipo inferido es:</p>
+<pre class="giallo z-code"><code data-lang="python"><span class="giallo-l"><span>Arrow(A, Arrow(B, A))</span></span></code></pre>
+<p>En términos lógicos, eso es:</p>
+<p><code>A -&gt; B -&gt; A</code></p>
+<p>La demostración es simplemente “ignorá el segundo supuesto y devolvé el primero”.</p>
+<p>La programación funcional común y la demostración formal son la misma estructura vista de dos maneras.</p>
+<h2 id="composition-a-b-b-c-a-c"><a class="zola-anchor" href="#composition-a-b-b-c-a-c" aria-label="Anchor link for: composition-a-b-b-c-a-c">#</a>Composición: (A -&gt; B) -&gt; (B -&gt; C) -&gt; A -&gt; C</h2>
+<p>Ahora algo que se siente como razonamiento de verdad:</p>
+<pre class="giallo z-code"><code data-lang="python"><span class="giallo-l"><span>A</span><span class="z-keyword"> =</span><span> Atom(</span><span class="z-punctuation z-definition z-string z-string">&quot;A&quot;</span><span>)</span></span>
+<span class="giallo-l"><span>B</span><span class="z-keyword"> =</span><span> Atom(</span><span class="z-punctuation z-definition z-string z-string">&quot;B&quot;</span><span>)</span></span>
+<span class="giallo-l"><span>C</span><span class="z-keyword"> =</span><span> Atom(</span><span class="z-punctuation z-definition z-string z-string">&quot;C&quot;</span><span>)</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span>compose</span><span class="z-keyword"> =</span><span> Lam(</span></span>
+<span class="giallo-l"><span class="z-punctuation z-definition z-string z-string">    &quot;f&quot;</span><span>, Arrow(A, B),</span></span>
+<span class="giallo-l"><span>    Lam(</span></span>
+<span class="giallo-l"><span class="z-punctuation z-definition z-string z-string">        &quot;g&quot;</span><span>, Arrow(B, C),</span></span>
+<span class="giallo-l"><span>        Lam(</span></span>
+<span class="giallo-l"><span class="z-punctuation z-definition z-string z-string">            &quot;x&quot;</span><span>, A,</span></span>
+<span class="giallo-l"><span>            App(Var(</span><span class="z-punctuation z-definition z-string z-string">&quot;g&quot;</span><span>), App(Var(</span><span class="z-punctuation z-definition z-string z-string">&quot;f&quot;</span><span>), Var(</span><span class="z-punctuation z-definition z-string z-string">&quot;x&quot;</span><span>)))</span></span>
+<span class="giallo-l"><span>        )</span></span>
+<span class="giallo-l"><span>    )</span></span>
+<span class="giallo-l"><span>)</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-support">print</span><span>(infer({}, compose))</span></span></code></pre>
+<p>El checker devuelve:</p>
+<pre class="giallo z-code"><code data-lang="python"><span class="giallo-l"><span>Arrow(Arrow(A, B), Arrow(Arrow(B, C), Arrow(A, C)))</span></span></code></pre>
+<p>Esto es demostración como composición de evidencia:</p>
+<ul>
+<li><code>f</code> convierte evidencia de <code>A</code> en evidencia de <code>B</code></li>
+<li><code>g</code> convierte evidencia de <code>B</code> en evidencia de <code>C</code></li>
+<li>así que juntas convierten evidencia de <code>A</code> en evidencia de <code>C</code></li>
+</ul>
+<p>En lógica, eso es un teorema. En programación, es composición de funciones.</p>
+<p>El mismo término admite las dos lecturas.</p>
+<h2 id="what-this-tiny-prover-cannot-yet-do"><a class="zola-anchor" href="#what-this-tiny-prover-cannot-yet-do" aria-label="Anchor link for: what-this-tiny-prover-cannot-yet-do">#</a>Lo que este pequeño demostrador todavía no puede hacer</h2>
+<p>A esta altura tenemos un demostrador real, pero extremadamente chico.</p>
+<p>Todavía no puede expresar:</p>
+<ul>
+<li>conjunción (<code>A and B</code>)</li>
+<li>disyunción (<code>A or B</code>)</li>
+<li>cuantificadores sobre valores</li>
+<li>igualdad</li>
+<li>números naturales</li>
+<li>inducción</li>
+<li>cómputo dentro de los tipos</li>
+</ul>
+<p>Está bien así. La primera implementación existe para que la arquitectura del kernel se pueda leer.</p>
+<p>Incluso en esta forma chiquita, ya podés ver el patrón completo:</p>
+<ul>
+<li>los términos son demostraciones</li>
+<li>los tipos son proposiciones</li>
+<li>chequear es verificar demostraciones</li>
+</ul>
+<p>Todo lo más avanzado es una extensión de esa base.</p>
+<h2 id="the-next-useful-extension-pairs"><a class="zola-anchor" href="#the-next-useful-extension-pairs" aria-label="Anchor link for: the-next-useful-extension-pairs">#</a>La siguiente extensión útil: pares</h2>
+<p>Si quisieras hacer crecer este demostrador un paso, la mejor jugada siguiente sería la conjunción.</p>
+<p>Agregá:</p>
+<ul>
+<li>un <code>PairType(A, B)</code></li>
+<li>un <code>PairTerm(a, b)</code></li>
+<li>proyecciones <code>Fst</code> y <code>Snd</code></li>
+</ul>
+<p>Entonces el checker suma tres reglas más:</p>
+<ul>
+<li>si <code>a : A</code> y <code>b : B</code>, entonces <code>(a, b) : A and B</code></li>
+<li>si <code>p : A and B</code>, entonces <code>fst(p) : A</code></li>
+<li>si <code>p : A and B</code>, entonces <code>snd(p) : B</code></li>
+</ul>
+<p>Eso te permitiría demostrar enunciados como:</p>
+<ul>
+<li><code>A -&gt; B -&gt; (A and B)</code></li>
+<li><code>(A and B) -&gt; A</code></li>
+<li><code>(A and B) -&gt; B</code></li>
+</ul>
+<p>La arquitectura no cambiaría. Solo agregarías más formas de términos y más reglas.</p>
+<p>Ese es el tema recurrente en los demostradores de teoremas: reglas chicas y explícitas se componen en sistemas poderosos.</p>
+<h2 id="what-lean-adds-beyond-this"><a class="zola-anchor" href="#what-lean-adds-beyond-this" aria-label="Anchor link for: what-lean-adds-beyond-this">#</a>Lo que Lean agrega más allá de esto</h2>
+<p>El checker de juguete de acá y Lean son el mismo tipo de máquina, pero Lean agrega varias capas que extrañás apenas intentás demostrar algo no trivial:</p>
+<ul>
+<li><strong>Tipos dependientes</strong>: los tipos pueden mencionar valores</li>
+<li><strong>Igualdad definicional</strong>: los términos pueden reducirse durante el chequeo</li>
+<li><strong>Tipos inductivos</strong>: números naturales, listas, árboles, igualdad, todo incorporado a la teoría central</li>
+<li><strong>Elaboración</strong>: Lean completa los argumentos omitidos, infiere los implícitos y resuelve la notación</li>
+<li><strong>Tácticas</strong> (tactics): trabajás al nivel del estado de la demostración en vez de con términos lambda crudos</li>
+<li><strong>Automatización</strong>: simplificadores, solvers aritméticos, reescritura, procedimientos de decisión</li>
+<li><strong>Una frontera de confianza real</strong>: constructores privados, aislamiento del kernel, nada librado a la buena fe</li>
+</ul>
+<p>Pero nada de eso cambia el cuadro central. Sigue habiendo un kernel. Sigue habiendo términos. Sigue habiendo tipos. Sigue habiendo un checker.</p>
+<p>Por eso construir aunque sea un demostrador chiquito aclara tanto. Separa las partes que hacen funcionar la lógica de las partes que hacen que el sistema sea cómodo de usar.</p>
+<h2 id="why-python-is-the-right-language-for-this-article"><a class="zola-anchor" href="#why-python-is-the-right-language-for-this-article" aria-label="Anchor link for: why-python-is-the-right-language-for-this-article">#</a>Por qué Python es el lenguaje correcto para este artículo</h2>
+<p>El sistema de tipos de Python es demasiado débil para el truco al estilo Julia de hacer que el lenguaje anfitrión haga las demostraciones. Justamente por eso es útil acá.</p>
+<p>En este artículo, el demostrador es explícito:</p>
+<ul>
+<li>los términos son tus dataclasses</li>
+<li>las proposiciones son tus dataclasses</li>
+<li>el checker es tu función</li>
+<li>la frontera de confianza es código que podés señalar con un dedo</li>
+</ul>
+<p>No hay nada escondido en el lenguaje anfitrión. Eso hace de Python un buen lenguaje para enseñar la arquitectura, aunque sería un mal lenguaje para metaprogramación con el sistema de tipos del anfitrión.</p>
+<h2 id="the-real-lesson"><a class="zola-anchor" href="#the-real-lesson" aria-label="Anchor link for: the-real-lesson">#</a>La verdadera lección</h2>
+<p>La distancia entre el código de un intérprete común y el kernel de un demostrador de teoremas es mucho más chica de lo que piensa la mayoría de los programadores. Empezás con:</p>
+<ul>
+<li>una sintaxis</li>
+<li>unas pocas reglas de inferencia</li>
+<li>un checker que las hace cumplir</li>
+</ul>
+<p>Eso alcanza para tener una noción real de demostración.</p>
+<p>Lean es la misma arquitectura, llevada más lejos y mejor construida.</p>
+<p>El <a href="https://federicocarrone.com/es/series/theorem-proving/programming-a-mini-lean-in-julias-type-system/">próximo artículo</a> muestra la perspectiva complementaria: en vez de implementar el demostrador explícitamente, mete uno chiquito dentro del propio sistema de tipos de Julia. Las mismas ideas, otra lección.</p>
+]]></content:encoded>
+      </item>
+      <item>
+          <title>Las proposiciones son tipos, las demostraciones son programas</title>
+          <pubDate>Wed, 18 Mar 2026 00:00:00 +0000</pubDate>
+          <author>mail@fcarrone.com (Federico Carrone)</author>
+          <link>https://federicocarrone.com/es/series/theorem-proving/propositions-are-types-proofs-are-programs/</link>
+          <guid>https://federicocarrone.com/es/series/theorem-proving/propositions-are-types-proofs-are-programs/</guid>
+          <description xml:base="https://federicocarrone.com/es/series/theorem-proving/propositions-are-types-proofs-are-programs/">&lt;p&gt;En la década de 1930, Haskell Curry notó algo raro. Estaba trabajando en lógica combinatoria, un sistema para manipular funciones abstractas, y se dio cuenta de que las reglas que gobernaban sus combinadores se veían idénticas a las reglas de un sistema lógico llamado lógica proposicional intuicionista. Era como si hubiera encontrado dos mapas distintos del mismo territorio.&lt;&#x2F;p&gt;
+&lt;p&gt;Tres décadas después, William Howard encontró lo mismo en un contexto más rico. Mostró que el cálculo lambda simplemente tipado, la base de la programación funcional, se corresponde exactamente con la deducción natural, un sistema estándar de demostración lógica. Cada tipo corresponde a una proposición. Cada programa corresponde a una demostración. Cada función corresponde a una implicación.&lt;&#x2F;p&gt;
+&lt;p&gt;Esta es la &lt;strong&gt;correspondencia de Curry-Howard&lt;&#x2F;strong&gt;: una identidad estructural entre demostraciones y programas.&lt;&#x2F;p&gt;</description>
+          <content:encoded><![CDATA[<p>En la década de 1930, Haskell Curry notó algo raro. Estaba trabajando en lógica combinatoria, un sistema para manipular funciones abstractas, y se dio cuenta de que las reglas que gobernaban sus combinadores se veían idénticas a las reglas de un sistema lógico llamado lógica proposicional intuicionista. Era como si hubiera encontrado dos mapas distintos del mismo territorio.</p>
+<p>Tres décadas después, William Howard encontró lo mismo en un contexto más rico. Mostró que el cálculo lambda simplemente tipado, la base de la programación funcional, se corresponde exactamente con la deducción natural, un sistema estándar de demostración lógica. Cada tipo corresponde a una proposición. Cada programa corresponde a una demostración. Cada función corresponde a una implicación.</p>
+<p>Esta es la <strong>correspondencia de Curry-Howard</strong>: una identidad estructural entre demostraciones y programas.</p>
+<span id="continue-reading"></span><h2 id="what-is-mathematics"><a class="zola-anchor" href="#what-is-mathematics" aria-label="Anchor link for: what-is-mathematics">#</a>¿Qué es la matemática?</h2>
+<p>Desde afuera, la matemática parece cálculo: multiplicá estos números, despejá x, calculá una integral. Pero el cálculo es a la matemática lo que tipear es a la programación: una habilidad básica, no la cosa en sí.</p>
+<p>La matemática es el estudio de lo que tiene que ser verdadero dado un conjunto de supuestos iniciales. Elegís tus axiomas, los enunciados que aceptás sin demostración (como “cero es un número natural” o “todo número natural tiene un sucesor”). Después aplicás reglas de inferencia para derivar enunciados nuevos. Si seguís las reglas al pie de la letra, tus conclusiones están garantizadas como verdaderas dentro de ese sistema. No probablemente verdaderas. No verdaderas según un experimento. Lógica y necesariamente verdaderas.</p>
+<p>Una <strong>demostración</strong> es lo que hace que esto funcione. Una demostración es una cadena de pasos, cada uno justificado por una regla, que arranca en los axiomas y termina en lo que querés mostrar. Pensalo como un juego de mesa. No discutís si una jugada de ajedrez es legal. O la pieza puede ir ahí o no puede. Una demostración es un registro completo de jugadas legales desde la posición inicial hasta la afirmación final.</p>
+<p>Esto tiene una consecuencia notable: las demostraciones son mecánicas. No necesitás intuición ni genio para <em>verificar</em> una demostración. Solo tenés que comprobar que cada paso sale de las reglas. Una máquina podría hacerlo. De hecho, eso es exactamente lo que hacen los demostradores de teoremas interactivos (interactive theorem provers). Sistemas como Lean, Coq y Agda te dejan escribir demostraciones matemáticas como código. Si el código compila, la demostración es válida. Si no compila, te equivocaste, y el sistema te dice dónde.</p>
+<p>Estas herramientas no son juguetes. La biblioteca matemática de Lean contiene un cuerpo muy grande de matemática verificada formalmente. Coq se usó para construir CompCert, un compilador de C verificado que se usa en la industria aeroespacial. El microkernel seL4, verificado en Isabelle/HOL, corre en helicópteros militares. HACL*, una biblioteca criptográfica verificada, viene incluida en Firefox y en Linux.</p>
+<ul>
+<li>Las <strong>proposiciones</strong> son enunciados que son verdaderos o falsos: “1 + 1 = 2”, “todo número par mayor que 2 es la suma de dos primos”</li>
+<li>Las <strong>demostraciones</strong> son derivaciones paso a paso de que una proposición es verdadera</li>
+<li>Los <strong>axiomas</strong> son las proposiciones iniciales que aceptás sin demostración</li>
+<li>Las <strong>reglas de inferencia</strong> te dicen cómo derivar verdades nuevas a partir de las que ya tenés (por ejemplo: si sabés A y sabés “A implica B”, podés concluir B)</li>
+<li>Una demostración es válida cuando cada paso sale de las reglas, y verificar eso es mecánico.</li>
+</ul>
+<p>La matemática es un juego de seguir reglas lo bastante preciso como para que una máquina lo verifique.</p>
+<h2 id="what-is-a-type-really"><a class="zola-anchor" href="#what-is-a-type-really" aria-label="Anchor link for: what-is-a-type-really">#</a>¿Qué es un tipo, en serio?</h2>
+<p>La mayoría de los programadores conoce los tipos primero como etiquetas: <code>int</code>, <code>string</code>, <code>bool</code>, <code>List&lt;User&gt;</code>. Eso es útil, pero esconde la parte interesante. Un tipo es una afirmación sobre qué valores están permitidos y qué operaciones tienen sentido sobre ellos.</p>
+<p>Cuando escribís <code>x: int</code>, estás haciendo una afirmación: “x siempre va a ser un entero”. El compilador te hace cumplirla. Un tipo es una <strong>restricción que el compilador verifica antes de que tu código corra.</strong></p>
+<p>Los tipos simples expresan restricciones simples: <code>int</code> significa “esto es un entero”. Los tipos más complejos expresan restricciones más complejas:</p>
+<ul>
+<li><code>List&lt;String&gt;</code> significa “una lista donde cada elemento es un string”</li>
+<li><code>(String) -&gt; Int</code> significa “una función que toma un string y devuelve un entero”</li>
+<li>En Rust, <code>&amp;'a str</code> significa “una referencia a un string que está garantizado que es válida durante el lifetime <code>'a</code>”</li>
+</ul>
+<p>El compilador verifica todo esto <em>antes</em> de que el programa corra. Si las restricciones no se cumplen, el código no compila.</p>
+<p>Cada vez que el compilador acepta tu código, <em>demostró</em> algo. Cuando Rust acepta un programa, demostró que no hay punteros colgantes (dangling pointers), ni data races, ni bugs de use-after-free. Son teoremas reales sobre el comportamiento de tu programa, verificados en tiempo de compilación. El compilador de Rust es un demostrador de teoremas especializado que no se llama a sí mismo así.</p>
+<p>Pero no todo sistema de tipos puede expresar cualquier afirmación. Los tipos de Rust pueden hablar de ownership de memoria y de lifetimes, pero no pueden enunciar “todo número par mayor que 2 es la suma de dos primos”. Los tipos de TypeScript pueden hablar de la forma de los objetos, pero no de la corrección de un ordenamiento. Estos lenguajes exponen <em>fragmentos</em> de una idea más profunda: los tipos son afirmaciones verificadas por una máquina. Los asistentes de demostración (proof assistants) como Lean llevan esa idea hasta el final, así que las afirmaciones pueden hablar de la matemática misma, no solo de strings, listas o lifetimes.</p>
+<p>Detrás de esto hay un modelo formal de cómputo, igual que la lógica está detrás de la demostración matemática. El que más importa acá es el cálculo lambda: variables, funciones y aplicación de funciones. Cuando escribís código común, ya estás trabajando en descendientes de esa tradición. Curry-Howard importa porque conecta ese mundo de programas tipados con el mundo de las demostraciones formales.</p>
+<h2 id="two-formal-worlds"><a class="zola-anchor" href="#two-formal-worlds" aria-label="Anchor link for: two-formal-worlds">#</a>Dos mundos formales</h2>
+<p>Entonces tenemos dos mundos formales:</p>
+<table><thead><tr><th></th><th>Matemática</th><th>Cómputo</th></tr></thead><tbody>
+<tr><td><strong>Objetos</strong></td><td>Proposiciones</td><td>Tipos</td></tr>
+<tr><td><strong>Evidencia</strong></td><td>Demostraciones</td><td>Programas (valores)</td></tr>
+<tr><td><strong>Reglas</strong></td><td>Reglas de inferencia</td><td>Reglas de tipado</td></tr>
+<tr><td><strong>Verificación</strong></td><td>Verificación de demostraciones</td><td>Chequeo de tipos</td></tr>
+<tr><td><strong>Fundamento</strong></td><td>Lógica formal</td><td>Cálculo lambda</td></tr>
+</tbody></table>
+<p>Los dos son juegos de seguir reglas. Los dos tienen fundamentos precisos de la década de 1930. Los dos se pueden verificar mecánicamente.</p>
+<p>Curry-Howard dice que son el mismo juego.</p>
+<h2 id="the-correspondence"><a class="zola-anchor" href="#the-correspondence" aria-label="Anchor link for: the-correspondence">#</a>La correspondencia</h2>
+<p>La tabla de arriba es la vista general. Curry-Howard hace que cada fila sea precisa y mecánica:</p>
+<table><thead><tr><th>Lógica</th><th>Programación</th></tr></thead><tbody>
+<tr><td>Un enunciado que puede ser verdadero o falso</td><td>Un tipo</td></tr>
+<tr><td>Una demostración de que un enunciado es verdadero</td><td>Un valor de ese tipo</td></tr>
+<tr><td>“Si A entonces B”</td><td>Una función del tipo A al tipo B</td></tr>
+<tr><td>“A y B”</td><td>Un par (A, B)</td></tr>
+<tr><td>“A o B”</td><td>Una unión etiquetada / tipo suma</td></tr>
+<tr><td>“Para todo x, P(x) es verdadero”</td><td>Una función genérica que anda para cualquier x</td></tr>
+<tr><td>“Falso” (una contradicción)</td><td>Un tipo sin valores</td></tr>
+</tbody></table>
+<p>Esto va más allá de compartir notación. Las reglas que hacen válidas a las demostraciones y las reglas que hacen que los programas pasen el chequeo de tipos son las mismas reglas, descubiertas de forma independiente en dos campos distintos.</p>
+<h3 id="statements-are-types"><a class="zola-anchor" href="#statements-are-types" aria-label="Anchor link for: statements-are-types">#</a>Los enunciados son tipos</h3>
+<p>El enunciado matemático “1 + 1 = 2” corresponde a un tipo específico. Si podés crear un valor de ese tipo siguiendo las reglas, el enunciado es verdadero. Si ningún valor así puede existir, el enunciado es falso.</p>
+<p>En un asistente de demostración como Lean, escribirías el tipo directamente como <code>1 + 1 = 2</code>. En el demostrador chiquito que vamos a construir en el <a href="https://federicocarrone.com/es/series/theorem-proving/building-a-tiny-theorem-prover-in-python/">próximo artículo</a>, se va a ver más explícito y más mecánico. La notación cambia. La idea es la misma: la proposición <em>es</em> el tipo.</p>
+<h3 id="proofs-are-values"><a class="zola-anchor" href="#proofs-are-values" aria-label="Anchor link for: proofs-are-values">#</a>Las demostraciones son valores</h3>
+<p>En programación, demostrás que un tipo “existe” construyendo un valor de ese tipo. <code>42</code> demuestra que el tipo <code>Int</code> está habitado. <code>[1, 2, 3]</code> demuestra que <code>List&lt;Int&gt;</code> está habitado. Del mismo modo, si podés construir un valor de un tipo-proposición usando solo reglas legítimas, demostraste la proposición.</p>
+<p>Por eso la correspondencia es exacta y no aproximada. Una demostración no es un relato sobre por qué algo es verdadero. Es un objeto concreto, un término que el type checker puede inspeccionar, descomponer y verificar mecánicamente.</p>
+<h3 id="functions-are-implications"><a class="zola-anchor" href="#functions-are-implications" aria-label="Anchor link for: functions-are-implications">#</a>Las funciones son implicaciones</h3>
+<p>Una función del tipo A al tipo B dice: “dame evidencia de A y te produzco evidencia de B”. Eso es exactamente lo que significa “si A entonces B” en lógica. El cuerpo de la función es la derivación.</p>
+<p>Si tenés una función <code>f: A -&gt; B</code> y tenés un valor <code>a: A</code>, entonces <code>f(a)</code> te da un valor de tipo <code>B</code>. En lógica: si sabés “A implica B” y sabés “A”, entonces sabés “B”. Eso es <em>modus ponens</em>, una de las reglas de inferencia más viejas, y es literalmente aplicación de funciones.</p>
+<h3 id="pairs-are-conjunctions"><a class="zola-anchor" href="#pairs-are-conjunctions" aria-label="Anchor link for: pairs-are-conjunctions">#</a>Los pares son conjunciones</h3>
+<p>Un par <code>(a, b)</code> donde <code>a: A</code> y <code>b: B</code> es evidencia de que valen tanto A como B. Para construirlo, necesitás evidencia de cada uno. Para usarlo, podés proyectar cualquiera de los dos componentes. Esto coincide exactamente con cómo funciona la conjunción (el “y” lógico): para demostrar “A y B”, demostrá los dos; dado “A y B”, podés concluir cualquiera de los dos.</p>
+<h3 id="sum-types-are-disjunctions"><a class="zola-anchor" href="#sum-types-are-disjunctions" aria-label="Anchor link for: sum-types-are-disjunctions">#</a>Los tipos suma son disyunciones</h3>
+<p>Una unión etiquetada (como el <code>enum</code> de Rust o el <code>Either</code> de Haskell) que contiene o un valor de tipo A o un valor de tipo B es evidencia de que vale al menos uno de A o B. Para construirla, necesitás evidencia de uno. Para usarla, tenés que manejar los dos casos. Esto es el “o” lógico: para demostrar “A o B”, demostrá uno de los dos; dado “A o B”, razoná por casos.</p>
+<h3 id="generic-functions-are-universal-statements"><a class="zola-anchor" href="#generic-functions-are-universal-statements" aria-label="Anchor link for: generic-functions-are-universal-statements">#</a>Las funciones genéricas son enunciados universales</h3>
+<p>“Para todo n, P(n) es verdadero” simplemente significa: escribí una función que tome <em>cualquier</em> <code>n</code> y devuelva un valor de tipo <code>P(n)</code>. Si la función compila para todas las entradas, demostraste el enunciado universal. No hace falta ninguna maquinaria especial para cuantificadores. Es simplemente programación genérica, lo mismo que hacés cuando escribís una función que anda sobre cualquier lista sin importar el tipo de sus elementos.</p>
+<h3 id="false-is-an-empty-type"><a class="zola-anchor" href="#false-is-an-empty-type" aria-label="Anchor link for: false-is-an-empty-type">#</a>Falso es un tipo vacío</h3>
+<p>Una proposición que nunca se puede demostrar corresponde a un tipo sin valores. Podés escribir el tipo (podés <em>enunciar</em> la proposición), pero nunca podés construir un valor de ese tipo (nunca podés <em>demostrarla</em>). “No P” entonces significa “una función de P al tipo vacío”: si suponer P te deja producir un valor de un tipo deshabitado, algo salió mal, y P tiene que ser falsa. Esto es demostración por contradicción codificada como una función.</p>
+<h2 id="why-this-matters"><a class="zola-anchor" href="#why-this-matters" aria-label="Anchor link for: why-this-matters">#</a>Por qué importa</h2>
+<h3 id="compilers-are-already-proving-theorems"><a class="zola-anchor" href="#compilers-are-already-proving-theorems" aria-label="Anchor link for: compilers-are-already-proving-theorems">#</a>Los compiladores ya están demostrando teoremas</h3>
+<p>Esto significa que el chequeo de tipos, lo que los compiladores ya hacen cuando rechazan <code>"hello" + 3</code>, es una forma de verificación de demostraciones. Cuando Rust acepta tu código, demostró seguridad de memoria. Cuando Haskell chequea los tipos de código con GADTs, demostró que tus invariantes se cumplen. Cuando un smart contract verificado pasa su type checker, propiedades como “esta función nunca transfiere más tokens que el saldo” quedan establecidas en tiempo de compilación.</p>
+<p>El mecanismo es el mismo en todos estos sistemas. La diferencia es el alcance. Rust demuestra un conjunto fijo de propiedades de memoria. Lean demuestra lo que le pidas.</p>
+<h3 id="proof-assistants-are-programming-languages"><a class="zola-anchor" href="#proof-assistants-are-programming-languages" aria-label="Anchor link for: proof-assistants-are-programming-languages">#</a>Los asistentes de demostración son lenguajes de programación</h3>
+<p>Lean, Coq y Agda no están separados del mundo de la programación. Son lenguajes de programación donde el sistema de tipos es lo bastante expresivo como para enunciar proposiciones matemáticas arbitrarias. “Demostrá este teorema” significa “construí un valor de este tipo”. Las herramientas, las tácticas (tactics) y la automatización apuntan a hacer más fácil esa construcción, pero en el fondo es la misma actividad que escribir un programa que pasa el chequeo de tipos.</p>
+<h3 id="the-boundary-between-programming-and-mathematics-is-artificial"><a class="zola-anchor" href="#the-boundary-between-programming-and-mathematics-is-artificial" aria-label="Anchor link for: the-boundary-between-programming-and-mathematics-is-artificial">#</a>La frontera entre programación y matemática es artificial</h3>
+<p>La distinción entre programar y demostrar es artificial. Una función de ordenamiento que devuelve un valor de tipo “una lista ordenada más una demostración de que es una permutación de la entrada” está haciendo las dos cosas a la vez: calcular y demostrar. Los lenguajes con tipos dependientes como Lean, Agda e Idris te dejan escribir programas que llevan consigo sus demostraciones de corrección.</p>
+<h2 id="scope-and-limits"><a class="zola-anchor" href="#scope-and-limits" aria-label="Anchor link for: scope-and-limits">#</a>Alcance y límites</h2>
+<p>La correspondencia es exacta en los sistemas formales adecuados (el cálculo lambda simplemente tipado corresponde a la lógica proposicional intuicionista, System F corresponde a la lógica de segundo orden, y así). Pero los lenguajes de programación reales son desprolijos. La mayoría tiene características que rompen la correspondencia:</p>
+<ul>
+<li><strong>Recursión general.</strong> Si un lenguaje te deja escribir loops infinitos, podés “demostrar” cualquier cosa: una función que no termina de tipo <code>A -&gt; B</code> técnicamente tiene el tipo correcto pero no produce ninguna evidencia. Los asistentes de demostración exigen terminación para que la lógica siga siendo consistente (sound).</li>
+<li><strong>Excepciones y efectos.</strong> Tirar una excepción desde adentro de una función de tipo <code>A -&gt; B</code> significa que nunca llegás a producir un <code>B</code>. Los efectos secundarios debilitan de manera parecida la interpretación lógica.</li>
+<li><strong>Vías de escape inseguras.</strong> El <code>unsafe</code> de Rust, el <code>unsafePerformIO</code> de Haskell y el <code>any</code> de TypeScript rompen la correspondencia porque te dejan saltear el type checker.</li>
+</ul>
+<p>Por eso los asistentes de demostración son estrictos: nada de recursión general sin demostraciones de terminación, nada de efectos sin control, nada de vías de escape. Las restricciones que hacen que sea más difícil programar en ellos son exactamente las restricciones que mantienen consistente la lógica.</p>
+<p>Los lenguajes de programación de todos los días exponen fragmentos de Curry-Howard. Los asistentes de demostración son lo que obtenés cuando la llevás hasta el final.</p>
+<h2 id="where-to-go-from-here"><a class="zola-anchor" href="#where-to-go-from-here" aria-label="Anchor link for: where-to-go-from-here">#</a>Cómo seguir</h2>
+<p>El <a href="https://federicocarrone.com/es/series/theorem-proving/building-a-tiny-theorem-prover-in-python/">próximo artículo</a> construye desde cero un demostrador de teoremas chiquito en Python. Vas a ver la arquitectura exacta: términos, tipos, un verificador y una frontera de confianza que podés señalar con un dedo. Después, el <a href="https://federicocarrone.com/es/series/theorem-proving/programming-a-mini-lean-in-julias-type-system/">artículo de Julia</a> muestra las mismas ideas metidas dentro del sistema de tipos de un lenguaje anfitrión, donde el propio compilador se vuelve el verificador de demostraciones.</p>
+<h2 id="further-reading"><a class="zola-anchor" href="#further-reading" aria-label="Anchor link for: further-reading">#</a>Lecturas recomendadas</h2>
+<ul>
+<li><a href="https://federicocarrone.com/es/articles/type-systems/">La guía de Fede sobre sistemas de tipos</a>. Si querés más contexto sobre cómo funcionan en la práctica los sistemas de tipos, de los generics a los tipos dependientes, antes de meterte con las demostraciones.</li>
+<li>“Propositions as Types”, de Philip Wadler. El mejor panorama de la correspondencia, su historia y por qué sigue apareciendo. Disponible gratis en internet, y también como <a rel="noopener external" target="_blank" href="https://www.youtube.com/watch?v=IOiZatlZtGU">charla de conferencia</a> (Strange Loop).</li>
+<li>“Types and Programming Languages”, de Benjamin Pierce. El libro de texto estándar. Los capítulos 9 a 11 cubren el cálculo lambda simplemente tipado; el capítulo 30 cubre la correspondencia.</li>
+<li>“The Little Typer”, de Friedman y Christiansen. Una introducción amable y socrática a los tipos dependientes, donde Curry-Howard se vuelve el principio central de diseño.</li>
+<li>“Software Foundations” (gratis en internet). Una introducción interactiva, basada en demostraciones, usando Coq.</li>
+</ul>
+]]></content:encoded>
+      </item>
+    </channel>
+</rss>

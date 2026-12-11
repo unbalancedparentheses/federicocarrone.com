@@ -1,0 +1,411 @@
+<!doctype html>
+<html lang="en">
+<head><meta http-equiv="content-type" content="text/html; charset=utf-8" />
+
+  <meta
+  http-equiv="content-security-policy"
+  content="default-src 'self'; img-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self' https://cloud.umami.is; child-src 'self' https://www.youtube-nocookie.com; connect-src 'self' https://api-gateway.umami.dev; form-action 'self' https://buttondown.com"
+  >
+
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="color-scheme" content="dark light" />
+  <meta name="theme-color" content="#0a0a0b" />
+
+  <title>Argentina&#x27;s Economic Groundhog Day and the Lorenz Attractor</title>
+
+  <link rel="preload" href="/fonts/gloock-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/fonts/pagella-regular-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="https://federicocarrone.com/style/min/main.css?h=001c20b5937f25491547" />
+  
+  <link rel="stylesheet" href="https://federicocarrone.com/giallo.css" />
+
+  <link rel="icon" type="image/svg+xml" href="https://federicocarrone.com/favicon.svg" />
+  <link rel="icon" type="image/png" sizes="48x48" href="https://federicocarrone.com/favicon-48.png" />
+  <link rel="icon" type="image/x-icon" href="https://federicocarrone.com/favicon.ico" />
+  <link rel="apple-touch-icon" sizes="180x180" href="https://federicocarrone.com/apple-touch-icon.png" />
+  <link rel="alternate" type="application/rss+xml" title="RSS Feed" href="https://federicocarrone.com/rss.xml" />
+  <link rel="alternate" type="application/atom+xml" title="Atom Feed" href="https://federicocarrone.com/atom.xml" />
+  <link rel="alternate" type="text/plain" title="LLM Context" href="https://federicocarrone.com/llms.txt" />
+  <link rel="alternate" type="text/plain" title="LLM Full Context" href="https://federicocarrone.com/llms-full.txt" />
+  <link rel="alternate" type="text/markdown" title="Markdown" href="https://federicocarrone.com/articles/groundhog-day-of-the-argentine-economy/index.md" />
+
+  <link rel="preconnect" href="https://cloud.umami.is" crossorigin />
+  <link rel="dns-prefetch" href="https://cloud.umami.is" />
+  <link rel="preconnect" href="https://api-gateway.umami.dev" crossorigin />
+  <link rel="dns-prefetch" href="https://api-gateway.umami.dev" />
+
+  <meta name="author" content="Federico Carrone" />
+  <meta name="robots" content="index, follow" />
+  <meta name="description" content="Argentina swings between austerity and consumption-led booms like a Lorenz attractor. What breaking the cycle takes: taxes, imports, permits, stability." />
+  <meta property="og:title" content="Argentina&#x27;s Economic Groundhog Day and the Lorenz Attractor" />
+  <meta property="og:description" content="Argentina swings between austerity and consumption-led booms like a Lorenz attractor. What breaking the cycle takes: taxes, imports, permits, stability." />
+  <meta property="og:site_name" content="Federico Carrone" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="article:published_time" content="2026-12-04T00:00:00Z" />
+  <meta property="article:author" content="https://federicocarrone.com/about/" />
+  <meta property="article:tag" content="argentina" />
+  <meta property="article:tag" content="economy" />
+  <meta property="article:tag" content="institutions" />
+  <meta property="article:tag" content="attractors" />
+  <meta property="article:tag" content="chaos" /><meta property="og:type" content="article" />
+  <meta property="og:url" content="https://www.421.news/en/the-day-of-the-groundhog-of-the-argentine-economy-and-the-attractor-of-lorenz/" />
+  <meta property="og:image" content="https://federicocarrone.com/processed_images/groundhog-day-still.65ab93756e349e12.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Bill Murray behind the wheel of a truck, looking tired, with a groundhog held up in front of him against the windshield" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Argentina&#x27;s Economic Groundhog Day and the Lorenz Attractor" />
+  <meta name="twitter:description" content="Argentina swings between austerity and consumption-led booms like a Lorenz attractor. What breaking the cycle takes: taxes, imports, permits, stability." />
+  <meta name="twitter:image" content="https://federicocarrone.com/processed_images/groundhog-day-still.65ab93756e349e12.jpg" />
+  <meta name="twitter:site" content="@federicocarrone" />
+  <meta name="twitter:creator" content="@federicocarrone" />
+  <link rel="canonical" href="https://www.421.news/en/the-day-of-the-groundhog-of-the-argentine-economy-and-the-attractor-of-lorenz/" />
+
+  <script defer src="https://cloud.umami.is/script.js" data-website-id="062ee306-b2e8-479b-80fd-1afeefa0bb29"></script>
+  <script defer src="https://federicocarrone.com/js/code-copy.js?h=92f422011ed543a4a331"></script>
+  <script defer src="https://federicocarrone.com/js/reading-progress.js?h=8ec4e2a70c0de7366ab0"></script>
+  <script defer src="https://federicocarrone.com/js/ui.js?h=b32485c832f619c91c18"></script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "@id": "https://federicocarrone.com/#website",
+    "url": "https://federicocarrone.com/",
+    "name": "Federico Carrone",
+    "alternateName": "federicocarrone.com",
+    "publisher": {
+      "@type": "Person",
+      "@id": "https://federicocarrone.com/about/#person",
+      "name": "Federico Carrone",
+      "url": "https://federicocarrone.com/about/"
+    },
+    "inLanguage": "en",
+    "potentialAction": {
+      "@type": "SearchAction",
+      "target": {
+        "@type": "EntryPoint",
+        "urlTemplate": "https://federicocarrone.com/search/?q={search_term_string}"
+      },
+      "query-input": "required name=search_term_string"
+    }
+  }
+  </script>
+
+  
+  
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": "The Groundhog Day of the Argentine Economy and the Lorenz Attractor",
+    "author": [{
+      "@type": "Person",
+      "@id": "https://federicocarrone.com/about/#person",
+      "name": "Federico Carrone",
+      "url": "https://federicocarrone.com/about/",
+      "sameAs": [
+        "https://x.com/federicocarrone",
+        "https://github.com/unbalancedparentheses",
+        "https://www.linkedin.com/in/federicocarrone/",
+        "https://ergodicgroup.com/team/"
+      ]
+    }],
+    "publisher": {
+      "@type": "Person",
+      "@id": "https://federicocarrone.com/about/#person",
+      "name": "Federico Carrone",
+      "url": "https://federicocarrone.com"
+    },
+    "url": "https://federicocarrone.com/articles/groundhog-day-of-the-argentine-economy/",
+    "isPartOf": {
+      "@id": "https://federicocarrone.com/#website"
+    },
+    "inLanguage": "en",
+    "datePublished": "2026-12-04",
+    "image": "https://federicocarrone.com/processed_images/groundhog-day-still.65ab93756e349e12.jpg",
+    "description": "Peronism shuts down imports and pumps up consumption until inflation eats the raises. The liberal right tightens the belt during a recession and borrows in dollars. When the credit dries up, we start all over again.",
+    "keywords": "argentina, economy, institutions, attractors, chaos",
+    "wordCount": 2923,
+    "timeRequired": "PT15M",
+    "isBasedOn": "https://www.421.news/en/the-day-of-the-groundhog-of-the-argentine-economy-and-the-attractor-of-lorenz/",
+    "mainEntityOfPage": {
+      "@type": "WebPage",
+      "@id": "https://www.421.news/en/the-day-of-the-groundhog-of-the-argentine-economy-and-the-attractor-of-lorenz/"
+    }
+  }
+  </script>
+  
+</head>
+<body class="content-grid has-hero">
+
+<a class="skip-link" href="#main">Skip to content</a>
+<div id="reading-progress" class="full-width" aria-hidden="true"></div><header class="site-header full-width">
+  <a class="site-brand" href="/">Federico Carrone</a>
+  <nav id="menu" aria-label="Main navigation">
+    <button id="menu-toggle" class="menu-toggle" aria-label="Toggle menu" aria-expanded="false">&#9776;</button>
+    <ul>
+      <li><a href="/about/">About</a></li>
+      <li><a href="/work/">Work</a></li>
+      <li><a href="/articles/" aria-current="page">Articles</a></li>
+      <li><a href="/series/">Series</a></li>
+      <li><a href="/talks/">Talks</a></li>
+      <li><a href="/press/">Press</a></li>
+      <li><a href="/library/">Library</a></li>
+      <li><a href="/explore/">Explore</a></li>
+      <li><a href="/licenciatura-sistemas-complejos/">Complex Systems</a></li>
+      <li><a href="/search/">Search</a></li>
+      <li class="lang-switch" aria-label="Language">
+        <span class="lang-current" aria-current="true" title="English">EN</span><a href="https://www.421.news/es/el-dia-de-la-marmota-de-la-economia-argentina-y-el-atractor-de-lorenz/" hreflang="es" lang="es" title="Leer en español">ES</a>
+      </li>
+    </ul>
+  </nav>
+</header>
+
+<main id="main" class="full-width content-grid" vocab="https://schema.org">
+<script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Home",
+        "item": "https://federicocarrone.com/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Articles",
+        "item": "https://federicocarrone.com/articles/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "The Groundhog Day of the Argentine Economy and the Lorenz Attractor"
+      }
+    ]
+  }
+  </script>
+
+  <article class="article" typeof="Article">
+    <header class="page-hero full-width">
+    <img src="&#x2F;images&#x2F;photos&#x2F;groundhog-day-still.webp"
+  srcset="https://federicocarrone.com/processed_images/groundhog-day-still.833d2c14cc8e01f2.webp 640w, https://federicocarrone.com/processed_images/groundhog-day-still.6880dedd18333ce0.webp 1024w"
+  sizes="100vw"
+  width="1256" height="620"
+  alt="Bill Murray behind the wheel of a truck, looking tired, with a groundhog held up in front of him against the windshield" fetchpriority="high" />
+    <div class="page-hero-body">
+      <a class="eyebrow" href="/articles/">Essay</a>
+      <h1 property="name">The Groundhog Day of the Argentine Economy and the Lorenz Attractor</h1>
+      <p class="page-hero-dek">Peronism shuts down imports and pumps up consumption until inflation eats the raises. The liberal right tightens the belt during a recession and borrows in dollars. When the credit dries up, we start all over again.</p>
+      <div class="page-hero-meta">
+        <time datetime="2026-12-04" property="datePublished">December 4, 2026</time>
+        <span property="timeRequired" content="PT15M">15 min read</span>
+        <span property="keywords" content="argentina, economy, institutions, attractors, chaos"><a href="/keywords/argentina/">Argentina</a> · <a href="/keywords/economy/">economy</a> · <a href="/keywords/institutions/">institutions</a> · <a href="/keywords/attractors/">attractors</a> · <a href="/keywords/chaos/">chaos</a></span>
+      </div>
+    </div>
+    <nav class="hero-sources" aria-label="Published in">
+      <span class="eyebrow">Published in</span>
+      <ul>
+        <li><a href="https://www.421.news/en/the-day-of-the-groundhog-of-the-argentine-economy-and-the-attractor-of-lorenz/" hreflang="en">421</a></li>
+        <li><a href="https://www.421.news/es/el-dia-de-la-marmota-de-la-economia-argentina-y-el-atractor-de-lorenz/" hreflang="es">421 en español</a></li>
+      </ul>
+    </nav>
+  </header>
+  <p class="hero-caption full-width">
+    <span class="eyebrow">On the image</span>
+    <span class="hero-caption-note">A man wakes up every morning to the same day. Argentina keeps waking up to the same economic debate.</span>
+    <span>Bill Murray and the groundhog in Groundhog Day, directed by Harold Ramis, 1993. Film still, image as published in 421.</span>
+  </p>
+
+
+    <div class="reading paper">
+      
+
+      <div class="prose">
+        
+
+        <p>In <em>Groundhog Day</em>, Bill Murray plays a weatherman who travels to a small town to cover a ceremony in which a groundhog supposedly predicts how much winter is left. The next morning he wakes up to the same song on the radio and discovers it’s still the same day. What a drag.</p>
+<p>That’s what drags me about the Argentine economic debate. When the liberal right is in power, Peronism proposes protecting jobs and reviving domestic consumption. After a stretch of high inflation, getting the books in order usually has public support. That support can last a couple of years, but it weakens if the austerity drags on in the middle of a recession and more and more people lose their jobs or run out of orders. If, on top of that, the credit that lets the government roll over its dollar debt gets cut off, the pitch to revive the domestic market gains ground again.</p>
+<span id="continue-reading"></span>
+<p>When Peronism is in power, the liberals rightly criticize the import restrictions, the shortage of inputs, the inflation and the meager creation of private-sector jobs. A consumption rebound can boost production as long as factories have idle capacity. But when they need machines and inputs they can’t get in order to fill more orders, they struggle to expand production and hire more people. If spending keeps growing, an ever larger share of that increase turns into higher prices. When wages start losing purchasing power again, getting the books in order regains its appeal.</p>
+<p>One of my tattoos is the <a href="https://federicocarrone.com/series/fixed-point-ladder/chaos-fractals-and-renormalization/#chaos-leaves-fractals-behind">Lorenz attractor</a>. It comes from a simplified model of convection. A layer of air is heated from below and cooled from above. If the temperature difference is large enough, the warm, less dense air rises. The cold air sinks, takes its place and heats up. That’s how air currents form.</p>
+<p>Lorenz described that circulation with three variables. One represents the movement of the air and the other two describe how the temperature is distributed. If you take those three values as coordinates and connect the points as they change, for certain parameters a two-winged figure appears, something like a butterfly. The trajectory can loop around one wing several times before switching to the other.</p>
+<p>I thought about this while listening to Carlos Bianco, Buenos Aires Province’s Minister of Government, on <a rel="noopener external" target="_blank" href="https://x.com/somosgelatina/status/2128247236735967467">Demasiada Presión</a>, Gelatina’s show. His critique of liberalism is that it tries to balance the books by cutting spending in an economy that’s already in recession. If the cuts shrink economic activity, companies sell less and the state collects less. If revenue falls more than what was saved, the deficit grows. Bianco proposes flipping that sequence. First he wants to revive the domestic market so companies start selling again and the state collects more. Among the measures to drive that recovery, he proposes raising wages by decree from day one.</p>
+<p>Bianco is right to point out the risk of austerity during a recession. If the drop in activity eats up part of the fiscal savings and the response is to cut again, the recession can deepen. I’d add the dollar problem to that. Macri used foreign debt to finance a gradual reduction of the deficit. When private credit dried up in 2018, he turned to the IMF and sped up the austerity in the middle of a recession.</p>
+<p>With Milei, the sequence was different. The national government reached a surplus in 2024 and agreed to a new program with the IMF in April 2025. When pressure on the peso intensified in October, the government also sought backing from the US Treasury. Scott Bessent agreed to a swap line of up to 20 billion dollars with the Central Bank. In November 2026, Caputo said the government had asked China to use a tranche of the existing swap to shore up financing for the 2027 maturities. For the January payment, of about 4.4 billion dollars, the minister said he already had the funds. The surplus reduced the need to finance public spending. Getting the dollars to service the debt was still a problem.</p>
+<p>My fundamental disagreement with Bianco comes down to two points. The first is that restricting imports to protect local industry can end up hurting it when the measure makes the machines and inputs that Argentine factories themselves need more expensive. The second is believing you can improve real wages in the long run with the stroke of a pen. A decree can raise the number on the paycheck on day one. How much that salary can buy a year later depends on what happens with prices and production.</p>
+<p>The proposal to revive consumption makes sense as long as there’s idle capacity. If workers regain purchasing power, stores sell more and place more orders with factories. A small business that was running a single shift can add a second one and hire people. Up to that point, the increase in consumption can translate into more production and more jobs.</p>
+<p>Let’s say that small business does well and, a few months later, both shifts are full. An order comes in that justifies buying a machine to automate part of the work it still does by hand. The company finds a Chinese machine it can afford. If it’s barred from importing it to protect the local manufacturer, it has to redo the math with the price of the equipment available here. If the new order is enough to pay for the Chinese machine but not the local one, the business may end up turning it down. In that case, the local manufacturer doesn’t sell a machine either, and the jobs the expansion would have created are left out of the equation.</p>
+<p>Even if the business buys the local equipment, you have to look at what happens on the other side of the deal. The sale may sustain jobs at the factory that makes the machine. For the company buying it, the markup means less money to expand the plant or finance the next order. If lots of companies put off investments because of that cost, the debate about Argentine jobs also has to include the jobs those companies would have created. And all of this assumes there’s a local alternative at all.</p>
+<p>That’s where my two disagreements with Bianco meet. To sustain better wages, that small business needs to produce more per hour of work and sell what it produces. Making the machine more expensive makes both harder. If lots of companies hit that ceiling and spending keeps growing, an ever larger share of the increase turns into higher prices. If, on top of that, the state uses money printing to sustain a permanent increase in wage spending that revenue can’t cover, that pressure can persist. Prices absorb part of the raise, the government decrees another one to make up for what was lost, and prints money again to pay for it.</p>
+<p>Money is a protocol for keeping track of who owes what to whom. When people stop saving in pesos and stop signing long-term contracts in that currency, a big part of that protocol stops working.</p>
+<p>After several years of inflation eroding wages, a government that promises to stabilize prices and balance the books wins an election. The new government lifts the restrictions on importing machinery, but it also cuts spending. If the austerity deepens the drop in consumption, the small business’s customers sell less and place fewer orders. When it can finally import the machine, it no longer has the volume of work that justified buying it. Plus, it’s still waiting to get its tax credits refunded. The machine is available. The business decides to wait.</p>
+<p>Argentina needs a fiscal surplus to reduce its dependence on credit, and it needs to generate dollars to pay its foreign debt. How it gets to those results matters. If the trade balance improves because a recession pushes companies like that small business to cancel their purchases, I have a hard time seeing what there is to celebrate. If an export plant imports a machine to expand production, that purchase worsens that month’s balance. What the machine makes it possible to produce and export over the next ten years counts too.</p>
+<p>Not long ago I listened again to a clip of Juan Ruocco, founder of 421. Juan was mocking the idea that all Peronism had to do was wait for Milei to fail. The question was what it would do with the economy if it got back into power. A recession may give Peronism another electoral shot. It’ll still have to explain how it plans to restore wages and what it’ll do so companies can produce more. Repeating the same mistakes would be criminal, but nothing suggests any of the major parties has learned a thing. Damn Lorenzian Groundhog Day.</p>
+<p>When inflation outpaces your paycheck, stability becomes urgent. When a recession puts your job at risk, the urgent thing is getting the economy moving again. People aren’t stupid. They suffer the consequences at both ends and shift priorities depending on the problem in front of them. They vote for whoever they think can fix the biggest problem in sight. We can have good reasons to cross from one wing to the other and still spend years circling the same butterfly.</p>
+<p>The day a small business can accept an order for delivery a year out, we’ll have a sign that we’re breaking out of that dynamic. It has to be able to calculate how much production will cost, know whether it’ll be able to import the machine and have the money to pay for it. It has to be able to make that decision without waiting to see who wins the next election.</p>
+<p>The first thing to fix is taxes. Something a lot of people don’t know is that in Argentina a company can pay taxes on its sales even if it’s losing money. If it sells a hundred and production costs it ninety-eight, the tax on its activity should be calculated on the two it earned. For that, there has to be an agreement with the provinces on how to gradually replace taxes on gross revenue. And if withholdings and advance collections exceed what the business owes, it should be able to get that balance back in time. That money could be exactly what it’s missing to finance the next order.</p>
+<p>You’re probably wondering: why the hell should I care about this if I’m not a business owner? Say a machine shop sells a part to a washing machine factory. The shop pays a tax on what it bills for the part and, if it can, builds it into the price. When the factory sells the washing machine, it pays that same kind of tax on the total price, which already includes what it paid for the part. That’s how the cost piles up with every sale. If the shop and the factory can pass it on in the price, part of the bill lands on you when you buy the washing machine.</p>
+<p>If the factory can’t raise the price because you’d stop buying, producing more might stop being worth it. So it puts off ordering parts or hiring someone for the production line. The cost can reach you through what you pay as a customer or through the opportunities you have as a worker.</p>
+<p>The big company has another option. It can make the part itself and skip the sales tax the shop would have paid. So buying from the neighborhood shop can end up costing it more, even if the shop does better work. We’re giving the big company a reason to do everything in-house and making it harder for the specialized shop to land customers. If you care about having more small businesses that can specialize, grow and hire people on the books, you have to care about what gets taxed.</p>
+<p>One of the several ways I measure a state’s ineptitude is by counting how many different levies it needs to collect revenue. IARAF counted 150 in Argentina in 2026, including national, provincial and municipal taxes, fees and contributions. Each levy can have its own tax base, its own deadlines and its own paperwork. I find it hard to understand how Peronism, which claims to defend jobs and small businesses, gives so little weight to the cost of complying with all this. It hits small business owners harder than big ones.</p>
+<p>We also need to make it easier to import machinery, spare parts and inputs, and eliminate the permits that only serve to shield those already in the business from competition. Starting a company in Argentina is a nightmare. A big company can pay several law and accounting firms. Someone opening their first small business has to cover that cost before making a single sale. Once the company is up and running, it’s often the owner who stops serving customers to deal with paperwork.</p>
+<p>On the other hand, before digitizing paperwork, we need to get rid of the paperwork we don’t need. I don’t understand how, in 2026, there isn’t a single app where you can start a company, invoice, keep the books and hire people on the books. We’re inept by choice. We use Netflix and Gmail, but we accept not having modern apps that let us deal with the government efficiently. In that app, taxes would be calculated automatically, and the owner could see how the math was done without having to talk to an endless parade of law firms and accountants. I think the accountants and lawyers themselves would be happier if they could focus on their clients’ other problems in a growing economy. A pointless procedure you can do from your phone is still a pointless procedure. Those who aren’t anarcho-capitalists and believe the State has a role in society should be the first to demand that it be efficient. Right now, they aren’t.</p>
+<p>It took me five years to get a permit. Five years. During that whole time, I couldn’t even get the agency that was supposed to decide on it to answer me. Safety inspections make sense. The bare minimum is for the agency to say what documents it needs and by when it’s going to make a decision. If a small business has to expand its plant to take on an order, the date it can promise its future customers depends on that deadline.</p>
+<p>All of this requires stability. We have to sustain the surplus, build up reserves, make exporting easier and explain, before the elections, how the dollar-denominated debt payments are going to be met. If the austerity leaves people out of work, the aid has to be built into the budget. Whoever invests their savings also needs to know how much it’s going to cost to operate, under what conditions they’ll be able to get their capital back and whether they’ll be able to access their profits. If every change of government forces them to redo that math, it’s reasonable for them to wait or invest in another country, even if they love Argentina.</p>
+<p>If more companies can invest and take on new orders, they’re also going to have to compete to hire and keep workers. That’s where there’s room for wages to improve steadily. Think of someone who’s poorly paid and wants to change jobs. If there are three companies in their city looking for people, they can compare offers and negotiate with their employer. If there are none, they have to make do with what they’re paid. That person also cares whether the small business can buy the machine and take the order, because that’s where the job that gives them another option might come from.</p>
+<p>It also benefits whoever wants to open their first business and doesn’t have the cash to pay lawyers and accountants before selling a single thing. And it benefits the buyer, because every permit we use to shield a private company from competition takes an option away from the customer. If we want more jobs on the books, better wages and more people able to open their own business, these measures are part of how you get there. Doing business above board has to be the easiest way to grow in Argentina.</p>
+<p>Argentina is a machine for turning everything into ideology. Administering 150 taxes has a cost. Financing spending by printing money when inflation hits 300% has consequences. So does taking on dollar debt that can only be paid if someone agrees to refinance it. We can argue about how to solve those problems and who absorbs the cost. And let’s have a serious debate about how income is distributed, what we want to produce and what we spend the State’s revenue on. What I struggle to understand is why we keep arguing over whether inflation, debt and bureaucracy are a problem depending on who’s in power.</p>
+<p>In Magic there’s a card called Recurring Nightmare. You sacrifice a creature to bring another one back from the graveyard, and the nightmare returns to your hand. We’ve been playing the same cards for decades. We have to get out of Punxsutawney.</p>
+<p><em>Originally published in <a rel="noopener external" target="_blank" href="https://www.421.news/en/the-day-of-the-groundhog-of-the-argentine-economy-and-the-attractor-of-lorenz/">421</a>. Leer en español: <a rel="noopener external" target="_blank" href="https://www.421.news/es/el-dia-de-la-marmota-de-la-economia-argentina-y-el-atractor-de-lorenz/">421</a>.</em></p>
+
+
+        <div class="end-matter">
+          <section class="cite" aria-label="How to cite">
+    <p class="cite-label eyebrow">Cite this</p><p class="cite-plain">Carrone, Federico. “The Groundhog Day of the Argentine Economy and the Lorenz Attractor.” federicocarrone.com (December 2026). https:&#x2F;&#x2F;federicocarrone.com&#x2F;articles&#x2F;groundhog-day-of-the-argentine-economy.</p>
+<pre class="cite-bibtex"><code>@misc{carrone2026groundhogday,
+  title        = {The Groundhog Day of the Argentine Economy and the Lorenz Attractor},
+  author       = {Carrone, Federico},
+  howpublished = {federicocarrone.com},
+  year         = {2026},
+  month        = dec,
+  url          = {https:&#x2F;&#x2F;federicocarrone.com&#x2F;articles&#x2F;groundhog-day-of-the-argentine-economy}
+}</code></pre>
+  </section>
+
+
+          
+<p class="ai-colophon">Written with an LLM in the loop, like everything here. The ideas and the mistakes are mine. <a href="/about/#how-i-write">More on how I write</a>.</p>
+
+
+          
+          <ul class="tag-list" aria-label="Keywords">
+            <li><a href="/keywords/argentina/">Argentina</a></li>
+            <li><a href="/keywords/economy/">economy</a></li>
+            <li><a href="/keywords/institutions/">institutions</a></li>
+            <li><a href="/keywords/attractors/">attractors</a></li>
+            <li><a href="/keywords/chaos/">chaos</a></li>
+          </ul>
+          
+
+          
+  <nav class="ideas-in" aria-label="Ideas in this piece">
+    <span class="ideas-in-label">Ideas in this piece</span>
+    <a class="ideas-in-chip ideas-in-chip--markets" href="/explore/#idea=companies">Building companies</a>
+    <a class="ideas-in-chip ideas-in-chip--markets" href="/explore/#idea=money">Money</a>
+    <a class="ideas-in-chip ideas-in-chip--systems" href="/explore/#idea=fixed-points">Fixed points</a>
+  </nav>
+
+
+
+          
+          
+          <nav class="share-bar" aria-label="Share this article">
+            <span class="share-label">Share</span>
+            <a href="https://x.com/intent/tweet?url=https%3A%2F%2Ffedericocarrone%2Ecom%2Farticles%2Fgroundhog%2Dday%2Dof%2Dthe%2Dargentine%2Deconomy%2F&text=The%20Groundhog%20Day%20of%20the%20Argentine%20Economy%20and%20the%20Lorenz%20Attractor" target="_blank" rel="noopener noreferrer" title="Share on X">X</a>
+            <a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Ffedericocarrone%2Ecom%2Farticles%2Fgroundhog%2Dday%2Dof%2Dthe%2Dargentine%2Deconomy%2F" target="_blank" rel="noopener noreferrer" title="Share on LinkedIn">LinkedIn</a>
+            <a href="mailto:?subject=The%20Groundhog%20Day%20of%20the%20Argentine%20Economy%20and%20the%20Lorenz%20Attractor&body=https%3A%2F%2Ffedericocarrone%2Ecom%2Farticles%2Fgroundhog%2Dday%2Dof%2Dthe%2Dargentine%2Deconomy%2F" title="Share via email">Email</a>
+            <button class="share-copy" data-url="https:&#x2F;&#x2F;federicocarrone.com&#x2F;articles&#x2F;groundhog-day-of-the-argentine-economy&#x2F;" title="Copy link">Copy link</button>
+          </nav>
+
+          <aside class="newsletter">
+  <p class="newsletter-cta">Enjoyed this? Subscribe to get new essays by email.</p>
+  <form action="https://buttondown.com/api/emails/embed-subscribe/federicocarrone" method="post" class="newsletter-form">
+    <input type="hidden" name="tag" value="federicocarrone.com" />
+    <input type="email" name="email" placeholder="your@email.com" required aria-label="Email address" autocomplete="email" />
+    <button type="submit">Subscribe</button>
+  </form>
+</aside>
+
+        </div>
+      </div>
+    </div>
+
+    
+  <nav class="read-next" aria-label="Read next">
+    <div class="section-head"><h2>Read next</h2></div>
+    <ul class="card-grid">
+      <li>
+        <a class="card" href="https://federicocarrone.com/series/ethereum/the-missing-institution-of-the-internet/">
+          <img src="&#x2F;images&#x2F;photos&#x2F;land-office-line-1893.webp" class="card-image"
+  srcset="https://federicocarrone.com/processed_images/land-office-line-1893.39be5134e0881a4b.webp 480w, https://federicocarrone.com/processed_images/land-office-line-1893.9589f631cd6b18b3.webp 800w, https://federicocarrone.com/processed_images/land-office-line-1893.fe642c3c40dbdea5.webp 1200w"
+  sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 30vw"
+  width="2400" height="1478"
+  alt="A dense crowd of men in hats standing in the street outside a wooden clapboard land office, a sign for contesting lawyers on a building behind them, a handwritten caption across the bottom of the print" style="object-position:center 35%" loading="lazy" decoding="async" />
+          <span class="card-title">The missing institution of the Internet</span>
+          <span class="card-dek">The internet made information cheap to move, but it left ownership in the hands of platforms and jurisdictions. Ethereum is one attempt to fix that missing layer.</span>
+        </a>
+      </li>
+      <li>
+        <a class="card" href="https://federicocarrone.com/articles/a-proposal-for-the-uba/">
+          <img src="&#x2F;images&#x2F;photos&#x2F;uba-facultad-de-medicina.webp" class="card-image"
+  srcset="https://federicocarrone.com/processed_images/uba-facultad-de-medicina.03b7a876c22a27ee.webp 480w, https://federicocarrone.com/processed_images/uba-facultad-de-medicina.327bbd6131ec2f32.webp 800w, https://federicocarrone.com/processed_images/uba-facultad-de-medicina.983ec48a34604d7f.webp 1200w"
+  sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 30vw"
+  width="1200" height="800"
+  alt="A tall stepped Art Deco building with a lit central tower at dusk, seen across a park with lawns and palm trees" style="object-position:center" loading="lazy" decoding="async" />
+          <span class="card-title">A Proposal for the UBA. Vaca Muerta Lies Between Ciudad Universitaria and Plaza Houssay</span>
+          <span class="card-dek">UBA has piled up decades of first-rate research. With AI agents we can comb through all of it and find technologies and companies we haven&#x27;t spotted yet, so that some of that value goes back into funding science.</span>
+        </a>
+      </li>
+      <li>
+        <a class="card" href="https://federicocarrone.com/articles/the-month-history-sped-up/">
+          <img src="&#x2F;images&#x2F;photos&#x2F;container-port-aerial.webp" class="card-image"
+  srcset="https://federicocarrone.com/processed_images/container-port-aerial.da4b64b9271dc5ed.webp 480w, https://federicocarrone.com/processed_images/container-port-aerial.b6401bd6ae16af2f.webp 800w, https://federicocarrone.com/processed_images/container-port-aerial.ccabf34d27601c01.webp 1200w"
+  sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 30vw"
+  width="2000" height="1125"
+  alt="Aerial photograph of a long container terminal along a wide river, with large ships docked under yellow and red cranes, stacked containers, rail yards and wind turbines in the flat land behind" style="object-position:center" loading="lazy" decoding="async" />
+          <span class="card-title">November 2026: The Month History Sped Up</span>
+          <span class="card-dek">Machine-made proofs of century-old problems, frontier models on a laptop, a nationwide ground stop and the biggest IPO in history, all in a few days. On civilizational anisochrony: what happens when our technologies evolve far faster than the institutions that have to absorb them.</span>
+        </a>
+      </li>
+      
+    </ul>
+  </nav>
+  
+
+  </article>
+
+</main>
+
+<footer class="full-width content-grid">
+  <div class="footer">
+    <div class="footer-brand">
+      <a class="site-brand" href="/">Federico Carrone</a>
+      <p>Buenos Aires. Writing on what compounds over time.</p>
+    </div>
+    <div>
+      <h2>Contact me</h2>
+
+      <ul>
+        <li><a href="mailto:mail@fcarrone.com" title="Email">mail@fcarrone.com</a></li>
+        <li><a href="https://x.com/federicocarrone" title="Say hi on X" rel="me">X</a></li>
+        <li><a href="https://github.com/unbalancedparentheses" title="Say hi on GitHub">GitHub</a></li>
+        <li><a href="https://www.linkedin.com/in/federicocarrone/" title="Connect on LinkedIn" rel="me">LinkedIn</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>Companies</h2>
+
+      <ul>
+        <li><a href="https://ergodicgroup.com">ergodicgroup.com</a></li>
+        <li><a href="https://lambdaclass.com/">lambdaclass.com</a></li>
+      </ul>
+    </div>
+
+    <div>
+      <h2>Browse</h2>
+
+      <ul>
+        <li><a href="/keywords/">Topics</a></li>
+        <li><a href="https://federicocarrone.com/rss.xml">RSS</a></li>
+        <li><a href="https://federicocarrone.com/atom.xml">Atom</a></li>
+      </ul>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

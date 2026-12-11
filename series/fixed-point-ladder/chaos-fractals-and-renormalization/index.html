@@ -1,0 +1,742 @@
+<!doctype html>
+<html lang="en">
+<head><meta http-equiv="content-type" content="text/html; charset=utf-8" />
+
+  <meta
+  http-equiv="content-security-policy"
+  content="default-src 'self'; img-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self' https://cloud.umami.is; child-src 'self' https://www.youtube-nocookie.com; connect-src 'self' https://api-gateway.umami.dev; form-action 'self' https://buttondown.com"
+  >
+
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="color-scheme" content="dark light" />
+  <meta name="theme-color" content="#0a0a0b" />
+
+  <title>Chaos, Fractals, and Renormalization | Federico Carrone</title>
+
+  <link rel="preload" href="/fonts/gloock-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/fonts/pagella-regular-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="https://federicocarrone.com/style/min/main.css?h=001c20b5937f25491547" />
+  
+  <link rel="stylesheet" href="https://federicocarrone.com/giallo.css" />
+
+  <link rel="icon" type="image/svg+xml" href="https://federicocarrone.com/favicon.svg" />
+  <link rel="icon" type="image/png" sizes="48x48" href="https://federicocarrone.com/favicon-48.png" />
+  <link rel="icon" type="image/x-icon" href="https://federicocarrone.com/favicon.ico" />
+  <link rel="apple-touch-icon" sizes="180x180" href="https://federicocarrone.com/apple-touch-icon.png" />
+  <link rel="alternate" type="application/rss+xml" title="RSS Feed" href="https://federicocarrone.com/rss.xml" />
+  <link rel="alternate" type="application/atom+xml" title="Atom Feed" href="https://federicocarrone.com/atom.xml" />
+  <link rel="alternate" type="text/plain" title="LLM Context" href="https://federicocarrone.com/llms.txt" />
+  <link rel="alternate" type="text/plain" title="LLM Full Context" href="https://federicocarrone.com/llms-full.txt" />
+  <link rel="alternate" type="text/markdown" title="Markdown" href="https://federicocarrone.com/series/fixed-point-ladder/chaos-fractals-and-renormalization/index.md" />
+
+  <link rel="preconnect" href="https://cloud.umami.is" crossorigin />
+  <link rel="dns-prefetch" href="https://cloud.umami.is" />
+  <link rel="preconnect" href="https://api-gateway.umami.dev" crossorigin />
+  <link rel="dns-prefetch" href="https://api-gateway.umami.dev" />
+
+  <meta name="author" content="Federico Carrone" />
+  <meta name="robots" content="index, follow" />
+  <meta name="description" content="How period-doubling creates chaos, why Feigenbaum universality appears, and how fractals become fixed points of set-valued contraction maps." />
+  <meta property="og:title" content="Chaos, Fractals, and Renormalization, from the series When Rules Repeat: The Fixed Point Ladder" />
+  <meta property="og:description" content="How period-doubling creates chaos, why Feigenbaum universality appears, and how fractals become fixed points of set-valued contraction maps." />
+  <meta property="og:site_name" content="Federico Carrone" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="article:published_time" content="2025-06-09T00:00:00Z" />
+  <meta property="article:author" content="https://federicocarrone.com/about/" />
+  <meta property="article:tag" content="chaos" />
+  <meta property="article:tag" content="fractals" />
+  <meta property="article:tag" content="Feigenbaum" />
+  <meta property="article:tag" content="renormalization" />
+  <meta property="article:tag" content="Hutchinson operator" />
+  <meta property="article:tag" content="Hénon map" /><meta property="og:type" content="article" />
+  <meta property="og:url" content="https://federicocarrone.com/series/fixed-point-ladder/chaos-fractals-and-renormalization/" />
+  <meta property="og:image" content="https://federicocarrone.com/processed_images/lena-delta-landsat-2000.fde25b7d3136c35b.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="A satellite view in false colour of a river fanning out into a tree of purple channels that divide again and again across green and ochre tundra dotted with dark lakes, ending at a deep blue sea" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Chaos, Fractals, and Renormalization" />
+  <meta name="twitter:description" content="How period-doubling creates chaos, why Feigenbaum universality appears, and how fractals become fixed points of set-valued contraction maps." />
+  <meta name="twitter:image" content="https://federicocarrone.com/processed_images/lena-delta-landsat-2000.fde25b7d3136c35b.jpg" />
+  <meta name="twitter:site" content="@federicocarrone" />
+  <meta name="twitter:creator" content="@federicocarrone" />
+  <link rel="alternate" hreflang="en" href="https://federicocarrone.com/series/fixed-point-ladder/chaos-fractals-and-renormalization/" />
+  <link rel="alternate" hreflang="x-default" href="https://federicocarrone.com/series/fixed-point-ladder/chaos-fractals-and-renormalization/" />
+  <link rel="alternate" hreflang="es" href="https://federicocarrone.com/es/series/fixed-point-ladder/chaos-fractals-and-renormalization/" />
+  <link rel="canonical" href="https://federicocarrone.com/series/fixed-point-ladder/chaos-fractals-and-renormalization/" />
+
+  <script defer src="https://cloud.umami.is/script.js" data-website-id="062ee306-b2e8-479b-80fd-1afeefa0bb29"></script>
+  <script defer src="https://federicocarrone.com/js/code-copy.js?h=92f422011ed543a4a331"></script>
+  <script defer src="https://federicocarrone.com/js/reading-progress.js?h=8ec4e2a70c0de7366ab0"></script>
+  <script defer src="https://federicocarrone.com/js/ui.js?h=b32485c832f619c91c18"></script>
+  <link rel="stylesheet" href="https://federicocarrone.com/vendor/katex/katex.min.css" />
+  <script defer src="https://federicocarrone.com/vendor/katex/katex.min.js"></script>
+  <script defer src="https://federicocarrone.com/vendor/katex/auto-render.min.js"></script>
+  <script defer src="https://federicocarrone.com/js/katex-init.js?h=44c2f3024d1731718ea5"></script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "@id": "https://federicocarrone.com/#website",
+    "url": "https://federicocarrone.com/",
+    "name": "Federico Carrone",
+    "alternateName": "federicocarrone.com",
+    "publisher": {
+      "@type": "Person",
+      "@id": "https://federicocarrone.com/about/#person",
+      "name": "Federico Carrone",
+      "url": "https://federicocarrone.com/about/"
+    },
+    "inLanguage": "en",
+    "potentialAction": {
+      "@type": "SearchAction",
+      "target": {
+        "@type": "EntryPoint",
+        "urlTemplate": "https://federicocarrone.com/search/?q={search_term_string}"
+      },
+      "query-input": "required name=search_term_string"
+    }
+  }
+  </script>
+
+  
+  
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": "Chaos, Fractals, and Renormalization",
+    "author": [{
+      "@type": "Person",
+      "@id": "https://federicocarrone.com/about/#person",
+      "name": "Federico Carrone",
+      "url": "https://federicocarrone.com/about/",
+      "sameAs": [
+        "https://x.com/federicocarrone",
+        "https://github.com/unbalancedparentheses",
+        "https://www.linkedin.com/in/federicocarrone/",
+        "https://ergodicgroup.com/team/"
+      ]
+    }],
+    "publisher": {
+      "@type": "Person",
+      "@id": "https://federicocarrone.com/about/#person",
+      "name": "Federico Carrone",
+      "url": "https://federicocarrone.com"
+    },
+    "url": "https://federicocarrone.com/series/fixed-point-ladder/chaos-fractals-and-renormalization/",
+    "isPartOf": [
+      {
+        "@id": "https://federicocarrone.com/#website"
+      },
+      {
+        "@type": "CreativeWorkSeries",
+        "name": "When Rules Repeat: The Fixed Point Ladder",
+        "url": "https://federicocarrone.com/series/fixed-point-ladder/"
+      }
+    ],
+    "inLanguage": "en",
+    "datePublished": "2025-06-09",
+    "image": "https://federicocarrone.com/processed_images/lena-delta-landsat-2000.fde25b7d3136c35b.jpg",
+    "description": "How period-doubling creates chaos, why Feigenbaum universality appears, and how fractals become fixed points of set-valued contraction maps.",
+    "keywords": "chaos, fractals, Feigenbaum, renormalization, Hutchinson operator, Hénon map",
+    "wordCount": 4763,
+    "timeRequired": "PT24M",
+    "mainEntityOfPage": {
+      "@type": "WebPage",
+      "@id": "https://federicocarrone.com/series/fixed-point-ladder/chaos-fractals-and-renormalization/"
+    }
+  }
+  </script>
+  
+</head>
+<body class="content-grid has-hero">
+
+<a class="skip-link" href="#main">Skip to content</a>
+<div id="reading-progress" class="full-width" aria-hidden="true"></div><header class="site-header full-width">
+  <a class="site-brand" href="/">Federico Carrone</a>
+  <nav id="menu" aria-label="Main navigation">
+    <button id="menu-toggle" class="menu-toggle" aria-label="Toggle menu" aria-expanded="false">&#9776;</button>
+    <ul>
+      <li><a href="/about/">About</a></li>
+      <li><a href="/work/">Work</a></li>
+      <li><a href="/articles/">Articles</a></li>
+      <li><a href="/series/" aria-current="page">Series</a></li>
+      <li><a href="/talks/">Talks</a></li>
+      <li><a href="/press/">Press</a></li>
+      <li><a href="/library/">Library</a></li>
+      <li><a href="/explore/">Explore</a></li>
+      <li><a href="/licenciatura-sistemas-complejos/">Complex Systems</a></li>
+      <li><a href="/search/">Search</a></li>
+      <li class="lang-switch" aria-label="Language">
+        <span class="lang-current" aria-current="true" title="English">EN</span><a href="https://federicocarrone.com/es/series/fixed-point-ladder/chaos-fractals-and-renormalization/" hreflang="es" lang="es" title="Leer en español">ES</a>
+      </li>
+    </ul>
+  </nav>
+</header>
+
+<main id="main" class="full-width content-grid" vocab="https://schema.org">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Home",
+        "item": "https://federicocarrone.com/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Series",
+        "item": "https://federicocarrone.com/series/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "When Rules Repeat: The Fixed Point Ladder",
+        "item": "https://federicocarrone.com/series/fixed-point-ladder/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 4,
+        "name": "Chaos, Fractals, and Renormalization"
+      }
+    ]
+  }
+  </script>
+
+  <article class="series-episode" typeof="Article">
+    <span property="isPartOf" typeof="CreativeWorkSeries" hidden><span property="name">When Rules Repeat: The Fixed Point Ladder</span><link property="url" href="https://federicocarrone.com/series/fixed-point-ladder/" /></span>
+    <header class="page-hero full-width">
+    <img src="&#x2F;images&#x2F;photos&#x2F;lena-delta-landsat-2000.webp"
+  srcset="https://federicocarrone.com/processed_images/lena-delta-landsat-2000.c907ee54b2ab1db2.webp 640w, https://federicocarrone.com/processed_images/lena-delta-landsat-2000.127be62454568d38.webp 1024w, https://federicocarrone.com/processed_images/lena-delta-landsat-2000.4aad78ed9b2845a3.webp 1600w, https://federicocarrone.com/processed_images/lena-delta-landsat-2000.71e4587c92ae60d9.webp 2400w"
+  sizes="100vw"
+  width="2400" height="2400"
+  alt="A satellite view in false colour of a river fanning out into a tree of purple channels that divide again and again across green and ochre tundra dotted with dark lakes, ending at a deep blue sea" fetchpriority="high" />
+    <div class="page-hero-body">
+      <a class="eyebrow" href="/series/fixed-point-ladder/">Series · When Rules Repeat: The Fixed Point Ladder — Repeated rules, from stability to chaos and self-reference</a>
+      <h1 property="name">Chaos, Fractals, and Renormalization</h1>
+      <p class="page-hero-dek">How period-doubling creates chaos, why Feigenbaum universality appears, and how fractals become fixed points of set-valued contraction maps.</p>
+      <div class="page-hero-meta">
+        <time datetime="2025-06-09" property="datePublished">June 9, 2025</time>
+        <span property="timeRequired" content="PT24M">24 min read</span>
+        <span property="keywords" content="chaos, fractals, Feigenbaum, renormalization, Hutchinson operator, Hénon map"><a href="/keywords/chaos/">chaos</a> · <a href="/keywords/fractals/">fractals</a> · <a href="/keywords/feigenbaum/">Feigenbaum</a> · <a href="/keywords/renormalization/">renormalization</a> · <a href="/keywords/hutchinson-operator/">Hutchinson operator</a> · <a href="/keywords/henon-map/">Hénon map</a></span>
+      </div>
+    </div>
+  </header>
+  <p class="hero-caption full-width">
+    <span class="eyebrow">On the image</span>
+    <span class="hero-caption-note">The delta is one branching rule applied at every scale: channels split into smaller channels that split again. It is the kind of object the essay describes as the fixed point of a contraction on sets.</span>
+    <span>The Lena River delta on the Laptev Sea, Siberia, in a false-colour Landsat 7 image, 27 February 2000. Photo: NASA / USGS EROS Data Center, public domain, via Wikimedia Commons.</span>
+  </p>
+
+
+    <div class="reading paper">
+      <aside class="reading-rail">
+        
+  
+  <nav class="toc" aria-label="Table of contents">
+    <h2>Table of contents</h2>
+    <ul>
+      <li>
+        <a href="https://federicocarrone.com/series/fixed-point-ladder/chaos-fractals-and-renormalization/#the-minimum-vocabulary">The Minimum Vocabulary</a>
+      </li>
+      <li>
+        <a href="https://federicocarrone.com/series/fixed-point-ladder/chaos-fractals-and-renormalization/#bifurcations-cascade-into-chaos">Bifurcations Cascade Into Chaos</a>
+        <ul>
+            <li>
+              <a href="https://federicocarrone.com/series/fixed-point-ladder/chaos-fractals-and-renormalization/#simulation-feigenbaum-ratios">Simulation: Feigenbaum Ratios</a>
+            </li>
+        </ul>
+      </li>
+      <li>
+        <a href="https://federicocarrone.com/series/fixed-point-ladder/chaos-fractals-and-renormalization/#chaos-leaves-fractals-behind">Chaos Leaves Fractals Behind</a>
+        <ul>
+            <li>
+              <a href="https://federicocarrone.com/series/fixed-point-ladder/chaos-fractals-and-renormalization/#simulation-cantor-construction">Simulation: Cantor Construction</a>
+            </li>
+            <li>
+              <a href="https://federicocarrone.com/series/fixed-point-ladder/chaos-fractals-and-renormalization/#why-roughness-is-generic">Why roughness is generic</a>
+            </li>
+            <li>
+              <a href="https://federicocarrone.com/series/fixed-point-ladder/chaos-fractals-and-renormalization/#simulation-stretch-and-fold">Simulation: Stretch And Fold</a>
+            </li>
+        </ul>
+      </li>
+      <li>
+        <a href="https://federicocarrone.com/series/fixed-point-ladder/chaos-fractals-and-renormalization/#why-fractals-are-the-default">Why Fractals Are the Default</a>
+      </li>
+      <li>
+        <a href="https://federicocarrone.com/series/fixed-point-ladder/chaos-fractals-and-renormalization/#further-reading">Further Reading</a>
+      </li>
+    </ul>
+  </nav>
+  
+
+      </aside>
+
+      <div class="prose">
+        
+
+        <p>The <a href="https://federicocarrone.com/series/fixed-point-ladder/fixed-points-and-attractors/">previous essay</a> built the local picture. Repeated rules can converge to fixed points, and fixed points can organize nearby trajectories into attractors. But the real subject of this series is not only convergence. It is what happens when convergence starts to fail.</p>
+<p>The logistic map gives the cleanest path into the failure:</p>
+<p>$$x_{n+1}=r x_n(1-x_n).$$</p>
+<p>At small parameter values, the map settles. Increase the parameter, and the attracting fixed point loses stability. The system does not become random immediately. It first becomes periodic. Then the period doubles. Then it doubles again. The road to chaos begins as a sequence of broken attractors.</p>
+<p>This essay follows that road from bifurcation to chaos, and then from chaos to geometry. The main surprise is that fractals are not decorative pictures attached to chaos after the fact. They are invariant objects produced by repeated stretching, folding, deleting, rescaling, and returning.</p>
+<h2 id="the-minimum-vocabulary"><a class="zola-anchor" href="#the-minimum-vocabulary" aria-label="Anchor link for: the-minimum-vocabulary">#</a>The Minimum Vocabulary</h2>
+<p>A <strong>parameter</strong> is a number inside the rule that changes the rule without changing the state variable. In the logistic map:</p>
+<p>$$x_{n+1}=r x_n(1-x_n),$$</p>
+<p>$x_n$ is the state and $r$ is the parameter. Changing $x_n$ means moving through the system. Changing $r$ means changing the system itself.</p>
+<p>A <strong>bifurcation</strong> is a qualitative change in long-run behavior as a parameter changes. The equation may still make sense, and the old fixed point may still exist algebraically, but its stability can change. That is why existence and stability must be separated.</p>
+<p><strong>Chaos</strong> means deterministic unpredictability. The rule has no random term, but nearby starting points separate exponentially. The linear-algebra analogy is an eigenvalue larger than one: a small component in an expanding direction gets amplified. In a nonlinear chaotic system, expansion and folding coexist.</p>
+<p>A <strong>fractal</strong> is a set with structure across scales. Often its dimension is not an integer. The word should not mean “complicated picture.” The important fact is scale structure: zooming reveals new detail rather than a smooth tangent line.</p>
+<p><strong>Renormalization</strong> means changing scale and asking what remains the same. Instead of studying one orbit, you study a transformation on whole systems. A renormalization fixed point is an object that keeps the same form after coarse-graining or rescaling.</p>
+<h2 id="bifurcations-cascade-into-chaos"><a class="zola-anchor" href="#bifurcations-cascade-into-chaos" aria-label="Anchor link for: bifurcations-cascade-into-chaos">#</a>Bifurcations Cascade Into Chaos</h2>
+<p>Keep increasing the parameter.</p>
+<p>The logistic map does not jump straight from order to total disorder. It walks through a very specific cascade:</p>
+<p>$$1,2,4,8,16,\ldots$$</p>
+<p>The period doubles. Then doubles again. Then doubles again. The parameter intervals between doublings shrink by a universal ratio:</p>
+<p>$$\delta \approx 4.669201609\ldots$$</p>
+<p>This is Feigenbaum’s constant.</p>
+<p>Period doubling is not the only route to chaos. It is the one this essay uses because it gives the cleanest fixed-point story in function space.</p>
+<p>The other classical routes are:</p>
+<ol>
+<li><strong>Quasiperiodic route.</strong> A system lives on a torus with two or more incommensurate frequencies, then the torus breaks down. This is associated with Ruelle and Takens.</li>
+<li><strong>Intermittency route.</strong> A system alternates between long quiet phases and irregular bursts. Pomeau and Manneville studied this route; it often produces power-law-distributed waiting times.</li>
+<li><strong>Crisis route.</strong> A chaotic attractor suddenly changes size or disappears when it collides with an unstable set.</li>
+</ol>
+<p>So “bifurcations create chaos” is shorthand. More precisely: changing parameters can destroy simple attractors and produce chaotic invariant sets through several mechanisms. Period doubling is the one where the scaling law is easiest to see.</p>
+<p>By <strong>chaos</strong>, I do not mean “random.” A chaotic system is deterministic, but tiny differences in initial conditions grow so fast that long-term prediction becomes impossible in practice.</p>
+<p>The usual phrase is <strong>sensitive dependence on initial conditions</strong>. If two starting points differ by a tiny amount $\epsilon$, after $n$ steps their distance can grow roughly like:</p>
+<p>$$\epsilon e^{\lambda n}$$</p>
+<p>for some positive number $\lambda$. That $\lambda$ is the Lyapunov exponent. Positive Lyapunov exponent means nearby points separate exponentially.</p>
+<p>So chaos is not absence of rule. It is rule applied so repeatedly that information about the initial state gets amplified beyond usefulness.</p>
+<p>The logistic map shows this with almost offensive simplicity. For $r=4$:</p>
+<p>$$x_{n+1}=4x_n(1-x_n).$$</p>
+<p>Two initial conditions that agree for many decimal places can eventually produce unrelated-looking futures. The rule is deterministic. There is no noise term. But the map repeatedly stretches the interval and folds it back. Each iteration reveals another bit of information about the initial condition and then amplifies it into visible difference.</p>
+<p>There is even an exact relationship between the fully chaotic logistic map and the tent map. If:</p>
+<p>$$x=\sin^2(\pi\theta),$$</p>
+<p>then the logistic map at $r=4$ corresponds to doubling the angle:</p>
+<p>$$\theta\mapsto 2\theta \pmod 1.$$</p>
+<p>That map is the simplest model of chaos. It shifts binary digits. If:</p>
+<p>$$\theta=0.b_1b_2b_3\ldots$$</p>
+<p>then:</p>
+<p>$$2\theta \pmod 1 = 0.b_2b_3b_4\ldots$$</p>
+<p>Each iteration discards the first digit and promotes the next digit. A tiny difference far out in the binary expansion eventually moves to the front. This is sensitive dependence in one line.</p>
+<p>This is why chaos is connected to information. The initial condition contains infinitely many digits. The dynamics acts like a machine that reads those digits over time. Finite measurement gives you only finitely many digits, so after enough iterations prediction fails.</p>
+<p>The shocking part is not that this number appears in the logistic map. The shocking part is that it appears in many unrelated systems. Fluids, electronic circuits, population models, chemical reactions, and one-dimensional maps with a single hump can all approach chaos through the same ratio.</p>
+<p>Why?</p>
+<p>Because the resemblance runs deeper than ordinary physical space: the systems are approaching the same fixed point in <strong>function space</strong>.</p>
+<p>Renormalization is the operation. You rescale the map around its critical point, compose it with itself, and ask what function remains invariant under that transformation. Feigenbaum found a fixed point not of a number, but of an operator acting on functions.</p>
+<p>That is the birth of universality.</p>
+<p>The deeper statement is that Feigenbaum’s discovery is a renormalization fixed point.</p>
+<p>Take a unimodal map, meaning a one-dimensional map with one hump. Near the onset of chaos, look at every second iterate:</p>
+<p>$$f^2=f\circ f.$$</p>
+<p>Then rescale space so the picture fits back into the same frame. This defines a renormalization operator on maps:</p>
+<p>$$\mathcal{R}(f)(x)= -\alpha f(f(-x/\alpha)),$$</p>
+<p>where $\alpha$ is the spatial scaling factor. The exact convention varies, but the idea does not: compose the map with itself, zoom back in, and ask what shape remains.</p>
+<p>This is the same idea as looking at a coastline from farther away, then rescaling the picture to compare it with the original. The renormalization operator says:</p>
+<ol>
+<li>compress many small steps into one larger step,</li>
+<li>rescale the coordinates,</li>
+<li>compare the new rule with the old rule.</li>
+</ol>
+<p>Universality means there is a function $g$ satisfying:</p>
+<p>$$\mathcal{R}(g)=g.$$</p>
+<p>That is not a fixed point of the original dynamical system. It is a fixed point of an operator acting on dynamical systems. Feigenbaum’s $\delta$ is the expanding eigenvalue of the linearization of $\mathcal{R}$ around $g$. More concretely, if $r_n$ is the parameter value where period $2^n$ first appears, then:</p>
+<p>$$\delta=\lim_{n\to\infty}\frac{r_{n-1}-r_{n-2}}{r_n-r_{n-1}}.$$</p>
+<p>The constant is universal because the same renormalization fixed point controls the approach to chaos across a whole class of maps. The details wash out. The operator’s fixed point remains.</p>
+<p>This is the first moment where the essay should make the reader stop. We began with $x=f(x)$. Now the object satisfying the fixed-point equation is not a number. It is a function. The transformation acts on a space of rules.</p>
+<p>The logistic map is the concrete picture behind that abstract sentence. Its bifurcation diagram contains smaller copies of itself. Between chaotic regions there are periodic windows. Inside those windows, period doubling begins again. The same route repeats at smaller scales.</p>
+<p>So the logistic map connects three levels at once:</p>
+<ol>
+<li><strong>state level:</strong> points move by $x_{n+1}=rx_n(1-x_n)$,</li>
+<li><strong>orbit level:</strong> fixed points become cycles and cycles double,</li>
+<li><strong>rule level:</strong> the whole family of maps approaches a renormalization fixed point.</li>
+</ol>
+<p>Fractality enters because the third level feeds back into the second. The repeated branching of attractors is governed by a self-similar scaling law. Zoom into the diagram and you do not get smoothness. You get more structure.</p>
+<h3 id="simulation-feigenbaum-ratios"><a class="zola-anchor" href="#simulation-feigenbaum-ratios" aria-label="Anchor link for: simulation-feigenbaum-ratios">#</a>Simulation: Feigenbaum Ratios</h3>
+<figure class="fixed-point-sim-fig">
+  <div class="fixed-point-sim" data-sim="feigenbaum">
+    <noscript>This interactive simulation needs JavaScript enabled.</noscript>
+  </div>
+  
+  <figcaption>Successive period-doubling intervals shrink toward Feigenbaum&#x27;s universal constant delta ≈ 4.669.</figcaption>
+  
+</figure>
+<script defer src="https://federicocarrone.com/js/fixed-point-sims.js?h=1f2b59e5e6552282dc04"></script>
+<p class="explore-backlink"><a href="/explore/chaos-and-fixed-points/#feigenbaum">Open this simulation in Explore &rarr;</a></p>
+<p>Numerically locate the first few period-doubling parameters:</p>
+<p>$$r_1,r_2,r_3,\ldots$$</p>
+<p>Then compute:</p>
+<p>$$\frac{r_{n-1}-r_{n-2}}{r_n-r_{n-1}}.$$</p>
+<p>These ratios should approach:</p>
+<p>$$\delta\approx 4.669.$$</p>
+<pre class="giallo z-code"><code data-lang="python"><span class="giallo-l"><span class="z-keyword">import</span><span> numpy</span><span class="z-keyword"> as</span><span> np</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-punctuation z-definition z-comment z-comment"># Approximate known period-doubling parameters for the logistic map.</span></span>
+<span class="giallo-l"><span>rs</span><span class="z-keyword"> =</span><span> np.array([</span></span>
+<span class="giallo-l"><span class="z-constant">    3.0000000000</span><span>,</span></span>
+<span class="giallo-l"><span class="z-constant">    3.4494897428</span><span>,</span></span>
+<span class="giallo-l"><span class="z-constant">    3.5440903500</span><span>,</span></span>
+<span class="giallo-l"><span class="z-constant">    3.5644072661</span><span>,</span></span>
+<span class="giallo-l"><span class="z-constant">    3.5687594000</span><span>,</span></span>
+<span class="giallo-l"><span class="z-constant">    3.5696916090</span><span>,</span></span>
+<span class="giallo-l"><span>])</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span>ratios</span><span class="z-keyword"> =</span><span> []</span></span>
+<span class="giallo-l"><span class="z-keyword">for</span><span> n</span><span class="z-keyword"> in</span><span class="z-support"> range</span><span>(</span><span class="z-constant">2</span><span>,</span><span class="z-support"> len</span><span>(rs)):</span></span>
+<span class="giallo-l"><span>    ratios.append((rs[n</span><span class="z-keyword"> -</span><span class="z-constant"> 1</span><span>]</span><span class="z-keyword"> -</span><span> rs[n</span><span class="z-keyword"> -</span><span class="z-constant"> 2</span><span>])</span><span class="z-keyword"> /</span><span> (rs[n]</span><span class="z-keyword"> -</span><span> rs[n</span><span class="z-keyword"> -</span><span class="z-constant"> 1</span><span>]))</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-support">print</span><span>(ratios)</span></span></code></pre>
+<p>What the reader should see: the cascade is not arbitrary. Its intervals shrink at a universal rate. The fixed point has moved from state space to function space.</p>
+<p>The fourth lesson:</p>
+<p><strong>Chaos can appear when bifurcations accumulate around a fixed point in function space.</strong></p>
+<p>The bridge from bifurcation to chaos is accumulation.</p>
+<p>One bifurcation is a structural change. A cascade of bifurcations is a machine for producing arbitrarily fine distinctions in long-run behavior. At period one, the system remembers almost nothing. At period two, it has two phases. At period four, four phases. After many doublings, the number of distinguishable phases becomes too large for finite observation to resolve.</p>
+<p>This matters because chaos is often described psychologically as “disorder.” The Feigenbaum route shows the opposite. Chaos is not a failure of determinism. It is determinism iterated through a hierarchy of increasingly fine distinctions.</p>
+<p>There is a second bridge here: the object of study moves up one level.</p>
+<p>At first we studied points:</p>
+<p>$$x\mapsto f(x).$$</p>
+<p>Then we studied attractors made of orbits.</p>
+<p>Now Feigenbaum asks us to study maps themselves:</p>
+<p>$$f\mapsto \mathcal{R}(f).$$</p>
+<p>That is a categorical move in spirit, even before category theory enters explicitly. We take the rule that used to act on points and make rules themselves into points of a larger space. The fixed point is no longer a number. It is a universal shape of a function under renormalization.</p>
+<p>When the intervals between structural changes shrink geometrically, there is no last simple regime. Order does not disappear because the rule is abandoned. Order dissolves because the rule recursively creates more and more structure than finite measurement can track.</p>
+<h2 id="chaos-leaves-fractals-behind"><a class="zola-anchor" href="#chaos-leaves-fractals-behind" aria-label="Anchor link for: chaos-leaves-fractals-behind">#</a>Chaos Leaves Fractals Behind</h2>
+<p>Chaotic systems stretch and fold.</p>
+<p>Stretch.</p>
+<p>Fold.</p>
+<p>Stretch.</p>
+<p>Fold.</p>
+<p>Like kneading dough.</p>
+<p>Stretching separates nearby points. Folding keeps the system bounded. Do both forever and a smooth region becomes an infinitely layered object.</p>
+<p>This is why strange attractors are fractal. The Lorenz attractor is the geometry left behind by repeated stretching and folding, not a decorative butterfly shape. Points that begin close together separate, loop around, get folded back, and separate again.</p>
+<p>Since this essay mostly uses discrete-time maps, the Hénon map is an even better strange-attractor example:</p>
+<p>$$x_{n+1}=1-a x_n^2+y_n,$$</p>
+<p>$$y_{n+1}=b x_n.$$</p>
+<p>For the classical parameters $a=1.4$ and $b=0.3$, the orbit settles onto a thin folded set in the plane. It is not a curve and not an area. It is a strange attractor produced by repeated stretching, folding, and contraction.</p>
+<p>A <strong>fractal</strong> is an object whose detail does not disappear when you zoom in. A smooth curve becomes simpler at small scales. A fractal keeps producing structure. The word often gets abused, but the basic idea is simple: the object has meaningful structure across many scales.</p>
+<p>Graphically, the simplest fractal is the Cantor set. Start with the interval $[0,1]$. Remove the middle third. Then remove the middle third of each remaining interval. Then repeat forever.</p>
+<p><img src="/images/articles/fixed-point-cantor-set.svg" alt="Four stages of the Cantor set construction showing repeated middle-third removal" /></p>
+<h3 id="simulation-cantor-construction"><a class="zola-anchor" href="#simulation-cantor-construction" aria-label="Anchor link for: simulation-cantor-construction">#</a>Simulation: Cantor Construction</h3>
+<figure class="fixed-point-sim-fig">
+  <div class="fixed-point-sim" data-sim="cantor">
+    <noscript>This interactive simulation needs JavaScript enabled.</noscript>
+  </div>
+  
+  <figcaption>Move the stage count. The Cantor set is made by repeating the same removal rule, leaving two scaled copies at every stage.</figcaption>
+  
+</figure>
+<script defer src="https://federicocarrone.com/js/fixed-point-sims.js?h=1f2b59e5e6552282dc04"></script>
+<p class="explore-backlink"><a href="/explore/chaos-and-fixed-points/#cantor">Open this simulation in Explore &rarr;</a></p>
+<p>One way to measure this is dimension. A line has dimension 1. A filled square has dimension 2. Some fractals live in between. The Cantor set, for example, has dimension:</p>
+<p>$$\frac{\log 2}{\log 3}.$$</p>
+<p>Why? At each stage it becomes two copies of itself, each scaled by a factor of $1/3$. If dimension $D$ means “mass scales like length to the $D$,” then:</p>
+<p>$$2\left(\frac{1}{3}\right)^D=1,$$</p>
+<p>so:</p>
+<p>$$D=\frac{\log 2}{\log 3}.$$</p>
+<p>Here is the deeper connection back to Banach.</p>
+<p>The Cantor set is a fixed point of a contraction operator acting on sets, not only the product of a recursive drawing trick.</p>
+<p>Define two contractions:</p>
+<p>$$S_0(x)=\frac{x}{3},\qquad S_1(x)=\frac{x+2}{3}.$$</p>
+<p>Given a compact set $K$, meaning closed and bounded, define the Hutchinson operator:</p>
+<p>$$\mathcal{H}(K)=S_0(K)\cup S_1(K).$$</p>
+<p>Read this as: take the whole set, make two shrunken copies of it, and union those copies. The input is a shape; the output is the next approximation to the shape.</p>
+<p>The Cantor set $C$ satisfies:</p>
+<p>$$C=\mathcal{H}(C).$$</p>
+<p>That is a fixed-point equation. The difference is that the object is no longer a number. It is a compact set.</p>
+<p>The space of compact sets can be given a distance called the Hausdorff metric. It measures how far two shapes are from each other by asking how much one shape must be thickened before it covers the other, and vice versa. Under that metric, $\mathcal{H}$ is a contraction. So Banach’s fixed-point theorem applies again:</p>
+<blockquote>
+<p>repeated contraction produces a unique fixed point.</p>
+</blockquote>
+<p>This is the cleanest possible bridge between the beginning of the essay and fractals. The Cantor set, Sierpiński triangle, and Barnsley fern are fixed points of contractions on spaces of sets. Many of them are literally Banach fixed points in a richer space, not just aesthetic relatives of one.</p>
+<h3 id="why-roughness-is-generic"><a class="zola-anchor" href="#why-roughness-is-generic" aria-label="Anchor link for: why-roughness-is-generic">#</a>Why roughness is generic</h3>
+<p>A natural objection: if fractals are just Banach fixed points, why are these fixed points rough rather than smooth? Nothing about contraction sounds jagged, and the fixed points of the first essay were tame.</p>
+<p>The answer is a comparison of requirements. A smooth invariant set asks a lot of a map. The set must map into itself, <em>and</em> the map must respect the set’s differentiable structure, carrying tangent directions to tangent directions at every point. That is a strong compatibility condition between the dynamics and the geometry. A fractal invariant set asks for much less: contraction, copying, folding, splitting, and invariance. No tangent structure has to survive.</p>
+<p>The dimension equation makes the comparison concrete, because the Hutchinson fixed point is not automatically fractal, and the exceptions are what explain the rule. The two maps $x/2$ and $x/2+1/2$ have the whole interval $[0,1]$ as their fixed point. Four corner maps at contraction ratio $r=1/2$ fill a solid square. Smooth answers happen exactly when the scaled copies tile perfectly, with no gaps and no overlaps. In the equal-ratio dimension equation $N r^D=1$, that perfect tiling is the arithmetic coincidence that makes $D=\log N/\log(1/r)$ come out an integer: two copies at ratio $1/2$, four copies at ratio $1/2$. The formula gives the Hausdorff dimension when the copies do not overlap too much, precisely when they satisfy the open set condition; if the pieces overlap badly, the simple count can fail. Almost any non-overlapping choice of $N$ and $r$ gives a non-integer. The number $D$ is the similarity dimension: it tells you how the amount of detail changes when you zoom. When $D$ is not an integer, the set is too large to be a cloud of points or a smooth curve, but too thin to fill an ordinary area. So rough self-similar sets are not exotic decorations bolted onto dynamics after the fact. They are often the ordinary fixed points of dissipative nonlinear rules, and the smooth cases are the ones that need an explanation.</p>
+<p>The Mandelbrot set is another fixed-point object in disguise. For each complex number $c$, iterate:</p>
+<p>$$z_{n+1}=z_n^2+c,\qquad z_0=0.$$</p>
+<p>The question is whether the orbit stays bounded. The boundary is infinitely detailed because the same iterative question is being asked at every scale.</p>
+<p>The link to fixed points is exact, not decorative. The large heart-shaped region, the main cardioid, is precisely the set of $c$ for which $z^2+c$ has an attracting fixed point: a point $z^\star$ with $z^\star=z^{\star 2}+c$ and multiplier $|2z^\star|&lt;1$. That is the same stability criterion $|f’(x^\star)|&lt;1$ from the logistic map, now in the complex plane. The round buds attached to the cardioid are the parameters where an attracting cycle has replaced the attracting fixed point. The Mandelbrot set is a map of where $z^2+c$ has a stable fixed point, then a stable two-cycle, then four, which is period doubling once again.</p>
+<p>The logistic bifurcation diagram is fractal for a closely related reason. For each value of $r$, you iterate the same map many times and plot the long-run values of $x_n$. The horizontal axis is the parameter $r$. The vertical axis is the attractor.</p>
+<p>At first the diagram has one branch: one attracting fixed point.</p>
+<p>Then two branches: a period-two attractor.</p>
+<p>Then four.</p>
+<p>Then eight.</p>
+<p>Then a dense-looking chaotic region.</p>
+<p>But inside the chaotic region, order returns in windows. A famous one is the period-three window. Inside that window, the same story happens again: period three becomes period six, then twelve, then twenty-four, then chaos. Zoom further and similar structures reappear.</p>
+<p>There is a famous theorem hiding behind that sentence. Li and Yorke proved that “period three implies chaos” for interval maps. Sharkovskii’s theorem is even stronger: the existence of a period-three orbit forces the existence of orbits of every other period. So the period-three window is not just a curiosity in a picture. It is a sign that the map has crossed into a regime where periodic structure of all orders is available.</p>
+<p>This is not exactly self-similarity like the ideal Cantor set, where each copy is perfectly scaled. It is asymptotic and organized by universal constants. But the philosophical point is the same: iteration produces structure at many scales, and renormalization explains why those scales are related.</p>
+<p>The logistic map therefore gives a direct path from a one-line recurrence to a fractal-looking object:</p>
+<p>$$x_{n+1}=rx_n(1-x_n)$$</p>
+<p>becomes:</p>
+<ol>
+<li>fixed point,</li>
+<li>cycle,</li>
+<li>bifurcation cascade,</li>
+<li>chaos,</li>
+<li>self-similar bifurcation diagram,</li>
+<li>fractal invariant sets.</li>
+</ol>
+<p>This is the reason it deserves so much attention. It is the whole ladder before the ladder becomes abstract.</p>
+<p>The stretch-fold mechanism can be made brutally concrete with the tent map:</p>
+<p>$$T(x)=1-2|x-\tfrac{1}{2}|.$$</p>
+<p>It stretches the unit interval by a factor of two, then folds it back onto itself. The baker’s map does the same thing in two dimensions: stretch a square, cut it, stack it. Repeated forever, the map creates sensitivity to initial conditions because the stretching separates nearby points exponentially.</p>
+<h3 id="simulation-stretch-and-fold"><a class="zola-anchor" href="#simulation-stretch-and-fold" aria-label="Anchor link for: simulation-stretch-and-fold">#</a>Simulation: Stretch And Fold</h3>
+<figure class="fixed-point-sim-fig">
+  <div class="fixed-point-sim" data-sim="tent">
+    <noscript>This interactive simulation needs JavaScript enabled.</noscript>
+  </div>
+  
+  <figcaption>The tent map stretches nearby points apart and folds them back into the interval. That is the basic geometry of bounded chaos.</figcaption>
+  
+</figure>
+<script defer src="https://federicocarrone.com/js/fixed-point-sims.js?h=1f2b59e5e6552282dc04"></script>
+<p class="explore-backlink"><a href="/explore/chaos-and-fixed-points/#tent">Open this simulation in Explore &rarr;</a></p>
+<p>Iterate the tent map from many nearby starting points.</p>
+<pre class="giallo z-code"><code data-lang="python"><span class="giallo-l"><span class="z-keyword">import</span><span> numpy</span><span class="z-keyword"> as</span><span> np</span></span>
+<span class="giallo-l"><span class="z-keyword">import</span><span> matplotlib.pyplot</span><span class="z-keyword"> as</span><span> plt</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-storage z-type">def</span><span class="z-entity z-name"> tent</span><span class="z-variable z-parameter z-function">(x):</span></span>
+<span class="giallo-l"><span class="z-keyword">    return</span><span class="z-constant"> 1</span><span class="z-keyword"> -</span><span class="z-constant"> 2</span><span class="z-keyword"> *</span><span> np.abs(x</span><span class="z-keyword"> -</span><span class="z-constant"> 0.5</span><span>)</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span>xs</span><span class="z-keyword"> =</span><span> np.linspace(</span><span class="z-constant">0.1</span><span>,</span><span class="z-constant"> 0.1001</span><span>,</span><span class="z-constant"> 50</span><span>)</span></span>
+<span class="giallo-l"><span>paths</span><span class="z-keyword"> =</span><span> [xs]</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-keyword">for</span><span> _</span><span class="z-keyword"> in</span><span class="z-support"> range</span><span>(</span><span class="z-constant">30</span><span>):</span></span>
+<span class="giallo-l"><span>    paths.append(tent(paths[</span><span class="z-keyword">-</span><span class="z-constant">1</span><span>]))</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span>paths</span><span class="z-keyword"> =</span><span> np.array(paths)</span></span>
+<span class="giallo-l"><span>plt.plot(paths,</span><span class="z-variable"> alpha</span><span class="z-keyword">=</span><span class="z-constant">0.35</span><span>)</span></span>
+<span class="giallo-l"><span>plt.xlabel(</span><span class="z-punctuation z-definition z-string z-string">&quot;iteration&quot;</span><span>)</span></span>
+<span class="giallo-l"><span>plt.ylabel(</span><span class="z-punctuation z-definition z-string z-string">&quot;x&quot;</span><span>)</span></span>
+<span class="giallo-l"><span>plt.show()</span></span></code></pre>
+<p>What the reader should see: points that start almost indistinguishably close separate quickly. Stretching creates sensitivity; folding keeps the values inside the interval; repetition creates fine structure.</p>
+<p>That exponential separation is measured by a Lyapunov exponent:</p>
+<p>$$\lambda=\lim_{n\to\infty}\frac{1}{n}\log |(f^n)’(x)|.$$</p>
+<p>If $\lambda&gt;0$, nearby initial conditions separate on average. Prediction decays exponentially. But folding keeps the motion bounded, so the system does not simply fly apart. It stays in a finite region while continually producing new distinguishable detail.</p>
+<p>For the tent map, this is exact. Away from the folding point, the slope has absolute value $2$, so after $n$ iterates the derivative magnitude is roughly $2^n$. Therefore:</p>
+<p>$$\lambda=\lim_{n\to\infty}\frac{1}{n}\log(2^n)=\log 2.$$</p>
+<p>The fully chaotic logistic map at $r=4$ has the same Lyapunov exponent, $\log 2$, after the change of variables $x=\sin^2(\pi\theta)$. This is a good example of an abstract definition becoming a number you can actually compute.</p>
+<p>That is the geometric recipe for a strange attractor:</p>
+<ol>
+<li>stretch to create sensitivity,</li>
+<li>fold to keep boundedness,</li>
+<li>repeat to generate fine structure.</li>
+</ol>
+<p>The fractal is the invariant set of that operation.</p>
+<p>The fifth lesson:</p>
+<p><strong>Fractals are the geometry left behind by repeated stretching and folding.</strong></p>
+<p>The bridge from chaos to fractals is bounded instability.</p>
+<p>If nearby points separate and nothing folds them back, the system just disperses. If folding happens without stretching, the system just settles. A strange attractor needs both: expansion to create detail, folding to keep the detail in a bounded region.</p>
+<p>This is why chaos leaves geometry behind. Sensitive dependence is a statement about trajectories. A fractal attractor is the spatial trace of that sensitivity after infinitely many rounds of stretching and folding. The dynamics says:</p>
+<p>$$\text{nearby states separate}.$$</p>
+<p>The geometry says:</p>
+<p>$$\text{the invariant set has structure at every scale}.$$</p>
+<p>Those are two views of the same process. The first view follows points through time. The second view looks at the set that survives after the process has acted forever.</p>
+<p>That is why chaotic attractors often have non-integer dimension. They are not curves, because stretching has multiplied their internal detail. They are not areas, because folding and dissipation keep them thinner than a filled region. A fractal is what remains when instability is trapped.</p>
+<h2 id="why-fractals-are-the-default"><a class="zola-anchor" href="#why-fractals-are-the-default" aria-label="Anchor link for: why-fractals-are-the-default">#</a>Why Fractals Are the Default</h2>
+<p>A question has been hiding under this whole essay: why does nature keep producing these objects? River deltas like the one in this essay’s header, lungs, coastlines, mountain ranges, price charts. The standard answer is that growth repeats the same rule at different scales. That is true and explains nothing, because it restates the observation. The better question is why repeated rules leave behind self-similar sets rather than smooth ones.</p>
+<p>Start with what self-similarity actually is. If $K=\mathcal{H}(K)$, then $K$ contains scaled copies of itself, and those copies contain scaled copies, without end. Here $\mathcal{H}$ is the set-valued rule from above: take a shape, shrink it, copy it, and put the copies together. Zooming reveals the same structure because the equation says it must. The infinite regress is not a decoration on the answer. It is the content of the fixed-point equation, read geometrically.</p>
+<p>The dynamics is what supplies the contractions, and here the essay’s recipe returns. Dissipation alone collapses everything to a point; that is contraction with nothing opposing it. Bounded chaos needs stretch plus fold, and stretch-and-fold applied forever is the Hutchinson picture drawn by the dynamics itself: the strange attractor is the set the kneading leaves invariant. In complex dynamics this becomes sharp. For rational maps of degree at least two, maps of the complex plane built from ratios of polynomials, with $z\mapsto z^2+c$ as the standard family, the boundary between starting points with different long-run fates is the Julia set, and apart from classified exceptional families it is fractal: circles, Chebyshev intervals, and Lattès-type examples are the cases where the roughness is absent or unusually regular. The unit circle, left invariant by $z\mapsto z^2$, is the clean toy exception. In real systems the statement is a strong tendency rather than a law: a double-well gradient flow, a ball rolling with friction on a landscape with two valleys, has two attractors, one valley bottom each, separated by a perfectly smooth basin boundary, the ridge line. The boundary turns fractal when a chaotic saddle lives inside it, an unstable invariant set on which the dynamics is itself chaotic, a tangle that scrambles which side a nearby start will fall to. Forced nonlinear systems arrange that readily. So the lesson is not that every boundary between basins is fractal. It is narrower and stronger: once expansion, folding, and multiple long-run fates coexist, smooth separating surfaces are fragile, and fractal boundaries are the natural outcome.</p>
+<p>That is why the same geometry recurs across nature. A branching rule, split into $N$ copies at ratio $r$, is an iterated function system by construction, and lungs and trees run it because its fixed point packs enormous exchange surface into bounded volume. Eroding terrain and growing snowflakes are shaped by their process rates the way $N$ and $r$ set $D$, which is why measured terrain dimensions land between 2 and 3 rather than on either. Price records are self-affine in time, meaning the vertical and horizontal axes rescale differently but the roughness still has no characteristic scale; Mandelbrot saw it in cotton prices in 1963, and the next essay follows that thread into power laws. The cosmic web looks fractal over a finite range of scales and smooths out at the largest. Every one of these is approximate and finite-range, like every empirical scaling in this series. None of them needs a designer of detail. Each needs only a rule with expansion and contraction, applied again.</p>
+<p>One boundary should be drawn while the picture is fresh. This is still the iteration engine, not self-reference in the logical sense. A fractal repeats because a geometric rule is iterated on sets. A Gödel sentence, several essays ahead, refers to itself because a formal system can encode its own syntax. Those are different mechanisms. What they share is the fixed-point shape: an object is fed through a transformation and returns as itself, possibly one level up. Later essays use the same abstract shape for syntax, programs, types, life, and markets, and the two engines should not be collapsed into each other.</p>
+<p>So the conclusion runs backwards from the intuition. Fractals are not the exotic case; smooth geometry is. Iterate a nonlinear rule with both expanding and contracting directions, the ordinary situation for an interesting dynamical system, and structure at every scale is the default outcome. The real question was never why fractals are everywhere. It is why we expected smoothness, the fine-tuned case, to be the norm.</p>
+<p>The invariant summary of this essay is:</p>
+<p>$$
+\text{stretch}+\text{fold}+\text{repeat}\Rightarrow\text{fractal invariant set}.
+$$</p>
+<p>At the Feigenbaum level the fixed point is no longer a point in state space. It is a function left unchanged by a renormalization operator:</p>
+<p>$$
+\mathcal{R}(g)=g.
+$$</p>
+<p>At the fractal level the fixed point may be a set left unchanged by an iterated-function-system operator:</p>
+<p>$$
+\mathcal{H}(K)=K.
+$$</p>
+<p>The point has moved up one level. The next essay moves it up again: from invariant sets to invariant scaling laws and probability tails.</p>
+<aside class="toolkit">
+  <p class="toolkit-label">Takeaway</p>
+  <ul>
+<li><strong>Space:</strong> a space of states, and one level up, a space of maps.</li>
+<li><strong>Transformation:</strong> stretch-and-fold dynamics on states; renormalization on maps.</li>
+<li><strong>Invariant object:</strong> a fractal strange attractor; and a renormalization fixed-point function, $\mathcal{R}(g)=g$.</li>
+<li><strong>Failure mode:</strong> sensitive dependence on initial conditions and the prediction horizon it imposes.</li>
+</ul>
+
+</aside>
+<h2 id="further-reading"><a class="zola-anchor" href="#further-reading" aria-label="Anchor link for: further-reading">#</a>Further Reading</h2>
+<ol>
+<li>Mitchell Feigenbaum, <a rel="noopener external" target="_blank" href="https://doi.org/10.1007/BF01020332"><em>Quantitative universality for a class of nonlinear transformations</em></a> (1978). The period-doubling universality paper.</li>
+<li>Tien-Yien Li and James Yorke, <a rel="noopener external" target="_blank" href="https://doi.org/10.1080/00029890.1975.11994008"><em>Period three implies chaos</em></a> (1975). The paper that gave chaos its modern mathematical name in one-dimensional dynamics.</li>
+<li>Robert Devaney, <a rel="noopener external" target="_blank" href="https://www.routledge.com/An-Introduction-to-Chaotic-Dynamical-Systems/Devaney/p/book/9780367235994"><em>An Introduction to Chaotic Dynamical Systems</em></a>. A clear path through symbolic dynamics, chaos, and fractals.</li>
+<li>Michael Barnsley, <a rel="noopener external" target="_blank" href="https://en.wikipedia.org/wiki/Michael_Barnsley"><em>Fractals Everywhere</em></a>. The standard reference for iterated function systems and the Hutchinson operator.</li>
+<li>Edward Lorenz, <a rel="noopener external" target="_blank" href="https://doi.org/10.1175/1520-0469(1963)020%3C0130:DNF%3E2.0.CO;2"><em>Deterministic nonperiodic flow</em></a> (1963). The continuous-time strange-attractor classic.</li>
+<li>David Ruelle and Floris Takens, <a rel="noopener external" target="_blank" href="https://doi.org/10.1007/BF01646553"><em>On the nature of turbulence</em></a> (1971). The paper that named the strange attractor.</li>
+<li>Jean-Pierre Eckmann and David Ruelle, <a rel="noopener external" target="_blank" href="https://doi.org/10.1103/RevModPhys.57.617"><em>Ergodic theory of chaos and strange attractors</em></a> (1985). The canonical review tying chaos, Lyapunov exponents, and invariant measures together.</li>
+</ol>
+
+
+        <div class="end-matter">
+          <nav class="previous-next-episodes" aria-label="Series navigation"><a href="https:&#x2F;&#x2F;federicocarrone.com&#x2F;series&#x2F;fixed-point-ladder&#x2F;fixed-points-and-attractors&#x2F;" class="button text-align-start" rel="prev">
+                <span class="episode-nav-label">Previous episode</span>
+                <span class="episode-nav-title">Fixed Points and Attractors</span>
+              </a><a href="https:&#x2F;&#x2F;federicocarrone.com&#x2F;series&#x2F;fixed-point-ladder&#x2F;power-laws-extremistan-and-non-ergodicity&#x2F;" class="button text-align-end" rel="next">
+                <span class="episode-nav-label">Next episode</span>
+                <span class="episode-nav-title">Power Laws, Extremistan, and Non-Ergodicity</span>
+              </a></nav>
+
+          <p class="series-backlink">From the series <a href="/series/fixed-point-ladder/">When Rules Repeat: The Fixed Point Ladder</a>.</p>
+
+          <section class="cite" aria-label="How to cite">
+    <p class="cite-label eyebrow">Cite this</p><p class="cite-plain">Carrone, Federico. “Chaos, Fractals, and Renormalization.” From the series <em>When Rules Repeat: The Fixed Point Ladder</em>. federicocarrone.com (June 2025). https:&#x2F;&#x2F;federicocarrone.com&#x2F;series&#x2F;fixed-point-ladder&#x2F;chaos-fractals-and-renormalization.</p>
+<pre class="cite-bibtex"><code>@misc{carrone2025chaosfractals,
+  title        = {Chaos, Fractals, and Renormalization},
+  author       = {Carrone, Federico},
+  series       = {When Rules Repeat: The Fixed Point Ladder},
+  howpublished = {federicocarrone.com},
+  year         = {2025},
+  month        = jun,
+  url          = {https:&#x2F;&#x2F;federicocarrone.com&#x2F;series&#x2F;fixed-point-ladder&#x2F;chaos-fractals-and-renormalization}
+}</code></pre>
+  </section>
+
+
+          
+<p class="ai-colophon">Written with an LLM in the loop, like everything here. The ideas and the mistakes are mine. <a href="/about/#how-i-write">More on how I write</a>.</p>
+
+
+          
+          <ul class="tag-list" aria-label="Keywords">
+            <li><a href="/keywords/chaos/">chaos</a></li>
+            <li><a href="/keywords/fractals/">fractals</a></li>
+            <li><a href="/keywords/feigenbaum/">Feigenbaum</a></li>
+            <li><a href="/keywords/renormalization/">renormalization</a></li>
+            <li><a href="/keywords/hutchinson-operator/">Hutchinson operator</a></li>
+            <li><a href="/keywords/henon-map/">Hénon map</a></li>
+          </ul>
+          
+
+          
+  <nav class="ideas-in" aria-label="Ideas in this piece">
+    <span class="ideas-in-label">Ideas in this piece</span>
+    <a class="ideas-in-chip ideas-in-chip--systems" href="/explore/#idea=fixed-points">Fixed points</a>
+    <a class="ideas-in-chip ideas-in-chip--systems" href="/explore/#idea=chaos">Chaos</a>
+  </nav>
+
+
+
+          
+          
+          <nav class="share-bar" aria-label="Share this article">
+            <span class="share-label">Share</span>
+            <a href="https://x.com/intent/tweet?url=https%3A%2F%2Ffedericocarrone%2Ecom%2Fseries%2Ffixed%2Dpoint%2Dladder%2Fchaos%2Dfractals%2Dand%2Drenormalization%2F&text=Chaos%2C%20Fractals%2C%20and%20Renormalization" target="_blank" rel="noopener noreferrer" title="Share on X">X</a>
+            <a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Ffedericocarrone%2Ecom%2Fseries%2Ffixed%2Dpoint%2Dladder%2Fchaos%2Dfractals%2Dand%2Drenormalization%2F" target="_blank" rel="noopener noreferrer" title="Share on LinkedIn">LinkedIn</a>
+            <a href="mailto:?subject=Chaos%2C%20Fractals%2C%20and%20Renormalization&body=https%3A%2F%2Ffedericocarrone%2Ecom%2Fseries%2Ffixed%2Dpoint%2Dladder%2Fchaos%2Dfractals%2Dand%2Drenormalization%2F" title="Share via email">Email</a>
+            <button class="share-copy" data-url="https:&#x2F;&#x2F;federicocarrone.com&#x2F;series&#x2F;fixed-point-ladder&#x2F;chaos-fractals-and-renormalization&#x2F;" title="Copy link">Copy link</button>
+          </nav>
+
+          <aside class="newsletter">
+  <p class="newsletter-cta">Enjoyed this? Subscribe to get new essays by email.</p>
+  <form action="https://buttondown.com/api/emails/embed-subscribe/federicocarrone" method="post" class="newsletter-form">
+    <input type="hidden" name="tag" value="federicocarrone.com" />
+    <input type="email" name="email" placeholder="your@email.com" required aria-label="Email address" autocomplete="email" />
+    <button type="submit">Subscribe</button>
+  </form>
+</aside>
+
+        </div>
+      </div>
+    </div>
+
+    
+  <nav class="read-next" aria-label="Read next">
+    <div class="section-head"><h2>Read next</h2></div>
+    <ul class="card-grid">
+      <li>
+        <a class="card" href="https://federicocarrone.com/articles/groundhog-day-of-the-argentine-economy/">
+          <img src="&#x2F;images&#x2F;photos&#x2F;groundhog-day-still.webp" class="card-image"
+  srcset="https://federicocarrone.com/processed_images/groundhog-day-still.157d8018d296cf58.webp 480w, https://federicocarrone.com/processed_images/groundhog-day-still.935c483410f5fd9c.webp 800w, https://federicocarrone.com/processed_images/groundhog-day-still.0824cd7a604c58a9.webp 1200w"
+  sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 30vw"
+  width="1256" height="620"
+  alt="Bill Murray behind the wheel of a truck, looking tired, with a groundhog held up in front of him against the windshield" style="object-position:center" loading="lazy" decoding="async" />
+          <span class="card-title">The Groundhog Day of the Argentine Economy and the Lorenz Attractor</span>
+          <span class="card-dek">Peronism shuts down imports and pumps up consumption until inflation eats the raises. The liberal right tightens the belt during a recession and borrows in dollars. When the credit dries up, we start all over again.</span>
+        </a>
+      </li>
+      <li>
+        <a class="card" href="https://federicocarrone.com/series/fixed-point-ladder/fixed-points-and-attractors/">
+          <img src="&#x2F;images&#x2F;photos&#x2F;kitt-peak-star-trails.webp" class="card-image"
+  srcset="https://federicocarrone.com/processed_images/kitt-peak-star-trails.9827e51bb52244f5.webp 480w, https://federicocarrone.com/processed_images/kitt-peak-star-trails.34c03823642ea51c.webp 800w, https://federicocarrone.com/processed_images/kitt-peak-star-trails.5fcb8534586ede0a.webp 1200w"
+  sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 30vw"
+  width="2400" height="1603"
+  alt="Hundreds of concentric star trails wheeling around a dark centre in the night sky above a mountaintop observatory with a white domed telescope and scattered city lights on the horizon" style="object-position:center" loading="lazy" decoding="async" />
+          <span class="card-title">Fixed Points and Attractors</span>
+          <span class="card-dek">The foundation of the ladder: repeated rules, dynamical systems, fixed points, attractors, basins, bifurcations, Newton iteration, and the logistic map.</span>
+        </a>
+      </li>
+      <li>
+        <a class="card" href="https://federicocarrone.com/series/edge-of-chaos/crashes-without-a-cause-markets-as-phase-transitions/">
+          <img src="&#x2F;images&#x2F;photos&#x2F;magnetic-domains-steel.webp" class="card-image"
+  srcset="https://federicocarrone.com/processed_images/magnetic-domains-steel.8fc7b005ce3b4e03.webp 480w, https://federicocarrone.com/processed_images/magnetic-domains-steel.5024d75b6af7d7c3.webp 800w, https://federicocarrone.com/processed_images/magnetic-domains-steel.15346c133d1776d1.webp 1200w"
+  sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 30vw"
+  width="1945" height="1272"
+  alt="A grey microscope image of fine parallel stripes grouped into patches, each patch with its own stripe width and angle, separated by ragged boundaries" style="object-position:center" loading="lazy" decoding="async" />
+          <span class="card-title">Crashes Without a Cause: Markets as Phase Transitions</span>
+          <span class="card-dek">Big market moves often show up with no news to explain them. A hundred-year-old model of magnets shows why. When people copy each other strongly enough, a market can hold two moods at once, and the smallest nudge tips it from one to the other. We build the model from scratch, with pictures, then turn it on markets.</span>
+        </a>
+      </li>
+      
+    </ul>
+  </nav>
+  
+
+  </article>
+
+</main>
+
+<footer class="full-width content-grid">
+  <div class="footer">
+    <div class="footer-brand">
+      <a class="site-brand" href="/">Federico Carrone</a>
+      <p>Buenos Aires. Writing on what compounds over time.</p>
+    </div>
+    <div>
+      <h2>Contact me</h2>
+
+      <ul>
+        <li><a href="mailto:mail@fcarrone.com" title="Email">mail@fcarrone.com</a></li>
+        <li><a href="https://x.com/federicocarrone" title="Say hi on X" rel="me">X</a></li>
+        <li><a href="https://github.com/unbalancedparentheses" title="Say hi on GitHub">GitHub</a></li>
+        <li><a href="https://www.linkedin.com/in/federicocarrone/" title="Connect on LinkedIn" rel="me">LinkedIn</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>Companies</h2>
+
+      <ul>
+        <li><a href="https://ergodicgroup.com">ergodicgroup.com</a></li>
+        <li><a href="https://lambdaclass.com/">lambdaclass.com</a></li>
+      </ul>
+    </div>
+
+    <div>
+      <h2>Browse</h2>
+
+      <ul>
+        <li><a href="/keywords/">Topics</a></li>
+        <li><a href="https://federicocarrone.com/rss.xml">RSS</a></li>
+        <li><a href="https://federicocarrone.com/atom.xml">Atom</a></li>
+      </ul>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
