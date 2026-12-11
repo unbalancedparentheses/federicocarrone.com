@@ -24,6 +24,7 @@ import re
 import subprocess
 import sys
 import tempfile
+import unicodedata
 import urllib.parse
 import urllib.request
 
@@ -33,7 +34,10 @@ UA = {"User-Agent": "federicocarrone.com-art/1.0", "Accept": "application/json"}
 
 
 def slugify(text: str) -> str:
-    return re.sub(r"[^a-z0-9]+", "-", text.lower()).strip("-")
+    # Juzám -> juzam, Yawgmoth's -> yawgmoths: fold accents, drop apostrophes.
+    text = unicodedata.normalize("NFKD", text).encode("ascii", "ignore").decode()
+    text = text.lower().replace("'", "")
+    return re.sub(r"[^a-z0-9]+", "-", text).strip("-")
 
 
 def fetch(url: str, headers=None) -> bytes:
