@@ -11,16 +11,17 @@
 
 {#- Art lives in data/art.toml (add pieces with `make add-art`). Anchor ids
     come from each entry's `id`, never from the title. Sections without items
-    are skipped. Images keep their own shape: no cropping. -#}
+    are skipped. Images keep their own shape: no cropping. The grid shows small
+    thumbnails; static/js/art-viewer.js opens the full image in a dialog. -#}
 {% block body %}
 {%- set data = load_data(path = "data/art.toml") %}
 <section class="art full-width content-grid">
   <header class="listing-head">
     <h1>{{ section.title }}</h1>
     {%- if lang == "es" %}
-    <p>Ilustraciones y pinturas que me gustan: cartas de Magic, Warhammer y otras cosas. Cada imagen es de su artista; hacé clic para verla en tamaño completo.</p>
+    <p>Ilustraciones y pinturas que me gustan: cartas de Magic, Warhammer y otras cosas. Cada imagen es de su artista; hacé clic en una para verla en grande.</p>
     {%- else %}
-    <p>Illustrations and paintings I like: Magic cards, Warhammer and other things. Every image belongs to its artist; click one to see it full size.</p>
+    <p>Illustrations and paintings I like: Magic cards, Warhammer and other things. Every image belongs to its artist; click one to see it large.</p>
     {%- endif %}
   </header>
 
@@ -47,8 +48,8 @@
               path = item.image,
               alt = alt,
               class = "",
-              sizes = "(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 33vw",
-              widths = [480, 745],
+              sizes = "(max-width: 560px) 45vw, 13rem",
+              widths = [240, 480],
               eager = first_image,
               style = ""
             ) }}
@@ -56,7 +57,7 @@
           {%- set_global first_image = false %}
           <figcaption>
             <span class="art-title">{{ item.title }}</span>
-            <span class="art-credit">{{ item.artist }}{% if item.year %}, {{ item.year }}{% endif %}</span>
+            <span class="art-credit">{% if item.artist_url %}<a href="{{ item.artist_url | safe }}">{{ item.artist }}</a>{% else %}{{ item.artist }}{% endif %}{% if item.year %}, {{ item.year }}{% endif %}</span>
             {%- if source %}
             <span class="art-source">{% if item.url %}<a href="{{ item.url | safe }}">{{ source }}</a>{% else %}{{ source }}{% endif %}</span>
             {%- endif %}
@@ -72,4 +73,5 @@
   {%- endif %}
   {%- endfor %}
 </section>
+<script defer src="{{ get_url(path = '/js/art-viewer.js', cachebust = true) }}"></script>
 {% endblock body %}

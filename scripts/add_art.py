@@ -70,7 +70,7 @@ def toml_str(s: str) -> str:
 
 def snippet(fields: dict) -> str:
     lines = ["[[sections.items]]"]
-    for key in ("id", "title", "artist", "year", "source", "source_es", "image", "url",
+    for key in ("id", "title", "artist", "artist_url", "year", "source", "source_es", "image", "url",
                 "description", "description_es"):
         if key in fields:
             lines.append(f"{key} = {toml_str(str(fields[key]))}")
@@ -94,6 +94,7 @@ def from_card(name: str, set_code: str | None) -> dict:
         "id": slug,
         "title": card["name"],
         "artist": card.get("artist", ""),
+        "artist_url": "https://mtg.wtf/artist/" + re.sub(r"[^a-z0-9]+", "_", card.get("artist", "").lower()).strip("_"),
         "year": card.get("released_at", "")[:4],
         "source": f"Magic: The Gathering, {card['set_name']}",
         "source_es": f"Magic: The Gathering, {card['set_name']}",

@@ -5485,7 +5485,7 @@ main > .search-page > h1 {
 
 /* ---- Art (/art/) --------------------------------------------------------
    Pieces keep their own shape (card art, covers, paintings): no cropping.
-   A masonry-ish flow via columns, so tall and wide images both sit well. */
+   Small thumbnails in a grid; art-viewer.js shows the full image in a dialog. */
 
 .art-group {
   grid-column: full-width;
@@ -5500,29 +5500,42 @@ main > .search-page > h1 {
 }
 
 .art-grid {
-  columns: 3 18rem;
-  column-gap: 2rem;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(11rem, 40vw), 1fr));
+  gap: 2rem 1.25rem;
+  align-items: start;
   margin: 0;
   padding: 0;
   list-style: none;
 
   > li {
-    break-inside: avoid;
-    margin: 0 0 2.5rem;
+    margin: 0;
 
     &::before { content: none; }
   }
 
   /* Figures elsewhere cap their contents at 50vh, which squashed tall card
      art (width stayed 100%). Pieces here keep their full natural ratio. */
+  /* Undo the generic figure treatment: no grey box, no centred caption. */
   figure {
     margin: 0;
+    padding: 0;
+    background: none;
 
-    :not(figcaption) { max-height: none; }
+    :not(figcaption) { max-height: none; margin-inline: 0; }
   }
+
+  figcaption {
+    max-width: none;
+    margin-inline: 0;
+    text-align: left;
+  }
+
+  figcaption a { text-decoration-thickness: 1px; }
 
   .art-image {
     display: block;
+    cursor: zoom-in;
 
     img {
       display: block;
@@ -5538,19 +5551,20 @@ main > .search-page > h1 {
     display: flex;
     flex-direction: column;
     gap: 0.2rem;
-    margin-top: 0.9rem;
+    margin-top: 0.6rem;
     font-family: var(--font-ui);
-    font-size: 0.875rem;
+    font-size: 0.8rem;
+    line-height: 1.35;
     color: var(--color-light-darker);
   }
 
   .art-title {
     font-family: var(--font-display);
-    font-size: 1.25rem;
+    font-size: 1rem;
     color: var(--color-dark);
   }
 
-  .art-source a {
+  :is(.art-source, .art-credit) a {
     color: inherit;
     text-decoration: underline;
     text-decoration-color: var(--color-rule);
@@ -5565,6 +5579,89 @@ main > .search-page > h1 {
     font-size: 1rem;
     line-height: 1.5;
     color: var(--color-dark);
+  }
+}
+
+/* The full-size view opened by art-viewer.js. */
+.art-viewer {
+  width: 100vw;
+  max-width: 100vw;
+  height: 100dvh;
+  max-height: 100dvh;
+  margin: 0;
+  padding: 1.5rem 4rem;
+  border: 0;
+  background: transparent;
+  color: var(--color-dark);
+
+  &[open] {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  &::backdrop { background: rgb(0 0 0 / 0.88); }
+
+  figure {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+    margin: 0;
+    padding: 0;
+    background: none;
+    max-height: 100%;
+  }
+
+  img {
+    display: block;
+    max-width: min(100%, 745px);
+    max-height: calc(100dvh - 9rem);
+    width: auto;
+    height: auto;
+    border-radius: 3.5% / 2.5%;
+  }
+
+  figcaption {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.2rem 0.9rem;
+    max-width: 40rem;
+    font-family: var(--font-ui);
+    font-size: 0.875rem;
+    text-align: center;
+    color: var(--color-light-darker);
+
+    .art-title { font-family: var(--font-display); font-size: 1.1rem; color: var(--color-dark); }
+    .art-note { flex-basis: 100%; }
+    margin: 0;
+    a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 0.2em; }
+    a:hover, a:focus { color: var(--color-dark); }
+  }
+
+  button {
+    position: absolute;
+    min-width: 44px;
+    min-height: 44px;
+    border: 0;
+    background: none;
+    font-size: 2.25rem;
+    line-height: 1;
+    color: var(--color-dark);
+    cursor: pointer;
+    opacity: 0.75;
+
+    &:hover, &:focus-visible { opacity: 1; }
+  }
+
+  .art-viewer-close { top: 0.75rem; right: 1rem; }
+  .art-viewer-prev { left: 0.75rem; top: 50%; translate: 0 -50%; }
+  .art-viewer-next { right: 0.75rem; top: 50%; translate: 0 -50%; }
+
+  @media (max-width: 560px) {
+    padding: 3.5rem 0.75rem 1rem;
+    .art-viewer-prev, .art-viewer-next { top: auto; bottom: 0.5rem; translate: none; }
   }
 }
 
