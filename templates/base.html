@@ -357,6 +357,7 @@
     <button id="menu-toggle" class="menu-toggle" aria-label="{% if lang == "es" %}Abrir menú{% else %}Toggle menu{% endif %}" aria-expanded="false">&#9776;</button>
     <ul>
       <li><a href="{{ lp }}/about/"{% if cp is starting_with("/about") %} aria-current="page"{% endif %}>{{ trans(key = "nav_about", lang = lang) }}</a></li>
+      <li><a href="{{ lp }}/work/"{% if cp is starting_with("/work") %} aria-current="page"{% endif %}>{{ trans(key = "nav_work", lang = lang) }}</a></li>
       <li><a href="{{ lp }}/articles/"{% if cp is starting_with("/articles") %} aria-current="page"{% endif %}>{{ trans(key = "nav_articles", lang = lang) }}</a></li>
       <li><a href="{{ lp }}/series/"{% if cp is starting_with("/series") %} aria-current="page"{% endif %}>{{ trans(key = "nav_series", lang = lang) }}</a></li>
       <li><a href="{{ lp }}/talks/"{% if cp is starting_with("/talks") %} aria-current="page"{% endif %}>{{ trans(key = "nav_talks", lang = lang) }}</a></li>

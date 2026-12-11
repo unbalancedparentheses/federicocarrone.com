@@ -6498,3 +6498,22 @@ html:root .reading.paper .prose.lic-plan {
     span { flex: 1; }
   }
 }
+
+/* Keep the nav on one line between the hamburger breakpoint and wide screens:
+   tighter gaps and slightly smaller type instead of wrapping. */
+@media (min-width: 901px) {
+  #menu > ul { flex-wrap: nowrap; white-space: nowrap; }
+}
+@media (min-width: 901px) and (max-width: 1280px) {
+  #menu > ul { gap: 0.4rem 1.05rem; font-size: 0.88rem; }
+  #menu .lang-switch { padding-inline-start: 0.7rem; }
+}
+@media (min-width: 901px) and (max-width: 1060px) {
+  #menu > ul { gap: 0.4rem 0.75rem; font-size: 0.82rem; }
+  .site-brand { font-size: 1.3rem; }
+}
+@media (min-width: 901px) and (max-width: 980px) {
+  #menu > ul { gap: 0.4rem 0.6rem; font-size: 0.78rem; }
+  .site-brand { font-size: 1.15rem; }
+  .site-header { padding-inline: 1.5rem; }
+}
