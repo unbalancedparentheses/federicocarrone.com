@@ -30,8 +30,21 @@
   {%- if group.items %}
   <section class="art-group" id="{{ group.title | slugify }}">
     <h2>{% if lang == "es" %}{{ group.title_es | default(value = group.title) }}{% else %}{{ group.title }}{% endif %}</h2>
+    {#- Items may carry an `era` (e.g. Modern, Premodern): each era gets its
+        own subheading and grid, in the order the eras first appear. -#}
+    {%- set_global eras = [] %}
+    {%- for item in group.items %}
+      {%- set e = item.era | default(value = "") %}
+      {%- if e not in eras %}{% set_global eras = eras | concat(with = e) %}{% endif %}
+    {%- endfor %}
+    {%- for era in eras %}
+    {%- if era %}
+    {%- set first_in_era = group.items | filter(attribute = "era", value = era) | first %}
+    <h3 class="art-era" id="{{ group.title | slugify }}-{{ era | slugify }}">{% if lang == "es" %}{{ first_in_era.era_es | default(value = era) }}{% else %}{{ era }}{% endif %}</h3>
+    {%- endif %}
     <ul class="art-grid">
       {%- for item in group.items %}
+      {%- if item.era | default(value = "") == era %}
       {%- set source = item.source | default(value = "") -%}
       {%- set note = item.description | default(value = "") -%}
       {%- if lang == "es" -%}
@@ -48,8 +61,8 @@
               path = item.image,
               alt = alt,
               class = "",
-              sizes = "(max-width: 560px) 45vw, 13rem",
-              widths = [240, 480],
+              sizes = "(max-width: 560px) 45vw, 17rem",
+              widths = [320, 640],
               eager = first_image,
               style = ""
             ) }}
@@ -67,8 +80,10 @@
           </figcaption>
         </figure>
       </li>
+      {%- endif %}
       {%- endfor %}
     </ul>
+    {%- endfor %}
   </section>
   {%- endif %}
   {%- endfor %}
