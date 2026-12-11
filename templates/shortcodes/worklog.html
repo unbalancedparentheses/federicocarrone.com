@@ -1,0 +1,40 @@
+{#- A year of GitHub activity from data/worklog.json (scripts/generate_worklog.py). -#}
+{%- set w = load_data(path = "data/worklog.json") -%}
+{%- if lang == "es" -%}
+  {%- set months = ["ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sep", "oct", "nov", "dic"] -%}
+{%- else -%}
+  {%- set months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"] -%}
+{%- endif -%}
+<div class="worklog">
+  <p class="worklog-summary">{% if lang == "es" %}{{ w.total | num_format(locale = "es-AR") }} contribuciones en GitHub entre el {{ w.from | date(format = "%-d de %B de %Y", locale = "es_AR") }} y el {{ w.to | date(format = "%-d de %B de %Y", locale = "es_AR") }}, en {{ w.active_days }} días activos.{% else %}{{ w.total | num_format }} contributions on GitHub from {{ w.from | date(format = "%B %-d, %Y") }} to {{ w.to | date(format = "%B %-d, %Y") }}, on {{ w.active_days }} active days.{% endif %}</p>
+  <div class="worklog-calendar" style="--weeks: {{ w.weeks }}">
+    <div class="worklog-months" aria-hidden="true">
+      {%- for m in w.months %}<span style="grid-column: {{ m.col }}">{{ months[m.month] }}</span>{% endfor -%}
+    </div>
+    <div class="worklog-days" role="img" aria-label="{% if lang == "es" %}Calendario de actividad del último año{% else %}Activity calendar for the last year{% endif %}">
+      {%- for i in range(end = w.offset) %}<span class="wl-blank"></span>{% endfor -%}
+      {%- for d in w.days %}<span class="wl-{{ d.2 }}" title="{{ d.0 }}: {{ d.1 }}"></span>{% endfor -%}
+    </div>
+  </div>
+  <p class="worklog-legend" aria-hidden="true">{% if lang == "es" %}menos{% else %}less{% endif %} <span class="wl-0"></span><span class="wl-1"></span><span class="wl-2"></span><span class="wl-3"></span><span class="wl-4"></span> {% if lang == "es" %}más{% else %}more{% endif %}</p>
+  <table class="worklog-projects">
+    <thead><tr>
+      <th scope="col">{% if lang == "es" %}Proyecto{% else %}Project{% endif %}</th>
+      <th scope="col">{% if lang == "es" %}Actividad semanal{% else %}Weekly activity{% endif %}</th>
+      <th scope="col" class="num">{% if lang == "es" %}Días{% else %}Days{% endif %}</th>
+      <th scope="col" class="num">Commits</th>
+      <th scope="col" class="num">{% if lang == "es" %}Último{% else %}Last{% endif %}</th>
+    </tr></thead>
+    <tbody>
+    {%- for r in w.repos %}
+      <tr>
+        <td><a href="{{ r.url | safe }}">{{ r.name }}</a></td>
+        <td class="worklog-weeks" aria-hidden="true"><div>{% for l in r.weeks %}<span class="wl-{{ l }}"></span>{% endfor %}</div></td>
+        <td class="num">{{ r.days }}</td>
+        <td class="num">{% if lang == "es" %}{{ r.commits | num_format(locale = "es-AR") }}{% else %}{{ r.commits | num_format }}{% endif %}</td>
+        <td class="num">{% if r.last %}<time datetime="{{ r.last }}">{% if lang == "es" %}{{ r.last | date(format = "%-d %b", locale = "es_AR") }}{% else %}{{ r.last | date(format = "%b %-d") }}{% endif %}</time>{% endif %}</td>
+      </tr>
+    {%- endfor %}
+    </tbody>
+  </table>
+</div>

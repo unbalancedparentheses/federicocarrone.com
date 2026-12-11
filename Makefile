@@ -1,4 +1,4 @@
-.PHONY: uba uba-todo check-translations stamp-translations all build build-css watch check test test-scripts test-site test-built machine-readable check-python check-js check-site check-generated check-links check-ai generate-collections generate-explore-map generate-ideas generate-related generate-search-index new-article new-episode add-video add-art fetch-posters fetch-backlog-posters fetch-backlog-logos optimize-images lighthouse figures
+.PHONY: uba uba-todo check-translations stamp-translations all build build-css watch check test test-scripts test-site test-built machine-readable check-python check-js check-site check-generated check-links check-ai generate-collections generate-explore-map generate-ideas generate-related generate-search-index generate-worklog new-article new-episode add-video add-art fetch-posters fetch-backlog-posters fetch-backlog-logos optimize-images lighthouse figures
 
 NIX_RUN = nix develop --extra-experimental-features 'nix-command flakes' --command
 
@@ -46,6 +46,10 @@ generate-ideas:
 
 generate-related:
 	$(NIX_RUN) python3 scripts/generate_related.py
+
+# The Work page's GitHub calendar (CI refreshes it on every deploy and daily).
+generate-worklog:
+	$(NIX_RUN) python3 scripts/generate_worklog.py
 
 generate-search-index:
 	$(NIX_RUN) python3 scripts/generate_search_index.py

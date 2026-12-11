@@ -6436,3 +6436,65 @@ html:root .reading.paper .prose.lic-plan {
     margin-block-start: -3rem;
   }
 }
+
+/* Work page: a year of GitHub activity (templates/shortcodes/worklog.html).
+   Both the calendar and the weekly bars stretch to the reading column. */
+.worklog {
+  font-family: var(--font-ui);
+  font-size: 0.8rem;
+  margin: 1.5rem 0 2.5rem;
+
+  .worklog-summary { font-family: var(--font-text); font-size: 1rem; }
+
+  .worklog-months,
+  .worklog-days {
+    display: grid;
+    grid-template-columns: repeat(var(--weeks), 1fr);
+    gap: 2px;
+  }
+  .worklog-months {
+    color: var(--color-light-darker);
+    margin-bottom: 4px;
+    span { white-space: nowrap; }
+  }
+  .worklog-days {
+    grid-auto-flow: column;
+    grid-template-rows: repeat(7, auto);
+    span { aspect-ratio: 1; }
+  }
+
+  [class^="wl-"] { display: block; border-radius: 1.5px; }
+  .wl-blank { background: none; }
+  .wl-0 { background: var(--color-rule); }
+  .wl-1 { background: color-mix(in srgb, var(--color-dark) 25%, transparent); }
+  .wl-2 { background: color-mix(in srgb, var(--color-dark) 45%, transparent); }
+  .wl-3 { background: color-mix(in srgb, var(--color-dark) 70%, transparent); }
+  .wl-4 { background: var(--color-dark); }
+
+  .worklog-legend {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 2px;
+    color: var(--color-light-darker);
+    margin: 0.5rem 0 2rem;
+    span { width: 10px; height: 10px; }
+  }
+
+  table.worklog-projects {
+    display: table;
+    width: 100%;
+    border: 0;
+    border-collapse: collapse;
+    margin: 0;
+    th, td { border: 0; background: none; padding: 0.3rem 0.6rem 0.3rem 0; white-space: nowrap; font-size: 0.8rem; }
+    th { font-weight: 600; text-align: left; color: var(--color-light-darker); }
+    tbody tr { border-top: 1px solid var(--color-rule); }
+    .num { text-align: right; font-variant-numeric: tabular-nums; }
+  }
+  td.worklog-weeks {
+    width: 100%;
+    div { display: flex; gap: 1px; height: 11px; }
+    span { flex: 1; }
+  }
+}

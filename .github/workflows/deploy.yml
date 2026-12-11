@@ -4,6 +4,9 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+  # Daily rebuild so the Work page's GitHub calendar stays current.
+  schedule:
+    - cron: "17 9 * * *"
 
 permissions:
   contents: write
@@ -43,6 +46,16 @@ jobs:
           else
             find static/processed_images -mindepth 1 -delete
           fi
+
+      # Refresh data/worklog.json for the Work page from GitHub's public
+      # profile data. The workflow's own short-lived token is enough; it is
+      # passed only in the environment and never printed. On failure the
+      # committed snapshot is used.
+      - name: Refresh Work page data
+        continue-on-error: true
+        run: nix develop --extra-experimental-features 'nix-command flakes' --command python3 scripts/generate_worklog.py
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
 
       - name: Run checks and source validation
         run: |
