@@ -6,6 +6,11 @@ every contribution, private repositories included, as bare numbers; the project
 list names public repositories only. Needs a token in GITHUB_TOKEN (CI passes
 the workflow's own token) or `gh auth token`; the token is never printed or
 written anywhere.
+
+GitHub's contribution data leaves out some public repositories even when their
+commits are credited to the account, so the list is completed from each
+owner's public repositories pushed to during the year, counting the user's
+commits on their default branch.
 """
 
 import datetime as dt
@@ -13,12 +18,12 @@ import json
 import os
 import subprocess
 import sys
+import urllib.error
 import urllib.request
 from pathlib import Path
 
 USER = "unbalancedparentheses"
 OUT = Path(__file__).resolve().parent.parent / "data" / "worklog.json"
-TOP = 20
 # Shade steps, as in `worklog`: past the last step a day or week gets no darker,
 # since agents commit in bursts.
 DAY_STEPS = (1, 3, 6, 10)
@@ -74,6 +79,56 @@ def graphql(tok, query, variables):
     return body["data"]["user"]["contributionsCollection"]
 
 
+def rest(tok, url):
+    """GET a REST endpoint; returns the JSON and the next page's URL, if any."""
+    if not url.startswith("https://"):
+        url = "https://api.github.com/" + url
+    req = urllib.request.Request(url, headers={
+        "Authorization": f"bearer {tok}",
+        "Accept": "application/vnd.github+json",
+        "User-Agent": "federicocarrone.com-worklog",
+    })
+    with urllib.request.urlopen(req, timeout=60) as r:
+        body = json.load(r)
+        nxt = None
+        for part in (r.headers.get("Link") or "").split(","):
+            if 'rel="next"' in part:
+                nxt = part[part.index("<") + 1:part.index(">")]
+    return body, nxt
+
+
+def missing_repos(tok, owners, known, start, end):
+    """Public repositories GitHub's contribution data skipped, with the user's
+    commits per day on their default branch."""
+    since, until = f"{start.isoformat()}T00:00:00Z", f"{end.isoformat()}T23:59:59Z"
+    found = {}
+    for owner in sorted(owners):
+        kind = "users" if owner == USER else "orgs"
+        url = f"{kind}/{owner}/repos?type={'owner' if owner == USER else 'public'}&sort=pushed&per_page=100"
+        while url:
+            repos, url = rest(tok, url)
+            for r in repos:
+                if (r.get("pushed_at") or "") < since:
+                    url = None  # sorted by push date: the rest are older
+                    break
+                name = r["full_name"]
+                if r["private"] or r["fork"] or name in known or name == f"{USER}/{USER}":
+                    continue
+                counts = {}
+                curl = f"repos/{name}/commits?author={USER}&since={since}&until={until}&per_page=100"
+                try:
+                    while curl:
+                        commits, curl = rest(tok, curl)
+                        for c in commits:
+                            d = c["commit"]["author"]["date"][:10]
+                            counts[d] = counts.get(d, 0) + 1
+                except urllib.error.HTTPError:
+                    continue  # empty repository
+                if counts:
+                    found[name] = {"url": r["html_url"], "days": counts}
+    return found
+
+
 def repo_days(tok, start, end, names):
     """Per public repository, its commit count on each day of the window.
 
@@ -122,15 +177,21 @@ def main():
         # The profile README repository is not a project.
         and e["repository"]["nameWithOwner"] != f"{USER}/{USER}"
     ]
-    public.sort(key=lambda e: -e["contributions"]["totalCount"])
-    public = public[:TOP]
     per_day = repo_days(tok, start, today, [e["repository"]["nameWithOwner"] for e in public])
+    projects = [
+        (e["repository"]["nameWithOwner"], e["repository"]["url"], e["contributions"]["totalCount"])
+        for e in public
+    ]
+    owners = {USER} | {name.split("/", 1)[0] for name, _, _ in projects}
+    for name, extra in missing_repos(tok, owners, {n for n, _, _ in projects}, start, today).items():
+        per_day[name] = extra["days"]
+        projects.append((name, extra["url"], sum(extra["days"].values())))
+    projects.sort(key=lambda p: -p[2])
 
     first_monday = start - dt.timedelta(days=start.weekday())
     weeks = (today - first_monday).days // 7 + 1
     repos = []
-    for e in public:
-        name = e["repository"]["nameWithOwner"]
+    for name, url, commits in projects:
         counts = per_day[name]
         weekly = [0] * weeks
         for d, c in counts.items():
@@ -140,8 +201,8 @@ def main():
         repos.append({
             "name": name.split("/", 1)[1],
             "owner": name.split("/", 1)[0],
-            "url": e["repository"]["url"],
-            "commits": e["contributions"]["totalCount"],
+            "url": url,
+            "commits": commits,
             "days": sum(1 for c in counts.values() if c),
             "last": max(counts) if counts else None,
             "weeks": [level(c, WEEK_STEPS) for c in weekly],

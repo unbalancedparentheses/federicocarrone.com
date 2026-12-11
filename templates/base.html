@@ -171,7 +171,8 @@
   {#- Link previews get a 1200x630 JPEG: several platforms (LinkedIn among
       them) will not show a WebP. Pages use their header image, series use
       theirs, everything else the site card. -#}
-  {%- set share_src = page.extra.header_image | default(value = section.extra.header_image | default(value = "")) -%}
+  {#- share_image overrides the header image for pages that have none, such as Work. -#}
+  {%- set share_src = page.extra.share_image | default(value = section.extra.share_image | default(value = page.extra.header_image | default(value = section.extra.header_image | default(value = "")))) -%}
   {%- if not share_src and page.extra.thumbnail -%}
     {%- set share_src = "/images/talks/" ~ page.extra.thumbnail -%}
   {%- endif -%}
@@ -185,7 +186,7 @@
   <meta property="og:image" content="{{ share_url | safe }}" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
-  <meta property="og:image:alt" content="{{ page.extra.header_image_alt | default(value = section.extra.header_image_alt | default(value = page.title | default(value = section.title))) }}" />
+  <meta property="og:image:alt" content="{{ page.extra.share_image_alt | default(value = section.extra.share_image_alt | default(value = page.extra.header_image_alt | default(value = section.extra.header_image_alt | default(value = page.title | default(value = section.title))))) }}" />
   {%- elif page.extra.thumbnail %}
   <meta property="og:image" content="https://federicocarrone.com/images/talks/{{ page.extra.thumbnail }}" />
   <meta property="og:image:alt" content="{{ page.title | default(value='Federico Carrone') }}" />
@@ -194,7 +195,7 @@
   <meta property="og:image:alt" content="Federico Carrone" />
   {%- endif %}
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="{%- if page.title %}{{ page.extra.seo_title | default(value=page.title) }}{% elif section.title %}{{ section.title }}{% else %}Federico Carrone{% endif -%}" />
+  <meta name="twitter:title" content="{%- if page.title %}{{ page.extra.seo_title | default(value=page.title) }}{% elif section.title %}{{ section.extra.seo_title | default(value=section.title) }}{% else %}Federico Carrone{% endif -%}" />
   <meta name="twitter:description" content="{{ meta_desc }}" />
   {%- if share_url %}
   <meta name="twitter:image" content="{{ share_url | safe }}" />

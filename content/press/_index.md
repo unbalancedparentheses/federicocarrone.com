@@ -4,6 +4,7 @@ template = "page.html"
 description = "Press coverage of Federico Carrone's projects, starting with the Complex Systems degree at the University of Buenos Aires."
 
 [extra]
+schema_type = "CollectionPage"
 meta_description = "Press coverage of Federico Carrone's projects, including UBA's Licenciatura en Sistemas Complejos."
 header_image = "/images/photos/lsc-launch-fce-2026.webp"
 header_image_caption = "Launch of the Licenciatura en Sistemas Complejos at UBA's School of Economics, November 11, 2026. Photo: UBA."

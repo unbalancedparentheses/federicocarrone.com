@@ -4,6 +4,7 @@ template = "page.html"
 description = "Notas de prensa sobre los proyectos de Federico Carrone, empezando por la Licenciatura en Sistemas Complejos de la Universidad de Buenos Aires."
 
 [extra]
+schema_type = "CollectionPage"
 source_hash = "e4bab3b3937c07f8"
 meta_description = "Notas de prensa sobre los proyectos de Federico Carrone, entre ellos la Licenciatura en Sistemas Complejos de la UBA."
 header_image = "/images/photos/lsc-launch-fce-2026.webp"

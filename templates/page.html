@@ -4,17 +4,17 @@
 
 {% block title -%}
   {% if page is defined -%}
-    {{ page.title }}
+    {{ page.extra.seo_title | default(value = page.title) }}
   {%- elif section is defined -%}
-    {{ section.title }}
+    {{ section.extra.seo_title | default(value = section.title) }}
   {%- endif %} | Federico Carrone
 {%- endblock title %}
 
 {% block long_title -%}
   {% if page is defined -%}
-    {{ page.title }}
+    {{ page.extra.seo_title | default(value = page.title) }}
   {%- elif section is defined -%}
-    {{ section.title }}
+    {{ section.extra.seo_title | default(value = section.title) }}
   {%- endif %}
 {%- endblock long_title %}
 
@@ -26,8 +26,17 @@
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "TechArticle",
+    {#- schema_type: TechArticle by default; ProfilePage or CollectionPage for non-essay pages. -#}
+    {%- set schema_type = item.extra.schema_type | default(value = "TechArticle") %}
+    "@type": "{{ schema_type }}",
+    {%- if schema_type == "TechArticle" %}
     "headline": {{ item.title | json_encode | safe }},
+    {%- else %}
+    "name": {{ item.extra.seo_title | default(value = item.title) | json_encode | safe }},
+    {%- endif %}
+    {%- if schema_type == "ProfilePage" %}
+    "mainEntity": { "@id": "https://federicocarrone.com/about/#person" },
+    {%- endif %}
     {%- if item.description %}
     "description": {{ item.description | json_encode | safe }},
     {%- endif %}
