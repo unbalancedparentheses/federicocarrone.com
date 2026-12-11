@@ -5513,7 +5513,13 @@ main > .search-page > h1 {
     &::before { content: none; }
   }
 
-  figure { margin: 0; }
+  /* Figures elsewhere cap their contents at 50vh, which squashed tall card
+     art (width stayed 100%). Pieces here keep their full natural ratio. */
+  figure {
+    margin: 0;
+
+    :not(figcaption) { max-height: none; }
+  }
 
   .art-image {
     display: block;
