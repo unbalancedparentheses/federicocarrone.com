@@ -1,14 +1,18 @@
 +++
 title = "Work"
 template = "page.html"
-description = "What I worked on over the last year, day by day, from GitHub."
+description = "A year of work, day by day."
 
 [extra]
 meta_description = "Federico Carrone's last year of work on GitHub: a day-by-day activity calendar and the public projects behind it."
 +++
 
-Every square is a day. The darker it is, the more I committed, opened or reviewed on GitHub that day. Many of the projects I work on are private. They show up in the calendar but not in the list, which only has the public projects with the most commits. The bars show each one week by week, so you can see when a project started, when it took over and when I left it.
+What I did over the last year, as GitHub saw it. Every square is a day, and the darker it is, the more commits, pull requests and reviews that day had.
+
+I do almost all of this work with AI agents, and agents commit in bursts. Some days have hundreds. That's why a square stops getting darker past ten commits.
+
+Many of my projects are private. They count in the calendar but don't appear in the list. The list has the public projects with the most commits this year, and each bar is one project week by week: you can see when it started, when it took all my time and when I left it.
 
 {{ worklog() }}
 
-The page updates every day from GitHub's public profile data. Most of this work is with AI agents, which commit in bursts, so past ten commits a day stops getting darker.
+The data comes from my public GitHub profile, and the page updates itself every day.
