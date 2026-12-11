@@ -6491,6 +6491,7 @@ html:root .reading.paper .prose.lic-plan {
     th { font-weight: 600; text-align: left; color: var(--color-light-darker); }
     tbody tr { border-top: 1px solid var(--color-rule); }
     .num { text-align: right; font-variant-numeric: tabular-nums; }
+    tr.worklog-private { border-top: 2px solid var(--color-rule); color: var(--color-light-darker); font-style: italic; }
   }
   td.worklog-weeks {
     width: 100%;
@@ -6516,4 +6517,14 @@ html:root .reading.paper .prose.lic-plan {
   #menu > ul { gap: 0.4rem 0.6rem; font-size: 0.78rem; }
   .site-brand { font-size: 1.15rem; }
   .site-header { padding-inline: 1.5rem; }
+}
+
+/* Home page band: the Work calendar on the dark ground, linking to /work/. */
+.home-worklog .home-worklog-link {
+  display: block;
+  margin: 0;
+  color: var(--color-light-darker);
+  text-decoration: none;
+  .worklog-legend { margin-bottom: 0; }
+  &:hover .worklog-days { opacity: 0.85; }
 }

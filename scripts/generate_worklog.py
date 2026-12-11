@@ -37,6 +37,7 @@ CALENDAR = """
 query($login: String!, $from: DateTime!, $to: DateTime!) {
   user(login: $login) {
     contributionsCollection(from: $from, to: $to) {
+      restrictedContributionsCount
       contributionCalendar { totalContributions weeks { contributionDays { date contributionCount } } }
       commitContributionsByRepository(maxRepositories: 100) {
         repository { nameWithOwner url isPrivate isFork }
@@ -208,6 +209,26 @@ def main():
             "weeks": [level(c, WEEK_STEPS) for c in weekly],
         })
 
+    # Private work as one unnamed line: GitHub's count of private
+    # contributions, and per day whatever the calendar has beyond the public
+    # projects' commits.
+    public_by_day = {}
+    for counts in per_day.values():
+        for d, c in counts.items():
+            public_by_day[d] = public_by_day.get(d, 0) + c
+    private_days = {d: c - public_by_day.get(d, 0) for d, c in days if c > public_by_day.get(d, 0)}
+    private_weeks = [0] * weeks
+    for d, c in private_days.items():
+        i = (dt.date.fromisoformat(d) - first_monday).days // 7
+        if 0 <= i < weeks:
+            private_weeks[i] += c
+    private = {
+        "commits": cal["restrictedContributionsCount"],
+        "days": len(private_days),
+        "last": max(private_days) if private_days else None,
+        "weeks": [level(c, WEEK_STEPS) for c in private_weeks],
+    }
+
     # Monday-first grid like `worklog year`: blank cells before the first day,
     # then one cell per day, filled column by column.
     offset = dt.date.fromisoformat(days[0][0]).weekday()
@@ -230,6 +251,7 @@ def main():
         "months": months,
         "days": [[d, c, level(c, DAY_STEPS)] for d, c in days],
         "repos": repos,
+        "private": private,
     }
     OUT.write_text(json.dumps(data, indent=1) + "\n")
     print(f"wrote {OUT.relative_to(OUT.parent.parent)}: {data['total']} contributions, "

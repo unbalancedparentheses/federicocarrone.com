@@ -276,4 +276,13 @@
   ]
 }
 </script>
+{#- A year of work: the Work page's calendar, linking to it. -#}
+{%- set w = load_data(path = "data/worklog.json") %}
+<section class="home-section home-worklog" aria-labelledby="work-heading">
+  <div class="section-head"><h2 id="work-heading">{{ trans(key = "nav_work", lang = lang) }}</h2><a href="{{ lp }}/work/">{% if lang == "es" %}{{ w.active_days }} días activos en el último año{% else %}{{ w.active_days }} active days in the last year{% endif %}</a></div>
+  <a class="worklog home-worklog-link" href="{{ lp }}/work/" aria-label="{% if lang == "es" %}Ver el último año de trabajo{% else %}See the last year of work{% endif %}">
+    {% include "partials/worklog-calendar.html" %}
+  </a>
+</section>
+
 {% endblock body %}

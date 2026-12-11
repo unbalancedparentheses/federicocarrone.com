@@ -15,7 +15,7 @@ What I did over the last year, as GitHub saw it. Every square is a day, and the 
 
 I do almost all of this work with AI agents, and agents commit in bursts. Some days have hundreds. That's why a square stops getting darker past ten commits.
 
-Many of my projects are private. They count in the calendar but don't appear in the list. The list has every public project I worked on this year, ordered by commits, and each bar is one project week by week: you can see when it started, when it took all my time and when I left it.
+Many of my projects are private. They count in the calendar and share the last line of the list, without names. The list has every public project I worked on this year, ordered by commits, and each bar is one project week by week: you can see when it started, when it took all my time and when I left it.
 
 {{ worklog() }}
 

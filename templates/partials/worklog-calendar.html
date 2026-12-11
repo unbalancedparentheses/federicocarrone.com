@@ -1,0 +1,16 @@
+{#- The day calendar of data/worklog.json, used by the Work page and the home page. Expects `w` and `lang`. -#}
+{%- if lang == "es" -%}
+  {%- set months = ["ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sep", "oct", "nov", "dic"] -%}
+{%- else -%}
+  {%- set months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"] -%}
+{%- endif -%}
+  <div class="worklog-calendar" style="--weeks: {{ w.weeks }}">
+    <div class="worklog-months" aria-hidden="true">
+      {%- for m in w.months %}<span style="grid-column: {{ m.col }}">{{ months[m.month] }}</span>{% endfor -%}
+    </div>
+    <div class="worklog-days" role="img" aria-label="{% if lang == "es" %}Calendario de actividad del último año{% else %}Activity calendar for the last year{% endif %}">
+      {%- for i in range(end = w.offset) %}<span class="wl-blank"></span>{% endfor -%}
+      {%- for d in w.days %}<span class="wl-{{ d.2 }}" title="{{ d.0 }}: {{ d.1 }}"></span>{% endfor -%}
+    </div>
+  </div>
+  <p class="worklog-legend" aria-hidden="true">{% if lang == "es" %}menos{% else %}less{% endif %} <span class="wl-0"></span><span class="wl-1"></span><span class="wl-2"></span><span class="wl-3"></span><span class="wl-4"></span> {% if lang == "es" %}más{% else %}more{% endif %}</p>
