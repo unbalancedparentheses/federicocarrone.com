@@ -1,0 +1,394 @@
+# Areas and short descriptions for the Work page's project list.
+# scripts/generate_worklog.py reads this file. A public repository that isn't
+# listed here goes under "Other" with its GitHub description.
+# hide = true keeps a repository out of the list (its commits still count in
+# the calendar).
+
+areas = [
+  { id = "lang", en = "Languages, compilers and systems", es = "Lenguajes, compiladores y sistemas" },
+  { id = "hw", en = "Verified hardware", es = "Hardware verificado" },
+  { id = "crypto", en = "Cryptography, ZK proofs and Ethereum", es = "Criptografía, pruebas ZK y Ethereum" },
+  { id = "finance", en = "Finance, risk and mathematics", es = "Finanzas, riesgo y matemática" },
+  { id = "tools", en = "Tools and applications", es = "Herramientas y aplicaciones" },
+  { id = "research", en = "Research, teaching and books", es = "Investigación, docencia y libros" },
+  { id = "study", en = "Reading lists", es = "Guías de lectura" },
+  { id = "sites", en = "Websites", es = "Sitios" },
+  { id = "other", en = "Other", es = "Otros" },
+]
+
+[projects."lambdaclass/.github"]
+hide = true
+
+[projects."unbalancedparentheses/homebrew-readtube"]
+hide = true
+
+# Languages, compilers and systems
+
+[projects."unbalancedparentheses/concrete2"]
+area = "lang"
+en = "A systems language with explicit contracts and machine-checked evidence, built in Lean."
+es = "Un lenguaje de sistemas con contratos explícitos y pruebas verificadas por máquina, hecho en Lean."
+
+[projects."lambdaclass/concrete"]
+area = "lang"
+en = "The first Concrete: linear ownership, explicit capabilities and proofs in Lean."
+es = "El primer Concrete: ownership lineal, capacidades explícitas y pruebas en Lean."
+
+[projects."lambdaclass/leanprof"]
+area = "lang"
+en = "A profiler that says why Lean 4 code is slow and how to fix it."
+es = "Un profiler que dice por qué el código en Lean 4 es lento y cómo arreglarlo."
+
+[projects."lambdaclass/lean-compiler-backend"]
+area = "lang"
+en = "A native compiler backend written in Lean 4, starting from a port of QBE."
+es = "Un backend de compilador nativo escrito en Lean 4, empezando por un port de QBE."
+
+[projects."lambdaclass/spawned"]
+area = "lang"
+en = "Erlang-style actors for Rust, with their guarantees checked once with TLA+ and simulation."
+es = "Actores al estilo Erlang para Rust, con sus garantías verificadas una vez con TLA+ y simulación."
+
+[projects."unbalancedparentheses/lean4-baremetal"]
+area = "lang"
+en = "A Lean 4 runtime to run verified programs directly on hardware."
+es = "Un runtime de Lean 4 para correr programas verificados directo sobre el hardware."
+
+[projects."unbalancedparentheses/verified-still-broken"]
+area = "lang"
+en = "Five Lean 4 proofs that compile and sit on real bugs. Companion to an essay."
+es = "Cinco pruebas en Lean 4 que compilan y esconden bugs reales. Acompaña un ensayo."
+
+# Verified hardware
+
+[projects."lambdaclass/lambda-hdl"]
+area = "hw"
+en = "A hardware description language embedded in Lean 4, with proofs."
+es = "Un lenguaje de descripción de hardware embebido en Lean 4, con pruebas."
+
+[projects."lambdaclass/lambda-gpu"]
+area = "hw"
+en = "A formally verified 64-bit GPU, built in Lean 4 on lambda-hdl."
+es = "Una GPU de 64 bits verificada formalmente, hecha en Lean 4 sobre lambda-hdl."
+
+[projects."unbalancedparentheses/verified-hardware-synthesis"]
+area = "hw"
+en = "A research plan: a spec goes in, e-graphs explore the designs, Lean proves them."
+es = "Un plan de investigación: entra una especificación, los e-graphs exploran diseños y Lean los demuestra."
+
+# Cryptography, ZK proofs and Ethereum
+
+[projects."lambdaclass/ethrex"]
+area = "crypto"
+en = "An Ethereum execution client in Rust, for L1 and L2."
+es = "Un cliente de ejecución de Ethereum en Rust, para L1 y L2."
+
+[projects."lambdaclass/ethrex-db"]
+area = "crypto"
+en = "A storage engine for Ethereum state, for ethrex."
+es = "Un motor de almacenamiento del estado de Ethereum, para ethrex."
+
+[projects."yetanotherco/lambda_vm"]
+area = "crypto"
+en = "A small, auditable RISC-V virtual machine that produces proofs, in Rust."
+es = "Una máquina virtual RISC-V chica y auditable que genera pruebas, en Rust."
+
+[projects."unbalancedparentheses/lambda-leanvm"]
+area = "crypto"
+en = "A faster CPU prover for the Ethereum Foundation's leanVM, with identical proofs."
+es = "Un prover más rápido en CPU para la leanVM de la Ethereum Foundation, con pruebas idénticas."
+
+[projects."unbalancedparentheses/zkvm-bench"]
+area = "crypto"
+en = "Lambda VM against ZisK and Pico, proving Ethereum blocks on RTX 5090s."
+es = "Lambda VM contra ZisK y Pico, probando bloques de Ethereum en RTX 5090."
+
+[projects."lambdaclass/CommitLLM"]
+area = "crypto"
+en = "A cryptographic protocol to commit to and audit the inference of open-weight LLMs."
+es = "Un protocolo criptográfico para comprometer y auditar la inferencia de LLMs de pesos abiertos."
+
+[projects."lambdaclass/eth-agent"]
+area = "crypto"
+en = "Lets AI agents use Ethereum, with spending limits and human approval."
+es = "Para que agentes de IA usen Ethereum, con límites de gasto y aprobación humana."
+
+[projects."lambdaclass/ethrexdb"]
+area = "crypto"
+en = "A new state database for ethrex, with copy-on-write pages and io_uring."
+es = "Una base de datos nueva para el estado de ethrex, con páginas copy-on-write e io_uring."
+
+[projects."lambdaclass/ethrex-scan"]
+area = "crypto"
+en = "An Ethereum block explorer in Rust, fast and without ads, on top of ethrex."
+es = "Un explorador de bloques de Ethereum en Rust, rápido y sin publicidad, sobre ethrex."
+
+[projects."lambdaclass/ethrex-builder"]
+area = "crypto"
+en = "Research on Ethereum block building with ethrex, measured against Flashbots' rbuilder."
+es = "Investigación sobre construcción de bloques de Ethereum con ethrex, medida contra el rbuilder de Flashbots."
+
+[projects."lambdaclass/ethrex-node"]
+area = "crypto"
+en = "A whole Ethereum node in one program, with one command to set it up and upgrade it."
+es = "Un nodo de Ethereum completo en un solo programa, con un comando para instalarlo y actualizarlo."
+
+[projects."lambdaclass/ethrex-replay"]
+area = "crypto"
+en = "Re-executes Ethereum blocks with ethrex."
+es = "Vuelve a ejecutar bloques de Ethereum con ethrex."
+
+[projects."lambdaclass/ethrex-ethproofs"]
+area = "crypto"
+en = "An EthProofs client built on ethrex."
+es = "Un cliente de EthProofs hecho sobre ethrex."
+
+[projects."lambdaclass/pq-hegota-comparison"]
+area = "crypto"
+en = "Four proposals for post-quantum signatures in Ethereum transactions, measured side by side."
+es = "Cuatro propuestas de firmas post-cuánticas para transacciones de Ethereum, medidas lado a lado."
+
+[projects."lambdaclass/DAppNodePackage-ethrex-generic"]
+area = "crypto"
+en = "The Dappnode package for ethrex."
+es = "El paquete de ethrex para Dappnode."
+
+[projects."lambdaclass/ethrex-apt"]
+area = "crypto"
+en = "The APT repository to install ethrex on Debian and Ubuntu."
+es = "El repositorio APT para instalar ethrex en Debian y Ubuntu."
+
+[projects."lambdaclass/ethrex-tooling"]
+area = "crypto"
+en = "Tooling around ethrex."
+es = "Herramientas alrededor de ethrex."
+
+# Finance, risk and mathematics
+
+[projects."unbalancedparentheses/fatcrash"]
+area = "finance"
+en = "Tail risk, bubble detection and market regimes. Rust core, Python bindings."
+es = "Riesgo de cola, detección de burbujas y regímenes de mercado. Núcleo en Rust, bindings en Python."
+
+[projects."lambdaclass/options_portfolio_backtester"]
+area = "finance"
+en = "Backtests for options and equity portfolios, tail hedges and timing signals."
+es = "Backtesting de carteras de opciones y acciones, coberturas de cola y señales de timing."
+
+[projects."unbalancedparentheses/forex-centuries"]
+area = "finance"
+en = "Long-run financial and economic data: 27 sources, about 240 countries, from year 1 to today."
+es = "Datos financieros y económicos de largo plazo: 27 fuentes, unos 240 países, del año 1 a hoy."
+
+[projects."unbalancedparentheses/finance_research"]
+area = "finance"
+en = "Notebooks on options backtesting, tail hedging and carry."
+es = "Notebooks sobre backtesting de opciones, coberturas de cola y carry."
+
+[projects."lambdaclass/finance_playground"]
+area = "finance"
+en = "Notebooks to try out ideas in economics and finance."
+es = "Notebooks para probar ideas de economía y finanzas."
+
+[projects."lambdaclass/lean-extremevaluetheory"]
+area = "finance"
+en = "Extreme value theory proved in Lean 4: heavy tails, GEV, peaks over threshold."
+es = "Teoría de valores extremos demostrada en Lean 4: colas pesadas, GEV, picos sobre umbral."
+
+[projects."unbalancedparentheses/lean-ergodicity"]
+area = "finance"
+en = "Ergodicity economics, the Kelly criterion and volatility drag, proved in Lean 4."
+es = "Economía de la ergodicidad, el criterio de Kelly y el volatility drag, demostrados en Lean 4."
+
+# Tools and applications
+
+[projects."lambdaclass/stabileo"]
+area = "tools"
+en = "Structural analysis in the browser: a finite element engine in Rust and WebAssembly."
+es = "Cálculo estructural en el navegador: un motor de elementos finitos en Rust y WebAssembly."
+
+[projects."lambdaclass/tekton"]
+area = "tools"
+en = "A self-hosted platform to run AI coding agents in the background, at scale."
+es = "Una plataforma propia para correr agentes de IA que programan en segundo plano, a escala."
+
+[projects."unbalancedparentheses/readtube"]
+area = "tools"
+en = "Turns YouTube videos into typeset ebooks."
+es = "Convierte videos de YouTube en ebooks bien diagramados."
+
+[projects."unbalancedparentheses/glidecast"]
+area = "tools"
+en = "Low-latency video of just the part of the desktop you're looking at."
+es = "Video de baja latencia de la parte del escritorio que estás mirando."
+
+[projects."unbalancedparentheses/stoa"]
+area = "tools"
+en = "One prompt to several LLMs, with the answers side by side. Native, in Rust."
+es = "Un prompt a varios LLMs, con las respuestas lado a lado. App nativa en Rust."
+
+[projects."unbalancedparentheses/llm-archive"]
+area = "tools"
+en = "Search and analyze conversations with Claude Code and Codex."
+es = "Para buscar y analizar conversaciones con Claude Code y Codex."
+
+[projects."unbalancedparentheses/DNA"]
+area = "tools"
+en = "A pipeline that reads a genome for health risks."
+es = "Un pipeline que lee un genoma buscando riesgos de salud."
+
+[projects."lambdaclass/argentum"]
+area = "tools"
+en = "Argentum Online rewritten: a server in Elixir and a client in Rust and Bevy."
+es = "Argentum Online reescrito: servidor en Elixir y cliente en Rust y Bevy."
+
+[projects."unbalancedparentheses/worldforge"]
+area = "tools"
+en = "Programmable 3D worlds made of Gaussian splats, generated from a seed."
+es = "Mundos 3D programables hechos de Gaussian splats, generados a partir de una semilla."
+
+# Research, teaching and books
+
+[projects."unbalancedparentheses/licenciatura-en-sistemas-complejos"]
+area = "research"
+en = "The program document of the UBA degree in Complex Systems."
+es = "El documento del plan de la Licenciatura en Sistemas Complejos de la UBA."
+
+[projects."unbalancedparentheses/pelucavirga-santisiri-osint"]
+area = "research"
+en = "A reproducible OSINT analysis of two X accounts: social graph, timestamps and a timing test."
+es = "Un análisis OSINT reproducible de dos cuentas de X: grafo social, timestamps y un test de timing."
+
+[projects."unbalancedparentheses/cryptography_in_rust_for_hackers"]
+area = "research"
+en = "A book on cryptography, implemented in Rust."
+es = "Un libro de criptografía, implementada en Rust."
+
+[projects."unbalancedparentheses/distributed_consensus_in_rust_for_hackers"]
+area = "research"
+en = "Distributed consensus, from crash faults to Byzantine protocols, implemented in Rust."
+es = "Consenso distribuido, de fallas por caída a protocolos bizantinos, implementado en Rust."
+
+[projects."unbalancedparentheses/practical_cryptography_and_distributed_ledgers"]
+area = "research"
+en = "Course material on cryptography and distributed ledgers."
+es = "Material de curso sobre criptografía y ledgers distribuidos."
+
+[projects."unbalancedparentheses/the_bayes_way"]
+area = "research"
+en = "A guide to Bayesian statistics."
+es = "Una guía de estadística bayesiana."
+
+[projects."unbalancedparentheses/spawnedshelter"]
+area = "research"
+en = "The best articles, videos, books and talks to learn Erlang and Elixir."
+es = "Los mejores artículos, videos, libros y charlas para aprender Erlang y Elixir."
+
+[projects."unbalancedparentheses/learning_saas"]
+area = "research"
+en = "A guide to building production SaaS with Elixir, Phoenix and React."
+es = "Una guía para hacer SaaS en producción con Elixir, Phoenix y React."
+
+# Reading lists
+
+[projects."unbalancedparentheses/learning_mathematics"]
+area = "study"
+en = "Mathematics."
+es = "Matemática."
+
+[projects."unbalancedparentheses/learning_economics"]
+area = "study"
+en = "Economics: books, papers and courses."
+es = "Economía: libros, papers y cursos."
+
+[projects."unbalancedparentheses/learning_leptokurtic"]
+area = "study"
+en = "Probability and fat tails."
+es = "Probabilidad y colas pesadas."
+
+[projects."unbalancedparentheses/learning_data_science"]
+area = "study"
+en = "Data science."
+es = "Ciencia de datos."
+
+[projects."unbalancedparentheses/learning_systems_and_security"]
+area = "study"
+en = "Systems and security."
+es = "Sistemas y seguridad."
+
+[projects."unbalancedparentheses/learning_luxury"]
+area = "study"
+en = "Luxury: philosophy, business strategy and craft."
+es = "Lujo: filosofía, estrategia de negocio y oficio."
+
+[projects."unbalancedparentheses/learning_nutrition_and_health"]
+area = "study"
+en = "Nutrition and health."
+es = "Nutrición y salud."
+
+[projects."unbalancedparentheses/learning_biology"]
+area = "study"
+en = "Molecular biology, genetics, evolution and neuroscience."
+es = "Biología molecular, genética, evolución y neurociencia."
+
+[projects."unbalancedparentheses/learning_network_protocols"]
+area = "study"
+en = "Network protocols, RFCs and internet infrastructure."
+es = "Protocolos de red, RFCs e infraestructura de internet."
+
+[projects."unbalancedparentheses/learning_programming_language_theory"]
+area = "study"
+en = "Type systems, semantics, parsing and compilers."
+es = "Sistemas de tipos, semántica, parsing y compiladores."
+
+[projects."unbalancedparentheses/learning_game_theory"]
+area = "study"
+en = "Game theory and mechanism design."
+es = "Teoría de juegos y diseño de mecanismos."
+
+[projects."unbalancedparentheses/learning_information_theory"]
+area = "study"
+en = "Entropy, coding and channel capacity."
+es = "Entropía, codificación y capacidad de canal."
+
+[projects."unbalancedparentheses/learning_formal_verification"]
+area = "study"
+en = "Theorem proving with Lean and specifications in TLA+."
+es = "Demostración de teoremas con Lean y especificaciones en TLA+."
+
+[projects."unbalancedparentheses/learning_history_and_philosophy_of_science"]
+area = "study"
+en = "Scientific revolutions, epistemology and the history of ideas."
+es = "Revoluciones científicas, epistemología e historia de las ideas."
+
+[projects."unbalancedparentheses/learning_complex_systems"]
+area = "study"
+en = "Emergence, nonlinear dynamics, power laws and networks."
+es = "Emergencia, dinámica no lineal, leyes de potencia y redes."
+
+[projects."unbalancedparentheses/learning_statistical_mechanics"]
+area = "study"
+en = "Statistical mechanics, thermodynamics and phase transitions."
+es = "Mecánica estadística, termodinámica y transiciones de fase."
+
+[projects."unbalancedparentheses/learning_history_and_geopolitics"]
+area = "study"
+en = "Economic history, grand strategy and geopolitics."
+es = "Historia económica, gran estrategia y geopolítica."
+
+[projects."unbalancedparentheses/learning_decision_theory"]
+area = "study"
+en = "Decision theory, rationality under uncertainty and growth-optimal strategies."
+es = "Teoría de la decisión, racionalidad bajo incertidumbre y estrategias de crecimiento óptimo."
+
+# Websites
+
+[projects."unbalancedparentheses/federicocarrone.com"]
+area = "sites"
+en = "This site."
+es = "Este sitio."
+
+[projects."lambdaclass/lambdaclass_blog"]
+area = "sites"
+en = "LambdaClass's blog."
+es = "El blog de LambdaClass."

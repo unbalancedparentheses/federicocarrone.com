@@ -1,0 +1,20 @@
+{#- One project in the Work page's list. Expects `r` (a repo from data/worklog.json, or the private line with `private = true`) and `lang`. -#}
+<li class="worklog-project{% if private %} worklog-private{% endif %}">
+  <div class="worklog-head">
+    {%- if private %}<span class="worklog-name">{% if lang == "es" %}Proyectos privados{% else %}Private projects{% endif %}</span>
+    {%- else %}<a class="worklog-name" href="{{ r.url | safe }}">{{ r.name }}</a>{% endif %}
+    <span class="worklog-meta">
+      {%- if lang == "es" -%}
+        {{ r.commits | num_format(locale = "es-AR") }} {% if private %}contribuciones{% elif r.commits == 1 %}commit{% else %}commits{% endif %} · {{ r.days }} {% if r.days == 1 %}día{% else %}días{% endif %}{% if r.last %} · último <time datetime="{{ r.last }}">{{ r.last | date(format = "%-d %b", locale = "es_AR") }}</time>{% endif %}
+      {%- else -%}
+        {{ r.commits | num_format }} {% if private %}contributions{% elif r.commits == 1 %}commit{% else %}commits{% endif %} · {{ r.days }} {% if r.days == 1 %}day{% else %}days{% endif %}{% if r.last %} · last <time datetime="{{ r.last }}">{{ r.last | date(format = "%b %-d") }}</time>{% endif %}
+      {%- endif -%}
+    </span>
+  </div>
+  {%- if private %}
+  <p class="worklog-desc">{% if lang == "es" %}Todo lo que no es público, junto y sin nombres.{% else %}Everything that isn't public, together and unnamed.{% endif %}</p>
+  {%- else %}{% if lang == "es" %}{% set desc = r.es %}{% else %}{% set desc = r.en %}{% endif %}{% if desc %}
+  <p class="worklog-desc">{{ desc }}</p>
+  {%- endif %}{% endif %}
+  <div class="worklog-weeks" aria-hidden="true">{% for l in r.weeks %}<span class="wl-{{ l }}"></span>{% endfor %}</div>
+</li>

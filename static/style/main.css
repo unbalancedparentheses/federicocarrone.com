@@ -6481,23 +6481,54 @@ html:root .reading.paper .prose.lic-plan {
     span { width: 10px; height: 10px; }
   }
 
-  table.worklog-projects {
-    display: table;
-    width: 100%;
-    border: 0;
-    border-collapse: collapse;
-    margin: 0;
-    th, td { border: 0; background: none; padding: 0.3rem 0.6rem 0.3rem 0; white-space: nowrap; font-size: 0.8rem; }
-    th { font-weight: 600; text-align: left; color: var(--color-light-darker); }
-    tbody tr { border-top: 1px solid var(--color-rule); }
-    .num { text-align: right; font-variant-numeric: tabular-nums; }
-    tr.worklog-private { border-top: 2px solid var(--color-rule); color: var(--color-light-darker); font-style: italic; }
+  h2 { margin-top: 2.5rem; }
+  h3 {
+    font-family: var(--font-ui);
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--color-light-darker);
+    margin: 2rem 0 0.25rem;
   }
-  td.worklog-weeks {
-    width: 100%;
-    div { display: flex; gap: 1px; height: 11px; }
+  .worklog-intro { font-family: var(--font-text); font-size: 1rem; color: var(--color-light-darker); }
+
+  /* Projects: one stacked block each (name and numbers, description, weekly
+     bar), so the list reads the same on a phone as on a desktop. */
+  .worklog-projects,
+  .worklog-lately {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    > li { margin: 0; padding: 0.7rem 0; border-top: 1px solid var(--color-rule); }
+  }
+  .worklog-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.1rem 1rem;
+  }
+  .worklog-name { font-weight: 600; font-size: 0.9rem; overflow-wrap: anywhere; }
+  .worklog-meta {
+    color: var(--color-light-darker);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+  .worklog-desc {
+    font-family: var(--font-text);
+    font-size: 0.95rem;
+    line-height: 1.4;
+    margin: 0.2rem 0 0.45rem;
+  }
+  .worklog-weeks {
+    display: flex;
+    gap: 1px;
+    height: 9px;
     span { flex: 1; }
   }
+  .worklog-lately .worklog-desc { margin-bottom: 0; }
+  .worklog-private { color: var(--color-light-darker); }
 }
 
 /* Keep the nav on one line between the hamburger breakpoint and wide screens:

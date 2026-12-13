@@ -11,6 +11,10 @@ GitHub's contribution data leaves out some public repositories even when their
 commits are credited to the account, so the list is completed from each
 owner's public repositories pushed to during the year, counting the user's
 commits on their default branch.
+
+data/worklog_projects.toml gives each repository an area and a short
+description in English and Spanish; one missing from it goes under "Other"
+with its GitHub description.
 """
 
 import datetime as dt
@@ -18,12 +22,17 @@ import json
 import os
 import subprocess
 import sys
+import tomllib
 import urllib.error
 import urllib.request
 from pathlib import Path
 
 USER = "unbalancedparentheses"
 OUT = Path(__file__).resolve().parent.parent / "data" / "worklog.json"
+PROJECTS = OUT.parent / "worklog_projects.toml"
+# The "Lately" block: the busiest public projects over this many days.
+LATELY_DAYS = 30
+LATELY_COUNT = 5
 # Shade steps, as in `worklog`: past the last step a day or week gets no darker,
 # since agents commit in bursts.
 DAY_STEPS = (1, 3, 6, 10)
@@ -40,7 +49,7 @@ query($login: String!, $from: DateTime!, $to: DateTime!) {
       restrictedContributionsCount
       contributionCalendar { totalContributions weeks { contributionDays { date contributionCount } } }
       commitContributionsByRepository(maxRepositories: 100) {
-        repository { nameWithOwner url isPrivate isFork }
+        repository { nameWithOwner url description isPrivate isFork }
         contributions { totalCount }
       }
     }
@@ -126,7 +135,7 @@ def missing_repos(tok, owners, known, start, end):
                 except urllib.error.HTTPError:
                     continue  # empty repository
                 if counts:
-                    found[name] = {"url": r["html_url"], "days": counts}
+                    found[name] = {"url": r["html_url"], "description": r.get("description") or "", "days": counts}
     return found
 
 
@@ -180,19 +189,27 @@ def main():
     ]
     per_day = repo_days(tok, start, today, [e["repository"]["nameWithOwner"] for e in public])
     projects = [
-        (e["repository"]["nameWithOwner"], e["repository"]["url"], e["contributions"]["totalCount"])
+        (e["repository"]["nameWithOwner"], e["repository"]["url"], e["contributions"]["totalCount"],
+         e["repository"]["description"] or "")
         for e in public
     ]
-    owners = {USER} | {name.split("/", 1)[0] for name, _, _ in projects}
-    for name, extra in missing_repos(tok, owners, {n for n, _, _ in projects}, start, today).items():
+    owners = {USER} | {p[0].split("/", 1)[0] for p in projects}
+    for name, extra in missing_repos(tok, owners, {p[0] for p in projects}, start, today).items():
         per_day[name] = extra["days"]
-        projects.append((name, extra["url"], sum(extra["days"].values())))
+        projects.append((name, extra["url"], sum(extra["days"].values()), extra["description"]))
     projects.sort(key=lambda p: -p[2])
+
+    meta = tomllib.loads(PROJECTS.read_text())
+    known = meta.get("projects", {})
+    recent_from = (today - dt.timedelta(days=LATELY_DAYS - 1)).isoformat()
 
     first_monday = start - dt.timedelta(days=start.weekday())
     weeks = (today - first_monday).days // 7 + 1
     repos = []
-    for name, url, commits in projects:
+    for name, url, commits, description in projects:
+        info = known.get(name, {})
+        if info.get("hide"):
+            continue
         counts = per_day[name]
         weekly = [0] * weeks
         for d, c in counts.items():
@@ -203,7 +220,11 @@ def main():
             "name": name.split("/", 1)[1],
             "owner": name.split("/", 1)[0],
             "url": url,
+            "area": info.get("area", "other"),
+            "en": info.get("en", description),
+            "es": info.get("es", description),
             "commits": commits,
+            "recent": sum(c for d, c in counts.items() if d >= recent_from),
             "days": sum(1 for c in counts.values() if c),
             "last": max(counts) if counts else None,
             "weeks": [level(c, WEEK_STEPS) for c in weekly],
@@ -240,6 +261,13 @@ def main():
             seen.add((day.year, day.month))
             months.append({"col": col + 1, "month": day.month - 1})
 
+    groups = []
+    for area in meta["areas"]:
+        members = [r for r in repos if r["area"] == area["id"]]
+        if members:
+            groups.append({"en": area["en"], "es": area["es"], "repos": members})
+    lately = sorted((r for r in repos if r["recent"]), key=lambda r: -r["recent"])[:LATELY_COUNT]
+
     data = {
         "user": USER,
         "from": start.isoformat(),
@@ -250,7 +278,10 @@ def main():
         "weeks": (offset + len(days) + 6) // 7,
         "months": months,
         "days": [[d, c, level(c, DAY_STEPS)] for d, c in days],
-        "repos": repos,
+        "projects": len(repos),
+        "lately_days": LATELY_DAYS,
+        "lately": lately,
+        "groups": groups,
         "private": private,
     }
     OUT.write_text(json.dumps(data, indent=1) + "\n")

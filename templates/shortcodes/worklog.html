@@ -4,34 +4,36 @@
 <div class="worklog">
   <p class="worklog-summary">{% if lang == "es" %}{{ w.total | num_format(locale = "es-AR") }} contribuciones en GitHub entre el {{ w.from | date(format = "%-d de %B de %Y", locale = "es_AR") }} y el {{ w.to | date(format = "%-d de %B de %Y", locale = "es_AR") }}, en {{ w.active_days }} días activos.{% else %}{{ w.total | num_format }} contributions on GitHub from {{ w.from | date(format = "%B %-d, %Y") }} to {{ w.to | date(format = "%B %-d, %Y") }}, on {{ w.active_days }} active days.{% endif %}</p>
   {% include "partials/worklog-calendar.html" %}
-  <table class="worklog-projects">
-    <thead><tr>
-      <th scope="col">{% if lang == "es" %}Proyecto{% else %}Project{% endif %}</th>
-      <th scope="col">{% if lang == "es" %}Actividad semanal{% else %}Weekly activity{% endif %}</th>
-      <th scope="col" class="num">{% if lang == "es" %}Días{% else %}Days{% endif %}</th>
-      <th scope="col" class="num">Commits</th>
-      <th scope="col" class="num">{% if lang == "es" %}Último{% else %}Last{% endif %}</th>
-    </tr></thead>
-    <tbody>
-    {%- for r in w.repos %}
-      <tr>
-        <td><a href="{{ r.url | safe }}">{{ r.name }}</a></td>
-        <td class="worklog-weeks" aria-hidden="true"><div>{% for l in r.weeks %}<span class="wl-{{ l }}"></span>{% endfor %}</div></td>
-        <td class="num">{{ r.days }}</td>
-        <td class="num">{% if lang == "es" %}{{ r.commits | num_format(locale = "es-AR") }}{% else %}{{ r.commits | num_format }}{% endif %}</td>
-        <td class="num">{% if r.last %}<time datetime="{{ r.last }}">{% if lang == "es" %}{{ r.last | date(format = "%-d %b", locale = "es_AR") }}{% else %}{{ r.last | date(format = "%b %-d") }}{% endif %}</time>{% endif %}</td>
-      </tr>
+
+  {%- if w.lately %}
+  <h2 id="lately">{% if lang == "es" %}Últimamente{% else %}Lately{% endif %}</h2>
+  <p class="worklog-intro">{% if lang == "es" %}Los proyectos públicos con más commits en los últimos {{ w.lately_days }} días.{% else %}The public projects with the most commits in the last {{ w.lately_days }} days.{% endif %}</p>
+  <ol class="worklog-lately">
+  {%- for r in w.lately %}
+    <li>
+      <div class="worklog-head"><a class="worklog-name" href="{{ r.url | safe }}">{{ r.name }}</a><span class="worklog-meta">{% if lang == "es" %}{{ r.recent | num_format(locale = "es-AR") }}{% else %}{{ r.recent | num_format }}{% endif %} commits</span></div>
+      {%- if lang == "es" %}{% set desc = r.es %}{% else %}{% set desc = r.en %}{% endif %}{% if desc %}
+      <p class="worklog-desc">{{ desc }}</p>{% endif %}
+    </li>
+  {%- endfor %}
+  </ol>
+  {%- endif %}
+
+  <h2 id="projects">{% if lang == "es" %}Proyectos{% else %}Projects{% endif %}</h2>
+  {%- for g in w.groups %}
+  <h3>{% if lang == "es" %}{{ g.es }}{% else %}{{ g.en }}{% endif %}</h3>
+  <ul class="worklog-projects">
+    {%- set private = false %}
+    {%- for r in g.repos %}
+    {% include "partials/worklog-project.html" %}
     {%- endfor %}
-    {%- if w.private and w.private.commits > 0 %}
-      {%- set r = w.private %}
-      <tr class="worklog-private">
-        <td>{% if lang == "es" %}Proyectos privados{% else %}Private projects{% endif %}</td>
-        <td class="worklog-weeks" aria-hidden="true"><div>{% for l in r.weeks %}<span class="wl-{{ l }}"></span>{% endfor %}</div></td>
-        <td class="num">{{ r.days }}</td>
-        <td class="num">{% if lang == "es" %}{{ r.commits | num_format(locale = "es-AR") }}{% else %}{{ r.commits | num_format }}{% endif %}</td>
-        <td class="num">{% if r.last %}<time datetime="{{ r.last }}">{% if lang == "es" %}{{ r.last | date(format = "%-d %b", locale = "es_AR") }}{% else %}{{ r.last | date(format = "%b %-d") }}{% endif %}</time>{% endif %}</td>
-      </tr>
-    {%- endif %}
-    </tbody>
-  </table>
+  </ul>
+  {%- endfor %}
+  {%- if w.private and w.private.commits > 0 %}
+  <h3>{% if lang == "es" %}Privados{% else %}Private{% endif %}</h3>
+  <ul class="worklog-projects">
+    {%- set r = w.private %}{% set private = true %}
+    {% include "partials/worklog-project.html" %}
+  </ul>
+  {%- endif %}
 </div>
