@@ -2,7 +2,8 @@
 # scripts/generate_worklog.py reads this file. A public repository that isn't
 # listed here goes under "Other" with its GitHub description.
 # hide = true keeps a repository out of the list (its commits still count in
-# the calendar).
+# the calendar). merge_into = "owner/repo" folds one repository into another,
+# counting each commit once.
 
 areas = [
   { id = "lang", en = "Languages, compilers and systems", es = "Lenguajes, compiladores y sistemas" },
@@ -24,15 +25,14 @@ hide = true
 
 # Languages, compilers and systems
 
-[projects."unbalancedparentheses/concrete2"]
-area = "lang"
-en = "A systems language with explicit contracts and machine-checked evidence, built in Lean."
-es = "Un lenguaje de sistemas con contratos explícitos y pruebas verificadas por máquina, hecho en Lean."
-
 [projects."lambdaclass/concrete"]
 area = "lang"
-en = "The first Concrete: linear ownership, explicit capabilities and proofs in Lean."
-es = "El primer Concrete: ownership lineal, capacidades explícitas y pruebas en Lean."
+en = "A systems language with linear ownership, explicit capabilities and proofs checked in Lean."
+es = "Un lenguaje de sistemas con ownership lineal, capacidades explícitas y pruebas verificadas en Lean."
+
+# concrete2 started as a copy of concrete; its commits count as concrete's.
+[projects."unbalancedparentheses/concrete2"]
+merge_into = "lambdaclass/concrete"
 
 [projects."lambdaclass/leanprof"]
 area = "lang"

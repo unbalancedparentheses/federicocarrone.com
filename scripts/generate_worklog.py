@@ -14,7 +14,9 @@ commits on their default branch.
 
 data/worklog_projects.toml gives each repository an area and a short
 description in English and Spanish; one missing from it goes under "Other"
-with its GitHub description.
+with its GitHub description. `merge_into` folds one repository into another
+(concrete2 began as a copy of concrete): the merged line counts each commit
+once, by SHA, since the same commits live in both.
 """
 
 import datetime as dt
@@ -107,6 +109,17 @@ def rest(tok, url):
     return body, nxt
 
 
+def commit_dates(tok, name, since, until):
+    """The user's commits on a repository's default branch: {sha: day}."""
+    out = {}
+    url = f"repos/{name}/commits?author={USER}&since={since}&until={until}&per_page=100"
+    while url:
+        commits, url = rest(tok, url)
+        for c in commits:
+            out[c["sha"]] = c["commit"]["author"]["date"][:10]
+    return out
+
+
 def missing_repos(tok, owners, known, start, end):
     """Public repositories GitHub's contribution data skipped, with the user's
     commits per day on their default branch."""
@@ -125,13 +138,9 @@ def missing_repos(tok, owners, known, start, end):
                 if r["private"] or r["fork"] or name in known or name == f"{USER}/{USER}":
                     continue
                 counts = {}
-                curl = f"repos/{name}/commits?author={USER}&since={since}&until={until}&per_page=100"
                 try:
-                    while curl:
-                        commits, curl = rest(tok, curl)
-                        for c in commits:
-                            d = c["commit"]["author"]["date"][:10]
-                            counts[d] = counts.get(d, 0) + 1
+                    for d in commit_dates(tok, name, since, until).values():
+                        counts[d] = counts.get(d, 0) + 1
                 except urllib.error.HTTPError:
                     continue  # empty repository
                 if counts:
@@ -201,6 +210,35 @@ def main():
 
     meta = tomllib.loads(PROJECTS.read_text())
     known = meta.get("projects", {})
+    # Fold merged repositories into their target, counting each commit once.
+    merges = {}
+    for name, info in known.items():
+        if info.get("merge_into"):
+            merges.setdefault(info["merge_into"], []).append(name)
+    since, until = f"{start.isoformat()}T00:00:00Z", f"{today.isoformat()}T23:59:59Z"
+    for target, sources in merges.items():
+        names = [target] + sources
+        present = [p for p in projects if p[0] in names]
+        if not present:
+            continue
+        shas = {}
+        for n in names:
+            try:
+                shas.update(commit_dates(tok, n, since, until))
+            except urllib.error.HTTPError:
+                pass
+        counts = {}
+        for d in shas.values():
+            counts[d] = counts.get(d, 0) + 1
+        url = next((p[1] for p in present if p[0] == target), f"https://github.com/{target}")
+        desc = next((p[3] for p in present if p[0] == target), present[0][3])
+        projects = [p for p in projects if p[0] not in names]
+        projects.append((target, url, len(shas), desc))
+        per_day[target] = counts
+        for n in sources:
+            per_day.pop(n, None)
+    projects.sort(key=lambda p: -p[2])
+
     recent_from = (today - dt.timedelta(days=LATELY_DAYS - 1)).isoformat()
 
     first_monday = start - dt.timedelta(days=start.weekday())
