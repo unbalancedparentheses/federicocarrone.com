@@ -19,7 +19,7 @@ facts = [
   "Teaching mode|In person",
   "Contact hours|2,272 hours",
   "Practical learning|8 integrative workshops",
-  "Status|To be voted on by the Superior Council",
+  "Status|Approved by the Superior Council on December 16, 2026",
 ]
 toc = [
   "por-que-ahora|Why now",
@@ -39,7 +39,7 @@ Until recently, writing a program, building a financial model, summarizing the c
 
 Think of starting a company. With artificial intelligence, one person can have, within a few days, the code for a product, a market analysis, a financial model and draft contracts. What AI does not settle is which problem is worth taking on, whether anyone will pay for the solution, how competitors will react, what regulation allows, how to build a team, or who answers for it if it goes wrong. That falls to someone who understands enough of each specialty to integrate them and steer them toward the result that matters. That is what this degree is for.
 
-I designed this degree for the University of Buenos Aires, together with teachers and researchers from different parts of the UBA and with business leaders and education specialists. The degree belongs to both the Faculty of Economic Sciences and the Faculty of Engineering. The curriculum is now about to be voted on by the UBA's Superior Council, and if it is approved I will be its director. This is my page about the degree; the official reference is the [Faculty of Economic Sciences announcement](https://economicas.uba.ar/lanzamiento-de-la-licenciatura-en-sistemas-complejos/) (in Spanish).
+I designed this degree for the University of Buenos Aires, together with teachers and researchers from different parts of the UBA and with business leaders and education specialists. The degree belongs to both the Faculty of Economic Sciences and the Faculty of Engineering. The UBA's Superior Council approved the degree on December 16, 2026, and I am its director. This is my page about the degree; the official reference is the [Faculty of Economic Sciences announcement](https://economicas.uba.ar/lanzamiento-de-la-licenciatura-en-sistemas-complejos/) (in Spanish).
 
 ## Why now {#por-que-ahora}
 
@@ -190,7 +190,7 @@ To enter you need to have finished secondary school. Exceptionally, people over 
 
 ### What is the status of the degree?
 
-The UBA Faculty of Economic Sciences [announced the launch of the degree](https://economicas.uba.ar/lanzamiento-de-la-licenciatura-en-sistemas-complejos/) on November 4, 2026, with a public presentation on November 11. The curriculum takes effect upon approval by the Superior Council of the University of Buenos Aires.
+The UBA Faculty of Economic Sciences [announced the launch of the degree](https://economicas.uba.ar/lanzamiento-de-la-licenciatura-en-sistemas-complejos/) on November 4, 2026, with a public presentation on November 11. The Superior Council of the University of Buenos Aires approved the degree on December 16, 2026.
 
 ### How long is it and how is it taught?
 
