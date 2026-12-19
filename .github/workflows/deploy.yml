@@ -57,6 +57,11 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ github.token }}
 
+      # Content edits can change RSS and the machine-readable corpus. Regenerate
+      # before checking and publishing, while keeping the consistency checks.
+      - name: Regenerate content collections
+        run: make generate-collections
+
       - name: Run checks and source validation
         run: |
           make check
