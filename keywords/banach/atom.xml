@@ -1,0 +1,371 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="en">
+    <title> - Banach</title>
+    <link rel="self" type="application/atom+xml" href="https://federicocarrone.com/keywords/banach/atom.xml"/>
+    <link rel="alternate" type="text/html" href="https://federicocarrone.com"/>
+    <generator uri="https://www.getzola.org/">Zola</generator>
+    <updated>2025-06-08T00:00:00+00:00</updated>
+    <id>https://federicocarrone.com/keywords/banach/atom.xml</id>
+    <entry xml:lang="en">
+        <title>Fixed Points and Attractors</title>
+        <published>2025-06-08T00:00:00+00:00</published>
+        <updated>2025-06-08T00:00:00+00:00</updated>
+        
+        <author>
+          <name>
+            
+              Unknown
+            
+          </name>
+        </author>
+        
+        <link rel="alternate" type="text/html" href="https://federicocarrone.com/series/fixed-point-ladder/fixed-points-and-attractors/"/>
+        <id>https://federicocarrone.com/series/fixed-point-ladder/fixed-points-and-attractors/</id>
+        
+        <content type="html" xml:base="https://federicocarrone.com/series/fixed-point-ladder/fixed-points-and-attractors/">&lt;p&gt;Start with something small: a number, a rule, and the patience to apply the rule again.&lt;&#x2F;p&gt;
+&lt;p&gt;&lt;strong&gt;What happens when you repeatedly apply a rule?&lt;&#x2F;strong&gt;&lt;&#x2F;p&gt;
+&lt;p&gt;That question is small enough to fit into a first course in analysis, but it opens into a surprising amount of modern mathematics. A repeated rule can settle into a fixed point. A fixed point can become an attractor. An attractor can split. Repeated splitting can become chaos. Chaos can leave behind fractal geometry. Fractal geometry can show up statistically as power laws. Power laws can make averages unstable. Once time and recurrence matter, number theory enters. Once a system can encode and act on itself, logic and computation enter. Once you want the same pattern without caring whether the objects are numbers, programs, proofs, or types, category theory enters.&lt;&#x2F;p&gt;
+&lt;p&gt;I will keep the level deliberately concrete. Whenever a bigger word appears, the word should earn its keep.&lt;&#x2F;p&gt;
+&lt;h2 id=&quot;the-minimum-vocabulary&quot;&gt;&lt;a class=&quot;zola-anchor&quot; href=&quot;#the-minimum-vocabulary&quot; aria-label=&quot;Anchor link for: the-minimum-vocabulary&quot;&gt;#&lt;&#x2F;a&gt;The Minimum Vocabulary&lt;&#x2F;h2&gt;
+&lt;p&gt;A &lt;strong&gt;dynamical system&lt;&#x2F;strong&gt; is a system whose state changes according to a rule.&lt;&#x2F;p&gt;
+&lt;p&gt;The state is the information you need in order to know where the system is. For a one-dimensional example, the state might be a single number $x$. For a planet, the state might include position and velocity. For a market, it might include prices, inventories, leverage, and beliefs. For a program, it might include memory, registers, and input.&lt;&#x2F;p&gt;
+&lt;p&gt;The set of all possible states is called the &lt;strong&gt;state space&lt;&#x2F;strong&gt;.&lt;&#x2F;p&gt;
+&lt;p&gt;If time moves in discrete steps, the rule usually looks like:&lt;&#x2F;p&gt;
+&lt;p&gt;$$x_{n+1}=f(x_n).$$&lt;&#x2F;p&gt;
+&lt;p&gt;Read this as:&lt;&#x2F;p&gt;
+&lt;blockquote&gt;
+&lt;p&gt;the next state equals a function of the current state.&lt;&#x2F;p&gt;
+&lt;&#x2F;blockquote&gt;
+&lt;p&gt;The sequence:&lt;&#x2F;p&gt;
+&lt;p&gt;$$x_0,x_1,x_2,x_3,\ldots$$&lt;&#x2F;p&gt;
+&lt;p&gt;is called the &lt;strong&gt;orbit&lt;&#x2F;strong&gt; or &lt;strong&gt;trajectory&lt;&#x2F;strong&gt; of the starting point $x_0$.&lt;&#x2F;p&gt;
+&lt;p&gt;So the whole question becomes:&lt;&#x2F;p&gt;
+&lt;blockquote&gt;
+&lt;p&gt;If I start here and keep applying the same function, where does the orbit go?&lt;&#x2F;p&gt;
+&lt;&#x2F;blockquote&gt;
+&lt;p&gt;That is all a discrete dynamical system is.&lt;&#x2F;p&gt;
+&lt;p&gt;If time is continuous instead, the rule is usually written as a differential equation:&lt;&#x2F;p&gt;
+&lt;p&gt;$$\frac{dx}{dt}=F(x).$$&lt;&#x2F;p&gt;
+&lt;p&gt;Read this as:&lt;&#x2F;p&gt;
+&lt;blockquote&gt;
+&lt;p&gt;the velocity of the state is determined by the current state.&lt;&#x2F;p&gt;
+&lt;&#x2F;blockquote&gt;
+&lt;p&gt;This article mostly uses the discrete version because it is easier to see the fixed-point structure. But the same ideas apply to differential equations.&lt;&#x2F;p&gt;
+&lt;p&gt;&lt;img src=&quot;&#x2F;images&#x2F;articles&#x2F;fixed-point-ladder.svg&quot; alt=&quot;A vertical ladder connecting repeated transformations, fixed points, attractors, bifurcations, chaos, fractals, power laws, non-ergodicity, number theory, logic, and category theory&quot; &#x2F;&gt;&lt;&#x2F;p&gt;
+&lt;h2 id=&quot;repetition-creates-fixed-points&quot;&gt;&lt;a class=&quot;zola-anchor&quot; href=&quot;#repetition-creates-fixed-points&quot; aria-label=&quot;Anchor link for: repetition-creates-fixed-points&quot;&gt;#&lt;&#x2F;a&gt;Repetition Creates Fixed Points&lt;&#x2F;h2&gt;
+&lt;p&gt;Start with the simplest possible dynamical system:&lt;&#x2F;p&gt;
+&lt;p&gt;$$x_{n+1} = f(x_n).$$&lt;&#x2F;p&gt;
+&lt;p&gt;You choose an initial condition $x_0$, apply the rule once, get $x_1$, apply the same rule again, get $x_2$, and keep going. Eventually one of three things can happen:&lt;&#x2F;p&gt;
+&lt;ol&gt;
+&lt;li&gt;the sequence converges,&lt;&#x2F;li&gt;
+&lt;li&gt;the sequence cycles,&lt;&#x2F;li&gt;
+&lt;li&gt;the sequence becomes chaotic.&lt;&#x2F;li&gt;
+&lt;&#x2F;ol&gt;
+&lt;p&gt;The cleanest case is convergence. Take:&lt;&#x2F;p&gt;
+&lt;p&gt;$$f(x)=\frac{x+1}{2}.$$&lt;&#x2F;p&gt;
+&lt;p&gt;The fixed point is the value $x^\star$ satisfying:&lt;&#x2F;p&gt;
+&lt;p&gt;$$x^\star = f(x^\star).$$&lt;&#x2F;p&gt;
+&lt;p&gt;So:&lt;&#x2F;p&gt;
+&lt;p&gt;$$x^\star = \frac{x^\star+1}{2}$$&lt;&#x2F;p&gt;
+&lt;p&gt;and therefore:&lt;&#x2F;p&gt;
+&lt;p&gt;$$x^\star = 1.$$&lt;&#x2F;p&gt;
+&lt;p&gt;The star in $x^\star$ is just notation. It means “the special value we are solving for.” Nothing mystical.&lt;&#x2F;p&gt;
+&lt;p&gt;What matters is not that $1$ solves the equation, but that every starting point gets pulled there. If $e_n=x_n-1$ is the distance from the fixed point, then:&lt;&#x2F;p&gt;
+&lt;p&gt;$$e_{n+1}=\frac{x_n+1}{2}-1=\frac{x_n-1}{2}=\frac{e_n}{2}.$$&lt;&#x2F;p&gt;
+&lt;p&gt;So the error halves every step:&lt;&#x2F;p&gt;
+&lt;p&gt;$$e_n = 2^{-n}e_0.$$&lt;&#x2F;p&gt;
+&lt;p&gt;That is a &lt;strong&gt;contraction&lt;&#x2F;strong&gt;. A contraction is a function that always brings points closer together. If two inputs are one unit apart, their images might be only half a unit apart. Apply the function again and they are a quarter unit apart. Keep going and the distance collapses.&lt;&#x2F;p&gt;
+&lt;p&gt;Banach formalized the general theorem: if a map brings points closer together in a complete metric space, repeated application converges to a unique fixed point.&lt;&#x2F;p&gt;
+&lt;p&gt;The theorem is worth stating because it is the cleanest version of the whole ladder.&lt;&#x2F;p&gt;
+&lt;p&gt;Let $(X,d)$ be a complete metric space, and let $f:X\to X$ satisfy:&lt;&#x2F;p&gt;
+&lt;p&gt;$$d(f(x),f(y))\leq q,d(x,y)$$&lt;&#x2F;p&gt;
+&lt;p&gt;for every $x,y\in X$ and some constant $0&amp;lt;q&amp;lt;1$. Then there exists a unique fixed point $x^\star$ such that:&lt;&#x2F;p&gt;
+&lt;p&gt;$$f(x^\star)=x^\star,$$&lt;&#x2F;p&gt;
+&lt;p&gt;and for every starting point $x_0$:&lt;&#x2F;p&gt;
+&lt;p&gt;$$x_n=f^n(x_0)\to x^\star.$$&lt;&#x2F;p&gt;
+&lt;p&gt;Here is the notation unpacked:&lt;&#x2F;p&gt;
+&lt;ol&gt;
+&lt;li&gt;$X$ is the state space.&lt;&#x2F;li&gt;
+&lt;li&gt;$d(x,y)$ is the distance between two states.&lt;&#x2F;li&gt;
+&lt;li&gt;Complete means Cauchy sequences actually converge inside the space. For this essay, you can think “no missing limit points.”&lt;&#x2F;li&gt;
+&lt;li&gt;$f^n(x_0)$ means apply $f$ repeatedly $n$ times.&lt;&#x2F;li&gt;
+&lt;li&gt;$q&amp;lt;1$ is the contraction factor.&lt;&#x2F;li&gt;
+&lt;&#x2F;ol&gt;
+&lt;p&gt;The proof is the mechanism. Successive iterates form a Cauchy sequence because the jumps shrink geometrically:&lt;&#x2F;p&gt;
+&lt;p&gt;$$d(x_{n+1},x_n)\leq q^n d(x_1,x_0).$$&lt;&#x2F;p&gt;
+&lt;p&gt;Completeness says the sequence has a limit. Continuity of $f$ says the limit must satisfy $f(x^\star)=x^\star$. The contraction inequality says there cannot be two such points, because if $x^\star$ and $y^\star$ were both fixed:&lt;&#x2F;p&gt;
+&lt;p&gt;$$d(x^\star,y^\star)=d(f(x^\star),f(y^\star))\leq qd(x^\star,y^\star),$$&lt;&#x2F;p&gt;
+&lt;p&gt;which is impossible unless the distance is zero.&lt;&#x2F;p&gt;
+&lt;p&gt;This is the basic fixed-point machine: contraction plus completeness produces existence, uniqueness, and convergence. Later the same pattern gets harder to recognize because the space is no longer a line. It might be a space of functions, proofs, programs, measures, or types. But the question stays the same: what operation is being repeated, and what does it leave invariant?&lt;&#x2F;p&gt;
+&lt;p&gt;Banach is not the only fixed-point theorem. It is just the cleanest one to start with because the mechanism is visible: distances shrink.&lt;&#x2F;p&gt;
+&lt;p&gt;There are other families:&lt;&#x2F;p&gt;
+&lt;ol&gt;
+&lt;li&gt;&lt;strong&gt;Brouwer fixed points.&lt;&#x2F;strong&gt; A continuous map from a disk to itself has a fixed point. No contraction is required. This is the topological theorem behind many equilibrium arguments.&lt;&#x2F;li&gt;
+&lt;li&gt;&lt;strong&gt;Kakutani fixed points.&lt;&#x2F;strong&gt; A set-valued version of Brouwer. This is one route to Nash equilibria in game theory.&lt;&#x2F;li&gt;
+&lt;li&gt;&lt;strong&gt;Knaster-Tarski fixed points.&lt;&#x2F;strong&gt; A monotone function is one that preserves order: if $a\leq b$, then $f(a)\leq f(b)$. On a complete lattice, meaning an ordered collection where every subcollection has a least upper bound and a greatest lower bound, such a function has least and greatest fixed points. This is fundamental in logic, semantics, and recursive definitions.&lt;&#x2F;li&gt;
+&lt;li&gt;&lt;strong&gt;Kleene fixed points.&lt;&#x2F;strong&gt; Under continuity conditions on ordered spaces, the least fixed point can be built by iterating from the bottom element.&lt;&#x2F;li&gt;
+&lt;&#x2F;ol&gt;
+&lt;p&gt;These theorems differ in what kind of structure they require: metric contraction, topology, convexity, or order. But they all answer the same question: when is a rule forced to leave something unchanged?&lt;&#x2F;p&gt;
+&lt;p&gt;The order-theoretic case returns later as the notation $\mu F$: the least fixed point of a functor or type constructor. In programming-language semantics, a recursive datatype is built by iterating from the empty approximation upward, exactly the Kleene picture in a different category.&lt;&#x2F;p&gt;
+&lt;p&gt;One familiar application is PageRank. A web-surfer distribution is repeatedly multiplied by a transition matrix. The ranking is the stationary vector:&lt;&#x2F;p&gt;
+&lt;p&gt;$$\pi=\pi P.$$&lt;&#x2F;p&gt;
+&lt;p&gt;That is a fixed point. Google’s original insight was not only “links are votes”; it was that importance can be defined as the stable distribution of a repeated navigation process.&lt;&#x2F;p&gt;
+&lt;p&gt;&lt;img src=&quot;&#x2F;images&#x2F;articles&#x2F;fixed-point-iteration.svg&quot; alt=&quot;Three initial values converging toward the same fixed point under repeated averaging&quot; &#x2F;&gt;&lt;&#x2F;p&gt;
+&lt;h3 id=&quot;simulation-contraction&quot;&gt;&lt;a class=&quot;zola-anchor&quot; href=&quot;#simulation-contraction&quot; aria-label=&quot;Anchor link for: simulation-contraction&quot;&gt;#&lt;&#x2F;a&gt;Simulation: Contraction&lt;&#x2F;h3&gt;
+&lt;figure class=&quot;fixed-point-sim-fig&quot;&gt;
+  &lt;div class=&quot;fixed-point-sim&quot; data-sim=&quot;contraction&quot;&gt;
+    &lt;noscript&gt;This interactive simulation needs JavaScript enabled.&lt;&#x2F;noscript&gt;
+  &lt;&#x2F;div&gt;
+  
+  &lt;figcaption&gt;Several starting values collapse toward the same fixed point. The distance to x* = 1 halves at every step.&lt;&#x2F;figcaption&gt;
+  
+&lt;&#x2F;figure&gt;
+&lt;script defer src=&quot;https:&#x2F;&#x2F;federicocarrone.com&#x2F;js&#x2F;fixed-point-sims.js?h=1f2b59e5e6552282dc04&quot;&gt;&lt;&#x2F;script&gt;
+&lt;p class=&quot;explore-backlink&quot;&gt;&lt;a href=&quot;&#x2F;explore&#x2F;chaos-and-fixed-points&#x2F;#contraction&quot;&gt;Open this simulation in Explore &amp;rarr;&lt;&#x2F;a&gt;&lt;&#x2F;p&gt;
+&lt;p&gt;The whole phenomenon fits in a few lines:&lt;&#x2F;p&gt;
+&lt;pre class=&quot;giallo z-code&quot;&gt;&lt;code data-lang=&quot;python&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-storage z-type&quot;&gt;def&lt;&#x2F;span&gt;&lt;span class=&quot;z-entity z-name&quot;&gt; iterate&lt;&#x2F;span&gt;&lt;span class=&quot;z-variable z-parameter z-function&quot;&gt;(f, x0, n&lt;&#x2F;span&gt;&lt;span class=&quot;z-keyword&quot;&gt;=&lt;&#x2F;span&gt;&lt;span class=&quot;z-constant&quot;&gt;20&lt;&#x2F;span&gt;&lt;span&gt;):&lt;&#x2F;span&gt;&lt;&#x2F;span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;    xs&lt;&#x2F;span&gt;&lt;span class=&quot;z-keyword&quot;&gt; =&lt;&#x2F;span&gt;&lt;span&gt; [x0]&lt;&#x2F;span&gt;&lt;&#x2F;span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-keyword&quot;&gt;    for&lt;&#x2F;span&gt;&lt;span&gt; _&lt;&#x2F;span&gt;&lt;span class=&quot;z-keyword&quot;&gt; in&lt;&#x2F;span&gt;&lt;span class=&quot;z-support&quot;&gt; range&lt;&#x2F;span&gt;&lt;span&gt;(n):&lt;&#x2F;span&gt;&lt;&#x2F;span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;        xs.append(f(xs[&lt;&#x2F;span&gt;&lt;span class=&quot;z-keyword&quot;&gt;-&lt;&#x2F;span&gt;&lt;span class=&quot;z-constant&quot;&gt;1&lt;&#x2F;span&gt;&lt;span&gt;]))&lt;&#x2F;span&gt;&lt;&#x2F;span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-keyword&quot;&gt;    return&lt;&#x2F;span&gt;&lt;span&gt; xs&lt;&#x2F;span&gt;&lt;&#x2F;span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;&#x2F;span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;f&lt;&#x2F;span&gt;&lt;span class=&quot;z-keyword z-storage z-type&quot;&gt; = lambda&lt;&#x2F;span&gt;&lt;span class=&quot;z-variable z-parameter z-function&quot;&gt; x: (x&lt;&#x2F;span&gt;&lt;span class=&quot;z-keyword&quot;&gt; +&lt;&#x2F;span&gt;&lt;span class=&quot;z-constant&quot;&gt; 1&lt;&#x2F;span&gt;&lt;span&gt;)&lt;&#x2F;span&gt;&lt;span class=&quot;z-keyword&quot;&gt; &#x2F;&lt;&#x2F;span&gt;&lt;span class=&quot;z-constant&quot;&gt; 2&lt;&#x2F;span&gt;&lt;&#x2F;span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;paths&lt;&#x2F;span&gt;&lt;span class=&quot;z-keyword&quot;&gt; =&lt;&#x2F;span&gt;&lt;span&gt; [iterate(f, x0)&lt;&#x2F;span&gt;&lt;span class=&quot;z-keyword&quot;&gt; for&lt;&#x2F;span&gt;&lt;span&gt; x0&lt;&#x2F;span&gt;&lt;span class=&quot;z-keyword&quot;&gt; in&lt;&#x2F;span&gt;&lt;span&gt; [&lt;&#x2F;span&gt;&lt;span class=&quot;z-keyword&quot;&gt;-&lt;&#x2F;span&gt;&lt;span class=&quot;z-constant&quot;&gt;0.5&lt;&#x2F;span&gt;&lt;span&gt;,&lt;&#x2F;span&gt;&lt;span class=&quot;z-constant&quot;&gt; 0.0&lt;&#x2F;span&gt;&lt;span&gt;,&lt;&#x2F;span&gt;&lt;span class=&quot;z-constant&quot;&gt; 1.25&lt;&#x2F;span&gt;&lt;span&gt;]]&lt;&#x2F;span&gt;&lt;&#x2F;span&gt;&lt;&#x2F;code&gt;&lt;&#x2F;pre&gt;
+&lt;p&gt;Plot those paths. Every one collapses onto $1$. The rule acts repeatedly, and repetition reveals the fixed point.&lt;&#x2F;p&gt;
+&lt;h3 id=&quot;newton-s-method-practical-fixed-point-iteration&quot;&gt;&lt;a class=&quot;zola-anchor&quot; href=&quot;#newton-s-method-practical-fixed-point-iteration&quot; aria-label=&quot;Anchor link for: newton-s-method-practical-fixed-point-iteration&quot;&gt;#&lt;&#x2F;a&gt;Newton’s Method: Practical Fixed-Point Iteration&lt;&#x2F;h3&gt;
+&lt;p&gt;The contraction example is deliberately simple. A more practical fixed-point iteration is Newton’s method.&lt;&#x2F;p&gt;
+&lt;p&gt;Suppose you want to solve:&lt;&#x2F;p&gt;
+&lt;p&gt;$$g(x)=0.$$&lt;&#x2F;p&gt;
+&lt;p&gt;Newton’s method replaces the equation with an iteration:&lt;&#x2F;p&gt;
+&lt;p&gt;$$x_{n+1}=x_n-\frac{g(x_n)}{g’(x_n)}.$$&lt;&#x2F;p&gt;
+&lt;p&gt;Define:&lt;&#x2F;p&gt;
+&lt;p&gt;$$N(x)=x-\frac{g(x)}{g’(x)}.$$&lt;&#x2F;p&gt;
+&lt;p&gt;Then Newton’s method is:&lt;&#x2F;p&gt;
+&lt;p&gt;$$x_{n+1}=N(x_n).$$&lt;&#x2F;p&gt;
+&lt;p&gt;A root of $g$ is a fixed point of $N$, because if $g(x^\star)=0$, then:&lt;&#x2F;p&gt;
+&lt;p&gt;$$N(x^\star)=x^\star.$$&lt;&#x2F;p&gt;
+&lt;p&gt;When Newton’s method works well, it converges extremely fast. Near a simple root, the error squares at each step. This is called quadratic convergence.&lt;&#x2F;p&gt;
+&lt;p&gt;But Newton’s method also foreshadows fractals. In the complex plane, if a polynomial has several roots, each starting point flows toward one of them. Color each initial point by the root it reaches. The basins of attraction often have fractal boundaries. Newton fractals tie together fixed points, attractors, basins, and fractal geometry in one practical algorithm.&lt;&#x2F;p&gt;
+&lt;p&gt;A modern version of the same idea is gradient descent:&lt;&#x2F;p&gt;
+&lt;p&gt;$$x_{n+1}=x_n-\eta\nabla L(x_n).$$&lt;&#x2F;p&gt;
+&lt;p&gt;The rule moves downhill on a loss landscape. Fixed points satisfy:&lt;&#x2F;p&gt;
+&lt;p&gt;$$\nabla L(x^\star)=0.$$&lt;&#x2F;p&gt;
+&lt;p&gt;So local minima, saddle points, and flat critical regions are fixed points of the optimization dynamics. This is one reason the language of stability, basins, and attractors shows up naturally in machine learning.&lt;&#x2F;p&gt;
+&lt;p&gt;The first lesson:&lt;&#x2F;p&gt;
+&lt;p&gt;&lt;strong&gt;Repeated transformations create fixed points.&lt;&#x2F;strong&gt;&lt;&#x2F;p&gt;
+&lt;p&gt;Before moving on, notice something subtle. The fixed point is not an extra object imported from outside the system. It is produced by the rule itself. You do not choose $1$ as the destination for $f(x)=(x+1)&#x2F;2$. The rule chooses it. This matters because every later example follows the same pattern. The long-run object is not separately designed. It is the invariant object exposed by repetition.&lt;&#x2F;p&gt;
+&lt;h2 id=&quot;fixed-points-create-attractors&quot;&gt;&lt;a class=&quot;zola-anchor&quot; href=&quot;#fixed-points-create-attractors&quot; aria-label=&quot;Anchor link for: fixed-points-create-attractors&quot;&gt;#&lt;&#x2F;a&gt;Fixed Points Create Attractors&lt;&#x2F;h2&gt;
+&lt;p&gt;Now stop thinking about isolated numbers and think geometrically.&lt;&#x2F;p&gt;
+&lt;p&gt;Imagine a state space. A point moves through it. The rule tells it where to go next. Instead of a number being updated by a formula, imagine a marble rolling on a landscape.&lt;&#x2F;p&gt;
+&lt;p&gt;The valleys are attractors.&lt;&#x2F;p&gt;
+&lt;p&gt;An &lt;strong&gt;attractor&lt;&#x2F;strong&gt; is a long-run destination for many starting points.&lt;&#x2F;p&gt;
+&lt;p&gt;A fixed point is the static equation:&lt;&#x2F;p&gt;
+&lt;p&gt;$$f(x)=x.$$&lt;&#x2F;p&gt;
+&lt;p&gt;An attractor is the dynamic limit:&lt;&#x2F;p&gt;
+&lt;p&gt;$$f^n(x)\to A.$$&lt;&#x2F;p&gt;
+&lt;p&gt;This notation means: apply $f$ to $x$ again and again, and the result approaches the set $A$.&lt;&#x2F;p&gt;
+&lt;p&gt;The first statement says a point stays still when the rule is applied. The second says a whole region of starting points eventually gets pulled into the same structure.&lt;&#x2F;p&gt;
+&lt;p&gt;That structure does not have to be a single point. It can be:&lt;&#x2F;p&gt;
+&lt;ol&gt;
+&lt;li&gt;a point attractor,&lt;&#x2F;li&gt;
+&lt;li&gt;a periodic orbit,&lt;&#x2F;li&gt;
+&lt;li&gt;a strange attractor.&lt;&#x2F;li&gt;
+&lt;&#x2F;ol&gt;
+&lt;p&gt;The fixed point is the smallest member of a larger family. It is an attractor with no internal motion.&lt;&#x2F;p&gt;
+&lt;p&gt;The extra object you need is the &lt;strong&gt;basin of attraction&lt;&#x2F;strong&gt;:&lt;&#x2F;p&gt;
+&lt;p&gt;$$B(A)={x\in X:\operatorname{dist}(f^n(x),A)\to 0}.$$&lt;&#x2F;p&gt;
+&lt;p&gt;This formula says: the basin of $A$ is the set of starting points that eventually get pulled into $A$.&lt;&#x2F;p&gt;
+&lt;p&gt;This set is often more important than the attractor itself. It tells you which initial conditions end up in the same long-run regime. In a system with one basin, prediction is mostly about speed of convergence. In a system with several basins, prediction becomes about boundaries. A tiny perturbation near a basin boundary can send the same system into a different future.&lt;&#x2F;p&gt;
+&lt;p&gt;That is why attractors are already political, economic, and psychological objects, not just mathematical ones. A habit, a market regime, a cultural equilibrium, a protocol standard, a language ecosystem, a personal addiction, all can be understood as basins. More than a destination, the attractor is what pulls many different histories into the same shape.&lt;&#x2F;p&gt;
+&lt;p&gt;This also explains why “fixed point” is too small a phrase for many real systems. A society may never settle to one literal state. A market never stops moving. A mind never freezes. But the trajectory can still be confined to a region, a style, a recurring pattern. The fixed point has become an invariant form of motion.&lt;&#x2F;p&gt;
+&lt;p&gt;The second lesson:&lt;&#x2F;p&gt;
+&lt;p&gt;&lt;strong&gt;Attractors are fixed points viewed dynamically.&lt;&#x2F;strong&gt;&lt;&#x2F;p&gt;
+&lt;p&gt;The bridge from fixed points to attractors is the bridge from algebra to geometry.&lt;&#x2F;p&gt;
+&lt;p&gt;Algebra asks:&lt;&#x2F;p&gt;
+&lt;p&gt;$$f(x)=x.$$&lt;&#x2F;p&gt;
+&lt;p&gt;Geometry asks:&lt;&#x2F;p&gt;
+&lt;p&gt;$$f^n(U)\to A,$$&lt;&#x2F;p&gt;
+&lt;p&gt;where $U$ is a whole region of initial conditions.&lt;&#x2F;p&gt;
+&lt;p&gt;Those are different questions. The first question identifies a point. The second identifies the long-run fate of a neighborhood. A fixed point can exist algebraically and still be dynamically irrelevant. If nearby points move away from it, then the point solves the equation but does not explain the behavior of the system.&lt;&#x2F;p&gt;
+&lt;p&gt;This is the first major upgrade in the ladder. We stop asking only whether an invariant object exists and start asking whether the surrounding space is organized by that object. In analysis, the fixed point is a solution. In dynamics, the fixed point becomes a force field around a solution. The equation is still there, but now the real object is the basin: the set of histories that end up sharing the same fate.&lt;&#x2F;p&gt;
+&lt;p&gt;So after fixed points, the next natural question is not “what solves $f(x)=x$?” but “what pulls nearby points toward it?”&lt;&#x2F;p&gt;
+&lt;h2 id=&quot;parameters-create-bifurcations&quot;&gt;&lt;a class=&quot;zola-anchor&quot; href=&quot;#parameters-create-bifurcations&quot; aria-label=&quot;Anchor link for: parameters-create-bifurcations&quot;&gt;#&lt;&#x2F;a&gt;Parameters Create Bifurcations&lt;&#x2F;h2&gt;
+&lt;p&gt;Now introduce a parameter.&lt;&#x2F;p&gt;
+&lt;p&gt;Instead of one rule, consider a family of rules:&lt;&#x2F;p&gt;
+&lt;p&gt;$$x_{n+1}=f_r(x_n).$$&lt;&#x2F;p&gt;
+&lt;p&gt;The parameter $r$ is just a knob. Change the knob and you change the rule. In a population model, $r$ might be the growth rate. In physics, it might be temperature. In markets, it might be leverage or liquidity. In a neural system, it might be coupling strength.&lt;&#x2F;p&gt;
+&lt;p&gt;The parameter changes the landscape. Sometimes this only moves the valley. Sometimes it changes the number of valleys.&lt;&#x2F;p&gt;
+&lt;p&gt;Before:&lt;&#x2F;p&gt;
+&lt;pre class=&quot;giallo z-code&quot;&gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;    \__&#x2F;&lt;&#x2F;span&gt;&lt;&#x2F;span&gt;&lt;&#x2F;code&gt;&lt;&#x2F;pre&gt;
+&lt;p&gt;After:&lt;&#x2F;p&gt;
+&lt;pre class=&quot;giallo z-code&quot;&gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;  \_&#x2F;  \_&#x2F;&lt;&#x2F;span&gt;&lt;&#x2F;span&gt;&lt;&#x2F;code&gt;&lt;&#x2F;pre&gt;
+&lt;p&gt;That is a bifurcation. One future becomes two possible futures.&lt;&#x2F;p&gt;
+&lt;p&gt;A &lt;strong&gt;bifurcation&lt;&#x2F;strong&gt; is a qualitative change in the long-run behavior of a system as a parameter changes. Not a small numerical change. A structural change.&lt;&#x2F;p&gt;
+&lt;p&gt;The logistic map is the canonical classroom example:&lt;&#x2F;p&gt;
+&lt;p&gt;$$x_{n+1}=r x_n(1-x_n).$$&lt;&#x2F;p&gt;
+&lt;p&gt;Slow down here: the logistic map is the miniature version of the whole series.&lt;&#x2F;p&gt;
+&lt;p&gt;The variable $x_n$ is usually interpreted as a normalized population at time $n$, so $0\leq x_n\leq 1$. The parameter $r$ is the growth rate. The term $rx_n$ says the population grows proportionally to its current size. The term $(1-x_n)$ says growth is limited by crowding. When $x_n$ is small, $1-x_n$ is close to $1$, so growth is easy. When $x_n$ is close to $1$, $1-x_n$ is close to $0$, so growth is suppressed.&lt;&#x2F;p&gt;
+&lt;p&gt;So the logistic map is a competition between two forces:&lt;&#x2F;p&gt;
+&lt;ol&gt;
+&lt;li&gt;amplification: $rx_n$,&lt;&#x2F;li&gt;
+&lt;li&gt;saturation: $1-x_n$.&lt;&#x2F;li&gt;
+&lt;&#x2F;ol&gt;
+&lt;p&gt;That is why it bends downward. It is not a straight line. It is a hump.&lt;&#x2F;p&gt;
+&lt;p&gt;This hump matters. Linear maps can converge or diverge, but they cannot create the full period-doubling route to chaos. The logistic map can because it expands some regions, folds the interval back into itself, and keeps everything bounded inside $[0,1]$ when $0\leq r\leq 4$.&lt;&#x2F;p&gt;
+&lt;p&gt;For small $r$, the system converges to one fixed point. Increase $r$, and the fixed point loses stability. A period-two cycle appears. Increase $r$ again, and the period-two cycle splits into a period-four cycle. Then period eight. Then sixteen.&lt;&#x2F;p&gt;
+&lt;p&gt;The system is not merely moving around inside the same landscape. The landscape itself is changing.&lt;&#x2F;p&gt;
+&lt;p&gt;&lt;img src=&quot;&#x2F;images&#x2F;articles&#x2F;fixed-point-bifurcation.svg&quot; alt=&quot;A stylized bifurcation diagram showing one attractor splitting into two, then four, then a chaotic cloud&quot; &#x2F;&gt;&lt;&#x2F;p&gt;
+&lt;p&gt;You can see the first split analytically. For the logistic map:&lt;&#x2F;p&gt;
+&lt;p&gt;$$f_r(x)=rx(1-x),$$&lt;&#x2F;p&gt;
+&lt;p&gt;the nonzero fixed point is:&lt;&#x2F;p&gt;
+&lt;p&gt;$$x^\star = 1-\frac{1}{r}.$$&lt;&#x2F;p&gt;
+&lt;p&gt;A fixed point is locally stable when:&lt;&#x2F;p&gt;
+&lt;p&gt;$$|f_r’(x^\star)|&amp;lt;1.$$&lt;&#x2F;p&gt;
+&lt;p&gt;This condition comes from first-year analysis. Near a fixed point, the function is approximately linear:&lt;&#x2F;p&gt;
+&lt;p&gt;$$f(x^\star+h)\approx f(x^\star)+f’(x^\star)h.$$&lt;&#x2F;p&gt;
+&lt;p&gt;Since $f(x^\star)=x^\star$, the error after one step is approximately:&lt;&#x2F;p&gt;
+&lt;p&gt;$$h_{n+1}\approx f’(x^\star)h_n.$$&lt;&#x2F;p&gt;
+&lt;p&gt;If $|f’(x^\star)|&amp;lt;1$, the error shrinks. If $|f’(x^\star)|&amp;gt;1$, the error grows. That is local stability.&lt;&#x2F;p&gt;
+&lt;p&gt;Since:&lt;&#x2F;p&gt;
+&lt;p&gt;$$f_r’(x)=r(1-2x),$$&lt;&#x2F;p&gt;
+&lt;p&gt;we get:&lt;&#x2F;p&gt;
+&lt;p&gt;$$f_r’(x^\star)=r\left(1-2\left(1-\frac{1}{r}\right)\right)=2-r.$$&lt;&#x2F;p&gt;
+&lt;p&gt;So stability requires:&lt;&#x2F;p&gt;
+&lt;p&gt;$$|2-r|&amp;lt;1,$$&lt;&#x2F;p&gt;
+&lt;p&gt;or:&lt;&#x2F;p&gt;
+&lt;p&gt;$$1&amp;lt;r&amp;lt;3.$$&lt;&#x2F;p&gt;
+&lt;p&gt;At $r=3$, the fixed point loses stability. The system does not simply become noisy. A new stable object appears: a period-two orbit. The fixed point remains algebraically present, but it no longer attracts. The future has changed because the attractor structure changed.&lt;&#x2F;p&gt;
+&lt;p&gt;That sentence is the key. The old fixed point does not disappear. It loses stability. The map still has the solution $x^\star=1-1&#x2F;r$, but nearby points no longer settle there. They bounce around it. Stability has moved from a point to a cycle.&lt;&#x2F;p&gt;
+&lt;p&gt;A period-two orbit is a pair of points $a,b$ such that:&lt;&#x2F;p&gt;
+&lt;p&gt;$$f_r(a)=b,\qquad f_r(b)=a.$$&lt;&#x2F;p&gt;
+&lt;p&gt;Equivalently:&lt;&#x2F;p&gt;
+&lt;p&gt;$$f_r^2(a)=a.$$&lt;&#x2F;p&gt;
+&lt;p&gt;So a period-two orbit is a fixed point of the second iterate $f_r^2$, not of $f_r$ itself. A period-four orbit is a fixed point of $f_r^4$. A period-eight orbit is a fixed point of $f_r^8$.&lt;&#x2F;p&gt;
+&lt;p&gt;This is why period doubling belongs in a fixed-point essay. The system keeps creating fixed points of higher iterates:&lt;&#x2F;p&gt;
+&lt;p&gt;$$f_r^{2^k}(x)=x.$$&lt;&#x2F;p&gt;
+&lt;p&gt;The attractor is no longer a point in the original one-step dynamics, but it is still a fixed point when viewed at the right time scale. The only thing that changed is the level at which you look.&lt;&#x2F;p&gt;
+&lt;p&gt;This also prepares the connection to fractals. Each time the period doubles, the graph of the long-run states branches. Zoom into the bifurcation diagram near the onset of chaos and the same pattern reappears: branches split into smaller branches, which split into smaller branches, with ratios controlled by Feigenbaum’s constants. The bifurcation diagram is more than a plot; it is a self-similar object generated by repeated composition of the same map.&lt;&#x2F;p&gt;
+&lt;h3 id=&quot;simulation-stability-derivative&quot;&gt;&lt;a class=&quot;zola-anchor&quot; href=&quot;#simulation-stability-derivative&quot; aria-label=&quot;Anchor link for: simulation-stability-derivative&quot;&gt;#&lt;&#x2F;a&gt;Simulation: Stability Derivative&lt;&#x2F;h3&gt;
+&lt;figure class=&quot;fixed-point-sim-fig&quot;&gt;
+  &lt;div class=&quot;fixed-point-sim&quot; data-sim=&quot;stability&quot;&gt;
+    &lt;noscript&gt;This interactive simulation needs JavaScript enabled.&lt;&#x2F;noscript&gt;
+  &lt;&#x2F;div&gt;
+  
+  &lt;figcaption&gt;Move r. The fixed point still exists after r = 3, but |f&amp;#x27;(x*)| crosses 1 and the point stops attracting nearby states.&lt;&#x2F;figcaption&gt;
+  
+&lt;&#x2F;figure&gt;
+&lt;script defer src=&quot;https:&#x2F;&#x2F;federicocarrone.com&#x2F;js&#x2F;fixed-point-sims.js?h=1f2b59e5e6552282dc04&quot;&gt;&lt;&#x2F;script&gt;
+&lt;p class=&quot;explore-backlink&quot;&gt;&lt;a href=&quot;&#x2F;explore&#x2F;chaos-and-fixed-points&#x2F;#stability&quot;&gt;Open this simulation in Explore &amp;rarr;&lt;&#x2F;a&gt;&lt;&#x2F;p&gt;
+&lt;p&gt;Let the reader move $r$ and show the fixed point:&lt;&#x2F;p&gt;
+&lt;p&gt;$$x^\star=1-\frac{1}{r}.$$&lt;&#x2F;p&gt;
+&lt;p&gt;Next to it, show:&lt;&#x2F;p&gt;
+&lt;p&gt;$$|f_r’(x^\star)|=|2-r|.$$&lt;&#x2F;p&gt;
+&lt;p&gt;The important moment is:&lt;&#x2F;p&gt;
+&lt;p&gt;$$|f_r’(x^\star)|=1$$&lt;&#x2F;p&gt;
+&lt;p&gt;at:&lt;&#x2F;p&gt;
+&lt;p&gt;$$r=3.$$&lt;&#x2F;p&gt;
+&lt;pre class=&quot;giallo z-code&quot;&gt;&lt;code data-lang=&quot;python&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-keyword&quot;&gt;import&lt;&#x2F;span&gt;&lt;span&gt; numpy&lt;&#x2F;span&gt;&lt;span class=&quot;z-keyword&quot;&gt; as&lt;&#x2F;span&gt;&lt;span&gt; np&lt;&#x2F;span&gt;&lt;&#x2F;span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-keyword&quot;&gt;import&lt;&#x2F;span&gt;&lt;span&gt; matplotlib.pyplot&lt;&#x2F;span&gt;&lt;span class=&quot;z-keyword&quot;&gt; as&lt;&#x2F;span&gt;&lt;span&gt; plt&lt;&#x2F;span&gt;&lt;&#x2F;span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;&#x2F;span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;r&lt;&#x2F;span&gt;&lt;span class=&quot;z-keyword&quot;&gt; =&lt;&#x2F;span&gt;&lt;span&gt; np.linspace(&lt;&#x2F;span&gt;&lt;span class=&quot;z-constant&quot;&gt;1.1&lt;&#x2F;span&gt;&lt;span&gt;,&lt;&#x2F;span&gt;&lt;span class=&quot;z-constant&quot;&gt; 4.0&lt;&#x2F;span&gt;&lt;span&gt;,&lt;&#x2F;span&gt;&lt;span class=&quot;z-constant&quot;&gt; 500&lt;&#x2F;span&gt;&lt;span&gt;)&lt;&#x2F;span&gt;&lt;&#x2F;span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;x_star&lt;&#x2F;span&gt;&lt;span class=&quot;z-keyword&quot;&gt; =&lt;&#x2F;span&gt;&lt;span class=&quot;z-constant&quot;&gt; 1&lt;&#x2F;span&gt;&lt;span class=&quot;z-keyword&quot;&gt; -&lt;&#x2F;span&gt;&lt;span class=&quot;z-constant&quot;&gt; 1&lt;&#x2F;span&gt;&lt;span class=&quot;z-keyword&quot;&gt; &#x2F;&lt;&#x2F;span&gt;&lt;span&gt; r&lt;&#x2F;span&gt;&lt;&#x2F;span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;stability&lt;&#x2F;span&gt;&lt;span class=&quot;z-keyword&quot;&gt; =&lt;&#x2F;span&gt;&lt;span&gt; np.abs(&lt;&#x2F;span&gt;&lt;span class=&quot;z-constant&quot;&gt;2&lt;&#x2F;span&gt;&lt;span class=&quot;z-keyword&quot;&gt; -&lt;&#x2F;span&gt;&lt;span&gt; r)&lt;&#x2F;span&gt;&lt;&#x2F;span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;&#x2F;span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;fig, ax&lt;&#x2F;span&gt;&lt;span class=&quot;z-keyword&quot;&gt; =&lt;&#x2F;span&gt;&lt;span&gt; plt.subplots(&lt;&#x2F;span&gt;&lt;span class=&quot;z-constant&quot;&gt;2&lt;&#x2F;span&gt;&lt;span&gt;,&lt;&#x2F;span&gt;&lt;span class=&quot;z-constant&quot;&gt; 1&lt;&#x2F;span&gt;&lt;span&gt;,&lt;&#x2F;span&gt;&lt;span class=&quot;z-variable&quot;&gt; sharex&lt;&#x2F;span&gt;&lt;span class=&quot;z-keyword&quot;&gt;=&lt;&#x2F;span&gt;&lt;span class=&quot;z-constant&quot;&gt;True&lt;&#x2F;span&gt;&lt;span&gt;)&lt;&#x2F;span&gt;&lt;&#x2F;span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;ax[&lt;&#x2F;span&gt;&lt;span class=&quot;z-constant&quot;&gt;0&lt;&#x2F;span&gt;&lt;span&gt;].plot(r, x_star)&lt;&#x2F;span&gt;&lt;&#x2F;span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;ax[&lt;&#x2F;span&gt;&lt;span class=&quot;z-constant&quot;&gt;0&lt;&#x2F;span&gt;&lt;span&gt;].set_ylabel(&lt;&#x2F;span&gt;&lt;span class=&quot;z-punctuation z-definition z-string z-string&quot;&gt;&amp;quot;fixed point&amp;quot;&lt;&#x2F;span&gt;&lt;span&gt;)&lt;&#x2F;span&gt;&lt;&#x2F;span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;&#x2F;span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;ax[&lt;&#x2F;span&gt;&lt;span class=&quot;z-constant&quot;&gt;1&lt;&#x2F;span&gt;&lt;span&gt;].plot(r, stability)&lt;&#x2F;span&gt;&lt;&#x2F;span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;ax[&lt;&#x2F;span&gt;&lt;span class=&quot;z-constant&quot;&gt;1&lt;&#x2F;span&gt;&lt;span&gt;].axhline(&lt;&#x2F;span&gt;&lt;span class=&quot;z-constant&quot;&gt;1&lt;&#x2F;span&gt;&lt;span&gt;,&lt;&#x2F;span&gt;&lt;span class=&quot;z-variable&quot;&gt; color&lt;&#x2F;span&gt;&lt;span class=&quot;z-keyword&quot;&gt;=&lt;&#x2F;span&gt;&lt;span class=&quot;z-punctuation z-definition z-string z-string&quot;&gt;&amp;quot;black&amp;quot;&lt;&#x2F;span&gt;&lt;span&gt;,&lt;&#x2F;span&gt;&lt;span class=&quot;z-variable&quot;&gt; linestyle&lt;&#x2F;span&gt;&lt;span class=&quot;z-keyword&quot;&gt;=&lt;&#x2F;span&gt;&lt;span class=&quot;z-punctuation z-definition z-string z-string&quot;&gt;&amp;quot;--&amp;quot;&lt;&#x2F;span&gt;&lt;span&gt;)&lt;&#x2F;span&gt;&lt;&#x2F;span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;ax[&lt;&#x2F;span&gt;&lt;span class=&quot;z-constant&quot;&gt;1&lt;&#x2F;span&gt;&lt;span&gt;].axvline(&lt;&#x2F;span&gt;&lt;span class=&quot;z-constant&quot;&gt;3&lt;&#x2F;span&gt;&lt;span&gt;,&lt;&#x2F;span&gt;&lt;span class=&quot;z-variable&quot;&gt; color&lt;&#x2F;span&gt;&lt;span class=&quot;z-keyword&quot;&gt;=&lt;&#x2F;span&gt;&lt;span class=&quot;z-punctuation z-definition z-string z-string&quot;&gt;&amp;quot;red&amp;quot;&lt;&#x2F;span&gt;&lt;span&gt;,&lt;&#x2F;span&gt;&lt;span class=&quot;z-variable&quot;&gt; linestyle&lt;&#x2F;span&gt;&lt;span class=&quot;z-keyword&quot;&gt;=&lt;&#x2F;span&gt;&lt;span class=&quot;z-punctuation z-definition z-string z-string&quot;&gt;&amp;quot;--&amp;quot;&lt;&#x2F;span&gt;&lt;span&gt;)&lt;&#x2F;span&gt;&lt;&#x2F;span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;ax[&lt;&#x2F;span&gt;&lt;span class=&quot;z-constant&quot;&gt;1&lt;&#x2F;span&gt;&lt;span&gt;].set_xlabel(&lt;&#x2F;span&gt;&lt;span class=&quot;z-punctuation z-definition z-string z-string&quot;&gt;&amp;quot;r&amp;quot;&lt;&#x2F;span&gt;&lt;span&gt;)&lt;&#x2F;span&gt;&lt;&#x2F;span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;ax[&lt;&#x2F;span&gt;&lt;span class=&quot;z-constant&quot;&gt;1&lt;&#x2F;span&gt;&lt;span&gt;].set_ylabel(&lt;&#x2F;span&gt;&lt;span class=&quot;z-punctuation z-definition z-string z-string&quot;&gt;&amp;quot;|f&amp;#39;(x*)|&amp;quot;&lt;&#x2F;span&gt;&lt;span&gt;)&lt;&#x2F;span&gt;&lt;&#x2F;span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;plt.show()&lt;&#x2F;span&gt;&lt;&#x2F;span&gt;&lt;&#x2F;code&gt;&lt;&#x2F;pre&gt;
+&lt;p&gt;What the reader should see: the fixed point does not disappear at the first bifurcation. It loses stability. The attractor moves from a point to a cycle.&lt;&#x2F;p&gt;
+&lt;h3 id=&quot;simulation-cobweb-diagram&quot;&gt;&lt;a class=&quot;zola-anchor&quot; href=&quot;#simulation-cobweb-diagram&quot; aria-label=&quot;Anchor link for: simulation-cobweb-diagram&quot;&gt;#&lt;&#x2F;a&gt;Simulation: Cobweb Diagram&lt;&#x2F;h3&gt;
+&lt;figure class=&quot;fixed-point-sim-fig&quot;&gt;
+  &lt;div class=&quot;fixed-point-sim&quot; data-sim=&quot;cobweb&quot;&gt;
+    &lt;noscript&gt;This interactive simulation needs JavaScript enabled.&lt;&#x2F;noscript&gt;
+  &lt;&#x2F;div&gt;
+  
+  &lt;figcaption&gt;A cobweb diagram draws iteration directly: move vertically to y = f(x), horizontally to y = x, and repeat.&lt;&#x2F;figcaption&gt;
+  
+&lt;&#x2F;figure&gt;
+&lt;script defer src=&quot;https:&#x2F;&#x2F;federicocarrone.com&#x2F;js&#x2F;fixed-point-sims.js?h=1f2b59e5e6552282dc04&quot;&gt;&lt;&#x2F;script&gt;
+&lt;p class=&quot;explore-backlink&quot;&gt;&lt;a href=&quot;&#x2F;explore&#x2F;chaos-and-fixed-points&#x2F;#cobweb&quot;&gt;Open this simulation in Explore &amp;rarr;&lt;&#x2F;a&gt;&lt;&#x2F;p&gt;
+&lt;p&gt;The cobweb diagram is the standard picture for a one-dimensional map. Draw the curve $y=f(x)$ and the diagonal $y=x$. Starting from $x_0$, move vertically to the curve, then horizontally to the diagonal. That horizontal move turns the output $f(x_0)$ into the next input $x_1$. Repeating the staircase shows convergence, cycling, or instability.&lt;&#x2F;p&gt;
+&lt;h3 id=&quot;simulation-logistic-bifurcation&quot;&gt;&lt;a class=&quot;zola-anchor&quot; href=&quot;#simulation-logistic-bifurcation&quot; aria-label=&quot;Anchor link for: simulation-logistic-bifurcation&quot;&gt;#&lt;&#x2F;a&gt;Simulation: Logistic Bifurcation&lt;&#x2F;h3&gt;
+&lt;figure class=&quot;fixed-point-sim-fig&quot;&gt;
+  &lt;div class=&quot;fixed-point-sim&quot; data-sim=&quot;logistic&quot;&gt;
+    &lt;noscript&gt;This interactive simulation needs JavaScript enabled.&lt;&#x2F;noscript&gt;
+  &lt;&#x2F;div&gt;
+  
+  &lt;figcaption&gt;The logistic map&amp;#x27;s long-run states split from one branch to two, four, eight, and then a chaotic cloud with periodic windows.&lt;&#x2F;figcaption&gt;
+  
+&lt;&#x2F;figure&gt;
+&lt;script defer src=&quot;https:&#x2F;&#x2F;federicocarrone.com&#x2F;js&#x2F;fixed-point-sims.js?h=1f2b59e5e6552282dc04&quot;&gt;&lt;&#x2F;script&gt;
+&lt;p class=&quot;explore-backlink&quot;&gt;&lt;a href=&quot;&#x2F;explore&#x2F;chaos-and-fixed-points&#x2F;#logistic&quot;&gt;Open this simulation in Explore &amp;rarr;&lt;&#x2F;a&gt;&lt;&#x2F;p&gt;&lt;pre class=&quot;giallo z-code&quot;&gt;&lt;code data-lang=&quot;python&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-keyword&quot;&gt;import&lt;&#x2F;span&gt;&lt;span&gt; numpy&lt;&#x2F;span&gt;&lt;span class=&quot;z-keyword&quot;&gt; as&lt;&#x2F;span&gt;&lt;span&gt; np&lt;&#x2F;span&gt;&lt;&#x2F;span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-keyword&quot;&gt;import&lt;&#x2F;span&gt;&lt;span&gt; matplotlib.pyplot&lt;&#x2F;span&gt;&lt;span class=&quot;z-keyword&quot;&gt; as&lt;&#x2F;span&gt;&lt;span&gt; plt&lt;&#x2F;span&gt;&lt;&#x2F;span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;&#x2F;span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;rs&lt;&#x2F;span&gt;&lt;span class=&quot;z-keyword&quot;&gt; =&lt;&#x2F;span&gt;&lt;span&gt; np.linspace(&lt;&#x2F;span&gt;&lt;span class=&quot;z-constant&quot;&gt;2.5&lt;&#x2F;span&gt;&lt;span&gt;,&lt;&#x2F;span&gt;&lt;span class=&quot;z-constant&quot;&gt; 4.0&lt;&#x2F;span&gt;&lt;span&gt;,&lt;&#x2F;span&gt;&lt;span class=&quot;z-constant&quot;&gt; 2000&lt;&#x2F;span&gt;&lt;span&gt;)&lt;&#x2F;span&gt;&lt;&#x2F;span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;xs_r&lt;&#x2F;span&gt;&lt;span class=&quot;z-keyword&quot;&gt; =&lt;&#x2F;span&gt;&lt;span&gt; []&lt;&#x2F;span&gt;&lt;&#x2F;span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;ys&lt;&#x2F;span&gt;&lt;span class=&quot;z-keyword&quot;&gt; =&lt;&#x2F;span&gt;&lt;span&gt; []&lt;&#x2F;span&gt;&lt;&#x2F;span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;&#x2F;span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-keyword&quot;&gt;for&lt;&#x2F;span&gt;&lt;span&gt; r&lt;&#x2F;span&gt;&lt;span class=&quot;z-keyword&quot;&gt; in&lt;&#x2F;span&gt;&lt;span&gt; rs:&lt;&#x2F;span&gt;&lt;&#x2F;span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;    x&lt;&#x2F;span&gt;&lt;span class=&quot;z-keyword&quot;&gt; =&lt;&#x2F;span&gt;&lt;span class=&quot;z-constant&quot;&gt; 0.5&lt;&#x2F;span&gt;&lt;&#x2F;span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-keyword&quot;&gt;    for&lt;&#x2F;span&gt;&lt;span&gt; _&lt;&#x2F;span&gt;&lt;span class=&quot;z-keyword&quot;&gt; in&lt;&#x2F;span&gt;&lt;span class=&quot;z-support&quot;&gt; range&lt;&#x2F;span&gt;&lt;span&gt;(&lt;&#x2F;span&gt;&lt;span class=&quot;z-constant&quot;&gt;1000&lt;&#x2F;span&gt;&lt;span&gt;):&lt;&#x2F;span&gt;&lt;&#x2F;span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;        x&lt;&#x2F;span&gt;&lt;span class=&quot;z-keyword&quot;&gt; =&lt;&#x2F;span&gt;&lt;span&gt; r&lt;&#x2F;span&gt;&lt;span class=&quot;z-keyword&quot;&gt; *&lt;&#x2F;span&gt;&lt;span&gt; x&lt;&#x2F;span&gt;&lt;span class=&quot;z-keyword&quot;&gt; *&lt;&#x2F;span&gt;&lt;span&gt; (&lt;&#x2F;span&gt;&lt;span class=&quot;z-constant&quot;&gt;1&lt;&#x2F;span&gt;&lt;span class=&quot;z-keyword&quot;&gt; -&lt;&#x2F;span&gt;&lt;span&gt; x)&lt;&#x2F;span&gt;&lt;&#x2F;span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-keyword&quot;&gt;    for&lt;&#x2F;span&gt;&lt;span&gt; _&lt;&#x2F;span&gt;&lt;span class=&quot;z-keyword&quot;&gt; in&lt;&#x2F;span&gt;&lt;span class=&quot;z-support&quot;&gt; range&lt;&#x2F;span&gt;&lt;span&gt;(&lt;&#x2F;span&gt;&lt;span class=&quot;z-constant&quot;&gt;200&lt;&#x2F;span&gt;&lt;span&gt;):&lt;&#x2F;span&gt;&lt;&#x2F;span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;        x&lt;&#x2F;span&gt;&lt;span class=&quot;z-keyword&quot;&gt; =&lt;&#x2F;span&gt;&lt;span&gt; r&lt;&#x2F;span&gt;&lt;span class=&quot;z-keyword&quot;&gt; *&lt;&#x2F;span&gt;&lt;span&gt; x&lt;&#x2F;span&gt;&lt;span class=&quot;z-keyword&quot;&gt; *&lt;&#x2F;span&gt;&lt;span&gt; (&lt;&#x2F;span&gt;&lt;span class=&quot;z-constant&quot;&gt;1&lt;&#x2F;span&gt;&lt;span class=&quot;z-keyword&quot;&gt; -&lt;&#x2F;span&gt;&lt;span&gt; x)&lt;&#x2F;span&gt;&lt;&#x2F;span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;        xs_r.append(r)&lt;&#x2F;span&gt;&lt;&#x2F;span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;        ys.append(x)&lt;&#x2F;span&gt;&lt;&#x2F;span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;&#x2F;span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;plt.plot(xs_r, ys,&lt;&#x2F;span&gt;&lt;span class=&quot;z-punctuation z-definition z-string z-string&quot;&gt; &amp;quot;,&amp;quot;&lt;&#x2F;span&gt;&lt;span&gt;,&lt;&#x2F;span&gt;&lt;span class=&quot;z-variable&quot;&gt; color&lt;&#x2F;span&gt;&lt;span class=&quot;z-keyword&quot;&gt;=&lt;&#x2F;span&gt;&lt;span class=&quot;z-punctuation z-definition z-string z-string&quot;&gt;&amp;quot;black&amp;quot;&lt;&#x2F;span&gt;&lt;span&gt;,&lt;&#x2F;span&gt;&lt;span class=&quot;z-variable&quot;&gt; alpha&lt;&#x2F;span&gt;&lt;span class=&quot;z-keyword&quot;&gt;=&lt;&#x2F;span&gt;&lt;span class=&quot;z-constant&quot;&gt;0.35&lt;&#x2F;span&gt;&lt;span&gt;)&lt;&#x2F;span&gt;&lt;&#x2F;span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;plt.xlabel(&lt;&#x2F;span&gt;&lt;span class=&quot;z-punctuation z-definition z-string z-string&quot;&gt;&amp;quot;r&amp;quot;&lt;&#x2F;span&gt;&lt;span&gt;)&lt;&#x2F;span&gt;&lt;&#x2F;span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;plt.ylabel(&lt;&#x2F;span&gt;&lt;span class=&quot;z-punctuation z-definition z-string z-string&quot;&gt;&amp;quot;long-run x&amp;quot;&lt;&#x2F;span&gt;&lt;span&gt;)&lt;&#x2F;span&gt;&lt;&#x2F;span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;plt.show()&lt;&#x2F;span&gt;&lt;&#x2F;span&gt;&lt;&#x2F;code&gt;&lt;&#x2F;pre&gt;
+&lt;p&gt;The third lesson:&lt;&#x2F;p&gt;
+&lt;p&gt;&lt;strong&gt;Bifurcations change the attractor structure.&lt;&#x2F;strong&gt;&lt;&#x2F;p&gt;
+&lt;p&gt;The bridge from attractors to bifurcations is the parameter.&lt;&#x2F;p&gt;
+&lt;p&gt;A parameter turns one dynamical system into a family of dynamical systems. That sounds innocent, but it changes the question completely. With one system, you ask what the attractors are. With a family of systems, you ask how the attractors are born, move, split, collide, and disappear as the parameter changes.&lt;&#x2F;p&gt;
+&lt;p&gt;This is where stability becomes historical. A fixed point may be stable today and unstable tomorrow because a parameter crossed a threshold. The point did not vanish as a solution; it lost its authority over nearby trajectories. That loss of authority is exactly what a bifurcation records.&lt;&#x2F;p&gt;
+&lt;p&gt;This is why bifurcation theory is not interested in every small numerical change. If a fixed point moves from $0.41$ to $0.42$, the system changed quantitatively. If one attracting fixed point becomes an attracting two-cycle, the future changed qualitatively. The map of possible futures changed its topology.&lt;&#x2F;p&gt;
+&lt;p&gt;The conceptual move is:&lt;&#x2F;p&gt;
+&lt;p&gt;$$\text{long-run destination} \quad\longrightarrow\quad \text{change in the set of destinations}.$$&lt;&#x2F;p&gt;
+&lt;p&gt;That move is what lets the essay pass from convergence to chaos. Chaos does not arrive from nowhere. It arrives because the attractor structure keeps changing.&lt;&#x2F;p&gt;
+&lt;p&gt;The invariant summary of this essay is:&lt;&#x2F;p&gt;
+&lt;p&gt;$$
+x_{n+1}=f(x_n)
+$$&lt;&#x2F;p&gt;
+&lt;p&gt;creates the first fixed-point question:&lt;&#x2F;p&gt;
+&lt;p&gt;$$
+f(x^\star)=x^\star.
+$$&lt;&#x2F;p&gt;
+&lt;p&gt;But the real dynamical question is larger:&lt;&#x2F;p&gt;
+&lt;p&gt;$$
+f^n(x_0)\longrightarrow A,
+$$&lt;&#x2F;p&gt;
+&lt;p&gt;where $A$ may be a point, a cycle, a basin, or a more complicated attractor. Parameters then change $A$. That is the doorway to the next essay: bifurcations, chaos, and fractal invariant sets.&lt;&#x2F;p&gt;
+&lt;aside class=&quot;toolkit&quot;&gt;
+  &lt;p class=&quot;toolkit-label&quot;&gt;Takeaway&lt;&#x2F;p&gt;
+  &lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Space:&lt;&#x2F;strong&gt; a state space, from a single number on a line to a metric space of states.&lt;&#x2F;li&gt;
+&lt;li&gt;&lt;strong&gt;Transformation:&lt;&#x2F;strong&gt; a rule applied again and again, $x_{n+1}=f(x_n)$.&lt;&#x2F;li&gt;
+&lt;li&gt;&lt;strong&gt;Invariant object:&lt;&#x2F;strong&gt; a fixed point, and then the attractor or cycle that nearby orbits fall into.&lt;&#x2F;li&gt;
+&lt;li&gt;&lt;strong&gt;Failure mode:&lt;&#x2F;strong&gt; instability, a bifurcation that breaks the fixed point, or convergence to the wrong basin.&lt;&#x2F;li&gt;
+&lt;&#x2F;ul&gt;
+
+&lt;&#x2F;aside&gt;
+&lt;h2 id=&quot;further-reading&quot;&gt;&lt;a class=&quot;zola-anchor&quot; href=&quot;#further-reading&quot; aria-label=&quot;Anchor link for: further-reading&quot;&gt;#&lt;&#x2F;a&gt;Further Reading&lt;&#x2F;h2&gt;
+&lt;ol&gt;
+&lt;li&gt;Steven Strogatz, &lt;a rel=&quot;noopener external&quot; target=&quot;_blank&quot; href=&quot;https:&#x2F;&#x2F;www.routledge.com&#x2F;Nonlinear-Dynamics-and-Chaos-With-Applications-to-Physics-Biology-Chemistry-and-Engineering&#x2F;Strogatz&#x2F;p&#x2F;book&#x2F;9780367026509&quot;&gt;&lt;em&gt;Nonlinear Dynamics and Chaos&lt;&#x2F;em&gt;&lt;&#x2F;a&gt;. The best first book for fixed points, stability, bifurcations, and the logistic map.&lt;&#x2F;li&gt;
+&lt;li&gt;Robert May, &lt;a rel=&quot;noopener external&quot; target=&quot;_blank&quot; href=&quot;https:&#x2F;&#x2F;doi.org&#x2F;10.1038&#x2F;261459a0&quot;&gt;&lt;em&gt;Simple mathematical models with very complicated dynamics&lt;&#x2F;em&gt;&lt;&#x2F;a&gt; (1976). The classic short paper that made the logistic map famous outside pure dynamics.&lt;&#x2F;li&gt;
+&lt;li&gt;James Munkres, &lt;a rel=&quot;noopener external&quot; target=&quot;_blank&quot; href=&quot;https:&#x2F;&#x2F;en.wikipedia.org&#x2F;wiki&#x2F;James_Munkres&quot;&gt;&lt;em&gt;Topology&lt;&#x2F;em&gt;&lt;&#x2F;a&gt;. Useful background for Brouwer-style fixed-point thinking.&lt;&#x2F;li&gt;
+&lt;li&gt;Alfred Tarski, &lt;a rel=&quot;noopener external&quot; target=&quot;_blank&quot; href=&quot;https:&#x2F;&#x2F;doi.org&#x2F;10.2140&#x2F;pjm.1955.5.285&quot;&gt;&lt;em&gt;A lattice-theoretical fixpoint theorem&lt;&#x2F;em&gt;&lt;&#x2F;a&gt; (1955). The source for Knaster-Tarski fixed points.&lt;&#x2F;li&gt;
+&lt;li&gt;Heinz-Otto Peitgen and Peter Richter, &lt;a rel=&quot;noopener external&quot; target=&quot;_blank&quot; href=&quot;https:&#x2F;&#x2F;en.wikipedia.org&#x2F;wiki&#x2F;The_Beauty_of_Fractals&quot;&gt;&lt;em&gt;The Beauty of Fractals&lt;&#x2F;em&gt;&lt;&#x2F;a&gt;. A visual route into Newton fractals and basins of attraction.&lt;&#x2F;li&gt;
+&lt;li&gt;Henri Poincaré, &lt;a rel=&quot;noopener external&quot; target=&quot;_blank&quot; href=&quot;https:&#x2F;&#x2F;en.wikipedia.org&#x2F;wiki&#x2F;Science_and_Method&quot;&gt;&lt;em&gt;Science and Method&lt;&#x2F;em&gt;&lt;&#x2F;a&gt; (1908). Where dynamical-systems thinking and sensitive dependence on initial conditions begin: small differences in the initial conditions producing very great ones in the final phenomena.&lt;&#x2F;li&gt;
+&lt;&#x2F;ol&gt;
+</content>
+        
+    </entry>
+</feed>

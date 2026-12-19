@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="en">
+    <title> - tail hedging</title>
+    <link rel="self" type="application/atom+xml" href="https://federicocarrone.com/keywords/tail-hedging/atom.xml"/>
+    <link rel="alternate" type="text/html" href="https://federicocarrone.com"/>
+    <generator uri="https://www.getzola.org/">Zola</generator>
+    <updated>2026-06-11T00:00:00+00:00</updated>
+    <id>https://federicocarrone.com/keywords/tail-hedging/atom.xml</id>
+    <entry xml:lang="en">
+        <title>Finance Is Geometry, and It All Comes Back to Jensen’s Inequality</title>
+        <published>2026-03-01T00:00:00+00:00</published>
+        <updated>2026-03-01T00:00:00+00:00</updated>
+        
+        <author>
+          <name>
+            
+              Unknown
+            
+          </name>
+        </author>
+        
+        <link rel="alternate" type="text/html" href="https://federicocarrone.com/series/leptokurtic/at-the-core-of-finance-lies-geometry-in-the-end-its-all-jensens-inequality/"/>
+        <id>https://federicocarrone.com/series/leptokurtic/at-the-core-of-finance-lies-geometry-in-the-end-its-all-jensens-inequality/</id>
+        
+        <summary type="html">&lt;p&gt;&lt;em&gt;The short version of this essay is &lt;a href=&quot;https:&#x2F;&#x2F;federicocarrone.com&#x2F;series&#x2F;one-path&#x2F;&quot;&gt;One Path&lt;&#x2F;a&gt;, three short pieces on &lt;a href=&quot;https:&#x2F;&#x2F;federicocarrone.com&#x2F;series&#x2F;one-path&#x2F;ergodicity-explained&#x2F;&quot;&gt;ergodicity&lt;&#x2F;a&gt;, &lt;a href=&quot;https:&#x2F;&#x2F;federicocarrone.com&#x2F;series&#x2F;one-path&#x2F;volatility-drag&#x2F;&quot;&gt;volatility drag&lt;&#x2F;a&gt; and &lt;a href=&quot;https:&#x2F;&#x2F;federicocarrone.com&#x2F;series&#x2F;one-path&#x2F;kelly-criterion&#x2F;&quot;&gt;the Kelly criterion&lt;&#x2F;a&gt;, with simulations and the mathematics proved in Lean.&lt;&#x2F;em&gt;&lt;&#x2F;p&gt;
+&lt;p&gt;Never cross a river that is on average four feet deep. If the river is eight feet deep in the middle and dry on the sides, the average tells you nothing about whether you will drown. You will drown in the middle, or you won’t. There is no averaging across parallel universes where you both survive and die.&lt;&#x2F;p&gt;
+&lt;p&gt;The same asymmetry shows up wherever outcomes compound. Lose 50% of your wealth and you need a 100% gain just to break even, because the loss hits a larger base than the recovery builds from. Going from $100 to $200 and from $200 to $400 are different dollar amounts but the same proportional move: one doubling. Wealth is about ratios and scaling, not absolute differences.&lt;&#x2F;p&gt;
+&lt;p&gt;This multiplicative structure has consequences that run deeper than intuition suggests. The mathematics that governs survival in compounding environments was invented 400 years ago to help astronomers multiply large numbers, partially rediscovered in the 18th century to solve a paradox about gambling, formalized again through information theory, and then largely obscured by theories that optimized across hypothetical worlds instead of along a single path through time.&lt;&#x2F;p&gt;
+&lt;p&gt;That is the geometric claim in this essay: wealth evolves multiplicatively, while most ordinary intuition is additive. The logarithm is the change of coordinates that lets us move between those two descriptions.&lt;&#x2F;p&gt;
+&lt;p&gt;This is the story of why geometry sits at the core of finance, why a single inequality ties the whole picture together, and why reducing variance can be more valuable than increasing returns.&lt;&#x2F;p&gt;
+&lt;p&gt;None of the parts are mine. Kelly, Peters, Spitznagel, and Taleb each worked one of them out. My only claim is that they are the same picture, and this essay traces how the pieces fit.&lt;&#x2F;p&gt;</summary>
+        
+    </entry>
+    <entry xml:lang="en">
+        <title>The Tail Hedge Debate: Spitznagel Is Right, AQR Is Answering the Wrong Question</title>
+        <published>2026-02-26T00:00:00+00:00</published>
+        <updated>2026-06-11T00:00:00+00:00</updated>
+        
+        <author>
+          <name>
+            
+              Unknown
+            
+          </name>
+        </author>
+        
+        <link rel="alternate" type="text/html" href="https://federicocarrone.com/series/leptokurtic/the-tail-hedge-debate-spitznagel-is-right/"/>
+        <id>https://federicocarrone.com/series/leptokurtic/the-tail-hedge-debate-spitznagel-is-right/</id>
+        
+        <summary type="html">&lt;p&gt;&lt;em&gt;If the geometry behind this debate is new to you, start with &lt;a href=&quot;https:&#x2F;&#x2F;federicocarrone.com&#x2F;series&#x2F;one-path&#x2F;&quot;&gt;One Path&lt;&#x2F;a&gt;: short pieces on &lt;a href=&quot;https:&#x2F;&#x2F;federicocarrone.com&#x2F;series&#x2F;one-path&#x2F;ergodicity-explained&#x2F;&quot;&gt;why the average outcome is not yours&lt;&#x2F;a&gt;, &lt;a href=&quot;https:&#x2F;&#x2F;federicocarrone.com&#x2F;series&#x2F;one-path&#x2F;volatility-drag&#x2F;&quot;&gt;volatility drag&lt;&#x2F;a&gt; and &lt;a href=&quot;https:&#x2F;&#x2F;federicocarrone.com&#x2F;series&#x2F;one-path&#x2F;kelly-criterion&#x2F;&quot;&gt;the Kelly criterion&lt;&#x2F;a&gt;.&lt;&#x2F;em&gt;&lt;&#x2F;p&gt;
+&lt;p&gt;&lt;a href=&quot;https:&#x2F;&#x2F;federicocarrone.com&#x2F;series&#x2F;leptokurtic&#x2F;detecting-crashes-with-fat-tail-statistics&#x2F;&quot;&gt;Stock markets crash&lt;&#x2F;a&gt;. The S&amp;amp;P 500 price index fell about 57% from October 9, 2007 to March 9, 2009, and about 34% from February 19, 2020 to March 23, 2020. A &lt;strong&gt;put option&lt;&#x2F;strong&gt; is a contract that pays you when the market falls below a certain price (the “strike”). If you hold stocks and also hold puts, the puts can offset some of your losses during a crash. The question is whether the cost of buying puts is worth the protection they provide.&lt;&#x2F;p&gt;
+&lt;p&gt;There are two sides. AQR Capital Management published &lt;a rel=&quot;noopener external&quot; target=&quot;_blank&quot; href=&quot;https:&#x2F;&#x2F;www.aqr.com&#x2F;-&#x2F;media&#x2F;AQR&#x2F;Documents&#x2F;Insights&#x2F;White-Papers&#x2F;AQR-Chasing-Your-Own-Tail-Risk.pdf&quot;&gt;“Chasing Your Own Tail (Risk)”&lt;&#x2F;a&gt; (&lt;a rel=&quot;noopener external&quot; target=&quot;_blank&quot; href=&quot;https:&#x2F;&#x2F;www.aqr.com&#x2F;-&#x2F;media&#x2F;AQR&#x2F;Documents&#x2F;Insights&#x2F;White-Papers&#x2F;AQR-Chasing-Your-Own-Tail-Risk.pdf&quot;&gt;Berger, Nielsen, and Villalon, 2011&lt;&#x2F;a&gt;). They argue that buying puts systematically costs more than it saves. On the other side, Mark Spitznagel at Universa Investments, where Nassim Taleb is scientific advisor, argues that a small put allocation improves long-term returns (&lt;a rel=&quot;noopener external&quot; target=&quot;_blank&quot; href=&quot;https:&#x2F;&#x2F;www.wiley.com&#x2F;en-us&#x2F;Safe+Haven%3A+Investing+for+Financial+Storms-p-9781119401797&quot;&gt;Spitznagel, 2021&lt;&#x2F;a&gt;). Universa reported a 3,612% gain in March 2020 (via an investor letter, as reported by Bloomberg).&lt;&#x2F;p&gt;
+&lt;p&gt;We tested both claims with &lt;a rel=&quot;noopener external&quot; target=&quot;_blank&quot; href=&quot;https:&#x2F;&#x2F;github.com&#x2F;lambdaclass&#x2F;options_portfolio_backtester&quot;&gt;our open-source options backtester&lt;&#x2F;a&gt; on 17 years of real SPY options data (2008 to 2025), covering three crashes: the 2008 financial crisis, COVID, and the 2022 bear market.&lt;&#x2F;p&gt;
+&lt;p&gt;The version of the trade that survives the data is narrow but real: &lt;strong&gt;cheap convexity, sized small, and selected by strike rather than delta&lt;&#x2F;strong&gt;. AQR’s published critique tests neither half of that. They use near-ATM puts (the most expensive form of crash protection per dollar of notional) inside the allocation-reducing framing (selling SPY to fund the puts, surrendering the equity premium that funds everything else). In that configuration deep OTM puts still lose against SPY. Spitznagel’s externally funded overlay flips both choices: deep OTM puts, kept cheap, layered on top of full SPY exposure, sized small. Inside that configuration the strategy shows a positive historical raw gap versus plain SPY across the 2008-2024 window, small at Universa’s described 0.5%&#x2F;yr scale (~+1.4pp&#x2F;yr), substantial at the engine’s risk-adjusted sweet spot (+6pp&#x2F;yr at 3.3%&#x2F;yr budget with bi-monthly roll). The edge is regime-conditional: it pays in 5-year windows that contain a major drawdown and drags by 2-3pp&#x2F;yr in windows that don’t.&lt;&#x2F;p&gt;
+&lt;p&gt;All headline numbers below are gross of transaction costs, slippage, and taxes. Execution drag at the deep-OTM strikes, Israelov’s strongest surviving objection, is on top of these gross numbers; we return to it in the limitations section.&lt;&#x2F;p&gt;
+&lt;h3 id=&quot;what-the-thesis-actually-claims&quot;&gt;&lt;a class=&quot;zola-anchor&quot; href=&quot;#what-the-thesis-actually-claims&quot; aria-label=&quot;Anchor link for: what-the-thesis-actually-claims&quot;&gt;#&lt;&#x2F;a&gt;What the thesis actually claims&lt;&#x2F;h3&gt;
+&lt;p&gt;Spitznagel does not claim that buying OTM puts wins every year, every quarter, or every drawdown. People who read him that way, including (implicitly) AQR’s published critique, are arguing with a strawman. His real claim is about the long run. Put a small slice of capital into deep OTM puts on top of your equity book, hold them through crashes, monetize the convex payoff when it arrives, and over a long enough horizon you compound faster than equity alone. The mechanism is that the rare big payoffs are large enough, and recur often enough, to more than cover the steady premium drag between them. Year-by-year alpha is the wrong test. Long-run compounding is the right one.&lt;&#x2F;p&gt;
+&lt;p&gt;On that test, the data says he is right. Across our 17-year SPY sample, every put-overlay budget from 0.5%&#x2F;yr to 10%&#x2F;yr beats plain SPY on both annual return and max drawdown. The strike depth Spitznagel describes (deep OTM, not near-ATM) is what makes the trade work. The framing he describes (externally funded, not allocation-reducing) is the half AQR misses. Across every working configuration tested below, the strategy improves max drawdown by 10 to 22 percentage points versus SPY.&lt;&#x2F;p&gt;
+&lt;p&gt;Three properties of the data are worth naming up front, so the shape of the result is not mistaken for a flaw. First, the full-period gap is concentrated in two years out of seventeen (2008 and 2020). That is exactly what a tail hedge is built to do: sit dormant for years and deliver convexly when a catastrophe arrives. Second, 7 of 13 rolling 5-year windows are negative. That is what positive expected value looks like when the payoffs are this lumpy. Third, walk-forward validation shows that about half of the in-sample gap survives out-of-sample. That is the haircut to apply when sizing this for a real portfolio, not a refutation of the result.&lt;&#x2F;p&gt;
+&lt;p&gt;The wrong reading of all this is that the strategy works only by luck in crash years. The right reading is that the strategy is built to pay in years like those, and over enough time, with realistic crash frequency, the rare large payoffs more than cover the steady small bleeds. That is Spitznagel’s thesis. The data supports it.&lt;&#x2F;p&gt;
+&lt;p&gt;Every number below reproduces in one command against the open-source engine. The Code section at the end has the exact invocation.&lt;&#x2F;p&gt;</summary>
+        
+    </entry>
+</feed>

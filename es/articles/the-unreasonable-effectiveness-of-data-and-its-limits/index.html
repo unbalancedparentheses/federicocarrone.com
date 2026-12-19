@@ -1,0 +1,457 @@
+<!doctype html>
+<html lang="es">
+<head><meta http-equiv="content-type" content="text/html; charset=utf-8" />
+
+  <meta
+  http-equiv="content-security-policy"
+  content="default-src 'self'; img-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self' https://cloud.umami.is; child-src 'self' https://www.youtube-nocookie.com; connect-src 'self' https://api-gateway.umami.dev; form-action 'self' https://buttondown.com"
+  >
+
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="color-scheme" content="dark light" />
+  <meta name="theme-color" content="#0a0a0b" />
+
+  <title>La irrazonable efectividad de los datos, y sus límites</title>
+
+  <link rel="preload" href="/fonts/gloock-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/fonts/pagella-regular-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="https://federicocarrone.com/style/min/main.css?h=1752b96a3238ad9fd3d9" />
+  
+  <link rel="stylesheet" href="https://federicocarrone.com/giallo.css" />
+
+  <link rel="icon" type="image/svg+xml" href="https://federicocarrone.com/favicon.svg" />
+  <link rel="icon" type="image/png" sizes="48x48" href="https://federicocarrone.com/favicon-48.png" />
+  <link rel="icon" type="image/x-icon" href="https://federicocarrone.com/favicon.ico" />
+  <link rel="apple-touch-icon" sizes="180x180" href="https://federicocarrone.com/apple-touch-icon.png" />
+  <link rel="alternate" type="application/rss+xml" title="RSS (español)" href="https://federicocarrone.com/es/rss.xml" />
+  <link rel="alternate" type="application/atom+xml" title="Atom (español)" href="https://federicocarrone.com/es/atom.xml" />
+  <link rel="alternate" type="text/plain" title="LLM Context" href="https://federicocarrone.com/llms.txt" />
+  <link rel="alternate" type="text/plain" title="LLM Full Context" href="https://federicocarrone.com/llms-full.txt" />
+  <link rel="alternate" type="text/markdown" title="Markdown" href="https://federicocarrone.com/es/articles/the-unreasonable-effectiveness-of-data-and-its-limits/index.md" />
+
+  <link rel="preconnect" href="https://cloud.umami.is" crossorigin />
+  <link rel="dns-prefetch" href="https://cloud.umami.is" />
+  <link rel="preconnect" href="https://api-gateway.umami.dev" crossorigin />
+  <link rel="dns-prefetch" href="https://api-gateway.umami.dev" />
+
+  <meta name="author" content="Federico Carrone" />
+  <meta name="robots" content="index, follow" />
+  <meta name="description" content="Los datos alcanzan para predecir. Entender pide la regla. Cuarenta años de datos en la IA, y por qué la pregunta de Wigner sigue abierta." />
+  <meta property="og:title" content="La irrazonable efectividad de los datos, y sus límites" />
+  <meta property="og:description" content="Los datos alcanzan para predecir. Entender pide la regla. Cuarenta años de datos en la IA, y por qué la pregunta de Wigner sigue abierta." />
+  <meta property="og:site_name" content="Federico Carrone" />
+  <meta property="og:locale" content="es_AR" />
+  <meta property="article:published_time" content="2026-12-07T00:00:00Z" />
+  <meta property="article:author" content="https://federicocarrone.com/es/about/" />
+  <meta property="article:tag" content="ai" />
+  <meta property="article:tag" content="llm" />
+  <meta property="article:tag" content="category theory" />
+  <meta property="article:tag" content="symmetry" />
+  <meta property="article:tag" content="physics" />
+  <meta property="article:tag" content="philosophy" /><meta property="og:type" content="article" />
+  <meta property="og:url" content="https://federicocarrone.com/es/articles/the-unreasonable-effectiveness-of-data-and-its-limits/" />
+  <meta property="og:image" content="https://federicocarrone.com/processed_images/santucci-armillary-sphere.04ff6fb545bab7c0.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Una gran esfera armilar dorada de anillos concéntricos sobre un pie tallado, en una sala de museo oscura con globos más chicos en vitrinas iluminadas detrás" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="La irrazonable efectividad de los datos, y sus límites" />
+  <meta name="twitter:description" content="Los datos alcanzan para predecir. Entender pide la regla. Cuarenta años de datos en la IA, y por qué la pregunta de Wigner sigue abierta." />
+  <meta name="twitter:image" content="https://federicocarrone.com/processed_images/santucci-armillary-sphere.04ff6fb545bab7c0.jpg" />
+  <meta name="twitter:site" content="@federicocarrone" />
+  <meta name="twitter:creator" content="@federicocarrone" />
+  <link rel="alternate" hreflang="en" href="https://federicocarrone.com/articles/the-unreasonable-effectiveness-of-data-and-its-limits/" />
+  <link rel="alternate" hreflang="x-default" href="https://federicocarrone.com/articles/the-unreasonable-effectiveness-of-data-and-its-limits/" />
+  <link rel="alternate" hreflang="es" href="https://federicocarrone.com/es/articles/the-unreasonable-effectiveness-of-data-and-its-limits/" />
+  <link rel="canonical" href="https://federicocarrone.com/es/articles/the-unreasonable-effectiveness-of-data-and-its-limits/" />
+
+  <script defer src="https://cloud.umami.is/script.js" data-website-id="062ee306-b2e8-479b-80fd-1afeefa0bb29"></script>
+  <script defer src="https://federicocarrone.com/js/code-copy.js?h=92f422011ed543a4a331"></script>
+  <script defer src="https://federicocarrone.com/js/reading-progress.js?h=8ec4e2a70c0de7366ab0"></script>
+  <script defer src="https://federicocarrone.com/js/ui.js?h=b32485c832f619c91c18"></script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "@id": "https://federicocarrone.com/#website",
+    "url": "https://federicocarrone.com/es/",
+    "name": "Federico Carrone",
+    "alternateName": "federicocarrone.com",
+    "publisher": {
+      "@type": "Person",
+      "@id": "https://federicocarrone.com/about/#person",
+      "name": "Federico Carrone",
+      "url": "https://federicocarrone.com/about/"
+    },
+    "inLanguage": "es",
+    "potentialAction": {
+      "@type": "SearchAction",
+      "target": {
+        "@type": "EntryPoint",
+        "urlTemplate": "https://federicocarrone.com/es/search/?q={search_term_string}"
+      },
+      "query-input": "required name=search_term_string"
+    }
+  }
+  </script>
+
+  
+  
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": "La irrazonable efectividad de los datos, y sus límites",
+    "author": [{
+      "@type": "Person",
+      "@id": "https://federicocarrone.com/about/#person",
+      "name": "Federico Carrone",
+      "url": "https://federicocarrone.com/about/",
+      "sameAs": [
+        "https://x.com/federicocarrone",
+        "https://github.com/unbalancedparentheses",
+        "https://www.linkedin.com/in/federicocarrone/",
+        "https://ergodicgroup.com/team/"
+      ]
+    }],
+    "publisher": {
+      "@type": "Person",
+      "@id": "https://federicocarrone.com/about/#person",
+      "name": "Federico Carrone",
+      "url": "https://federicocarrone.com"
+    },
+    "url": "https://federicocarrone.com/es/articles/the-unreasonable-effectiveness-of-data-and-its-limits/",
+    "isPartOf": {
+      "@id": "https://federicocarrone.com/#website"
+    },
+    "inLanguage": "es",
+    "datePublished": "2026-12-07",
+    "image": "https://federicocarrone.com/processed_images/santucci-armillary-sphere.04ff6fb545bab7c0.jpg",
+    "description": "Durante cuarenta años ganaron los datos. Pero la ciencia avanza cuando encuentra la regla, y la IA empieza a mostrar lo mismo.",
+    "keywords": "ai, llm, category theory, symmetry, physics, philosophy",
+    "wordCount": 3824,
+    "timeRequired": "PT20M",
+    "mainEntityOfPage": {
+      "@type": "WebPage",
+      "@id": "https://federicocarrone.com/es/articles/the-unreasonable-effectiveness-of-data-and-its-limits/"
+    }
+  }
+  </script>
+  
+</head>
+<body class="content-grid has-hero">
+
+<a class="skip-link" href="#main">Ir al contenido</a>
+<div id="reading-progress" class="full-width" aria-hidden="true"></div><header class="site-header full-width">
+  <a class="site-brand" href="&#x2F;es/">Federico Carrone</a>
+  <nav id="menu" aria-label="Navegación principal">
+    <button id="menu-toggle" class="menu-toggle" aria-label="Abrir menú" aria-expanded="false">&#9776;</button>
+    <ul>
+      <li><a href="&#x2F;es/about/">Sobre mí</a></li>
+      <li><a href="&#x2F;es/work/">Trabajo</a></li>
+      <li><a href="&#x2F;es/articles/" aria-current="page">Artículos</a></li>
+      <li><a href="&#x2F;es/series/">Series</a></li>
+      <li><a href="&#x2F;es/talks/">Charlas</a></li>
+      <li><a href="&#x2F;es/press/">Prensa</a></li>
+      <li><a href="&#x2F;es/library/">Biblioteca</a></li>
+      <li><a href="&#x2F;es/explore/">Explorar</a></li>
+      <li><a href="&#x2F;es/licenciatura-sistemas-complejos/">Licenciatura</a></li>
+      <li><a href="&#x2F;es/search/">Buscar</a></li>
+      <li class="lang-switch" aria-label="Idioma">
+        <a href="https://federicocarrone.com/articles/the-unreasonable-effectiveness-of-data-and-its-limits/" hreflang="en" lang="en" title="Read in English">EN</a><span class="lang-current" aria-current="true" title="Español">ES</span>
+      </li>
+    </ul>
+  </nav>
+</header>
+
+<main id="main" class="full-width content-grid" vocab="https://schema.org">
+<script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Inicio",
+        "item": "https://federicocarrone.com/es/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Artículos",
+        "item": "https://federicocarrone.com/es/articles/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "La irrazonable efectividad de los datos, y sus límites"
+      }
+    ]
+  }
+  </script>
+
+  <article class="article" typeof="Article">
+    <header class="page-hero full-width" style="--header-image-position:center 40%;">
+    <img src="&#x2F;images&#x2F;photos&#x2F;santucci-armillary-sphere.webp"
+  srcset="https://federicocarrone.com/processed_images/santucci-armillary-sphere.db329eb408e56a9f.webp 640w, https://federicocarrone.com/processed_images/santucci-armillary-sphere.4c973d673cbe2add.webp 1024w, https://federicocarrone.com/processed_images/santucci-armillary-sphere.fd5f4ce9bf36031c.webp 1600w, https://federicocarrone.com/processed_images/santucci-armillary-sphere.87a9b1b2bd0055b7.webp 2400w"
+  sizes="100vw"
+  width="2400" height="1800"
+  alt="Una gran esfera armilar dorada de anillos concéntricos sobre un pie tallado, en una sala de museo oscura con globos más chicos en vitrinas iluminadas detrás" fetchpriority="high" />
+    <div class="page-hero-body">
+      <a class="eyebrow" href="/es/articles/">Ensayo</a>
+      <h1 property="name">La irrazonable efectividad de los datos, y sus límites</h1>
+      <p class="page-hero-dek">Durante cuarenta años ganaron los datos. Pero la ciencia avanza cuando encuentra la regla, y la IA empieza a mostrar lo mismo.</p>
+      <div class="page-hero-meta">
+        <time datetime="2026-12-07" property="datePublished">7 de diciembre de 2026</time>
+        <span property="timeRequired" content="PT20M">20 min de lectura</span>
+        <span property="keywords" content="ai, llm, category theory, symmetry, physics, philosophy"><a href="/es/keywords/ai/">IA</a> · <a href="/es/keywords/llm/">LLM</a> · <a href="/es/keywords/category-theory/">Teoría de categorías</a> · <a href="/es/keywords/symmetry/">Simetría</a> · <a href="/es/keywords/physics/">Física</a> · <a href="/es/keywords/philosophy/">Filosofía</a></span>
+      </div>
+    </div>
+  </header>
+  <p class="hero-caption full-width">
+    <span class="eyebrow">Sobre la imagen</span>
+    <span class="hero-caption-note">Anillos dentro de anillos que muestran el cielo como lo describía Ptolomeo, con la Tierra en el centro. El modelo detrás de esta esfera predijo bien el cielo durante siglos y estaba equivocado sobre cómo funciona.</span>
+    <span>Esfera armilar de Antonio Santucci, Florencia, 1588 a 1593, Museo Galileo. Foto: Sailko, CC BY-SA 3.0, vía Wikimedia Commons.</span>
+  </p>
+
+
+    <div class="reading paper">
+      <aside class="reading-rail">
+        
+  
+  <nav class="toc" aria-label="Contenido">
+    <h2>Contenido</h2>
+    <ul>
+      <li>
+        <a href="https://federicocarrone.com/es/articles/the-unreasonable-effectiveness-of-data-and-its-limits/#epiciclos">Epiciclos</a>
+      </li>
+      <li>
+        <a href="https://federicocarrone.com/es/articles/the-unreasonable-effectiveness-of-data-and-its-limits/#cuarenta-anos-en-los-que-ganaron-los-datos">Cuarenta años en los que ganaron los datos</a>
+      </li>
+      <li>
+        <a href="https://federicocarrone.com/es/articles/the-unreasonable-effectiveness-of-data-and-its-limits/#escalar-como-el-epiciclo-moderno">Escalar como el epiciclo moderno</a>
+      </li>
+      <li>
+        <a href="https://federicocarrone.com/es/articles/the-unreasonable-effectiveness-of-data-and-its-limits/#la-estructura-que-busca-la-ciencia">La estructura que busca la ciencia</a>
+      </li>
+      <li>
+        <a href="https://federicocarrone.com/es/articles/the-unreasonable-effectiveness-of-data-and-its-limits/#metodos-que-buscan-reglas">Métodos que buscan reglas</a>
+      </li>
+      <li>
+        <a href="https://federicocarrone.com/es/articles/the-unreasonable-effectiveness-of-data-and-its-limits/#ya-esta-pasando">Ya está pasando</a>
+      </li>
+    </ul>
+  </nav>
+  
+
+      </aside>
+
+      <div class="prose">
+        
+
+        <p>En 1960 el físico Eugene Wigner publicó un ensayo, <a rel="noopener external" target="_blank" href="https://doi.org/10.1002/cpa.3160130102"><em>The Unreasonable Effectiveness of Mathematics in the Natural Sciences</em></a>, sobre la irrazonable efectividad de la matemática en las ciencias naturales. Los matemáticos inventan estructuras por sus propias razones, y décadas después esas mismas estructuras terminan describiendo electrones, planetas y luz con una precisión absurda. Nadie sabe por qué el mundo se puede comprimir en unas pocas ecuaciones. Wigner lo llamó “un regalo maravilloso que ni entendemos ni merecemos”.</p>
+<p>En 2009 tres investigadores de Google, Alon Halevy, Peter Norvig y Fernando Pereira, le contestaron con un paper cuyo título era un eco deliberado, <a rel="noopener external" target="_blank" href="https://doi.org/10.1109/MIS.2009.36"><em>The Unreasonable Effectiveness of Data</em></a>. Para problemas como el lenguaje, decían, había que dejar de escribir teorías elegantes. En sus palabras, “los modelos simples y un montón de datos le ganan a modelos más elaborados basados en menos datos”.</p>
+<span id="continue-reading"></span>
+<p>En la ingeniería, los años que siguieron fueron una larga demostración de que Google tenía razón. Uso modelos de lenguaje todos los días, armo empresas arriba de ellos, y a fines de 2025 uno me cambió la forma de trabajar. No escribo esto como escéptico.</p>
+<p>Los datos alcanzan para predecir. Entender exige encontrar la regla.</p>
+<p>Wigner estaba haciendo la pregunta más profunda. Los datos siempre hicieron falta, pero la ciencia avanzó cuando alguien encontró la regla debajo de las observaciones. Ptolomeo podía decir dónde iba a estar un planeta. Newton podía decir por qué. La matemática de buscar reglas como la de él, simetrías, conservación y piezas que se combinan, está apareciendo ahora dentro del aprendizaje automático, y la evidencia es despareja.</p>
+<h2 id="epiciclos"><a class="zola-anchor" href="#epiciclos" aria-label="Anchor link for: epiciclos">#</a>Epiciclos</h2>
+<p>Durante unos catorce siglos, los astrónomos predijeron el movimiento de los planetas con el modelo de Ptolomeo. Cada planeta se movía en un círculo chico, el epiciclo, cuyo centro se movía en un círculo más grande alrededor de la Tierra. Ptolomeo agregó un centro desplazado y un punto, el ecuante, para que las velocidades dieran bien. Las tablas armadas con ese modelo predecían posiciones y eclipses lo bastante bien como para hacer calendarios, astrología y navegación.</p>
+<p>Copérnico no arregló esto. Thomas Kuhn sostuvo en <em>La revolución copernicana</em> que poner el Sol en el centro no mejoró las predicciones, y que Copérnico seguía necesitando círculos montados sobre círculos para que el cielo cerrara. Quienes se pasaron a su sistema lo hicieron porque el conjunto se sostenía mejor, no porque los datos los obligaran.</p>
+<p>Círculos que giran sobre círculos son una forma flexible de aproximar una trayectoria que se repite. Apilás suficientes y podés seguir casi cualquier movimiento periódico. Ptolomeo no usaba más que unos pocos por planeta, pero la familia de modelos en la que trabajaba podía ajustar casi cualquier cosa. Lo que no podía era decirte por qué los planetas se movían así.</p>
+<p>Kepler pasó años intentando ajustar con círculos las observaciones de Marte de Tycho Brahe, y le erró por ocho minutos de arco. Probó una elipse y funcionó. Newton mostró después por qué las órbitas tenían que ser elipses, con una ley tan chica que entra en una servilleta. Esa ley explicaba Marte, la Luna, las mareas, la caída de las manzanas y las órbitas de los cometas. En el siglo XIX, las irregularidades de la órbita de Urano permitieron calcular dónde tenía que estar un planeta que nadie había visto, y Neptuno apareció casi exactamente ahí.</p>
+<p><img width="2188" height="2185" src="/images/photos/neptune-voyager-2.webp" alt="Neptuno visto por la Voyager 2 en 1989, un disco azul profundo con una tormenta oval oscura y nubes blancas brillantes." /></p>
+<p><em>Neptuno fotografiado por la Voyager 2, 1989. Se lo encontró en 1846 con lápiz y papel, a partir de cómo se portaba mal Urano. NASA/JPL, dominio público.</em></p>
+<p>Sobre los datos que ya tenés, un buen ajuste y una ley de verdad se ven iguales. La diferencia aparece cuando salís de esos datos.</p>
+<h2 id="cuarenta-anos-en-los-que-ganaron-los-datos"><a class="zola-anchor" href="#cuarenta-anos-en-los-que-ganaron-los-datos" aria-label="Anchor link for: cuarenta-anos-en-los-que-ganaron-los-datos">#</a>Cuarenta años en los que ganaron los datos</h2>
+<p>En los años ochenta, Frederick Jelinek, que dirigía la investigación en reconocimiento de voz en IBM, habría bromeado con que cada vez que un lingüista se iba de su grupo, el reconocedor mejoraba. Años después <a rel="noopener external" target="_blank" href="https://doi.org/10.1007/s10579-005-2693-4">escribió</a> que esperaba que la frase fuera apócrifa, hasta que dos testigos lo convencieron de que la había dicho. Los modelos estadísticos les estaban ganando a las gramáticas escritas a mano.</p>
+<p>En 2001 Michele Banko y Eric Brill entrenaron algoritmos simples con hasta mil millones de palabras (<a rel="noopener external" target="_blank" href="https://aclanthology.org/P01-1005/"><em>Scaling to Very Very Large Corpora for Natural Language Disambiguation</em></a>). La precisión siguió subiendo a medida que crecían los datos, y cuál algoritmo ganaba fue cambiando en el camino. Propusieron dedicarle menos tiempo a mejorar los algoritmos y más a juntar datos. Más datos le ganan a mejores algoritmos.</p>
+<p>En 2008 Chris Anderson, por entonces editor de Wired, anunció <a rel="noopener external" target="_blank" href="https://www.wired.com/2008/06/pb-theory/"><em>The End of Theory</em></a>: con suficientes datos, la correlación alcanza. En 2011, en un simposio por los 150 años del MIT, Noam Chomsky criticó a los modelos estadísticos del lenguaje por aproximar datos sin explicar nada. “Esa es una noción de éxito muy novedosa”, dijo. “No conozco nada parecido en la historia de la ciencia.” Norvig le contestó en <a rel="noopener external" target="_blank" href="https://norvig.com/chomsky.html"><em>On Chomsky and the Two Cultures of Statistical Learning</em></a>. Un modelo probabilístico, sostiene, puede ser la explicación.</p>
+<p>En 2013 Nassim Taleb <a rel="noopener external" target="_blank" href="https://www.wired.com/2013/02/big-data-means-big-errors-people/">marcó el costo</a>. Más datos suelen querer decir más variables, y las correlaciones espurias crecen mucho más rápido que las de verdad. En 2019 Rich Sutton escribió <a rel="noopener external" target="_blank" href="http://www.incompleteideas.net/IncIdeas/BitterLesson.html"><em>The Bitter Lesson</em></a>. A lo largo de setenta años de investigación en IA, los métodos generales que escalan con la computación les ganaron a los métodos armados con lo que la gente ya sabía del dominio, en el ajedrez, en el Go, en la voz y en la visión.</p>
+<p>En los problemas que los ingenieros tenían que entregar, los datos ganaron durante cuarenta años. Wigner preguntaba cómo distinguir una compresión de verdad de un ajuste.</p>
+<h2 id="escalar-como-el-epiciclo-moderno"><a class="zola-anchor" href="#escalar-como-el-epiciclo-moderno" aria-label="Anchor link for: escalar-como-el-epiciclo-moderno">#</a>Escalar como el epiciclo moderno</h2>
+<p>Un modelo de lenguaje grande se entrena para predecir el próximo pedazo de texto. No aprende el mundo directamente. Aprende cómo la gente describe el mundo, hechos, frases y errores de tipeo juntos. El error baja de una forma regular cuando agregás parámetros, datos y cómputo, y cada nueva baja fija de ese error pide un aumento multiplicativo del cómputo.</p>
+<p>La estructura que aprende, la que sea, queda repartida en miles de millones de parámetros. No la podemos leer, empeora lejos de los datos que vio, y a menudo no logra combinar lo que sabe. Lo que el escalado mira es un error promedio. Una respuesta equivocada dicha con seguridad, o un razonamiento que se rompe cuando reformulás la pregunta, es raro y grande, y el promedio puede seguir bajando mientras esas fallas se quedan donde estaban.</p>
+<p>Eso no vuelve inútiles a los modelos. Las tablas de Ptolomeo tampoco eran inútiles. La escala compró precisión como la compró él, con una familia flexible de modelos y mucho ajuste.</p>
+<p>Los modelos sí aprenden piezas que vale la pena reusar. Para una relación como “es la capital de”, más o menos el mismo paso sirve para muchos sujetos (<a rel="noopener external" target="_blank" href="https://arxiv.org/abs/2308.09124">Hernandez y otros, 2024</a>). Un circuito chico que copia patrones aparece en modelos de muchos tamaños y hace gran parte del trabajo de aprender con unos pocos ejemplos en el prompt (<a rel="noopener external" target="_blank" href="https://arxiv.org/abs/2209.11895">Olsson y otros, 2022</a>). Algo de lo que pide un prompt se puede llevar a otro contexto y sumar a otra tarea (<a rel="noopener external" target="_blank" href="https://arxiv.org/abs/2310.15213">Todd y otros, 2024</a>).</p>
+<p>Donde fallan es al juntar las piezas. Un modelo puede saber que la torre Eiffel está en París y que París está en Francia y aun así no llegar, en una sola pasada, a que la torre está en Francia. El primer paso sale bien y el segundo mucho menos, a menudo porque arranca demasiado tarde en la red como para terminar (<a rel="noopener external" target="_blank" href="https://arxiv.org/abs/2402.16837">Yang y otros, 2024</a>; <a rel="noopener external" target="_blank" href="https://arxiv.org/abs/2406.12775">Biran y otros, 2024</a>). Entrenados con “A es B”, los modelos no aprenden “B es A”, lo que se llamó la <a rel="noopener external" target="_blank" href="https://arxiv.org/abs/2309.12288">maldición de la inversión</a>. Bajo ciertos supuestos, combinar esas piezas lineales tampoco puede expresar una negación (<a rel="noopener external" target="_blank" href="https://arxiv.org/abs/2601.21601">Chang, Mucsányi y Oh</a>).</p>
+<p>Hacer que el modelo escriba el paso del medio arregla muchas de estas fallas. Escribe los dos hechos y después contesta. La combinación queda en el texto, cada paso extra cuesta cómputo y se puede equivocar, y acordarse de la conclusión no es lo mismo que poder derivarla. El paso escrito consigue la respuesta sin meter la regla en el modelo.</p>
+<h2 id="la-estructura-que-busca-la-ciencia"><a class="zola-anchor" href="#la-estructura-que-busca-la-ciencia" aria-label="Anchor link for: la-estructura-que-busca-la-ciencia">#</a>La estructura que busca la ciencia</h2>
+<p>Hay cientos de diseños de redes que en el papel parecen distintos, y cada vez más resultan ser el mismo objeto visto dos veces. En 2020 <a rel="noopener external" target="_blank" href="https://arxiv.org/abs/2006.16236">Katharopoulos y sus colegas</a> mostraron que un transformer con un tipo más simple de atención se puede correr de a un pedazo de texto por vez, guardando un estado, exactamente como una red más vieja lee una secuencia paso a paso. En 2024 <a rel="noopener external" target="_blank" href="https://arxiv.org/abs/2405.21060">Tri Dao y Albert Gu</a> mostraron que una familia amplia de diseños de atención, y otra familia de modelos de secuencias que incluye a Mamba, son dos vistas del mismo objeto matemático.</p>
+<p>El parecido se puede medir. Pegás la primera mitad de una red entrenada a la segunda mitad de otra y, con una capa simple en el medio, sigue funcionando (<a rel="noopener external" target="_blank" href="https://arxiv.org/abs/2106.07682">Bansal, Nakkiran y Barak, 2021</a>). A medida que los modelos crecen, las distancias entre ejemplos se parecen más entre diseños distintos, y entre imágenes y texto (<a rel="noopener external" target="_blank" href="https://arxiv.org/abs/2405.07987">Huh, Cheung, Wang e Isola, 2024</a>). En 2025 <a rel="noopener external" target="_blank" href="https://arxiv.org/abs/2505.12540">Jha y sus colegas</a> tradujeron entre los espacios internos de modelos de texto que no tenían nada que ver, sin ejemplos emparejados, y eso solo funciona si esos espacios comparten una geometría.</p>
+<p>Los datos de entrenamiento compartidos son la explicación obvia siempre que dos modelos hayan leído la misma internet, así que no quiero anotar esto como un punto para Wigner. Diseños distintos, porciones distintas de datos, y un modelo de imágenes al lado de uno de texto, le cuestan más a esa explicación. Los datos compartidos siguen en juego.</p>
+<p>En 1872 Felix Klein propuso el Programa de Erlangen. Una geometría, dijo, es lo que no cambia cuando rotás, desplazás o reflejás una figura.</p>
+<p>En 2021 Bronstein, Bruna, Cohen y Veličković intentaron llevar ese hábito al aprendizaje profundo, en <a rel="noopener external" target="_blank" href="https://arxiv.org/abs/2104.13478"><em>Geometric Deep Learning</em></a>. Un gato corrido unos píxeles sigue siendo un gato, así que la etiqueta tiene que quedarse quieta y lo que le encuentra las orejas tiene que moverse con él. Si metés eso en el diseño, te queda el reconocimiento por capas que se usa con las imágenes. Un grafo es el mismo grafo si le renumerás los nodos, así que una red para grafos tiene que ignorar los números. La atención, sola, ve una bolsa sin orden, hasta que unas marcas de posición y una prohibición de mirar adelante devuelven la secuencia.</p>
+<p>En 1918 Emmy Noether demostró que una simetría continua de una ley física viene con una cantidad que se conserva. Si las leyes no cambian con el tiempo, se conserva la energía. Si no cambian de un lugar a otro, se conserva el momento. Si no cambian al rotar, se conserva el momento angular. La simetría también aparece en los pesos de una red, y fija cantidades durante el entrenamiento. Intercambiar dos neuronas junto con sus conexiones deja la salida igual, y eso es parte de por qué dos redes entrenadas por separado a menudo se pueden fusionar una vez que las neuronas quedan alineadas (<a rel="noopener external" target="_blank" href="https://arxiv.org/abs/2209.04836">Ainsworth, Hayase y Srinivasa, 2023</a>).</p>
+<p>Los modelos grandes encuentran geometría por su cuenta, sin que nadie se la instale. Muchos conceptos se alinean en direcciones (<a rel="noopener external" target="_blank" href="https://arxiv.org/abs/2311.03658">Park, Choe y Veitch</a>). Lo que separa mamífero de ave puede quedar en ángulo recto con lo que separa animal de planta (<a rel="noopener external" target="_blank" href="https://arxiv.org/abs/2406.01506">Park y sus colegas</a>). Los días de la semana se apoyan en un círculo, y las ciudades y las fechas se pueden leer de las activaciones internas (<a rel="noopener external" target="_blank" href="https://arxiv.org/abs/2405.14860">Engels y otros, 2025</a>; <a rel="noopener external" target="_blank" href="https://arxiv.org/abs/2310.02207">Gurnee y Tegmark, 2024</a>). Un transformer que solo vio jugadas legales de Otelo arma un tablero que nunca le mostraron (<a rel="noopener external" target="_blank" href="https://arxiv.org/abs/2210.13382">Li y otros, 2023</a>). La escala encuentra estructura, como decía Norvig.</p>
+<p>La teoría de categorías, de Samuel Eilenberg y Saunders Mac Lane en 1945, pregunta cómo se componen las cosas. A una cosa se la puede conocer por sus relaciones, que es lo que J. R. Firth dijo de las palabras en 1957: “a una palabra hay que conocerla por la compañía que frecuenta”. Esa es la apuesta de un modelo de lenguaje, y <a rel="noopener external" target="_blank" href="https://arxiv.org/abs/2106.07890">Bradley, Terilla y Vlassopoulos</a> la volvieron precisa. En 2024 <a rel="noopener external" target="_blank" href="https://arxiv.org/abs/2402.15332">Gavranović, Veličković y sus colegas</a> trataron la simetría como un caso de un patrón algebraico más amplio, que también cubre redes que repiten un paso o parten un trabajo en partes.</p>
+<p>Las simetrías de los datos le dan forma al diseño, y las simetrías de los pesos mantienen cantidades fijas durante el entrenamiento. La composición, si las piezas guardadas se pueden usar juntas, es la que sigue abierta.</p>
+<h2 id="metodos-que-buscan-reglas"><a class="zola-anchor" href="#metodos-que-buscan-reglas" aria-label="Anchor link for: metodos-que-buscan-reglas">#</a>Métodos que buscan reglas</h2>
+<p>En 2022 Yann LeCun propuso JEPA, en <a rel="noopener external" target="_blank" href="https://openreview.net/forum?id=BZ5a1r-kVsf"><em>A Path Towards Autonomous Machine Intelligence</em></a>. Donde un modelo de lenguaje predice el próximo pedazo de texto y un modelo de imágenes predice píxeles, JEPA predice adentro de una representación comprimida e ignora el detalle que no se puede predecir, la posición de cada hoja, la redacción exacta de una oración. Una física hace lo mismo cuando ignora el color de una pelota y escribe la ecuación de movimiento. <a rel="noopener external" target="_blank" href="https://arxiv.org/abs/2506.09985">V-JEPA 2</a>, una versión de video entrenada con menos de 62 horas de filmación de robots y con las acciones del robot, planificó movimientos de brazos en laboratorios que no había visto. De ahí no sale una ecuación.</p>
+<p>El paso siguiente mete la red adentro de una teoría. En <a rel="noopener external" target="_blank" href="https://arxiv.org/abs/2001.04385"><em>Universal Differential Equations for Scientific Machine Learning</em></a>, Christopher Rackauckas y sus colegas escriben la física conocida como una ecuación diferencial, dejan que una red chica aprenda solo el pedazo que falta, y después buscan una ecuación corta, con unos pocos términos que se quedan y el resto que se tira. Es el método de Brunton, Proctor y Kutz (<a rel="noopener external" target="_blank" href="https://doi.org/10.1073/pnas.1517384113">2016</a>).</p>
+<p>Los zorros y los conejos son el ciclo completo. Al modelo le dan las partes de las ecuaciones de Lotka-Volterra que dicen cómo se reproducen los conejos y cómo se mueren los zorros, y no los términos de cómo las dos especies se modifican entre sí. Una red chica aprende esos términos que faltan a partir de un tramo corto y ruidoso de datos. La búsqueda convierte la red en dos términos de la forma correcta, con coeficientes cercanos a los verdaderos. Si corrés las ecuaciones recuperadas más allá de la última observación, siguen el sistema real bien después de los datos de los que salieron. La misma búsqueda, sin la red, no recuperó las ecuaciones con esos datos.</p>
+<p><a rel="noopener external" target="_blank" href="https://arxiv.org/abs/2006.11287">Cranmer y sus colegas</a> recuperaron leyes de fuerza conocidas a partir de redes sobre grafos armadas alrededor de la forma del problema, y encontraron una fórmula nueva para la concentración de materia oscura en una simulación. <a rel="noopener external" target="_blank" href="https://doi.org/10.1126/sciadv.aay2631">AI Feynman</a>, de Udrescu y Tegmark, redescubrió las cien ecuaciones de su prueba, sacadas de las <em>Feynman Lectures</em>, con datos limpios y las variables ya elegidas. Elegir las variables suele ser la parte difícil.</p>
+<p>Así se ve haber encontrado una regla. Dos términos en vez de miles de pesos, que siguen sirviendo más allá de los datos, como la gravitación sirvió para Neptuno, y que siguen siendo las mismas ecuaciones adentro de un modelo más grande de un ecosistema, a partir de una serie corta y ruidosa, porque la estructura hizo parte del trabajo.</p>
+<p>Los modelos de lenguaje cubren un terreno enorme y fallan esa lista justo donde se nota, en el disparate dicho con seguridad y en el razonamiento que se rompe si reformulás la pregunta. La lista no vuelve verdadera a una regla. La ley de Newton la cumplía y aun así no dio cuenta de un desvío en la órbita de Mercurio. Lo que Kuhn anotó en 1977, precisión más consistencia, alcance, simplicidad y fecundidad, es lo que los científicos usaron para elegir, y un ajuste solo aporta lo primero.</p>
+<p>El lado de la estructura se ganó la desconfianza publicando definiciones mientras el otro lado entregaba sistemas que funcionaban. Los papers de teoría de categorías de 2025 y 2026 en general siguen por ahí. Mahadevan da una sola descripción de la atención y de los modelos que generan imágenes refinando ruido (<a rel="noopener external" target="_blank" href="https://arxiv.org/abs/2605.27259">2026</a>). Otro grupo penaliza a la atención cuando rompe el patrón y <a rel="noopener external" target="_blank" href="https://doi.org/10.1007/978-3-032-18162-6_3">reporta mejoras</a> en pruebas chicas, cerca de la escala de GPT-2 o en un benchmark chico de composición, y no encontré una replicación independiente. Escribir los pasos alcanzó para rodear la maldición de la inversión. Un programa cede cuando un rival parece capaz de hacer lo que él no puede, y eso no se mostró.</p>
+<p>Los hechos contingentes, quién ganó una elección o qué quiere decir una palabra en Buenos Aires, sí piden un modelo enorme ajustado a los datos, y puede no haber una ley compacta del lenguaje entero. La ciencia, la ingeniería, la matemática y la planificación tienen leyes compactas, y también la lógica, la aritmética y la causa y el efecto. Un modelo puede memorizar un uso de Buenos Aires. No debería tener que memorizar que una torre que está en París está en Francia.</p>
+<h2 id="ya-esta-pasando"><a class="zola-anchor" href="#ya-esta-pasando" aria-label="Anchor link for: ya-esta-pasando">#</a>Ya está pasando</h2>
+<p>El 20 de noviembre de 2026, Levent Alpöge, trabajando con Claude, publicó una demostración de la hipótesis de Riemann escrita en unos 17 millones de líneas de Lean. Conté esa semana en <a rel="noopener external" target="_blank" href="https://www.421.news/es/noviembre-de-2026-el-mes-en-que-se-acelero-la-historia/"><em>Noviembre de 2026: el mes en que se aceleró la historia</em></a>. Al día siguiente, el Lean FRO y la Mathlib Initiative confirmaron que habían revisado la prueba con verificadores desarrollados por separado, y que el teorema coincidía con el enunciado de la hipótesis que ya estaba en Mathlib, la biblioteca de matemática formalizada y revisada por personas. En septiembre de 2026 Claude <a rel="noopener external" target="_blank" href="https://www.anthropic.com/research/formalizing-fermats-last-theorem">formalizó el último teorema de Fermat</a> de la misma manera.</p>
+<p>Yo había tomado los pasos escritos como la objeción. Son la evidencia. El modelo produjo millones de pasos candidatos con el mismo ajuste flexible, cada uno escrito y cada uno revisado por un programa chico en el núcleo de Lean, que conoce un puñado de reglas de la lógica y nada más. Los hechos se combinaron en la demostración, donde un verificador podía ver la combinación, no adentro de los pesos.</p>
+<p>El verificador es chico y no le importa con qué datos se entrenó el modelo, y un teorema demostrado una vez se puede reusar después. Mathlib es esa reutilización hecha biblioteca. Chomsky tenía razón en que predecir no es explicar, y Norvig tenía razón en que aprender les gana a las reglas escritas a mano, que es también la lección amarga de Sutton, incluidos los consejos de ajedrez de los grandes maestros. Lo que estos métodos incorporan es la búsqueda de simetría, conservación y composición. Ninguno de los dos lados ofrecía eso en 2009. Las demostraciones son esa búsqueda a escala. El modelo propone más pasos de los que podría producir una persona, un conjunto chico de reglas decide cuáles quedan en pie, y para noviembre de 2026 generar era barato y verificar no. No hace falta confiar en el generador, solo en el verificador, y el verificador es lo bastante chico como para auditarlo.</p>
+<p>En <a href="https://federicocarrone.com/es/articles/formal-verification-moves-trust/"><em>Una prueba vale lo que vale su spec</em></a> argumenté que la verificación formal pone el riesgo en el enunciado que pediste que se demostrara. Lean puede certificar 17 millones de líneas y no te puede decir que demuestran el enunciado que querías. Por eso importó que coincidiera con la formulación de la hipótesis de Riemann que está en Mathlib. Las pruebas apuntadas a la conjetura de Valiant todavía necesitan que alguien diga que son esa conjetura y no una vecina.</p>
+<p>El largo de la demostración no le contesta a Wigner. Diecisiete millones de líneas pueden mostrar que un enunciado es verdadero y dejar la razón opaca, y las máquinas terminaron antes de que los matemáticos tuvieran tiempo de leer. Tenemos un enunciado verificado, y no la comprensión que vino con la ley de Newton. Sacar las ideas de ese texto formal es ahora un problema de investigación, y es el tipo de problema para el que sirven estos métodos.</p>
+<p><img width="1060" height="964" src="/images/photos/kepler-mars-astronomia-nova.webp" alt="Grabado de Kepler con la trayectoria de Marte vista desde la Tierra, una maraña de curvas con rulos dentro de un círculo marcado con los signos del zodíaco, con las inscripciones Initium 1580 y Finis 1596." /></p>
+<p><em>La trayectoria de Marte vista desde la Tierra, de 1580 a 1596, en</em> Astronomia Nova <em>de Kepler (1609). Vista desde el Sol, los rulos son una sola elipse. Dominio público, vía Wikimedia Commons.</em></p>
+<p>Dos pruebas permitirían que este cuadro falle, y ninguna de las dos se corrió en modelos de lenguaje grandes. Tomá la respuesta de una relación, volvela a meter como sujeto de la siguiente, y comparala con una relación ajustada directo al par. Las relaciones con forma de árbol, forzadas a una representación plana, tendrían que romperse en lugares que se pueden nombrar de antemano. Abandonaría la posición si los métodos que arrancan por la estructura siguen perdiendo a escala, si un modelo más grande encadena dos hechos que aprendió por separado sin escribir el paso del medio, o si el parecido entre modelos es solo que entrenaron con los mismos datos.</p>
+<p>Newton no le ganó a Ptolomeo agregando más círculos. Cambió el espacio de hipótesis para que se pudiera encontrar una ley simple. En 2009 la apuesta correcta era más datos, y pagó durante diecisiete años. Nos dio una versión extraordinaria de la máquina de Ptolomeo. En noviembre de 2026 vimos qué pasa cuando esa máquina trabaja bajo reglas que tiene que obedecer. Lo que todavía falta es lo de Wigner, entender por qué funcionan las leyes que encuentra.</p>
+
+
+        <div class="end-matter">
+          <section class="cite" aria-label="Cómo citar">
+    <p class="cite-label eyebrow">Citá este texto</p><p class="cite-plain">Carrone, Federico. “La irrazonable efectividad de los datos, y sus límites.” federicocarrone.com (diciembre de 2026). https:&#x2F;&#x2F;federicocarrone.com&#x2F;es&#x2F;articles&#x2F;the-unreasonable-effectiveness-of-data-and-its-limits.</p>
+<pre class="cite-bibtex"><code>@misc{carrone2026unreasonableeffectiveness,
+  title        = {La irrazonable efectividad de los datos, y sus límites},
+  author       = {Carrone, Federico},
+  howpublished = {federicocarrone.com},
+  year         = {2026},
+  month        = dec,
+  url          = {https:&#x2F;&#x2F;federicocarrone.com&#x2F;es&#x2F;articles&#x2F;the-unreasonable-effectiveness-of-data-and-its-limits}
+}</code></pre>
+  </section>
+
+
+          
+<p class="ai-colophon">Escrito con un LLM, como todo lo de este sitio. Las ideas y los errores son míos. <a href="/es/about/#how-i-write">Cómo escribo</a>.</p>
+
+
+          
+          <ul class="tag-list" aria-label="Temas">
+            <li><a href="/es/keywords/ai/">IA</a></li>
+            <li><a href="/es/keywords/llm/">LLM</a></li>
+            <li><a href="/es/keywords/category-theory/">Teoría de categorías</a></li>
+            <li><a href="/es/keywords/symmetry/">Simetría</a></li>
+            <li><a href="/es/keywords/physics/">Física</a></li>
+            <li><a href="/es/keywords/philosophy/">Filosofía</a></li>
+          </ul>
+          
+
+          
+  <nav class="ideas-in" aria-label="Ideas en este texto">
+    <span class="ideas-in-label">Ideas en este texto</span>
+    <a class="ideas-in-chip ideas-in-chip--systems" href="/es/explore/#idea=proof">Demostración</a>
+    <a class="ideas-in-chip ideas-in-chip--systems" href="/es/explore/#idea=ai">IA</a>
+  </nav>
+
+
+
+          
+          
+          <nav class="share-bar" aria-label="Compartir este artículo">
+            <span class="share-label">Compartir</span>
+            <a href="https://x.com/intent/tweet?url=https%3A%2F%2Ffedericocarrone%2Ecom%2Fes%2Farticles%2Fthe%2Dunreasonable%2Deffectiveness%2Dof%2Ddata%2Dand%2Dits%2Dlimits%2F&text=La%20irrazonable%20efectividad%20de%20los%20datos%2C%20y%20sus%20l%C3%ADmites" target="_blank" rel="noopener noreferrer" title="Compartir en X">X</a>
+            <a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Ffedericocarrone%2Ecom%2Fes%2Farticles%2Fthe%2Dunreasonable%2Deffectiveness%2Dof%2Ddata%2Dand%2Dits%2Dlimits%2F" target="_blank" rel="noopener noreferrer" title="Compartir en LinkedIn">LinkedIn</a>
+            <a href="mailto:?subject=La%20irrazonable%20efectividad%20de%20los%20datos%2C%20y%20sus%20l%C3%ADmites&body=https%3A%2F%2Ffedericocarrone%2Ecom%2Fes%2Farticles%2Fthe%2Dunreasonable%2Deffectiveness%2Dof%2Ddata%2Dand%2Dits%2Dlimits%2F" title="Compartir por mail">Email</a>
+            <button class="share-copy" data-url="https:&#x2F;&#x2F;federicocarrone.com&#x2F;es&#x2F;articles&#x2F;the-unreasonable-effectiveness-of-data-and-its-limits&#x2F;" title="Copiar enlace">Copiar enlace</button>
+          </nav>
+
+          <aside class="newsletter">
+  <p class="newsletter-cta">¿Te gustó? Suscribite para recibir nuevos ensayos por mail.</p>
+  <form action="https://buttondown.com/api/emails/embed-subscribe/federicocarrone" method="post" class="newsletter-form">
+    <input type="hidden" name="tag" value="federicocarrone.com" />
+    <input type="email" name="email" placeholder="tu@email.com" required aria-label="Dirección de email" autocomplete="email" />
+    <button type="submit">Suscribirme</button>
+  </form>
+</aside>
+
+        </div>
+      </div>
+    </div>
+
+    
+  <nav class="read-next" aria-label="Seguí leyendo">
+    <div class="section-head"><h2>Seguí leyendo</h2></div>
+    <ul class="card-grid">
+      <li>
+        <a class="card" href="https://federicocarrone.com/es/series/concrete/the-ai-training-data-trap-for-programming-languages-has-an-exit/">
+          <img src="&#x2F;images&#x2F;photos&#x2F;jacquard-loom-punchcards.webp" class="card-image"
+  srcset="https://federicocarrone.com/processed_images/jacquard-loom-punchcards.6fe408f4e3536d43.webp 480w, https://federicocarrone.com/processed_images/jacquard-loom-punchcards.802065ac30232dac.webp 800w, https://federicocarrone.com/processed_images/jacquard-loom-punchcards.11013bdf86ad4779.webp 1200w"
+  sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 30vw"
+  width="2400" height="1598"
+  alt="Un telar Jacquard de madera con cientos de hilos tensos que bajan en abanico a la izquierda y una larga cadena de tarjetas de madera perforadas colgando a la derecha" style="object-position:center" loading="lazy" decoding="async" />
+          <span class="card-title">Diseñar un lenguaje de programación para la era de la IA</span>
+          <span class="card-dek">Edgar Luque tiene razón en que la IA crea una nueva barrera para los lenguajes de programación. Se equivoca en que la barrera sea universal. Los lenguajes diseñados para la generación y la verificación por máquinas invierten el problema por completo.</span>
+        </a>
+      </li>
+      <li>
+        <a class="card" href="https://federicocarrone.com/es/series/concrete/a-fact-producing-compiler/">
+          <img src="&#x2F;images&#x2F;photos&#x2F;naca-manometer-board.webp" class="card-image"
+  srcset="https://federicocarrone.com/processed_images/naca-manometer-board.cdef070972645233.webp 480w, https://federicocarrone.com/processed_images/naca-manometer-board.fe665f71eff3dd44.webp 800w, https://federicocarrone.com/processed_images/naca-manometer-board.a54d24b2828731c5.webp 1200w"
+  sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 30vw"
+  width="2400" height="1620"
+  alt="Dos mujeres sentadas frente a una pared de tubos manométricos de vidrio verticales rotulados con el número de ensayo y de corrida; una señala una columna con un lápiz mientras la otra anota lecturas en un portapapeles" style="object-position:center" loading="lazy" decoding="async" />
+          <span class="card-title">Un compilador que produce hechos</span>
+          <span class="card-dek">Concrete ya sabe mucho sobre aquello de lo que depende un programa: autoridad, asignación de memoria, recursión, confianza, obligaciones de seguridad y evidencia de prueba. El próximo paso es hacer que esos hechos sean fáciles de usar para agentes, CI y revisores.</span>
+        </a>
+      </li>
+      <li>
+        <a class="card" href="https://federicocarrone.com/es/articles/commitllm/">
+          <img src="&#x2F;images&#x2F;photos&#x2F;very-large-array.webp" class="card-image"
+  srcset="https://federicocarrone.com/processed_images/very-large-array.a21dbd380668814e.webp 480w, https://federicocarrone.com/processed_images/very-large-array.8a0ff439b4757508.webp 800w, https://federicocarrone.com/processed_images/very-large-array.de5f24cb67f57abb.webp 1200w"
+  sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 30vw"
+  width="2400" height="1600"
+  alt="Vista aérea del Very Large Array en forma de Y desplegado sobre una llanura desértica pálida" style="object-position:center" loading="lazy" decoding="async" />
+          <span class="card-title">CommitLLM: cómo verificar una inferencia de un LLM</span>
+          <span class="card-dek">Las APIs de LLM te piden que confíes en que el proveedor corrió el modelo y la configuración que anuncia. CommitLLM agrega recibos criptográficos y auditorías sin el costo de un prover de conocimiento cero.</span>
+        </a>
+      </li>
+      
+    </ul>
+  </nav>
+  
+
+  </article>
+
+</main>
+
+<footer class="full-width content-grid">
+  <div class="footer">
+    <div class="footer-brand">
+      <a class="site-brand" href="&#x2F;es/">Federico Carrone</a>
+      <p>Buenos Aires. Escribo sobre lo que se compone con el tiempo.</p>
+    </div>
+    <div>
+      <h2>Contacto</h2>
+
+      <ul>
+        <li><a href="mailto:mail@fcarrone.com" title="Email">mail@fcarrone.com</a></li>
+        <li><a href="https://x.com/federicocarrone" title="Saludame en X" rel="me">X</a></li>
+        <li><a href="https://github.com/unbalancedparentheses" title="Saludame en GitHub">GitHub</a></li>
+        <li><a href="https://www.linkedin.com/in/federicocarrone/" title="Conectemos en LinkedIn" rel="me">LinkedIn</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>Empresas</h2>
+
+      <ul>
+        <li><a href="https://ergodicgroup.com">ergodicgroup.com</a></li>
+        <li><a href="https://lambdaclass.com/">lambdaclass.com</a></li>
+      </ul>
+    </div>
+
+    <div>
+      <h2>Explorar</h2>
+
+      <ul>
+        <li><a href="&#x2F;es/keywords/">Temas</a></li>
+        <li><a href="https://federicocarrone.com/es/rss.xml">RSS</a></li>
+        <li><a href="https://federicocarrone.com/es/atom.xml">Atom</a></li>
+      </ul>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

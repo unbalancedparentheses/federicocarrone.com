@@ -1,0 +1,339 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="es">
+    <title>Federico Carrone - Concrete</title>
+    <subtitle>Federico Carrone. Construyo y escribo en la intersección entre tecnología y cultura.</subtitle>
+    <link rel="self" type="application/atom+xml" href="https://federicocarrone.com/es/series/concrete/atom.xml"/>
+    <link rel="alternate" type="text/html" href="https://federicocarrone.com/es/series/concrete/"/>
+    <generator uri="https://www.getzola.org/">Zola</generator>
+    <updated>2026-10-04T00:00:00+00:00</updated>
+    <id>https://federicocarrone.com/es/series/concrete/atom.xml</id>
+    <entry xml:lang="es">
+        <title>Etiquetas nutricionales para la confianza</title>
+        <published>2026-06-13T00:00:00+00:00</published>
+        <updated>2026-10-04T00:00:00+00:00</updated>
+        
+        <author>
+          <name>
+            
+              Unknown
+            
+          </name>
+        </author>
+        
+        <link rel="alternate" type="text/html" href="https://federicocarrone.com/es/series/concrete/nutrition-labels-for-trust/"/>
+        <id>https://federicocarrone.com/es/series/concrete/nutrition-labels-for-trust/</id>
+        
+        <content type="html" xml:base="https://federicocarrone.com/es/series/concrete/nutrition-labels-for-trust/">&lt;p&gt;El hombre de la foto al principio de esta página está haciendo uno de los trabajos de verificación más viejos que existen. Es un inspector de pesas y medidas de Seattle, y en 1916 está probando la balanza de un comerciante contra un carro de pesas patrón, porque lo que marca el brazo es una afirmación y el peso conocido es la evidencia. No confía en el comerciante. Confía en las pesas.&lt;&#x2F;p&gt;
+&lt;p&gt;Un siglo después, casi todo nuestro software nos pide que confiemos en el comerciante. Viene con un nombre, un logo, una frase tranquilizadora sobre seguridad, y ningún inspector por ningún lado. La cuenta por confiar en el comerciante llega en forma de backdoors en la cadena de suministro (supply chain), dependencias que nadie auditó e insignias de “verificado” que resultaron significar una revisión de marketing, y suele llegar tarde y toda junta.&lt;&#x2F;p&gt;
+&lt;p&gt;Vitalik Buterin puso la inspección que falta en una sola oración:&lt;&#x2F;p&gt;
+&lt;blockquote&gt;
+&lt;p&gt;En un mundo ideal, todo el software y el hardware tendrían “etiquetas nutricionales” con la lista completa de dependencias de confianza: en qué matemática y en el comportamiento honesto de qué actores (y en qué escala de tiempo) se apoya el sistema para dar su funcionalidad central y las garantías implícitas.&lt;&#x2F;p&gt;
+&lt;p&gt;&lt;a rel=&quot;noopener external&quot; target=&quot;_blank&quot; href=&quot;https:&#x2F;&#x2F;x.com&#x2F;VitalikButerin&#x2F;status&#x2F;2059622765364207619&quot;&gt;Vitalik Buterin (@VitalikButerin)&lt;&#x2F;a&gt;&lt;&#x2F;p&gt;
+&lt;&#x2F;blockquote&gt;
+&lt;p&gt;binji respondió con la objeción obvia, y después con algo más interesante:&lt;&#x2F;p&gt;
+&lt;blockquote&gt;
+&lt;p&gt;aunque esto existiera, igual podría terminar generando una carga cognitiva que muchos ignorarían, así que seguirían eligiendo sistemas que preseleccionan por ellos. lo ves con las etiquetas nutricionales y las dietas, etc., donde la mayoría prefiere la comodidad de que le den una canasta de “cosas para comer” de una fuente verificada (médicos, nutricionistas… influencers).&lt;&#x2F;p&gt;
+&lt;p&gt;pero acá es donde el mundo agéntico se pone interesante: a medida que la ia se vuelve la nueva ui, va a ser clave la necesidad de agentes que preserven la privacidad, personalizados según las preferencias de cada usuario, que puedan manejar la carga cognitiva para complementar sus decisiones mientras prueban con lógica verificada cómo llegan a esa conclusión.&lt;&#x2F;p&gt;
+&lt;p&gt;se siente como una gran oportunidad de intersección en general, y es una mezcla de verificación, privacidad, toma de decisiones asistida por agentes e higiene general de la web&lt;&#x2F;p&gt;
+&lt;p&gt;&lt;a rel=&quot;noopener external&quot; target=&quot;_blank&quot; href=&quot;https:&#x2F;&#x2F;x.com&#x2F;binji_x&#x2F;status&#x2F;2059625420828344645&quot;&gt;binji (@binji_x)&lt;&#x2F;a&gt;&lt;&#x2F;p&gt;
+&lt;&#x2F;blockquote&gt;
+&lt;p&gt;Ese intercambio divide el problema de manera limpia. Vitalik pide el artefacto: ¿de qué depende este sistema? binji pregunta quién se supone que lo va a leer sin convertir a cada usuario en un ingeniero de seguridad. &lt;a href=&quot;https:&#x2F;&#x2F;federicocarrone.com&#x2F;es&#x2F;series&#x2F;concrete&#x2F;the-concrete-programming-language-systems-programming-for-formal-reasoning&#x2F;&quot;&gt;Concrete&lt;&#x2F;a&gt;, el lenguaje de programación sobre el que vengo escribiendo, está entre esas dos preguntas. No resuelve todo. Construye la parte que nunca debería haber sido prosa.&lt;&#x2F;p&gt;
+&lt;aside class=&quot;toolkit&quot;&gt;
+  &lt;p class=&quot;toolkit-label&quot;&gt;Ideas clave&lt;&#x2F;p&gt;
+  &lt;ul&gt;
+&lt;li&gt;Una etiqueta nutricional de confianza debería ser un artefacto del compilador, no prosa del proveedor. Concrete ya produce la mitad de código y matemática de una como subproducto de compilar.&lt;&#x2F;li&gt;
+&lt;li&gt;La etiqueta tiene campos reales: las capabilities (capacidades) que usa un programa, cada frontera trusted y unsafe, y una clase de evidencia por obligación (probada, asumida o trusted), hasta llegar a una trusted computing base con nombre y los axiomas en los que se apoyan las pruebas.&lt;&#x2F;li&gt;
+&lt;li&gt;Es verificable, no declarada. Los reportes son deterministas y &lt;code&gt;concrete diff&lt;&#x2F;code&gt; falla cerrado (fails closed) cuando la confianza se debilita entre versiones.&lt;&#x2F;li&gt;
+&lt;li&gt;Se detiene a propósito en una mitad. No dice nada sobre en qué actores confiás ni por cuánto tiempo, y la verificación es parcial: el backend y el binario final siguen siendo trusted. El resultado es “esto es lo que está probado, con qué, y lo que no”.&lt;&#x2F;li&gt;
+&lt;li&gt;Para los agentes, eso significa que la confianza debería venir del artefacto verificado por el kernel, no de la palabra del agente.&lt;&#x2F;li&gt;
+&lt;&#x2F;ul&gt;
+
+&lt;&#x2F;aside&gt;
+&lt;h2 id=&quot;two-different-kinds-of-trust&quot;&gt;&lt;a class=&quot;zola-anchor&quot; href=&quot;#two-different-kinds-of-trust&quot; aria-label=&quot;Anchor link for: two-different-kinds-of-trust&quot;&gt;#&lt;&#x2F;a&gt;Dos tipos distintos de confianza&lt;&#x2F;h2&gt;
+&lt;p&gt;La etiqueta de Vitalik en realidad pide dos listas. Una es técnica: ¿en qué pruebas, componentes, llamadas externas, permisos y máquinas se apoya este sistema? La otra es social: ¿qué personas o instituciones tienen que comportarse honestamente, y por cuánto tiempo?&lt;&#x2F;p&gt;
+&lt;p&gt;No son el mismo problema. Concrete trabaja sobre la primera lista. No dice nada profundo sobre incentivos, colusión, gobernanza, o si algún actor se mantiene honesto durante seis meses. Pero la lista técnica ya es suficiente trabajo, y es la parte que un compilador puede producir de verdad.&lt;&#x2F;p&gt;
+&lt;h2 id=&quot;a-label-generated-by-the-compiler&quot;&gt;&lt;a class=&quot;zola-anchor&quot; href=&quot;#a-label-generated-by-the-compiler&quot; aria-label=&quot;Anchor link for: a-label-generated-by-the-compiler&quot;&gt;#&lt;&#x2F;a&gt;Una etiqueta generada por el compilador&lt;&#x2F;h2&gt;
+&lt;p&gt;Concrete está construido alrededor de un hábito simple: cuando el programa hace una afirmación, el compilador debería guardar el comprobante. Un contrato, una capability, una frontera trusted, un chequeo de seguridad en tiempo de ejecución: cada uno se vuelve algo sobre lo que la herramienta puede reportar. Compilar debería dejar más que un binario. Debería dejar un registro de lo que el programa usó y de qué evidencia respalda cada afirmación.&lt;&#x2F;p&gt;
+&lt;p&gt;Ese registro tiene campos reales, no eslóganes. Una porción chica podría verse así:&lt;&#x2F;p&gt;
+&lt;pre class=&quot;giallo z-code&quot;&gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;function: parse_config&lt;&#x2F;span&gt;&lt;&#x2F;span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;capabilities: File&lt;&#x2F;span&gt;&lt;&#x2F;span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;trusted_boundaries:&lt;&#x2F;span&gt;&lt;&#x2F;span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;  - trusted extern fn os_read&lt;&#x2F;span&gt;&lt;&#x2F;span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;obligations:&lt;&#x2F;span&gt;&lt;&#x2F;span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;  O1 array_bounds buffer[i]&lt;&#x2F;span&gt;&lt;&#x2F;span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;     evidence: proved_by_kernel_decision&lt;&#x2F;span&gt;&lt;&#x2F;span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;     engine: omega&lt;&#x2F;span&gt;&lt;&#x2F;span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;  O2 ensures result_is_valid_config&lt;&#x2F;span&gt;&lt;&#x2F;span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;     evidence: assumed&lt;&#x2F;span&gt;&lt;&#x2F;span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;  O3 proof link Config.Proofs.parse_config_shape&lt;&#x2F;span&gt;&lt;&#x2F;span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;     evidence: stale&lt;&#x2F;span&gt;&lt;&#x2F;span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;     reason: body fingerprint changed&lt;&#x2F;span&gt;&lt;&#x2F;span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;tcb:&lt;&#x2F;span&gt;&lt;&#x2F;span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;  - Concrete checker&lt;&#x2F;span&gt;&lt;&#x2F;span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;  - Lean kernel&lt;&#x2F;span&gt;&lt;&#x2F;span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;  - proof attachment and fingerprint machinery&lt;&#x2F;span&gt;&lt;&#x2F;span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;  - LLVM&#x2F;backend&#x2F;runtime&#x2F;OS&#x2F;hardware&lt;&#x2F;span&gt;&lt;&#x2F;span&gt;&lt;&#x2F;code&gt;&lt;&#x2F;pre&gt;
+&lt;p&gt;La sintaxis de arriba es ilustrativa, pero las categorías son reales: autoridad, frontera trusted, obligación, clase de evidencia, prueba desactualizada (stale), base trusted. La etiqueta sale del programa y de los artefactos de prueba. Nadie la escribe después como un párrafo de compliance.&lt;&#x2F;p&gt;
+&lt;p&gt;&lt;strong&gt;Capabilities.&lt;&#x2F;strong&gt; Concrete registra los efectos como un vocabulario visible de capabilities: los permisos concretos &lt;code&gt;File&lt;&#x2F;code&gt;, &lt;code&gt;Network&lt;&#x2F;code&gt;, &lt;code&gt;Process&lt;&#x2F;code&gt;, &lt;code&gt;Console&lt;&#x2F;code&gt;, &lt;code&gt;Time&lt;&#x2F;code&gt;, &lt;code&gt;Random&lt;&#x2F;code&gt;, &lt;code&gt;Env&lt;&#x2F;code&gt;, &lt;code&gt;Alloc&lt;&#x2F;code&gt; y &lt;code&gt;Unsafe&lt;&#x2F;code&gt;, más una macro &lt;code&gt;Std&lt;&#x2F;code&gt; que se expande al conjunto estándar y alias definidos por el usuario que se expanden en tiempo de parseo. Una función sin anotación es pura. Una función que hace asignación de memoria (allocation) en el heap tiene que decir &lt;code&gt;with(Alloc)&lt;&#x2F;code&gt;. Una función que toca la red tiene que decir &lt;code&gt;with(Network)&lt;&#x2F;code&gt;, y lo mismo todo lo que la llame de forma transitiva. La etiqueta no puede reportar de menos, porque un programa que usa un efecto que no declaró no compila.&lt;&#x2F;p&gt;
+&lt;p&gt;&lt;strong&gt;Fronteras trusted.&lt;&#x2F;strong&gt; Cada lugar donde el programa sale de lo que el checker puede garantizar está marcado y se puede ubicar: &lt;code&gt;trusted fn&lt;&#x2F;code&gt;, &lt;code&gt;trusted impl&lt;&#x2F;code&gt;, &lt;code&gt;trusted extern fn&lt;&#x2F;code&gt;, y las funciones o llamadas que llevan &lt;code&gt;with(Unsafe)&lt;&#x2F;code&gt;. Le podés pedir al compilador que las enumere, y te responde con una lista y rangos de código fuente (source spans) en lugar de encogerse de hombros. “Hace trucos con punteros internamente” y “puede llamar código externo arbitrario” son riesgos distintos, y tienen marcadores distintos.&lt;&#x2F;p&gt;
+&lt;p&gt;&lt;strong&gt;Clases de evidencia.&lt;&#x2F;strong&gt; Mi detalle favorito es que no hay una única tilde verde. Cada obligación dice cómo se justifica: &lt;code&gt;proved_by_lean&lt;&#x2F;code&gt; para un teorema verificado por el kernel, &lt;code&gt;proved_by_kernel_decision&lt;&#x2F;code&gt; para un procedimiento de decisión, &lt;code&gt;solver_trusted&lt;&#x2F;code&gt; para el resultado de un solver externo, &lt;code&gt;tested_by_oracle&lt;&#x2F;code&gt;, &lt;code&gt;assumed&lt;&#x2F;code&gt;, &lt;code&gt;trusted&lt;&#x2F;code&gt;, &lt;code&gt;stale&lt;&#x2F;code&gt;, &lt;code&gt;unproven&lt;&#x2F;code&gt;, y más. “Esto pasa el type checker”, “esto está probado” y “acá estamos confiando en el autor” son afirmaciones distintas. Concrete las mantiene separadas. Es la distinción del inspector devuelta al software: la balanza que probaste, la que no, y la que elegís aceptar de buena fe.&lt;&#x2F;p&gt;
+&lt;p&gt;Nada de eso es pseudocódigo, así que acá está la mitad de autoridad en Concrete real. Una llamada externa es una frontera con nombre y auditada que declara el efecto que ejerce; una función que toca la consola tiene que decirlo; y el requisito sube solo por el grafo de llamadas:&lt;&#x2F;p&gt;
+&lt;pre class=&quot;giallo z-code&quot;&gt;&lt;code data-lang=&quot;rust&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-variable z-other&quot;&gt;trusted&lt;&#x2F;span&gt;&lt;span class=&quot;z-storage z-type z-keyword&quot;&gt; extern fn&lt;&#x2F;span&gt;&lt;span class=&quot;z-entity z-name&quot;&gt; putchar&lt;&#x2F;span&gt;&lt;span class=&quot;z-variable z-other&quot;&gt;(c&lt;&#x2F;span&gt;&lt;span class=&quot;z-keyword&quot;&gt;:&lt;&#x2F;span&gt;&lt;span class=&quot;z-entity z-name&quot;&gt; i32&lt;&#x2F;span&gt;&lt;span&gt;)&lt;&#x2F;span&gt;&lt;span class=&quot;z-entity z-name&quot;&gt; with&lt;&#x2F;span&gt;&lt;span&gt;(&lt;&#x2F;span&gt;&lt;span class=&quot;z-entity z-name&quot;&gt;Console&lt;&#x2F;span&gt;&lt;span&gt;)&lt;&#x2F;span&gt;&lt;span class=&quot;z-keyword&quot;&gt; -&amp;gt;&lt;&#x2F;span&gt;&lt;span class=&quot;z-entity z-name&quot;&gt; i32&lt;&#x2F;span&gt;&lt;span&gt;;&lt;&#x2F;span&gt;&lt;span class=&quot;z-punctuation z-definition z-comment z-comment&quot;&gt; &#x2F;&#x2F; foreign boundary, audited&lt;&#x2F;span&gt;&lt;&#x2F;span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;&#x2F;span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-keyword&quot;&gt;fn&lt;&#x2F;span&gt;&lt;span class=&quot;z-entity z-name&quot;&gt; show_int&lt;&#x2F;span&gt;&lt;span class=&quot;z-variable z-other&quot;&gt;(n&lt;&#x2F;span&gt;&lt;span class=&quot;z-keyword&quot;&gt;:&lt;&#x2F;span&gt;&lt;span class=&quot;z-entity z-name&quot;&gt; i64&lt;&#x2F;span&gt;&lt;span&gt;)&lt;&#x2F;span&gt;&lt;span class=&quot;z-entity z-name&quot;&gt; with&lt;&#x2F;span&gt;&lt;span&gt;(&lt;&#x2F;span&gt;&lt;span class=&quot;z-entity z-name&quot;&gt;Console&lt;&#x2F;span&gt;&lt;span&gt;) {&lt;&#x2F;span&gt;&lt;span class=&quot;z-entity z-name&quot;&gt; print&lt;&#x2F;span&gt;&lt;span class=&quot;z-variable z-other&quot;&gt;(n); }&lt;&#x2F;span&gt;&lt;span class=&quot;z-punctuation z-definition z-comment z-comment&quot;&gt;  &#x2F;&#x2F; needs Console&lt;&#x2F;span&gt;&lt;&#x2F;span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-keyword&quot;&gt;fn&lt;&#x2F;span&gt;&lt;span class=&quot;z-entity z-name&quot;&gt; greet&lt;&#x2F;span&gt;&lt;span&gt;()&lt;&#x2F;span&gt;&lt;span class=&quot;z-entity z-name&quot;&gt; with&lt;&#x2F;span&gt;&lt;span&gt;(&lt;&#x2F;span&gt;&lt;span class=&quot;z-entity z-name&quot;&gt;Console&lt;&#x2F;span&gt;&lt;span&gt;) {&lt;&#x2F;span&gt;&lt;span class=&quot;z-entity z-name&quot;&gt; show_int&lt;&#x2F;span&gt;&lt;span&gt;(&lt;&#x2F;span&gt;&lt;span class=&quot;z-constant&quot;&gt;42&lt;&#x2F;span&gt;&lt;span&gt;); }&lt;&#x2F;span&gt;&lt;span class=&quot;z-punctuation z-definition z-comment z-comment&quot;&gt;       &#x2F;&#x2F; inherits it from show_int&lt;&#x2F;span&gt;&lt;&#x2F;span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-keyword&quot;&gt;fn&lt;&#x2F;span&gt;&lt;span class=&quot;z-entity z-name&quot;&gt; main&lt;&#x2F;span&gt;&lt;span&gt;()&lt;&#x2F;span&gt;&lt;span class=&quot;z-entity z-name&quot;&gt; with&lt;&#x2F;span&gt;&lt;span&gt;(&lt;&#x2F;span&gt;&lt;span class=&quot;z-entity z-name&quot;&gt;Std&lt;&#x2F;span&gt;&lt;span&gt;)&lt;&#x2F;span&gt;&lt;span class=&quot;z-keyword&quot;&gt; -&amp;gt;&lt;&#x2F;span&gt;&lt;span class=&quot;z-entity z-name&quot;&gt; Int&lt;&#x2F;span&gt;&lt;span&gt; {&lt;&#x2F;span&gt;&lt;span class=&quot;z-entity z-name&quot;&gt; greet&lt;&#x2F;span&gt;&lt;span&gt;();&lt;&#x2F;span&gt;&lt;span class=&quot;z-keyword&quot;&gt; return&lt;&#x2F;span&gt;&lt;span class=&quot;z-constant&quot;&gt; 0&lt;&#x2F;span&gt;&lt;span&gt;; }&lt;&#x2F;span&gt;&lt;&#x2F;span&gt;&lt;&#x2F;code&gt;&lt;&#x2F;pre&gt;
+&lt;p&gt;Borrá &lt;code&gt;with(Console)&lt;&#x2F;code&gt; de &lt;code&gt;greet&lt;&#x2F;code&gt; y el programa deja de compilar, porque &lt;code&gt;greet&lt;&#x2F;code&gt; llama a algo que lo necesita. La autoridad no es un comentario que puede quedar desactualizado. Es parte del tipo, y se vuelve a verificar en cada edición.&lt;&#x2F;p&gt;
+&lt;h2 id=&quot;the-label-carries-proofs-not-just-declarations&quot;&gt;&lt;a class=&quot;zola-anchor&quot; href=&quot;#the-label-carries-proofs-not-just-declarations&quot; aria-label=&quot;Anchor link for: the-label-carries-proofs-not-just-declarations&quot;&gt;#&lt;&#x2F;a&gt;La etiqueta lleva pruebas, no solo declaraciones&lt;&#x2F;h2&gt;
+&lt;p&gt;Una pantalla de permisos dice que una app puede usar la red. Un software bill of materials dice que un binario contiene cierta biblioteca en cierta versión. La etiqueta de Concrete puede decir algo que una lista de dependencias no puede: que una propiedad específica de una función específica fue probada mecánicamente, y con qué.&lt;&#x2F;p&gt;
+&lt;p&gt;El mecanismo es el diseño por contrato de siempre, apuntado a la verificación. Una función lleva cláusulas &lt;code&gt;#[requires]&lt;&#x2F;code&gt; y &lt;code&gt;#[ensures]&lt;&#x2F;code&gt; e invariantes de ciclo. Cada una se vuelve una obligación de prueba con un identificador estable. Una precondición se asume a la entrada de la función y se expone en cada llamador, así que no se puede descartar en silencio; según la política activa, el llamador o la descarga o carga con una obligación explícita sin probar.&lt;&#x2F;p&gt;
+&lt;p&gt;Cómo se descarga es donde la versión de marketing normalmente empezaría a mentir. Concrete pone el kernel primero. Los procedimientos de decisión &lt;code&gt;omega&lt;&#x2F;code&gt;, para aritmética entera lineal, y &lt;code&gt;bv_decide&lt;&#x2F;code&gt;, para vectores de bits, producen certificados que se verifican dentro del toolchain, así que usarlos no suma ningún solver externo a la base trusted. Pero las salvedades siguen a la vista. &lt;code&gt;bv_decide&lt;&#x2F;code&gt; depende de un checker LRAT compilado, lo que trae un nivel con nombre de confianza en código nativo; no es reducción pura del kernel, y el inventario de axiomas lo dice. Concrete también puede pasarle una condición a un solver SMT externo. Cuando lo hace, el resultado se etiqueta &lt;code&gt;solver_trusted&lt;&#x2F;code&gt;, y ese binario del solver pasa a ser parte de la base trusted para esa obligación. La confianza no desapareció. La etiqueta te dice qué tipo de confianza acabás de usar.&lt;&#x2F;p&gt;
+&lt;p&gt;&lt;code&gt;concrete prove&lt;&#x2F;code&gt; es el flujo de trabajo que hace esto usable. Genera un workspace de pruebas en Lean para una función, vincula los teoremas registrados con sus obligaciones, y soporta replay para que una prueba quede atada al código fuente exacto contra el que se escribió. Una huella (fingerprint), hoy un SHA-256 truncado sobre la estructura de la función, detecta cuando el código se mueve por debajo de su prueba, y la clase de evidencia pasa a &lt;code&gt;stale&lt;&#x2F;code&gt;. La etiqueta no puede seguir diciendo “probado” sobre una función que cambió desde entonces.&lt;&#x2F;p&gt;
+&lt;p&gt;Acá está la mitad de pruebas en código real, igual de chica. Una rotación de bits cuya precondición dice que el desplazamiento tiene que quedar dentro del rango:&lt;&#x2F;p&gt;
+&lt;pre class=&quot;giallo z-code&quot;&gt;&lt;code data-lang=&quot;rust&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;#[requires(0&lt;&#x2F;span&gt;&lt;span class=&quot;z-keyword&quot;&gt; &amp;lt;&lt;&#x2F;span&gt;&lt;span&gt; n &lt;&#x2F;span&gt;&lt;span class=&quot;z-keyword&quot;&gt;&amp;amp;&amp;amp;&lt;&#x2F;span&gt;&lt;span&gt; n&lt;&#x2F;span&gt;&lt;span class=&quot;z-keyword&quot;&gt; &amp;lt;&lt;&#x2F;span&gt;&lt;span&gt; 32)]&lt;&#x2F;span&gt;&lt;&#x2F;span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-keyword&quot;&gt;fn&lt;&#x2F;span&gt;&lt;span class=&quot;z-entity z-name&quot;&gt; rotr&lt;&#x2F;span&gt;&lt;span class=&quot;z-variable z-other&quot;&gt;(x&lt;&#x2F;span&gt;&lt;span class=&quot;z-keyword&quot;&gt;:&lt;&#x2F;span&gt;&lt;span class=&quot;z-entity z-name&quot;&gt; u32&lt;&#x2F;span&gt;&lt;span class=&quot;z-variable z-other&quot;&gt;, n&lt;&#x2F;span&gt;&lt;span class=&quot;z-keyword&quot;&gt;:&lt;&#x2F;span&gt;&lt;span class=&quot;z-entity z-name&quot;&gt; u32&lt;&#x2F;span&gt;&lt;span&gt;)&lt;&#x2F;span&gt;&lt;span class=&quot;z-keyword&quot;&gt; -&amp;gt;&lt;&#x2F;span&gt;&lt;span class=&quot;z-entity z-name&quot;&gt; u32&lt;&#x2F;span&gt;&lt;span&gt; {&lt;&#x2F;span&gt;&lt;&#x2F;span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-keyword&quot;&gt;    return&lt;&#x2F;span&gt;&lt;span class=&quot;z-variable z-other&quot;&gt; (x&lt;&#x2F;span&gt;&lt;span class=&quot;z-keyword&quot;&gt; &amp;gt;&amp;gt;&lt;&#x2F;span&gt;&lt;span class=&quot;z-variable z-other&quot;&gt; n)&lt;&#x2F;span&gt;&lt;span class=&quot;z-keyword&quot;&gt; |&lt;&#x2F;span&gt;&lt;span class=&quot;z-variable z-other&quot;&gt; (x&lt;&#x2F;span&gt;&lt;span class=&quot;z-keyword&quot;&gt; &amp;lt;&amp;lt;&lt;&#x2F;span&gt;&lt;span&gt; (&lt;&#x2F;span&gt;&lt;span class=&quot;z-constant&quot;&gt;32&lt;&#x2F;span&gt;&lt;span class=&quot;z-keyword&quot;&gt; -&lt;&#x2F;span&gt;&lt;span class=&quot;z-variable z-other&quot;&gt; n));&lt;&#x2F;span&gt;&lt;&#x2F;span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;}&lt;&#x2F;span&gt;&lt;&#x2F;span&gt;&lt;&#x2F;code&gt;&lt;&#x2F;pre&gt;
+&lt;p&gt;Ese &lt;code&gt;#[requires]&lt;&#x2F;code&gt; no es un comentario ni un assert en tiempo de ejecución. El compilador lo convierte en una obligación, la empuja a cada llamador, y después reporta, un punto de llamada a la vez, cómo cada llamada la descarga. Este es &lt;code&gt;--report contracts&lt;&#x2F;code&gt; para cuatro llamadores, uno por caso:&lt;&#x2F;p&gt;
+&lt;pre class=&quot;giallo z-code&quot;&gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;=== Call-site obligations ===&lt;&#x2F;span&gt;&lt;&#x2F;span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;&#x2F;span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;main.in_range&lt;&#x2F;span&gt;&lt;&#x2F;span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;  call rotr(x, 13)&lt;&#x2F;span&gt;&lt;&#x2F;span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;    requires 0 &amp;lt; 13 &amp;amp;&amp;amp; 13 &amp;lt; 32&lt;&#x2F;span&gt;&lt;&#x2F;span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;    status:  proved_by_kernel_decision&lt;&#x2F;span&gt;&lt;&#x2F;span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;    engine:  constant_fold (precondition constant-folds true)&lt;&#x2F;span&gt;&lt;&#x2F;span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;&#x2F;span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;main.fixed_by_let&lt;&#x2F;span&gt;&lt;&#x2F;span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;  call rotr(x, n)&lt;&#x2F;span&gt;&lt;&#x2F;span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;    requires 0 &amp;lt; n &amp;amp;&amp;amp; n &amp;lt; 32&lt;&#x2F;span&gt;&lt;&#x2F;span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;    status:  proved_by_kernel_decision&lt;&#x2F;span&gt;&lt;&#x2F;span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;    engine:  bv_decide&lt;&#x2F;span&gt;&lt;&#x2F;span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;&#x2F;span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;main.out_of_range&lt;&#x2F;span&gt;&lt;&#x2F;span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;  call rotr(x, 40)&lt;&#x2F;span&gt;&lt;&#x2F;span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;    requires 0 &amp;lt; 40 &amp;amp;&amp;amp; 40 &amp;lt; 32&lt;&#x2F;span&gt;&lt;&#x2F;span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;    status:  counterexample&lt;&#x2F;span&gt;&lt;&#x2F;span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;    engine:  constant_fold (precondition constant-folds false at this call site)&lt;&#x2F;span&gt;&lt;&#x2F;span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;&#x2F;span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;main.unknown&lt;&#x2F;span&gt;&lt;&#x2F;span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;  call rotr(x, k)&lt;&#x2F;span&gt;&lt;&#x2F;span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;    requires 0 &amp;lt; k &amp;amp;&amp;amp; k &amp;lt; 32&lt;&#x2F;span&gt;&lt;&#x2F;span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;    status:  unproven_at_callsite (caller does not establish the precondition)&lt;&#x2F;span&gt;&lt;&#x2F;span&gt;&lt;&#x2F;code&gt;&lt;&#x2F;pre&gt;
+&lt;p&gt;Cuatro llamadas, cuatro veredictos honestos. Una constante dentro del rango se reduce a probada. Un valor fijado antes por un &lt;code&gt;let&lt;&#x2F;code&gt; se le pasa a un procedimiento de decisión y se cierra con evidencia verificada. Una constante fuera de rango se reporta como contraejemplo (&lt;code&gt;counterexample&lt;&#x2F;code&gt;), y la política puede convertir eso en una falla dura. Un argumento que el compilador no puede precisar queda &lt;code&gt;unproven&lt;&#x2F;code&gt;, etiquetado exactamente así, nunca redondeado en silencio a que está todo bien. La última línea es la que más importa: la etiqueta prefiere decirte que no sabe antes que contarte una mentira reconfortante. Es el inspector que marca una balanza como no probada porque el control no fue concluyente, en lugar de dejarla pasar.&lt;&#x2F;p&gt;
+&lt;p&gt;Volvamos al ejemplo de la configuración. El hecho útil no es que el programa esté “verificado”. Es que su autoridad &lt;code&gt;File&lt;&#x2F;code&gt; es visible, que se verifica que no tiene autoridad &lt;code&gt;Network&lt;&#x2F;code&gt; ni &lt;code&gt;Alloc&lt;&#x2F;code&gt;, que su frontera con el sistema operativo tiene nombre, que una obligación de límites la descarga &lt;code&gt;omega&lt;&#x2F;code&gt;, que una afirmación semántica de parseo está solo &lt;code&gt;assumed&lt;&#x2F;code&gt;, y que una prueba vieja quedó &lt;code&gt;stale&lt;&#x2F;code&gt;. Seis hechos, seis tipos distintos de confianza, ninguno colapsado en una tilde. Aprendés más de eso que de una insignia verde de “verificado”, justamente porque te muestra dónde la insignia habría estado mintiendo.&lt;&#x2F;p&gt;
+&lt;p&gt;La palabra “verificado” tiene que mantenerse disciplinada. Las capabilities y las fronteras las impone o las reporta el sistema de tipos. Eso es útil, pero no es lo mismo que una prueba. Un contrato que llega a &lt;code&gt;proved_by_lean&lt;&#x2F;code&gt; o &lt;code&gt;proved_by_kernel_decision&lt;&#x2F;code&gt; tiene detrás un argumento verificado por máquina. La etiqueta mantiene esos casos separados para que lo impuesto no se haga pasar por probado.&lt;&#x2F;p&gt;
+&lt;h2 id=&quot;the-label-includes-itself&quot;&gt;&lt;a class=&quot;zola-anchor&quot; href=&quot;#the-label-includes-itself&quot; aria-label=&quot;Anchor link for: the-label-includes-itself&quot;&gt;#&lt;&#x2F;a&gt;La etiqueta se incluye a sí misma&lt;&#x2F;h2&gt;
+&lt;p&gt;La mejor parte es que Concrete se aplica la misma sospecha a sí mismo. Nombra la trusted computing base: las capas en las que tenés que confiar para que cualquier prueba signifique algo. El checker y el compilador. El kernel de Lean. La maquinaria de vinculación de pruebas y de huellas. El backend LLVM. El runtime, el sistema operativo, el hardware. Y el código externo detrás de cada &lt;code&gt;extern fn&lt;&#x2F;code&gt;. La mayoría de los sistemas esconden esta lista. Concrete la pone por escrito, y sus reportes marcan cada función trusted y cada resultado de un solver que la agranda.&lt;&#x2F;p&gt;
+&lt;p&gt;Ken Thompson dio la razón en su conferencia del Premio Turing de 1984. No podés confiar del todo en código que no escribiste vos mismo, y la podredumbre puede llegar hasta el compilador: un compilador puede llevar un backdoor que sobrevive incluso después de que su propio código fuente quede limpio, reconociendo cuándo se está compilando a sí mismo y reinsertando el truco en silencio. Eso no hace que la confianza sea imposible. Significa que “confiá en mí, el compilador está limpio” no es una respuesta. Tenés que nombrar a qué te compromete confiar en el compilador. Un compilador que nombra su propia base trusted y verifica los axiomas en los que se apoyan sus pruebas es la pregunta de Thompson respondida en voz alta en lugar de esquivada.&lt;&#x2F;p&gt;
+&lt;p&gt;Hasta verifica los axiomas. Un control de inventario de axiomas corre sobre cada teorema y hace fallar la CI ante cualquier cosa no documentada. Los supuestos matemáticos en los que las pruebas tienen permitido apoyarse tienen nombre: &lt;code&gt;propext&lt;&#x2F;code&gt;, &lt;code&gt;Classical.choice&lt;&#x2F;code&gt;, &lt;code&gt;Quot.sound&lt;&#x2F;code&gt;, y el nivel marcado de confianza en código nativo para la verificación de certificados compilados. Esa es la respuesta literal al “en qué matemática te estás apoyando” de Vitalik, extraída automáticamente en lugar de declarada en un README.&lt;&#x2F;p&gt;
+&lt;p&gt;La etiqueta también se puede regenerar. Mismo código fuente, mismos reportes. &lt;code&gt;concrete diff&lt;&#x2F;code&gt; compara dos versiones y avisa cuando la confianza se debilita, cuando una prueba queda desactualizada, cuando la autoridad escala, cuando una frontera se erosiona. Una etiqueta que podés regenerar y comparar es evidencia. Una que no, es marketing.&lt;&#x2F;p&gt;
+&lt;h2 id=&quot;what-it-does-not-cover&quot;&gt;&lt;a class=&quot;zola-anchor&quot; href=&quot;#what-it-does-not-cover&quot; aria-label=&quot;Anchor link for: what-it-does-not-cover&quot;&gt;#&lt;&#x2F;a&gt;Lo que no cubre&lt;&#x2F;h2&gt;
+&lt;p&gt;Esta es la parte que prefiero decir yo antes de que me la marques vos.&lt;&#x2F;p&gt;
+&lt;p&gt;Concrete no modela para nada la segunda mitad de la etiqueta de Vitalik. No hay noción de actores, incentivos, colusión, honestidad hasta cierto momento, ni confianza social en ningún lado. Su contabilidad es estática, sobre en qué capas y en qué matemática confiar, no dinámica, sobre qué humanos se portan bien y por cuánto tiempo. La mitad de actores y escalas de tiempo es un problema real y separado, y le corresponde al diseño de mecanismos y a la economía, no a un lenguaje de sistemas.&lt;&#x2F;p&gt;
+&lt;p&gt;La verificación también es parcial, y la etiqueta lo dice. Las pruebas se vinculan al nivel del contrato y del modelo de prueba, sobre una representación intermedia y un modelo idealizado de enteros. La cadena desde ahí, pasando por el backend, hasta el binario final es trusted, no verificada, y la corrección del binario figura abiertamente entre las cosas que Concrete declara explícitamente que no afirma. Muchas obligaciones todavía están &lt;code&gt;missing&lt;&#x2F;code&gt; o terminan en una prueba de Lean escrita a mano en lugar de una descarga automática.&lt;&#x2F;p&gt;
+&lt;p&gt;Así que la afirmación no es “Concrete prueba que tu programa es correcto de punta a punta”. Es más chica y más útil: Concrete prueba afirmaciones seleccionadas sobre su modelo de prueba, y después te dice qué propiedades están probadas, con qué, en qué base trusted se apoyan, y qué propiedades no están probadas en absoluto. Eso vale más que una insignia verde.&lt;&#x2F;p&gt;
+&lt;h2 id=&quot;who-reads-the-label&quot;&gt;&lt;a class=&quot;zola-anchor&quot; href=&quot;#who-reads-the-label&quot; aria-label=&quot;Anchor link for: who-reads-the-label&quot;&gt;#&lt;&#x2F;a&gt;Quién lee la etiqueta&lt;&#x2F;h2&gt;
+&lt;p&gt;La objeción de binji es correcta y sobrevive incluso a una etiqueta perfecta. Las etiquetas generan carga cognitiva, la mayoría de la gente las ignora, y termina recurriendo a una canasta armada por alguien en quien confía. Pasa con las etiquetas de los alimentos y con las dietas, y pasaría también con las etiquetas de confianza. Un manifiesto que nadie lee es decoración.&lt;&#x2F;p&gt;
+&lt;p&gt;Pero su respuesta apunta al tipo de artefacto que produce Concrete. Quiere agentes que carguen con el peso cognitivo mientras muestran lógica verificada para sus conclusiones. Para que eso funcione, el agente necesita hechos estructurados que no haya inventado él.&lt;&#x2F;p&gt;
+&lt;p&gt;La etiqueta de Concrete la puede consumir una máquina. Tiene identificadores, rangos de código fuente, dependencias y clases de evidencia. Un agente la puede leer directamente. La carga cognitiva que le preocupa a binji es un problema para un humano mirando una pared de hechos, no para un software que filtra esos hechos según la política de un usuario.&lt;&#x2F;p&gt;
+&lt;p&gt;Y las conclusiones más fuertes de Concrete llegan con pruebas que el kernel ya verificó, o con etiquetas explícitamente más débiles cuando no. binji quiere que el agente pruebe la lógica detrás de su recomendación. Con Concrete, la evidencia de prueba que sostiene todo se verificó de forma independiente de cualquier agente. No hace falta confiar en que el agente produzca esa evidencia. Solo tiene que señalar evidencia que ya existe y que no puede falsificar sin cambiar el artefacto.&lt;&#x2F;p&gt;
+&lt;h2 id=&quot;trust-should-come-from-the-artifact-not-the-agent&quot;&gt;&lt;a class=&quot;zola-anchor&quot; href=&quot;#trust-should-come-from-the-artifact-not-the-agent&quot; aria-label=&quot;Anchor link for: trust-should-come-from-the-artifact-not-the-agent&quot;&gt;#&lt;&#x2F;a&gt;La confianza debería venir del artefacto, no del agente&lt;&#x2F;h2&gt;
+&lt;p&gt;Esto cambia el rol del agente. La historia habitual hace del agente la cosa en la que tenés que confiar: alinearlo, auditarlo, creerle. Concrete empuja parte de la confianza hacia abajo, al artefacto. El trabajo del agente pasa a ser más chico. Lee hechos que no puede falsificar fácilmente y les aplica la política del usuario.&lt;&#x2F;p&gt;
+&lt;p&gt;La división es simple. Concrete produce la entrada verificada. El agente aplica las preferencias del usuario. El kernel de Lean ancla la evidencia más fuerte. Las capas trusted que quedan tienen nombre en lugar de estar escondidas. El agente sigue sin ser magia, pero al menos está leyendo hechos anclados fuera de sí mismo.&lt;&#x2F;p&gt;
+&lt;p&gt;Una línea más para no venderlo de más. Concrete responde el problema de la entrada: hechos confiables sobre un artefacto. No responde el problema de alineación: si el agente sirve fielmente al usuario. Puede hacer que las entradas del agente sean más difíciles de falsificar. No hace que el agente sea bueno.&lt;&#x2F;p&gt;
+&lt;h2 id=&quot;the-ingredients-not-just-the-dish&quot;&gt;&lt;a class=&quot;zola-anchor&quot; href=&quot;#the-ingredients-not-just-the-dish&quot; aria-label=&quot;Anchor link for: the-ingredients-not-just-the-dish&quot;&gt;#&lt;&#x2F;a&gt;Los ingredientes, no solo el plato&lt;&#x2F;h2&gt;
+&lt;p&gt;Todo lo de arriba etiqueta un programa que escribiste vos. Pero la dependencia de confianza que de verdad muerde es la que no escribiste: el parser que en silencio empieza a escribir logs a disco, el helper de hash que agrega una llamada de red “para telemetría”, la dependencia cuya prueba se degrada en silencio entre versiones. La frase de Vitalik es “una lista completa de dependencias de confianza”, y en la práctica tus dependencias son tus imports. La canasta de ingredientes de binji es la lista de imports.&lt;&#x2F;p&gt;
+&lt;p&gt;Las notas de diseño de Concrete dan el paso siguiente, y quiero ser exacto: esta parte está escrita como una dirección, todavía no está implementada. El principio es que un import no debería otorgar poder en silencio. Debería decir qué trae y qué tiene prohibido traer. Así que un import lleva un techo y un piso:&lt;&#x2F;p&gt;
+&lt;pre class=&quot;giallo z-code&quot;&gt;&lt;code data-lang=&quot;rust&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-punctuation z-definition z-comment z-comment&quot;&gt;&#x2F;&#x2F; sketch: proposed syntax, not implemented yet&lt;&#x2F;span&gt;&lt;&#x2F;span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-variable z-other&quot;&gt;import std&lt;&#x2F;span&gt;&lt;span class=&quot;z-keyword&quot;&gt;.&lt;&#x2F;span&gt;&lt;span&gt;parse      &lt;&#x2F;span&gt;&lt;span class=&quot;z-entity z-name&quot;&gt;requires&lt;&#x2F;span&gt;&lt;span class=&quot;z-variable z-other&quot;&gt;(no&lt;&#x2F;span&gt;&lt;span class=&quot;z-entity z-name&quot;&gt; File&lt;&#x2F;span&gt;&lt;span class=&quot;z-variable z-other&quot;&gt;, no&lt;&#x2F;span&gt;&lt;span class=&quot;z-entity z-name&quot;&gt; Network&lt;&#x2F;span&gt;&lt;span class=&quot;z-variable z-other&quot;&gt;, no&lt;&#x2F;span&gt;&lt;span class=&quot;z-entity z-name&quot;&gt; Unsafe&lt;&#x2F;span&gt;&lt;span&gt;)&lt;&#x2F;span&gt;&lt;&#x2F;span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-variable z-other&quot;&gt;import hmac&lt;&#x2F;span&gt;&lt;span class=&quot;z-keyword&quot;&gt;.&lt;&#x2F;span&gt;&lt;span&gt;compute   &lt;&#x2F;span&gt;&lt;span class=&quot;z-entity z-name&quot;&gt;requires&lt;&#x2F;span&gt;&lt;span class=&quot;z-variable z-other&quot;&gt;(proved_by_lean)&lt;&#x2F;span&gt;&lt;&#x2F;span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-variable z-other&quot;&gt;import crypto&lt;&#x2F;span&gt;&lt;span class=&quot;z-keyword&quot;&gt;.&lt;&#x2F;span&gt;&lt;span&gt;compare &lt;&#x2F;span&gt;&lt;span class=&quot;z-entity z-name&quot;&gt;requires&lt;&#x2F;span&gt;&lt;span class=&quot;z-variable z-other&quot;&gt;(constant_time, no secret_sink)&lt;&#x2F;span&gt;&lt;&#x2F;span&gt;&lt;&#x2F;code&gt;&lt;&#x2F;pre&gt;
+&lt;p&gt;y un manifiesto fija un presupuesto de autoridad para todo el proyecto:&lt;&#x2F;p&gt;
+&lt;pre class=&quot;giallo z-code&quot;&gt;&lt;code data-lang=&quot;toml&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-punctuation z-definition z-comment z-comment&quot;&gt;# sketch: proposed manifest section, not implemented yet&lt;&#x2F;span&gt;&lt;&#x2F;span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;[&lt;&#x2F;span&gt;&lt;span class=&quot;z-entity z-name&quot;&gt;authority&lt;&#x2F;span&gt;&lt;span&gt;]&lt;&#x2F;span&gt;&lt;&#x2F;span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-variable z-other&quot;&gt;allowed = [&lt;&#x2F;span&gt;&lt;span class=&quot;z-punctuation z-definition z-string z-string&quot;&gt;&amp;quot;Alloc&amp;quot;&lt;&#x2F;span&gt;&lt;span&gt;]&lt;&#x2F;span&gt;&lt;&#x2F;span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-variable z-other&quot;&gt;forbidden = [&lt;&#x2F;span&gt;&lt;span class=&quot;z-punctuation z-definition z-string z-string&quot;&gt;&amp;quot;File&amp;quot;&lt;&#x2F;span&gt;&lt;span&gt;,&lt;&#x2F;span&gt;&lt;span class=&quot;z-punctuation z-definition z-string z-string&quot;&gt; &amp;quot;Network&amp;quot;&lt;&#x2F;span&gt;&lt;span&gt;,&lt;&#x2F;span&gt;&lt;span class=&quot;z-punctuation z-definition z-string z-string&quot;&gt; &amp;quot;Process&amp;quot;&lt;&#x2F;span&gt;&lt;span&gt;,&lt;&#x2F;span&gt;&lt;span class=&quot;z-punctuation z-definition z-string z-string&quot;&gt; &amp;quot;Unsafe&amp;quot;&lt;&#x2F;span&gt;&lt;span&gt;]&lt;&#x2F;span&gt;&lt;&#x2F;span&gt;&lt;&#x2F;code&gt;&lt;&#x2F;pre&gt;
+&lt;p&gt;Ahora el desvío falla cerrado. Si el parser gana autoridad &lt;code&gt;File&lt;&#x2F;code&gt;, o la evidencia del helper de hash baja de &lt;code&gt;proved_by_lean&lt;&#x2F;code&gt; a &lt;code&gt;assumed&lt;&#x2F;code&gt;, el build se detiene y exige un cambio explícito en la restricción. Ese es el backdoor en la cadena de suministro del principio de este post, atrapado en tiempo de compilación en lugar de explicado en un postmortem.&lt;&#x2F;p&gt;
+&lt;p&gt;Las capabilities, los contratos y las clases de evidencia existen hoy; los imports acotados y los presupuestos de autoridad son un diseño en papel, no una funcionalidad que puedas correr. Pero la dirección es lo central, porque es donde la etiqueta deja de describir un programa y empieza a describir todo el árbol de dependencias, que es el único nivel en el que “una lista completa de dependencias de confianza” es realmente cierto.&lt;&#x2F;p&gt;
+&lt;h2 id=&quot;labels-should-be-compiler-artifacts&quot;&gt;&lt;a class=&quot;zola-anchor&quot; href=&quot;#labels-should-be-compiler-artifacts&quot; aria-label=&quot;Anchor link for: labels-should-be-compiler-artifacts&quot;&gt;#&lt;&#x2F;a&gt;Las etiquetas deberían ser artefactos del compilador&lt;&#x2F;h2&gt;
+&lt;p&gt;Las etiquetas de confianza del software no deberían ser prosa del proveedor. Deberían ser artefactos del compilador: deterministas, comparables con diff, y respaldados por evidencia verificada por máquina en todos los lugares donde se hacen las afirmaciones fuertes. Concrete muestra cómo se ve eso para capabilities, contratos, obligaciones de prueba, clases de evidencia, axiomas y fronteras trusted. Es el mismo argumento que &lt;a href=&quot;https:&#x2F;&#x2F;federicocarrone.com&#x2F;es&#x2F;series&#x2F;concrete&#x2F;a-fact-producing-compiler&#x2F;&quot;&gt;un compilador que produce hechos&lt;&#x2F;a&gt; y &lt;a href=&quot;https:&#x2F;&#x2F;federicocarrone.com&#x2F;es&#x2F;series&#x2F;concrete&#x2F;when-the-compiler-is-the-oracle&#x2F;&quot;&gt;cuando el compilador es el oráculo&lt;&#x2F;a&gt;, apuntado a una conversación que está pasando en otro lado.&lt;&#x2F;p&gt;
+&lt;p&gt;El mundo de los lenguajes de sistemas y el mundo de la confianza cripto están dando vueltas alrededor del mismo objeto desde lados opuestos. Uno quiere que el software emita un manifiesto verificable de lo que depende. El otro quiere un lenguaje donde ese manifiesto salga de la compilación. Concrete no resuelve la mitad de los actores honestos, y no pretende hacerlo. Toma la mitad que se puede mecanizar y la mecaniza: la parte que el CI puede rechazar, que un revisor puede comparar con diff, y sobre la que un agente se puede parar sin pedir que le crean.&lt;&#x2F;p&gt;
+&lt;p&gt;&lt;em&gt;Actualizado en octubre de 2026 para reflejar el compilador actual: la capability &lt;code&gt;Clock&lt;&#x2F;code&gt; ahora se llama &lt;code&gt;Time&lt;&#x2F;code&gt;, los veredictos en los puntos de llamada usan las clases de evidencia canónicas, la precondición de &lt;code&gt;rotr&lt;&#x2F;code&gt; excluye el desplazamiento cero, el ejemplo de código compila tal como está, y la trusted computing base se describe como documentada, no impresa.&lt;&#x2F;em&gt;&lt;&#x2F;p&gt;
+</content>
+        
+    </entry>
+    <entry xml:lang="es">
+        <title>Un compilador que produce hechos</title>
+        <published>2026-04-09T00:00:00+00:00</published>
+        <updated>2026-10-04T00:00:00+00:00</updated>
+        
+        <author>
+          <name>
+            
+              Unknown
+            
+          </name>
+        </author>
+        
+        <link rel="alternate" type="text/html" href="https://federicocarrone.com/es/series/concrete/a-fact-producing-compiler/"/>
+        <id>https://federicocarrone.com/es/series/concrete/a-fact-producing-compiler/</id>
+        
+        <summary type="html">&lt;blockquote&gt;
+&lt;p&gt;Nota de la serie: este artículo es parte de la serie Concrete y responde a &lt;a rel=&quot;noopener external&quot; target=&quot;_blank&quot; href=&quot;https:&#x2F;&#x2F;yogthos.net&#x2F;posts&#x2F;2026-04-08-neurosymbolic-mcp.html&quot;&gt;Giving LLMs a Formal Reasoning Engine for Code Analysis&lt;&#x2F;a&gt;, de Dmitri Sotnikov.
+Relacionados: &lt;a href=&quot;https:&#x2F;&#x2F;federicocarrone.com&#x2F;es&#x2F;series&#x2F;concrete&#x2F;when-the-compiler-is-the-oracle&#x2F;&quot;&gt;Cuando el compilador es el oráculo&lt;&#x2F;a&gt; y &lt;a href=&quot;https:&#x2F;&#x2F;federicocarrone.com&#x2F;es&#x2F;series&#x2F;concrete&#x2F;the-concrete-programming-language-systems-programming-for-formal-reasoning&#x2F;&quot;&gt;Por qué existe Concrete&lt;&#x2F;a&gt;.&lt;&#x2F;p&gt;
+&lt;&#x2F;blockquote&gt;
+&lt;p&gt;Cuando un agente de IA explora una base de código, normalmente hace grep de nombres, lee algunas coincidencias, busca quién llama a qué, lee eso, y trata de armarse un modelo mental del programa a partir de fragmentos de texto. Funciona más o menos tan bien como te imaginás. El agente está haciendo preguntas estructurales sobre un programa, cosas como “¿puede la entrada del usuario llegar a esta consulta SQL?” o “¿qué cambia si toco esta función?”, pero la única herramienta que tiene es la búsqueda de texto.&lt;&#x2F;p&gt;
+&lt;p&gt;Ayer leí el &lt;a rel=&quot;noopener external&quot; target=&quot;_blank&quot; href=&quot;https:&#x2F;&#x2F;yogthos.net&#x2F;posts&#x2F;2026-04-08-neurosymbolic-mcp.html&quot;&gt;artículo&lt;&#x2F;a&gt; de Dmitri Sotnikov sobre darles a los LLMs un motor de razonamiento simbólico para analizar código. Su herramienta, &lt;a rel=&quot;noopener external&quot; target=&quot;_blank&quot; href=&quot;https:&#x2F;&#x2F;github.com&#x2F;yogthos&#x2F;chiasmus&quot;&gt;Chiasmus&lt;&#x2F;a&gt;, parsea código fuente con tree-sitter (un parser sintáctico), convierte definiciones y llamadas en hechos lógicos, y deja que un LLM corra consultas (queries) sobre grafos en lugar de hacer grep por los archivos. Es una interfaz mucho mejor: el agente hace una pregunta estructural y recibe una respuesta estructural.&lt;&#x2F;p&gt;
+&lt;p&gt;Leer el post me dio una mejor frase para parte de lo que estamos construyendo con Concrete: un &lt;strong&gt;compilador que produce hechos&lt;&#x2F;strong&gt; (fact-producing compiler).&lt;&#x2F;p&gt;
+&lt;p&gt;Concrete es el lenguaje de programación de sistemas que estamos construyendo para programas que necesitan ser auditables. Compila el código a un ejecutable y a afirmaciones verificadas sobre lo que ese ejecutable puede hacer.&lt;&#x2F;p&gt;</summary>
+        
+    </entry>
+    <entry xml:lang="es">
+        <title>Lo que Concrete empeora</title>
+        <published>2026-03-24T00:00:00+00:00</published>
+        <updated>2026-10-04T00:00:00+00:00</updated>
+        
+        <author>
+          <name>
+            
+              Unknown
+            
+          </name>
+        </author>
+        
+        <link rel="alternate" type="text/html" href="https://federicocarrone.com/es/series/concrete/what-concrete-makes-worse/"/>
+        <id>https://federicocarrone.com/es/series/concrete/what-concrete-makes-worse/</id>
+        
+        <summary type="html">&lt;blockquote&gt;
+&lt;p&gt;Nota de la serie: esta es la entrega sobre las concesiones (tradeoffs) en la serie Concrete.
+Para los fundamentos, empezá por &lt;a href=&quot;https:&#x2F;&#x2F;federicocarrone.com&#x2F;es&#x2F;series&#x2F;concrete&#x2F;the-concrete-programming-language-systems-programming-for-formal-reasoning&#x2F;&quot;&gt;Por qué existe Concrete&lt;&#x2F;a&gt;. Para la demo más práctica, leé &lt;a href=&quot;https:&#x2F;&#x2F;federicocarrone.com&#x2F;es&#x2F;series&#x2F;concrete&#x2F;when-the-compiler-is-the-oracle&#x2F;&quot;&gt;Cuando el compilador es el oráculo&lt;&#x2F;a&gt;.&lt;&#x2F;p&gt;
+&lt;&#x2F;blockquote&gt;
+&lt;p&gt;Los artículos anteriores de esta serie sostuvieron que las restricciones de diseño de Concrete valen la pena. Las capabilities (capacidades) explícitas hacen que el código sea auditable. Los tipos lineales evitan fugas de recursos en tiempo de compilación. Que no haya comportamiento oculto significa que el compilador puede informar lo que tu programa realmente hace. Creo todo eso. Pero hace suficiente tiempo que escribo código en Concrete como para saber dónde muerden las restricciones, y no fui lo bastante honesto sobre eso en público.&lt;&#x2F;p&gt;
+&lt;p&gt;Este artículo es sobre lo que Concrete empeora. No en teoría, no como un abstracto “es más estricto”. Código concreto que es más feo, más largo o más penoso de escribir en Concrete que en Rust o Zig. Si estás evaluando si estas concesiones valen la pena para tu dominio, merecés ver el costo de entrada.&lt;&#x2F;p&gt;</summary>
+        
+    </entry>
+    <entry xml:lang="es">
+        <title>Cuando el compilador es el oráculo</title>
+        <published>2026-03-20T00:00:00+00:00</published>
+        <updated>2026-10-04T00:00:00+00:00</updated>
+        
+        <author>
+          <name>
+            
+              Unknown
+            
+          </name>
+        </author>
+        
+        <link rel="alternate" type="text/html" href="https://federicocarrone.com/es/series/concrete/when-the-compiler-is-the-oracle/"/>
+        <id>https://federicocarrone.com/es/series/concrete/when-the-compiler-is-the-oracle/</id>
+        
+        <summary type="html">&lt;blockquote&gt;
+&lt;p&gt;Nota de la serie: esta es la puerta de entrada más práctica a la serie sobre Concrete.
+Si primero querés el manifiesto más corto, leé &lt;a href=&quot;https:&#x2F;&#x2F;federicocarrone.com&#x2F;es&#x2F;series&#x2F;concrete&#x2F;the-concrete-programming-language-systems-programming-for-formal-reasoning&#x2F;&quot;&gt;Por qué existe Concrete&lt;&#x2F;a&gt;. Si querés la referencia del lenguaje que está detrás de este artículo, usá &lt;a href=&quot;https:&#x2F;&#x2F;federicocarrone.com&#x2F;es&#x2F;series&#x2F;concrete&#x2F;spec&#x2F;&quot;&gt;la especificación de Concrete&lt;&#x2F;a&gt;.&lt;&#x2F;p&gt;
+&lt;&#x2F;blockquote&gt;
+&lt;p&gt;Hace un tiempo que vengo construyendo &lt;a rel=&quot;noopener external&quot; target=&quot;_blank&quot; href=&quot;https:&#x2F;&#x2F;github.com&#x2F;unbalancedparentheses&#x2F;concrete2&quot;&gt;Concrete&lt;&#x2F;a&gt;. Esta semana pasó algo que no tenía planeado, y puede terminar importando más que las cosas que me propuse construir a propósito.&lt;&#x2F;p&gt;
+&lt;p&gt;Dejé que un agente de IA mejorara un programa en Concrete usando como feedback solamente los reportes del compilador. Sin profiler. Sin benchmarks. El agente leía lo que el compilador sabía del programa, probaba refactorizaciones, verificaba si las respuestas del compilador mejoraban, y se quedaba con el cambio o lo revertía. Funcionó mejor de lo que esperaba. El compilador había dejado el espacio de búsqueda lo suficientemente limpio como para que el agente no tuviera que andar a ciegas entre la niebla de los benchmarks.&lt;&#x2F;p&gt;
+&lt;p&gt;Eso apunta a por qué Concrete es útil en primer lugar. Un lenguaje que hace explícitas la autoridad, la asignación de memoria (allocation), las fronteras de confianza (trust boundaries) y la superficie de prueba es más fácil de auditar, más fácil de optimizar y más fácil de automatizar. No tenés que reconstruir la verdad a partir de trazas de profiler, documentación desactualizada e intuición de los revisores. El compilador te puede decir qué es cierto sobre el programa, y eso cambia cómo construís software de sistemas. Para explicar por qué, tengo que empezar por qué es Concrete y qué lo hace distinto.&lt;&#x2F;p&gt;</summary>
+        
+    </entry>
+    <entry xml:lang="es">
+        <title>¿Puedo probar programas de Concrete en Lean?</title>
+        <published>2026-03-12T00:00:00+00:00</published>
+        <updated>2026-10-04T00:00:00+00:00</updated>
+        
+        <author>
+          <name>
+            
+              Unknown
+            
+          </name>
+        </author>
+        
+        <link rel="alternate" type="text/html" href="https://federicocarrone.com/es/series/concrete/proving-systems-code-in-lean/"/>
+        <id>https://federicocarrone.com/es/series/concrete/proving-systems-code-in-lean/</id>
+        
+        <summary type="html">&lt;blockquote&gt;
+&lt;p&gt;Nota de la serie: esta es la entrega sobre la hoja de ruta de pruebas en la serie Concrete.
+Para una visión general del lenguaje, empezá por &lt;a href=&quot;https:&#x2F;&#x2F;federicocarrone.com&#x2F;es&#x2F;series&#x2F;concrete&#x2F;the-concrete-programming-language-systems-programming-for-formal-reasoning&#x2F;&quot;&gt;Por qué existe Concrete&lt;&#x2F;a&gt; y la &lt;a href=&quot;https:&#x2F;&#x2F;federicocarrone.com&#x2F;es&#x2F;series&#x2F;concrete&#x2F;spec&#x2F;&quot;&gt;Especificación de Concrete&lt;&#x2F;a&gt;. Para la demo más práctica de los reportes del compilador, leé &lt;a href=&quot;https:&#x2F;&#x2F;federicocarrone.com&#x2F;es&#x2F;series&#x2F;concrete&#x2F;when-the-compiler-is-the-oracle&#x2F;&quot;&gt;Cuando el compilador es el oráculo&lt;&#x2F;a&gt;.&lt;&#x2F;p&gt;
+&lt;&#x2F;blockquote&gt;
+&lt;p&gt;Escribí la primera versión de este ensayo cuando probar programas de &lt;a rel=&quot;noopener external&quot; target=&quot;_blank&quot; href=&quot;https:&#x2F;&#x2F;github.com&#x2F;unbalancedparentheses&#x2F;concrete2&quot;&gt;Concrete&lt;&#x2F;a&gt; en Lean todavía era sobre todo un plan. La pregunta era simple y un poco arriesgada: ¿podemos tomar una función escrita en Concrete, conectarla con algo dentro del compilador y probar una propiedad real sobre ella en Lean?&lt;&#x2F;p&gt;
+&lt;p&gt;Parte de esa respuesta ya existe. No para todo el lenguaje, y no para el binario final, pero sí para un subconjunto real. Concrete puede tomar un contrato en el código fuente (source contract), convertirlo en una obligación, adjuntarle una prueba verificada por Lean o el resultado de un procedimiento de decisión, y avisarte cuando esa evidencia ya no coincide con el código. Lo importante no es que cada afirmación se ponga en verde. Es que la herramienta se niega a mezclar “probado”, “asumido”, “trusted” y “todavía no hecho”.&lt;&#x2F;p&gt;</summary>
+        
+    </entry>
+    <entry xml:lang="es">
+        <title>Diseñar un lenguaje de programación para la era de la IA</title>
+        <published>2026-03-11T00:00:00+00:00</published>
+        <updated>2026-10-04T00:00:00+00:00</updated>
+        
+        <author>
+          <name>
+            
+              Unknown
+            
+          </name>
+        </author>
+        
+        <link rel="alternate" type="text/html" href="https://federicocarrone.com/es/series/concrete/the-ai-training-data-trap-for-programming-languages-has-an-exit/"/>
+        <id>https://federicocarrone.com/es/series/concrete/the-ai-training-data-trap-for-programming-languages-has-an-exit/</id>
+        
+        <summary type="html">&lt;blockquote&gt;
+&lt;p&gt;Nota de la serie: este artículo da por sentado el marco básico de Concrete y se hace una pregunta más acotada sobre la adopción de lenguajes en la era de la IA.
+Para la base de la serie, leé &lt;a href=&quot;https:&#x2F;&#x2F;federicocarrone.com&#x2F;es&#x2F;series&#x2F;concrete&#x2F;the-concrete-programming-language-systems-programming-for-formal-reasoning&#x2F;&quot;&gt;Por qué existe Concrete&lt;&#x2F;a&gt;. Para la comparación principal con Rust, leé &lt;a href=&quot;https:&#x2F;&#x2F;federicocarrone.com&#x2F;es&#x2F;series&#x2F;concrete&#x2F;rusts-grand-vision-and-concretes-answer&#x2F;&quot;&gt;El debate sobre efectos en Rust y el argumento de Concrete a favor de un lenguaje más chico&lt;&#x2F;a&gt;.&lt;&#x2F;p&gt;
+&lt;&#x2F;blockquote&gt;
+&lt;p&gt;Edgar Luque escribió hace poco sobre cómo &lt;a rel=&quot;noopener external&quot; target=&quot;_blank&quot; href=&quot;https:&#x2F;&#x2F;edgl.dev&#x2F;blog&#x2F;ai-language-adoption&#x2F;&quot;&gt;la IA crea una nueva barrera de adopción para los lenguajes de programación&lt;&#x2F;a&gt;. Su argumento es que los asistentes de código con IA necesitan datos de entrenamiento, que los datos de entrenamiento solo existen para los lenguajes populares, y que entonces los lenguajes nuevos tienen mal soporte de IA, lo que impide su adopción, lo que a su vez impide que se acumulen datos de entrenamiento. Un ciclo que se refuerza solo y deja atornillado lo que ya domina.&lt;&#x2F;p&gt;
+&lt;p&gt;Si estás construyendo un lenguaje nuevo de propósito general que compite con Python, Go o Rust más o menos en los mismos términos, el análisis de Luque es demoledor. Lo que lo hace peor que las barreras de adopción anteriores es que no podés salir de esto a fuerza de esfuerzo comunitario. Los pipelines de entrenamiento de IA son de un puñado de empresas, y esas empresas siempre van a priorizar los lenguajes donde ya existe más data.&lt;&#x2F;p&gt;
+&lt;p&gt;Pero hay un punto ciego en el argumento.&lt;&#x2F;p&gt;</summary>
+        
+    </entry>
+    <entry xml:lang="es">
+        <title>El debate sobre efectos en Rust y el argumento de Concrete a favor de un lenguaje más chico</title>
+        <published>2026-03-09T00:00:00+00:00</published>
+        <updated>2026-10-04T00:00:00+00:00</updated>
+        
+        <author>
+          <name>
+            
+              Unknown
+            
+          </name>
+        </author>
+        
+        <link rel="alternate" type="text/html" href="https://federicocarrone.com/es/series/concrete/rusts-grand-vision-and-concretes-answer/"/>
+        <id>https://federicocarrone.com/es/series/concrete/rusts-grand-vision-and-concretes-answer/</id>
+        
+        <summary type="html">&lt;blockquote&gt;
+&lt;p&gt;Nota de la serie: esta es la entrada principal de comparación con Rust en la serie sobre Concrete.
+Si recién llegás, empezá por &lt;a href=&quot;https:&#x2F;&#x2F;federicocarrone.com&#x2F;es&#x2F;series&#x2F;concrete&#x2F;the-concrete-programming-language-systems-programming-for-formal-reasoning&#x2F;&quot;&gt;Por qué existe Concrete&lt;&#x2F;a&gt;. Si querés la referencia del lenguaje, usá la &lt;a href=&quot;https:&#x2F;&#x2F;federicocarrone.com&#x2F;es&#x2F;series&#x2F;concrete&#x2F;spec&#x2F;&quot;&gt;Especificación de Concrete&lt;&#x2F;a&gt;.&lt;&#x2F;p&gt;
+&lt;&#x2F;blockquote&gt;
+&lt;p&gt;Yosh Wuyts escribió hace poco sobre su &lt;a rel=&quot;noopener external&quot; target=&quot;_blank&quot; href=&quot;https:&#x2F;&#x2F;blog.yoshuawuyts.com&#x2F;a-grand-vision-for-rust&#x2F;&quot;&gt;“gran visión” para Rust&lt;&#x2F;a&gt;, donde plantea tres direcciones que cree que el lenguaje debería seguir: efectos, tipos subestructurales más fuertes y tipos refinados (refinement types). El &lt;a rel=&quot;noopener external&quot; target=&quot;_blank&quot; href=&quot;https:&#x2F;&#x2F;news.ycombinator.com&#x2F;item?id=47256376&quot;&gt;hilo de Hacker News&lt;&#x2F;a&gt; que vino después se dividió de manera previsible: un bando vio tomar forma un lenguaje de sistemas más seguro y con más principios, mientras el otro vio ecos de Scala, de C++ y de un lenguaje que se vuelve más difícil de leer que el software que pretende aclarar.&lt;&#x2F;p&gt;
+&lt;p&gt;Los dos bandos están viendo algo real, y creo que resolver la tensión entre ellos requiere algo distinto de agregarle más features a Rust. Ahí es donde entra &lt;a rel=&quot;noopener external&quot; target=&quot;_blank&quot; href=&quot;https:&#x2F;&#x2F;github.com&#x2F;unbalancedparentheses&#x2F;concrete2&quot;&gt;Concrete&lt;&#x2F;a&gt;.&lt;&#x2F;p&gt;</summary>
+        
+    </entry>
+    <entry xml:lang="es">
+        <title>Por qué existe Concrete</title>
+        <published>2025-12-26T00:00:00+00:00</published>
+        <updated>2026-10-04T00:00:00+00:00</updated>
+        
+        <author>
+          <name>
+            
+              Unknown
+            
+          </name>
+        </author>
+        
+        <link rel="alternate" type="text/html" href="https://federicocarrone.com/es/series/concrete/the-concrete-programming-language-systems-programming-for-formal-reasoning/"/>
+        <id>https://federicocarrone.com/es/series/concrete/the-concrete-programming-language-systems-programming-for-formal-reasoning/</id>
+        
+        <summary type="html">&lt;blockquote&gt;
+&lt;p&gt;Esta es la pieza fundacional de la serie sobre Concrete.
+Si primero querés la demostración más práctica, empezá por &lt;a href=&quot;https:&#x2F;&#x2F;federicocarrone.com&#x2F;es&#x2F;series&#x2F;concrete&#x2F;when-the-compiler-is-the-oracle&#x2F;&quot;&gt;Cuando el compilador es el oráculo&lt;&#x2F;a&gt;. Si querés la referencia viva del lenguaje, usá la &lt;a href=&quot;https:&#x2F;&#x2F;federicocarrone.com&#x2F;es&#x2F;series&#x2F;concrete&#x2F;spec&#x2F;&quot;&gt;Especificación de Concrete&lt;&#x2F;a&gt;.&lt;&#x2F;p&gt;
+&lt;&#x2F;blockquote&gt;
+&lt;p&gt;La programación de sistemas tiene un problema recurrente. Queremos escribir código cerca de la máquina, pero también queremos poder afirmar cosas fuertes sobre lo que hace ese código. ¿Asigna memoria? ¿Toca la red? ¿Pierde recursos? ¿Se puede auditar sin rastrear veinte funciones auxiliares y tres capas de convenciones de bibliotecas?&lt;&#x2F;p&gt;
+&lt;p&gt;La mayoría de los lenguajes responden esas preguntas de forma indirecta. Leés la implementación. Hacés profiling. Inferís a partir del estilo. Confiás en los bloques &lt;code&gt;unsafe&lt;&#x2F;code&gt;, en la documentación y en la disciplina de revisión. Incluso en lenguajes fuertes, mucho de lo que importa de un programa vive fuera del sistema de tipos.&lt;&#x2F;p&gt;
+&lt;p&gt;Concrete existe porque creo que ese es el lugar equivocado para detenerse.&lt;&#x2F;p&gt;
+&lt;p&gt;Concrete es un lenguaje de sistemas construido alrededor de un único principio organizador: &lt;strong&gt;toda propiedad importante que el compilador pueda saber sobre un programa debería ser lo bastante explícita como para que humanos y máquinas puedan actuar directamente sobre ella&lt;&#x2F;strong&gt;.&lt;&#x2F;p&gt;</summary>
+        
+    </entry>
+</feed>

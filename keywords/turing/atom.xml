@@ -1,0 +1,341 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="en">
+    <title> - Turing</title>
+    <link rel="self" type="application/atom+xml" href="https://federicocarrone.com/keywords/turing/atom.xml"/>
+    <link rel="alternate" type="text/html" href="https://federicocarrone.com"/>
+    <generator uri="https://www.getzola.org/">Zola</generator>
+    <updated>2025-06-12T00:00:00+00:00</updated>
+    <id>https://federicocarrone.com/keywords/turing/atom.xml</id>
+    <entry xml:lang="en">
+        <title>Logic, Self-Reference, and Category Theory</title>
+        <published>2025-06-12T00:00:00+00:00</published>
+        <updated>2025-06-12T00:00:00+00:00</updated>
+        
+        <author>
+          <name>
+            
+              Unknown
+            
+          </name>
+        </author>
+        
+        <link rel="alternate" type="text/html" href="https://federicocarrone.com/series/fixed-point-ladder/logic-self-reference-and-category-theory/"/>
+        <id>https://federicocarrone.com/series/fixed-point-ladder/logic-self-reference-and-category-theory/</id>
+        
+        <content type="html" xml:base="https://federicocarrone.com/series/fixed-point-ladder/logic-self-reference-and-category-theory/">&lt;p&gt;The &lt;a href=&quot;https:&#x2F;&#x2F;federicocarrone.com&#x2F;series&#x2F;fixed-point-ladder&#x2F;number-theory-and-recurrence&#x2F;&quot;&gt;previous essay&lt;&#x2F;a&gt; followed the first engine, iteration, to its end. A rule applied again and again produces fixed points, attractors, invariant measures, scaling laws, and finally the invariant tori of KAM theory, held together or torn apart by the arithmetic of a single frequency. Through all of it, arithmetic stayed &lt;em&gt;outside&lt;&#x2F;em&gt; the system. Integers counted returns. Continued fractions measured resonance. The numbers were a ruler we held up against the motion.&lt;&#x2F;p&gt;
+&lt;p&gt;This essay turns the hinge. It uses arithmetic the second way: not as a ruler held against the system, but as a &lt;em&gt;language the system speaks about itself.&lt;&#x2F;em&gt;&lt;&#x2F;p&gt;
+&lt;p&gt;That turn is the whole subject. The same integers that count returns going around a clock can count symbols inside a formula, because a formula is just a finite string of symbols, and a finite string can be packed into a single number. Once that is possible, a system can encode descriptions of its own statements, rules, and programs, and then act on those descriptions. We call that &lt;strong&gt;representational closure&lt;&#x2F;strong&gt;, and it is the threshold of the second engine: &lt;strong&gt;self-reference&lt;&#x2F;strong&gt;.&lt;&#x2F;p&gt;
+&lt;p&gt;The payoff is a new family of fixed points. Not attractors and tori, but Gödel sentences, undecidable programs, quines, the Y combinator, and recursive types. The fixed-point &lt;em&gt;question&lt;&#x2F;em&gt; survives the change of engine intact, “what transformation acts here, and what does it leave invariant?”, even though the machinery that answers it is entirely new. By the end, a single categorical theorem due to Lawvere will show Gödel, Turing, Cantor, and Russell to be one argument in four disguises.&lt;&#x2F;p&gt;
+&lt;p&gt;This is the point where the word “fixed point” changes level. Earlier, a fixed point was a state that a rule did not move:&lt;&#x2F;p&gt;
+&lt;p&gt;$$
+f(x^\star)=x^\star.
+$$&lt;&#x2F;p&gt;
+&lt;p&gt;Here, a fixed point is a represented object that survives being fed through a rule about its own representation:&lt;&#x2F;p&gt;
+&lt;p&gt;$$
+\text{object}\simeq\text{transformation}(\text{description of that object}).
+$$&lt;&#x2F;p&gt;
+&lt;p&gt;That is why the phrase reappears without being redundant. Engine A found fixed points by repeating a rule on states. Engine B finds fixed points, or proves their impossibility, by letting descriptions act on themselves.&lt;&#x2F;p&gt;
+&lt;h2 id=&quot;the-minimum-vocabulary&quot;&gt;&lt;a class=&quot;zola-anchor&quot; href=&quot;#the-minimum-vocabulary&quot; aria-label=&quot;Anchor link for: the-minimum-vocabulary&quot;&gt;#&lt;&#x2F;a&gt;The Minimum Vocabulary&lt;&#x2F;h2&gt;
+&lt;p&gt;A &lt;strong&gt;formal system&lt;&#x2F;strong&gt; is a rule-governed language for making proofs. It has symbols, formulas, axioms, and rules of inference that turn formulas into other formulas. Arithmetic, the theory of $0$, successor, addition, and multiplication, is the formal system we will care about, because it is strong enough to be turned on itself.&lt;&#x2F;p&gt;
+&lt;p&gt;&lt;strong&gt;Encoding&lt;&#x2F;strong&gt; means representing one kind of object as another. The encoding at the heart of this essay is &lt;strong&gt;Gödel numbering&lt;&#x2F;strong&gt;: assigning a number to every formula and every proof, so that statements &lt;em&gt;about&lt;&#x2F;em&gt; formulas become statements &lt;em&gt;about&lt;&#x2F;em&gt; numbers. Once syntax is encoded as arithmetic, arithmetic can talk about syntax.&lt;&#x2F;p&gt;
+&lt;p&gt;&lt;strong&gt;Diagonalization&lt;&#x2F;strong&gt; is the self-reference move, and it recurs so often it deserves a name. You take a construction meant to range over a collection of objects, and you feed it an object built from itself. Sometimes this produces a useful fixed point. Sometimes it produces a contradiction, and the contradiction becomes an impossibility theorem. Cantor, Gödel, Turing, and Russell are all this one move.&lt;&#x2F;p&gt;
+&lt;p&gt;&lt;strong&gt;Representational closure&lt;&#x2F;strong&gt; is the threshold condition: the moment a system can represent enough of its own expressions, rules, or maps for self-application to become possible. Below the threshold, self-reference is just informal wordplay. Above it, it is mathematics.&lt;&#x2F;p&gt;
+&lt;p&gt;A &lt;strong&gt;category&lt;&#x2F;strong&gt;, introduced near the end, is the bookkeeping of objects, arrows between them, and a way to compose arrows. It is the language in which all the self-reference theorems turn out to be the same theorem.&lt;&#x2F;p&gt;
+&lt;h2 id=&quot;two-engines-recalled&quot;&gt;&lt;a class=&quot;zola-anchor&quot; href=&quot;#two-engines-recalled&quot; aria-label=&quot;Anchor link for: two-engines-recalled&quot;&gt;#&lt;&#x2F;a&gt;Two Engines, Recalled&lt;&#x2F;h2&gt;
+&lt;p&gt;A quick restating of the architecture, because this essay opens the series’ second half.&lt;&#x2F;p&gt;
+&lt;p&gt;The claim has never been that everything is the same object. It is that &lt;strong&gt;two mechanisms keep forcing invariant objects to appear.&lt;&#x2F;strong&gt;&lt;&#x2F;p&gt;
+&lt;p&gt;The first is &lt;strong&gt;iteration&lt;&#x2F;strong&gt;: take a rule $x\mapsto f(x)$ and apply it repeatedly. That alone produced the first four essays. The system does not represent itself; it is simply turned.&lt;&#x2F;p&gt;
+&lt;p&gt;The second is &lt;strong&gt;self-reference&lt;&#x2F;strong&gt;: a system rich enough to represent its own expressions, maps, or proofs, and then apply transformations to those representations. This is the engine of the present essay.&lt;&#x2F;p&gt;
+&lt;p&gt;Both engines run the same discipline:&lt;&#x2F;p&gt;
+&lt;ol&gt;
+&lt;li&gt;choose a &lt;strong&gt;space&lt;&#x2F;strong&gt;,&lt;&#x2F;li&gt;
+&lt;li&gt;choose a &lt;strong&gt;transformation&lt;&#x2F;strong&gt;,&lt;&#x2F;li&gt;
+&lt;li&gt;apply it repeatedly, or let it act on its own representations,&lt;&#x2F;li&gt;
+&lt;li&gt;ask what remains &lt;strong&gt;invariant&lt;&#x2F;strong&gt;,&lt;&#x2F;li&gt;
+&lt;li&gt;study whether that invariant is stable, unstable, universal, pathological, or expressive.&lt;&#x2F;li&gt;
+&lt;&#x2F;ol&gt;
+&lt;p&gt;A fixed point is the simplest invariant, $T(x)=x$. But invariance can also mean a set maps into itself, a distribution keeps its shape under rescaling, a torus survives perturbation, a sentence talks about its own code, or a type unfolds into one layer plus another copy of itself.&lt;&#x2F;p&gt;
+&lt;p&gt;The two engines are related but not interchangeable, and the difference is exactly representation:&lt;&#x2F;p&gt;
+&lt;table&gt;&lt;thead&gt;&lt;tr&gt;&lt;th&gt;Engine&lt;&#x2F;th&gt;&lt;th&gt;Basic act&lt;&#x2F;th&gt;&lt;th&gt;Threshold&lt;&#x2F;th&gt;&lt;th&gt;Fixed objects&lt;&#x2F;th&gt;&lt;&#x2F;tr&gt;&lt;&#x2F;thead&gt;&lt;tbody&gt;
+&lt;tr&gt;&lt;td&gt;Iteration&lt;&#x2F;td&gt;&lt;td&gt;apply a rule again&lt;&#x2F;td&gt;&lt;td&gt;nonlinear repeated dynamics&lt;&#x2F;td&gt;&lt;td&gt;attractors, invariant sets, invariant measures, scaling laws&lt;&#x2F;td&gt;&lt;&#x2F;tr&gt;
+&lt;tr&gt;&lt;td&gt;Self-reference&lt;&#x2F;td&gt;&lt;td&gt;apply a represented rule to itself&lt;&#x2F;td&gt;&lt;td&gt;enough internal representation&lt;&#x2F;td&gt;&lt;td&gt;Gödel sentences, quines, recursive programs, recursive types&lt;&#x2F;td&gt;&lt;&#x2F;tr&gt;
+&lt;&#x2F;tbody&gt;&lt;&#x2F;table&gt;
+&lt;p&gt;One theorem sits deepest in the self-reference column, and stating it up front gives the rest of the essay something to aim at. It is Lawvere’s, and informally it says:&lt;&#x2F;p&gt;
+&lt;blockquote&gt;
+&lt;p&gt;once a system can represent its own maps richly enough, fixed points are unavoidable.&lt;&#x2F;p&gt;
+&lt;&#x2F;blockquote&gt;
+&lt;p&gt;The contrapositive is just as important, and it is where the impossibility theorems come from:&lt;&#x2F;p&gt;
+&lt;blockquote&gt;
+&lt;p&gt;if some transformation has no fixed point, then no representation system can be that complete.&lt;&#x2F;p&gt;
+&lt;&#x2F;blockquote&gt;
+&lt;p&gt;That single sentence, read forwards and backwards, is the skeleton behind Cantor, Gödel, Turing, and Tarski, whose theorem says a system strong enough for arithmetic cannot define its own truth. Boolean negation, “swap true and false,” has no fixed point. “Do the opposite of whatever the decider says” has no fixed point. “This sentence is not provable” is the same obstruction written in the language of proof. Self-reference is &lt;em&gt;generative&lt;&#x2F;em&gt; when the relevant fixed point exists, and it becomes a &lt;em&gt;limit theorem&lt;&#x2F;em&gt; when the fixed point cannot exist. We will earn that sentence properly by the end.&lt;&#x2F;p&gt;
+&lt;p&gt;One honest caveat about the boundary between the engines. Some iterated systems can become powerful enough to compute, and at that point they cross into representation. Rule 110, a one-dimensional cellular automaton with a trivially simple local update, is rich enough to simulate any computation. So the line between “merely iterated” and “self-referential” is not a wall; iteration can climb into representation. But the distinction still earns its keep: chaos is not automatically self-reference, and self-reference is not automatically chaos. Keeping them separate is what let the first four essays stay clean.&lt;&#x2F;p&gt;
+&lt;h2 id=&quot;why-logic-suddenly-appears&quot;&gt;&lt;a class=&quot;zola-anchor&quot; href=&quot;#why-logic-suddenly-appears&quot; aria-label=&quot;Anchor link for: why-logic-suddenly-appears&quot;&gt;#&lt;&#x2F;a&gt;Why Logic Suddenly Appears&lt;&#x2F;h2&gt;
+&lt;p&gt;Gödel’s discovery, stripped to a sentence, is that &lt;strong&gt;whenever a formal system can talk about its own statements, self-reference appears, and self-reference forces fixed points.&lt;&#x2F;strong&gt; Getting there requires seeing how a system talks about itself, which is the encoding trick.&lt;&#x2F;p&gt;
+&lt;h3 id=&quot;encoding-syntax-as-numbers&quot;&gt;&lt;a class=&quot;zola-anchor&quot; href=&quot;#encoding-syntax-as-numbers&quot; aria-label=&quot;Anchor link for: encoding-syntax-as-numbers&quot;&gt;#&lt;&#x2F;a&gt;Encoding syntax as numbers&lt;&#x2F;h3&gt;
+&lt;p&gt;Recall what a formal system contains: symbols, formulas (strings of symbols), and proofs (lists of formulas). Gödel’s move was to notice that arithmetic, which obviously talks about numbers, can be made to talk about all of &lt;em&gt;that&lt;&#x2F;em&gt; too, by giving everything a number.&lt;&#x2F;p&gt;
+&lt;p&gt;There are two levels in play, and naming them prevents confusion:&lt;&#x2F;p&gt;
+&lt;ol&gt;
+&lt;li&gt;the &lt;strong&gt;object language&lt;&#x2F;strong&gt;, where ordinary arithmetic statements live (“$2+2=4$”),&lt;&#x2F;li&gt;
+&lt;li&gt;the &lt;strong&gt;meta-language&lt;&#x2F;strong&gt;, where we talk about formulas, proofs, and provability (“such-and-such string is a valid proof”).&lt;&#x2F;li&gt;
+&lt;&#x2F;ol&gt;
+&lt;p&gt;Gödel showed that a sufficiently strong arithmetic can internalize part of its own meta-language: it can represent statements about formulas as statements about numbers. That representation is &lt;strong&gt;Gödel numbering&lt;&#x2F;strong&gt;.&lt;&#x2F;p&gt;
+&lt;p&gt;The idea is far less mysterious if you first do it crudely. Assign a number to each symbol:&lt;&#x2F;p&gt;
+&lt;table&gt;&lt;thead&gt;&lt;tr&gt;&lt;th&gt;Symbol&lt;&#x2F;th&gt;&lt;th&gt;Code&lt;&#x2F;th&gt;&lt;&#x2F;tr&gt;&lt;&#x2F;thead&gt;&lt;tbody&gt;
+&lt;tr&gt;&lt;td&gt;$0$&lt;&#x2F;td&gt;&lt;td&gt;1&lt;&#x2F;td&gt;&lt;&#x2F;tr&gt;
+&lt;tr&gt;&lt;td&gt;$S$&lt;&#x2F;td&gt;&lt;td&gt;2&lt;&#x2F;td&gt;&lt;&#x2F;tr&gt;
+&lt;tr&gt;&lt;td&gt;$+$&lt;&#x2F;td&gt;&lt;td&gt;3&lt;&#x2F;td&gt;&lt;&#x2F;tr&gt;
+&lt;tr&gt;&lt;td&gt;$=$&lt;&#x2F;td&gt;&lt;td&gt;4&lt;&#x2F;td&gt;&lt;&#x2F;tr&gt;
+&lt;tr&gt;&lt;td&gt;$($&lt;&#x2F;td&gt;&lt;td&gt;5&lt;&#x2F;td&gt;&lt;&#x2F;tr&gt;
+&lt;tr&gt;&lt;td&gt;$)$&lt;&#x2F;td&gt;&lt;td&gt;6&lt;&#x2F;td&gt;&lt;&#x2F;tr&gt;
+&lt;&#x2F;tbody&gt;&lt;&#x2F;table&gt;
+&lt;p&gt;A formula is a finite string of symbols, hence a finite list of these numbers. A proof is a finite list of formulas, hence a finite list of lists of numbers. The only remaining trick is to pack a finite list of numbers into a single number, and there are standard ways to do it. Gödel used prime factorization. The list&lt;&#x2F;p&gt;
+&lt;p&gt;$$a_1,a_2,\ldots,a_n$$&lt;&#x2F;p&gt;
+&lt;p&gt;becomes&lt;&#x2F;p&gt;
+&lt;p&gt;$$2^{a_1}3^{a_2}5^{a_3}\cdots p_n^{a_n}.$$&lt;&#x2F;p&gt;
+&lt;p&gt;Because every integer factors into primes in exactly one way, the original list can always be recovered from the product: read off the exponent of $2$, then of $3$, then of $5$, and so on. The encoding is reversible, which is the only property that matters. Any string of syntax can be stored inside a single integer, and pulled back out.&lt;&#x2F;p&gt;
+&lt;p&gt;Now the consequence. Once formulas and proofs &lt;em&gt;are&lt;&#x2F;em&gt; numbers, properties of syntax become properties of numbers. “This string is a well-formed formula” becomes an arithmetic property of an integer. “This list of formulas is a valid proof of that formula” becomes an arithmetic relation between two integers. Concretely, write&lt;&#x2F;p&gt;
+&lt;p&gt;$$\operatorname{Proof}(p,g)$$&lt;&#x2F;p&gt;
+&lt;p&gt;to mean “the number $p$ codes a proof of the formula whose code is $g$.” This looks like a statement about proofs, but after encoding it is an ordinary arithmetic relation, checkable by arithmetic. And then provability itself becomes arithmetic:&lt;&#x2F;p&gt;
+&lt;p&gt;$$\operatorname{Provable}(g)\equiv \exists p,\operatorname{Proof}(p,g),$$&lt;&#x2F;p&gt;
+&lt;p&gt;read as “there exists some number $p$ that codes a proof of $g$.” This is the crucial turn. Provability sounds like a notion that lives in the meta-language, outside the system. After Gödel numbering, the system can express it internally. Arithmetic can talk about what arithmetic can prove.&lt;&#x2F;p&gt;
+&lt;h3 id=&quot;the-diagonal-in-its-rawest-form&quot;&gt;&lt;a class=&quot;zola-anchor&quot; href=&quot;#the-diagonal-in-its-rawest-form&quot; aria-label=&quot;Anchor link for: the-diagonal-in-its-rawest-form&quot;&gt;#&lt;&#x2F;a&gt;The diagonal, in its rawest form&lt;&#x2F;h3&gt;
+&lt;p&gt;Before Gödel’s sentence, look at the move underneath it with no logic attached at all. Suppose someone claims to have listed every yes&#x2F;no property of the natural numbers, one property per row:&lt;&#x2F;p&gt;
+&lt;table&gt;&lt;thead&gt;&lt;tr&gt;&lt;th&gt;&lt;&#x2F;th&gt;&lt;th&gt;0&lt;&#x2F;th&gt;&lt;th&gt;1&lt;&#x2F;th&gt;&lt;th&gt;2&lt;&#x2F;th&gt;&lt;th&gt;3&lt;&#x2F;th&gt;&lt;th&gt;…&lt;&#x2F;th&gt;&lt;&#x2F;tr&gt;&lt;&#x2F;thead&gt;&lt;tbody&gt;
+&lt;tr&gt;&lt;td&gt;$P_0$&lt;&#x2F;td&gt;&lt;td&gt;1&lt;&#x2F;td&gt;&lt;td&gt;0&lt;&#x2F;td&gt;&lt;td&gt;1&lt;&#x2F;td&gt;&lt;td&gt;1&lt;&#x2F;td&gt;&lt;td&gt;…&lt;&#x2F;td&gt;&lt;&#x2F;tr&gt;
+&lt;tr&gt;&lt;td&gt;$P_1$&lt;&#x2F;td&gt;&lt;td&gt;0&lt;&#x2F;td&gt;&lt;td&gt;0&lt;&#x2F;td&gt;&lt;td&gt;1&lt;&#x2F;td&gt;&lt;td&gt;0&lt;&#x2F;td&gt;&lt;td&gt;…&lt;&#x2F;td&gt;&lt;&#x2F;tr&gt;
+&lt;tr&gt;&lt;td&gt;$P_2$&lt;&#x2F;td&gt;&lt;td&gt;1&lt;&#x2F;td&gt;&lt;td&gt;1&lt;&#x2F;td&gt;&lt;td&gt;1&lt;&#x2F;td&gt;&lt;td&gt;0&lt;&#x2F;td&gt;&lt;td&gt;…&lt;&#x2F;td&gt;&lt;&#x2F;tr&gt;
+&lt;tr&gt;&lt;td&gt;$P_3$&lt;&#x2F;td&gt;&lt;td&gt;0&lt;&#x2F;td&gt;&lt;td&gt;1&lt;&#x2F;td&gt;&lt;td&gt;0&lt;&#x2F;td&gt;&lt;td&gt;0&lt;&#x2F;td&gt;&lt;td&gt;…&lt;&#x2F;td&gt;&lt;&#x2F;tr&gt;
+&lt;&#x2F;tbody&gt;&lt;&#x2F;table&gt;
+&lt;p&gt;Now build a new property $D$ by walking down the diagonal and flipping each entry:&lt;&#x2F;p&gt;
+&lt;p&gt;$$D(n)=1-P_n(n).$$&lt;&#x2F;p&gt;
+&lt;p&gt;By construction $D$ disagrees with $P_0$ at input $0$, with $P_1$ at input $1$, with $P_2$ at input $2$, and so on down the list. So $D$ differs from every row in at least one place, which means $D$ was never on the list. The claim to have listed &lt;em&gt;all&lt;&#x2F;em&gt; properties fails. That is Cantor’s diagonal argument, and it is the seed of everything in this essay: take the object indexed by $n$, ask what it says about $n$, and then transform that answer. Diagonalization is the place where representation (indexing objects by $n$) meets self-application (asking object $n$ about $n$).&lt;&#x2F;p&gt;
+&lt;h3 id=&quot;godel-s-sentence-as-a-fixed-point&quot;&gt;&lt;a class=&quot;zola-anchor&quot; href=&quot;#godel-s-sentence-as-a-fixed-point&quot; aria-label=&quot;Anchor link for: godel-s-sentence-as-a-fixed-point&quot;&gt;#&lt;&#x2F;a&gt;Gödel’s sentence as a fixed point&lt;&#x2F;h3&gt;
+&lt;p&gt;Gödel’s construction is a richer version of that flip. The technical engine is the &lt;strong&gt;diagonal lemma&lt;&#x2F;strong&gt;, which says, roughly, that for any property of codes $\varphi(x)$ you can write down, there is a sentence $G$ that asserts that property &lt;em&gt;of its own code&lt;&#x2F;em&gt;:&lt;&#x2F;p&gt;
+&lt;p&gt;$$G \leftrightarrow \varphi(\ulcorner G\urcorner).$$&lt;&#x2F;p&gt;
+&lt;p&gt;The corner brackets $\ulcorner G\urcorner$ mean “the code number of the sentence $G$.” So the diagonal lemma is a fixed-point factory: hand it any property of codes, and it returns a sentence that is true exactly when that property holds of itself. The sentence $G$ is a fixed point of the operation “take a code, build a statement about that code.”&lt;&#x2F;p&gt;
+&lt;p&gt;&lt;img src=&quot;&#x2F;images&#x2F;articles&#x2F;fixed-point-diagonalization.svg&quot; alt=&quot;A diagram showing how a sentence is encoded as a number, fed into a formula template, and becomes a self-referential fixed point&quot; &#x2F;&gt;&lt;&#x2F;p&gt;
+&lt;p&gt;Now feed the factory the one property that detonates. Let&lt;&#x2F;p&gt;
+&lt;p&gt;$$\varphi(x)=\text{``the sentence coded by }x\text{ is not provable.‘’}$$&lt;&#x2F;p&gt;
+&lt;p&gt;The diagonal lemma hands back a sentence $G$ with&lt;&#x2F;p&gt;
+&lt;p&gt;$$G \leftrightarrow \text{``}G\text{ is not provable.‘’}$$&lt;&#x2F;p&gt;
+&lt;p&gt;That is Gödel’s sentence: a statement asserting, in effect, &lt;em&gt;I am not provable in this system.&lt;&#x2F;em&gt; If the system could prove it, the system would prove a falsehood; if the system is sound, meaning it proves only true statements, it cannot prove $G$, so $G$ is true but unprovable. The system is incomplete, not by a gap that better axioms could fill, but because its own capacity for self-reference manufactured a true sentence it cannot reach.&lt;&#x2F;p&gt;
+&lt;p&gt;The same diagonal skeleton appears across the subject with the property $\varphi$ swapped out:&lt;&#x2F;p&gt;
+&lt;ul&gt;
+&lt;li&gt;Gödel feeds it “not provable” and gets an unprovable truth.&lt;&#x2F;li&gt;
+&lt;li&gt;Turing feeds it “the program that halts here does not” and gets the undecidability of the halting problem.&lt;&#x2F;li&gt;
+&lt;li&gt;A quine feeds it the print-yourself operation and gets a program that outputs its own source.&lt;&#x2F;li&gt;
+&lt;&#x2F;ul&gt;
+&lt;p&gt;Turing’s entry compresses a construction worth seeing once. Suppose a program $H$ could decide halting: given any program $p$ and input $x$, it answers whether $p$ eventually stops when run on $x$. Build a contrarian program $D$ that, handed a program’s code $p$, asks $H$ what $p$ does when fed its own code, and then does the opposite: $D$ loops forever where $H$ predicts halting, and stops where $H$ predicts looping. Now run $D$ on its own code. If $H$ says it halts, it loops; if $H$ says it loops, it halts. Either way $H$ is wrong, so no such $H$ can exist. The halting problem is undecidable, and the proof is Cantor’s flip with “halts on itself” in place of “is on the list.”&lt;&#x2F;p&gt;
+&lt;h3 id=&quot;from-logic-to-running-code-quines-and-the-y-combinator&quot;&gt;&lt;a class=&quot;zola-anchor&quot; href=&quot;#from-logic-to-running-code-quines-and-the-y-combinator&quot; aria-label=&quot;Anchor link for: from-logic-to-running-code-quines-and-the-y-combinator&quot;&gt;#&lt;&#x2F;a&gt;From logic to running code: quines and the Y combinator&lt;&#x2F;h3&gt;
+&lt;p&gt;The logical version is intimidating; the programming version is friendly, and it is the &lt;em&gt;same&lt;&#x2F;em&gt; fixed point. A &lt;strong&gt;quine&lt;&#x2F;strong&gt; is a program $q$ that prints its own source code. Writing $\operatorname{eval}$ for “run the program,” a quine satisfies&lt;&#x2F;p&gt;
+&lt;p&gt;$$\operatorname{eval}(q)=q.$$&lt;&#x2F;p&gt;
+&lt;p&gt;It is literally a fixed point of the run-and-print pipeline. The trick is exactly the diagonal lemma’s: the program holds a representation of itself as data, and then uses that data to reconstruct itself. Here is the whole idea in two lines of Python, small enough to read:&lt;&#x2F;p&gt;
+&lt;pre class=&quot;giallo z-code&quot;&gt;&lt;code data-lang=&quot;python&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;template&lt;&#x2F;span&gt;&lt;span class=&quot;z-keyword&quot;&gt; =&lt;&#x2F;span&gt;&lt;span class=&quot;z-punctuation z-definition z-string z-string&quot;&gt; &amp;#39;template = &lt;&#x2F;span&gt;&lt;span class=&quot;z-constant&quot;&gt;{&lt;&#x2F;span&gt;&lt;span class=&quot;z-storage z-type&quot;&gt;!r&lt;&#x2F;span&gt;&lt;span class=&quot;z-constant&quot;&gt;}\n&lt;&#x2F;span&gt;&lt;span class=&quot;z-string z-punctuation z-definition z-string&quot;&gt;print(template.format(template))&amp;#39;&lt;&#x2F;span&gt;&lt;&#x2F;span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-support&quot;&gt;print&lt;&#x2F;span&gt;&lt;span&gt;(template.format(template))&lt;&#x2F;span&gt;&lt;&#x2F;span&gt;&lt;&#x2F;code&gt;&lt;&#x2F;pre&gt;
+&lt;p&gt;The string &lt;code&gt;template&lt;&#x2F;code&gt; is a description of the program. The last line inserts that description into itself and prints the result, which is the program’s own source. Nothing mystical happens. The program can refer to itself because it can hold a representation of itself and feed that representation back into its own rule. That is representational closure made small enough to run.&lt;&#x2F;p&gt;
+&lt;p&gt;Kleene’s &lt;strong&gt;recursion theorem&lt;&#x2F;strong&gt; is the general statement behind quines: for any computable transformation you might apply to programs, there is a program that obtains its own description and feeds it into that transformation. Programs can always be made to know their own code.&lt;&#x2F;p&gt;
+&lt;h3 id=&quot;simulation-diagonal-fixed-point-toy&quot;&gt;&lt;a class=&quot;zola-anchor&quot; href=&quot;#simulation-diagonal-fixed-point-toy&quot; aria-label=&quot;Anchor link for: simulation-diagonal-fixed-point-toy&quot;&gt;#&lt;&#x2F;a&gt;Simulation: Diagonal Fixed Point Toy&lt;&#x2F;h3&gt;
+&lt;figure class=&quot;fixed-point-sim-fig&quot;&gt;
+  &lt;div class=&quot;fixed-point-sim&quot; data-sim=&quot;diagonal&quot;&gt;
+    &lt;noscript&gt;This interactive simulation needs JavaScript enabled.&lt;&#x2F;noscript&gt;
+  &lt;&#x2F;div&gt;
+  
+  &lt;figcaption&gt;A self-referential fixed point appears when a representation is fed back into the rule that interprets it.&lt;&#x2F;figcaption&gt;
+  
+&lt;&#x2F;figure&gt;
+&lt;script defer src=&quot;https:&#x2F;&#x2F;federicocarrone.com&#x2F;js&#x2F;fixed-point-sims.js?h=1f2b59e5e6552282dc04&quot;&gt;&lt;&#x2F;script&gt;
+&lt;p class=&quot;explore-backlink&quot;&gt;&lt;a href=&quot;&#x2F;explore&#x2F;chaos-and-fixed-points&#x2F;#diagonal&quot;&gt;Open this simulation in Explore &amp;rarr;&lt;&#x2F;a&gt;&lt;&#x2F;p&gt;
+&lt;p&gt;The most famous fixed point in all of programming is the &lt;strong&gt;Y combinator&lt;&#x2F;strong&gt;, which lives in the lambda calculus, the minimal language of functions. It satisfies&lt;&#x2F;p&gt;
+&lt;p&gt;$$Yf=f(Yf).$$&lt;&#x2F;p&gt;
+&lt;p&gt;Stare at that for a second: $Yf$ is left unchanged when you apply $f$ to it one more time. It is a genuine fixed-point equation, but for &lt;em&gt;functions&lt;&#x2F;em&gt; rather than numbers. Its purpose is to make recursion possible without ever naming a function. Normally a recursive definition says “define this function in terms of itself,” which seems to require the function to already have a name to refer to. The Y combinator dissolves that apparent circularity into an explicit fixed point: it builds the self-reference out of pure function application. It is the computational sibling of the diagonal lemma, and, as we will see, the type-theoretic sibling of recursive types.&lt;&#x2F;p&gt;
+&lt;h3 id=&quot;the-same-move-five-times&quot;&gt;&lt;a class=&quot;zola-anchor&quot; href=&quot;#the-same-move-five-times&quot; aria-label=&quot;Anchor link for: the-same-move-five-times&quot;&gt;#&lt;&#x2F;a&gt;The same move, five times&lt;&#x2F;h3&gt;
+&lt;p&gt;So diagonalization keeps reappearing because it is one structural idea, not five coincidences:&lt;&#x2F;p&gt;
+&lt;ol&gt;
+&lt;li&gt;Cantor diagonalizes against lists of real numbers.&lt;&#x2F;li&gt;
+&lt;li&gt;Gödel diagonalizes against provability.&lt;&#x2F;li&gt;
+&lt;li&gt;Turing diagonalizes against halting deciders.&lt;&#x2F;li&gt;
+&lt;li&gt;Quines diagonalize against the separation of source and output.&lt;&#x2F;li&gt;
+&lt;li&gt;Lawvere, shortly, abstracts the diagonal itself.&lt;&#x2F;li&gt;
+&lt;&#x2F;ol&gt;
+&lt;p&gt;The common shape is always: a system rich enough to encode its own elements, and a transformation that can be turned back on that encoding.&lt;&#x2F;p&gt;
+&lt;p&gt;Here is the dictionary between this essay and the iteration engine of the earlier ones. In dynamics, you repeatedly apply a function to a state, $x\mapsto f(x)$. In logic, you encode a statement as a number and build a new statement about that number, $n\mapsto\varphi(\ulcorner n\urcorner)$. The diagonal step feeds the code of the constructed statement back into the construction, which is self-application, the logical analog of iteration.&lt;&#x2F;p&gt;
+&lt;table&gt;&lt;thead&gt;&lt;tr&gt;&lt;th&gt;Dynamics&lt;&#x2F;th&gt;&lt;th&gt;Logic&lt;&#x2F;th&gt;&lt;&#x2F;tr&gt;&lt;&#x2F;thead&gt;&lt;tbody&gt;
+&lt;tr&gt;&lt;td&gt;state $x$&lt;&#x2F;td&gt;&lt;td&gt;sentence&#x2F;code $g$&lt;&#x2F;td&gt;&lt;&#x2F;tr&gt;
+&lt;tr&gt;&lt;td&gt;rule $f$&lt;&#x2F;td&gt;&lt;td&gt;formula template $\varphi(x)$&lt;&#x2F;td&gt;&lt;&#x2F;tr&gt;
+&lt;tr&gt;&lt;td&gt;iterate $f(x)$&lt;&#x2F;td&gt;&lt;td&gt;substitute a code into a formula&lt;&#x2F;td&gt;&lt;&#x2F;tr&gt;
+&lt;tr&gt;&lt;td&gt;fixed point $f(x^\star)=x^\star$&lt;&#x2F;td&gt;&lt;td&gt;self-referential sentence $G\leftrightarrow\varphi(\ulcorner G\urcorner)$&lt;&#x2F;td&gt;&lt;&#x2F;tr&gt;
+&lt;tr&gt;&lt;td&gt;stability or instability&lt;&#x2F;td&gt;&lt;td&gt;consistency, incompleteness, undecidability&lt;&#x2F;td&gt;&lt;&#x2F;tr&gt;
+&lt;&#x2F;tbody&gt;&lt;&#x2F;table&gt;
+&lt;p&gt;Different domain, same structure. A system has enough internal expressive power to turn a rule back on its own objects, and once it does, fixed points appear. In dynamics they are attractors and cycles. In logic they are self-referential sentences. In computation they are programs that refer to their own source.&lt;&#x2F;p&gt;
+&lt;p&gt;The tenth lesson:&lt;&#x2F;p&gt;
+&lt;p&gt;&lt;strong&gt;Self-reference generates fixed points in logic just as iteration generates fixed points in dynamics.&lt;&#x2F;strong&gt;&lt;&#x2F;p&gt;
+&lt;p&gt;The bridge from number theory to logic is coding. Number theory hands you arithmetic objects; Gödel shows those objects can encode syntax; once syntax is encoded, statements can point at themselves through their own codes. Before Gödel, arithmetic looks like a subject about numbers. After Gödel, arithmetic is also a medium in which a formal system represents its own grammar, a mirror in which it can see its own sentences.&lt;&#x2F;p&gt;
+&lt;h2 id=&quot;why-category-theory-appears&quot;&gt;&lt;a class=&quot;zola-anchor&quot; href=&quot;#why-category-theory-appears&quot; aria-label=&quot;Anchor link for: why-category-theory-appears&quot;&gt;#&lt;&#x2F;a&gt;Why Category Theory Appears&lt;&#x2F;h2&gt;
+&lt;p&gt;Once you have watched fixed points fall out of Banach contractions, Gödel sentences, Turing machines, fractals, renormalization, programming languages, and recursive types, a natural question forms:&lt;&#x2F;p&gt;
+&lt;p&gt;&lt;strong&gt;What is the most general setting in which fixed points must exist?&lt;&#x2F;strong&gt;&lt;&#x2F;p&gt;
+&lt;p&gt;That question is what category theory is for, here. It is not abstraction for sport; it is the search for the smallest assumptions that still force a fixed point.&lt;&#x2F;p&gt;
+&lt;p&gt;You do not need a course in category theory for what follows. The only habit to borrow is this: when the objects get too different, compare the arrows. A dynamical map, a program, a proof translation, and a type constructor are not the same kind of thing, but each is a transformation that can be composed with another transformation.&lt;&#x2F;p&gt;
+&lt;h3 id=&quot;just-enough-category-theory&quot;&gt;&lt;a class=&quot;zola-anchor&quot; href=&quot;#just-enough-category-theory&quot; aria-label=&quot;Anchor link for: just-enough-category-theory&quot;&gt;#&lt;&#x2F;a&gt;Just enough category theory&lt;&#x2F;h3&gt;
+&lt;p&gt;A &lt;strong&gt;category&lt;&#x2F;strong&gt; is a deliberately spare structure:&lt;&#x2F;p&gt;
+&lt;ol&gt;
+&lt;li&gt;objects,&lt;&#x2F;li&gt;
+&lt;li&gt;arrows between objects,&lt;&#x2F;li&gt;
+&lt;li&gt;a way to compose arrows.&lt;&#x2F;li&gt;
+&lt;&#x2F;ol&gt;
+&lt;p&gt;That is all. In the category of sets, objects are sets and arrows are functions. In a category of types, objects are types and arrows are programs. In a category of spaces, objects are spaces and arrows are structure-preserving maps. The trick of category theory is to study a subject by its arrows rather than by what its objects are made of: not “what is inside this object” but “what maps into it, what it maps to, and how those maps compose.”&lt;&#x2F;p&gt;
+&lt;p&gt;That viewpoint fits here because every essay in this series has been about a transformation acting on a space:&lt;&#x2F;p&gt;
+&lt;table&gt;&lt;thead&gt;&lt;tr&gt;&lt;th&gt;Essay object&lt;&#x2F;th&gt;&lt;th&gt;Transformation&lt;&#x2F;th&gt;&lt;&#x2F;tr&gt;&lt;&#x2F;thead&gt;&lt;tbody&gt;
+&lt;tr&gt;&lt;td&gt;state&lt;&#x2F;td&gt;&lt;td&gt;dynamical map&lt;&#x2F;td&gt;&lt;&#x2F;tr&gt;
+&lt;tr&gt;&lt;td&gt;set&lt;&#x2F;td&gt;&lt;td&gt;Hutchinson operator&lt;&#x2F;td&gt;&lt;&#x2F;tr&gt;
+&lt;tr&gt;&lt;td&gt;distribution&lt;&#x2F;td&gt;&lt;td&gt;renormalization &#x2F; coarse-graining&lt;&#x2F;td&gt;&lt;&#x2F;tr&gt;
+&lt;tr&gt;&lt;td&gt;frequency vector&lt;&#x2F;td&gt;&lt;td&gt;perturbative conjugacy equation&lt;&#x2F;td&gt;&lt;&#x2F;tr&gt;
+&lt;tr&gt;&lt;td&gt;sentence code&lt;&#x2F;td&gt;&lt;td&gt;formula template&lt;&#x2F;td&gt;&lt;&#x2F;tr&gt;
+&lt;tr&gt;&lt;td&gt;program&lt;&#x2F;td&gt;&lt;td&gt;evaluation&lt;&#x2F;td&gt;&lt;&#x2F;tr&gt;
+&lt;tr&gt;&lt;td&gt;type&lt;&#x2F;td&gt;&lt;td&gt;functor&lt;&#x2F;td&gt;&lt;&#x2F;tr&gt;
+&lt;&#x2F;tbody&gt;&lt;&#x2F;table&gt;
+&lt;p&gt;Category theory keeps the transformation and deliberately forgets the material. Forgetting sounds like a loss, but it is what exposes the skeleton: if you stop asking what the objects are made of and keep only how the maps compose, the parts of the fixed-point arguments that were really the same become visibly the same.&lt;&#x2F;p&gt;
+&lt;p&gt;The one operation a category insists on is &lt;strong&gt;composition&lt;&#x2F;strong&gt;. If&lt;&#x2F;p&gt;
+&lt;p&gt;$$A\xrightarrow{f}B\xrightarrow{g}C,$$&lt;&#x2F;p&gt;
+&lt;p&gt;then there is a composite arrow&lt;&#x2F;p&gt;
+&lt;p&gt;$$A\xrightarrow{g\circ f}C.$$&lt;&#x2F;p&gt;
+&lt;p&gt;That is already enough to model pipelines, dynamics, program execution, proof translation, and change of coordinates, because each of those is “do one thing, then do the next.”&lt;&#x2F;p&gt;
+&lt;h3 id=&quot;functors-and-the-fixed-points-that-are-data-structures&quot;&gt;&lt;a class=&quot;zola-anchor&quot; href=&quot;#functors-and-the-fixed-points-that-are-data-structures&quot; aria-label=&quot;Anchor link for: functors-and-the-fixed-points-that-are-data-structures&quot;&gt;#&lt;&#x2F;a&gt;Functors and the fixed points that are data structures&lt;&#x2F;h3&gt;
+&lt;p&gt;A &lt;strong&gt;functor&lt;&#x2F;strong&gt; is a map between categories that preserves this structure. For a programmer, the cleanest mental model is a type constructor that also knows how to map functions. Take&lt;&#x2F;p&gt;
+&lt;p&gt;$$F(X)=1+A\times X.$$&lt;&#x2F;p&gt;
+&lt;p&gt;Read the right side as a choice: &lt;em&gt;either&lt;&#x2F;em&gt; the single empty case (the $1$), &lt;em&gt;or&lt;&#x2F;em&gt; a pair of an $A$ and an $X$ (the $A\times X$). If $A$ is the type of elements, then $X$ is the placeholder for “the rest of the list.” That is exactly the shape of a list: a list is either empty, or it is one element of type $A$ followed by another list. The functor $F$ captures “one layer of list-ness.”&lt;&#x2F;p&gt;
+&lt;p&gt;An &lt;strong&gt;algebra&lt;&#x2F;strong&gt; for a functor $F$ is an object $X$ together with a way to collapse one layer $F(X)$ back down into $X$:&lt;&#x2F;p&gt;
+&lt;p&gt;$$F(X)\to X.$$&lt;&#x2F;p&gt;
+&lt;p&gt;For lists, that means: given either “empty” or “an element plus a list,” produce a list. An inductive data type is the &lt;em&gt;initial&lt;&#x2F;em&gt; such algebra, where initial means every other algebra receives exactly one structure-respecting map from it; it is the category’s way of saying “the smallest one, with nothing extra added.” The initial algebra is a fixed point of the functor. The type of finite lists, written $\mu F$, satisfies&lt;&#x2F;p&gt;
+&lt;p&gt;$$\mu F \cong 1 + A\times \mu F,$$&lt;&#x2F;p&gt;
+&lt;p&gt;which is the equation “a list is either empty, or an element of $A$ paired with another list,” now read as a fixed-point equation for &lt;em&gt;types&lt;&#x2F;em&gt;. The symbol $\cong$ means the two sides are the same type up to relabeling.&lt;&#x2F;p&gt;
+&lt;p&gt;&lt;img src=&quot;&#x2F;images&#x2F;articles&#x2F;fixed-point-recursive-types.svg&quot; alt=&quot;A diagram showing the list type as the fixed point of the functor F(X)=1+A times X&quot; &#x2F;&gt;&lt;&#x2F;p&gt;
+&lt;h3 id=&quot;simulation-recursive-type-unfolding&quot;&gt;&lt;a class=&quot;zola-anchor&quot; href=&quot;#simulation-recursive-type-unfolding&quot; aria-label=&quot;Anchor link for: simulation-recursive-type-unfolding&quot;&gt;#&lt;&#x2F;a&gt;Simulation: Recursive Type Unfolding&lt;&#x2F;h3&gt;
+&lt;figure class=&quot;fixed-point-sim-fig&quot;&gt;
+  &lt;div class=&quot;fixed-point-sim&quot; data-sim=&quot;recursive&quot;&gt;
+    &lt;noscript&gt;This interactive simulation needs JavaScript enabled.&lt;&#x2F;noscript&gt;
+  &lt;&#x2F;div&gt;
+  
+  &lt;figcaption&gt;A finite list is built by repeatedly unfolding List(A) = 1 + A x List(A) until the empty case stops the recursion.&lt;&#x2F;figcaption&gt;
+  
+&lt;&#x2F;figure&gt;
+&lt;script defer src=&quot;https:&#x2F;&#x2F;federicocarrone.com&#x2F;js&#x2F;fixed-point-sims.js?h=1f2b59e5e6552282dc04&quot;&gt;&lt;&#x2F;script&gt;
+&lt;p class=&quot;explore-backlink&quot;&gt;&lt;a href=&quot;&#x2F;explore&#x2F;chaos-and-fixed-points&#x2F;#recursive&quot;&gt;Open this simulation in Explore &amp;rarr;&lt;&#x2F;a&gt;&lt;&#x2F;p&gt;
+&lt;p&gt;The notation $\mu F$ means “the &lt;em&gt;least&lt;&#x2F;em&gt; fixed point of $F$,” and “least” is doing real work. It is the order-theoretic fixed-point story from the &lt;a href=&quot;https:&#x2F;&#x2F;federicocarrone.com&#x2F;series&#x2F;fixed-point-ladder&#x2F;fixed-points-and-attractors&#x2F;&quot;&gt;first essay&lt;&#x2F;a&gt; returning in type form. Knaster and Tarski proved that monotone maps on complete lattices have least and greatest fixed points; Kleene showed that, under the right continuity assumptions, you can &lt;em&gt;build&lt;&#x2F;em&gt; the least one by starting from the bottom and iterating upward. A recursive type is built the same way: start with no values, apply the constructor pattern, apply it again, and take the smallest stable solution.&lt;&#x2F;p&gt;
+&lt;p&gt;For lists, the upward construction is concrete and worth seeing:&lt;&#x2F;p&gt;
+&lt;div class=&quot;display-math&quot;&gt;$$\begin{aligned}
+X_0 &amp;amp;= \varnothing, \\
+X_1 &amp;amp;= 1+A\times X_0, \\
+X_2 &amp;amp;= 1+A\times X_1, \\
+X_3 &amp;amp;= 1+A\times X_2.
+\end{aligned}$$&lt;&#x2F;div&gt;
+&lt;p&gt;$X_0$ contains no lists at all. $X_1$ contains only the empty list. $X_2$ adds the one-element lists. $X_3$ adds lists of length at most two. Iterating forever, the union of all stages is the least fixed point: exactly the finite lists, and nothing infinite. This is why “least” matters. The same equation $X\cong 1+A\times X$ also has larger solutions if you permit infinite or circular objects; the inductive list type deliberately picks the smallest, which keeps every list finite. It is Kleene’s “iterate up from the bottom” in a different category, and it is the same convergence-from-below picture as a contraction settling onto its fixed point in the first essay.&lt;&#x2F;p&gt;
+&lt;p&gt;The pattern is now familiar enough to tabulate:&lt;&#x2F;p&gt;
+&lt;table&gt;&lt;thead&gt;&lt;tr&gt;&lt;th&gt;Earlier&lt;&#x2F;th&gt;&lt;th&gt;Category &#x2F; type version&lt;&#x2F;th&gt;&lt;&#x2F;tr&gt;&lt;&#x2F;thead&gt;&lt;tbody&gt;
+&lt;tr&gt;&lt;td&gt;number $x$&lt;&#x2F;td&gt;&lt;td&gt;type $X$&lt;&#x2F;td&gt;&lt;&#x2F;tr&gt;
+&lt;tr&gt;&lt;td&gt;function $f(x)$&lt;&#x2F;td&gt;&lt;td&gt;functor $F(X)$&lt;&#x2F;td&gt;&lt;&#x2F;tr&gt;
+&lt;tr&gt;&lt;td&gt;fixed point $x^\star=f(x^\star)$&lt;&#x2F;td&gt;&lt;td&gt;recursive type $\mu F\cong F(\mu F)$&lt;&#x2F;td&gt;&lt;&#x2F;tr&gt;
+&lt;tr&gt;&lt;td&gt;iteration builds convergence&lt;&#x2F;td&gt;&lt;td&gt;constructors build finite data&lt;&#x2F;td&gt;&lt;&#x2F;tr&gt;
+&lt;&#x2F;tbody&gt;&lt;&#x2F;table&gt;
+&lt;h3 id=&quot;coalgebras-the-same-idea-run-forever&quot;&gt;&lt;a class=&quot;zola-anchor&quot; href=&quot;#coalgebras-the-same-idea-run-forever&quot; aria-label=&quot;Anchor link for: coalgebras-the-same-idea-run-forever&quot;&gt;#&lt;&#x2F;a&gt;Coalgebras: the same idea, run forever&lt;&#x2F;h3&gt;
+&lt;p&gt;There is a dual story for &lt;em&gt;infinite&lt;&#x2F;em&gt; behavior. A &lt;strong&gt;coalgebra&lt;&#x2F;strong&gt; has the arrow turned around:&lt;&#x2F;p&gt;
+&lt;p&gt;$$X\to F(X).$$&lt;&#x2F;p&gt;
+&lt;p&gt;Instead of collapsing one layer into an object, it &lt;em&gt;unfolds&lt;&#x2F;em&gt; an object into one observable layer plus a next state. Streams are the clean example. An infinite stream of values,&lt;&#x2F;p&gt;
+&lt;p&gt;$$a_0,a_1,a_2,\ldots,$$&lt;&#x2F;p&gt;
+&lt;p&gt;is described by the functor $F(X)=A\times X$ (“a head value, plus the rest”), and a stream is a value of the &lt;em&gt;terminal&lt;&#x2F;em&gt; coalgebra, terminal meaning every other coalgebra maps into it uniquely, the category’s way of saying “the largest one,”&lt;&#x2F;p&gt;
+&lt;p&gt;$$\nu F \cong A\times \nu F,$$&lt;&#x2F;p&gt;
+&lt;p&gt;read as “a stream is a head element of type $A$ together with another stream.” Unlike a list, there is no empty case to stop it. It unfolds forever.&lt;&#x2F;p&gt;
+&lt;p&gt;The practical distinction is simple. An algebra builds finite data by consuming one layer at a time. A coalgebra observes an ongoing system by exposing one layer and a next state. Lists are algebraic; streams, automata, and state machines are coalgebraic.&lt;&#x2F;p&gt;
+&lt;p&gt;So the algebra&#x2F;coalgebra split mirrors a distinction the series has circled before: inductive construction builds finite objects from base cases, while coinductive observation describes ongoing processes observed through time. Both are fixed points of functors, $\mu F$ and $\nu F$, the least and the greatest. And the coalgebraic shape, $\text{state}\to\text{observation plus next state}$, is exactly a dynamical system: automata, transition systems, infinite processes, and feedback loops all fit it. Category theory turns out to be the language in which recursive data and ongoing dynamics are two readings of one fixed-point idea, which is why it can sit at the seam between the logic of this essay and the living, trading systems of the next two.&lt;&#x2F;p&gt;
+&lt;h3 id=&quot;lawvere-s-theorem-the-bare-diagonal&quot;&gt;&lt;a class=&quot;zola-anchor&quot; href=&quot;#lawvere-s-theorem-the-bare-diagonal&quot; aria-label=&quot;Anchor link for: lawvere-s-theorem-the-bare-diagonal&quot;&gt;#&lt;&#x2F;a&gt;Lawvere’s theorem: the bare diagonal&lt;&#x2F;h3&gt;
+&lt;p&gt;Now we can state the result the whole essay has been aiming at. &lt;strong&gt;Lawvere’s fixed-point theorem&lt;&#x2F;strong&gt; abstracts the diagonal argument into pure category theory: under suitable conditions, if a category contains enough self-description, fixed points follow. It is why one theorem family touches Gödel, Turing, Cantor, Russell, and program recursion at once.&lt;&#x2F;p&gt;
+&lt;p&gt;The skeleton it isolates is four steps:&lt;&#x2F;p&gt;
+&lt;ol&gt;
+&lt;li&gt;objects can represent maps,&lt;&#x2F;li&gt;
+&lt;li&gt;represented maps can be evaluated,&lt;&#x2F;li&gt;
+&lt;li&gt;evaluation can be diagonalized,&lt;&#x2F;li&gt;
+&lt;li&gt;diagonalization forces a fixed point.&lt;&#x2F;li&gt;
+&lt;&#x2F;ol&gt;
+&lt;p&gt;In less compressed language: if a system can name every operation on itself, then one of those named operations can be fed its own name. That self-application is the diagonal move. Lawvere’s theorem says that, under the right structural assumptions, this move forces a fixed point.&lt;&#x2F;p&gt;
+&lt;p&gt;One informal phrasing: &lt;em&gt;if every function $A\to B$ can be represented by some element of $A$, then every map $B\to B$ has a fixed point.&lt;&#x2F;em&gt; Let me earn that in set-theoretic clothing, slowly, because the proof is just the diagonal argument with the decoration stripped off.&lt;&#x2F;p&gt;
+&lt;p&gt;Suppose there is a surjective map&lt;&#x2F;p&gt;
+&lt;p&gt;$$\phi:A\to B^A,$$&lt;&#x2F;p&gt;
+&lt;p&gt;where $B^A$ means “the functions from $A$ to $B$.” Surjective means every such function appears as $\phi(a)$ for some $a$; this is the “enough self-description” hypothesis, that $A$ is rich enough to name all the functions $A\to B$. Now take &lt;em&gt;any&lt;&#x2F;em&gt; map $\alpha:B\to B$ and define a new function&lt;&#x2F;p&gt;
+&lt;p&gt;$$g(a)=\alpha(\phi(a)(a)).$$&lt;&#x2F;p&gt;
+&lt;p&gt;Read $\phi(a)(a)$ as: take the function named by $a$, and feed it $a$ itself, the diagonal move. Then apply $\alpha$. Since $g$ is a function $A\to B$, and $\phi$ names every such function, we have $g=\phi(a_0)$ for some particular $a_0$. Evaluate everything at that $a_0$:&lt;&#x2F;p&gt;
+&lt;p&gt;$$\phi(a_0)(a_0)=g(a_0)=\alpha(\phi(a_0)(a_0)).$$&lt;&#x2F;p&gt;
+&lt;p&gt;So the value $b=\phi(a_0)(a_0)$ satisfies $b=\alpha(b)$. It is a fixed point of $\alpha$. We did not assume $\alpha$ had one; the richness of $\phi$ manufactured it.&lt;&#x2F;p&gt;
+&lt;p&gt;Now run the implication &lt;em&gt;backwards&lt;&#x2F;em&gt;, and the impossibility theorems fall out for free. Take $B={0,1}$ and let $\alpha$ be Boolean negation, which famously has no fixed point (swap $0$ and $1$ and nothing stays put). Lawvere’s theorem then forbids the hypothesis: there can be &lt;em&gt;no&lt;&#x2F;em&gt; surjection $A\to{0,1}^A$. That is Cantor’s theorem, that no set surjects onto its own power set. Gödel, Turing, and Russell are the same move with a richer $B$ and a different fixed-point-free $\alpha$: negate provability, flip the halting decider, negate membership. Russell’s version is worth one sentence, since the essay has not built it yet: form the set of all sets that do not contain themselves, and ask whether it contains itself. Each answer forces the other. That is the diagonal with membership as the flipped property, and it is why naive set theory had to be rebuilt. One theorem, read forward for the positive fixed points and backward for the impossibility results.&lt;&#x2F;p&gt;
+&lt;h3 id=&quot;simulation-lawvere-diagram&quot;&gt;&lt;a class=&quot;zola-anchor&quot; href=&quot;#simulation-lawvere-diagram&quot; aria-label=&quot;Anchor link for: simulation-lawvere-diagram&quot;&gt;#&lt;&#x2F;a&gt;Simulation: Lawvere Diagram&lt;&#x2F;h3&gt;
+&lt;figure class=&quot;fixed-point-sim-fig&quot;&gt;
+  &lt;div class=&quot;fixed-point-sim&quot; data-sim=&quot;lawvere&quot;&gt;
+    &lt;noscript&gt;This interactive simulation needs JavaScript enabled.&lt;&#x2F;noscript&gt;
+  &lt;&#x2F;div&gt;
+  
+  &lt;figcaption&gt;Replay the categorical skeleton: representation gives evaluation, evaluation gives the diagonal, and the diagonal either forces a fixed point or proves that complete self-representation was impossible.&lt;&#x2F;figcaption&gt;
+  
+&lt;&#x2F;figure&gt;
+&lt;script defer src=&quot;https:&#x2F;&#x2F;federicocarrone.com&#x2F;js&#x2F;fixed-point-sims.js?h=1f2b59e5e6552282dc04&quot;&gt;&lt;&#x2F;script&gt;
+&lt;p class=&quot;explore-backlink&quot;&gt;&lt;a href=&quot;&#x2F;explore&#x2F;chaos-and-fixed-points&#x2F;#lawvere&quot;&gt;Open this simulation in Explore &amp;rarr;&lt;&#x2F;a&gt;&lt;&#x2F;p&gt;
+&lt;p&gt;The parallel with Gödel is exact once you line them up:&lt;&#x2F;p&gt;
+&lt;table&gt;&lt;thead&gt;&lt;tr&gt;&lt;th&gt;Lawvere proof&lt;&#x2F;th&gt;&lt;th&gt;Gödel proof&lt;&#x2F;th&gt;&lt;&#x2F;tr&gt;&lt;&#x2F;thead&gt;&lt;tbody&gt;
+&lt;tr&gt;&lt;td&gt;element $a$ represents a function&lt;&#x2F;td&gt;&lt;td&gt;number $g$ represents a formula&lt;&#x2F;td&gt;&lt;&#x2F;tr&gt;
+&lt;tr&gt;&lt;td&gt;evaluate $\phi(a)(a)$&lt;&#x2F;td&gt;&lt;td&gt;substitute a formula’s code into itself&lt;&#x2F;td&gt;&lt;&#x2F;tr&gt;
+&lt;tr&gt;&lt;td&gt;apply $\alpha:B\to B$&lt;&#x2F;td&gt;&lt;td&gt;negate provability or transform a property&lt;&#x2F;td&gt;&lt;&#x2F;tr&gt;
+&lt;tr&gt;&lt;td&gt;surjectivity&#x2F;representation gives a fixed point&lt;&#x2F;td&gt;&lt;td&gt;the diagonal lemma gives $G\leftrightarrow\varphi(\ulcorner G\urcorner)$&lt;&#x2F;td&gt;&lt;&#x2F;tr&gt;
+&lt;&#x2F;tbody&gt;&lt;&#x2F;table&gt;
+&lt;p&gt;Gödel did not secretly use category theory; historically he could not have. What category theory adds comes later and from a different direction: it isolates the &lt;em&gt;shape&lt;&#x2F;em&gt; of his argument and shows it was never really about formulas, machines, or sets. It was about a structural configuration: objects representing arrows, arrows composing, and a diagonal that feeds representation back into evaluation.&lt;&#x2F;p&gt;
+&lt;p&gt;The eleventh lesson:&lt;&#x2F;p&gt;
+&lt;p&gt;&lt;strong&gt;Category theory is the general language for recurring fixed-point structures.&lt;&#x2F;strong&gt;&lt;&#x2F;p&gt;
+&lt;p&gt;The bridge from logic to category theory is forgetting the substrate. Gödel talks about formulas, Turing about machines, programming languages about recursive types, dynamics about iterated maps, renormalization about operators, probability about scale-invariant distributions. Category theory asks what remains once you erase the local material and keep only the arrows. That is abstraction as &lt;em&gt;compression&lt;&#x2F;em&gt;, not decoration: if the same proof shape appears in logic, computation, and set theory, then perhaps the proof was never about any of their particular contents. Depending on the setting, the fixed point it forces shows up as a Gödel sentence, an undecidable program, a recursive definition, a paradox, an initial algebra, or a terminal coalgebra. What is common is the skeleton.&lt;&#x2F;p&gt;
+&lt;h2 id=&quot;the-theoretical-arc-is-complete&quot;&gt;&lt;a class=&quot;zola-anchor&quot; href=&quot;#the-theoretical-arc-is-complete&quot; aria-label=&quot;Anchor link for: the-theoretical-arc-is-complete&quot;&gt;#&lt;&#x2F;a&gt;The Theoretical Arc Is Complete&lt;&#x2F;h2&gt;
+&lt;p&gt;We have now seen fixed points as the limits of iteration, the attractors of dynamics, the invariant sets of chaos, the scaling laws of distributions, the small-divisor constraints of arithmetic, and the diagonal fixed points of logic and computation. Both engines have been laid out: iteration, which turns a rule until something invariant survives, and self-reference, which lets a system act on its own description until a fixed point becomes unavoidable.&lt;&#x2F;p&gt;
+&lt;p&gt;This is the place to say exactly why the two engines rhyme, and exactly why they are not the same. A Hutchinson attractor contains scaled copies of itself because a contractive rule on compact sets satisfies $K=\mathcal{H}(K)$. A Gödel sentence contains a claim about its own code because arithmetic can encode syntax and feed that code back into a formula template. Both produce an infinite regress from a fixed-point equation: copies inside copies on the geometric side, descriptions of descriptions on the logical side. But the theorems are different. The Hutchinson attractor does not refer to itself; the iterated function system describes nothing. The Gödel sentence does not stretch, fold, or contract a metric space. The ladder connects them because both are fixed-point phenomena, not because they are secretly the same object.&lt;&#x2F;p&gt;
+&lt;p&gt;There is one transition left to make carefully, and it is the move from blackboard to world.&lt;&#x2F;p&gt;
+&lt;p&gt;Formal self-reference happens when a system contains a description of one of its own expressions and can feed that description back into its rules. Living systems and markets are not formal systems, but they have the same three structural ingredients: an internal description, an interpreter for it, and feedback from the interpreter into the system’s future state.&lt;&#x2F;p&gt;
+&lt;table&gt;&lt;thead&gt;&lt;tr&gt;&lt;th&gt;System&lt;&#x2F;th&gt;&lt;th&gt;Internal description&lt;&#x2F;th&gt;&lt;th&gt;Interpreter&lt;&#x2F;th&gt;&lt;th&gt;Feedback&lt;&#x2F;th&gt;&lt;&#x2F;tr&gt;&lt;&#x2F;thead&gt;&lt;tbody&gt;
+&lt;tr&gt;&lt;td&gt;Logic&lt;&#x2F;td&gt;&lt;td&gt;Gödel code of a sentence&lt;&#x2F;td&gt;&lt;td&gt;proof rules&lt;&#x2F;td&gt;&lt;td&gt;provability statements&lt;&#x2F;td&gt;&lt;&#x2F;tr&gt;
+&lt;tr&gt;&lt;td&gt;Program&lt;&#x2F;td&gt;&lt;td&gt;source code&lt;&#x2F;td&gt;&lt;td&gt;evaluator&#x2F;compiler&lt;&#x2F;td&gt;&lt;td&gt;execution and recursion&lt;&#x2F;td&gt;&lt;&#x2F;tr&gt;
+&lt;tr&gt;&lt;td&gt;Cell&lt;&#x2F;td&gt;&lt;td&gt;genome&lt;&#x2F;td&gt;&lt;td&gt;cellular machinery&lt;&#x2F;td&gt;&lt;td&gt;development and reproduction&lt;&#x2F;td&gt;&lt;&#x2F;tr&gt;
+&lt;tr&gt;&lt;td&gt;Market&lt;&#x2F;td&gt;&lt;td&gt;model, price, strategy&lt;&#x2F;td&gt;&lt;td&gt;traders and capital&lt;&#x2F;td&gt;&lt;td&gt;orders changing prices&lt;&#x2F;td&gt;&lt;&#x2F;tr&gt;
+&lt;&#x2F;tbody&gt;&lt;&#x2F;table&gt;
+&lt;p&gt;This table is the bridge from formal self-reference to the lived world. A cell is not a theorem, and a market is not a lambda term. But each contains descriptions that participate in the very dynamics they describe. That is why the &lt;a href=&quot;https:&#x2F;&#x2F;federicocarrone.com&#x2F;series&#x2F;fixed-point-ladder&#x2F;life-as-a-double-fixed-point&#x2F;&quot;&gt;last two essays&lt;&#x2F;a&gt; are not appendices stapled to a math survey. They are where the two engines visibly run together:&lt;&#x2F;p&gt;
+&lt;p&gt;Engine A supplies the attractor structure. Bodies hold themselves inside viable states; markets move through regimes.&lt;&#x2F;p&gt;
+&lt;p&gt;Engine B supplies the representational loop. Genomes help build the organisms that carry genomes; market models help create the prices that update the market models.&lt;&#x2F;p&gt;
+&lt;p&gt;The final two essays apply this skeleton to the two self-referential systems we actually live inside: biology and markets.&lt;&#x2F;p&gt;
+&lt;aside class=&quot;toolkit&quot;&gt;
+  &lt;p class=&quot;toolkit-label&quot;&gt;Takeaway&lt;&#x2F;p&gt;
+  &lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Space:&lt;&#x2F;strong&gt; syntax encoded as numbers, and categories of types or representable maps.&lt;&#x2F;li&gt;
+&lt;li&gt;&lt;strong&gt;Transformation:&lt;&#x2F;strong&gt; diagonal self-application, a functor $F$, or Lawvere’s abstract diagonal.&lt;&#x2F;li&gt;
+&lt;li&gt;&lt;strong&gt;Invariant object:&lt;&#x2F;strong&gt; a self-referential sentence or program, a recursive type $\mu F$ or $\nu F$, a forced fixed point.&lt;&#x2F;li&gt;
+&lt;li&gt;&lt;strong&gt;Failure mode:&lt;&#x2F;strong&gt; incompleteness, undecidability, paradox, nontermination.&lt;&#x2F;li&gt;
+&lt;&#x2F;ul&gt;
+
+&lt;&#x2F;aside&gt;
+&lt;h2 id=&quot;further-reading&quot;&gt;&lt;a class=&quot;zola-anchor&quot; href=&quot;#further-reading&quot; aria-label=&quot;Anchor link for: further-reading&quot;&gt;#&lt;&#x2F;a&gt;Further Reading&lt;&#x2F;h2&gt;
+&lt;p&gt;For logic, computation, and self-reference:&lt;&#x2F;p&gt;
+&lt;ol&gt;
+&lt;li&gt;Kurt Gödel, &lt;a rel=&quot;noopener external&quot; target=&quot;_blank&quot; href=&quot;https:&#x2F;&#x2F;doi.org&#x2F;10.1007&#x2F;BF01700692&quot;&gt;&lt;em&gt;On formally undecidable propositions of Principia Mathematica and related systems&lt;&#x2F;em&gt;&lt;&#x2F;a&gt; (1931). The incompleteness paper, where self-reference first becomes a theorem.&lt;&#x2F;li&gt;
+&lt;li&gt;Alan Turing, &lt;a rel=&quot;noopener external&quot; target=&quot;_blank&quot; href=&quot;https:&#x2F;&#x2F;doi.org&#x2F;10.1112&#x2F;plms&#x2F;s2-42.1.230&quot;&gt;&lt;em&gt;On computable numbers, with an application to the Entscheidungsproblem&lt;&#x2F;em&gt;&lt;&#x2F;a&gt; (1936). The halting problem and the modern idea of computation.&lt;&#x2F;li&gt;
+&lt;li&gt;Alfred Tarski, &lt;a rel=&quot;noopener external&quot; target=&quot;_blank&quot; href=&quot;https:&#x2F;&#x2F;en.wikipedia.org&#x2F;wiki&#x2F;Tarski%27s_undefinability_theorem&quot;&gt;&lt;em&gt;The concept of truth in formalized languages&lt;&#x2F;em&gt;&lt;&#x2F;a&gt; (1936). Undefinability: a system strong enough for arithmetic cannot define its own truth.&lt;&#x2F;li&gt;
+&lt;li&gt;Douglas Hofstadter, &lt;a rel=&quot;noopener external&quot; target=&quot;_blank&quot; href=&quot;https:&#x2F;&#x2F;en.wikipedia.org&#x2F;wiki&#x2F;G%C3%B6del,_Escher,_Bach&quot;&gt;&lt;em&gt;Gödel, Escher, Bach&lt;&#x2F;em&gt;&lt;&#x2F;a&gt;. Not the most formal source, but still one of the best ways to feel why self-reference matters.&lt;&#x2F;li&gt;
+&lt;li&gt;Raymond Smullyan, &lt;a rel=&quot;noopener external&quot; target=&quot;_blank&quot; href=&quot;https:&#x2F;&#x2F;en.wikipedia.org&#x2F;wiki&#x2F;Raymond_Smullyan&quot;&gt;&lt;em&gt;Gödel’s Incompleteness Theorems&lt;&#x2F;em&gt;&lt;&#x2F;a&gt;. A gentler logical path into diagonalization.&lt;&#x2F;li&gt;
+&lt;li&gt;Haskell Curry and Robert Feys, &lt;a rel=&quot;noopener external&quot; target=&quot;_blank&quot; href=&quot;https:&#x2F;&#x2F;en.wikipedia.org&#x2F;wiki&#x2F;Combinatory_logic&quot;&gt;&lt;em&gt;Combinatory Logic&lt;&#x2F;em&gt;&lt;&#x2F;a&gt;. A classical source for fixed-point combinators.&lt;&#x2F;li&gt;
+&lt;li&gt;Henk Barendregt, &lt;a rel=&quot;noopener external&quot; target=&quot;_blank&quot; href=&quot;https:&#x2F;&#x2F;en.wikipedia.org&#x2F;wiki&#x2F;Lambda_calculus&quot;&gt;&lt;em&gt;The Lambda Calculus&lt;&#x2F;em&gt;&lt;&#x2F;a&gt;. The standard reference for lambda calculus and the Y combinator.&lt;&#x2F;li&gt;
+&lt;&#x2F;ol&gt;
+&lt;p&gt;For category theory and the general shape of fixed points:&lt;&#x2F;p&gt;
+&lt;ol&gt;
+&lt;li&gt;F. William Lawvere, &lt;a rel=&quot;noopener external&quot; target=&quot;_blank&quot; href=&quot;http:&#x2F;&#x2F;www.tac.mta.ca&#x2F;tac&#x2F;reprints&#x2F;articles&#x2F;15&#x2F;tr15abs.html&quot;&gt;&lt;em&gt;Diagonal arguments and cartesian closed categories&lt;&#x2F;em&gt;&lt;&#x2F;a&gt; (1969). The categorical abstraction of diagonalization that unifies Gödel, Turing, and Cantor.&lt;&#x2F;li&gt;
+&lt;li&gt;Joachim Lambek, &lt;a rel=&quot;noopener external&quot; target=&quot;_blank&quot; href=&quot;https:&#x2F;&#x2F;doi.org&#x2F;10.1007&#x2F;BF01110627&quot;&gt;&lt;em&gt;A fixpoint theorem for complete categories&lt;&#x2F;em&gt;&lt;&#x2F;a&gt; (1968). The source of the algebraic view of recursive types.&lt;&#x2F;li&gt;
+&lt;li&gt;Steve Awodey, &lt;a rel=&quot;noopener external&quot; target=&quot;_blank&quot; href=&quot;https:&#x2F;&#x2F;global.oup.com&#x2F;academic&#x2F;product&#x2F;category-theory-9780199237180&quot;&gt;&lt;em&gt;Category Theory&lt;&#x2F;em&gt;&lt;&#x2F;a&gt;. A clean modern introduction.&lt;&#x2F;li&gt;
+&lt;li&gt;Benjamin Pierce, &lt;a rel=&quot;noopener external&quot; target=&quot;_blank&quot; href=&quot;https:&#x2F;&#x2F;en.wikipedia.org&#x2F;wiki&#x2F;Benjamin_C._Pierce&quot;&gt;&lt;em&gt;Basic Category Theory for Computer Scientists&lt;&#x2F;em&gt;&lt;&#x2F;a&gt;. Short, practical, and good for programmers.&lt;&#x2F;li&gt;
+&lt;li&gt;Bart Jacobs, &lt;a rel=&quot;noopener external&quot; target=&quot;_blank&quot; href=&quot;https:&#x2F;&#x2F;doi.org&#x2F;10.1017&#x2F;CBO9781316823187&quot;&gt;&lt;em&gt;Introduction to Coalgebra&lt;&#x2F;em&gt;&lt;&#x2F;a&gt;. A route from coalgebras to state-based systems and infinite behavior.&lt;&#x2F;li&gt;
+&lt;li&gt;Alfred Tarski, &lt;a rel=&quot;noopener external&quot; target=&quot;_blank&quot; href=&quot;https:&#x2F;&#x2F;doi.org&#x2F;10.2140&#x2F;pjm.1955.5.285&quot;&gt;&lt;em&gt;A lattice-theoretical fixpoint theorem and its applications&lt;&#x2F;em&gt;&lt;&#x2F;a&gt; (1955). The order-theoretic fixed-point theorem behind many least and greatest fixed-point constructions.&lt;&#x2F;li&gt;
+&lt;li&gt;Stephen Kleene, &lt;a rel=&quot;noopener external&quot; target=&quot;_blank&quot; href=&quot;https:&#x2F;&#x2F;en.wikipedia.org&#x2F;wiki&#x2F;Stephen_Cole_Kleene&quot;&gt;&lt;em&gt;Introduction to Metamathematics&lt;&#x2F;em&gt;&lt;&#x2F;a&gt;. A classical source for computability and iterative least fixed points.&lt;&#x2F;li&gt;
+&lt;li&gt;L. E. J. Brouwer, &lt;a rel=&quot;noopener external&quot; target=&quot;_blank&quot; href=&quot;https:&#x2F;&#x2F;doi.org&#x2F;10.1007&#x2F;BF01456931&quot;&gt;&lt;em&gt;Uber Abbildung von Mannigfaltigkeiten&lt;&#x2F;em&gt;&lt;&#x2F;a&gt; (1911), and Shizuo Kakutani, &lt;a rel=&quot;noopener external&quot; target=&quot;_blank&quot; href=&quot;https:&#x2F;&#x2F;doi.org&#x2F;10.1215&#x2F;S0012-7094-41-00838-4&quot;&gt;&lt;em&gt;A generalization of Brouwer’s fixed point theorem&lt;&#x2F;em&gt;&lt;&#x2F;a&gt; (1941). The topological and set-valued fixed-point theorems behind equilibrium arguments.&lt;&#x2F;li&gt;
+&lt;&#x2F;ol&gt;
+</content>
+        
+    </entry>
+</feed>
