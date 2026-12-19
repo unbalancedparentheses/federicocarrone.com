@@ -129,7 +129,13 @@ def missing_repos(tok, owners, known, start, end):
         kind = "users" if owner == USER else "orgs"
         url = f"{kind}/{owner}/repos?type={'owner' if owner == USER else 'public'}&sort=pushed&per_page=100"
         while url:
-            repos, url = rest(tok, url)
+            try:
+                repos, url = rest(tok, url)
+            except urllib.error.HTTPError as exc:
+                if exc.code != 404 or owner == USER:
+                    raise
+                print(f"Skipping unavailable organization {owner} (404)", file=sys.stderr)
+                break
             for r in repos:
                 if (r.get("pushed_at") or "") < since:
                     url = None  # sorted by push date: the rest are older
