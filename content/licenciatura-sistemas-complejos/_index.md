@@ -6,7 +6,7 @@ sort_by = "weight"
 
 [extra]
 seo_title = "Complex Systems Degree at the University of Buenos Aires"
-meta_description = "A UBA undergraduate degree joining mathematics, science and computing with economics, law, institutions and ethics. Curriculum, courses and FAQ."
+meta_description = "UBA Complex Systems degree, directed by Federico Carrone and approved December 16, 2026. Mathematics, computing, economics and institutions."
 header_image = "/images/photos/clementina-berdichevsky.webp"
 header_image_caption = "Cecilia Berdichevsky operating Clementina, a Ferranti Mercury and Argentina's first scientific computer, at the Instituto de Cálculo of the Faculty of Exact and Natural Sciences, University of Buenos Aires, around 1962. Unknown author, public domain in Argentina, via Wikimedia Commons."
 header_image_note = "Clementina started running at Exactas in 1961, with Rolando García as dean, and mathematicians, physicists and economists brought their problems to the same machine. The degree takes up that idea: real problems need several disciplines at once and people who know how to use the new tool."
@@ -39,7 +39,7 @@ Until recently, writing a program, building a financial model, summarizing the c
 
 Think of starting a company. With artificial intelligence, one person can have, within a few days, the code for a product, a market analysis, a financial model and draft contracts. What AI does not settle is which problem is worth taking on, whether anyone will pay for the solution, how competitors will react, what regulation allows, how to build a team, or who answers for it if it goes wrong. That falls to someone who understands enough of each specialty to integrate them and steer them toward the result that matters. That is what this degree is for.
 
-I designed this degree for the University of Buenos Aires, together with teachers and researchers from different parts of the UBA and with business leaders and education specialists. The degree belongs to both the Faculty of Economic Sciences and the Faculty of Engineering. The UBA's Superior Council approved the degree on December 16, 2026, and I am its director. This is my page about the degree; the official reference is the [Faculty of Economic Sciences announcement](https://economicas.uba.ar/lanzamiento-de-la-licenciatura-en-sistemas-complejos/) (in Spanish).
+I designed this degree for the University of Buenos Aires, together with teachers and researchers from different parts of the UBA and with business leaders and education specialists. The degree belongs to both the Faculty of Economic Sciences and the Faculty of Engineering. [UBA's Superior Council approved the degree](https://www.uba.ar/ubanoticias/noticias/1459) on December 16, 2026, and I am its director. This is my page about the degree; the official reference is the [Faculty of Economic Sciences announcement](https://economicas.uba.ar/lanzamiento-de-la-licenciatura-en-sistemas-complejos/) (in Spanish).
 
 ## Why now {#por-que-ahora}
 
@@ -190,7 +190,7 @@ To enter you need to have finished secondary school. Exceptionally, people over 
 
 ### What is the status of the degree?
 
-The UBA Faculty of Economic Sciences [announced the launch of the degree](https://economicas.uba.ar/lanzamiento-de-la-licenciatura-en-sistemas-complejos/) on November 4, 2026, with a public presentation on November 11. The Superior Council of the University of Buenos Aires approved the degree on December 16, 2026.
+The UBA Faculty of Economic Sciences [announced the launch of the degree](https://economicas.uba.ar/lanzamiento-de-la-licenciatura-en-sistemas-complejos/) on November 4, 2026, with a public presentation on November 11. The [Superior Council of the University of Buenos Aires approved the degree](https://www.uba.ar/ubanoticias/noticias/1459) on December 16, 2026.
 
 ### How long is it and how is it taught?
 

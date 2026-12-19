@@ -3,7 +3,7 @@ title = "Sobre mí"
 sort_by = "date"
 template = "about-es.html"
 page_template = "about-es.html"
-description = "Federico Carrone. Construyo empresas, software e ideas en ingeniería, finanzas y cultura."
+description = "Federico Carrone. Fundador de LambdaClass y Ergodic Group y director de la Licenciatura en Sistemas Complejos de la UBA."
 
 [extra]
 source_hash = "75a11da44c802486"

@@ -6,9 +6,9 @@ aliases = ["/uba/", "/lsc/"]
 sort_by = "weight"
 
 [extra]
-source_hash = "678c4c89ac504836"
+source_hash = "8b20e318dfa314ac"
 seo_title = "Licenciatura en Sistemas Complejos (UBA)"
-meta_description = "Una carrera de grado de la UBA que une matemática, ciencias y computación con economía, derecho, instituciones y ética. Plan, materias y preguntas."
+meta_description = "Licenciatura de la UBA dirigida por Federico Carrone, aprobada el 16 de diciembre de 2026. Matemática, computación, economía e instituciones."
 header_image = "/images/photos/clementina-berdichevsky.webp"
 header_image_caption = "Cecilia Berdichevsky opera Clementina, una Ferranti Mercury y la primera computadora científica de la Argentina, en el Instituto de Cálculo de la Facultad de Ciencias Exactas y Naturales de la UBA, hacia 1962. Autor desconocido, dominio público en la Argentina, vía Wikimedia Commons."
 header_image_note = "Clementina empezó a funcionar en Exactas en 1961, con Rolando García como decano, y matemáticos, físicos y economistas llevaban sus problemas a la misma máquina. La carrera retoma esa idea: los problemas reales necesitan varias disciplinas a la vez y gente que sepa usar la herramienta nueva."
@@ -41,7 +41,7 @@ Hasta hace poco, escribir un programa, armar un modelo financiero, resumir la ju
 
 Pensá en armar una empresa. Con inteligencia artificial, una persona puede tener en pocos días el código de un producto, un análisis del mercado, un modelo financiero y un borrador de los contratos. Lo que la IA no resuelve es qué problema vale la pena atacar, si alguien va a pagar por la solución, cómo va a reaccionar la competencia, qué permite la regulación, cómo se arma un equipo y quién se hace cargo si sale mal. Eso le toca a alguien que entienda lo suficiente de cada especialidad para integrarlas y llevarlas hacia el resultado que importa. Para eso es esta carrera.
 
-Diseñé esta carrera para la Universidad de Buenos Aires, junto con docentes e investigadores de distintas áreas de la UBA y con empresarios y especialistas en educación. La carrera es de la Facultad de Ciencias Económicas y de la Facultad de Ingeniería. El Consejo Superior de la UBA aprobó la carrera el 16 de diciembre de 2026 y soy su director. Esta es mi página sobre la carrera; la referencia oficial es el [anuncio de la Facultad de Ciencias Económicas](https://economicas.uba.ar/lanzamiento-de-la-licenciatura-en-sistemas-complejos/).
+Diseñé esta carrera para la Universidad de Buenos Aires, junto con docentes e investigadores de distintas áreas de la UBA y con empresarios y especialistas en educación. La carrera es de la Facultad de Ciencias Económicas y de la Facultad de Ingeniería. El [Consejo Superior de la UBA aprobó la carrera](https://www.uba.ar/ubanoticias/noticias/1459) el 16 de diciembre de 2026 y soy su director. Esta es mi página sobre la carrera; la referencia oficial es el [anuncio de la Facultad de Ciencias Económicas](https://economicas.uba.ar/lanzamiento-de-la-licenciatura-en-sistemas-complejos/).
 
 ## Por qué ahora {#por-que-ahora}
 
@@ -192,7 +192,7 @@ Para entrar necesitás el secundario completo. Excepcionalmente, las personas ma
 
 ### ¿Cuál es el estado de la carrera?
 
-La Facultad de Ciencias Económicas de la UBA [anunció el lanzamiento de la carrera](https://economicas.uba.ar/lanzamiento-de-la-licenciatura-en-sistemas-complejos/) el 4 de noviembre de 2026, con una presentación pública el 11 de noviembre. El Consejo Superior de la Universidad de Buenos Aires aprobó la carrera el 16 de diciembre de 2026.
+La Facultad de Ciencias Económicas de la UBA [anunció el lanzamiento de la carrera](https://economicas.uba.ar/lanzamiento-de-la-licenciatura-en-sistemas-complejos/) el 4 de noviembre de 2026, con una presentación pública el 11 de noviembre. El [Consejo Superior de la Universidad de Buenos Aires aprobó la carrera](https://www.uba.ar/ubanoticias/noticias/1459) el 16 de diciembre de 2026.
 
 ### ¿Cuánto dura y cómo se cursa?
 
