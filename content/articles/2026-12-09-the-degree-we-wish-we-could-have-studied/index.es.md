@@ -1,5 +1,5 @@
 +++
-title = "La carrera que nos hubiera gustado estudiar"
+title = "La carrera que me hubiese gustado estudiar"
 slug = "the-degree-we-wish-we-could-have-studied"
 date = 2026-12-09
 description = "El 11 de noviembre presentamos en la UBA la Licenciatura en Sistemas Complejos, una carrera que retoma la idea de Clementina y el Instituto de Cálculo: juntar disciplinas alrededor de los mismos problemas. Por qué la diseñamos, qué estudia y qué se dijo en los medios."
