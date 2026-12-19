@@ -1,6 +1,6 @@
 +++
-title = "Mi viejo, la UBA y cincuenta años de ingeniería"
-slug = "fifty-years-at-uba"
+title = "Lanzamiento de la Licenciatura en Sistemas Complejos de la UBA"
+slug = "uba-complex-systems-degree-launch"
 date = 2026-12-16
 description = "El mismo día que la UBA aprobó la Licenciatura en Sistemas Complejos, mi viejo recibió un diploma por sus 50 años de ingeniero químico."
 [taxonomies]
