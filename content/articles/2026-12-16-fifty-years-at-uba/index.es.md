@@ -6,7 +6,7 @@ description = "El mismo día que la UBA aprobó la Licenciatura en Sistemas Comp
 [taxonomies]
 keywords = ["education", "argentina", "complex systems"]
 [extra]
-source_hash = "3c30770613ec4f97"
+source_hash = "42a4801cafa08bb9"
 meta_description = "La aprobación de la Licenciatura en Sistemas Complejos y los 50 años de recibido de mi viejo, el mismo día en la UBA."
 author = "Federico Carrone"
 header_image = "/images/photos/lsc-consejo-2026.webp"
@@ -37,4 +37,4 @@ Estoy trabajando muy de cerca con empresarios, profesores, investigadores, espec
 
 Ojalá podamos formar a muchos jóvenes que, como mi viejo hace 50 años, se animen a construir desde la Argentina empresas capaces de competir en el mundo y generar valor para nuestra sociedad.
 
-Gracias a todos. Estoy emocionado y agradecido a mis compañeros de @class_lambda, de FIUBA y de la UBA. También estoy agradecido por haber tenido la suerte de nacer en este país hermoso. Cuestión de trabajar para seguir mejorando a la UBA y al país. Gracias nuevamente.
+Gracias a todos. Estoy emocionado y agradecido a mis compañeros de [LambdaClass](https://lambdaclass.com/), de FIUBA y de la UBA. También estoy agradecido por haber tenido la suerte de nacer en este país hermoso. Cuestión de trabajar para seguir mejorando a la UBA y al país. Gracias nuevamente.
