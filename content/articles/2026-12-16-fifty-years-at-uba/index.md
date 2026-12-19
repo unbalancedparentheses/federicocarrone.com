@@ -36,4 +36,4 @@ I'm working very closely with entrepreneurs, professors, researchers, education 
 
 I hope we can educate many young people who, like my dad 50 years ago, will have the courage to build companies here in Argentina that can compete globally and create value for our society.
 
-Thank you all. I'm deeply moved and grateful to my colleagues at @class_lambda, FIUBA and UBA. I'm also grateful to have been lucky enough to be born in this beautiful country. Now it's a matter of getting to work to keep improving UBA and our country. Thank you again.
+Thank you all. I'm deeply moved and grateful to my colleagues at [LambdaClass](https://lambdaclass.com/), FIUBA and UBA. I'm also grateful to have been lucky enough to be born in this beautiful country. Now it's a matter of getting to work to keep improving UBA and our country. Thank you again.
