@@ -2,7 +2,6 @@
 title = "We Printed a Piece of the Internet"
 slug = "we-printed-a-piece-of-the-internet"
 date = 2026-12-19
-draft = true
 description = "El Mamotreto is the first book from 421. It brings together 28 writers and 5 illustrators across 368 pages."
 [taxonomies]
 keywords = ["argentina"]
