@@ -6,7 +6,7 @@ description = "El mismo día que la UBA aprobó la Licenciatura en Sistemas Comp
 [taxonomies]
 keywords = ["education", "argentina", "complex systems"]
 [extra]
-source_hash = "8ab09fb03f2d00ca"
+source_hash = "3c30770613ec4f97"
 meta_description = "La aprobación de la Licenciatura en Sistemas Complejos y los 50 años de recibido de mi viejo, el mismo día en la UBA."
 author = "Federico Carrone"
 header_image = "/images/photos/lsc-consejo-2026.webp"
@@ -17,34 +17,24 @@ header_image_alt = "Consejeros reunidos alrededor de la mesa del Consejo Superio
 
 Hoy el Consejo Superior de la UBA aprobó la [Licenciatura en Sistemas Complejos](@/licenciatura-sistemas-complejos/_index.es.md). A partir de hoy soy formalmente su director.
 
-Me perdí la votación. Estuve toda la mañana en la ORT charlando con estudiantes que quieren cursar la carrera.
+No pude asistir a la votación porque estuve toda la mañana charlando con estudiantes de la ORT interesados en la carrera.
 
-A la tarde fui a la Facultad de Derecho de la UBA a ver cómo le entregaban a mi viejo un diploma por sus 50 años de recibido como ingeniero químico.
+Por la tarde tuve la suerte de ir a la Facultad de Derecho de la UBA, donde le entregaron a mi papá un diploma por sus 50 años de recibido como ingeniero químico. Mi viejo fundó TECNA, una empresa que supo estar a la vanguardia de la ingeniería, que generó valor agregado en nuestro país y exportó conocimiento argentino al mundo.
 
-Qué linda coincidencia.
-
-Mi viejo fundó TECNA, una empresa que supo estar a la vanguardia de la ingeniería, generó valor agregado en nuestro país y exportó conocimiento argentino al mundo.
-
-¿Qué harán en los próximos 50 años los chicos con los que estuve charlando esta mañana?
+Qué linda coincidencia que ambas cosas hayan ocurrido el mismo día.
 
 ![Dos personas en las escalinatas de la Facultad de Derecho de la UBA.](/images/photos/lsc-derecho-2026.webp)
 
-Hace unos días escribí sobre [la carrera que nos hubiera gustado estudiar](@/articles/2026-12-09-the-degree-we-wish-we-could-have-studied/index.es.md). Hoy me toca agradecerles a quienes hicieron posible que hoy exista.
+Quiero agradecerles a Emiliano Yacobitti, rector electo de la UBA, a Cati Nosiglia, secretaria de Asuntos Académicos, y a José Luis Giusti, decano electo de la Facultad de Ciencias Económicas, por la confianza y el apoyo que nos brindaron desde el primer día.
 
-A Emiliano Yacobitti, rector electo de la UBA, a Cati Nosiglia, secretaria de Asuntos Académicos, y a José Luis Giusti, decano electo de la Facultad de Ciencias Económicas, gracias por la confianza y el apoyo que nos brindaron desde el primer día.
-
-Un agradecimiento muy especial a Raúl Bertero, decano electo de mi casa de estudios, la Facultad de Ingeniería, y a Francisco Strambini, con quienes comparto la enorme responsabilidad de conducir la facultad como parte de un bloque interclaustro.
-
-Sin Francisco esta carrera no existiría.
+Un agradecimiento muy especial a Raúl Bertero, decano electo de mi casa de estudios, la Facultad de Ingeniería, y a Francisco Strambini, con quienes comparto la enorme responsabilidad de conducir la facultad como parte de un bloque interclaustro. Sin Francisco esta carrera no existiría.
 
 ![Una foto de a dos en el auditorio de la Facultad de Ciencias Económicas de la UBA.](/images/photos/lsc-economicas-2026.webp)
 
-Estoy trabajando muy de cerca con empresarios, profesores, investigadores, especialistas en educación y jóvenes para armar la mejor carrera posible. Quiero que podamos competir con las mejores universidades del mundo.
+Voy a trabajar arduamente para formar a los mejores y construir una institución que nos supere ampliamente a mí y a mi equipo, y que perdure mucho más allá de nuestro paso por ella.
 
-Voy a trabajar para formar a los mejores y para que, cuando a mi equipo y a mí nos toque irnos, quede una institución que nos supere ampliamente y que dure mucho más que nosotros.
+Estoy trabajando muy de cerca con empresarios, profesores, investigadores, especialistas en educación y jóvenes para construir la mejor carrera posible y competir con las mejores universidades del mundo.
 
-Estoy emocionado y muy agradecido a mis compañeros de LambdaClass, de FIUBA y de toda la UBA. Qué suerte haber nacido en este país hermoso. Ahora es cuestión de seguir trabajando para mejorar la universidad y el país.
+Ojalá podamos formar a muchos jóvenes que, como mi viejo hace 50 años, se animen a construir desde la Argentina empresas capaces de competir en el mundo y generar valor para nuestra sociedad.
 
-Ojalá muchos de los chicos que hoy están terminando el secundario se animen, como se animó mi viejo, a crear empresas desde la Argentina que puedan competir en el mundo y mejorar la vida de la gente acá.
-
-Y ojalá, cuando los primeros graduados de Sistemas Complejos vuelvan a la UBA a festejar sus 50 años de recibidos, alguno de sus hijos pueda contar algo parecido a lo que hoy les cuento de mi viejo.
+Gracias a todos. Estoy emocionado y agradecido a mis compañeros de @class_lambda, de FIUBA y de la UBA. También estoy agradecido por haber tenido la suerte de nacer en este país hermoso. Cuestión de trabajar para seguir mejorando a la UBA y al país. Gracias nuevamente.
