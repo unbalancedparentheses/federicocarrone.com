@@ -1,11 +1,12 @@
-{#- Press coverage from data/press.toml. topic filters by topic; order is "asc" or "desc" by date. -#}
+{#- Press coverage from data/press.toml. topic filters by topic; kind optionally filters by source type; order is "asc" or "desc" by date. -#}
 {%- set press = load_data(path = "data/press.toml") -%}
 {%- set items = press.item | sort(attribute = "date") -%}
 {%- if order is defined and order == "desc" %}{% set items = items | reverse %}{% endif -%}
 <ul class="press-list">
 {%- for it in items %}
-  {%- if topic is not defined or topic in it.topics %}
-  <li><time datetime="{{ it.date }}">{% if lang == "es" %}{{ it.date | date(format = "%-d de %B de %Y", locale = "es_AR") }}{% else %}{{ it.date | date(format = "%B %-d, %Y") }}{% endif %}</time>. <strong>{{ it.outlet }}</strong>: <a href="{{ it.url | safe }}" lang="{{ it.lang | default(value = "es") }}">{{ it.title }}</a>{% if it.author %}{% if lang == "es" %}, por {% else %}, by {% endif %}{{ it.author }}{% endif %}.</li>
+  {%- set item_kind = it.kind | default(value = "press") %}
+  {%- if (topic is not defined or topic in it.topics) and (kind is not defined or kind == item_kind) %}
+  <li><time datetime="{{ it.date }}">{% if lang == "es" %}{{ it.date | date(format = "%-d de %B de %Y", locale = "es_AR") }}{% else %}{{ it.date | date(format = "%B %-d, %Y") }}{% endif %}</time>. <strong>{{ it.outlet }}</strong>: <a href="{{ it.url | safe }}" lang="{{ it.lang | default(value = "es") }}">{{ it.title }}</a>{% if it.author %}{% if lang == "es" %}, por {% else %}, by {% endif %}{{ it.author }}{% endif %}{% if show_kind is defined and show_kind %}{% if item_kind == "institutional" %} <span class="muted">({% if lang == "es" %}Publicación institucional{% else %}Institutional publication{% endif %})</span>{% elif item_kind == "interview" %} <span class="muted">({% if lang == "es" %}Entrevista{% else %}Interview{% endif %})</span>{% endif %}{% endif %}.</li>
   {%- endif %}
 {%- endfor %}
 </ul>
