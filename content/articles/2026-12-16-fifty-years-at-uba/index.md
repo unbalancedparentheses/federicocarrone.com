@@ -1,6 +1,6 @@
 +++
-title = "My Dad, UBA and Fifty Years of Engineering"
-slug = "fifty-years-at-uba"
+title = "Launch of the Complex Systems Degree at the University of Buenos Aires"
+slug = "uba-complex-systems-degree-launch"
 date = 2026-12-16
 description = "On the day the University of Buenos Aires approved our new degree in Complex Systems, my dad received a diploma marking 50 years since he graduated as a chemical engineer."
 [taxonomies]
