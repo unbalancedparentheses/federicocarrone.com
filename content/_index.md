@@ -1,5 +1,5 @@
 +++
 
 [extra]
-meta_description = "Federico Carrone builds companies and writes about technology, finance and culture: Ethereum, cryptography, programming languages and 421."
+meta_description = "Federico Carrone, founder of LambdaClass and Ergodic Group and director of UBA's Complex Systems degree program. Technology, finance and culture."
 +++

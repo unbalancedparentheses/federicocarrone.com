@@ -62,6 +62,8 @@ At the launch Raúl Bertero, dean-elect of Engineering, called it "an Aleph of k
 
 The launch got far more attention than I expected, and some criticism too. That's good, because a new degree at a public university should be argued about in public. These are the pieces published so far, all in Spanish. I'll keep adding new ones on the [press](@/press/_index.md) page.
 
+**Update, December 16, 2026:** UBA's Superior Council approved the degree and I became its director. [Official UBA announcement](https://www.uba.ar/ubanoticias/noticias/1459) (in Spanish).
+
 {{ press(topic="lsc") }}
 
 ## How to apply

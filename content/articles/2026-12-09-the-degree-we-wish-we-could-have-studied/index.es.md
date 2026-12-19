@@ -6,7 +6,7 @@ description = "El 11 de noviembre presentamos en la UBA la Licenciatura en Siste
 [taxonomies]
 keywords = ["education", "argentina", "ai", "complex systems"]
 [extra]
-source_hash = "8cd394fb47c14bd9"
+source_hash = "40bb5e93c25c08a5"
 meta_description = "La Licenciatura en Sistemas Complejos de la UBA: de Clementina y el Instituto de Cálculo a la inteligencia artificial. Qué estudia, por qué ahora y cómo anotarse."
 author = "Federico Carrone"
 header_image = "/images/photos/lsc-launch-fce-2026.webp"
@@ -62,6 +62,8 @@ La Argentina tiene científicos e ingenieros muy buenos. Lo difícil es que cons
 En la presentación Raúl Bertero, decano electo de Ingeniería, la llamó "un Aleph del conocimiento". Daniel Hadad, fundador de Infobae, dijo que era "un soplo de aire fresco" en la universidad pública.
 
 La presentación tuvo mucha más repercusión de la que esperaba, y también críticas. Está bien que las haya, porque una carrera nueva en la universidad pública se tiene que discutir en público. Estas son las notas que salieron hasta ahora. Las nuevas las voy agregando en la página de [prensa](@/press/_index.es.md).
+
+**Actualización, 16 de diciembre de 2026:** el Consejo Superior de la UBA aprobó la carrera y asumí su dirección. [Comunicado oficial de la UBA](https://www.uba.ar/ubanoticias/noticias/1459).
 
 {{ press(topic="lsc") }}
 
