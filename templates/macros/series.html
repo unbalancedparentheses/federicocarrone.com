@@ -69,15 +69,17 @@
       {%- set_global tile_episodes = tile_episodes | concat(with = [page]) -%}
     {%- endif -%}
   {%- endfor -%}
+  {%- set cover_alt = section.extra.header_image_alt | default(value = "") -%}
   {%- set cover = section.extra.header_image | default(value = "") -%}
   {%- if not cover and tile_episodes | length > 0 -%}
+    {%- set cover_alt = tile_episodes[0].extra.header_image_alt | default(value = "") -%}
     {%- set cover = tile_episodes[0].extra.header_image | default(value = "") -%}
   {%- endif -%}
   {%- set focal = section.extra.header_image_position | default(value = "center") -%}
   <li property="itemListElement" typeof="CreativeWorkSeries">
     <a class="tile" href="{{ section.permalink | safe }}" property="url">
       {%- if cover %}
-      {{ image::img(path = cover, alt = "", class = "", sizes = "(max-width: 700px) 100vw, 25vw", widths = [480, 800, 1200], eager = false, style = "object-position:" ~ focal) }}
+      {{ image::img(path = cover, alt = cover_alt, class = "", sizes = "(max-width: 700px) 100vw, 25vw", widths = [480, 800, 1200], eager = false, style = "object-position:" ~ focal) }}
       {%- endif %}
       <span class="tile-title" property="name">{{ section.title }}</span>
       {% if section.extra.subtitle %}<span class="tile-subtitle">{{ section.extra.subtitle }}</span>{% endif %}

@@ -132,7 +132,7 @@
       {%- if page.description %}
       <span class="card-dek">{{ page.description }}</span>
       {%- endif %}
-      <span class="card-meta"><time datetime="{{ page.date }}">{% if lang == "es" %}{{ page.date | date(format = "%-d de %B de %Y", locale = "es_AR") }}{% else %}{{ page.date | date(format = "%B %-d, %Y") }}{% endif %}</time>{% if page.reading_time %} · {{ page.reading_time }} {{ trans(key = "min_read", lang = lang) }}{% endif %}</span>
+      <span class="card-meta"><time datetime="{{ page.date }}">{% if lang == "es" %}{{ page.date | date(format = "%-d %b %Y", locale = "es_AR") }}{% else %}{{ page.date | date(format = "%b %-d, %Y") }}{% endif %}</time>{% if page.reading_time %} · {{ page.reading_time }} min{% endif %}</span>
       {%- if page.extra.header_image_caption %}
       <span class="lead-story-credit">{{ page.extra.header_image_caption | striptags }}</span>
       {%- endif %}
