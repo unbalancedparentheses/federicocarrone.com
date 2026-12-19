@@ -5,7 +5,7 @@
 <ul class="press-list">
 {%- for it in items %}
   {%- if topic is not defined or topic in it.topics %}
-  <li><time datetime="{{ it.date }}">{% if lang == "es" %}{{ it.date | date(format = "%-d de %B de %Y", locale = "es_AR") }}{% else %}{{ it.date | date(format = "%B %-d, %Y") }}{% endif %}</time>. <strong>{{ it.outlet }}</strong>: <a href="{{ it.url | safe }}" lang="es">{{ it.title }}</a>{% if it.author %}{% if lang == "es" %}, por {% else %}, by {% endif %}{{ it.author }}{% endif %}.</li>
+  <li><time datetime="{{ it.date }}">{% if lang == "es" %}{{ it.date | date(format = "%-d de %B de %Y", locale = "es_AR") }}{% else %}{{ it.date | date(format = "%B %-d, %Y") }}{% endif %}</time>. <strong>{{ it.outlet }}</strong>: <a href="{{ it.url | safe }}" lang="{{ it.lang | default(value = "es") }}">{{ it.title }}</a>{% if it.author %}{% if lang == "es" %}, por {% else %}, by {% endif %}{{ it.author }}{% endif %}.</li>
   {%- endif %}
 {%- endfor %}
 </ul>
