@@ -2,7 +2,6 @@
 title = "Imprimimos un pedazo de Internet"
 slug = "we-printed-a-piece-of-the-internet"
 date = 2026-12-19
-draft = true
 description = "El Mamotreto es el primer libro de 421. Son 368 páginas con textos de 28 autores e ilustraciones de 5 artistas."
 [taxonomies]
 keywords = ["argentina"]
