@@ -19,9 +19,9 @@
   <header class="listing-head">
     <h1>{{ section.title }}</h1>
     {%- if lang == "es" %}
-    <p>Ilustraciones y pinturas que me gustan: cartas de Magic, Warhammer y otras cosas. Cada imagen es de su artista; hacé clic en una para verla en grande.</p>
+    <p>Ilustraciones y pinturas que me gustan: Warhammer Fantasy, Warhammer 40K, cartas de Magic y otras cosas. Cada imagen es de su artista; hacé clic en una para verla en grande.</p>
     {%- else %}
-    <p>Illustrations and paintings I like: Magic cards, Warhammer and other things. Every image belongs to its artist; click one to see it large.</p>
+    <p>Illustrations and paintings I like: Warhammer Fantasy, Warhammer 40K, Magic cards and other things. Every image belongs to its artist; click one to see it large.</p>
     {%- endif %}
   </header>
 
@@ -29,7 +29,7 @@
   {%- for group in data.sections %}
   {%- if group.items %}
   <section class="art-group" id="{{ group.title | slugify }}">
-    <h2>{% if lang == "es" %}{{ group.title_es | default(value = group.title) }}{% else %}{{ group.title }}{% endif %}</h2>
+    <h2{% if group.legacy_id %} id="{{ group.legacy_id }}"{% endif %}>{% if lang == "es" %}{{ group.title_es | default(value = group.title) }}{% else %}{{ group.title }}{% endif %}</h2>
     {#- Items may carry an `era` (e.g. Modern, Premodern): each era gets its
         own subheading and grid, in the order the eras first appear. -#}
     {%- set_global eras = [] %}
