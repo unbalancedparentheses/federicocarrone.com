@@ -74,6 +74,9 @@
             {%- if source %}
             <span class="art-source">{% if item.url %}<a href="{{ item.url | safe }}">{{ source }}</a>{% else %}{{ source }}{% endif %}</span>
             {%- endif %}
+            {%- if item.detail_image %}
+            <span class="art-note"><a href="{{ item.detail_image }}">{% if lang == "es" %}Ver detalle del original{% else %}View painting detail{% endif %}</a>{% if item.detail_source %} · <a href="{{ item.detail_source | safe }}">{% if lang == "es" %}Foto de Hutber{% else %}Photo by Hutber{% endif %}</a>{% endif %}</span>
+            {%- endif %}
             {%- if note %}
             <span class="art-note">{{ note }}</span>
             {%- endif %}
