@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="en">
+    <title> - rust</title>
+    <link rel="self" type="application/atom+xml" href="https://federicocarrone.com/keywords/rust/atom.xml"/>
+    <link rel="alternate" type="text/html" href="https://federicocarrone.com"/>
+    <generator uri="https://www.getzola.org/">Zola</generator>
+    <updated>2026-10-04T00:00:00+00:00</updated>
+    <id>https://federicocarrone.com/keywords/rust/atom.xml</id>
+    <entry xml:lang="en">
+        <title>The Rust Effects Debate and Concrete&#x27;s Case for a Smaller Language</title>
+        <published>2026-03-09T00:00:00+00:00</published>
+        <updated>2026-10-04T00:00:00+00:00</updated>
+        
+        <author>
+          <name>
+            
+              Unknown
+            
+          </name>
+        </author>
+        
+        <link rel="alternate" type="text/html" href="https://federicocarrone.com/series/concrete/rusts-grand-vision-and-concretes-answer/"/>
+        <id>https://federicocarrone.com/series/concrete/rusts-grand-vision-and-concretes-answer/</id>
+        
+        <summary type="html">&lt;blockquote&gt;
+&lt;p&gt;Series note: this is the main Rust-comparison entry in the Concrete series.
+If you are new here, start with &lt;a href=&quot;https:&#x2F;&#x2F;federicocarrone.com&#x2F;series&#x2F;concrete&#x2F;the-concrete-programming-language-systems-programming-for-formal-reasoning&#x2F;&quot;&gt;Why Concrete Exists&lt;&#x2F;a&gt;. If you want the language reference, use &lt;a href=&quot;https:&#x2F;&#x2F;federicocarrone.com&#x2F;series&#x2F;concrete&#x2F;spec&#x2F;&quot;&gt;Concrete Spec&lt;&#x2F;a&gt;.&lt;&#x2F;p&gt;
+&lt;&#x2F;blockquote&gt;
+&lt;p&gt;Yosh Wuyts recently wrote about his &lt;a rel=&quot;noopener external&quot; target=&quot;_blank&quot; href=&quot;https:&#x2F;&#x2F;blog.yoshuawuyts.com&#x2F;a-grand-vision-for-rust&#x2F;&quot;&gt;“grand vision” for Rust&lt;&#x2F;a&gt;, outlining three directions he thinks the language should pursue: effects, stronger substructural types, and refinement types. The &lt;a rel=&quot;noopener external&quot; target=&quot;_blank&quot; href=&quot;https:&#x2F;&#x2F;news.ycombinator.com&#x2F;item?id=47256376&quot;&gt;Hacker News thread&lt;&#x2F;a&gt; that followed split predictably: one camp saw a safer, more principled systems language taking shape while the other saw echoes of Scala, C++, and a language that becomes harder to read than the software it is meant to clarify.&lt;&#x2F;p&gt;
+&lt;p&gt;Both camps are seeing something real, and I think resolving the tension between them requires something other than adding more features to Rust. That is where &lt;a rel=&quot;noopener external&quot; target=&quot;_blank&quot; href=&quot;https:&#x2F;&#x2F;github.com&#x2F;unbalancedparentheses&#x2F;concrete2&quot;&gt;Concrete&lt;&#x2F;a&gt; comes in.&lt;&#x2F;p&gt;</summary>
+        
+    </entry>
+    <entry xml:lang="en">
+        <title>Detecting Crashes with Fat-Tail Statistics</title>
+        <published>2026-02-19T00:00:00+00:00</published>
+        <updated>2026-02-19T00:00:00+00:00</updated>
+        
+        <author>
+          <name>
+            
+              Unknown
+            
+          </name>
+        </author>
+        
+        <link rel="alternate" type="text/html" href="https://federicocarrone.com/series/leptokurtic/detecting-crashes-with-fat-tail-statistics/"/>
+        <id>https://federicocarrone.com/series/leptokurtic/detecting-crashes-with-fat-tail-statistics/</id>
+        
+        <summary type="html">&lt;p&gt;&lt;a href=&quot;https:&#x2F;&#x2F;federicocarrone.com&#x2F;series&#x2F;leptokurtic&#x2F;twenty-centuries-of-financial-data&#x2F;&quot;&gt;Financial markets don’t follow normal distributions&lt;&#x2F;a&gt;. That is a claim about frequency, not just theory: it tells you how often catastrophic events happen. Under a naive Gaussian model, a crisis on the scale of 2008 lands so deep in the tails that standard risk models treat it as effectively impossible. It happened on a Tuesday.&lt;&#x2F;p&gt;
+&lt;p&gt;The problem is that we keep using tools designed for thin-tailed worlds. &lt;strong&gt;Value at Risk&lt;&#x2F;strong&gt; (&lt;strong&gt;VaR&lt;&#x2F;strong&gt;) models that assume normality. Risk metrics that treat the 2008 crash as an “outlier” rather than a regular feature of financial returns.&lt;&#x2F;p&gt;
+&lt;p&gt;I built &lt;a rel=&quot;noopener external&quot; target=&quot;_blank&quot; href=&quot;https:&#x2F;&#x2F;github.com&#x2F;unbalancedparentheses&#x2F;fatcrash&quot;&gt;fatcrash&lt;&#x2F;a&gt;, a Rust+Python toolkit with 15 classical methods, to test whether fat-tail statistical methods can detect crashes before they happen. The performance-critical math (fitting, simulation, all rolling estimators) runs in Rust via PyO3; everything else (data, viz, CLI) is Python.&lt;&#x2F;p&gt;</summary>
+        
+    </entry>
+    <entry xml:lang="en">
+        <title>Fede&#x27;s Guide to Type Systems: From Generics to Dependent Types</title>
+        <published>2026-01-01T00:00:00+00:00</published>
+        <updated>2026-01-01T00:00:00+00:00</updated>
+        
+        <author>
+          <name>
+            
+              Unknown
+            
+          </name>
+        </author>
+        
+        <link rel="alternate" type="text/html" href="https://federicocarrone.com/articles/type-systems/"/>
+        <id>https://federicocarrone.com/articles/type-systems/</id>
+        
+        <summary type="html">&lt;p&gt;Every type error you’ve ever cursed at was a bug caught before production. Type systems reject nonsense at compile time so you don’t discover it at 3 AM. But they vary wildly in what they can express and what guarantees they provide.&lt;&#x2F;p&gt;</summary>
+        
+    </entry>
+</feed>

@@ -1,0 +1,357 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="en">
+    <title> - central limit theorem</title>
+    <link rel="self" type="application/atom+xml" href="https://federicocarrone.com/keywords/central-limit-theorem/atom.xml"/>
+    <link rel="alternate" type="text/html" href="https://federicocarrone.com"/>
+    <generator uri="https://www.getzola.org/">Zola</generator>
+    <updated>2025-06-10T00:00:00+00:00</updated>
+    <id>https://federicocarrone.com/keywords/central-limit-theorem/atom.xml</id>
+    <entry xml:lang="en">
+        <title>Power Laws, Extremistan, and Non-Ergodicity</title>
+        <published>2025-06-10T00:00:00+00:00</published>
+        <updated>2025-06-10T00:00:00+00:00</updated>
+        
+        <author>
+          <name>
+            
+              Unknown
+            
+          </name>
+        </author>
+        
+        <link rel="alternate" type="text/html" href="https://federicocarrone.com/series/fixed-point-ladder/power-laws-extremistan-and-non-ergodicity/"/>
+        <id>https://federicocarrone.com/series/fixed-point-ladder/power-laws-extremistan-and-non-ergodicity/</id>
+        
+        <content type="html" xml:base="https://federicocarrone.com/series/fixed-point-ladder/power-laws-extremistan-and-non-ergodicity/">&lt;p&gt;&lt;em&gt;For a short, worked introduction to ergodicity with a simulation, see &lt;a href=&quot;https:&#x2F;&#x2F;federicocarrone.com&#x2F;series&#x2F;one-path&#x2F;ergodicity-explained&#x2F;&quot;&gt;Ergodicity, Explained&lt;&#x2F;a&gt;.&lt;&#x2F;em&gt;&lt;&#x2F;p&gt;
+&lt;p&gt;The &lt;a href=&quot;https:&#x2F;&#x2F;federicocarrone.com&#x2F;series&#x2F;fixed-point-ladder&#x2F;chaos-fractals-and-renormalization&#x2F;&quot;&gt;previous essay&lt;&#x2F;a&gt; ended with fractals: objects whose structure survives repeated zooming. This essay turns that geometric statement into a statistical one.&lt;&#x2F;p&gt;
+&lt;p&gt;If an object has no characteristic length scale, then counting it often produces a power law. If a distribution has a power-law tail, then extremes stop being negligible. If extremes stop being negligible, then averages become unstable. If the process is multiplicative or has absorbing ruin states, then the average over many possible worlds can become irrelevant to the trajectory one person actually lives.&lt;&#x2F;p&gt;
+&lt;p&gt;That is the path:&lt;&#x2F;p&gt;
+&lt;p&gt;$$\text{scale invariance}\to\text{power laws}\to\text{fat tails}\to\text{non-ergodicity}.$$&lt;&#x2F;p&gt;
+&lt;p&gt;This is where Mandelbrot, Taleb, Peters, Kelly, Wilson, Bak, and the central limit theorem start belonging to the same conversation.&lt;&#x2F;p&gt;
+&lt;h2 id=&quot;the-minimum-vocabulary&quot;&gt;&lt;a class=&quot;zola-anchor&quot; href=&quot;#the-minimum-vocabulary&quot; aria-label=&quot;Anchor link for: the-minimum-vocabulary&quot;&gt;#&lt;&#x2F;a&gt;The Minimum Vocabulary&lt;&#x2F;h2&gt;
+&lt;p&gt;A &lt;strong&gt;distribution&lt;&#x2F;strong&gt; tells you how likely different outcomes are. For a continuous variable, the density $p(x)$ describes probability per unit of $x$. The survival function:&lt;&#x2F;p&gt;
+&lt;p&gt;$$P(X&amp;gt;x)$$&lt;&#x2F;p&gt;
+&lt;p&gt;asks for the probability of seeing an outcome larger than $x$.&lt;&#x2F;p&gt;
+&lt;p&gt;A &lt;strong&gt;tail&lt;&#x2F;strong&gt; is the far end of a distribution: rare large values. A &lt;strong&gt;thin-tailed&lt;&#x2F;strong&gt; distribution, like a Gaussian, makes very large events disappear extremely fast. A &lt;strong&gt;fat-tailed&lt;&#x2F;strong&gt; distribution makes them disappear slowly enough that extremes remain structurally important.&lt;&#x2F;p&gt;
+&lt;p&gt;A &lt;strong&gt;power law&lt;&#x2F;strong&gt; is a scaling relationship:&lt;&#x2F;p&gt;
+&lt;p&gt;$$P(X&amp;gt;x)\sim Cx^{-\alpha}.$$&lt;&#x2F;p&gt;
+&lt;p&gt;Multiplying $x$ by a constant multiplies the probability by another constant. There is no preferred scale.&lt;&#x2F;p&gt;
+&lt;p&gt;An &lt;strong&gt;ensemble average&lt;&#x2F;strong&gt; averages across many possible worlds or many parallel copies of a process. A &lt;strong&gt;time average&lt;&#x2F;strong&gt; follows one process through time and averages along that single trajectory.&lt;&#x2F;p&gt;
+&lt;p&gt;A process is &lt;strong&gt;ergodic&lt;&#x2F;strong&gt; when the time average and ensemble average agree in the relevant long-run sense. It is &lt;strong&gt;non-ergodic&lt;&#x2F;strong&gt; when they do not. Multiplicative wealth, ruin, and path-dependent systems are often non-ergodic.&lt;&#x2F;p&gt;
+&lt;h2 id=&quot;from-scale-invariance-to-power-laws&quot;&gt;&lt;a class=&quot;zola-anchor&quot; href=&quot;#from-scale-invariance-to-power-laws&quot; aria-label=&quot;Anchor link for: from-scale-invariance-to-power-laws&quot;&gt;#&lt;&#x2F;a&gt;From Scale Invariance to Power Laws&lt;&#x2F;h2&gt;
+&lt;p&gt;Now zoom into a fractal.&lt;&#x2F;p&gt;
+&lt;p&gt;It looks similar.&lt;&#x2F;p&gt;
+&lt;p&gt;Zoom again.&lt;&#x2F;p&gt;
+&lt;p&gt;Still similar.&lt;&#x2F;p&gt;
+&lt;p&gt;Again.&lt;&#x2F;p&gt;
+&lt;p&gt;Still similar.&lt;&#x2F;p&gt;
+&lt;p&gt;There is no characteristic scale. That is scale invariance.&lt;&#x2F;p&gt;
+&lt;p&gt;This section is sometimes summarized as “fractals create power laws,” but that sentence is too crude. The real implication is:&lt;&#x2F;p&gt;
+&lt;p&gt;$$\text{scale invariance}\Rightarrow\text{power-law form}.$$&lt;&#x2F;p&gt;
+&lt;p&gt;Fractals are one geometric source of scale invariance. They are not the only source, and not every fractal measurement gives a clean power law. Markets, cities, earthquakes, languages, and networks can produce scaling through mechanisms that are not literally fractal geometry: preferential attachment, multiplicative growth, criticality, mixtures of regimes, and renormalization. The common object is not “fractal” but “no preferred scale.”&lt;&#x2F;p&gt;
+&lt;p&gt;A &lt;strong&gt;characteristic scale&lt;&#x2F;strong&gt; is a typical size. Human adult height has a characteristic scale. You can talk about a normal height. Earthquake size, city size, wealth, firm size, and market crashes often do not behave that way. There are many small events, fewer medium events, and rare enormous events, with no single size that organizes the whole distribution.&lt;&#x2F;p&gt;
+&lt;p&gt;A &lt;strong&gt;power law&lt;&#x2F;strong&gt; is a relationship where multiplying the input by a fixed amount multiplies the output by a fixed amount. The simplest form is:&lt;&#x2F;p&gt;
+&lt;p&gt;$$y=Cx^{-\alpha}.$$&lt;&#x2F;p&gt;
+&lt;p&gt;If you double $x$, then:&lt;&#x2F;p&gt;
+&lt;p&gt;$$y(2x)=C(2x)^{-\alpha}=2^{-\alpha}Cx^{-\alpha}=2^{-\alpha}y(x).$$&lt;&#x2F;p&gt;
+&lt;p&gt;So every doubling of size reduces frequency by the same factor. That is what “no characteristic scale” means in practice. The distribution does not care whether you move from $10$ to $20$, $100$ to $200$, or $1000$ to $2000$. The multiplicative relationship is the same.&lt;&#x2F;p&gt;
+&lt;p&gt;Scale invariance has a simple mathematical form. Suppose a distribution $P(x)$ satisfies:&lt;&#x2F;p&gt;
+&lt;p&gt;$$P(\lambda x)=\lambda^{-\alpha}P(x).$$&lt;&#x2F;p&gt;
+&lt;p&gt;The solutions are power laws:&lt;&#x2F;p&gt;
+&lt;p&gt;$$P(x)=Cx^{-\alpha}.$$&lt;&#x2F;p&gt;
+&lt;p&gt;Here is the more general derivation. Scale invariance first says that rescaling $x$ changes $P$ only by a scale-dependent multiplier:&lt;&#x2F;p&gt;
+&lt;p&gt;$$P(\lambda x)=c(\lambda)P(x).$$&lt;&#x2F;p&gt;
+&lt;p&gt;Now rescale twice. Scaling by $\mu$ and then by $\lambda$ must agree with scaling once by $\lambda\mu$:&lt;&#x2F;p&gt;
+&lt;p&gt;$$P(\lambda\mu x)=c(\lambda)c(\mu)P(x).$$&lt;&#x2F;p&gt;
+&lt;p&gt;But the same left-hand side is also:&lt;&#x2F;p&gt;
+&lt;p&gt;$$P(\lambda\mu x)=c(\lambda\mu)P(x).$$&lt;&#x2F;p&gt;
+&lt;p&gt;So:&lt;&#x2F;p&gt;
+&lt;p&gt;$$c(\lambda\mu)=c(\lambda)c(\mu).$$&lt;&#x2F;p&gt;
+&lt;p&gt;The regular solutions of this multiplicative equation are:&lt;&#x2F;p&gt;
+&lt;p&gt;$$c(\lambda)=\lambda^{-\alpha}.$$&lt;&#x2F;p&gt;
+&lt;p&gt;Therefore:&lt;&#x2F;p&gt;
+&lt;p&gt;$$P(\lambda x)=\lambda^{-\alpha}P(x),$$&lt;&#x2F;p&gt;
+&lt;p&gt;and the compatible shapes are power laws:&lt;&#x2F;p&gt;
+&lt;p&gt;$$P(x)=Cx^{-\alpha}.$$&lt;&#x2F;p&gt;
+&lt;p&gt;So the power law does not come from visual roughness by itself. It comes from consistency under repeated rescaling.&lt;&#x2F;p&gt;
+&lt;p&gt;Here I am using $P(x)$ informally for a scale-dependent quantity. In probability, one has to distinguish two related exponents. If the &lt;strong&gt;density&lt;&#x2F;strong&gt; behaves like $p(x)\sim Cx^{-\beta}$, then the &lt;strong&gt;survival function&lt;&#x2F;strong&gt; behaves like:&lt;&#x2F;p&gt;
+&lt;p&gt;$$P(X&amp;gt;x)\sim C’x^{-(\beta-1)}.$$&lt;&#x2F;p&gt;
+&lt;p&gt;The survival exponent is often called the &lt;strong&gt;tail index&lt;&#x2F;strong&gt;. In the next section, when I write:&lt;&#x2F;p&gt;
+&lt;p&gt;$$P(X&amp;gt;x)\sim x^{-\alpha},$$&lt;&#x2F;p&gt;
+&lt;p&gt;$\alpha$ is the tail index, not the density exponent. This convention is common in discussions of Pareto tails, but it is worth making explicit because the two exponents differ by one.&lt;&#x2F;p&gt;
+&lt;p&gt;You can see this by taking logarithms. If:&lt;&#x2F;p&gt;
+&lt;p&gt;$$P(x)=Cx^{-\alpha},$$&lt;&#x2F;p&gt;
+&lt;p&gt;then:&lt;&#x2F;p&gt;
+&lt;p&gt;$$\log P(x)=\log C-\alpha \log x.$$&lt;&#x2F;p&gt;
+&lt;p&gt;So on log-log axes, the distribution becomes a straight line.&lt;&#x2F;p&gt;
+&lt;p&gt;&lt;img src=&quot;&#x2F;images&#x2F;articles&#x2F;fixed-point-scale-invariance.svg&quot; alt=&quot;A log-log chart showing a power law as a straight line and a Gaussian tail bending downward&quot; &#x2F;&gt;&lt;&#x2F;p&gt;
+&lt;h3 id=&quot;graph-power-law-versus-gaussian&quot;&gt;&lt;a class=&quot;zola-anchor&quot; href=&quot;#graph-power-law-versus-gaussian&quot; aria-label=&quot;Anchor link for: graph-power-law-versus-gaussian&quot;&gt;#&lt;&#x2F;a&gt;Graph: Power Law Versus Gaussian&lt;&#x2F;h3&gt;
+&lt;figure class=&quot;fixed-point-sim-fig&quot;&gt;
+  &lt;div class=&quot;fixed-point-sim&quot; data-sim=&quot;power-law&quot;&gt;
+    &lt;noscript&gt;This interactive simulation needs JavaScript enabled.&lt;&#x2F;noscript&gt;
+  &lt;&#x2F;div&gt;
+  
+  &lt;figcaption&gt;On log-log axes, a power law is a straight line. Thin-tailed distributions bend downward because their large events vanish much faster.&lt;&#x2F;figcaption&gt;
+  
+&lt;&#x2F;figure&gt;
+&lt;script defer src=&quot;https:&#x2F;&#x2F;federicocarrone.com&#x2F;js&#x2F;fixed-point-sims.js?h=1f2b59e5e6552282dc04&quot;&gt;&lt;&#x2F;script&gt;
+&lt;p class=&quot;explore-backlink&quot;&gt;&lt;a href=&quot;&#x2F;explore&#x2F;tails-and-uncertainty&#x2F;#power-law&quot;&gt;Open this simulation in Explore &amp;rarr;&lt;&#x2F;a&gt;&lt;&#x2F;p&gt;&lt;pre class=&quot;giallo z-code&quot;&gt;&lt;code data-lang=&quot;python&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-keyword&quot;&gt;import&lt;&#x2F;span&gt;&lt;span&gt; numpy&lt;&#x2F;span&gt;&lt;span class=&quot;z-keyword&quot;&gt; as&lt;&#x2F;span&gt;&lt;span&gt; np&lt;&#x2F;span&gt;&lt;&#x2F;span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-keyword&quot;&gt;import&lt;&#x2F;span&gt;&lt;span&gt; matplotlib.pyplot&lt;&#x2F;span&gt;&lt;span class=&quot;z-keyword&quot;&gt; as&lt;&#x2F;span&gt;&lt;span&gt; plt&lt;&#x2F;span&gt;&lt;&#x2F;span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;&#x2F;span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;x&lt;&#x2F;span&gt;&lt;span class=&quot;z-keyword&quot;&gt; =&lt;&#x2F;span&gt;&lt;span&gt; np.logspace(&lt;&#x2F;span&gt;&lt;span class=&quot;z-constant&quot;&gt;0&lt;&#x2F;span&gt;&lt;span&gt;,&lt;&#x2F;span&gt;&lt;span class=&quot;z-constant&quot;&gt; 3&lt;&#x2F;span&gt;&lt;span&gt;,&lt;&#x2F;span&gt;&lt;span class=&quot;z-constant&quot;&gt; 400&lt;&#x2F;span&gt;&lt;span&gt;)&lt;&#x2F;span&gt;&lt;&#x2F;span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;power&lt;&#x2F;span&gt;&lt;span class=&quot;z-keyword&quot;&gt; =&lt;&#x2F;span&gt;&lt;span&gt; x&lt;&#x2F;span&gt;&lt;span class=&quot;z-keyword&quot;&gt; ** -&lt;&#x2F;span&gt;&lt;span class=&quot;z-constant&quot;&gt;1.7&lt;&#x2F;span&gt;&lt;&#x2F;span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;gaussian_tail&lt;&#x2F;span&gt;&lt;span class=&quot;z-keyword&quot;&gt; =&lt;&#x2F;span&gt;&lt;span&gt; np.exp(&lt;&#x2F;span&gt;&lt;span class=&quot;z-keyword&quot;&gt;-&lt;&#x2F;span&gt;&lt;span&gt;x&lt;&#x2F;span&gt;&lt;span class=&quot;z-keyword&quot;&gt;**&lt;&#x2F;span&gt;&lt;span class=&quot;z-constant&quot;&gt;2&lt;&#x2F;span&gt;&lt;span class=&quot;z-keyword&quot;&gt; &#x2F;&lt;&#x2F;span&gt;&lt;span class=&quot;z-constant&quot;&gt; 2_000&lt;&#x2F;span&gt;&lt;span&gt;)&lt;&#x2F;span&gt;&lt;&#x2F;span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;&#x2F;span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;plt.loglog(x, power,&lt;&#x2F;span&gt;&lt;span class=&quot;z-variable&quot;&gt; label&lt;&#x2F;span&gt;&lt;span class=&quot;z-keyword&quot;&gt;=&lt;&#x2F;span&gt;&lt;span class=&quot;z-punctuation z-definition z-string z-string&quot;&gt;&amp;quot;power law&amp;quot;&lt;&#x2F;span&gt;&lt;span&gt;)&lt;&#x2F;span&gt;&lt;&#x2F;span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;plt.loglog(x, gaussian_tail,&lt;&#x2F;span&gt;&lt;span class=&quot;z-variable&quot;&gt; label&lt;&#x2F;span&gt;&lt;span class=&quot;z-keyword&quot;&gt;=&lt;&#x2F;span&gt;&lt;span class=&quot;z-punctuation z-definition z-string z-string&quot;&gt;&amp;quot;Gaussian-like tail&amp;quot;&lt;&#x2F;span&gt;&lt;span&gt;)&lt;&#x2F;span&gt;&lt;&#x2F;span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;plt.legend()&lt;&#x2F;span&gt;&lt;&#x2F;span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;plt.show()&lt;&#x2F;span&gt;&lt;&#x2F;span&gt;&lt;&#x2F;code&gt;&lt;&#x2F;pre&gt;&lt;h3 id=&quot;simulation-power-law-sampling&quot;&gt;&lt;a class=&quot;zola-anchor&quot; href=&quot;#simulation-power-law-sampling&quot; aria-label=&quot;Anchor link for: simulation-power-law-sampling&quot;&gt;#&lt;&#x2F;a&gt;Simulation: Power-Law Sampling&lt;&#x2F;h3&gt;
+&lt;figure class=&quot;fixed-point-sim-fig&quot;&gt;
+  &lt;div class=&quot;fixed-point-sim&quot; data-sim=&quot;sampling&quot;&gt;
+    &lt;noscript&gt;This interactive simulation needs JavaScript enabled.&lt;&#x2F;noscript&gt;
+  &lt;&#x2F;div&gt;
+  
+  &lt;figcaption&gt;The Gaussian running mean settles. The Pareto running mean keeps being rewritten by new extremes.&lt;&#x2F;figcaption&gt;
+  
+&lt;&#x2F;figure&gt;
+&lt;script defer src=&quot;https:&#x2F;&#x2F;federicocarrone.com&#x2F;js&#x2F;fixed-point-sims.js?h=1f2b59e5e6552282dc04&quot;&gt;&lt;&#x2F;script&gt;
+&lt;p class=&quot;explore-backlink&quot;&gt;&lt;a href=&quot;&#x2F;explore&#x2F;tails-and-uncertainty&#x2F;#sampling&quot;&gt;Open this simulation in Explore &amp;rarr;&lt;&#x2F;a&gt;&lt;&#x2F;p&gt;
+&lt;p&gt;Compare running sample means from Gaussian and Pareto draws.&lt;&#x2F;p&gt;
+&lt;pre class=&quot;giallo z-code&quot;&gt;&lt;code data-lang=&quot;python&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-keyword&quot;&gt;import&lt;&#x2F;span&gt;&lt;span&gt; numpy&lt;&#x2F;span&gt;&lt;span class=&quot;z-keyword&quot;&gt; as&lt;&#x2F;span&gt;&lt;span&gt; np&lt;&#x2F;span&gt;&lt;&#x2F;span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-keyword&quot;&gt;import&lt;&#x2F;span&gt;&lt;span&gt; matplotlib.pyplot&lt;&#x2F;span&gt;&lt;span class=&quot;z-keyword&quot;&gt; as&lt;&#x2F;span&gt;&lt;span&gt; plt&lt;&#x2F;span&gt;&lt;&#x2F;span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;&#x2F;span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;rng&lt;&#x2F;span&gt;&lt;span class=&quot;z-keyword&quot;&gt; =&lt;&#x2F;span&gt;&lt;span&gt; np.random.default_rng(&lt;&#x2F;span&gt;&lt;span class=&quot;z-constant&quot;&gt;4&lt;&#x2F;span&gt;&lt;span&gt;)&lt;&#x2F;span&gt;&lt;&#x2F;span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;n&lt;&#x2F;span&gt;&lt;span class=&quot;z-keyword&quot;&gt; =&lt;&#x2F;span&gt;&lt;span class=&quot;z-constant&quot;&gt; 50_000&lt;&#x2F;span&gt;&lt;&#x2F;span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;&#x2F;span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;gaussian&lt;&#x2F;span&gt;&lt;span class=&quot;z-keyword&quot;&gt; =&lt;&#x2F;span&gt;&lt;span&gt; rng.normal(&lt;&#x2F;span&gt;&lt;span class=&quot;z-variable&quot;&gt;loc&lt;&#x2F;span&gt;&lt;span class=&quot;z-keyword&quot;&gt;=&lt;&#x2F;span&gt;&lt;span class=&quot;z-constant&quot;&gt;1.0&lt;&#x2F;span&gt;&lt;span&gt;,&lt;&#x2F;span&gt;&lt;span class=&quot;z-variable&quot;&gt; scale&lt;&#x2F;span&gt;&lt;span class=&quot;z-keyword&quot;&gt;=&lt;&#x2F;span&gt;&lt;span class=&quot;z-constant&quot;&gt;1.0&lt;&#x2F;span&gt;&lt;span&gt;,&lt;&#x2F;span&gt;&lt;span class=&quot;z-variable&quot;&gt; size&lt;&#x2F;span&gt;&lt;span class=&quot;z-keyword&quot;&gt;=&lt;&#x2F;span&gt;&lt;span&gt;n)&lt;&#x2F;span&gt;&lt;&#x2F;span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;pareto&lt;&#x2F;span&gt;&lt;span class=&quot;z-keyword&quot;&gt; =&lt;&#x2F;span&gt;&lt;span&gt; rng.pareto(&lt;&#x2F;span&gt;&lt;span class=&quot;z-variable&quot;&gt;a&lt;&#x2F;span&gt;&lt;span class=&quot;z-keyword&quot;&gt;=&lt;&#x2F;span&gt;&lt;span class=&quot;z-constant&quot;&gt;1.4&lt;&#x2F;span&gt;&lt;span&gt;,&lt;&#x2F;span&gt;&lt;span class=&quot;z-variable&quot;&gt; size&lt;&#x2F;span&gt;&lt;span class=&quot;z-keyword&quot;&gt;=&lt;&#x2F;span&gt;&lt;span&gt;n)&lt;&#x2F;span&gt;&lt;span class=&quot;z-keyword&quot;&gt; +&lt;&#x2F;span&gt;&lt;span class=&quot;z-constant&quot;&gt; 1&lt;&#x2F;span&gt;&lt;&#x2F;span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;&#x2F;span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;gaussian_mean&lt;&#x2F;span&gt;&lt;span class=&quot;z-keyword&quot;&gt; =&lt;&#x2F;span&gt;&lt;span&gt; np.cumsum(gaussian)&lt;&#x2F;span&gt;&lt;span class=&quot;z-keyword&quot;&gt; &#x2F;&lt;&#x2F;span&gt;&lt;span&gt; np.arange(&lt;&#x2F;span&gt;&lt;span class=&quot;z-constant&quot;&gt;1&lt;&#x2F;span&gt;&lt;span&gt;, n&lt;&#x2F;span&gt;&lt;span class=&quot;z-keyword&quot;&gt; +&lt;&#x2F;span&gt;&lt;span class=&quot;z-constant&quot;&gt; 1&lt;&#x2F;span&gt;&lt;span&gt;)&lt;&#x2F;span&gt;&lt;&#x2F;span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;pareto_mean&lt;&#x2F;span&gt;&lt;span class=&quot;z-keyword&quot;&gt; =&lt;&#x2F;span&gt;&lt;span&gt; np.cumsum(pareto)&lt;&#x2F;span&gt;&lt;span class=&quot;z-keyword&quot;&gt; &#x2F;&lt;&#x2F;span&gt;&lt;span&gt; np.arange(&lt;&#x2F;span&gt;&lt;span class=&quot;z-constant&quot;&gt;1&lt;&#x2F;span&gt;&lt;span&gt;, n&lt;&#x2F;span&gt;&lt;span class=&quot;z-keyword&quot;&gt; +&lt;&#x2F;span&gt;&lt;span class=&quot;z-constant&quot;&gt; 1&lt;&#x2F;span&gt;&lt;span&gt;)&lt;&#x2F;span&gt;&lt;&#x2F;span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;&#x2F;span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;plt.plot(gaussian_mean,&lt;&#x2F;span&gt;&lt;span class=&quot;z-variable&quot;&gt; label&lt;&#x2F;span&gt;&lt;span class=&quot;z-keyword&quot;&gt;=&lt;&#x2F;span&gt;&lt;span class=&quot;z-punctuation z-definition z-string z-string&quot;&gt;&amp;quot;Gaussian running mean&amp;quot;&lt;&#x2F;span&gt;&lt;span&gt;)&lt;&#x2F;span&gt;&lt;&#x2F;span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;plt.plot(pareto_mean,&lt;&#x2F;span&gt;&lt;span class=&quot;z-variable&quot;&gt; label&lt;&#x2F;span&gt;&lt;span class=&quot;z-keyword&quot;&gt;=&lt;&#x2F;span&gt;&lt;span class=&quot;z-punctuation z-definition z-string z-string&quot;&gt;&amp;quot;Pareto running mean&amp;quot;&lt;&#x2F;span&gt;&lt;span&gt;)&lt;&#x2F;span&gt;&lt;&#x2F;span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;plt.legend()&lt;&#x2F;span&gt;&lt;&#x2F;span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;plt.show()&lt;&#x2F;span&gt;&lt;&#x2F;span&gt;&lt;&#x2F;code&gt;&lt;&#x2F;pre&gt;
+&lt;p&gt;What the reader should see: the Gaussian mean stabilizes. The Pareto mean keeps jumping when a new extreme appears. More data does not necessarily make a fat-tailed average feel calm.&lt;&#x2F;p&gt;
+&lt;p&gt;Fractals are geometric scale invariance. Power laws are statistical scale invariance.&lt;&#x2F;p&gt;
+&lt;p&gt;Same phenomenon.&lt;&#x2F;p&gt;
+&lt;p&gt;Different viewpoint.&lt;&#x2F;p&gt;
+&lt;p&gt;The sixth lesson:&lt;&#x2F;p&gt;
+&lt;p&gt;&lt;strong&gt;Power laws are the probability version of scale invariance. Fractals are one geometric route to that invariance, not the whole story.&lt;&#x2F;strong&gt;&lt;&#x2F;p&gt;
+&lt;p&gt;There is another way to see why scale invariance forces power laws. Let:&lt;&#x2F;p&gt;
+&lt;p&gt;$$Q(t)=\log P(e^t).$$&lt;&#x2F;p&gt;
+&lt;p&gt;The scaling law:&lt;&#x2F;p&gt;
+&lt;p&gt;$$P(\lambda x)=\lambda^{-\alpha}P(x)$$&lt;&#x2F;p&gt;
+&lt;p&gt;becomes, with $\lambda=e^s$ and $x=e^t$:&lt;&#x2F;p&gt;
+&lt;p&gt;$$Q(t+s)=Q(t)-\alpha s.$$&lt;&#x2F;p&gt;
+&lt;p&gt;The only continuous solutions are affine:&lt;&#x2F;p&gt;
+&lt;p&gt;$$Q(t)=C-\alpha t.$$&lt;&#x2F;p&gt;
+&lt;p&gt;Returning to $x=e^t$ gives:&lt;&#x2F;p&gt;
+&lt;p&gt;$$P(x)=e^C x^{-\alpha}.$$&lt;&#x2F;p&gt;
+&lt;p&gt;So a power law is not an arbitrary curve. It is the unique distributional shape compatible with translation invariance in log-space. Zooming becomes shifting. Self-similarity becomes linearity.&lt;&#x2F;p&gt;
+&lt;p&gt;There is one more principled derivation, and it is the cleanest of all: maximum entropy. Fix only one thing about a positive quantity, its mean &lt;em&gt;logarithm&lt;&#x2F;em&gt; $\mathbb{E}[\log x]$. That is the natural constraint when the quantity spans many orders of magnitude, where what stays stable is the typical number of digits rather than the typical value. Among all densities on $x\ge x_{\min}$ that honor that constraint, the one assuming nothing further is the maximum-entropy density: maximize $-\int p\log p$ subject to normalization and fixed $\mathbb{E}[\log x]$. The Lagrange conditions give&lt;&#x2F;p&gt;
+&lt;p&gt;$$p(x)\propto \exp(-\beta\log x)=x^{-\beta},$$&lt;&#x2F;p&gt;
+&lt;p&gt;a power law, with $\beta$ the multiplier that enforces the constraint and $\beta&amp;gt;1$ so the density normalizes above $x_{\min}$. Fix the mean of $x$ instead and you get an exponential; fix the mean of $x^2$ on the whole real line and you get a Gaussian. The power law is simply what minimal commitment looks like when the natural ruler is logarithmic. It is the informational twin of the renormalization picture: scale invariance forces power laws geometrically, and a log-scale constraint forces them by entropy.&lt;&#x2F;p&gt;
+&lt;p&gt;Log-space linearity is also why power laws are so often the statistical shadow of renormalization. If the system looks the same after coarse-graining, its observables often become eigenfunctions of a scaling operator. The exponent $\alpha$ is the eigenvalue written in statistical form.&lt;&#x2F;p&gt;
+&lt;p&gt;If that sentence feels too compressed, read it this way: when zooming out leaves the system with the same form, the quantities you measure must transform predictably under zooming. The simplest predictable transformation is multiplication by a constant. Power laws are exactly the functions that do that.&lt;&#x2F;p&gt;
+&lt;p&gt;The canonical physics example is Wilson’s renormalization group for second-order phase transitions. Near a critical point, a magnet, fluid, or lattice model can look statistically similar after coarse-graining. Details of the microscopic system wash out; critical exponents remain. This is the same kind of universality that Feigenbaum found in period doubling, now appearing in equilibrium statistical physics.&lt;&#x2F;p&gt;
+&lt;p&gt;Self-organized criticality is another route. In Bak, Tang, and Wiesenfeld’s sandpile model, grains are added slowly until the system organizes itself near a critical state. Avalanches of many sizes appear. The point is not that every power law comes from a sandpile, but that repeated local rules can create scale-free statistics without an external planner tuning the system by hand.&lt;&#x2F;p&gt;
+&lt;p&gt;Preferential attachment is a third route, and it is probably the one readers meet most often. If new links, people, capital, or attention attach preferentially to nodes that already have many links, people, capital, or attention, then the large get larger faster. This is the Yule-Simon or rich-get-richer mechanism. It appears in city sizes, word frequencies, citation networks, wealth distributions, internet links, and firm sizes.&lt;&#x2F;p&gt;
+&lt;p&gt;The toy rule is simple. If node $i$ has size $k_i$, then the probability that the next unit attaches to it is proportional to $k_i$:&lt;&#x2F;p&gt;
+&lt;p&gt;$$P(i)=\frac{k_i}{\sum_j k_j}.$$&lt;&#x2F;p&gt;
+&lt;p&gt;That one reinforcement rule can create a heavy-tailed distribution without invoking fractal geometry or a sandpile. The connection to the ladder is still the same: a repeated local transformation changes the distribution, and the long-run distribution approaches a scale-free fixed shape.&lt;&#x2F;p&gt;
+&lt;p&gt;There is also a direct probability version of renormalization: the central limit theorem.&lt;&#x2F;p&gt;
+&lt;p&gt;Take two independent copies of a random variable, add them, and rescale:&lt;&#x2F;p&gt;
+&lt;p&gt;$$X\mapsto \frac{X_1+X_2}{\sqrt{2}}.$$&lt;&#x2F;p&gt;
+&lt;p&gt;Repeat this operation. For distributions with finite variance, the Gaussian is the attracting fixed point. That is why sums of many small independent effects so often look normal.&lt;&#x2F;p&gt;
+&lt;p&gt;But if the variance is infinite, the Gaussian is no longer the right attractor. The fixed points become Lévy stable laws, many of which have power-law tails. Fat tails are not merely “failed Gaussians.” They belong to a different basin of attraction in distribution space.&lt;&#x2F;p&gt;
+&lt;p&gt;The rescaling exponent is the tell. To keep a finite-variance sum fixed you divide by $\sqrt{n}=n^{1&#x2F;2}$; a stable law with tail index $\alpha$ instead rescales like $n^{1&#x2F;\alpha}$. That exponent is not new. It is the same $n^{1&#x2F;\alpha}$ that governs how fast the maximum grows in the next section. The way fat-tailed sums refuse to shrink and the way fat-tailed maxima refuse to stay small are one fact wearing two faces.&lt;&#x2F;p&gt;
+&lt;p&gt;This is one of the cleanest ways to understand Extremistan. A Gaussian world and a power-law world are governed by different renormalization fixed points.&lt;&#x2F;p&gt;
+&lt;p&gt;The bridge from fractals to power laws is measurement.&lt;&#x2F;p&gt;
+&lt;p&gt;A fractal is scale invariance seen as shape. A power law is scale invariance seen as counting. If a coastline, river network, fault system, market cascade, or city system has structure across many scales, then counting “how many things of size at least $x$?” often produces a power law.&lt;&#x2F;p&gt;
+&lt;p&gt;The important connection is that both are fixed points of a rescaling operation.&lt;&#x2F;p&gt;
+&lt;p&gt;For a fractal, rescale the picture and the shape is statistically similar.&lt;&#x2F;p&gt;
+&lt;p&gt;For a power law, rescale the variable and the distribution changes only by a multiplicative factor:&lt;&#x2F;p&gt;
+&lt;p&gt;$$P(\lambda x)=\lambda^{-\alpha}P(x).$$&lt;&#x2F;p&gt;
+&lt;p&gt;This is not a metaphor. It is the same mathematical form: an object is transformed by zooming, and its essential structure survives. The zoom operation is the transformation; the fractal or power-law distribution is the invariant object.&lt;&#x2F;p&gt;
+&lt;p&gt;The geometry and the probability are not separate mysteries. They are two ways of observing the same lack of characteristic scale.&lt;&#x2F;p&gt;
+&lt;h2 id=&quot;power-laws-create-extremistan&quot;&gt;&lt;a class=&quot;zola-anchor&quot; href=&quot;#power-laws-create-extremistan&quot; aria-label=&quot;Anchor link for: power-laws-create-extremistan&quot;&gt;#&lt;&#x2F;a&gt;Power Laws Create Extremistan&lt;&#x2F;h2&gt;
+&lt;p&gt;This is where Taleb enters.&lt;&#x2F;p&gt;
+&lt;p&gt;In a Gaussian world:&lt;&#x2F;p&gt;
+&lt;ol&gt;
+&lt;li&gt;averages matter,&lt;&#x2F;li&gt;
+&lt;li&gt;variance is finite,&lt;&#x2F;li&gt;
+&lt;li&gt;large events are rare enough to ignore most of the time.&lt;&#x2F;li&gt;
+&lt;&#x2F;ol&gt;
+&lt;p&gt;In a power-law world:&lt;&#x2F;p&gt;
+&lt;ol&gt;
+&lt;li&gt;extremes dominate,&lt;&#x2F;li&gt;
+&lt;li&gt;variance may not exist,&lt;&#x2F;li&gt;
+&lt;li&gt;averages can remain unstable for a very long time.&lt;&#x2F;li&gt;
+&lt;&#x2F;ol&gt;
+&lt;p&gt;For a Pareto tail:&lt;&#x2F;p&gt;
+&lt;p&gt;$$P(X&amp;gt;x)\sim x^{-\alpha}.$$&lt;&#x2F;p&gt;
+&lt;p&gt;This means: the probability that $X$ exceeds $x$ falls like a power of $x$. The symbol $\sim$ means “asymptotically proportional to.” It does not say the equality is exact at every size. It says the tail behaves like that for large values.&lt;&#x2F;p&gt;
+&lt;p&gt;The mean exists only when:&lt;&#x2F;p&gt;
+&lt;p&gt;$$\alpha&amp;gt;1.$$&lt;&#x2F;p&gt;
+&lt;p&gt;The variance exists only when:&lt;&#x2F;p&gt;
+&lt;p&gt;$$\alpha&amp;gt;2.$$&lt;&#x2F;p&gt;
+&lt;p&gt;So if $1&amp;lt;\alpha\leq 2$, the average exists but the variance is infinite. If $\alpha\leq 1$, even the mean does not exist. This is not a small technicality. It changes what evidence means.&lt;&#x2F;p&gt;
+&lt;p&gt;In a thin-tailed world, more samples stabilize your estimate quickly. In a fat-tailed world, one new observation can dominate the entire history.&lt;&#x2F;p&gt;
+&lt;p&gt;One earthquake dominates a century.&lt;&#x2F;p&gt;
+&lt;p&gt;One company dominates a market.&lt;&#x2F;p&gt;
+&lt;p&gt;One city dominates a country.&lt;&#x2F;p&gt;
+&lt;p&gt;One idea dominates an era.&lt;&#x2F;p&gt;
+&lt;p&gt;The seventh lesson:&lt;&#x2F;p&gt;
+&lt;p&gt;&lt;strong&gt;Power laws move importance from the average to the extreme.&lt;&#x2F;strong&gt;&lt;&#x2F;p&gt;
+&lt;p&gt;The operational difference can be seen in the maximum.&lt;&#x2F;p&gt;
+&lt;p&gt;For $n$ Gaussian observations, the maximum grows slowly, roughly like:&lt;&#x2F;p&gt;
+&lt;p&gt;$$\sqrt{2\log n}.$$&lt;&#x2F;p&gt;
+&lt;p&gt;For $n$ Pareto observations with tail index $\alpha$, the maximum grows like:&lt;&#x2F;p&gt;
+&lt;p&gt;$$n^{1&#x2F;\alpha}.$$&lt;&#x2F;p&gt;
+&lt;p&gt;That is the whole Extremistan difference. In Mediocristan, the maximum grows like the square root of a logarithm. In Extremistan, it grows as a power of sample size. More observations do not merely refine the average. They create room for a new dominant event.&lt;&#x2F;p&gt;
+&lt;p&gt;This is why the sample mean can look stable for a while and then jump. It was not converging in the way your Gaussian-trained intuition expected. It was waiting for a new maximum.&lt;&#x2F;p&gt;
+&lt;p&gt;The bridge from power laws to Extremistan is dominance.&lt;&#x2F;p&gt;
+&lt;p&gt;In a Gaussian world, no single observation is allowed to matter too much. The central limit theorem is the mathematical expression of this. Many small independent contributions add up, and the aggregate becomes stable. Individual terms disappear into the average.&lt;&#x2F;p&gt;
+&lt;p&gt;In a power-law world, the largest observation can be the story. The aggregate is not a democratic sum of comparable pieces. It is often an aristocracy of extremes.&lt;&#x2F;p&gt;
+&lt;p&gt;This changes what it means to understand a system. In Mediocristan, the typical case is informative. If you understand the average human height, you understand a lot about human height. In Extremistan, the typical case can be almost irrelevant. The typical startup does not explain venture returns. The typical earthquake does not explain geological damage. The typical word does not explain language frequency. The typical city does not explain urban concentration.&lt;&#x2F;p&gt;
+&lt;p&gt;So instead of asking what the ordinary case looks like, you ask:&lt;&#x2F;p&gt;
+&lt;p&gt;$$\frac{\text{largest few observations}}{\text{total mass}}.$$&lt;&#x2F;p&gt;
+&lt;p&gt;If that ratio is large, then averages become summaries of extremes, not summaries of typicality.&lt;&#x2F;p&gt;
+&lt;p&gt;This is the statistical version of the earlier attractor story. In dynamics, the attractor organizes trajectories. In Extremistan, the tail organizes the sample. The center is no longer sovereign. The edge is.&lt;&#x2F;p&gt;
+&lt;h2 id=&quot;extremistan-breaks-ergodicity&quot;&gt;&lt;a class=&quot;zola-anchor&quot; href=&quot;#extremistan-breaks-ergodicity&quot; aria-label=&quot;Anchor link for: extremistan-breaks-ergodicity&quot;&gt;#&lt;&#x2F;a&gt;Extremistan Breaks Ergodicity&lt;&#x2F;h2&gt;
+&lt;p&gt;Now introduce time.&lt;&#x2F;p&gt;
+&lt;p&gt;An ensemble average asks what happens across many parallel worlds. A time average asks what happens to one system as it moves through time.&lt;&#x2F;p&gt;
+&lt;p&gt;These are not the same question.&lt;&#x2F;p&gt;
+&lt;p&gt;An &lt;strong&gt;ergodic&lt;&#x2F;strong&gt; system is one where, roughly, watching one typical trajectory for a long time gives you the same statistics as looking at many copies of the system at one time.&lt;&#x2F;p&gt;
+&lt;p&gt;A clean mathematical version is this. Suppose a system evolves by a transformation $T$, and suppose $g(x)$ is some quantity you measure at state $x$. The time average along one trajectory is:&lt;&#x2F;p&gt;
+&lt;p&gt;$$\frac{1}{N}\sum_{n=0}^{N-1}g(T^n x).$$&lt;&#x2F;p&gt;
+&lt;p&gt;The ensemble average is:&lt;&#x2F;p&gt;
+&lt;p&gt;$$\int g(x),d\mu(x),$$&lt;&#x2F;p&gt;
+&lt;p&gt;where $\mu$ is the probability distribution over states.&lt;&#x2F;p&gt;
+&lt;p&gt;Ergodicity says that, under the right conditions:&lt;&#x2F;p&gt;
+&lt;p&gt;$$\lim_{N\to\infty}\frac{1}{N}\sum_{n=0}^{N-1}g(T^n x)=\int g(x),d\mu(x).$$&lt;&#x2F;p&gt;
+&lt;p&gt;Do not worry about the measure-theory details. The practical meaning is simple: one long-lived path eventually samples the space fairly.&lt;&#x2F;p&gt;
+&lt;p&gt;This is the content of Birkhoff’s ergodic theorem. It is one of the theorems that makes the phrase “time average equals ensemble average” mathematically precise.&lt;&#x2F;p&gt;
+&lt;p&gt;Non-ergodicity means this fails. One path through time is not equivalent to many parallel samples.&lt;&#x2F;p&gt;
+&lt;p&gt;There is another fixed-point object nearby. In a Markov chain, a stationary distribution $\pi$ satisfies:&lt;&#x2F;p&gt;
+&lt;p&gt;$$\pi=\pi P,$$&lt;&#x2F;p&gt;
+&lt;p&gt;where $P$ is the transition matrix. So the long-run distribution is a fixed point of the operator that pushes distributions forward one step.&lt;&#x2F;p&gt;
+&lt;p&gt;For deterministic chaotic maps, the analogous object is an invariant measure. Instead of asking where one point goes, ask how a whole density of points moves. The transfer, or Perron-Frobenius, operator sends today’s density to tomorrow’s density. An invariant density $\rho$ satisfies:&lt;&#x2F;p&gt;
+&lt;p&gt;$$\mathcal{P}\rho=\rho.$$&lt;&#x2F;p&gt;
+&lt;p&gt;For the logistic map at $r=4$, the natural invariant density is:&lt;&#x2F;p&gt;
+&lt;p&gt;$$\rho(x)=\frac{1}{\pi\sqrt{x(1-x)}}.$$&lt;&#x2F;p&gt;
+&lt;p&gt;This connects chaos back to ergodicity. A chaotic map can be unpredictable point by point while still having a stable statistical distribution. The point trajectory is unstable; the measure is the fixed object.&lt;&#x2F;p&gt;
+&lt;p&gt;Suppose wealth evolves multiplicatively:&lt;&#x2F;p&gt;
+&lt;p&gt;$$W_{t+1}=W_t(1+R_t).$$&lt;&#x2F;p&gt;
+&lt;p&gt;The ensemble object is:&lt;&#x2F;p&gt;
+&lt;p&gt;$$\mathbb{E}[W_t].$$&lt;&#x2F;p&gt;
+&lt;p&gt;The time-growth object is:&lt;&#x2F;p&gt;
+&lt;p&gt;$$\lim_{T\to\infty}\frac{1}{T}\log\left(\frac{W_T}{W_0}\right)=\mathbb{E}[\log(1+R)].$$&lt;&#x2F;p&gt;
+&lt;p&gt;The logarithm appears because repeated multiplication becomes repeated addition in log space.&lt;&#x2F;p&gt;
+&lt;p&gt;If the system has fat tails, ruin states, or rare dominating events, a single trajectory does not sample all possibilities in any useful way. The ensemble average becomes a bad guide to the lived path.&lt;&#x2F;p&gt;
+&lt;p&gt;That is non-ergodicity:&lt;&#x2F;p&gt;
+&lt;p&gt;$$\text{time average}\neq \text{ensemble average}.$$&lt;&#x2F;p&gt;
+&lt;p&gt;This is why Taleb, Peters, Kelly, and ergodicity economics care so much about fat tails. A strategy can look good in expectation and still be fatal through time.&lt;&#x2F;p&gt;
+&lt;h3 id=&quot;simulation-ensemble-versus-time&quot;&gt;&lt;a class=&quot;zola-anchor&quot; href=&quot;#simulation-ensemble-versus-time&quot; aria-label=&quot;Anchor link for: simulation-ensemble-versus-time&quot;&gt;#&lt;&#x2F;a&gt;Simulation: Ensemble Versus Time&lt;&#x2F;h3&gt;
+&lt;figure class=&quot;fixed-point-sim-fig&quot;&gt;
+  &lt;div class=&quot;fixed-point-sim&quot; data-sim=&quot;ergodicity&quot;&gt;
+    &lt;noscript&gt;This interactive simulation needs JavaScript enabled.&lt;&#x2F;noscript&gt;
+  &lt;&#x2F;div&gt;
+  
+  &lt;figcaption&gt;The ensemble mean can rise while the median lived path stagnates. Time averages and ensemble averages are different objects.&lt;&#x2F;figcaption&gt;
+  
+&lt;&#x2F;figure&gt;
+&lt;script defer src=&quot;https:&#x2F;&#x2F;federicocarrone.com&#x2F;js&#x2F;fixed-point-sims.js?h=1f2b59e5e6552282dc04&quot;&gt;&lt;&#x2F;script&gt;
+&lt;p class=&quot;explore-backlink&quot;&gt;&lt;a href=&quot;&#x2F;explore&#x2F;tails-and-uncertainty&#x2F;#ergodicity&quot;&gt;Open this simulation in Explore &amp;rarr;&lt;&#x2F;a&gt;&lt;&#x2F;p&gt;&lt;pre class=&quot;giallo z-code&quot;&gt;&lt;code data-lang=&quot;python&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-keyword&quot;&gt;import&lt;&#x2F;span&gt;&lt;span&gt; numpy&lt;&#x2F;span&gt;&lt;span class=&quot;z-keyword&quot;&gt; as&lt;&#x2F;span&gt;&lt;span&gt; np&lt;&#x2F;span&gt;&lt;&#x2F;span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;&#x2F;span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;rng&lt;&#x2F;span&gt;&lt;span class=&quot;z-keyword&quot;&gt; =&lt;&#x2F;span&gt;&lt;span&gt; np.random.default_rng(&lt;&#x2F;span&gt;&lt;span class=&quot;z-constant&quot;&gt;7&lt;&#x2F;span&gt;&lt;span&gt;)&lt;&#x2F;span&gt;&lt;&#x2F;span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;n_paths&lt;&#x2F;span&gt;&lt;span class=&quot;z-keyword&quot;&gt; =&lt;&#x2F;span&gt;&lt;span class=&quot;z-constant&quot;&gt; 20_000&lt;&#x2F;span&gt;&lt;&#x2F;span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;n_steps&lt;&#x2F;span&gt;&lt;span class=&quot;z-keyword&quot;&gt; =&lt;&#x2F;span&gt;&lt;span class=&quot;z-constant&quot;&gt; 300&lt;&#x2F;span&gt;&lt;&#x2F;span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;&#x2F;span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-punctuation z-definition z-comment z-comment&quot;&gt;# Mostly small gains, rare large losses.&lt;&#x2F;span&gt;&lt;&#x2F;span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;returns&lt;&#x2F;span&gt;&lt;span class=&quot;z-keyword&quot;&gt; =&lt;&#x2F;span&gt;&lt;span&gt; np.where(&lt;&#x2F;span&gt;&lt;&#x2F;span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;    rng.random((n_paths, n_steps))&lt;&#x2F;span&gt;&lt;span class=&quot;z-keyword&quot;&gt; &amp;lt;&lt;&#x2F;span&gt;&lt;span class=&quot;z-constant&quot;&gt; 0.01&lt;&#x2F;span&gt;&lt;span&gt;,&lt;&#x2F;span&gt;&lt;&#x2F;span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-keyword&quot;&gt;    -&lt;&#x2F;span&gt;&lt;span class=&quot;z-constant&quot;&gt;0.55&lt;&#x2F;span&gt;&lt;span&gt;,&lt;&#x2F;span&gt;&lt;&#x2F;span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-constant&quot;&gt;    0.008&lt;&#x2F;span&gt;&lt;span&gt;,&lt;&#x2F;span&gt;&lt;&#x2F;span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;)&lt;&#x2F;span&gt;&lt;&#x2F;span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;&#x2F;span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;wealth&lt;&#x2F;span&gt;&lt;span class=&quot;z-keyword&quot;&gt; =&lt;&#x2F;span&gt;&lt;span&gt; np.cumprod(&lt;&#x2F;span&gt;&lt;span class=&quot;z-constant&quot;&gt;1&lt;&#x2F;span&gt;&lt;span class=&quot;z-keyword&quot;&gt; +&lt;&#x2F;span&gt;&lt;span&gt; returns,&lt;&#x2F;span&gt;&lt;span class=&quot;z-variable&quot;&gt; axis&lt;&#x2F;span&gt;&lt;span class=&quot;z-keyword&quot;&gt;=&lt;&#x2F;span&gt;&lt;span class=&quot;z-constant&quot;&gt;1&lt;&#x2F;span&gt;&lt;span&gt;)&lt;&#x2F;span&gt;&lt;&#x2F;span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;ensemble_mean&lt;&#x2F;span&gt;&lt;span class=&quot;z-keyword&quot;&gt; =&lt;&#x2F;span&gt;&lt;span&gt; wealth.mean(&lt;&#x2F;span&gt;&lt;span class=&quot;z-variable&quot;&gt;axis&lt;&#x2F;span&gt;&lt;span class=&quot;z-keyword&quot;&gt;=&lt;&#x2F;span&gt;&lt;span class=&quot;z-constant&quot;&gt;0&lt;&#x2F;span&gt;&lt;span&gt;)&lt;&#x2F;span&gt;&lt;&#x2F;span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;median_path&lt;&#x2F;span&gt;&lt;span class=&quot;z-keyword&quot;&gt; =&lt;&#x2F;span&gt;&lt;span&gt; np.median(wealth,&lt;&#x2F;span&gt;&lt;span class=&quot;z-variable&quot;&gt; axis&lt;&#x2F;span&gt;&lt;span class=&quot;z-keyword&quot;&gt;=&lt;&#x2F;span&gt;&lt;span class=&quot;z-constant&quot;&gt;0&lt;&#x2F;span&gt;&lt;span&gt;)&lt;&#x2F;span&gt;&lt;&#x2F;span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;time_growth&lt;&#x2F;span&gt;&lt;span class=&quot;z-keyword&quot;&gt; =&lt;&#x2F;span&gt;&lt;span&gt; np.log(wealth[:,&lt;&#x2F;span&gt;&lt;span class=&quot;z-keyword&quot;&gt; -&lt;&#x2F;span&gt;&lt;span class=&quot;z-constant&quot;&gt;1&lt;&#x2F;span&gt;&lt;span&gt;]).mean()&lt;&#x2F;span&gt;&lt;span class=&quot;z-keyword&quot;&gt; &#x2F;&lt;&#x2F;span&gt;&lt;span&gt; n_steps&lt;&#x2F;span&gt;&lt;&#x2F;span&gt;&lt;&#x2F;code&gt;&lt;&#x2F;pre&gt;
+&lt;p&gt;Plot the ensemble mean and the median path. They separate. The average gets pulled by winners. The typical path is governed by survival and multiplicative compounding.&lt;&#x2F;p&gt;
+&lt;p&gt;To make the graph explicit:&lt;&#x2F;p&gt;
+&lt;pre class=&quot;giallo z-code&quot;&gt;&lt;code data-lang=&quot;python&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-keyword&quot;&gt;import&lt;&#x2F;span&gt;&lt;span&gt; matplotlib.pyplot&lt;&#x2F;span&gt;&lt;span class=&quot;z-keyword&quot;&gt; as&lt;&#x2F;span&gt;&lt;span&gt; plt&lt;&#x2F;span&gt;&lt;&#x2F;span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;&#x2F;span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;plt.plot(ensemble_mean,&lt;&#x2F;span&gt;&lt;span class=&quot;z-variable&quot;&gt; label&lt;&#x2F;span&gt;&lt;span class=&quot;z-keyword&quot;&gt;=&lt;&#x2F;span&gt;&lt;span class=&quot;z-punctuation z-definition z-string z-string&quot;&gt;&amp;quot;ensemble mean&amp;quot;&lt;&#x2F;span&gt;&lt;span&gt;)&lt;&#x2F;span&gt;&lt;&#x2F;span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;plt.plot(median_path,&lt;&#x2F;span&gt;&lt;span class=&quot;z-variable&quot;&gt; label&lt;&#x2F;span&gt;&lt;span class=&quot;z-keyword&quot;&gt;=&lt;&#x2F;span&gt;&lt;span class=&quot;z-punctuation z-definition z-string z-string&quot;&gt;&amp;quot;median path&amp;quot;&lt;&#x2F;span&gt;&lt;span&gt;)&lt;&#x2F;span&gt;&lt;&#x2F;span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;plt.yscale(&lt;&#x2F;span&gt;&lt;span class=&quot;z-punctuation z-definition z-string z-string&quot;&gt;&amp;quot;log&amp;quot;&lt;&#x2F;span&gt;&lt;span&gt;)&lt;&#x2F;span&gt;&lt;&#x2F;span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;plt.xlabel(&lt;&#x2F;span&gt;&lt;span class=&quot;z-punctuation z-definition z-string z-string&quot;&gt;&amp;quot;time&amp;quot;&lt;&#x2F;span&gt;&lt;span&gt;)&lt;&#x2F;span&gt;&lt;&#x2F;span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;plt.ylabel(&lt;&#x2F;span&gt;&lt;span class=&quot;z-punctuation z-definition z-string z-string&quot;&gt;&amp;quot;wealth&amp;quot;&lt;&#x2F;span&gt;&lt;span&gt;)&lt;&#x2F;span&gt;&lt;&#x2F;span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;plt.legend()&lt;&#x2F;span&gt;&lt;&#x2F;span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;plt.show()&lt;&#x2F;span&gt;&lt;&#x2F;span&gt;&lt;&#x2F;code&gt;&lt;&#x2F;pre&gt;
+&lt;p&gt;What the reader should see: the ensemble mean can rise while the typical path stagnates or dies. In multiplicative systems, the average path and the lived path are different mathematical objects.&lt;&#x2F;p&gt;
+&lt;p&gt;The eighth lesson:&lt;&#x2F;p&gt;
+&lt;p&gt;&lt;strong&gt;Power laws often make systems non-ergodic because rare events dominate long-run outcomes.&lt;&#x2F;strong&gt;&lt;&#x2F;p&gt;
+&lt;p&gt;A minimal two-outcome example makes the ensemble&#x2F;time split sharper.&lt;&#x2F;p&gt;
+&lt;p&gt;Suppose a gamble multiplies wealth by $1.5$ with probability $1&#x2F;2$ and by $0.6$ with probability $1&#x2F;2$.&lt;&#x2F;p&gt;
+&lt;p&gt;The ensemble-average multiplier is:&lt;&#x2F;p&gt;
+&lt;p&gt;$$\mathbb{E}[M]=\frac{1.5+0.6}{2}=1.05.$$&lt;&#x2F;p&gt;
+&lt;p&gt;Across parallel worlds, average wealth rises by 5 percent per round. But the time-average growth rate is:&lt;&#x2F;p&gt;
+&lt;p&gt;$$g=\frac{1}{2}\log(1.5)+\frac{1}{2}\log(0.6)=\log\sqrt{0.9}&amp;lt;0.$$&lt;&#x2F;p&gt;
+&lt;p&gt;One person repeating the gamble goes broke exponentially almost surely, even though the ensemble average grows. The fixed point has moved again: it is now the long-run growth rate of a repeated multiplicative process, and the logarithm is the coordinate system that reveals it.&lt;&#x2F;p&gt;
+&lt;p&gt;This is why repeated transformation is the right primitive. A one-shot gamble and a repeated gamble are different mathematical objects. Expected value answers the first badly enough in some cases. It answers the second catastrophically when multiplication, ruin, and fat tails enter.&lt;&#x2F;p&gt;
+&lt;p&gt;The bridge from Extremistan to non-ergodicity is the single path.&lt;&#x2F;p&gt;
+&lt;p&gt;Power laws tell you that extremes dominate the ensemble. Non-ergodicity asks whether one trajectory gets to experience the ensemble in the right proportions. Often it does not.&lt;&#x2F;p&gt;
+&lt;p&gt;This is a deeper shift than it first appears. Probability theory often starts by imagining many possible outcomes side by side. But life is not side by side. Life is sequential. You do not get to average over parallel versions of yourself after ruin. You move through one path, in order.&lt;&#x2F;p&gt;
+&lt;p&gt;That order matters. Multiplicative systems remember losses differently from gains. A 50 percent loss followed by a 50 percent gain is not zero:&lt;&#x2F;p&gt;
+&lt;p&gt;$$1.0 \times 0.5 \times 1.5 = 0.75.$$&lt;&#x2F;p&gt;
+&lt;p&gt;The arithmetic average return is zero, but the path lost 25 percent. The logarithm sees this because logarithms turn multiplication into addition:&lt;&#x2F;p&gt;
+&lt;p&gt;$$\log(ab)=\log a+\log b.$$&lt;&#x2F;p&gt;
+&lt;p&gt;So the correct invariant for repeated wealth dynamics is not expected return. It is expected log growth, survival probability, and drawdown structure.&lt;&#x2F;p&gt;
+&lt;p&gt;If the rare event kills the process, the process stops before it can average anything. If the rare event creates a giant winner, the ensemble mean may be dominated by paths you will almost surely not live. Time is not a neutral sampling device. It has order, survival, and path dependence.&lt;&#x2F;p&gt;
+&lt;p&gt;This connects back to attractors. In an ergodic system, a single long trajectory eventually explores the relevant space in the right proportions. In a non-ergodic system, the trajectory gets trapped, ruined, amplified, or path-dependent. The basin you fall into matters more than the ensemble average over all basins.&lt;&#x2F;p&gt;
+&lt;p&gt;The invariant summary of this essay is:&lt;&#x2F;p&gt;
+&lt;p&gt;$$
+P(\lambda x)=\lambda^{-\alpha}P(x)
+\quad\Rightarrow\quad
+P(x)\propto x^{-\alpha}.
+$$&lt;&#x2F;p&gt;
+&lt;p&gt;Scale invariance does not always come from fractals. It can come from renormalization, multiplicative growth, preferential attachment, criticality, or self-organized criticality. The shared object is the absence of a characteristic scale.&lt;&#x2F;p&gt;
+&lt;p&gt;Once those scale-free distributions enter repeated multiplicative processes, the relevant invariant is not the ensemble expectation:&lt;&#x2F;p&gt;
+&lt;p&gt;$$
+\mathbb{E}[W_t],
+$$&lt;&#x2F;p&gt;
+&lt;p&gt;but the time-average growth rate:&lt;&#x2F;p&gt;
+&lt;p&gt;$$
+\lim_{T\to\infty}\frac{1}{T}\log\frac{W_T}{W_0}.
+$$&lt;&#x2F;p&gt;
+&lt;p&gt;The next essay asks why recurrence and self-reference force arithmetic into the story.&lt;&#x2F;p&gt;
+&lt;aside class=&quot;toolkit&quot;&gt;
+  &lt;p class=&quot;toolkit-label&quot;&gt;Takeaway&lt;&#x2F;p&gt;
+  &lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Space:&lt;&#x2F;strong&gt; probability distributions, and wealth paths followed through time.&lt;&#x2F;li&gt;
+&lt;li&gt;&lt;strong&gt;Transformation:&lt;&#x2F;strong&gt; rescaling the variable, $x\mapsto\lambda x$; and multiplication through time.&lt;&#x2F;li&gt;
+&lt;li&gt;&lt;strong&gt;Invariant object:&lt;&#x2F;strong&gt; a scale-invariant tail, $x^{-\alpha}$; and the time-average growth rate.&lt;&#x2F;li&gt;
+&lt;li&gt;&lt;strong&gt;Failure mode:&lt;&#x2F;strong&gt; unstable averages, ensemble mean diverging from the lived path, ruin.&lt;&#x2F;li&gt;
+&lt;&#x2F;ul&gt;
+
+&lt;&#x2F;aside&gt;
+&lt;h2 id=&quot;further-reading&quot;&gt;&lt;a class=&quot;zola-anchor&quot; href=&quot;#further-reading&quot; aria-label=&quot;Anchor link for: further-reading&quot;&gt;#&lt;&#x2F;a&gt;Further Reading&lt;&#x2F;h2&gt;
+&lt;ol&gt;
+&lt;li&gt;Benoit Mandelbrot, &lt;a rel=&quot;noopener external&quot; target=&quot;_blank&quot; href=&quot;https:&#x2F;&#x2F;en.wikipedia.org&#x2F;wiki&#x2F;The_Fractal_Geometry_of_Nature&quot;&gt;&lt;em&gt;The Fractal Geometry of Nature&lt;&#x2F;em&gt;&lt;&#x2F;a&gt;. The classic source for fractals and scaling.&lt;&#x2F;li&gt;
+&lt;li&gt;Mark Newman, &lt;a rel=&quot;noopener external&quot; target=&quot;_blank&quot; href=&quot;https:&#x2F;&#x2F;arxiv.org&#x2F;abs&#x2F;cond-mat&#x2F;0412004&quot;&gt;&lt;em&gt;Power laws, Pareto distributions and Zipf’s law&lt;&#x2F;em&gt;&lt;&#x2F;a&gt; (2005). A careful first paper on power-law distributions.&lt;&#x2F;li&gt;
+&lt;li&gt;Aaron Clauset, Cosma Shalizi, and Mark Newman, &lt;a rel=&quot;noopener external&quot; target=&quot;_blank&quot; href=&quot;https:&#x2F;&#x2F;arxiv.org&#x2F;abs&#x2F;0706.1062&quot;&gt;&lt;em&gt;Power-law distributions in empirical data&lt;&#x2F;em&gt;&lt;&#x2F;a&gt; (2009). The statistical cautionary reference.&lt;&#x2F;li&gt;
+&lt;li&gt;Kenneth Wilson, &lt;a rel=&quot;noopener external&quot; target=&quot;_blank&quot; href=&quot;https:&#x2F;&#x2F;doi.org&#x2F;10.1103&#x2F;RevModPhys.55.583&quot;&gt;&lt;em&gt;The renormalization group and critical phenomena&lt;&#x2F;em&gt;&lt;&#x2F;a&gt; (1983 Nobel lecture). The clean conceptual source for renormalization and critical exponents.&lt;&#x2F;li&gt;
+&lt;li&gt;Edwin Jaynes, &lt;a rel=&quot;noopener external&quot; target=&quot;_blank&quot; href=&quot;https:&#x2F;&#x2F;doi.org&#x2F;10.1103&#x2F;PhysRev.106.620&quot;&gt;&lt;em&gt;Information theory and statistical mechanics&lt;&#x2F;em&gt;&lt;&#x2F;a&gt; (1957). The maximum-entropy principle, behind the entropy derivation of power laws.&lt;&#x2F;li&gt;
+&lt;li&gt;Ole Peters, &lt;a rel=&quot;noopener external&quot; target=&quot;_blank&quot; href=&quot;https:&#x2F;&#x2F;doi.org&#x2F;10.1038&#x2F;s41567-019-0732-0&quot;&gt;&lt;em&gt;The ergodicity problem in economics&lt;&#x2F;em&gt;&lt;&#x2F;a&gt; (2019). A direct route into time averages, ensemble averages, and multiplicative wealth.&lt;&#x2F;li&gt;
+&lt;li&gt;Ole Peters and Murray Gell-Mann, &lt;a rel=&quot;noopener external&quot; target=&quot;_blank&quot; href=&quot;https:&#x2F;&#x2F;doi.org&#x2F;10.1063&#x2F;1.4940236&quot;&gt;&lt;em&gt;Evaluating gambles using dynamics&lt;&#x2F;em&gt;&lt;&#x2F;a&gt; (2016). The sharpest single statement of the time-average argument.&lt;&#x2F;li&gt;
+&lt;li&gt;John Kelly, &lt;a rel=&quot;noopener external&quot; target=&quot;_blank&quot; href=&quot;https:&#x2F;&#x2F;doi.org&#x2F;10.1002&#x2F;j.1538-7305.1956.tb03809.x&quot;&gt;&lt;em&gt;A new interpretation of information rate&lt;&#x2F;em&gt;&lt;&#x2F;a&gt; (1956). The original Kelly criterion paper.&lt;&#x2F;li&gt;
+&lt;li&gt;Geoffrey West, &lt;a rel=&quot;noopener external&quot; target=&quot;_blank&quot; href=&quot;https:&#x2F;&#x2F;www.youtube.com&#x2F;watch?v=jOnWowd-7HQ&quot;&gt;&lt;em&gt;Why Cities Keep on Growing, Corporations Always Die, and Life Gets Faster&lt;&#x2F;em&gt;&lt;&#x2F;a&gt; (The Long Now Foundation). A talk on the scaling laws and power-law exponents that run across biology, cities, and companies.&lt;&#x2F;li&gt;
+&lt;&#x2F;ol&gt;
+</content>
+        
+    </entry>
+</feed>

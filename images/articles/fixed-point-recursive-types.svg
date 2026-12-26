@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 420" role="img" aria-labelledby="title desc">
+  <title id="title">Recursive type as a functor fixed point</title>
+  <desc id="desc">A diagram showing the list type as the fixed point of F(X)=1+A times X.</desc>
+  <rect width="900" height="420" fill="#f7f4ef"/>
+  <style>
+    text { font-family: Georgia, serif; fill: #34312e; }
+    .label { font-size: 22px; font-weight: 700; }
+    .note { font-size: 17px; fill: #6f675f; }
+    .box { fill: #fffdfa; stroke: #b94642; stroke-width: 3; rx: 6; }
+    .soft { fill: #efe8dc; stroke: #8d8378; stroke-width: 2; rx: 6; }
+    .arrow { stroke: #34312e; stroke-width: 3; fill: none; marker-end: url(#arrow); }
+  </style>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L9,3 z" fill="#34312e"/>
+    </marker>
+  </defs>
+  <text x="52" y="46" class="label">A recursive type is a fixed point of a type constructor</text>
+  <text x="52" y="76" class="note">For lists: μF ≅ 1 + A × μF. A list is empty or an element plus another list.</text>
+  <rect x="80" y="145" width="180" height="78" class="box"/>
+  <text x="118" y="178" class="label">X</text>
+  <text x="118" y="204" class="note">unknown type</text>
+  <path d="M260 184 L342 184" class="arrow"/>
+  <rect x="350" y="145" width="220" height="78" class="box"/>
+  <text x="386" y="178" class="label">F(X)</text>
+  <text x="386" y="204" class="note">1 + A × X</text>
+  <path d="M570 184 L652 184" class="arrow"/>
+  <rect x="660" y="145" width="210" height="78" class="box"/>
+  <text x="696" y="178" class="label">μF</text>
+  <text x="696" y="204" class="note">finite lists of A</text>
+  <rect x="170" y="292" width="130" height="54" class="soft"/>
+  <text x="196" y="326" class="note">empty</text>
+  <rect x="370" y="292" width="170" height="54" class="soft"/>
+  <text x="394" y="326" class="note">A × list</text>
+  <rect x="610" y="292" width="170" height="54" class="soft"/>
+  <text x="634" y="326" class="note">A × A × list</text>
+  <path d="M300 319 L370 319" class="arrow"/>
+  <path d="M540 319 L610 319" class="arrow"/>
+</svg>
