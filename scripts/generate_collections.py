@@ -15,6 +15,8 @@ try:
 except ModuleNotFoundError:
     import tomli as tomllib
 
+from site_urls import slug_for_dir
+
 ROOT = Path(__file__).resolve().parents[1]
 CONTENT = ROOT / "content"
 DATA = ROOT / "data"
@@ -62,6 +64,8 @@ def collection_page_url(spec: dict) -> str:
 
 def collection_public_url(spec: dict) -> str:
     url = collection_page_url(spec)
+    if spec["name"] == "music-backlog" and not load_toml("music-backlog").get("sections"):
+        return url
     if spec.get("anchor"):
         return f"{url}#{spec['anchor']}"
     return url
@@ -117,11 +121,12 @@ def get_articles():
         if meta.get("extra", {}).get("unlisted"):
             continue
         if meta.get("title"):
-            slug = re.sub(r"^\d{4}-\d{2}-\d{2}-", "", d.name)
+            slug = slug_for_dir(d.name, meta)
             articles.append({
                 "title": meta["title"],
                 "date": meta.get("date", ""),
                 "description": meta.get("description", ""),
+                "rss_guid": meta.get("extra", {}).get("rss_guid", ""),
                 "url": f"{BASE_URL}/articles/{slug}/",
                 "body": body,
                 "keywords": meta.get("taxonomies", {}).get("keywords", []),
@@ -151,11 +156,12 @@ def get_series():
             if ep_meta.get("extra", {}).get("unlisted"):
                 continue
             if ep_meta.get("title"):
-                ep_slug = re.sub(r"^\d{4}-\d{2}-\d{2}-", "", ep_dir.name)
+                ep_slug = slug_for_dir(ep_dir.name, ep_meta)
                 episodes.append({
                     "title": ep_meta["title"],
                     "date": ep_meta.get("date", ""),
                     "description": ep_meta.get("description", ""),
+                    "rss_guid": ep_meta.get("extra", {}).get("rss_guid", ""),
                     "url": f"{BASE_URL}/series/{d.name}/{ep_slug}/",
                     "body": ep_body,
                     "keywords": ep_meta.get("taxonomies", {}).get("keywords", []),
@@ -186,11 +192,12 @@ def get_talks():
         if meta.get("draft"):
             continue
         if meta.get("title"):
-            slug = re.sub(r"^\d{4}-\d{2}-\d{2}-", "", d.name)
+            slug = slug_for_dir(d.name, meta)
             talks.append({
                 "title": meta["title"],
                 "date": meta.get("date", ""),
                 "description": meta.get("description", ""),
+                "rss_guid": meta.get("extra", {}).get("rss_guid", ""),
                 "url": f"{BASE_URL}/talks/{slug}/",
                 "body": body,
             })
@@ -410,7 +417,7 @@ def build_navigation_lines():
     if (CONTENT / "explore").is_dir():
         append_named_link(lines, "Explore", f"{BASE_URL}/explore/", "Interactive simulations from the essays")
     if (CONTENT / "data").is_dir():
-        append_named_link(lines, "Data", f"{BASE_URL}/data/", "Open datasets with coverage, provenance, and citable snapshots")
+        append_named_link(lines, "Data", f"{BASE_URL}/explore/#data", "Open datasets with coverage, provenance, and citable snapshots")
     append_named_link(lines, "RSS Feed", f"{BASE_URL}/rss.xml", "Full-site RSS export")
     append_named_link(lines, "Atom Feed", f"{BASE_URL}/atom.xml", "Zola-generated article/section feed")
     for filename, label, description in LLM_EXPORT_DESCRIPTIONS:
@@ -460,6 +467,7 @@ def generate_rss_xml(articles, series_list, talks, updated_date: str):
                 article["title"],
                 article["url"],
                 article.get("description", ""),
+                guid=article.get("rss_guid", ""),
                 pub_date=article.get("date", ""),
             ),
         })
@@ -482,6 +490,7 @@ def generate_rss_xml(articles, series_list, talks, updated_date: str):
                     episode["title"],
                     episode["url"],
                     episode.get("description", ""),
+                    guid=episode.get("rss_guid", ""),
                     pub_date=episode.get("date", ""),
                 ),
             })
@@ -493,6 +502,7 @@ def generate_rss_xml(articles, series_list, talks, updated_date: str):
                 talk["title"],
                 talk["url"],
                 talk.get("description", ""),
+                guid=talk.get("rss_guid", ""),
                 pub_date=talk.get("date", ""),
             ),
         })

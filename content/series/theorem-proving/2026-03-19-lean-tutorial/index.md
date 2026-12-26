@@ -1,5 +1,6 @@
 +++
 title = "Writing Your First Proofs in Lean"
+aliases = ["/series/theorem-proving/lean-tutorial/"]
 slug = "writing-your-first-proofs-in-lean"
 date = "2026-03-20"
 draft = false
@@ -7,6 +8,8 @@ description = "The same three theorems from the Python prover, now in Lean 4."
 [taxonomies]
 keywords=["lean", "theorem proving", "formal verification", "tactics", "induction", "lean 4"]
 [extra]
+# Keep existing RSS subscriptions stable after correcting the item link.
+rss_guid = "https://federicocarrone.com/series/theorem-proving/lean-tutorial/"
 meta_description = "The same three theorems from the Python prover, now written and checked in Lean 4, as a first hands-on introduction to tactics and proof assistants."
 author = "Federico Carrone"
 pinned = false

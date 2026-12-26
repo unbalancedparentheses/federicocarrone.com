@@ -1,5 +1,6 @@
 +++
 title = "Programming a Mini-Lean in Julia's Type System"
+aliases = ["/series/theorem-proving/mini-lean/"]
 slug = "programming-a-mini-lean-in-julias-type-system"
 date = "2026-03-19T12:00:00"
 draft = false
@@ -7,6 +8,8 @@ description = "Guillermo Angeris builds a working theorem prover in 61 lines of 
 [taxonomies]
 keywords=["theorem proving", "julia", "lean", "curry-howard", "type systems", "formal verification"]
 [extra]
+# Keep existing RSS subscriptions stable after correcting the item link.
+rss_guid = "https://federicocarrone.com/series/theorem-proving/mini-lean/"
 meta_description = "Guillermo Angeris builds a working theorem prover in 61 lines of Julia, with a tiny trusted kernel and six axioms. The compiler does the rest."
 author = "Federico Carrone"
 pinned = false

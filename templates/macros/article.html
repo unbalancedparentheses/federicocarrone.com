@@ -134,7 +134,7 @@
   {%- if sig_words | length == 0 -%}{%- set_global sig_words = slug_words | slice(end = 2) -%}{%- endif -%}
   {%- set key_suffix = sig_words | join(sep = "") -%}
   {%- set key = "carrone" ~ year ~ key_suffix -%}
-  {%- set url = page.permalink | trim_end_matches(pat = "/") -%}
+  {%- set url = page.permalink -%}
   {%- set author_list = page.extra.authors | default(value = page.authors | default(value = ["Federico Carrone"])) -%}
   {%- if author_list | length == 0 -%}{%- set author_list = ["Federico Carrone"] -%}{%- endif -%}
   {%- set_global bib_authors = [] -%}

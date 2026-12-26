@@ -1,5 +1,6 @@
 +++
 title = "Designing a Programming Language for the AI Era"
+aliases = ["/series/concrete/ai-wont-save-your-language-unless-you-design-for-it/"]
 slug = "the-ai-training-data-trap-for-programming-languages-has-an-exit"
 date = "2026-03-11"
 updated = "2026-10-04"
@@ -7,6 +8,8 @@ description = "Edgar Luque is right that AI creates a new barrier for programmin
 [taxonomies]
 keywords=["programming-languages", "ai", "llm", "concrete"]
 [extra]
+# Keep existing RSS subscriptions stable after correcting the item link.
+rss_guid = "https://federicocarrone.com/series/concrete/ai-wont-save-your-language-unless-you-design-for-it/"
 meta_description = "AI raises a new barrier for new programming languages, but not for all of them. Languages designed for machine generation and verification flip it."
 author = "Federico Carrone"
 pinned = false

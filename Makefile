@@ -31,6 +31,7 @@ test-site:
 
 test-built:
 	$(NIX_RUN) python3 scripts/test_site.py --public
+	$(NIX_RUN) python3 scripts/test_seo.py public
 
 check-generated:
 	$(NIX_RUN) python3 scripts/generate_collections.py --check

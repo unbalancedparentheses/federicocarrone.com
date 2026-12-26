@@ -8,7 +8,7 @@ template = "anime-backlog.html"
 meta_description = "The anime and animation Federico Carrone plans to watch next, from new releases like Cyberpunk: Edgerunners 2 to classics still on the list."
 data_file = "data/anime-backlog.toml"
 rating_source = "IMDb"
-back_url = "/library/anime"
+back_url = "/library/anime/"
 back_label = "Back to anime recommendations"
 +++
 

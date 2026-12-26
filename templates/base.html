@@ -157,16 +157,22 @@
   {%- set components = page.components | default(value = []) -%}
   {%- if lang == "es" and components | length > 1 %}{% set first_component = components | nth(n = 1) %}{% else %}{% set first_component = components | first %}{% endif -%}
   <meta property="og:type" content="{% if first_component == "series" or first_component == "articles" -%}article{% else %}website{% endif %}" />
-  {#- A cross-post's canonical lives on the original site; og:url follows it
-      so shares and search engines count the same URL. -#}
-  {%- if page.extra.canonical_url %}
-  <meta property="og:url" content="{{ page.extra.canonical_url | safe }}" />
-  {%- elif page.permalink %}
-  <meta property="og:url" content="{{ page.permalink | safe }}" />
-  {%- elif section.permalink %}
-  <meta property="og:url" content="{{ section.permalink | safe }}" />
-  {%- else %}
-  <meta property="og:url" content="https://federicocarrone.com" />
+  {#- Share one preferred URL across metadata. Errors have no page identity. -#}
+  {%- set preferred = "" -%}
+  {%- if page.extra.canonical_url -%}
+    {%- set preferred = page.extra.canonical_url -%}
+  {%- elif page.permalink -%}
+    {%- set preferred = page.permalink -%}
+  {%- elif section.permalink -%}
+    {%- set preferred = section.permalink -%}
+  {%- elif term is defined -%}
+    {%- set preferred = term.permalink -%}
+  {%- elif terms is defined -%}
+    {%- set preferred = current_url -%}
+  {%- endif -%}
+  {%- if preferred %}
+  <meta property="og:url" content="{{ preferred | safe }}" />
+  <link rel="canonical" href="{{ preferred | safe }}" />
   {%- endif %}
   {#- Link previews get a 1200x630 JPEG: several platforms (LinkedIn among
       them) will not show a WebP. Pages use their header image, series use
@@ -207,7 +213,7 @@
   <meta name="twitter:site" content="@federicocarrone" />
   <meta name="twitter:creator" content="@federicocarrone" />
 
-  {%- if trs | length > 1 %}
+  {%- if trs | length > 1 and current_path != "/search/" and current_path != "/es/search/" %}
   {%- for t in trs | sort(attribute = "lang") %}
   <link rel="alternate" hreflang="{{ t.lang }}" href="{{ t.permalink | safe }}" />
   {%- if t.lang == "en" %}
@@ -224,19 +230,6 @@
   <link rel="alternate" hreflang="en" href="{{ en_url | safe }}" />
   <link rel="alternate" hreflang="es" href="{{ es_url | safe }}" />
   <link rel="alternate" hreflang="x-default" href="{{ en_url | safe }}" />
-  {%- endif %}
-  {%- if page.extra.canonical_url %}
-  <link rel="canonical" href="{{ page.extra.canonical_url | safe }}" />
-  {%- elif page.permalink %}
-  <link rel="canonical" href="{{ page.permalink | safe }}" />
-  {%- elif section.permalink %}
-  <link rel="canonical" href="{{ section.permalink | safe }}" />
-  {%- elif term is defined %}
-  <link rel="canonical" href="{{ term.permalink | safe }}" />
-  {%- elif terms is defined %}
-  <link rel="canonical" href="{{ current_url | safe }}" />
-  {%- else %}
-  <link rel="canonical" href="https://federicocarrone.com/" />
   {%- endif %}
 
   <script defer src="https://cloud.umami.is/script.js" data-website-id="062ee306-b2e8-479b-80fd-1afeefa0bb29"></script>
@@ -304,9 +297,9 @@
       "@type": "Person",
       "@id": "https://federicocarrone.com/about/#person",
       "name": "Federico Carrone",
-      "url": "https://federicocarrone.com"
+      "url": "https://federicocarrone.com/about/"
     },
-    "url": "{{ page.permalink | safe }}",
+    "url": {{ preferred | json_encode | safe }},
     {%- if first_component == "series" and page.ancestors %}
     {%- set parent_series = get_section(path = page.ancestors | last) %}
     "isPartOf": [
@@ -333,11 +326,10 @@
     "description": {{ page.description | json_encode | safe }}{% endif %}{% if page.taxonomies.keywords %},
     "keywords": "{{ page.taxonomies.keywords | join(sep=", ") }}"{% endif %}{% if page.word_count %},
     "wordCount": {{ page.word_count }}{% endif %}{% if page.reading_time %},
-    "timeRequired": "PT{{ page.reading_time }}M"{% endif %}{% if page.extra.canonical_url %},
-    "isBasedOn": "{{ page.extra.canonical_url | safe }}"{% endif %},
+    "timeRequired": "PT{{ page.reading_time }}M"{% endif %},
     "mainEntityOfPage": {
       "@type": "WebPage",
-      "@id": "{% if page.extra.canonical_url %}{{ page.extra.canonical_url | safe }}{% else %}{{ page.permalink | safe }}{% endif %}"
+      "@id": {{ preferred | json_encode | safe }}
     }
   }
   </script>

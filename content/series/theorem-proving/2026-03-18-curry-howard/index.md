@@ -1,5 +1,6 @@
 +++
 title = "Propositions Are Types, Proofs Are Programs"
+aliases = ["/series/theorem-proving/curry-howard/"]
 slug = "propositions-are-types-proofs-are-programs"
 date = "2026-03-18"
 draft = false
@@ -7,6 +8,8 @@ description = "The Curry-Howard correspondence says that types and logical propo
 [taxonomies]
 keywords=["curry-howard", "type theory", "theorem proving", "logic", "formal verification"]
 [extra]
+# Keep existing RSS subscriptions stable after correcting the item link.
+rss_guid = "https://federicocarrone.com/series/theorem-proving/curry-howard/"
 meta_description = "The Curry-Howard correspondence says types and logical propositions are the same thing, and seeing why changes how you think about programming and math."
 author = "Federico Carrone"
 pinned = false

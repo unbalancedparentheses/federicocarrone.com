@@ -221,7 +221,7 @@
     {%- for group in collection.sections -%}
       {%- for item in group.items -%}
         {%- if taken < 2 and item.image %}
-    <li><a href="{{ lp }}/{{ medium }}/" title="{{ item.title }}">{{ image::img(path = item.image, alt = item.title, class = "", sizes = "(max-width: 700px) 25vw, 12vw", widths = [160, 320], eager = false, style = "") }}</a></li>
+    <li><a href="{{ lp }}/library/{{ medium }}/" title="{{ item.title }}">{{ image::img(path = item.image, alt = item.title, class = "", sizes = "(max-width: 700px) 25vw, 12vw", widths = [160, 320], eager = false, style = "") }}</a></li>
           {%- set_global taken = taken + 1 -%}
         {%- endif -%}
       {%- endfor -%}

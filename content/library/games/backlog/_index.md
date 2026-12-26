@@ -8,7 +8,7 @@ template = "backlog.html"
 meta_description = "Games Federico Carrone plans to play next, including Old World, Crusader Kings III, Alpha Centauri, The Witcher 3, Elden Ring and Baldur's Gate 3."
 data_file = "data/games-backlog.toml"
 rating_source = "Metacritic"
-back_url = "/library/games"
+back_url = "/library/games/"
 back_label = "Back to game recommendations"
 +++
 

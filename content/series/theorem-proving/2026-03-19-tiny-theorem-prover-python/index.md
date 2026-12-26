@@ -1,5 +1,6 @@
 +++
 title = "Building a Tiny Theorem Prover in Python"
+aliases = ["/series/theorem-proving/tiny-theorem-prover-python/"]
 slug = "building-a-tiny-theorem-prover-in-python"
 date = "2026-03-19"
 draft = false
@@ -7,6 +8,8 @@ description = "A tiny theorem prover is just a term language, a checker, and a s
 [taxonomies]
 keywords=["theorem proving", "python", "type theory", "formal verification", "logic", "curry-howard"]
 [extra]
+# Keep existing RSS subscriptions stable after correcting the item link.
+rss_guid = "https://federicocarrone.com/series/theorem-proving/tiny-theorem-prover-python/"
 author = "Federico Carrone"
 pinned = false
 header_image = "/images/photos/kilogram-bell-jar.webp"

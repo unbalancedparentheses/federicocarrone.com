@@ -1,11 +1,14 @@
 +++
 title = "Launch of the Complex Systems Degree at the University of Buenos Aires"
+aliases = ["/articles/fifty-years-at-uba/"]
 slug = "uba-complex-systems-degree-launch"
 date = 2026-12-16
 description = "On the day the University of Buenos Aires approved our new degree in Complex Systems, my dad received a diploma marking 50 years since he graduated as a chemical engineer."
 [taxonomies]
 keywords = ["education", "argentina", "complex systems"]
 [extra]
+# Keep existing RSS subscriptions stable after correcting the item link.
+rss_guid = "https://federicocarrone.com/articles/fifty-years-at-uba/"
 meta_description = "The day UBA approved the Complex Systems degree, it also celebrated my dad's 50th anniversary as a chemical engineering graduate."
 author = "Federico Carrone"
 header_image = "/images/photos/lsc-consejo-2026.webp"

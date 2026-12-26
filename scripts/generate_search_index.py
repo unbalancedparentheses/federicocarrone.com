@@ -16,6 +16,8 @@ import pathlib
 import re
 import tomllib
 
+from site_urls import slug_for_dir
+
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 CONTENT = ROOT / "content"
 STATIC = ROOT / "static"
@@ -48,12 +50,6 @@ def clean_body(md: str) -> str:
     s = re.sub(r"\[\^[^\]]+\]:?", "", s)
     s = re.sub(r"\s+", " ", s).strip()
     return s
-
-
-def slug_for_dir(name: str, fm: dict) -> str:
-    if fm.get("slug"):
-        return str(fm["slug"])
-    return re.sub(r"^\d{4}-\d{2}-\d{2}-", "", name)
 
 
 def display_keywords(raw_kws, lang: str):

@@ -13,6 +13,8 @@ try:
 except ModuleNotFoundError:
     import tomli as tomllib
 
+from site_urls import slug_for_dir
+
 ROOT = Path(__file__).resolve().parents[1]
 CONTENT = ROOT / "content"
 STATIC = ROOT / "static"
@@ -231,16 +233,15 @@ def check_generate_collections():
             if section not in text:
                 error(f"static/llms.txt: missing {section} section")
 
-        # Check that all article links resolve
+        # Compare with explicit front-matter slugs, including renamed posts.
+        slugs = set()
+        for index in (CONTENT / "articles").glob("*/index.md"):
+            meta = check_frontmatter(index)
+            if meta and not meta.get("draft") and not meta.get("extra", {}).get("unlisted"):
+                slugs.add(slug_for_dir(index.parent.name, meta))
         for match in re.finditer(r"\[([^\]]+)\]\(https://federicocarrone\.com/articles/([^)]+)/\)", text):
             title, slug = match.groups()
-            # Verify slug exists in content
-            found = False
-            for d in (CONTENT / "articles").iterdir():
-                if d.is_dir() and d.name.endswith(slug):
-                    found = True
-                    break
-            if not found:
+            if slug not in slugs:
                 error(f"static/llms.txt: article link references missing slug: {slug}")
 
     if llms_txt.exists() and well_known_llms_txt.exists():

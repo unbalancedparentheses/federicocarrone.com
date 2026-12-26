@@ -8,7 +8,7 @@ template = "backlog.html"
 meta_description = "TV series Federico Carrone plans to watch next, including Generation Kill, Deadwood and Rome, plus new shows like The Agency and Neuromancer."
 data_file = "data/tv-series-backlog.toml"
 rating_source = "IMDb"
-back_url = "/library/tv-series"
+back_url = "/library/tv-series/"
 back_label = "Back to series recommendations"
 +++
 
