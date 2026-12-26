@@ -1,3 +1,4 @@
+{% import "macros/image.html" as image %}
 {% extends "base.html" %}
 
 {% block title -%}
@@ -62,6 +63,16 @@
       {%- set_global original_url = "" -%}
       {%- for t in page.translations %}{% if t.lang == "en" %}{% set_global original_url = t.permalink %}{% endif %}{% endfor %}
       <p class="mt-notice">Traducción automática del original en inglés, todavía sin revisar.{% if original_url %} <a href="{{ original_url | safe }}" hreflang="en" lang="en">Ver el original</a>.{% endif %}</p>
+      {%- endif %}
+      {%- if page.extra.youtube_id %}
+      <figure>
+        <a href="https://www.youtube.com/watch?v={{ page.extra.youtube_id }}">
+          {{ image::img(path = "/images/talks/" ~ page.extra.thumbnail, alt = page.title, class = "", sizes = "(max-width: 760px) 100vw, 720px", widths = [400, 720, 1280], eager = true, style = "") }}
+        </a>
+        <figcaption>
+          <a href="https://www.youtube.com/watch?v={{ page.extra.youtube_id }}">{% if lang == "es" %}Ver en YouTube{% else %}Watch on YouTube{% endif %} ↗</a>
+        </figcaption>
+      </figure>
       {%- endif %}
       {{ page.content | safe }}
 

@@ -104,6 +104,7 @@ def main(root):
     for u in live:
         check(u in pages and u.endswith("/") and robots.can_fetch("Googlebot", u),
               u, "missing, nonstandard or blocked sitemap URL")
+    outgoing = defaultdict(set)
     for u, p in pages.items():
         if p.redirect:
             check(u not in live and p.redirect.split("#")[0] in live, u, "invalid alias")
@@ -124,6 +125,9 @@ def main(root):
             check(sum(obj.get("@type") == "BlogPosting" for obj in p.schema) == 1,
                   u, "missing or duplicate BlogPosting")
         for obj in p.schema:
+            if obj.get("@type") == "VideoObject":
+                check(obj.get("url") == u and obj.get("contentUrl") in p.links,
+                      u, "missing video link or wrong VideoObject URL")
             if obj.get("@type") == "BlogPosting":
                 check([obj.get("url")] == p.canon == [obj.get("mainEntityOfPage", {}).get("@id")]
                       and obj.get("inLanguage") == p.lang, u, "BlogPosting identity")
@@ -135,10 +139,23 @@ def main(root):
                 continue
             path = target.path or "/"
             addr = BASE + path
+            if addr in pages and not pages[addr].redirect:
+                outgoing[u].add(addr)
             if addr in pages or addr + "/" in pages or not Path(path).suffix:
                 check(target.scheme == "https" and target.netloc == "federicocarrone.com"
                       and addr in pages and not pages[addr].redirect,
                       u, f"indirect or missing internal link {href}")
+    # A translation pair can link only to itself. Follow anchors from home
+    # to detect entire clusters that navigation never reaches.
+    reachable = set()
+    pending = [BASE + "/"]
+    while pending:
+        u = pending.pop()
+        if u not in reachable:
+            reachable.add(u)
+            pending.extend(outgoing[u] - reachable)
+    for u in sorted(live - reachable):
+        check(False, u, "sitemap URL unreachable from home via internal links")
     for prefix in ("", "es/"):
         rss = ET.parse(root / (prefix + "rss.xml"))
         atom = ET.parse(root / (prefix + "atom.xml"))
