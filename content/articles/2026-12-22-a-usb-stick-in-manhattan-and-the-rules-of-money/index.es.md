@@ -9,7 +9,7 @@ description = "Bitcoin nació para que nadie pudiera cambiar las reglas del dine
 keywords = []
 [extra]
 unlisted = true
-source_hash = "e68795bd93898d92"
+source_hash = "cc15dd0357c0b5ac"
 meta_description = "Una respuesta a Sebastián Katz sobre Bitcoin, Ethereum, verificabilidad, pruebas de conocimiento cero, PropAMMs y el trilema institucional de cambiar las reglas del dinero."
 author = "Federico Carrone"
 pinned = false
@@ -40,7 +40,7 @@ Un solo intermediario desconectado produjo en horas una deuda de nueve mil millo
 
 Esa opacidad no es un defecto suelto del dinero moderno. En la plomería global del dólar, sobre todo en el sistema eurodólar (dólares creados y prestados fuera de Estados Unidos mediante bancos, repos y derivados), la opacidad sostiene la liquidez mientras el ciclo sube. Como mostró el premio Nobel Bengt Holmström en un trabajo del [Banco de Pagos Internacionales (BIS Working Paper 479, 2015)](https://www.bis.org/publications/working-paper-479-understanding-role-debt-financial-system), junto a Gary Gorton y Guillermo Ordoñez, la deuda monetaria de corto plazo circula como dinero elástico mientras nadie hace preguntas ni audita cada garantía. Pero ese silencio cuesta caro. En diciembre de 2022, Claudio Borio, Robert McCauley y Patrick McGuire documentaron en el [*BIS Quarterly Review*](https://www.bis.org/publications/qr-202212/dollar-debt-fx-swaps-and-forwards-huge-missing-and-growing) más de USD 80 billones en obligaciones de pago en dólares fuera de balance dentro de *swaps* y contratos a término de divisas, una deuda "faltante" más grande que las letras del Tesoro, los repos y el papel comercial juntos. Cuando llega un apretón de liquidez, como en 2008 o marzo de 2020, todos necesitan comprobar quién tiene qué y el mercado se congela. El propio BIS advierte que los bancos centrales terminan actuando "en la niebla".
 
-La pregunta de fondo es cuánta de esa incertidumbre podemos reducir sin renunciar a la elasticidad. En su crítica a Bitcoin, Sebastián Katz parte de dos atributos clásicos del buen dinero (disciplina y elasticidad) y suma en su cierre la integridad de los registros, la protección de la propiedad y la capacidad de adaptación. Lo que falta poner sobre la mesa es **el costo de verificar de manera independiente** que las reglas se cumplen. Como advirtió el criptógrafo [Nick Szabo en 2001](https://nakamotoinstitute.org/library/trusted-third-parties/), los terceros de confianza son agujeros de seguridad: achicar los lugares donde un intermediario puede fallar o cambiar las reglas cambia cómo se reparte el poder institucional. Vale precisar qué resuelve esa verificación y qué deja afuera:
+La pregunta de fondo es cuánta de esa incertidumbre podemos reducir sin renunciar a la elasticidad. En su crítica a Bitcoin, Sebastián Katz parte de dos atributos clásicos del buen dinero (disciplina y elasticidad) y suma en su cierre la integridad de los registros, la protección de la propiedad y la capacidad de adaptación. Lo que falta poner sobre la mesa es **el costo de verificar de manera independiente** que las reglas se cumplen. Los terceros de confianza son agujeros de seguridad: achicar los lugares donde un intermediario puede fallar o cambiar las reglas cambia cómo se reparte el poder institucional. Vale precisar qué resuelve esa verificación y qué deja afuera:
 
 | Qué se puede verificar en cadena | Qué queda sin resolver |
 |---|---|
