@@ -26,7 +26,7 @@ El jueves 9 de noviembre de 2023, un mensajero cruzó Manhattan con un pendrive 
 
 No trabajaba para una financiera chica. Trabajaba para la filial estadounidense del Industrial and Commercial Bank of China (ICBC), el banco más grande del mundo por activos. Un ataque de ransomware (un virus que bloquea computadoras para pedir rescate) había tumbado sus sistemas, y el resto de los bancos se había desconectado para no contagiarse ([Bloomberg](https://news.bloomberglaw.com/banking-law/worlds-biggest-bank-forced-to-trade-via-usb-stick-after-hack)).
 
-Parece el maletín de *Pulp Fiction* cruzando la ciudad, salvo que en vez de brillar al abrirlo tiene archivos para liquidar bonos del Tesoro.
+Parece el portafolio de *Pulp Fiction* cruzando la ciudad, salvo que en vez de brillar al abrirlo tiene archivos para liquidar bonos del Tesoro.
 
 <!-- more -->
 
