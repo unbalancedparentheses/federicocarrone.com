@@ -9,7 +9,7 @@ description = "Bitcoin nació para que nadie pudiera cambiar las reglas del dine
 keywords = []
 [extra]
 unlisted = true
-source_hash = "9c9e795e4d147948"
+source_hash = "af81e5361ca9b402"
 meta_description = "Una respuesta a Sebastián Katz sobre Bitcoin, Ethereum, verificabilidad, pruebas de conocimiento cero, PropAMMs y el trilema institucional de cambiar las reglas del dinero."
 author = "Federico Carrone"
 pinned = false
@@ -53,7 +53,7 @@ En Manhattan había una instrucción legítima que el sistema no podía procesar
 
 ## Qué plantea Katz
 
-Director de la Licenciatura en Economía de la UBA, Katz conoce historia monetaria y evita los lugares comunes sobre cripto. En el último tercio de su ensayo hace una pregunta institucional excelente que buena parte del sector esquivó durante quince años. A la vez, varios de sus argumentos económicos y técnicos sobre Bitcoin y Ethereum no aguantan el contraste con los datos.
+Director de la Licenciatura en Economía de la UBA, Katz conoce historia monetaria y evita los lugares comunes sobre cripto. En el último tercio de su ensayo hace una pregunta institucional excelente que buena parte del sector esquivó durante quince años. A la vez, en varios puntos económicos y técnicos sobre Bitcoin y Ethereum los datos muestran otra cosa.
 
 Su nota tiene dos tesis separadas.
 

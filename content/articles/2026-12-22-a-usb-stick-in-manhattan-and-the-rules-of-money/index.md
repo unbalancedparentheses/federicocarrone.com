@@ -52,7 +52,7 @@ In Manhattan, there was a legitimate instruction the system couldn't process. Se
 
 ## What Katz argues
 
-Director of the undergraduate Economics program at the University of Buenos Aires (UBA), Katz knows his monetary history and avoids standard crypto clichés. In the last third of his essay he raises an excellent institutional question that much of the industry dodged for fifteen years. At the same time, several of his economic and technical claims about Bitcoin and Ethereum don't hold up against the data.
+Director of the undergraduate Economics program at the University of Buenos Aires (UBA), Katz knows his monetary history and avoids standard crypto clichés. In the last third of his essay he raises an excellent institutional question that much of the industry dodged for fifteen years. At the same time, on several economic and technical points about Bitcoin and Ethereum, the data tells a different story.
 
 His essay makes two separate arguments.
 
