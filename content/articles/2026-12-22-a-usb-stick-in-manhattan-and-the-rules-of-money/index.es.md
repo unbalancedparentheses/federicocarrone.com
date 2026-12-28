@@ -9,7 +9,7 @@ description = "Bitcoin nació para que nadie pudiera cambiar las reglas del dine
 keywords = []
 [extra]
 unlisted = true
-source_hash = "46bbab11bad87cf6"
+source_hash = "492c41f03a2166b2"
 meta_description = "Una respuesta a Sebastián Katz sobre Bitcoin, Ethereum, verificabilidad, pruebas de conocimiento cero, PropAMMs y el trilema institucional de cambiar las reglas del dinero."
 author = "Federico Carrone"
 pinned = false
@@ -149,6 +149,8 @@ En noviembre de 2022, cuando quebró el exchange centralizado FTX el día 11, su
 Si el dólar sigue mandando, un economista debería preguntarse por qué crece tan rápido una infraestructura pública que mueve ese mismo dólar fuera de los bancos. Donde las firmas gastan millones para ahorrar fracciones de un punto básico, ese crecimiento necesita una explicación económica.
 
 Entre enero y octubre de 2026, solo la capa principal de Ethereum procesó 463 millones de transferencias de stablecoins por USD 25,8 billones brutos (+61% interanual en volumen y 2,5 veces más transferencias, según [Ethereum Institutional](https://www.ethereuminstitutional.org/insights/state-of-the-ledger)). No hay que inflar la cifra: un promedio de USD 55.000 incluye mucho arbitraje automatizado y el ritmo anual equivale apenas a seis días de Fedwire. Aun limpiando el ruido con la metodología de Visa y Allium, el crecimiento orgánico interanual rondó el 50%. Y el 18 de diciembre de 2026, [la propia SWIFT anunció](https://www.swift.com/payments/payment-innovation/blockchain-based-ledger) pilotos entre bancos sobre un registro compartido basado en blockchain usando depósitos tokenizados (representaciones digitales de depósitos bancarios). Si SWIFT prueba esa arquitectura, la discusión pasa a quién gobierna el registro y quién puede conectarse.
+
+Tampoco son solo stablecoins. Según los registros públicos de [RWA.xyz](https://app.rwa.xyz/), a fines de diciembre de 2026 ya circulaban más de USD 270.000 millones en stablecoins, y los activos financieros tradicionales tokenizados y transferibles en redes abiertas (bonos, crédito privado, fondos y acciones) saltaron de unos USD 25.500 millones a comienzos de año a más de USD 41.000 millones, con más de USD 15.000 millones solo en fondos de bonos del Tesoro estadounidense emitidos por firmas como BlackRock, Franklin Templeton y Circle que ya se usan como garantía en tiempo real. Si además se suman los activos registrados en libros institucionales con acceso restringido, el total representado supera los USD 455.000 millones.
 
 El BIS documenta la demanda detrás de ese salto. Su estudio de 184 países mostró stablecoins creciendo por costos altos de remesas y necesidades transaccionales en mercados emergentes, saltando barreras de distancia y controles de capital, y otro informe del BIS de diciembre de 2026 estima que entre dos tercios y tres cuartos de las stablecoins en dólares se mantienen fuera de Estados Unidos. La idea de que los bancos centrales independientes ya equilibraron disciplina y elasticidad describe a un puñado de monedas de reserva, pero deja afuera a más de cien monedas con inflación crónica, déficit financiado con emisión, cepos y regímenes autoritarios donde resistir la censura financiera es una necesidad diaria, la Argentina incluida. Fuera del G7, buscar rieles que un gobierno local no pueda licuar es defensa propia.
 
