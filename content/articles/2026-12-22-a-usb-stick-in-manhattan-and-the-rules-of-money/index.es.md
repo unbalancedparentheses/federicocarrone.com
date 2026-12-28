@@ -2,11 +2,13 @@
 title = "Un pendrive en Manhattan y las reglas del dinero"
 slug = "a-usb-stick-in-manhattan-and-the-rules-of-money"
 date = 2026-12-22
-draft = true
+draft = false
 description = "Bitcoin nació para que nadie pudiera cambiar las reglas del dinero a su antojo. ¿Qué pasa cuando hay que cambiarlas de urgencia? Una respuesta a Sebastián Katz sobre verificabilidad, la jerarquía del dinero, infraestructura compartida, pruebas de conocimiento cero y gobernanza."
 [taxonomies]
-keywords = ["bitcoin", "ethereum", "cryptography", "institutions", "finance", "zkp", "argentina"]
+# keywords = ["bitcoin", "ethereum", "cryptography", "institutions", "finance", "zkp", "argentina"]
+keywords = []
 [extra]
+unlisted = true
 source_hash = "5fc98ed157010c13"
 meta_description = "Una respuesta a Sebastián Katz sobre Bitcoin, Ethereum, verificabilidad, pruebas de conocimiento cero, PropAMMs y el trilema institucional de cambiar las reglas del dinero."
 author = "Federico Carrone"

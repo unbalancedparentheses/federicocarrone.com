@@ -2,11 +2,13 @@
 title = "A USB Stick in Manhattan and the Rules of Money"
 slug = "a-usb-stick-in-manhattan-and-the-rules-of-money"
 date = 2026-12-22
-draft = true
+draft = false
 description = "Bitcoin was built so that nobody could change the rules of money at will. What happens when those rules have to change in an emergency? A response to Sebastián Katz on verifiability, the hierarchy of money, shared infrastructure, zero-knowledge proofs, and governance."
 [taxonomies]
-keywords = ["bitcoin", "ethereum", "cryptography", "institutions", "finance", "zkp", "argentina"]
+# keywords = ["bitcoin", "ethereum", "cryptography", "institutions", "finance", "zkp", "argentina"]
+keywords = []
 [extra]
+unlisted = true
 meta_description = "A response to Sebastián Katz on Bitcoin, Ethereum, verifiability, zero-knowledge proofs, PropAMMs, and the institutional trilemma of changing the rules of money."
 author = "Federico Carrone"
 pinned = false

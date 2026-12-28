@@ -29,13 +29,16 @@
       so "Biología" comes before "Biología computacional". -#}
   {%- set_global entries = [] -%}
   {%- for term in terms -%}
-    {%- set display_term = config.extra.keyword_display | get(key=term.name, default=term.name) -%}
-    {%- if lang == "es" %}{% set display_term = config.extra.keyword_display_es | get(key=term.name, default=display_term) %}{% endif -%}
-    {%- set sort_key = display_term | slugify -%}
-    {%- set term_slug = term.name | slugify -%}
-    {%- set term_count = term.pages | length -%}
-    {%- set entry = sort_key ~ "!" ~ display_term ~ "|" ~ term_slug ~ "|" ~ term_count -%}
-    {%- set_global entries = entries | concat(with = [entry]) -%}
+    {%- set_global term_count = 0 -%}
+    {%- for p in term.pages %}{% if not p.extra.unlisted %}{% set_global term_count = term_count + 1 %}{% endif %}{% endfor -%}
+    {%- if term_count > 0 -%}
+      {%- set display_term = config.extra.keyword_display | get(key=term.name, default=term.name) -%}
+      {%- if lang == "es" %}{% set display_term = config.extra.keyword_display_es | get(key=term.name, default=display_term) %}{% endif -%}
+      {%- set sort_key = display_term | slugify -%}
+      {%- set term_slug = term.name | slugify -%}
+      {%- set entry = sort_key ~ "!" ~ display_term ~ "|" ~ term_slug ~ "|" ~ term_count -%}
+      {%- set_global entries = entries | concat(with = [entry]) -%}
+    {%- endif -%}
   {%- endfor %}
   <div class="keywords-list">
     {%- set sorted_entries = entries | sort %}

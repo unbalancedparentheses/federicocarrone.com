@@ -8,7 +8,9 @@
 {%- set kw = get_taxonomy(kind = "keywords") -%}
 {%- set kw_es = get_taxonomy(kind = "keywords", lang = "es") -%}
 {%- for t in kw.items | concat(with = kw_es.items) -%}
-  {%- if t.pages | length < 2 -%}{%- set_global skip = skip | concat(with = [t.permalink]) -%}{%- endif -%}
+  {%- set_global listed_count = 0 -%}
+  {%- for p in t.pages %}{% if not p.extra.unlisted %}{% set_global listed_count = listed_count + 1 %}{% endif %}{% endfor -%}
+  {%- if listed_count < 2 -%}{%- set_global skip = skip | concat(with = [t.permalink]) -%}{%- endif -%}
 {%- endfor -%}
 {%- set articles_en = get_section(path = "articles/_index.md") -%}
 {%- set articles_es = get_section(path = "articles/_index.es.md") -%}

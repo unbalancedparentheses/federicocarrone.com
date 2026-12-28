@@ -110,7 +110,7 @@ def main():
         if path.name.startswith("_index"):
             continue
         meta, _ = split(path.read_text(encoding="utf-8"))
-        if meta.get("draft") or not meta.get("title"):
+        if meta.get("draft") or meta.get("extra", {}).get("unlisted") or not meta.get("title"):
             continue
         url = page_url(path)
         out_dir = public / url.strip("/")

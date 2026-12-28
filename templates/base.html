@@ -21,7 +21,15 @@
       {#- hreflang only between two indexable pages: a topic with fewer than
           two pieces is noindex (see meta_robots below), and search engines
           drop alternates that point at noindex pages. -#}
-      {%- if terms is defined or (term.pages | length >= 2 and other_term.pages | length >= 2) -%}
+      {%- set_global term_listed_count = 0 -%}
+      {%- set_global other_listed_count = 0 -%}
+      {%- if term is defined -%}
+        {%- for p in term.pages %}{% if not p.extra.unlisted %}{% set_global term_listed_count = term_listed_count + 1 %}{% endif %}{% endfor -%}
+        {%- if other_term -%}
+          {%- for p in other_term.pages %}{% if not p.extra.unlisted %}{% set_global other_listed_count = other_listed_count + 1 %}{% endif %}{% endfor -%}
+        {%- endif -%}
+      {%- endif -%}
+      {%- if terms is defined or (term_listed_count >= 2 and other_listed_count >= 2) -%}
         {%- set_global topic_hreflang = true -%}
       {%- endif -%}
       {%- if lang == "es" %}{% set_global alt_url = current_path | replace(from = "/es/", to = "/") %}{% else %}{% set_global alt_url = "/es" ~ current_path %}{% endif -%}
@@ -61,7 +69,7 @@
   {%- endif %}
   <link rel="alternate" type="text/plain" title="LLM Context" href="{{ get_url(path = "llms.txt", trailing_slash = false) }}" />
   <link rel="alternate" type="text/plain" title="LLM Full Context" href="{{ get_url(path = "llms-full.txt", trailing_slash = false) }}" />
-  {%- if page.relative_path %}
+  {%- if page.relative_path and not page.extra.unlisted %}
   {#- scripts/export_markdown.py writes this copy after the build. #}
   <link rel="alternate" type="text/markdown" title="Markdown" href="{{ page.permalink | safe }}index.md" />
   {%- endif %}
@@ -89,7 +97,9 @@
   {%- elif term is defined -%}
     {%- set term_name = config.extra.keyword_display | get(key = term.name, default = term.name) -%}
     {%- if lang == "es" %}{% set term_name = config.extra.keyword_display_es | get(key = term.name, default = term_name) %}{% endif -%}
-    {%- set term_count = term.pages | length -%}
+    {%- set_global listed_term_pages = [] -%}
+    {%- for p in term.pages %}{% if not p.extra.unlisted %}{% set_global listed_term_pages = listed_term_pages | concat(with = [p]) %}{% endif %}{% endfor -%}
+    {%- set term_count = listed_term_pages | length -%}
     {%- if lang == "es" -%}
       {%- set term_noun = "texto" -%}
       {%- if term_count != 1 %}{% set term_noun = "textos" %}{% endif -%}
@@ -106,7 +116,7 @@
     {#- Name the latest pieces so the snippet says what the topic covers;
         keep it to one title when two would run past the snippet length. -#}
     {%- set_global term_titles = [] -%}
-    {%- for p in term.pages | slice(end = 2) -%}
+    {%- for p in listed_term_pages | slice(end = 2) -%}
       {%- set term_title = p.title | markdown(inline = true) | striptags | trim -%}
       {%- set term_title = "“" ~ term_title ~ "”" -%}
       {%- set_global term_titles = term_titles | concat(with = term_title) -%}
@@ -135,6 +145,8 @@
       {%- set meta_desc = "Federico Carrone. Building and writing at the intersection of technology and culture: Ethereum infrastructure, cryptography, programming languages, and 421, a magazine about culture and technology." -%}
     {%- endif -%}
   {%- endif %}
+  {%- set is_unlisted = false -%}
+  {%- if page is defined and page.extra.unlisted %}{% set is_unlisted = true %}{% set meta_robots = "noindex, nofollow" %}{% endif %}
   <meta name="robots" content="{% block robots %}{{ meta_robots }}{% endblock robots %}" />
   <meta name="description" content="{{ meta_desc }}" />
   <meta property="og:title" content="{%- block long_title -%}federicocarrone.com{%- endblock long_title -%}" />
@@ -213,7 +225,7 @@
   <meta name="twitter:site" content="@federicocarrone" />
   <meta name="twitter:creator" content="@federicocarrone" />
 
-  {%- if trs | length > 1 and current_path != "/search/" and current_path != "/es/search/" %}
+  {%- if trs | length > 1 and current_path != "/search/" and current_path != "/es/search/" and not is_unlisted %}
   {%- for t in trs | sort(attribute = "lang") %}
   <link rel="alternate" hreflang="{{ t.lang }}" href="{{ t.permalink | safe }}" />
   {%- if t.lang == "en" %}
