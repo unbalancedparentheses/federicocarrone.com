@@ -50,7 +50,7 @@ The real question is how much of that uncertainty we can cut down without giving
 
 In Manhattan, there was a legitimate instruction the system couldn't process. Sebastián Katz's question is even harder: what happens when the system smoothly processes a completely valid instruction that the owner of the money never authorized?
 
-## What Katz argues, and where I sit
+## What Katz argues
 
 Director of the undergraduate Economics program at the University of Buenos Aires (UBA), Katz knows his monetary history and avoids standard crypto clichés. In the last third of his essay he raises an excellent institutional question that much of the industry dodged for fifteen years. At the same time, several of his economic and technical claims about Bitcoin and Ethereum don't hold up against the data.
 
@@ -60,9 +60,7 @@ The first goes after Bitcoin as money and technology. Following Nobel laureate J
 
 The second is far stronger and still stands even if the first falls. It challenges Bitcoin as a property-rights system under technological shocks. Pointing to the December 2026 warnings on AI and cryptography, he notes that a ledger can stay intact while broken digital signatures let someone move another person's money in a valid-looking transaction. That sets up a tension between decentralized governance, property protection, and speed of adaptation, leaving three questions: who decides what went unwritten, what happens to coins that don't migrate (including the million attributed to Satoshi), and whether freezing them before or after a theft would be legitimate.
 
-Before answering, you should know where I sit. I founded LambdaClass in Buenos Aires, where we build core Ethereum infrastructure (*core devs*). We collaborate on Commit-Boost (coordination software handling roughly 40% of Ethereum's staked capital), build the `ethrex` execution client, a post-quantum consensus client (`ethlambda`), cryptographic proof systems, and, with Gattaca, automated market-making infrastructure (PropAMMs) routing around 20% of decentralized exchange volume on Ethereum's base layer. We have also started working with Bitcoin core developers, and I helped design UBA's [Licenciatura en Sistemas Complejos](https://economicas.uba.ar/lanzamiento-de-la-licenciatura-en-sistemas-complejos/) in the same school where Katz directs Economics. I have obvious skin in this debate, so I won't pretend to be neutral.
-
-Nor am I going to defend Bitcoin with Ethereum's arguments as if they were the same thing. My case rests on three ideas. **The cost of independently verifying the rules shapes who can abuse a monetary institution and how long it takes to notice. Modern cryptography has moved several technical limits Katz treats as fixed. And on top of an open base you can build intermediaries under different legal systems, while building a global base on top of national institutions only goes as far as countries can agree.** I'll start with December and property rights, move through money, the dollar on open rails, shared infrastructure, and cryptographic verification, and end back at Katz's core problem: how to change the rules without destroying them.
+My reply doesn't defend Bitcoin with Ethereum's arguments as if they were the same thing. It rests on three ideas. **The cost of independently verifying the rules shapes who can abuse a monetary institution and how long it takes to notice. Modern cryptography has moved several technical limits Katz treats as fixed. And on top of an open base you can build intermediaries under different legal systems, while building a global base on top of national institutions only goes as far as countries can agree.** I'll start with December and property rights, move through money, the dollar on open rails, shared infrastructure, and cryptographic verification, and end back at Katz's core problem: how to change the rules without destroying them.
 
 ## December 2026: whose coins are they?
 

@@ -9,7 +9,7 @@ description = "Bitcoin nació para que nadie pudiera cambiar las reglas del dine
 keywords = []
 [extra]
 unlisted = true
-source_hash = "5fc98ed157010c13"
+source_hash = "e68795bd93898d92"
 meta_description = "Una respuesta a Sebastián Katz sobre Bitcoin, Ethereum, verificabilidad, pruebas de conocimiento cero, PropAMMs y el trilema institucional de cambiar las reglas del dinero."
 author = "Federico Carrone"
 pinned = false
@@ -51,7 +51,7 @@ La pregunta de fondo es cuánta de esa incertidumbre podemos reducir sin renunci
 
 En Manhattan había una instrucción legítima que el sistema no podía procesar. La pregunta de Sebastián Katz es todavía más incómoda: ¿qué pasa cuando el sistema procesa sin inconvenientes una instrucción perfectamente válida que el dueño del dinero nunca autorizó?
 
-## Qué plantea Katz, y desde dónde escribo
+## Qué plantea Katz
 
 Director de la Licenciatura en Economía de la UBA, Katz conoce historia monetaria y evita los lugares comunes sobre cripto. En el último tercio de su ensayo hace una pregunta institucional excelente que buena parte del sector esquivó durante quince años. A la vez, varios de sus argumentos económicos y técnicos sobre Bitcoin y Ethereum no aguantan el contraste con los datos.
 
@@ -61,9 +61,7 @@ La primera ataca a Bitcoin como dinero y tecnología. Siguiendo al premio Nobel 
 
 La segunda es mucho más fuerte y queda en pie aunque la primera caiga. Ataca a Bitcoin como régimen de derechos de propiedad ante shocks tecnológicos. A partir de las alertas de diciembre de 2026 sobre inteligencia artificial y criptografía, señala que un registro puede seguir intacto mientras firmas digitales rotas dejan mover fondos ajenos como si fueran válidos. De ahí deduce una tensión entre gobernanza descentralizada, protección de la propiedad y velocidad de adaptación, y deja tres preguntas: quién decide en lo no escrito, qué hacer con las monedas que no migran (incluido el millón atribuido a Satoshi) y si sería legítimo congelarlas antes o después de un robo.
 
-Antes de contestar, corresponde contar desde dónde escribo. Fundé LambdaClass en Buenos Aires, donde desarrollamos infraestructura central de Ethereum (*core devs*). Colaboramos en Commit-Boost (software de coordinación por el que pasa cerca del 40% del capital en garantía de la red), construimos el cliente de ejecución `ethrex`, un cliente de consenso poscuántico (`ethlambda`), sistemas de pruebas criptográficas y, junto a Gattaca, infraestructura para mercados automatizados (PropAMMs) que canaliza cerca del 20% del volumen en mercados descentralizados de la capa base de Ethereum. También empezamos a trabajar con desarrolladores del núcleo de Bitcoin y participé en el diseño de la [Licenciatura en Sistemas Complejos](https://economicas.uba.ar/lanzamiento-de-la-licenciatura-en-sistemas-complejos/) de la UBA, en la misma facultad donde Katz dirige Economía. Tengo intereses directos y sesgos obvios, así que no voy a fingir neutralidad.
-
-Tampoco voy a defender a Bitcoin con argumentos de Ethereum como si fueran lo mismo. Mi postura cruza tres ideas. **El costo de verificar las reglas de manera independiente define quién puede abusar de una institución monetaria y cuánto tarda en notarse. La criptografía moderna movió varias restricciones técnicas que Katz da por fijas. Y sobre una base abierta se pueden construir intermediarios bajo distintos regímenes jurídicos, mientras que montar una base global sobre instituciones nacionales llega hasta donde llega el acuerdo entre países.** Arranco por diciembre y la propiedad, sigo por el dinero, el dólar en rieles abiertos, la infraestructura compartida y la verificación criptográfica, y cierro con el corazón del ensayo de Katz: cómo cambiar las reglas sin destruirlas.
+Mi respuesta no defiende a Bitcoin con argumentos de Ethereum como si fueran lo mismo. Se apoya en tres ideas. **El costo de verificar las reglas de manera independiente define quién puede abusar de una institución monetaria y cuánto tarda en notarse. La criptografía moderna movió varias restricciones técnicas que Katz da por fijas. Y sobre una base abierta se pueden construir intermediarios bajo distintos regímenes jurídicos, mientras que montar una base global sobre instituciones nacionales llega hasta donde llega el acuerdo entre países.** Arranco por diciembre y la propiedad, sigo por el dinero, el dólar en rieles abiertos, la infraestructura compartida y la verificación criptográfica, y cierro con el corazón del ensayo de Katz: cómo cambiar las reglas sin destruirlas.
 
 ## Diciembre de 2026: de quién son las monedas
 
