@@ -37,6 +37,8 @@ In U.S. Treasuries, Bank of New York Mellon (BNY Mellon) acts as the central set
 
 One intermediary going offline produced a $9 billion debt in hours and months of broken bookkeeping. In traditional finance every institution keeps its own closed ledger. When one piece breaks, nobody knows right away who owes what to whom without comparing books by hand across separate firms.
 
+## The Eurodollar system
+
 That opacity isn't a side flaw of modern money: it's how the global dollar actually works. For decades the world hasn't run on physical cash locked in vaults or bills printed by the Federal Reserve. It runs on the **Eurodollar system**, whose architecture has four core features that rarely make it into textbooks:
 
 **1. A private, closed ledger, not central-bank money.** The global dollar is ledger money: bank entries stitched across thousands of private books. Its wholesale plumbing rests on a de facto cartel of roughly twenty-five global dealer banks (the top five hold about a third of FX swap positions and the top twenty-five over 80%). Roughly $4 trillion a day runs through the CLS settlement platform alone, and in December 2022 the [Bank for International Settlements (BIS)](https://www.bis.org/publications/qr-202212/dollar-debt-fx-swaps-and-forwards-huge-missing-and-growing) documented more than $80 trillion in off-balance-sheet dollar payment obligations sitting in FX swaps and forwards, "missing" debt larger than U.S. Treasury bills, repo, and commercial paper combined, visible at best in bank footnotes. We already live on a distributed ledger, just a closed and opaque one.

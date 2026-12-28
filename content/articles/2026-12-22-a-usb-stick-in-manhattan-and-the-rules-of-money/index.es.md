@@ -9,7 +9,7 @@ description = "Bitcoin nació para que nadie pudiera cambiar las reglas del dine
 keywords = []
 [extra]
 unlisted = true
-source_hash = "70e1873a81afa0fe"
+source_hash = "1ffb291a590f241c"
 meta_description = "Una respuesta a Sebastián Katz sobre Bitcoin, Ethereum, verificabilidad, pruebas de conocimiento cero, PropAMMs y el trilema institucional de cambiar las reglas del dinero."
 author = "Federico Carrone"
 pinned = false
@@ -37,6 +37,8 @@ Parece el portafolio de *Pulp Fiction* cruzando la ciudad, salvo que en vez de b
 En el mercado de bonos del Tesoro, el Bank of New York Mellon (BNY Mellon) funciona como banco liquidador central donde se cierran las operaciones, e ICBC intermedia para fondos y clientes grandes. Al caerse sus sistemas, dejó de enviar instrucciones electrónicas y las operaciones ya pactadas quedaron trabadas. Según Reuters, ese tapón dejó a la filial debiéndole temporalmente USD 9.000 millones a BNY Mellon, muy por encima de su capital. Pekín tuvo que girar liquidez de urgencia y los dos bancos conciliaron el atraso a mano. El desorden duró meses: en diciembre de 2024, la [SEC amonestó formalmente a ICBC Financial Services](https://www.sec.gov/files/litigation/admin/2024/34-101794.pdf), sin multa civil, por casi cuatro meses de registros incompletos, cálculos inexactos y confirmaciones omitidas.
 
 Un solo intermediario desconectado produjo en horas una deuda de nueve mil millones de dólares y meses de contabilidad rota. Pasa porque en las finanzas tradicionales cada entidad lleva su libro cerrado. Cuando una pieza falla, nadie sabe de inmediato quién le debe qué a quién sin cruzar registros a mano entre organizaciones distintas.
+
+## El sistema eurodólar
 
 Esa opacidad no es un defecto menor del dinero moderno, sino cómo funciona de verdad el dólar global. Hace décadas que el mundo no opera con billetes físicos guardados en bóvedas ni con dinero impreso por la Reserva Federal. Opera sobre el **sistema eurodólar**, cuya arquitectura tiene cuatro rasgos clave que rara vez aparecen en los manuales:
 
