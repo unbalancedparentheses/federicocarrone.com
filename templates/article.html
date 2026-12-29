@@ -71,8 +71,6 @@
         <div class="end-matter">
           {{ article::cite(page = page, series_title = "", lang = lang) }}
 
-          {{ article::colophon(lang = lang) }}
-
           {% if page.taxonomies.keywords %}
           <ul class="tag-list" aria-label="{% if lang == "es" %}Temas{% else %}Keywords{% endif %}">
             {%- for keyword in page.taxonomies.keywords %}

@@ -395,10 +395,7 @@
     <div class="footer-brand">
       <a class="site-brand" href="{{ lp }}/">Federico Carrone</a>
       <p>{% if lang == "es" %}Buenos Aires. Escribo sobre lo que se compone con el tiempo.{% else %}Buenos Aires. Writing on what compounds over time.{% endif %}</p>
-      {#- Essays and episodes end with their own colophon saying the same. -#}
-      {%- if first_component != "articles" and first_component != "series" %}
       <p class="footer-llm">{% if lang == "es" %}Escribo con ayuda de IA. Las ideas y los errores son míos. <a href="/es/about/#how-i-write">Cómo escribo</a>.{% else %}I write with AI assistance. The ideas and mistakes are mine. <a href="/about/#how-i-write">How I write</a>.{% endif %}</p>
-      {%- endif %}
     </div>
     <div>
       <h2>{{ trans(key = "footer_contact", lang = lang) }}</h2>

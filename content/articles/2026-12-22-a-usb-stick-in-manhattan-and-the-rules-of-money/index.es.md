@@ -1,7 +1,7 @@
 +++
 title = "Un pendrive en Manhattan y las reglas del dinero"
 slug = "a-usb-stick-in-manhattan-and-the-rules-of-money"
-date = 2026-12-22
+date = 2026-12-29
 draft = false
 description = "Bitcoin nació para que nadie pudiera cambiar las reglas del dinero a su antojo. ¿Qué pasa cuando hay que cambiarlas de urgencia? Una respuesta a Sebastián Katz sobre verificabilidad, la jerarquía del dinero, infraestructura compartida, pruebas de conocimiento cero y gobernanza."
 [taxonomies]
@@ -9,7 +9,7 @@ description = "Bitcoin nació para que nadie pudiera cambiar las reglas del dine
 keywords = []
 [extra]
 unlisted = true
-source_hash = "cec58a74cd06d3ef"
+source_hash = "c2dc352ec452faa0"
 meta_description = "Una respuesta a Sebastián Katz sobre Bitcoin, Ethereum, verificabilidad, pruebas de conocimiento cero, PropAMMs y el trilema institucional de cambiar las reglas del dinero."
 author = "Federico Carrone"
 pinned = false
@@ -53,6 +53,8 @@ Sobre esos rieles, un parche de posguerra terminó convirtiéndose en la plomer�
 El problema de esa arquitectura es que las mismas mesas que deciden a quién prestar también crean los dólares contables con los que prestan, y todo el circuito depende del colateral. Mientras el ciclo sube, nadie hace demasiadas preguntas y la liquidez sobra. El tema es que la economía global necesita más bonos seguros y fáciles de vender de los que emiten los gobiernos, así que en cada auge los bancos terminan aceptando garantías cada vez más frágiles. Antes de 2007 eso rompió la disciplina de crédito y financió hipotecas impagables (*subprime*), bonos corporativos riesgosos en dólares fuera de Estados Unidos y burbujas de activos. En agosto de 2007 apareció la duda sobre cuánto valían esas garantías y el sistema se trabó del otro lado. Desde entonces, los grandes bancos achicaron el riesgo que toman en sus balances y el mundo quedó con una escasez crónica de dólares. Cada vez que vuelve el miedo, nadie presta contra garantías dudosas, todos corren hacia las letras del Tesoro estadounidense (la deuda corta más segura) y el crédito global se congela de golpe. La crisis asiática de 1997-98 ya había dado un adelanto, y desde 2007-08 pasó varias veces: 2011, 2013-14, 2018-19, marzo de 2020 y 2022-23.
 
 Como toda esta contabilidad ocurre fuera de Estados Unidos, la Reserva Federal tampoco la controla y apenas la ve. En 2008, mientras el sistema eurodólar se derrumbaba y desataba la peor crisis desde los años treinta, el propio *Beige Book*, el informe donde la Reserva Federal releva el pulso de la economía, mencionó la palabra "recesión" apenas cinco veces en todo el año. Como advierte el propio BIS, cuando llega un apretón de liquidez los bancos centrales terminan actuando "en la niebla".
+
+## Qué resuelve verificar
 
 La pregunta de fondo es cuánta de esa incertidumbre se puede bajar sin perder elasticidad. En su crítica a Bitcoin, Sebastián Katz parte de dos atributos clásicos del buen dinero (disciplina y elasticidad) y suma al final la integridad de los registros, la protección de la propiedad y la capacidad de adaptación. A esa lista le falta una variable clave: el costo de verificar por cuenta propia que las reglas se cumplen. Cada intermediario de confianza es un lugar donde algo puede fallar o donde alguien puede cambiar las reglas por su cuenta. Achicar esos puntos cambia cómo se reparte el poder. Hay que tener claro qué resuelve esa verificación y qué deja afuera:
 
@@ -216,7 +218,7 @@ Una tarjeta autoriza mensajes que después se compensan en neto entre bancos y a
 
 En energía y comisiones hay que separar las dos redes y sus modelos de seguridad. En Bitcoin, los mineros ordenan bloques mientras los nodos validan reglas, y la electricidad paga un presupuesto de seguridad, no el costo marginal de cada pago. Dos problemas económicos duros siguen abiertos: el gasto recurrente en seguridad tiene que crecer junto con el valor que vale la pena atacar, y cuando cae la emisión toda la seguridad pasa a depender de comisiones. La respuesta más sólida desde Bitcoin imagina una capa base tipo Fedwire descentralizado de alta densidad de valor, donde liquidaciones agrupadas pagan comisiones altas en dólares pero chicas frente al monto movido. Sigue siendo una hipótesis abierta. La comisión depende del espacio en bloque y no del monto transferido, esa apuesta todavía no pasó por mercados bajistas largos, y comisiones altas pueden empujar a los tenedores chicos hacia custodios, concentrando la propiedad efectiva.
 
-Ethereum eligió otro modelo. Dejó Proof of Work en 2022 con The Merge, bajó su consumo eléctrico en más de 99% y paga seguridad combinando emisión a validadores con demanda en capa base y capas 2, por lo que puede celebrar comisiones bajas sin vaciar el presupuesto de seguridad. Son dos apuestas distintas. Ethereum busca evolucionar como computadora financiera programable. Bitcoin apuesta al minimalismo y a la osificación: no tiene fundación ni un fundador activo al que presionar, y ancla su consenso en energía física en vez de capital depositado en custodios regulados. No se pueden emitir, presionar ni embargar kilovatios-hora. Esa fricción física le da a la prueba de trabajo un ancla fuera del sistema financiero especialmente valiosa bajo regímenes autoritarios. Eso no borra la concentración de *pools* de minado (como mostraron el Acuerdo de Nueva York y BIP-50), pero hace mucho más difícil cambiar reglas por presión jurídica o corporativa. En un mundo de déficits fiscales crónicos donde toda ancla política cede, esa previsibilidad es su producto.
+Ethereum eligió otro modelo. Dejó Proof of Work en 2022 con The Merge, bajó su consumo eléctrico en más de 99% y paga seguridad combinando emisión a validadores con demanda en capa base y capas 2, por lo que puede celebrar comisiones bajas sin vaciar el presupuesto de seguridad. Son dos apuestas distintas. Ethereum busca evolucionar como computadora financiera programable. Bitcoin apuesta al minimalismo y a la osificación: no tiene fundación ni un fundador activo al que presionar, y ancla su consenso en energía física en vez de capital depositado en custodios regulados. No se pueden emitir, presionar ni embargar kilovatios-hora. Esa fricción física le da a la prueba de trabajo un ancla fuera del sistema financiero especialmente valiosa bajo regímenes autoritarios. Eso no borra la concentración de *pools* de minado (como mostraron el Acuerdo de Nueva York y la división accidental de 2013), pero hace mucho más difícil cambiar reglas por presión jurídica o corporativa. En un mundo de déficits fiscales crónicos donde toda ancla política cede, esa previsibilidad es su producto.
 
 El error técnico central de Katz es sostener que el trilema entre escalabilidad, seguridad y descentralización es "virtualmente inescapable", citando el glosario de Coinbase en diciembre de 2026.
 
