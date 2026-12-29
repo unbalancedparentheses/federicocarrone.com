@@ -13,6 +13,8 @@ header_image_alt = "Six people standing on a stage in front of a screen with the
 
 A selection of press coverage, interviews and institutional publications about my work in technology, science and education.
 
+[Federico Carrone’s CV (PDF, in Spanish)](/cv-es.pdf)
+
 ## Press highlights
 
 {{ press(topic="featured", order="desc", show_kind=true) }}
