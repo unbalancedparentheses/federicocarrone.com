@@ -23,7 +23,7 @@ Reporting and commentary from external publications, grouped by topic and newest
 
 ### Licenciatura en Sistemas Complejos
 
-Coverage of the [Complex Systems degree](@/licenciatura-sistemas-complejos/_index.md) at the University of Buenos Aires, which I have directed since its approval by the Superior Council on December 16, 2026. The degree was presented on November 11 and is jointly offered by Economic Sciences and Engineering. [Official announcement of the approval](https://www.uba.ar/ubanoticias/noticias/1459). More about the launch in [The Degree We Wish We Could Have Studied](@/articles/2026-12-09-the-degree-we-wish-we-could-have-studied/index.md).
+Coverage of the [Complex Systems degree](@/licenciatura-sistemas-complejos/_index.md) at the University of Buenos Aires, which I created with faculty and researchers at UBA. The Superior Council approved it on December 16, 2026. The degree was presented on November 11 and is jointly offered by Economic Sciences and Engineering. [Official announcement of the approval](https://www.uba.ar/ubanoticias/noticias/1459). More about the launch in [The Degree We Wish We Could Have Studied](@/articles/2026-12-09-the-degree-we-wish-we-could-have-studied/index.md).
 
 {{ press(topic="lsc", kind="press", order="desc") }}
 

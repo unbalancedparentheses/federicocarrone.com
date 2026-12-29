@@ -5,7 +5,7 @@ description = "Prensa, publicaciones institucionales y entrevistas sobre Federic
 
 [extra]
 schema_type = "CollectionPage"
-source_hash = "ed1cd589251231ac"
+source_hash = "f2e486e5d8673d5d"
 meta_description = "Prensa y entrevistas de Federico Carrone sobre Ethereum, LambdaClass, ciencia, software libre y la Licenciatura en Sistemas Complejos de la UBA."
 header_image = "/images/photos/lsc-launch-fce-2026.webp"
 header_image_caption = "Presentación de la Licenciatura en Sistemas Complejos en la Facultad de Ciencias Económicas de la UBA, 11 de noviembre de 2026. Foto: UBA."
@@ -24,7 +24,7 @@ Notas y comentarios de medios externos, organizados por tema y de lo más nuevo 
 
 ### Licenciatura en Sistemas Complejos
 
-Notas sobre la [Licenciatura en Sistemas Complejos](@/licenciatura-sistemas-complejos/_index.es.md) de la Universidad de Buenos Aires, que dirijo desde su aprobación por el Consejo Superior el 16 de diciembre de 2026. La carrera fue presentada el 11 de noviembre y es conjunta entre Ciencias Económicas e Ingeniería. [Anuncio oficial de la aprobación](https://www.uba.ar/ubanoticias/noticias/1459). Sobre la presentación escribí [La carrera que nos hubiera gustado estudiar](@/articles/2026-12-09-the-degree-we-wish-we-could-have-studied/index.es.md).
+Notas sobre la [Licenciatura en Sistemas Complejos](@/licenciatura-sistemas-complejos/_index.es.md) de la Universidad de Buenos Aires, que creé junto con docentes e investigadores de la UBA. El Consejo Superior la aprobó el 16 de diciembre de 2026. La carrera fue presentada el 11 de noviembre y es conjunta entre Ciencias Económicas e Ingeniería. [Anuncio oficial de la aprobación](https://www.uba.ar/ubanoticias/noticias/1459). Sobre la presentación escribí [La carrera que nos hubiera gustado estudiar](@/articles/2026-12-09-the-degree-we-wish-we-could-have-studied/index.es.md).
 
 {{ press(topic="lsc", kind="press", order="desc") }}
 

@@ -6,7 +6,7 @@ description = "El mismo día que la UBA aprobó la Licenciatura en Sistemas Comp
 [taxonomies]
 keywords = ["education", "argentina", "complex systems"]
 [extra]
-source_hash = "42a4801cafa08bb9"
+source_hash = "9b76514b30abb023"
 meta_description = "La aprobación de la Licenciatura en Sistemas Complejos y los 50 años de recibido de mi viejo, el mismo día en la UBA."
 author = "Federico Carrone"
 header_image = "/images/photos/lsc-consejo-2026.webp"
@@ -15,7 +15,7 @@ header_image_note = "Ese día se aprobó la Licenciatura en Sistemas Complejos."
 header_image_alt = "Consejeros reunidos alrededor de la mesa del Consejo Superior de la UBA."
 +++
 
-Hoy el Consejo Superior de la UBA aprobó la [Licenciatura en Sistemas Complejos](@/licenciatura-sistemas-complejos/_index.es.md). A partir de hoy soy formalmente su director.
+Hoy el Consejo Superior de la UBA aprobó la [Licenciatura en Sistemas Complejos](@/licenciatura-sistemas-complejos/_index.es.md) que creé junto con docentes e investigadores de la Universidad.
 
 No pude asistir a la votación porque estuve toda la mañana charlando con estudiantes de la ORT interesados en la carrera.
 

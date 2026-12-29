@@ -17,7 +17,7 @@ header_image_note = "The day the council approved the Complex Systems degree."
 header_image_alt = "Council members gathered around the table at the University of Buenos Aires."
 +++
 
-Today the Superior Council of the University of Buenos Aires approved the [degree in Complex Systems](@/licenciatura-sistemas-complejos/_index.md). As of today, I'm officially its director.
+Today the Superior Council of the University of Buenos Aires approved the [degree in Complex Systems](@/licenciatura-sistemas-complejos/_index.md) that I created with faculty and researchers at the university.
 
 I couldn't attend the vote because I spent the whole morning talking to students at ORT who are interested in the program.
 
