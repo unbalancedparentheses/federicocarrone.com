@@ -37,6 +37,12 @@ Coverage of the [Complex Systems degree](@/licenciatura-sistemas-complejos/_inde
 
 {{ press(topic="science", kind="press", order="desc") }}
 
+### LambdaClass and Ethrex — project coverage
+
+External coverage of engineering projects and research from LambdaClass; these pieces do not necessarily mention me personally. Some outlets republish the same announcement.
+
+{{ press(topic="projects", kind="press", order="desc") }}
+
 ## Institutional publications
 
 {{ press(kind="institutional", order="desc") }}
