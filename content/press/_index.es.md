@@ -5,7 +5,7 @@ description = "Prensa, publicaciones institucionales y entrevistas sobre Federic
 
 [extra]
 schema_type = "CollectionPage"
-source_hash = "060f3d9085e06757"
+source_hash = "ee7d156bb34f5f0f"
 meta_description = "Prensa y entrevistas de Federico Carrone sobre Ethereum, LambdaClass, ciencia, software libre y la Licenciatura en Sistemas Complejos de la UBA."
 header_image = "/images/photos/lsc-launch-fce-2026.webp"
 header_image_caption = "Presentación de la Licenciatura en Sistemas Complejos en la Facultad de Ciencias Económicas de la UBA, 11 de noviembre de 2026. Foto: UBA."
@@ -37,6 +37,12 @@ Notas sobre la [Licenciatura en Sistemas Complejos](@/licenciatura-sistemas-comp
 ### Ciencia, investigación y software libre
 
 {{ press(topic="science", kind="press", order="desc") }}
+
+### LambdaClass y Ethrex — cobertura de proyectos
+
+Publicaciones externas sobre proyectos de ingeniería e investigación de LambdaClass; estas notas no necesariamente me mencionan personalmente. Algunos medios reproducen el mismo anuncio.
+
+{{ press(topic="projects", kind="press", order="desc") }}
 
 ## Publicaciones institucionales
 
