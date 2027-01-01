@@ -1,0 +1,919 @@
+<?xml version="1.0" encoding="UTF-8"?><rss xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/" version="2.0">
+    <channel>
+      <title>Federico Carrone</title>
+      <link>https://federicocarrone.com/es/</link>
+      <description>Federico Carrone. Construyo y escribo en la intersección entre tecnología y cultura.</description>
+      <generator>Zola</generator>
+      <language>es-AR</language>
+      <atom:link href="https://federicocarrone.com/es/series/edge-of-chaos/rss.xml" rel="self" type="application/rss+xml"/>
+      <lastBuildDate>Fri, 06 Jun 2025 00:00:00 +0000</lastBuildDate>
+      <item>
+          <title>Cuando los modelos de riesgo crean riesgo</title>
+          <pubDate>Fri, 06 Jun 2025 00:00:00 +0000</pubDate>
+          <author>mail@fcarrone.com (Federico Carrone)</author>
+          <link>https://federicocarrone.com/es/series/edge-of-chaos/when-risk-models-create-risk/</link>
+          <guid>https://federicocarrone.com/es/series/edge-of-chaos/when-risk-models-create-risk/</guid>
+          <description xml:base="https://federicocarrone.com/es/series/edge-of-chaos/when-risk-models-create-risk/">&lt;p&gt;El ensayo anterior terminó con la objeción de Taleb. La cola es donde está el riesgo, y la cola es justo la parte de la distribución que los datos se niegan a fijar. Si no podés conocer la probabilidad de la ruina, dejá de hacer como que podés. Cambiá tu exposición.&lt;&#x2F;p&gt;
+&lt;p&gt;Jón Daníelsson suma una versión institucional, más fría, del mismo argumento. Dice algo más fuerte que “los modelos de riesgo son imprecisos”: en finanzas, el acto de medir el riesgo cambia el riesgo. Un modelo funciona menos como un termómetro que se levanta frente al clima y más como una regla que se les entrega a personas que después operan, cubren, desapalancan, reportan y regulan de acuerdo con ella. El número entra en el sistema que intenta describir.&lt;&#x2F;p&gt;
+&lt;p&gt;Ese es el giro final de esta serie. Si todos se copian entre sí, los shocks chicos se propagan en cascada. Si todos usan el mismo modelo de riesgo, el modelo mismo se vuelve una de las cosas que copian.&lt;&#x2F;p&gt;</description>
+          <content:encoded><![CDATA[<p>El ensayo anterior terminó con la objeción de Taleb. La cola es donde está el riesgo, y la cola es justo la parte de la distribución que los datos se niegan a fijar. Si no podés conocer la probabilidad de la ruina, dejá de hacer como que podés. Cambiá tu exposición.</p>
+<p>Jón Daníelsson suma una versión institucional, más fría, del mismo argumento. Dice algo más fuerte que “los modelos de riesgo son imprecisos”: en finanzas, el acto de medir el riesgo cambia el riesgo. Un modelo funciona menos como un termómetro que se levanta frente al clima y más como una regla que se les entrega a personas que después operan, cubren, desapalancan, reportan y regulan de acuerdo con ella. El número entra en el sistema que intenta describir.</p>
+<p>Ese es el giro final de esta serie. Si todos se copian entre sí, los shocks chicos se propagan en cascada. Si todos usan el mismo modelo de riesgo, el modelo mismo se vuelve una de las cosas que copian.</p>
+<span id="continue-reading"></span><h2 id="i-risk-is-not-weather"><a class="zola-anchor" href="#i-risk-is-not-weather" aria-label="Anchor link for: i-risk-is-not-weather">#</a>I. El riesgo no es el clima</h2>
+<p>La distinción central de Daníelsson es simple. Algunos riesgos son mayormente exógenos. Una tormenta viene la midas o no. Tu pronóstico puede estar mal, pero el pronóstico no suele crear la tormenta.</p>
+<p>El riesgo financiero es distinto. Es endógeno. Lo genera la interacción de personas que miran los mismos precios, usan modelos parecidos, enfrentan restricciones parecidas y reaccionan unas a otras. Un movimiento chico del precio cambia la volatilidad medida. El cambio en la volatilidad medida cambia los límites de riesgo. Los límites de riesgo cambiados fuerzan ventas. Las ventas forzadas mueven los precios. El movimiento de precios confirma la advertencia del modelo y fuerza la venta siguiente.</p>
+<p>El ensayo sobre mercados inelásticos, antes en esta serie, mostró flujos que movían precios contra una curva de demanda empinada. Este bucle tiene otro disparador: el riesgo medido que cada mesa está mirando y sobre el que actúa al mismo tiempo.</p>
+<p><img src="/images/charts/risk-1-feedback-loop.png" alt="Un diagrama circular de retroalimentación. Una caída del precio sube el riesgo medido, el riesgo medido en alza hace que se activen los límites de riesgo, los límites activados fuerzan ventas, las ventas adelgazan la liquidez, y la liquidez delgada realimenta otra caída del precio." /></p>
+<p><em>El modelo de riesgo está adentro del mercado. Su salida cambia el comportamiento, y ese comportamiento cambia el mercado que el modelo intenta medir.</em></p>
+<p>Hacé correr el bucle directamente. Subí el apalancamiento o el monocultivo de reglas compartidas y el mismo primer shock se convierte en una cascada de ventas forzadas más grande; bajá la liquidez y cada venta le pega más fuerte al precio. Subir el monocultivo al máximo también es la lección del seguro de cartera de 1987: muchos balances siguiendo la misma regla de vender cuando el precio cae.</p>
+<figure class="risk-feedback-fig">
+  <div class="risk-feedback-sim">
+    <noscript>Esta simulación interactiva necesita JavaScript.</noscript>
+  </div>
+  <figcaption>Un shock chico en el precio sube el riesgo medido. Si muchos balances siguen la misma regla, las ventas forzadas empujan el precio para abajo, y eso vuelve a subir el riesgo medido.</figcaption>
+</figure>
+<script defer src="https://federicocarrone.com/js/risk-feedback.js?h=c6d11f8f25c8d8070d76"></script>
+<style>
+.risk-feedback-fig { margin: 2rem 0 3rem; text-align: center; }
+.risk-feedback-fig :not(figcaption) { max-height: none; }
+.risk-feedback-sim { display: flex; flex-direction: column; gap: .75rem; max-width: 560px; width: 100%; margin: 0 auto; }
+.risk-feedback-canvas { width: 100%; height: auto; border-radius: 6px; border: 1px solid rgba(128,128,128,.35); background: #fff; }
+.risk-feedback-readout { font-size: .85rem; line-height: 1.35; opacity: .86; font-variant-numeric: tabular-nums; }
+.risk-feedback-controls { display: flex; flex-direction: column; gap: .65rem; font-size: .85rem; }
+.risk-feedback-row { display: flex; flex-direction: column; gap: .15rem; text-align: left; }
+.risk-feedback-row input[type=range] { width: 100%; }
+.risk-feedback-label { opacity: .85; font-variant-numeric: tabular-nums; }
+.risk-feedback-fig figcaption { font-size: .85rem; opacity: .8; margin-top: 1rem; max-width: 620px; margin-left: auto; margin-right: auto; }
+</style>
+
+<p class="explore-backlink"><a href="/es/explore/feedback-and-cascades/#risk-feedback">Abrí esta simulación en Explorar &rarr;</a></p>
+<p>Esto es el Millennium Bridge en versión mercado. Cuando el puente de Londres se inauguró en 2000, los peatones sintieron un balanceo lateral mínimo y ajustaron sus pasos sin darse cuenta. Esos pasos sincronizados amplificaron el balanceo, que sincronizó todavía más a los peatones, que lo amplificaron otra vez. Nadie planeó el movimiento. Ningún shock externo tuvo que seguir empujando. La multitud y el puente hicieron la inestabilidad juntos.</p>
+<p>Los mercados hacen lo mismo con los balances.</p>
+<h2 id="ii-the-model-works-until-it-matters"><a class="zola-anchor" href="#ii-the-model-works-until-it-matters" aria-label="Anchor link for: ii-the-model-works-until-it-matters">#</a>II. El modelo funciona hasta que importa</h2>
+<p>Por eso el paper de Daníelsson de 2002, “The Emperor has no Clothes”, corta más hondo que una queja común sobre el Valor en Riesgo (VaR).</p>
+<p>La crítica habitual es que el VaR no ve las colas. Es cierto, pero conocido. El punto más filoso de Daníelsson es que los datos usados para estimar el riesgo vienen sobre todo de tiempos normales, cuando el sistema todavía no se está realimentando a sí mismo. En esos tiempos, el riesgo parece medible. La volatilidad es baja. Las correlaciones se portan bien. Las pérdidas históricas parecen acotadas. El modelo pasa sus pruebas.</p>
+<p>Después empieza la crisis, y el objeto que se mide cambia de naturaleza. El riesgo deja de parecer una propiedad de un activo y empieza a parecer una propiedad de una multitud. Gente que estaba diversificada descubre que todos tienen la misma posición. Gente que creía tener límites de riesgo descubre que los límites de riesgo de todos los demás se disparan al mismo tiempo. El modelo que parecía conservador en la calma se vuelve una palanca en el pánico.</p>
+<p>Así que la falla es performativa además de estadística. Un modelo de riesgo compartido puede hacer más frágil al mercado al hacer que todos respondan a la misma señal de la misma manera.</p>
+<h2 id="iii-the-hidden-danger-is-uniformity"><a class="zola-anchor" href="#iii-the-hidden-danger-is-uniformity" aria-label="Anchor link for: iii-the-hidden-danger-is-uniformity">#</a>III. El peligro oculto es la uniformidad</h2>
+<p>Este es el aporte más útil de Daníelsson a la historia. El apalancamiento importa, pero el monocultivo es el peligro más profundo.</p>
+<p>A los reguladores les gustan las reglas comunes porque las reglas comunes parecen justas. Mismos activos, mismas ponderaciones de riesgo, mismas fórmulas de capital, mismas pruebas de estrés (stress tests). Nadie recibe un trato especial. Todos son comparables. El sistema se vuelve legible.</p>
+<p>Pero un sistema legible puede ser un sistema sincronizado. Si cada banco mide el riesgo de la misma manera, cada banco ve caer el riesgo en el auge. Si cada banco ve caer el riesgo, a cada banco se le permite expandirse. Si cada banco se expande, los precios suben, las pérdidas parecen todavía menos probables y el modelo aprueba todavía más crecimiento del balance. Después el signo se da vuelta. El riesgo medido sube, el capital escasea y todos intentan achicarse a la vez.</p>
+<p><em>Antes de mirar: el mismo shock le pega a cien instituciones que usan un único modelo compartido, y después a cien que usan modelos distintos. Dibujá las ventas de todo el sistema en cada mundo.</em></p>
+<p><img src="/images/charts/risk-2-monoculture.png" alt="Un gráfico de la presión vendedora de todo el sistema a lo largo del tiempo. Un pico rojo muestra el monocultivo, donde las instituciones venden en el mismo momento. Una curva verde, más baja y más ancha, muestra cómo modelos y restricciones diversos reparten la respuesta en el tiempo." /></p>
+<p><em>Un modelo común convierte muchos balances en un solo reflejo. Las reglas heterogéneas reparten el mismo shock en el tiempo y reducen el pico de presión.</em></p>
+<p>Eso es un único error común gigante, copiado entre instituciones.</p>
+<p>Agosto de 2007 es el ejemplo limpio. En la segunda semana del mes, los fondos cuantitativos de acciones que usaban modelos parecidos de arbitraje estadístico se chocaron todos contra la pared a la vez. Cuando un fondo grande se desapalancó, hizo bajar justo las acciones que tenían los otros, cuyos modelos marcaron entonces el mismo riesgo y los obligaron a vender también, un dominó que ninguno podía ver desde adentro. El fondo Global Equity Opportunities de Goldman perdió casi un tercio de su valor, y su director financiero explicó la semana como “movimientos de 25 desvíos estándar, varios días seguidos”, eventos que según los modelos no deberían pasar en toda la vida del universo. No eran sorteos excepcionales. Eran la firma de muchas instituciones usando un mismo tipo de modelo y vendiéndose unas a otras. Amir Khandani y Andrew Lo reconstruyeron después el mecanismo y lo llamaron el desarme (the unwind).</p>
+<p>La lección es incómoda porque va en contra del instinto administrativo. Un sistema financiero hecho de instituciones heterogéneas, con modelos distintos, restricciones distintas, horizontes temporales distintos, maneras distintas de equivocarse, parece desprolijo. Es más difícil de supervisar. Es más difícil de comparar. Pero el desorden está haciendo un trabajo. La diversidad rompe la sincronización. Un mercado donde todos discrepan es molesto. Un mercado donde todos están de acuerdo es peligroso.</p>
+<h2 id="iv-microprudential-is-not-macroprudential"><a class="zola-anchor" href="#iv-microprudential-is-not-macroprudential" aria-label="Anchor link for: iv-microprudential-is-not-macroprudential">#</a>IV. Lo microprudencial no es lo macroprudencial</h2>
+<p>La distinción importa.</p>
+<p>La regulación microprudencial pregunta si cada institución es segura por sí sola. ¿Este banco tiene suficiente capital? ¿Esta cartera está dentro de su límite de VaR? ¿Esta mesa pasó su prueba de estrés?</p>
+<p>La regulación macroprudencial pregunta qué pasa cuando todas esas acciones, sensatas una por una, se toman juntas. Si cada banco vende el activo riesgoso para reducir el riesgo, ¿quién lo compra? Si cada modelo sube los márgenes a la vez, ¿quién pone la liquidez? Si cada institución intenta volverse más segura achicando su balance, ¿el sistema se vuelve más seguro o hunde el precio de lo que todos están vendiendo?</p>
+<p>Esto es Minsky en lenguaje regulatorio. La estabilidad baja el riesgo medido. El riesgo medido bajo invita al apalancamiento. El apalancamiento hace más peligrosa la próxima perturbación. Cuando llega la perturbación, los mismos controles de riesgo que parecían prudentes institución por institución pueden forzar un desapalancamiento colectivo.</p>
+<p>La solución mantiene la medición y la baja de rango. Dejá de confundir la seguridad medida de un banco con la seguridad del sistema. Una regla que hace más segura a una institución puede hacer más frágil al sistema si todos la siguen a la vez.</p>
+<h2 id="v-what-a-better-system-looks-like"><a class="zola-anchor" href="#v-what-a-better-system-looks-like" aria-label="Anchor link for: v-what-a-better-system-looks-like">#</a>V. Cómo se ve un sistema mejor</h2>
+<p>La respuesta de Daníelsson es estructural, no predictiva.</p>
+<p>Primero, preservar la diversidad. No obligar a todas las instituciones a usar el mismo modelo, el mismo horizonte de riesgo, la misma regla de operación, la misma respuesta de capital. Un mercado necesita distintos tipos de balances como un ecosistema necesita distintas especies. La uniformidad es eficiente justo hasta el momento en que se vuelve una cascada.</p>
+<p>Segundo, ir contra la prociclicidad. Si el riesgo medido es más bajo en el auge, ese es justo el momento en que los colchones deberían subir, no bajar. El capital y la liquidez se deberían acumular cuando parecen menos necesarios, porque ahí es cuando el sistema se está cargando en silencio.</p>
+<p>Tercero, construir holgura. La redundancia, la liquidez, los interruptores de circuito (circuit breakers), los bucles de retroalimentación más lentos y los límites al acoplamiento estrecho parecen un desperdicio en los períodos de calma. Por eso importan. La holgura existe para que los tiempos normales no se conviertan en la rampa de lanzamiento de una crisis.</p>
+<p>Cuarto, tratar las salidas de los modelos como señales, no como órdenes. Un número de riesgo debería abrir una conversación, no cerrarla. En el momento en que el número se vuelve una instrucción mecánica, puede volverse un mecanismo de sincronización.</p>
+<h2 id="vi-the-ai-version-of-the-same-problem"><a class="zola-anchor" href="#vi-the-ai-version-of-the-same-problem" aria-label="Anchor link for: vi-the-ai-version-of-the-same-problem">#</a>VI. La versión IA del mismo problema</h2>
+<p>Se está formando una versión nueva de este problema.</p>
+<p>Si cada banco construye su propio modelo chico, se van a equivocar de maneras distintas. Si todos los bancos y los reguladores se apoyan en el mismo puñado de modelos fundacionales (foundation models), los errores pueden quedar correlacionados. El modelo recomienda coberturas parecidas, marca riesgos parecidos, resume noticias parecidas, escribe escenarios de estrés parecidos y empuja decisiones parecidas en instituciones que creen estar actuando de forma independiente.</p>
+<p>Eso es riesgo endógeno con un sistema nervioso más rápido.</p>
+<p>El peligro es la persuasión, la centralización y el uso compartido. Una máquina común puede volverse un reflejo común. Y en un mercado, un reflejo común es la manera en que un movimiento chico se vuelve una estampida.</p>
+<h2 id="vii-the-final-lesson"><a class="zola-anchor" href="#vii-the-final-lesson" aria-label="Anchor link for: vii-the-final-lesson">#</a>VII. La lección final</h2>
+<p>La serie empezó con un crash del mercado que no tenía una causa lo bastante grande para explicarlo. Pasó por imanes, pilas de arena, burbujas, procesos de Hawkes, señales de alerta y la ignorancia de colas pesadas. Daníelsson da la moraleja institucional de todo.</p>
+<p>No construyas un sistema cuya seguridad dependa de que todos confíen en el mismo número frágil.</p>
+<p>El consejo de Taleb es personal: no te pares donde cae la cola. El consejo de Daníelsson es institucional: no hagas que todos se paren en el mismo lugar. El primero protege al individuo de la ruina. El segundo protege al sistema de la ruina sincronizada.</p>
+<p>Medí igual. Ajustá la cola, mirá la razón de ramificación, seguí la burbuja, buscá la recuperación que se hace más lenta, usá cada instrumento que describió esta serie. Solo mantené los instrumentos en su lugar. Existen para ayudarte a construir holgura, diversidad y convexidad antes de que empiece la cascada, no para certificar que la cascada no puede pasar.</p>
+<p>El borde es real. El número es inestable. El sistema está mirando el número. Por eso el diseño importa más que la estimación.</p>
+<aside class="toolkit">
+  <p class="toolkit-label">Caja de herramientas</p>
+  <p>Lo que este ensayo agregó al tablero de instrumentos de la serie.</p>
+<ul>
+<li><strong>Riesgo exógeno contra riesgo endógeno</strong>: la tormenta existe la midas o no; la estampida la hacen las personas que la miden. El riesgo financiero es sobre todo del segundo tipo.</li>
+<li><strong>El bucle</strong>: una caída del precio sube el riesgo medido, el riesgo medido en alza activa los límites, los límites activados fuerzan ventas, las ventas adelgazan la liquidez, y la liquidez delgada alimenta la próxima caída. El modelo está adentro del mercado que mide.</li>
+<li><strong>Monocultivo</strong>: un modelo de riesgo compartido es un mecanismo de sincronización. La diversidad de modelos, restricciones y horizontes rompe la sincronía, y el desorden está haciendo un trabajo.</li>
+<li><strong>Prudencia micro contra macro</strong>: que cada institución sea segura por sí sola no es lo mismo que que el sistema sea seguro. Preguntá quién compra cuando todos los modelos dicen vender.</li>
+<li><strong>Las reglas de diseño</strong>: preservar la diversidad, subir los colchones en el auge, construir holgura y tratar las salidas de los modelos como señales y no como órdenes.</li>
+</ul>
+<p>Lo que sigue: la moraleja institucional de toda la serie. El borde es real, el número es inestable, el sistema está mirando el número, así que el diseño le gana a la estimación.</p>
+
+</aside>
+<h2 id="further-reading"><a class="zola-anchor" href="#further-reading" aria-label="Anchor link for: further-reading">#</a>Lecturas recomendadas</h2>
+<p>Sobre el riesgo endógeno:</p>
+<ul>
+<li>Daníelsson, J., Shin, H. S., and Zigrand, J.-P. (2013). <a rel="noopener external" target="_blank" href="https://www.nber.org/books-and-chapters/quantifying-systemic-risk/endogenous-and-systemic-risk"><em>Endogenous and Systemic Risk</em></a>. En <em>Quantifying Systemic Risk</em>, University of Chicago Press.</li>
+<li>Daníelsson, J. (2002). <a rel="noopener external" target="_blank" href="https://doi.org/10.1016/S0378-4266(02)00263-7"><em>The Emperor has no Clothes: Limits to Risk Modelling</em></a>. Journal of Banking &amp; Finance, 26(7).</li>
+</ul>
+<p>Sobre las espirales de liquidez y el ciclo de apalancamiento:</p>
+<ul>
+<li>Brunnermeier, M. K., and Pedersen, L. H. (2009). <a rel="noopener external" target="_blank" href="https://doi.org/10.1093/rfs/hhn098"><em>Market Liquidity and Funding Liquidity</em></a>. Review of Financial Studies, 22(6). La “espiral de liquidez” que modela la simulación de arriba.</li>
+<li>Adrian, T., and Shin, H. S. (2010). <a rel="noopener external" target="_blank" href="https://doi.org/10.1016/j.jfi.2008.12.002"><em>Liquidity and Leverage</em></a>. Journal of Financial Intermediation, 19(3).</li>
+<li>Aymanns, C., and Farmer, J. D. (2015). <a rel="noopener external" target="_blank" href="https://ideas.repec.org/a/eee/dyncon/v50y2015icp155-179.html"><em>The Dynamics of the Leverage Cycle</em></a>. Journal of Economic Dynamics and Control, 50. Un modelo basado en agentes del ciclo de apalancamiento.</li>
+</ul>
+<p>Sobre el Millennium Bridge:</p>
+<ul>
+<li>Strogatz, S. H., Abrams, D. M., McRobie, A., Eckhardt, B., and Ott, E. (2005). <a rel="noopener external" target="_blank" href="https://www.nature.com/articles/438043a"><em>Crowd Synchrony on the Millennium Bridge</em></a>. Nature, 438(7064).</li>
+</ul>
+<p>Sobre el terremoto quant de 2007:</p>
+<ul>
+<li>Khandani, A. E., and Lo, A. W. (2011). <a rel="noopener external" target="_blank" href="https://web.mit.edu/Alo/www/Papers/august07.pdf"><em>What Happened to the Quants in August 2007? Evidence from Factors and Transactions Data</em></a>. Journal of Financial Markets, 14(1).</li>
+<li>Goldman Sachs. (2007). <a rel="noopener external" target="_blank" href="https://www.goldmansachs.com/pressroom/press-releases/2007/2007-08-13"><em>Goldman Sachs and Various Investors Including C.V. Starr &amp; Co., Inc., Perry Capital LLC and Eli Broad Invest $3 Billion in Global Equity Opportunities Fund</em></a>.</li>
+</ul>
+<p>Sobre el argumento institucional:</p>
+<ul>
+<li>Daníelsson, J. (2022). <a rel="noopener external" target="_blank" href="https://yalebooks.yale.edu/9780300265095/the-illusion-of-control/"><em>The Illusion of Control: Why Financial Crises Happen, and What We Can (and Can’t) Do About It</em></a>. Yale University Press.</li>
+</ul>
+<p>Sobre la IA como el nuevo monocultivo:</p>
+<ul>
+<li>Daníelsson, J., and Uthemann, A. (2023). <a rel="noopener external" target="_blank" href="https://arxiv.org/abs/2310.11293"><em>On the Use of Artificial Intelligence in Financial Regulations and the Impact on Financial Stability</em></a>. arXiv:2310.11293.</li>
+<li>Daníelsson, J., and Uthemann, A. (2025). <a rel="noopener external" target="_blank" href="https://eprints.lse.ac.uk/128657/"><em>Artificial Intelligence and Financial Crises</em></a>. Journal of Financial Stability, 80.</li>
+</ul>
+]]></content:encoded>
+      </item>
+      <item>
+          <title>Los límites del conocimiento</title>
+          <pubDate>Thu, 05 Jun 2025 00:00:00 +0000</pubDate>
+          <author>mail@fcarrone.com (Federico Carrone)</author>
+          <link>https://federicocarrone.com/es/series/edge-of-chaos/the-limits-of-knowing/</link>
+          <guid>https://federicocarrone.com/es/series/edge-of-chaos/the-limits-of-knowing/</guid>
+          <description xml:base="https://federicocarrone.com/es/series/edge-of-chaos/the-limits-of-knowing/">&lt;p&gt;Seis ensayos después, tenemos una caja de herramientas. La razón de ramificación de Bouchaud, el tiempo crítico de Sornette, el multiplicador de flujos de Gabaix y Koijen, la desaceleración de Scheffer: instrumentos distintos, todos apuntados a la misma condición, un sistema cargado cerca de su borde. Este ensayo trata sobre la trampa que estuvo sentada en la sala todo este tiempo. Esa condición, la distancia al borde, es lo más difícil de fijar justo en el tipo de sistema donde más importa. Nassim Taleb construyó una carrera sobre esta objeción, y es el argumento más fuerte contra todo lo anterior.&lt;&#x2F;p&gt;</description>
+          <content:encoded><![CDATA[<p>Seis ensayos después, tenemos una caja de herramientas. La razón de ramificación de Bouchaud, el tiempo crítico de Sornette, el multiplicador de flujos de Gabaix y Koijen, la desaceleración de Scheffer: instrumentos distintos, todos apuntados a la misma condición, un sistema cargado cerca de su borde. Este ensayo trata sobre la trampa que estuvo sentada en la sala todo este tiempo. Esa condición, la distancia al borde, es lo más difícil de fijar justo en el tipo de sistema donde más importa. Nassim Taleb construyó una carrera sobre esta objeción, y es el argumento más fuerte contra todo lo anterior.</p>
+<span id="continue-reading"></span><h2 id="i-where-counting-stops-working"><a class="zola-anchor" href="#i-where-counting-stops-working" aria-label="Anchor link for: i-where-counting-stops-working">#</a>I. Donde contar deja de funcionar</h2>
+<p>Casi toda la estadística descansa en una promesa silenciosa: juntá suficientes datos y el promedio se asienta en la verdad. Tirá una moneda mil veces y la fracción de caras queda cerca de un medio. Medí a mil personas y la altura promedio apenas se mueve cuando sumás a la siguiente. Esta es la ley de los grandes números, y en un mundo de colas delgadas funciona de maravilla.</p>
+<p><em>Adiviná primero: seguí sumando observaciones de colas pesadas y mirá el promedio acumulado. ¿Se asienta como el promedio de las alturas?</em></p>
+<p>En un mundo de colas pesadas (fat tails) casi no funciona.</p>
+<p><img src="/images/charts/limits-1-running-average.png" alt="Dos paneles, cada uno con un promedio acumulado en función de la cantidad de observaciones. A la izquierda, datos de colas delgadas: la línea oscila al principio y enseguida se aplana en un valor estable. A la derecha, datos de colas pesadas: la línea sigue dando sacudones hacia arriba en escalones, saltando cada vez que llega un nuevo extremo, sin asentarse nunca." /></p>
+<p><em>A la izquierda, con colas delgadas el promedio se asienta rápido, así que una muestra modesta te dice la verdad. A la derecha, con colas pesadas el promedio sigue saltando con cada nuevo extremo y no se asienta nunca, así que ninguna muestra que vayas a juntar lo fija.</em></p>
+<p>Mirá el panel de la derecha. Cuando la cola es lo bastante pesada, el promedio acumulado casi no se asienta. Se queda plano un rato, después llega una sola observación enorme y lo tira para arriba, y en las colas más pesadas esto se repite sin fin. La muestra está dominada por su miembro más grande, y al miembro más grande lo siguen superando. Para una magnitud de colas pesadas, lo que más querés saber, el tamaño del evento grande típico, es justo lo que tus datos se niegan a revelar, porque los datos siempre están a una gran sorpresa de reescribirlo.</p>
+<p>La palabra de Taleb para esto es preasintótica (preasymptotics). Los resultados de los libros de texto tratan sobre lo que pasa con datos infinitos. Con los datos finitos que tenés en la práctica, un mundo de colas pesadas es un lugar donde el peor evento hasta ahora nunca es una buena estimación del peor posible, donde la media puede no estar definida o, cuando existe, converger de forma penosamente lenta, y donde la próxima observación puede dominar todo lo anterior. La cola es donde vive todo el riesgo, y la cola es precisamente la región de la que nunca podés tener suficientes muestras.</p>
+<h2 id="ii-honesty-makes-it-worse"><a class="zola-anchor" href="#ii-honesty-makes-it-worse" aria-label="Anchor link for: ii-honesty-makes-it-worse">#</a>II. La honestidad lo empeora</h2>
+<p>Ahora supongamos que dejás eso de lado e insistís en que el mundo, después de todo, es de colas delgadas. Ajustás una linda campana de Gauss. Incluso así hay una trampa, y es sutil.</p>
+<p>Nunca sabés exactamente el ancho de la campana. Lo estimás a partir de los datos, y esa estimación tiene error. Y el error tiene su propio error, porque tu método de estimación es a su vez incierto, y así sucesivamente. Taleb y Pasquale Cirillo mostraron qué pasa cuando te tomás eso en serio. La cola engorda.</p>
+<p><img src="/images/charts/limits-2-errors-on-errors.png" alt="Un gráfico en escala logarítmica con dos curvas. Una, segura de su dispersión, es una campana de Gauss que cae en picada. La otra, insegura de su dispersión, queda por encima de la primera lejos en las colas, así que los extremos raros son mucho más probables." /></p>
+<p><em>Empezá con una campana de Gauss y admití que no estás seguro de su ancho. Promediá sobre esa incertidumbre y el resultado tiene colas pesadas: los extremos raros se vuelven mucho más probables. Ser honesto sobre no conocer el parámetro convierte una cola delgada en una pesada.</em></p>
+<p>El mecanismo es limpio una vez que lo ves. Parte del tiempo la dispersión verdadera es más grande que tu mejor estimación, y esos casos anchos tiran extremos mucho más seguido de lo que los casos angostos los suprimen, porque los extremos crecen más rápido de lo que se achican. Mezclá sobre tu incertidumbre y la mezcla tiene colas pesadas aunque cada ingrediente fuera una campana de Gauss. Taleb y Cirillo llaman a la consecuencia la paradoja del pronóstico (forecasting paradox): la distribución que deberías usar para predecir tiene colas más pesadas que la que ajustás al pasado, así que el futuro es estructuralmente más extremo que los datos con los que entrenaste. La certeza de colas delgadas es inalcanzable desde adentro, porque la incertidumbre honesta fabrica colas pesadas por sí sola.</p>
+<h2 id="iii-what-this-does-to-the-whole-series"><a class="zola-anchor" href="#iii-what-this-does-to-the-whole-series" aria-label="Anchor link for: iii-what-this-does-to-the-whole-series">#</a>III. Lo que esto le hace a toda la serie</h2>
+<p>Poné esto al lado de los cinco ensayos anteriores y corta hondo.</p>
+<p>El tiempo crítico de Sornette se estima ajustando una forma a una racha de precios. La razón de ramificación de Bouchaud se estima ajustando un proceso autoexcitado a las operaciones, y ya vimos a dos grupos cuidadosos discrepar sobre si sube o se mantiene estable. Las señales de alerta de Scheffer se estiman a partir de la varianza y la autocorrelación de una serie ruidosa. Cada una de ellas es una estimación de qué tan cerca de su punto crítico está un sistema, y el punto crítico es justo donde las estimaciones se vuelven inestables y hambrientas de muestras, sobre datos que ya de entrada tienen colas pesadas. Las herramientas te dicen que el sistema está cerca del borde, y estar cerca del borde es lo que hace temblorosas las propias lecturas de las herramientas. El planteo de Taleb, dicho sin vueltas, es que el número que persiguen estos métodos es el número en el que su propio contexto te prohíbe confiar.</p>
+<p>Acá hay un rival digno, y no es Sornette. Es Paul Embrechts, el decano de la teoría de valores extremos, cuya disciplina entera es la estimación rigurosa de colas: ajustar la curva correcta a los excesos, estimar el índice de cola, extrapolar más allá de tu dato más grande de forma fundamentada. Para Embrechts, la cola es difícil pero tratable, y el pesimismo de Taleb tira a la basura una caja de herramientas que funciona. La respuesta de Taleb es que la teoría de valores extremos muda el problema en vez de resolverlo: ahora tenés que estimar el índice de cola a partir de los pocos puntos que hay en la cola, y esa estimación es a su vez inestable y depende del umbral, que es el problema de los errores sobre errores con guardapolvo de laboratorio. Esa discusión no está resuelta, y probablemente no tenga solución, porque zanjarla requeriría justamente los abundantes datos de cola cuya ausencia es todo el punto.</p>
+<p>Arrastrá el umbral en el juguete de abajo. La estimación de Hill usa menos puntos a medida que se mete más hondo en la cola, y la misma muestra puede pasearse por mundos de riesgo muy distintos. El estimador está haciendo exactamente lo que tiene que hacer; son los datos los que se niegan a quedarse quietos.</p>
+<figure class="tail-estimator-fig">
+  <div class="tail-estimator-sim">
+    <noscript>Esta simulación interactiva necesita JavaScript.</noscript>
+  </div>
+  <figcaption>Mové el umbral y mirá cómo salta la estimación de Hill del índice de cola. Cuanto más te metés en la cola, menos observaciones quedan; la estimación se vuelve más relevante y menos estable al mismo tiempo.</figcaption>
+</figure>
+<script defer src="https://federicocarrone.com/js/tail-estimator.js?h=a258f19ff1d054bf1046"></script>
+<style>
+.tail-estimator-fig { margin: 2rem 0 3rem; text-align: center; }
+.tail-estimator-fig :not(figcaption) { max-height: none; }
+.tail-estimator-sim { display: flex; flex-direction: column; gap: .75rem; max-width: 560px; width: 100%; margin: 0 auto; }
+.tail-estimator-canvas { width: 100%; height: auto; border-radius: 6px; border: 1px solid rgba(128,128,128,.35); background: #fff; }
+.tail-estimator-readout { font-size: .85rem; line-height: 1.35; opacity: .86; font-variant-numeric: tabular-nums; }
+.tail-estimator-controls { display: flex; flex-direction: column; gap: .65rem; font-size: .85rem; }
+.tail-estimator-row { display: flex; flex-direction: column; gap: .15rem; text-align: left; }
+.tail-estimator-row input[type=range] { width: 100%; }
+.tail-estimator-label { opacity: .85; font-variant-numeric: tabular-nums; }
+.tail-estimator-bar { display: flex; justify-content: center; }
+.tail-estimator-bar button { font: inherit; padding: .25rem .75rem; border: 1px solid rgba(112,101,89,.45); border-radius: 5px; background: rgba(247,243,236,.9); color: inherit; cursor: pointer; }
+.tail-estimator-fig figcaption { font-size: .85rem; opacity: .8; margin-top: 1rem; max-width: 620px; margin-left: auto; margin-right: auto; }
+</style>
+
+<p class="explore-backlink"><a href="/es/explore/tails-and-uncertainty/#tail-estimator">Abrí esta simulación en Explorar &rarr;</a></p>
+<p>Long-Term Capital Management es el monumento a todo esto. El fondo lo manejaban algunas de las personas más capaces del área, entre ellas Myron Scholes y Robert Merton, que acababan de compartir el Nobel de 1997 por la matemática de las opciones. Sus modelos estaban calibrados con años de datos en los que las operaciones que favorecía habían convergido de forma confiable. En 1998, después de que Rusia defaulteara su deuda, dejaron de converger todas a la vez. El fondo perdió más de la mitad de su capital en cuestión de semanas, y la Reserva Federal tuvo que organizar un rescate de 3.600 millones de dólares por parte de catorce bancos para evitar que el desarme arrastrara al sistema con él. Los modelos no eran descuidados. Estaban ajustados a un pasado que no contenía el evento que los mató, que es la trampa preasintótica con muertos encima.</p>
+<h2 id="iv-so-what-do-you-actually-do"><a class="zola-anchor" href="#iv-so-what-do-you-actually-do" aria-label="Anchor link for: iv-so-what-do-you-actually-do">#</a>IV. Entonces, ¿qué hacés?</h2>
+<p>Podrías esperar que todo esto termine en un encogimiento de hombros: no se puede saber nada, así que no se puede hacer nada. No es así. No necesitás medir qué tan cerca está el borde para mantener la distancia, y en esa brecha vive el consejo práctico de Taleb.</p>
+<p>Si no podés conocer la probabilidad de la cola, dejá de intentar pronosticarla y cambiá tu exposición. Tené redundancia y holgura, justo lo que el ensayo sobre la eficiencia decía que se termina optimizando hasta desaparecer. Cortá el apalancamiento y el acoplamiento estrecho, porque son lo que convierte un shock local en una cascada. Tené un seguro barato contra los movimientos que no podés descartar, y compralo cuando está barato, que es durante la calma. Preferí posiciones que pierden un poco si te equivocás y ganan mucho si llega el evento raro, y no al revés. Nada de esto requiere saber cuándo, ni qué tan cerca del borde, ni qué grano dispara el derrumbe. Solo requiere creer que el borde es real y que probablemente esté más cerca de lo que parece.</p>
+<p>Esa es la resolución personal. Los diagnósticos de los ensayos anteriores no son bolas de cristal y no hay que operar con ellos como si lo fueran. Son detectores de régimen, y su trabajo honesto es cualitativo: avisarte cuando un mercado dejó de ser un lugar común de colas delgadas y se cargó cerca de su borde crítico. La subida acelerada de Sornette, la razón de ramificación de Bouchaud cerca de uno, la recuperación cada vez más lenta de Scheffer: todas son maneras de notar la misma condición. Y una vez que la notaste, no intentás pronosticar el crash. Te corrés de donde caería.</p>
+<p>Blake pintó a Newton en el fondo del mar, tan absorto en el diagrama bajo su compás que nunca se da vuelta para ver la roca oscura que tiene detrás. Las figuras de esta serie, Bouchaud, Sornette, Scheffer, están haciendo un trabajo real y hermoso con el compás. Taleb es el que te toca el hombro y señala la oscuridad. Querés a los dos. Medí lo que puedas, y prepará todo para lo que no podés medir. El último ensayo lleva esa misma lección de la cartera individual al sistema financiero en sí.</p>
+<aside class="toolkit">
+  <p class="toolkit-label">Caja de herramientas</p>
+  <p>Este ensayo no agrega un instrumento. Agrega las barras de error sobre todos ellos.</p>
+<ul>
+<li><strong>Preasintótica</strong>: con colas pesadas, el promedio acumulado nunca se asienta, y el peor evento hasta ahora es una mala estimación del peor posible. La cola es donde vive el riesgo, y la cola es la región de la que nunca podés tener suficientes muestras.</li>
+<li><strong>Errores sobre errores</strong>: admití una incertidumbre honesta sobre el ancho de una campana de Gauss y la mezcla sale con colas pesadas. La certeza de colas delgadas es inalcanzable desde adentro.</li>
+<li><strong>La paradoja del pronóstico</strong>: la distribución con la que deberías predecir tiene colas más pesadas que la que ajustás al pasado.</li>
+<li><strong>La pelea sin resolver</strong>: Embrechts dice que la cola es difícil pero tratable. Taleb dice que la estimación del índice de cola es la misma inestabilidad con guardapolvo de laboratorio. Zanjarla requeriría justamente los datos de cola que no existen.</li>
+</ul>
+<p>Lo que sigue: cada lectura de esta serie, la razón de ramificación, el tiempo crítico, las señales de alerta, es una estimación de la distancia al borde, y esa distancia es la magnitud que las colas pesadas mejor esconden. Usá los instrumentos como detectores de régimen, y cambiá tu exposición en vez de pronosticar.</p>
+
+</aside>
+<h2 id="further-reading"><a class="zola-anchor" href="#further-reading" aria-label="Anchor link for: further-reading">#</a>Lecturas recomendadas</h2>
+<p>La estadística de las colas pesadas:</p>
+<ul>
+<li>Taleb, N. N. (2020). <a rel="noopener external" target="_blank" href="https://arxiv.org/abs/2001.10488"><em>Statistical Consequences of Fat Tails</em></a>. STEM Academic Press.</li>
+<li>Embrechts, P., Klüppelberg, C., and Mikosch, T. (1997). <a rel="noopener external" target="_blank" href="https://link.springer.com/book/10.1007/978-3-642-33483-2"><em>Modelling Extremal Events for Insurance and Finance</em></a>. Springer.</li>
+<li>Hill, B. M. (1975). <a rel="noopener external" target="_blank" href="https://doi.org/10.1214/aos/1176343247"><em>A Simple General Approach to Inference About the Tail of a Distribution</em></a>. Annals of Statistics, 3(5). El estimador del índice de cola detrás de la simulación de arriba.</li>
+</ul>
+<p>Errores sobre errores y la paradoja del pronóstico:</p>
+<ul>
+<li>Taleb, N. N., and Cirillo, P. (2019). <a rel="noopener external" target="_blank" href="https://arxiv.org/abs/1912.00277"><em>Branching Epistemic Uncertainty and Thickness of Tails</em></a>. arXiv:1912.00277.</li>
+<li>Taleb, N. N., and Cirillo, P. (2025). <a rel="noopener external" target="_blank" href="https://doi.org/10.3390/risks13120247"><em>The Regress of Uncertainty and the Forecasting Paradox</em></a>. Risks, 13(12).</li>
+</ul>
+<p>Cuando un modelo ajustado se encontró con su cola:</p>
+<ul>
+<li>Federal Reserve History. <a rel="noopener external" target="_blank" href="https://www.federalreservehistory.org/essays/ltcm-near-failure"><em>Near Failure of Long-Term Capital Management</em></a>.</li>
+</ul>
+]]></content:encoded>
+      </item>
+      <item>
+          <title>Por qué la calma es peligrosa</title>
+          <pubDate>Wed, 04 Jun 2025 00:00:00 +0000</pubDate>
+          <author>mail@fcarrone.com (Federico Carrone)</author>
+          <link>https://federicocarrone.com/es/series/edge-of-chaos/why-the-calm-is-dangerous/</link>
+          <guid>https://federicocarrone.com/es/series/edge-of-chaos/why-the-calm-is-dangerous/</guid>
+          <description xml:base="https://federicocarrone.com/es/series/edge-of-chaos/why-the-calm-is-dangerous/">&lt;p&gt;Hasta ahora la serie trató sobre por qué ocurren los crashes y por qué no se pueden leer a partir de sus disparadores. Este ensayo trata sobre la rara recompensa práctica: la posibilidad de ver venir una ruptura. Un sistema que se acerca a un punto de quiebre (tipping point) muchas veces emite señales de alerta, y lo raro es dónde se esconden. Se esconden en la calma, en un sentido preciso y medible: el sistema más tranquilo puede ser el que está más cerca de romperse.&lt;&#x2F;p&gt;</description>
+          <content:encoded><![CDATA[<p>Hasta ahora la serie trató sobre por qué ocurren los crashes y por qué no se pueden leer a partir de sus disparadores. Este ensayo trata sobre la rara recompensa práctica: la posibilidad de ver venir una ruptura. Un sistema que se acerca a un punto de quiebre (tipping point) muchas veces emite señales de alerta, y lo raro es dónde se esconden. Se esconden en la calma, en un sentido preciso y medible: el sistema más tranquilo puede ser el que está más cerca de romperse.</p>
+<span id="continue-reading"></span><h2 id="i-a-ball-in-a-valley"><a class="zola-anchor" href="#i-a-ball-in-a-valley" aria-label="Anchor link for: i-a-ball-in-a-valley">#</a>I. Una pelota en un valle</h2>
+<p>Imaginate una pelota quieta en el fondo de un valle. Ese es un estado estable. Empujás la pelota y vuelve a rodar hacia abajo. El mercado está en su ánimo actual, el lago está claro, el clima está donde estuvo siempre, y las perturbaciones chicas no cambian eso, porque el valle mantiene la pelota en su lugar.</p>
+<p>Ahora imaginate que el valle se vuelve cada vez menos profundo, de a poco.</p>
+<p><img src="/images/charts/warn-1-ball-in-well.png" alt="Tres paneles, cada uno una curva con una pelota apoyada adentro. A la izquierda un valle profundo y angosto con la pelota en el fondo. En el medio un valle poco profundo y plano. A la derecha el valle casi se aplanó hasta ser una cornisa, con la pelota apoyada y a punto de rodar afuera." /></p>
+<p><em>Un estado estable es una pelota en un valle. Lejos de un punto de quiebre el valle es profundo y empinado, así que una pelota empujada vuelve rápido. A medida que el sistema se acerca al quiebre, el valle se aplana, la pelota vuelve despacio y deambula lejos, y al final el valle cede y la pelota rueda hacia otro estado.</em></p>
+<p>Ese aplanamiento es lo que parece, visto desde adentro, acercarse a un punto de quiebre. El estado sigue siendo estable, la pelota sigue en un valle, pero las paredes que la sostienen se están debilitando. Y un sistema en un valle que se aplana se comporta distinto de uno en un valle empinado, de maneras que podés ver sin saber nada de su funcionamiento interno.</p>
+<h2 id="ii-two-things-you-can-measure"><a class="zola-anchor" href="#ii-two-things-you-can-measure" aria-label="Anchor link for: ii-two-things-you-can-measure">#</a>II. Dos cosas que se pueden medir</h2>
+<p><em>Antes de seguir leyendo, adiviná: los mismos golpes aleatorios le pegan a una pelota en un valle profundo y a una pelota en uno poco profundo. ¿Qué dos diferencias aparecerían en un registro de la posición de cada pelota?</em></p>
+<p>Mirá una pelota en un valle profundo. La golpeás y vuelve disparada al fondo. Mirá una pelota en un valle poco profundo. La golpeás con la misma fuerza y vuelve despacio, tomándose su tiempo, y mientras tanto el zarandeo aleatorio común la empuja más lejos del fondo porque nada la tira de vuelta con fuerza. Dos cosas cambian a medida que el valle se aplana, y las dos aparecen en una serie de tiempo común y corriente.</p>
+<p><img src="/images/charts/warn-2-recovery.png" alt="Dos paneles. A la izquierda, dos líneas que deambulan bajo el mismo zarandeo aleatorio: una se queda en una banda estrecha, la otra oscila más ancho y se mueve más despacio. A la derecha, dos curvas que suben a medida que un sistema se acerca a su borde, una para el tamaño de las oscilaciones y otra para lo despacio que se recupera el sistema." /></p>
+<p><em>A la izquierda, golpes aleatorios del mismo tamaño producen meneos cortos y rápidos lejos del borde y un deambular ancho y lento cerca de él. A la derecha, a medida que el valle se aplana, suben juntos el tamaño de las oscilaciones (varianza) y la lentitud de la recuperación (autocorrelación).</em></p>
+<p>La primera es que la recuperación se vuelve más lenta. El sistema tarda más en sacarse de encima una perturbación, así que cada momento se parece más al inmediatamente anterior. Los estadísticos miden eso como autocorrelación en alza. La segunda es que las oscilaciones se vuelven más anchas, lo que se mide como varianza en alza. Recuperación más lenta y oscilaciones más anchas, llegando juntas, son la huella de un sistema que se acerca a una transición. El efecto completo tiene nombre: desaceleración crítica (critical slowing down).</p>
+<p>Esto es útil porque se puede detectar desde afuera. No necesitás un modelo del lago, ni del mercado, ni del clima. Mirás el deambular, y si la recuperación se hace más lenta y las oscilaciones se ensanchan, el valle se está aplanando, sea de lo que sea que esté hecho el valle.</p>
+<p>El juguete de abajo mantiene iguales los shocks y cambia solo el valle. A medida que el valle se aplana, la línea deambula más lejos y recuerda su última posición por más tiempo.</p>
+<figure class="slowing-fig">
+  <div class="slowing-sim">
+    <noscript>Esta simulación interactiva necesita JavaScript.</noscript>
+  </div>
+  <figcaption>Aplaná el valle y los mismos golpes aleatorios producen una recuperación más lenta, un deambular más amplio y más autocorrelación. Eso es la desaceleración crítica (critical slowing down).</figcaption>
+</figure>
+<script defer src="https://federicocarrone.com/js/slowing.js?h=e6627aa994b7cef41879"></script>
+<style>
+.slowing-fig { margin: 2rem 0 3rem; text-align: center; }
+.slowing-fig :not(figcaption) { max-height: none; }
+.slowing-sim { display: flex; flex-direction: column; gap: .75rem; max-width: 560px; width: 100%; margin: 0 auto; }
+.slowing-canvas { width: 100%; height: auto; border-radius: 6px; border: 1px solid rgba(128,128,128,.35); background: #fff; }
+.slowing-controls { display: flex; flex-direction: column; gap: .65rem; font-size: .85rem; width: 100%; }
+.slowing-row { display: flex; flex-direction: column; gap: .15rem; text-align: left; }
+.slowing-row input[type=range] { width: 100%; }
+.slowing-label, .slowing-readout { opacity: .85; font-variant-numeric: tabular-nums; }
+.slowing-fig figcaption { font-size: .85rem; opacity: .8; margin-top: 1rem; max-width: 620px; margin-left: auto; margin-right: auto; }
+</style>
+
+<p class="explore-backlink"><a href="/es/explore/tails-and-uncertainty/#slowing">Abrí esta simulación en Explorar &rarr;</a></p><h2 id="iii-lakes-climate-and-the-body"><a class="zola-anchor" href="#iii-lakes-climate-and-the-body" aria-label="Anchor link for: iii-lakes-climate-and-the-body">#</a>III. Lagos, clima y el cuerpo</h2>
+<p>Esto no empezó como una idea sobre mercados. Vino de la ecología, y la figura principal es Marten Scheffer.</p>
+<p>Los lagos poco profundos tienen dos estados. Agua clara con plantas en el fondo, y agua verde ahogada de algas. Un lago puede pasar de uno al otro de forma bastante repentina cuando los nutrientes se acumulan más allá de un umbral, y el salto es difícil de revertir una vez que ocurre. Scheffer y sus colegas mostraron que el salto se anuncia por adelantado. En los meses antes de que un lago se dé vuelta, se recupera más despacio de las perturbaciones y sus mediciones se vuelven más autocorrelacionadas y más variables, exactamente la firma de arriba.</p>
+<p>Lo llamativo es lo lejos que viaja la misma firma. El grupo de Scheffer y otros encontraron desaceleración crítica antes de cambios en el clima regional, antes de colapsos en poblaciones de peces y de fauna silvestre, e incluso antes de transiciones en el cuerpo, donde la advertencia aparece en la respiración antes de un ataque de asma o en la actividad cerebral antes de una crisis epiléptica. Maquinaria distinta, el mismo indicio estadístico. Es la universalidad del primer ensayo haciendo su trabajo una vez más. Cerca de un punto de quiebre los detalles se caen y solo queda la desaceleración, y por eso justamente un método armado para lagos se puede apuntar a un mercado.</p>
+<h2 id="iv-the-calm-that-builds-the-storm"><a class="zola-anchor" href="#iv-the-calm-that-builds-the-storm" aria-label="Anchor link for: iv-the-calm-that-builds-the-storm">#</a>IV. La calma que arma la tormenta</h2>
+<p>Apuntalo a los mercados y aparecen dos lecturas, que parecen contradecirse hasta que separás las escalas de tiempo.</p>
+<p>La primera es la directa. Antes de algunas crisis financieras, podés encontrar la firma de alerta temprana en los datos: correlaciones entre activos que suben, precios que revierten a la media más despacio, oscilaciones que se ensanchan durante el tramo tranquilo antes de la ruptura. El valle se está aplanando, y el aplanamiento se ve en la calma.</p>
+<p>La segunda viene de la economía, y es más vieja. La frase de Hyman Minsky era que la estabilidad es desestabilizadora. Una calma larga le da confianza a la gente, y la gente confiada toma apalancamiento y riesgo justamente porque últimamente no salió nada mal. Esa acumulación silenciosa de apalancamiento es lo que lleva al sistema hacia su borde. La calma ayuda a armar la tormenta.</p>
+<p>Podés ver las dos lecturas a la vez en la explosión de volatilidad de principios de 2018. Durante 2017 las acciones estadounidenses estuvieron tan tranquilas como pocas veces en la historia, con el VIX, el medidor de miedo del mercado, bajando hasta mínimos récord cerca de nueve y quedándose ahí durante meses. Esa quietud atrajo sumas enormes a apuestas a que iba a continuar; las populares eran productos que pagan un poco cada día tranquilo y para eso venden volatilidad. Ese es el reloj de Minsky: la calma misma armó una torre de posiciones amontonadas y apalancadas, todas apostando a más calma. Después, el 5 de febrero de 2018, una caída de más o menos cuatro por ciento en las acciones, fuerte pero para nada histórica, más que duplicó el VIX en una sola rueda. Las apuestas amontonadas en contra de la volatilidad explotaron, una nota de volatilidad inversa muy difundida perdió alrededor de nueve décimos de su valor de la noche a la mañana y fue liquidada en cuestión de días, y el desarme volvió a alimentar al mismo mercado que se suponía que estaba cubriendo. Un grano modesto, una pila cargada hasta el borde, una cascada.</p>
+<p>Estas lecturas parecen opuestas solo si te olvidás de que hay dos relojes. En el reloj lento, una calma larga construye fragilidad, en el sentido de Minsky, adormeciendo a todos para que se carguen. En el reloj rápido, justo cuando el sistema se acerca a su punto de quiebre, la calma se vuelve sutilmente nerviosa, con la recuperación más lenta y las oscilaciones más anchas, en el sentido de Scheffer. La quietud larga carga el sistema; la quietud tardía y extraña avisa que ya casi terminó de cargarse. Las dos dicen lo mismo, algo incómodo: muchas veces el riesgo se fabrica en silencio en la calma.</p>
+<h2 id="v-how-much-to-trust-it"><a class="zola-anchor" href="#v-how-much-to-trust-it" aria-label="Anchor link for: v-how-much-to-trust-it">#</a>V. Cuánto confiar en esto</h2>
+<p>No hay que venderlo de más, porque la misma fragilidad que persigue al resto de la serie persigue también a las señales de alerta. Son ruidosas. Gritan “ahí viene el lobo”, marcando transiciones que nunca llegan. Muchas veces son limpias solo en retrospectiva, cuando ya sabés dónde estuvo el crash y saliste a buscar lo que vino antes. Y medir qué tan cerca está un sistema de su punto de quiebre es la misma estimación inestable y hambrienta de muestras de la que trata íntegramente el próximo ensayo.</p>
+<p>Así que tratá la desaceleración crítica como una luz amarilla, no como un reloj. No te da la hora en que cede el suelo, solo que el suelo se está ablandando. Eso igual vale muchísimo, porque el instinto que corrige es el peligroso: leer una quietud larga como seguridad. El mercado más tranquilo, ese donde todos están de acuerdo y nada parece moverse, es justamente aquel cuyo valle puede estar aplanándose debajo.</p>
+<p>Lo que deja la pregunta alrededor de la cual esta serie viene dando vueltas desde el principio. Cada método de acá depende de un número, qué tan cerca está el sistema de su borde, y ese número es lo más difícil del mundo de medir en un sistema de colas pesadas. El próximo ensayo trata de por qué, y del hombre que construyó una carrera insistiendo en eso.</p>
+<aside class="toolkit">
+  <p class="toolkit-label">Caja de herramientas</p>
+  <p>Lo que este ensayo agregó al tablero de instrumentos de la serie.</p>
+<ul>
+<li><strong>Varianza</strong>: el ancho del deambular. Sube a medida que el valle se aplana, porque nada tira de la pelota de vuelta con fuerza.</li>
+<li><strong>Autocorrelación</strong>: cuánto se parece cada momento al anterior. Sube a medida que la recuperación se hace más lenta.</li>
+<li><strong>Desaceleración crítica</strong>: las dos subiendo juntas, la huella de un valle que se aplana, legible desde afuera sin ningún modelo de las entrañas del sistema.</li>
+<li><strong>Dos relojes</strong>: en el reloj lento de Minsky, una calma larga construye apalancamiento y fragilidad. En el reloj rápido de Scheffer, la calma tardía se vuelve sutilmente lenta y ancha. La quietud larga carga el sistema; la quietud extraña avisa que ya casi terminó de cargarse.</li>
+<li><strong>La nota</strong>: una luz amarilla, no un reloj. Ruidosa, propensa a gritar “ahí viene el lobo”, más limpia en retrospectiva.</li>
+</ul>
+<p>Lo que sigue: la única alerta temprana práctica de la serie, y la razón por la que “nada se mueve” no es lo mismo que “nada anda mal”.</p>
+
+</aside>
+<h2 id="further-reading"><a class="zola-anchor" href="#further-reading" aria-label="Anchor link for: further-reading">#</a>Lecturas recomendadas</h2>
+<p>Desaceleración crítica y señales de alerta temprana:</p>
+<ul>
+<li>Scheffer, M., Bascompte, J., Brock, W. A., et al. (2009). <a rel="noopener external" target="_blank" href="https://doi.org/10.1038/nature08227"><em>Early-warning Signals for Critical Transitions</em></a>. Nature, 461.</li>
+<li>Scheffer, M., Carpenter, S. R., Lenton, T. M., et al. (2012). <a rel="noopener external" target="_blank" href="https://doi.org/10.1126/science.1225244"><em>Anticipating Critical Transitions</em></a>. Science, 338(6105).</li>
+</ul>
+<p>Si los mercados realmente la muestran antes de un crash:</p>
+<ul>
+<li>Diks, C., Hommes, C., and Wang, J. (2019). <a rel="noopener external" target="_blank" href="https://doi.org/10.1007/s00181-018-1527-3"><em>Critical Slowing Down as an Early Warning Signal for Financial Crises?</em></a>. Empirical Economics, 57(4).</li>
+<li>Guttal, V., Raghavendra, S., Goel, N., and Hoarau, Q. (2016). <a rel="noopener external" target="_blank" href="https://doi.org/10.1371/journal.pone.0144198"><em>Lack of Critical Slowing Down Suggests that Financial Meltdowns Are Not Critical Transitions, yet Rising Variability Could Signal Systemic Risk</em></a>. PLOS ONE, 11(1).</li>
+</ul>
+<p>La estabilidad que engendra inestabilidad:</p>
+<ul>
+<li>Minsky, H. P. (1992). <a rel="noopener external" target="_blank" href="https://www.levyinstitute.org/pubs/wp74.pdf"><em>The Financial Instability Hypothesis</em></a>. Levy Economics Institute, Working Paper No. 74.</li>
+</ul>
+<p>La ruptura de las apuestas en contra de la volatilidad en 2018:</p>
+<ul>
+<li>Credit Suisse AG. (2018). <a rel="noopener external" target="_blank" href="https://www.prnewswire.com/news-releases/credit-suisse-ag-announces-that-the-nasdaq-stock-market-intends-to-suspend-trading-of-the-xiv-etns-following-the-market-close-on-february-15-2018-and-institute-delisting-proceedings-300599025.html"><em>Credit Suisse AG Announces that The Nasdaq Stock Market Intends to Suspend Trading of the XIV ETNs Following the Market Close on February 15, 2018 and Institute Delisting Proceedings</em></a>.</li>
+<li>U.S. SEC. (2021). <a rel="noopener external" target="_blank" href="https://www.sec.gov/files/litigation/admin/2021/33-10943.pdf"><em>In the Matter of S&amp;P Dow Jones Indices LLC</em></a>. Securities Act Release No. 10943.</li>
+</ul>
+]]></content:encoded>
+      </item>
+      <item>
+          <title>Qué mueve realmente los precios</title>
+          <pubDate>Tue, 03 Jun 2025 00:00:00 +0000</pubDate>
+          <author>mail@fcarrone.com (Federico Carrone)</author>
+          <link>https://federicocarrone.com/es/series/edge-of-chaos/what-actually-moves-prices/</link>
+          <guid>https://federicocarrone.com/es/series/edge-of-chaos/what-actually-moves-prices/</guid>
+          <description xml:base="https://federicocarrone.com/es/series/edge-of-chaos/what-actually-moves-prices/">&lt;p&gt;El ensayo anterior le puso un número a la reflexividad. Una razón de ramificación cercana a uno dice que el mercado pasa la mayor parte del tiempo reaccionando a sí mismo, con una operación que dispara la siguiente. Eso ya es un golpe duro para la imagen prolija en la que los precios mayormente digieren noticias de afuera.&lt;&#x2F;p&gt;
+&lt;p&gt;Pero hay un número todavía más limpio, y viene de la economía de la corriente principal y no de la econofísica. Xavier Gabaix y Ralph Koijen hicieron una pregunta directa: si un dólar entra al mercado accionario agregado, ¿cuánto sube el valor total del mercado?&lt;&#x2F;p&gt;
+&lt;p&gt;La intuición vieja dice que la respuesta debería estar cerca de un dólar, o quizás menos. Un mercado profundo debería absorber los flujos. Los precios deberían moverse sobre todo porque cambiaron los flujos de caja esperados, las tasas de descuento o las primas de riesgo. La presión compradora debería ser un detalle secundario.&lt;&#x2F;p&gt;
+&lt;p&gt;Su estimación es de unos cinco dólares.&lt;&#x2F;p&gt;
+&lt;p&gt;Ese es el puente reciente más importante hacia toda la historia de Al borde del caos. El mercado es un objeto inelástico, muy lejos del océano inmenso de la intuición vieja. Empujalo con flujos y se mueve todo el nivel.&lt;&#x2F;p&gt;
+&lt;p&gt;&lt;img src=&quot;&#x2F;images&#x2F;charts&#x2F;inelastic-1-flow-impact.png&quot; alt=&quot;Dos paneles. A la izquierda, un gráfico de barras que compara la intuición del mercado profundo, donde un dólar de flujo crea un dólar de valor de mercado, con la estimación del mercado inelástico, donde un dólar crea unos cinco dólares. A la derecha, una curva que muestra el impacto en precio de raíz cuadrada, que sube rápido al principio y después se aplana a medida que crece el tamaño de la orden.&quot; &#x2F;&gt;&lt;&#x2F;p&gt;
+&lt;p&gt;&lt;em&gt;El número macro nuevo y la ley de microestructura más vieja cuentan la misma historia. A nivel agregado, los flujos tienen un multiplicador. A nivel de cada operación, la liquidez latente hace que el impacto sea no lineal en vez de inofensivo.&lt;&#x2F;em&gt;&lt;&#x2F;p&gt;</description>
+          <content:encoded><![CDATA[<p>El ensayo anterior le puso un número a la reflexividad. Una razón de ramificación cercana a uno dice que el mercado pasa la mayor parte del tiempo reaccionando a sí mismo, con una operación que dispara la siguiente. Eso ya es un golpe duro para la imagen prolija en la que los precios mayormente digieren noticias de afuera.</p>
+<p>Pero hay un número todavía más limpio, y viene de la economía de la corriente principal y no de la econofísica. Xavier Gabaix y Ralph Koijen hicieron una pregunta directa: si un dólar entra al mercado accionario agregado, ¿cuánto sube el valor total del mercado?</p>
+<p>La intuición vieja dice que la respuesta debería estar cerca de un dólar, o quizás menos. Un mercado profundo debería absorber los flujos. Los precios deberían moverse sobre todo porque cambiaron los flujos de caja esperados, las tasas de descuento o las primas de riesgo. La presión compradora debería ser un detalle secundario.</p>
+<p>Su estimación es de unos cinco dólares.</p>
+<p>Ese es el puente reciente más importante hacia toda la historia de Al borde del caos. El mercado es un objeto inelástico, muy lejos del océano inmenso de la intuición vieja. Empujalo con flujos y se mueve todo el nivel.</p>
+<p><img src="/images/charts/inelastic-1-flow-impact.png" alt="Dos paneles. A la izquierda, un gráfico de barras que compara la intuición del mercado profundo, donde un dólar de flujo crea un dólar de valor de mercado, con la estimación del mercado inelástico, donde un dólar crea unos cinco dólares. A la derecha, una curva que muestra el impacto en precio de raíz cuadrada, que sube rápido al principio y después se aplana a medida que crece el tamaño de la orden." /></p>
+<p><em>El número macro nuevo y la ley de microestructura más vieja cuentan la misma historia. A nivel agregado, los flujos tienen un multiplicador. A nivel de cada operación, la liquidez latente hace que el impacto sea no lineal en vez de inofensivo.</em></p>
+<span id="continue-reading"></span><h2 id="i-the-missing-lever"><a class="zola-anchor" href="#i-the-missing-lever" aria-label="Anchor link for: i-the-missing-lever">#</a>I. La palanca que faltaba</h2>
+<p>Las finanzas estándar arrancan con una imagen reconfortante. Los precios se mueven porque llega información. Una empresa reporta ganancias, cambian las tasas, la inflación sorprende, empieza una guerra, mejora una tecnología. Los inversores actualizan sus creencias y los precios se ajustan.</p>
+<p>Esa imagen tiene un problema. Los movimientos de precio más grandes muchas veces no tienen una noticia lo bastante grande para explicarlos. Arrancamos la serie ahí, con 1987. Si los precios solo reflejan fundamentos, un crash sin un titular a la altura es una vergüenza.</p>
+<p>La hipótesis de mercados inelásticos (inelastic markets hypothesis) cambia la pregunta. Quizás la palanca que falta es el flujo y no una noticia oculta.</p>
+<p>El argumento de Gabaix y Koijen arranca de quién tiene realmente el mercado. Una gran parte de las acciones está en manos de instituciones con mandatos: fondos indexados, fondos de pensión, aseguradoras, fondos con fecha objetivo, fondos balanceados y otros asignadores cuya proporción en acciones no oscila libremente con cada cambio de precio. No se comportan como inversores de valor infinitamente elásticos que esperan absorber cualquier flujo a casi el mismo precio. Muchos están restringidos, atados a un benchmark, sujetos a reglas o son lentos.</p>
+<p>Si los tenedores marginales son inelásticos, entonces un flujo hacia las acciones no se absorbe en silencio. Los precios tienen que moverse mucho para que el mercado se equilibre.</p>
+<p>Ese es el resultado en una línea: en el agregado, un dólar de compras puede subir el valor del mercado en unos cinco dólares, con estimaciones que van más o menos de tres a ocho según el método. El centro de gravedad es el mismo. Los flujos tienen un multiplicador.</p>
+<h2 id="ii-why-this-is-bigger-than-money-moves-markets"><a class="zola-anchor" href="#ii-why-this-is-bigger-than-money-moves-markets" aria-label="Anchor link for: ii-why-this-is-bigger-than-money-moves-markets">#</a>II. Por qué esto es más grande que “la plata mueve los mercados”</h2>
+<p>Todo operador ya sabe que los flujos importan. Gabaix y Koijen convirtieron esa intuición en un objeto de la macrofinanzas. Usaron variables instrumentales granulares, aprovechando que las instituciones grandes reciben flujos por razones que en parte son idiosincráticas de la institución y no de todo el mercado. Esos shocks de flujo les permitieron estimar cuánto se mueve el mercado agregado cuando entra o sale plata.</p>
+<p>Eso importa porque convierte un eslogan de mesa de operaciones en un parámetro. La curva de demanda del mercado tiene pendiente. Su elasticidad es baja. Los precios agregados son sensibles a quién tiene que comprar, quién tiene que vender y qué dicen las noticias.</p>
+<p><img src="/images/charts/inelastic-2-demand-curve.png" alt="Un gráfico de precio contra flujo neto de compras con dos líneas que suben desde el origen. Una línea punteada con poca pendiente es la intuición elástica vieja, donde un flujo dado apenas mueve el precio. Una línea azul empinada es la estimación inelástica, donde el mismo flujo produce un movimiento de precio grande. Un marcador vertical muestra un tamaño de flujo que toca las dos líneas, y una flecha doble marca el movimiento de precio extra que agrega la pendiente." /></p>
+<p><em>Baja elasticidad es simplemente una curva de demanda empinada. El mismo dólar de flujo que apenas mueve un mercado profundo mueve a uno inelástico en un múltiplo, porque no hay suficientes contrapartes dispuestas a absorberlo cerca del precio actual.</em></p>
+<p>Mové la misma idea directamente. Dejá fijo el flujo y hacé más empinado el mercado, o dejá fijo el mercado y empujá más flujo a través de él.</p>
+<figure class="inelastic-fig">
+  <div class="inelastic-sim">
+    <noscript>Esta simulación interactiva necesita JavaScript.</noscript>
+  </div>
+  <figcaption>Cambiá el flujo y la elasticidad del mercado. El mismo flujo apenas mueve un mercado profundo y mueve un mercado inelástico varias veces más. La línea gris es la vieja intuición del mercado profundo; la línea azul empinada es la estimación inelástica; la brecha roja es el movimiento extra que suma el multiplicador.</figcaption>
+</figure>
+<script defer src="https://federicocarrone.com/js/inelastic.js?h=21bfac17aefa0dad7fc4"></script>
+<style>
+.inelastic-fig { margin: 2rem 0 3rem; text-align: center; }
+.inelastic-fig :not(figcaption) { max-height: none; }
+.inelastic-sim { display: flex; flex-direction: column; gap: .75rem; max-width: 560px; width: 100%; margin: 0 auto; }
+.inelastic-canvas { width: 100%; height: auto; border-radius: 6px; border: 1px solid rgba(128,128,128,.35); background: #fff; }
+.inelastic-controls { display: flex; flex-direction: column; gap: .65rem; font-size: .85rem; width: 100%; }
+.inelastic-row { display: flex; flex-direction: column; gap: .15rem; text-align: left; }
+.inelastic-row input[type=range] { width: 100%; }
+.inelastic-label { opacity: .85; font-variant-numeric: tabular-nums; }
+.inelastic-fig figcaption { font-size: .85rem; opacity: .8; margin-top: 1rem; max-width: 620px; margin-left: auto; margin-right: auto; }
+</style>
+
+<p class="explore-backlink"><a href="/es/explore/feedback-and-cascades/#inelastic">Abrí esta simulación en Explorar &rarr;</a></p>
+<p>Por eso el resultado es más grande que un paper empírico ingenioso. Cambia la ontología del precio. Un precio no es simplemente la mejor estimación del mercado de los fundamentos descontados. También es el punto donde se encuentran balances restringidos, mandatos, flujos y liquidez.</p>
+<p>En ese mundo, un precio puede moverse porque se movió la plata.</p>
+<h2 id="iii-bouchaud-connects-the-scales"><a class="zola-anchor" href="#iii-bouchaud-connects-the-scales" aria-label="Anchor link for: iii-bouchaud-connects-the-scales">#</a>III. Bouchaud conecta las escalas</h2>
+<p>Jean-Philippe Bouchaud reconoció de inmediato la forma del resultado, porque es la versión macro de lo que la microestructura de mercado venía midiendo hacía años.</p>
+<p><em>Adiviná primero: duplicá el tamaño de una orden grande. ¿Se duplica su impacto en el precio?</em></p>
+<p>A nivel de cada operación, las órdenes grandes mueven los precios con un patrón cóncavo que no se puede reducir a información. Una metaorden, una orden madre grande partida en muchas operaciones más chicas, tiende a seguir la ley de la raíz cuadrada del impacto en precio: el movimiento del precio crece más o menos con la raíz cuadrada del tamaño de la orden en relación con el volumen del mercado. Duplicás la orden y el impacto sube, pero menos que el doble.</p>
+<p>La imagen de liquidez latente de Bouchaud explica por qué. El libro de órdenes visible es delgado, pero el mercado más profundo contiene intenciones ocultas: gente dispuesta a comprar más abajo, vender más arriba o cambiar de idea a medida que se mueve el precio. La liquidez es latente, adaptativa y frágil, no una pila fija que está ahí esperando.</p>
+<p>Su respuesta a Gabaix y Koijen dice que el multiplicador macro y la ley de impacto micro no son hechos separados. Son la misma inelasticidad vista desde distancias distintas. A escala chica, una orden recorre la liquidez latente y mueve el precio. A escala grande, los flujos institucionales empujan contra un mercado cuya demanda no es lo bastante elástica para absorberlos.</p>
+<p>El puente importa. Significa que los dos lenguajes de la serie, la física de agentes que interactúan y la economía de los mercados agregados, describen el mismo objeto.</p>
+<h2 id="iv-what-this-adds-to-reflexivity"><a class="zola-anchor" href="#iv-what-this-adds-to-reflexivity" aria-label="Anchor link for: iv-what-this-adds-to-reflexivity">#</a>IV. Qué le agrega esto a la reflexividad</h2>
+<p>El ensayo sobre el proceso de Hawkes midió cuánto se disparan los mercados a sí mismos a lo largo del tiempo. Un evento engendra otro. La actividad se agrupa. La razón de ramificación se ubica cerca del punto de desborde.</p>
+<p>Los mercados inelásticos miden otro eje: cuánto se mueven los precios cuando llega flujo. Hawkes te da la reacción en cadena. La inelasticidad te da la palanca de cada eslabón de la cadena.</p>
+<p>Juntalos y el mecanismo queda claro. Una operación dispara más operaciones. Esas operaciones pegan contra un mercado inelástico. Como el mercado es inelástico, el precio se mueve más de lo que predeciría una historia de mercado profundo. Ese movimiento de precio cambia el apalancamiento, dispara rebalanceos mecánicos y modifica lo que otras estrategias están por hacer, lo que manda flujo nuevo de vuelta al mercado.</p>
+<p>Esto es el mercado trabajando sobre sí mismo. El último ensayo de la serie sigue una versión filosa de este bucle, donde lo que lo cierra no es el flujo sino un modelo de riesgo que todos están mirando al mismo tiempo.</p>
+<p>También aclara por qué el capital pasivo y atado a benchmarks puede tener efectos raros sobre el sistema. Indexar puede ser barato y racional para el inversor individual, pero a nivel del sistema puede achicar el grupo de inversores dispuestos a plantarse con fuerza contra los flujos. Si más plata se administra con reglas que asignan mecánicamente en vez de absorber activamente las dislocaciones, la curva de demanda agregada puede volverse más empinada. El mercado se vuelve más fácil de empujar.</p>
+<p>Eso no hace que indexar sea malo. Significa que la estructura del mercado cambió, y el impacto de los flujos en el precio pasa a ser un objeto de primer orden.</p>
+<h2 id="v-the-practical-consequence"><a class="zola-anchor" href="#v-the-practical-consequence" aria-label="Anchor link for: v-the-practical-consequence">#</a>V. La consecuencia práctica</h2>
+<p>La lección práctica deja a los fundamentos dentro de la imagen.</p>
+<p>La lección es que los fundamentos comparten el trabajo con los flujos, los mandatos, las reglas de rebalanceo, las restricciones de apalancamiento, los balances de los dealers y la liquidez. A veces esas fuerzas entran en silencio. A veces dominan.</p>
+<p>Eso explica por qué la misma noticia puede producir un movimiento chico en un régimen y uno enorme en otro. La noticia no es toda la causa. Es el grano. La pendiente es la inelasticidad del mercado, el amontonamiento en las mismas posiciones, el apalancamiento y la retroalimentación.</p>
+<p>También explica por qué “sin noticias” no es lo mismo que “sin causa”. Un rebalanceo de un fondo de pensión, un fondo de control de volatilidad que recorta exposición, un dealer cubriendo opciones, un fondo atendiendo rescates, una inclusión en un índice, un llamado de margen, una creación o un rescate de un ETF: no son titulares sobre flujos de caja futuros, pero son fuerzas mecánicas reales sobre el precio.</p>
+<p>Si suficientes de ellas apuntan para el mismo lado, el mercado se mueve.</p>
+<h2 id="vi-the-new-center-of-gravity"><a class="zola-anchor" href="#vi-the-new-center-of-gravity" aria-label="Anchor link for: vi-the-new-center-of-gravity">#</a>VI. El nuevo centro de gravedad</h2>
+<p>Por eso los mercados inelásticos merecen un lugar en esta serie. La vieja afirmación heterodoxa era que los precios y la volatilidad se generan mayormente desde adentro del mercado. Durante años eso sonó a envidia de la física o a folclore de operadores. Gabaix y Koijen le dieron un número macro de la corriente principal. Bouchaud conectó ese número con la microestructura.</p>
+<p>Esa convergencia es nueva e importante.</p>
+<p>La serie empezó con crashes sin causa. Después armó modelos donde las multitudes se dan vuelta, las pilas de arena se desmoronan en avalanchas, las burbujas se aceleran y las operaciones disparan operaciones. Los mercados inelásticos agregan el puente empírico que faltaba: cuando los flujos pegan contra el mercado agregado, los precios se mueven en un múltiplo del flujo. El borde es en parte una afirmación sobre un mercado cuya curva de demanda es más empinada de lo que permitía la teoría vieja.</p>
+<p>Así que la pregunta ya no es “¿qué noticia movió el mercado?”.</p>
+<p>La mejor pregunta es: ¿qué flujo pegó contra qué liquidez, en qué régimen, con qué retroalimentación esperando detrás?</p>
+<aside class="toolkit">
+  <p class="toolkit-label">Caja de herramientas</p>
+  <p>Lo que este ensayo agregó al tablero de instrumentos de la serie.</p>
+<ul>
+<li><strong>El multiplicador de flujos</strong>: un dólar que entra al mercado accionario agregado sube el valor total del mercado en unos cinco dólares, con estimaciones que van más o menos de tres a ocho. La curva de demanda del mercado es empinada, no profunda.</li>
+<li><strong>La ley de la raíz cuadrada</strong>: el impacto en precio de una orden grande crece como la raíz cuadrada de su tamaño en relación con el volumen del mercado. Duplicás la orden y el impacto sube, pero menos que el doble.</li>
+<li><strong>Liquidez latente</strong>: la profundidad del mercado no es una pila de órdenes en espera sino intenciones ocultas y adaptativas, y por eso el impacto es cóncavo y la liquidez es frágil.</li>
+<li><strong>El puente</strong>: el multiplicador macro y la ley de impacto micro son la misma inelasticidad vista desde distancias distintas.</li>
+</ul>
+<p>Lo que sigue: Hawkes dio la reacción en cadena; el multiplicador da la palanca de cada eslabón. Flujo por inelasticidad es la forma en que un disparador chico se convierte en un movimiento grande.</p>
+
+</aside>
+<h2 id="further-reading"><a class="zola-anchor" href="#further-reading" aria-label="Anchor link for: further-reading">#</a>Lecturas recomendadas</h2>
+<p>El resultado macro:</p>
+<ul>
+<li>Gabaix, X., and Koijen, R. S. J. (2021). <a rel="noopener external" target="_blank" href="https://www.nber.org/papers/w28967"><em>In Search of the Origins of Financial Fluctuations: The Inelastic Markets Hypothesis</em></a>. NBER Working Paper No. 28967.</li>
+<li>Gabaix, X., and Koijen, R. S. J. (2024). <a rel="noopener external" target="_blank" href="https://doi.org/10.1086/728743"><em>Granular Instrumental Variables</em></a>. Journal of Political Economy, 132(7). El método de estimación detrás del multiplicador.</li>
+</ul>
+<p>La interpretación desde la microestructura:</p>
+<ul>
+<li>Bouchaud, J.-P. (2022). <a rel="noopener external" target="_blank" href="https://arxiv.org/abs/2108.00242"><em>The Inelastic Market Hypothesis: A Microstructural Interpretation</em></a>. Quantitative Finance, 22(10).</li>
+</ul>
+<p>Los antecedentes de la ley de impacto:</p>
+<ul>
+<li>Toth, B., Lempérière, Y., Deremble, C., de Lataillade, J., Kockelkoren, J., and Bouchaud, J.-P. (2011). <a rel="noopener external" target="_blank" href="https://arxiv.org/abs/1105.1694"><em>Anomalous Price Impact and the Critical Nature of Liquidity in Financial Markets</em></a>. Physical Review X, 1.</li>
+<li>Bouchaud, J.-P., Farmer, J. D., and Lillo, F. (2009). <a rel="noopener external" target="_blank" href="https://arxiv.org/abs/0809.0822"><em>How Markets Slowly Digest Changes in Supply and Demand</em></a>. En <em>Handbook of Financial Markets: Dynamics and Evolution</em>, Elsevier. La revisión canónica sobre impacto y liquidez latente.</li>
+<li>Bouchaud, J.-P., Bonart, J., Donier, J., and Gould, M. (2018). <a rel="noopener external" target="_blank" href="https://doi.org/10.1017/9781316659335"><em>Trades, Quotes and Prices: Financial Markets Under the Microscope</em></a>. Cambridge University Press. El tratamiento en forma de libro del impacto y la liquidez latente.</li>
+<li>Maitrier, G., Loeper, G., Kanazawa, K., and Bouchaud, J.-P. (2025). <a rel="noopener external" target="_blank" href="https://arxiv.org/abs/2502.16246"><em>The “Double” Square-Root Law: Evidence for the Mechanical Origin of Market Impact</em></a>. arXiv:2502.16246. Datos de la Bolsa de Tokio que muestran que el impacto es mecánico, no informativo.</li>
+</ul>
+<p>Por qué el arbitraje no aplana la curva de demanda:</p>
+<ul>
+<li>Shleifer, A., and Vishny, R. W. (1997). <a rel="noopener external" target="_blank" href="https://doi.org/10.1111/j.1540-6261.1997.tb03807.x"><em>The Limits of Arbitrage</em></a>. Journal of Finance, 52(1).</li>
+</ul>
+]]></content:encoded>
+      </item>
+      <item>
+          <title>La reflexividad en números</title>
+          <pubDate>Mon, 02 Jun 2025 00:00:00 +0000</pubDate>
+          <author>mail@fcarrone.com (Federico Carrone)</author>
+          <link>https://federicocarrone.com/es/series/edge-of-chaos/reflexivity-by-the-numbers/</link>
+          <guid>https://federicocarrone.com/es/series/edge-of-chaos/reflexivity-by-the-numbers/</guid>
+          <description xml:base="https://federicocarrone.com/es/series/edge-of-chaos/reflexivity-by-the-numbers/">&lt;p&gt;Ya van tres ensayos y la misma idea sigue apareciendo con distintas palabras: los mercados reaccionan a sí mismos. Los precios se mueven porque los precios se movieron, y los grandes movimientos llegan sin una causa externa. George Soros armó toda una filosofía de inversión sobre esto y le puso nombre: reflexividad. Los mercados, decía, actúan sobre su propio reflejo, y ese reflejo vuelve a meterse en el mundo.&lt;&#x2F;p&gt;
+&lt;p&gt;Es una buena historia, y el problema de una buena historia es que lo explica todo y no predice nada hasta que alguien la convierte en un número. Este ensayo trata de ese número: cuánto de lo que hace un mercado es el mercado contestándose a sí mismo, y cuánto es respuesta a noticias reales de afuera. Eso se puede medir de verdad, y la herramienta viene de un lugar inesperado, el estudio de los terremotos.&lt;&#x2F;p&gt;</description>
+          <content:encoded><![CDATA[<p>Ya van tres ensayos y la misma idea sigue apareciendo con distintas palabras: los mercados reaccionan a sí mismos. Los precios se mueven porque los precios se movieron, y los grandes movimientos llegan sin una causa externa. George Soros armó toda una filosofía de inversión sobre esto y le puso nombre: reflexividad. Los mercados, decía, actúan sobre su propio reflejo, y ese reflejo vuelve a meterse en el mundo.</p>
+<p>Es una buena historia, y el problema de una buena historia es que lo explica todo y no predice nada hasta que alguien la convierte en un número. Este ensayo trata de ese número: cuánto de lo que hace un mercado es el mercado contestándose a sí mismo, y cuánto es respuesta a noticias reales de afuera. Eso se puede medir de verdad, y la herramienta viene de un lugar inesperado, el estudio de los terremotos.</p>
+<span id="continue-reading"></span><h2 id="i-aftershocks"><a class="zola-anchor" href="#i-aftershocks" aria-label="Anchor link for: i-aftershocks">#</a>I. Réplicas</h2>
+<p>Después de un gran terremoto vienen las réplicas. El primer sismo cambia la tensión en la roca de alrededor, lo que hace más probables otros sismos, que a su vez vuelven a cambiar la tensión. Un evento engendra otros. Los sismólogos necesitaban una forma de describir eventos que disparan su propia descendencia, y en 1971 un estadístico llamado Alan Hawkes escribió la matemática.</p>
+<p>La idea es lo bastante simple como para decirla en una oración. Normalmente los eventos llegan a una tasa de fondo estable. En un proceso de Hawkes, cada evento que ocurre sube temporalmente la probabilidad del siguiente, y ese empujón se desvanece con el tiempo. Cada llegada es una pequeña chispa que hace por un rato más probables otras chispas. Los sismos tienen réplicas. Los mails disparan respuestas que disparan más mails. Y las operaciones, resulta, disparan operaciones.</p>
+<p>Compará cómo se ve eso con eventos que de verdad no se hablan entre sí.</p>
+<p><img src="/images/charts/refl-1-hawkes-vs-poisson.png" alt="Dos paneles apilados sobre el mismo período de tiempo. El de arriba muestra eventos independientes como marcas repartidas de manera pareja. El de abajo muestra eventos autoexcitados amontonados en grupos apretados, con una línea roja que se dispara después de cada evento y decae entre uno y otro." /></p>
+<p><em>Arriba, eventos independientes: repartidos de forma pareja, sin memoria. Abajo, eventos autoexcitados: cada uno sube la probabilidad del siguiente, así que llegan en ráfagas. La línea roja es esa probabilidad que sube y baja. Los mercados se parecen al panel de abajo, no al de arriba.</em></p>
+<p>El panel de abajo es como se ve la actividad real de un mercado, y en las mesas de operaciones tiene un nombre conocido: agrupamiento de la volatilidad (volatility clustering). La calma trae calma y la turbulencia trae turbulencia, no porque las noticias lleguen en grupos sino porque cada movimiento provoca el siguiente. Ese agrupamiento es la huella visible de un mercado que se excita a sí mismo.</p>
+<p>Corré vos mismo la versión ramificada. Primero llega una chispa de afuera; cada evento que dispara puede disparar otros. Llevá la razón de ramificación (branching ratio) hacia uno y mirá cómo se estiran las familias.</p>
+<figure class="hawkes-fig">
+  <div class="hawkes-sim">
+    <noscript>Esta simulación interactiva necesita JavaScript.</noscript>
+  </div>
+  <figcaption>Llevá la razón de ramificación hacia uno. Un solo evento externo arranca una familia de eventos disparados; cerca del borde crítico, chispas chicas producen cascadas largas y agrupadas. Las marcas son eventos; la curva roja es la intensidad autoexcitada, o sea, qué tan probable es el próximo evento.</figcaption>
+</figure>
+<script defer src="https://federicocarrone.com/js/hawkes.js?h=0b1185f3512ae3daeb32"></script>
+<style>
+.hawkes-fig { margin: 2rem 0 3rem; text-align: center; }
+.hawkes-fig :not(figcaption) { max-height: none; }
+.hawkes-sim { display: flex; flex-direction: column; gap: .75rem; max-width: 560px; width: 100%; margin: 0 auto; }
+.hawkes-canvas { width: 100%; height: auto; border-radius: 6px; border: 1px solid rgba(128,128,128,.35); background: #fff; }
+.hawkes-controls { display: flex; flex-direction: column; gap: .65rem; font-size: .85rem; width: 100%; }
+.hawkes-row { display: flex; flex-direction: column; gap: .15rem; text-align: left; }
+.hawkes-row input[type=range] { width: 100%; }
+.hawkes-label, .hawkes-readout { opacity: .85; font-variant-numeric: tabular-nums; }
+.hawkes-bar { display: flex; align-items: center; gap: .5rem; flex-wrap: wrap; }
+.hawkes-bar button { font: inherit; font-size: .85rem; padding: .25rem .6rem; border: 1px solid rgba(128,128,128,.5); border-radius: 5px; background: transparent; color: inherit; cursor: pointer; }
+.hawkes-bar button:hover { border-color: currentColor; }
+.hawkes-readout { margin-left: auto; }
+.hawkes-fig figcaption { font-size: .85rem; opacity: .8; margin-top: 1rem; max-width: 620px; margin-left: auto; margin-right: auto; }
+@media (max-width: 640px) { .hawkes-readout { margin-left: 0; flex-basis: 100%; text-align: left; } }
+</style>
+
+<p class="explore-backlink"><a href="/es/explore/feedback-and-cascades/#hawkes">Abrí esta simulación en Explorar &rarr;</a></p><h2 id="ii-the-one-number"><a class="zola-anchor" href="#ii-the-one-number" aria-label="Anchor link for: ii-the-one-number">#</a>II. El único número</h2>
+<p>Los procesos de Hawkes traen un único número que mide exactamente lo que Soros señalaba a grandes rasgos. Se llama razón de ramificación, se escribe $n$, y responde una sola pregunta: en promedio, ¿cuántos eventos más dispara directamente cada evento?</p>
+<p>Si $n$ es chico, una chispa se apaga. Un evento dispara una fracción de evento, que dispara una fracción más chica, y la cadena muere casi enseguida. Si $n$ está cerca de uno, una chispa casi se sostiene sola: cada evento dispara a su vez casi un evento completo, la cadena se alarga, y el sistema queda colgado al borde de desbocarse. Con $n$ igual a uno, un solo evento desata una cadena que, en promedio, no termina nunca.</p>
+<p><em>Adiviná primero: con $n = 0.9$, ¿cuántos eventos termina causando una chispa de afuera, contando toda la familia de descendientes?</em></p>
+<p>Hay una fórmula limpia para el tamaño de la cadena que desata un disparador, contando todos sus descendientes: el tamaño promedio de la familia es $1/(1-n)$. Cuanto más se acerca $n$ a uno, más violentamente explota eso.</p>
+<p><img src="/images/charts/refl-2-branching.png" alt="Dos paneles. A la izquierda, una curva del tamaño promedio de la familia contra la razón de ramificación, que sube suave y después se dispara hacia el infinito cuando la razón se acerca a uno, con una franja que marca dónde se miden los mercados. A la derecha, una sola barra dividida en una porción chica que viene de noticias de afuera y una porción grande desatada por otras operaciones." /></p>
+<p><em>A la izquierda, la cadena total de un disparador, 1/(1-n), explotando a medida que n se acerca a uno. A la derecha, lo que implican las mediciones: con una razón de ramificación de alrededor de nueve décimos, la mayor parte de lo que hace un mercado es el mercado reaccionando a sí mismo.</em></p>
+<p>Así que la idea vaga se convirtió en una perilla. Girá $n$ de cero a uno y llevás un mercado de “responde sobre todo al mundo de afuera” a “habla sobre todo consigo mismo, a una chispa de desbocarse”.</p>
+<h2 id="iii-what-the-dial-reads"><a class="zola-anchor" href="#iii-what-the-dial-reads" aria-label="Anchor link for: iii-what-the-dial-reads">#</a>III. Qué marca la perilla</h2>
+<p>Dos grupos la midieron, los dos ajustando procesos de Hawkes a datos de futuros de alta frecuencia, y la respuesta es la parte interesante.</p>
+<p>Vladimir Filimonov y Didier Sornette, trabajando con futuros E-mini S&amp;P 500, encontraron una razón de ramificación alta y en aumento con el tiempo, con la proporción de actividad impulsada por noticias genuinas de afuera cayendo de aproximadamente un tercio a fines de los noventa a bastante menos que eso a fines de los 2000. Su lectura: los mercados se volvieron cada vez más reflexivos a medida que se automatizaba la operatoria, y la endogeneidad creciente es una señal de alerta, un sistema que se va corriendo hacia el punto de desborde.</p>
+<p>Stephen Hardiman, Nicolas Bercot y Jean-Philippe Bouchaud volvieron a analizar el mismo tipo de datos y discutieron la tendencia, aunque coincidieron en el nivel. Su estimación puso la razón de ramificación todavía más cerca de uno, alrededor de 0,9 y por encima, y más o menos estable entre 1998 y 2011 en vez de en aumento. Su lectura: los mercados no se están corriendo hacia la criticidad, estuvieron todo el tiempo sentados justo al lado.</p>
+<p>Fijate que los dos grupos discrepan sobre la tendencia y coinciden en lo principal. Esté subiendo o estable, el número es alto. Algo así como nueve de cada diez de los eventos que mueven un mercado son el mercado respondiendo a su propia actividad, no a noticias del mundo. Lo de afuera, la información real sobre empresas y economías que los precios supuestamente siguen, explica una porción chica. El resto es el eco.</p>
+<h2 id="iv-why-this-matters"><a class="zola-anchor" href="#iv-why-this-matters" aria-label="Anchor link for: iv-why-this-matters">#</a>IV. Por qué importa esto</h2>
+<p>Esta es la medición que está debajo de todo lo que afirmaron los ensayos anteriores. Cuando el primer ensayo dijo que los mercados están cerca de un punto crítico, esta es la evidencia: una razón de ramificación pegada a uno es como se ve la autoexcitación casi crítica en los datos de operaciones. Cuando el segundo dijo que los mercados son pilas de arena que se autoorganizan hasta el borde, esta es la pendiente, medida. Cuando el tercero describió las burbujas como retroalimentación desbocada, esta es la retroalimentación, cuantificada.</p>
+<p>También explica los eventos de mercado más raros de todos, los flash crashes, donde los precios se desploman y se recuperan en minutos sin ninguna noticia que valga la pena mencionar. El 6 de mayo de 2010 es el caso más limpio. Según el informe conjunto de la SEC y la CFTC, un solo fondo empezó a vender 75.000 contratos de futuros E-mini S&amp;P 500, unos 4.100 millones de dólares, a través de un algoritmo instruido para acompañar el 9 por ciento del volumen operado y para ignorar el precio y el tiempo. En un mercado preparado para amplificar, cada ejecución disparó la siguiente, el Dow cayó unos 998 puntos, cerca del 9 por ciento, en minutos, y después recuperó la mayor parte en la media hora siguiente. No llegó ninguna noticia que justificara nada de eso. Es una avalancha en un mercado cargado hasta el borde, el cuadro de Hawkes desarrollándose en tiempo real: un programa de venta común y corriente cuyos descendientes se desbocaron.</p>
+<h2 id="v-the-catch"><a class="zola-anchor" href="#v-the-catch" aria-label="Anchor link for: v-the-catch">#</a>V. La trampa</h2>
+<p>Tené cuidado con cuánto te apoyás en el número exacto, porque el desacuerdo entre los dos grupos no es ruido. Viene de decisiones de modelado: cómo suponés que el disparo se desvanece con el tiempo, qué ventana ajustás, cómo tratás las escalas de tiempo más rápidas. Cambiá eso y la razón de ramificación se mueve, y por eso un grupo cuidadoso lee una tendencia en aumento y otro lee una línea plana a partir del mismo tipo de datos.</p>
+<p>Eso debería volverte desconfiado de una manera específica. La razón de ramificación nos dice que el mercado está cerca de un punto crítico, y “cerca de un punto crítico” es justamente donde toda estimación se vuelve inestable y necesita muchísimos datos. La herramienta dice que el sistema está cerca del borde, y estar cerca del borde es lo que hace inestable la propia lectura de la herramienta. Medimos que el mercado es reflexivo, y la medición hereda la fragilidad de lo que midió.</p>
+<p>Esa tensión va derecho al resto de la serie. El próximo ensayo pregunta con cuánta fuerza los flujos mueven los precios una vez que arranca la reacción en cadena. Después preguntamos qué te pueden decir los períodos tranquilos antes de una cascada, y al final apretamos con la pregunta más difícil de todas: si el número que más querés, qué tan cerca está el mercado de su borde, es el número en el que menos podés confiar, ¿qué queda por hacer?</p>
+<aside class="toolkit">
+  <p class="toolkit-label">Caja de herramientas</p>
+  <p>Lo que este ensayo agregó al tablero de instrumentos de la serie.</p>
+<ul>
+<li><strong>$n$</strong>: la razón de ramificación, la cantidad promedio de eventos adicionales que dispara directamente cada evento. La reflexividad de Soros convertida en una perilla.</li>
+<li><strong>Tamaño de la familia</strong>: una chispa de afuera causa $1/(1-n)$ eventos en total, contando todos los descendientes. Con $n = 0.9$ son diez; con $n = 1$ la cadena en promedio no termina nunca, que es la criticidad escrita en forma de eventos.</li>
+<li><strong>La división</strong>: más o menos una fracción $1 - n$ de la actividad del mercado responde al mundo de afuera. Con el $n$ medido cerca de $0.9$, unos nueve de cada diez eventos son el mercado contestándose a sí mismo.</li>
+<li><strong>La salvedad</strong>: la lectura exacta depende de decisiones de ajuste, cómo se desvanece el disparo, qué ventana, qué escalas de tiempo. Por eso grupos cuidadosos discrepan sobre la tendencia aunque coinciden en que el nivel es alto.</li>
+</ul>
+<p>Lo que sigue: la primera distancia medida al borde, y la advertencia de que la medición hereda la fragilidad de lo que mide.</p>
+
+</aside>
+<h2 id="further-reading"><a class="zola-anchor" href="#further-reading" aria-label="Anchor link for: further-reading">#</a>Lecturas recomendadas</h2>
+<p>De dónde viene la idea:</p>
+<ul>
+<li>Soros, G. (2013). <a rel="noopener external" target="_blank" href="https://doi.org/10.1080/1350178X.2013.859415"><em>Fallibility, Reflexivity, and the Human Uncertainty Principle</em></a>. Journal of Economic Methodology, 20(4).</li>
+</ul>
+<p>El modelo autoexcitado y su uso en mercados:</p>
+<ul>
+<li>Hawkes, A. G. (1971). <a rel="noopener external" target="_blank" href="https://doi.org/10.1093/biomet/58.1.83"><em>Spectra of Some Self-Exciting and Mutually Exciting Point Processes</em></a>. Biometrika, 58(1).</li>
+<li>Bacry, E., Mastromatteo, I., and Muzy, J.-F. (2015). <a rel="noopener external" target="_blank" href="https://arxiv.org/abs/1502.04592"><em>Hawkes Processes in Finance</em></a>. Market Microstructure and Liquidity, 1(1).</li>
+</ul>
+<p>Cómo medir qué tan reflexivos son los mercados:</p>
+<ul>
+<li>Filimonov, V., and Sornette, D. (2012). <a rel="noopener external" target="_blank" href="https://arxiv.org/abs/1201.3572"><em>Quantifying Reflexivity in Financial Markets: Toward a Prediction of Flash Crashes</em></a>. Physical Review E, 85.</li>
+<li>Hardiman, S. J., Bercot, N., and Bouchaud, J.-P. (2013). <a rel="noopener external" target="_blank" href="https://arxiv.org/abs/1302.1405"><em>Critical Reflexivity in Financial Markets: a Hawkes Process Analysis</em></a>. European Physical Journal B, 86.</li>
+</ul>
+<p>El Flash Crash de 2010:</p>
+<ul>
+<li>U.S. SEC and CFTC (2010). <a rel="noopener external" target="_blank" href="https://www.sec.gov/files/marketevents-report.pdf"><em>Findings Regarding the Market Events of May 6, 2010</em></a>.</li>
+<li>Kirilenko, A., Kyle, A. S., Samadi, M., and Tuzun, T. (2017). <a rel="noopener external" target="_blank" href="https://doi.org/10.1111/jofi.12498"><em>The Flash Crash: High-Frequency Trading in an Electronic Market</em></a>. Journal of Finance, 72(3). La anatomía académica de la cascada.</li>
+</ul>
+]]></content:encoded>
+      </item>
+      <item>
+          <title>Más rápido que exponencial: ¿se puede ver venir un crash?</title>
+          <pubDate>Sun, 01 Jun 2025 00:00:00 +0000</pubDate>
+          <author>mail@fcarrone.com (Federico Carrone)</author>
+          <link>https://federicocarrone.com/es/series/edge-of-chaos/faster-than-exponential-can-you-see-a-crash-coming/</link>
+          <guid>https://federicocarrone.com/es/series/edge-of-chaos/faster-than-exponential-can-you-see-a-crash-coming/</guid>
+          <description xml:base="https://federicocarrone.com/es/series/edge-of-chaos/faster-than-exponential-can-you-see-a-crash-coming/">&lt;p&gt;Si le creés a los dos últimos ensayos, predecir es casi siempre una pérdida de tiempo. Los crashes vienen de adentro, los movimientos más grandes no tienen una causa que merezca ese nombre, y buscar el grano que desató la avalancha es buscar algo que nunca fue especial. Si te tomás eso en serio, lo único sensato es defenderse: tener margen, bajar el apalancamiento, esperar la caída.&lt;&#x2F;p&gt;
+&lt;p&gt;Didier Sornette pasó toda una carrera sosteniendo que eso es rendirse demasiado pronto. No para todos los crashes, sino para un tipo en particular, el estallido final de una burbuja. Su tesis es que una burbuja tiene una forma, que esa forma se puede ver mientras todavía se está armando, y que la forma te dice algo, con todas las salvedades de siempre, sobre cuándo se va a romper. Este es el caso optimista de la serie, y merece que se lo escuche con justicia, incluidos los lugares donde se cae.&lt;&#x2F;p&gt;</description>
+          <content:encoded><![CDATA[<p>Si le creés a los dos últimos ensayos, predecir es casi siempre una pérdida de tiempo. Los crashes vienen de adentro, los movimientos más grandes no tienen una causa que merezca ese nombre, y buscar el grano que desató la avalancha es buscar algo que nunca fue especial. Si te tomás eso en serio, lo único sensato es defenderse: tener margen, bajar el apalancamiento, esperar la caída.</p>
+<p>Didier Sornette pasó toda una carrera sosteniendo que eso es rendirse demasiado pronto. No para todos los crashes, sino para un tipo en particular, el estallido final de una burbuja. Su tesis es que una burbuja tiene una forma, que esa forma se puede ver mientras todavía se está armando, y que la forma te dice algo, con todas las salvedades de siempre, sobre cuándo se va a romper. Este es el caso optimista de la serie, y merece que se lo escuche con justicia, incluidos los lugares donde se cae.</p>
+<span id="continue-reading"></span><h2 id="i-two-kinds-of-growth"><a class="zola-anchor" href="#i-two-kinds-of-growth" aria-label="Anchor link for: i-two-kinds-of-growth">#</a>I. Dos tipos de crecimiento</h2>
+<p>Empecemos por la diferencia entre rápido y peligroso.</p>
+<p>El crecimiento exponencial es lo que hace el interés compuesto. Un porcentaje fijo por período, así que la cosa se duplica con un calendario regular. Parece dramático, pero la tasa de crecimiento es constante. Una cuenta de ahorro, una empresa sana, una población con natalidad estable: todo exponencial, todo sostenible en el sentido de que nada en la tasa se está acelerando.</p>
+<p>Una burbuja es otra cosa. En una burbuja crece la propia tasa de crecimiento. Los precios suben, y la suba atrae compradores que empujan los precios más rápido, lo que atrae todavía más compradores. El precio sube, y la velocidad de la suba sube con él. Esto es crecimiento más rápido que exponencial, y tiene una propiedad rara: no va hacia el infinito en un futuro lejano, va hacia el infinito en un momento finito y concreto. Los matemáticos lo llaman singularidad en tiempo finito. En un mercado no puede pasar literalmente, así que lo que la singularidad marca en realidad es el momento en que la tendencia se tiene que romper.</p>
+<p><em>Antes de mirar: las dos curvas de abajo arrancan subiendo juntas. ¿Qué truco de gráfico alcanzaría para distinguir un interés compuesto sano de una burbuja?</em></p>
+<p><img src="/images/charts/fte-1-superexponential.png" alt="Dos paneles. A la izquierda, en escala común, una curva exponencial y una más rápida que exponencial arrancan juntas; la más rápida se dobla hacia arriba y se dispara hacia una pared vertical en un momento fijo. A la derecha, en escala logarítmica, la exponencial es una recta mientras que la más rápida que exponencial sigue curvándose hacia arriba." /></p>
+<p><em>El crecimiento exponencial tiene una tasa constante, así que en escala logarítmica es una recta. El crecimiento más rápido que exponencial se sigue curvando hacia arriba incluso en escala logarítmica, y choca contra una pared en un tiempo finito. Esa pared es el peligro.</em></p>
+<p>Esa forma se ve en cualquier burbuja real. El Nasdaq Composite más que se duplicó solo en 1999, siguió acelerando hasta un pico de 5.048,62 el 10 de marzo de 2000, y después devolvió el 78 por ciento de su valor en los dos años y medio siguientes.</p>
+<p><img src="/images/charts/realdata-2-nasdaq-dotcom.png" alt="Una línea que pasa por cuatro puntos fechados: el Nasdaq Composite a fines de 1998 y de 1999, su pico de marzo de 2000 y su piso de 2002, subiendo cada vez más empinada y después desplomándose." /></p>
+<p><em>La burbuja puntocom en el Nasdaq Composite, a partir de unos pocos cierres verificados. La subida se empina hacia el pico, la marca del crecimiento más rápido que exponencial, y la caída devuelve años de ganancias.</em></p>
+<p>El panel en escala logarítmica de la derecha es la prueba rápida. Un interés compuesto estable ahí es una recta. Una burbuja se sigue doblando hacia arriba, porque la tasa no para de subir, y esa curva hacia arriba es la huella de la retroalimentación positiva que no puede durar.</p>
+<h2 id="ii-the-wobble-that-gives-it-away"><a class="zola-anchor" href="#ii-the-wobble-that-gives-it-away" aria-label="Anchor link for: ii-the-wobble-that-gives-it-away">#</a>II. El temblor que la delata</h2>
+<p>Acá es donde Sornette va más allá que todos los demás. Sostiene que la subida hacia la singularidad no es suave. Trae oscilaciones, y las oscilaciones se aceleran a medida que se acerca el tiempo crítico, apretándose cada vez más hacia el final.</p>
+<p><img src="/images/charts/fte-2-logperiodic.png" alt="Una trayectoria de precio que sube cada vez más rápido mientras oscila, con vaivenes que se vuelven más rápidos y más apretados a medida que se acerca a una línea vertical punteada marcada como el momento predicho del crash, después de la cual cae." /></p>
+<p><em>La burbuja se acelera, y los temblores de la subida se vuelven más rápidos a medida que se acerca el final. El modelo de Sornette ajusta esta forma para estimar el momento del crash. Los temblores son la parte que supuestamente te deja leer el reloj.</em></p>
+<p>El nombre técnico es ley de potencias log-periódica (log-periodic power law), y la intuición detrás del temblor es que el comportamiento de manada tiene una especie de ritmo, un eco discreto que se comprime en el tiempo a medida que el sistema se tensa hacia su punto crítico. No hace falta la maquinaria. La tesis es simplemente que una burbuja en formación tiene a la vez una tendencia que se acelera y un temblor que se acelera, y que ajustar las dos cosas juntas fija el tiempo crítico mejor que la tendencia sola. Sornette armó todo un programa de investigación alrededor de esto, el Financial Crisis Observatory de la ETH de Zúrich, dedicado a ajustar estas formas a mercados en vivo y a registrar los pronósticos por adelantado.</p>
+<p>Mové la forma vos mismo. Más retroalimentación dobla la trayectoria con más fuerza; más temblor hace más visible el reloj; mover el tiempo crítico corre la pared. La idea es ver la geometría, no hacer de cuenta que la fecha se puede medir limpiamente a partir de datos reales.</p>
+<figure class="lppls-fig">
+  <div class="lppls-sim">
+    <noscript>Esta simulación interactiva necesita JavaScript.</noscript>
+  </div>
+  <figcaption>Mové los controles de crecimiento, feedback, oscilación y tiempo crítico. La trayectoria se curva para arriba más rápido que un crecimiento exponencial, mientras las oscilaciones se comprimen a medida que se acerca el tiempo crítico.</figcaption>
+</figure>
+<script defer src="https://federicocarrone.com/js/lppls.js?h=d1159fe691d17ac5484b"></script>
+<style>
+.lppls-fig { margin: 2rem 0 3rem; text-align: center; }
+.lppls-fig :not(figcaption) { max-height: none; }
+.lppls-sim { display: flex; flex-direction: column; gap: .75rem; max-width: 560px; width: 100%; margin: 0 auto; }
+.lppls-canvas { width: 100%; height: auto; border-radius: 6px; border: 1px solid rgba(128,128,128,.35); background: #fff; }
+.lppls-readout { font-size: .85rem; line-height: 1.35; opacity: .86; font-variant-numeric: tabular-nums; }
+.lppls-controls { display: flex; flex-direction: column; gap: .65rem; font-size: .85rem; }
+.lppls-row { display: flex; flex-direction: column; gap: .15rem; text-align: left; }
+.lppls-row input[type=range] { width: 100%; }
+.lppls-label { opacity: .85; font-variant-numeric: tabular-nums; }
+.lppls-fig figcaption { font-size: .85rem; opacity: .8; margin-top: 1rem; max-width: 620px; margin-left: auto; margin-right: auto; }
+</style>
+
+<p class="explore-backlink"><a href="/es/explore/tails-and-uncertainty/#lppls">Abrí esta simulación en Explorar &rarr;</a></p><h2 id="iii-dragon-kings-and-black-swans"><a class="zola-anchor" href="#iii-dragon-kings-and-black-swans" aria-label="Anchor link for: iii-dragon-kings-and-black-swans">#</a>III. Reyes dragón y cisnes negros</h2>
+<p>Esta es una pelea directa con Taleb, y Sornette la eligió a propósito.</p>
+<p>El cisne negro de Taleb es un evento tan lejos en la cola que en la práctica es impredecible. En el lenguaje de los ensayos anteriores, está sobre la recta de la ley de potencias: raro, grande, pero del mismo tipo que un evento chico, solo un resultado más extremo de la misma distribución. No tiene nada de especial salvo su tamaño, así que nada te permite verlo venir.</p>
+<p>La respuesta de Sornette es el rey dragón (dragon king). Su tesis es que los eventos más grandes de todos, en algunos sistemas, no están sobre la recta. Son una población aparte, generada por un mecanismo distinto, la retroalimentación desbocada de una burbuja que llega a su punto crítico. Y como tienen su propio mecanismo, dejan su propia firma, lo que significa que son en parte previsibles de una forma en que un cisne negro no lo es.</p>
+<p><img src="/images/charts/fte-3-dragon-king.png" alt="Un gráfico log-log del tamaño del evento contra la frecuencia con que ocurre. La mayoría de los puntos cae sobre una recta de ley de potencias y está rotulada como cisnes negros, simples resultados raros. Unos pocos puntos grandes quedan bien por encima de la recta extrapolada y están rotulados como reyes dragón, con su propio mecanismo." /></p>
+<p><em>Un cisne negro está sobre la recta: un resultado raro de la misma ley. Un rey dragón está por encima de la recta: demasiado grande y demasiado frecuente para pertenecer a esa ley, la marca de un mecanismo aparte. La apuesta de Sornette es que los reyes dragón, a diferencia de los cisnes negros, avisan.</em></p>
+<p>Así que el desacuerdo es nítido y limpio. Taleb dice que los eventos gigantes son imprevisibles y que hay que construir robustez. Sornette dice que una parte de los eventos gigantes se anuncia y que se puede actuar sobre ese aviso. No pueden tener los dos toda la razón, y la pelea sirve más que cualquiera de las dos posiciones por separado.</p>
+<h2 id="iv-how-much-to-believe"><a class="zola-anchor" href="#iv-how-much-to-believe" aria-label="Anchor link for: iv-how-much-to-believe">#</a>IV. Cuánto creerle</h2>
+<p>El cuadro me parece convincente y no operaría en base a él, y esas dos cosas no se contradicen.</p>
+<p>La lectura honesta es que Sornette está sobre terreno firme en cuanto al mecanismo y sobre terreno mucho más débil en cuanto al pronóstico. Que una burbuja sea retroalimentación más rápida que exponencial camino a una ruptura es convincente y está bien respaldado. Que se pueda leer la fecha de la ruptura en los temblores es mucho más dudoso. El tiempo crítico que devuelve el modelo no es una fecha sino una probabilidad amplia y difusa, y el propio Sornette plantea el crash como un evento aleatorio cuyas chances suben a medida que te acercás. Los ajustes quedan hermosos después del hecho. El historial en vivo y prerregistrado es más flaco y discutido, y sufre el problema de selección de siempre, donde los aciertos se recuerdan y los errores se explican. Una burbuja también se puede desinflar sin crash, bajando de a poco en vez de quebrarse, así que la singularidad es un peligro que se puede evitar, no un destino.</p>
+<p>El grupo de Sornette sí dejó esto registrado en vez de solo reclamar aciertos después. En 2009 hicieron lo que llamaron el Financial Bubble Experiment, publicando pronósticos sellados por adelantado y revelándolos recién más tarde para que no se pudieran editar en silencio. Uno marcó al Shanghai Composite como una burbuja más rápida que exponencial y dio una ventana de crash del 17 al 27 de julio de 2009. El índice se estancó hasta fines de julio y cayó cerca de un 20 por ciento durante la primera quincena de agosto, fuera de la ventana anunciada, aunque el índice sí cayó fuerte unas semanas después. También señalaron lecturas anticipadas parecidas sobre el pico del petróleo de 2008 y el pico inmobiliario de Estados Unidos a mediados de los 2000. Los aciertos son reales, los errores también, y distinguir unos de otros por adelantado es exactamente lo que el prerregistro estaba pensado para forzar.</p>
+<p>Nada de eso mata la idea. Solo pone la expectativa en su lugar. La firma es real. Que la firma sea operable es otra afirmación, mucho más difícil, y Sornette está sobre un terreno mucho más firme en la primera que en la segunda.</p>
+<h2 id="v-what-it-is-good-for"><a class="zola-anchor" href="#v-what-it-is-good-for" aria-label="Anchor link for: v-what-it-is-good-for">#</a>V. Para qué sirve</h2>
+<p>Bien usado, esto funciona como un detector de régimen y no como una herramienta para adivinar el momento del mercado, y eso igual vale muchísimo.</p>
+<p>Si un mercado sube más rápido que exponencialmente, con la tendencia doblándose hacia arriba incluso en escala logarítmica, estás en un régimen de retroalimentación positiva que, por su propia lógica interna, tiene que terminar, y probablemente de golpe. No podés decir cuándo. Sí podés decir que la distribución de lo que viene se volvió asimétrica, que el riesgo de crash está elevado, y que este es el momento de actuar como te dijeron los ensayos anteriores: recortar, cubrirte, quedarte con el seguro que compraste cuando era barato.</p>
+<p>La forma correcta de usar a Sornette es dejar que su diagnóstico te diga cuándo comportarte como Taleb. El próximo ensayo le pone un número a qué tan reflexivos son realmente los mercados. Después, la serie pregunta cómo los flujos mueven los precios, qué te puede decir la calma en sí, y por qué la única cantidad en la que acá necesitarías confiar, qué tan cerca está el mercado de su punto crítico, es justamente la que no podés.</p>
+<aside class="toolkit">
+  <p class="toolkit-label">Caja de herramientas</p>
+  <p>Lo que este ensayo agregó al tablero de instrumentos de la serie.</p>
+<ul>
+<li><strong>La prueba</strong>: un interés compuesto estable es una recta en escala logarítmica. Una burbuja se sigue doblando hacia arriba incluso ahí, porque la propia tasa de crecimiento está creciendo.</li>
+<li><strong>$t_c$</strong>: el tiempo crítico, la singularidad en tiempo finito hacia la que corre una tendencia más rápida que exponencial. La tendencia se tiene que romper en ese momento o antes. La singularidad es un peligro, no un destino; una burbuja también se puede desinflar sin crash.</li>
+<li><strong>El temblor</strong>: oscilaciones log-periódicas que se aceleran y se aprietan a medida que se acerca $t_c$. Ajustar juntos la tendencia y el temblor es el reloj de Sornette, y es la parte más dudosa de la historia.</li>
+<li><strong>Rey dragón vs cisne negro</strong>: un cisne negro está sobre la recta de la ley de potencias, un resultado raro sin aviso. Un rey dragón está por encima de la recta, producido por un mecanismo aparte (retroalimentación desbocada), y por eso es en parte previsible.</li>
+</ul>
+<p>Lo que sigue: un detector de régimen, no un reloj para operar. El diagnóstico de Sornette te dice cuándo comportarte como Taleb.</p>
+
+</aside>
+<h2 id="further-reading"><a class="zola-anchor" href="#further-reading" aria-label="Anchor link for: further-reading">#</a>Lecturas recomendadas</h2>
+<p>El modelo de la burbuja como punto crítico:</p>
+<ul>
+<li>Johansen, A., Ledoit, O., and Sornette, D. (2000). <a rel="noopener external" target="_blank" href="https://arxiv.org/abs/cond-mat/9810071"><em>Crashes as Critical Points</em></a>. International Journal of Theoretical and Applied Finance, 3(2).</li>
+<li>Sornette, D. (2003). <a rel="noopener external" target="_blank" href="https://press.princeton.edu/books/paperback/9780691175959/why-stock-markets-crash"><em>Why Stock Markets Crash: Critical Events in Complex Financial Systems</em></a>. Princeton University Press.</li>
+<li>Kindleberger, C. P., and Aliber, R. Z. (2015). <a rel="noopener external" target="_blank" href="https://link.springer.com/book/10.1057/9780230628045"><em>Manias, Panics, and Crashes: A History of Financial Crises</em></a>. Palgrave Macmillan. El complemento de historia financiera para el cuadro de la burbuja como punto crítico.</li>
+<li>Nasdaq OMX Group. <a rel="noopener external" target="_blank" href="https://fred.stlouisfed.org/series/NASDAQCOM"><em>NASDAQ Composite Index (NASDAQCOM)</em></a>. Obtenido vía FRED, Federal Reserve Bank of St. Louis.</li>
+</ul>
+<p>Reyes dragón contra cisnes negros:</p>
+<ul>
+<li>Sornette, D., and Ouillon, G. (2012). <a rel="noopener external" target="_blank" href="https://arxiv.org/abs/1205.1002"><em>Dragon-Kings: Mechanisms, Statistical Methods and Empirical Evidence</em></a>. The European Physical Journal Special Topics, 205.</li>
+</ul>
+<p>El pronóstico prerregistrado de Shanghái:</p>
+<ul>
+<li>Jiang, Z.-Q., Zhou, W.-X., Sornette, D., Woodard, R., Bastiaensen, K., and Cauwels, P. (2009). <a rel="noopener external" target="_blank" href="https://arxiv.org/abs/0907.1827"><em>The Chinese Equity Bubble: Ready to Burst</em></a>. arXiv:0907.1827.</li>
+<li>Sornette, D., Woodard, R., Fedorovsky, M., Reimann, S., Woodard, H., and Zhou, W.-X. (2009). <a rel="noopener external" target="_blank" href="https://arxiv.org/abs/0911.0454"><em>The Financial Bubble Experiment: Advanced Diagnostics and Forecasts of Bubble Terminations</em></a>. arXiv:0911.0454.</li>
+</ul>
+<p>En video:</p>
+<ul>
+<li>Didier Sornette, <a rel="noopener external" target="_blank" href="https://www.youtube.com/watch?v=C_eFjLZqXt8"><em>How we can predict the next financial crisis</em></a> (TED). El argumento de los reyes dragón y la periodicidad logarítmica en quince minutos.</li>
+</ul>
+]]></content:encoded>
+      </item>
+      <item>
+          <title>Pilas de arena y crashes: cómo los sistemas se afinan solos hasta el borde</title>
+          <pubDate>Sat, 31 May 2025 00:00:00 +0000</pubDate>
+          <author>mail@fcarrone.com (Federico Carrone)</author>
+          <link>https://federicocarrone.com/es/series/edge-of-chaos/sandpiles-and-crashes-how-systems-tune-themselves-to-the-brink/</link>
+          <guid>https://federicocarrone.com/es/series/edge-of-chaos/sandpiles-and-crashes-how-systems-tune-themselves-to-the-brink/</guid>
+          <description xml:base="https://federicocarrone.com/es/series/edge-of-chaos/sandpiles-and-crashes-how-systems-tune-themselves-to-the-brink/">&lt;p&gt;El ensayo anterior terminó con un enigma que no resolvió. Los mercados, sostenía, están cerca de un punto crítico, el filo de navaja donde un shock mínimo puede propagarse en cascada hasta convertirse en un movimiento enorme. Pero las transiciones de fase son quisquillosas. El agua se vuelve hielo a una temperatura exacta. Un imán pierde su magnetismo en un punto exacto de la perilla. Para estar cerca de un borde así, normalmente algo tiene que sostener la perilla ahí con mucho cuidado.&lt;&#x2F;p&gt;
+&lt;p&gt;Entonces, ¿quién sostiene la perilla del mercado? ¿Quién afina a millones de traders independientes para que se mantengan en equilibrio cerca del borde?&lt;&#x2F;p&gt;
+&lt;p&gt;La respuesta, que encontraron en 1987 tres físicos, es que nadie. Algunos sistemas caminan solos hasta el borde y se quedan ahí. Per Bak, Chao Tang y Kurt Wiesenfeld lo llamaron criticidad autoorganizada (self-organized criticality), y el juguete que usaron para mostrarlo fue una pila de arena.&lt;&#x2F;p&gt;</description>
+          <content:encoded><![CDATA[<p>El ensayo anterior terminó con un enigma que no resolvió. Los mercados, sostenía, están cerca de un punto crítico, el filo de navaja donde un shock mínimo puede propagarse en cascada hasta convertirse en un movimiento enorme. Pero las transiciones de fase son quisquillosas. El agua se vuelve hielo a una temperatura exacta. Un imán pierde su magnetismo en un punto exacto de la perilla. Para estar cerca de un borde así, normalmente algo tiene que sostener la perilla ahí con mucho cuidado.</p>
+<p>Entonces, ¿quién sostiene la perilla del mercado? ¿Quién afina a millones de traders independientes para que se mantengan en equilibrio cerca del borde?</p>
+<p>La respuesta, que encontraron en 1987 tres físicos, es que nadie. Algunos sistemas caminan solos hasta el borde y se quedan ahí. Per Bak, Chao Tang y Kurt Wiesenfeld lo llamaron criticidad autoorganizada (self-organized criticality), y el juguete que usaron para mostrarlo fue una pila de arena.</p>
+<span id="continue-reading"></span><h2 id="i-a-pile-of-sand"><a class="zola-anchor" href="#i-a-pile-of-sand" aria-label="Anchor link for: i-a-pile-of-sand">#</a>I. Una pila de arena</h2>
+<p>Tirá arena sobre una mesa, de a un grano por vez. Al principio los granos se quedan donde caen. La pila crece, los costados se vuelven más empinados, y de vez en cuando un grano que agregás rueda un poco y suelta a otro. Seguí y la pendiente llega a una inclinación que no puede superar. Agregá un grano más ahí y puede que no pase nada, o que haya un pequeño deslizamiento, o un derrumbe que se lleva toda una cara de la pila de una vez. A partir de ahí la pila mantiene esa pendiente. Le agregás arena y suelta arena, a los tirones, para siempre.</p>
+<p>Esa es toda la idea, y se reduce a una regla lo bastante simple como para correrla en una grilla. Dale a cada celda una cantidad de granos. Tirá un grano en una celda al azar. Si una celda llega a tener cuatro o más, se desmorona: le da un grano a cada uno de sus cuatro vecinos y se queda con el resto. Los granos que se caen por el borde de la grilla desaparecen. Un vecino que acaba de recibir un grano puede tener ahora cuatro, así que también se desmorona, y el derrame puede seguir y seguir. Contá cuántos desmoronamientos desata un solo grano agregado. Esa cuenta es la avalancha.</p>
+<p><img src="/images/charts/soc-1-sandpile.png" alt="Dos grillas cuadradas. A la izquierda, un mapa moteado de cantidades de granos de cero a tres en toda la pila. A la derecha, casi vacía salvo por una mancha conectada de celdas, las que se desmoronaron durante una sola avalancha." /></p>
+<p><em>A la izquierda, la pila después de asentarse en su estado autoorganizado, con las celdas distribuidas por debajo del umbral de desmoronamiento. A la derecha, la huella de una avalancha: cada celda que se desmoronó después de que cayera un solo grano.</em></p>
+<p>Empezá con la grilla vacía y andá dejando caer granos. Al principio pasa poco. La pila se llena, las celdas se cargan, aparecen las primeras avalanchas. Al rato se asienta en el estado de la izquierda, cargada en toda la grilla y cerca del borde del desmoronamiento. Llegó ahí sola. Nadie fijó la pendiente. La pila la encontró y se queda ahí.</p>
+<p>Correlo vos mismo. Las celdas rojas son la última avalancha. La mayoría de los granos casi no mueven nada, pero cada tanto uno recorre una gran parte de la pila. El histograma de la derecha va armando la huella mientras la pila corre.</p>
+<figure class="sandpile-fig">
+  <div class="sandpile-sim" data-n="96" data-display="384">
+    <noscript>Esta simulación interactiva necesita JavaScript.</noscript>
+  </div>
+  <figcaption>Tirá granos de a uno. La pila se carga sola hasta el borde y después se descarga en avalanchas de muchos tamaños. Las celdas brillantes son la última avalancha; el gráfico registra los tamaños de avalancha en ejes log-log.</figcaption>
+</figure>
+<script defer src="https://federicocarrone.com/js/sandpile.js?h=27380e9d2f345f0d5abf"></script>
+<style>
+.sandpile-fig { margin: 2rem 0 3rem; text-align: center; }
+.sandpile-fig :not(figcaption) { max-height: none; }
+.sandpile-sim { display: flex; flex-direction: column; gap: .75rem; max-width: 560px; width: 100%; margin-left: auto; margin-right: auto; overflow: visible; }
+.sandpile-stage { display: grid; grid-template-columns: minmax(0, 384px) minmax(0, 1fr); gap: .75rem; align-items: stretch; }
+.sandpile-canvas, .sandpile-hist { width: 100%; height: auto; border-radius: 6px; border: 1px solid rgba(128,128,128,.35); background: #fff; }
+.sandpile-canvas { image-rendering: pixelated; }
+.sandpile-controls { display: flex; flex-direction: column; gap: .65rem; font-size: .85rem; width: 100%; }
+.sandpile-row { display: flex; flex-direction: column; gap: .15rem; text-align: left; }
+.sandpile-row input[type=range] { width: 100%; }
+.sandpile-label { opacity: .85; }
+.sandpile-bar { display: flex; align-items: center; gap: .5rem; flex-wrap: wrap; }
+.sandpile-bar button { font: inherit; font-size: .85rem; padding: .25rem .6rem; border: 1px solid rgba(128,128,128,.5); border-radius: 5px; background: transparent; color: inherit; cursor: pointer; }
+.sandpile-bar button:hover { border-color: currentColor; }
+.sandpile-readout { margin-left: auto; opacity: .85; font-variant-numeric: tabular-nums; }
+.sandpile-fig figcaption { font-size: .85rem; opacity: .8; margin-top: 1rem; max-width: 620px; margin-left: auto; margin-right: auto; }
+@media (max-width: 640px) {
+  .sandpile-stage { grid-template-columns: 1fr; }
+  .sandpile-readout { margin-left: 0; flex-basis: 100%; text-align: left; }
+}
+</style>
+
+<p class="explore-backlink"><a href="/es/explore/feedback-and-cascades/#sandpile">Abrí esta simulación en Explorar &rarr;</a></p><h2 id="ii-avalanches-of-every-size"><a class="zola-anchor" href="#ii-avalanches-of-every-size" aria-label="Anchor link for: ii-avalanches-of-every-size">#</a>II. Avalanchas de todos los tamaños</h2>
+<p>Ahora viene la parte sorprendente. Registrá el tamaño de cada avalancha, es decir, cuántos desmoronamientos desata cada grano agregado, y contá con qué frecuencia aparece cada tamaño. <em>Primero adiviná: ¿hay una avalancha típica, como las alturas de las personas se agrupan alrededor de un promedio?</em> No te da eso. Te da esto.</p>
+<p><img src="/images/charts/soc-2-powerlaw.png" alt="Un gráfico log-log. Los puntos azules, los tamaños de avalancha de la simulación, caen sobre una línea recta descendente a lo largo de cuatro décadas. Una línea punteada marca una ley de potencias de pendiente cercana a menos 1,2. Una curva roja, rotulada como la expectativa de “tamaño típico”, empieza plana y después cae en picada, muy por debajo de los puntos, en los tamaños grandes." /></p>
+<p><em>En un gráfico log-log los tamaños de avalancha caen sobre una línea recta. Eso es una ley de potencias, y significa que no hay una avalancha típica. La curva roja muestra cómo sería un mundo con un tamaño típico, donde algo mucho más grande que el promedio prácticamente nunca pasa. La pila vive en otro lado.</em></p>
+<p>Una línea recta en un gráfico log-log es una ley de potencias (power law), y una ley de potencias no tiene escala característica. Las avalanchas chiquitas son comunes, las grandes son raras, las enormes todavía más raras, pero todas están sobre la misma pendiente suave. No hay un tamaño especial donde la pila diga “esta es normal y aquella es un monstruo”. La curva roja es la intuición de la campana de Gauss, un mundo con un tamaño típico donde los eventos grandes son en la práctica imposibles. La pila vive en otro lado. Las avalanchas grandes son raras, pero siempre están en el menú.</p>
+<p>Acá viene la parte que debería sonarte del ensayo anterior. Todos los granos son idénticos. El grano que desata una cascada de mil celdas es exactamente igual a los millones de granos que no hicieron nada. La avalancha grande no tiene una causa especial. Es el mismo proceso que una avalancha chica que siguió de largo. Un crash sin causa, metido en las reglas.</p>
+<h2 id="iii-the-calm-is-the-setup"><a class="zola-anchor" href="#iii-the-calm-is-the-setup" aria-label="Anchor link for: iii-the-calm-is-the-setup">#</a>III. La calma es la preparación</h2>
+<p>Mirá las avalanchas a lo largo del tiempo y el patrón es una advertencia en sí mismo.</p>
+<p><img src="/images/charts/soc-3-punctuated.png" alt="Un gráfico del tamaño de avalancha contra los granos agregados, de a uno, en escala lineal. Casi todo el tiempo la línea está cerca de cero, interrumpida por picos altos ocasionales que llegan a los miles." /></p>
+<p><em>Largos tramos de quietud interrumpidos por cascadas repentinas, todo a partir del mismo goteo constante de granos idénticos. La quietud y la cascada son el mismo estado en distintos momentos: carga y descarga.</em></p>
+<p>No cambia nada en la entrada. Los granos siguen llegando al mismo ritmo, todos iguales. Pero la salida es una calma larga interrumpida por un colapso repentino. La calma y la cascada pertenecen al mismo régimen, una cargando en silencio y la otra descargando. Cada grano tranquilo empuja la pila un poquito más cerca del próximo derrumbe. La quietud es el sistema cargándose a sí mismo.</p>
+<h2 id="iv-what-self-organized-means"><a class="zola-anchor" href="#iv-what-self-organized-means" aria-label="Anchor link for: iv-what-self-organized-means">#</a>IV. Qué significa “autoorganizada”</h2>
+<p>Esta es la pieza que le faltaba al ensayo anterior. El modelo del imán necesitaba que alguien fijara a mano la temperatura cerca de su valor crítico. La pila de arena no necesita a nadie. Tres ingredientes simples hacen el ajuste automáticamente: un impulso lento, los granos agregados suavemente de a uno; un umbral, la regla de que una celda aguanta hasta llegar a cuatro y recién ahí suelta; y una fuga, los granos que se caen por los bordes y se van.</p>
+<p>Juntá eso y la pila se lleva sola a la pendiente crítica y se queda ahí. Empujala demasiado y las avalanchas se llevan el exceso; dejá que se afloje y el goteo la vuelve a armar. El sistema cae hacia el estado crítico desde donde sea que arranque.</p>
+<p>Vale la pena conectar esto con la imagen de los atractores del ensayo anterior. Ahí el punto crítico era un filo de navaja al que alguien tenía que llevar la perilla a mano, la frontera inestable entre dos ánimos estables. La criticidad autoorganizada convierte esa frontera en un destino. El impulso lento, el umbral y la fuga hacen que el estado crítico mismo sea un atractor de la dinámica de la pila, y cada avalancha es el empujoncito correctivo que devuelve la pila al borde después de que se pasa. Nada tiene que mantener al mercado en equilibrio sobre el borde por suerte o con una mano cuidadosa. La carga y las cascadas lo llevan ahí y lo mantienen ahí.</p>
+<p>Hay una palabra con la que vale la pena ser preciso. Una pila idealizada, infinitamente grande, estaría exactamente en la pendiente crítica. Una real, finita y perturbada todo el tiempo, ronda justo por debajo, se pasa y se vuelve a asentar. Esa brecha no es vaguedad de la teoría, es la diferencia entre el punto crítico limpio de una ecuación y la versión inquieta y forzada en la que vive un mercado de verdad. De cualquier forma la moraleja se sostiene, y responde la pregunta con la que arrancamos: nadie afina el mercado hasta el borde, porque un mercado que no para de cargar riesgo y de soltarlo en cascadas se afina solo hasta ahí.</p>
+<h2 id="v-the-same-fingerprint-everywhere"><a class="zola-anchor" href="#v-the-same-fingerprint-everywhere" aria-label="Anchor link for: v-the-same-fingerprint-everywhere">#</a>V. La misma huella en todas partes</h2>
+<p>La afirmación de Bak iba más allá de la arena. La misma firma, eventos de todos los tamaños sin escala típica y sin causa especial, aparece en toda la naturaleza. Los terremotos la cumplen: la ley de Gutenberg-Richter dice que un terremoto diez veces más grande es un factor fijo más raro, una línea recta en un gráfico log-log, y un gran terremoto es apenas un temblor chico cuya ruptura siguió de largo. La siguen los incendios forestales, y las erupciones solares, y las avalanchas de nieve de verdad, y las ráfagas de disparos en redes de neuronas, y hasta los tamaños de las extinciones en el registro fósil. Maquinarias distintas, la misma forma estadística. Es de nuevo la universalidad del ensayo anterior. Cerca del estado crítico los detalles dejan de importar y solo sobrevive el patrón a gran escala, que es justamente por qué un modelo de arena puede tener algo que decir sobre un mercado.</p>
+<h2 id="vi-markets-as-sandpiles"><a class="zola-anchor" href="#vi-markets-as-sandpiles" aria-label="Anchor link for: vi-markets-as-sandpiles">#</a>VI. Los mercados como pilas de arena</h2>
+<p>La correspondencia con las finanzas es concreta, aunque siga siendo una analogía y no una identidad. Los granos son el riesgo que se acumula: apalancamiento que se toma, posiciones que se amontonan en los mismos trades, órdenes de stop-loss apiladas en precios parecidos, promesas de entrega que dependen en silencio de que todos los demás cumplan. El impulso lento es un mercado tranquilo cualquiera, donde el riesgo se acumula justamente porque últimamente no salió nada mal. El desmoronamiento es la venta forzada: un llamado de margen, un stop que se dispara, un fondo que tiene que liquidar, lo que empuja el precio para abajo, lo que dispara el siguiente stop, lo que vuelve a empujar el precio. Una venta desata la siguiente, exactamente como una celda que se desmorona y se derrama sobre sus vecinas.</p>
+<p>El 19 de octubre de 1987 es el caso de manual. Para entonces un producto llamado seguro de cartera (portfolio insurance) cubría algo así como 80.000 millones de dólares en tenencias, todos siguiendo la misma regla mecánica: cuando los precios caen, vender futuros sobre el índice para cubrirse. Como todos corrían la misma regla, la caída inicial de ese lunes les dijo a todos que vendieran a la vez, la venta llevó los precios más abajo, los precios más bajos les dijeron a los programas que vendieran todavía más, y el bucle se alimentó solo. La Comisión Brady, que investigó el crash, encontró que los diez mayores vendedores explicaban la mitad de todo el volumen de los futuros que no venía de formadores de mercado ese día. El Dow cayó 22,6 por ciento en una sola rueda, el peor día de su historia, sin ninguna noticia ni de cerca lo bastante grande para explicarlo. Una pila cargada de reglas de venta automáticas idénticas, y un día bajista común y corriente para arrancar el derrumbe.</p>
+<p>Y la salida es la ley de potencias. Los movimientos del mercado tienen colas demasiado pesadas para una campana de Gauss. Los movimientos grandes son demasiado frecuentes, y caen más o menos sobre una línea recta en un gráfico log-log, una ley de potencias como la pila de arena y los terremotos, aunque con un exponente propio más empinado. Gabaix y sus colegas, revisando decenas de millones de operaciones, encontraron que la cola de los grandes movimientos de precio sigue de cerca una ley de potencias de cubo inverso, estable entre mercados y décadas. Las colas pesadas (fat tails) del ensayo anterior son la distribución de avalanchas de un mercado que se cargó solo cerca del borde. Este es el mecanismo debajo de la medición con la que terminamos la vez pasada. El hallazgo de Bouchaud de que los mercados están cerca de la criticidad es lo que uno esperaría de un sistema que se autoorganiza.</p>
+<h2 id="vii-efficiency-is-the-road-to-the-edge"><a class="zola-anchor" href="#vii-efficiency-is-the-road-to-the-edge" aria-label="Anchor link for: vii-efficiency-is-the-road-to-the-edge">#</a>VII. La eficiencia es el camino al borde</h2>
+<p>Hay algo que pica en esto para cualquiera que maneje algo. ¿Qué empuja a un mercado, o a una cadena de suministro, o a una red eléctrica, hacia el borde crítico? La respuesta de Bouchaud, en su revisión del campo de 2024, es incómoda. Es la búsqueda de eficiencia.</p>
+<p>Un sistema eficiente no tiene holgura. Se usa cada recurso, se recorta cada colchón, cada parte se acopla fuerte con la siguiente para que no se desperdicie nada. Esa es también una descripción justa de una pila de arena en la pendiente crítica: cargada al máximo, sin nada de sobra, cada celda lista para pasar una perturbación. La holgura es justamente lo que mantiene a un sistema por debajo del borde. La redundancia, el inventario, el capital ocioso, los traders que no están de acuerdo entre sí: todo eso parece desperdicio en las épocas buenas, y todo eso es lo que impide que un problema local se convierta en una cascada en todo el sistema.</p>
+<p>Así que la elección es un tradeoff real y no una falla de optimización. Podés tener un sistema lo más eficiente posible o uno resiliente, pero la misma palanca mueve los dos, en direcciones opuestas. Las cadenas de suministro just-in-time lo aprendieron cuando un barco atascado o una fábrica cerrada se propagó por todo el mundo. Los sistemas financieros fuertemente acoplados y muy apalancados lo vuelven a aprender cada década, más o menos. La frase de Bouchaud, que la búsqueda de eficiencia y la necesidad de resiliencia pueden ser incompatibles, es la pila de arena hablando.</p>
+<h2 id="viii-what-you-can-and-cannot-do-with-this"><a class="zola-anchor" href="#viii-what-you-can-and-cannot-do-with-this" aria-label="Anchor link for: viii-what-you-can-and-cannot-do-with-this">#</a>VIII. Qué se puede y qué no se puede hacer con esto</h2>
+<p>La pila de arena es honesta con sus límites, y vale la pena decirlos sin vueltas.</p>
+<p>El disparador no te dice si se viene el grande. Todos los granos son iguales, así que “qué causó el crash” casi no tiene sentido. La respuesta honesta es la pendiente, no el grano, y buscar en las noticias la causa de una cascada endógena es buscar un grano que nunca fue especial.</p>
+<p>Pero sí podés saber sobre qué tipo de sistema estás parado. Si los movimientos del mercado siguen una ley de potencias, entonces las cascadas grandes no son casualidades que se puedan eliminar con ingeniería. Son un rasgo permanente del sistema. No podés decir cuándo va a llegar una, pero podés dejar de sorprenderte, y podés actuar sobre la pendiente en lugar del grano: tené holgura, recortá el apalancamiento y el acoplamiento fuerte donde puedas, y leé una calma larga como carga y no como seguridad.</p>
+<p>Eso deja una pregunta colgando. Si las cascadas grandes vienen de fábrica, y el disparador no dice nada, ¿hay algo en la previa que sí diga algo? ¿Se puede ver que la pendiente se vuelve peligrosa antes de que ceda? Ahí es justamente donde Sornette dice que sí y Taleb dice que no, y es hacia donde va esta serie.</p>
+<aside class="toolkit">
+  <p class="toolkit-label">Caja de herramientas</p>
+  <p>Lo que este ensayo agregó al tablero de instrumentos de la serie.</p>
+<ul>
+<li><strong>$s$</strong>: el tamaño de una avalancha, la cantidad de desmoronamientos que desata un grano agregado.</li>
+<li><strong>La huella</strong>: los tamaños de avalancha siguen una ley de potencias, $P(s) \sim s^{-\alpha}$, una línea recta en un gráfico log-log. No hay tamaño típico, ni causa especial para las grandes; una avalancha gigante es una avalancha chica que siguió de largo.</li>
+<li><strong>La receta de la criticidad autoorganizada</strong>: un impulso lento, un umbral y una fuga. Juntos hacen del estado crítico un atractor. El sistema camina hasta el borde y se queda ahí sin que nadie lo afine.</li>
+<li><strong>La lectura de la calma</strong>: un tramo largo de quietud es carga, no seguridad. La quietud y la cascada son el mismo régimen en distintos momentos.</li>
+<li><strong>El tradeoff</strong>: la eficiencia elimina la holgura que mantiene a un sistema por debajo del borde. Lo más eficiente posible y lo resiliente son la misma palanca empujada en direcciones opuestas.</li>
+</ul>
+<p>Lo que sigue: la ley de potencias y el borde autoafinado. Los próximos ensayos preguntan si el estado cargado se puede ver antes de que ceda.</p>
+
+</aside>
+<h2 id="further-reading"><a class="zola-anchor" href="#further-reading" aria-label="Anchor link for: further-reading">#</a>Lecturas recomendadas</h2>
+<p>La idea original:</p>
+<ul>
+<li>Bak, P., Tang, C., and Wiesenfeld, K. (1987). <a rel="noopener external" target="_blank" href="https://doi.org/10.1103/PhysRevLett.59.381"><em>Self-Organized Criticality: An Explanation of 1/f Noise</em></a>. Physical Review Letters, 59(4).</li>
+<li>Bak, P. (1996). <a rel="noopener external" target="_blank" href="https://link.springer.com/book/10.1007/978-1-4757-5426-1"><em>How Nature Works: The Science of Self-Organized Criticality</em></a>. Copernicus.</li>
+</ul>
+<p>Leyes de potencias en la naturaleza y en los mercados:</p>
+<ul>
+<li>Gutenberg, B., and Richter, C. F. (1944). <a rel="noopener external" target="_blank" href="https://doi.org/10.1785/BSSA0340040185"><em>Frequency of Earthquakes in California</em></a>. Bulletin of the Seismological Society of America, 34(4).</li>
+<li>Gabaix, X., Gopikrishnan, P., Plerou, V., and Stanley, H. E. (2003). <a rel="noopener external" target="_blank" href="https://doi.org/10.1038/nature01624"><em>A Theory of Power-Law Distributions in Financial Market Fluctuations</em></a>. Nature, 423.</li>
+<li>Gabaix, X. (2009). <a rel="noopener external" target="_blank" href="https://doi.org/10.1146/annurev.economics.050708.142940"><em>Power Laws in Economics and Finance</em></a>. Annual Review of Economics, 1.</li>
+</ul>
+<p>La criticidad autoorganizada en finanzas, y el tradeoff de la eficiencia:</p>
+<ul>
+<li>Bouchaud, J.-P. (2024). <a rel="noopener external" target="_blank" href="https://arxiv.org/abs/2407.10284"><em>The Self-Organized Criticality Paradigm in Economics and Finance</em></a>. arXiv:2407.10284.</li>
+</ul>
+<p>La cascada de 1987:</p>
+<ul>
+<li>Presidential Task Force on Market Mechanisms. (1988). <a rel="noopener external" target="_blank" href="https://archive.org/details/reportofpresiden01unit"><em>Report of the Presidential Task Force on Market Mechanisms</em></a>.</li>
+<li>Federal Reserve History. <a rel="noopener external" target="_blank" href="https://www.federalreservehistory.org/essays/stock-market-crash-of-1987"><em>Stock Market Crash of 1987</em></a>.</li>
+</ul>
+]]></content:encoded>
+      </item>
+      <item>
+          <title>Crashes sin causa: los mercados como transiciones de fase</title>
+          <pubDate>Fri, 30 May 2025 00:00:00 +0000</pubDate>
+          <author>mail@fcarrone.com (Federico Carrone)</author>
+          <link>https://federicocarrone.com/es/series/edge-of-chaos/crashes-without-a-cause-markets-as-phase-transitions/</link>
+          <guid>https://federicocarrone.com/es/series/edge-of-chaos/crashes-without-a-cause-markets-as-phase-transitions/</guid>
+          <description xml:base="https://federicocarrone.com/es/series/edge-of-chaos/crashes-without-a-cause-markets-as-phase-transitions/">&lt;p&gt;El 19 de octubre de 1987, el S&amp;amp;P 500 perdió más del 20 por ciento.&lt;&#x2F;p&gt;
+&lt;p&gt;El tamaño de la caída fue solo una parte de lo raro. La explicación de siempre nunca llegó. Ningún banco quebró esa mañana. No empezó ninguna guerra. Ningún reporte de ganancias, decisión de tasas o anuncio político se acercó a explicar un movimiento de ese tamaño en un solo día. La gente buscó la causa porque se supone que los mercados necesitan causas. El Lunes Negro, en general, se negó a dar una.&lt;&#x2F;p&gt;
+&lt;p&gt;Bouchaud y sus colaboradores encontraron después el mismo problema a menor escala. Si mirás los saltos grandes en acciones individuales, muchas veces falta el titular que les corresponda. El movimiento es real; la noticia es demasiado chica, o no existe.&lt;&#x2F;p&gt;
+&lt;p&gt;Eso deja abierta una posibilidad incómoda: a veces los precios se mueven porque el mercado ya empezó a moverse.&lt;&#x2F;p&gt;
+&lt;p&gt;El modelo que hace que esto parezca menos misterioso no se construyó para las finanzas. Se construyó para los imanes. Antes de convertirlo en un mercado, primero tenemos que armar el imán.&lt;&#x2F;p&gt;</description>
+          <content:encoded><![CDATA[<p>El 19 de octubre de 1987, el S&amp;P 500 perdió más del 20 por ciento.</p>
+<p>El tamaño de la caída fue solo una parte de lo raro. La explicación de siempre nunca llegó. Ningún banco quebró esa mañana. No empezó ninguna guerra. Ningún reporte de ganancias, decisión de tasas o anuncio político se acercó a explicar un movimiento de ese tamaño en un solo día. La gente buscó la causa porque se supone que los mercados necesitan causas. El Lunes Negro, en general, se negó a dar una.</p>
+<p>Bouchaud y sus colaboradores encontraron después el mismo problema a menor escala. Si mirás los saltos grandes en acciones individuales, muchas veces falta el titular que les corresponda. El movimiento es real; la noticia es demasiado chica, o no existe.</p>
+<p>Eso deja abierta una posibilidad incómoda: a veces los precios se mueven porque el mercado ya empezó a moverse.</p>
+<p>El modelo que hace que esto parezca menos misterioso no se construyó para las finanzas. Se construyó para los imanes. Antes de convertirlo en un mercado, primero tenemos que armar el imán.</p>
+<span id="continue-reading"></span><h2 id="i-a-grid-of-people-who-copy-their-neighbors"><a class="zola-anchor" href="#i-a-grid-of-people-who-copy-their-neighbors" aria-label="Anchor link for: i-a-grid-of-people-who-copy-their-neighbors">#</a>I. Una grilla de gente que copia a sus vecinos</h2>
+<p>Imaginate un tablero de ajedrez gigante. En cada casilla hay una persona. Cada persona tiene una opinión simple, sí o no, y la podés pensar como un color: rojo para sí, azul para no. Ese es todo el elenco. El tablero es el famoso modelo de Ising, inventado en la década de 1920 para estudiar imanes, donde cada casilla era un átomo y la opinión era hacia dónde apuntaba el átomo.</p>
+<p>Sobre cada persona actúan dos fuerzas.</p>
+<p>La primera es la <strong>imitación</strong>. Cada uno mira a sus cuatro vecinos, arriba, abajo, izquierda, derecha, y siente un tirón para coincidir con ellos. Si la gente que te rodea es roja, te inclinás hacia el rojo. Es presión de grupo, y nada más.</p>
+<p>La segunda es el <strong>ruido</strong>. La gente no es un robot. Cada tanto alguien cambia de opinión por sus propias razones, ignorando por completo a los vecinos. Juntamos toda esa independencia testaruda en un solo número y lo llamamos temperatura. Caliente quiere decir muchos cambios al azar. Frío quiere decir que la gente mayormente hace lo que hacen sus vecinos.</p>
+<p>Estas dos fuerzas tiran en direcciones opuestas. La imitación arrastra a cada persona hacia sus vecinos; la temperatura los dispersa de vuelta hacia actuar por su cuenta. Ninguno de los dos números decide nada por sí solo, lo que decide es el equilibrio entre ellos, y subir la imitación tiene el mismo efecto que bajar la temperatura. Así que el tablero en realidad tiene una sola perilla: qué tan fuerte es la imitación al lado de la temperatura. Girá esa perilla y mirá qué hace el tablero entero. Puede hacer tres cosas, y la imagen de abajo muestra las tres.</p>
+<p><img src="/images/charts/ising-0-lattice.png" alt="Tres grillas cuadradas de celdas rojas y azules. A la izquierda, casi todo azul con algunos puntos rojos sueltos. En el medio, grandes regiones irregulares rojas y azules de muchos tamaños distintos mezcladas. A la derecha, un moteado fino rojo y azul sin regiones grandes." /></p>
+<p><em>El mismo tablero de gente que copia a sus vecinos en tres configuraciones. Frío a la izquierda, el punto crítico en el medio, caliente a la derecha.</em></p>
+<p><strong>Tablero frío, a la izquierda.</strong> Gana la imitación. Casi todos están de acuerdo. Un color inunda todo el tablero, con apenas unos pocos resistentes solitarios. La multitud quedó trabada en una sola opinión, y para eso no hizo falta ningún líder ni ningún anuncio. La imitación local lo hizo sola.</p>
+<p><strong>Tablero caliente, a la derecha.</strong> Gana el ruido. Todos cambian tanto que no se puede formar ningún acuerdo. El tablero es una estática fina de rojo y azul, como la nieve de un televisor. Preguntá “¿qué piensa la multitud?” y la respuesta honesta es nada en particular.</p>
+<p><strong>El tablero del medio.</strong> Este es el interesante, y está en una posición exacta de la perilla que los físicos llaman <strong>punto crítico</strong>. Acá la imitación y el ruido están perfectamente equilibrados, y no aparece ni la inundación ni la estática. En cambio aparecen manchas de acuerdo de todos los tamaños. Parches chicos, parches medianos y unos pocos enormes, todos a la vez. Es la configuración en la que el tablero está más vivo y más nervioso, y es donde pasa todo lo interesante.</p>
+<p>Mejor todavía, corré el tablero vos mismo. Bajá la temperatura hacia una multitud fría que se pone de acuerdo, subila hasta la estática caliente, y mantenela cerca del borde crítico para ver cómo se forman y se rompen manchas de todos los tamaños. Empujá un poco las noticias y la multitud entera se inclina hacia un lado.</p>
+<figure class="ising-fig">
+  <div class="ising-sim" data-n="220" data-display="440">
+    <noscript>Esta simulación interactiva necesita JavaScript.</noscript>
+  </div>
+  <figcaption>Ajustá <strong>imitación J</strong>, <strong>temperatura T</strong> y <strong>noticias h</strong>. Con J/T alto una opinión se queda con todo; con J/T bajo la grilla se derrite en ruido; cerca de <strong>Tc(J)</strong> aparecen clusters de todos los tamaños. El paisaje de abajo muestra los atractores: los valles son estados de ánimo estables y el punto es la opinión neta actual.</figcaption>
+</figure>
+<script defer src="https://federicocarrone.com/js/ising.js?h=e9514ab93abbecbb88ff"></script>
+<style>
+.ising-fig { margin: 2rem 0 3rem; text-align: center; }
+.ising-fig :not(figcaption) { max-height: none; }
+.ising-sim { display: flex; flex-direction: column; gap: .75rem; max-width: 480px; width: 100%; margin-left: auto; margin-right: auto; overflow: visible; }
+.ising-canvas { width: 100%; height: auto; image-rendering: pixelated; border-radius: 6px; border: 1px solid rgba(128,128,128,.35); background: #fff; }
+.ising-attractor { width: 100%; height: auto; border-radius: 6px; border: 1px solid rgba(128,128,128,.25); background: #f1ede5; }
+.ising-controls { display: flex; flex-direction: column; gap: .65rem; font-size: .85rem; width: 100%; }
+.ising-row { display: flex; flex-direction: column; gap: .15rem; text-align: left; }
+.ising-row input[type=range] { width: 100%; }
+.ising-label { opacity: .85; }
+.ising-bar { display: flex; align-items: center; gap: .5rem; flex-wrap: wrap; }
+.ising-bar button { font: inherit; font-size: .85rem; padding: .25rem .6rem; border: 1px solid rgba(128,128,128,.5); border-radius: 5px; background: transparent; color: inherit; cursor: pointer; }
+.ising-bar button:hover { border-color: currentColor; }
+.ising-readout { margin-left: auto; opacity: .85; font-variant-numeric: tabular-nums; }
+.ising-fig figcaption { font-size: .85rem; opacity: .8; margin-top: 1rem; max-width: 540px; margin-left: auto; margin-right: auto; }
+</style>
+
+<p class="explore-backlink"><a href="/es/explore/feedback-and-cascades/#ising">Abrí esta simulación en Explorar &rarr;</a></p><h2 id="ii-why-the-middle-setting-is-special"><a class="zola-anchor" href="#ii-why-the-middle-setting-is-special" aria-label="Anchor link for: ii-why-the-middle-setting-is-special">#</a>II. Por qué la configuración del medio es especial</h2>
+<p>Olvidate de los imanes por un segundo y pensá en el agua. La enfriás y durante mucho tiempo no pasa nada dramático. Después, alrededor de cero grados, hace algo violento y repentino: se convierte en hielo. Un cambio minúsculo de temperatura puede llevar la sustancia a un estado completamente distinto. Ese tipo de cambio de régimen se llama <strong>transición de fase</strong> (phase transition). Congelarse es del tipo abrupto, donde la sustancia salta limpiamente de un estado al otro. El punto crítico es el caso más raro, el del filo de navaja, donde el sistema queda suspendido exactamente entre dos estados en vez de saltar de uno a otro.</p>
+<p>El tablero de Ising tiene el mismo tipo de momento. Girá la perilla despacio a través del punto crítico y el tablero deja de comportarse como una dispersión ruidosa de opiniones independientes y empieza a comportarse como un solo objeto colectivo. En el modelo ideal infinito, el ánimo compartido se enciende de forma continua; en un tablero real y finito, el cambio visible puede parecer abrupto porque el tablero entero tiene que elegir un lado. La imagen del medio de arriba es el tablero atrapado en el borde donde esa elección es más inestable.</p>
+<p>Justo en ese borde se vuelven ciertas dos cosas raras, y las dos van a importar cuando lleguemos a los mercados.</p>
+<p>Primero, un empujón minúsculo puede mover a toda la multitud. Lejos del punto crítico, empujar a una persona casi no importa, porque sus vecinos la sostienen en su lugar. En el borde, el tablero está tan finamente equilibrado que un cambio puede dar vuelta a un vecino, después a otro, y el cambio cruza todo el tablero a toda velocidad. Causa chica, efecto enorme.</p>
+<p>Segundo, las grandes oscilaciones no necesitan un gran disparador. Esas manchas grandes de la imagen del medio se forman y se rompen solas, solamente por gente que se copia entre sí. Nada de afuera las ordenó. El tablero genera sus propios movimientos grandes.</p>
+<p>Esos dos hechos son toda la razón por la que esto importa para la plata.</p>
+<p>Para los lectores a los que les gusta una ecuación, el modelo entero entra en una línea. Sea $m$ el ánimo general de la multitud, que va de $-1$ (todos azules) pasando por $0$ (mitad y mitad) hasta $+1$ (todos rojos). Sea $J$ qué tan fuerte copia la gente a sus vecinos, $h$ un empujón externo hacia un color, y $T$ la temperatura, la cantidad de cambios independientes al azar, con $\beta = 1/T$.</p>
+<p>Ahora seguí a una persona. El tirón que siente es la intensidad de la imitación por el ánimo actual de la multitud, más el empujón externo: $Jm + h$. Esa persona convierte ese tirón en su propia inclinación a través de una curva en forma de S llamada $\tanh$, que tiene un solo trabajo: toma cualquier tirón, por grande que sea, y lo aplasta en una respuesta entre $-1$ y $+1$. Nadie puede inclinarse más que del todo. Promediá esa respuesta sobre todos y obtenés el ánimo que produce la multitud.</p>
+<p>Acá está la vuelta de tuerca. El ánimo al que la gente reacciona es el mismo ánimo que crea. Entonces los únicos estados que pueden durar son los que se alimentan a sí mismos:</p>
+<p>$$ m = \tanh!\big(\beta (J m + h)\big). $$</p>
+<p>Esto no se resuelve enchufando números, porque $m$ está de los dos lados. Lo que buscás es un ánimo que, pasado de nuevo por la imitación de todos, se devuelva a sí mismo. Los físicos le dicen punto fijo.</p>
+<p>Cuántos puntos fijos existen es toda la historia, y depende de una sola combinación, $\beta J$, que es simplemente la intensidad de la imitación dividida por la temperatura, el mismo equilibrio de antes. Cuando la imitación es débil al lado del ruido ($\beta J &lt; 1$) hay un único punto fijo, y sigue a las noticias $h$ de forma suave. Cuando la imitación es fuerte ($\beta J &gt; 1$) la misma ecuación tiene tres: dos multitudes estables, mayormente roja y mayormente azul, y un punto de equilibrio inestable entre ellas. Esa división es el pliegue, y de ahí salen los crashes y las subidas desbocadas. Las imágenes de grilla mantienen la historia literal de vecino a vecino; este atajo de la multitud promedio es lo que permite que las próximas figuras dibujen esos pliegues en una sola página. La simulación de arriba tiene exactamente estos controles, temperatura $T$, imitación $J$ y noticias $h$, y muestra $J/T$ en vivo, así que podés llevar $\beta J$ por encima de uno vos mismo y ver cómo el ánimo único se parte en dos. Si las ecuaciones no son lo tuyo, salteate esto. Las imágenes sostienen el argumento.</p>
+<h2 id="iii-why-a-magnet-model-fits-markets-so-well"><a class="zola-anchor" href="#iii-why-a-magnet-model-fits-markets-so-well" aria-label="Anchor link for: iii-why-a-magnet-model-fits-markets-so-well">#</a>III. Por qué un modelo de imanes encaja tan bien con los mercados</h2>
+<p>Ahora la pregunta más difícil: ¿por qué un juguete hecho para átomos tendría algo que decir sobre la bolsa? La conexión es concreta. El modelo se convirtió en una herramienta real de las finanzas cuantitativas, y hay algunas razones sólidas para eso.</p>
+<p>Empecemos por la obvia. Un imán son muchas partes simples que tiran unas de otras, y un mercado también: millones de traders, cada uno mirando el precio y mirándose entre ellos. Cambiá los cuatro vecinos por todos los que podés ver y la fuerza de imitación se convierte en lo más común de las finanzas. El miedo y la codicia son contagiosos. La gente compra porque otros compran y vende porque otros venden.</p>
+<p>Los traders tampoco son ovejas puras. Tienen información privada, modelos propios y sus propias razones para apostar contra la multitud, y toda esa independencia es el ruido. Así que un mercado ya viene con las dos fuerzas que necesita el tablero, y no hay que agregarle nada a la fuerza.</p>
+<p>La razón más profunda es más rara, y los físicos la llaman universalidad. Cerca de un punto crítico, sistemas que de cerca no se parecen en nada terminan comportándose de la misma manera a gran escala. Acá va el ejemplo clásico. Un imán que pierde su magnetismo al calentarse y un líquido que hierve y se convierte en gas son lo más distinto que pueden ser dos cosas. Sin embargo, medidos cerca de sus puntos críticos, los dos siguen exactamente la misma curva, con exactamente los mismos números, y no los podés distinguir solo por la forma. Los detalles chicos simplemente dejan de importar. Si eso también vale para los mercados, entonces no necesitás una teoría correcta de la psicología humana para decir algo útil sobre un mercado cerca de su punto de quiebre (tipping point). Solo necesitás una multitud grande de gente que se copia entre sí y a veces no, y la multitud pone el resto.</p>
+<p>La última razón es la que debería convencer a un escéptico. Un modelo vale algo solo si coincide con la realidad, y este reproduce los hechos que la campana de Gauss explica mal: colas pesadas (fat tails), largos períodos de calma interrumpidos por estallidos de volatilidad violenta, burbujas, crashes, y precios que oscilan mucho más de lo que las noticias pueden justificar. El resto de este post recorre esos hechos, y cada uno sale directamente del mismo tablero simple.</p>
+<h2 id="iv-from-a-board-to-a-market"><a class="zola-anchor" href="#iv-from-a-board-to-a-market" aria-label="Anchor link for: iv-from-a-board-to-a-market">#</a>IV. Del tablero al mercado</h2>
+<p>Acá está el mismo tablero con etiquetas financieras. La matemática no cambia, solo las palabras.</p>
+<ul>
+<li>Cada persona es un trader. Rojo quiere decir alcista, apostando a la suba. Azul quiere decir bajista, apostando a la baja.</li>
+<li>El ánimo de la multitud, $m$, ahora es la demanda neta. Más rojo que azul significa más compradores que vendedores, lo que empuja el precio hacia arriba.</li>
+<li>La intensidad de la imitación $J$ es el comportamiento de manada (herding). Cuánto se mueven los traders con la multitud.</li>
+<li>El dedo en la balanza $h$ son las noticias reales y los fundamentos.</li>
+<li>La temperatura es la cantidad de trading independiente, a contramano, que saca a la gente de la manada.</li>
+</ul>
+<p>Con ese diccionario, la pregunta del tablero de imanes se convierte en una pregunta sobre mercados. ¿Puede la imitación sola, sin noticias, producir un ánimo fuerte y unilateral? Ya vimos la respuesta en el tablero frío. Sí. Y vimos en el tablero del medio que cuando el mercado está cerca de su punto de quiebre, una noticia chica lo puede mover muchísimo, y se pueden formar grandes oscilaciones sin ningún disparador. Las dos cosas son exactamente lo que el modelo está hecho para producir.</p>
+<h2 id="v-two-moods-at-once"><a class="zola-anchor" href="#v-two-moods-at-once" aria-label="Anchor link for: v-two-moods-at-once">#</a>V. Dos ánimos a la vez</h2>
+<p>Subí la imitación por encima del punto de quiebre y aparece algo nuevo que no tiene equivalente en los mercados tranquilos. Para la misma noticia, el mercado puede sostener dos ánimos distintos.</p>
+<p>La imagen de abajo grafica el ánimo de la multitud contra las noticias, en el caso tranquilo y en el caso de manada.</p>
+<p><img src="/images/charts/ising-1-tipping.png" alt="Dos gráficos del ánimo de la multitud contra las noticias. A la izquierda, una sola curva suave en forma de S que sube del pesimismo al optimismo. A la derecha, la curva se pliega sobre sí misma en una S acostada, con una rama superior, una rama inferior y una rama del medio punteada que las conecta." /></p>
+<p><em>Con un comportamiento de manada débil (izquierda) hay exactamente un ánimo para cada nivel de noticias. Con un comportamiento de manada fuerte (derecha) la curva se pliega. Para la misma noticia el mercado puede estar en la rama optimista de arriba o en la rama pesimista de abajo. El medio punteado es un filo de navaja en el que nunca puede quedarse quieto.</em></p>
+<p>A la izquierda, con manada débil, la vida es simple. Mejores noticias, un poco más alcista. Peores noticias, un poco más bajista. Un ánimo por titular. Este es el mundo ordenado que suponen las finanzas estándar, y en este régimen ese mundo es correcto.</p>
+<p>A la derecha, con manada fuerte, la curva se pliega sobre sí misma. En todo un rango de noticias hay dos ánimos estables en los que puede estar el mercado, optimista o pesimista, con un ánimo inestable en el medio del que se aleja. Lo notable es que ninguna de las noticias tiene que ser dramática para crear esto. Lo hizo la manada. Una vez que una multitud copia con suficiente fuerza, sostener dos ánimos posibles queda incorporado en la estructura de la multitud, no en la información.</p>
+<h2 id="vi-why-regimes-jump-instead-of-slide"><a class="zola-anchor" href="#vi-why-regimes-jump-instead-of-slide" aria-label="Anchor link for: vi-why-regimes-jump-instead-of-slide">#</a>VI. Por qué los regímenes saltan en vez de deslizarse</h2>
+<p>Ese pliegue tiene un efecto secundario famoso. Dónde está el mercado depende de las noticias de hoy y del camino que tomó para llegar ahí. Los físicos llaman a esto histéresis: dónde terminás depende del camino que tomaste, no solo de las noticias de hoy. Ya lo conocés por una tecla de luz: se prende y se apaga con presiones un poco distintas, así que tiende a quedarse donde está hasta que empujás lo suficiente.</p>
+<p><em>Antes de mirar la próxima imagen, arriesgá una respuesta. El mercado arranca en su ánimo pesimista y las noticias mejoran despacio, de forma constante. ¿Qué hace el ánimo?</em></p>
+<p><img src="/images/charts/ising-2-hysteresis.png" alt="Un bucle. A medida que las noticias mejoran, el mercado sube por un camino inferior y después salta bruscamente hacia arriba. A medida que las noticias empeoran, sigue un camino superior y después cae bruscamente. Los caminos de subida y de bajada no coinciden y encierran un bucle, y las dos transiciones son saltos verticales repentinos." /></p>
+<p><em>La misma noticia chica te deja en un mercado distinto según en qué rama vengas, y el cambio entre ramas es un salto, no un deslizamiento. El crash acá lo dispara un cambio en las noticias no más grande que decenas de cambios anteriores que no hicieron nada.</em></p>
+<p>Arrancá pesimista y dejá que las noticias mejoren despacio. El mercado sube a duras penas por la rama inferior, a regañadientes, y sigue subiendo así incluso después del punto en que un ánimo más luminoso se vuelve posible, porque está en un estado estable y los pasos chicos no lo pueden desalojar. Después la rama inferior simplemente se termina. No queda dónde pararse, y el mercado salta a la rama optimista. Un boom.</p>
+<p>Ahora correlo al revés. Desde el ánimo optimista, dejá que las noticias vayan bajando. El mercado avanza tranquilo por la rama de arriba, cómodo, hasta que esa rama se acaba y cae, de golpe, a la rama pesimista. Un crash.</p>
+<p>Vale la pena ponerle nombre a esto, porque la idea atraviesa el resto de la serie. Cada rama estable es un <strong>atractor</strong>: dejá el ánimo cerca de ella y la imitación lo vuelve a tirar hacia ahí, como una pelota que rueda de vuelta al fondo de un valle. La rama punteada del medio es lo contrario, un repulsor, y marca la frontera entre dos <strong>cuencas</strong>, los ánimos que caen hacia el optimismo y los ánimos que caen hacia el pesimismo. Mientras la imitación se mantiene fuerte, la multitud tiene dos atractores a la vez. Un boom o un crash es el momento en que uno de ellos desaparece: la rama en la que venís se termina, su valle se aplana, y a la multitud no le queda dónde quedarse más que en el otro atractor. La simulación de arriba dibuja este paisaje en vivo, debajo de la grilla: los valles son los atractores y el punto es el ánimo actual. Subí la imitación y mirá cómo un valle se parte en dos; incliná las noticias y mirá cómo el punto cae de uno al otro.</p>
+<p>Esto es lo que se les escapaba a los detectives de 1987. El crash no necesitaba una causa de su mismo tamaño. El mercado venía caminando por una rama que estaba a punto de terminarse sin que nadie lo notara, y el último paso chico no tenía nada debajo. La causa fue la forma del terreno, no el tamaño del disparador. El modelo en sí es simétrico, así que puede producir saltos en las dos direcciones; los mercados reales agregan apalancamiento, estrés de liquidez y ventas forzadas, y por eso el salto hacia abajo suele ser el que la gente recuerda.</p>
+<h2 id="vii-why-prices-move-more-than-the-news"><a class="zola-anchor" href="#vii-why-prices-move-more-than-the-news" aria-label="Anchor link for: vii-why-prices-move-more-than-the-news">#</a>VII. Por qué los precios se mueven más que las noticias</h2>
+<p>La configuración más importante es el propio punto de quiebre, el mismo punto crítico del tablero de imanes. <em>Arriesgá primero: a medida que el mercado camina hacia el borde, ¿qué pasa con el tamaño de su respuesta a una misma noticia fija?</em></p>
+<p>A medida que el mercado se acerca al punto crítico, su sensibilidad a las noticias se dispara hacia el infinito. Un titular insignificante mueve mucho el ánimo entero.</p>
+<p><img src="/images/charts/ising-3-criticality.png" alt="Dos curvas graficadas contra la cantidad de ruido. Una curva, la fuerza del ánimo compartido, sube suavemente desde cero a medida que el ruido cae por debajo del nivel crítico. La otra curva, la sensibilidad del mercado a las noticias, es plana y baja en todos lados excepto por un pico alto y angosto justo en el punto crítico." /></p>
+<p><em>Un ánimo compartido aparece cuando el trading independiente cae por debajo del nivel crítico, y la sensibilidad del mercado a las noticias se dispara justo en el borde. Los shocks minúsculos se convierten en movimientos grandes exactamente donde la multitud está equilibrada entre sus dos ánimos.</em></p>
+<p>Desde Robert Shiller, los economistas tienen un nombre para esto: exceso de volatilidad (excess volatility). Los precios se mueven mucho más de lo que cualquier medida honesta de los fundamentos puede justificar, y durante décadas eso se trató como un enigma. En esta imagen el enigma tiene una respuesta candidata: un mercado ubicado cerca de su punto de quiebre sobrerreaccionaría, porque cerca del borde el tamaño del movimiento en comparación con el tamaño de la noticia explota.</p>
+<p>Entonces, ¿por qué un mercado se estacionaría en este borde nervioso en vez de en algún lugar tranquilo y seguro? Esta es la idea de la criticidad autoorganizada (self-organized criticality), que el próximo post de esta serie desarma por separado. La historia propuesta es que nada lleva al mercado hasta el borde desde afuera, sino que llega solo: la competencia desgasta el juicio independiente que mantiene separados a los traders, y la búsqueda de una ventaja hace que todos miren a todos, lo que sube la imitación y baja la independencia. Es un mecanismo plausible más que una ley medida, así que tratalo como la hipótesis que es. Lo que sí se midió es el síntoma. Tratando las operaciones como una reacción en cadena donde cada operación puede disparar otras, el grupo de Bouchaud encontró que la proporción del trading impulsada por otras operaciones, en lugar de por información externa, está cerca del nivel en el que la reacción en cadena se desbocaría, y se mantiene ahí en muestras de 1998 a 2011. Como cuestión de medición, los mercados muchas veces operan cerca de ese borde.</p>
+<h2 id="viii-fat-tails-made-from-the-inside"><a class="zola-anchor" href="#viii-fat-tails-made-from-the-inside" aria-label="Anchor link for: viii-fat-tails-made-from-the-inside">#</a>VIII. Colas pesadas, fabricadas desde adentro</h2>
+<p>Corré el modelo como una multitud real de traders en lugar de un solo promedio, mantenelo cerca del borde, y no le des más que empujoncitos chicos y lentos. El resultado se parece mucho a un mercado real.</p>
+<p><img src="/images/charts/ising-4-simulation.png" alt="Dos paneles. A la izquierda, una línea ondulada que muestra el sentimiento del mercado a lo largo del tiempo. Se queda en un ánimo durante largos tramos y después cambia de golpe al otro, mientras una línea tenue que muestra las noticias apenas ondula suavemente. A la derecha, un histograma de los movimientos diarios en escala logarítmica, con los movimientos reales bien por encima de una campana de Gauss suave en los extremos." /></p>
+<p><em>Una multitud simulada de traders que se copian entre sí cerca del borde (izquierda), y la distribución de sus movimientos diarios (derecha). Las grandes oscilaciones vienen de adentro, sin ninguna gran noticia a la cual echarle la culpa, y los movimientos extremos son mucho más comunes de lo que una campana de Gauss permitiría jamás.</em></p>
+<p>Esta es la parte que más me importa. Las colas pesadas salen solas del modelo. Una multitud de gente común que copia a sus vecinos, sin nada de colas pesadas metido en ningún lado, fabrica colas pesadas desde adentro. La forma leptocúrtica y pesada de los rendimientos reales del mercado es simplemente cómo se ve desde afuera una multitud cercana al punto crítico.</p>
+<p>Esas colas importan. Ajustá una campana de Gauss al movimiento diario normal del S&amp;P 500, de alrededor de uno por ciento, y después preguntale por los crashes reales.</p>
+<p><img src="/images/charts/realdata-1-crashes-vs-gaussian.png" alt="Una campana de Gauss en escala logarítmica, calibrada a un movimiento diario de uno por ciento. El Lunes Negro de 1987, con menos 20,47 por ciento, está muy lejos en la cola, donde la curva prácticamente llegó a cero, y los peores días de 2008 y 2020 están en una franja de alrededor de menos 9 a menos 12 por ciento." /></p>
+<p><em>El Lunes Negro fue un movimiento de unas veinte desviaciones estándar. Una campana de Gauss dice que un día así de malo debería esperar muchísimo más de lo que existe el universo. Pasó igual, y los peores días de 2008 y 2020 están casi igual de lejos. El modelo que los declara imposibles es el mismo sobre el que todavía funcionan las finanzas tradicionales.</em></p>
+<h2 id="ix-why-the-calm-is-the-dangerous-part"><a class="zola-anchor" href="#ix-why-the-calm-is-the-dangerous-part" aria-label="Anchor link for: ix-why-the-calm-is-the-dangerous-part">#</a>IX. Por qué la calma es la parte peligrosa</h2>
+<p>Hay una vuelta de tuerca más, y es la más útil para cualquiera que tenga plata en juego. Un sistema que va hacia un punto de quiebre emite señales de alerta, pero se ven distintas de lo que uno adivinaría. El peligro rara vez se anuncia con drama y volatilidad en aumento. Muchas veces se esconde dentro de la calma.</p>
+<p>Lejos del borde, si pinchás el sistema vuelve rápido a su lugar, porque el tirón de la multitud mantiene a todos en su sitio. Cerca del borde, ese tirón se debilita, así que vuelve despacio y se aleja más. Dos cosas lo delatan. La recuperación se hace más lenta, así que cada momento se parece más al anterior, lo que los estadísticos miden como autocorrelación en aumento. Y las oscilaciones se hacen más anchas, lo que aparece como varianza en aumento. Las dos suben a medida que el sistema camina hacia su borde.</p>
+<p>Recuperación más lenta y oscilaciones más anchas, llegando juntas, son la huella digital de un sistema que se acerca a una transición, y el nombre de eso es desaceleración crítica (critical slowing down). Lo raro y útil es que vive en la calma, no en la tormenta, y por eso un mercado donde todos están de acuerdo y nada parece moverse mucho puede ser el más peligroso de todos. Un ensayo posterior de esta serie está dedicado a esta firma, de dónde viene y cuánto confiar en ella, así que acá solo clavo la bandera y sigo.</p>
+<h2 id="x-what-this-is-worth-and-what-it-is-not"><a class="zola-anchor" href="#x-what-this-is-worth-and-what-it-is-not" aria-label="Anchor link for: x-what-this-is-worth-and-what-it-is-not">#</a>X. Qué vale esto, y qué no</h2>
+<p>Un modelo de imanes da orientación, no órdenes. Esto es lo que realmente te da.</p>
+<p>Le saca la vergüenza a la noticia que falta. Dejás de buscar una causa oculta detrás de cada movimiento grande, porque algunos movimientos grandes realmente vienen de adentro de la multitud, y forzarles una historia es solo disfrazar ruido.</p>
+<p>Lleva tu atención del shock a la configuración. La pregunta útil pasa de “¿qué tan grande es la noticia?” a “¿qué tan cerca está el mercado de un punto de quiebre?”. Algunas señales dicen que la multitud está cerca del borde: correlaciones en aumento, opiniones que se amontonan, cada vez menos escépticos genuinos, liquidez que se adelgaza. Eso te dice más sobre el peligro que los titulares. Cuando todos miran a todos, el mercado está listo para dar un tirón, y el disparador casi no importa.</p>
+<p>Los booms y los crashes también terminan bajo un mismo techo. Son el mismo pliegue cruzado en direcciones opuestas, y por eso uno se arma despacio y el otro pasa rápido.</p>
+<p>El modelo también trae una humildad incorporada, y el resto de esta serie se apoya en ella. Para usar el modelo tendrías que medir qué tan cerca está el mercado de su punto de quiebre, y ese número es exactamente el tipo de cantidad inestable y sensible a las colas en la que Nassim Taleb pasó toda una carrera advirtiendo que no hay que confiar. Saber que los crashes son transiciones de fase no te da la fecha del próximo. Te dice sobre qué tipo de terreno estás parado, y que puede ceder sin que nadie empuje. Eso solo ya es razón suficiente para tener un seguro que no creés necesitar, y para tratar a un mercado donde todos están de acuerdo como mucho más frágil que uno donde la gente todavía discute.</p>
+<aside class="toolkit">
+  <p class="toolkit-label">Caja de herramientas</p>
+  <p>Lo que este ensayo agregó al tablero de instrumentos de la serie.</p>
+<ul>
+<li><strong>$m$</strong>: el ánimo de la multitud, de $-1$ (todos bajistas) a $+1$ (todos alcistas). En términos de mercado, la demanda neta.</li>
+<li><strong>$J$</strong>: intensidad de la imitación. El comportamiento de manada.</li>
+<li><strong>$T$</strong>: los cambios independientes, el ruido a contramano, con $\beta = 1/T$.</li>
+<li><strong>$h$</strong>: las noticias externas, un dedo en la balanza.</li>
+<li><strong>El modelo entero</strong>: $m = \tanh\big(\beta(Jm + h)\big)$. Los únicos ánimos que duran son los que se reproducen a sí mismos a través de la imitación de todos, los puntos fijos.</li>
+<li><strong>La única perilla</strong>: $\beta J$, la imitación medida contra el ruido. Por debajo de uno, un único ánimo que sigue a las noticias de forma suave. Por encima de uno, dos ánimos estables (atractores) con un filo de navaja entre ellos, y pasar de uno a otro es un salto, no un deslizamiento. Exactamente en uno está el punto crítico, donde la sensibilidad a las noticias explota.</li>
+</ul>
+<p>Lo que sigue: punto crítico, atractor, pliegue, histéresis. El resto de la serie hace una sola pregunta de distintas maneras: ¿qué tan cerca está el mercado de ese borde?</p>
+
+</aside>
+<h2 id="further-reading"><a class="zola-anchor" href="#further-reading" aria-label="Anchor link for: further-reading">#</a>Lecturas recomendadas</h2>
+<p>Sobre grandes movimientos que llegan sin noticias:</p>
+<ul>
+<li>Cutler, D. M., Poterba, J. M., and Summers, L. H. (1989). <a rel="noopener external" target="_blank" href="https://www.nber.org/papers/w2538"><em>What Moves Stock Prices?</em></a>. Journal of Portfolio Management, 15(3).</li>
+<li>Joulin, A., Lefèvre, A., Grunberg, D., and Bouchaud, J.-P. (2008). <a rel="noopener external" target="_blank" href="https://arxiv.org/abs/0803.1769"><em>Stock Price Jumps: News and Volume Play a Minor Role</em></a>. arXiv:0803.1769.</li>
+<li>Schwert, G. W. (1990). <a rel="noopener external" target="_blank" href="https://www.nber.org/papers/w2954"><em>Stock Volatility and the Crash of ’87</em></a>. Review of Financial Studies, 3(1).</li>
+<li>Federal Reserve History. <a rel="noopener external" target="_blank" href="https://www.federalreservehistory.org/essays/stock-market-crash-of-1987"><em>Stock Market Crash of 1987</em></a>.</li>
+</ul>
+<p>Sobre el exceso de volatilidad:</p>
+<ul>
+<li>Shiller, R. J. (1981). <a rel="noopener external" target="_blank" href="https://www.aeaweb.org/aer/top20/71.3.421-436.pdf"><em>Do Stock Prices Move Too Much to be Justified by Subsequent Changes in Dividends?</em></a>. American Economic Review, 71(3).</li>
+</ul>
+<p>Sobre las colas pesadas y los hechos estilizados de los rendimientos:</p>
+<ul>
+<li>Mandelbrot, B. B. (1963). <a rel="noopener external" target="_blank" href="https://doi.org/10.1086/294632"><em>The Variation of Certain Speculative Prices</em></a>. Journal of Business, 36(4). El origen de las colas pesadas en finanzas.</li>
+<li>Cont, R. (2001). <a rel="noopener external" target="_blank" href="https://doi.org/10.1080/713665670"><em>Empirical Properties of Asset Returns: Stylized Facts and Statistical Issues</em></a>. Quantitative Finance, 1(2).</li>
+</ul>
+<p>Sobre el modelo de Ising y los modelos de elección discreta del comportamiento de manada:</p>
+<ul>
+<li>Brock, W. A., and Durlauf, S. N. (2001). <a rel="noopener external" target="_blank" href="https://doi.org/10.1111/1467-937X.00168"><em>Discrete Choice with Social Interactions</em></a>. Review of Economic Studies, 68(2).</li>
+<li>Kirman, A. (1993). <a rel="noopener external" target="_blank" href="https://doi.org/10.2307/2118337"><em>Ants, Rationality, and Recruitment</em></a>. Quarterly Journal of Economics, 108(1).</li>
+<li>Lux, T., and Marchesi, M. (1999). <a rel="noopener external" target="_blank" href="https://doi.org/10.1038/16865"><em>Scaling and Criticality in a Stochastic Multi-Agent Model of a Financial Market</em></a>. Nature, 397.</li>
+<li>Cont, R., and Bouchaud, J.-P. (2000). <a rel="noopener external" target="_blank" href="http://rama.cont.perso.math.cnrs.fr/pdf/herd.pdf"><em>Herd Behavior and Aggregate Fluctuations in Financial Markets</em></a>. Macroeconomic Dynamics, 4(2).</li>
+</ul>
+<p>Sobre crashes, criticidad y reflexividad:</p>
+<ul>
+<li>Johansen, A., Ledoit, O., and Sornette, D. (2000). <a rel="noopener external" target="_blank" href="https://arxiv.org/abs/cond-mat/9810071"><em>Crashes as Critical Points</em></a>. International Journal of Theoretical and Applied Finance, 3(2).</li>
+<li>Hardiman, S. J., Bercot, N., and Bouchaud, J.-P. (2013). <a rel="noopener external" target="_blank" href="https://arxiv.org/abs/1302.1405"><em>Critical Reflexivity in Financial Markets: a Hawkes Process Analysis</em></a>. European Physical Journal B, 86.</li>
+<li>Bouchaud, J.-P. (2024). <a rel="noopener external" target="_blank" href="https://arxiv.org/abs/2407.10284"><em>The Self-Organized Criticality Paradigm in Economics and Finance</em></a>. arXiv:2407.10284.</li>
+</ul>
+<p>Sobre equilibrios múltiples, atractores y caminos hacia el caos:</p>
+<ul>
+<li>Brock, W. A., and Hommes, C. H. (1998). <a rel="noopener external" target="_blank" href="https://doi.org/10.1016/S0165-1889(98)00011-6"><em>Heterogeneous Beliefs and Routes to Chaos in a Simple Asset Pricing Model</em></a>. Journal of Economic Dynamics and Control, 22(8-9).</li>
+<li>Gualdi, S., Tarzia, M., Zamponi, F., and Bouchaud, J.-P. (2015). <a rel="noopener external" target="_blank" href="https://arxiv.org/abs/1307.5319"><em>Tipping Points in Macroeconomic Agent-Based Models</em></a>. Journal of Economic Dynamics and Control, 50.</li>
+</ul>
+<p>Sobre las transiciones de fase y la universalidad, para los curiosos:</p>
+<ul>
+<li>Sethna, J. P. (2006). <a rel="noopener external" target="_blank" href="https://sethna.lassp.cornell.edu/StatMech/"><em>Statistical Mechanics: Entropy, Order Parameters, and Complexity</em></a>. Oxford University Press (disponible gratis online).</li>
+</ul>
+<p>Sobre la economía de la complejidad, en general:</p>
+<ul>
+<li>Arthur, W. B. (2021). <a rel="noopener external" target="_blank" href="https://www.nature.com/articles/s42254-020-00273-3"><em>Foundations of Complexity Economics</em></a>. Nature Reviews Physics, 3(2).</li>
+<li>Farmer, J. D. (2024). <a rel="noopener external" target="_blank" href="https://yalebooks.yale.edu/book/9780300283327/making-sense-of-chaos/"><em>Making Sense of Chaos: A Better Economics for a Better World</em></a>. Yale University Press. La exposición en formato libro de toda esta visión del mundo.</li>
+</ul>
+]]></content:encoded>
+      </item>
+    </channel>
+</rss>

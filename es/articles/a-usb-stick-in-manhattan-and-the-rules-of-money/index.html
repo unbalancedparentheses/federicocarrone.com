@@ -1,0 +1,466 @@
+<!doctype html>
+<html lang="es">
+<head><meta http-equiv="content-type" content="text/html; charset=utf-8" />
+
+  <meta
+  http-equiv="content-security-policy"
+  content="default-src 'self'; img-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self' https://cloud.umami.is; child-src 'self' https://www.youtube-nocookie.com; connect-src 'self' https://api-gateway.umami.dev; form-action 'self' https://buttondown.com"
+  >
+
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="color-scheme" content="dark light" />
+  <meta name="theme-color" content="#0a0a0b" />
+
+  <title>Un pendrive en Manhattan y las reglas del dinero</title>
+
+  <link rel="preload" href="/fonts/gloock-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/fonts/pagella-regular-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="https://federicocarrone.com/style/min/main.css?h=1752b96a3238ad9fd3d9" />
+  
+  <link rel="stylesheet" href="https://federicocarrone.com/giallo.css" />
+
+  <link rel="icon" type="image/svg+xml" href="https://federicocarrone.com/favicon.svg" />
+  <link rel="icon" type="image/png" sizes="48x48" href="https://federicocarrone.com/favicon-48.png" />
+  <link rel="icon" type="image/x-icon" href="https://federicocarrone.com/favicon.ico" />
+  <link rel="apple-touch-icon" sizes="180x180" href="https://federicocarrone.com/apple-touch-icon.png" />
+  <link rel="alternate" type="application/rss+xml" title="RSS (español)" href="https://federicocarrone.com/es/rss.xml" />
+  <link rel="alternate" type="application/atom+xml" title="Atom (español)" href="https://federicocarrone.com/es/atom.xml" />
+  <link rel="alternate" type="text/plain" title="LLM Context" href="https://federicocarrone.com/llms.txt" />
+  <link rel="alternate" type="text/plain" title="LLM Full Context" href="https://federicocarrone.com/llms-full.txt" />
+
+  <link rel="preconnect" href="https://cloud.umami.is" crossorigin />
+  <link rel="dns-prefetch" href="https://cloud.umami.is" />
+  <link rel="preconnect" href="https://api-gateway.umami.dev" crossorigin />
+  <link rel="dns-prefetch" href="https://api-gateway.umami.dev" />
+
+  <meta name="author" content="Federico Carrone" />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="description" content="Una respuesta a Sebastián Katz sobre Bitcoin, Ethereum, verificabilidad, pruebas de conocimiento cero, PropAMMs y el trilema institucional de cambiar las reglas del dinero." />
+  <meta property="og:title" content="Un pendrive en Manhattan y las reglas del dinero" />
+  <meta property="og:description" content="Una respuesta a Sebastián Katz sobre Bitcoin, Ethereum, verificabilidad, pruebas de conocimiento cero, PropAMMs y el trilema institucional de cambiar las reglas del dinero." />
+  <meta property="og:site_name" content="Federico Carrone" />
+  <meta property="og:locale" content="es_AR" />
+  <meta property="article:published_time" content="2026-12-29T00:00:00Z" />
+  <meta property="article:author" content="https://federicocarrone.com/es/about/" /><meta property="og:type" content="article" />
+  <meta property="og:url" content="https://federicocarrone.com/es/articles/a-usb-stick-in-manhattan-and-the-rules-of-money/" />
+  <link rel="canonical" href="https://federicocarrone.com/es/articles/a-usb-stick-in-manhattan-and-the-rules-of-money/" />
+  <meta property="og:image" content="https://federicocarrone.com/processed_images/treasury-bond-vault-1914.145b08ce73797d5c.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Fotografía en blanco y negro de la bóveda de bonos del Tesoro estadounidense en 1914: dos empleados de traje inspeccionan estantes con libros y certificados a través de una reja de hierro abierta, flanqueada por columnas de gavetas metálicas numeradas" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Un pendrive en Manhattan y las reglas del dinero" />
+  <meta name="twitter:description" content="Una respuesta a Sebastián Katz sobre Bitcoin, Ethereum, verificabilidad, pruebas de conocimiento cero, PropAMMs y el trilema institucional de cambiar las reglas del dinero." />
+  <meta name="twitter:image" content="https://federicocarrone.com/processed_images/treasury-bond-vault-1914.145b08ce73797d5c.jpg" />
+  <meta name="twitter:site" content="@federicocarrone" />
+  <meta name="twitter:creator" content="@federicocarrone" />
+
+  <script defer src="https://cloud.umami.is/script.js" data-website-id="062ee306-b2e8-479b-80fd-1afeefa0bb29"></script>
+  <script defer src="https://federicocarrone.com/js/code-copy.js?h=92f422011ed543a4a331"></script>
+  <script defer src="https://federicocarrone.com/js/reading-progress.js?h=8ec4e2a70c0de7366ab0"></script>
+  <script defer src="https://federicocarrone.com/js/ui.js?h=b32485c832f619c91c18"></script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "@id": "https://federicocarrone.com/#website",
+    "url": "https://federicocarrone.com/es/",
+    "name": "Federico Carrone",
+    "alternateName": "federicocarrone.com",
+    "publisher": {
+      "@type": "Person",
+      "@id": "https://federicocarrone.com/about/#person",
+      "name": "Federico Carrone",
+      "url": "https://federicocarrone.com/about/"
+    },
+    "inLanguage": "es",
+    "potentialAction": {
+      "@type": "SearchAction",
+      "target": {
+        "@type": "EntryPoint",
+        "urlTemplate": "https://federicocarrone.com/es/search/?q={search_term_string}"
+      },
+      "query-input": "required name=search_term_string"
+    }
+  }
+  </script>
+
+  
+  
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": "Un pendrive en Manhattan y las reglas del dinero",
+    "author": [{
+      "@type": "Person",
+      "@id": "https://federicocarrone.com/about/#person",
+      "name": "Federico Carrone",
+      "url": "https://federicocarrone.com/about/",
+      "sameAs": [
+        "https://x.com/federicocarrone",
+        "https://github.com/unbalancedparentheses",
+        "https://www.linkedin.com/in/federicocarrone/",
+        "https://ergodicgroup.com/team/"
+      ]
+    }],
+    "publisher": {
+      "@type": "Person",
+      "@id": "https://federicocarrone.com/about/#person",
+      "name": "Federico Carrone",
+      "url": "https://federicocarrone.com/about/"
+    },
+    "url": "https://federicocarrone.com/es/articles/a-usb-stick-in-manhattan-and-the-rules-of-money/",
+    "isPartOf": {
+      "@id": "https://federicocarrone.com/#website"
+    },
+    "inLanguage": "es",
+    "datePublished": "2026-12-29",
+    "image": "https://federicocarrone.com/processed_images/treasury-bond-vault-1914.145b08ce73797d5c.jpg",
+    "description": "Bitcoin nació para que nadie pudiera cambiar las reglas del dinero a su antojo. ¿Qué pasa cuando hay que cambiarlas de urgencia? Una respuesta a Sebastián Katz sobre verificabilidad, la jerarquía del dinero, infraestructura compartida, pruebas de conocimiento cero y gobernanza.",
+    "wordCount": 6174,
+    "timeRequired": "PT31M",
+    "mainEntityOfPage": {
+      "@type": "WebPage",
+      "@id": "https://federicocarrone.com/es/articles/a-usb-stick-in-manhattan-and-the-rules-of-money/"
+    }
+  }
+  </script>
+  
+</head>
+<body class="content-grid has-hero">
+
+<a class="skip-link" href="#main">Ir al contenido</a>
+<div id="reading-progress" class="full-width" aria-hidden="true"></div><header class="site-header full-width">
+  <a class="site-brand" href="&#x2F;es/">Federico Carrone</a>
+  <nav id="menu" aria-label="Navegación principal">
+    <button id="menu-toggle" class="menu-toggle" aria-label="Abrir menú" aria-expanded="false">&#9776;</button>
+    <ul>
+      <li><a href="&#x2F;es/about/">Sobre mí</a></li>
+      <li><a href="&#x2F;es/work/">Trabajo</a></li>
+      <li><a href="&#x2F;es/articles/" aria-current="page">Artículos</a></li>
+      <li><a href="&#x2F;es/series/">Series</a></li>
+      <li><a href="&#x2F;es/talks/">Charlas</a></li>
+      <li><a href="&#x2F;es/press/">Prensa</a></li>
+      <li><a href="&#x2F;es/library/">Biblioteca</a></li>
+      <li><a href="&#x2F;es/explore/">Explorar</a></li>
+      <li><a href="&#x2F;es/licenciatura-sistemas-complejos/">Licenciatura</a></li>
+      <li><a href="&#x2F;es/search/">Buscar</a></li>
+      <li class="lang-switch" aria-label="Idioma">
+        <a href="https://federicocarrone.com/articles/a-usb-stick-in-manhattan-and-the-rules-of-money/" hreflang="en" lang="en" title="Read in English">EN</a><span class="lang-current" aria-current="true" title="Español">ES</span>
+      </li>
+    </ul>
+  </nav>
+</header>
+
+<main id="main" class="full-width content-grid" vocab="https://schema.org">
+<script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Inicio",
+        "item": "https://federicocarrone.com/es/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Artículos",
+        "item": "https://federicocarrone.com/es/articles/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "Un pendrive en Manhattan y las reglas del dinero"
+      }
+    ]
+  }
+  </script>
+
+  <article class="article" typeof="Article">
+    <header class="page-hero full-width" style="--header-image-position:center 45%;">
+    <img src="&#x2F;images&#x2F;photos&#x2F;treasury-bond-vault-1914.webp"
+  srcset="https://federicocarrone.com/processed_images/treasury-bond-vault-1914.1994e0cbb6daa75a.webp 640w, https://federicocarrone.com/processed_images/treasury-bond-vault-1914.cfdc94f9bb3996e1.webp 1024w, https://federicocarrone.com/processed_images/treasury-bond-vault-1914.8a6243ab7daf10ce.webp 1600w, https://federicocarrone.com/processed_images/treasury-bond-vault-1914.f2f6f895deac01b5.webp 2400w"
+  sizes="100vw"
+  width="2400" height="1819"
+  alt="Fotografía en blanco y negro de la bóveda de bonos del Tesoro estadounidense en 1914: dos empleados de traje inspeccionan estantes con libros y certificados a través de una reja de hierro abierta, flanqueada por columnas de gavetas metálicas numeradas" fetchpriority="high" />
+    <div class="page-hero-body">
+      <a class="eyebrow" href="/es/articles/">Ensayo</a>
+      <h1 property="name">Un pendrive en Manhattan y las reglas del dinero</h1>
+      <p class="page-hero-dek">Bitcoin nació para que nadie pudiera cambiar las reglas del dinero a su antojo. ¿Qué pasa cuando hay que cambiarlas de urgencia? Una respuesta a Sebastián Katz sobre verificabilidad, la jerarquía del dinero, infraestructura compartida, pruebas de conocimiento cero y gobernanza.</p>
+      <div class="page-hero-meta">
+        <time datetime="2026-12-29" property="datePublished">29 de diciembre de 2026</time>
+        <span property="timeRequired" content="PT31M">31 min de lectura</span>
+      </div>
+    </div>
+  </header>
+  <p class="hero-caption full-width">
+    <span class="eyebrow">Sobre la imagen</span>
+    <span class="hero-caption-note">En 1914 verificar las reservas que respaldaban los depósitos significaba abrir una bóveda y contar bonos en papel. Hoy el problema sigue siendo quién puede comprobar las reglas y a qué costo.</span>
+    <span>Bóveda de bonos de la Oficina del Contralor de la Moneda (OCC) del Departamento del Tesoro de Estados Unidos, con 900 millones de dólares en bonos que respaldaban depósitos públicos, Washington D. C., 1914. National Photo Company Collection, Library of Congress, dominio público.</span>
+  </p>
+
+
+    <div class="reading paper">
+      <aside class="reading-rail">
+        
+  
+  <nav class="toc" aria-label="Contenido">
+    <h2>Contenido</h2>
+    <ul>
+      <li>
+        <a href="https://federicocarrone.com/es/articles/a-usb-stick-in-manhattan-and-the-rules-of-money/#el-sistema-eurodolar">El sistema eurodólar</a>
+      </li>
+      <li>
+        <a href="https://federicocarrone.com/es/articles/a-usb-stick-in-manhattan-and-the-rules-of-money/#que-plantea-katz-y-que-resuelve-verificar">Qué plantea Katz y qué resuelve verificar</a>
+      </li>
+      <li>
+        <a href="https://federicocarrone.com/es/articles/a-usb-stick-in-manhattan-and-the-rules-of-money/#diciembre-de-2026-de-quien-son-las-monedas">Diciembre de 2026: de quién son las monedas</a>
+        <ul>
+            <li>
+              <a href="https://federicocarrone.com/es/articles/a-usb-stick-in-manhattan-and-the-rules-of-money/#quien-decide-en-lo-que-no-esta-escrito">Quién decide en lo que no está escrito</a>
+            </li>
+            <li>
+              <a href="https://federicocarrone.com/es/articles/a-usb-stick-in-manhattan-and-the-rules-of-money/#que-hacer-con-las-monedas-que-no-migran">Qué hacer con las monedas que no migran</a>
+            </li>
+        </ul>
+      </li>
+      <li>
+        <a href="https://federicocarrone.com/es/articles/a-usb-stick-in-manhattan-and-the-rules-of-money/#donde-los-datos-contradicen-a-katz">Donde los datos contradicen a Katz</a>
+        <ul>
+            <li>
+              <a href="https://federicocarrone.com/es/articles/a-usb-stick-in-manhattan-and-the-rules-of-money/#el-dolar-de-86-centavos-la-rigidez-y-los-rieles-publicos">El dólar de 86 centavos, la rigidez y los rieles públicos</a>
+            </li>
+            <li>
+              <a href="https://federicocarrone.com/es/articles/a-usb-stick-in-manhattan-and-the-rules-of-money/#comprar-dolares-en-una-casa-de-cambio-y-competir-en-ethereum">Comprar dólares en una casa de cambio y competir en Ethereum</a>
+            </li>
+            <li>
+              <a href="https://federicocarrone.com/es/articles/a-usb-stick-in-manhattan-and-the-rules-of-money/#el-trilema-tecnico-ya-cambio">El trilema técnico ya cambió</a>
+            </li>
+        </ul>
+      </li>
+      <li>
+        <a href="https://federicocarrone.com/es/articles/a-usb-stick-in-manhattan-and-the-rules-of-money/#cambiar-las-reglas-sin-destruirlas">Cambiar las reglas sin destruirlas</a>
+      </li>
+      <li>
+        <a href="https://federicocarrone.com/es/articles/a-usb-stick-in-manhattan-and-the-rules-of-money/#la-mitad-que-falta">La mitad que falta</a>
+      </li>
+    </ul>
+  </nav>
+  
+
+      </aside>
+
+      <div class="prose">
+        
+
+        <p><em>Este ensayo es una respuesta a <a rel="noopener external" target="_blank" href="https://www.alquimiaseconomicas.com/p/sepultado-bajo-el-peso-de-un-nuevo">¿Sepultado bajo el peso de un nuevo trilemma? Bitcoin y las amenazas criptográficas</a>, publicado por Sebastián Katz en Alquimias Económicas el 21 de diciembre de 2026.</em></p>
+<p>El jueves 9 de noviembre de 2023, un mensajero cruzó Manhattan con un pendrive en el bolsillo. Adentro llevaba las instrucciones para liquidar operaciones de bonos del Tesoro de Estados Unidos.</p>
+<p>Trabajaba para la filial estadounidense del Industrial and Commercial Bank of China (ICBC), el banco más grande del mundo por activos. Un ataque de ransomware, un virus que bloquea las computadoras hasta que alguien paga rescate, le había tumbado todos los sistemas, y el resto de los bancos se desconectó al instante para no contagiarse (<a rel="noopener external" target="_blank" href="https://news.bloomberglaw.com/banking-law/worlds-biggest-bank-forced-to-trade-via-usb-stick-after-hack">Bloomberg</a>). Parece el portafolio de <em>Pulp Fiction</em> cruzando la ciudad, salvo que en vez de brillar al abrirlo tiene archivos para liquidar bonos del Tesoro.</p>
+<span id="continue-reading"></span>
+<p><img width="1670" height="1200" src="/images/photos/icbc-bloomberg-usb-2023.webp" alt="Captura del titular exclusivo de Bloomberg del 10 de noviembre de 2023: “World’s Biggest Bank Has to Trade Via USB Stick After Hack”, con el reproductor de video de Bloomberg Surveillance sobre el ciberataque al ICBC." /></p>
+<p><em>Exclusiva de Bloomberg tras el ataque al ICBC, noviembre de 2023.</em></p>
+<p>Como ICBC dejó de mandar instrucciones electrónicas al Bank of New York Mellon (el liquidador central donde se cierran estas operaciones), las compras ya pactadas quedaron trabadas. Según Reuters, ese tapón dejó a la filial debiéndole temporalmente USD 9.000 millones a BNY Mellon, muy por encima de su capital. Pekín tuvo que girar plata de urgencia y los dos bancos conciliaron el atraso a mano. En diciembre de 2024, la <a rel="noopener external" target="_blank" href="https://www.sec.gov/files/litigation/admin/2024/34-101794.pdf">SEC amonestó formalmente a ICBC Financial Services</a>, sin multa civil, por casi cuatro meses de registros incompletos y confirmaciones omitidas.</p>
+<p>Un solo intermediario desconectado produjo en horas una deuda de nueve mil millones de dólares y meses de contabilidad rota. Pasa porque en las finanzas tradicionales cada banco lleva su propio libro cerrado. Cuando una pieza falla, nadie sabe en el momento quién le debe qué a quién hasta cruzar registros a mano entre organizaciones distintas.</p>
+<h2 id="el-sistema-eurodolar"><a class="zola-anchor" href="#el-sistema-eurodolar" aria-label="Anchor link for: el-sistema-eurodolar">#</a>El sistema eurodólar</h2>
+<p>Esa opacidad explica cómo funciona de verdad el dólar en el mundo. La historia arranca en 1944, en Bretton Woods, donde Gran Bretaña propuso crear una moneda supranacional neutral, el <em>bancor</em>, para que ningún país dominara el comercio mundial. Perdió contra Estados Unidos, que impuso el dólar convertible en oro. El problema apareció enseguida: Europa y Japón necesitaban muchos más dólares para reconstruirse de los que el sistema oficial estadounidense podía proveer sin quedarse sin oro, mientras Washington ponía topes a lo que sus bancos podían pagar por depósitos adentro del país.</p>
+<p>La salida llegó con una ironía de Guerra Fría. En los años cincuenta, la Unión Soviética necesitaba dólares para vender petróleo y granos, pero tenía miedo de que Washington le congelara las cuentas si los dejaba en Nueva York. Así que los movió a bancos europeos (uno de ellos, en París, operaba bajo la dirección telegráfica EUROBANK). Al mismo tiempo, en 1957 Gran Bretaña restringió el uso de la libra para financiar comercio entre terceros países. Para no perder ese negocio, los bancos de Londres, y después de Zúrich, Tokio y Singapur, empezaron a recibir depósitos y dar préstamos en dólares en sus propios libros, fuera de la jurisdicción estadounidense. Así nacieron los <strong>eurodólares</strong>, décadas antes de que existiera el euro y sin ninguna relación con la moneda europea.</p>
+<p>En la práctica funciona así. Pensemos en una empresa japonesa que le compra maquinaria a una fábrica sueca. Nadie en Estocolmo quiere yenes y nadie en Tokio guarda coronas suecas, así que pagan en dólares. No sale un billete de Washington ni interviene la Reserva Federal: un banco en Tokio transfiere un asiento contable en dólares al banco del exportador en Londres, y si un banco en Londres le da un préstamo nuevo en dólares a una firma asiática, crea esos dólares en su propio libro sin pedirle permiso a nadie. Un eurodólar es una promesa privada de pagar dólares anotada fuera de Estados Unidos.</p>
+<p>Para escalar eso a billones de dólares por día sin auditar empresa por empresa en todo el planeta, los bancos pasaron a pedir garantías estandarizadas: <strong>repos</strong> (préstamos mayoristas de muy corto plazo respaldados con bonos) y <strong><em>swaps</em> de divisas</strong> (préstamos en dólares garantizados con otra moneda: te presto dólares hoy, me dejás yenes o euros y al vencimiento devolvemos lo pactado). Hoy toda esa red descansa en unas veinticinco mesas de grandes bancos internacionales que cosen miles de libros privados (los cinco mayores concentran cerca de un tercio de las posiciones y los veinticinco principales más del 80%). Solo por CLS, la cámara privada donde compensan divisas, circulan unos USD 4 billones diarios. En diciembre de 2022, el <a rel="noopener external" target="_blank" href="https://www.bis.org/publications/qr-202212/dollar-debt-fx-swaps-and-forwards-huge-missing-and-growing">Banco de Pagos Internacionales (BIS)</a> encontró más de USD 80 billones en obligaciones de pago en dólares fuera de balance escondidas dentro de estos contratos (deuda real que a lo sumo aparece en notas al pie), más que todas las letras del Tesoro estadounidense, los repos y el papel comercial juntos. Ya vivimos sobre un registro distribuido de dólares digitales, pero privado, cerrado y casi invisible.</p>
+<p>El problema de fondo es que las mismas mesas que asignan crédito crean los dólares contables que prestan, y el circuito entero depende de un colateral que nunca alcanza. Mientras el ciclo sube, nadie hace demasiadas preguntas y los bancos aceptan garantías cada vez más frágiles. Antes de 2007 eso financió hipotecas impagables (<em>subprime</em>) y burbujas de activos. En agosto de 2007 apareció la duda sobre cuánto valían esas garantías y los bancos achicaron el riesgo en sus balances. Desde entonces el mundo vive en una escasez crónica de dólares: igual que en el adelanto de la crisis asiática de 1997-98, cada vez que vuelve el miedo (2007-08, 2011, 2013-14, 2018-19, marzo de 2020 y 2022-23), nadie presta contra garantías dudosas, todos corren hacia las letras del Tesoro estadounidense y el crédito global se congela.</p>
+<p>Como toda esa contabilidad corre fuera de Estados Unidos, la Reserva Federal apenas la ve. En 2008, mientras el sistema se derrumbaba en la peor crisis desde los años treinta, su propio <em>Beige Book</em> mencionó la palabra “recesión” apenas cinco veces en todo el año. Según el propio BIS, cuando llega un apretón de liquidez los bancos centrales actúan “en la niebla”.</p>
+<h2 id="que-plantea-katz-y-que-resuelve-verificar"><a class="zola-anchor" href="#que-plantea-katz-y-que-resuelve-verificar" aria-label="Anchor link for: que-plantea-katz-y-que-resuelve-verificar">#</a>Qué plantea Katz y qué resuelve verificar</h2>
+<p>En Manhattan había una orden legítima que el sistema no podía procesar por tener libros cerrados. Sebastián Katz, director de la Licenciatura en Economía de la UBA, conoce historia monetaria, evita los lugares comunes sobre cripto y da vuelta la pregunta: ¿qué pasa cuando un libro abierto procesa sin ningún problema una orden válida que el dueño de la plata nunca autorizó?</p>
+<p>Su nota tiene dos tesis separadas. La primera ataca a Bitcoin como dinero y tecnología, y ahí los datos muestran otra cosa. La segunda, en el último tercio, ataca a Bitcoin como régimen de derechos de propiedad ante shocks tecnológicos, y hace una pregunta excelente que buena parte del sector esquivó durante quince años:</p>
+<ol>
+<li><strong>Rigidez monetaria:</strong> el dinero vale porque baja costos de transacción y no por ser escaso. El tope de 21 millones impide elasticidad, y Bitcoin fracasó como moneda cotidiana.</li>
+<li><strong>Stablecoins y DeFi como límites:</strong> las stablecoins (tokens atados uno a uno al dólar) prueban que cripto terminó colgándose del dinero estatal, y las finanzas descentralizadas (DeFi) retroceden a préstamos con garantías excesivas.</li>
+<li><strong>“Absurda deseconomía de escala” y baja capacidad:</strong> con espacio de bloque fijo, más usuarios suben las comisiones en vez de bajarlas, y Bitcoin procesa unas 7 transacciones por segundo frente a las 1.500 de las tarjetas.</li>
+<li><strong>Trilema técnico “virtualmente inescapable”:</strong> las blockchains no pueden tener escalabilidad, seguridad y descentralización al mismo tiempo.</li>
+<li><strong>Contratos incompletos y monedas sin migrar:</strong> frente a las alertas de diciembre de 2026 sobre IA y criptografía, “el código es ley” se quiebra porque falta quién decida en lo no escrito. Si la red congela monedas viejas (incluido el millón de Satoshi), expropia a dueños legítimos. Si no hace nada, un atacante puede vaciarlas con firmas válidas.</li>
+<li><strong>El nuevo trilema institucional:</strong> ante una amenaza rápida, una red como Bitcoin no puede sostener a la vez gobernanza descentralizada, protección de la propiedad y velocidad de adaptación.</li>
+</ol>
+<p>A los atributos clásicos del buen dinero de los que parte Katz (disciplina y elasticidad) les falta una variable clave: el costo de verificar por cuenta propia que las reglas se cumplen. Cada intermediario de confianza es un lugar donde algo puede fallar o donde alguien puede cambiar las reglas por su cuenta. Hay que tener claro qué resuelve esa verificación y qué deja afuera:</p>
+<table><thead><tr><th>Qué se puede verificar en cadena</th><th>Qué queda sin resolver</th></tr></thead><tbody>
+<tr><td>La emisión monetaria</td><td>El poder adquisitivo futuro</td></tr>
+<tr><td>La ejecución de una transacción</td><td>La legitimidad de quien la autorizó</td></tr>
+<tr><td>Las garantías de un préstamo</td><td>La solvencia integral del deudor</td></tr>
+<tr><td>El cumplimiento del protocolo</td><td>La legitimidad de sus reglas</td></tr>
+</tbody></table>
+<p>Mi respuesta no defiende a Bitcoin con argumentos de Ethereum como si fueran lo mismo. Empiezo por diciembre y la propiedad, donde Katz pega más fuerte, paso por los tres puntos donde los datos contradicen su diagnóstico, y cierro con el núcleo de su ensayo: cómo cambiar las reglas sin romperlas.</p>
+<h2 id="diciembre-de-2026-de-quien-son-las-monedas"><a class="zola-anchor" href="#diciembre-de-2026-de-quien-son-las-monedas" aria-label="Anchor link for: diciembre-de-2026-de-quien-son-las-monedas">#</a>Diciembre de 2026: de quién son las monedas</h2>
+<p>El 2 de diciembre de 2026, la Casa Blanca, la NSA y CISA publicaron un <a rel="noopener external" target="_blank" href="https://www.whitehouse.gov/wp-content/uploads/2026/12/Encryption-Statement.pdf">comunicado conjunto</a> pidiendo acelerar la migración a criptografía poscuántica, una generación de algoritmos pensada para resistir computadoras cuánticas y nuevos ataques matemáticos. El aviso respondía a hallazgos de modelos de frontera de OpenAI y Anthropic, aunque aclaraba que no había una amenaza inmediata ni generalizada. El 5 de diciembre, <a rel="noopener external" target="_blank" href="https://openai.com/index/joint-statement-recent-advances-cryptography/">las dos compañías confirmaron</a> debilidades matemáticas clásicas en sistemas convencionales, ratificaron que los estándares poscuánticos del NIST siguen intactos y adelantaron su propia migración interna para el primer semestre de 2027.</p>
+<p>Ningún documento nombra a Bitcoin, pero sus firmas usan la criptografía convencional de clave pública que entró en revisión.<sup class="footnote-reference" id="fr-1-1"><a href="#fn-1">1</a></sup> Funciona con dos llaves: compartís la clave pública para recibir plata y dejar que cualquiera compruebe tu firma, y guardás la privada en secreto porque autoriza el gasto. Si alguien deduce tu clave privada a partir de la pública, gasta tus fondos con una transacción que para la red parece impecable.</p>
+<p>Entre el 2 y el 5 de diciembre, Bitcoin cayó 26,9%. De los 43.079 bitcoins (unos USD 2.000 millones) movidos desde billeteras inactivas hacía siete años o más, solo el 9,7% fue a exchanges y cerca del 88% pasó a direcciones sin dueño identificado. Como admite Katz, una cadena pública muestra adónde fue la plata, no por qué se movió. Lo que sí dejó a la vista el episodio es la divulgación asimétrica: OpenAI y Anthropic coordinaron primero con Washington, guardaron los detalles técnicos y adelantaron sus migraciones mientras los protocolos abiertos trabajaban a ciegas.</p>
+<p>Katz contrasta esa caída con la calma casi total de las acciones bancarias esos mismos días, y lo atribuye a que los bancos tienen identidad legal y autoridades centrales para responder. Pero que las acciones bancarias no se muevan no prueba solidez técnica ni rapidez. Como reconoce el propio Katz, puede ser pura inconsciencia frente al riesgo y expectativa de rescate estatal. <a rel="noopener external" target="_blank" href="https://www.bis.org/publications/project-leap-phase-2-quantum-proofing-payment-systems">Project Leap del BIS</a>, junto a bancos centrales europeos y SWIFT, documentó en diciembre de 2025 lo difícil que es coordinar una transición poscuántica entre bancos y proveedores. El Banco de Inglaterra repitió la alerta en 2026, y retirar el viejo algoritmo SHA-1 llevó más de una década.</p>
+<p>Además, los sistemas cerrados que cifran secretos sufren el ataque <em>harvest now, decrypt later</em>: lo interceptado hoy queda expuesto para siempre. Bitcoin y la capa base de Ethereum no cifran secretos, pero arrastran millones de claves públicas ya visibles. Un informe de <a rel="noopener external" target="_blank" href="https://chaincode.com/bitcoin-post-quantum.pdf">Chaincode Labs de mayo de 2025</a> estimó que entre el 20% y el 50% de los bitcoins en circulación (entre 4 y 10 millones) están en direcciones viejas, formatos Taproot o direcciones reutilizadas con clave pública expuesta, igual que toda cuenta común de Ethereum que firmó alguna vez. La ventaja concreta de la banca pasa por otro lado: ata cuentas a identidades legales, deja claro a quién demandar, accede a liquidez estatal y puede devolver pérdidas después del daño.</p>
+<h3 id="quien-decide-en-lo-que-no-esta-escrito"><a class="zola-anchor" href="#quien-decide-en-lo-que-no-esta-escrito" aria-label="Anchor link for: quien-decide-en-lo-que-no-esta-escrito">#</a>Quién decide en lo que no está escrito</h3>
+<p>Katz usa la teoría económica de los contratos incompletos para marcar un punto muy bueno: ningún acuerdo puede prever todos los futuros posibles, así que importa quién tiene los derechos residuales de control para decidir en lo que quedó sin escribir. Cuando llega un shock imprevisto como la criptografía de 2026, sostiene, “el código es ley” se quiebra porque falta una autoridad clara para actualizar las reglas.<sup class="footnote-reference" id="fr-2-1"><a href="#fn-2">2</a></sup></p>
+<p>Tiene razón en que la caricatura de que el código reemplaza a las instituciones no aguanta cinco minutos. En una red pública no hay un dueño único, pero tampoco mandan solos los nodos (las computadoras independientes que verifican cada bloque). Mi nodo puede rechazar una regla que no me gusta, pero no puede obligarte a cobrar en los bitcoins de mi cadena. En la práctica el poder se reparte entre desarrolladores, operadores de nodos, mineros, exchanges, emisores de stablecoins y usuarios. Incluso el ETF IBIT de BlackRock, uno de los vehículos más exitosos para acercar Bitcoin a inversores tradicionales, consiste en entregarlo a un custodio que decide qué bifurcación cuenta como “Bitcoin” para su fondo. La política monetaria y la seguridad de Bitcoin son un contrato social alrededor de un registro verificable.</p>
+<p>La guerra del tamaño de bloque, entre 2015 y 2017, muestra cómo funciona ese veto. En mayo de 2017, 58 empresas que declaraban más del 83% del poder de minado firmaron el Acuerdo de Nueva York para duplicar el bloque con SegWit2x. En agosto nació Bitcoin Cash y en noviembre SegWit2x se cayó porque desarrolladores y operadores de nodos amenazaron con rechazar bloques fuera de sus reglas, convencidos de que mantener nodos completos baratos en una computadora común es la principal defensa contra la captura corporativa o estatal. El límite es claro: los nodos tienen veto, no soberanía absoluta. Ethereum da el contraejemplo: en 2016, después del hackeo de The DAO, la comunidad aprobó un cambio excepcional de saldos para restituir fondos. El costo fue una división permanente, Ethereum Classic, y el fin de la promesa de inmutabilidad absoluta.</p>
+<h3 id="que-hacer-con-las-monedas-que-no-migran"><a class="zola-anchor" href="#que-hacer-con-las-monedas-que-no-migran" aria-label="Anchor link for: que-hacer-con-las-monedas-que-no-migran">#</a>Qué hacer con las monedas que no migran</h3>
+<p>Acá aparece la trampa más concreta de Katz: si la red congela las monedas viejas que no migren a tiempo (incluido el millón atribuido a Satoshi) para impedir que un atacante las robe y hunda el precio, expropia a dueños legítimos que simplemente no tocaron sus claves desde 2011. Si no hace nada, un atacante rompe las firmas y las vacía con transacciones válidas. Tiene razón en separar integridad del registro y legitimidad de la propiedad: que alguien no mueva sus bitcoins no los vuelve plata abandonada.</p>
+<p>Antes de un ataque hay cuatro salidas, y cada una hace pagar el costo a gente distinta: dejar las reglas quietas y aceptar un robo que hunda el precio, congelar las direcciones viejas tras una fecha límite expropiando a quien no migró, limitar el ritmo al que pueden gastarse para amortiguar el golpe, o permitir recuperación con pruebas criptográficas sobre la frase semilla original (que deja afuera las direcciones de 2009).</p>
+<p>Si la amenaza apareciera mañana sin un protocolo previo, en Bitcoin me opondría a congelar por la fuerza monedas de terceros, incluidas las de Satoshi. A lo sumo discutiría limitar la velocidad a la que esas direcciones vulnerables pueden gastarse: poner una demora protege al resto sin sacarle la plata para siempre al dueño legítimo, aunque acepta que algunos dueños perderían sus ahorros. Lo mismo vale <em>después</em> de un robo. Si mañana se mueven las monedas de Satoshi con señales de un ataque y el atacante vende parte en mercados abiertos a terceros de buena fe, revertir las operaciones castiga a compradores que cumplieron todas las reglas y obliga a nombrar un juez discrecional fuera de la cadena. En Bitcoin mi respuesta sigue siendo no revertir la historia.</p>
+<p>En Ethereum la situación es distinta. Ya existe un <a rel="noopener external" target="_blank" href="https://ethresear.ch/t/how-to-hard-fork-to-save-most-users-funds-in-a-quantum-emergency/18901">plan de emergencia poscuántico</a> redactado en marzo de 2024 que congela las cuentas comunes expuestas para que sus dueños recuperen fondos con pruebas de conocimiento cero sobre su frase semilla. Es más viable en Ethereum por su cultura de coordinación y porque la mayoría de las cuentas usa frases semilla estándar, aunque vuelve a abrir intervenciones excepcionales sobre saldos y deja en un limbo a cuentas viejas. Bitcoin y Ethereum responden distinto porque venden garantías distintas.</p>
+<p>En este punto le doy la razón a Katz: frente al “migrás o perdés” de una red sin autoridad central, la banca tradicional separa la propiedad y la herencia de una clave técnica. En lugares como Nueva York, los saldos bancarios no reclamados pasan a custodia pública y el titular o sus herederos pueden reclamarlos sin plazo. Reproducir esa protección sin volver a instalar una autoridad central sigue siendo un problema abierto para Bitcoin.</p>
+<h2 id="donde-los-datos-contradicen-a-katz"><a class="zola-anchor" href="#donde-los-datos-contradicen-a-katz" aria-label="Anchor link for: donde-los-datos-contradicen-a-katz">#</a>Donde los datos contradicen a Katz</h2>
+<h3 id="el-dolar-de-86-centavos-la-rigidez-y-los-rieles-publicos"><a class="zola-anchor" href="#el-dolar-de-86-centavos-la-rigidez-y-los-rieles-publicos" aria-label="Anchor link for: el-dolar-de-86-centavos-la-rigidez-y-los-rieles-publicos">#</a>El dólar de 86 centavos, la rigidez y los rieles públicos</h3>
+<p>Esos límites en herencia y propiedad son reales, pero no explican por qué estas redes siguen creciendo. Para entenderlo hay que separar la moneda del riel por donde viaja.</p>
+<p>Mirá lo que pasó el sábado 11 de marzo de 2023. El viernes había quebrado Silicon Valley Bank, catorce días después de una auditoría limpia mientras la Fed acumulaba treinta y una observaciones abiertas sin resolver. Circle, la empresa que emite USDC, avisó que tenía USD 3.300 millones de sus reservas (cerca del 8%) atrapados ahí y frenó los canjes el fin de semana. Ethereum siguió andando y USDC cayó a 86 centavos (<a rel="noopener external" target="_blank" href="https://www.federalreserve.gov/econres/notes/feds-notes/in-the-shadow-of-bank-run-lessons-from-the-silicon-valley-bank-failure-and-its-impact-on-stablecoins-20251217.html">Reserva Federal, diciembre de 2025</a>). Ese sábado un dólar siguió valiendo un dólar. Lo que cotizó a 86 centavos fue un pagaré privado por un dólar, y la paridad volvió el lunes después de que el Estado garantizara el 100% de los depósitos del banco. La visibilidad no creó el agujero de SVB: simplemente impidió taparlo hasta el lunes y dejó que el precio absorbiera el riesgo sin frenar la liquidación un segundo. Así funciona la jerarquía del dinero: lo que sirve como dinero en un escalón es crédito para el de arriba.</p>
+<p>Katz tiene razón en que Bitcoin tiene una base rígida y fracasó como pago de todos los días, incluso en El Salvador con respaldo estatal, donde un estudio del NBER encontró que la empresa mediana hacía cero ventas en bitcoins. También tiene razón en la objeción macroeconómica más dura: una economía entera denominada en bitcoins sufriría muchísimo en una corrida generalizada. Pero defender a Bitcoin no exige poner en bitcoins salarios, alquileres e hipotecas.</p>
+<p>Evaluarlo como una cuenta corriente defectuosa le erra de categoría. Bitcoin es el primer activo al portador digital: propiedad directa sin riesgo de contraparte y con una escasez fijada por reglas verificables fuera del Estado. A diferencia de la Convertibilidad argentina, ningún Congreso puede derogar su regla un domingo a la noche. Es verdad que una economía necesita flexibilidad, y esa elasticidad puede construirse arriba de una base rígida. Al revés no funciona: en la historia monetaria, la falta de rigidez trajo muchos más problemas que la falta de elasticidad. Además, su consenso se ancla en energía física y no en capital depositado en custodios regulados. No se pueden emitir, presionar ni embargar kilovatios-hora. Esa fricción física vale oro bajo regímenes autoritarios, y el propio <a rel="noopener external" target="_blank" href="https://www.bis.org/publications/working-paper-1265-defiying-gravity-empirical-analysis-cross-border-bitcoin-ether-and-stablecoin-flows">BIS (Working Paper 1265, 2025)</a> ya encuentra una relación estadísticamente significativa entre remesas tradicionales caras y transferencias chicas en Bitcoin.</p>
+<p>Para Katz, el auge de las stablecoins prueba que cripto fracasó en reemplazar al dinero estatal y terminó colgándose del dólar. Pero si el dólar sigue mandando, un economista debería explicar por qué crece tan rápido una infraestructura pública que mueve ese mismo dólar fuera de los bancos.</p>
+<p>Entre enero y octubre de 2026, solo la capa principal de Ethereum procesó 463 millones de transferencias de stablecoins por USD 25,8 billones brutos (incluso limpiando el arbitraje con la metodología de Visa y Allium, el crecimiento orgánico interanual rondó el 50%, según <a rel="noopener external" target="_blank" href="https://www.ethereuminstitutional.org/insights/state-of-the-ledger">Ethereum Institutional</a>). Según <a rel="noopener external" target="_blank" href="https://app.rwa.xyz/">RWA.xyz</a>, a fines de diciembre de 2026 ya circulaban más de USD 270.000 millones en stablecoins, y los activos financieros tradicionales tokenizados y transferibles en redes abiertas saltaron en el año de USD 25.500 millones a más de USD 41.000 millones, con más de USD 15.000 millones solo en fondos de bonos del Tesoro estadounidense de firmas como BlackRock, Franklin Templeton y Circle usados como garantía en tiempo real (y más de USD 455.000 millones sumando libros institucionales restringidos). El 18 de diciembre de 2026, <a rel="noopener external" target="_blank" href="https://www.swift.com/payments/payment-innovation/blockchain-based-ledger">la propia SWIFT anunció</a> pilotos entre bancos sobre un registro compartido basado en blockchain. Y en crédito, aunque el sobrecolateral de DeFi no sirve para prestarle a una pyme sin patrimonio, en financiamiento mayorista entre actores que ya tienen bonos y buscan liquidez rápida ver las garantías en tiempo real es parte del producto.</p>
+<p>El BIS estima que entre dos tercios y tres cuartos de las stablecoins en dólares se mantienen fuera de Estados Unidos. La idea de que los bancos centrales independientes ya resolvieron disciplina y elasticidad vale para un puñado de monedas de reserva, pero deja afuera a más de cien monedas con inflación crónica, cepos y censura financiera, la Argentina incluida. Y entre países rivales la barrera es geopolítica: el congelamiento en 2022 de unos USD 300.000 millones en reservas rusas mostró que hasta los bonos soberanos cargan riesgo de contraparte. Una capa base abierta funciona como TCP/IP: conecta participantes bajo leyes distintas sin tratados previos y deja construir arriba bancos regulados, fondos del Tesoro o custodios con herencia legal. Igual no hay que romantizarla: Circle puede congelar direcciones y en 2022, cuando Ethereum cambió su mecanismo de consenso (The Merge), avisó que respaldaría solo la cadena nueva. Cuando una red se bifurca, el que tiene los bonos en el banco también vota qué cadena sobrevive.</p>
+<h3 id="comprar-dolares-en-una-casa-de-cambio-y-competir-en-ethereum"><a class="zola-anchor" href="#comprar-dolares-en-una-casa-de-cambio-y-competir-en-ethereum" aria-label="Anchor link for: comprar-dolares-en-una-casa-de-cambio-y-competir-en-ethereum">#</a>Comprar dólares en una casa de cambio y competir en Ethereum</h3>
+<p>La crítica económica más directa de Katz es que, como el espacio de bloque es fijo, cuantos más usuarios entran más suben las comisiones en vez de bajar, convirtiendo a las blockchains en una “absurda deseconomía de escala”. Ahí mezcla externalidades de red, economías de escala de infraestructura y congestión de un recurso escaso. Una autopista puede saturarse a las seis de la tarde y cobrar peaje dinámico sin que ningún economista concluya que las autopistas no tienen economías de escala. Además omite el ahorro de costos de integración de compartir un solo riel y el riesgo de quedar rehén de una red corporativa cerrada como Visa o la DTCC una vez que te conectaste.</p>
+<p>En LambdaClass lo vimos en carne propia al construir con Gattaca infraestructura para Proprietary Automated Market Makers (PropAMMs) sobre Ethereum. Imaginá una casa de cambio en Buenos Aires que compra dólares a 1.400 pesos y vende a 1.402. Sale una noticia y el mercado salta a 1.450 antes de que cambies la pizarra: cualquiera que se entere un segundo antes te compra todo a 1.402 y te deja la pérdida. Los primeros mercados automatizados de Ethereum, como Uniswap, perdían plata contra arbitrajistas por ese mismo motivo. Un PropAMM actualiza la pizarra en cada bloque: los creadores de mercado corren sus modelos de precios en privado mientras ejecutan y liquidan en público sobre Ethereum.</p>
+<p>Para armar nuestro router desde Buenos Aires no tuvimos que fundar una bolsa, negociar con bancos corresponsales ni pedirles permiso a nuestros competidores. El 16 de noviembre de 2026, a 167 días de su primera operación, <a rel="noopener external" target="_blank" href="https://blog.lambdaclass.com/inside-the-propamm-routers-first-billion-dollars/">superó los USD 1.000 millones</a> en más de 82.000 intercambios, y los once PropAMMs integrados pasaron USD 13.000 millones por todas las vías. Esos once proveedores cambiaron de contrato inteligente varias veces: nosotros actualizamos el router, pero los agregadores que nos mandaban el 99,3% del flujo no tocaron una sola línea.</p>
+<p>El domingo 8 de noviembre de 2026, <a rel="noopener external" target="_blank" href="https://kappalab.io/insights/ethereum-prop-amms">Kappa Lab midió</a> el <em>spread</em> (la brecha entre compra y venta en puntos básicos, donde cada punto es 0,01%) en operaciones de USD 100.000 de ETH/USDC durante una hora, antes del gas:</p>
+<table><thead><tr><th>Mercado</th><th style="text-align: right">Spread mediano (puntos básicos)</th></tr></thead><tbody>
+<tr><td>Binance (antes de comisiones)</td><td style="text-align: right">1,4</td></tr>
+<tr><td>Metric (PropAMM)</td><td style="text-align: right">1,6</td></tr>
+<tr><td>FermiSwap (PropAMM)</td><td style="text-align: right">4,1</td></tr>
+<tr><td>Binance VIP 9 (tramo institucional con descuento y comisiones)</td><td style="text-align: right">4,8</td></tr>
+<tr><td>Uniswap V3</td><td style="text-align: right">30,4</td></tr>
+</tbody></table>
+<p>Una hora de domingo en un solo par no prueba superioridad permanente, pero muestra que mercados públicos sin custodia compiten en cotizaciones con el tramo institucional de uno de los exchanges centralizados más líquidos del mundo, con <a rel="noopener external" target="_blank" href="https://blog.lambdaclass.com/launching-multi-leg-swaps-with-formally-verified-guarantees/">propiedades del router verificadas formalmente</a>. También dejó a la vista una concentración real: tres constructores de bloques (Titan, BuilderNet y Quasar) procesaron el 92% de nuestros intercambios, y entre el 9 y el 15 de noviembre el desvío hacia Uniswap fue de 6,9% en sus bloques contra 59% en los del resto. Eso le da un punto concreto a Katz porque reordenar operaciones cuesta plata. La diferencia está en el techo del abuso y en la visibilidad: pueden reordenar o demorar, pero no robar fondos ni cambiar las reglas del contrato, y cualquiera puede auditar ese 92% en público.</p>
+<h3 id="el-trilema-tecnico-ya-cambio"><a class="zola-anchor" href="#el-trilema-tecnico-ya-cambio" aria-label="Anchor link for: el-trilema-tecnico-ya-cambio">#</a>El trilema técnico ya cambió</h3>
+<p>Cuando Katz compara las 7 transacciones por segundo de Bitcoin con las 1.500 de las tarjetas de crédito, mezcla capas que hacen trabajos distintos. Una tarjeta autoriza mensajes que se compensan después y admite contracargos por meses. La liquidación final del dólar corre en Fedwire, que en el tercer trimestre de 2026 promedió USD 4,83 billones diarios en 895.446 transferencias brutas e irrevocables. También hay que separar los modelos de seguridad: Bitcoin paga seguridad con energía (con el problema abierto de qué pasa cuando cae la emisión y todo depende de comisiones), mientras Ethereum dejó Proof of Work en 2022 con The Merge, bajó su consumo eléctrico en más de 99% y alcanza finalidad económica en unos trece minutos.</p>
+<p>El error técnico central de Katz es sostener que el trilema entre escalabilidad, seguridad y descentralización es “virtualmente inescapable”, citando el glosario de Coinbase en diciembre de 2026.</p>
+<p>La traba original venía de un supuesto de ingeniería, el mismo de la guerra del tamaño de bloque: para mantener seguridad y descentralización, cada nodo tenía que reejecutar cada transacción de cada bloque. Agrandar bloques encarecía el hardware y echaba nodos independientes. Las pruebas criptográficas sucintas de conocimiento cero (<em>zero-knowledge proofs</em>, o ZK) rompen esa atadura. Acá importa separar dos propiedades: el <em>conocimiento cero</em> oculta datos privados, mientras que la <strong>sucintez</strong> vuelve barata la verificación. Un probador con hardware potente ejecuta un bloque enorme y entrega una prueba diminuta que garantiza que cada transacción respetó las reglas. Cualquier nodo en una computadora común la verifica en milisegundos, casi sin importar cuántas transacciones había adentro. Si el probador hace trampa, la matemática no cierra y el bloque se rechaza.</p>
+<p>En Ethereum esa técnica se combina con el muestreo de disponibilidad de datos (<strong>PeerDAS</strong>), activo desde <a rel="noopener external" target="_blank" href="https://ethereum.org/roadmap/fusaka/">Fusaka (3 de diciembre de 2025, EIP-7594)</a>, que verifica que los datos de las capas 2 (redes montadas sobre Ethereum para procesar más operaciones) están disponibles bajando solo fragmentos, junto con pruebas de validez de la máquina virtual (<strong>ZK-EVM</strong>) que todavía se trabajan para llevar de forma opcional a la capa base.<sup class="footnote-reference" id="fr-3-1"><a href="#fn-3">3</a></sup> Los números de 2026 ya muestran ese corrimiento: bloques de 60 millones de gas, más de 25 millones de transacciones diarias sumando capas 2 (más de dos millones en capa base) y una caída del 90% en la comisión mediana de la red principal, de 35 a 3,5 centavos. En LambdaClass probamos bloques reales con <a rel="noopener external" target="_blank" href="https://blog.lambdaclass.com/ethrex-guest-pushing-the-limits-of-zkevm-performance/"><code>ethrex-guest</code> sobre el probador ZisK</a> en una NVIDIA RTX 5090: 95 de 99 bloques probaron por debajo de los 12 segundos, con mediana de 8,05 segundos y todas las pruebas verificadas.<sup class="footnote-reference" id="fr-4-1"><a href="#fn-4">4</a></sup></p>
+<p>A Ethereum hay que medirlo con la misma vara que a Bitcoin. Quedan problemas duros en crecimiento del estado, concentración de probadores y secuenciadores, y llaves de emergencia en muchos rollups. Además, PeerDAS usa compromisos KZG sobre curvas elípticas, la misma familia matemática bajo revisión desde diciembre, así que la transición poscuántica también obliga a cambiar piezas centrales de Ethereum. Y la matemática termina en el borde de la cadena: podés verificar en milisegundos que un contrato respetó su código, pero no que un banco tenga las reservas que declara afuera.</p>
+<h2 id="cambiar-las-reglas-sin-destruirlas"><a class="zola-anchor" href="#cambiar-las-reglas-sin-destruirlas" aria-label="Anchor link for: cambiar-las-reglas-sin-destruirlas">#</a>Cambiar las reglas sin destruirlas</h2>
+<p>El núcleo del ensayo de Katz es su trilema institucional: frente a un shock imprevisto como una ruptura criptográfica, una red como Bitcoin no puede sostener al mismo tiempo gobernanza descentralizada, protección de la propiedad y velocidad de adaptación. Si quiere reaccionar rápido para salvar fondos, necesita una autoridad capaz de decidir. Si preserva la descentralización, el acuerdo llega tarde y la propiedad queda expuesta.</p>
+<p>Para Bitcoin, hoy, ese trilema vale. Lo que discuto es que sea una ley fija de toda red abierta, y su esquema deja afuera dos cosas importantes.</p>
+<p>Primero: la centralización tampoco es segura. La propiedad tiene dos enemigos, el atacante de afuera y el que controla las reglas. La misma autoridad que rescata depósitos un domingo puede reescribirlos por decreto el lunes. En febrero de 2002, el <a rel="noopener external" target="_blank" href="https://www.argentina.gob.ar/normativa/nacional/decreto-214-2002-72017/actualizacion">Decreto 214/2002</a> pesificó en la Argentina los depósitos en dólares a $1,40 más ajuste por inflación (CER) y las deudas bancarias a un peso, tapando el descalce con un bono del Tesoro. También conocimos el extremo opuesto antes de 2002, cuando la rigidez de la Convertibilidad hizo mucho más costoso absorber la recesión y el déficit. En pocos meses probamos las dos puntas del dilema: un sistema centralizado cambia el riesgo de parálisis por el riesgo de captura y confiscación.</p>
+<p>Segundo: cambiar reglas no es un solo botón. Bitcoin ya vivió emergencias reales: en marzo de 2013 una división accidental (BIP-50, con un doble gasto incluido) se cerró en horas cuando unos pocos <em>pools</em> de mineros coordinaron asumiendo pérdidas, y en septiembre de 2018 un error crítico que permitía emitir bitcoins por encima del límite (<a rel="noopener external" target="_blank" href="https://bitcoincore.org/en/2018/09/20/notice/">CVE-2018-17144</a>) se parcheó bajo divulgación cerrada antes de anunciarlo. El carril rápido existe en Bitcoin, pero funciona como una oligarquía informal. Con la criptografía poscuántica se suma que las firmas pesan decenas de veces más que las actuales, lo que choca con el límite de bloque y reabre la pelea de 2017. Igual la regla práctica es separar las mejoras técnicas voluntarias del reparto de pérdidas: cuando un cambio no le saca plata a nadie, acordarlo es mucho menos explosivo que decidir quién pierde sus monedas.</p>
+<p>También se pueden diseñar instituciones a dos velocidades y modulares. El sábado 11 de marzo de 2023, en plena corrida de Silicon Valley Bank, MakerDAO (que respaldaba buena parte de DAI con USDC) aprobó en dos horas bajar su demora obligatoria de ejecución de 48 a 16 horas, pero esa baja igual tuvo que esperar las 48 horas vigentes contra ataques de gobernanza. Para el lunes 13 el Estado ya había intervenido. Mirado así, Katz gana el punto. Lo interesante pasó el 14 de marzo: crearon una facultad acotada para bajar de inmediato a cero ciertos techos de deuda durante una corrida sin tocar fondos existentes, y el 5 de abril devolvieron las 48 horas a los cambios generales. Aprendieron a regular la velocidad según el daño posible de cada medida.</p>
+<p>En protocolos, modularizar significa achicar cuántas cosas tiene que votar toda la red. En Bitcoin las firmas viven en el consenso global y cambiarlas pide acuerdo de todos. En Ethereum, la abstracción de cuentas deja que la firma de un usuario viva en su propio contrato y migre sin esperar un cambio global, aunque validadores y cuentas comunes sigan necesitando coordinación. El trabajo poscuántico ya corre en los dos ecosistemas: Bitcoin tiene propuestas formales (BIP-360 y BIP-361) y prototipos probados en 2026, mientras Lean Ethereum desarrolla firmas basadas en <em>hashes</em> (libres de curvas elípticas) y en LambdaClass probamos <a rel="noopener external" target="_blank" href="https://blog.lambdaclass.com/ethlambda-what-we-learned-running-a-1024-validator-devnet/"><code>ethlambda</code></a> en una red experimental de 32 nodos y 1.024 validadores con agregación poscuántica.<sup class="footnote-reference" id="fr-5-1"><a href="#fn-5">5</a></sup></p>
+<p>Katz cierra sin arriesgar un pronóstico: muerte súbita, agonía lenta o no firmar todavía el obituario. Si queremos discutir en serio, hay que jugarse con algo que pueda salir mal. Este es mi pronóstico público:</p>
+<blockquote>
+<p><strong>Al 31 de diciembre de 2028, Bitcoin habrá activado en su red principal un cambio de consenso que habilite una nueva forma de autorización poscuántica, con al menos dos billeteras públicas de equipos independientes capaces de recibir y gastar fondos bajo ese esquema. Para esa misma fecha, la red todavía no habrá activado una regla general que invalide el gasto de las monedas antiguas que no hayan migrado. Si falla cualquiera de estas condiciones, pierdo la apuesta.</strong></p>
+</blockquote>
+<p>Acertar mostraría que Bitcoin puede separar una mejora técnica voluntaria de una pelea sobre quién pierde sus fondos. La segunda mitad le concede a Katz que el conflicto sobre monedas inactivas va a seguir abierto, y él podría aceptar todo el pronóstico sin soltar su trilema si una crisis real golpeara antes de que la gente migre.</p>
+<h2 id="la-mitad-que-falta"><a class="zola-anchor" href="#la-mitad-que-falta" aria-label="Anchor link for: la-mitad-que-falta">#</a>La mitad que falta</h2>
+<p>Katz cierra diciendo que Bitcoin intentó resolver con tecnología un problema institucional y ahora tiene que reinventar su institucionalidad para resolver un problema tecnológico. Esa oposición no existe: toda institución monetaria corre sobre una tecnología de registro y verificación, y Bitcoin nunca careció de gobernanza (cambió sus reglas en 2012, 2017 y 2021). Eligió una constitución rígida.</p>
+<p>En su última frase estoy totalmente de acuerdo. El dinero es demasiado complejo para dejarlo solo en manos de los tecnólogos, igual que hace dos siglos ya se decía lo mismo de los banqueros. Acordémonos de dónde salió la plomería bancaria de Londres: la <em>London Clearing House</em> nació de empleados que se juntaban a canjear cheques para no caminar de banco en banco por la ciudad. El mismo trabajo que hizo el mensajero del ICBC en Manhattan dos siglos y medio después.</p>
+<p>Falta la otra mitad. La infraestructura sobre la que hoy circula el dinero también es demasiado compleja para dejar su estudio solo en manos de los economistas. Si diseñás un protocolo sin conocer la historia de las corridas bancarias, terminás repitiendo crisis de hace un siglo y medio. Si juzgás estas redes sin mirar cómo funcionan hoy, estás discutiendo con un sistema que ya cambió.</p>
+<p>En la Argentina aprendimos cuánto cuesta que alguien pueda cambiar las reglas de nuestros ahorros en un fin de semana. Diciembre obliga a pensar cuánto cuesta que nadie pueda cambiarlas cuando hace falta. La cuestión es decidir, antes de la próxima crisis, qué reglas queremos que sean fáciles de cambiar, cuáles difíciles y a quién estamos dispuestos a confiarle esa decisión.</p>
+<hr />
+<section class="footnotes">
+<ol class="footnotes-list">
+<li id="fn-1">
+<p>El esquema de firmas digitales de Bitcoin utiliza la curva elíptica <code>secp256k1</code> con ECDSA (y Schnorr desde Taproot en 2021). <a href="#fr-1-1">↩</a></p>
+</li>
+<li id="fn-2">
+<p>Para despejar el mal nombre “contratos inteligentes”: un contrato inteligente de Ethereum no intenta prever todos los futuros de una relación jurídica, sino expresar en software una parte acotada y verificable de una operación para combinarla con acuerdos legales fuera de la cadena. <a href="#fr-2-1">↩</a></p>
+</li>
+<li id="fn-3">
+<p>Entre ellas EIP-8025 para validación opcional con pruebas de ejecución, mientras la actualización Glamsterdam corría desde el 15 de diciembre de 2026 en la red de pruebas Hoodi apuntando a bloques de 200 millones de gas. <a href="#fr-3-1">↩</a></p>
+</li>
+<li id="fn-4">
+<p>Medición sobre 99 bloques reales de la red principal en una NVIDIA RTX 5090, excluyendo inicialización única y verificación posterior: mediana de 8,05 segundos, percentil 90 en 11,48 segundos y máximo de 14,30 segundos. <a href="#fr-4-1">↩</a></p>
+</li>
+<li id="fn-5">
+<p>En el marco de Lean Ethereum se investigan firmas basadas en hashes como <code>leanXMSS</code> y entornos de prueba como <code>leanVM</code>. <a href="#fr-5-1">↩</a></p>
+</li>
+</ol>
+</section>
+
+
+        <div class="end-matter">
+          <section class="cite" aria-label="Cómo citar">
+    <p class="cite-label eyebrow">Citá este texto</p><p class="cite-plain">Carrone, Federico. “Un pendrive en Manhattan y las reglas del dinero.” federicocarrone.com (diciembre de 2026). https:&#x2F;&#x2F;federicocarrone.com&#x2F;es&#x2F;articles&#x2F;a-usb-stick-in-manhattan-and-the-rules-of-money&#x2F;.</p>
+<pre class="cite-bibtex"><code>@misc{carrone2026usbstick,
+  title        = {Un pendrive en Manhattan y las reglas del dinero},
+  author       = {Carrone, Federico},
+  howpublished = {federicocarrone.com},
+  year         = {2026},
+  month        = dec,
+  url          = {https:&#x2F;&#x2F;federicocarrone.com&#x2F;es&#x2F;articles&#x2F;a-usb-stick-in-manhattan-and-the-rules-of-money&#x2F;}
+}</code></pre>
+  </section>
+
+
+          
+
+          
+
+
+
+          
+          
+          <nav class="share-bar" aria-label="Compartir este artículo">
+            <span class="share-label">Compartir</span>
+            <a href="https://x.com/intent/tweet?url=https%3A%2F%2Ffedericocarrone%2Ecom%2Fes%2Farticles%2Fa%2Dusb%2Dstick%2Din%2Dmanhattan%2Dand%2Dthe%2Drules%2Dof%2Dmoney%2F&text=Un%20pendrive%20en%20Manhattan%20y%20las%20reglas%20del%20dinero" target="_blank" rel="noopener noreferrer" title="Compartir en X">X</a>
+            <a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Ffedericocarrone%2Ecom%2Fes%2Farticles%2Fa%2Dusb%2Dstick%2Din%2Dmanhattan%2Dand%2Dthe%2Drules%2Dof%2Dmoney%2F" target="_blank" rel="noopener noreferrer" title="Compartir en LinkedIn">LinkedIn</a>
+            <a href="mailto:?subject=Un%20pendrive%20en%20Manhattan%20y%20las%20reglas%20del%20dinero&body=https%3A%2F%2Ffedericocarrone%2Ecom%2Fes%2Farticles%2Fa%2Dusb%2Dstick%2Din%2Dmanhattan%2Dand%2Dthe%2Drules%2Dof%2Dmoney%2F" title="Compartir por mail">Email</a>
+            <button class="share-copy" data-url="https:&#x2F;&#x2F;federicocarrone.com&#x2F;es&#x2F;articles&#x2F;a-usb-stick-in-manhattan-and-the-rules-of-money&#x2F;" title="Copiar enlace">Copiar enlace</button>
+          </nav>
+
+          <aside class="newsletter">
+  <p class="newsletter-cta">¿Te gustó? Suscribite para recibir nuevos ensayos por mail.</p>
+  <form action="https://buttondown.com/api/emails/embed-subscribe/federicocarrone" method="post" class="newsletter-form">
+    <input type="hidden" name="tag" value="federicocarrone.com" />
+    <input type="email" name="email" placeholder="tu@email.com" required aria-label="Dirección de email" autocomplete="email" />
+    <button type="submit">Suscribirme</button>
+  </form>
+</aside>
+
+        </div>
+      </div>
+    </div>
+
+    
+
+  </article>
+
+</main>
+
+<footer class="full-width content-grid">
+  <div class="footer">
+    <div class="footer-brand">
+      <a class="site-brand" href="&#x2F;es/">Federico Carrone</a>
+      <p>Buenos Aires. Escribo sobre lo que se compone con el tiempo.</p>
+      <p class="footer-llm">La IA revisa y corrige lo que escribo. Las ideas y los errores son míos. <a href="/es/about/#how-i-write">Cómo escribo</a>.</p>
+    </div>
+    <div>
+      <h2>Contacto</h2>
+
+      <ul>
+        <li><a href="mailto:mail@fcarrone.com" title="Email">mail@fcarrone.com</a></li>
+        <li><a href="https://x.com/federicocarrone" title="Saludame en X" rel="me">X</a></li>
+        <li><a href="https://github.com/unbalancedparentheses" title="Saludame en GitHub">GitHub</a></li>
+        <li><a href="https://www.linkedin.com/in/federicocarrone/" title="Conectemos en LinkedIn" rel="me">LinkedIn</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>Empresas</h2>
+
+      <ul>
+        <li><a href="https://ergodicgroup.com">ergodicgroup.com</a></li>
+        <li><a href="https://lambdaclass.com/">lambdaclass.com</a></li>
+      </ul>
+    </div>
+
+    <div>
+      <h2>Explorar</h2>
+
+      <ul>
+        <li><a href="&#x2F;es/keywords/">Temas</a></li>
+        <li><a href="https://federicocarrone.com/es/rss.xml">RSS</a></li>
+        <li><a href="https://federicocarrone.com/es/atom.xml">Atom</a></li>
+      </ul>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
