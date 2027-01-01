@@ -15,19 +15,33 @@ A selection of press coverage, interviews and institutional publications about m
 
 [Federico Carrone’s CV (PDF, in Spanish)](/cv-es.pdf)
 
-## Press highlights
+## Selected coverage
 
-{{ press(topic="featured", order="desc", show_kind=true) }}
+### Ethereum and technology
 
-## Press archive
+{{ press(topic="featured-technology", order="desc", show_kind=true) }}
 
-Reporting and commentary from external publications, grouped by topic and newest first.
+### Research and open source
 
-### Licenciatura en Sistemas Complejos
+{{ press(topic="featured-science", order="desc", show_kind=true) }}
 
-Coverage of the [Complex Systems degree](@/licenciatura-sistemas-complejos/_index.md) at the University of Buenos Aires, which I created with faculty and researchers at UBA. The Superior Council approved it on December 16, 2026. The degree was presented on November 11 and is jointly offered by Economic Sciences and Engineering. [Official announcement of the approval](https://www.uba.ar/ubanoticias/noticias/1459). More about the launch in [The Degree We Wish We Could Have Studied](@/articles/2026-12-09-the-degree-we-wish-we-could-have-studied/index.md).
+### Education and the University of Buenos Aires
 
-{{ press(topic="lsc", kind="press", order="desc") }}
+{{ press(topic="featured-education", order="desc", show_kind=true) }}
+
+## Complete archive
+
+### Interviews and conferences
+
+{{ press(kind="interview", order="desc") }}
+
+- [ElixirConf EU speaker profile](https://www.elixirconf.eu/participants/federico-carrone/).
+
+### Institutional publications
+
+{{ press(kind="institutional", order="desc") }}
+
+On November 12, 2025, I received a Mención de Honor al Valor Científico from the Argentine Senate. I wrote about the recognition in [Thank You to the Argentine Senate](@/articles/2025-11-12-senate-scientific-merit/index.md).
 
 ### Ethereum and cryptography
 
@@ -37,23 +51,17 @@ Coverage of the [Complex Systems degree](@/licenciatura-sistemas-complejos/_inde
 
 {{ press(topic="science", kind="press", order="desc") }}
 
-### LambdaClass and Ethrex — project coverage
+### LambdaClass and Ethrex: project coverage
 
 External coverage of engineering projects and research from LambdaClass; these pieces do not necessarily mention me personally. Some outlets republish the same announcement.
 
 {{ press(topic="projects", kind="press", order="desc") }}
 
-## Institutional publications
+### Complex Systems degree
 
-{{ press(kind="institutional", order="desc") }}
+Coverage of the [Complex Systems degree](@/licenciatura-sistemas-complejos/_index.md) at the University of Buenos Aires, which I created with faculty and researchers at UBA. The Superior Council approved it on December 16, 2026. The degree was presented on November 11 and is jointly offered by Economic Sciences and Engineering. [Official announcement of the approval](https://www.uba.ar/ubanoticias/noticias/1459). More about the launch in [The Degree We Wish We Could Have Studied](@/articles/2026-12-09-the-degree-we-wish-we-could-have-studied/index.md).
 
-On November 12, 2025, I received a Mención de Honor al Valor Científico from the Argentine Senate. I wrote about the recognition in [Thank You to the Argentine Senate](@/articles/2025-11-12-senate-scientific-merit/index.md).
-
-## Interviews and conferences
-
-{{ press(kind="interview", order="desc") }}
-
-- [ElixirConf EU speaker profile](https://www.elixirconf.eu/participants/federico-carrone/).
+{{ press(topic="lsc", kind="press", order="desc") }}
 
 ## My articles and affiliated publications
 
